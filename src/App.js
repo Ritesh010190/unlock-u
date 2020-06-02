@@ -5,10 +5,9 @@ import './styles/base.scss';
 import Header from './components/Header';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
-import Home from './containers/Home';
+import AppRoutes from './config/routes';
 
 const history = createBrowserHistory();
-const about = () => <div>about</div>;
 
 const App = () => {
 	return (
@@ -16,11 +15,7 @@ const App = () => {
 			<Router history={history}>
 				<Header />
 				<Navigation />
-				<Switch>
-					<Route path='/' exact component={Home} />
-					<Route path='/about' exact component={about} />
-					<Route path='/unauthorized' exact />
-				</Switch>
+				<AppRoutes />
 			</Router>
 			<Footer />
 		</>

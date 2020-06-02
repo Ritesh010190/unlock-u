@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export default function Header() {
 	return (
 		<Fragment>
-			<Link to={'/about'}>about</Link>
+			<Link to={'/about'}>{'about'}</Link>
 		</Fragment>
 	);
 }
