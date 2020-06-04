@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useRef, useState } from 'react';
 import { AppBar, Toolbar, IconButton, Typography, Drawer } from '@material-ui/core';
 import { ReactComponent as Logo } from '../../images/logo.svg';
 import { ReactComponent as MenuIcon } from '../../images/menu-icon.svg';
@@ -8,9 +8,18 @@ import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 
 export default function Header() {
-	const [openDrawer, setOpenDrawer] = useState(false);
-	const handleDrawerToggle = () => {
-		setOpenDrawer({ openDrawer: !openDrawer });
+	const [open, setOpen] = useState(false)
+	const [openList, setOpenList] = useState(false);
+	const prevOpen = useRef(open);
+
+	const handleToggle = (flag) => {
+		if (flag === 1) {
+			setOpenList(false);
+			setOpen(prevOpen => !prevOpen);
+		} else {
+			setOpen(false);
+			setOpenList(false);
+		}
 	};
 	return (
 		<Fragment>
@@ -20,7 +29,7 @@ export default function Header() {
 						<IconButton
 							color="inherit"
 							aria-label="open drawer"
-							onClick={handleDrawerToggle}
+							onClick={() => handleToggle(1)}
 							edge="start"
 							className="drawer-open"
 						>
@@ -39,7 +48,7 @@ export default function Header() {
 					</div>
 				</Toolbar>
 			</AppBar >
-			<Drawer className="drawer-nav" anchor="left" open={openDrawer}>
+			<Drawer className="drawer-nav" anchor="left" open={open}>
 				<DrawerList />
 			</Drawer>
 		</Fragment>
