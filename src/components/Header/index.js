@@ -2,6 +2,7 @@ import React, { Fragment, useRef, useState } from 'react';
 import { AppBar, Toolbar, IconButton, Typography, Drawer } from '@material-ui/core';
 import { ReactComponent as Logo } from '../../images/logo.svg';
 import { ReactComponent as MenuIcon } from '../../images/menu-icon.svg';
+import { ReactComponent as LeftArrow } from '../../images/left-arrow.svg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
 import MainNavigation from './MainNavigation';
@@ -9,16 +10,13 @@ import MyAccount from './MyAccount';
 
 export default function Header() {
 	const [open, setOpen] = useState(false)
-	const [openList, setOpenList] = useState(false);
 	const prevOpen = useRef(open);
 
 	const handleToggle = (flag) => {
 		if (flag === 1) {
-			setOpenList(false);
 			setOpen(prevOpen => !prevOpen);
 		} else {
 			setOpen(false);
-			setOpenList(false);
 		}
 	};
 	return (
@@ -33,7 +31,7 @@ export default function Header() {
 							edge="start"
 							className="drawer-open"
 						>
-							<MenuIcon />
+							{open ? <LeftArrow /> : <MenuIcon />}
 						</IconButton>
 						<div className="app-logo">
 							<Logo />
