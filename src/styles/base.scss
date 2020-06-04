@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
 @import "../styles/reset.scss";
 
 $color1: #39A3FA;
@@ -8,7 +7,10 @@ $color2Light1: lighten($color1, 15%);
 $color2Light2: lighten($color1, 40%);
 $color3: #626262;
 $color4: #FFE55A;
-$color5: #EEF5FF;
+
+
+$backgroundColor1: #FFFFFF;
+$backgroundColor2: #EEF5FF;
 
 $fontFamily: 'Roboto', sans-serif;
 $fontSize: 14px;
@@ -20,11 +22,85 @@ $fontSize: 14px;
 }  
 
 body{
-  background: $color5;
+  background: $backgroundColor2;
   font-family: $fontFamily;
+  font-size: $fontSize;
+  color: $color3;
+  .drawer-nav{
+    .MuiBackdrop-root{
+      background:none;
+    }
+    .MuiDrawer-paper{
+      top:64px;
+      width: 229px;
+      height: calc(100vh - 64px);
+      box-shadow: none;
+    }
+  }
 }
 
-.wrapper {
-  min-height: 100%;
-  padding-bottom: 65px;
+/*Header CSS */
+.app-header{
+  background: $backgroundColor1 !important;
+  box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2)!important;
+  z-index: 9999!important;
+  .MuiToolbar-root{
+    display: flex;
+    justify-content: space-between;
+  }  
+  .header-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .app-logo{
+      padding: 0 1em;
+    }
+    .drawer-open{
+      width:44px;
+      height:44px;
+    }
+  }
+  .main-nav {
+      ul {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:0;
+      li{
+        font-size: $fontSize;
+        min-height: 64px;
+        min-width: 64px;
+        position: relative;
+        &.home{
+          background-image: url(../images/home-icon.svg);
+          background-repeat: no-repeat;
+          background-position:center;
+          text-indent: -9999px;
+        }
+        &.active:after{
+          position: absolute;
+          left:0;
+          bottom:0;
+          height:3px;
+          background-color: $color1;
+          content:'';
+          width:100%;
+        }
+        a{
+          color: $color3;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+  .header-right{
+    .user-tab{
+      display:flex;
+      align-items:center;
+    }
+  }
+}
+
+.MuiBackdrop-root{
+  background:none;
 }
