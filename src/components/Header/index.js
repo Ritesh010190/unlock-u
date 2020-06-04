@@ -1,5 +1,4 @@
 import React, { Fragment, useState } from 'react';
-import clsx from 'clsx';
 import { AppBar, Toolbar, IconButton, Typography, Drawer } from '@material-ui/core';
 import { ReactComponent as Logo } from '../../images/logo.svg';
 import { ReactComponent as MenuIcon } from '../../images/menu-icon.svg';
