@@ -1,5 +1,5 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { AppBar, Toolbar, IconButton, Typography, Drawer } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
 import { ReactComponent as Logo } from '../../images/logo.svg';
 import { ReactComponent as MenuIcon } from '../../images/menu-icon.svg';
 import { ReactComponent as LeftArrow } from '../../images/left-arrow.svg';
