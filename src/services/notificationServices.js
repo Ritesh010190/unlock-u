@@ -1,5 +1,5 @@
 import { getRequest, postRequest, deleteRequest, putRequest } from '../common/helper';
-import { Notification } from '../config/apiUrl';
+import { Notification } from '../config/api-url';
 
 
 export const fetchNotificationAPI = (data) => getRequest(`${Notification}notifications?${data}`, data);
