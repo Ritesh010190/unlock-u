@@ -15,3 +15,9 @@ export const DELETE_NOTIFICATION_PENDING = 'DELETE_NOTIFICATION_PENDING';
 export const DELETE_NOTIFICATION_SUCCESS = 'DELETE_NOTIFICATION_SUCCESS';
 export const DELETE_NOTIFICATION_FAILED = 'DELETE_NOTIFICATION_FAILED';
 /*========================= Noification END ================*/
+
+/** ======================= Global Search ======================== */
+export const SEARCH_PENDING = 'SEARCH_PENDING';
+export const SEARCH_SUCCESS = 'SEARCH_SUCCESS';
+export const SEARCH_FAILED = 'SEARCH_FAILED';
+/** ======================= Global Search ======================== */

@@ -2,7 +2,7 @@ import { combineReducers } from 'redux';
 import commonReducer from '../reducers/common';
 
 const mainReducer = combineReducers({
-	commonReducer
+	commonReducer,
 });
 
 const rootReducer = (state, action) => {
