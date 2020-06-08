@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Avatar, ClickAwayListener, MenuList, MenuItem, Popper, Grow, IconButton, Paper } from '@material-ui/core';
+import { ProfileIcon, LogOutIcon } from '../../config/svg/ProfileSvg';
 
 export default function MyAccount() {
     const [open, setOpen] = useState(false);
@@ -28,8 +29,8 @@ export default function MyAccount() {
                         <Paper className="">
                             <ClickAwayListener onClickAway={handleClose}>
                                 <MenuList id="menu-list-grow">
-                                    <MenuItem className="profile-btn"><Link to={'#'}>Profile</Link></MenuItem>
-                                    <MenuItem className="logout-btn">Logout</MenuItem>
+                                    <MenuItem className="profile-btn"><Link to={'#'}><ProfileIcon /> Profile</Link></MenuItem>
+                                    <MenuItem className="logout-btn"><LogOutIcon /> Logout</MenuItem>
                                 </MenuList>
                             </ClickAwayListener>
                         </Paper>
