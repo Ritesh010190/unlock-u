@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MenuList, MenuItem } from '@material-ui/core';
-import { ReportsIcon, AdminIcon, MarketPlaceIcon, LearningIcon, TimelinesIcon, SettingsIcon, HelpIcon, GuidedTourIcon } from '../../config/svg/DrawerSvg';
+import { ReportsIcon, AdminIcon, MarketPlaceIcon } from '../../config/svg/DrawerSvg';
 
 export default function DrawerList() {
     return (

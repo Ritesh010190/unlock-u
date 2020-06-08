@@ -48,6 +48,7 @@ body{
             align-items: center;
             svg{
               margin-right: 1em;
+              width: 18px;
             }
             &:hover{
               color: $color1;
@@ -121,6 +122,15 @@ body{
     .user-tab{
       display:flex;
       align-items:center;
+      .profile-btn{
+        padding:0;
+      }
+      .MuiPaper-elevation1 {
+        width: 158px;
+        box-shadow: 0 10px 10px hsla(0,0%,46.3%,.2);
+        position: relative;
+        margin-top: 1em;
+      }
     }
   }
 }
