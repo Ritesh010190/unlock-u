@@ -1,20 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Avatar, Button, MenuList, MenuItem } from '@material-ui/core';
-import ExpandMore from '@material-ui/icons/ExpandMore';
+import { Avatar, ClickAwayListener, MenuList, MenuItem, Popper, Grow, IconButton, Paper } from '@material-ui/core';
 
 export default function MyAccount() {
-    const [openList, setOpenList] = useState(false);
-    const handleClick = () => {
-        setOpenList(true);
+    const [open, setOpen] = useState(false);
+    const anchorRef = useRef(null);
+    const handleToggle = () => {
+        setOpen((prev) => !prev);
     };
+
+    const handleClose = event => {
+        if (anchorRef.current && anchorRef.current.contains(event.target)) {
+            return;
+        }
+        setOpen(false);
+    };
+
     return (
         <div className="user-tab">
-            <Button type="button" onClick={handleClick}><Avatar /></Button>
-            {/* <MenuList id="menu-list-grow">
-                <MenuItem className="profile-btn"><Link to={'#'}>Profile</Link></MenuItem>
-                <MenuItem className="logout-btn">Logout</MenuItem>
-            </MenuList> */}
+            <IconButton className="profile-btn" type="button" ref={anchorRef} aria-controls={open ? 'menu-list-grow' : undefined} onClick={handleToggle}><Avatar /></IconButton>
+            <Popper open={open} anchorEl={anchorRef.current} transition disablePortal>
+                {({ TransitionProps, placement }) => (
+                    <Grow
+                        {...TransitionProps}
+                        style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
+                    >
+                        <Paper className="">
+                            <ClickAwayListener onClickAway={handleClose}>
+                                <MenuList id="menu-list-grow">
+                                    <MenuItem className="profile-btn"><Link to={'#'}>Profile</Link></MenuItem>
+                                    <MenuItem className="logout-btn">Logout</MenuItem>
+                                </MenuList>
+                            </ClickAwayListener>
+                        </Paper>
+                    </Grow>
+                )}
+            </Popper>
         </div>
     );
 }
