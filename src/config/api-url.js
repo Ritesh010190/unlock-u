@@ -1,5 +1,17 @@
+/** -------- Notification URL ------------ */
+const NOTIFICATION_BASE_URL = 'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
+export const FETCH_NOTIFICATION = `${NOTIFICATION_BASE_URL}/notifications`;
+export const READ_NOTIFICATION = `${NOTIFICATION_BASE_URL}/Readnotifications`;
+export const DELETE_NOTIFICATION = `${NOTIFICATION_BASE_URL}/Deletenotifications`;
+
+/** ------UserManagement------- */
 export const UserManagement = 'https://management-dev.compunnel.com/api/';
+
+/** ------OkrManagement------- */
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api/';
+
+/** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/UserManagement/UploadImage';
-export const Notification = 'https://okrnotifications-dev.compunnel.com/api/OkrNotifications/';
+
+/** ------Reports------- */
 export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';
