@@ -1,111 +1,71 @@
 import React from 'react';
 import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
-import LocationOnIcon from '@material-ui/icons/LocationOn';
 import Grid from '@material-ui/core/Grid';
 import Typography from '@material-ui/core/Typography';
-import { makeStyles } from '@material-ui/core/styles';
 import parse from 'autosuggest-highlight/parse';
-import throttle from 'lodash/throttle';
+import match from 'autosuggest-highlight/match';
 
-function loadScript(src, position, id) {
-	if (!position) {
-		return;
-	}
-
-	const script = document.createElement('script');
-	script.setAttribute('async', '');
-	script.setAttribute('id', id);
-	script.src = src;
-	position.appendChild(script);
-}
-
-const autocompleteService = { current: null };
-
-const useStyles = makeStyles((theme) => ({
-	icon: {
-		color: theme.palette.text.secondary,
-		marginRight: theme.spacing(2),
-	},
-}));
+import debounce from 'lodash/debounce';
+import { Avatar } from '@material-ui/core';
 
 export default function Header(props) {
-	console.log(props);
-	const classes = useStyles();
 	const [value, setValue] = React.useState(null);
 	const [inputValue, setInputValue] = React.useState('');
 	const [options, setOptions] = React.useState([]);
 
+	const { searchEmployee, searchResult } = props;
+
 	const fetch = React.useMemo(
 		() =>
-			throttle((request, callback) => {
-				console.log(request, callback);
-				props.searchEmployee(request.input);
+			debounce((request) => {
+				searchEmployee(request.input);
 			}, 200),
-		[props]
+		[searchEmployee]
 	);
 
 	React.useEffect(() => {
-		let active = true;
-
 		if (inputValue === '') {
-			setOptions(value ? [value] : []);
+			setOptions([]);
 			return undefined;
 		}
 
-		fetch({ input: inputValue }, (results) => {
-			if (active) {
-				let newOptions = [];
+		if (searchResult.length > 0) {
+			setOptions(searchResult);
+		}
 
-				if (value) {
-					newOptions = [value];
-				}
-
-				if (results) {
-					newOptions = [...newOptions, ...results];
-				}
-
-				setOptions(newOptions);
-			}
-		});
-
-		return () => {
-			active = false;
-		};
-	}, [value, inputValue, fetch]);
-
-	const onHandleChange = (event, newValue) => {
-		setOptions(newValue ? [newValue, ...options] : options);
-		setValue(newValue);
-	};
+		fetch({ input: inputValue });
+	}, [value, inputValue, fetch, searchResult]);
 
 	return (
 		<Autocomplete
 			id='google-map-demo'
 			style={{ width: 300 }}
-			getOptionLabel={(option) => (typeof option === 'string' ? option : option.description)}
+			getOptionLabel={(option) => (typeof option === 'string' ? option : option.firstName)}
 			filterOptions={(x) => x}
 			options={options}
 			autoComplete
 			includeInputInList
 			filterSelectedOptions
 			value={value}
-			onChange={onHandleChange}
+			onChange={(event, newValue) => {
+				console.log('onchange======>');
+				setValue(newValue);
+			}}
 			onInputChange={(event, newInputValue) => {
+				console.log('input------>');
 				setInputValue(newInputValue);
 			}}
-			renderInput={(params) => <TextField {...params} label='Add a location' variant='outlined' fullWidth />}
-			renderOption={(option) => {
-				const matches = option.structured_formatting.main_text_matched_substrings;
-				const parts = parse(
-					option.structured_formatting.main_text,
-					matches.map((match) => [match.offset, match.offset + match.length])
-				);
+			renderInput={(params) => <TextField {...params} placeholder='Search Employee(s)' variant='outlined' fullWidth />}
+			renderOption={(option, { inputValue }) => {
+				console.log(option);
+				const matches = match(option.firstName, inputValue);
+				const parts = parse(option.firstName, matches);
 
 				return (
 					<Grid container alignItems='center'>
 						<Grid item>
-							<LocationOnIcon className={classes.icon} />
+							<Avatar />
 						</Grid>
 						<Grid item xs>
 							{parts.map((part, index) => (
@@ -115,7 +75,7 @@ export default function Header(props) {
 							))}
 
 							<Typography variant='body2' color='textSecondary'>
-								{option.structured_formatting.secondary_text}
+								{option.firstName}
 							</Typography>
 						</Grid>
 					</Grid>
