@@ -1,18 +1,17 @@
-import { FETCH_NOTIFICATION_PENDING, FETCH_NOTIFICATION_SUCCESS, FETCH_NOTIFICATION_FAILED,
-        DELETE_NOTIFICATION_PENDING, DELETE_NOTIFICATION_SUCCESS, DELETE_NOTIFICATION_FAILED,
-        READ_NOTIFICATION_PENDING, READ_NOTIFICATION_SUCCESS, READ_NOTIFICATION_FAILED
-    } from './actionTypes';
+import * as actionTypes from './actionTypes';
 import { showLoader } from './common';
-import { fetchNotificationAPI, readNotificationAPI, deleteNotificationAPI } from '../services/notificationServices';
+import { fetchNotificationAPI, readNotificationAPI, deleteNotificationAPI } from '../services/NotificationService';
 
 const fetchNotificationPending = () => ({
-    type: FETCH_NOTIFICATION_PENDING
+    type: actionTypes.FETCH_NOTIFICATION_PENDING
 })
-const fetchNotificationCompleted = () => ({
-    type: FETCH_NOTIFICATION_SUCCESS
+const fetchNotificationCompleted = (payload) => ({
+    type: actionTypes.FETCH_NOTIFICATION_SUCCESS,
+    payload
 })
-const fetchNotificationFailed = () => ({
-    type: FETCH_NOTIFICATION_FAILED
+const fetchNotificationFailed = (error) => ({
+    type: actionTypes.FETCH_NOTIFICATION_FAILED,
+    error
 })
 export const fetchNotification = (data) => {
     return dispatch => {
@@ -32,13 +31,15 @@ export const fetchNotification = (data) => {
 
 
 const readNotificationPending = () => ({
-    type: READ_NOTIFICATION_PENDING
+    type: actionTypes.READ_NOTIFICATION_PENDING
 })
-const readNotificationCompleted = () => ({
-    type: READ_NOTIFICATION_SUCCESS
+const readNotificationCompleted = (payload) => ({
+    type: actionTypes.READ_NOTIFICATION_SUCCESS,
+    payload
 })
-const readNotificationFailed = () => ({
-    type: READ_NOTIFICATION_FAILED
+const readNotificationFailed = (error) => ({
+    type: actionTypes.READ_NOTIFICATION_FAILED,
+    error
 })
 export const readNotification = (data) => {
     return dispatch => {
@@ -58,13 +59,15 @@ export const readNotification = (data) => {
 
 
 const deleteNotificationPending = () => ({
-    type: DELETE_NOTIFICATION_PENDING
+    type: actionTypes.DELETE_NOTIFICATION_PENDING
 })
-const deleteNotificationCompleted = () => ({
-    type: DELETE_NOTIFICATION_SUCCESS
+const deleteNotificationCompleted = (payload) => ({
+    type: actionTypes.DELETE_NOTIFICATION_SUCCESS,
+    payload
 })
-const deleteNotificationFailed = () => ({
-    type: DELETE_NOTIFICATION_FAILED
+const deleteNotificationFailed = (error) => ({
+    type: actionTypes.DELETE_NOTIFICATION_FAILED,
+    error
 })
 export const deleteNotification = (data) => {
     return dispatch => {

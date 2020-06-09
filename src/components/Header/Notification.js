@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { Tabs, Tab, IconButton, Badge, Drawer, Typography, Box } from '@material-ui/core';
+import {
+    AppBar, Badge, Toolbar, Button, Box, IconButton, Drawer,
+    Popper, MenuList, MenuItem, Avatar, ButtonGroup, ListItemText, Typography, Tabs, Tab, List, ListItem
+} from '@material-ui/core';
 import { NotificationIcon, RightArrowIcon } from '../../config/svg/NotificationSvg';
 
 function NotificationTabPanel(props) {
@@ -35,9 +38,14 @@ function a11yProps(index) {
     };
 }
 
-export default function Notification() {
+export default function Notification(props) {
     const [openNotification, setOpenNotification] = useState(false);
     const [value, setValue] = useState(0);
+    const [notificationMessages, setNotificationMessages] = useState([]);
+    const [notificationAlert, setNotificationAlert] = useState([]);
+    const [notificationCount, setNotificationCount] = useState(0);
+    const [unreadAlertCount, setUnreadAlertCount] = useState(0);
+    const [unreadMsgCount, setUnreadMsgCount] = useState(0);
 
     const handleNotificationOpen = () => {
         setOpenNotification(true);
@@ -49,13 +57,39 @@ export default function Notification() {
     const handleTabChange = (event, newValue) => {
         setValue(newValue);
     };
+
+
+    useEffect(() => {
+        const employeeId = 12843;
+        const APPID =3;
+        const data = `employeeId=${employeeId}&appid=${APPID}`;
+        props.fetchNotification(data);
+    }, []);
+
+    useEffect(() => {
+        if (props.listNotificationSuccess) {
+            setNotificationCount(11); //props.listNotificationResult.totalUnreadNotifications
+            setNotificationMessages(props.listNotificationResult.getMessage);
+            setNotificationAlert(props.listNotificationResult.getSystem);
+            try {
+                setUnreadMsgCount(6);//props.listNotificationResult.unreadNotifications[0].countUnreadNotifications
+                setUnreadAlertCount(5);//props.listNotificationResult.unreadNotifications[1].countUnreadNotifications
+            } catch (e) { }
+        }
+      }, [props.listNotificationSuccess]);
+
     return (
         <div className="notification-area">
             <IconButton className="notification-btn" aria-label="open notification" onClick={handleNotificationOpen}>
                 <Badge
                     variant="dot"
+                    badgeContent={notificationCount}
+                    className="chat-bubble"
+                    color="secondary"
                     showZero={false}
-                ><NotificationIcon /></Badge>
+                >
+                    <NotificationIcon />
+                </Badge>
             </IconButton>
             <Drawer
                 className="notification-drawer"
@@ -67,14 +101,52 @@ export default function Notification() {
                 </IconButton>
                 <div className="notification-tabs-area" role="Notification and Alert">
                     <Tabs value={value} onChange={handleTabChange} aria-label="notification tabs">
-                        <Tab label="Notification" {...a11yProps(0)} />
-                        <Tab label="Alert" {...a11yProps(1)} />
+                        <Tab label={unreadMsgCount > 0 ?
+                                <Badge color="secondary" variant="dot" invisible={unreadMsgCount === 0}>Notification</Badge> : 'Notification'} {...a11yProps(0)} />
+                        <Tab label={unreadAlertCount > 0 ?
+                            <Badge color="secondary" variant="dot" invisible={unreadAlertCount === 0}>Alerts</Badge> : 'Alerts'} {...a11yProps(1)} />
                     </Tabs>
                     <NotificationTabPanel value={value} index={0}>
-                        Item One
+                        <List autoFocusItem={openNotification} id="menu-list-grow">
+                            {notificationMessages && notificationMessages.length > 0 ?
+                                notificationMessages.map(item => (
+                                    <ListItem key={item.id} style={{ cursor: 'pointer' }} className={item.isRead === false ? 'unread-background' : ''}>
+                                        <ListItemText
+                                            primary={
+                                                <div dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+                                            }
+                                        />
+                                    </ListItem>
+                                ))
+                                :
+                                <ListItem>
+                                    <ListItemText>
+                                        <Typography component="p">{'No New Notification'}</Typography>
+                                    </ListItemText>
+                                </ListItem>
+                            }
+                        </List>
                     </NotificationTabPanel>
                     <NotificationTabPanel value={value} index={1}>
-                        Item Two
+                        <List>
+                            {notificationAlert && notificationAlert.length > 0 ?
+                                notificationAlert.map(item => (
+                                    <ListItem key={item.id} className={item.isRead === false ? 'unread-background' : ''}>
+                                        <ListItemText
+                                            primary={
+                                                <div dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+                                            }
+                                        />
+                                    </ListItem>
+                                ))
+                                :
+                                <ListItem>
+                                    <ListItemText>
+                                        <Typography component="p">{'No New Alerts'}</Typography>
+                                    </ListItemText>
+                                </ListItem>
+                            }
+                        </List>
                     </NotificationTabPanel>
                 </div>
             </Drawer>
