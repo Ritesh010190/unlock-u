@@ -31,6 +31,7 @@
     "@material-ui/lab": "^4.0.0-alpha.46",
     "@material-ui/pickers": "^3.2.10",
     "aos": "^2.3.4",
+    "autosuggest-highlight": "^3.1.1",
     "axios": "^0.19.2",
     "humps": "^2.0.0",
     "i18next": "^19.4.5",

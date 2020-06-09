@@ -11,10 +11,10 @@ const searchFailed = () => ({
 	type: actionTypes.SEARCH_FAILED,
 });
 
-export const searchEmployee = (data) => {
+export const searchEmployee = (searchStr) => {
 	return (dispatch) => {
 		dispatch(searchPending());
-		return globalSearchAPI(data)
+		return globalSearchAPI(searchStr)
 			.then((response) => {
 				dispatch(searchCompleted(response.data));
 			})

@@ -16,7 +16,7 @@ const mapStateToProps = (state) => {
 const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
-			searchEmployee: searchEmployee,
+			searchEmployee,
 		},
 		dispatch
 	);

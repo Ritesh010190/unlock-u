@@ -8,7 +8,7 @@ import PrimarySearch from './PrimarySearch';
 import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 
-export default function Header() {
+export default function Header(props) {
 	const [open, setOpen] = useState(false);
 	const prevOpen = useRef(open);
 
@@ -19,6 +19,7 @@ export default function Header() {
 			setOpen(false);
 		}
 	};
+
 	return (
 		<Fragment>
 			<AppBar className='app-header' position='fixed'>
@@ -36,7 +37,7 @@ export default function Header() {
 						<div className='app-logo'>
 							<Logo />
 						</div>
-						<PrimarySearch />
+						<PrimarySearch {...props} />
 					</div>
 					<nav className='main-nav' aria-label='Main'>
 						<MainNavigation />
