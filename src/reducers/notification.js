@@ -1,67 +1,65 @@
-import {
-	FETCH_NOTIFICATION_PENDING,
-	FETCH_NOTIFICATION_SUCCESS,
-	FETCH_NOTIFICATION_FAILED,
-	DELETE_NOTIFICATION_PENDING,
-	DELETE_NOTIFICATION_SUCCESS,
-	DELETE_NOTIFICATION_FAILED,
-	READ_NOTIFICATION_PENDING,
-	READ_NOTIFICATION_SUCCESS,
-	READ_NOTIFICATION_FAILED,
-} from './../action/actionTypes';
+import * as actionTypes from './../action/actionTypes';
 
 const INITIAL_STATE = {
+	listNotificationPending: false,
+	listNotificationSuccess: false,
+	listNotificationResult: [],
+	listNotificationError: '',
 	readNotificationSuccess: false,
 	deleteNotificationSuccess: false,
 };
 
 export default function notificationReducer(state = INITIAL_STATE, action) {
+	console.log('action', action);
 	switch (action.type) {
-		case FETCH_NOTIFICATION_PENDING:
+		case actionTypes.FETCH_NOTIFICATION_PENDING:
 			return {
 				...state,
-				messageList: [],
+				listNotificationPending: true,
+				listNotificationSuccess: false
 			};
-		case FETCH_NOTIFICATION_SUCCESS:
+		case actionTypes.FETCH_NOTIFICATION_SUCCESS:
 			return {
 				...state,
-				entity: action.payload.entity,
-				entityList: action.payload.entityList,
-				messageList: action.payload.messageList,
+				listNotificationPending: false,
+				listNotificationSuccess: true,
+				listNotificationResult: action.payload.entity
 			};
-		case FETCH_NOTIFICATION_FAILED:
+		case actionTypes.FETCH_NOTIFICATION_FAILED:
 			return {
 				...state,
-				error: action.error,
+				listNotificationPending: false,
+				listNotificationSuccess: true,
+				listNotificationError: action.payload.messageList
 			};
 
-		case READ_NOTIFICATION_PENDING:
+		case actionTypes.READ_NOTIFICATION_PENDING:
 			return {
 				...state,
 				readNotificationSuccess: false,
 			};
-		case READ_NOTIFICATION_SUCCESS:
+		case actionTypes.READ_NOTIFICATION_SUCCESS:
 			return {
 				...state,
 				readNotificationSuccess: true,
 			};
-		case READ_NOTIFICATION_FAILED:
+		case actionTypes.READ_NOTIFICATION_FAILED:
 			return {
 				...state,
 				readNotificationSuccess: false,
 			};
 
-		case DELETE_NOTIFICATION_PENDING:
+		case actionTypes.DELETE_NOTIFICATION_PENDING:
 			return {
 				...state,
 				deleteNotificationSuccess: false,
 			};
-		case DELETE_NOTIFICATION_SUCCESS:
+		case actionTypes.DELETE_NOTIFICATION_SUCCESS:
 			return {
 				...state,
 				deleteNotificationSuccess: true,
 			};
-		case DELETE_NOTIFICATION_FAILED:
+		case actionTypes.DELETE_NOTIFICATION_FAILED:
 			return {
 				...state,
 				deleteNotificationSuccess: false,

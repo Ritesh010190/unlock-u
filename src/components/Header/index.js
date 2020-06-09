@@ -41,13 +41,9 @@ export default function Header(props) {
 					<nav className='main-nav' aria-label='Main'>
 						<MainNavigation />
 					</nav>
-<<<<<<< HEAD
 					<div className="header-right">
-						<Notification />
-=======
-					<div className='header-right'>
->>>>>>> 637d9950e2535ab05363d6977e45bf655becf560
-						<MyAccount />
+						<Notification {...props}/>
+						<MyAccount {...props}/>
 					</div>
 				</Toolbar>
 			</AppBar>

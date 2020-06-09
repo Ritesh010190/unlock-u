@@ -11,8 +11,8 @@ export const request = async (path, data, method) => {
 	//if (loginRequired) {
 	headers = {
 		'Content-Type': 'application/json',
-		Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IjE0MzI4Iiwicm9sZSI6IjMiLCJlbWFpbCI6InJhc2htaS50aXdhcmlAY29tcHVubmVsZGlnaXRhbC5jb20iLCJuYmYiOjE1OTE2MzUxMjgsImV4cCI6MTU5MTcyMTUyOCwiaWF0IjoxNTkxNjM1MTI4fQ.i9uu6dxT5MliuwJYrI4SM0PXAU8so91LfGdnwsVSAeQ`,
-		controlerheader: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IjE0MzI4Iiwicm9sZSI6IjMiLCJlbWFpbCI6InJhc2htaS50aXdhcmlAY29tcHVubmVsZGlnaXRhbC5jb20iLCJuYmYiOjE1OTE2MzUxMjgsImV4cCI6MTU5MTcyMTUyOCwiaWF0IjoxNTkxNjM1MTI4fQ.i9uu6dxT5MliuwJYrI4SM0PXAU8so91LfGdnwsVSAeQ`,
+		Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IjEyODQzIiwicm9sZSI6IjMiLCJlbWFpbCI6InJhaHVsLnBhcG5vaUBjb21wdW5uZWxkaWdpdGFsLmNvbSIsIm5iZiI6MTU5MTY5NTc2MSwiZXhwIjoxNTkxNzgyMTYxLCJpYXQiOjE1OTE2OTU3NjF9.-tnTwm6pnOr5aOo7gb_qWur7VAZDZ9F50Oeo6S7EiOY`,
+		ControllerHeader: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IjEyODQzIiwicm9sZSI6IjMiLCJlbWFpbCI6InJhaHVsLnBhcG5vaUBjb21wdW5uZWxkaWdpdGFsLmNvbSIsIm5iZiI6MTU5MTY5NTc2MSwiZXhwIjoxNTkxNzgyMTYxLCJpYXQiOjE1OTE2OTU3NjF9.-tnTwm6pnOr5aOo7gb_qWur7VAZDZ9F50Oeo6S7EiOY`,
 	};
 	// } else {
 	// 	headers = {
