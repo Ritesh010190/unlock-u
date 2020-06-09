@@ -15,3 +15,6 @@ export const S3FileUpload = 'https://management-dev.compunnel.com/api/UserManage
 
 /** ------Reports------- */
 export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';
+
+/** Global Search */
+export const GLOBAL_SEARCH = `${UserManagement}UserManagement/Search`;
