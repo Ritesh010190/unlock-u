@@ -1,24 +1,12 @@
-import React from 'react';
-import { BrowserRouter as Router } from 'react-router-dom';
-import { createBrowserHistory } from 'history';
+import React, { Fragment } from 'react';
 import './styles/base.scss';
-import Header from './containers/Header';
-import Navigation from './components/Navigation';
-import Footer from './components/Footer';
 import AppRoutes from './config/routes';
 
-const history = createBrowserHistory();
-
-const App = () => {
+const App = (props) => {
 	return (
-		<>
-			<Router history={history}>
-				<Header />
-				<Navigation />
-				<AppRoutes />
-			</Router>
-			<Footer />
-		</>
+		<Fragment>
+			<AppRoutes {...props} />
+		</Fragment>
 	);
 };
 

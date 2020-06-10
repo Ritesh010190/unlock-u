@@ -5,7 +5,8 @@ export const READ_NOTIFICATION = `${NOTIFICATION_BASE_URL}/Readnotifications`;
 export const DELETE_NOTIFICATION = `${NOTIFICATION_BASE_URL}/Deletenotifications`;
 
 /** ------UserManagement------- */
-export const UserManagement = 'https://management-dev.compunnel.com/api/';
+export const UserManagement = 'https://management-dev.compunnel.com/api';
+export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
 
 /** ------OkrManagement------- */
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api/';

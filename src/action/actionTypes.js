@@ -16,6 +16,13 @@ export const DELETE_NOTIFICATION_SUCCESS = 'DELETE_NOTIFICATION_SUCCESS';
 export const DELETE_NOTIFICATION_FAILED = 'DELETE_NOTIFICATION_FAILED';
 /*========================= Noification END ================*/
 
+/*===================== Signin =====================*/
+export const SIGIN_PENDING = 'SIGIN_PENDING';
+export const SIGIN_SUCCESS = 'SIGIN_SUCCESS';
+export const SIGIN_FAILED = 'SIGIN_FAILED';
+export const LOGOUT = 'LOGOUT';
+/*========================= Signin END ================*/
+
 /** ======================= Global Search ======================== */
 export const SEARCH_PENDING = 'SEARCH_PENDING';
 export const SEARCH_SUCCESS = 'SEARCH_SUCCESS';
