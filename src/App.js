@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { createBrowserHistory } from 'history';
 import './styles/base.scss';
@@ -9,16 +9,19 @@ import AppRoutes from './config/routes';
 
 const history = createBrowserHistory();
 
-const App = () => {
+const App = (props) => {
 	return (
-		<>
-			<Router history={history}>
-				<Header />
-				<Navigation />
-				<AppRoutes />
-			</Router>
-			<Footer />
-		</>
+		<Fragment>
+			<AppRoutes {...props} />
+		</Fragment>
+		// <>
+		// 	<Router history={history}>
+		// 		<Header />
+		// 		<Navigation />
+		// 		<AppRoutes />
+		// 	</Router>
+		// 	<Footer />
+		// </>
 	);
 };
 
