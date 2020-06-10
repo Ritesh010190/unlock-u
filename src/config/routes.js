@@ -1,15 +1,17 @@
 import React from 'react';
-import { Route, Switch } from 'react-router-dom';
-import Home from '../components/Home';
+import { Route } from 'react-router';
+import { BrowserRouter as Router, Switch } from 'react-router-dom';
+import Header from '../containers/Header';
+import SignIn from '../containers/SignIn';
 
-const about = () => <div>about</div>;
-
-export default function routes() {
+export default function AppRoutes() {
 	return (
-		<Switch>
-			<Route path='/' exact component={Home} />
-			<Route path='/about' exact component={about} />
-			<Route path='/unauthorized' exact />
-		</Switch>
+		<Router>
+			<Switch>
+				<Route path='/' exact component={SignIn} />
+				<Route path='/unlock-me' exact component={Header} />
+				<Route path='/unauthorized' exact />
+			</Switch>
+		</Router>
 	);
 }

@@ -1,4 +1,12 @@
 {
   "title": "OKR System",
-  "about": "THis is working"
+  "about": "This is working",
+
+
+  "emailPlaceholder": "Email",
+	"passwordPlaceholder": "Password",
+	"emailRequired": "Email is required",
+	"emailInvalid": "Email is not valid",
+	"passwordRequired": "Password is required",
+	"passwordInvalid": "Password is not valid"
 }

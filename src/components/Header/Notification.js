@@ -39,6 +39,9 @@ function a11yProps(index) {
 }
 
 export default function Notification(props) {
+    const userDetail = JSON.parse(localStorage.getItem('userDetail'));
+    const token = localStorage.getItem('tokenId');
+
     const [openNotification, setOpenNotification] = useState(false);
     const [value, setValue] = useState(0);
     const [notificationMessages, setNotificationMessages] = useState([]);
@@ -60,20 +63,19 @@ export default function Notification(props) {
 
 
     useEffect(() => {
-        const employeeId = 12843;
         const APPID = 3;
-        const data = `employeeId=${employeeId}&appid=${APPID}`;
+        const data = `employeeId=${userDetail.employeeId}&appid=${APPID}`;
         props.fetchNotification(data);
     }, []);
 
     useEffect(() => {
         if (props.listNotificationSuccess) {
-            setNotificationCount(11); //props.listNotificationResult.totalUnreadNotifications
+            setNotificationCount(props.listNotificationResult.totalUnreadNotifications);
             setNotificationMessages(props.listNotificationResult.getMessage);
             setNotificationAlert(props.listNotificationResult.getSystem);
             try {
-                setUnreadMsgCount(6);//props.listNotificationResult.unreadNotifications[0].countUnreadNotifications
-                setUnreadAlertCount(5);//props.listNotificationResult.unreadNotifications[1].countUnreadNotifications
+                setUnreadMsgCount(props.listNotificationResult.unreadNotifications[0].countUnreadNotifications);
+                setUnreadAlertCount(props.listNotificationResult.unreadNotifications[1].countUnreadNotifications);
             } catch (e) { }
         }
     }, [props.listNotificationSuccess]);

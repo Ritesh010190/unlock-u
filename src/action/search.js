@@ -4,8 +4,9 @@ import { globalSearchAPI } from '../services/GlobalSearchService';
 const searchPending = () => ({
 	type: actionTypes.SEARCH_PENDING,
 });
-const searchCompleted = () => ({
+const searchCompleted = (data) => ({
 	type: actionTypes.SEARCH_SUCCESS,
+	payload: data,
 });
 const searchFailed = () => ({
 	type: actionTypes.SEARCH_FAILED,
