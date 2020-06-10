@@ -1,17 +1,67 @@
-import React, { useState } from 'react';
-import { Typography, Button, Drawer, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, List, ListItem, ListItemText } from '@material-ui/core';
+import React, { useState, Fragment } from 'react';
+import { MobileStepper, Typography, Button, Drawer, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, List, ListItem, ListItemText } from '@material-ui/core';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
+import { LeftArrowIcon, RightArrowIcon, ExpandLessIcon } from '../../config/svg/TenureSvg';
+
+const tenureSteps = [
+    {
+        label: 'Q1 2020',
+    },
+    {
+        label: 'Q2 2020',
+    },
+    {
+        label: 'Q3 2020',
+    },
+    {
+        label: 'Q4 2020',
+    },
+];
+
+const TenureStepper = (props) => {
+    const [activeStep, setActiveStep] = useState(0);
+    const maxSteps = tenureSteps.length;
+    const theme = '';
+    const handleNext = () => {
+        setActiveStep((prevActiveStep) => prevActiveStep + 1);
+    };
+
+    const handleBack = () => {
+        setActiveStep((prevActiveStep) => prevActiveStep - 1);
+    };
+    return (
+        <div className="tenure-stepper">
+            <Button variant="contained" className="tenure-stepper-text" onClick={props.handleTenureList}>{tenureSteps[activeStep].label}</Button>
+            <MobileStepper
+                steps={maxSteps}
+                position="static"
+                variant=""
+                activeStep={activeStep}
+                nextButton={
+                    <Button className="tenure-next" size="small" onClick={handleNext} disabled={activeStep === maxSteps - 1}>
+                        {theme.direction === 'rtl' ? <LeftArrowIcon /> : <RightArrowIcon />}
+                    </Button>
+                }
+                backButton={
+                    <Button className="tenure-previous" size="small" onClick={handleBack} disabled={activeStep === 0}>
+                        {theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrowIcon />}
+                    </Button>
+                }
+            />
+        </div>
+    );
+}
 
 export default function TenureNavigation() {
     const [openTenureList, setOpenTenureList] = useState(false);
 
-    const handleTenureList = () => {
-        setOpenTenureList(true); 
+    const handleTenureList = (props) => {
+        setOpenTenureList(true);
     }
 
     return (
         <div className="tenure-navigation">
-            <Button variant="contained" onClick={handleTenureList}>Q2 2020</Button>
+            <TenureStepper />
             <Drawer
                 className="tenure-drawer"
                 anchor="top"

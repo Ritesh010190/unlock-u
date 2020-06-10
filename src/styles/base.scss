@@ -130,6 +130,31 @@ body{
     align-items: center;
     justify-content: flex-end;
     min-width:25%;
+    .tenure-navigation{
+      .tenure-stepper{
+        position: relative;
+        width:160px;
+        .MuiMobileStepper-root{
+          padding:0;
+          background: none;
+          button{
+            width:40px;
+            height:40px;
+            &.Mui-disabled{
+              opacity:0.5;
+            }
+          }
+        }
+        .tenure-stepper-text{
+          background: none;
+          box-shadow: none;
+          position:absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%,-50%);
+        }
+      }
+    }
     .notification-area{
       margin:0 1em;
       .notification-btn{        
