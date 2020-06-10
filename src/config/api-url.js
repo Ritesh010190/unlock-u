@@ -4,7 +4,6 @@ export const FETCH_NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
 export const READ_NOTIFICATION = `${NOTIFICATION_BASE_URL}/Readnotifications`;
 export const DELETE_NOTIFICATION = `${NOTIFICATION_BASE_URL}/Deletenotifications`;
 
-
 /** ------UserManagement------- */
 export const UserManagement = 'https://management-dev.compunnel.com/api/';
 
