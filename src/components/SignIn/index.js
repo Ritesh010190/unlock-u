@@ -1,203 +1,158 @@
 import React, { Component } from 'react';
-import {
-    Button, FormControl, TextField, Paper, Typography, InputLabel,
-    CircularProgress
-} from '@material-ui/core';
+import { Button, FormControl, TextField, Paper, Typography, InputLabel, CircularProgress } from '@material-ui/core';
 import * as LOGIN_FORM from '../../config/locales/en/translation.json';
 
 class SignIn extends Component {
-    constructor(props) {
-        super(props);
-        this.state = {
-            username: '',
-            password: '',
-            isEmailValid: false,
-            isPasswordValid: false,
-            formValid: false,
-            isLoading: false,
-            messageList: {
-                userName: '',
-                password: ''
-            }
-        }
-    }
+	constructor(props) {
+		super(props);
+		this.state = {
+			username: '',
+			password: '',
+			isEmailValid: false,
+			isPasswordValid: false,
+			formValid: false,
+			isLoading: false,
+			messageList: {
+				userName: '',
+				password: '',
+			},
+		};
+	}
 
-    componentDidMount() {
-        if (localStorage.getItem('userDetail')) {
-            this.props.history.push('/unlock-me');
-        }
-    }
+	componentDidMount() {
+		if (localStorage.getItem('userDetail')) {
+			this.props.history.push('/unlock-me');
+		}
+	}
 
-    componentDidUpdate(prevProps) {
+	componentDidUpdate(prevProps) {
+		if (this.props.pending !== prevProps.pending) {
+			if (this.props.signInStatus === 200) {
+				localStorage.setItem('signInStatus', this.props.signInStatus);
+				localStorage.setItem('userDetail', JSON.stringify(this.props.entity));
+				localStorage.setItem('tokenId', JSON.stringify(this.props.entity.tokenId));
+				localStorage.setItem('isAbleToDesign', false);
+				this.props.history.push('/unlock-me');
+				window.location.reload();
+				this.setState({
+					isLoading: false,
+				});
+			} else if (this.props.signInStatus === 400) {
+				this.setState({
+					messageList: {
+						userName: this.props.messageList.userName,
+						password: this.props.messageList.password,
+					},
+					isLoading: false,
+				});
+			}
+		}
+	}
 
-        if ((this.props.pending !== prevProps.pending)) {
+	submitForm = (e) => {
+		e.preventDefault();
 
-            if (this.props.signInStatus === 200) {
-                localStorage.setItem('signInStatus', this.props.signInStatus);
-                localStorage.setItem('userDetail', JSON.stringify(this.props.entity));
-                localStorage.setItem('tokenId', JSON.stringify(this.props.entity.tokenId));
-                localStorage.setItem('isAbleToDesign', false);
-                this.props.history.push('/unlock-me');
-                window.location.reload();
-                this.setState({
-                    isLoading: false
-                })
-            } else if (this.props.signInStatus === 400) {
-                this.setState({
-                    messageList: {
-                        userName: this.props.messageList.userName,
-                        password: this.props.messageList.password
-                    },
-                    isLoading: false
-                })
-            }
-        }
-    }
+		this.setState({
+			isLoading: true,
+		});
 
-    submitForm = (e) => {
-        e.preventDefault();
+		const data = {
+			userName: this.state.username,
+			password: this.state.password,
+		};
+		this.props.sigInAction(data);
+	};
 
-        this.setState({
-            isLoading: true
-        })
+	handleValue = (e) => {
+		const name = e.target.name;
+		const value = e.target.value;
+		switch (name) {
+			case 'email':
+				let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
+				this.setState({
+					username: value.trim(),
+					isEmailValid: emlValid,
+					formValid: value.trim() && this.state.password.trim() && emlValid && this.state.isPasswordValid,
+				});
+				break;
+			case 'password':
+				let psdValid = value.length > 3 ? true : false;
+				this.setState({
+					password: value.trim(),
+					isPasswordValid: psdValid,
+					formValid: this.state.username.trim() && value.trim() && this.state.isEmailValid && psdValid,
+				});
+				break;
+			default:
+				break;
+		}
+	};
 
-        const data = {
-            "userName": this.state.username,
-            "password": this.state.password
-        }
-        this.props.sigInAction(data);
-    }
+	render() {
+		return (
+			<section className='sign-in-area'>
+				<Paper className='login-form'>
+					<form onSubmit={this.submitForm}>
+						<FormControl variant='outlined' style={{ width: '100%' }}>
+							<InputLabel shrink>
+								{LOGIN_FORM.emailPlaceholder}
+								<em>*</em>
+							</InputLabel>
+							<TextField
+								value={this.state.username}
+								id='email'
+								style={{ width: '100%' }}
+								required
+								name='email'
+								onChange={(e) => this.handleValue(e)}
+							/>
+							{this.state.username && !this.state.isEmailValid && (
+								<p className='textError'>{LOGIN_FORM.emailInvalid}</p>
+							)}
+							{this.state.username && this.state.isEmailValid && this.state.messageList.userName && (
+								<p className='textError'>{this.state.messageList.userName}</p>
+							)}
+						</FormControl>
+						<FormControl variant='outlined' style={{ width: '100%' }}>
+							<InputLabel shrink>
+								{LOGIN_FORM.passwordPlaceholder}
+								<em>*</em>
+							</InputLabel>
+							<TextField
+								required
+								id='password'
+								style={{ width: '100%' }}
+								name='password'
+								type='password'
+								onChange={(e) => this.handleValue(e)}
+							/>
+							{this.state.password && !this.state.isPasswordValid && (
+								<p className='textError'>{LOGIN_FORM.passwordInvalid}</p>
+							)}
+							{this.state.password && !this.state.isPasswordValid && this.state.messageList.password && (
+								<p className='textError'>{this.state.messageList.password}</p>
+							)}
+						</FormControl>
 
-
-    handleValue = (e) => {
-        const name = e.target.name;
-        const value = e.target.value;
-        switch (name) {
-            case 'email':
-                let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
-                this.setState({
-                    username: value.trim(),
-                    isEmailValid: emlValid,
-                    formValid: value.trim() && this.state.password.trim() && emlValid && this.state.isPasswordValid
-                });
-                break;
-            case 'password':
-                let psdValid = value.length > 3 ? true : false;
-                this.setState({
-                    password: value.trim(),
-                    isPasswordValid: psdValid,
-                    formValid: this.state.username.trim() && value.trim() && this.state.isEmailValid && psdValid
-                });
-                break;
-            default:
-                break;
-        }
-    }
-
-    render() {
-        return (
-            <section className="sign-in-area">
-                <Paper className="login-form">
-                    <Typography component="h1">
-                        <svg width="198" height="50" viewBox="0 0 198 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M18.3984 50C15.9712 50 13.851 49.6632 12.0379 48.9896C10.254 48.316 8.76259 47.3935 7.5636 46.222C6.36461 45.0506 5.47268 43.6741 4.88781 42.0926C4.30293 40.4818 4.0105 38.7539 4.0105 36.9088V22.0294L14.4505 25.5386V35.7666C14.4505 37.2603 14.8014 38.4317 15.5033 39.2811C16.2343 40.1011 17.2579 40.5111 18.5738 40.5111C19.8898 40.5111 20.8987 40.1011 21.6006 39.2811C22.3316 38.4317 22.6972 37.2603 22.6972 35.7666V25.5386L33.0933 22.0294V36.9088C33.0933 38.7539 32.7716 40.4818 32.1283 42.0926C31.5142 43.6741 30.593 45.0506 29.3647 46.222C28.1365 47.3935 26.6012 48.316 24.7589 48.9896C22.9458 49.6632 20.8256 50 18.3984 50Z" fill="#292929" />
-                            <path d="M34.2363 26.0141H44.1061V28.5621H44.1938C44.7787 27.7128 45.6414 26.9806 46.7819 26.3656C47.9516 25.7212 49.2822 25.3991 50.7736 25.3991C52.382 25.3991 53.7126 25.692 54.7654 26.2777C55.8474 26.8634 56.6955 27.6249 57.3096 28.5621C57.9529 29.47 58.3916 30.495 58.6255 31.6372C58.8887 32.7794 59.0203 33.9216 59.0203 35.0638V49.1214H48.8435V36.821C48.8435 35.6495 48.6534 34.8295 48.2733 34.3609C47.9224 33.8923 47.3813 33.658 46.6503 33.658C45.9777 33.658 45.422 33.9362 44.9834 34.4927C44.574 35.0198 44.3693 35.7959 44.3693 36.821V49.1214H34.2363V26.0141Z" fill="#292929" />
-                            <path d="M60.1615 15.9102H70.5138V49.1214H60.1615V15.9102Z" fill="#292929" />
-                            <path d="M97.9939 37.4799C97.9939 39.4714 97.6283 41.2433 96.8973 42.7955C96.1954 44.3477 95.2304 45.6656 94.0021 46.7492C92.8031 47.8035 91.3994 48.6089 89.791 49.1654C88.2119 49.7218 86.545 50 84.7904 50C83.065 50 81.3981 49.7218 79.7897 49.1654C78.2106 48.6089 76.8215 47.8035 75.6225 46.7492C74.4235 45.6656 73.4585 44.3477 72.7274 42.7955C72.0255 41.2433 71.6746 39.4714 71.6746 37.4799C71.6746 35.5177 72.0255 33.7751 72.7274 32.2522C73.4585 30.7 74.4235 29.3967 75.6225 28.3424C76.8215 27.2881 78.2106 26.4974 79.7897 25.9702C81.3981 25.4137 83.065 25.1355 84.7904 25.1355C86.545 25.1355 88.2119 25.4137 89.791 25.9702C91.3994 26.4974 92.8031 27.2881 94.0021 28.3424C95.2304 29.3967 96.1954 30.7 96.8973 32.2522C97.6283 33.7751 97.9939 35.5177 97.9939 37.4799ZM84.7904 33.658C83.6791 33.658 82.7726 34.0387 82.0707 34.8002C81.3981 35.5616 81.0618 36.4549 81.0618 37.4799C81.0618 38.5635 81.4127 39.4861 82.1146 40.2475C82.8164 41.009 83.723 41.3897 84.8342 41.3897C85.9455 41.3897 86.8521 41.009 87.5539 40.2475C88.2558 39.4861 88.6067 38.5635 88.6067 37.4799C88.6067 36.4549 88.2411 35.5616 87.51 34.8002C86.8082 34.0387 85.9016 33.658 84.7904 33.658Z" fill="#292929" />
-                            <path d="M112.443 50C110.484 50 108.685 49.7072 107.048 49.1214C105.41 48.5357 103.992 47.701 102.793 46.6174C101.594 45.5338 100.658 44.2305 99.9852 42.7076C99.3126 41.1847 98.9763 39.4714 98.9763 37.5678C98.9763 35.6934 99.3126 33.9948 99.9852 32.4719C100.687 30.9197 101.652 29.6018 102.88 28.5181C104.109 27.4345 105.541 26.5999 107.179 26.0141C108.846 25.4284 110.645 25.1355 112.575 25.1355C113.364 25.1355 114.154 25.2087 114.943 25.3552C115.762 25.4723 116.537 25.648 117.268 25.8823C118.029 26.1166 118.716 26.3802 119.33 26.6731C119.973 26.9659 120.514 27.2881 120.953 27.6395L115.908 34.932C115.557 34.5219 115.09 34.2144 114.505 34.0094C113.949 33.7751 113.408 33.658 112.882 33.658C112.385 33.658 111.902 33.7458 111.434 33.9216C110.966 34.068 110.542 34.3169 110.162 34.6684C109.811 34.9905 109.519 35.4006 109.285 35.8984C109.051 36.367 108.934 36.9235 108.934 37.5678C108.934 38.2121 109.051 38.7832 109.285 39.2811C109.519 39.7496 109.811 40.145 110.162 40.4672C110.542 40.76 110.966 40.9943 111.434 41.1701C111.902 41.3165 112.385 41.3897 112.882 41.3897C113.467 41.3897 114.037 41.2872 114.592 41.0822C115.148 40.8479 115.601 40.5404 115.952 40.1597L121.041 47.2764C120.076 48.0378 118.818 48.6821 117.268 49.2093C115.748 49.7365 114.139 50 112.443 50Z" fill="#292929" />
-                            <path d="M132.023 39.0614V49.1214H121.89V15.9102H132.023V34.8441H132.155L137.638 26.0141H149.394L141.937 36.4256L149.35 49.1214H137.55L132.155 39.0614H132.023Z" fill="#292929" />
-                            <path d="M18.3984 50C15.9712 50 13.851 49.6632 12.0379 48.9896C10.254 48.316 8.76259 47.3935 7.5636 46.222C6.36461 45.0506 5.47268 43.6741 4.88781 42.0926C4.30293 40.4818 4.0105 38.7539 4.0105 36.9088V22.0294L14.4505 25.5386V35.7666C14.4505 37.2603 14.8014 38.4317 15.5033 39.2811C16.2343 40.1011 17.2579 40.5111 18.5738 40.5111C19.8898 40.5111 20.8987 40.1011 21.6006 39.2811C22.3316 38.4317 22.6972 37.2603 22.6972 35.7666V25.5386L33.0933 22.0294V36.9088C33.0933 38.7539 32.7716 40.4818 32.1283 42.0926C31.5142 43.6741 30.593 45.0506 29.3647 46.222C28.1365 47.3935 26.6012 48.316 24.7589 48.9896C22.9458 49.6632 20.8256 50 18.3984 50Z" fill="#292929" />
-                            <path d="M7.5636 46.2512C8.76259 47.4227 10.254 48.3453 12.0379 49.0188L15.5033 39.3103C14.8014 38.4609 14.4505 37.2895 14.4505 35.7958V25.5678L4.0105 22.0586V36.938C4.0105 38.7831 4.30293 40.511 4.88781 42.1218C5.47268 43.7033 6.36461 45.0798 7.5636 46.2512Z" fill="url(#paint0_linear)" />
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M14.4505 30.8496C11.9345 30.9673 9.37978 30.0654 7.45846 28.1441L4.0105 24.6961V22.0586L14.4505 25.5678V30.8496Z" fill="#292929" fill-opacity="0.5" />
-                            <path d="M26.519 6.56277C30.1435 2.93826 36.02 2.93825 39.6446 6.56277L20.5341 25.6732L13.9713 19.1105L26.519 6.56277Z" fill="url(#paint1_linear)" />
-                            <path d="M3.27902 21.4333C1.46807 19.6224 1.46806 16.6862 3.27901 14.8753C5.08996 13.0643 8.02609 13.0643 9.83704 14.8753L20.5816 25.6198C16.9597 29.2417 11.0874 29.2417 7.46552 25.6198L3.27902 21.4333Z" fill="url(#paint2_linear)" />
-                            <path d="M150.216 45.9406C150.216 45.6064 150.283 45.2922 150.417 44.9981C150.55 44.6906 150.731 44.4299 150.958 44.216C151.185 43.9888 151.453 43.815 151.76 43.6947C152.068 43.561 152.395 43.4941 152.743 43.4941C153.064 43.4941 153.371 43.561 153.665 43.6947C153.973 43.815 154.233 43.9888 154.447 44.216C154.674 44.4299 154.855 44.6906 154.989 44.9981C155.122 45.2922 155.189 45.6064 155.189 45.9406C155.189 46.2882 155.122 46.609 154.989 46.9031C154.855 47.1972 154.674 47.4512 154.447 47.6651C154.233 47.879 153.973 48.0528 153.665 48.1865C153.371 48.3068 153.064 48.367 152.743 48.367C152.395 48.367 152.068 48.3068 151.76 48.1865C151.453 48.0528 151.185 47.879 150.958 47.6651C150.731 47.4512 150.55 47.1972 150.417 46.9031C150.283 46.609 150.216 46.2882 150.216 45.9406Z" fill="#CD0CFF" />
-                            <path d="M150.216 39.5441C150.216 39.2099 150.283 38.8957 150.417 38.6016C150.551 38.2941 150.731 38.0335 150.958 37.8196C151.186 37.5923 151.453 37.4185 151.76 37.2982C152.068 37.1645 152.395 37.0977 152.743 37.0977C153.064 37.0977 153.371 37.1645 153.665 37.2982C153.973 37.4185 154.234 37.5923 154.447 37.8196C154.675 38.0335 154.855 38.2941 154.989 38.6016C155.123 38.8957 155.189 39.2099 155.189 39.5441C155.189 39.8917 155.123 40.2125 154.989 40.5066C154.855 40.8008 154.675 41.0548 154.447 41.2687C154.234 41.4826 153.973 41.6563 153.665 41.79C153.371 41.9103 153.064 41.9705 152.743 41.9705C152.395 41.9705 152.068 41.9103 151.76 41.79C151.453 41.6563 151.186 41.4826 150.958 41.2687C150.731 41.0548 150.551 40.8008 150.417 40.5066C150.283 40.2125 150.216 39.8917 150.216 39.5441Z" fill="#CD0CFF" />
-                            <path d="M156.412 42.7912C156.412 41.7657 156.589 40.8428 156.943 40.0225C157.296 39.1901 157.779 38.4844 158.392 37.9053C159.017 37.3262 159.753 36.8799 160.602 36.5662C161.45 36.2525 162.37 36.0957 163.359 36.0957C164.349 36.0957 165.269 36.2525 166.117 36.5662C166.966 36.8799 167.702 37.3262 168.327 37.9053C168.951 38.4844 169.44 39.1901 169.794 40.0225C170.147 40.8428 170.324 41.7657 170.324 42.7912C170.324 43.8166 170.147 44.7515 169.794 45.596C169.44 46.4405 168.951 47.1643 168.327 47.7675C167.702 48.3587 166.966 48.8171 166.117 49.1428C165.269 49.4685 164.349 49.6314 163.359 49.6314C162.37 49.6314 161.45 49.4685 160.602 49.1428C159.753 48.8171 159.017 48.3587 158.392 47.7675C157.779 47.1643 157.296 46.4405 156.943 45.596C156.589 44.7515 156.412 43.8166 156.412 42.7912ZM160.885 42.7912C160.885 43.2134 160.944 43.5994 161.061 43.9493C161.191 44.2992 161.362 44.6007 161.574 44.8541C161.798 45.1074 162.063 45.3065 162.37 45.4513C162.676 45.584 163.006 45.6503 163.359 45.6503C163.713 45.6503 164.037 45.584 164.332 45.4513C164.638 45.3065 164.903 45.1074 165.127 44.8541C165.351 44.6007 165.522 44.2992 165.64 43.9493C165.769 43.5994 165.834 43.2134 165.834 42.7912C165.834 42.381 165.769 42.007 165.64 41.6692C165.522 41.3194 165.351 41.0298 165.127 40.8006C164.903 40.5593 164.638 40.3724 164.332 40.2397C164.037 40.1069 163.713 40.0406 163.359 40.0406C163.006 40.0406 162.676 40.1069 162.37 40.2397C162.063 40.3724 161.798 40.5593 161.574 40.8006C161.362 41.0298 161.191 41.3194 161.061 41.6692C160.944 42.007 160.885 42.381 160.885 42.7912Z" fill="#292929" />
-                            <path d="M175.795 44.1664H175.759V49.2695H171.658V36.4576H175.742V41.1806H175.777L179.118 36.4576H184.068L179.365 42.3207L184.297 49.2695H179.136L175.795 44.1664Z" fill="#292929" />
-                            <path d="M185.582 36.4576H190.974C191.587 36.4576 192.194 36.524 192.795 36.6567C193.407 36.7773 193.95 37.0005 194.421 37.3262C194.904 37.6399 195.293 38.0682 195.588 38.611C195.882 39.1418 196.03 39.8114 196.03 40.6197C196.03 41.4038 195.841 42.0975 195.464 42.7007C195.087 43.2918 194.545 43.7502 193.838 44.076L197.019 49.2695H192.176L189.772 44.6912H189.648V49.2695H185.582V36.4576ZM189.613 41.8683H190.444C190.585 41.8683 190.738 41.8562 190.903 41.8321C191.08 41.808 191.239 41.7597 191.38 41.6873C191.534 41.6029 191.657 41.4943 191.752 41.3616C191.858 41.2168 191.911 41.0298 191.911 40.8006C191.911 40.5714 191.87 40.3904 191.787 40.2577C191.705 40.125 191.598 40.0285 191.469 39.9682C191.339 39.8958 191.198 39.8536 191.045 39.8415C190.891 39.8174 190.75 39.8054 190.62 39.8054H189.613V41.8683Z" fill="#292929" />
-                            <defs>
-                                <linearGradient id="paint0_linear" x1="9.75688" y1="22.0586" x2="9.75688" y2="49.0188" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#CB00FF" />
-                                    <stop offset="0.636984" stop-color="#CD0CFF" stop-opacity="0" />
-                                </linearGradient>
-                                <linearGradient id="paint1_linear" x1="36.3632" y1="3.28138" x2="17.2527" y2="22.3918" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0.729167" stop-color="#6A02FF" />
-                                    <stop offset="1" stop-color="#5101A8" />
-                                </linearGradient>
-                                <linearGradient id="paint2_linear" x1="3.27901" y1="14.8753" x2="17.3026" y2="28.8988" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0.494792" stop-color="#CD0CFF" />
-                                    <stop offset="1" stop-color="#6A02FF" />
-                                </linearGradient>
-                            </defs>
-                        </svg>
-
-                    </Typography>
-                    <form onSubmit={this.submitForm}>
-                        <FormControl variant="outlined" style={{ width: '100%' }} >
-                            <InputLabel shrink>
-                                {LOGIN_FORM.emailPlaceholder}<em>*</em>
-                            </InputLabel>
-                            <TextField
-                                value={this.state.username}
-                                id="email"
-                                style={{ width: '100%' }}
-                                required
-                                name="email"
-                                onChange={(e) => this.handleValue(e)}
-                            />
-                            {
-                                this.state.username && !this.state.isEmailValid &&
-                                <p className="textError">{LOGIN_FORM.emailInvalid}</p>
-                            }
-                            {
-                                this.state.username && this.state.isEmailValid &&
-                                this.state.messageList.userName &&
-                                <p className="textError">{this.state.messageList.userName}</p>
-                            }
-                        </FormControl>
-                        <FormControl variant="outlined" style={{ width: '100%' }} >
-                            <InputLabel shrink>
-                                {LOGIN_FORM.passwordPlaceholder}<em>*</em>
-                            </InputLabel>
-                            <TextField
-                                required
-                                id="password"
-                                style={{ width: '100%' }}
-                                name="password"
-                                type="password"
-                                onChange={(e) => this.handleValue(e)}
-                            />
-                            {
-                                this.state.password && !this.state.isPasswordValid &&
-                                <p className="textError">{LOGIN_FORM.passwordInvalid}</p>
-                            }
-                            {
-                                this.state.password && !this.state.isPasswordValid &&
-                                this.state.messageList.password &&
-                                <p className="textError">{this.state.messageList.password}</p>
-                            }
-                        </FormControl>
-
-                        {this.state.isLoading && <CircularProgress />}
-                        {!this.state.isLoading &&
-                            <div className="sign-in-action">
-                                <Button
-                                    type="submit"
-                                    variant="contained"
-                                    color="primary"
-                                    className="submitBtn"
-                                    disabled={!this.state.formValid}
-                                >
-                                    Sign In
-                                </Button>
-                            </div>
-                        }
-                    </form>
-                </Paper>
-            </section>
-        );
-    }
+						{this.state.isLoading && <CircularProgress />}
+						{!this.state.isLoading && (
+							<div className='sign-in-action'>
+								<Button
+									type='submit'
+									variant='contained'
+									color='primary'
+									className='submitBtn'
+									disabled={!this.state.formValid}
+								>
+									Sign In
+								</Button>
+							</div>
+						)}
+					</form>
+				</Paper>
+			</section>
+		);
+	}
 }
 
 export default SignIn;

@@ -5,17 +5,20 @@ import { sigInAction } from '../../action/signin';
 import SignIn from '../../components/SignIn';
 
 const mapStateToProps = (state) => {
-    return {
-        signInStatus: state.signReducer.signInStatus,
-        pending: state.signReducer.pending,
-        messageList: state.signReducer.messageList,
-        entity: state.signReducer.entity
-    };
-}
+	return {
+		signInStatus: state.signReducer.signInStatus,
+		pending: state.signReducer.pending,
+		messageList: state.signReducer.messageList,
+		entity: state.signReducer.entity,
+	};
+};
 
-const mapDispatchToProps = dispatch => bindActionCreators({
-    sigInAction
-}, dispatch);
-
+const mapDispatchToProps = (dispatch) =>
+	bindActionCreators(
+		{
+			sigInAction,
+		},
+		dispatch
+	);
 
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(SignIn));

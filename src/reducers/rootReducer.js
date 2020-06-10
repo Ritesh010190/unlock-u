@@ -8,7 +8,7 @@ const mainReducer = combineReducers({
 	commonReducer,
 	searchReducer,
 	notificationReducer,
-	signReducer
+	signReducer,
 });
 
 const rootReducer = (state, action) => {
