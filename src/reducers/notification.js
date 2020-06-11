@@ -10,27 +10,26 @@ const INITIAL_STATE = {
 };
 
 export default function notificationReducer(state = INITIAL_STATE, action) {
-	console.log('action', action);
 	switch (action.type) {
 		case actionTypes.FETCH_NOTIFICATION_PENDING:
 			return {
 				...state,
 				listNotificationPending: true,
-				listNotificationSuccess: false
+				listNotificationSuccess: false,
 			};
 		case actionTypes.FETCH_NOTIFICATION_SUCCESS:
 			return {
 				...state,
 				listNotificationPending: false,
 				listNotificationSuccess: true,
-				listNotificationResult: action.payload.entity
+				listNotificationResult: action.payload.entity,
 			};
 		case actionTypes.FETCH_NOTIFICATION_FAILED:
 			return {
 				...state,
 				listNotificationPending: false,
 				listNotificationSuccess: true,
-				listNotificationError: action.payload.messageList
+				listNotificationError: action.payload.messageList,
 			};
 
 		case actionTypes.READ_NOTIFICATION_PENDING:
