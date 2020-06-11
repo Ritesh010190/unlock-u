@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Route } from 'react-router';
+import { Route, Redirect } from 'react-router';
 import { Switch } from 'react-router-dom';
 import SignIn from '../containers/SignIn';
 import MyGoal from '../containers/MyGoal';
@@ -7,9 +7,11 @@ import Header from '../containers/Header';
 import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
 import People from '../containers/People';
+import { getLocalStorageItem } from '../services/StorageService';
 
 export default function AppRoutes() {
-	const SecureRoute = (props) => {
+	/** render route with header */
+	const RenderRoute = (props) => {
 		return (
 			<Fragment>
 				<div className='wrapper'>
@@ -20,16 +22,35 @@ export default function AppRoutes() {
 		);
 	};
 
+	/** render router only when user is loggedIn */
+	const PrivateRoute = ({ component: Component, ...rest }) => (
+		<Route
+			{...rest}
+			render={(props) =>
+				getLocalStorageItem('userDetail') ? (
+					<Component {...props} />
+				) : (
+					<Redirect
+						to={{
+							pathname: '/',
+							state: { from: props.location },
+						}}
+					/>
+				)
+			}
+		/>
+	);
+
 	return (
 		<Switch>
 			<Route path='/' exact component={SignIn} />
 			<Route path='/unauthorized' exact />
-			<SecureRoute>
-				<Route path='/unlock-me' exact component={Dashboard} />
-				<Route path='/my-goal' exact component={MyGoal} />
-				<Route path='/alignment-map' exact component={AlignmentMap} />
-				<Route path='/people' exact component={People} />
-			</SecureRoute>
+			<RenderRoute>
+				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
+				<PrivateRoute path='/my-goal' exact component={MyGoal} />
+				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
+				<PrivateRoute path='/people' exact component={People} />
+			</RenderRoute>
 		</Switch>
 	);
 }
