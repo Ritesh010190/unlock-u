@@ -52,22 +52,21 @@ const TenureStepper = (props) => {
     );
 }
 
-export default function TenureNavigation() {
+export default function TenureNavigation(props) {
     const [openTenureList, setOpenTenureList] = useState(false);
 
-    const handleTenureList = (props) => {
+    const handleTenureList = () => {
         setOpenTenureList(true);
     }
 
     return (
         <div className="tenure-navigation">
-            <TenureStepper />
+            <TenureStepper {...props} />
             <Drawer
                 className="tenure-drawer"
                 anchor="top"
                 open={openTenureList}
             >
-                <Button variant="contained" onClick={handleTenureList}>Q2 2020</Button>
                 <div className="tenure-list">
                     <ExpansionPanel>
                         <ExpansionPanelSummary
