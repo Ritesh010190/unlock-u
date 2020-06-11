@@ -2,6 +2,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { fetchNotification, readNotification, deleteNotification } from '../../action/notification';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
+import { logoutAction } from '../../action/signin';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
@@ -30,6 +31,7 @@ const mapDispatchToProps = (dispatch) =>
 			deleteNotification,
 			searchCompleted,
 			searchFailed,
+			logoutAction
 		},
 		dispatch
 	);
