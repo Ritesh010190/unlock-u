@@ -9,6 +9,14 @@ import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 
 export default function Header(props) {
+	const userDetail = JSON.parse(localStorage.getItem('userDetail'));
+	const token = localStorage.getItem('tokenId');
+
+	if (!userDetail || !token) {
+		localStorage.clear();
+		props.history.push('/');
+	}
+
 	const [open, setOpen] = useState(false);
 
 	const handleToggle = (flag) => {
@@ -39,9 +47,9 @@ export default function Header(props) {
 						<PrimarySearch {...props} />
 					</div>
 					<nav className='main-nav' aria-label='Main'>
-						<MainNavigation />
+						<MainNavigation {...props} />
 					</nav>
-					<div className="header-right">
+					<div className='header-right'>
 						<TenureNavigation {...props} />
 						<Notification {...props} />
 						<MyAccount {...props} />

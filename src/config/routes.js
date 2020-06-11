@@ -1,17 +1,56 @@
-import React from 'react';
-import { Route } from 'react-router';
-import { BrowserRouter as Router, Switch } from 'react-router-dom';
-import Header from '../containers/Header';
+import React, { Fragment } from 'react';
+import { Route, Redirect } from 'react-router';
+import { Switch } from 'react-router-dom';
 import SignIn from '../containers/SignIn';
+import MyGoal from '../containers/MyGoal';
+import Header from '../containers/Header';
+import Dashboard from '../containers/Dashboard';
+import AlignmentMap from '../containers/AlignmentMap';
+import People from '../containers/People';
+import { getLocalStorageItem } from '../services/StorageService';
 
 export default function AppRoutes() {
+	/** render route with header */
+	const RenderRoute = (props) => {
+		return (
+			<Fragment>
+				<div className='wrapper'>
+					<Header {...props} />
+					{props.children}
+				</div>
+			</Fragment>
+		);
+	};
+
+	/** render router only when user is loggedIn */
+	const PrivateRoute = ({ component: Component, ...rest }) => (
+		<Route
+			{...rest}
+			render={(props) =>
+				getLocalStorageItem('userDetail') ? (
+					<Component {...props} />
+				) : (
+					<Redirect
+						to={{
+							pathname: '/',
+							state: { from: props.location },
+						}}
+					/>
+				)
+			}
+		/>
+	);
+
 	return (
-		<Router>
-			<Switch>
-				<Route path='/' exact component={SignIn} />
-				<Route path='/unlock-me' exact component={Header} />
-				<Route path='/unauthorized' exact />
-			</Switch>
-		</Router>
+		<Switch>
+			<Route path='/' exact component={SignIn} />
+			<Route path='/unauthorized' exact />
+			<RenderRoute>
+				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
+				<PrivateRoute path='/my-goal' exact component={MyGoal} />
+				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
+				<PrivateRoute path='/people' exact component={People} />
+			</RenderRoute>
+		</Switch>
 	);
 }
