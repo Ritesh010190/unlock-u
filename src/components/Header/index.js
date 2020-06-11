@@ -9,6 +9,15 @@ import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 
 export default function Header(props) {
+
+    const userDetail = JSON.parse(localStorage.getItem('userDetail'));
+    const token = localStorage.getItem('tokenId');
+
+    if (!userDetail || !token) {
+        localStorage.clear();
+        props.history.push('/');
+    }
+
 	const [open, setOpen] = useState(false);
 
 	const handleToggle = (flag) => {
