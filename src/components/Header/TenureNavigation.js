@@ -19,6 +19,7 @@ const tenureSteps = [
 ];
 
 const TenureStepper = (props) => {
+
     const [activeStep, setActiveStep] = useState(0);
     const maxSteps = tenureSteps.length;
     const theme = '';
@@ -31,7 +32,9 @@ const TenureStepper = (props) => {
     };
     return (
         <div className="tenure-stepper">
-            <Button variant="contained" className="tenure-stepper-text" onClick={props.handleTenureList}>{tenureSteps[activeStep].label}</Button>
+            <Button variant="contained" className="tenure-stepper-text" onClick={props.handleTenureList}>
+                {tenureSteps[activeStep].label}
+            </Button>
             <MobileStepper
                 steps={maxSteps}
                 position="static"
@@ -61,7 +64,7 @@ export default function TenureNavigation(props) {
 
     return (
         <div className="tenure-navigation">
-            <TenureStepper {...props} />
+            <TenureStepper handleTenureList={handleTenureList} />
             <Drawer
                 className="tenure-drawer"
                 anchor="top"
