@@ -16,18 +16,19 @@ $backgroundColor2: #EEF5FF;
 
 $fontFamily: 'Roboto', sans-serif;
 $fontSize: 14px;
+$fontWeight: normal;
 
 @mixin border-radius($radius) {  
   -webkit-border-radius: $radius;  
   -moz-border-radius: $radius;  
   border-radius: $radius;  
-}  
+}
 
 body{
   background: $backgroundColor2;
   font-family: $fontFamily;
   font-size: $fontSize;
-  font-weight:normal;
+  font-weight:$fontWeight;
   color: $color3;
   .drawer-nav{
     .MuiBackdrop-root{
@@ -65,6 +66,10 @@ body{
         }
       }
     }
+  }
+  .MuiButton-root{
+    color: $color3;
+    font-weight: $fontWeight;
   }
 }
 
@@ -138,7 +143,7 @@ body{
           padding:0;
           background: none;
           button{
-            width:30px;
+            min-width:30px;
             height:30px;
             &.Mui-disabled{
               opacity:0.5;
@@ -244,7 +249,7 @@ body{
           text-transform: inherit;
           color: $color3;
           opacity: 1;
-          font-weight: normal;
+          font-weight: $fontWeight;
           margin-left: 1.25em;
           &.Mui-selected{
             color: $color1;

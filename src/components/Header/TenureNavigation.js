@@ -70,6 +70,7 @@ export default function TenureNavigation(props) {
                 anchor="top"
                 open={openTenureList}
             >
+                <TenureStepper handleTenureList={handleTenureList} />
                 <div className="tenure-list">
                     <ExpansionPanel>
                         <ExpansionPanelSummary
