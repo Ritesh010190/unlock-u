@@ -1,4 +1,4 @@
 import { connect } from 'react-redux';
-import Home from '../../components/Home';
+import AlignmentMap from '../../components/AlignmentMap';
 
-export default connect()(Home);
+export default connect()(AlignmentMap);

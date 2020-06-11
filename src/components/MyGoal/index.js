@@ -1,5 +1,11 @@
-import React from 'react';
+import React, { Fragment } from 'react';
+import Header from '../../containers/Header';
 
 export default function MyGoal() {
-	return <div>Coming soon</div>;
+	alert('hey');
+	return (
+		<Fragment>
+			<div>Coming soon</div>
+		</Fragment>
+	);
 }

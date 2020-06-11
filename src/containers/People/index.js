@@ -1,4 +1,4 @@
 import { connect } from 'react-redux';
-import Home from '../../components/Home';
+import People from '../../components/People';
 
-export default connect()(Home);
+export default connect()(People);
