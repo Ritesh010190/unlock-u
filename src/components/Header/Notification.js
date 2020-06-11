@@ -36,12 +36,7 @@ function a11yProps(index) {
 }
 
 export default function Notification(props) {
-<<<<<<< HEAD
-    const userDetail = JSON.parse(localStorage.getItem('userDetail'));
-=======
 	const userDetail = JSON.parse(localStorage.getItem('userDetail'));
-	const token = localStorage.getItem('tokenId');
->>>>>>> Top_Menu_Navigation
 
 	const [openNotification, setOpenNotification] = useState(false);
 	const [value, setValue] = useState(0);
@@ -68,13 +63,13 @@ export default function Notification(props) {
 		props.fetchNotification(data);
 	}, []);
 
-    useEffect(() => {
-        if (userDetail?.employeeId) {
-            const APPID = 3;
-            const data = `employeeId=${userDetail.employeeId}&appid=${APPID}`;
-            props.fetchNotification(data);
-        }
-    }, []);
+	useEffect(() => {
+		if (userDetail?.employeeId) {
+			const APPID = 3;
+			const data = `employeeId=${userDetail.employeeId}&appid=${APPID}`;
+			props.fetchNotification(data);
+		}
+	}, []);
 
 	return (
 		<div className='notification-area'>
