@@ -18,6 +18,9 @@ $fontFamily: 'Roboto', sans-serif;
 $fontSize: 14px;
 $fontWeight: normal;
 
+$fullWidth: 100%;
+$headerHeight: 64px;
+
 @mixin border-radius($radius) {  
   -webkit-border-radius: $radius;  
   -moz-border-radius: $radius;  
@@ -35,9 +38,9 @@ body{
       background:none;
     }
     .MuiDrawer-paper{
-      top:64px;
+      top:$headerHeight;
       width: 229px;
-      height: calc(100vh - 64px);
+      height: calc(100vh - $headerHeight);
       box-shadow: none;
       .drawer-link-list{
         padding: 3em 0;
@@ -47,7 +50,7 @@ body{
           a{
             padding: 1em 1em 1em 2em;
             color:$color3;
-            width: 100%;
+            width: $fullWidth;
             display: flex;
             align-items: center;
             svg{
@@ -67,9 +70,13 @@ body{
       }
     }
   }
-  .MuiButton-root{
+  .MuiButton-root,
+  .MuiIconButton-root{
     color: $color3;
     font-weight: $fontWeight;
+  }
+  .MuiTypography-body1{
+    font-size: $fontSize;
   }
 }
 
@@ -106,7 +113,7 @@ body{
       padding:0;
       li{
         font-size: $fontSize;
-        min-height: 64px;
+        min-height: $headerHeight;
         min-width: 64px;
         position: relative;
         &.home{
@@ -122,7 +129,7 @@ body{
           height:3px;
           background-color: $color1;
           content:'';
-          width:100%;
+          width:$fullWidth;
         }
         a{
           color: $color3;
@@ -135,31 +142,6 @@ body{
     align-items: center;
     justify-content: flex-end;
     min-width:25%;
-    .tenure-navigation{
-      .tenure-stepper{
-        position: relative;
-        width:140px;
-        .MuiMobileStepper-root{
-          padding:0;
-          background: none;
-          button{
-            min-width:30px;
-            height:30px;
-            &.Mui-disabled{
-              opacity:0.5;
-            }
-          }
-        }
-        .tenure-stepper-text{
-          background: none;
-          box-shadow: none;
-          position:absolute;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%,-50%);
-        }
-      }
-    }
     .notification-area{
       margin:0 1em;
       .notification-btn{        
@@ -203,7 +185,7 @@ body{
               align-items: center;
             }
             a{
-              width:100%;
+              width:$fullWidth;
               padding: .5em 1em;
               display: flex;
               align-items: center;
@@ -218,6 +200,42 @@ body{
           }
         }
       }
+    }
+  }
+}
+.tenure-stepper{
+  position: relative;
+  width:140px;
+  min-height: $headerHeight;
+  display: flex;
+  align-items: center;
+  .MuiMobileStepper-root{
+    padding:0;
+    background: none;
+    width: $fullWidth;
+    button{
+      min-width:30px;
+      height:30px;
+      &:hover{
+        background: none;
+      }
+      &.Mui-disabled{
+        opacity:0.5;
+      }
+    }
+  }
+  .tenure-stepper-text{
+    width: 80px;
+    padding:0;
+    background: none;
+    box-shadow: none;
+    position:absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    &:hover{
+      background:none;
+      box-shadow: none;
     }
   }
 }
@@ -269,11 +287,46 @@ body{
 .tenure-drawer{
   z-index:9999!important;
   .MuiDrawer-paper{
-    width:396px;
+    width:260px;
     left:auto;
     box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
   }
   .MuiBackdrop-root{
     background:none;
+  }
+  .tenure-list{
+    border-top: 1px solid rgba(161, 171, 185, 0.3);
+    .MuiPaper-elevation1{
+      box-shadow: none;
+      transition:all ease-in-out 0.25s;
+      &.Mui-expanded{
+        margin:0;
+      }
+      &:before{
+        display:none;
+      }
+      &:hover{
+        background: rgba(57, 163, 250, 0.15);
+      }
+      .MuiExpansionPanelSummary-root{
+        border-bottom: 1px solid rgba(161, 171, 185, 0.3);
+        &.Mui-expanded{
+          min-height: 48px;
+        }
+        .MuiExpansionPanelSummary-content{
+          &.Mui-expanded{
+            margin: 12px 0;
+          }
+        }
+      }
+    }
+    .MuiExpansionPanelSummary-expandIcon{
+      margin-right: 0;
+      margin-left: -12px;
+      order:-1;
+      &.Mui-expanded{
+        transform: rotate(90deg);     
+      }
+    }
   }
 }

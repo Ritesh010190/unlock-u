@@ -74,7 +74,7 @@ export default function TenureNavigation(props) {
                 <div className="tenure-list">
                     <ExpansionPanel>
                         <ExpansionPanelSummary
-                            expandIcon={<ExpandMoreIcon />}
+                            expandIcon={<RightArrowIcon />}
                             aria-controls="panel1a-content"
                             id="panel1a-header"
                         >
@@ -99,7 +99,7 @@ export default function TenureNavigation(props) {
                     </ExpansionPanel>
                     <ExpansionPanel>
                         <ExpansionPanelSummary
-                            expandIcon={<ExpandMoreIcon />}
+                            expandIcon={<RightArrowIcon />}
                             aria-controls="panel2a-content"
                             id="panel2a-header">
                             <Typography>Year 2019</Typography>
@@ -123,7 +123,7 @@ export default function TenureNavigation(props) {
                     </ExpansionPanel>
                     <ExpansionPanel>
                         <ExpansionPanelSummary
-                            expandIcon={<ExpandMoreIcon />}
+                            expandIcon={<RightArrowIcon />}
                             aria-controls="panel3a-content"
                             id="panel3a-header"
                         >
