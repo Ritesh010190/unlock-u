@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import {
-    AppBar, Badge, Toolbar, Button, Box, IconButton, Drawer,
-    Popper, MenuList, MenuItem, Avatar, ButtonGroup, ListItemText, Typography, Tabs, Tab, List, ListItem
+    Badge, Box, IconButton, Drawer,
+    ListItemText, Typography, Tabs, Tab, List, ListItem
 } from '@material-ui/core';
 import { NotificationIcon, RightArrowIcon } from '../../config/svg/NotificationSvg';
 
@@ -63,7 +63,7 @@ export default function Notification(props) {
 
 
     useEffect(() => {
-        const APPID =3;
+        const APPID = 3;
         const data = `employeeId=${userDetail.employeeId}&appid=${APPID}`;
         props.fetchNotification(data);
     }, []);
@@ -78,7 +78,7 @@ export default function Notification(props) {
                 setUnreadAlertCount(props.listNotificationResult.unreadNotifications[1].countUnreadNotifications);
             } catch (e) { }
         }
-      }, [props.listNotificationSuccess]);
+    }, [props.listNotificationSuccess]);
 
     return (
         <div className="notification-area">
@@ -101,10 +101,10 @@ export default function Notification(props) {
                 <IconButton className="notification-btn" aria-label="open notification" onClick={handleNotificationClose}>
                     <RightArrowIcon />
                 </IconButton>
-                <div className="notification-tabs-area" role="Notification and Alert">
+                <div className="notification-tabs-area">
                     <Tabs value={value} onChange={handleTabChange} aria-label="notification tabs">
                         <Tab label={unreadMsgCount > 0 ?
-                                <Badge color="secondary" variant="dot" invisible={unreadMsgCount === 0}>Notification</Badge> : 'Notification'} {...a11yProps(0)} />
+                            <Badge color="secondary" variant="dot" invisible={unreadMsgCount === 0}>Notification</Badge> : 'Notification'} {...a11yProps(0)} />
                         <Tab label={unreadAlertCount > 0 ?
                             <Badge color="secondary" variant="dot" invisible={unreadAlertCount === 0}>Alerts</Badge> : 'Alerts'} {...a11yProps(1)} />
                     </Tabs>
@@ -136,7 +136,7 @@ export default function Notification(props) {
                                     <ListItem key={item.id} className={item.isRead === false ? 'unread-background' : ''}>
                                         <ListItemText
                                             primary={
-                                                <div dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+                                                <span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
                                             }
                                         />
                                     </ListItem>

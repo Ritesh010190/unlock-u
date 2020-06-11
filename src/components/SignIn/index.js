@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button, FormControl, TextField, Paper, Typography, InputLabel, CircularProgress } from '@material-ui/core';
+import { Button, FormControl, TextField, Paper, InputLabel, CircularProgress } from '@material-ui/core';
 import * as LOGIN_FORM from '../../config/locales/en/translation.json';
 
 class SignIn extends Component {

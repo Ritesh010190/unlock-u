@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
 @import "../styles/reset.scss";
 
 $color1: #39A3FA;
@@ -26,6 +27,7 @@ body{
   background: $backgroundColor2;
   font-family: $fontFamily;
   font-size: $fontSize;
+  font-weight:normal;
   color: $color3;
   .drawer-nav{
     .MuiBackdrop-root{
@@ -79,6 +81,10 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
+    min-width:25%;
+    .MuiIconButton-root{
+      padding:0;
+    }
     .app-logo{
       padding: 0 1em;
     }
@@ -122,6 +128,33 @@ body{
   .header-right{
     display:flex;
     align-items: center;
+    justify-content: flex-end;
+    min-width:25%;
+    .tenure-navigation{
+      .tenure-stepper{
+        position: relative;
+        width:160px;
+        .MuiMobileStepper-root{
+          padding:0;
+          background: none;
+          button{
+            width:40px;
+            height:40px;
+            &.Mui-disabled{
+              opacity:0.5;
+            }
+          }
+        }
+        .tenure-stepper-text{
+          background: none;
+          box-shadow: none;
+          position:absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%,-50%);
+        }
+      }
+    }
     .notification-area{
       margin:0 1em;
       .notification-btn{        
@@ -187,7 +220,7 @@ body{
   z-index:9999!important;
   .MuiDrawer-paper{
     overflow: inherit;
-    min-width: 386px;
+    width: 386px;
     .notification-btn{
       width: 1.5em;
       height: 1.5em;
@@ -212,7 +245,7 @@ body{
           color: $color3;
           opacity: 1;
           font-weight: normal;
-          margin:0 1.25em;
+          margin-left: 1.25em;
           &.Mui-selected{
             color: $color1;
           }
@@ -226,5 +259,16 @@ body{
   }
   .MuiBackdrop-root{
     background:rgba(98, 98, 98, 0.5);
+  }
+}
+.tenure-drawer{
+  z-index:9999!important;
+  .MuiDrawer-paper{
+    width:396px;
+    left:auto;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  .MuiBackdrop-root{
+    background:none;
   }
 }

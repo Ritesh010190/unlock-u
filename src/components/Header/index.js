@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
 import { Logo, MenuIcon, LeftArrowIcon } from '../../config/svg/HeaderSvg';
 import DrawerList from './DrawerList';
@@ -6,10 +6,10 @@ import PrimarySearch from './PrimarySearch';
 import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 import Notification from './Notification';
+import TenureNavigation from './TenureNavigation';
 
 export default function Header(props) {
 	const [open, setOpen] = useState(false);
-	const prevOpen = useRef(open);
 
 	const handleToggle = (flag) => {
 		if (flag === 1) {
@@ -42,8 +42,9 @@ export default function Header(props) {
 						<MainNavigation />
 					</nav>
 					<div className="header-right">
-						<Notification {...props}/>
-						<MyAccount {...props}/>
+						<TenureNavigation {...props} />
+						<Notification {...props} />
+						<MyAccount {...props} />
 					</div>
 				</Toolbar>
 			</AppBar>
