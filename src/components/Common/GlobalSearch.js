@@ -1,86 +1,103 @@
 import React from 'react';
-import TextField from '@material-ui/core/TextField';
-import Autocomplete from '@material-ui/lab/Autocomplete';
-import Grid from '@material-ui/core/Grid';
-import Typography from '@material-ui/core/Typography';
-import parse from 'autosuggest-highlight/parse';
-import match from 'autosuggest-highlight/match';
+import { AsyncTypeahead } from 'react-bootstrap-typeahead';
+import { Avatar, Typography, Grid } from '@material-ui/core';
+import 'react-bootstrap-typeahead/css/Typeahead.css';
+import './style.scss';
 
-import debounce from 'lodash/debounce';
-import { Avatar } from '@material-ui/core';
+export default class GlobalSearch extends React.Component {
+	state = {
+		isLoading: false,
+		options: [],
+		query: '',
+	};
 
-export default function Header(props) {
-	const [value, setValue] = React.useState(null);
-	const [inputValue, setInputValue] = React.useState('');
-	const [options, setOptions] = React.useState([]);
+	_cache = {};
 
-	const { searchEmployee, searchResult } = props;
+	async makeAndHandleRequest(query, page = 1) {
+		const resp = await this.props.searchEmployee(query);
+		const { entityList, total_count } = resp.data;
+		const options = entityList.map((i) => ({
+			avatar_url: '',
+			id: i.employeeId,
+			login: `${i.firstName} ${i.lastName}`,
+			email: i.emailId,
+		}));
+		return { options, total_count };
+	}
 
-	const fetch = React.useMemo(
-		() =>
-			debounce((request) => {
-				searchEmployee(request.input);
-			}, 200),
-		[searchEmployee]
-	);
-
-	React.useEffect(() => {
-		if (inputValue === '') {
-			setOptions([]);
-			return undefined;
+	getUserName = (userObj) => {
+		const user = userObj.split(' ');
+		if (user && user[0] && user[1]) {
+			return `${user[0].charAt(0)}${user[1].charAt(0)}`;
 		}
+		return user && user[0] ? user[0].slice(2) : '';
+	};
 
-		if (searchResult.length > 0) {
-			setOptions(searchResult);
-		}
-
-		fetch({ input: inputValue });
-	}, [value, inputValue, fetch, searchResult]);
-
-	return (
-		<Autocomplete
-			id='google-map-demo'
-			style={{ width: 300 }}
-			getOptionLabel={(option) => (typeof option === 'string' ? option : option.firstName)}
-			filterOptions={(x) => x}
-			options={options}
-			autoComplete
-			includeInputInList
-			filterSelectedOptions
-			value={value}
-			onChange={(event, newValue) => {
-				console.log('onchange======>');
-				setValue(newValue);
-			}}
-			onInputChange={(event, newInputValue) => {
-				console.log('input------>');
-				setInputValue(newInputValue);
-			}}
-			renderInput={(params) => <TextField {...params} placeholder='Search Employee(s)' variant='outlined' fullWidth />}
-			renderOption={(option, { inputValue }) => {
-				console.log(option);
-				const matches = match(option.firstName, inputValue);
-				const parts = parse(option.firstName, matches);
-
-				return (
+	render() {
+		return (
+			<AsyncTypeahead
+				id='async-pagination-example'
+				placeholder='Search Employee(s)'
+				isLoading={this.state.isLoading}
+				labelKey={(option) => `${option.login}`}
+				onSearch={this._handleSearch}
+				options={this.state.options}
+				renderMenuItemChildren={(option) => (
 					<Grid container alignItems='center'>
 						<Grid item>
-							<Avatar />
+							<Avatar>{this.getUserName(option.login)}</Avatar>
 						</Grid>
-						<Grid item xs>
-							{parts.map((part, index) => (
-								<span key={index} style={{ fontWeight: part.highlight ? 700 : 400 }}>
-									{part.text}
-								</span>
-							))}
-
+						<Grid item xs className='user-detail'>
+							<span key={option.id}>{option.login}</span>
 							<Typography variant='body2' color='textSecondary'>
-								{option.firstName}
+								{option.email}
 							</Typography>
 						</Grid>
 					</Grid>
-				);
-			}}
-		/>
-	);
+				)}
+			/>
+		);
+	}
+
+	_handleInputChange = (query) => {
+		this.setState({ query });
+	};
+
+	_handlePagination = (e, shownResults) => {
+		const { query } = this.state;
+		const cachedQuery = this._cache[query];
+		if (cachedQuery.options.length > shownResults || cachedQuery.options.length === cachedQuery.total_count) {
+			return;
+		}
+
+		this.setState({ isLoading: true });
+
+		const page = cachedQuery.page + 1;
+
+		this.makeAndHandleRequest(query, page).then((resp) => {
+			const options = cachedQuery.options.concat(resp.options);
+			this._cache[query] = { ...cachedQuery, options, page };
+			this.setState({
+				isLoading: false,
+				options,
+			});
+		});
+	};
+
+	_handleSearch = (query) => {
+		console.log(query, '-------------');
+		if (this._cache[query]) {
+			this.setState({ options: this._cache[query].options });
+			return;
+		}
+
+		this.setState({ isLoading: true });
+		this.makeAndHandleRequest(query).then((resp) => {
+			this._cache[query] = { ...resp, page: 1 };
+			this.setState({
+				isLoading: false,
+				options: resp.options,
+			});
+		});
+	};
 }

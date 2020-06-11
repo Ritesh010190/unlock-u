@@ -10,13 +10,13 @@ export const request = async (path, data, method) => {
 	let headers = {};
 	if (loginRequired) {
 		headers = {
-		'Content-Type': 'application/json',
-		'Authorization': `Bearer ${tokenId}`,
-		'controlerheader': `${tokenId}`
+			'Content-Type': 'application/json',
+			Authorization: `Bearer ${tokenId}`,
+			controlerheader: `${tokenId}`,
 		};
 	} else {
 		headers = {
-		'Content-Type': 'application/json'
+			'Content-Type': 'application/json',
 		};
 	}
 
@@ -24,7 +24,7 @@ export const request = async (path, data, method) => {
 		method,
 		url: path,
 		headers: headers,
-		data
+		data,
 	});
 };
 
