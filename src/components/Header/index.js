@@ -39,7 +39,7 @@ export default function Header(props) {
 						<PrimarySearch {...props} />
 					</div>
 					<nav className='main-nav' aria-label='Main'>
-						<MainNavigation />
+						<MainNavigation {...props} />
 					</nav>
 					<div className='header-right'>
 						<TenureNavigation {...props} />

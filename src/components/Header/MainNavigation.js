@@ -1,24 +1,46 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { MenuList, MenuItem } from '@material-ui/core';
+import React, { useEffect } from 'react';
+import { MenuList, MenuItem, Link } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
+import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE } from '../../config/app-url';
 
-export default function MainNavigation() {
+export default function MainNavigation(props) {
+	const { currentRoute, updateRoute, location } = props;
+	const history = useHistory();
+
+	useEffect(() => {
+		const path = location && location.pathname ? location.pathname : '';
+		updateRoute(path);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	const updateCurrentRoute = (e, route) => {
+		updateRoute(route);
+		e.preventDefault();
+		history.push(route);
+	};
+
 	return (
 		<MenuList>
-			<MenuItem className='home active'>
-				<Link to={'/unlock-me'}>Home</Link>
+			<MenuItem
+				className={`home ${currentRoute === HOME ? 'active' : ''}`}
+				onClick={(e) => updateCurrentRoute(e, HOME)}
+			>
+				<Link>Home</Link>
+			</MenuItem>
+			<MenuItem className={currentRoute === MY_GOAL ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
+				<Link>My Goals</Link>
+			</MenuItem>
+			<MenuItem
+				className={currentRoute === ALIGNMENT_MAP ? 'active' : ''}
+				onClick={(e) => updateCurrentRoute(e, ALIGNMENT_MAP)}
+			>
+				<Link>Alignment Map</Link>
 			</MenuItem>
 			<MenuItem>
-				<Link to={'/my-goal'}>My Goals</Link>
+				<Link>Feedback</Link>
 			</MenuItem>
-			<MenuItem>
-				<Link to={'/alignment-map'}>Alignment Map</Link>
-			</MenuItem>
-			<MenuItem>
-				<Link to={'/#'}>Feedback</Link>
-			</MenuItem>
-			<MenuItem>
-				<Link to={'/people'}>People</Link>
+			<MenuItem className={currentRoute === PEOPLE ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, PEOPLE)}>
+				<Link>People</Link>
 			</MenuItem>
 		</MenuList>
 	);

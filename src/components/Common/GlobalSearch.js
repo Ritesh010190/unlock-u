@@ -85,7 +85,6 @@ export default class GlobalSearch extends React.Component {
 	};
 
 	_handleSearch = (query) => {
-		console.log(query, '-------------');
 		if (this._cache[query]) {
 			this.setState({ options: this._cache[query].options });
 			return;

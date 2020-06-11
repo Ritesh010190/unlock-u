@@ -15,7 +15,7 @@ export default function AppRoutes() {
 		return (
 			<Fragment>
 				<div className='wrapper'>
-					<Header />
+					<Header {...props} />
 					{props.children}
 				</div>
 			</Fragment>
