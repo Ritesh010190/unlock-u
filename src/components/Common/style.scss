@@ -1,0 +1,25 @@
+/** Global search start */
+.rbt {
+
+  .rbt-input-main {
+    width: 300px;
+    border: none;
+  }
+
+  .rbt-menu {
+    color: #626262;
+    display: flex;
+    flex-grow: 1;
+    max-width: 100%;
+    background: #ffffff;
+    padding: 10px;
+    border: 1px solid #dddddd;
+
+    .user-detail {
+      padding: 5px;
+      color: #626262;
+    }
+  }
+}
+
+/** Global search end */

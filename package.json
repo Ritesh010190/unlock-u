@@ -40,6 +40,7 @@
     "normalizr": "^3.3.0",
     "prop-types": "^15.7.2",
     "react": "^16.8.6",
+    "react-bootstrap-typeahead": "^5.0.0-rc.3",
     "react-dom": "^16.8.6",
     "react-i18next": "^11.5.0",
     "react-redux": "^7.0.2",

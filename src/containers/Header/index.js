@@ -1,7 +1,7 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { searchEmployee } from '../../action/search';
 import { fetchNotification, readNotification, deleteNotification } from '../../action/notification';
+import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
@@ -17,7 +17,7 @@ const mapStateToProps = (state) => {
 		listNotificationError: state.notificationReducer.listNotificationError,
 
 		readNotificationSuccess: state.notificationReducer.readNotificationSuccess,
-		deleteNotificationSuccess: state.notificationReducer.deleteNotificationSuccess
+		deleteNotificationSuccess: state.notificationReducer.deleteNotificationSuccess,
 	};
 };
 
@@ -25,7 +25,11 @@ const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
 			searchEmployee,
-			fetchNotification, readNotification, deleteNotification
+			fetchNotification,
+			readNotification,
+			deleteNotification,
+			searchCompleted,
+			searchFailed,
 		},
 		dispatch
 	);
