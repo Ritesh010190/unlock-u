@@ -1,6 +1,6 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { searchEmployee } from '../../action/search';
+import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
@@ -17,6 +17,8 @@ const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
 			searchEmployee,
+			searchCompleted,
+			searchFailed,
 		},
 		dispatch
 	);
