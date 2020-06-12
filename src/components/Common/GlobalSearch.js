@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AsyncTypeahead } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, Grid } from '@material-ui/core';
+import { Avatar, Typography, Grid, ClickAwayListener } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import './style.scss';
@@ -8,28 +8,27 @@ import noRecordFound from '../../images/search-placeholder.svg';
 import { MY_GOAL } from '../../config/app-url';
 
 const GlobalSearch = (props) => {
+	console.log(props, '----------->');
 	const history = useHistory();
-
+	const ref = React.createRef();
 	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
 		query: '',
+		page: 1,
 	});
 
-	let _cache = {};
-
 	const makeAndHandleRequest = async (query, page = 1) => {
-		setInitial({ ...initial, query });
+		console.log(initial, '-------');
+		setInitial({ ...initial, isLoading: true });
+
+		if (!query) {
+			query = ref.current.getInput().value;
+		}
 		const resp = await props.searchEmployee(query, page);
 		const { entityList, paggingInfo } = resp.data;
 		if (entityList) {
 			const options = entityList;
-			// .map((i) => ({
-			// 				avatar_url: '',
-			// 				id: i.employeeId,
-			// 				login: `${i.firstName} ${i.lastName}`,
-			// 				imagePath: i.imagePath,
-			// 			}));
 			return { options, total_count: paggingInfo.totalRecords };
 		} else {
 			return { options: [], total_count: 0 };
@@ -45,17 +44,17 @@ const GlobalSearch = (props) => {
 
 	const NoRecordFound = ({ text }) => {
 		return (
-			<Grid container alignItems='center'>
-				<Grid item xs={12} justify={'center'}>
+			<Grid container alignItems='center' justify={'center'}>
+				<Grid item xs={12}>
 					{'OOPS!'}
 				</Grid>
-				<Grid item xs={12} justify={'center'}>
+				<Grid item xs={12}>
 					{'No Record Found'}
 				</Grid>
-				<Grid item xs={12} justify={'center'}>
+				<Grid item xs={12}>
 					{text}
 				</Grid>
-				<Grid item xs={12} justify={'center'}>
+				<Grid item xs={12}>
 					<img alt={'No Record Found'} src={noRecordFound} />
 				</Grid>
 			</Grid>
@@ -64,20 +63,16 @@ const GlobalSearch = (props) => {
 
 	const _handlePagination = (e, shownResults) => {
 		const { query } = initial;
-		console.log(initial, query);
-		const cachedQuery = _cache[query];
-		console.log(cachedQuery);
-		if (cachedQuery.options.length > shownResults || cachedQuery.options.length === cachedQuery.total_count) {
+		console.log(initial, ref.current.getInput().value);
+		if (initial.options.length > shownResults || initial.options.length === initial.totalCount) {
 			return;
 		}
 
-		setInitial({ ...initial, isLoading: true });
-
-		const page = cachedQuery.page + 1;
+		const page = initial.page + 1;
+		setInitial({ ...initial, isLoading: true, page });
 
 		makeAndHandleRequest(query, page).then((resp) => {
-			const options = cachedQuery.options.concat(resp.options);
-			_cache[query] = { ...cachedQuery, options, page };
+			const options = initial.options.concat(resp.options);
 			setInitial({
 				...initial,
 				isLoading: false,
@@ -86,21 +81,13 @@ const GlobalSearch = (props) => {
 		});
 	};
 
-	const _handleSearch = (query) => {
-		if (_cache[query]) {
-			setInitial({ ...initial, options: _cache[query].options });
-			return;
-		}
-
-		setInitial({ ...initial, isLoading: true });
-		makeAndHandleRequest(query).then((resp) => {
-			_cache[query] = { ...resp, page: 1 };
-			console.log(_cache[query]);
-			setInitial({
-				...initial,
-				isLoading: false,
-				options: resp.options,
-			});
+	const _handleSearch = async (query) => {
+		console.log(query);
+		const resp = await makeAndHandleRequest(query);
+		setInitial({
+			...initial,
+			isLoading: false,
+			options: resp.options,
 		});
 	};
 
@@ -110,36 +97,44 @@ const GlobalSearch = (props) => {
 		history.push(MY_GOAL);
 	};
 
+	const handleClickAway = (e) => {
+		ref.current.clear();
+	};
+
 	return (
-		<AsyncTypeahead
-			id='async-pagination-example'
-			delay={200}
-			placeholder='Search Employee(s)'
-			isLoading={initial.isLoading}
-			labelKey={(option) => `${option.firstName} ${option.lastName}`}
-			onSearch={_handleSearch}
-			options={initial.options}
-			minLength={0}
-			maxResults={4}
-			paginate
-			onPaginate={_handlePagination}
-			onChange={_handleOnChange}
-			searchText={'Searching...'}
-			renderMenuItemChildren={(option, props) => (
-				<Grid container alignItems='center'>
-					<Grid item>
-						{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+		<ClickAwayListener onClickAway={handleClickAway}>
+			<AsyncTypeahead
+				id='async-pagination-example'
+				paginate
+				ref={ref}
+				delay={500}
+				minLength={0}
+				maxResults={4}
+				onPaginate={_handlePagination}
+				onChange={_handleOnChange}
+				onSearch={_handleSearch}
+				placeholder='Search Employee(s)'
+				isLoading={initial.isLoading}
+				options={initial.options}
+				emptyLabel={<NoRecordFound text={''} />}
+				promptText={<NoRecordFound text={'It seems you need to type'} />}
+				labelKey={(option) => `${option.firstName} ${option.lastName}`}
+				renderMenuItemChildren={(option, props) => (
+					<Grid container alignItems='center'>
+						<Grid item>
+							{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+						</Grid>
+						<Grid item xs className='user-detail'>
+							<span key={option.employeeId}>{`${option.firstName} ${option.lastName}`}</span>
+							<Typography variant='body2' color='textSecondary'>
+								{option.employeeId}
+							</Typography>
+						</Grid>
 					</Grid>
-					<Grid item xs className='user-detail'>
-						<span key={option.employeeId}>{`${option.firstName} ${option.lastName}`}</span>
-						<Typography variant='body2' color='textSecondary'>
-							{option.employeeId}
-						</Typography>
-					</Grid>
-				</Grid>
-			)}
-			useCache={false}
-		/>
+				)}
+				useCache={false}
+			/>
+		</ClickAwayListener>
 	);
 };
 
