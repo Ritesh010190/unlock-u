@@ -1,5 +1,3 @@
-export const APPID = 3;
-
 export const getTime = (time = new Date()) => {
     time = time + "Z";
 

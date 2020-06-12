@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import { Badge, Box, IconButton, Drawer, ListItemText, Typography, Tabs, Tab, List, ListItem } from '@material-ui/core';
+import { Badge, Box, IconButton, Drawer, ListItemText, Typography, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
 import { NotificationIcon, RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { APPID, getTime} from '../../config/utils';
+import { getTime } from '../../config/utils';
+import { APPID } from '../../config/constant';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -114,7 +115,23 @@ export default function Notification(props) {
 											style={{ cursor: 'pointer' }}
 											className={item.isRead === false ? 'unread-background' : ''}
 										>
-											<ListItemText primary={<div dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} />
+											{ item.imagePath ? (
+												<Avatar src={item.imagePath} />
+											) : (
+												<Avatar>
+													{
+														`${item.firstName ? item.firstName.charAt(0) : ''}${
+															item.lastName ? item.lastName.charAt(0) : ''
+														}`}
+												</Avatar>
+											)}
+											<ListItemText>
+												<Typography component='div'>{item.notificationsMessage}</Typography>
+											</ListItemText>
+											<Typography component="p">
+                                                {getTime(item.createdOn)}
+                                            </Typography>
+											{/* <ListItemText primary={<div dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} /> */}
 										</ListItem>
 									))
 								) : (
