@@ -1,102 +1,141 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AsyncTypeahead } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, Grid } from '@material-ui/core';
+import { Avatar, Typography, Grid, ClickAwayListener } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import './style.scss';
+import noRecordFound from '../../images/search-placeholder.svg';
+import { MY_GOAL } from '../../config/app-url';
 
-export default class GlobalSearch extends React.Component {
-	state = {
+const GlobalSearch = (props) => {
+	console.log(props, '----------->');
+	const history = useHistory();
+	const ref = React.createRef();
+	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
 		query: '',
-	};
+		page: 1,
+	});
 
-	_cache = {};
+	const makeAndHandleRequest = async (query, page = 1) => {
+		console.log(initial, '-------');
+		setInitial({ ...initial, isLoading: true });
 
-	async makeAndHandleRequest(query, page = 1) {
-		const resp = await this.props.searchEmployee(query);
-		const { entityList, total_count } = resp.data;
-		const options = entityList.map((i) => ({
-			avatar_url: '',
-			id: i.employeeId,
-			login: `${i.firstName} ${i.lastName}`,
-			email: i.emailId,
-		}));
-		return { options, total_count };
-	}
-
-	getUserName = (userObj) => {
-		const user = userObj.split(' ');
-		if (user && user[0] && user[1]) {
-			return `${user[0].charAt(0)}${user[1].charAt(0)}`;
+		if (!query) {
+			query = ref.current.getInput().value;
 		}
-		return user && user[0] ? user[0].slice(2) : '';
+		const resp = await props.searchEmployee(query, page);
+		const { entityList, paggingInfo } = resp.data;
+		if (entityList) {
+			const options = entityList;
+			return { options, total_count: paggingInfo.totalRecords };
+		} else {
+			return { options: [], total_count: 0 };
+		}
 	};
 
-	render() {
+	const getUserName = ({ firstName, lastName }) => {
+		if (firstName && lastName) {
+			return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+		}
+		return firstName ? firstName.slice(2) : '';
+	};
+
+	const NoRecordFound = ({ text }) => {
 		return (
-			<AsyncTypeahead
-				id='async-pagination-example'
-				placeholder='Search Employee(s)'
-				isLoading={this.state.isLoading}
-				labelKey={(option) => `${option.login}`}
-				onSearch={this._handleSearch}
-				options={this.state.options}
-				renderMenuItemChildren={(option) => (
-					<Grid container alignItems='center'>
-						<Grid item>
-							<Avatar>{this.getUserName(option.login)}</Avatar>
-						</Grid>
-						<Grid item xs className='user-detail'>
-							<span key={option.id}>{option.login}</span>
-							<Typography variant='body2' color='textSecondary'>
-								{option.email}
-							</Typography>
-						</Grid>
-					</Grid>
-				)}
-			/>
+			<Grid container alignItems='center' justify={'center'}>
+				<Grid item xs={12}>
+					{'OOPS!'}
+				</Grid>
+				<Grid item xs={12}>
+					{'No Record Found'}
+				</Grid>
+				<Grid item xs={12}>
+					{text}
+				</Grid>
+				<Grid item xs={12}>
+					<img alt={'No Record Found'} src={noRecordFound} />
+				</Grid>
+			</Grid>
 		);
-	}
-
-	_handleInputChange = (query) => {
-		this.setState({ query });
 	};
 
-	_handlePagination = (e, shownResults) => {
-		const { query } = this.state;
-		const cachedQuery = this._cache[query];
-		if (cachedQuery.options.length > shownResults || cachedQuery.options.length === cachedQuery.total_count) {
+	const _handlePagination = (e, shownResults) => {
+		const { query } = initial;
+		console.log(initial, ref.current.getInput().value);
+		if (initial.options.length > shownResults || initial.options.length === initial.totalCount) {
 			return;
 		}
 
-		this.setState({ isLoading: true });
+		const page = initial.page + 1;
+		setInitial({ ...initial, isLoading: true, page });
 
-		const page = cachedQuery.page + 1;
-
-		this.makeAndHandleRequest(query, page).then((resp) => {
-			const options = cachedQuery.options.concat(resp.options);
-			this._cache[query] = { ...cachedQuery, options, page };
-			this.setState({
+		makeAndHandleRequest(query, page).then((resp) => {
+			const options = initial.options.concat(resp.options);
+			setInitial({
+				...initial,
 				isLoading: false,
 				options,
 			});
 		});
 	};
 
-	_handleSearch = (query) => {
-		if (this._cache[query]) {
-			this.setState({ options: this._cache[query].options });
-			return;
-		}
-
-		this.setState({ isLoading: true });
-		this.makeAndHandleRequest(query).then((resp) => {
-			this._cache[query] = { ...resp, page: 1 };
-			this.setState({
-				isLoading: false,
-				options: resp.options,
-			});
+	const _handleSearch = async (query) => {
+		console.log(query);
+		const resp = await makeAndHandleRequest(query);
+		setInitial({
+			...initial,
+			isLoading: false,
+			options: resp.options,
 		});
 	};
-}
+
+	const _handleOnChange = (event) => {
+		console.log(props);
+		props.updateRoute(MY_GOAL);
+		history.push(MY_GOAL);
+	};
+
+	const handleClickAway = (e) => {
+		ref.current.clear();
+	};
+
+	return (
+		<ClickAwayListener onClickAway={handleClickAway}>
+			<AsyncTypeahead
+				id='async-pagination-example'
+				paginate
+				ref={ref}
+				delay={500}
+				minLength={0}
+				maxResults={4}
+				onPaginate={_handlePagination}
+				onChange={_handleOnChange}
+				onSearch={_handleSearch}
+				placeholder='Search Employee(s)'
+				isLoading={initial.isLoading}
+				options={initial.options}
+				emptyLabel={<NoRecordFound text={''} />}
+				promptText={<NoRecordFound text={'It seems you need to type'} />}
+				labelKey={(option) => `${option.firstName} ${option.lastName}`}
+				renderMenuItemChildren={(option, props) => (
+					<Grid container alignItems='center'>
+						<Grid item>
+							{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+						</Grid>
+						<Grid item xs className='user-detail'>
+							<span key={option.employeeId}>{`${option.firstName} ${option.lastName}`}</span>
+							<Typography variant='body2' color='textSecondary'>
+								{option.employeeId}
+							</Typography>
+						</Grid>
+					</Grid>
+				)}
+				useCache={false}
+			/>
+		</ClickAwayListener>
+	);
+};
+
+export default GlobalSearch;
