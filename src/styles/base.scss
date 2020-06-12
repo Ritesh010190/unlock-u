@@ -77,6 +77,7 @@ body{
   }
   .MuiTypography-body1{
     font-size: $fontSize;
+    color: $color3;
   }
 }
 
@@ -162,6 +163,7 @@ body{
         position: relative;
         margin-top: 1.65em;
           &::before {
+            @include border-radius(3px);
             width: 18px;
             height: 18px;
             content: "";
@@ -171,7 +173,6 @@ body{
             top: -9px;
             transform: translateX(-50%);
             background: #fff;
-            border-radius: 3px;
             transform: rotate(45deg);
         }
         ul{
@@ -287,6 +288,7 @@ body{
 .tenure-drawer{
   z-index:9999!important;
   .MuiDrawer-paper{
+    @include border-radius(6px);
     width:260px;
     left:auto;
     box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
@@ -306,16 +308,53 @@ body{
         display:none;
       }
       &:hover{
-        background: rgba(57, 163, 250, 0.15);
+        .MuiExpansionPanelSummary-root{
+          background: rgba(57, 163, 250, 0.15);
+        }        
+        .MuiExpansionPanelSummary-content{
+          p{
+            color:$color1;
+          }
+        }
+        .MuiExpansionPanelSummary-expandIcon{
+          svg{
+            path{
+              fill: $color1;
+            }
+          }
+        }
+      }
+      .MuiCollapse-entered{
+        border-bottom: 1px solid rgba(215, 215, 215, 0.5);
+      }      
+      .MuiExpansionPanelDetails-root{
+        padding: 0;        
+        nav{
+          width: 100%;
+          padding:0;
+          .MuiListItem-button{
+            padding:0.25em 1em 0.25em 3em;
+            &:hover{
+              background: none;
+              .MuiTypography-body1{
+                color: $color1;
+              }
+            }
+          }
+        }
       }
       .MuiExpansionPanelSummary-root{
-        border-bottom: 1px solid rgba(161, 171, 185, 0.3);
+        border-bottom: 1px solid rgba(215, 215, 215, 0.5);
         &.Mui-expanded{
           min-height: 48px;
+          background: rgba(57, 163, 250, 0.15);
         }
         .MuiExpansionPanelSummary-content{
           &.Mui-expanded{
             margin: 12px 0;
+            p{
+              color:$color1;
+            }
           }
         }
       }
@@ -325,7 +364,12 @@ body{
       margin-left: -12px;
       order:-1;
       &.Mui-expanded{
-        transform: rotate(90deg);     
+        transform: rotate(90deg);
+        svg{
+          path{
+            fill: $color1;
+          }
+        }
       }
     }
   }

@@ -26,6 +26,9 @@ export default function Header(props) {
 			setOpen(false);
 		}
 	};
+	const handleDrawerClose = () => {
+		setOpen(false);
+	}
 
 	return (
 		<Fragment>
@@ -56,7 +59,13 @@ export default function Header(props) {
 					</div>
 				</Toolbar>
 			</AppBar>
-			<Drawer className='drawer-nav' anchor='left' open={open}>
+			<Drawer
+				className='drawer-nav'
+				anchor='left'
+				open={open}
+				onEscapeKeyDown={handleDrawerClose}
+				onBackdropClick={handleDrawerClose}
+			>
 				<DrawerList />
 			</Drawer>
 		</Fragment>
