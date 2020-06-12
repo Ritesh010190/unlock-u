@@ -12,9 +12,9 @@ export const searchFailed = () => ({
 	type: actionTypes.SEARCH_FAILED,
 });
 
-export const searchEmployee = (searchStr) => {
+export const searchEmployee = (searchStr, page) => {
 	return (dispatch) => {
 		dispatch(searchPending());
-		return globalSearchAPI(searchStr);
+		return globalSearchAPI(searchStr, page);
 	};
 };

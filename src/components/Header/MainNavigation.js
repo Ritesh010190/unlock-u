@@ -14,8 +14,8 @@ export default function MainNavigation(props) {
 	}, []);
 
 	const updateCurrentRoute = (e, route) => {
-		updateRoute(route);
 		e.preventDefault();
+		updateRoute(route);
 		history.push(route);
 	};
 
