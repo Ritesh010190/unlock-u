@@ -1,6 +1,5 @@
 import React, { useState, Fragment } from 'react';
-import { MobileStepper, Typography, Button, Drawer, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, List, ListItem, ListItemText } from '@material-ui/core';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
+import { ClickAwayListener, MobileStepper, Typography, Button, Drawer, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, List, ListItem, ListItemText } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon, ExpandLessIcon } from '../../config/svg/TenureSvg';
 
 const tenureSteps = [
@@ -57,11 +56,17 @@ const TenureStepper = (props) => {
 
 export default function TenureNavigation(props) {
     const [openTenureList, setOpenTenureList] = useState(false);
+    const [expanded, setExpanded] = useState(false);
 
     const handleTenureList = () => {
         setOpenTenureList(true);
     }
-
+    const handleChange = (panel) => (event, isExpanded) => {
+        setExpanded(isExpanded ? panel : false);
+    };
+    const handleDrawerClose = () => {
+        setOpenTenureList(false);
+    }
     return (
         <div className="tenure-navigation">
             <TenureStepper handleTenureList={handleTenureList} />
@@ -69,11 +74,14 @@ export default function TenureNavigation(props) {
                 className="tenure-drawer"
                 anchor="top"
                 open={openTenureList}
+                onEscapeKeyDown={handleDrawerClose}
+                onBackdropClick={handleDrawerClose}
             >
+                <TenureStepper handleTenureList={handleTenureList} />
                 <div className="tenure-list">
-                    <ExpansionPanel>
+                    <ExpansionPanel expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
                         <ExpansionPanelSummary
-                            expandIcon={<ExpandMoreIcon />}
+                            expandIcon={<RightArrowIcon />}
                             aria-controls="panel1a-content"
                             id="panel1a-header"
                         >
@@ -96,9 +104,9 @@ export default function TenureNavigation(props) {
                             </List>
                         </ExpansionPanelDetails>
                     </ExpansionPanel>
-                    <ExpansionPanel>
+                    <ExpansionPanel expanded={expanded === 'panel2'} onChange={handleChange('panel2')}>
                         <ExpansionPanelSummary
-                            expandIcon={<ExpandMoreIcon />}
+                            expandIcon={<RightArrowIcon />}
                             aria-controls="panel2a-content"
                             id="panel2a-header">
                             <Typography>Year 2019</Typography>
@@ -120,9 +128,9 @@ export default function TenureNavigation(props) {
                             </List>
                         </ExpansionPanelDetails>
                     </ExpansionPanel>
-                    <ExpansionPanel>
+                    <ExpansionPanel expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
                         <ExpansionPanelSummary
-                            expandIcon={<ExpandMoreIcon />}
+                            expandIcon={<RightArrowIcon />}
                             aria-controls="panel3a-content"
                             id="panel3a-header"
                         >
