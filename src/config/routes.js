@@ -16,7 +16,9 @@ export default function AppRoutes() {
 			<Fragment>
 				<div className='wrapper'>
 					<Header {...props} />
-					{props.children}
+					<main role="main" className="main-wrapper">
+						{props.children}
+					</main>
 				</div>
 			</Fragment>
 		);
@@ -30,13 +32,13 @@ export default function AppRoutes() {
 				getLocalStorageItem('userDetail') ? (
 					<Component {...props} />
 				) : (
-					<Redirect
-						to={{
-							pathname: '/',
-							state: { from: props.location },
-						}}
-					/>
-				)
+						<Redirect
+							to={{
+								pathname: '/',
+								state: { from: props.location },
+							}}
+						/>
+					)
 			}
 		/>
 	);

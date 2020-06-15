@@ -1,0 +1,27 @@
+$color1: #39A3FA;
+
+$color2: #A1ABB9;
+$color2Light1: lighten($color1, 15%);
+$color2Light2: lighten($color1, 40%);
+$color2Light3: lighten($color2, 50%);
+$color3: #626262;
+$color4: #FFE55A;
+
+
+$backgroundColor1: #FFFFFF;
+$backgroundColor2: #EEF5FF;
+
+$fontFamily: 'Roboto', sans-serif;
+$fontSize: 14px;
+$fontWeight: normal;
+
+$fullWidth: 100%;
+$headerHeight: 64px;
+
+$heading2FontSize: 26px;
+
+@mixin border-radius($radius) {  
+  -webkit-border-radius: $radius;  
+  -moz-border-radius: $radius;  
+  border-radius: $radius;  
+}
