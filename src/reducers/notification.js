@@ -15,20 +15,20 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				listNotificationPending: true,
-				listNotificationSuccess: false,
+				listNotificationSuccess: false
 			};
 		case actionTypes.FETCH_NOTIFICATION_SUCCESS:
 			return {
 				...state,
 				listNotificationPending: false,
 				listNotificationSuccess: true,
-				listNotificationResult: action.payload.entity,
+				listNotificationResult: action.payload.entity
 			};
 		case actionTypes.FETCH_NOTIFICATION_FAILED:
 			return {
 				...state,
 				listNotificationPending: false,
-				listNotificationSuccess: true,
+				listNotificationSuccess: false,
 				listNotificationError: action.payload.messageList,
 			};
 
