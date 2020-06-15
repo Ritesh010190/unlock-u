@@ -9,7 +9,8 @@ import AlignmentMap from '../containers/AlignmentMap';
 import People from '../containers/People';
 import { getLocalStorageItem } from '../services/StorageService';
 
-export default function AppRoutes() {
+export default function AppRoutes(props) {
+	console.log(props);
 	/** render route with header */
 	const RenderRoute = (props) => {
 		return (
@@ -43,9 +44,11 @@ export default function AppRoutes() {
 		/>
 	);
 
+	const SignInComponent = () => <SignIn {...props} />;
+
 	return (
 		<Switch>
-			<Route path='/' exact component={SignIn} />
+			<Route path='/' exact component={SignInComponent} />
 			<Route path='/unauthorized' exact />
 			<RenderRoute>
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />

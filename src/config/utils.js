@@ -21,3 +21,30 @@ export const getTime = (time = new Date()) => {
     //const dte = new Date(date);
     //return dte.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
+
+export const getTenure = () => {
+
+    let now = new Date();
+    let currentYear = now.getFullYear();
+    const yearArray = {
+        [currentYear]: [
+            { label: 'Q1 '+currentYear },
+            { label: 'Q2 '+currentYear },
+            { label: 'Q3 '+currentYear },
+            { label: 'Q4 '+currentYear }
+        ],
+        [currentYear - 1]: [
+            { label: 'Q1 '+(currentYear-1) },
+            { label: 'Q2 '+(currentYear-1) },
+            { label: 'Q3 '+(currentYear-1) },
+            { label: 'Q4 '+(currentYear-1) }
+        ],
+        [currentYear - 2]: [
+            { label: 'Q1 '+(currentYear-2) },
+            { label: 'Q2 '+(currentYear-2) },
+            { label: 'Q3 '+(currentYear-2) },
+            { label: 'Q4 '+(currentYear-2) }
+        ],
+    };
+    return yearArray;
+}

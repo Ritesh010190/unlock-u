@@ -1,4 +1,5 @@
 import { connect } from 'react-redux';
+
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { sigInAction } from '../../action/signin';
@@ -16,7 +17,7 @@ const mapStateToProps = (state) => {
 const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
-			sigInAction
+			sigInAction,
 		},
 		dispatch
 	);

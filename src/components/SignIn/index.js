@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
 import { Button, FormControl, TextField, Paper, InputLabel, CircularProgress } from '@material-ui/core';
-import * as LOGIN_FORM from '../../config/locales/en/translation.json';
 
 class SignIn extends Component {
 	constructor(props) {
 		super(props);
+		this.props = props;
 		this.state = {
 			username: '',
 			password: '',
@@ -89,13 +89,15 @@ class SignIn extends Component {
 	};
 
 	render() {
+		const { t } = this.props;
+
 		return (
 			<section className='sign-in-area'>
 				<Paper className='login-form'>
 					<form onSubmit={this.submitForm}>
 						<FormControl variant='outlined' style={{ width: '100%' }}>
 							<InputLabel shrink>
-								{LOGIN_FORM.emailPlaceholder}
+								{t('emailPlaceholder')}
 								<em>*</em>
 							</InputLabel>
 							<TextField
@@ -106,16 +108,14 @@ class SignIn extends Component {
 								name='email'
 								onChange={(e) => this.handleValue(e)}
 							/>
-							{this.state.username && !this.state.isEmailValid && (
-								<p className='textError'>{LOGIN_FORM.emailInvalid}</p>
-							)}
+							{this.state.username && !this.state.isEmailValid && <p className='textError'>{t('emailInvalid')}</p>}
 							{this.state.username && this.state.isEmailValid && this.state.messageList.userName && (
 								<p className='textError'>{this.state.messageList.userName}</p>
 							)}
 						</FormControl>
 						<FormControl variant='outlined' style={{ width: '100%' }}>
 							<InputLabel shrink>
-								{LOGIN_FORM.passwordPlaceholder}
+								{t('passwordPlaceholder')}
 								<em>*</em>
 							</InputLabel>
 							<TextField
@@ -127,7 +127,7 @@ class SignIn extends Component {
 								onChange={(e) => this.handleValue(e)}
 							/>
 							{this.state.password && !this.state.isPasswordValid && (
-								<p className='textError'>{LOGIN_FORM.passwordInvalid}</p>
+								<p className='textError'>{t('passwordInvalid')}</p>
 							)}
 							{this.state.password && !this.state.isPasswordValid && this.state.messageList.password && (
 								<p className='textError'>{this.state.messageList.password}</p>

@@ -1,26 +1,18 @@
-import React, { useState, Fragment } from 'react';
-import { ClickAwayListener, MobileStepper, Typography, Button, Drawer, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, List, ListItem, ListItemText } from '@material-ui/core';
-import { LeftArrowIcon, RightArrowIcon, ExpandLessIcon } from '../../config/svg/TenureSvg';
+import React, { useState } from 'react';
+import { MobileStepper, Typography, Button, Drawer, ExpansionPanel, ExpansionPanelSummary, 
+    ExpansionPanelDetails, List, ListItem, ListItemText } from '@material-ui/core';
+import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
+import { getTenure } from '../../config/utils';
 
-const tenureSteps = [
-    {
-        label: 'Q1 2020',
-    },
-    {
-        label: 'Q2 2020',
-    },
-    {
-        label: 'Q3 2020',
-    },
-    {
-        label: 'Q4 2020',
-    },
-];
+
 
 const TenureStepper = (props) => {
 
+    let currentYear = new Date().getFullYear();
+    const tenures = getTenure();
+
     const [activeStep, setActiveStep] = useState(0);
-    const maxSteps = tenureSteps.length;
+    const maxSteps = tenures[currentYear].length;
     const theme = '';
     const handleNext = () => {
         setActiveStep((prevActiveStep) => prevActiveStep + 1);
@@ -32,7 +24,7 @@ const TenureStepper = (props) => {
     return (
         <div className="tenure-stepper">
             <Button variant="contained" className="tenure-stepper-text" onClick={props.handleTenureList}>
-                {tenureSteps[activeStep].label}
+                { tenures[currentYear][activeStep].label }
             </Button>
             <MobileStepper
                 steps={maxSteps}
@@ -55,6 +47,9 @@ const TenureStepper = (props) => {
 }
 
 export default function TenureNavigation(props) {
+
+    const tenures = getTenure();
+    console.log('tenures', tenures);
     const [openTenureList, setOpenTenureList] = useState(false);
     const [expanded, setExpanded] = useState(false);
 
@@ -79,80 +74,31 @@ export default function TenureNavigation(props) {
             >
                 <TenureStepper handleTenureList={handleTenureList} />
                 <div className="tenure-list">
-                    <ExpansionPanel expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
-                        <ExpansionPanelSummary
-                            expandIcon={<RightArrowIcon />}
-                            aria-controls="panel1a-content"
-                            id="panel1a-header"
-                        >
-                            <Typography>Year 2020</Typography>
-                        </ExpansionPanelSummary>
-                        <ExpansionPanelDetails>
-                            <List component="nav" aria-label="tenure list">
-                                <ListItem button>
-                                    <ListItemText primary="Q4 2020" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q3 2020" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q2 2020" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q1 2020" />
-                                </ListItem>
-                            </List>
-                        </ExpansionPanelDetails>
-                    </ExpansionPanel>
-                    <ExpansionPanel expanded={expanded === 'panel2'} onChange={handleChange('panel2')}>
-                        <ExpansionPanelSummary
-                            expandIcon={<RightArrowIcon />}
-                            aria-controls="panel2a-content"
-                            id="panel2a-header">
-                            <Typography>Year 2019</Typography>
-                        </ExpansionPanelSummary>
-                        <ExpansionPanelDetails>
-                            <List component="nav" aria-label="tenure list">
-                                <ListItem button>
-                                    <ListItemText primary="Q4 2019" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q3 2019" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q2 2019" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q1 2019" />
-                                </ListItem>
-                            </List>
-                        </ExpansionPanelDetails>
-                    </ExpansionPanel>
-                    <ExpansionPanel expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
-                        <ExpansionPanelSummary
-                            expandIcon={<RightArrowIcon />}
-                            aria-controls="panel3a-content"
-                            id="panel3a-header"
-                        >
-                            <Typography>Year 2018</Typography>
-                        </ExpansionPanelSummary>
-                        <ExpansionPanelDetails>
-                            <List component="nav" aria-label="tenure list">
-                                <ListItem button>
-                                    <ListItemText primary="Q4 2018" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q3 2018" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q2 2018" />
-                                </ListItem>
-                                <ListItem button>
-                                    <ListItemText primary="Q1 2018" />
-                                </ListItem>
-                            </List>
-                        </ExpansionPanelDetails>
-                    </ExpansionPanel>
+                    {
+                        tenures && Object.keys(tenures).map((keys, idx) => (
+                            <ExpansionPanel expanded={expanded === keys} onChange={handleChange(keys)}>
+                                <ExpansionPanelSummary
+                                    expandIcon={<RightArrowIcon />}
+                                    aria-controls="panel1a-content"
+                                    id="panel1a-header"
+                                    key={keys}
+                                >
+                                    <Typography>Year {keys}</Typography>
+                                </ExpansionPanelSummary>
+                                <ExpansionPanelDetails>
+                                    <List component="nav" aria-label="tenure list">
+                                    {
+                                        tenures[keys].map((quarter, idx) => (
+                                            <ListItem button>
+                                                <ListItemText primary={quarter.label} />
+                                            </ListItem>
+                                        ))
+                                    }
+                                    </List>
+                                </ExpansionPanelDetails>
+                            </ExpansionPanel>
+                        ))
+                    }
                 </div>
             </Drawer>
         </div>
