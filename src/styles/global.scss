@@ -25,3 +25,35 @@ $heading2FontSize: 26px;
   -moz-border-radius: $radius;  
   border-radius: $radius;  
 }
+input{
+  font-family: $fontFamily;
+}
+input::-webkit-input-placeholder {
+  color: $color2;
+}
+::-moz-placeholder {
+  color: $color2;
+}
+:-ms-input-placeholder {
+  color: $color2;
+}
+::-webkit-input-placeholder {
+  color: $color2;
+}
+::placeholder {
+  color: $color2;
+}
+
+.MuiBadge-badge{
+  &:after{
+    width:4px;
+    height:4px;
+    position:absolute; 
+    left:50%;
+    top:50%;
+    transform: translate(-50%,-50%);
+    content:'';
+    background-color: $backgroundColor1;
+    @include border-radius(4px);
+  }
+}

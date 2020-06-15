@@ -3,9 +3,9 @@ import { AsyncTypeahead } from 'react-bootstrap-typeahead';
 import { Avatar, Typography, Grid, ClickAwayListener } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
-import './style.scss';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { MY_GOAL } from '../../config/app-url';
+import '../../styles/globalSearch.scss';
 
 const GlobalSearch = (props) => {
 	console.log(props, '----------->');
@@ -44,6 +44,7 @@ const GlobalSearch = (props) => {
 
 	const NoRecordFound = ({ text }) => {
 		return (
+
 			<Grid container alignItems='center' justify={'center'}>
 				<Grid item xs={12}>
 					{'OOPS!'}

@@ -189,7 +189,7 @@
             color: $color3;
             opacity: 1;
             font-weight: $fontWeight;
-            margin-left: 1.25em;
+            margin-left: 1.75em;
             &.Mui-selected{
               color: $color1;
             }
@@ -197,6 +197,46 @@
           .MuiTabs-indicator{
             height: 3px;
             background-color: $color1;
+          }
+        }
+        .MuiBox-root{
+          padding:0;
+          ul{
+            padding:1em 0;
+            li{
+              padding:1em 3.25em 1em 2em;
+              transition: all ease-in-out 0.25s;
+              &:hover{
+                box-shadow: 5px 1px 26px rgba(107, 107, 107, 0.25);
+                @include border-radius(6px);
+                .notification-delete{
+                  right:0;
+                }
+              }
+              .MuiAvatar-root{
+                width:45px;
+                height:45px;
+                margin-right:0.75em;
+              }
+              .MuiListItemText-root{
+                margin:0;
+                span{
+                  font-weight: 300;
+                }
+              }
+              .notification-delete{
+                position: absolute;
+                background: #39A3FA;
+                right: -3.25em;
+                top: 0;
+                display: flex;
+                align-items: center;
+                height: 100%;
+                width: 3.25em;
+                justify-content: center;
+                transition: all ease-in-out 0.5s;
+              }
+            }
           }
         }
       }
