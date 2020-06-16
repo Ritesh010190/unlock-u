@@ -2,40 +2,48 @@
 @import "../styles/reset.scss";
 @import "../styles/global.scss";
 
-body{
+body {
   background: $backgroundColor2;
   font-family: $fontFamily;
   font-size: $fontSize;
-  font-weight:$fontWeight;
+  font-weight: $fontWeight;
   color: $color3;
-  .drawer-nav{
-    .MuiBackdrop-root{
-      background:none;
+
+  .drawer-nav {
+    .MuiBackdrop-root {
+      background: none;
     }
-    .MuiDrawer-paper{
-      top:$headerHeight;
+
+    .MuiDrawer-paper {
+      top: $headerHeight;
       width: 229px;
-      height: calc(100vh - $headerHeight);
+      height: calc(100vh - #{$headerHeight});
       box-shadow: none;
-      .drawer-link-list{
+
+      .drawer-link-list {
         padding: 3em 0;
-        li{
+
+        li {
           padding: 0;
           font-size: $fontSize;
-          a{
+
+          a {
             padding: 1em 1em 1em 2em;
-            color:$color3;
+            color: $color3;
             width: $fullWidth;
             display: flex;
             align-items: center;
-            svg{
+
+            svg {
               margin-right: 1em;
               width: 18px;
             }
-            &:hover{
+
+            &:hover {
               color: $color1;
-              svg{
-                path{
+
+              svg {
+                path {
                   stroke: $color1;
                 }
               }
@@ -45,28 +53,31 @@ body{
       }
     }
   }
+
   .MuiButton-root,
-  .MuiIconButton-root{
+  .MuiIconButton-root {
     color: $color3;
     font-weight: $fontWeight;
   }
-  .MuiTypography-body1{
+
+  .MuiTypography-body1 {
     font-size: $fontSize;
     color: $color3;
   }
 }
 
-.main-wrapper{
-  max-width:96%;
-  margin:30px auto;
+.main-wrapper {
+  max-width: 96%;
+  margin: 30px auto;
 }
 
-.top-heading-area{
+.top-heading-area {
   padding-bottom: 1em;
-  h2{
+
+  h2 {
     font-size: $heading2FontSize;
     font-weight: 300;
     line-height: 1.25;
-    padding:0;
+    padding: 0;
   }
 }
