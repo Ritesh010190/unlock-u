@@ -74,13 +74,15 @@ export default function Notification(props) {
 		}
 	}, [deleteNotificationSuccess]);
 
+	/** fetch notification */
 	const fetchNotifications = () => {
-		if (userDetail?.employeeId) {
+		if (userDetail && userDetail.employeeId) {
 			const data = `employeeId=${userDetail.employeeId}&APPID=${APP_ID}`;
 			props.fetchNotification(data);
 		}
 	};
 
+	/** close snackbar */
 	const handleClose = () => {
 		setOpenAlert({
 			type: '',
@@ -89,6 +91,7 @@ export default function Notification(props) {
 		});
 	};
 
+	/** show snackbar */
 	const showSystemAlert = (type, message) => {
 		setOpenAlert({
 			type,
@@ -97,6 +100,7 @@ export default function Notification(props) {
 		});
 	};
 
+	/** open notification */
 	const handleNotificationOpen = () => {
 		setOpenNotification(true);
 	};
@@ -125,14 +129,17 @@ export default function Notification(props) {
 		setNotificationId(0);
 	};
 
+	/** get unread message */
 	const getUnreadCount = () => {
 		if (props.listNotificationResult) {
-			return `You have ${props.listNotificationResult.totalUnreadNotifications} unread messages`;
+			const unreadCount = props.listNotificationResult.totalUnreadNotifications || 0;
+			return `You have ${unreadCount} unread messages`;
 		}
 
 		return '';
 	};
 
+	/** read single notification */
 	const readNotifications = async (e, item) => {
 		e.preventDefault();
 		try {
@@ -145,6 +152,7 @@ export default function Notification(props) {
 		} catch (e) {}
 	};
 
+	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
 		const { listNotificationResultprops } = props;
 		return listNotificationResultprops &&
