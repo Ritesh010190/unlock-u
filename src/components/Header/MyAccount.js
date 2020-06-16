@@ -36,15 +36,15 @@ export default function MyAccount(props) {
 				{userDetail && userDetail.imagePath ? (
 					<Avatar src={userDetail.imagePath} />
 				) : (
-					<Avatar>
-						{userDetail &&
-							`${userDetail.firstName ? userDetail.firstName.charAt(0) : ''}${
+						<Avatar>
+							{userDetail &&
+								`${userDetail.firstName ? userDetail.firstName.charAt(0) : ''}${
 								userDetail.lastName ? userDetail.lastName.charAt(0) : ''
-							}`}
-					</Avatar>
-				)}
+								}`}
+						</Avatar>
+					)}
 			</IconButton>
-			<Popper open={open} anchorEl={anchorRef.current} transition disablePortal>
+			<Popper className="my-account" open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
 					<Grow
 						{...TransitionProps}

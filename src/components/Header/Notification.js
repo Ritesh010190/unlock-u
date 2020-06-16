@@ -111,7 +111,7 @@ export default function Notification(props) {
 										<ListItem
 											key={item.id}
 											style={{ cursor: 'pointer' }}
-											className={item.isRead === false ? 'unread-background' : ''}
+											className={item.isRead === false ? 'unread-message' : ''}
 										>
 											{item.imagePath ? (
 												<Avatar src={item.imagePath} />
@@ -143,7 +143,8 @@ export default function Notification(props) {
 							<List>
 								{props.listNotificationResult.getSystem && props.listNotificationResult.getSystem.length > 0 ? (
 									props.listNotificationResult.getSystem.map((item) => (
-										<ListItem key={item.id} className={item.isRead === false ? 'unread-background' : ''}>
+										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
+											<Avatar className="alert-icon-bg">!</Avatar>
 											<ListItemText primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} />
 										</ListItem>
 									))
