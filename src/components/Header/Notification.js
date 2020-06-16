@@ -133,12 +133,14 @@ export default function Notification(props) {
 		return '';
 	};
 
-	const readNotifications = async (e, id) => {
+	const readNotifications = async (e, item) => {
 		e.preventDefault();
 		try {
-			const resp = await props.readSingleNotification(id);
-			if (resp) {
-				fetchNotifications();
+			if (item.isRead) {
+				const resp = await props.readSingleNotification(item.id);
+				if (resp) {
+					fetchNotifications();
+				}
 			}
 		} catch (e) {}
 	};
@@ -182,8 +184,8 @@ export default function Notification(props) {
 							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} />
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
-							<Typography>{getUnreadCount()}</Typography>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
+								<Typography>{getUnreadCount()}</Typography>
 								{props.listNotificationResult.getMessage && props.listNotificationResult.getMessage.length > 0 ? (
 									props.listNotificationResult.getMessage.map((item) => (
 										<ListItem
@@ -192,7 +194,7 @@ export default function Notification(props) {
 											className={!item.isRead ? 'unread-message' : ''}
 										>
 											{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
-											<ListItemText onClick={(e) => readNotifications(e, item.id)}>
+											<ListItemText onClick={(e) => readNotifications(e, item)}>
 												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 												<Typography component='span'>{getTime(item.createdOn)}</Typography>
 											</ListItemText>
