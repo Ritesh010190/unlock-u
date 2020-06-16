@@ -10,10 +10,11 @@ import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function Header(props) {
 	const history = useHistory();
-	const userDetail = JSON.parse(localStorage.getItem('userDetail'));
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const token = localStorage.getItem('tokenId');
 	const [open, setOpen] = useState(false);
 

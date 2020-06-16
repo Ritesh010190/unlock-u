@@ -1,6 +1,11 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
-import { fetchNotification, readNotification, deleteNotification } from '../../action/notification';
+import {
+	fetchNotification,
+	readNotification,
+	deleteNotification,
+	readSingleNotification,
+} from '../../action/notification';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import { updateRoute, showLoader } from '../../action/common';
@@ -36,6 +41,7 @@ const mapDispatchToProps = (dispatch) =>
 			logoutAction,
 			updateRoute,
 			showLoader,
+			readSingleNotification,
 		},
 		dispatch
 	);

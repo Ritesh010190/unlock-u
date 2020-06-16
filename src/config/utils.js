@@ -34,8 +34,9 @@ export const getTenure = () => {
 };
 
 export const getUserName = ({ firstName, lastName }) => {
+	console.log(firstName, lastName);
 	if (firstName && lastName) {
 		return `${firstName.charAt(0)}${lastName.charAt(0)}`;
 	}
-	return firstName ? firstName.slice(2) : '';
+	return firstName ? firstName.slice(2) : null;
 };
