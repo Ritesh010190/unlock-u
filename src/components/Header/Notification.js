@@ -148,7 +148,7 @@ export default function Notification(props) {
 	const readNotifications = async (e, item) => {
 		e.preventDefault();
 		try {
-			if (item.isRead) {
+			if (!item.isRead) {
 				const resp = await props.readSingleNotification(item.id);
 				if (resp) {
 					fetchNotifications();
