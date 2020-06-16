@@ -1,5 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { AppBar, Toolbar, IconButton, Drawer, Typography } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 import { Logo, MenuIcon, LeftArrowIcon } from '../../config/svg/HeaderSvg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
@@ -7,18 +8,19 @@ import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
+import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
 
 export default function Header(props) {
+	const history = useHistory();
 	const userDetail = JSON.parse(localStorage.getItem('userDetail'));
 	const token = localStorage.getItem('tokenId');
+	const [open, setOpen] = useState(false);
 
 	if (!userDetail || !token) {
 		localStorage.clear();
-		props.history.push('/');
+		history.push('/');
 	}
-
-	const [open, setOpen] = useState(false);
 
 	const handleToggle = (flag) => {
 		if (flag === 1) {
@@ -29,7 +31,10 @@ export default function Header(props) {
 	};
 	const handleDrawerClose = () => {
 		setOpen(false);
-	}
+	};
+
+	const { loaderStatus } = props;
+	console.log(loaderStatus);
 
 	return (
 		<Fragment>
@@ -46,7 +51,9 @@ export default function Header(props) {
 							{open ? <LeftArrowIcon /> : <MenuIcon />}
 						</IconButton>
 						<div className='app-logo'>
-							<Typography component="h1"><Logo /></Typography>
+							<Typography component='h1'>
+								<Logo />
+							</Typography>
 						</div>
 						<PrimarySearch {...props} />
 					</div>
@@ -69,6 +76,7 @@ export default function Header(props) {
 			>
 				<DrawerList />
 			</Drawer>
+			{loaderStatus && <LinearLoader />}
 		</Fragment>
 	);
 }

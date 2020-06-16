@@ -3,11 +3,12 @@ import { bindActionCreators } from 'redux';
 import { fetchNotification, readNotification, deleteNotification } from '../../action/notification';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
-import { updateRoute } from '../../action/common';
+import { updateRoute, showLoader } from '../../action/common';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
 	return {
+		loaderStatus: state.commonReducer.loaderStatus,
 		currentRoute: state.commonReducer.currentRoute,
 		searchPending: state.searchReducer.searchPending,
 		searchResult: state.searchReducer.searchResult,
@@ -34,6 +35,7 @@ const mapDispatchToProps = (dispatch) =>
 			searchFailed,
 			logoutAction,
 			updateRoute,
+			showLoader,
 		},
 		dispatch
 	);
