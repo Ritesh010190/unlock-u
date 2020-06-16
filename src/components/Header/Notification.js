@@ -61,6 +61,7 @@ export default function Notification(props) {
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess } = props;
 
+	/** call fetch notification at initial loading */
 	useEffect(() => {
 		fetchNotifications();
 		return () => {
@@ -68,19 +69,22 @@ export default function Notification(props) {
 		};
 	}, []);
 
+	/** delete notification tracking */
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			showSystemAlert('success', 'Notification Deleted Successfully');
 		}
 	}, [deleteNotificationSuccess]);
 
+	/** fetch notification */
 	const fetchNotifications = () => {
-		if (userDetail?.employeeId) {
+		if (userDetail && userDetail.employeeId) {
 			const data = `employeeId=${userDetail.employeeId}&APPID=${APP_ID}`;
 			props.fetchNotification(data);
 		}
 	};
 
+	/** close snackbar */
 	const handleClose = () => {
 		setOpenAlert({
 			type: '',
@@ -89,6 +93,7 @@ export default function Notification(props) {
 		});
 	};
 
+	/** show snackbar */
 	const showSystemAlert = (type, message) => {
 		setOpenAlert({
 			type,
@@ -97,14 +102,18 @@ export default function Notification(props) {
 		});
 	};
 
+	/** open notification */
 	const handleNotificationOpen = () => {
 		setOpenNotification(true);
 	};
+
+	/** close notification drawer */
 	const handleNotificationClose = () => {
 		setModalOpen(false);
 		setOpenNotification(false);
 	};
 
+	/** tab change */
 	const handleTabChange = (event, newValue) => {
 		event.preventDefault();
 		setValue(newValue);
@@ -125,24 +134,30 @@ export default function Notification(props) {
 		setNotificationId(0);
 	};
 
+	/** get unread message */
 	const getUnreadCount = () => {
 		if (props.listNotificationResult) {
-			return `You have ${props.listNotificationResult.totalUnreadNotifications} unread messages`;
+			const unreadCount = props.listNotificationResult.totalUnreadNotifications || 0;
+			return `You have ${unreadCount} unread messages`;
 		}
 
 		return '';
 	};
 
-	const readNotifications = async (e, id) => {
+	/** read single notification */
+	const readNotifications = async (e, item) => {
 		e.preventDefault();
 		try {
-			const resp = await props.readSingleNotification(id);
-			if (resp) {
-				fetchNotifications();
+			if (item.isRead) {
+				const resp = await props.readSingleNotification(item.id);
+				if (resp) {
+					fetchNotifications();
+				}
 			}
 		} catch (e) {}
 	};
 
+	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
 		const { listNotificationResultprops } = props;
 		return listNotificationResultprops &&
@@ -182,8 +197,8 @@ export default function Notification(props) {
 							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} />
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
-							<Typography>{getUnreadCount()}</Typography>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
+								<Typography>{getUnreadCount()}</Typography>
 								{props.listNotificationResult.getMessage && props.listNotificationResult.getMessage.length > 0 ? (
 									props.listNotificationResult.getMessage.map((item) => (
 										<ListItem
@@ -192,7 +207,7 @@ export default function Notification(props) {
 											className={!item.isRead ? 'unread-message' : ''}
 										>
 											{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
-											<ListItemText onClick={(e) => readNotifications(e, item.id)}>
+											<ListItemText onClick={(e) => readNotifications(e, item)}>
 												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
 												<Typography component='span'>{getTime(item.createdOn)}</Typography>
 											</ListItemText>
