@@ -57,3 +57,6 @@ input::-webkit-input-placeholder {
     @include border-radius(4px);
   }
 }
+.default-dialog{
+  z-index:99999!important;
+}
