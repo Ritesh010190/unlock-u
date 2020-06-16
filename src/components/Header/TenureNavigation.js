@@ -2,17 +2,17 @@ import React, { useState } from 'react';
 import { MobileStepper, Typography, Button, Drawer, ExpansionPanel, ExpansionPanelSummary, 
     ExpansionPanelDetails, List, ListItem, ListItemText } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
-import { getTenure } from '../../config/utils';
-
-
+import { getTenure, getStepper } from '../../config/utils';
+import { useHistory } from 'react-router-dom';
+import { MY_GOAL } from '../../config/app-url';
 
 const TenureStepper = (props) => {
 
-    let currentYear = new Date().getFullYear();
-    const tenures = getTenure();
+    const tenures = getStepper();
+    let quarter = parseInt(Math.floor((new Date().getMonth() / 3)));
 
-    const [activeStep, setActiveStep] = useState(0);
-    const maxSteps = tenures[currentYear].length;
+    const [activeStep, setActiveStep] = useState(8+quarter);
+    const maxSteps = tenures.length;
     const theme = '';
     const handleNext = () => {
         setActiveStep((prevActiveStep) => prevActiveStep + 1);
@@ -24,7 +24,7 @@ const TenureStepper = (props) => {
     return (
         <div className="tenure-stepper">
             <Button variant="contained" className="tenure-stepper-text" onClick={props.handleTenureList}>
-                { tenures[currentYear][activeStep].label }
+                { tenures[activeStep] }
             </Button>
             <MobileStepper
                 steps={maxSteps}
@@ -47,9 +47,8 @@ const TenureStepper = (props) => {
 }
 
 export default function TenureNavigation(props) {
-
+    const history = useHistory();
     const tenures = getTenure();
-    console.log('tenures', tenures);
     const [openTenureList, setOpenTenureList] = useState(false);
     const [expanded, setExpanded] = useState(false);
 
@@ -61,6 +60,12 @@ export default function TenureNavigation(props) {
     };
     const handleDrawerClose = () => {
         setOpenTenureList(false);
+    }
+
+    const redirectTo = (label) => {
+        let data = label.split(' ');
+        alert('year '+data[1]+' quarter '+data[0]);
+        history.push(MY_GOAL);
     }
     return (
         <div className="tenure-navigation">
@@ -90,7 +95,9 @@ export default function TenureNavigation(props) {
                                     {
                                         tenures[keys].map((quarter, idx) => (
                                             <ListItem button>
-                                                <ListItemText primary={quarter.label} />
+                                                <ListItemText 
+                                                    primary={quarter.label}  
+                                                    onClick={() => redirectTo(quarter.label)}/>
                                             </ListItem>
                                         ))
                                     }
