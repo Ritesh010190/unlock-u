@@ -128,6 +128,8 @@ export default function Notification(props) {
 	const handleCloseModal = (type) => {
 		if (type === 1) {
 			props.deleteNotification(notificationId);
+			setModalOpen(false);
+			setOpenNotification(false);
 			fetchNotifications();
 		}
 		setModalOpen(false);
@@ -198,7 +200,13 @@ export default function Notification(props) {
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
-								<Typography>{getUnreadCount()}</Typography>
+								{props.listNotificationResult.getMessage && (
+									<ListItem>
+										<ListItemText>
+											<Typography>{getUnreadCount()}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
 								{props.listNotificationResult.getMessage && props.listNotificationResult.getMessage.length > 0 ? (
 									props.listNotificationResult.getMessage.map((item) => (
 										<ListItem
