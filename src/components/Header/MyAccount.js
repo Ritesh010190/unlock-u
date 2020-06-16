@@ -2,9 +2,10 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Avatar, ClickAwayListener, MenuList, MenuItem, Popper, Grow, IconButton, Paper } from '@material-ui/core';
 import { ProfileIcon, LogOutIcon } from '../../config/svg/ProfileSvg';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function MyAccount(props) {
-	const userDetail = JSON.parse(localStorage.getItem('userDetail'));
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
 	const anchorRef = useRef(null);
 	const handleToggle = () => {
@@ -36,15 +37,15 @@ export default function MyAccount(props) {
 				{userDetail && userDetail.imagePath ? (
 					<Avatar src={userDetail.imagePath} />
 				) : (
-						<Avatar>
-							{userDetail &&
-								`${userDetail.firstName ? userDetail.firstName.charAt(0) : ''}${
+					<Avatar>
+						{userDetail &&
+							`${userDetail.firstName ? userDetail.firstName.charAt(0) : ''}${
 								userDetail.lastName ? userDetail.lastName.charAt(0) : ''
-								}`}
-						</Avatar>
-					)}
+							}`}
+					</Avatar>
+				)}
 			</IconButton>
-			<Popper className="my-account" open={open} anchorEl={anchorRef.current} transition>
+			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
 					<Grow
 						{...TransitionProps}

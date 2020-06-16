@@ -1,12 +1,13 @@
 import axios from 'axios';
+import { getLocalStorageItem } from '../services/StorageService';
 
 // axios.interceptors.response.use(null, (error) => {
 // 	return Promise.reject(error);
 // });
 
 export const request = async (path, data, method) => {
-	const loginRequired = localStorage.getItem('signInStatus');
-	const tokenId = JSON.parse(localStorage.getItem('tokenId'));
+	const loginRequired = getLocalStorageItem('signInStatus');
+	const tokenId = JSON.parse(getLocalStorageItem('tokenId'));
 	let headers = {};
 	if (loginRequired) {
 		headers = {

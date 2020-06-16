@@ -1,10 +1,10 @@
-@import "../styles/global.scss";
+@import "../styles/base.scss";
 
 /*Header CSS */
 .app-header{
     background: $backgroundColor1 !important;
     box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2)!important;
-    z-index: 9999!important;
+    z-index: 9990!important;
     .MuiToolbar-root{
       display: flex;
       justify-content: space-between;
@@ -116,7 +116,7 @@
     }
   }
   .notification-drawer{
-    z-index:9999!important;
+    z-index:9990!important;
     .MuiDrawer-paper{
       overflow: inherit;
       width: 386px;
@@ -211,7 +211,7 @@
     }
   }
   .tenure-drawer{
-    z-index:9999!important;
+    z-index:9990!important;
     .MuiDrawer-paper{
       @include border-radius(6px);
       width:260px;
