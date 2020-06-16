@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
+import { AppBar, Toolbar, IconButton, Drawer, Typography } from '@material-ui/core';
 import { Logo, MenuIcon, LeftArrowIcon } from '../../config/svg/HeaderSvg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
@@ -7,6 +7,7 @@ import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
+import '../../styles/header.scss';
 
 export default function Header(props) {
 	const userDetail = JSON.parse(localStorage.getItem('userDetail'));
@@ -32,7 +33,7 @@ export default function Header(props) {
 
 	return (
 		<Fragment>
-			<AppBar className='app-header' position='fixed'>
+			<AppBar className='app-header' position='relative'>
 				<Toolbar>
 					<div className='header-left'>
 						<IconButton
@@ -45,7 +46,7 @@ export default function Header(props) {
 							{open ? <LeftArrowIcon /> : <MenuIcon />}
 						</IconButton>
 						<div className='app-logo'>
-							<Logo />
+							<Typography component="h1"><Logo /></Typography>
 						</div>
 						<PrimarySearch {...props} />
 					</div>

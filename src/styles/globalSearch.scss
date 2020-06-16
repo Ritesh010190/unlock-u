@@ -1,0 +1,14 @@
+@import "../styles/global.scss";
+
+.primary-search-field{
+    padding: 1em;
+    .rbt-input-main{
+        line-height: 1.5;
+        color:$color2;
+        padding-left: 1.75em;
+        width:100%;
+        border:none;
+        background-image: url(../images/search-icon.svg);
+        background-repeat: no-repeat;
+    }
+}

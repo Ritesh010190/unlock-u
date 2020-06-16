@@ -5,10 +5,7 @@ import GlobalSearch from '../Common/GlobalSearch';
 
 export default function PrimarySearch(props) {
 	return (
-		<div className='primary-search-field' style={{ display: 'flex' }}>
-			<IconButton type='button' aria-label='Search Employee'>
-				<SearchIcon />
-			</IconButton>
+		<div className='primary-search-field'>
 			<GlobalSearch {...props} />
 		</div>
 	);

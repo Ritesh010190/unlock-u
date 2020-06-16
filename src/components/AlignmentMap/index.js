@@ -1,9 +1,11 @@
 import React, { Fragment } from 'react';
+import { Typography } from '@material-ui/core';
 
 export default function AlignmentMap() {
 	return (
-		<Fragment>
-			<div>AlignmentMap Coming soon</div>
-		</Fragment>
+		<div className="top-heading-area">
+			<Typography component="h2">Alignment Map</Typography>
+			<Typography>Coming soon...</Typography>
+		</div>
 	);
 }

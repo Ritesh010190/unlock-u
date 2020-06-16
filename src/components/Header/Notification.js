@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { Badge, Box, IconButton, Drawer, ListItemText, Typography, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
-import { NotificationIcon, RightArrowIcon } from '../../config/svg/NotificationSvg';
+import { NotificationIcon, RightArrowIcon, DeleteIcon } from '../../config/svg/NotificationSvg';
 import { getTime } from '../../config/utils';
 import { APPID } from '../../config/constant';
 
@@ -17,9 +17,7 @@ function NotificationTabPanel(props) {
 			{...other}
 		>
 			{value === index && (
-				<Box p={3}>
-					<Typography>{children}</Typography>
-				</Box>
+				<Box p={3}>{children}</Box>
 			)}
 		</div>
 	);
@@ -78,7 +76,7 @@ export default function Notification(props) {
 				<IconButton className='notification-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />
 				</IconButton>
-				{ props.listNotificationSuccess && 
+				{props.listNotificationSuccess &&
 					<div className='notification-tabs-area'>
 						<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 							<Tab
@@ -88,8 +86,8 @@ export default function Notification(props) {
 											Notification
 										</Badge>
 									) : (
-										'Notification'
-									)
+											'Notification'
+										)
 								}
 								{...a11yProps(0)}
 							/>
@@ -100,8 +98,8 @@ export default function Notification(props) {
 											Alerts
 										</Badge>
 									) : (
-										'Alerts'
-									)
+											'Alerts'
+										)
 								}
 								{...a11yProps(1)}
 							/>
@@ -113,51 +111,50 @@ export default function Notification(props) {
 										<ListItem
 											key={item.id}
 											style={{ cursor: 'pointer' }}
-											className={item.isRead === false ? 'unread-background' : ''}
+											className={item.isRead === false ? 'unread-message' : ''}
 										>
-											{ item.imagePath ? (
+											{item.imagePath ? (
 												<Avatar src={item.imagePath} />
 											) : (
-												<Avatar>
-													{
-														`${item.firstName ? item.firstName.charAt(0) : ''}${
+													<Avatar>
+														{
+															`${item.firstName ? item.firstName.charAt(0) : ''}${
 															item.lastName ? item.lastName.charAt(0) : ''
-														}`}
-												</Avatar>
-											)}
+															}`}
+													</Avatar>
+												)}
 											<ListItemText>
-												<Typography component='div'>{item.notificationsMessage}</Typography>
+												<Typography component='p'>{item.notificationsMessage}</Typography>
+												<Typography component="span">{getTime(item.createdOn)}</Typography>
 											</ListItemText>
-											<Typography component="p">
-                                                {getTime(item.createdOn)}
-                                            </Typography>
-											{/* <ListItemText primary={<div dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} /> */}
+											<div className="notification-delete"><DeleteIcon /></div>
 										</ListItem>
 									))
 								) : (
-									<ListItem>
-										<ListItemText>
-											<Typography component='p'>{'No New Notification'}</Typography>
-										</ListItemText>
-									</ListItem>
-								)}
+										<ListItem>
+											<ListItemText>
+												<Typography component='p'>{'No New Notification'}</Typography>
+											</ListItemText>
+										</ListItem>
+									)}
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1}>
 							<List>
 								{props.listNotificationResult.getSystem && props.listNotificationResult.getSystem.length > 0 ? (
 									props.listNotificationResult.getSystem.map((item) => (
-										<ListItem key={item.id} className={item.isRead === false ? 'unread-background' : ''}>
+										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
+											<Avatar className="alert-icon-bg">!</Avatar>
 											<ListItemText primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />} />
 										</ListItem>
 									))
 								) : (
-									<ListItem>
-										<ListItemText>
-											<Typography component='p'>{'No New Alerts'}</Typography>
-										</ListItemText>
-									</ListItem>
-								)}
+										<ListItem>
+											<ListItemText>
+												<Typography component='p'>{'No New Alerts'}</Typography>
+											</ListItemText>
+										</ListItem>
+									)}
 							</List>
 						</NotificationTabPanel>
 					</div>
