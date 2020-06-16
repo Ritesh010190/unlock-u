@@ -15,7 +15,7 @@ body{
     .MuiDrawer-paper{
       top:$headerHeight;
       width: 229px;
-      height: calc(100vh - $headerHeight);
+      height: calc(100vh - #{$headerHeight});
       box-shadow: none;
       .drawer-link-list{
         padding: 3em 0;
