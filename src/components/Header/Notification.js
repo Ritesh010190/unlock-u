@@ -61,6 +61,7 @@ export default function Notification(props) {
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess } = props;
 
+	/** call fetch notification at initial loading */
 	useEffect(() => {
 		fetchNotifications();
 		return () => {
@@ -68,6 +69,7 @@ export default function Notification(props) {
 		};
 	}, []);
 
+	/** delete notification tracking */
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			showSystemAlert('success', 'Notification Deleted Successfully');
@@ -104,11 +106,14 @@ export default function Notification(props) {
 	const handleNotificationOpen = () => {
 		setOpenNotification(true);
 	};
+
+	/** close notification drawer */
 	const handleNotificationClose = () => {
 		setModalOpen(false);
 		setOpenNotification(false);
 	};
 
+	/** tab change */
 	const handleTabChange = (event, newValue) => {
 		event.preventDefault();
 		setValue(newValue);
