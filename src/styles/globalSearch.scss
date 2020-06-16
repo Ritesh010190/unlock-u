@@ -1,14 +1,52 @@
 @import "../styles/global.scss";
 
 .primary-search-field{
-    padding: 1em;
+    width: calc(100% - 95px);
     .rbt-input-main{
+        padding:0 2em 0 2.5em;
+        height: $headerHeight;
         line-height: 1.5;
         color:$color2;
-        padding-left: 1.75em;
         width:100%;
         border:none;
         background-image: url(../images/search-icon.svg);
         background-repeat: no-repeat;
+        background-position: 0.75em center;
+        transition: all ease-in-out 0.25s;
+        &.focus{
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+        }
+    }
+    .rbt-menu{
+        background-color: $backgroundColor1;        
+        box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
+        box-sizing: border-box;
+        min-height:340px;
+        height: 100%;
+        border-radius:0 0 6px 6px;
+        border-top: 1px solid rgba(161, 171, 185, 0.3);
+        padding: 1em 0;
+        margin:0;
+        a{
+            color: $color2;
+            .search-no-record{
+                height:100%;
+                display: flex;
+                align-items:flex-end;
+                justify-content: center;
+                text-align:center;
+                img{
+                    margin-top: 2em;
+                }
+            }
+            .MuiTypography-body1{
+                color: $color2;
+                font-weight:300;
+            }
+            .search-result{
+                display: flex;
+                padding: 0.5em 0.75em;
+            }
+        }
     }
 }

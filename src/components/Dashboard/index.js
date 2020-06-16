@@ -5,7 +5,7 @@ import { Typography } from '@material-ui/core';
 export default function Dashboard() {
 	return (
 		<div className="top-heading-area">
-			<Typography component="h2">Dashboard</Typography>
+			<Typography variant="h2">Dashboard</Typography>
 			<Typography>Coming soon...</Typography>
 		</div>
 	);

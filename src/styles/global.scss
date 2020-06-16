@@ -18,7 +18,9 @@ $fontWeight: normal;
 $fullWidth: 100%;
 $headerHeight: 64px;
 
+$heading1FontSize: 36px;
 $heading2FontSize: 26px;
+$heading3FontSize: 20px;
 
 @mixin border-radius($radius) {  
   -webkit-border-radius: $radius;  

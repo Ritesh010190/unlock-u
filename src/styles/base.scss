@@ -50,6 +50,24 @@ body{
     color: $color3;
     font-weight: $fontWeight;
   }
+  .MuiTypography-h1{
+    font-size: $heading1FontSize;
+    font-weight: 300;
+    line-height: 1.2;
+    padding:0;
+  }
+  .MuiTypography-h2{
+    font-size: $heading2FontSize;
+    font-weight: 300;
+    line-height: 1.1;
+    padding:0;
+  }
+  .MuiTypography-h3{
+    font-size: $heading3FontSize;
+    font-weight: 300;
+    line-height: 1.1;
+    padding:0;
+  }
   .MuiTypography-body1{
     font-size: $fontSize;
     color: $color3;
@@ -63,10 +81,4 @@ body{
 
 .top-heading-area{
   padding-bottom: 1em;
-  h2{
-    font-size: $heading2FontSize;
-    font-weight: 300;
-    line-height: 1.25;
-    padding:0;
-  }
 }

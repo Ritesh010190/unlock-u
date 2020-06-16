@@ -12,7 +12,7 @@ export default function MyGoal() {
 	return (
 		<Fragment>
 			<div className="top-heading-area">
-				<Typography component="h2">My Goal</Typography>
+				<Typography variant="h2">My Goal</Typography>
 			</div>
 			<div className="">
 				<ExpansionPanel expandIcon={<ExpandMoreIcon />} expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
