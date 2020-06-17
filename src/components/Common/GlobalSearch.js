@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, createRef } from 'react';
 import { AsyncTypeahead } from 'react-bootstrap-typeahead';
 import { Avatar, Typography, Grid, ClickAwayListener } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
@@ -44,21 +44,14 @@ const GlobalSearch = (props) => {
 
 	const NoRecordFound = ({ text }) => {
 		return (
-
-			<Grid container alignItems='center' justify={'center'}>
-				<Grid item xs={12}>
-					{'OOPS!'}
-				</Grid>
-				<Grid item xs={12}>
-					{'No Record Found'}
-				</Grid>
-				<Grid item xs={12}>
-					{text}
-				</Grid>
-				<Grid item xs={12}>
+			<div className="search-no-record">
+				<div className="no-record-message">
+					<Typography variant="h1" component="h2">{'OOPS!'}</Typography>
+					<Typography variant="h3">{'No record found'}</Typography>
+					<Typography>{text}</Typography>
 					<img alt={'No Record Found'} src={noRecordFound} />
-				</Grid>
-			</Grid>
+				</div>
+			</div>
 		);
 	};
 
@@ -105,7 +98,7 @@ const GlobalSearch = (props) => {
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<AsyncTypeahead
-				id='async-pagination-example'
+				id='async-pagination'
 				paginate
 				ref={ref}
 				delay={500}
@@ -121,7 +114,7 @@ const GlobalSearch = (props) => {
 				promptText={<NoRecordFound text={'It seems you need to type'} />}
 				labelKey={(option) => `${option.firstName} ${option.lastName}`}
 				renderMenuItemChildren={(option, props) => (
-					<Grid container alignItems='center'>
+					<div className="search-result">
 						<Grid item>
 							{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 						</Grid>
@@ -131,7 +124,7 @@ const GlobalSearch = (props) => {
 								{option.employeeId}
 							</Typography>
 						</Grid>
-					</Grid>
+					</div>
 				)}
 				useCache={false}
 			/>

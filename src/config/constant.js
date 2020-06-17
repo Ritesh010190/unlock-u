@@ -1,1 +1,1 @@
-export const APPID = 3;
+export const APP_ID = 3;
