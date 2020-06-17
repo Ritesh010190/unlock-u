@@ -156,7 +156,7 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			}
-		} catch (e) { }
+		} catch (e) {}
 	};
 
 	/** render notification tab */
@@ -164,16 +164,16 @@ export default function Notification(props) {
 		const { listNotificationResultprops } = props;
 		return listNotificationResultprops &&
 			listNotificationResultprops.listNotificationResult.unreadNotifications[tab].countUnreadNotifications > 0 ? (
-				<Badge
-					color='secondary'
-					variant='dot'
-					invisible={props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0}
-				>
-					{text}
-				</Badge>
-			) : (
-				text
-			);
+			<Badge
+				color='secondary'
+				variant='dot'
+				invisible={props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0}
+			>
+				{text}
+			</Badge>
+		) : (
+			text
+		);
 	};
 
 	return (
@@ -225,12 +225,12 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-										<ListItem>
-											<ListItemText>
-												<Typography component='p'>{'No New Notification'}</Typography>
-											</ListItemText>
-										</ListItem>
-									)}
+									<ListItem>
+										<ListItemText>
+											<Typography component='p'>{'No New Notification'}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1}>
@@ -245,12 +245,12 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-										<ListItem>
-											<ListItemText>
-												<Typography component='p'>{'No New Alerts'}</Typography>
-											</ListItemText>
-										</ListItem>
-									)}
+									<ListItem>
+										<ListItemText>
+											<Typography component='p'>{'No New Alerts'}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
 							</List>
 						</NotificationTabPanel>
 					</div>
@@ -261,12 +261,14 @@ export default function Notification(props) {
 					modalOpen={modalOpen}
 				/>
 			</Drawer>
-			<SystemAlert
-				severity={openAlert.type}
-				message={openAlert.message}
-				open={openAlert.open}
-				handleClose={handleClose}
-			/>
+			{openAlert.open && (
+				<SystemAlert
+					severity={openAlert.type}
+					message={openAlert.message}
+					open={openAlert.open}
+					handleClose={handleClose}
+				/>
+			)}
 		</div>
 	);
 }
