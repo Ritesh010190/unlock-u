@@ -201,11 +201,7 @@ export default function Notification(props) {
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
 								{props.listNotificationResult.getMessage && (
-									<ListItem>
-										<ListItemText>
-											<Typography>{getUnreadCount()}</Typography>
-										</ListItemText>
-									</ListItem>
+									<Typography className="unread-message-count">{getUnreadCount()}</Typography>
 								)}
 								{props.listNotificationResult.getMessage && props.listNotificationResult.getMessage.length > 0 ? (
 									props.listNotificationResult.getMessage.map((item) => (
