@@ -7,6 +7,17 @@ export const getTime = (time = new Date()) => {
 	return moment(date).fromNow();
 };
 
+export const getStepper = () => {
+    let tenures = getTenure();
+    const tenureStep = [];
+    Object.keys(tenures).map((keys) => {
+        tenures[keys].map((quarter) => {
+            tenureStep.push(quarter.label);
+        });
+    });
+    return tenureStep;
+}
+
 export const getTenure = () => {
 	let now = new Date();
 	let currentYear = now.getFullYear();
