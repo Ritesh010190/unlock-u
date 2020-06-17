@@ -35,7 +35,6 @@ export default function Header(props) {
 	};
 
 	const { loaderStatus } = props;
-	console.log(loaderStatus);
 
 	return (
 		<Fragment>
