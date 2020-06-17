@@ -37,13 +37,13 @@ export default function MyAccount(props) {
 				{userDetail && userDetail.imagePath ? (
 					<Avatar src={userDetail.imagePath} />
 				) : (
-					<Avatar>
-						{userDetail &&
-							`${userDetail.firstName ? userDetail.firstName.charAt(0) : ''}${
+						<Avatar>
+							{userDetail &&
+								`${userDetail.firstName ? userDetail.firstName.charAt(0) : ''}${
 								userDetail.lastName ? userDetail.lastName.charAt(0) : ''
-							}`}
-					</Avatar>
-				)}
+								}`}
+						</Avatar>
+					)}
 			</IconButton>
 			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
@@ -54,7 +54,7 @@ export default function MyAccount(props) {
 						<Paper className=''>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									<MenuItem className='profile-btn'>
+									<MenuItem className='profile-btn' onClick={handleClose}>
 										<Link to={'#'}>
 											<ProfileIcon /> Profile
 										</Link>

@@ -28,4 +28,10 @@ export const LOGOUT = 'LOGOUT';
 export const SEARCH_PENDING = 'SEARCH_PENDING';
 export const SEARCH_SUCCESS = 'SEARCH_SUCCESS';
 export const SEARCH_FAILED = 'SEARCH_FAILED';
-/** ======================= Global Search ======================== */
+/** ======================= Global Search END ======================== */
+
+/**=============================== OKR ================================**/
+export const FETCH_OKR_PENDING = 'FETCH_OKR_PENDING';
+export const FETCH_OKR_SUCCESS = 'FETCH_OKR_SUCCESS';
+export const FETCH_OKR_FAILED = 'FETCH_OKR_FAILED';
+/**=========================== OKR END ================================**/
