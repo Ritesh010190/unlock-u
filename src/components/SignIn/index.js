@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { Button, FormControl, TextField, Paper, InputLabel, CircularProgress } from '@material-ui/core';
 import { getLocalStorageItem } from '../../services/StorageService';
+import './style.scss';
 
 class SignIn extends Component {
 	constructor(props) {

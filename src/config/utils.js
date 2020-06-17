@@ -38,7 +38,6 @@ export const getTenure = () => {
 
 	const flattenArray = yearQuarterList.flat();
 	const groupByYear = groupBy(flattenArray);
-	console.log(Object.values(groupByYear), '-------');
 	return { yearQuarterList: flattenArray, groupByYear: groupByYear };
 };
 
@@ -60,7 +59,6 @@ const groupBy = (array) => {
 };
 
 export const getUserName = ({ firstName, lastName }) => {
-	console.log(firstName, lastName);
 	if (firstName && lastName) {
 		return `${firstName.charAt(0)}${lastName.charAt(0)}`;
 	}

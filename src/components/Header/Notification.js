@@ -137,9 +137,9 @@ export default function Notification(props) {
 	};
 
 	/** get unread message */
-	const getUnreadCount = () => {
+	const getUnreadCount = (count) => {
 		if (props.listNotificationResult) {
-			const unreadCount = props.listNotificationResult.totalUnreadNotifications || 0;
+			const unreadCount = props?.listNotificationResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
 			return `You have ${unreadCount} unread messages`;
 		}
 
@@ -201,7 +201,7 @@ export default function Notification(props) {
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
 								{props.listNotificationResult.getMessage && (
-									<Typography className="unread-message-count">{getUnreadCount()}</Typography>
+									<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
 								)}
 								{props.listNotificationResult.getMessage && props.listNotificationResult.getMessage.length > 0 ? (
 									props.listNotificationResult.getMessage.map((item) => (
@@ -235,6 +235,9 @@ export default function Notification(props) {
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1}>
 							<List>
+								{props.listNotificationResult.getSystem && (
+									<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
+								)}
 								{props.listNotificationResult.getSystem && props.listNotificationResult.getSystem.length > 0 ? (
 									props.listNotificationResult.getSystem.map((item) => (
 										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
