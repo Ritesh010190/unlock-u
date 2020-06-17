@@ -23,6 +23,7 @@ $headerHeight: 64px;
 $heading1textSize1: 36px;
 $heading2textSize1: 26px;
 $heading3textSize1: 20px;
+$heading4textSize: 18px;
 $textSize1: 14px;
 $textSize2: 12px;
 
@@ -97,6 +98,12 @@ body {
     line-height: 1.1;
     padding:0;
   }
+  .MuiTypography-h4{
+    font-size: $heading4textSize;
+    font-weight: 300;
+    line-height: 1.1;
+    padding:0;
+  }
   .MuiTypography-body1{
     font-size: $textSize1;
     color: $color3;
@@ -115,4 +122,39 @@ body {
 
 .top-heading-area {
   padding-bottom: 1em;
+}
+.feedback-okr-listing{
+  .MuiExpansionPanelDetails-root{
+    display: block;
+    padding: 0 1.25em 1.25em;
+    .feedback-key-result {
+      position:relative;
+      margin: 0;
+      padding: 1em;
+      border-bottom: 1px solid #dadada;
+      width: 100%;
+      background: #f5f6f7;
+      &:last-child{
+        border:none;
+      }
+    }
+  }
+  .MuiPaper-elevation1{
+    border: 1px solid #dadada;
+    box-shadow: none;
+    border-radius: 5px;
+    margin-bottom: .5em;
+    &.Mui-expanded {
+      box-shadow: 0 10px 20px #eae6f0;
+      margin: 16px 0;
+    }
+    &:before{
+      display: none;
+    }
+    .feedback-menu{
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+  }
 }

@@ -10,7 +10,6 @@ import People from '../containers/People';
 import { getLocalStorageItem } from '../services/StorageService';
 
 export default function AppRoutes(props) {
-	console.log(props);
 	/** render route with header */
 	const RenderRoute = (props) => {
 		return (

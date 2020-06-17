@@ -137,9 +137,9 @@ export default function Notification(props) {
 	};
 
 	/** get unread message */
-	const getUnreadCount = () => {
+	const getUnreadCount = (count) => {
 		if (props.listNotificationResult) {
-			const unreadCount = props.listNotificationResult.totalUnreadNotifications || 0;
+			const unreadCount = props?.listNotificationResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
 			return `You have ${unreadCount} unread messages`;
 		}
 
@@ -156,7 +156,7 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			}
-		} catch (e) { }
+		} catch (e) {}
 	};
 
 	/** render notification tab */
@@ -164,16 +164,16 @@ export default function Notification(props) {
 		const { listNotificationResultprops } = props;
 		return listNotificationResultprops &&
 			listNotificationResultprops.listNotificationResult.unreadNotifications[tab].countUnreadNotifications > 0 ? (
-				<Badge
-					color='secondary'
-					variant='dot'
-					invisible={props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0}
-				>
-					{text}
-				</Badge>
-			) : (
-				text
-			);
+			<Badge
+				color='secondary'
+				variant='dot'
+				invisible={props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0}
+			>
+				{text}
+			</Badge>
+		) : (
+			text
+		);
 	};
 
 	return (
@@ -201,7 +201,7 @@ export default function Notification(props) {
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
 								{props.listNotificationResult.getMessage && (
-									<Typography className="unread-message-count">{getUnreadCount()}</Typography>
+									<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
 								)}
 								{props.listNotificationResult.getMessage && props.listNotificationResult.getMessage.length > 0 ? (
 									props.listNotificationResult.getMessage.map((item) => (
@@ -225,16 +225,19 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-										<ListItem>
-											<ListItemText>
-												<Typography component='p'>{'No New Notification'}</Typography>
-											</ListItemText>
-										</ListItem>
-									)}
+									<ListItem>
+										<ListItemText>
+											<Typography component='p'>{'No New Notification'}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1}>
 							<List>
+								{props.listNotificationResult.getSystem && (
+									<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
+								)}
 								{props.listNotificationResult.getSystem && props.listNotificationResult.getSystem.length > 0 ? (
 									props.listNotificationResult.getSystem.map((item) => (
 										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
@@ -245,12 +248,12 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-										<ListItem>
-											<ListItemText>
-												<Typography component='p'>{'No New Alerts'}</Typography>
-											</ListItemText>
-										</ListItem>
-									)}
+									<ListItem>
+										<ListItemText>
+											<Typography component='p'>{'No New Alerts'}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
 							</List>
 						</NotificationTabPanel>
 					</div>
@@ -261,12 +264,14 @@ export default function Notification(props) {
 					modalOpen={modalOpen}
 				/>
 			</Drawer>
-			<SystemAlert
-				severity={openAlert.type}
-				message={openAlert.message}
-				open={openAlert.open}
-				handleClose={handleClose}
-			/>
+			{openAlert.open && (
+				<SystemAlert
+					severity={openAlert.type}
+					message={openAlert.message}
+					open={openAlert.open}
+					handleClose={handleClose}
+				/>
+			)}
 		</div>
 	);
 }
