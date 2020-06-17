@@ -17,7 +17,7 @@ export default function MyGoal() {
 			<div className="feedback-okr-listing">
 				<ExpansionPanel expandIcon={<ExpandMoreIcon />} expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
 					<ExpansionPanelSummary aria-controls="panel1d-content" id="panel1d-header">
-						<Typography variant="h3">Unlock OKR: Release service management or customer success program.</Typography>
+						<Typography variant="h4">Unlock OKR: Release service management or customer success program.</Typography>
 					</ExpansionPanelSummary>
 					<ExpansionPanelDetails>
 						<div className="feedback-key-result">
@@ -33,22 +33,24 @@ export default function MyGoal() {
 				</ExpansionPanel>
 				<ExpansionPanel expandIcon={<ExpandMoreIcon />} expanded={expanded === 'panel2'} onChange={handleChange('panel2')}>
 					<ExpansionPanelSummary aria-controls="panel2d-content" id="panel2d-header">
-						<Typography variant="h3">WIN Team: Ensure brand promises are woven into as measurable outcomes in all proposals going o...</Typography>
+						<Typography variant="h4">WIN Team: Ensure brand promises are woven into as measurable outcomes in all proposals going o...</Typography>
 					</ExpansionPanelSummary>
 					<ExpansionPanelDetails>
-						<Typography>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          				</Typography>
+						<div className="feedback-key-result">
+							<Typography>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</Typography>
+						</div>
 					</ExpansionPanelDetails>
 				</ExpansionPanel>
 				<ExpansionPanel expandIcon={<ExpandMoreIcon />} expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
 					<ExpansionPanelSummary aria-controls="panel3d-content" id="panel3d-header">
-						<Typography variant="h3">WIN Team: Ensure brand promises are woven into as measurable outcomes in all proposals going o..</Typography>
+						<Typography variant="h4">WIN Team: Ensure brand promises are woven into as measurable outcomes in all proposals going o..</Typography>
 					</ExpansionPanelSummary>
 					<ExpansionPanelDetails>
-						<Typography>
-							Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          				</Typography>
+						<div className="feedback-key-result">
+							<Typography>
+								Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          					</Typography>
+						</div>
 					</ExpansionPanelDetails>
 				</ExpansionPanel>
 			</div>

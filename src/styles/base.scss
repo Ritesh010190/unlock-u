@@ -23,6 +23,7 @@ $headerHeight: 64px;
 $heading1textSize1: 36px;
 $heading2textSize1: 26px;
 $heading3textSize1: 20px;
+$heading4textSize: 18px;
 $textSize1: 14px;
 $textSize2: 12px;
 
@@ -93,6 +94,12 @@ body {
   }
   .MuiTypography-h3{
     font-size: $heading3textSize1;
+    font-weight: 300;
+    line-height: 1.1;
+    padding:0;
+  }
+  .MuiTypography-h4{
+    font-size: $heading4textSize;
     font-weight: 300;
     line-height: 1.1;
     padding:0;
