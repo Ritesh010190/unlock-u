@@ -1,9 +1,17 @@
 import axios from 'axios';
 import { getLocalStorageItem } from '../services/StorageService';
 
-// axios.interceptors.response.use(null, (error) => {
-// 	return Promise.reject(error);
-// });
+axios.interceptors.response.use(null, (error) => {
+	showErrorDialog(error.response);
+	return Promise.reject(error);
+});
+
+const showErrorDialog = (error) => {
+	if (error && error.status === 401) {
+		localStorage.clear();
+		window.location.reload();
+	}
+};
 
 export const request = async (path, data, method) => {
 	const loginRequired = getLocalStorageItem('signInStatus');

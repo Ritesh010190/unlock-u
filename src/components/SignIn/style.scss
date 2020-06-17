@@ -1,0 +1,103 @@
+.sign-in-area {
+  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-position:
+    top 80px right,
+    bottom right,
+    bottom left;
+  background-repeat:
+    no-repeat;
+
+  .login-form {
+    max-width: 500px;
+    width: 100%;
+    padding: 0.5em 2em 2em;
+    box-shadow: 0px 10px 20px #EAE6F0;
+    border-radius: 5px;
+  }
+
+  .login-form em {
+    color: #FF3030;
+  }
+
+  h1 {
+    font-size: 3em;
+    font-weight: bold;
+    text-align: center;
+    color: rgba(41, 41, 41, 0.6);
+    line-height: 1;
+    padding-bottom: 0.75em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .MuiInputLabel-outlined.MuiInputLabel-shrink {
+    font-family: 'Roboto', sans-serif;
+    transform: translate(0, -20px) scale(1);
+    color: #292929;
+    font-size: 0.9em;
+  }
+
+  form>.MuiFormControl-root {
+    display: inherit;
+    margin-bottom: 2em;
+  }
+
+  .MuiInput-root {
+    width: 100%;
+    font-family: 'Roboto', sans-serif;
+    border: 1px solid #DADADA;
+    border-radius: 5px;
+    padding: 0.5em 1em;
+    font-size: 1em;
+    background: #fff;
+  }
+
+  .MuiInputBase-input {
+    background: none;
+  }
+
+  .MuiInput-underline:before {
+    display: none;
+  }
+
+  .MuiInput-underline:after {
+    border-bottom: 2px solid #6A00FF;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+  }
+}
+
+.sign-in-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .submitBtn {
+    background: #6A00FF;
+    border: 1px solid #6A00FF;
+    border-radius: 5px;
+    color: #fff;
+    padding: 0.65em 1.5em;
+    text-transform: initial;
+  }
+
+  .submitBtn.Mui-disabled {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .submitBtn:hover {
+    border: 1px solid #292929;
+    background: #292929;
+  }
+}
