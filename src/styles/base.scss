@@ -116,3 +116,29 @@ body {
 .top-heading-area {
   padding-bottom: 1em;
 }
+.feedback-okr-listing{
+  .MuiExpansionPanelDetails-root{
+    display: block;
+    padding: 0 1.25em 1.25em;
+    .feedback-key-result {
+      margin: 0;
+      padding: 1em;
+      border-bottom: 1px solid #dadada;
+      width: 100%;
+      background: #f5f6f7;
+      &:last-child{
+        border:none;
+      }
+    }
+  }
+  .MuiPaper-elevation1{
+    border: 1px solid #dadada;
+    box-shadow: none;
+    border-radius: 5px;
+    margin-bottom: .5em;
+    &.Mui-expanded {
+      box-shadow: 0 10px 20px #eae6f0;
+      margin: 16px 0;
+    }
+  }
+}
