@@ -15,15 +15,16 @@ $backgroundColor1: #FFFFFF;
 $backgroundColor2: #EEF5FF;
 
 $fontFamily: 'Roboto', sans-serif;
-$fontSize: 14px;
 $fontWeight: normal;
 
 $fullWidth: 100%;
 $headerHeight: 64px;
 
-$heading1FontSize: 36px;
-$heading2FontSize: 26px;
-$heading3FontSize: 20px;
+$heading1textSize1: 36px;
+$heading2textSize1: 26px;
+$heading3textSize1: 20px;
+$textSize1: 14px;
+$textSize2: 12px;
 
 @mixin border-radius($radius) {  
   -webkit-border-radius: $radius;  
@@ -70,81 +71,40 @@ input::-webkit-input-placeholder {
 body {
   background: $backgroundColor2;
   font-family: $fontFamily;
-  font-size: $fontSize;
+  font-size: $textSize1;
   font-weight: $fontWeight;
   color: $color3;
-
-  .drawer-nav {
-    .MuiBackdrop-root {
-      background: none;
-    }
-
-    .MuiDrawer-paper {
-      top: $headerHeight;
-      width: 229px;
-      height: calc(100vh - #{$headerHeight});
-      box-shadow: none;
-
-      .drawer-link-list {
-        padding: 3em 0;
-
-        li {
-          padding: 0;
-          font-size: $fontSize;
-
-          a {
-            padding: 1em 1em 1em 2em;
-            color: $color3;
-            width: $fullWidth;
-            display: flex;
-            align-items: center;
-
-            svg {
-              margin-right: 1em;
-              width: 18px;
-            }
-
-            &:hover {
-              color: $color1;
-
-              svg {
-                path {
-                  stroke: $color1;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-
   .MuiButton-root,
   .MuiIconButton-root {
     color: $color3;
     font-weight: $fontWeight;
   }
   .MuiTypography-h1{
-    font-size: $heading1FontSize;
+    font-size: $heading1textSize1;
     font-weight: 300;
     line-height: 1.2;
     padding:0;
   }
   .MuiTypography-h2{
-    font-size: $heading2FontSize;
+    font-size: $heading2textSize1;
     font-weight: 300;
     line-height: 1.1;
     padding:0;
   }
   .MuiTypography-h3{
-    font-size: $heading3FontSize;
+    font-size: $heading3textSize1;
     font-weight: 300;
     line-height: 1.1;
     padding:0;
   }
   .MuiTypography-body1{
-    font-size: $fontSize;
+    font-size: $textSize1;
     color: $color3;
+  }
+  .MuiTypography-body2{
+    font-size: $textSize2;
+    color: $color3;
+    font-weight: 300;
   }
 }
 

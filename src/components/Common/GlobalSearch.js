@@ -1,4 +1,4 @@
-import React, { useState, createRef } from 'react';
+import React, { Fragment, useState, createRef } from 'react';
 import { AsyncTypeahead } from 'react-bootstrap-typeahead';
 import { Avatar, Typography, Grid, ClickAwayListener } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
@@ -115,15 +115,15 @@ const GlobalSearch = (props) => {
 				labelKey={(option) => `${option.firstName} ${option.lastName}`}
 				renderMenuItemChildren={(option, props) => (
 					<div className="search-result">
-						<Grid item>
+						<div className="search-user-img">
 							{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
-						</Grid>
-						<Grid item xs className='user-detail'>
-							<span key={option.employeeId}>{`${option.firstName} ${option.lastName}`}</span>
+						</div>
+						<div className="search-user-info">
+							<Typography key={option.employeeId}>{`${option.firstName} ${option.lastName}`}</Typography>
 							<Typography variant='body2' color='textSecondary'>
 								{option.employeeId}
 							</Typography>
-						</Grid>
+						</div>
 					</div>
 				)}
 				useCache={false}
