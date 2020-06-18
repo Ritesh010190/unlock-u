@@ -64,3 +64,29 @@ export const getUserName = ({ firstName, lastName }) => {
 	}
 	return firstName ? firstName.slice(2) : null;
 };
+
+/**
+ * quarter start & end date
+ */
+export const getQuarterStartEnd = () => {
+    const options = { day: 'numeric', month: 'short', year: 'numeric' };
+
+    let now = new Date();
+    let quarter = Math.floor((now.getMonth() / 3));
+    const startDate = new Date(now.getFullYear(), quarter * 3, 1);
+    const endDate = new Date(startDate.getFullYear(), startDate.getMonth() + 3, 0);
+    const oneDay = 24 * 60 * 60 * 1000; // hours*minutes*seconds*milliseconds
+    const firstDate = now;
+    const secondDate = new Date(endDate);
+    const diffInDays = Math.ceil(Math.abs((firstDate - secondDate) / oneDay));
+
+    return {
+        quarter: parseInt(quarter + 1),
+        startDate: startDate.toLocaleDateString(undefined, options),
+        endDate: endDate.toLocaleDateString(undefined, options),
+        startMonth: startDate.toLocaleDateString(undefined, { month: 'short' }),
+        endMonth: endDate.toLocaleDateString(undefined, { month: 'short' }),
+        currentYear: parseInt(startDate.toLocaleDateString(undefined, { year: 'numeric' })),
+        diffInDays: diffInDays
+    }
+}
