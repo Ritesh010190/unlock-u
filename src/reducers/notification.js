@@ -29,7 +29,7 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 				...state,
 				listNotificationPending: false,
 				listNotificationSuccess: false,
-				listNotificationError: action.payload.messageList,
+				listNotificationError: action.error
 			};
 
 		case actionTypes.READ_NOTIFICATION_PENDING:
