@@ -54,7 +54,35 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "eject": "react-scripts eject",
-    "test": "react-scripts test --env=node --passWithNoTests"
+    "test": "react-scripts test",
+    "coverage": "react-scripts test --coverage --watchAll=false"
+  },
+ "eslintConfig": {
+    "extends": "react-app"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.{js,jsx}",
+      "!coverage/**",
+      "!ork-frontend/node_modules/**",
+      "!src/index.js",
+      "!src/setupTests.js",
+      "!src/serviceWorker.js",
+      "!public/**",
+      "!build/**",
+      "!src/assets/**",
+      "!src/common/svg.js",
+      "!src/components/**",
+      "!src/test/**"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 70,
+        "functions": 70,
+        "lines": 70,
+        "statements": 70
+      }
+    }
   },
   "browserslist": [
     ">0.2%",

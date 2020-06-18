@@ -23,6 +23,7 @@ export default function searchReducer(state = INITIAL_STATE, action) {
 		case actionTypes.SEARCH_FAILED:
 			return {
 				...state,
+				searchPending: false,
 				searchError: action.error,
 			};
 		default:

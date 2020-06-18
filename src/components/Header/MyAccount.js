@@ -34,7 +34,7 @@ export default function MyAccount(props) {
 				aria-controls={open ? 'menu-list-grow' : undefined}
 				onClick={handleToggle}
 			>
-				{userDetail && userDetail.imagePath ? (
+				{userDetail && userDetail.imagePath.trim() ? (
 					<Avatar src={userDetail.imagePath} />
 				) : (
 						<Avatar>

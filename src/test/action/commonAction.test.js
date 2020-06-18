@@ -1,0 +1,25 @@
+import * as actionTypes from '../../action/actionTypes';
+import * as actions from '../../action/common';
+
+describe('common actions', () => {
+	it('should show loader', () => {
+		expect(actions.showLoader(true)).toEqual({
+			type: actionTypes.SHOW_LOADER,
+			payload: true,
+		});
+	});
+
+	it('should hide loader', () => {
+		expect(actions.showLoader(false)).toEqual({
+			type: actionTypes.SHOW_LOADER,
+			payload: false,
+		});
+	});
+
+	it('should update route', () => {
+		expect(actions.updateRoute('/unloack-me')).toEqual({
+			type: actionTypes.UPDATE_ROUTE,
+			payload: '/unloack-me',
+		});
+	});
+});
