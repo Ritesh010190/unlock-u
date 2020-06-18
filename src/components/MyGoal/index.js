@@ -1,6 +1,5 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import { KebabIcon } from '../../config/svg/MyGoalSvg';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
