@@ -27,7 +27,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				listOkrPending: false,
 				listOkrSuccess: false,
-				listOkrError: action.payload.messageList,
+				listOkrError: action.error
 			};
 		default:
 			return state;
