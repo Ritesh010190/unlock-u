@@ -1,0 +1,54 @@
+@import "../styles/base.scss";
+
+.feedback-okr-listing{
+    .MuiExpansionPanelDetails-root{
+      display: block;
+      padding: 0 1.25em 1.25em;
+      .feedback-key-result {
+        position:relative;
+        margin: 0;
+        padding: 1em;
+        border-bottom: 1px solid #dadada;
+        width: 100%;
+        background: #f5f6f7;
+        &:last-child{
+          border:none;
+        }
+      }
+    }
+    .MuiPaper-elevation1{
+      border: 1px solid #dadada;
+      box-shadow: none;
+      border-radius: 5px;
+      margin-bottom: .5em;
+      &.Mui-expanded {
+        box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+        margin: 16px 0;
+      }
+      &:before{
+        display: none;
+      }
+      .feedback-menu{
+        position: absolute;
+        right: 0;
+        top: 0;
+      }
+    }
+  }
+  .feedback-menu-list{
+    .MuiPaper-elevation1{
+      box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+      border-radius: 6px;
+      overflow: hidden;
+      ul{
+        padding:0;
+        li{
+          border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+          padding:0.75em 1.5em;
+          &:last-child{
+          border-bottom: none;
+          }
+        }
+      }
+    }
+  }

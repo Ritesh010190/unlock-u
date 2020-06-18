@@ -1,9 +1,9 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import { KebabIcon } from '../../config/svg/MyGoalSvg';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
+import '../../styles/feedback.scss';
 
 const FeedbackMenu = () => {
 	const [open, setOpen] = useState(false);
@@ -33,7 +33,7 @@ const FeedbackMenu = () => {
 				{({ TransitionProps, placement }) => (
 					<Grow
 						{...TransitionProps}
-						style={{ transformOrigin: placement === 'bottom' ? 'right top' : 'right bottom' }}
+						style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
 					>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
@@ -55,7 +55,7 @@ const FeedbackMenu = () => {
 export default function MyGoal(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	let { quarter, currentYear } = getQuarterStartEnd();
-	
+
 	const [expanded, setExpanded] = useState('panel1');
 
 	const handleChange = (panel) => (event, newExpanded) => {
@@ -83,13 +83,13 @@ export default function MyGoal(props) {
 			<div className="feedback-okr-listing">
 				{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
 					props.listOkrResult.okrRequests.map((item) => (
-						<ExpansionPanel expanded={expanded === 'panel'+item.okrId} onChange={handleChange('panel'+item.okrId)}>
+						<ExpansionPanel expanded={expanded === 'panel' + item.okrId} onChange={handleChange('panel' + item.okrId)}>
 							<ExpansionPanelSummary aria-controls="panel1d-content" id="panel1d-header">
 								<Typography variant="h4">{item.okrObjective}</Typography>
 								<div className="feedback-menu"><FeedbackMenu /></div>
 							</ExpansionPanelSummary>
 							<ExpansionPanelDetails>
-								{ item.okrDetailsList.map((kr) => (
+								{item.okrDetailsList.map((kr) => (
 									<div className="feedback-key-result">
 										<Typography>{kr.keyDesc}</Typography>
 										<div className="feedback-menu"><FeedbackMenu /></div>
@@ -99,8 +99,8 @@ export default function MyGoal(props) {
 						</ExpansionPanel>
 					))
 				) : (
-					<Typography variant="div">NO Okr Available</Typography>
-				)} 
+						<Typography variant="div">NO Okr Available</Typography>
+					)}
 			</div>
 		</Fragment >
 	);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MenuList, MenuItem } from '@material-ui/core';
+import { MenuList, MenuItem, Typography } from '@material-ui/core';
 import { ReportsIcon, AdminIcon, MarketPlaceIcon } from '../../config/svg/DrawerSvg';
 
 export default function DrawerList() {
@@ -9,19 +9,19 @@ export default function DrawerList() {
 			<MenuItem className=''>
 				<Link to={'/#'}>
 					<AdminIcon />
-					Admin
+					<Typography>Admin</Typography>
 				</Link>
 			</MenuItem>
 			<MenuItem className=''>
 				<Link to={'/#'}>
 					<ReportsIcon />
-					Reports
+					<Typography>Reports</Typography>
 				</Link>
 			</MenuItem>
 			<MenuItem className=''>
 				<Link to={'/#'}>
 					<MarketPlaceIcon />
-					Marketplace
+					<Typography>Marketplace</Typography>
 				</Link>
 			</MenuItem>
 		</MenuList>

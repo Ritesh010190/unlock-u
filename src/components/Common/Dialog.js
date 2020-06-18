@@ -1,5 +1,6 @@
 import React from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
+import { ActionPromptIcon } from '../../config/svg/DialogSvg';
 
 export default function AlertDialog(props) {
 	const { message, handleCloseModal, modalOpen } = props;
@@ -14,13 +15,14 @@ export default function AlertDialog(props) {
 			aria-describedby='alert-dialog-slide-description'
 		>
 			<DialogContent>
+				<ActionPromptIcon />
 				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
 			</DialogContent>
 			<DialogActions>
-				<Button className='submitBtn' onClick={() => handleCloseModal(1)} color='primary'>
+				<Button className='submitBtn btn1' onClick={() => handleCloseModal(1)} color='primary'>
 					Yes
 				</Button>
-				<Button className='cancel-btn' onClick={() => handleCloseModal(2)} color='primary'>
+				<Button className='cancel-btn btn2' onClick={() => handleCloseModal(2)} color='primary'>
 					No
 				</Button>
 			</DialogActions>
