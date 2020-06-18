@@ -32,11 +32,29 @@ body{
             }
 
             &:hover {
-              color: $color1;
-
+              .MuiTypography-body1{
+                color: $color1;
+                -webkit-transform: translateX(5px);
+                transform: translateX(5px);
+              }
               svg {
+                -webkit-transform: translateX(5px);
+                transform: translateX(5px);
                 path {
                   stroke: $color1;
+                }
+              }
+            }
+            &>*{
+              transition: all ease-in-out 0.25s;
+            }
+          }
+          &:nth-child(2){
+            &:hover{
+              svg {
+                path {
+                  fill: $color1;
+                  stroke: unset;
                 }
               }
             }
@@ -378,23 +396,47 @@ body{
         li {
           padding: 0;
           align-items: center;
-          &.logout-btn{
-            padding: .5em 1em;
-            display: flex;
-            align-items: center;
-          }
+          font-size: $textSize3;          
+          &>*{
+            transition: all ease-in-out 0.25s;
+          }        
           a{
             width:$fullWidth;
-            padding: .5em 1em;
+            padding: .7em 1em 0.3em;
             display: flex;
-            align-items: center;
             color:$color3;
             svg{
               margin-right: 0.5em;
             }
+            &>*{
+              transition: all ease-in-out 0.25s;
+            }  
           }
           svg{
-            margin-right: 0.3em;
+            margin: 0.1em 0.5em 0 0;
+          }
+          &.logout-btn{
+              padding: .5em 1em;
+              display: flex;
+              align-items: center;         
+          }                 
+          &:hover{
+              svg{
+                -webkit-transform: translateX(5px);
+                transform: translateX(5px);
+                path{
+                  fill: $color1;
+                }
+              }
+              .MuiTypography-subtitle1{
+                -webkit-transform: translateX(5px);
+                transform: translateX(5px);
+                color: $color1;
+              }
+          }
+
+          .MuiTypography-subtitle1{
+            padding:0;
           }
         }
       }

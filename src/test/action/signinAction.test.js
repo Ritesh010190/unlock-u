@@ -52,7 +52,6 @@ describe('Signin Action', () => {
 			});
 		});
 
-		
 		const expectedActions = [
 			{ type: actionTypes.SIGIN_PENDING },
 			{

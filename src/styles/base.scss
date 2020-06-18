@@ -20,12 +20,20 @@ $fontWeight: normal;
 $fullWidth: 100%;
 $headerHeight: 64px;
 
-$heading1textSize1: 36px;
-$heading2textSize1: 26px;
-$heading3textSize1: 20px;
+$heading1textSize: 36px;
+$heading2textSize: 26px;
+$heading3textSize: 20px;
 $heading4textSize: 18px;
 $textSize1: 14px;
 $textSize2: 12px;
+$textSize3: 16px;
+
+@mixin btn{
+  min-width: 7.5em;
+  height: 35px;
+  line-height:35px;
+  text-transform: inherit;
+} 
 
 @mixin border-radius($radius) {  
   -webkit-border-radius: $radius;  
@@ -66,6 +74,26 @@ input::-webkit-input-placeholder {
 }
 .default-dialog{
   z-index: 9991!important;
+  .MuiDialog-paper{
+    padding: 1.5em 6em;
+    max-width: 432px;
+    .MuiDialogContent-root{
+      padding:0;
+      text-align:center;
+      svg {
+        margin-bottom: 1em;
+      }
+      p{
+        font-size: 16px;
+        padding-bottom: 2em;
+        margin:0;
+      }
+    }
+    .MuiDialogActions-root{
+      padding:0;
+      justify-content: center;
+    }
+  }
 }
 
 
@@ -81,19 +109,19 @@ body {
     font-weight: $fontWeight;
   }
   .MuiTypography-h1{
-    font-size: $heading1textSize1;
+    font-size: $heading1textSize;
     font-weight: 300;
     line-height: 1.2;
     padding:0;
   }
   .MuiTypography-h2{
-    font-size: $heading2textSize1;
+    font-size: $heading2textSize;
     font-weight: 300;
     line-height: 1.1;
     padding:0;
   }
   .MuiTypography-h3{
-    font-size: $heading3textSize1;
+    font-size: $heading3textSize;
     font-weight: 300;
     line-height: 1.1;
     padding:0;
@@ -114,6 +142,31 @@ body {
     color: $color3;
     font-weight: 300;
   }
+  .MuiTypography-subtitle1{
+    font-size: $textSize3;
+    color: $color3;
+    font-weight: 400;
+  }
+  .btn1{
+    @include btn;
+    @include border-radius(30px);
+    color: $backgroundColor1;
+    background: $color1;    
+    &:hover{
+      background: $color1;
+      color:$backgroundColor1;
+      box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
+      transition: all ease-in-out 0.25s;
+    }
+  }
+  .btn2{
+    @include btn;
+    color: $color1;
+    text-decoration:underline;
+    &:hover{
+      background: none;
+    }
+  }
 }
 
 .main-wrapper {
@@ -123,59 +176,6 @@ body {
 
 .top-heading-area {
   padding-bottom: 1.5em;
-}
-.feedback-okr-listing{
-  .MuiExpansionPanelDetails-root{
-    display: block;
-    padding: 0 1.25em 1.25em;
-    .feedback-key-result {
-      position:relative;
-      margin: 0;
-      padding: 1em;
-      border-bottom: 1px solid #dadada;
-      width: 100%;
-      background: #f5f6f7;
-      &:last-child{
-        border:none;
-      }
-    }
-  }
-  .MuiPaper-elevation1{
-    border: 1px solid #dadada;
-    box-shadow: none;
-    border-radius: 5px;
-    margin-bottom: .5em;
-    &.Mui-expanded {
-      box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-      margin: 16px 0;
-    }
-    &:before{
-      display: none;
-    }
-    .feedback-menu{
-      position: absolute;
-      right: 0;
-      top: 0;
-    }
-  }
-}
-
-.feedback-menu-list{
-  .MuiPaper-elevation1{
-    box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-    border-radius: 6px;
-    overflow: hidden;
-    ul{
-      padding:0;
-      li{
-        border-bottom: 1px solid rgba(161, 171, 185, 0.2);
-        padding:0.75em 1.5em;
-        &:last-child{
-        border-bottom: none;
-        }
-      }
-    }
-  }
 }
 #menu-list-grow{
   &::-webkit-scrollbar-track {
@@ -191,3 +191,4 @@ body {
     border-radius: 30px;
   }
 }
+
