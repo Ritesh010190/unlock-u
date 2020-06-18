@@ -8,7 +8,8 @@ import { getLocalStorageItem } from '../../services/StorageService';
 const FeedbackMenu = () => {
 	const [open, setOpen] = useState(false);
 	const anchorRef = useRef(null);
-	const handleToggle = () => {
+	const handleToggle = (e) => {
+		e.stopPropagation()
 		setOpen((prev) => !prev);
 	};
 
@@ -32,7 +33,7 @@ const FeedbackMenu = () => {
 				{({ TransitionProps, placement }) => (
 					<Grow
 						{...TransitionProps}
-						style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
+						style={{ transformOrigin: placement === 'bottom' ? 'right top' : 'right bottom' }}
 					>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
