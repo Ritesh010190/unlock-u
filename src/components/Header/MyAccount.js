@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Avatar, ClickAwayListener, MenuList, MenuItem, Popper, Grow, IconButton, Paper } from '@material-ui/core';
+import { Avatar, ClickAwayListener, MenuList, MenuItem, Popper, Grow, IconButton, Paper, Typography } from '@material-ui/core';
 import { ProfileIcon, LogOutIcon } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
 
@@ -56,11 +56,13 @@ export default function MyAccount(props) {
 								<MenuList id='menu-list-grow'>
 									<MenuItem className='profile-btn' onClick={handleClose}>
 										<Link to={'#'}>
-											<ProfileIcon /> Profile
+											<ProfileIcon />
+											<Typography variant="subtitle1">Profile</Typography>
 										</Link>
 									</MenuItem>
 									<MenuItem className='logout-btn' onClick={logoutUser}>
-										<LogOutIcon /> Logout
+										<LogOutIcon />
+										<Typography variant="subtitle1">Logout</Typography>
 									</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
@@ -68,6 +70,6 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
-		</div>
+		</div >
 	);
 }
