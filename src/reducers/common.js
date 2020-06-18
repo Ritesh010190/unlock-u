@@ -2,8 +2,6 @@ import { SHOW_LOADER, UPDATE_ROUTE } from '../action/actionTypes';
 
 const INITIAL_STATE = {
 	loaderStatus: false,
-	showErrorPopup: false,
-	error: '',
 	currentRoute: '/unlock-me',
 };
 

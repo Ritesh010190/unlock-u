@@ -1,6 +1,5 @@
 import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import { KebabIcon } from '../../config/svg/MyGoalSvg';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -8,7 +7,8 @@ import { getLocalStorageItem } from '../../services/StorageService';
 const FeedbackMenu = () => {
 	const [open, setOpen] = useState(false);
 	const anchorRef = useRef(null);
-	const handleToggle = () => {
+	const handleToggle = (e) => {
+		e.stopPropagation()
 		setOpen((prev) => !prev);
 	};
 
@@ -32,7 +32,7 @@ const FeedbackMenu = () => {
 				{({ TransitionProps, placement }) => (
 					<Grow
 						{...TransitionProps}
-						style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
+						style={{ transformOrigin: placement === 'bottom' ? 'right top' : 'right bottom' }}
 					>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>

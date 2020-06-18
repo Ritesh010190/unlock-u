@@ -7,22 +7,11 @@ export const getTime = (time = new Date()) => {
 	return moment(date).fromNow();
 };
 
-export const getStepper = () => {
-	let tenures = getTenure();
-	const tenureStep = [];
-	Object.keys(tenures).map((keys) => {
-		tenures[keys].map((quarter) => {
-			tenureStep.push(quarter.label);
-		});
-	});
-	return tenureStep;
-};
-
 export const getTenure = () => {
 	let now = new Date();
 	let currentYear = now.getFullYear();
 	let currentQuarter = moment().quarter();
-	const yearsList = [currentYear, currentYear - 1, currentYear - 2];
+	const yearsList = [currentYear - 2, currentYear - 1, currentYear];
 	const quarters = [1, 2, 3, 4];
 	const yearQuarterList = yearsList.map((year, index) => {
 		const list = quarters.map((quarter) => {
