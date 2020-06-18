@@ -1,6 +1,6 @@
 import configureMockStore from 'redux-mock-store';
 import thunk from 'redux-thunk';
-import * as actionTypes from "../../action/actionTypes";
+import * as actionTypes from '../../action/actionTypes';
 import { sigInAction, logoutAction } from '../../action/signin';
 import moxios from 'moxios';
 
@@ -21,23 +21,22 @@ describe('Signin Action', () => {
 			request.respondWith({
 				status: 200,
 				response: {
-					data: []
+					data: [],
 				},
 			});
 		});
 
 		const expectedActions = [
 			{ type: actionTypes.SIGIN_PENDING },
-			{ type: actionTypes.SIGIN_SUCCESS, payload: { data: [] } }
-		]
+			{ type: actionTypes.SIGIN_SUCCESS, payload: { data: [] } },
+		];
 
 		const store = mockStore({ data: [] });
 		const data = {
-            "userName": 'rahul.papnoi@compunneldigital.com',
-            "password": 'abc@123'
-        }
+			userName: 'rahul.papnoi@compunneldigital.com',
+			password: 'abc@123',
+		};
 		return store.dispatch(sigInAction(data)).then((resp) => {
-			
 			// return of async actions
 			expect(store.getActions()).toEqual(expectedActions);
 		});
@@ -57,14 +56,14 @@ describe('Signin Action', () => {
 			{
 				type: actionTypes.SIGIN_FAILED,
 				error: new Error('Request failed with status code 400'),
-			}
-		]
+			},
+		];
 
-		const store = mockStore({ error: "" });
+		const store = mockStore({ error: '' });
 		const data = {
-            "userName": '',
-            "password": ''
-        }
+			userName: '',
+			password: '',
+		};
 		return store.dispatch(sigInAction(data)).then(() => {
 			expect(store.getActions()).toEqual(expectedActions);
 		});
