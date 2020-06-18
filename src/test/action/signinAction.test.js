@@ -2,7 +2,7 @@ import configureMockStore from 'redux-mock-store';
 import thunk from 'redux-thunk';
 import moxios from 'moxios';
 import * as actionTypes from '../../action/actionTypes';
-import { sigInAction, logoutAction } from '../../action/signin';
+import * as action from '../../action/signin';
 
 const middlewares = [thunk];
 const mockStore = configureMockStore(middlewares);
@@ -15,6 +15,7 @@ describe('Signin Action', () => {
 	afterEach(function () {
 		moxios.uninstall();
 	});
+
 	it('should fetch sigInAction with success', () => {
 		moxios.wait(() => {
 			const request = moxios.requests.mostRecent();
@@ -36,7 +37,7 @@ describe('Signin Action', () => {
 			userName: 'rahul.papnoi@compunneldigital.com',
 			password: 'abc@123',
 		};
-		return store.dispatch(sigInAction(data)).then((resp) => {
+		return store.dispatch(action.sigInAction(data)).then((resp) => {
 			// return of async actions
 			expect(store.getActions()).toEqual(expectedActions);
 		});
@@ -64,7 +65,7 @@ describe('Signin Action', () => {
 			userName: '',
 			password: '',
 		};
-		return store.dispatch(sigInAction(data)).then(() => {
+		return store.dispatch(action.sigInAction(data)).then(() => {
 			expect(store.getActions()).toEqual(expectedActions);
 		});
 	});
