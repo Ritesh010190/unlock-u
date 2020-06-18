@@ -1,8 +1,8 @@
 import configureMockStore from 'redux-mock-store';
 import thunk from 'redux-thunk';
+import moxios from 'moxios';
 import * as actionTypes from '../../action/actionTypes';
 import { sigInAction, logoutAction } from '../../action/signin';
-import moxios from 'moxios';
 
 const middlewares = [thunk];
 const mockStore = configureMockStore(middlewares);
