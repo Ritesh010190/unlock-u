@@ -144,7 +144,7 @@ body {
 
   .MuiTypography-h4 {
     font-size: $heading4textSize;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.1;
     padding: 0;
   }
@@ -189,6 +189,19 @@ body {
 
     &:hover {
       background: none;
+    }
+  }
+  .drawer-close-btn{
+    width: 1.5em;
+    height: 1.5em;
+    position: absolute;
+    left: -0.75em;
+    top: 1.75em;
+    background: $backgroundColor1;
+    z-index: 1;
+    box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
+    &:hover{
+      background: $backgroundColor1;
     }
   }
 }

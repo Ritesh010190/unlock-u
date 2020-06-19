@@ -1,0 +1,76 @@
+import React, { Fragment, useState, useRef } from 'react';
+import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
+import { KebabIcon } from '../../config/svg/MyGoalSvg';
+import AskFeedback from '../Feedback/AskFeedback';
+import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+
+const FeedbackMenu = (props) => {
+    const [open, setOpen] = useState(false);
+    const anchorRef = useRef(null);
+    const handleToggle = (e) => {
+        e.stopPropagation();
+        setOpen((prev) => !prev);
+    };
+    const handleClose = (event) => {
+        if (anchorRef.current && anchorRef.current.contains(event.target)) {
+            return;
+        }
+        event.stopPropagation();
+        setOpen(false);
+    };
+    return (
+        <Fragment>
+            <IconButton
+                ref={anchorRef}
+                aria-controls={open ? 'menu-list-grow' : undefined}
+                aria-haspopup="true"
+                onClick={handleToggle}
+            >
+                <KebabIcon />
+            </IconButton>
+            <Popper className='feedback-menu-list' open={open} anchorEl={anchorRef.current} transition>
+                {({ TransitionProps, placement }) => (
+                    <Grow
+                        {...TransitionProps}
+                        style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
+                    >
+                        <Paper>
+                            <ClickAwayListener onClickAway={handleClose}>
+                                <MenuList autoFocusItem={open} id="menu-list-grow">
+                                    <MenuItem onClick={props.handleAskFeedback}>Ask Feedback</MenuItem>
+                                    <MenuItem onClick={handleClose}>View Feedback</MenuItem>
+                                    <MenuItem onClick={handleClose}>Request 1:1</MenuItem>
+                                    <MenuItem onClick={handleClose}>View Alignment Map</MenuItem>
+                                </MenuList>
+                            </ClickAwayListener>
+                        </Paper>
+                    </Grow>
+                )}
+            </Popper>
+        </Fragment>
+    )
+};
+
+export default function Feedback(props) {
+    const [openAskFeedback, setOpenAskFeedback] = useState(false);
+    const handleAskFeedback = (e) => {
+        e.stopPropagation();
+        setOpenAskFeedback(true);
+        alert('Hi');
+    };
+    const handleFeedbackClose = (e) => {
+        e.preventDefault();
+        setOpenAskFeedback(false);
+    };
+    return (
+        <Fragment>
+            <FeedbackMenu handleAskFeedback={handleAskFeedback} />
+            <Drawer className="feedback-drawer" anchor='right' open={openAskFeedback}>
+                <IconButton className='drawer-close-btn' onclick={handleFeedbackClose}>
+                    <RightArrowIcon />
+                </IconButton>
+                <AskFeedback />
+            </Drawer>
+        </Fragment>
+    );
+}
