@@ -1,19 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
-import {
-	Badge,
-	Box,
-	IconButton,
-	Drawer,
-	ListItemText,
-	Typography,
-	Tabs,
-	Tab,
-	List,
-	ListItem,
-	Avatar,
-} from '@material-ui/core';
+import { Badge, Box, IconButton, Drawer, ListItemText, Typography, Tabs, Tab, List, ListItem, Avatar } from '@material-ui/core';
 import { NotificationIcon, RightArrowIcon, DeleteIcon } from '../../config/svg/NotificationSvg';
 import { getTime, getUserName } from '../../config/utils';
 import { APP_ID } from '../../config/constant';
@@ -189,7 +177,7 @@ export default function Notification(props) {
 				</Badge>
 			</IconButton>
 			<Drawer className='notification-drawer' anchor='right' open={openNotification}>
-				<IconButton className='notification-btn' aria-label='open notification' onClick={handleNotificationClose}>
+				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />
 				</IconButton>
 				{
