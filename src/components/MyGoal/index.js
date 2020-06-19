@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails } from '@material-ui/core';
 import { getQuarterStartEnd } from '../../config/utils';
@@ -8,7 +9,6 @@ import Feedback from '../Feedback';
 export default function MyGoal(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	let { quarter, currentYear } = getQuarterStartEnd();
-
 	const [expanded, setExpanded] = useState('panel1');
 
 	const handleChange = (panel) => (event, newExpanded) => {
@@ -30,10 +30,10 @@ export default function MyGoal(props) {
 
 	return (
 		<Fragment>
-			<div className="top-heading-area">
-				<Typography variant="h2">My Goal</Typography>
+			<div className='top-heading-area'>
+				<Typography variant='h2'>My Goal</Typography>
 			</div>
-			<div className="feedback-okr-listing">
+			<div className='feedback-okr-listing'>
 				{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
 					props.listOkrResult.okrRequests.map((item) => (
 						<ExpansionPanel expanded={expanded === 'panel' + item.okrId} onChange={handleChange('panel' + item.okrId)}>
@@ -43,7 +43,7 @@ export default function MyGoal(props) {
 							</ExpansionPanelSummary>
 							<ExpansionPanelDetails>
 								{item.okrDetailsList.map((kr) => (
-									<div className="feedback-key-result">
+									<div className='feedback-key-result'>
 										<Typography>{kr.keyDesc}</Typography>
 										<div className="feedback-menu"><Feedback /></div>
 									</div>
@@ -55,6 +55,6 @@ export default function MyGoal(props) {
 						<Typography>NO Okr Available</Typography>
 					)}
 			</div>
-		</Fragment >
+		</Fragment>
 	);
 }

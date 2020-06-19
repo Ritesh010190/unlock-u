@@ -60,11 +60,9 @@ describe('Notification List Action', () => {
 		return store.dispatch(action.fetchNotification('employeeId=null&APPID=null')).then(() => {
 			expect(store.getActions()).toEqual(expectedActions);
 		});
-    });
-    
+	});
 
-
-    describe('Read Notification Action', () => {
+	describe('Read Notification Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
@@ -78,7 +76,7 @@ describe('Notification List Action', () => {
 				request.respondWith({
 					status: 200,
 					response: {
-						data: []
+						data: [],
 					},
 				});
 			});
@@ -86,11 +84,10 @@ describe('Notification List Action', () => {
 			const expectedActions = [
 				{ type: actionTypes.READ_NOTIFICATION_PENDING },
 				{ type: actionTypes.READ_NOTIFICATION_SUCCESS, payload: { data: [] } },
-
-			]
+			];
 
 			const store = mockStore({ data: [] });
-			return store.dispatch(action.readNotification('q=1&y=2020')).then(() => {
+			return store.dispatch(action.readAlerts('q=1&y=2020')).then(() => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		}, 3000);
@@ -109,19 +106,17 @@ describe('Notification List Action', () => {
 				{
 					type: actionTypes.READ_NOTIFICATION_FAILED,
 					error: new Error('Request failed with status code 400'),
-				}
-			]
+				},
+			];
 
-			const store = mockStore({ error: "" });
-			return store.dispatch(action.readNotification('q=null&y=null')).then(() => {
+			const store = mockStore({ error: '' });
+			return store.dispatch(action.readAlerts('q=null&y=null')).then(() => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		});
-    });
- 
-    
+	});
 
-    describe('Delete Notification Action', () => {
+	describe('Delete Notification Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
@@ -135,7 +130,7 @@ describe('Notification List Action', () => {
 				request.respondWith({
 					status: 200,
 					response: {
-						data: []
+						data: [],
 					},
 				});
 			});
@@ -143,8 +138,7 @@ describe('Notification List Action', () => {
 			const expectedActions = [
 				{ type: actionTypes.DELETE_NOTIFICATION_PENDING },
 				{ type: actionTypes.DELETE_NOTIFICATION_SUCCESS, payload: { data: [] } },
-
-			]
+			];
 
 			const store = mockStore({ data: [] });
 			return store.dispatch(action.deleteNotification(1)).then(() => {
@@ -166,10 +160,10 @@ describe('Notification List Action', () => {
 				{
 					type: actionTypes.DELETE_NOTIFICATION_FAILED,
 					error: new Error('Request failed with status code 400'),
-				}
-			]
+				},
+			];
 
-			const store = mockStore({ error: "" });
+			const store = mockStore({ error: '' });
 			return store.dispatch(action.deleteNotification(null)).then(() => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});

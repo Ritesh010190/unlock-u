@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { AsyncTypeahead } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, Grid, ClickAwayListener } from '@material-ui/core';
+import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
+import { Avatar, Typography, ClickAwayListener } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -108,6 +108,12 @@ const GlobalSearch = (props) => {
 
 	const handleClickAway = (e) => {
 		ref.current.clear();
+		setInitial({
+			isLoading: false,
+			options: [],
+			query: null,
+			page: 1,
+		});
 	};
 
 	return (
@@ -128,19 +134,26 @@ const GlobalSearch = (props) => {
 				emptyLabel={<NoRecordFound text={''} />}
 				promptText={<NoRecordFound text={'It seems you need to type'} />}
 				labelKey={(option) => `${option.firstName} ${option.lastName}`}
-				renderMenuItemChildren={(option, props) => (
-					<div className='search-result'>
-						<div className='search-user-img'>
-							{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+				renderMenuItemChildren={(option, props) => {
+					if (option.length === 0) {
+						return null;
+					}
+					return (
+						<div className='search-result'>
+							<div className='search-user-img'>
+								{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+							</div>
+							<div className='search-user-info'>
+								<Typography key={option.employeeId}>
+									<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+								</Typography>
+								<Typography variant='body2' color='textSecondary'>
+									{option.employeeId}
+								</Typography>
+							</div>
 						</div>
-						<div className='search-user-info'>
-							<Typography key={option.employeeId}>{`${option.firstName} ${option.lastName}`}</Typography>
-							<Typography variant='body2' color='textSecondary'>
-								{option.employeeId}
-							</Typography>
-						</div>
-					</div>
-				)}
+					);
+				}}
 				useCache={false}
 			/>
 		</ClickAwayListener>

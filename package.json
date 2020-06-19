@@ -72,7 +72,7 @@
       "!build/**",
       "!src/assets/**",
       "!src/common/svg.js",
-      "!src/components/**",
+      "!src/containers/**",
       "!src/test/**"
     ],
     "coverageThreshold": {
