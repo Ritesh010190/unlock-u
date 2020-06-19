@@ -1,7 +1,7 @@
 import * as actionTypes from './actionTypes';
 import {
 	fetchNotificationAPI,
-	readNotificationAPI,
+	readAlertsAPI,
 	deleteNotificationAPI,
 	readSingleNotificationAPI,
 } from '../services/NotificationService';
@@ -30,28 +30,10 @@ export const fetchNotification = (data) => {
 	};
 };
 
-const readNotificationPending = () => ({
-	type: actionTypes.READ_NOTIFICATION_PENDING,
-});
-const readNotificationCompleted = (payload) => ({
-	type: actionTypes.READ_NOTIFICATION_SUCCESS,
-	payload,
-});
-const readNotificationFailed = (error) => ({
-	type: actionTypes.READ_NOTIFICATION_FAILED,
-	error,
-});
 
-export const readNotification = (data) => {
-	return (dispatch) => {
-		dispatch(readNotificationPending());
-		return readNotificationAPI(data)
-			.then((response) => {
-				dispatch(readNotificationCompleted(response.data));
-			})
-			.catch((error) => {
-				dispatch(readNotificationFailed(error));
-			});
+export const readAlerts = (data) => {
+	return () => {
+		return readAlertsAPI(data);
 	};
 };
 
