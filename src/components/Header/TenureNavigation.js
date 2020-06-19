@@ -109,12 +109,14 @@ export default function TenureNavigation(props) {
 					{groupByYear &&
 						groupByYear.map((keys, idx) => {
 							return (
-								<ExpansionPanel expanded={expanded === keys} onChange={handleChange(keys)}>
+								<ExpansionPanel 
+									key={`navigation-${idx}`}
+									expanded={expanded === keys} 
+									onChange={handleChange(keys)}>
 									<ExpansionPanelSummary
 										expandIcon={<RightArrowIcon />}
 										aria-controls='panel1a-content'
 										id='panel1a-header'
-										key={keys}
 									>
 										<Typography>Year {Object.keys(keys)[0]}</Typography>
 									</ExpansionPanelSummary>

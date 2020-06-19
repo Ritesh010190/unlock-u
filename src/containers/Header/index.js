@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import {
 	fetchNotification,
-	readNotification,
+	readAlerts,
 	deleteNotification,
 	readSingleNotification,
 } from '../../action/notification';
@@ -34,7 +34,6 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			searchEmployee,
 			fetchNotification,
-			readNotification,
 			deleteNotification,
 			searchCompleted,
 			searchFailed,
@@ -42,6 +41,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			showLoader,
 			readSingleNotification,
+			readAlerts
 		},
 		dispatch
 	);

@@ -159,6 +159,19 @@ export default function Notification(props) {
 		} catch (e) { }
 	};
 
+	const readAlerts = async (e) => {
+		e.preventDefault();
+		try {
+			if (userDetail && userDetail.employeeId) {
+				const data = `notificationTo=${userDetail.employeeId}&APPID=${APP_ID}`;
+				const resp = await props.readAlerts(data);
+				if (resp) {
+					fetchNotifications();
+				}
+			}
+		} catch (e) { }
+	}
+
 	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
 		const { listNotificationResultprops } = props;
@@ -196,7 +209,7 @@ export default function Notification(props) {
 					<div className='notification-tabs-area'>
 						<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 							<Tab label={getNotificationTab(0, 'Notification')} {...a11yProps(0)} />
-							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} />
+							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)}  onClick={(e) => readAlerts(e)}/>
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
