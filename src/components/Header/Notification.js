@@ -53,19 +53,20 @@ function a11yProps(index) {
 export default function Notification(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [openNotification, setOpenNotification] = useState(false);
-	const [openAlert, setOpenAlert] = useState({});
+	const [openAlert, setOpenAlert] = useState({ type: '', message: '', open: false });
 	const [value, setValue] = useState(0);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [notificationId, setNotificationId] = useState(0);
 
 	const { t } = useTranslation();
-	const { deleteNotificationSuccess } = props;
+	const { deleteNotificationSuccess, resetNotification } = props;
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
 		fetchNotifications();
 		return () => {
 			setModalOpen(false);
+			resetNotification();
 		};
 	}, []);
 
@@ -169,8 +170,8 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			}
-		} catch (e) { }
-	}
+		} catch (e) {}
+	};
 
 	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
@@ -209,7 +210,7 @@ export default function Notification(props) {
 					<div className='notification-tabs-area'>
 						<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
 							<Tab label={getNotificationTab(0, 'Notification')} {...a11yProps(0)} />
-							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)}  onClick={(e) => readAlerts(e)}/>
+							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} onClick={(e) => readAlerts(e)} />
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
