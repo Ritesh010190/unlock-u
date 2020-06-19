@@ -1,7 +1,7 @@
 /** -------- Notification URL ------------ */
 const NOTIFICATION_BASE_URL = 'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
-export const READ_NOTIFICATION = `${NOTIFICATION_BASE_URL}/Readnotifications`;
+export const READ_ALERTS = `${NOTIFICATION_BASE_URL}/Readnotifications`;
 
 /** ------UserManagement------- */
 export const UserManagement = 'https://management-dev.compunnel.com/api';
