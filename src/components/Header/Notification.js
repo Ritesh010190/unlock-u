@@ -197,7 +197,9 @@ export default function Notification(props) {
 					variant='dot'
 					className='chat-bubble'
 					color='secondary'
-					invisible={props.listNotificationResult.length === 0}
+					invisible={
+						props.listNotificationResult.length === 0 || props.listNotificationResult.totalUnreadNotifications === 0
+					}
 				>
 					<NotificationIcon />
 				</Badge>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, Grid, ClickAwayListener } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
