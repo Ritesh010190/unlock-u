@@ -5,6 +5,7 @@ import {
 	readAlerts,
 	deleteNotification,
 	readSingleNotification,
+	resetNotification,
 } from '../../action/notification';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
@@ -41,7 +42,8 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			showLoader,
 			readSingleNotification,
-			readAlerts
+			readAlerts,
+			resetNotification,
 		},
 		dispatch
 	);

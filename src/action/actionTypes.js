@@ -15,6 +15,8 @@ export const READ_NOTIFICATION_FAILED = 'READ_NOTIFICATION_FAILED';
 export const DELETE_NOTIFICATION_PENDING = 'DELETE_NOTIFICATION_PENDING';
 export const DELETE_NOTIFICATION_SUCCESS = 'DELETE_NOTIFICATION_SUCCESS';
 export const DELETE_NOTIFICATION_FAILED = 'DELETE_NOTIFICATION_FAILED';
+export const RESET_NOTIFICATION = 'RESET_NOTIFICATION';
+
 /*========================= Noification END ================*/
 
 /*===================== Signin =====================*/

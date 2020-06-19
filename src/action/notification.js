@@ -17,6 +17,7 @@ const fetchNotificationFailed = (error) => ({
 	type: actionTypes.FETCH_NOTIFICATION_FAILED,
 	error,
 });
+
 export const fetchNotification = (data) => {
 	return (dispatch) => {
 		dispatch(fetchNotificationPending());
@@ -29,7 +30,6 @@ export const fetchNotification = (data) => {
 			});
 	};
 };
-
 
 export const readAlerts = (data) => {
 	return () => {
@@ -66,3 +66,7 @@ export const deleteNotification = (data) => {
 			});
 	};
 };
+
+export const resetNotification = () => ({
+	type: actionTypes.RESET_NOTIFICATION,
+});

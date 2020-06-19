@@ -29,7 +29,7 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 				...state,
 				listNotificationPending: false,
 				listNotificationSuccess: false,
-				listNotificationError: action.error
+				listNotificationError: action.error,
 			};
 
 		case actionTypes.READ_NOTIFICATION_PENDING:
@@ -62,6 +62,12 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				deleteNotificationSuccess: false,
+			};
+		case actionTypes.RESET_NOTIFICATION:
+			return {
+				...state,
+				deleteNotificationSuccess: false,
+				readNotificationSuccess: false,
 			};
 		default:
 			return state;

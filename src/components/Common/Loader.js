@@ -30,7 +30,7 @@ export default function LinearLoader() {
 
 	return (
 		<div className={classes.root}>
-			<LinearProgress variant='determinate' value={progress} color={'secondary'} />
+			<LinearProgress variant='determinate' value={progress} />
 		</div>
 	);
 }

@@ -1,20 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
-@import "../styles/reset.scss";
+@import '../styles/reset.scss';
 
-$color1: #39A3FA;
+$color1: #39a3fa;
 
-$color2: #A1ABB9;
+$color2: #a1abb9;
 $color2Light1: lighten($color1, 15%);
 $color2Light2: lighten($color1, 40%);
 $color2Light3: lighten($color2, 50%);
 $color3: #626262;
-$color4: #FFE55A;
+$color4: #ffe55a;
 
+$backgroundColor1: #ffffff;
+$backgroundColor2: #eef5ff;
 
-$backgroundColor1: #FFFFFF;
-$backgroundColor2: #EEF5FF;
-
-$fontFamily: 'Roboto', sans-serif;
+$fontFamily: 'Roboto',
+sans-serif;
 $fontWeight: normal;
 
 $fullWidth: 100%;
@@ -28,74 +28,85 @@ $textSize1: 14px;
 $textSize2: 12px;
 $textSize3: 16px;
 
-@mixin btn{
+@mixin btn {
   min-width: 7.5em;
   height: 35px;
-  line-height:35px;
+  line-height: 35px;
   text-transform: inherit;
-} 
-
-@mixin border-radius($radius) {  
-  -webkit-border-radius: $radius;  
-  -moz-border-radius: $radius;  
-  border-radius: $radius;  
 }
-input{
+
+@mixin border-radius($radius) {
+  -webkit-border-radius: $radius;
+  -moz-border-radius: $radius;
+  border-radius: $radius;
+}
+
+input {
   font-family: $fontFamily;
 }
+
 input::-webkit-input-placeholder {
   color: $color2;
 }
+
 ::-moz-placeholder {
   color: $color2;
 }
+
 :-ms-input-placeholder {
   color: $color2;
 }
+
 ::-webkit-input-placeholder {
   color: $color2;
 }
+
 ::placeholder {
   color: $color2;
 }
 
-.MuiBadge-badge{
-  &:after{
-    width:4px;
-    height:4px;
-    position:absolute; 
-    left:50%;
-    top:50%;
-    transform: translate(-50%,-50%);
-    content:'';
+.MuiBadge-badge {
+  &:after {
+    width: 4px;
+    height: 4px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    content: '';
     background-color: $backgroundColor1;
     @include border-radius(4px);
   }
 }
-.default-dialog{
-  z-index: 9991!important;
-  .MuiDialog-paper{
+
+.default-dialog {
+  z-index: 9991 !important;
+
+  .MuiDialog-paper {
     padding: 1.5em 6em;
     max-width: 432px;
-    .MuiDialogContent-root{
-      padding:0;
-      text-align:center;
+
+    .MuiDialogContent-root {
+      padding: 0;
+      text-align: center;
+
       svg {
         margin-bottom: 1em;
       }
-      p{
+
+      p {
         font-size: 16px;
         padding-bottom: 2em;
-        margin:0;
+        margin: 0;
       }
     }
-    .MuiDialogActions-root{
-      padding:0;
+
+    .MuiDialogActions-root {
+      padding: 0;
       justify-content: center;
     }
   }
 }
-
 
 body {
   background: $backgroundColor2;
@@ -103,67 +114,80 @@ body {
   font-size: $textSize1;
   font-weight: $fontWeight;
   color: $color3;
+
   .MuiButton-root,
   .MuiIconButton-root {
     color: $color3;
     font-weight: $fontWeight;
   }
-  .MuiTypography-h1{
+
+  .MuiTypography-h1 {
     font-size: $heading1textSize;
     font-weight: 300;
     line-height: 1.2;
-    padding:0;
+    padding: 0;
   }
-  .MuiTypography-h2{
+
+  .MuiTypography-h2 {
     font-size: $heading2textSize;
     font-weight: 300;
     line-height: 1.1;
-    padding:0;
+    padding: 0;
   }
-  .MuiTypography-h3{
+
+  .MuiTypography-h3 {
     font-size: $heading3textSize;
     font-weight: 300;
     line-height: 1.1;
-    padding:0;
+    padding: 0;
   }
-  .MuiTypography-h4{
+
+  .MuiTypography-h4 {
     font-size: $heading4textSize;
     font-weight: 300;
     line-height: 1.1;
-    padding:0;
+    padding: 0;
   }
+
   .MuiTypography-body1,
-  .MuiMenuItem-root{
+  .MuiMenuItem-root {
     font-size: $textSize1;
     color: $color3;
   }
-  .MuiTypography-body2{
+
+  .MuiTypography-body2 {
     font-size: $textSize2;
     color: $color3;
     font-weight: 300;
   }
-  .MuiTypography-subtitle1{
+
+  .MuiTypography-subtitle1 {
     font-size: $textSize3;
     color: $color3;
     font-weight: 400;
   }
-  .btn1{
+
+  .btn1 {
     @include btn;
     @include border-radius(30px);
     color: $backgroundColor1;
-    background: $color1;    
-    &:hover{
+    background: $color1;
+
+    &:hover {
       background: $color1;
-      color:$backgroundColor1;
-      box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
+      color: $backgroundColor1;
+      box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px,
+        rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
       transition: all ease-in-out 0.25s;
     }
   }
-  .btn2{
+
+  .btn2 {
     @include btn;
     color: $color1;
-    text-decoration:underline;
-    &:hover{
+    text-decoration: underline;
+
+    &:hover {
       background: none;
     }
   }
@@ -177,18 +201,29 @@ body {
 .top-heading-area {
   padding-bottom: 1.5em;
 }
-#menu-list-grow{
+
+#menu-list-grow {
   &::-webkit-scrollbar-track {
-    background-color: #EEF2F4;
+    background-color: #eef2f4;
   }
+
   &::-webkit-scrollbar {
     width: 6px;
-    background-color: #EEF2F4;
+    background-color: #eef2f4;
     border-radius: 30px;
   }
+
   &::-webkit-scrollbar-thumb {
-    background-color: #C4C4C4;
+    background-color: #c4c4c4;
     border-radius: 30px;
   }
 }
 
+/** loader styling **/
+.MuiLinearProgress-colorPrimary {
+  background-color: #dcdbdc;
+
+  .MuiLinearProgress-barColorPrimary {
+    background-color: #af0cd9;
+  }
+}
