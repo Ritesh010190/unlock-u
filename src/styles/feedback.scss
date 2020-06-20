@@ -71,14 +71,29 @@
         }
         .feedback-body{
           padding:1.5em 10%;
-          .MuiTypography-body2{
+          .feedback-objective{
             padding-bottom: 0.5em;
-            display: block;
+            .MuiTypography-body2{
+              padding-bottom: 0.5em;
+              display: block;
+            }
           }
           .feedback-keys-list{
+            padding-bottom: 3em;
+            .btn3{
+              svg{
+                margin-left: 0.5em;
+                transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+              }
+              &.btn-collapsed{
+                svg{
+                  transform: rotate(90deg);
+                }
+              }
+            }
             ul{
               position: relative;
-              padding:0;         
+              padding:1em 0 0;         
               &::before {
                 content: '';
                 position: absolute;
