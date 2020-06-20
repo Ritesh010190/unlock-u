@@ -58,7 +58,7 @@ export default function Feedback(props) {
         setOpenAskFeedback(true);
     };
     const handleFeedbackClose = (e) => {
-        e.preventDefault();
+        e.stopPropagation();
         setOpenAskFeedback(false);
     };
     return (
