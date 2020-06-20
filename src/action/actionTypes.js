@@ -37,3 +37,9 @@ export const FETCH_OKR_PENDING = 'FETCH_OKR_PENDING';
 export const FETCH_OKR_SUCCESS = 'FETCH_OKR_SUCCESS';
 export const FETCH_OKR_FAILED = 'FETCH_OKR_FAILED';
 /**=========================== OKR END ================================**/
+
+/*===================== Feedback =====================*/
+export const GIVE_FEEDBACK_PENDING = 'GIVE_FEEDBACK_PENDING';
+export const GIVE_FEEDBACK_SUCCESS = 'GIVE_FEEDBACK_SUCCESS';
+export const GIVE_FEEDBACK_FAILED = 'GIVE_FEEDBACK_FAILED';
+/*========================= Feedback END ================*/
