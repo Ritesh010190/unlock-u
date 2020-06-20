@@ -145,7 +145,7 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			}
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	const readAlerts = async (e) => {
@@ -158,7 +158,7 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			}
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	/** render notification tab */
@@ -166,21 +166,21 @@ export default function Notification(props) {
 		const { listNotificationResultprops } = props;
 		return listNotificationResultprops &&
 			listNotificationResultprops.listNotificationResult.unreadNotifications[tab].countUnreadNotifications > 0 ? (
-			<Badge
-				color='secondary'
-				variant='dot'
-				invisible={props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0}
-			>
-				{text}
-			</Badge>
-		) : (
-			text
-		);
+				<Badge
+					color='secondary'
+					variant='dot'
+					invisible={props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0}
+				>
+					{text}
+				</Badge>
+			) : (
+				text
+			);
 	};
 
 	return (
 		<div className='notification-area'>
-			<IconButton className='notification-btn' aria-label='open notification' onClick={handleNotificationOpen}>
+			<IconButton className={props.listNotificationResult.length || props.listNotificationResult.totalUnreadNotifications > 0 ? 'notification-btn notification-btn-alert' : 'notification-btn'} aria-label='open notification' onClick={handleNotificationOpen}>
 				<Badge
 					variant='dot'
 					className='chat-bubble'
@@ -229,12 +229,12 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-									<ListItem>
-										<ListItemText>
-											<Typography component='p'>{'No New Notification'}</Typography>
-										</ListItemText>
-									</ListItem>
-								)}
+										<ListItem>
+											<ListItemText>
+												<Typography component='p'>{'No New Notification'}</Typography>
+											</ListItemText>
+										</ListItem>
+									)}
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1}>
@@ -252,12 +252,12 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-									<ListItem>
-										<ListItemText>
-											<Typography component='p'>{'No New Alerts'}</Typography>
-										</ListItemText>
-									</ListItem>
-								)}
+										<ListItem>
+											<ListItemText>
+												<Typography component='p'>{'No New Alerts'}</Typography>
+											</ListItemText>
+										</ListItem>
+									)}
 							</List>
 						</NotificationTabPanel>
 					</div>
