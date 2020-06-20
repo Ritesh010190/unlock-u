@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React from 'react';
 import '../../styles/dashboard.scss';
 import { Typography } from '@material-ui/core';
 

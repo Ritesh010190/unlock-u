@@ -13,8 +13,6 @@ import {
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
 import { getTenure } from '../../config/utils';
-import { useHistory } from 'react-router-dom';
-import { MY_GOAL } from '../../config/app-url';
 
 const tenures = getTenure();
 
@@ -62,7 +60,6 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const history = useHistory();
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState(tenures.yearQuarterList);
