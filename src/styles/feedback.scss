@@ -68,6 +68,31 @@
           min-height: 63px;
           border-bottom:1px solid rgba(161, 171, 185, 0.5);
         }
+        .feedback-body{
+          padding:1.5em 10%;
+          .MuiTypography-body2{
+            padding-bottom: 0.5em;
+            display: block;
+          }
+          .feedback-keys-list{
+            ul{
+              position: relative;          
+              &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 67px;
+                height: 100%;
+                width: 4px;
+                background: #e9ecef;
+                border-radius: .25rem;
+              }
+              li{
+                display:block;
+              }
+            }
+          }
+        }
       }
     }    
   }
