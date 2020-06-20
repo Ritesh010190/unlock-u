@@ -1,6 +1,4 @@
 import React from 'react';
-import { IconButton } from '@material-ui/core';
-import { ReactComponent as SearchIcon } from '../../images/search-icon.svg';
 import GlobalSearch from '../Common/GlobalSearch';
 
 export default function PrimarySearch(props) {
