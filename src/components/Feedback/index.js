@@ -2,6 +2,7 @@ import React, { Fragment, useState, useRef } from 'react';
 import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/MyGoalSvg';
 import AskFeedback from '../Feedback/AskFeedback';
+import GiveFeedback from '../Feedback/GiveFeedback';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 
 const FeedbackMenu = (props) => {
@@ -58,10 +59,12 @@ export default function Feedback(props) {
     const handleAskFeedback = (e) => {
         e.stopPropagation();
         setOpenAskFeedback(true);
+        setOpenGiveFeedback(false)
     }
     const handleGiveFeedback = (e) => {
         e.stopPropagation();
         setOpenGiveFeedback(true);
+        setOpenAskFeedback(false);
     };
     const handleFeedbackClose = (e) => {
         e.stopPropagation();
@@ -81,7 +84,7 @@ export default function Feedback(props) {
                 <IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
                     <RightArrowIcon />
                 </IconButton>
-                <AskFeedback />
+                <GiveFeedback />
             </Drawer>
         </Fragment>
     );
