@@ -1,5 +1,5 @@
 import React from 'react';
-import { Typography, List, ListItem, ListItemText, FormControl, InputLabel, InputBase } from '@material-ui/core';
+import { Typography, List, ListItem, ListItemText, FormControl, InputLabel, TextField } from '@material-ui/core';
 
 export default function AskFeedback() {
     return (
@@ -26,9 +26,9 @@ export default function AskFeedback() {
                     </List>
                 </div>
                 <form className="feedback-form" noValidate autoComplete="off">
-                    <FormControl>
-                        <InputLabel htmlFor="asking-feedback-from">Who are you asking feedback from?</InputLabel>
-                        <InputBase id="asking-feedback-from" placeholder="Search Employee(s)" />
+                    <FormControl className="short-desc" variant="outlined" style={{ width: '100%' }} >
+                        <InputLabel shrink for="ask-feedback-from">Who are you asking feedback from?</InputLabel>
+                        <TextField id="ask-feedback-from" placeholder="Search Employee(s)" className="" />
                     </FormControl>
                 </form>
             </div>
