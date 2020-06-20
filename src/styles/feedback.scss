@@ -59,8 +59,9 @@
       width: 65%;
       .feedback-action-area{
         background-image: url(../images/feedback-bg1.svg);
-        background-size: cover;
-        background-repeat: no-repeat;
+        background-repeat: repeat-x;
+        min-height: 100vh;
+        background-position: center bottom;
         .feedback-head{
           display:flex;
           align-items: center;
@@ -76,19 +77,32 @@
           }
           .feedback-keys-list{
             ul{
-              position: relative;          
+              position: relative;
+              padding:0;         
               &::before {
                 content: '';
                 position: absolute;
                 top: 0;
-                left: 67px;
+                left: 1em;
                 height: 100%;
-                width: 4px;
-                background: #e9ecef;
-                border-radius: .25rem;
+                width: 2px;
+                background: $backgroundColor3;
+                border-radius: .25em;
               }
               li{
+                position: relative;
                 display:block;
+                padding: 0.5em 2em 0;
+                &::before{
+                  content: '';
+                  position:absolute;
+                  left:0.55em;
+                  top:1em;
+                  width: 1em;
+                  height:1em;
+                  @include border-radius(1em);
+                  background: $backgroundColor3;
+                }
               }
             }
           }

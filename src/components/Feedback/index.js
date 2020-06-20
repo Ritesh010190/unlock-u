@@ -38,6 +38,7 @@ const FeedbackMenu = (props) => {
                             <ClickAwayListener onClickAway={handleClose}>
                                 <MenuList autoFocusItem={open} id="menu-list-grow">
                                     <MenuItem onClick={props.handleAskFeedback}>Ask Feedback</MenuItem>
+                                    <MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
                                     <MenuItem onClick={handleClose}>View Feedback</MenuItem>
                                     <MenuItem onClick={handleClose}>Request 1:1</MenuItem>
                                     <MenuItem onClick={handleClose}>View Alignment Map</MenuItem>
@@ -53,18 +54,30 @@ const FeedbackMenu = (props) => {
 
 export default function Feedback(props) {
     const [openAskFeedback, setOpenAskFeedback] = useState(false);
+    const [openGiveFeedback, setOpenGiveFeedback] = useState(false);
     const handleAskFeedback = (e) => {
         e.stopPropagation();
         setOpenAskFeedback(true);
+    }
+    const handleGiveFeedback = (e) => {
+        e.stopPropagation();
+        setOpenGiveFeedback(true);
     };
     const handleFeedbackClose = (e) => {
         e.stopPropagation();
         setOpenAskFeedback(false);
+        setOpenGiveFeedback(false)
     };
     return (
         <Fragment>
-            <FeedbackMenu handleAskFeedback={handleAskFeedback} />
+            <FeedbackMenu handleAskFeedback={handleAskFeedback} handleGiveFeedback={handleGiveFeedback} />
             <Drawer className="feedback-drawer" anchor='right' open={openAskFeedback}>
+                <IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
+                    <RightArrowIcon />
+                </IconButton>
+                <AskFeedback />
+            </Drawer>
+            <Drawer className="feedback-drawer" anchor='right' open={openGiveFeedback}>
                 <IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
                     <RightArrowIcon />
                 </IconButton>
