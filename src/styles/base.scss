@@ -2,9 +2,10 @@
 @import '../styles/reset.scss';
 
 $color1: #39a3fa;
+$color1Light1: rgba(57, 163, 250, 0.15);
 
 $color2: #a1abb9;
-$color2Light1: lighten($color1, 15%);
+
 $color2Light2: lighten($color1, 40%);
 $color2Light3: lighten($color2, 50%);
 $color3: #626262;
@@ -190,6 +191,22 @@ body {
 
     &:hover {
       background: none;
+    }
+  }
+  .btn3{
+    @include btn;
+    height: 1.75em;
+    line-height: 1.75em;
+    padding: 0 0.75em 0 1em;
+    color: $color1;
+    background: $color1Light1;
+    font-size: $textSize2;
+    font-weight: 500;
+    box-shadow: none;
+    border-radius: 0.5em;
+    &:hover {
+      background: $color1Light1;
+      box-shadow: none;
     }
   }
   .drawer-close-btn{
