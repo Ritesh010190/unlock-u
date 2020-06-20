@@ -56,17 +56,16 @@ export default function Feedback(props) {
     const handleAskFeedback = (e) => {
         e.stopPropagation();
         setOpenAskFeedback(true);
-        alert('Hi');
     };
     const handleFeedbackClose = (e) => {
-        e.preventDefault();
+        e.stopPropagation();
         setOpenAskFeedback(false);
     };
     return (
         <Fragment>
             <FeedbackMenu handleAskFeedback={handleAskFeedback} />
             <Drawer className="feedback-drawer" anchor='right' open={openAskFeedback}>
-                <IconButton className='drawer-close-btn' onclick={handleFeedbackClose}>
+                <IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
                     <RightArrowIcon />
                 </IconButton>
                 <AskFeedback />
