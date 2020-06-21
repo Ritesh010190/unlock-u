@@ -77,7 +77,7 @@ export default function Feedback(props) {
 
 	return (
 		<Fragment>
-			<FeedbackMenu handleAskFeedback={handleAskFeedback} handleGiveFeedback={handleGiveFeedback} />
+			<FeedbackMenu handleAskFeedback={handleAskFeedback} handleGiveFeedback={handleGiveFeedback} {...props} />
 			<Drawer className='feedback-drawer' anchor='right' open={openAskFeedback}>
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />

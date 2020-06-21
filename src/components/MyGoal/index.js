@@ -44,7 +44,7 @@ export default function MyGoal(props) {
 							<ExpansionPanelSummary aria-controls='panel1d-content' id='panel1d-header'>
 								<Typography variant='h4'>{item.okrObjective}</Typography>
 								<div className='feedback-menu'>
-									<Feedback type='okr' id={item.okrId} objective={item} />
+									<Feedback type='okr' id={item.okrId} objective={item} {...props} />
 								</div>
 							</ExpansionPanelSummary>
 							<ExpansionPanelDetails>
@@ -52,7 +52,7 @@ export default function MyGoal(props) {
 									<div className='feedback-key-result' key={`kr-${kId}`}>
 										<Typography>{kr.keyDesc}</Typography>
 										<div className='feedback-menu'>
-											<Feedback type='kr' id={kr.keyId} objective={item} />
+											<Feedback type='kr' id={kr.keyId} objective={item} {...props} />
 										</div>
 									</div>
 								))}

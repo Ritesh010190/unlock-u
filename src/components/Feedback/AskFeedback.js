@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { Typography, List, ListItem, ListItemText, FormControl, InputLabel, TextField } from '@material-ui/core';
+import {
+	Typography,
+	List,
+	ListItem,
+	ListItemText,
+	FormControl,
+	InputLabel,
+	TextField,
+	Button,
+} from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 
 export default function AskFeedback(props) {
@@ -8,6 +17,7 @@ export default function AskFeedback(props) {
 	const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
 	const [formData, setFormData] = useState({
 		message: '',
+		submit: false,
 	});
 
 	const giveFeedback = {
@@ -31,6 +41,17 @@ export default function AskFeedback(props) {
 
 	const setMessageValue = (event) => {
 		setFormData({ ...formData, message: event.target.value });
+	};
+
+	const submitRequest = (type) => {
+		if (type === 2) {
+			setFormData({ ...formData, message: '' });
+		} else {
+		}
+	};
+
+	const onSelectedUser = (selected) => {
+		console.log(selected, '------->');
 	};
 
 	return (
@@ -69,7 +90,7 @@ export default function AskFeedback(props) {
 								<InputLabel shrink for='ask-feedback-from'>
 									Who are you asking feedback from?
 								</InputLabel>
-								<GlobalSearch />
+								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
 							</FormControl>
 						)}
 						<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
@@ -79,9 +100,20 @@ export default function AskFeedback(props) {
 								multiline
 								rows={4}
 								placeholder='Type your message here'
+								value={formData.message}
 								onChange={setMessageValue}
+								error={formData.submit && formData.message === ''}
+								helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
 							/>
 						</FormControl>
+						<div>
+							<Button className='submitBtn btn1' onClick={() => submitRequest(1)} color='primary'>
+								Send
+							</Button>
+							<Button className='cancel-btn btn2' onClick={() => submitRequest(2)} color='primary'>
+								Cancel
+							</Button>
+						</div>
 					</form>
 				</div>
 			</div>

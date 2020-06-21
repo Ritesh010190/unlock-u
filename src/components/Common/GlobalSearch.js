@@ -95,15 +95,20 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	const _handleOnChange = (event) => {
-		props.updateRoute(MY_GOAL);
-		setInitial({
-			isLoading: false,
-			options: [],
-			query: null,
-			page: 1,
-		});
-		history.push(MY_GOAL);
+	const _handleOnChange = (selected) => {
+		console.log(selected);
+		if (props.module === 'feedback') {
+			props.onSelectedUser(selected);
+		} else {
+			props.updateRoute(MY_GOAL);
+			setInitial({
+				isLoading: false,
+				options: [],
+				query: null,
+				page: 1,
+			});
+			history.push(MY_GOAL);
+		}
 	};
 
 	const handleClickAway = (e) => {
