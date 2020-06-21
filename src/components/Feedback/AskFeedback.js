@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import {
 	Typography,
 	List,
@@ -8,12 +8,20 @@ import {
 	InputLabel,
 	TextField,
 	Button,
+	Collapse,
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 
 export default function AskFeedback(props) {
 	console.log(props);
+	const [checked, setChecked] = useState(false);
+
+	const handleChange = () => {
+		setChecked((prev) => !prev);
+	};
+
 	const { isAskFeedback, objective, type, id } = props;
 	const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
 	const [formData, setFormData] = useState({
@@ -95,21 +103,28 @@ export default function AskFeedback(props) {
 					<Typography variant={type === 'okr' ? 'h4' : ''}>{okrObjective}</Typography>
 				</div>
 				<div className='feedback-keys-list'>
-					<List>
-						{type === 'okr' ? (
-							okrDetailsList.map((item) => {
-								return (
-									<ListItem>
-										<ListItemText primary={item.keyDesc} />
-									</ListItem>
-								);
-							})
-						) : (
+					{type === 'okr' ? (
+						<Fragment>
+							<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
+								{`${okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
+							</Button>
+							<Collapse in={checked}>
+								<List>
+									{okrDetailsList.map((item) => (
+										<ListItem>
+											<ListItemText primary={item.keyDesc} />
+										</ListItem>
+									))}
+								</List>
+							</Collapse>
+						</Fragment>
+					) : (
+						<List>
 							<ListItem>
 								<ListItemText primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
 							</ListItem>
-						)}
-					</List>
+						</List>
+					)}
 				</div>
 				<div>
 					<form className='feedback-form' noValidate autoComplete='off'>
