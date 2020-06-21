@@ -25,4 +25,5 @@ export const GLOBAL_SEARCH = `${UserManagement}/UserManagement/Search`;
 
 /** Feedback */
 export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api/Feedback/';
+export const FETCH_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback`;
 export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}/Provide`;

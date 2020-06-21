@@ -101,7 +101,7 @@ export default function Feedback(props) {
                 <IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
                     <RightArrowIcon />
                 </IconButton>
-                <ViewFeedback />
+                <ViewFeedback {...props}/>
             </Drawer>
         </Fragment>
     );

@@ -1,13 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Typography, List, ListItem, ListItemText, Collapse, Button } from '@material-ui/core';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 
-export default function ViewFeedback() {
+export default function ViewFeedback(props) {
     const [checked, setChecked] = useState(false);
 
     const handleChange = () => {
         setChecked((prev) => !prev);
     };
+    
+    useEffect(() => {
+		//props.fetchFeedback('1/57')
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
     return (
         <div className="feedback-action-area">
             <div className="feedback-head">
