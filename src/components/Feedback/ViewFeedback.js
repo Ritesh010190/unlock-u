@@ -5,7 +5,8 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 export default function ViewFeedback() {
     const [checked, setChecked] = useState(false);
 
-    const handleChange = () => {
+    const handleChange = (e) => {
+        e.stopPropagation();
         setChecked((prev) => !prev);
     };
     return (
