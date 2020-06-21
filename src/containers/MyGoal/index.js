@@ -5,6 +5,7 @@ import { withRouter } from 'react-router-dom';
 import { getObjectiveList } from '../../action/myGoal';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
+import { giveFeedback, askFeedback, resetFeedback } from '../../action/feedback';
 
 const mapStateToProps = (state) => {
 	return {
@@ -13,6 +14,8 @@ const mapStateToProps = (state) => {
 		listOkrSuccess: state.okrReducer.listOkrSuccess,
 		listOkrError: state.okrReducer.listOkrError,
 		searchResult: state.searchReducer.searchResult,
+		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
+		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
 	};
 };
 
@@ -21,6 +24,9 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			getObjectiveList,
 			searchEmployee,
+			giveFeedback,
+			askFeedback,
+			resetFeedback,
 		},
 		dispatch
 	);

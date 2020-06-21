@@ -53,7 +53,6 @@ const FeedbackMenu = (props) => {
 };
 
 export default function Feedback(props) {
-	console.log(props, '----->');
 	const [openAskFeedback, setOpenAskFeedback] = useState(false);
 	const [openGiveFeedback, setOpenGiveFeedback] = useState(false);
 
@@ -82,13 +81,13 @@ export default function Feedback(props) {
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
-				<AskFeedback askFeedback={true} {...props} />
+				<AskFeedback isAskFeedback={true} {...props} />
 			</Drawer>
 			<Drawer className='feedback-drawer' anchor='right' open={openGiveFeedback}>
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
-				<AskFeedback askFeedback={false} {...props} />
+				<AskFeedback isAskFeedback={false} {...props} />
 			</Drawer>
 		</Fragment>
 	);

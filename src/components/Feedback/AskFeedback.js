@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
 	Typography,
 	List,
@@ -10,34 +10,22 @@ import {
 	Button,
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function AskFeedback(props) {
-	console.log(props, '--------->');
-	const { askFeedback, objective, type, id } = props;
+	console.log(props);
+	const { isAskFeedback, objective, type, id } = props;
 	const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
 	const [formData, setFormData] = useState({
 		message: '',
 		submit: false,
 	});
 
-	const giveFeedback = {
-		feedbackDetailId: 0,
-		raisedTypeId: 0,
-		raisedForId: 0,
-		feedbackRequestId: 0,
-		feedbackOnTypeId: 0,
-		feedbackOnId: 0,
-		sharedRemark: 'string',
-		status: 0,
-	};
-	const feedbackAsk = {
-		raisedTypeId: 0,
-		raisedForId: 0,
-		feedbackById: 0,
-		feedbackOnTypeId: 0,
-		feedbackOnId: 0,
-		requestRemark: 'string',
-	};
+	useEffect(() => {
+		return () => {
+			props.resetFeedback();
+		};
+	}, [props]);
 
 	const setMessageValue = (event) => {
 		setFormData({ ...formData, message: event.target.value });
@@ -47,17 +35,57 @@ export default function AskFeedback(props) {
 		if (type === 2) {
 			setFormData({ ...formData, message: '' });
 		} else {
+			if (formData.message !== '') {
+				feedbackRequest();
+			}
+		}
+	};
+
+	const feedbackRequest = () => {
+		const feedbackOnTypeId = type === 'okr' ? 1 : 2;
+		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+		if (userDetail) {
+			if (isAskFeedback) {
+				const feedbackAsk = {
+					raisedTypeId: 1,
+					raisedForId: formData.selectedUser[0].employeeId,
+					feedbackById: userDetail.employeeId,
+					feedbackOnTypeId,
+					feedbackOnId: type === 'okr' ? objective.okrId : getSelectedKR(),
+					requestRemark: formData.message,
+				};
+				console.log(feedbackAsk);
+				props.askFeedback(feedbackAsk);
+			} else {
+				const giveFeedback = {
+					feedbackDetailId: 0,
+					raisedTypeId: 1,
+					raisedForId: userDetail.employeeId,
+					feedbackRequestId: 0,
+					feedbackOnTypeId,
+					feedbackOnId: type === 'okr' ? objective.okrId : getSelectedKR(),
+					sharedRemark: formData.message,
+					status: 1,
+				};
+				props.giveFeedback(giveFeedback);
+			}
 		}
 	};
 
 	const onSelectedUser = (selected) => {
+		setFormData({ ...formData, selectedUser: selected });
 		console.log(selected, '------->');
+	};
+
+	const getSelectedKR = () => {
+		const selectedKR = okrDetailsList.find((item) => item.keyId === id);
+		return selectedKR.keyId;
 	};
 
 	return (
 		<div className='feedback-action-area'>
 			<div className='feedback-head'>
-				<Typography variant='h4'>{askFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
+				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 			</div>
 			<div className='feedback-body'>
 				<div className='feedback-objective'>
@@ -85,12 +113,14 @@ export default function AskFeedback(props) {
 				</div>
 				<div>
 					<form className='feedback-form' noValidate autoComplete='off'>
-						{askFeedback && (
+						{isAskFeedback && (
 							<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
-								<InputLabel shrink for='ask-feedback-from'>
+								<InputLabel shrink for='ask-feedback-from' margin={10}>
 									Who are you asking feedback from?
 								</InputLabel>
-								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+								<div className='primary-search-field'>
+									<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+								</div>
 							</FormControl>
 						)}
 						<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
