@@ -50,4 +50,6 @@ export const ASK_FEEDBACK_FAILED = 'ASK_FEEDBACK_FAILED';
 export const GIVE_FEEDBACK_PENDING = 'GIVE_FEEDBACK_PENDING';
 export const GIVE_FEEDBACK_SUCCESS = 'GIVE_FEEDBACK_SUCCESS';
 export const GIVE_FEEDBACK_FAILED = 'GIVE_FEEDBACK_FAILED';
+
+export const RESET_FEEDBACK = 'RESET_FEEDBACK';
 /**========================= Feedback End =============================**/

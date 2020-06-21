@@ -36,22 +36,23 @@ export default function MyGoal(props) {
 			<div className='feedback-okr-listing'>
 				{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
 					props.listOkrResult.okrRequests.map((item) => (
-						<ExpansionPanel 
+						<ExpansionPanel
 							key={`okr-${item.okrId}`}
 							expanded={expanded === 'panel' + item.okrId}
-							onChange={handleChange('panel' + item.okrId)}>
-							<ExpansionPanelSummary aria-controls="panel1d-content" id="panel1d-header">
-								<Typography variant="h4">{item.okrObjective}</Typography>
-								<div className="feedback-menu">
-									<Feedback type="okr" id={item.okrId}/>
+							onChange={handleChange('panel' + item.okrId)}
+						>
+							<ExpansionPanelSummary aria-controls='panel1d-content' id='panel1d-header'>
+								<Typography variant='h4'>{item.okrObjective}</Typography>
+								<div className='feedback-menu'>
+									<Feedback type='okr' id={item.okrId} objective={item} {...props} />
 								</div>
 							</ExpansionPanelSummary>
 							<ExpansionPanelDetails>
 								{item.okrDetailsList.map((kr, kId) => (
 									<div className='feedback-key-result' key={`kr-${kId}`}>
 										<Typography>{kr.keyDesc}</Typography>
-										<div className="feedback-menu">
-											<Feedback type="kr" id={kr.keyId}/>
+										<div className='feedback-menu'>
+											<Feedback type='kr' id={kr.keyId} objective={item} {...props} />
 										</div>
 									</div>
 								))}
@@ -59,8 +60,8 @@ export default function MyGoal(props) {
 						</ExpansionPanel>
 					))
 				) : (
-						<Typography>NO Okr Available</Typography>
-					)}
+					<Typography>NO Okr Available</Typography>
+				)}
 			</div>
 		</Fragment>
 	);

@@ -4,13 +4,15 @@ import searchReducer from '../reducers/search';
 import notificationReducer from '../reducers/notification';
 import signReducer from '../reducers/signin';
 import okrReducer from '../reducers/myGoal';
+import feedbackReducer from '../reducers/feedback';
 
 const mainReducer = combineReducers({
 	commonReducer,
 	searchReducer,
 	notificationReducer,
 	signReducer,
-	okrReducer
+	okrReducer,
+	feedbackReducer,
 });
 
 const rootReducer = (state, action) => {
