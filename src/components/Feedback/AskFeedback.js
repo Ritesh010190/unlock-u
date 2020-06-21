@@ -1,37 +1,90 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Typography, List, ListItem, ListItemText, FormControl, InputLabel, TextField } from '@material-ui/core';
+import GlobalSearch from '../Common/GlobalSearch';
 
-export default function AskFeedback() {
-    return (
-        <div className="feedback-action-area">
-            <div className="feedback-head">
-                <Typography variant="h4">Ask feedback</Typography>
-            </div>
-            <div className="feedback-body">
-                <div className="feedback-objective">
-                    <Typography variant="body2" component="span">Organizational</Typography>
-                    <Typography variant="h4">UnlockOKR: Every organization has its own process and criteria on evaluating OKRs and you will definitely need to spend some time with your manager.</Typography>
-                </div>
-                <div className="feedback-keys-list">
-                    <List>
-                        <ListItem>
-                            <ListItemText primary="ISRs generating 6 QALs a month" />
-                        </ListItem>
-                        <ListItem>
-                            <ListItemText primary="Cras luctus libero quis enim venenatis, in commodo sem iaculis aecenas eleme ntum sapien in leo accumsan tempor." />
-                        </ListItem>
-                        <ListItem>
-                            <ListItemText primary="Vivamus sit amet dolor vitae quam interdum ultrices, integer et augue ac an te suscipit consec tetu enean nec erat ultrices, auctor eros volutpat, placerqu." />
-                        </ListItem>
-                    </List>
-                </div>
-                <form className="feedback-form" noValidate autoComplete="off">
-                    <FormControl className="short-desc" variant="outlined" style={{ width: '100%' }} >
-                        <InputLabel shrink for="ask-feedback-from">Who are you asking feedback from?</InputLabel>
-                        <TextField id="ask-feedback-from" placeholder="Search Employee(s)" className="" />
-                    </FormControl>
-                </form>
-            </div>
-        </div>
-    );
+export default function AskFeedback(props) {
+	console.log(props, '--------->');
+	const { askFeedback, objective, type, id } = props;
+	const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
+	const [formData, setFormData] = useState({
+		message: '',
+	});
+
+	const giveFeedback = {
+		feedbackDetailId: 0,
+		raisedTypeId: 0,
+		raisedForId: 0,
+		feedbackRequestId: 0,
+		feedbackOnTypeId: 0,
+		feedbackOnId: 0,
+		sharedRemark: 'string',
+		status: 0,
+	};
+	const feedbackAsk = {
+		raisedTypeId: 0,
+		raisedForId: 0,
+		feedbackById: 0,
+		feedbackOnTypeId: 0,
+		feedbackOnId: 0,
+		requestRemark: 'string',
+	};
+
+	const setMessageValue = (event) => {
+		setFormData({ ...formData, message: event.target.value });
+	};
+
+	return (
+		<div className='feedback-action-area'>
+			<div className='feedback-head'>
+				<Typography variant='h4'>{askFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
+			</div>
+			<div className='feedback-body'>
+				<div className='feedback-objective'>
+					<Typography variant='body2' component='span'>
+						Organizational
+					</Typography>
+					<Typography variant={type === 'okr' ? 'h4' : ''}>{okrObjective}</Typography>
+				</div>
+				<div className='feedback-keys-list'>
+					<List>
+						{type === 'okr' ? (
+							okrDetailsList.map((item) => {
+								return (
+									<ListItem>
+										<ListItemText primary={item.keyDesc} />
+									</ListItem>
+								);
+							})
+						) : (
+							<ListItem>
+								<ListItemText primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
+							</ListItem>
+						)}
+					</List>
+				</div>
+				<div>
+					<form className='feedback-form' noValidate autoComplete='off'>
+						{askFeedback && (
+							<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
+								<InputLabel shrink for='ask-feedback-from'>
+									Who are you asking feedback from?
+								</InputLabel>
+								<GlobalSearch />
+							</FormControl>
+						)}
+						<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
+							<TextField
+								id='standard-multiline-static'
+								label='Message'
+								multiline
+								rows={4}
+								placeholder='Type your message here'
+								onChange={setMessageValue}
+							/>
+						</FormControl>
+					</form>
+				</div>
+			</div>
+		</div>
+	);
 }
