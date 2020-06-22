@@ -24,7 +24,7 @@ export default function AskFeedback(props) {
 	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = useState({
 		message:
-			'  I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
 		submit: false,
 	});
 
@@ -146,16 +146,14 @@ export default function AskFeedback(props) {
 								<InputLabel shrink for='ask-feedback-from' margin={10}>
 									Who are you asking feedback from?
 								</InputLabel>
-								<div className='primary-search-field'>
-									<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-									{!formData.selectedUser && formData.submit ? (
-										<Typography variant='caption' color='error'>
-											{'Please select employee'}
-										</Typography>
-									) : (
-											''
-										)}
-								</div>
+								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+								{!formData.selectedUser && formData.submit ? (
+									<Typography variant='caption' color='error'>
+										{'Please select employee'}
+									</Typography>
+								) : (
+										''
+									)}
 							</FormControl>
 						)}
 						<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>

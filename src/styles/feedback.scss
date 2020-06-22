@@ -144,6 +144,19 @@
                 background-repeat: no-repeat;
                 background-position: right 0.5em center;
               }
+              .rbt-menu {
+                box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+                min-height: 320px;
+                max-width: 311px;
+                border-top: none;
+                .search-result{
+                  padding: 1em 1.25em;
+                  border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+                  &:hover{
+                    border-radius: unset;
+                  }
+                }
+              }
               .MuiInput-root{
                 padding:0;
                 margin:0;
