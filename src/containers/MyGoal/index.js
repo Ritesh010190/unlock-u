@@ -5,7 +5,7 @@ import { withRouter } from 'react-router-dom';
 import { getObjectiveList } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
-import Feedback from '../../components/Feedback';
+import { searchEmployee } from '../../action/search';
 
 const mapStateToProps = (state) => {
 	return {
@@ -18,6 +18,8 @@ const mapStateToProps = (state) => {
 		fetchFeedbackSuccess: state.feedbackReducer.fetchFeedbackSuccess,
 		fetchFeedbackResult: state.feedbackReducer.fetchFeedbackResult,
 		fetchFeedbackError: state.feedbackReducer.fetchFeedbackError,
+
+		searchResult: state.searchReducer.searchResult,
 	};
 };
 
@@ -26,8 +28,9 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			getObjectiveList,
 			fetchFeedback,
+			searchEmployee,
 		},
 		dispatch
 	);
 
-export default withRouter(connect(mapStateToProps, mapDispatchToProps)(MyGoal, Feedback));
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(MyGoal));
