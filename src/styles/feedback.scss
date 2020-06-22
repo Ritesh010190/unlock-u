@@ -125,6 +125,7 @@
             .feedback-form{
               .feedback-employee-search{
                 width:100%;
+                padding-bottom: 3em;
               }
               .MuiFormLabel-root{
                 position: static;
@@ -137,8 +138,21 @@
                 width:100%;
                 border: none;
                 border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-                line-height: 2.365em;
-                padding: 0 1.365em;              
+                line-height: 2.25em;
+                padding: 0 1.75em 0 1.25em;
+                background-image: url(../images/user-icon1.svg);
+                background-repeat: no-repeat;
+                background-position: right 0.5em center;
+              }
+              .MuiInput-root{
+                padding:0;
+                margin:0;
+                font-size: 1em;
+              }
+              .feedback-form-action{
+                padding-top: 2em;
+                display: flex;
+                justify-content: flex-end;
               }
             }
           }

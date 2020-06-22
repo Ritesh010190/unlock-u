@@ -136,7 +136,7 @@ export default function AskFeedback(props) {
 								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
 							</FormControl>
 						)}
-						<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
+						<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
 							<TextField
 								id='standard-multiline-static'
 								label='Message'
