@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Typography, List, ListItem, ListItemText, Collapse, Button } from '@material-ui/core';
+import { Typography, List, ListItem, ListItemText, Collapse, Button, ListItemAvatar, Avatar, Box } from '@material-ui/core';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import LinearLoader from '../Common/Loader';
 
@@ -67,8 +67,92 @@ export default function ViewFeedback(props) {
                             </List>
                         )}
                 </div>
-
-
+                <div className="feedback-comments-area">
+                    <div className="feedback-comments">
+                        <div className="comments-zoom-out">
+                            <Box display="flex" justifyContent="space-between">
+                                <Typography variant="body2">Given By: Papa Schango</Typography>
+                                <Typography variant="body2">June 1</Typography>
+                            </Box>
+                            <Typography>At vero eos et accusamus et iusto odio voluptatum deleniti atque. Nam libero tempore, cum soluta nobis est eligendi...</Typography>
+                        </div>
+                        <div className="comments-zoom-in">
+                            <List className="comments-list">
+                                <ListItem alignItems="flex-start">
+                                    <ListItemAvatar>
+                                        <Avatar />
+                                    </ListItemAvatar>
+                                    <ListItemText
+                                        primary="Papa Schango"
+                                        secondary={
+                                            <Fragment>
+                                                <Typography
+                                                    component="small"
+                                                    variant="body2"
+                                                >
+                                                    June 1
+                                                </Typography>
+                                                <Typography component="span">{" At vero eos et accusamus et iusto odio voluptatum deleniti atque. Nam libero tempore, cum soluta nobis est eligendi vero eos et accusamus et iusto odio voluptatum deleniti atque. Nam libero tempore, cum soluta nobis est eligendi"}</Typography>
+                                            </Fragment>
+                                        }
+                                    />
+                                </ListItem>
+                                <List className="comments-sub-list">
+                                    <ListItem>
+                                        <ListItemAvatar>
+                                            <Avatar />
+                                        </ListItemAvatar>
+                                        <ListItemText
+                                            primary="Brunch this weekend?"
+                                            secondary={
+                                                <Fragment>
+                                                    <Typography
+                                                        component="small"
+                                                        variant="body2"
+                                                    >
+                                                        June 1
+                                                    </Typography>
+                                                    <Typography component="span">
+                                                        {"I'll be in your neighborhood doing errands this…"}
+                                                    </Typography>
+                                                </Fragment>
+                                            }
+                                        />
+                                    </ListItem>
+                                    <ListItem>
+                                        <ListItemAvatar>
+                                            <Avatar />
+                                        </ListItemAvatar>
+                                        <ListItemText
+                                            primary="Brunch this weekend?"
+                                            secondary={
+                                                <Fragment>
+                                                    <Typography
+                                                        component="small"
+                                                        variant="body2"
+                                                    >
+                                                        June 1
+                                                    </Typography>
+                                                    <Typography component="span">
+                                                        {"I'll be in your neighborhood doing errands this…"}
+                                                    </Typography>
+                                                </Fragment>
+                                            }
+                                        />
+                                    </ListItem>
+                                </List>
+                            </List>
+                            <div className="feedback-form-action">
+                                <Button className='submitBtn btn1'>
+                                    Send
+							    </Button>
+                                <Button className='cancel-btn btn2'>
+                                    Cancel
+							    </Button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );

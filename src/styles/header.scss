@@ -100,25 +100,33 @@ body{
           min-height: $headerHeight;
           min-width: 64px;
           position: relative;
-          &.home{
-            background-image: url(../images/home-icon.svg);
-            background-repeat: no-repeat;
-            background-position:center;
-            text-indent: -9999px;
-          }
-          &.active:after{
-            position: absolute;
-            left:0;
-            bottom:0;
-            height:3px;
-            background-color: $color1;
-            content:'';
-            width:$fullWidth;
-          }
           a{
             color: $color3;
             text-decoration:none;
           }
+          &.home{
+            background-image: url(../images/home-icon1.svg);
+            background-repeat: no-repeat;
+            background-position:center;
+            text-indent: -9999px;
+            &.active{
+              background-image: url(../images/home-icon2.svg);
+            }
+          }          
+          &.active{
+            a{
+              color: $color1;
+            }
+            &::after{
+              position: absolute;
+              left:0;
+              bottom:0;
+              height:3px;
+              background-color: $color1;
+              content:'';
+              width:$fullWidth;
+            }            
+          }          
         }
       }
     }

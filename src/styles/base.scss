@@ -10,7 +10,6 @@ $color2Light2: rgba(161, 171, 185, 0.3);
 $color2Light3: rgba(161, 171, 185, 0.2);
 
 
-$color2Light3: lighten($color2, 50%);
 $color3: #626262;
 $color4: #ffe55a;
 
@@ -188,10 +187,14 @@ body {
   }
 
   .btn2 {
-    @include btn;
+    min-width:auto;
+    height: 35px;
+    line-height: 35px;
+    text-transform: inherit;
     color: $color1;
     text-decoration: underline;
-
+    padding:0;
+    margin-left:2em;
     &:hover {
       background: none;
     }

@@ -1,184 +1,223 @@
 @import "../styles/base.scss";
 
 .feedback-okr-listing{
-    .MuiExpansionPanelDetails-root{
-      display: block;
-      padding: 0 1.25em 1.25em;
-      .feedback-key-result {
-        position:relative;
-        margin: 0;
-        padding: 1em;
-        border-bottom: 1px solid #dadada;
-        width: 100%;
-        background: #f5f6f7;
-        &:last-child{
-          border:none;
-        }
-      }
-    }
-    .MuiPaper-elevation1{
-      border: 1px solid #dadada;
-      box-shadow: none;
-      border-radius: 5px;
-      margin-bottom: .5em;
-      &.Mui-expanded {
-        box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-        margin: 16px 0;
-      }
-      &:before{
-        display: none;
-      }
-      .feedback-menu{
-        position: absolute;
-        right: 0;
-        top: 0;
+  .MuiExpansionPanelDetails-root{
+    display: block;
+    padding: 0 1.25em 1.25em;
+    .feedback-key-result {
+      position:relative;
+      margin: 0;
+      padding: 1em;
+      border-bottom: 1px solid #dadada;
+      width: 100%;
+      background: #f5f6f7;
+      &:last-child{
+        border:none;
       }
     }
   }
-  .feedback-menu-list{
-    .MuiPaper-elevation1{
+  .MuiPaper-elevation1{
+    border: 1px solid #dadada;
+    box-shadow: none;
+    border-radius: 5px;
+    margin-bottom: .5em;
+    &.Mui-expanded {
       box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-      border-radius: 6px;
-      overflow: hidden;
-      ul{
-        padding:0;
-        li{
-          border-bottom: 1px solid $color2Light3;
-          padding:0.75em 1.5em;
-          &:last-child{
-          border-bottom: none;
-          }
+      margin: 16px 0;
+    }
+    &:before{
+      display: none;
+    }
+    .feedback-menu{
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+  }
+}
+.feedback-menu-list{
+  .MuiPaper-elevation1{
+    box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    ul{
+      padding:0;
+      li{
+        border-bottom: 1px solid $color2Light3;
+        padding:0.75em 1.5em;
+        &:last-child{
+        border-bottom: none;
         }
       }
     }
   }
-  .feedback-drawer{
-    z-index: 9990!important;
-    .MuiDrawer-paper{
-      overflow: inherit;
-      width: 65%;
-      .feedback-action-area{
-        background-image: url(../images/feedback-bg1.svg);
-        background-repeat: repeat-x;
-        min-height: 100vh;
-        background-position: center bottom;
-        .feedback-head{
-          display:flex;
-          align-items: center;
-          padding: 0 10%;
-          min-height: 63px;
-          border-bottom:1px solid $color2Light1;
+}
+.feedback-drawer{
+  z-index: 9990!important;
+  .MuiDrawer-paper{
+    overflow: inherit;
+    width: 65%;
+  }
+}
+.feedback-action-area{
+  background-image: url(../images/feedback-bg1.svg);
+  background-repeat: repeat-x;
+  min-height: 100vh;
+  background-position: center bottom;
+  .feedback-head{
+    display:flex;
+    align-items: center;
+    padding: 0 10%;
+    min-height: 63px;
+    border-bottom:1px solid $color2Light1;
+  }
+  .feedback-body{
+    padding:1.5em 10%;
+    .feedback-objective{
+      padding-bottom: 0.5em;
+      .MuiTypography-body2{
+        padding-bottom: 0.5em;
+        display: block;
+      }
+    }
+    .feedback-keys-list{
+      padding-bottom: 3em;
+      .btn3{
+        svg{
+          margin-left: 0.5em;
+          transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
         }
-        .feedback-body{
-          padding:1.5em 10%;
-          .feedback-objective{
-            padding-bottom: 0.5em;
-            .MuiTypography-body2{
-              padding-bottom: 0.5em;
-              display: block;
-            }
-          }
-          .feedback-keys-list{
-            padding-bottom: 3em;
-            .btn3{
-              svg{
-                margin-left: 0.5em;
-                transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-              }
-              &.btn-collapsed{
-                svg{
-                  transform: rotate(90deg);
-                }
-              }
-            }
-            ul{
-              position: relative;
-              padding:1em 0 0;         
-              &::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 1em;
-                height: 100%;
-                width: 2px;
-                background: $backgroundColor3;
-                border-radius: .25em;
-              }
-              li{
-                position: relative;
-                display:block;
-                padding: 0.5em 2em 0;
-                &::before{
-                  content: '';
-                  position:absolute;
-                  left:0.55em;
-                  top:1em;
-                  width: 1em;
-                  height:1em;
-                  @include border-radius(1em);
-                  background: $backgroundColor3;
-                }
-              }
-            }
-          }
-          .feedback-form-area{
-            .feedback-form{
-              .feedback-employee-search{
-                width:100%;
-                padding-bottom: 3em;
-              }
-              .MuiFormLabel-root{
-                position: static;
-                font-size: $textSize3;
-                transform: unset;
-                color:$color3;
-                padding-bottom: 1em;
-              }
-              .rbt-input-main{
-                width:100%;
-                border: none;
-                border-bottom: 1px solid $color2Light1;
-                line-height: 2.25em;
-                padding: 0 1.75em 0 1.25em;
-                background-image: url(../images/user-icon1.svg);
-                background-repeat: no-repeat;
-                background-position: right 0.5em center;
-              }
-              .rbt-menu {
-                box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
-                min-height: 320px;
-                max-width: 311px;
-                border-top: none;
-                .search-result{
-                  padding: 1em 1.25em;
-                  border-bottom: 1px solid $color2Light3;
-                  &:hover{
-                    border-radius: unset;
-                  }
-                }
-              }
-              .MuiInput-root{
-                padding:0;
-                line-height: 1.45; 
-                margin:0;
-                font-size: 1em;
-                &::before,
-                &::after{
-                  display:none;
-                }
-                textarea{
-                  border-bottom: 1px solid $color2Light1;
-                  padding: 0 1.25em;
-                }
-              }
-              .feedback-form-action{
-                padding-top: 2em;
-                display: flex;
-                justify-content: flex-end;
-              }
-            }
+        &.btn-collapsed{
+          svg{
+            transform: rotate(90deg);
           }
         }
       }
-    }    
+      ul{
+        position: relative;
+        padding:1em 0 0;         
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 1em;
+          height: 100%;
+          width: 2px;
+          background: $backgroundColor3;
+          border-radius: .25em;
+        }
+        li{
+          position: relative;
+          display:block;
+          padding: 0.5em 2em 0;
+          &::before{
+            content: '';
+            position:absolute;
+            left:0.55em;
+            top:1em;
+            width: 1em;
+            height:1em;
+            @include border-radius(1em);
+            background: $backgroundColor3;
+          }
+        }
+      }
+    }
+    .feedback-form-area{
+      .feedback-form{
+        .feedback-employee-search{
+          width:100%;
+          padding-bottom: 3em;
+        }
+        .MuiFormLabel-root{
+          position: static;
+          font-size: $textSize3;
+          transform: unset;
+          color:$color3;
+          padding-bottom: 1em;
+        }
+        .rbt-input-main{
+          width:100%;
+          border: none;
+          border-bottom: 1px solid $color2Light1;
+          line-height: 2.25em;
+          padding: 0 1.75em 0 1.25em;
+          background-image: url(../images/user-icon1.svg);
+          background-repeat: no-repeat;
+          background-position: right 0.5em center;
+        }
+        .rbt-menu {
+          box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+          min-height: 320px;
+          max-width: 311px;
+          border-top: none;
+          .search-result{
+            padding: 1em 1.25em;
+            border-bottom: 1px solid $color2Light3;
+            &:hover{
+              border-radius: unset;
+            }
+          }
+        }
+        .MuiInput-root{
+          padding:0;
+          line-height: 1.45; 
+          margin:0;
+          font-size: 1em;
+          &::before,
+          &::after{
+            display:none;
+          }
+          textarea{
+            border-bottom: 1px solid $color2Light1;
+            padding: 0 1.25em;
+          }
+        }
+        .feedback-form-action{
+          padding-top: 2em;
+        }
+      }
+    }
+    .feedback-form-action{
+        padding-top: 1.5em;
+        display: flex;
+        justify-content: flex-end;
+      }
+    .feedback-comments-area{
+      .feedback-comments{
+        background: $backgroundColor1;
+        -webkit-transition: all 0.5s ease-in-out;
+        -moz-transition: all 0.5s ease-in-out;
+        transition: all 0.5s ease-in-out;
+        border:1px solid $color2Light1;
+        @include border-radius(6px);
+        &:hover{
+          -webkit-transform: scale(1.03);
+          -moz-transform: scale(1.03);
+          transform: scale(1.03);
+          box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        ul{
+          padding:0;
+          &.comments-list{
+            padding-bottom: 1.5em;
+            border-bottom: 1px solid $color2Light3;
+          }
+          &.comments-sub-list{
+            padding-left: 4em;
+          }
+          li{
+            padding:0;
+          }
+        }
+        .comments-zoom-in{
+          padding: 1.5em 2em 1.5em 2em;
+        }
+        .comments-zoom-out{
+          padding: 0.5em 0.75em 0.5em 1.75em;                
+        }
+      }
+    }
   }
+}
+    
