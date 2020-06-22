@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-globals */
 import React, { useState, useEffect, Fragment } from 'react';
 import {
 	Typography,
@@ -13,33 +14,42 @@ import {
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
+import LinearLoader from '../Common/Loader';
 
 export default function AskFeedback(props) {
-	console.log(props);
-	const [checked, setChecked] = useState(false);
-
-	const handleChange = () => {
-		setChecked((prev) => !prev);
-	};
-
 	const { isAskFeedback, objective, type, id } = props;
 	const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
+
+	const [checked, setChecked] = useState(false);
+	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = useState({
-		message: '',
+		message:
+			'  I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
 		submit: false,
 	});
 
 	useEffect(() => {
-		return () => {
-			props.resetFeedback();
-		};
+		if (props.askFeedbackStatus === 'success' || props.askFeedbackStatus === 'error') {
+			setLoader(false);
+			props.handleFeedbackClose(event);
+		} else if (props.giveFeedbackStatus === 'success' || props.giveFeedbackStatus === 'error') {
+			setLoader(false);
+			props.handleFeedbackClose(event);
+		} else if (props.askFeedbackStatus === 'pending' || props.giveFeedbackStatus === 'pending') {
+			setLoader(true);
+		}
 	}, [props]);
+
+	const handleChange = () => {
+		setChecked((prev) => !prev);
+	};
 
 	const setMessageValue = (event) => {
 		setFormData({ ...formData, message: event.target.value });
 	};
 
 	const submitRequest = (type) => {
+		setFormData({ ...formData, submit: true });
 		if (type === 2) {
 			setFormData({ ...formData, message: '' });
 		} else {
@@ -54,16 +64,17 @@ export default function AskFeedback(props) {
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (userDetail) {
 			if (isAskFeedback) {
-				const feedbackAsk = {
-					raisedTypeId: 1,
-					raisedForId: formData.selectedUser[0].employeeId,
-					feedbackById: userDetail.employeeId,
-					feedbackOnTypeId,
-					feedbackOnId: type === 'okr' ? objective.okrId : getSelectedKR(),
-					requestRemark: formData.message,
-				};
-				console.log(feedbackAsk);
-				props.askFeedback(feedbackAsk);
+				if (formData.selectedUser) {
+					const feedbackAsk = {
+						raisedTypeId: 1,
+						raisedForId: formData.selectedUser[0].employeeId,
+						feedbackById: userDetail.employeeId,
+						feedbackOnTypeId,
+						feedbackOnId: type === 'okr' ? objective.okrId : getSelectedKR(),
+						requestRemark: formData.message,
+					};
+					props.askFeedback(feedbackAsk);
+				}
 			} else {
 				const giveFeedback = {
 					feedbackDetailId: 0,
@@ -77,6 +88,7 @@ export default function AskFeedback(props) {
 				};
 				props.giveFeedback(giveFeedback);
 			}
+			// eslint-disable-next-line no-restricted-globals
 		}
 	};
 
@@ -95,10 +107,11 @@ export default function AskFeedback(props) {
 			<div className='feedback-head'>
 				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 			</div>
+			{loader && <LinearLoader />}
 			<div className='feedback-body'>
 				<div className='feedback-objective'>
 					<Typography variant='body2' component='span'>
-						Organizational
+						{objective.type === 2 ? 'Organizational' : 'Aspirational'}
 					</Typography>
 					<Typography variant={type === 'okr' ? 'h4' : ''}>{okrObjective}</Typography>
 				</div>
@@ -135,6 +148,13 @@ export default function AskFeedback(props) {
 								</InputLabel>
 								<div className='primary-search-field'>
 									<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+									{!formData.selectedUser && formData.submit ? (
+										<Typography variant='caption' color='error'>
+											{'Please select employee'}
+										</Typography>
+									) : (
+										''
+									)}
 								</div>
 							</FormControl>
 						)}
