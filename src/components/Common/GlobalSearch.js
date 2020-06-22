@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { AsyncTypeahead } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, Grid, ClickAwayListener } from '@material-ui/core';
+import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
+import { Avatar, Typography } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -95,55 +95,73 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	const _handleOnChange = (event) => {
-		props.updateRoute(MY_GOAL);
-		setInitial({
-			isLoading: false,
-			options: [],
-			query: null,
-			page: 1,
-		});
-		history.push(MY_GOAL);
+	const _handleOnChange = (selected) => {
+		console.log(selected);
+		if (props.module === 'feedback') {
+			props.onSelectedUser(selected);
+		} else {
+			props.updateRoute(MY_GOAL);
+			setInitial({
+				isLoading: false,
+				options: [],
+				query: null,
+				page: 1,
+			});
+			history.push(MY_GOAL);
+		}
 	};
 
-	const handleClickAway = (e) => {
-		ref.current.clear();
-	};
+	// const handleClickAway = (e) => {
+	// 	ref.current.clear();
+	// 	setInitial({
+	// 		isLoading: false,
+	// 		options: [],
+	// 		query: null,
+	// 		page: 1,
+	// 	});
+	// };
+
+	// 			multiple={props.module === 'feedback' ? true : false}
 
 	return (
-		<ClickAwayListener onClickAway={handleClickAway}>
-			<AsyncTypeahead
-				{...initial}
-				id='async-pagination'
-				paginate
-				ref={ref}
-				delay={500}
-				minLength={0}
-				maxResults={5}
-				onPaginate={_handlePagination}
-				onChange={_handleOnChange}
-				onSearch={_handleSearch}
-				onInputChange={_handleInputChange}
-				placeholder='Search Employee(s)'
-				emptyLabel={<NoRecordFound text={''} />}
-				promptText={<NoRecordFound text={'It seems you need to type'} />}
-				labelKey={(option) => `${option.firstName} ${option.lastName}`}
-				renderMenuItemChildren={(option, props) => (
+		<AsyncTypeahead
+			{...initial}
+			id='async-pagination'
+			paginate
+			ref={ref}
+			delay={500}
+			minLength={0}
+			maxResults={5}
+			onPaginate={_handlePagination}
+			onChange={_handleOnChange}
+			onSearch={_handleSearch}
+			onInputChange={_handleInputChange}
+			placeholder='Search Employee(s)'
+			emptyLabel={<NoRecordFound text={''} />}
+			promptText={<NoRecordFound text={'It seems you need to type'} />}
+			labelKey={(option) => `${option.firstName} ${option.lastName}`}
+			renderMenuItemChildren={(option, props) => {
+				if (option.length === 0) {
+					return null;
+				}
+				return (
 					<div className='search-result'>
 						<div className='search-user-img'>
 							{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 						</div>
 						<div className='search-user-info'>
-							<Typography key={option.employeeId}>{`${option.firstName} ${option.lastName}`}</Typography>
+							<Typography key={option.employeeId}>
+								<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+							</Typography>
 							<Typography variant='body2' color='textSecondary'>
 								{option.employeeId}
 							</Typography>
 						</div>
 					</div>
-				)}
-				useCache={false}
-			/>
-		</ClickAwayListener>
+				);
+			}}
+			useCache={false}
+		/>
 	);
 };
 

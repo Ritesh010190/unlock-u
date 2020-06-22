@@ -1,72 +1,83 @@
 @import "../styles/base.scss";
 
-.primary-search-field{
+.primary-search-field {
+    z-index: 1;
     width: calc(100% - 95px);
-    .rbt-input-main{
-        padding:0 2em 0 2.5em;
+
+    .rbt-input-main {
+        padding: 0 2em 0 2.5em;
         height: $headerHeight;
         line-height: 1.5;
-        color:$color2;
-        width:100%;
-        border:none;
+        color: $color2;
+        width: 100%;
+        border: none;
         background-image: url(../images/search-icon.svg);
         background-repeat: no-repeat;
         background-position: 0.75em center;
         transition: all ease-in-out 0.25s;
-        &.focus{
+
+        &.focus {
             box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
         }
     }
-    .rbt-menu{
-        background-color: $backgroundColor1;        
-        box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
-        min-height:340px;
-        height: 100%;
-        border-radius:0 0 6px 6px;
-        border-top: 1px solid rgba(161, 171, 185, 0.3);
-        padding: 1em 0;
-        margin:0;
-        a{
+}
+.rbt-menu {
+    background-color: $backgroundColor1;
+    box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
+    min-height: 340px;
+    height: 100%;
+    border-radius: 0 0 6px 6px;
+    border-top: 1px solid $color2Light2;
+    padding: 1em 0;
+    margin: 0;
+    z-index: 1;
+    a {
+        color: $color2;
+        display: block;
+        height: auto;
+        overflow: unset;
+
+        &.disabled {
+            text-align: center;
+            height: 100%;
+        }
+
+        .search-no-record {
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            text-align: center;
+
+            img {
+                margin-top: 2em;
+            }
+        }
+
+        .MuiTypography-body1 {
             color: $color2;
-            display:block;
-            height:auto;
-            overflow: unset;
-            &.disabled{
-                text-align: center;
-                height:100%;
+            font-weight: 300;
+        }
+
+        .search-result {
+            display: flex;
+            padding: 0.65em 0.75em;
+
+            &:hover {
+                box-shadow: 1px 1px 10px rgba(107, 107, 107, 0.25);
+                border-radius: 6px;
             }
-            .search-no-record{
-                height:100%;
-                display: flex;
-                align-items:flex-end;
-                justify-content: center;
-                text-align:center;
-                img{
-                    margin-top: 2em;
-                }
+
+            .search-user-img {
+                margin-right: 10px;
             }
-            .MuiTypography-body1{
-                color: $color2;
-                font-weight:300;
-            }
-            .search-result{
-                display: flex;
-                padding: 0.65em 0.75em;
-                &:hover{
-                    box-shadow: 1px 1px 10px rgba(107, 107, 107, 0.25);
-                    border-radius: 6px;
-                }
-                .search-user-img{
-                    margin-right: 10px;
-                }
-                .search-user-info{
-                   .MuiTypography-body1{
-                        color: $color3;
-                        font-weight: 400;
-                    }
+
+            .search-user-info {
+                .MuiTypography-body1 {
+                    color: $color3;
+                    font-weight: 400;
                 }
             }
         }
     }
-    
 }

@@ -133,6 +133,12 @@ body{
           width:40px;
           height:40px;
           font-size: 1em;
+          &.notification-btn-alert{
+            animation: pulse_animation;
+            animation-duration: 1000ms;
+            animation-iteration-count: infinite;
+            animation-timing-function: linear;
+          }
         }
       }
       .user-tab{
@@ -184,24 +190,11 @@ body{
     z-index:9990!important;
     .MuiDrawer-paper{
       overflow: inherit;
-      width: 386px;
-      .notification-btn{
-        width: 1.5em;
-        height: 1.5em;
-        position: absolute;
-        left: -0.75em;
-        top: 1.75em;
-        background: $backgroundColor1;
-        z-index: 1;
-        box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
-        &:hover{
-          background: $backgroundColor1;
-        }
-      }
+      width: 386px;      
       .notification-tabs-area{
         .MuiTabs-root{
           min-height: 63px;
-          border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+          border-bottom: 1px solid $color2Light1;
           .MuiTab-root{
             min-width: 100px;
             min-height:63px;
@@ -292,7 +285,7 @@ body{
       background:none;
     }
     .tenure-list{
-      border-top: 1px solid rgba(161, 171, 185, 0.3);
+      border-top: 1px solid $color2Light3;
       .MuiPaper-elevation1{
         box-shadow: none;
         transition:all ease-in-out 0.25s;

@@ -3,7 +3,6 @@ import { Snackbar } from '@material-ui/core';
 import { Alert } from '@material-ui/lab';
 
 export const SystemAlert = ({ open, severity, handleClose, message }) => {
-	console.log(open);
 	return (
 		<Snackbar
 			open={open}

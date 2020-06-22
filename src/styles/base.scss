@@ -2,19 +2,23 @@
 @import '../styles/reset.scss';
 
 $color1: #39a3fa;
+$color1Light1: rgba(57, 163, 250, 0.15);
 
 $color2: #a1abb9;
-$color2Light1: lighten($color1, 15%);
-$color2Light2: lighten($color1, 40%);
+$color2Light1: rgba(161, 171, 185, 0.5);
+$color2Light2: rgba(161, 171, 185, 0.3);
+$color2Light3: rgba(161, 171, 185, 0.2);
+
+
 $color2Light3: lighten($color2, 50%);
 $color3: #626262;
 $color4: #ffe55a;
 
 $backgroundColor1: #ffffff;
 $backgroundColor2: #eef5ff;
+$backgroundColor3: #E1F1FE;
 
-$fontFamily: 'Roboto',
-sans-serif;
+$fontFamily: 'Roboto', sans-serif;
 $fontWeight: normal;
 
 $fullWidth: 100%;
@@ -144,9 +148,10 @@ body {
 
   .MuiTypography-h4 {
     font-size: $heading4textSize;
-    font-weight: 300;
-    line-height: 1.1;
+    font-weight: 400;
+    line-height: 1.33;
     padding: 0;
+    color: $color3;
   }
 
   .MuiTypography-body1,
@@ -191,6 +196,35 @@ body {
       background: none;
     }
   }
+  .btn3{
+    @include btn;
+    height: 1.75em;
+    line-height: 1.75em;
+    padding: 0 0.75em 0 1em;
+    color: $color1;
+    background: $color1Light1;
+    font-size: $textSize2;
+    font-weight: 500;
+    box-shadow: none;
+    border-radius: 0.5em;
+    &:hover {
+      background: $color1Light1;
+      box-shadow: none;
+    }
+  }
+  .drawer-close-btn{
+    width: 1.5em;
+    height: 1.5em;
+    position: absolute;
+    left: -0.75em;
+    top: 1.75em;
+    background: $backgroundColor1;
+    z-index: 1;
+    box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
+    &:hover{
+      background: $backgroundColor1;
+    }
+  }
 }
 
 .main-wrapper {
@@ -226,4 +260,15 @@ body {
   .MuiLinearProgress-barColorPrimary {
     background-color: #af0cd9;
   }
+}
+
+@keyframes pulse_animation{
+	0%{transform:scale(1)}
+	30%{transform:scale(1.1)}
+	40%{transform:scale(1.21)}
+	50%{transform:scale(1)}
+	60%{transform:scale(1)}
+	70%{transform:scale(1.09)}
+	80%{transform:scale(1.05)}
+	100%{transform:scale(1)}
 }

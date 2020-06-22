@@ -26,14 +26,30 @@ export const SIGIN_FAILED = 'SIGIN_FAILED';
 export const LOGOUT = 'LOGOUT';
 /*========================= Signin END ================*/
 
-/** ======================= Global Search ======================== */
+/** ========================= Global Search ======================== **/
 export const SEARCH_PENDING = 'SEARCH_PENDING';
 export const SEARCH_SUCCESS = 'SEARCH_SUCCESS';
 export const SEARCH_FAILED = 'SEARCH_FAILED';
-/** ======================= Global Search END ======================== */
+/** ======================= Global Search END ========================**/
 
 /**=============================== OKR ================================**/
 export const FETCH_OKR_PENDING = 'FETCH_OKR_PENDING';
 export const FETCH_OKR_SUCCESS = 'FETCH_OKR_SUCCESS';
 export const FETCH_OKR_FAILED = 'FETCH_OKR_FAILED';
 /**=========================== OKR END ================================**/
+
+/**========================== Feedback ================================**/
+export const FETCH_FEEDBACK_PENDING = 'FETCH_FEEDBACK_PENDING';
+export const FETCH_FEEDBACK_SUCCESS = 'FETCH_FEEDBACK_SUCCESS';
+export const FETCH_FEEDBACK_FAILED = 'FETCH_FEEDBACK_FAILED';
+
+export const ASK_FEEDBACK_PENDING = 'ASK_FEEDBACK_PENDING';
+export const ASK_FEEDBACK_SUCCESS = 'ASK_FEEDBACK_SUCCESS';
+export const ASK_FEEDBACK_FAILED = 'ASK_FEEDBACK_FAILED';
+
+export const GIVE_FEEDBACK_PENDING = 'GIVE_FEEDBACK_PENDING';
+export const GIVE_FEEDBACK_SUCCESS = 'GIVE_FEEDBACK_SUCCESS';
+export const GIVE_FEEDBACK_FAILED = 'GIVE_FEEDBACK_FAILED';
+
+export const RESET_FEEDBACK = 'RESET_FEEDBACK';
+/**========================= Feedback End =============================**/
