@@ -125,6 +125,7 @@ const GlobalSearch = (props) => {
 		<AsyncTypeahead
 			{...initial}
 			id='async-pagination'
+			multiple={props.module === 'feedback' ? true : false}
 			paginate
 			ref={ref}
 			delay={500}
