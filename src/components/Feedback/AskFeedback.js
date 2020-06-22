@@ -24,7 +24,7 @@ export default function AskFeedback(props) {
 	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = useState({
 		message:
-			'  I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
 		submit: false,
 	});
 
@@ -132,33 +132,31 @@ export default function AskFeedback(props) {
 							</Collapse>
 						</Fragment>
 					) : (
-						<List>
-							<ListItem>
-								<ListItemText primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
-							</ListItem>
-						</List>
-					)}
+							<List>
+								<ListItem>
+									<ListItemText primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
+								</ListItem>
+							</List>
+						)}
 				</div>
-				<div>
+				<div className='feedback-form-area'>
 					<form className='feedback-form' noValidate autoComplete='off'>
 						{isAskFeedback && (
-							<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
+							<FormControl className='feedback-employee-search' variant='outlined'>
 								<InputLabel shrink for='ask-feedback-from' margin={10}>
 									Who are you asking feedback from?
 								</InputLabel>
-								<div className='primary-search-field'>
-									<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-									{!formData.selectedUser && formData.submit ? (
-										<Typography variant='caption' color='error'>
-											{'Please select employee'}
-										</Typography>
-									) : (
+								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+								{!formData.selectedUser && formData.submit ? (
+									<Typography variant='caption' color='error'>
+										{'Please select employee'}
+									</Typography>
+								) : (
 										''
 									)}
-								</div>
 							</FormControl>
 						)}
-						<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
+						<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
 							<TextField
 								id='standard-multiline-static'
 								label='Message'
@@ -171,7 +169,7 @@ export default function AskFeedback(props) {
 								helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
 							/>
 						</FormControl>
-						<div>
+						<div className="feedback-form-action">
 							<Button className='submitBtn btn1' onClick={() => submitRequest(1)} color='primary'>
 								Send
 							</Button>

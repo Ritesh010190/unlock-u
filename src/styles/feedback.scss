@@ -43,7 +43,7 @@
       ul{
         padding:0;
         li{
-          border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+          border-bottom: 1px solid $color2Light3;
           padding:0.75em 1.5em;
           &:last-child{
           border-bottom: none;
@@ -67,7 +67,7 @@
           align-items: center;
           padding: 0 10%;
           min-height: 63px;
-          border-bottom:1px solid rgba(161, 171, 185, 0.5);
+          border-bottom:1px solid $color2Light1;
         }
         .feedback-body{
           padding:1.5em 10%;
@@ -118,6 +118,63 @@
                   @include border-radius(1em);
                   background: $backgroundColor3;
                 }
+              }
+            }
+          }
+          .feedback-form-area{
+            .feedback-form{
+              .feedback-employee-search{
+                width:100%;
+                padding-bottom: 3em;
+              }
+              .MuiFormLabel-root{
+                position: static;
+                font-size: $textSize3;
+                transform: unset;
+                color:$color3;
+                padding-bottom: 1em;
+              }
+              .rbt-input-main{
+                width:100%;
+                border: none;
+                border-bottom: 1px solid $color2Light1;
+                line-height: 2.25em;
+                padding: 0 1.75em 0 1.25em;
+                background-image: url(../images/user-icon1.svg);
+                background-repeat: no-repeat;
+                background-position: right 0.5em center;
+              }
+              .rbt-menu {
+                box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+                min-height: 320px;
+                max-width: 311px;
+                border-top: none;
+                .search-result{
+                  padding: 1em 1.25em;
+                  border-bottom: 1px solid $color2Light3;
+                  &:hover{
+                    border-radius: unset;
+                  }
+                }
+              }
+              .MuiInput-root{
+                padding:0;
+                line-height: 1.45; 
+                margin:0;
+                font-size: 1em;
+                &::before,
+                &::after{
+                  display:none;
+                }
+                textarea{
+                  border-bottom: 1px solid $color2Light1;
+                  padding: 0 1.25em;
+                }
+              }
+              .feedback-form-action{
+                padding-top: 2em;
+                display: flex;
+                justify-content: flex-end;
               }
             }
           }
