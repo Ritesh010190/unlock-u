@@ -1,5 +1,35 @@
-import { giveFeedbackAPI, askFeedbackAPI } from '../services/FeedbackService';
+import { giveFeedbackAPI, askFeedbackAPI, fetchFeedbackAPI } from '../services/FeedbackService';
 import * as actionTypes from './actionTypes';
+
+
+const fetchFeedbackPending = () => ({
+	type: actionTypes.FETCH_FEEDBACK_PENDING,
+});
+
+const fetchFeedbackCompleted = (payload) => ({
+	type: actionTypes.FETCH_FEEDBACK_SUCCESS,
+	payload,
+});
+
+const fetchFeedbackFailed = (error) => ({
+	type: actionTypes.FETCH_FEEDBACK_FAILED,
+	error,
+});
+
+export const fetchFeedback = (data) => {
+	return (dispatch) => {
+		dispatch(fetchFeedbackPending());
+		return fetchFeedbackAPI(data)
+			.then((response) => {
+				dispatch(fetchFeedbackCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(fetchFeedbackFailed(error));
+			});
+	};
+};
+
+
 
 const feedbackPending = () => ({
 	type: actionTypes.GIVE_FEEDBACK_PENDING,
