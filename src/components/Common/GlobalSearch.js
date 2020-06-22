@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener } from '@material-ui/core';
+import { Avatar, Typography } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -111,15 +111,17 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	const handleClickAway = (e) => {
-		ref.current.clear();
-		setInitial({
-			isLoading: false,
-			options: [],
-			query: null,
-			page: 1,
-		});
-	};
+	// const handleClickAway = (e) => {
+	// 	ref.current.clear();
+	// 	setInitial({
+	// 		isLoading: false,
+	// 		options: [],
+	// 		query: null,
+	// 		page: 1,
+	// 	});
+	// };
+
+	// 			multiple={props.module === 'feedback' ? true : false}
 
 	return (
 		<AsyncTypeahead

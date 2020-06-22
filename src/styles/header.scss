@@ -194,7 +194,7 @@ body{
       .notification-tabs-area{
         .MuiTabs-root{
           min-height: 63px;
-          border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+          border-bottom: 1px solid $color2Light1;
           .MuiTab-root{
             min-width: 100px;
             min-height:63px;
@@ -285,7 +285,7 @@ body{
       background:none;
     }
     .tenure-list{
-      border-top: 1px solid rgba(161, 171, 185, 0.3);
+      border-top: 1px solid $color2Light3;
       .MuiPaper-elevation1{
         box-shadow: none;
         transition:all ease-in-out 0.25s;
