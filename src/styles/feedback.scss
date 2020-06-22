@@ -121,6 +121,27 @@
               }
             }
           }
+          .feedback-form-area{
+            .feedback-form{
+              .feedback-employee-search{
+                width:100%;
+              }
+              .MuiFormLabel-root{
+                position: static;
+                font-size: $textSize3;
+                transform: unset;
+                color:$color3;
+                padding-bottom: 1em;
+              }
+              .rbt-input-main{
+                width:100%;
+                border: none;
+                border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+                line-height: 2.365em;
+                padding: 0 1.365em;              
+              }
+            }
+          }
         }
       }
     }    

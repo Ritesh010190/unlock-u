@@ -126,16 +126,14 @@ export default function AskFeedback(props) {
 							</List>
 						)}
 				</div>
-				<div>
+				<div className='feedback-form-area'>
 					<form className='feedback-form' noValidate autoComplete='off'>
 						{isAskFeedback && (
-							<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
+							<FormControl className='feedback-employee-search' variant='outlined'>
 								<InputLabel shrink for='ask-feedback-from' margin={10}>
 									Who are you asking feedback from?
 								</InputLabel>
-								<div className='primary-search-field'>
-									<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-								</div>
+								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
 							</FormControl>
 						)}
 						<FormControl className='short-desc' variant='outlined' style={{ width: '100%' }}>
@@ -151,7 +149,7 @@ export default function AskFeedback(props) {
 								helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
 							/>
 						</FormControl>
-						<div>
+						<div className="feedback-form-action">
 							<Button className='submitBtn btn1' onClick={() => submitRequest(1)} color='primary'>
 								Send
 							</Button>
