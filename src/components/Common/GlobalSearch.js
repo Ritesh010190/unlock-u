@@ -122,46 +122,44 @@ const GlobalSearch = (props) => {
 	};
 
 	return (
-		<ClickAwayListener onClickAway={handleClickAway}>
-			<AsyncTypeahead
-				{...initial}
-				id='async-pagination'
-				paginate
-				ref={ref}
-				delay={500}
-				minLength={0}
-				maxResults={5}
-				onPaginate={_handlePagination}
-				onChange={_handleOnChange}
-				onSearch={_handleSearch}
-				onInputChange={_handleInputChange}
-				placeholder='Search Employee(s)'
-				emptyLabel={<NoRecordFound text={''} />}
-				promptText={<NoRecordFound text={'It seems you need to type'} />}
-				labelKey={(option) => `${option.firstName} ${option.lastName}`}
-				renderMenuItemChildren={(option, props) => {
-					if (option.length === 0) {
-						return null;
-					}
-					return (
-						<div className='search-result'>
-							<div className='search-user-img'>
-								{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
-							</div>
-							<div className='search-user-info'>
-								<Typography key={option.employeeId}>
-									<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
-								</Typography>
-								<Typography variant='body2' color='textSecondary'>
-									{option.employeeId}
-								</Typography>
-							</div>
+		<AsyncTypeahead
+			{...initial}
+			id='async-pagination'
+			paginate
+			ref={ref}
+			delay={500}
+			minLength={0}
+			maxResults={5}
+			onPaginate={_handlePagination}
+			onChange={_handleOnChange}
+			onSearch={_handleSearch}
+			onInputChange={_handleInputChange}
+			placeholder='Search Employee(s)'
+			emptyLabel={<NoRecordFound text={''} />}
+			promptText={<NoRecordFound text={'It seems you need to type'} />}
+			labelKey={(option) => `${option.firstName} ${option.lastName}`}
+			renderMenuItemChildren={(option, props) => {
+				if (option.length === 0) {
+					return null;
+				}
+				return (
+					<div className='search-result'>
+						<div className='search-user-img'>
+							{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 						</div>
-					);
-				}}
-				useCache={false}
-			/>
-		</ClickAwayListener>
+						<div className='search-user-info'>
+							<Typography key={option.employeeId}>
+								<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+							</Typography>
+							<Typography variant='body2' color='textSecondary'>
+								{option.employeeId}
+							</Typography>
+						</div>
+					</div>
+				);
+			}}
+			useCache={false}
+		/>
 	);
 };
 

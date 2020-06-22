@@ -12,7 +12,7 @@ const mainReducer = combineReducers({
 	notificationReducer,
 	signReducer,
 	okrReducer,
-	feedbackReducer
+	feedbackReducer,
 });
 
 const rootReducer = (state, action) => {
