@@ -60,8 +60,8 @@ export default function MyGoal(props) {
 						</ExpansionPanel>
 					))
 				) : (
-					<Typography>NO Okr Available</Typography>
-				)}
+						<Typography>No Okr available</Typography>
+					)}
 			</div>
 		</Fragment>
 	);

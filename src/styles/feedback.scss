@@ -179,10 +179,20 @@
       }
     }
     .feedback-form-action{
-        padding-top: 1.5em;
-        display: flex;
-        justify-content: flex-end;
+      padding-top: 1.5em;
+      display: flex;
+      justify-content: flex-end;
+      .request-btn{
+        padding-left:3em;
+        margin-left: 2.125em;
+        background-color: $backgroundColor1;
+        border-radius: 2em;
+        border: 1px solid $color2Light1;
+        background-image: url(../images/request-one-2-one.svg);
+        background-position: 1em center;
+        background-repeat: no-repeat;
       }
+    }
     .feedback-comments-area{
       .feedback-comments{
         background: $backgroundColor1;
@@ -217,7 +227,7 @@
           padding: 1.5em 2em 1.5em 2em;
         }
         .comments-zoom-out{
-          padding: 0.5em 0.75em 0.5em 1.75em;                
+          padding: 0.5em 0.75em 0.5em 1.75em;             
         }
       }
     }
