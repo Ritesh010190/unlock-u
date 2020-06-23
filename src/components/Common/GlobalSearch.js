@@ -6,6 +6,7 @@ import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { MY_GOAL } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 const GlobalSearch = (props) => {
 	const history = useHistory();
@@ -100,6 +101,7 @@ const GlobalSearch = (props) => {
 		if (props.module === 'feedback') {
 			props.onSelectedUser(selected);
 		} else {
+			ref.current.clear();
 			props.updateRoute(MY_GOAL);
 			setInitial({
 				isLoading: false,
@@ -107,19 +109,20 @@ const GlobalSearch = (props) => {
 				query: null,
 				page: 1,
 			});
-			history.push(MY_GOAL);
+			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			history.push(`${MY_GOAL}?search=true`);
 		}
 	};
 
-	// const handleClickAway = (e) => {
-	// 	ref.current.clear();
-	// 	setInitial({
-	// 		isLoading: false,
-	// 		options: [],
-	// 		query: null,
-	// 		page: 1,
-	// 	});
-	// };
+	const handleClickAway = (e) => {
+		ref.current.clear();
+		setInitial({
+			isLoading: false,
+			options: [],
+			query: null,
+			page: 1,
+		});
+	};
 
 	// 			multiple={props.module === 'feedback' ? true : false}
 

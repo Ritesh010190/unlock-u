@@ -1,7 +1,6 @@
 import { giveFeedbackAPI, askFeedbackAPI, fetchFeedbackAPI, feedback1To1API } from '../services/FeedbackService';
 import * as actionTypes from './actionTypes';
 
-
 const fetchFeedbackPending = () => ({
 	type: actionTypes.FETCH_FEEDBACK_PENDING,
 });
@@ -28,8 +27,6 @@ export const fetchFeedback = (data) => {
 			});
 	};
 };
-
-
 
 const feedbackPending = () => ({
 	type: actionTypes.GIVE_FEEDBACK_PENDING,
@@ -85,8 +82,6 @@ export const askFeedback = (data) => {
 	};
 };
 
-
-
 const request1To1Pending = () => ({
 	type: actionTypes.FETCH_FEEDBACK_PENDING,
 });
@@ -101,7 +96,7 @@ const request1To1Failed = (error) => ({
 	error,
 });
 
-export const request1To1Feedback = (data) => {
+export const requestOneToOneFeedback = (data) => {
 	return (dispatch) => {
 		dispatch(request1To1Pending());
 		return feedback1To1API(data)
@@ -113,8 +108,6 @@ export const request1To1Feedback = (data) => {
 			});
 	};
 };
-
-
 
 export const resetFeedback = () => ({
 	type: actionTypes.RESET_FEEDBACK,
