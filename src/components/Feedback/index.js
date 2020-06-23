@@ -82,7 +82,7 @@ export default function Feedback(props) {
         return () => {
             resetFeedback();
         };
-    }, [props]);
+    }, [askFeedbackStatus]);
 
     const handleClose = () => {
         setOpenAlert({ type: '', message: '', open: false });
