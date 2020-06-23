@@ -1,6 +1,8 @@
 /*======= Common Start =========*/
 export const SHOW_LOADER = 'SHOW_LOADER';
 export const UPDATE_ROUTE = 'UPDATE_ROUTE';
+export const UPDATE_PAGE = 'UPDATE_PAGE';
+
 /* =========Common End======= */
 
 /*===================== Noification =====================*/
