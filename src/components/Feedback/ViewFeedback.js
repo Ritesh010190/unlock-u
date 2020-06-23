@@ -25,7 +25,6 @@ export default function ViewFeedback(props) {
 
     useEffect(() => {
         if (props.fetchFeedbackSuccess) {
-			console.log(props.fetchFeedbackResult.feedbackResponses);
 			setLoader(false);
         }
     }, [props]);
@@ -159,7 +158,7 @@ export default function ViewFeedback(props) {
 							</div>
 						))
 					): (
-						<Typography>NO Feedback Available {props.fetchFeedbackSuccess}</Typography>
+						<Typography>NO Feedback Available</Typography>
 					)}
                 </div>
             
