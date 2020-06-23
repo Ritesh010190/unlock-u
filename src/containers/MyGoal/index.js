@@ -6,7 +6,7 @@ import { getObjectiveList } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
-import { giveFeedback, askFeedback, resetFeedback } from '../../action/feedback';
+import { giveFeedback, askFeedback, resetFeedback, request1To1Feedback } from '../../action/feedback';
 
 const mapStateToProps = (state) => {
 	return {
@@ -23,6 +23,7 @@ const mapStateToProps = (state) => {
 		searchResult: state.searchReducer.searchResult,
 		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
 		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
+		feedback1To1Status: state.feedbackReducer.feedback1To1Status,
 	};
 };
 
@@ -35,6 +36,7 @@ const mapDispatchToProps = (dispatch) =>
 			giveFeedback,
 			askFeedback,
 			resetFeedback,
+			request1To1Feedback,
 		},
 		dispatch
 	);
