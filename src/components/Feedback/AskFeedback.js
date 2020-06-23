@@ -108,7 +108,7 @@ export default function AskFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area'>
+		<div className='feedback-action-area' id="custom-scroll">
 			<div className='feedback-head'>
 				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 			</div>

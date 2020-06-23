@@ -62,7 +62,9 @@
 .feedback-action-area{
   background-image: url(../images/feedback-bg1.svg);
   background-repeat: repeat-x;
+  overflow-y: auto;
   min-height: 100vh;
+  max-height: 100vh;
   background-position: center bottom;
   .feedback-head{
     display:flex;

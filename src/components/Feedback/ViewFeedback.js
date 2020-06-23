@@ -31,7 +31,7 @@ export default function ViewFeedback(props) {
     }, [props]);
 
     return (
-        <div className="feedback-action-area">
+        <div className="feedback-action-area" id="custom-scroll">
             <div className="feedback-head">
                 <Typography variant="h4">Received/View Feedback</Typography>
             </div>
