@@ -25,13 +25,13 @@ export default function ViewFeedback(props) {
 
     useEffect(() => {
         if (props.fetchFeedbackSuccess) {
-			console.log(props.fetchFeedbackResult.feedbackResponses);
-			setLoader(false);
+            console.log(props.fetchFeedbackResult.feedbackResponses);
+            setLoader(false);
         }
     }, [props]);
 
     return (
-        <div className="feedback-action-area">
+        <div className="feedback-action-area" id="custom-scroll">
             <div className="feedback-head">
                 <Typography variant="h4">Received/View Feedback</Typography>
             </div>
@@ -70,83 +70,82 @@ export default function ViewFeedback(props) {
                 </div>
 
                 <div className="feedback-comments-area">
-					
-					{ props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0  ? (
-						props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
-							<div className="feedback-comments" key={`feedback${feedback.feedbackDetailId}`}>
-								<div className="comments-zoom-out">
-									<Box display="flex" justifyContent="space-between">
-										<Typography variant="body2">Given By: {feedback.firstName} {feedback.lastName}</Typography>
-										<Typography variant="body2">{getTime(feedback.createdOn)}</Typography>
-									</Box>
-									<Typography>{feedback.feedbackDetail}</Typography>
-								</div>
-								<div className="comments-zoom-in">
-									<List className="comments-list">
-										<ListItem alignItems="flex-start">
-											<ListItemAvatar>
-											{feedback.imagePath ? <Avatar src={feedback.imagePath} /> : <Avatar>{getUserName(feedback)}</Avatar>}
-											</ListItemAvatar>
-											<ListItemText
-												primary={ `${feedback.firstName} ${feedback.lastName}` }
-												secondary={
-													<Fragment>
-														<Typography
-															component="small"
-															variant="body2"
-														>
-															{getTime(feedback.createdOn)}
-														</Typography>
-														<Typography component="span">{feedback.feedbackDetail}</Typography>
-													</Fragment>
-												}
-											/>
-										</ListItem>
-										<List className="comments-sub-list">
-											{ feedback.feedbackComments.map((comment) => (
-												<ListItem>
-													<ListItemAvatar>
-													{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
-													</ListItemAvatar>
-													<ListItemText
-														primary={ `${comment.firstName} ${comment.lastName}` }
-														secondary={
-															<Fragment>
-																<Typography
-																	component="small"
-																	variant="body2"
-																>
-																	{getTime(feedback.createdOn)}
-																</Typography>
-																<Typography component="span">
-																	{comment.comment}
-																</Typography>
-															</Fragment>
-														}
-													/>
-												</ListItem>
-											))
-										}
-										
-										</List>
-									</List>
-									<div className="feedback-form-action">
-										<Button className='submitBtn btn1'>
-											Send
+                    {props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
+                        props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
+                            <div className="feedback-comments" key={`feedback${feedback.feedbackDetailId}`}>
+                                <div className="comments-zoom-out">
+                                    <Box display="flex" justifyContent="space-between">
+                                        <Typography variant="body2">Given By: {feedback.firstName} {feedback.lastName}</Typography>
+                                        <Typography variant="body2">{getTime(feedback.createdOn)}</Typography>
+                                    </Box>
+                                    <Typography>{feedback.feedbackDetail}</Typography>
+                                </div>
+                                <div className="comments-zoom-in">
+                                    <List className="comments-list">
+                                        <ListItem alignItems="flex-start">
+                                            <ListItemAvatar>
+                                                {feedback.imagePath ? <Avatar src={feedback.imagePath} /> : <Avatar>{getUserName(feedback)}</Avatar>}
+                                            </ListItemAvatar>
+                                            <ListItemText
+                                                primary={`${feedback.firstName} ${feedback.lastName}`}
+                                                secondary={
+                                                    <Fragment>
+                                                        <Typography
+                                                            component="small"
+                                                            variant="body2"
+                                                        >
+                                                            {getTime(feedback.createdOn)}
+                                                        </Typography>
+                                                        <Typography component="span">{feedback.feedbackDetail}</Typography>
+                                                    </Fragment>
+                                                }
+                                            />
+                                        </ListItem>
+                                        <List className="comments-sub-list">
+                                            {feedback.feedbackComments.map((comment) => (
+                                                <ListItem>
+                                                    <ListItemAvatar>
+                                                        {comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
+                                                    </ListItemAvatar>
+                                                    <ListItemText
+                                                        primary={`${comment.firstName} ${comment.lastName}`}
+                                                        secondary={
+                                                            <Fragment>
+                                                                <Typography
+                                                                    component="small"
+                                                                    variant="body2"
+                                                                >
+                                                                    {getTime(feedback.createdOn)}
+                                                                </Typography>
+                                                                <Typography component="span">
+                                                                    {comment.comment}
+                                                                </Typography>
+                                                            </Fragment>
+                                                        }
+                                                    />
+                                                </ListItem>
+                                            ))
+                                            }
+
+                                        </List>
+                                    </List>
+                                    <div className="feedback-form-action">
+                                        <Button className='submitBtn btn1'>
+                                            Send
 										</Button>
-										<Button className='cancel-btn btn2'>
-											Cancel
+                                        <Button className='cancel-btn btn2' color='primary'>
+                                            Cancel
 										</Button>
-									</div>
-								</div>
-							</div>
-						))
-					): (
-						<Typography>NO Feedback Available</Typography>
-					)}
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    ) : (
+                            <Typography>NO Feedback Available</Typography>
+                        )}
                 </div>
-            
-			</div>
+
+            </div>
         </div>
     );
 } 

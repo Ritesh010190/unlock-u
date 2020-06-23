@@ -198,6 +198,9 @@ body {
     &:hover {
       background: none;
     }
+    .MuiTouchRipple-root{
+      display:none;
+    }
   }
   .btn3{
     @include btn;
@@ -214,6 +217,10 @@ body {
       background: $color1Light1;
       box-shadow: none;
     }
+  }
+  .btn4{
+    @include btn;
+    box-shadow: 6px 9px 26px $color2Light3;
   }
   .drawer-close-btn{
     width: 1.5em;
@@ -239,7 +246,7 @@ body {
   padding-bottom: 1.5em;
 }
 
-#menu-list-grow {
+#custom-scroll {
   &::-webkit-scrollbar-track {
     background-color: #eef2f4;
   }

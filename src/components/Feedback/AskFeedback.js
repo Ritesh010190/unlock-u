@@ -108,7 +108,7 @@ export default function AskFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area'>
+		<div className='feedback-action-area' id="custom-scroll">
 			<div className='feedback-head'>
 				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 			</div>
@@ -137,12 +137,12 @@ export default function AskFeedback(props) {
 							</Collapse>
 						</Fragment>
 					) : (
-						<List>
-							<ListItem>
-								<ListItemText primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
-							</ListItem>
-						</List>
-					)}
+							<List>
+								<ListItem>
+									<ListItemText primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
+								</ListItem>
+							</List>
+						)}
 				</div>
 				<div className='feedback-form-area'>
 					<form className='feedback-form' noValidate autoComplete='off'>
@@ -157,8 +157,8 @@ export default function AskFeedback(props) {
 										{'Please select employee'}
 									</Typography>
 								) : (
-									''
-								)}
+										''
+									)}
 							</FormControl>
 						)}
 						<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
@@ -180,6 +180,9 @@ export default function AskFeedback(props) {
 							</Button>
 							<Button className='cancel-btn btn2' onClick={() => submitRequest(2)} color='primary'>
 								Cancel
+							</Button>
+							<Button className='request-btn btn4' color='primary'>
+								Request 1:1
 							</Button>
 						</div>
 					</form>

@@ -98,10 +98,10 @@ export default function MyGoal(props) {
 						</ExpansionPanel>
 					))
 				) : (
-					<Typography>
-						{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'NO Okr Available' : ''}
-					</Typography>
-				)}
+						<Typography>
+							{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'NO Okr Available' : ''}
+						</Typography>
+					)}
 			</div>
 		</Fragment>
 	);
