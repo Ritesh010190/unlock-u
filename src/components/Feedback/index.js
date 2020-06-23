@@ -115,6 +115,10 @@ export default function Feedback(props) {
         setOpenAskFeedback(false);
         setOpenGiveFeedback(false);
         setOpenViewFeedback(false);
+
+        //=== on close right section 
+        //=== reset feedback data 
+        resetFeedback();
     };
     return (
         <Fragment>
