@@ -51,5 +51,9 @@ export const GIVE_FEEDBACK_PENDING = 'GIVE_FEEDBACK_PENDING';
 export const GIVE_FEEDBACK_SUCCESS = 'GIVE_FEEDBACK_SUCCESS';
 export const GIVE_FEEDBACK_FAILED = 'GIVE_FEEDBACK_FAILED';
 
+export const FEEDBACK_1_TO_1_PENDING = 'FEEDBACK_1_TO_1_PENDING';
+export const FEEDBACK_1_TO_1_SUCCESS = 'FEEDBACK_1_TO_1_SUCCESS';
+export const FEEDBACK_1_TO_1_FAILED = 'FEEDBACK_1_TO_1_FAILED';
+
 export const RESET_FEEDBACK = 'RESET_FEEDBACK';
 /**========================= Feedback End =============================**/

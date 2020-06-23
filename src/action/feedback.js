@@ -1,4 +1,4 @@
-import { giveFeedbackAPI, askFeedbackAPI, fetchFeedbackAPI } from '../services/FeedbackService';
+import { giveFeedbackAPI, askFeedbackAPI, fetchFeedbackAPI, feedback1To1API } from '../services/FeedbackService';
 import * as actionTypes from './actionTypes';
 
 
@@ -84,6 +84,37 @@ export const askFeedback = (data) => {
 			});
 	};
 };
+
+
+
+const request1To1Pending = () => ({
+	type: actionTypes.FETCH_FEEDBACK_PENDING,
+});
+
+const request1To1Success = (payload) => ({
+	type: actionTypes.FEEDBACK_1_TO_1_SUCCESS,
+	payload,
+});
+
+const request1To1Failed = (error) => ({
+	type: actionTypes.FEEDBACK_1_TO_1_FAILED,
+	error,
+});
+
+export const request1To1Feedback = (data) => {
+	return (dispatch) => {
+		dispatch(request1To1Pending());
+		return feedback1To1API(data)
+			.then((response) => {
+				dispatch(request1To1Success(response.data));
+			})
+			.catch((error) => {
+				dispatch(request1To1Failed(error));
+			});
+	};
+};
+
+
 
 export const resetFeedback = () => ({
 	type: actionTypes.RESET_FEEDBACK,
