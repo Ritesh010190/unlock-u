@@ -36,6 +36,7 @@ export const SEARCH_FAILED = 'SEARCH_FAILED';
 export const FETCH_OKR_PENDING = 'FETCH_OKR_PENDING';
 export const FETCH_OKR_SUCCESS = 'FETCH_OKR_SUCCESS';
 export const FETCH_OKR_FAILED = 'FETCH_OKR_FAILED';
+export const RESET_OKR = 'RESET_OKR';
 /**=========================== OKR END ================================**/
 
 /**========================== Feedback ================================**/

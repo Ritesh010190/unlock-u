@@ -4,7 +4,7 @@ const INITIAL_STATE = {
 	listOkrPending: false,
 	listOkrSuccess: false,
 	listOkrResult: [],
-	listOkrError: ''
+	listOkrError: '',
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -13,22 +13,27 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				listOkrPending: true,
-				listOkrSuccess: false
+				listOkrSuccess: false,
 			};
 		case actionTypes.FETCH_OKR_SUCCESS:
 			return {
 				...state,
 				listOkrPending: false,
 				listOkrSuccess: true,
-				listOkrResult: action.payload.entity
+				listOkrResult: action.payload.entity,
 			};
 		case actionTypes.FETCH_OKR_FAILED:
 			return {
 				...state,
 				listOkrPending: false,
 				listOkrSuccess: false,
-				listOkrError: action.error
+				listOkrError: action.error,
 			};
+		case actionTypes.RESET_OKR: {
+			return {
+				...INITIAL_STATE,
+			};
+		}
 		default:
 			return state;
 	}

@@ -28,3 +28,7 @@ export const getObjectiveList = (data) => {
 			});
 	};
 };
+
+export const resetOkr = () => ({
+	type: actionTypes.RESET_OKR,
+});
