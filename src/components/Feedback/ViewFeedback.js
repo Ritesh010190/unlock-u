@@ -103,48 +103,31 @@ export default function ViewFeedback(props) {
 											/>
 										</ListItem>
 										<List className="comments-sub-list">
-											<ListItem>
-												<ListItemAvatar>
-													<Avatar />
-												</ListItemAvatar>
-												<ListItemText
-													primary="Brunch this weekend?"
-													secondary={
-														<Fragment>
-															<Typography
-																component="small"
-																variant="body2"
-															>
-																June 1
-															</Typography>
-															<Typography component="span">
-																{"I'll be in your neighborhood doing errands this…"}
-															</Typography>
-														</Fragment>
-													}
-												/>
-											</ListItem>
-											<ListItem>
-												<ListItemAvatar>
-													<Avatar />
-												</ListItemAvatar>
-												<ListItemText
-													primary="Brunch this weekend?"
-													secondary={
-														<Fragment>
-															<Typography
-																component="small"
-																variant="body2"
-															>
-																June 1
-															</Typography>
-															<Typography component="span">
-																{"I'll be in your neighborhood doing errands this…"}
-															</Typography>
-														</Fragment>
-													}
-												/>
-											</ListItem>
+											{ feedback.feedbackComments.map((comment) => (
+												<ListItem>
+													<ListItemAvatar>
+													{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
+													</ListItemAvatar>
+													<ListItemText
+														primary={ `${comment.firstName} ${comment.lastName}` }
+														secondary={
+															<Fragment>
+																<Typography
+																	component="small"
+																	variant="body2"
+																>
+																	{getTime(feedback.createdOn)}
+																</Typography>
+																<Typography component="span">
+																	{comment.comment}
+																</Typography>
+															</Fragment>
+														}
+													/>
+												</ListItem>
+											))
+										}
+										
 										</List>
 									</List>
 									<div className="feedback-form-action">
@@ -159,7 +142,7 @@ export default function ViewFeedback(props) {
 							</div>
 						))
 					): (
-						<Typography>NO Feedback Available {props.fetchFeedbackSuccess}</Typography>
+						<Typography>NO Feedback Available</Typography>
 					)}
                 </div>
             
