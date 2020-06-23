@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useEffect } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
 import { Avatar, Typography } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
@@ -18,9 +19,21 @@ const GlobalSearch = (props) => {
 		page: 1,
 	});
 
+	useEffect(() => {
+		if (ref.current && ref.current.getInput().value !== '') {
+			makeAndHandleRequest(ref.current.getInput().value, props.globalSearchPage).then((resp) => {
+				const options = initial.options.concat(resp.options);
+				setInitial({
+					...initial,
+					isLoading: false,
+					options,
+				});
+			});
+		}
+	}, [props.globalSearchPage]);
+
 	const makeAndHandleRequest = async (query, page = 1) => {
 		setInitial({ ...initial, isLoading: true });
-
 		if (!query) {
 			query = ref.current.getInput().value;
 		}
@@ -57,22 +70,15 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handlePagination = (e, shownResults) => {
-		const { query } = initial;
-		if (initial.options.length > shownResults || initial.options.length === initial.totalCount) {
-			return;
-		}
-
+		e.preventDefault();
+		e.stopPropagation();
+		props.updatePage(props.globalSearchPage + 1);
 		const page = initial.page + 1;
 		setInitial({ ...initial, isLoading: true, page });
 
-		makeAndHandleRequest(query, page).then((resp) => {
-			const options = initial.options.concat(resp.options);
-			setInitial({
-				...initial,
-				isLoading: false,
-				options,
-			});
-		});
+		if (initial.options.length > shownResults || initial.options.length === initial.totalCount) {
+			return;
+		}
 	};
 
 	const _handleSearch = async (query) => {
@@ -97,7 +103,6 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handleOnChange = (selected) => {
-		console.log(selected);
 		if (props.module === 'feedback') {
 			props.onSelectedUser(selected);
 		} else {
@@ -123,8 +128,6 @@ const GlobalSearch = (props) => {
 			page: 1,
 		});
 	};
-
-	// 			multiple={props.module === 'feedback' ? true : false}
 
 	return (
 		<AsyncTypeahead

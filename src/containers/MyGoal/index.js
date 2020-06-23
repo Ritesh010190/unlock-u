@@ -6,10 +6,14 @@ import { getObjectiveList, resetOkr } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
+import { updatePage } from '../../action/common';
+
 import { giveFeedback, askFeedback, resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
 
 const mapStateToProps = (state) => {
 	return {
+		globalSearchPage: state.commonReducer.globalSearchPage,
+
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,
 		listOkrSuccess: state.okrReducer.listOkrSuccess,
@@ -38,6 +42,7 @@ const mapDispatchToProps = (dispatch) =>
 			resetFeedback,
 			requestOneToOneFeedback,
 			resetOkr,
+			updatePage,
 		},
 		dispatch
 	);
