@@ -203,6 +203,7 @@
         transition: all 0.5s ease-in-out;
         border:1px solid $color2Light1;
         @include border-radius(6px);
+        margin-bottom: 0.75em;
         &:hover{
           -webkit-transform: scale(1.03);
           -moz-transform: scale(1.03);
@@ -227,9 +228,27 @@
         }
         .comments-zoom-in{
           padding: 1.5em 2em 1.5em 2em;
+          display:none;
         }
         .comments-zoom-out{
-          padding: 0.5em 0.75em 0.5em 1.75em;             
+          padding: 0.5em 0.75em 0.5em 1.75em;
+          display: block;           
+        }
+        .animate__animated{
+            -webkit-animation-duration: 1s;
+            animation-duration: 1s;
+            -webkit-animation-duration: 1s;
+            animation-duration: 1s;
+            -webkit-animation-fill-mode: both;
+            animation-fill-mode: both;
+        }
+        .animate__fadeIn{	
+          -webkit-animation-name: fadeIn;
+          animation-name: fadeIn;
+        }
+        .animate__fadeOut{
+          -webkit-animation-name:fadeOut;
+          animation-name:fadeOut
         }
       }
     }
