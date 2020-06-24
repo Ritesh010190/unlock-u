@@ -132,7 +132,7 @@ export default function ViewFeedback(props) {
                 <div className="feedback-comments-area">
                     {props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
                         props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
-                            <div className="feedback-comments" key={`feedback${feedback.feedbackDetailId}`} onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}>
+                            <div className={(feedbackDetailId === feedback.feedbackDetailId) ? 'feedback-comments active' : 'feedback-comments'} key={`feedback${feedback.feedbackDetailId}`} onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}>
                                 <div className={(feedbackDetailId === feedback.feedbackDetailId) ? 'comments-zoom-out animate animate-fadeOut' : 'comments-zoom-out animate animate-fadeIn'}>
                                     <Box display="flex" justifyContent="space-between">
                                         <Typography variant="body2">Given By: {feedback.firstName} {feedback.lastName}</Typography>
@@ -140,7 +140,7 @@ export default function ViewFeedback(props) {
                                     </Box>
                                     <Typography>{feedback.feedbackDetail}</Typography>
                                 </div>
-                                <div className={ (feedbackDetailId === feedback.feedbackDetailId) ? 'comments-zoom-in animate animate-fadeIn' : 'comments-zoom-in animate animate-fadeOut'}>
+                                <div className={(feedbackDetailId === feedback.feedbackDetailId) ? 'comments-zoom-in animate animate-fadeIn' : 'comments-zoom-in animate animate-fadeOut'}>
                                     <List className="comments-list">
                                         <ListItem alignItems="flex-start">
                                             <ListItemAvatar>
