@@ -80,6 +80,7 @@ export default function Feedback(props) {
 	const [openAlert, setOpenAlert] = useState({ type: '', message: '', open: false });
 	const { giveFeedbackStatus, askFeedbackStatus, resetFeedback, feedbackOneOnOneStatus } = props;
 	const [modalOpen, setModalOpen] = useState(false);
+	const [feedbackDetailId, setFeedbackDetailId] = useState(0);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -159,21 +160,21 @@ export default function Feedback(props) {
 		resetFeedback();
 	};
 
-	const handleRequestOnToOne = (e) => {
+	const handleRequestOnToOne = (e, feedbackDetailId) => {
 		e.preventDefault();
 		e.stopPropagation();
+		setFeedbackDetailId(feedbackDetailId);
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
-		setOpenViewFeedback(false);
 		setModalOpen(true);
 	};
 	const handleCloseModal = (type) => {
-		const { userDetail, currentUser } = props;
+		const { userDetail } = props;
 		if (type === 1) {
 			const data = {
-				feedbackDetailId: 0,
+				feedbackDetailId: feedbackDetailId,
 				requstedTo: userDetail.employeeId,
-				requestedFrom: currentUser.employeeId,
+				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: 'Thank you for the feedback. Can I request you for a 1 on 1?',
 			};
 			setModalOpen(false);
@@ -209,7 +210,11 @@ export default function Feedback(props) {
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
-				<ViewFeedback {...props} handleFeedbackClose={handleFeedbackClose} />
+				<ViewFeedback
+					{...props}
+					handleFeedbackClose={handleFeedbackClose}
+					handleRequestOnToOne={handleRequestOnToOne}
+				/>
 			</Drawer>
 			{openAlert.open && (
 				<SystemAlert
