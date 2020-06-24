@@ -16,16 +16,15 @@ export default function ViewFeedback(props) {
     const [feedbackDetailId, setFeedbackDetailId] = useState(false);
     const [formData, setFormData] = useState({
         message:
-			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
-		submit: false,
+            'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+        submit: false,
     });
-    
+
 
     const setMessageValue = (event) => {
-		setFormData({ ...formData, message: event.target.value });
+        setFormData({ ...formData, message: event.target.value });
     };
     const showForm = (feedbackDetailId) => {
-        setFeedbackDetailId(feedbackDetailId);
         setShowCommentForm(true);
     }
 
@@ -45,7 +44,7 @@ export default function ViewFeedback(props) {
 			}
 		}
     };
-    
+
     const submitFeedbackComment = () => {
 		const feedbackOnTypeId = 0;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -70,6 +69,11 @@ export default function ViewFeedback(props) {
             setLoader(false);
         }
     }, [props]);
+
+    const handleAnimation = (e, feedbackDetailId) => {
+        e.stopPropagation();
+        setFeedbackDetailId(feedbackDetailId);
+    }
 
     return (
         <div className="feedback-action-area" id="custom-scroll">
@@ -113,15 +117,15 @@ export default function ViewFeedback(props) {
                 <div className="feedback-comments-area">
                     {props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
                         props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
-                            <div className="feedback-comments" key={`feedback${feedback.feedbackDetailId}`}>
-                                <div className="comments-zoom-out">
+                            <div className="feedback-comments" key={`feedback${feedback.feedbackDetailId}`} onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}>
+                                <div className={(feedbackDetailId === feedback.feedbackDetailId) ? 'comments-zoom-out animate animate-fadeOut' : 'comments-zoom-out animate animate-fadeIn'}>
                                     <Box display="flex" justifyContent="space-between">
                                         <Typography variant="body2">Given By: {feedback.firstName} {feedback.lastName}</Typography>
                                         <Typography variant="body2">{getTime(feedback.createdOn)}</Typography>
                                     </Box>
                                     <Typography>{feedback.feedbackDetail}</Typography>
                                 </div>
-                                <div className="comments-zoom-in">
+                                <div className={ (feedbackDetailId === feedback.feedbackDetailId) ? 'comments-zoom-in animate animate-fadeIn' : 'comments-zoom-in animate animate-fadeOut'}>
                                     <List className="comments-list">
                                         <ListItem alignItems="flex-start">
                                             <ListItemAvatar>
