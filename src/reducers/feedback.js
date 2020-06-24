@@ -8,6 +8,7 @@ const INITIAL_STATE = {
 
 	giveFeedbackStatus: '',
 	askFeedbackStatus: '',
+	feedback1To1Status: '',
 };
 
 export default function feedbackReducer(state = INITIAL_STATE, action) {
@@ -40,7 +41,7 @@ export default function feedbackReducer(state = INITIAL_STATE, action) {
 		case actionTypes.GIVE_FEEDBACK_SUCCESS:
 			return {
 				...state,
-				giveFeedbackStatus: 'success',
+				giveFeedbackStatus: action.payload.status === 200 ? 'success' : 'error',
 			};
 		case actionTypes.GIVE_FEEDBACK_FAILED:
 			return {
@@ -55,12 +56,27 @@ export default function feedbackReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ASK_FEEDBACK_SUCCESS:
 			return {
 				...state,
-				askFeedbackStatus: 'success',
+				askFeedbackStatus: action.payload.status === 200 ? 'success' : 'error',
 			};
 		case actionTypes.ASK_FEEDBACK_FAILED:
 			return {
 				...state,
 				askFeedbackStatus: 'error',
+			};
+		case actionTypes.FEEDBACK_1_TO_1_PENDING:
+			return {
+				...state,
+				feedback1To1Status: 'pending',
+			};
+		case actionTypes.FEEDBACK_1_TO_1_SUCCESS:
+			return {
+				...state,
+				feedback1To1Status: action.payload.status === 200 ? 'success' : 'error',
+			};
+		case actionTypes.FEEDBACK_1_TO_1_FAILED:
+			return {
+				...state,
+				feedback1To1Status: 'error',
 			};
 		case actionTypes.RESET_FEEDBACK:
 			return {

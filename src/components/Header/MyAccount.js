@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Avatar, ClickAwayListener, MenuList, MenuItem, Popper, Grow, IconButton, Paper, Typography } from '@material-ui/core';
 import { ProfileIcon, LogOutIcon } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { getTime, getUserName } from '../../config/utils';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -34,16 +35,7 @@ export default function MyAccount(props) {
 				aria-controls={open ? 'menu-list-grow' : undefined}
 				onClick={handleToggle}
 			>
-				{userDetail && userDetail.imagePath.trim() ? (
-					<Avatar src={userDetail.imagePath} />
-				) : (
-						<Avatar>
-							{userDetail &&
-								`${userDetail.firstName ? userDetail.firstName.charAt(0) : ''}${
-								userDetail.lastName ? userDetail.lastName.charAt(0) : ''
-								}`}
-						</Avatar>
-					)}
+				{userDetail.imagePath ? <Avatar src={userDetail.imagePath} /> : <Avatar>{getUserName(userDetail)}</Avatar>}
 			</IconButton>
 			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (

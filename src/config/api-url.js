@@ -28,3 +28,4 @@ export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api/Fee
 export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}Provide`;
 export const ASK_FEEDBACK = `${FEEDBACK_BASE_URL}Ask`;
 export const FETCH_FEEDBACK = `${FEEDBACK_BASE_URL}Feedback`;
+export const FEEDBACK_1To1 = `${FEEDBACK_BASE_URL}OneToOne/Request`;

@@ -9,13 +9,15 @@ import {
 } from '../../action/notification';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
-import { updateRoute, showLoader } from '../../action/common';
+import { updateRoute, showLoader, updatePage } from '../../action/common';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
 	return {
 		loaderStatus: state.commonReducer.loaderStatus,
 		currentRoute: state.commonReducer.currentRoute,
+		globalSearchPage: state.commonReducer.globalSearchPage,
+
 		searchPending: state.searchReducer.searchPending,
 		searchResult: state.searchReducer.searchResult,
 		searchSuccess: state.searchReducer.searchSuccess,
@@ -44,6 +46,7 @@ const mapDispatchToProps = (dispatch) =>
 			readSingleNotification,
 			readAlerts,
 			resetNotification,
+			updatePage,
 		},
 		dispatch
 	);

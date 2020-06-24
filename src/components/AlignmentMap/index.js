@@ -8,7 +8,6 @@ export default function AlignmentMap() {
 		<div className="top-heading-area">
 			<Typography variant="h2">Alignment Map</Typography>
 			<Typography>Coming soon...</Typography>
-			<div className="feedback-menu"><Feedback /></div>
 		</div>
 	);
 }

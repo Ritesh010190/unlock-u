@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useEffect } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
 import { Avatar, Typography } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
@@ -6,6 +7,7 @@ import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { MY_GOAL } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 const GlobalSearch = (props) => {
 	const history = useHistory();
@@ -17,13 +19,25 @@ const GlobalSearch = (props) => {
 		page: 1,
 	});
 
+	useEffect(() => {
+		if (ref.current && ref.current.getInput().value !== '') {
+			makeAndHandleRequest(ref.current.getInput().value, props.globalSearchPage).then((resp) => {
+				const options = initial.options.concat(resp.options);
+				setInitial({
+					...initial,
+					isLoading: false,
+					options,
+				});
+			});
+		}
+	}, [props.globalSearchPage]);
+
 	const makeAndHandleRequest = async (query, page = 1) => {
 		setInitial({ ...initial, isLoading: true });
-
 		if (!query) {
 			query = ref.current.getInput().value;
 		}
-		const resp = await props.searchEmployee(query, page, 10);
+		const resp = await props.searchEmployee(query, page, 6);
 		const { entityList, paggingInfo } = resp.data;
 		if (entityList) {
 			const options = entityList;
@@ -56,22 +70,16 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handlePagination = (e, shownResults) => {
-		const { query } = initial;
+		e.preventDefault();
+		e.stopPropagation();
+
 		if (initial.options.length > shownResults || initial.options.length === initial.totalCount) {
 			return;
 		}
 
+		props.updatePage(props.globalSearchPage + 1);
 		const page = initial.page + 1;
 		setInitial({ ...initial, isLoading: true, page });
-
-		makeAndHandleRequest(query, page).then((resp) => {
-			const options = initial.options.concat(resp.options);
-			setInitial({
-				...initial,
-				isLoading: false,
-				options,
-			});
-		});
 	};
 
 	const _handleSearch = async (query) => {
@@ -96,10 +104,10 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handleOnChange = (selected) => {
-		console.log(selected);
 		if (props.module === 'feedback') {
 			props.onSelectedUser(selected);
 		} else {
+			ref.current.clear();
 			props.updateRoute(MY_GOAL);
 			setInitial({
 				isLoading: false,
@@ -107,21 +115,21 @@ const GlobalSearch = (props) => {
 				query: null,
 				page: 1,
 			});
-			history.push(MY_GOAL);
+			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			history.push(`${MY_GOAL}?search=true`);
 		}
 	};
 
-	// const handleClickAway = (e) => {
-	// 	ref.current.clear();
-	// 	setInitial({
-	// 		isLoading: false,
-	// 		options: [],
-	// 		query: null,
-	// 		page: 1,
-	// 	});
-	// };
-
-	// 			multiple={props.module === 'feedback' ? true : false}
+	const handleClickAway = (e) => {
+		ref.current.clear();
+		setInitial({
+			isLoading: false,
+			options: [],
+			query: null,
+			page: 1,
+		});
+		props.resetPage();
+	};
 
 	return (
 		<AsyncTypeahead

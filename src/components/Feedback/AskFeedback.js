@@ -51,7 +51,12 @@ export default function AskFeedback(props) {
 	const submitRequest = (type) => {
 		setFormData({ ...formData, submit: true });
 		if (type === 2) {
-			setFormData({ ...formData, message: '' });
+			setFormData({
+				...formData,
+				message:
+					'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+				submit: false,
+			});
 		} else {
 			if (formData.message !== '') {
 				feedbackRequest();
@@ -103,7 +108,7 @@ export default function AskFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area'>
+		<div className='feedback-action-area' id="custom-scroll">
 			<div className='feedback-head'>
 				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 			</div>
@@ -169,12 +174,15 @@ export default function AskFeedback(props) {
 								helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
 							/>
 						</FormControl>
-						<div className="feedback-form-action">
+						<div className='feedback-form-action'>
 							<Button className='submitBtn btn1' onClick={() => submitRequest(1)} color='primary'>
 								Send
 							</Button>
 							<Button className='cancel-btn btn2' onClick={() => submitRequest(2)} color='primary'>
 								Cancel
+							</Button>
+							<Button className='request-btn btn4' color='primary'>
+								Request 1:1
 							</Button>
 						</div>
 					</form>
