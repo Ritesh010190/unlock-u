@@ -28,15 +28,14 @@ export default function MyGoal(props) {
 
 	/** fetch Okr */
 	const fetchOkr = () => {
-		// !currentUser &&
-		if (userDetail && userDetail.employeeId) {
+		//
+		if (!currentUser && userDetail && userDetail.employeeId) {
 			const data = `empId=${userDetail.employeeId}&quarter=${quarter}&year=${currentYear}`;
 			props.getObjectiveList(data);
+		} else if (currentUser && currentUser.employeeId) {
+			const data = `empId=${currentUser.employeeId}&quarter=${quarter}&year=${currentYear}`;
+			props.getObjectiveList(data);
 		}
-		// } else if (currentUser && currentUser.employeeId) {
-		// 	const data = `empId=${currentUser.employeeId}&quarter=${quarter}&year=${currentYear}`;
-		// 	props.getObjectiveList(data);
-		// }
 	};
 
 	const goBack = () => {
@@ -49,12 +48,12 @@ export default function MyGoal(props) {
 			<div className='top-heading-area'>
 				<Typography variant='h2'>
 					My Goal
-					{/**	
-					<Fragment>
-						{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
-						{currentUser && <Link onClick={goBack}>Go Back</Link>}
-					</Fragment>
-				 */}
+					{
+						<Fragment>
+							{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
+							{currentUser && <Link onClick={goBack}>Go Back</Link>}
+						</Fragment>
+					}
 				</Typography>
 			</div>
 			<div className='feedback-okr-listing'>
