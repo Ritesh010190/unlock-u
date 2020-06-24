@@ -29,30 +29,30 @@ export default function ViewFeedback(props) {
     }
 
     const submitComment = (type) => {
-		setFormData({ ...formData, submit: true });
-		if (type === 2) {
+        setFormData({ ...formData, submit: true });
+        if (type === 2) {
             setShowCommentForm(false);
-			setFormData({
-				...formData,
-				message:
-					'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
-				submit: false,
-			});
-		} else {
-			if (formData.message !== '') {
-				submitFeedbackComment();
-			}
-		}
+            setFormData({
+                ...formData,
+                message:
+                    'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+                submit: false,
+            });
+        } else {
+            if (formData.message !== '') {
+                submitFeedbackComment();
+            }
+        }
     };
 
     const submitFeedbackComment = () => {
-		const feedbackOnTypeId = 0;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-		if (userDetail) {
-			console.log('formData', formData)
-		}
-	};
-    
+        const feedbackOnTypeId = 0;
+        const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+        if (userDetail) {
+            console.log('formData', formData)
+        }
+    };
+
     const handleChange = (e) => {
         e.stopPropagation();
         setChecked((prev) => !prev);
@@ -117,7 +117,7 @@ export default function ViewFeedback(props) {
                 <div className="feedback-comments-area">
                     {props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
                         props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
-                            <div className="feedback-comments" key={`feedback${feedback.feedbackDetailId}`} onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}>
+                            <div className={(feedbackDetailId === feedback.feedbackDetailId) ? 'feedback-comments active' : 'feedback-comments'} key={`feedback${feedback.feedbackDetailId}`} onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}>
                                 <div className={(feedbackDetailId === feedback.feedbackDetailId) ? 'comments-zoom-out animate animate-fadeOut' : 'comments-zoom-out animate animate-fadeIn'}>
                                     <Box display="flex" justifyContent="space-between">
                                         <Typography variant="body2">Given By: {feedback.firstName} {feedback.lastName}</Typography>
@@ -125,7 +125,7 @@ export default function ViewFeedback(props) {
                                     </Box>
                                     <Typography>{feedback.feedbackDetail}</Typography>
                                 </div>
-                                <div className={ (feedbackDetailId === feedback.feedbackDetailId) ? 'comments-zoom-in animate animate-fadeIn' : 'comments-zoom-in animate animate-fadeOut'}>
+                                <div className={(feedbackDetailId === feedback.feedbackDetailId) ? 'comments-zoom-in animate animate-fadeIn' : 'comments-zoom-in animate animate-fadeOut'}>
                                     <List className="comments-list">
                                         <ListItem alignItems="flex-start">
                                             <ListItemAvatar>
@@ -174,30 +174,30 @@ export default function ViewFeedback(props) {
 
                                         </List>
                                     </List>
-                                    { showCommentForm ? (
-                                            <div className='feedback-form-area'>
-                                                <form className='feedback-form' noValidate autoComplete='off'>
-                                                    
-                                                    <FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-                                                        <TextField
-                                                            id='standard-multiline-static'
-                                                            label='Message'
-                                                            multiline
-                                                            rows={4}
-                                                            placeholder='Type your message here'
-                                                            value={formData.message}
-                                                            onChange={setMessageValue}
-                                                            error={formData.submit && formData.message === ''}
-                                                            helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
-                                                        />
-                                                    </FormControl>
-                                                    <div className='feedback-form-action'>
-                                                        <Button className='submitBtn btn1' onClick={() => submitComment(1)} color='primary'>Send</Button>
-                                                        <Button className='cancel-btn btn2' onClick={() => submitComment(2)} color='primary'>Cancel</Button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        ) : (
+                                    {showCommentForm ? (
+                                        <div className='feedback-form-area'>
+                                            <form className='feedback-form' noValidate autoComplete='off'>
+
+                                                <FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+                                                    <TextField
+                                                        id='standard-multiline-static'
+                                                        label='Message'
+                                                        multiline
+                                                        rows={4}
+                                                        placeholder='Type your message here'
+                                                        value={formData.message}
+                                                        onChange={setMessageValue}
+                                                        error={formData.submit && formData.message === ''}
+                                                        helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
+                                                    />
+                                                </FormControl>
+                                                <div className='feedback-form-action'>
+                                                    <Button className='submitBtn btn1' onClick={() => submitComment(1)} color='primary'>Send</Button>
+                                                    <Button className='cancel-btn btn2' onClick={() => submitComment(2)} color='primary'>Cancel</Button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    ) : (
                                             <div className="feedback-form-action">
                                                 <Button className='submitBtn btn1' onClick={() => showForm(feedback.feedbackDetailId)}>Reply</Button>
                                                 <Button className='request-btn btn4' color='primary'>Request 1:1</Button>
