@@ -55,8 +55,10 @@ const FeedbackMenu = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
-									{<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
-									{<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>}
+									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
+									{currentUser && userDetail.employeeId !== (currentUser && currentUser.employeeId) && (
+										<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
+									)}
 									{<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
 									{/**currentUser && userDetail.employeeId !== (currentUser && currentUser.employeeId) && (
 										<MenuItem onClick={handleRequest}>Request 1:1</MenuItem>
