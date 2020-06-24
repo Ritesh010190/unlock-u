@@ -1,4 +1,4 @@
-import { giveFeedbackAPI, askFeedbackAPI, fetchFeedbackAPI, feedback1To1API } from '../services/FeedbackService';
+import { giveFeedbackAPI, askFeedbackAPI, fetchFeedbackAPI, feedback1To1API, commentFeedbackAPI } from '../services/FeedbackService';
 import * as actionTypes from './actionTypes';
 
 const fetchFeedbackPending = () => ({
@@ -105,6 +105,34 @@ export const requestOneToOneFeedback = (data) => {
 			})
 			.catch((error) => {
 				dispatch(request1To1Failed(error));
+			});
+	};
+};
+
+
+const commentFeedbackPending = () => ({
+	type: actionTypes.COMMENT_FEEDBACK_PENDING,
+});
+
+const commentFeedbackSuccess = (payload) => ({
+	type: actionTypes.COMMENT_FEEDBACK_SUCCESS,
+	payload,
+});
+
+const commentFeedbackFailed = (error) => ({
+	type: actionTypes.COMMENT_FEEDBACK_FAILED,
+	error,
+});
+
+export const commentFeedback = (data) => {
+	return (dispatch) => {
+		dispatch(commentFeedbackPending());
+		return commentFeedbackAPI(data)
+			.then((response) => {
+				dispatch(commentFeedbackSuccess(response.data));
+			})
+			.catch((error) => {
+				dispatch(commentFeedbackFailed(error));
 			});
 	};
 };
