@@ -74,7 +74,7 @@ export default function ViewFeedback(props) {
 
     const handleAnimation = (e) => {
         e.stopPropagation();
-        setAnimate(true);
+        setAnimate((prev) => !prev);
     }
 
     return (
@@ -119,15 +119,15 @@ export default function ViewFeedback(props) {
                 <div className="feedback-comments-area">
                     {props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
                         props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
-                            <div className={animate ? 'feedback-comments animate-fadeOut' : 'feedback-comments animate-fadeIn'} key={`feedback${feedback.feedbackDetailId}`} onClick={handleAnimation}>
-                                <div className="comments-zoom-out">
+                            <div className="feedback-comments" key={`feedback${feedback.feedbackDetailId}`} onClick={handleAnimation}>
+                                <div className={animate ? 'comments-zoom-out animate animate-fadeOut' : 'comments-zoom-out animate animate-fadeIn'}>
                                     <Box display="flex" justifyContent="space-between">
                                         <Typography variant="body2">Given By: {feedback.firstName} {feedback.lastName}</Typography>
                                         <Typography variant="body2">{getTime(feedback.createdOn)}</Typography>
                                     </Box>
                                     <Typography>{feedback.feedbackDetail}</Typography>
                                 </div>
-                                <div className="comments-zoom-in">
+                                <div className={animate ? 'comments-zoom-in animate animate-fadeIn' : 'comments-zoom-in animate animate-fadeOut'}>
                                     <List className="comments-list">
                                         <ListItem alignItems="flex-start">
                                             <ListItemAvatar>

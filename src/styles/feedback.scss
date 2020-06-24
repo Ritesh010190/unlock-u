@@ -232,9 +232,9 @@
         }
         .comments-zoom-out{
           padding: 0.5em 0.75em 0.5em 1.75em;
-          display: block;           
+          display:block;
         }
-        .animate__animated{
+        .animate{
             -webkit-animation-duration: 1s;
             animation-duration: 1s;
             -webkit-animation-duration: 1s;
@@ -242,13 +242,15 @@
             -webkit-animation-fill-mode: both;
             animation-fill-mode: both;
         }
-        .animate__fadeIn{	
+        .animate-fadeIn{	
           -webkit-animation-name: fadeIn;
           animation-name: fadeIn;
+          display: block;
         }
-        .animate__fadeOut{
+        .animate-fadeOut{
           -webkit-animation-name:fadeOut;
-          animation-name:fadeOut
+          animation-name:fadeOut;
+          display:none;
         }
       }
     }
