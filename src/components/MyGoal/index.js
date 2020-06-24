@@ -47,7 +47,7 @@ export default function MyGoal(props) {
 		<Fragment>
 			<div className='top-heading-area'>
 				<Typography variant='h2'>
-					My Goal
+					My Goals
 					{
 						<Fragment>
 							{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
