@@ -9,6 +9,7 @@ const INITIAL_STATE = {
 	giveFeedbackStatus: '',
 	askFeedbackStatus: '',
 	feedback1To1Status: '',
+	commentFeedback: false,
 };
 
 export default function feedbackReducer(state = INITIAL_STATE, action) {
@@ -77,6 +78,21 @@ export default function feedbackReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				feedback1To1Status: 'error',
+			};
+		case actionTypes.COMMENT_FEEDBACK_PENDING:
+			return {
+				...state,
+				commentFeedback: 'pending',
+			};
+		case actionTypes.COMMENT_FEEDBACK_SUCCESS:
+			return {
+				...state,
+				commentFeedback: action.payload.status === 200 ? 'success' : 'error',
+			};
+		case actionTypes.COMMENT_FEEDBACK_FAILED:
+			return {
+				...state,
+				commentFeedback: 'error',
 			};
 		case actionTypes.RESET_FEEDBACK:
 			return {

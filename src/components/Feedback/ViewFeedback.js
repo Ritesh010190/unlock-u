@@ -24,34 +24,42 @@ export default function ViewFeedback(props) {
     const setMessageValue = (event) => {
         setFormData({ ...formData, message: event.target.value });
     };
-    const showForm = (feedbackDetailId) => {
+    const showForm = () => {
         setShowCommentForm(true);
     }
 
-    const submitComment = (type) => {
-		setFormData({ ...formData, submit: true });
+    const submitComment = (e, type) => {
+        e.preventDefault();
+        setFormData({ ...formData, submit: true });
 		if (type === 2) {
             setShowCommentForm(false);
 			setFormData({
 				...formData,
-				message:
-					'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+				message: 'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
 				submit: false,
 			});
 		} else {
 			if (formData.message !== '') {
-				submitFeedbackComment();
+                submitFeedbackComment();
 			}
 		}
     };
 
     const submitFeedbackComment = () => {
-		const feedbackOnTypeId = 0;
-		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-		if (userDetail) {
-			console.log('formData', formData)
+        const commentData = {
+            comments: formData.message,
+            feedbackDetailId: feedbackDetailId,
+            parentCommentId: 0
+        };
+		props.commentFeedback(commentData);
+    };
+    
+    useEffect(() => {
+		if (props.commentFeedback === 'success' || props.commentFeedback === 'error') {
+			setLoader(false);
+			//props.handleFeedbackClose(event);
 		}
-	};
+	}, [props]);
     
     const handleChange = (e) => {
         e.stopPropagation();
@@ -65,14 +73,21 @@ export default function ViewFeedback(props) {
 
     useEffect(() => {
         if (props.fetchFeedbackSuccess) {
-            console.log(props.fetchFeedbackResult.feedbackResponses);
             setLoader(false);
         }
     }, [props]);
 
-    const handleAnimation = (e, feedbackDetailId) => {
+    const handleAnimation = (e, fdId) => {
         e.stopPropagation();
-        setFeedbackDetailId(feedbackDetailId);
+        if ( feedbackDetailId !== fdId || feedbackDetailId === 0) {
+            setFeedbackDetailId(fdId);
+            setFormData({
+                ...formData,
+                message:
+                    'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+                submit: false,
+            });
+        }
     }
 
     return (
@@ -176,7 +191,7 @@ export default function ViewFeedback(props) {
                                     </List>
                                     { showCommentForm ? (
                                             <div className='feedback-form-area'>
-                                                <form className='feedback-form' noValidate autoComplete='off'>
+                                                <form className='feedback-form' onSubmit={(e) => submitComment(e, 1)} noValidate autoComplete='off'>
                                                     
                                                     <FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
                                                         <TextField
@@ -192,14 +207,14 @@ export default function ViewFeedback(props) {
                                                         />
                                                     </FormControl>
                                                     <div className='feedback-form-action'>
-                                                        <Button className='submitBtn btn1' onClick={() => submitComment(1)} color='primary'>Send</Button>
-                                                        <Button className='cancel-btn btn2' onClick={() => submitComment(2)} color='primary'>Cancel</Button>
+                                                        <Button className='submitBtn btn1' type="submit" color='primary'>Send</Button>
+                                                        <Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>Cancel</Button>
                                                     </div>
                                                 </form>
                                             </div>
                                         ) : (
                                             <div className="feedback-form-action">
-                                                <Button className='submitBtn btn1' onClick={() => showForm(feedback.feedbackDetailId)}>Reply</Button>
+                                                <Button className='submitBtn btn1' onClick={() => showForm()}>Reply</Button>
                                                 <Button className='request-btn btn4' color='primary'>Request 1:1</Button>
                                             </div>
                                         )
