@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { ProfileIcon, LogOutIcon } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getTime, getUserName } from '../../config/utils';
+import { getUserName } from '../../config/utils';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
