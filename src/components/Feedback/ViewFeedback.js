@@ -13,8 +13,9 @@ export default function ViewFeedback(props) {
     const [checked, setChecked] = useState(false);
     const [loader, setLoader] = useState(true);
     const [showCommentForm, setShowCommentForm] = useState(false);
+    const [feedbackDetailId, setFeedbackDetailId] = useState(false);
     const [formData, setFormData] = useState({
-		message:
+        message:
 			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
 		submit: false,
     });
@@ -24,15 +25,14 @@ export default function ViewFeedback(props) {
 		setFormData({ ...formData, message: event.target.value });
     };
     const showForm = (feedbackDetailId) => {
-
+        setFeedbackDetailId(feedbackDetailId);
         setShowCommentForm(true);
-        //alert(showCommentForm);
     }
 
     const submitComment = (type) => {
 		setFormData({ ...formData, submit: true });
 		if (type === 2) {
-            //setShowCommentForm(false);
+            setShowCommentForm(false);
 			setFormData({
 				...formData,
 				message:
@@ -50,7 +50,7 @@ export default function ViewFeedback(props) {
 		const feedbackOnTypeId = 0;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (userDetail) {
-			
+			console.log('formData', formData)
 		}
 	};
     
@@ -188,14 +188,14 @@ export default function ViewFeedback(props) {
                                                         />
                                                     </FormControl>
                                                     <div className='feedback-form-action'>
-                                                        <Button className='submitBtn btn1' onClick={() => submitComment(1)} color='primary'>Send 1111</Button>
+                                                        <Button className='submitBtn btn1' onClick={() => submitComment(1)} color='primary'>Send</Button>
                                                         <Button className='cancel-btn btn2' onClick={() => submitComment(2)} color='primary'>Cancel</Button>
                                                     </div>
                                                 </form>
                                             </div>
                                         ) : (
                                             <div className="feedback-form-action">
-                                                <Button className='submitBtn btn1' onClick={() => showForm(feedback.feedbackDetailId)}>Reply 2222</Button>
+                                                <Button className='submitBtn btn1' onClick={() => showForm(feedback.feedbackDetailId)}>Reply</Button>
                                                 <Button className='request-btn btn4' color='primary'>Request 1:1</Button>
                                             </div>
                                         )
