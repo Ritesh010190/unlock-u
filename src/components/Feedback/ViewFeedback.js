@@ -283,8 +283,11 @@ export default function ViewFeedback(props) {
 													</Button>
 													<Button
 														className='request-btn btn4'
-														color='primary'
-														onClick={(e) => props.handleRequestOnToOne(e, feedback.feedbackDetail)}
+                                                        color='primary'
+                                                        
+														onClick={(e) =>
+                                                            props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
+                                                          }
 													>
 														Request 1:1
 													</Button>
