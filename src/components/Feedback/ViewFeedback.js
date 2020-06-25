@@ -75,7 +75,7 @@ export default function ViewFeedback(props) {
         }
     }, [props]);
 
-    const handleAnimation = (e, fdId) => {
+    /*const handleAnimation = (e, fdId) => {
         e.stopPropagation();
         setShowCommentForm(false);
         if (feedbackDetailId !== fdId || feedbackDetailId === 0) {
@@ -83,6 +83,14 @@ export default function ViewFeedback(props) {
             resetFormData();
         } else if (feedbackDetailId === fdId) {
             setFeedbackDetailId(0);
+            resetFormData();
+        }
+    }*/
+
+    const handleAnimation = (e, fdId) => {
+        e.stopPropagation();
+        if ( feedbackDetailId !== fdId || feedbackDetailId === 0) {
+            setFeedbackDetailId(fdId);
             resetFormData();
         }
     }
