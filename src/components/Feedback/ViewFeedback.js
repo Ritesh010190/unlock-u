@@ -6,7 +6,7 @@ import { getTime, getUserName } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function ViewFeedback(props) {
-
+    const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
     const { objective, type, id } = props;
     const feedbackOnTypeId = type === 'okr' ? 1 : 2;
     const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
@@ -24,7 +24,8 @@ export default function ViewFeedback(props) {
     const setMessageValue = (event) => {
         setFormData({ ...formData, message: event.target.value });
     };
-    const showForm = () => {
+    const showForm = (e) => {
+        e.stopPropagation();
         setShowCommentForm(true);
     }
 
@@ -33,11 +34,7 @@ export default function ViewFeedback(props) {
         setFormData({ ...formData, submit: true });
         if (type === 2) {
             setShowCommentForm(false);
-            setFormData({
-                ...formData,
-                message: 'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
-                submit: false,
-            });
+            resetFormData();
         } else {
             if (formData.message !== '') {
                 submitFeedbackComment();
@@ -79,17 +76,23 @@ export default function ViewFeedback(props) {
 
     const handleAnimation = (e, fdId) => {
         e.stopPropagation();
+        setShowCommentForm(false);
         if (feedbackDetailId !== fdId || feedbackDetailId === 0) {
             setFeedbackDetailId(fdId);
-            setFormData({
-                ...formData,
-                message:
-                    'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
-                submit: false,
-            });
+            resetFormData();
+        } else if (feedbackDetailId === fdId) {
+            setFeedbackDetailId(0);
+            resetFormData();
         }
     }
-
+    const resetFormData = () => {
+        setFormData({
+            ...formData,
+            message:
+                'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+            submit: false,
+        });
+    }
     return (
         <div className="feedback-action-area" id="custom-scroll">
             <div className="feedback-head">
@@ -186,39 +189,50 @@ export default function ViewFeedback(props) {
                                                 </ListItem>
                                             ))
                                             }
+                                            {showCommentForm ? (
+                                                <form className='feedback-form' onSubmit={(e) => submitComment(e, 1)} noValidate autoComplete='off'>
+                                                    <ListItem alignItems="flex-start">
 
+                                                        <ListItemAvatar>
+                                                            {userDetail.imagePath ? <Avatar src={userDetail.imagePath} /> : <Avatar>{getUserName(userDetail)}</Avatar>}
+                                                        </ListItemAvatar>
+                                                        <ListItemText
+                                                            primary={`${userDetail.firstName} ${userDetail.lastName}`}
+                                                            secondary={
+                                                                <Fragment>
+                                                                    <FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+                                                                        <TextField
+                                                                            id='standard-multiline-static'
+                                                                            label='Message'
+                                                                            multiline
+                                                                            rows={4}
+                                                                            placeholder='Type your message here'
+                                                                            value={formData.message}
+                                                                            onChange={setMessageValue}
+                                                                            error={formData.submit && formData.message === ''}
+                                                                            helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
+                                                                        />
+                                                                    </FormControl>
+                                                                </Fragment>
+                                                            }
+                                                        />
+
+
+                                                    </ListItem>
+                                                    <div className='feedback-form-action'>
+                                                        <Button className='submitBtn btn1' type="submit" color='primary'>Send</Button>
+                                                        <Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>Cancel</Button>
+                                                    </div>
+                                                </form>
+                                            ) : (
+                                                    <div className="feedback-form-action">
+                                                        <Button className='submitBtn btn1' onClick={(e) => showForm(e)}>Reply</Button>
+                                                        <Button className='request-btn btn4' color='primary'>Request 1:1</Button>
+                                                    </div>
+                                                )
+                                            }
                                         </List>
                                     </List>
-                                    {showCommentForm ? (
-                                        <div className='feedback-form-area'>
-                                            <form className='feedback-form' onSubmit={(e) => submitComment(e, 1)} noValidate autoComplete='off'>
-
-                                                <FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-                                                    <TextField
-                                                        id='standard-multiline-static'
-                                                        label='Message'
-                                                        multiline
-                                                        rows={4}
-                                                        placeholder='Type your message here'
-                                                        value={formData.message}
-                                                        onChange={setMessageValue}
-                                                        error={formData.submit && formData.message === ''}
-                                                        helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
-                                                    />
-                                                </FormControl>
-                                                <div className='feedback-form-action'>
-                                                    <Button className='submitBtn btn1' type="submit" color='primary'>Send</Button>
-                                                    <Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>Cancel</Button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    ) : (
-                                            <div className="feedback-form-action">
-                                                <Button className='submitBtn btn1' onClick={() => showForm()}>Reply</Button>
-                                                <Button className='request-btn btn4' color='primary'>Request 1:1</Button>
-                                            </div>
-                                        )
-                                    }
                                 </div>
                             </div>
                         ))
@@ -228,6 +242,6 @@ export default function ViewFeedback(props) {
                 </div>
 
             </div>
-        </div>
+        </div >
     );
 } 
