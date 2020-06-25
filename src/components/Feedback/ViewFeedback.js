@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Typography, FormControl, TextField, List, ListItem, ListItemText, Collapse, Button, ListItemAvatar, Avatar, Box } from '@material-ui/core';
+import { Typography, FormControl, TextField, List, ListItem, ListItemText, Collapse, Button, ListItemAvatar, Avatar, Box, Input } from '@material-ui/core';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import LinearLoader from '../Common/Loader';
 import { getTime, getUserName } from '../../config/utils';
@@ -203,16 +203,9 @@ export default function ViewFeedback(props) {
                                                                 <Fragment>
                                                                     <FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
                                                                         <TextField
-                                                                            id='standard-multiline-static'
-                                                                            label='Message'
-                                                                            multiline
-                                                                            rows={4}
-                                                                            placeholder='Type your message here'
-                                                                            value={formData.message}
-                                                                            onChange={setMessageValue}
-                                                                            error={formData.submit && formData.message === ''}
-                                                                            helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
-                                                                        />
+                                                                            placeholder="Type your message here"
+                                                                            inputProps={{ 'aria-label': 'feedback comments' }}
+                                                                            error={formData.submit && formData.message === ''} helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''} />
                                                                     </FormControl>
                                                                 </Fragment>
                                                             }
@@ -238,7 +231,7 @@ export default function ViewFeedback(props) {
                             </div>
                         ))
                     ) : (
-                            <Typography>NO Feedback Available</Typography>
+                            <Typography>No feedback available</Typography>
                         )}
                 </div>
 

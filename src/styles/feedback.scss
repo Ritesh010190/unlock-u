@@ -81,6 +81,9 @@
         padding-bottom: 0.5em;
         display: block;
       }
+      .active-obj{
+        color: $color5;
+      }      
     }
     .feedback-keys-list{
       padding-bottom: 3em;
@@ -121,6 +124,11 @@
             height:1em;
             @include border-radius(1em);
             background: $backgroundColor3;
+          }
+          .active-key{
+            .MuiTypography-body1{
+              color: $color5;
+            }
           }
         }
       }
@@ -224,9 +232,22 @@
           }
           li{
             padding:0;
-            span.MuiTypography-body1{
-              display:block;
+            span{
+              &.MuiTypography-body1{
+                display:block;
+              }
             }
+            .MuiListItemText-secondary {
+              span.MuiTypography-body1{
+                margin: 0.75em 0;
+              }
+            }
+            .MuiInput-underline{
+              &::before,
+              &::after{
+                display:none;
+              }
+            }            
           }
         }
         .comments-zoom-in{
