@@ -22,6 +22,7 @@ export default function ViewFeedback(props) {
 
 
     const setMessageValue = (event) => {
+        event.stopPropagation();
         setFormData({ ...formData, message: event.target.value });
     };
     const showForm = (e) => {
