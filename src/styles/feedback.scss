@@ -211,6 +211,7 @@
           -webkit-transform: scale(1.03);
           -moz-transform: scale(1.03);
           transform: scale(1.03);
+          box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
         }
         ul{
           padding:0;
@@ -233,7 +234,7 @@
           display:none;          
         }
         .comments-zoom-out{
-          padding: 0.5em 0.75em 0.5em 1.75em;
+          padding: 0.75em 0.75em 0.75em 1.75em;
           display:block;
         }
         .animate{
