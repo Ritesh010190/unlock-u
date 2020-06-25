@@ -162,9 +162,15 @@ export default function Notification(props) {
 
 	const readAlerts = async (e) => {
 		e.preventDefault();
+		const { listNotificationResult } = props;
 		try {
-			if (userDetail && userDetail.employeeId) {
-				const data = `notificationTo=${userDetail.employeeId}&APPID=${APP_ID}`;
+			if (
+				userDetail &&
+				userDetail.employeeId &&
+				listNotificationResult.unreadNotifications &&
+				listNotificationResult.unreadNotifications[1].countUnreadNotifications > 0
+			) {
+				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
 					fetchNotifications();
