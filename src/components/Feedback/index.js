@@ -72,59 +72,9 @@ export default function Feedback(props) {
 	const [openAskFeedback, setOpenAskFeedback] = useState(false);
 	const [openGiveFeedback, setOpenGiveFeedback] = useState(false);
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
-	const [openAlert, setOpenAlert] = useState({ type: '', message: '', open: false });
-	const { giveFeedbackStatus, askFeedbackStatus, resetFeedback, feedbackOneOnOneStatus, commentFeedbackStatus } = props;
 	const [modalOpen, setModalOpen] = useState(false);
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
-
-	useEffect(() => {
-		console.log(giveFeedbackStatus, 'give');
-
-		if (giveFeedbackStatus === 'success') {
-			setOpenAlert({ type: 'success', message: 'Feedback has given successfully', open: true });
-		} else if (giveFeedbackStatus === 'error') {
-			setOpenAlert({ type: 'error', message: 'Error while giving feedback', open: true });
-		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (e) {}
-		};
-	}, [giveFeedbackStatus]);
-
-	useEffect(() => {
-		console.log(askFeedbackStatus, 'ask');
-
-		if (askFeedbackStatus === 'success') {
-			setOpenAlert({ type: 'success', message: 'Feedback has requested successfully', open: true });
-		} else if (askFeedbackStatus === 'error') {
-			setOpenAlert({ type: 'error', message: 'Error while requesting feedback', open: true });
-		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (e) {}
-		};
-	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		console.log(feedbackOneOnOneStatus);
-		if (feedbackOneOnOneStatus === 'success') {
-			setOpenAlert({ type: 'success', message: 'Request 1:1 has raised successfully', open: true });
-		} else if (feedbackOneOnOneStatus === 'error') {
-			setOpenAlert({ type: 'error', message: 'Error while raising Request 1:1', open: true });
-		}
-	}, [feedbackOneOnOneStatus]);
-
-	useEffect(() => {
-		if (commentFeedbackStatus === 'success') {
-			setOpenAlert({ type: 'success', message: 'Comment added successfully', open: true });
-		} else if (commentFeedbackStatus === 'error') {
-			setOpenAlert({ type: 'error', message: 'Error while adding comment', open: true });
-		}
-	}, [commentFeedbackStatus]);
+	const { resetFeedback } = props;
 
 	const handleClose = () => {
 		setOpenAlert({ type: '', message: '', open: false });
@@ -207,14 +157,6 @@ export default function Feedback(props) {
 			/>
 
 			<Drawer className='feedback-drawer' anchor='right' open={openAskFeedback}>
-				{openAlert.open && (askFeedbackStatus === 'success' || askFeedbackStatus === 'error') && (
-					<SystemAlert
-						severity={openAlert.type}
-						message={openAlert.message}
-						open={openAlert.open}
-						handleClose={handleClose}
-					/>
-				)}
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
