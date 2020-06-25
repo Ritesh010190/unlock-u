@@ -45,11 +45,7 @@ export default function MyAccount(props) {
 				aria-controls={open ? 'menu-list-grow' : undefined}
 				onClick={handleToggle}
 			>
-				{userDetail && userDetail.imagePath ? (
-					<Avatar src={userDetail.imagePath} />
-				) : (
-					<Avatar>{getUserName(userDetail)}</Avatar>
-				)}
+				{userDetail && userDetail.imagePath ? <Avatar src={userDetail.imagePath} /> : (userDetail && userDetail.firstName ) ? <Avatar>{getUserName(userDetail)}</Avatar> : <Avatar></Avatar> }
 			</IconButton>
 			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
