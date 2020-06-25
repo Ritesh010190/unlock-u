@@ -217,7 +217,7 @@ export default function ViewFeedback(props) {
 														secondary={
 															<Fragment>
 																<Typography component='small' variant='body2'>
-																	{getTime(feedback.createdOn)}
+																	{getTime(comment.createdOn)}
 																</Typography>
 																<Typography component='span'>{comment.comment}</Typography>
 															</Fragment>
