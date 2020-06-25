@@ -73,7 +73,7 @@ export default function Feedback(props) {
 	const [openGiveFeedback, setOpenGiveFeedback] = useState(false);
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [openAlert, setOpenAlert] = useState({ type: '', message: '', open: false });
-	const { giveFeedbackStatus, askFeedbackStatus, resetFeedback, feedbackOneOnOneStatus } = props;
+	const { giveFeedbackStatus, askFeedbackStatus, resetFeedback, feedbackOneOnOneStatus, commentFeedbackStatus } = props;
 	const [modalOpen, setModalOpen] = useState(false);
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
 
@@ -117,6 +117,14 @@ export default function Feedback(props) {
 			setOpenAlert({ type: 'error', message: 'Error while raising Request 1:1', open: true });
 		}
 	}, [feedbackOneOnOneStatus]);
+
+	useEffect(() => {
+		if (commentFeedbackStatus === 'success') {
+			setOpenAlert({ type: 'success', message: 'Comment added successfully', open: true });
+		} else if (commentFeedbackStatus === 'error') {
+			setOpenAlert({ type: 'error', message: 'Error while adding comment', open: true });
+		}
+	}, [commentFeedbackStatus]);
 
 	const handleClose = () => {
 		setOpenAlert({ type: '', message: '', open: false });

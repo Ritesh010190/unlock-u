@@ -63,13 +63,6 @@ export default function ViewFeedback(props) {
 		props.commentFeedback(commentData);
 	};
 
-	useEffect(() => {
-		if (props.commentFeedback === 'success' || props.commentFeedback === 'error') {
-			setLoader(false);
-			//props.handleFeedbackClose(event);
-		}
-	}, [props]);
-
 	const handleChange = (e) => {
 		e.stopPropagation();
 		setChecked((prev) => !prev);
@@ -81,22 +74,34 @@ export default function ViewFeedback(props) {
 	}, []);
 
 	useEffect(() => {
-		if (props.fetchFeedbackSuccess) {
-			setLoader(false);
+        if (props.commentFeedbackStatus === 'success' || props.commentFeedbackStatus === 'error') {
+            setLoader(false);
+            
+            if (props.commentFeedbackStatus === 'success') {
+                setShowCommentForm(false);
+                resetFormData();
+                //=== fetch latest comment
+                let data = `${feedbackOnTypeId}/${id}`;
+                props.fetchFeedback(data);
+            }
 		}
-	}, [props]);
+    }, [props.commentFeedbackStatus]);
+    
+    useEffect(() => {
+        if (props.fetchFeedbackSuccess) {
+            setLoader(false);
+        }
+    }, [props.fetchFeedbackSuccess]);
+    
 
 	const handleAnimation = (e, fdId) => {
-		e.stopPropagation();
-		setShowCommentForm(false);
-		if (feedbackDetailId !== fdId || feedbackDetailId === 0) {
-			setFeedbackDetailId(fdId);
-			resetFormData();
-		} else if (feedbackDetailId === fdId) {
-			setFeedbackDetailId(0);
-			resetFormData();
-		}
-	};
+        e.stopPropagation();
+        if ( feedbackDetailId !== fdId || feedbackDetailId === 0) {
+            setFeedbackDetailId(fdId);
+            resetFormData();
+        }
+    }
+
 	const resetFormData = () => {
 		setFormData({
 			...formData,
@@ -199,7 +204,7 @@ export default function ViewFeedback(props) {
 										</ListItem>
 										<List className='comments-sub-list'>
 											{feedback.feedbackComments.map((comment) => (
-												<ListItem alignItems='flex-start'>
+												<ListItem alignItems='flex-start'  key={`comment${comment.commentId}`}>
 													<ListItemAvatar>
 														{comment.imagePath ? (
 															<Avatar src={comment.imagePath} />
@@ -278,8 +283,11 @@ export default function ViewFeedback(props) {
 													</Button>
 													<Button
 														className='request-btn btn4'
-														color='primary'
-														onClick={(e) => props.handleRequestOnToOne(e, feedback.feedbackDetail)}
+                                                        color='primary'
+                                                        
+														onClick={(e) =>
+                                                            props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
+                                                          }
 													>
 														Request 1:1
 													</Button>
