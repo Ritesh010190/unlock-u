@@ -1,9 +1,9 @@
 import React from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
-import { ActionPromptIcon } from '../../config/svg/DialogSvg';
+import { ActionPromptIcon, OneToOneIcon } from '../../config/svg/DialogSvg';
 
 export default function AlertDialog(props) {
-	const { message, handleCloseModal, modalOpen } = props;
+	const { message, handleCloseModal, modalOpen, module } = props;
 
 	return (
 		<Dialog
@@ -15,7 +15,7 @@ export default function AlertDialog(props) {
 			aria-describedby='alert-dialog-slide-description'
 		>
 			<DialogContent>
-				<ActionPromptIcon />
+				{module === 'oneToOne' ? <OneToOneIcon /> : <ActionPromptIcon />}
 				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
 			</DialogContent>
 			<DialogActions>
