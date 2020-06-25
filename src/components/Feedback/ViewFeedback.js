@@ -31,18 +31,18 @@ export default function ViewFeedback(props) {
     const submitComment = (e, type) => {
         e.preventDefault();
         setFormData({ ...formData, submit: true });
-		if (type === 2) {
+        if (type === 2) {
             setShowCommentForm(false);
-			setFormData({
-				...formData,
-				message: 'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
-				submit: false,
-			});
-		} else {
-			if (formData.message !== '') {
+            setFormData({
+                ...formData,
+                message: 'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+                submit: false,
+            });
+        } else {
+            if (formData.message !== '') {
                 submitFeedbackComment();
-			}
-		}
+            }
+        }
     };
 
     const submitFeedbackComment = () => {
@@ -51,16 +51,16 @@ export default function ViewFeedback(props) {
             feedbackDetailId: feedbackDetailId,
             parentCommentId: 0
         };
-		props.commentFeedback(commentData);
+        props.commentFeedback(commentData);
     };
-    
+
     useEffect(() => {
-		if (props.commentFeedback === 'success' || props.commentFeedback === 'error') {
-			setLoader(false);
-			//props.handleFeedbackClose(event);
-		}
-	}, [props]);
-    
+        if (props.commentFeedback === 'success' || props.commentFeedback === 'error') {
+            setLoader(false);
+            //props.handleFeedbackClose(event);
+        }
+    }, [props]);
+
     const handleChange = (e) => {
         e.stopPropagation();
         setChecked((prev) => !prev);
@@ -79,7 +79,7 @@ export default function ViewFeedback(props) {
 
     const handleAnimation = (e, fdId) => {
         e.stopPropagation();
-        if ( feedbackDetailId !== fdId || feedbackDetailId === 0) {
+        if (feedbackDetailId !== fdId || feedbackDetailId === 0) {
             setFeedbackDetailId(fdId);
             setFormData({
                 ...formData,
@@ -163,7 +163,7 @@ export default function ViewFeedback(props) {
                                         </ListItem>
                                         <List className="comments-sub-list">
                                             {feedback.feedbackComments.map((comment) => (
-                                                <ListItem>
+                                                <ListItem alignItems="flex-start">
                                                     <ListItemAvatar>
                                                         {comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
                                                     </ListItemAvatar>
@@ -189,30 +189,30 @@ export default function ViewFeedback(props) {
 
                                         </List>
                                     </List>
-                                    { showCommentForm ? (
-                                            <div className='feedback-form-area'>
-                                                <form className='feedback-form' onSubmit={(e) => submitComment(e, 1)} noValidate autoComplete='off'>
-                                                    
-                                                    <FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-                                                        <TextField
-                                                            id='standard-multiline-static'
-                                                            label='Message'
-                                                            multiline
-                                                            rows={4}
-                                                            placeholder='Type your message here'
-                                                            value={formData.message}
-                                                            onChange={setMessageValue}
-                                                            error={formData.submit && formData.message === ''}
-                                                            helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
-                                                        />
-                                                    </FormControl>
-                                                    <div className='feedback-form-action'>
-                                                        <Button className='submitBtn btn1' type="submit" color='primary'>Send</Button>
-                                                        <Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>Cancel</Button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        ) : (
+                                    {showCommentForm ? (
+                                        <div className='feedback-form-area'>
+                                            <form className='feedback-form' onSubmit={(e) => submitComment(e, 1)} noValidate autoComplete='off'>
+
+                                                <FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+                                                    <TextField
+                                                        id='standard-multiline-static'
+                                                        label='Message'
+                                                        multiline
+                                                        rows={4}
+                                                        placeholder='Type your message here'
+                                                        value={formData.message}
+                                                        onChange={setMessageValue}
+                                                        error={formData.submit && formData.message === ''}
+                                                        helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
+                                                    />
+                                                </FormControl>
+                                                <div className='feedback-form-action'>
+                                                    <Button className='submitBtn btn1' type="submit" color='primary'>Send</Button>
+                                                    <Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>Cancel</Button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    ) : (
                                             <div className="feedback-form-action">
                                                 <Button className='submitBtn btn1' onClick={() => showForm()}>Reply</Button>
                                                 <Button className='request-btn btn4' color='primary'>Request 1:1</Button>
