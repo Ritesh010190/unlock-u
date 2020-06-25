@@ -131,6 +131,8 @@ export default function Feedback(props) {
 	const handleAskFeedback = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
+		resetFeedback();
+		handleClose();
 		setOpenAskFeedback(true);
 		setOpenGiveFeedback(false);
 		setOpenViewFeedback(false);
@@ -138,6 +140,8 @@ export default function Feedback(props) {
 	const handleGiveFeedback = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
+		resetFeedback();
+		handleClose();
 		setOpenGiveFeedback(true);
 		setOpenAskFeedback(false);
 		setOpenViewFeedback(false);
@@ -145,6 +149,8 @@ export default function Feedback(props) {
 	const handleViewFeedback = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
+		resetFeedback();
+		handleClose();
 		setOpenViewFeedback(true);
 		setOpenGiveFeedback(false);
 		setOpenAskFeedback(false);
@@ -227,7 +233,12 @@ export default function Feedback(props) {
 			</Drawer>
 
 			{modalOpen && (
-				<AlertDialog message={t('requestOnToOneMsg')} handleCloseModal={handleCloseModal} modalOpen={modalOpen} />
+				<AlertDialog
+					module='oneToOne'
+					message={t('requestOnToOneMsg')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
 			)}
 		</Fragment>
 	);
