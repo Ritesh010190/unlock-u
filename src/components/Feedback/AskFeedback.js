@@ -31,10 +31,10 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (props.askFeedbackStatus === 'success' || props.askFeedbackStatus === 'error') {
 			setLoader(false);
-			props.handleFeedbackClose(event);
+			// props.handleFeedbackClose(event);
 		} else if (props.giveFeedbackStatus === 'success' || props.giveFeedbackStatus === 'error') {
 			setLoader(false);
-			props.handleFeedbackClose(event);
+			// props.handleFeedbackClose(event);
 		} else if (props.askFeedbackStatus === 'pending' || props.giveFeedbackStatus === 'pending') {
 			setLoader(true);
 		}

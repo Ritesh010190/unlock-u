@@ -130,7 +130,7 @@ export default function Notification(props) {
 		if (type === 1) {
 			props.deleteNotification(notificationId);
 			setModalOpen(false);
-			setOpenNotification(false);
+			// (false);
 			fetchNotifications();
 		}
 		setModalOpen(false);
@@ -221,6 +221,14 @@ export default function Notification(props) {
 				</Badge>
 			</IconButton>
 			<Drawer className='notification-drawer' anchor='right' open={openNotification}>
+				{openAlert.open && (
+					<SystemAlert
+						severity={openAlert.type}
+						message={openAlert.message}
+						open={openAlert.open}
+						handleClose={handleClose}
+					/>
+				)}
 				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />
 				</IconButton>
@@ -298,14 +306,6 @@ export default function Notification(props) {
 					/>
 				)}
 			</Drawer>
-			{openAlert.open && (
-				<SystemAlert
-					severity={openAlert.type}
-					message={openAlert.message}
-					open={openAlert.open}
-					handleClose={handleClose}
-				/>
-			)}
 		</div>
 	);
 }
