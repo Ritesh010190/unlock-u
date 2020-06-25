@@ -80,7 +80,7 @@ export default function Notification(props) {
 	/** fetch notification */
 	const fetchNotifications = () => {
 		if (userDetail && userDetail.employeeId) {
-			const data = `employeeId=${userDetail.employeeId}&APPID=${APP_ID}`;
+			const data = `employeeId=${userDetail.employeeId}`;
 			props.fetchNotification(data);
 		}
 	};
@@ -175,9 +175,11 @@ export default function Notification(props) {
 
 	/** render notification tab */
 	const getNotificationTab = (tab, text) => {
-		const { listNotificationResultprops } = props;
-		return listNotificationResultprops &&
-			listNotificationResultprops.listNotificationResult.unreadNotifications[tab].countUnreadNotifications > 0 ? (
+		const { listNotificationResult } = props;
+
+		return listNotificationResult &&
+			listNotificationResult.unreadNotifications &&
+			listNotificationResult.unreadNotifications[tab].countUnreadNotifications > 0 ? (
 			<Badge
 				color='secondary'
 				variant='dot'
