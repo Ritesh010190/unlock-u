@@ -152,12 +152,13 @@ export default function Feedback(props) {
 	const handleFeedbackClose = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
+		resetFeedback();
+		handleClose();
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
 		setOpenViewFeedback(false);
 		//=== on close right section
 		//=== reset feedback data
-		resetFeedback();
 	};
 
 	const handleRequestOnToOne = (e, feedbackDetailId) => {
