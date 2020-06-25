@@ -130,7 +130,7 @@ export default function Notification(props) {
 		if (type === 1) {
 			props.deleteNotification(notificationId);
 			setModalOpen(false);
-			setOpenNotification(false);
+			// (false);
 			fetchNotifications();
 		}
 		setModalOpen(false);
@@ -162,9 +162,15 @@ export default function Notification(props) {
 
 	const readAlerts = async (e) => {
 		e.preventDefault();
+		const { listNotificationResult } = props;
 		try {
-			if (userDetail && userDetail.employeeId) {
-				const data = `notificationTo=${userDetail.employeeId}&APPID=${APP_ID}`;
+			if (
+				userDetail &&
+				userDetail.employeeId &&
+				listNotificationResult.unreadNotifications &&
+				listNotificationResult.unreadNotifications[1].countUnreadNotifications > 0
+			) {
+				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
 					fetchNotifications();
@@ -215,6 +221,14 @@ export default function Notification(props) {
 				</Badge>
 			</IconButton>
 			<Drawer className='notification-drawer' anchor='right' open={openNotification}>
+				{openAlert.open && (
+					<SystemAlert
+						severity={openAlert.type}
+						message={openAlert.message}
+						open={openAlert.open}
+						handleClose={handleClose}
+					/>
+				)}
 				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />
 				</IconButton>
@@ -292,14 +306,6 @@ export default function Notification(props) {
 					/>
 				)}
 			</Drawer>
-			{openAlert.open && (
-				<SystemAlert
-					severity={openAlert.type}
-					message={openAlert.message}
-					open={openAlert.open}
-					handleClose={handleClose}
-				/>
-			)}
 		</div>
 	);
 }

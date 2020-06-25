@@ -195,6 +195,14 @@ export default function Feedback(props) {
 				{...props}
 			/>
 			<Drawer className='feedback-drawer' anchor='right' open={openAskFeedback}>
+				{openAlert.open && (
+					<SystemAlert
+						severity={openAlert.type}
+						message={openAlert.message}
+						open={openAlert.open}
+						handleClose={handleClose}
+					/>
+				)}
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
@@ -216,14 +224,7 @@ export default function Feedback(props) {
 					handleRequestOnToOne={handleRequestOnToOne}
 				/>
 			</Drawer>
-			{openAlert.open && (
-				<SystemAlert
-					severity={openAlert.type}
-					message={openAlert.message}
-					open={openAlert.open}
-					handleClose={handleClose}
-				/>
-			)}
+
 			{modalOpen && (
 				<AlertDialog message={t('requestOnToOneMsg')} handleCloseModal={handleCloseModal} modalOpen={modalOpen} />
 			)}
