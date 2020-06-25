@@ -235,14 +235,18 @@ export default function Feedback(props) {
 				<AskFeedback isAskFeedback={false} {...props} handleFeedbackClose={handleFeedbackClose} />
 			</Drawer>
 			<Drawer className='feedback-drawer' anchor='right' open={openViewFeedback}>
-				{openAlert.open && (feedbackOneOnOneStatus === 'success' || feedbackOneOnOneStatus === 'error') && (
-					<SystemAlert
-						severity={openAlert.type}
-						message={openAlert.message}
-						open={openAlert.open}
-						handleClose={handleClose}
-					/>
-				)}
+				{openAlert.open &&
+					(feedbackOneOnOneStatus ||
+						commentFeedbackStatus === 'success' ||
+						feedbackOneOnOneStatus ||
+						commentFeedbackStatus === 'error') && (
+						<SystemAlert
+							severity={openAlert.type}
+							message={openAlert.message}
+							open={openAlert.open}
+							handleClose={handleClose}
+						/>
+					)}
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import {
 	Typography,
@@ -74,33 +75,32 @@ export default function ViewFeedback(props) {
 	}, []);
 
 	useEffect(() => {
-        if (props.commentFeedbackStatus === 'success' || props.commentFeedbackStatus === 'error') {
-            setLoader(false);
-            
-            if (props.commentFeedbackStatus === 'success') {
-                setShowCommentForm(false);
-                resetFormData();
-                //=== fetch latest comment
-                let data = `${feedbackOnTypeId}/${id}`;
-                props.fetchFeedback(data);
-            }
+		if (props.commentFeedbackStatus === 'success' || props.commentFeedbackStatus === 'error') {
+			setLoader(false);
+
+			if (props.commentFeedbackStatus === 'success') {
+				setShowCommentForm(false);
+				resetFormData();
+				//=== fetch latest comment
+				let data = `${feedbackOnTypeId}/${id}`;
+				props.fetchFeedback(data);
+			}
 		}
-    }, [props.commentFeedbackStatus]);
-    
-    useEffect(() => {
-        if (props.fetchFeedbackSuccess) {
-            setLoader(false);
-        }
-    }, [props.fetchFeedbackSuccess]);
-    
+	}, [props.commentFeedbackStatus]);
+
+	useEffect(() => {
+		if (props.fetchFeedbackSuccess) {
+			setLoader(false);
+		}
+	}, [props.fetchFeedbackSuccess]);
 
 	const handleAnimation = (e, fdId) => {
-        e.stopPropagation();
-        if ( feedbackDetailId !== fdId || feedbackDetailId === 0) {
-            setFeedbackDetailId(fdId);
-            resetFormData();
-        }
-    }
+		e.stopPropagation();
+		if (feedbackDetailId !== fdId || feedbackDetailId === 0) {
+			setFeedbackDetailId(fdId);
+			resetFormData();
+		}
+	};
 
 	const resetFormData = () => {
 		setFormData({
@@ -204,7 +204,7 @@ export default function ViewFeedback(props) {
 										</ListItem>
 										<List className='comments-sub-list'>
 											{feedback.feedbackComments.map((comment) => (
-												<ListItem alignItems='flex-start'  key={`comment${comment.commentId}`}>
+												<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
 													<ListItemAvatar>
 														{comment.imagePath ? (
 															<Avatar src={comment.imagePath} />
@@ -283,11 +283,10 @@ export default function ViewFeedback(props) {
 													</Button>
 													<Button
 														className='request-btn btn4'
-                                                        color='primary'
-                                                        
+														color='primary'
 														onClick={(e) =>
-                                                            props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
-                                                          }
+															props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
+														}
 													>
 														Request 1:1
 													</Button>
