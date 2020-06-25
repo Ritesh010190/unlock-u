@@ -130,7 +130,7 @@ export default function AskFeedback(props) {
 					<Typography variant='body2' component='span'>
 						{objective.type === 2 ? 'Organizational' : 'Aspirational'}
 					</Typography>
-					<Typography variant={type === 'okr' ? 'h4' : ''}>{okrObjective}</Typography>
+					<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
 				</div>
 				<div className='feedback-keys-list'>
 					{type === 'okr' ? (
@@ -149,12 +149,12 @@ export default function AskFeedback(props) {
 							</Collapse>
 						</Fragment>
 					) : (
-						<List>
-							<ListItem>
-								<ListItemText className='active' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
-							</ListItem>
-						</List>
-					)}
+							<List>
+								<ListItem>
+									<ListItemText className='active-key' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
+								</ListItem>
+							</List>
+						)}
 				</div>
 				<div className='feedback-form-area'>
 					<form className='feedback-form' noValidate autoComplete='off'>
@@ -169,8 +169,8 @@ export default function AskFeedback(props) {
 										{'Please select employee'}
 									</Typography>
 								) : (
-									''
-								)}
+										''
+									)}
 							</FormControl>
 						)}
 						<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
