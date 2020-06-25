@@ -1,4 +1,10 @@
-import { giveFeedbackAPI, askFeedbackAPI, fetchFeedbackAPI, feedback1To1API, commentFeedbackAPI } from '../services/FeedbackService';
+import {
+	giveFeedbackAPI,
+	askFeedbackAPI,
+	fetchFeedbackAPI,
+	feedback1To1API,
+	commentFeedbackAPI,
+} from '../services/FeedbackService';
 import * as actionTypes from './actionTypes';
 
 const fetchFeedbackPending = () => ({
@@ -108,7 +114,6 @@ export const requestOneToOneFeedback = (data) => {
 			});
 	};
 };
-
 
 const commentFeedbackPending = () => ({
 	type: actionTypes.COMMENT_FEEDBACK_PENDING,

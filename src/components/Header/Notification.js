@@ -126,7 +126,9 @@ export default function Notification(props) {
 		setModalOpen(true);
 	};
 
-	const handleCloseModal = (type) => {
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		e.stopPropagation();
 		if (type === 1) {
 			props.deleteNotification(notificationId);
 			setModalOpen(false);

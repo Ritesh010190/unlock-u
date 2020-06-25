@@ -29,11 +29,6 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const handleRequest = (e) => {
-		setOpen(false);
-		props.handleRequestOnToOne(e);
-	};
-
 	const { currentUser, userDetail } = props;
 
 	return (
@@ -80,9 +75,11 @@ export default function Feedback(props) {
 	const [openAlert, setOpenAlert] = useState({ type: '', message: '', open: false });
 	const { giveFeedbackStatus, askFeedbackStatus, resetFeedback, feedbackOneOnOneStatus } = props;
 	const [modalOpen, setModalOpen] = useState(false);
-	const [feedbackDetailId, setFeedbackDetailId] = useState(0);
+	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
 
 	useEffect(() => {
+		console.log(giveFeedbackStatus, 'give');
+
 		if (giveFeedbackStatus === 'success') {
 			setOpenAlert({ type: 'success', message: 'Feedback has given successfully', open: true });
 		} else if (giveFeedbackStatus === 'error') {
@@ -97,6 +94,8 @@ export default function Feedback(props) {
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
+		console.log(askFeedbackStatus, 'ask');
+
 		if (askFeedbackStatus === 'success') {
 			setOpenAlert({ type: 'success', message: 'Feedback has requested successfully', open: true });
 		} else if (askFeedbackStatus === 'error') {
@@ -111,17 +110,12 @@ export default function Feedback(props) {
 	}, [askFeedbackStatus]);
 
 	useEffect(() => {
+		console.log(feedbackOneOnOneStatus);
 		if (feedbackOneOnOneStatus === 'success') {
 			setOpenAlert({ type: 'success', message: 'Request 1:1 has raised successfully', open: true });
 		} else if (feedbackOneOnOneStatus === 'error') {
 			setOpenAlert({ type: 'error', message: 'Error while raising Request 1:1', open: true });
 		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (e) {}
-		};
 	}, [feedbackOneOnOneStatus]);
 
 	const handleClose = () => {
@@ -167,20 +161,22 @@ export default function Feedback(props) {
 		//=== reset feedback data
 	};
 
-	const handleRequestOnToOne = (e, feedbackDetailId) => {
+	const handleRequestOnToOne = (e, feedbackDetailId, employeeId) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setFeedbackDetailId(feedbackDetailId);
+		setFeedbackDetail({ id: feedbackDetailId, employeeId });
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
 		setModalOpen(true);
 	};
-	const handleCloseModal = (type) => {
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		e.stopPropagation();
 		const { userDetail } = props;
 		if (type === 1) {
 			const data = {
-				feedbackDetailId: feedbackDetailId,
-				requstedTo: userDetail.employeeId,
+				feedbackDetailId: feedbackDetail.id,
+				requstedTo: feedbackDetail.employeeId,
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: 'Thank you for the feedback. Can I request you for a 1 on 1?',
 			};
@@ -201,8 +197,9 @@ export default function Feedback(props) {
 				handleRequestOnToOne={handleRequestOnToOne}
 				{...props}
 			/>
+
 			<Drawer className='feedback-drawer' anchor='right' open={openAskFeedback}>
-				{openAlert.open && (
+				{openAlert.open && (askFeedbackStatus === 'success' || askFeedbackStatus === 'error') && (
 					<SystemAlert
 						severity={openAlert.type}
 						message={openAlert.message}
@@ -216,12 +213,28 @@ export default function Feedback(props) {
 				<AskFeedback isAskFeedback={true} {...props} handleFeedbackClose={handleFeedbackClose} />
 			</Drawer>
 			<Drawer className='feedback-drawer' anchor='right' open={openGiveFeedback}>
+				{openAlert.open && (giveFeedbackStatus === 'success' || giveFeedbackStatus === 'error') && (
+					<SystemAlert
+						severity={openAlert.type}
+						message={openAlert.message}
+						open={openAlert.open}
+						handleClose={handleClose}
+					/>
+				)}
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback isAskFeedback={false} {...props} handleFeedbackClose={handleFeedbackClose} />
 			</Drawer>
 			<Drawer className='feedback-drawer' anchor='right' open={openViewFeedback}>
+				{openAlert.open && (feedbackOneOnOneStatus === 'success' || feedbackOneOnOneStatus === 'error') && (
+					<SystemAlert
+						severity={openAlert.type}
+						message={openAlert.message}
+						open={openAlert.open}
+						handleClose={handleClose}
+					/>
+				)}
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>

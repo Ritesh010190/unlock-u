@@ -10,7 +10,7 @@ export default function AlertDialog(props) {
 			className='default-dialog'
 			open={modalOpen}
 			keepMounted
-			onClose={() => handleCloseModal(2)}
+			onClose={(e) => handleCloseModal(e, 2)}
 			aria-labelledby='alert-dialog-slide-title'
 			aria-describedby='alert-dialog-slide-description'
 		>
@@ -19,10 +19,10 @@ export default function AlertDialog(props) {
 				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
 			</DialogContent>
 			<DialogActions>
-				<Button className='submitBtn btn1' onClick={() => handleCloseModal(1)} color='primary'>
+				<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
 					Yes
 				</Button>
-				<Button className='cancel-btn btn2' onClick={() => handleCloseModal(2)} color='primary'>
+				<Button className='cancel-btn btn2' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
 					No
 				</Button>
 			</DialogActions>
