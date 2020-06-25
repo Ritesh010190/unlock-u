@@ -29,7 +29,7 @@ const mapStateToProps = (state) => {
 		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 
-		commentFeedback: state.feedbackReducer.commentFeedback,
+		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
 	};
 };
 

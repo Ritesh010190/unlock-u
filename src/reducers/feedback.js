@@ -82,17 +82,17 @@ export default function feedbackReducer(state = INITIAL_STATE, action) {
 		case actionTypes.COMMENT_FEEDBACK_PENDING:
 			return {
 				...state,
-				commentFeedback: 'pending',
+				commentFeedbackStatus: 'pending',
 			};
 		case actionTypes.COMMENT_FEEDBACK_SUCCESS:
 			return {
 				...state,
-				commentFeedback: action.payload.status === 200 ? 'success' : 'error',
+				commentFeedbackStatus: action.payload.status === 200 ? 'success' : 'error',
 			};
 		case actionTypes.COMMENT_FEEDBACK_FAILED:
 			return {
 				...state,
-				commentFeedback: 'error',
+				commentFeedbackStatus: 'error',
 			};
 		case actionTypes.RESET_FEEDBACK:
 			return {

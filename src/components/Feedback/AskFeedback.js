@@ -141,7 +141,7 @@ export default function AskFeedback(props) {
 							<Collapse in={checked}>
 								<List>
 									{okrDetailsList.map((item) => (
-										<ListItem>
+										<ListItem key={`krDesc${item.keyId}`}>
 											<ListItemText primary={item.keyDesc} />
 										</ListItem>
 									))}
