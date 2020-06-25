@@ -24,7 +24,8 @@ export default function ViewFeedback(props) {
     const setMessageValue = (event) => {
         setFormData({ ...formData, message: event.target.value });
     };
-    const showForm = () => {
+    const showForm = (e) => {
+        e.stopPropagation();
         setShowCommentForm(true);
     }
 
@@ -33,11 +34,7 @@ export default function ViewFeedback(props) {
         setFormData({ ...formData, submit: true });
 		if (type === 2) {
             setShowCommentForm(false);
-			setFormData({
-				...formData,
-				message: 'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
-				submit: false,
-			});
+            resetFormData();
 		} else {
 			if (formData.message !== '') {
                 submitFeedbackComment();
@@ -79,17 +76,23 @@ export default function ViewFeedback(props) {
 
     const handleAnimation = (e, fdId) => {
         e.stopPropagation();
+        setShowCommentForm(false);
         if ( feedbackDetailId !== fdId || feedbackDetailId === 0) {
             setFeedbackDetailId(fdId);
-            setFormData({
-                ...formData,
-                message:
-                    'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
-                submit: false,
-            });
+            resetFormData();
+        } else if ( feedbackDetailId === fdId ) {
+            setFeedbackDetailId(0);
+            resetFormData();
         }
     }
-
+    const resetFormData = () => {
+        setFormData({
+            ...formData,
+            message:
+                'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+            submit: false,
+        });
+    }
     return (
         <div className="feedback-action-area" id="custom-scroll">
             <div className="feedback-head">
@@ -214,7 +217,7 @@ export default function ViewFeedback(props) {
                                             </div>
                                         ) : (
                                             <div className="feedback-form-action">
-                                                <Button className='submitBtn btn1' onClick={() => showForm()}>Reply</Button>
+                                                <Button className='submitBtn btn1' onClick={(e) => showForm(e)}>Reply</Button>
                                                 <Button className='request-btn btn4' color='primary'>Request 1:1</Button>
                                             </div>
                                         )
