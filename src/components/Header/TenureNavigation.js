@@ -75,7 +75,10 @@ export default function TenureNavigation(props) {
 	};
 
 	const redirectTo = (id) => {
+		handleDrawerClose();
+		setExpanded(false);
 		updateStepper(id);
+
 	};
 
 	const updateStepper = (id) => {

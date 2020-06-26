@@ -146,7 +146,7 @@ export default function MyGoal(props) {
 					))
 				) : (
 						<Typography>
-							{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'NO Okr Available' : ''}
+							{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'No Okr Available' : ''}
 						</Typography>
 					)}
 			</div>
