@@ -147,7 +147,7 @@ const GlobalSearch = (props) => {
 			onChange={_handleOnChange}
 			onSearch={_handleSearch}
 			onInputChange={_handleInputChange}
-			placeholder='Search Employee(s)'
+			placeholder='Search Employee'
 			emptyLabel={<NoRecordFound text={''} />}
 			promptText={<NoRecordFound text={'It seems you need to type'} />}
 			labelKey={(option) => `${option.firstName} ${option.lastName}`}
