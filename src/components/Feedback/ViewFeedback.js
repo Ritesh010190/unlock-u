@@ -150,7 +150,7 @@ export default function ViewFeedback(props) {
 				</div>
 
 				<div className='feedback-comments-area'>
-					{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
+					{ props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
 						props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
 							<div
 								className={
@@ -297,9 +297,12 @@ export default function ViewFeedback(props) {
 								</div>
 							</div>
 						))
-					) : (
-						<Typography>NO Feedback Available</Typography>
-					)}
+					) : props.fetchFeedbackSuccess ? (
+							<Typography>No Feedback Available</Typography>
+						) :(
+							<Typography></Typography>
+						)
+					}
 				</div>
 			</div>
 		</div>
