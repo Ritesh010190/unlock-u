@@ -110,8 +110,14 @@ export default function ViewFeedback(props) {
 			submit: false,
 		});
 	};
+
+	const handleEvent = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+	};
+
 	return (
-		<div className='feedback-action-area' id='custom-scroll'>
+		<div className='feedback-action-area' id='custom-scroll' onClick={handleEvent}>
 			<div className='feedback-head'>
 				<Typography variant='h4'>Received/View Feedback</Typography>
 			</div>
@@ -150,7 +156,7 @@ export default function ViewFeedback(props) {
 				</div>
 
 				<div className='feedback-comments-area'>
-					{ props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
+					{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
 						props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
 							<div
 								className={
@@ -244,12 +250,19 @@ export default function ViewFeedback(props) {
 															primary={`${userDetail.firstName} ${userDetail.lastName}`}
 															secondary={
 																<Fragment>
-																	<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
- 																		<TextField
-																			placeholder="Type your message here"
+																	<FormControl
+																		className='feedback-message'
+																		variant='outlined'
+																		style={{ width: '100%' }}
+																	>
+																		<TextField
+																			placeholder='Type your message here'
 																			inputProps={{ 'aria-label': 'feedback comments' }}
-																			error={formData.submit && formData.message === ''} 
-																			helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''} />
+																			error={formData.submit && formData.message === ''}
+																			helperText={
+																				formData.submit && formData.message === '' ? 'Please enter valid message' : ''
+																			}
+																		/>
 																	</FormControl>
 																</Fragment>
 															}
@@ -286,11 +299,10 @@ export default function ViewFeedback(props) {
 							</div>
 						))
 					) : props.fetchFeedbackSuccess ? (
-							<Typography>No Feedback Available</Typography>
-						) :(
-							<Typography></Typography>
-						)
-					}
+						<Typography>No Feedback Available</Typography>
+					) : (
+						<Typography></Typography>
+					)}
 				</div>
 			</div>
 		</div>
