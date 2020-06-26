@@ -258,6 +258,7 @@ export default function ViewFeedback(props) {
 																		<TextField
 																			placeholder='Type your message here'
 																			inputProps={{ 'aria-label': 'feedback comments' }}
+																			onChange={setMessageValue}
 																			error={formData.submit && formData.message.trim() === ''} 
 																			helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''} />
 																	</FormControl>
