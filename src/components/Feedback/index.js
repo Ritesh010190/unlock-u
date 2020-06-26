@@ -73,7 +73,7 @@ export default function Feedback(props) {
 	const [openGiveFeedback, setOpenGiveFeedback] = useState(false);
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
-	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
+	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0});
 	const { resetFeedback } = props;
 
 	const handleClose = () => {

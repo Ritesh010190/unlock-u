@@ -244,24 +244,12 @@ export default function ViewFeedback(props) {
 															primary={`${userDetail.firstName} ${userDetail.lastName}`}
 															secondary={
 																<Fragment>
-																	<FormControl
-																		className='feedback-message'
-																		variant='outlined'
-																		style={{ width: '100%' }}
-																	>
-																		<TextField
-																			id='standard-multiline-static'
-																			label='Message'
-																			multiline
-																			rows={4}
-																			placeholder='Type your message here'
-																			value={formData.message}
-																			onChange={setMessageValue}
-																			error={formData.submit && formData.message === ''}
-																			helperText={
-																				formData.submit && formData.message === '' ? 'Please enter valid message' : ''
-																			}
-																		/>
+																	<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+ 																		<TextField
+																			placeholder="Type your message here"
+																			inputProps={{ 'aria-label': 'feedback comments' }}
+																			error={formData.submit && formData.message === ''} 
+																			helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''} />
 																	</FormControl>
 																</Fragment>
 															}

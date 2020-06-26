@@ -57,7 +57,7 @@ export default function MyAccount(props) {
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
 									<MenuItem className='profile-btn' onClick={handleClose}>
-										<Link to={'#'}>
+										<Link to={'#'} onClick={(e)=> e.preventDefault()}>
 											<ProfileIcon />
 											<Typography variant='subtitle1'>Profile</Typography>
 										</Link>
