@@ -62,7 +62,7 @@ export default function AskFeedback(props) {
 			});
 			props.handleFeedbackClose(event);
 		} else {
-			if (formData.message !== '') {
+			if (formData.message.trim() !== '') {
 				feedbackRequest();
 			}
 		}
@@ -186,8 +186,8 @@ export default function AskFeedback(props) {
 								value={formData.message}
 								onFocus={handleEvent}
 								onChange={setMessageValue}
-								error={formData.submit && formData.message === ''}
-								helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
+								error={formData.submit && formData.message.trim() === ''}
+								helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
 							/>
 						</FormControl>
 						<div className='feedback-form-action'>

@@ -49,7 +49,7 @@ export default function ViewFeedback(props) {
 			setShowCommentForm(false);
 			resetFormData();
 		} else {
-			if (formData.message !== '') {
+			if (formData.message.trim() !== '') {
 				submitFeedbackComment();
 			}
 		}
@@ -258,11 +258,8 @@ export default function ViewFeedback(props) {
 																		<TextField
 																			placeholder='Type your message here'
 																			inputProps={{ 'aria-label': 'feedback comments' }}
-																			error={formData.submit && formData.message === ''}
-																			helperText={
-																				formData.submit && formData.message === '' ? 'Please enter valid message' : ''
-																			}
-																		/>
+																			error={formData.submit && formData.message.trim() === ''} 
+																			helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''} />
 																	</FormControl>
 																</Fragment>
 															}
