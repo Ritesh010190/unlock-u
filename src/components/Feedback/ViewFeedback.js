@@ -128,7 +128,7 @@ export default function ViewFeedback(props) {
 					<Typography variant='body2' component='span'>
 						{objective.type === 2 ? 'Organizational' : 'Aspirational'}
 					</Typography>
-					<Typography variant={type === 'okr' ? 'h4' : ''}>{okrObjective}</Typography>
+					<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
 				</div>
 				<div className='feedback-keys-list'>
 					{type === 'okr' ? (
@@ -147,12 +147,12 @@ export default function ViewFeedback(props) {
 							</Collapse>
 						</Fragment>
 					) : (
-						<List>
-							<ListItem>
-								<ListItemText primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
-							</ListItem>
-						</List>
-					)}
+							<List>
+								<ListItem>
+									<ListItemText className='active-key' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
+								</ListItem>
+							</List>
+						)}
 				</div>
 
 				<div className='feedback-comments-area'>
@@ -193,8 +193,8 @@ export default function ViewFeedback(props) {
 												{feedback.imagePath ? (
 													<Avatar src={feedback.imagePath} />
 												) : (
-													<Avatar>{getUserName(feedback)}</Avatar>
-												)}
+														<Avatar>{getUserName(feedback)}</Avatar>
+													)}
 											</ListItemAvatar>
 											<ListItemText
 												primary={`${feedback.firstName} ${feedback.lastName}`}
@@ -215,8 +215,8 @@ export default function ViewFeedback(props) {
 														{comment.imagePath ? (
 															<Avatar src={comment.imagePath} />
 														) : (
-															<Avatar>{getUserName(comment)}</Avatar>
-														)}
+																<Avatar>{getUserName(comment)}</Avatar>
+															)}
 													</ListItemAvatar>
 													<ListItemText
 														primary={`${comment.firstName} ${comment.lastName}`}
@@ -243,8 +243,8 @@ export default function ViewFeedback(props) {
 															{userDetail.imagePath ? (
 																<Avatar src={userDetail.imagePath} />
 															) : (
-																<Avatar>{getUserName(userDetail)}</Avatar>
-															)}
+																	<Avatar>{getUserName(userDetail)}</Avatar>
+																)}
 														</ListItemAvatar>
 														<ListItemText
 															primary={`${userDetail.firstName} ${userDetail.lastName}`}
@@ -259,7 +259,7 @@ export default function ViewFeedback(props) {
 																			placeholder='Type your message here'
 																			inputProps={{ 'aria-label': 'feedback comments' }}
 																			onChange={setMessageValue}
-																			error={formData.submit && formData.message.trim() === ''} 
+																			error={formData.submit && formData.message.trim() === ''}
 																			helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''} />
 																	</FormControl>
 																</Fragment>
@@ -276,21 +276,21 @@ export default function ViewFeedback(props) {
 													</div>
 												</form>
 											) : (
-												<div className='feedback-form-action'>
-													<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
-														Reply
+													<div className='feedback-form-action'>
+														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
+															Reply
 													</Button>
-													<Button
-														className='request-btn btn4'
-														color='primary'
-														onClick={(e) =>
-															props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
-														}
-													>
-														Request 1:1
+														<Button
+															className='request-btn btn4'
+															color='primary'
+															onClick={(e) =>
+																props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
+															}
+														>
+															Request 1:1
 													</Button>
-												</div>
-											)}
+													</div>
+												)}
 										</List>
 									</List>
 								</div>
@@ -299,8 +299,8 @@ export default function ViewFeedback(props) {
 					) : props.fetchFeedbackSuccess ? (
 						<Typography>No Feedback Available</Typography>
 					) : (
-						<Typography></Typography>
-					)}
+								<Typography></Typography>
+							)}
 				</div>
 			</div>
 		</div>

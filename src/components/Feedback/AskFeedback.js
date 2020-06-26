@@ -149,15 +149,13 @@ export default function AskFeedback(props) {
 							</Collapse>
 						</Fragment>
 					) : (
-						<List>
-							<ListItem>
-								<ListItemText
-									className='active-key'
-									primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-								/>
-							</ListItem>
-						</List>
-					)}
+							<List>
+								<ListItem>
+									<ListItemText className='active-key' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
+									/>
+								</ListItem>
+							</List>
+						)}
 				</div>
 				<div className='feedback-form-area'>
 					<form className='feedback-form' noValidate autoComplete='off'>
@@ -172,8 +170,8 @@ export default function AskFeedback(props) {
 										{'Please select employee'}
 									</Typography>
 								) : (
-									''
-								)}
+										''
+									)}
 							</FormControl>
 						)}
 						<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
