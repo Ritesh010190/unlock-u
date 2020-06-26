@@ -23,9 +23,9 @@ export default function MyGoal(props) {
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
 			console.log(giveFeedbackStatus, 'give');
-			enqueueSnackbar('Feedback has given successfully');
+			enqueueSnackbar('Feedback has given successfully', { variant: 'success' });
 		} else if (giveFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while giving feedback');
+			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
 		}
 
 		return () => {
