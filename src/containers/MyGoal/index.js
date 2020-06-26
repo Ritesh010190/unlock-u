@@ -8,7 +8,13 @@ import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
 import { updatePage } from '../../action/common';
 
-import { giveFeedback, askFeedback, resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
+import {
+	giveFeedback,
+	askFeedback,
+	resetFeedback,
+	requestOneToOneFeedback,
+	commentFeedback,
+} from '../../action/feedback';
 
 const mapStateToProps = (state) => {
 	return {
@@ -28,6 +34,8 @@ const mapStateToProps = (state) => {
 		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
 		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
+
+		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
 	};
 };
 
@@ -42,6 +50,7 @@ const mapDispatchToProps = (dispatch) =>
 			resetFeedback,
 			requestOneToOneFeedback,
 			resetOkr,
+			commentFeedback,
 			updatePage,
 		},
 		dispatch

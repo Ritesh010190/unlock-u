@@ -81,6 +81,9 @@
         padding-bottom: 0.5em;
         display: block;
       }
+      .active-obj{
+        color: $color5;
+      }      
     }
     .feedback-keys-list{
       padding-bottom: 3em;
@@ -121,6 +124,11 @@
             height:1em;
             @include border-radius(1em);
             background: $backgroundColor3;
+          }
+          .active-key{
+            .MuiTypography-body1{
+              color: $color5;
+            }
           }
         }
       }
@@ -203,7 +211,11 @@
         transition: all 0.5s ease-in-out;
         border:1px solid $color2Light1;
         @include border-radius(6px);
+        margin-bottom: 0.75em;
         &:hover{
+          box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        &.active{
           -webkit-transform: scale(1.03);
           -moz-transform: scale(1.03);
           transform: scale(1.03);
@@ -220,16 +232,49 @@
           }
           li{
             padding:0;
-            span.MuiTypography-body1{
-              display:block;
+            span{
+              &.MuiTypography-body1{
+                display:block;
+              }
             }
+            .MuiListItemText-secondary {
+              span.MuiTypography-body1{
+                margin: 0.75em 0;
+              }
+            }
+            .MuiInput-underline{
+              &::before,
+              &::after{
+                display:none;
+              }
+            }            
           }
         }
         .comments-zoom-in{
           padding: 1.5em 2em 1.5em 2em;
+          display:none;          
         }
         .comments-zoom-out{
-          padding: 0.5em 0.75em 0.5em 1.75em;             
+          padding: 0.75em 0.75em 0.75em 1.75em;
+          display:block;
+        }
+        .animate{
+          -webkit-animation-duration: 1s;
+          animation-duration: 1s;
+          -webkit-animation-duration: 1s;
+          animation-duration: 1s;
+          -webkit-animation-fill-mode: both;
+          animation-fill-mode: both;
+        }
+        .animate-fadeIn{
+          -webkit-animation-name: fadeIn;
+          animation-name: fadeIn;
+          display: block;
+        }
+        .animate-fadeOut{          
+          -webkit-animation-name:fadeOut;
+          animation-name:fadeOut;
+          display:none;
         }
       }
     }

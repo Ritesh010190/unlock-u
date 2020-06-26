@@ -100,10 +100,13 @@ const GlobalSearch = (props) => {
 				query: null,
 				page: 1,
 			});
+			props.updatePage(1);
 		}
 	};
 
 	const _handleOnChange = (selected) => {
+		props.updatePage(1);
+
 		if (props.module === 'feedback') {
 			props.onSelectedUser(selected);
 		} else {
@@ -128,7 +131,7 @@ const GlobalSearch = (props) => {
 			query: null,
 			page: 1,
 		});
-		props.resetPage();
+		props.updatePage(1);
 	};
 
 	return (

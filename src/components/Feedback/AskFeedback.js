@@ -31,10 +31,10 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (props.askFeedbackStatus === 'success' || props.askFeedbackStatus === 'error') {
 			setLoader(false);
-			props.handleFeedbackClose(event);
+			// props.handleFeedbackClose(event);
 		} else if (props.giveFeedbackStatus === 'success' || props.giveFeedbackStatus === 'error') {
 			setLoader(false);
-			props.handleFeedbackClose(event);
+			// props.handleFeedbackClose(event);
 		} else if (props.askFeedbackStatus === 'pending' || props.giveFeedbackStatus === 'pending') {
 			setLoader(true);
 		}
@@ -45,18 +45,22 @@ export default function AskFeedback(props) {
 	};
 
 	const setMessageValue = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
 		setFormData({ ...formData, message: event.target.value });
 	};
 
-	const submitRequest = (type) => {
+	const submitRequest = (event, type) => {
+		event.preventDefault();
+		event.stopPropagation();
 		setFormData({ ...formData, submit: true });
 		if (type === 2) {
 			setFormData({
 				...formData,
-				message:
-					'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+				message: '',
 				submit: false,
 			});
+			props.handleFeedbackClose(event);
 		} else {
 			if (formData.message !== '') {
 				feedbackRequest();
@@ -81,17 +85,20 @@ export default function AskFeedback(props) {
 					props.askFeedback(feedbackAsk);
 				}
 			} else {
-				const giveFeedback = {
-					feedbackDetailId: 0,
-					raisedTypeId: 1,
-					raisedForId: userDetail.employeeId,
-					feedbackRequestId: 0,
-					feedbackOnTypeId,
-					feedbackOnId: type === 'okr' ? objective.okrId : getSelectedKR(),
-					sharedRemark: formData.message,
-					status: 1,
-				};
-				props.giveFeedback(giveFeedback);
+				if (getLocalStorageItem('currentUser')) {
+					const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
+					const giveFeedback = {
+						feedbackDetailId: 0,
+						raisedTypeId: 1,
+						raisedForId: currentUser.employeeId,
+						feedbackRequestId: 0,
+						feedbackOnTypeId,
+						feedbackOnId: type === 'okr' ? objective.okrId : getSelectedKR(),
+						sharedRemark: formData.message,
+						status: 1,
+					};
+					props.giveFeedback(giveFeedback);
+				}
 			}
 			// eslint-disable-next-line no-restricted-globals
 		}
@@ -107,8 +114,13 @@ export default function AskFeedback(props) {
 		return selectedKR.keyId;
 	};
 
+	const handleEvent = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+	};
+
 	return (
-		<div className='feedback-action-area' id="custom-scroll">
+		<div className='feedback-action-area' id='custom-scroll' onClick={handleEvent}>
 			<div className='feedback-head'>
 				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 			</div>
@@ -118,7 +130,7 @@ export default function AskFeedback(props) {
 					<Typography variant='body2' component='span'>
 						{objective.type === 2 ? 'Organizational' : 'Aspirational'}
 					</Typography>
-					<Typography variant={type === 'okr' ? 'h4' : ''}>{okrObjective}</Typography>
+					<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
 				</div>
 				<div className='feedback-keys-list'>
 					{type === 'okr' ? (
@@ -129,7 +141,7 @@ export default function AskFeedback(props) {
 							<Collapse in={checked}>
 								<List>
 									{okrDetailsList.map((item) => (
-										<ListItem>
+										<ListItem key={`krDesc${item.keyId}`}>
 											<ListItemText primary={item.keyDesc} />
 										</ListItem>
 									))}
@@ -139,7 +151,7 @@ export default function AskFeedback(props) {
 					) : (
 							<List>
 								<ListItem>
-									<ListItemText primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
+									<ListItemText className='active-key' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
 								</ListItem>
 							</List>
 						)}
@@ -169,21 +181,22 @@ export default function AskFeedback(props) {
 								rows={4}
 								placeholder='Type your message here'
 								value={formData.message}
+								onFocus={handleEvent}
 								onChange={setMessageValue}
 								error={formData.submit && formData.message === ''}
 								helperText={formData.submit && formData.message === '' ? 'Please enter valid message' : ''}
 							/>
 						</FormControl>
 						<div className='feedback-form-action'>
-							<Button className='submitBtn btn1' onClick={() => submitRequest(1)} color='primary'>
+							<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
 								Send
 							</Button>
-							<Button className='cancel-btn btn2' onClick={() => submitRequest(2)} color='primary'>
+							<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
 								Cancel
 							</Button>
-							<Button className='request-btn btn4' color='primary'>
+							{/** <Button className='request-btn btn4' color='primary'>
 								Request 1:1
-							</Button>
+							</Button> **/}
 						</div>
 					</form>
 				</div>

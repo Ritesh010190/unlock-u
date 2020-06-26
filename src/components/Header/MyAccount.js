@@ -1,9 +1,19 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Avatar, ClickAwayListener, MenuList, MenuItem, Popper, Grow, IconButton, Paper, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	ClickAwayListener,
+	MenuList,
+	MenuItem,
+	Popper,
+	Grow,
+	IconButton,
+	Paper,
+	Typography,
+} from '@material-ui/core';
 import { ProfileIcon, LogOutIcon } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getTime, getUserName } from '../../config/utils';
+import { getUserName } from '../../config/utils';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -35,7 +45,7 @@ export default function MyAccount(props) {
 				aria-controls={open ? 'menu-list-grow' : undefined}
 				onClick={handleToggle}
 			>
-				{userDetail.imagePath ? <Avatar src={userDetail.imagePath} /> : <Avatar>{getUserName(userDetail)}</Avatar>}
+				{userDetail && userDetail.imagePath ? <Avatar src={userDetail.imagePath} /> : (userDetail && userDetail.firstName ) ? <Avatar>{getUserName(userDetail)}</Avatar> : <Avatar></Avatar> }
 			</IconButton>
 			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
@@ -49,12 +59,12 @@ export default function MyAccount(props) {
 									<MenuItem className='profile-btn' onClick={handleClose}>
 										<Link to={'#'}>
 											<ProfileIcon />
-											<Typography variant="subtitle1">Profile</Typography>
+											<Typography variant='subtitle1'>Profile</Typography>
 										</Link>
 									</MenuItem>
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogOutIcon />
-										<Typography variant="subtitle1">Logout</Typography>
+										<Typography variant='subtitle1'>Logout</Typography>
 									</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
@@ -62,6 +72,6 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
-		</div >
+		</div>
 	);
 }
