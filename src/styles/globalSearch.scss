@@ -11,6 +11,7 @@
         color: $color2;
         width: 100%;
         border: none;
+        background-color: transparent;
         background-image: url(../images/search-icon.svg);
         background-repeat: no-repeat;
         background-position: 0.75em center;
@@ -24,8 +25,7 @@
 .rbt-menu {
     background-color: $backgroundColor1;
     box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
-    min-height: 340px;
-    height: 100%;
+    max-height: 330px!important;
     border-radius: 0 0 6px 6px;
     border-top: 1px solid $color2Light2;
     padding: 1em 0;
@@ -44,11 +44,7 @@
 
         .search-no-record {
             height: 100%;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            text-align: center;
-
+            padding-top: 1.5em;
             img {
                 margin-top: 2em;
             }
@@ -61,13 +57,11 @@
 
         .search-result {
             display: flex;
-            padding: 0.65em 0.75em;
-
+            padding: 1em;
+            border-bottom: 1px solid rgba(161, 171, 185, 0.2);
             &:hover {
                 box-shadow: 1px 1px 10px rgba(107, 107, 107, 0.25);
-                border-radius: 6px;
             }
-
             .search-user-img {
                 margin-right: 10px;
             }
@@ -78,6 +72,15 @@
                     font-weight: 400;
                 }
             }
+        }
+        &:last-child{
+            .search-result {
+                border-bottom:none;
+            }
+        }
+        &.rbt-menu-pagination-option{
+            padding-top: 1em;
+            color: $color1;
         }
     }
 }
