@@ -5,8 +5,11 @@ import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/feedback.scss';
 import Feedback from '../Feedback';
+import { useSnackbar } from 'notistack';
 
 export default function MyGoal(props) {
+	const { enqueueSnackbar } = useSnackbar();
+	const { giveFeedbackStatus, askFeedbackStatus, resetFeedback, feedbackOneOnOneStatus, commentFeedbackStatus } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -16,6 +19,51 @@ export default function MyGoal(props) {
 	const handleChange = (panel) => (event, newExpanded) => {
 		setExpanded(newExpanded ? panel : false);
 	};
+
+	useEffect(() => {
+		if (giveFeedbackStatus === 'success') {
+			console.log(giveFeedbackStatus, 'give');
+			enqueueSnackbar('Feedback has given successfully');
+		} else if (giveFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while giving feedback');
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (e) { }
+		};
+	}, [giveFeedbackStatus]);
+
+	useEffect(() => {
+		if (askFeedbackStatus === 'success') {
+			enqueueSnackbar('Feedback has requested successfully', { variant: 'success' });
+		} else if (askFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while requesting feedback', { variant: 'error' });
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (e) { }
+		};
+	}, [askFeedbackStatus]);
+
+	useEffect(() => {
+		if (feedbackOneOnOneStatus === 'success') {
+			enqueueSnackbar('Request 1:1 has raised successfully', { variant: 'success' });
+		} else if (feedbackOneOnOneStatus === 'error') {
+			enqueueSnackbar('Error while raising Request 1:1', { variant: 'error' });
+		}
+	}, [feedbackOneOnOneStatus]);
+
+	useEffect(() => {
+		if (commentFeedbackStatus === 'success') {
+			enqueueSnackbar('Comment added successfully', { variant: 'success' });
+		} else if (commentFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while adding comment', { variant: 'error' });
+		}
+	}, [commentFeedbackStatus]);
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
