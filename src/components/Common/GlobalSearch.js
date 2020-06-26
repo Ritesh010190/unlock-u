@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -17,6 +17,8 @@ const GlobalSearch = (props) => {
 		options: [],
 		query: '',
 		page: 1,
+		selected: [],
+		totalCount: 0,
 	});
 
 	useEffect(() => {
@@ -27,6 +29,7 @@ const GlobalSearch = (props) => {
 					...initial,
 					isLoading: false,
 					options,
+					totalCount: resp.totalCount,
 				});
 			});
 		}
@@ -41,9 +44,9 @@ const GlobalSearch = (props) => {
 		const { entityList, paggingInfo } = resp.data;
 		if (entityList) {
 			const options = entityList;
-			return { options, total_count: paggingInfo.totalRecords };
+			return { options, totalCount: paggingInfo.totalRecords };
 		} else {
-			return { options: [], total_count: 0 };
+			return { options: [], totalCount: 0 };
 		}
 	};
 
@@ -72,14 +75,13 @@ const GlobalSearch = (props) => {
 	const _handlePagination = (e, shownResults) => {
 		e.preventDefault();
 		e.stopPropagation();
-
 		if (initial.options.length > shownResults || initial.options.length === initial.totalCount) {
 			return;
+		} else {
+			props.updatePage(props.globalSearchPage + 1);
+			const page = initial.page + 1;
+			setInitial({ ...initial, isLoading: true, page });
 		}
-
-		props.updatePage(props.globalSearchPage + 1);
-		const page = initial.page + 1;
-		setInitial({ ...initial, isLoading: true, page });
 	};
 
 	const _handleSearch = async (query) => {
@@ -88,6 +90,7 @@ const GlobalSearch = (props) => {
 			...initial,
 			isLoading: false,
 			options: resp.options,
+			totalCount: resp.totalCount,
 		});
 	};
 
@@ -109,6 +112,7 @@ const GlobalSearch = (props) => {
 
 		if (props.module === 'feedback') {
 			props.onSelectedUser(selected);
+			setInitial({ ...initial, selected });
 		} else {
 			ref.current.clear();
 			props.updateRoute(MY_GOAL);
@@ -124,55 +128,60 @@ const GlobalSearch = (props) => {
 	};
 
 	const handleClickAway = (e) => {
-		ref.current.clear();
-		setInitial({
-			isLoading: false,
-			options: [],
-			query: null,
-			page: 1,
-		});
+		if (props.module !== 'feedback' || initial.selected.length === 0) {
+			ref.current.clear();
+			setInitial({
+				isLoading: false,
+				options: [],
+				query: null,
+				page: 1,
+				selected: [],
+			});
+		}
 		props.updatePage(1);
 	};
 
 	return (
-		<AsyncTypeahead
-			{...initial}
-			id='async-pagination'
-			paginate
-			ref={ref}
-			delay={500}
-			minLength={0}
-			maxResults={5}
-			onPaginate={_handlePagination}
-			onChange={_handleOnChange}
-			onSearch={_handleSearch}
-			onInputChange={_handleInputChange}
-			placeholder='Search Employee(s)'
-			emptyLabel={<NoRecordFound text={''} />}
-			promptText={<NoRecordFound text={'It seems you need to type'} />}
-			labelKey={(option) => `${option.firstName} ${option.lastName}`}
-			renderMenuItemChildren={(option, props) => {
-				if (option.length === 0) {
-					return null;
-				}
-				return (
-					<div className='search-result'>
-						<div className='search-user-img'>
-							{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+		<ClickAwayListener onClickAway={handleClickAway}>
+			<AsyncTypeahead
+				{...initial}
+				id='async-pagination'
+				paginate
+				ref={ref}
+				delay={500}
+				minLength={0}
+				maxResults={5}
+				onPaginate={_handlePagination}
+				onChange={_handleOnChange}
+				onSearch={_handleSearch}
+				onInputChange={_handleInputChange}
+				placeholder='Search Employee(s)'
+				emptyLabel={<NoRecordFound text={''} />}
+				promptText={<NoRecordFound text={'It seems you need to type'} />}
+				labelKey={(option) => `${option.firstName} ${option.lastName}`}
+				renderMenuItemChildren={(option, props) => {
+					if (option.length === 0) {
+						return null;
+					}
+					return (
+						<div className='search-result'>
+							<div className='search-user-img'>
+								{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
+							</div>
+							<div className='search-user-info'>
+								<Typography key={option.employeeId}>
+									<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+								</Typography>
+								<Typography variant='body2' color='textSecondary'>
+									{option.employeeId}
+								</Typography>
+							</div>
 						</div>
-						<div className='search-user-info'>
-							<Typography key={option.employeeId}>
-								<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
-							</Typography>
-							<Typography variant='body2' color='textSecondary'>
-								{option.employeeId}
-							</Typography>
-						</div>
-					</div>
-				);
-			}}
-			useCache={false}
-		/>
+					);
+				}}
+				useCache={false}
+			/>
+		</ClickAwayListener>
 	);
 };
 
