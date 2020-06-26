@@ -225,7 +225,6 @@
           padding:0;
           &.comments-list{
             padding-bottom: 1.5em;
-            border-bottom: 1px solid $color2Light3;
           }
           &.comments-sub-list{
             padding-left: 4em;
@@ -246,6 +245,10 @@
               &::before,
               &::after{
                 display:none;
+              }
+              .MuiInputBase-input{
+                font-size: $textSize1;
+                color: $color3;
               }
             }            
           }
