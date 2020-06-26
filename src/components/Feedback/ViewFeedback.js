@@ -28,8 +28,7 @@ export default function ViewFeedback(props) {
 	const [showCommentForm, setShowCommentForm] = useState(false);
 	const [feedbackDetailId, setFeedbackDetailId] = useState(false);
 	const [formData, setFormData] = useState({
-		message:
-			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+		message: '',
 		submit: false,
 	});
 
@@ -105,8 +104,7 @@ export default function ViewFeedback(props) {
 	const resetFormData = () => {
 		setFormData({
 			...formData,
-			message:
-				'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+			message: '',
 			submit: false,
 		});
 	};
