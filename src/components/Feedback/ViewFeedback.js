@@ -115,190 +115,191 @@ export default function ViewFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area' id='custom-scroll' onClick={handleEvent}>
+		<div className='feedback-action-area' onClick={handleEvent}>
 			<div className='feedback-head'>
 				<Typography variant='h4'>Received/View Feedback</Typography>
 			</div>
 
 			{loader && <LinearLoader />}
-			<div className='feedback-body'>
-				<div className='feedback-objective'>
-					<Typography variant='body2' component='span'>
-						{objective.type === 2 ? 'Organizational' : 'Aspirational'}
-					</Typography>
-					<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
-				</div>
-				<div className='feedback-keys-list'>
-					{type === 'okr' ? (
-						<Fragment>
-							<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-								{`${okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
-							</Button>
-							<Collapse in={checked}>
+			<div className='feedback-body' id='custom-scroll'>
+				<div className='feedback-body-inner'>
+					<div className='feedback-objective'>
+						<Typography variant='body2' component='span'>
+							{objective.type === 2 ? 'Organizational' : 'Aspirational'}
+						</Typography>
+						<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
+					</div>
+					<div className='feedback-keys-list'>
+						{type === 'okr' ? (
+							<Fragment>
+								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
+									{`${okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
+								</Button>
+								<Collapse in={checked}>
+									<List>
+										{okrDetailsList.map((item) => (
+											<ListItem key={`krDesc${item.keyId}`}>
+												<ListItemText primary={item.keyDesc} />
+											</ListItem>
+										))}
+									</List>
+								</Collapse>
+							</Fragment>
+						) : (
 								<List>
-									{okrDetailsList.map((item) => (
-										<ListItem key={`krDesc${item.keyId}`}>
-											<ListItemText primary={item.keyDesc} />
-										</ListItem>
-									))}
+									<ListItem>
+										<ListItemText className='active-key' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
+									</ListItem>
 								</List>
-							</Collapse>
-						</Fragment>
-					) : (
-							<List>
-								<ListItem>
-									<ListItemText className='active-key' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
-								</ListItem>
-							</List>
-						)}
-				</div>
-
-				<div className='feedback-comments-area'>
-					{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
-						props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
-							<div
-								className={
-									feedbackDetailId === feedback.feedbackDetailId ? 'feedback-comments active' : 'feedback-comments'
-								}
-								key={`feedback${feedback.feedbackDetailId}`}
-								onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}
-							>
+							)}
+					</div>
+					<div className='feedback-comments-area'>
+						{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
+							props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
 								<div
 									className={
-										feedbackDetailId === feedback.feedbackDetailId
-											? 'comments-zoom-out animate animate-fadeOut'
-											: 'comments-zoom-out animate animate-fadeIn'
+										feedbackDetailId === feedback.feedbackDetailId ? 'feedback-comments active' : 'feedback-comments'
 									}
+									key={`feedback${feedback.feedbackDetailId}`}
+									onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}
 								>
-									<Box display='flex' justifyContent='space-between'>
-										<Typography variant='body2'>
-											Given By: {feedback.firstName} {feedback.lastName}
-										</Typography>
-										<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
-									</Box>
-									<Typography>{feedback.feedbackDetail}</Typography>
-								</div>
-								<div
-									className={
-										feedbackDetailId === feedback.feedbackDetailId
-											? 'comments-zoom-in animate animate-fadeIn'
-											: 'comments-zoom-in animate animate-fadeOut'
-									}
-								>
-									<List className='comments-list'>
-										<ListItem alignItems='flex-start'>
-											<ListItemAvatar>
-												{feedback.imagePath ? (
-													<Avatar src={feedback.imagePath} />
-												) : (
-														<Avatar>{getUserName(feedback)}</Avatar>
-													)}
-											</ListItemAvatar>
-											<ListItemText
-												primary={`${feedback.firstName} ${feedback.lastName}`}
-												secondary={
-													<Fragment>
-														<Typography component='small' variant='body2'>
-															{getTime(feedback.createdOn)}
-														</Typography>
-														<Typography component='span'>{feedback.feedbackDetail}</Typography>
-													</Fragment>
-												}
-											/>
-										</ListItem>
-										<List className='comments-sub-list'>
-											{feedback.feedbackComments.map((comment) => (
-												<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
-													<ListItemAvatar>
-														{comment.imagePath ? (
-															<Avatar src={comment.imagePath} />
-														) : (
-																<Avatar>{getUserName(comment)}</Avatar>
-															)}
-													</ListItemAvatar>
-													<ListItemText
-														primary={`${comment.firstName} ${comment.lastName}`}
-														secondary={
-															<Fragment>
-																<Typography component='small' variant='body2'>
-																	{getTime(comment.createdOn)}
-																</Typography>
-																<Typography component='span'>{comment.comment}</Typography>
-															</Fragment>
-														}
-													/>
-												</ListItem>
-											))}
-											{showCommentForm ? (
-												<form
-													className='feedback-form'
-													onSubmit={(e) => submitComment(e, 1)}
-													noValidate
-													autoComplete='off'
-												>
-													<ListItem alignItems='flex-start'>
+									<div
+										className={
+											feedbackDetailId === feedback.feedbackDetailId
+												? 'comments-zoom-out animate animate-fadeOut'
+												: 'comments-zoom-out animate animate-fadeIn'
+										}
+									>
+										<Box display='flex' justifyContent='space-between'>
+											<Typography variant='body2'>
+												Given By: {feedback.firstName} {feedback.lastName}
+											</Typography>
+											<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
+										</Box>
+										<Typography>{feedback.feedbackDetail}</Typography>
+									</div>
+									<div
+										className={
+											feedbackDetailId === feedback.feedbackDetailId
+												? 'comments-zoom-in animate animate-fadeIn'
+												: 'comments-zoom-in animate animate-fadeOut'
+										}
+									>
+										<List className='comments-list'>
+											<ListItem alignItems='flex-start'>
+												<ListItemAvatar>
+													{feedback.imagePath ? (
+														<Avatar src={feedback.imagePath} />
+													) : (
+															<Avatar>{getUserName(feedback)}</Avatar>
+														)}
+												</ListItemAvatar>
+												<ListItemText
+													primary={`${feedback.firstName} ${feedback.lastName}`}
+													secondary={
+														<Fragment>
+															<Typography component='small' variant='body2'>
+																{getTime(feedback.createdOn)}
+															</Typography>
+															<Typography component='span'>{feedback.feedbackDetail}</Typography>
+														</Fragment>
+													}
+												/>
+											</ListItem>
+											<List className='comments-sub-list'>
+												{feedback.feedbackComments.map((comment) => (
+													<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
 														<ListItemAvatar>
-															{userDetail.imagePath ? (
-																<Avatar src={userDetail.imagePath} />
+															{comment.imagePath ? (
+																<Avatar src={comment.imagePath} />
 															) : (
-																	<Avatar>{getUserName(userDetail)}</Avatar>
+																	<Avatar>{getUserName(comment)}</Avatar>
 																)}
 														</ListItemAvatar>
 														<ListItemText
-															primary={`${userDetail.firstName} ${userDetail.lastName}`}
+															primary={`${comment.firstName} ${comment.lastName}`}
 															secondary={
 																<Fragment>
-																	<FormControl
-																		className='feedback-message'
-																		variant='outlined'
-																		style={{ width: '100%' }}
-																	>
-																		<TextField
-																			placeholder='Type your message here'
-																			inputProps={{ 'aria-label': 'feedback comments' }}
-																			onChange={setMessageValue}
-																			error={formData.submit && formData.message.trim() === ''}
-																			helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''} />
-																	</FormControl>
+																	<Typography component='small' variant='body2'>
+																		{getTime(comment.createdOn)}
+																	</Typography>
+																	<Typography component='span'>{comment.comment}</Typography>
 																</Fragment>
 															}
 														/>
 													</ListItem>
-													<div className='feedback-form-action'>
-														<Button className='submitBtn btn1' type='submit' color='primary'>
-															Send
+												))}
+												{showCommentForm ? (
+													<form
+														className='feedback-form'
+														onSubmit={(e) => submitComment(e, 1)}
+														noValidate
+														autoComplete='off'
+													>
+														<ListItem alignItems='flex-start'>
+															<ListItemAvatar>
+																{userDetail.imagePath ? (
+																	<Avatar src={userDetail.imagePath} />
+																) : (
+																		<Avatar>{getUserName(userDetail)}</Avatar>
+																	)}
+															</ListItemAvatar>
+															<ListItemText
+																primary={`${userDetail.firstName} ${userDetail.lastName}`}
+																secondary={
+																	<Fragment>
+																		<FormControl
+																			className='feedback-message'
+																			variant='outlined'
+																			style={{ width: '100%' }}
+																		>
+																			<TextField
+																				placeholder='Type your message here'
+																				inputProps={{ 'aria-label': 'feedback comments' }}
+																				onChange={setMessageValue}
+																				error={formData.submit && formData.message.trim() === ''}
+																				helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''} />
+																		</FormControl>
+																	</Fragment>
+																}
+															/>
+														</ListItem>
+														<div className='feedback-form-action'>
+															<Button className='submitBtn btn1' type='submit' color='primary'>
+																Send
 														</Button>
-														<Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>
-															Cancel
+															<Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>
+																Cancel
 														</Button>
-													</div>
-												</form>
-											) : (
-													<div className='feedback-form-action'>
-														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
-															Reply
+														</div>
+													</form>
+												) : (
+														<div className='feedback-form-action'>
+															<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
+																Reply
 													</Button>
-														<Button
-															className='request-btn btn4'
-															color='primary'
-															onClick={(e) =>
-																props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
-															}
-														>
-															Request 1:1
+															<Button
+																className='request-btn btn4'
+																color='primary'
+																onClick={(e) =>
+																	props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
+																}
+															>
+																Request 1:1
 													</Button>
-													</div>
-												)}
+														</div>
+													)}
+											</List>
 										</List>
-									</List>
+									</div>
 								</div>
-							</div>
-						))
-					) : props.fetchFeedbackSuccess ? (
-						<Typography>No Feedback Available</Typography>
-					) : (
-								<Typography></Typography>
-							)}
+							))
+						) : props.fetchFeedbackSuccess ? (
+							<Typography>No Feedback Available</Typography>
+						) : (
+									<Typography></Typography>
+								)}
+					</div>
 				</div>
 			</div>
 		</div>

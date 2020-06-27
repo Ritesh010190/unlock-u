@@ -246,13 +246,13 @@ body {
 
 .main-wrapper {
   max-width: 92%;
-  margin: 30px auto;
+  margin: 40px auto;
 }
 
 .top-heading-area {
   padding-bottom: 1.5em;
 }
-
+#async-pagination,
 #custom-scroll {
   &::-webkit-scrollbar-track {
     background-color: #eef2f4;
