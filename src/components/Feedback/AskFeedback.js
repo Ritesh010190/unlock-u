@@ -120,12 +120,12 @@ export default function AskFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area' id='custom-scroll' onClick={handleEvent}>
+		<div className='feedback-action-area' onClick={handleEvent}>
 			<div className='feedback-head'>
 				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 			</div>
 			{loader && <LinearLoader />}
-			<div className='feedback-body'>
+			<div className='feedback-body' id='custom-scroll'>
 				<div className='feedback-objective'>
 					<Typography variant='body2' component='span'>
 						{objective.type === 2 ? 'Organizational' : 'Aspirational'}
