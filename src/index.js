@@ -12,14 +12,20 @@ import { SnackbarProvider } from 'notistack';
 const customHistory = createBrowserHistory(); //This maintains custom history
 
 render(
-	<SnackbarProvider maxSnack={3}>
-		<Provider store={store}>
-			<I18nextProvider i18n={i18n}>
-				<Router history={customHistory}>
+
+	<Provider store={store}>
+		<I18nextProvider i18n={i18n}>
+			<Router history={customHistory}>
+				<SnackbarProvider
+					hideIconVariant
+					className="custom-snackbar"
+					maxSnack={3}
+				>
 					<App />
-				</Router>
-			</I18nextProvider>
-		</Provider>
-	</SnackbarProvider>,
+				</SnackbarProvider>
+			</Router>
+		</I18nextProvider>
+	</Provider>
+	,
 	document.getElementById('okr-app')
 );

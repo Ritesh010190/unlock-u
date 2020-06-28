@@ -37,9 +37,6 @@ export default function MainNavigation(props) {
 			>
 				<Link>Alignment Map</Link>
 			</MenuItem>
-			{/* <MenuItem>
-				<Link>Feedback</Link>
-			</MenuItem> */}
 			<MenuItem className={currentRoute === PEOPLE ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, PEOPLE)}>
 				<Link>People</Link>
 			</MenuItem>

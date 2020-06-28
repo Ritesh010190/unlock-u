@@ -110,13 +110,6 @@ body{
             a{
               line-height: 1;
             }
-            // background-image: url(../images/home-icon1.svg);
-            // background-repeat: no-repeat;
-            // background-position:center;
-            // text-indent: -9999px;
-            // &.active{
-            //   background-image: url(../images/home-icon2.svg);
-            // }
           }          
           &.active{
             a{
@@ -130,7 +123,12 @@ body{
               background-color: $color1;
               content:'';
               width:$fullWidth;
-            }            
+            }
+            svg{
+              path{
+                fill: $color1;
+              }
+            }           
           }          
         }
       }
