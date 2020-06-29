@@ -8,7 +8,8 @@ const useStyles = makeStyles({
 	},
 });
 
-export default function LinearLoader() {
+export default function LinearLoader(props) {
+	const { data } = props;
 	const classes = useStyles();
 	const [progress, setProgress] = React.useState(0);
 
@@ -18,15 +19,19 @@ export default function LinearLoader() {
 				if (oldProgress === 100) {
 					return 0;
 				}
-				const diff = Math.random() * 10;
-				return Math.min(oldProgress + diff, 100);
+				const diff = Math.random() * 5;
+				let progress = Math.min(oldProgress + diff, 90);
+				if (data) {
+					progress = Math.min(oldProgress + diff, 100);
+				}
+				return progress;
 			});
 		}, 500);
 
 		return () => {
 			clearInterval(timer);
 		};
-	}, []);
+	}, [data]);
 
 	return (
 		<div className={classes.root}>

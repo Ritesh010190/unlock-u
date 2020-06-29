@@ -18,6 +18,11 @@ const mapStateToProps = (state) => {
 		currentRoute: state.commonReducer.currentRoute,
 		globalSearchPage: state.commonReducer.globalSearchPage,
 
+		listOkrPending: state.okrReducer.listOkrPending,
+		listOkrResult: state.okrReducer.listOkrResult,
+		listOkrSuccess: state.okrReducer.listOkrSuccess,
+		listOkrError: state.okrReducer.listOkrError,
+
 		searchPending: state.searchReducer.searchPending,
 		searchResult: state.searchReducer.searchResult,
 		searchSuccess: state.searchReducer.searchSuccess,

@@ -120,7 +120,7 @@ export default function ViewFeedback(props) {
 				<Typography variant='h4'>Received/View Feedback</Typography>
 			</div>
 
-			{loader && <LinearLoader />}
+			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
 			<div className='feedback-body' id='custom-scroll'>
 				<div className='feedback-body-inner'>
 					<div className='feedback-objective'>
@@ -146,12 +146,15 @@ export default function ViewFeedback(props) {
 								</Collapse>
 							</Fragment>
 						) : (
-								<List>
-									<ListItem>
-										<ListItemText className='active-key' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc} />
-									</ListItem>
-								</List>
-							)}
+							<List>
+								<ListItem>
+									<ListItemText
+										className='active-key'
+										primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
+									/>
+								</ListItem>
+							</List>
+						)}
 					</div>
 					<div className='feedback-comments-area'>
 						{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
@@ -191,8 +194,8 @@ export default function ViewFeedback(props) {
 													{feedback.imagePath ? (
 														<Avatar src={feedback.imagePath} />
 													) : (
-															<Avatar>{getUserName(feedback)}</Avatar>
-														)}
+														<Avatar>{getUserName(feedback)}</Avatar>
+													)}
 												</ListItemAvatar>
 												<ListItemText
 													primary={`${feedback.firstName} ${feedback.lastName}`}
@@ -213,8 +216,8 @@ export default function ViewFeedback(props) {
 															{comment.imagePath ? (
 																<Avatar src={comment.imagePath} />
 															) : (
-																	<Avatar>{getUserName(comment)}</Avatar>
-																)}
+																<Avatar>{getUserName(comment)}</Avatar>
+															)}
 														</ListItemAvatar>
 														<ListItemText
 															primary={`${comment.firstName} ${comment.lastName}`}
@@ -241,8 +244,8 @@ export default function ViewFeedback(props) {
 																{userDetail.imagePath ? (
 																	<Avatar src={userDetail.imagePath} />
 																) : (
-																		<Avatar>{getUserName(userDetail)}</Avatar>
-																	)}
+																	<Avatar>{getUserName(userDetail)}</Avatar>
+																)}
 															</ListItemAvatar>
 															<ListItemText
 																primary={`${userDetail.firstName} ${userDetail.lastName}`}
@@ -258,7 +261,12 @@ export default function ViewFeedback(props) {
 																				inputProps={{ 'aria-label': 'feedback comments' }}
 																				onChange={setMessageValue}
 																				error={formData.submit && formData.message.trim() === ''}
-																				helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''} />
+																				helperText={
+																					formData.submit && formData.message.trim() === ''
+																						? 'Please enter valid message'
+																						: ''
+																				}
+																			/>
 																		</FormControl>
 																	</Fragment>
 																}
@@ -267,28 +275,28 @@ export default function ViewFeedback(props) {
 														<div className='feedback-form-action'>
 															<Button className='submitBtn btn1' type='submit' color='primary'>
 																Send
-														</Button>
+															</Button>
 															<Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>
 																Cancel
-														</Button>
+															</Button>
 														</div>
 													</form>
 												) : (
-														<div className='feedback-form-action'>
-															<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
-																Reply
-													</Button>
-															<Button
-																className='request-btn btn4'
-																color='primary'
-																onClick={(e) =>
-																	props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
-																}
-															>
-																Request 1:1
-													</Button>
-														</div>
-													)}
+													<div className='feedback-form-action'>
+														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
+															Reply
+														</Button>
+														<Button
+															className='request-btn btn4'
+															color='primary'
+															onClick={(e) =>
+																props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
+															}
+														>
+															Request 1:1
+														</Button>
+													</div>
+												)}
 											</List>
 										</List>
 									</div>
@@ -297,8 +305,8 @@ export default function ViewFeedback(props) {
 						) : props.fetchFeedbackSuccess ? (
 							<Typography>No Feedback Available</Typography>
 						) : (
-									<Typography></Typography>
-								)}
+							<Typography></Typography>
+						)}
 					</div>
 				</div>
 			</div>

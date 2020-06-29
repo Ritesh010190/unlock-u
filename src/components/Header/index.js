@@ -34,7 +34,7 @@ export default function Header(props) {
 		setOpen(false);
 	};
 
-	const { loaderStatus } = props;
+	const { loaderStatus, listOkrResult } = props;
 
 	return (
 		<Fragment>
@@ -76,7 +76,7 @@ export default function Header(props) {
 			>
 				<DrawerList />
 			</Drawer>
-			{loaderStatus && <LinearLoader />}
+			{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
 		</Fragment>
 	);
 }

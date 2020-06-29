@@ -124,7 +124,9 @@ export default function AskFeedback(props) {
 			<div className='feedback-head'>
 				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 			</div>
-			{loader && <LinearLoader />}
+			{loader && (
+				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
+			)}
 			<div className='feedback-body' id='custom-scroll'>
 				<div className='feedback-objective'>
 					<Typography variant='body2' component='span'>
@@ -149,13 +151,15 @@ export default function AskFeedback(props) {
 							</Collapse>
 						</Fragment>
 					) : (
-							<List>
-								<ListItem>
-									<ListItemText className='active-key' primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-									/>
-								</ListItem>
-							</List>
-						)}
+						<List>
+							<ListItem>
+								<ListItemText
+									className='active-key'
+									primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
+								/>
+							</ListItem>
+						</List>
+					)}
 				</div>
 				<div className='feedback-form-area'>
 					<form className='feedback-form' noValidate autoComplete='off'>
@@ -170,8 +174,8 @@ export default function AskFeedback(props) {
 										{'Please select employee'}
 									</Typography>
 								) : (
-										''
-									)}
+									''
+								)}
 							</FormControl>
 						)}
 						<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
