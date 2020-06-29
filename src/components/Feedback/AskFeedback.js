@@ -128,82 +128,84 @@ export default function AskFeedback(props) {
 				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
 			)}
 			<div className='feedback-body' id='custom-scroll'>
-				<div className='feedback-objective'>
-					<Typography variant='body2' component='span'>
-						{objective.type === 2 ? 'Organizational' : 'Aspirational'}
-					</Typography>
-					<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
-				</div>
-				<div className='feedback-keys-list'>
-					{type === 'okr' ? (
-						<Fragment>
-							<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-								{`${okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
-							</Button>
-							<Collapse in={checked}>
-								<List>
-									{okrDetailsList.map((item) => (
-										<ListItem key={`krDesc${item.keyId}`}>
-											<ListItemText primary={item.keyDesc} />
-										</ListItem>
-									))}
-								</List>
-							</Collapse>
-						</Fragment>
-					) : (
-						<List>
-							<ListItem>
-								<ListItemText
-									className='active-key'
-									primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-								/>
-							</ListItem>
-						</List>
-					)}
-				</div>
-				<div className='feedback-form-area'>
-					<form className='feedback-form' noValidate autoComplete='off'>
-						{isAskFeedback && (
-							<FormControl className='feedback-employee-search' variant='outlined'>
-								<InputLabel shrink for='ask-feedback-from' margin={10}>
-									Who are you asking feedback from?
-								</InputLabel>
-								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-								{!formData.selectedUser && formData.submit ? (
-									<Typography variant='caption' color='error'>
-										{'Please select employee'}
-									</Typography>
-								) : (
-									''
-								)}
-							</FormControl>
+				<div className='feedback-body-inner'>
+					<div className='feedback-objective'>
+						<Typography variant='body2' component='span'>
+							{objective.type === 2 ? 'Organizational' : 'Aspirational'}
+						</Typography>
+						<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
+					</div>
+					<div className='feedback-keys-list'>
+						{type === 'okr' ? (
+							<Fragment>
+								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
+									{`${okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
+								</Button>
+								<Collapse in={checked}>
+									<List>
+										{okrDetailsList.map((item) => (
+											<ListItem key={`krDesc${item.keyId}`}>
+												<ListItemText primary={item.keyDesc} />
+											</ListItem>
+										))}
+									</List>
+								</Collapse>
+							</Fragment>
+						) : (
+							<List>
+								<ListItem>
+									<ListItemText
+										className='active-key'
+										primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
+									/>
+								</ListItem>
+							</List>
 						)}
-						<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-							<TextField
-								id='standard-multiline-static'
-								label='Message'
-								multiline
-								rows={4}
-								placeholder='Type your message here'
-								value={formData.message}
-								onFocus={handleEvent}
-								onChange={setMessageValue}
-								error={formData.submit && formData.message.trim() === ''}
-								helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
-							/>
-						</FormControl>
-						<div className='feedback-form-action'>
-							<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
-								Send
-							</Button>
-							<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-								Cancel
-							</Button>
-							{/** <Button className='request-btn btn4' color='primary'>
+					</div>
+					<div className='feedback-form-area'>
+						<form className='feedback-form' noValidate autoComplete='off'>
+							{isAskFeedback && (
+								<FormControl className='feedback-employee-search' variant='outlined'>
+									<InputLabel shrink for='ask-feedback-from' margin={10}>
+										Who are you asking feedback from?
+									</InputLabel>
+									<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+									{!formData.selectedUser && formData.submit ? (
+										<Typography variant='caption' color='error'>
+											{'Please select employee'}
+										</Typography>
+									) : (
+										''
+									)}
+								</FormControl>
+							)}
+							<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+								<TextField
+									id='standard-multiline-static'
+									label='Message'
+									multiline
+									rows={4}
+									placeholder='Type your message here'
+									value={formData.message}
+									onFocus={handleEvent}
+									onChange={setMessageValue}
+									error={formData.submit && formData.message.trim() === ''}
+									helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
+								/>
+							</FormControl>
+							<div className='feedback-form-action'>
+								<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+									Send
+								</Button>
+								<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+									Cancel
+								</Button>
+								{/** <Button className='request-btn btn4' color='primary'>
 								Request 1:1
 							</Button> **/}
-						</div>
-					</form>
+							</div>
+						</form>
+					</div>
 				</div>
 			</div>
 		</div>
