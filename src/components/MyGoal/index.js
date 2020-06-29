@@ -30,7 +30,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -44,7 +44,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -144,10 +144,10 @@ export default function MyGoal(props) {
 						</ExpansionPanel>
 					))
 				) : (
-						<Typography>
-							{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'No Okr Available' : ''}
-						</Typography>
-					)}
+					<Typography>
+						{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'No Okr Available' : ''}
+					</Typography>
+				)}
 			</div>
 		</Fragment>
 	);

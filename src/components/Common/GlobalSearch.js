@@ -141,6 +141,8 @@ const GlobalSearch = (props) => {
 		props.updatePage(1);
 	};
 
+	// 				promptText={<NoRecordFound text={'It seems you need to type'} />}
+
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<AsyncTypeahead
@@ -148,8 +150,8 @@ const GlobalSearch = (props) => {
 				id='async-pagination'
 				paginate
 				ref={ref}
-				delay={500}
-				minLength={0}
+				delay={400}
+				minLength={1}
 				maxResults={5}
 				onPaginate={_handlePagination}
 				onChange={_handleOnChange}
@@ -157,7 +159,6 @@ const GlobalSearch = (props) => {
 				onInputChange={_handleInputChange}
 				placeholder='Search Employee(s)'
 				emptyLabel={<NoRecordFound text={''} />}
-				promptText={<NoRecordFound text={'It seems you need to type'} />}
 				labelKey={(option) => `${option.firstName} ${option.lastName}`}
 				renderMenuItemChildren={(option, props) => {
 					if (option.length === 0) {
