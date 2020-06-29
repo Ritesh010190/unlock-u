@@ -203,6 +203,9 @@ body {
     .MuiTouchRipple-root{
       display:none;
     }
+    &.cancel-btn{
+      margin-left: 2.5em;
+    }
   }
   .btn3{
     @include btn;
