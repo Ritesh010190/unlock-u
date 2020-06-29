@@ -236,6 +236,7 @@ body{
             li{
               padding:1em 3.5em 0.875em 1.75em;
               transition: all ease-in-out 0.25s;
+              align-items: flex-start;
               &:hover{
                 box-shadow: 5px 1px 26px rgba(107, 107, 107, 0.25);
                 @include border-radius(6px);
