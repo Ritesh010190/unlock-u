@@ -74,7 +74,16 @@ export default function Feedback(props) {
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
-	const { resetFeedback } = props;
+	const { resetFeedback, askFeedbackStatus, giveFeedbackStatus } = props;
+
+	useEffect(() => {
+		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
+			handleFeedbackClose();
+		}
+		return () => {
+			resetFeedback();
+		};
+	}, [giveFeedbackStatus, askFeedbackStatus]);
 
 	const handleClose = () => {
 		//===
@@ -107,7 +116,8 @@ export default function Feedback(props) {
 		setOpenGiveFeedback(false);
 		setOpenAskFeedback(false);
 	};
-	const handleFeedbackClose = (e) => {
+	// eslint-disable-next-line no-restricted-globals
+	const handleFeedbackClose = (e = event) => {
 		e.preventDefault();
 		e.stopPropagation();
 		resetFeedback();
