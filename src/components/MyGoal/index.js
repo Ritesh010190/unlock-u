@@ -32,7 +32,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -46,7 +46,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -94,7 +94,7 @@ export default function MyGoal(props) {
 
 	return (
 		<Fragment>
-			<MyGoalHead />
+			<MyGoalHead {...props} />
 			<div className='top-heading-area'>
 				<Typography variant='h2'>
 					{/* My Goals */}
@@ -106,11 +106,11 @@ export default function MyGoal(props) {
 					}
 				</Typography>
 			</div>
-			<div className='inner-wrapper' id="custom-scroll">
-				<div className="welcome-content">
+			<div className='inner-wrapper' id='custom-scroll'>
+				<div className='welcome-content'>
 					<div align='center'>
 						<WelcomeImage />
-						<Typography variant="h2">Setting goal is the first step towards success</Typography>
+						<Typography variant='h2'>Setting goal is the first step towards success</Typography>
 						<Typography>Start Aligning to Organizational Objectives</Typography>
 					</div>
 				</div>
@@ -155,10 +155,12 @@ export default function MyGoal(props) {
 							</ExpansionPanel>
 						))
 					) : (
-							<Typography>
-								{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'No Okr Available' : ''}
-							</Typography>
-						)}
+						<Typography>
+							{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0
+								? 'No Okr Available'
+								: ''}
+						</Typography>
+					)}
 				</div>
 			</div>
 		</Fragment>
