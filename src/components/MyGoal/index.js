@@ -6,6 +6,8 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import '../../styles/feedback.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
+import MyGoalHead from './MyGoalsHead';
+import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -30,7 +32,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -44,7 +46,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -58,9 +60,9 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', { variant: 'success' });
+			enqueueSnackbar('Comment added successfully', { variant: 'success', autoHideDuration: 3000 });
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', { variant: 'error' });
+			enqueueSnackbar('Error while adding comment', { variant: 'error', autoHideDuration: 3000000 });
 		}
 	}, [commentFeedbackStatus]);
 
@@ -92,9 +94,10 @@ export default function MyGoal(props) {
 
 	return (
 		<Fragment>
+			<MyGoalHead />
 			<div className='top-heading-area'>
 				<Typography variant='h2'>
-					My Goals
+					{/* My Goals */}
 					{
 						<Fragment>
 							{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
@@ -103,51 +106,60 @@ export default function MyGoal(props) {
 					}
 				</Typography>
 			</div>
-			<div className='feedback-okr-listing'>
-				{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
-					props.listOkrResult.okrRequests.map((item) => (
-						<ExpansionPanel
-							key={`okr-${item.okrId}`}
-							expanded={expanded === 'panel' + item.okrId}
-							onChange={handleChange('panel' + item.okrId)}
-						>
-							<ExpansionPanelSummary aria-controls='panel1d-content' id='panel1d-header'>
-								<Typography variant='h4'>{item.okrObjective}</Typography>
-								<div className='feedback-menu'>
-									<Feedback
-										type='okr'
-										id={item.okrId}
-										objective={item}
-										{...props}
-										currentUser={currentUser}
-										userDetail={userDetail}
-									/>
-								</div>
-							</ExpansionPanelSummary>
-							<ExpansionPanelDetails>
-								{item.okrDetailsList.map((kr, kId) => (
-									<div className='feedback-key-result' key={`kr-${kId}`}>
-										<Typography>{kr.keyDesc}</Typography>
-										<div className='feedback-menu'>
-											<Feedback
-												type='kr'
-												id={kr.keyId}
-												objective={item}
-												{...props}
-												currentUser={currentUser}
-												userDetail={userDetail}
-											/>
-										</div>
+			<div className='inner-wrapper' id="custom-scroll">
+				<div className="welcome-content">
+					<div align='center'>
+						<WelcomeImage />
+						<Typography variant="h2">Setting goal is the first step towards success</Typography>
+						<Typography>Start Aligning to Organizational Objectives</Typography>
+					</div>
+				</div>
+				<div className='feedback-okr-listing'>
+					{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
+						props.listOkrResult.okrRequests.map((item) => (
+							<ExpansionPanel
+								key={`okr-${item.okrId}`}
+								expanded={expanded === 'panel' + item.okrId}
+								onChange={handleChange('panel' + item.okrId)}
+							>
+								<ExpansionPanelSummary aria-controls='panel1d-content' id='panel1d-header'>
+									<Typography variant='h4'>{item.okrObjective}</Typography>
+									<div className='feedback-menu'>
+										<Feedback
+											type='okr'
+											id={item.okrId}
+											objective={item}
+											{...props}
+											currentUser={currentUser}
+											userDetail={userDetail}
+										/>
 									</div>
-								))}
-							</ExpansionPanelDetails>
-						</ExpansionPanel>
-					))
-				) : (
-					<Typography>
-						{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'No Okr Available' : ''}
-					</Typography>
-				)}
+								</ExpansionPanelSummary>
+								<ExpansionPanelDetails>
+									{item.okrDetailsList.map((kr, kId) => (
+										<div className='feedback-key-result' key={`kr-${kId}`}>
+											<Typography>{kr.keyDesc}</Typography>
+											<div className='feedback-menu'>
+												<Feedback
+													type='kr'
+													id={kr.keyId}
+													objective={item}
+													{...props}
+													currentUser={currentUser}
+													userDetail={userDetail}
+												/>
+											</div>
+										</div>
+									))}
+								</ExpansionPanelDetails>
+							</ExpansionPanel>
+						))
+					) : (
+							<Typography>
+								{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0 ? 'No Okr Available' : ''}
+							</Typography>
+						)}
+				</div>
 			</div>
 		</Fragment>
 	);

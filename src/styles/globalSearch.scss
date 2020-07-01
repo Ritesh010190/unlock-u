@@ -56,7 +56,7 @@
         }
 
         .search-result {
-            display: flex;
+            @include flex;
             padding: 1em;
             border-bottom: 1px solid rgba(161, 171, 185, 0.2);
             &:hover {
