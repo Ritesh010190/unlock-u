@@ -65,7 +65,7 @@
   background-repeat: repeat-x;
   background-position: center bottom;
   .feedback-head{
-    display:flex;
+    @include flex;
     align-items: center;
     padding: 0 10%;
     min-height: 63px;
@@ -196,7 +196,7 @@
     }
     .feedback-form-action{
       padding-top: 1.5em;
-      display: flex;
+      @include flex;
       justify-content: flex-end;
       .request-btn{
         padding-left:3em;
