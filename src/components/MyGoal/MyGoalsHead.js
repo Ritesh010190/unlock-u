@@ -16,7 +16,7 @@ export default function MyGoalHead() {
                     </Button>
                 </div>
             </div>
-            <div className='my-goal-head'>
+            {/* <div className='my-goal-head'>
                 <div className="">
                     <Typography variant='h2'>My Goals</Typography>
                 </div>
@@ -28,7 +28,7 @@ export default function MyGoalHead() {
                         <AddIcon />
                     </Button>
                 </div>
-            </div>
+            </div> */}
         </Fragment>
     );
 }

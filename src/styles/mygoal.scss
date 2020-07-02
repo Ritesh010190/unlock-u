@@ -3,7 +3,7 @@
 @mixin my-goal-head {    
     justify-content: flex-end;
     align-items: flex-start;
-    min-height:7em;
+    min-height:9em;
     padding: 0 3%;
 }
 .no-goal-head{
@@ -40,8 +40,8 @@
     }
 }
 .inner-wrapper{
-    max-height: calc(100vh - 200px);
-    min-height: calc(100vh - 200px);
+    max-height: calc(100vh - 240px);
+    min-height: calc(100vh - 240px);
     overflow-y: auto;
     padding: 0 3% 3em;
     .welcome-content{
@@ -49,6 +49,59 @@
         justify-content: center;
         .MuiTypography-h2{
             padding-bottom:0.2em;
+        }
+    }
+    .my-goal-content-area{
+        ul{
+            padding:0;
+            @include flex;            
+            justify-content: space-between;
+            align-items: center;
+            li{
+                display: block;
+                padding:0;
+                &.okr-col1{
+                    width: 44%;
+                    padding-left: 4em;
+                }
+                &.okr-col2{
+                    width: 18%;
+                }
+                &.okr-col3{
+                    width: 15%;
+                }
+                &.okr-col4{
+                    width: 23%;
+                }
+                .okr-keys{
+                    margin-top: 0.2em;
+                    svg{
+                        margin-left: 0.25em;
+                    }
+                }
+            }
+        }
+        .okr-listing-head{
+            padding: 0.5em 0;
+            ul{
+                li{
+                    text-transform: uppercase;
+                    svg{
+                        margin-left: 0.25em;
+                    }
+                }
+            }
+        }
+        .okr-listing-content{            
+            ul{
+                background-color: $backgroundColor1;
+                padding: 1.5em 0;
+                border-radius: 6px;
+                margin-bottom: 1em;
+                li{
+
+                }
+            }
         }
     }
 }

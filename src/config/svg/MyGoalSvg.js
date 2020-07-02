@@ -12,7 +12,13 @@ export const DownloadIcon = () => (
 );
 export const AddIcon = () => (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 9L3 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M9 3L9 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M15 9L3 9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M9 3L9 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+export const FilterIcon = () => (
+    <svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4.85343 1.89644L3.10344 0.146437C2.90844 -0.0488125 2.59144 -0.0488125 2.39644 0.146437L0.646437 1.89644C0.451188 2.09169 0.451188 2.40819 0.646437 2.60344C0.841437 2.79869 1.15844 2.79869 1.35344 2.60344L2.24994 1.70694V11.4999C2.24994 11.7759 2.47394 11.9999 2.74994 11.9999C3.02594 11.9999 3.24994 11.7759 3.24994 11.4999V1.70694L4.14644 2.60344C4.24393 2.70119 4.37193 2.74994 4.49993 2.74994C4.62793 2.74994 4.75593 2.70119 4.85343 2.60344C5.04868 2.40819 5.04868 2.09169 4.85343 1.89644Z" fill="#A1ABB9" />
+        <path d="M9.35344 9.3965C9.15819 9.20125 8.84169 9.20125 8.64644 9.3965L7.74994 10.293V0.5C7.74994 0.224 7.52594 0 7.24994 0C6.97394 0 6.74994 0.224 6.74994 0.5V10.293L5.85344 9.3965C5.65819 9.20125 5.34144 9.20125 5.14644 9.3965C4.95119 9.59175 4.95119 9.90825 5.14644 10.1035L6.89644 11.8535C6.99419 11.9513 7.12194 12 7.24994 12C7.37794 12 7.50569 11.9513 7.60344 11.8535L9.35344 10.1035C9.54869 9.90825 9.54869 9.59175 9.35344 9.3965Z" fill="#A1ABB9" />
     </svg>
 );

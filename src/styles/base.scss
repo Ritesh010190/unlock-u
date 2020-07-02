@@ -263,7 +263,6 @@ body {
     height: 40px;
     background: $backgroundColor1;
     @include border-radius(100%);
-    box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
     border:1px solid $color2Light4;
     &:hover{
       background: $backgroundColor1;
@@ -299,6 +298,7 @@ body {
   }
 }
 .wrapper{
+  min-height: 100vh;
   max-height: 100vh;
   padding-bottom: 3em;
   overflow:hidden;

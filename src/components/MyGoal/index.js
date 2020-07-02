@@ -1,13 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, Link } from '@material-ui/core';
+import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, Link, List, ListItem, Avatar, Slider } from '@material-ui/core';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/feedback.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
+import OkrDetails from './OkrDetails';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
+import { FilterIcon } from '../../config/svg/MyGoalSvg';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -92,6 +94,9 @@ export default function MyGoal(props) {
 		props.history.push('/my-goal');
 	};
 
+	function valuetext(value) {
+		return `${value}`;
+	}
 	return (
 		<Fragment>
 			<MyGoalHead />
@@ -112,6 +117,98 @@ export default function MyGoal(props) {
 						<WelcomeImage />
 						<Typography variant="h2">Setting goal is the first step towards success</Typography>
 						<Typography>Start Aligning to Organizational Objectives</Typography>
+					</div>
+				</div>
+				<div className="my-goal-content-area">
+					<div className="okr-listing-head">
+						<List component="ul">
+							<ListItem className="okr-col1">
+								<Typography variant="">Objective(s)</Typography>
+							</ListItem>
+							<ListItem className="okr-col2">
+								<Typography variant="">Contributor(s)</Typography>
+							</ListItem>
+							<ListItem className="okr-col3">
+								<Typography variant="">Due date<FilterIcon /></Typography>
+							</ListItem>
+							<ListItem className="okr-col4">
+								<Typography variant="">Progress<FilterIcon /></Typography>
+							</ListItem>
+						</List>
+					</div>
+					<div className="okr-listing-content">
+						<List component="ul">
+							<ListItem className="okr-col1">
+								<OkrDetails />
+							</ListItem>
+							<ListItem className="okr-col2">
+								<div className="contributors"><Avatar /></div>
+							</ListItem>
+							<ListItem className="okr-col3">
+								<Typography>June 30</Typography>
+								<Typography variant="body2">Cycle: Q2, 2020</Typography>
+							</ListItem>
+							<ListItem className="okr-col4">
+								<Slider
+									defaultValue={30}
+									getAriaValueText={valuetext}
+									aria-labelledby="discrete-slider"
+									valueLabelDisplay="off"
+									step={10}
+									marks={false}
+									min={10}
+									max={100}
+								/>
+							</ListItem>
+						</List>
+						<List component="ul">
+							<ListItem className="okr-col1">
+								<OkrDetails />
+							</ListItem>
+							<ListItem className="okr-col2">
+								<div className="contributors"><Avatar /></div>
+							</ListItem>
+							<ListItem className="okr-col3">
+								<Typography>June 30</Typography>
+								<Typography variant="body2">Cycle: Q2, 2020</Typography>
+							</ListItem>
+							<ListItem className="okr-col4">
+								<Slider
+									defaultValue={30}
+									getAriaValueText={valuetext}
+									aria-labelledby="discrete-slider"
+									valueLabelDisplay="auto"
+									step={10}
+									marks={false}
+									min={10}
+									max={100}
+								/>
+							</ListItem>
+						</List>
+						<List component="ul">
+							<ListItem className="okr-col1">
+								<OkrDetails />
+							</ListItem>
+							<ListItem className="okr-col2">
+								<div className="contributors"><Avatar /></div>
+							</ListItem>
+							<ListItem className="okr-col3">
+								<Typography>June 30</Typography>
+								<Typography variant="body2">Cycle: Q2, 2020</Typography>
+							</ListItem>
+							<ListItem className="okr-col4">
+								<Slider
+									defaultValue={0}
+									getAriaValueText={valuetext}
+									aria-labelledby="discrete-slider"
+									valueLabelDisplay="auto"
+									step={10}
+									marks={false}
+									min={10}
+									max={100}
+								/>
+							</ListItem>
+						</List>
 					</div>
 				</div>
 				<div className='feedback-okr-listing'>
