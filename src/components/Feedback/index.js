@@ -55,9 +55,7 @@ const FeedbackMenu = (props) => {
 										<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 									)}
 									{<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
-									{/**currentUser && userDetail.employeeId !== (currentUser && currentUser.employeeId) && (
-										<MenuItem onClick={handleRequest}>Request 1:1</MenuItem>
-									)**/}
+									<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
@@ -71,6 +69,7 @@ const FeedbackMenu = (props) => {
 export default function Feedback(props) {
 	const [openAskFeedback, setOpenAskFeedback] = useState(false);
 	const [openGiveFeedback, setOpenGiveFeedback] = useState(false);
+	const [openRequestOneOnOne, setOpenRequestOneOnOne] = useState(false);
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
@@ -97,6 +96,7 @@ export default function Feedback(props) {
 		setOpenAskFeedback(true);
 		setOpenGiveFeedback(false);
 		setOpenViewFeedback(false);
+		setOpenRequestOneOnOne(false);
 	};
 	const handleGiveFeedback = (e) => {
 		e.preventDefault();
@@ -106,6 +106,7 @@ export default function Feedback(props) {
 		setOpenGiveFeedback(true);
 		setOpenAskFeedback(false);
 		setOpenViewFeedback(false);
+		setOpenRequestOneOnOne(false);
 	};
 	const handleViewFeedback = (e) => {
 		e.preventDefault();
@@ -115,6 +116,18 @@ export default function Feedback(props) {
 		setOpenViewFeedback(true);
 		setOpenGiveFeedback(false);
 		setOpenAskFeedback(false);
+		setOpenRequestOneOnOne(false);
+	};
+
+	const handleRequestOneOnOne = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		resetFeedback();
+		handleClose();
+		setOpenViewFeedback(false);
+		setOpenGiveFeedback(false);
+		setOpenAskFeedback(false);
+		setOpenRequestOneOnOne(true);
 	};
 	// eslint-disable-next-line no-restricted-globals
 	const handleFeedbackClose = (e = event) => {
@@ -125,6 +138,7 @@ export default function Feedback(props) {
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
 		setOpenViewFeedback(false);
+		setOpenRequestOneOnOne(false);
 		//=== on close right section
 		//=== reset feedback data
 	};
@@ -163,6 +177,7 @@ export default function Feedback(props) {
 				handleGiveFeedback={handleGiveFeedback}
 				handleViewFeedback={handleViewFeedback}
 				handleRequestOnToOne={handleRequestOnToOne}
+				handleRequestOneOnOne={handleRequestOneOnOne}
 				{...props}
 			/>
 
@@ -170,13 +185,34 @@ export default function Feedback(props) {
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
-				<AskFeedback isAskFeedback={true} {...props} handleFeedbackClose={handleFeedbackClose} />
+				<AskFeedback
+					isAskFeedback={true}
+					requestOneOnOne={false}
+					{...props}
+					handleFeedbackClose={handleFeedbackClose}
+				/>
 			</Drawer>
 			<Drawer className='feedback-drawer' anchor='right' open={openGiveFeedback}>
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
-				<AskFeedback isAskFeedback={false} {...props} handleFeedbackClose={handleFeedbackClose} />
+				<AskFeedback
+					isAskFeedback={false}
+					requestOneOnOne={false}
+					{...props}
+					handleFeedbackClose={handleFeedbackClose}
+				/>
+			</Drawer>
+			<Drawer className='feedback-drawer' anchor='right' open={openRequestOneOnOne}>
+				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
+					<RightArrowIcon />
+				</IconButton>
+				<AskFeedback
+					isAskFeedback={false}
+					requestOneOnOne={true}
+					{...props}
+					handleFeedbackClose={handleFeedbackClose}
+				/>
 			</Drawer>
 			<Drawer className='feedback-drawer' anchor='right' open={openViewFeedback}>
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>

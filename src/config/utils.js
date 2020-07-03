@@ -20,6 +20,7 @@ export const getTenure = () => {
 				label: `Q${quarter} ${year}`,
 				year,
 				id: `${quarter}${year}`,
+				quarter,
 			};
 		});
 		return list;
