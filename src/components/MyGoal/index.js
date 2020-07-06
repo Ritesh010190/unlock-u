@@ -1,13 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, Link } from '@material-ui/core';
+import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, Link, List, ListItem, Avatar, Slider } from '@material-ui/core';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/feedback.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
+import OkrDetails from './OkrDetails';
+import Contributors from './Contributors';
+import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
+import { FilterIcon } from '../../config/svg/MyGoalSvg';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -32,7 +36,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -46,7 +50,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -91,7 +95,6 @@ export default function MyGoal(props) {
 		removeLocalStorageItem('currentUser');
 		props.history.push('/my-goal');
 	};
-
 	return (
 		<Fragment>
 			<MyGoalHead {...props} />
@@ -112,6 +115,92 @@ export default function MyGoal(props) {
 						<WelcomeImage />
 						<Typography variant='h2'>Setting goal is the first step towards success</Typography>
 						<Typography>Start Aligning to Organizational Objectives</Typography>
+					</div>
+				</div>
+				<div className="my-goal-content-area">
+					<div className="okr-listing-head">
+						<List component="ul">
+							<ListItem className="okr-col1">
+								<Typography variant="">Objective(s)</Typography>
+							</ListItem>
+							<ListItem className="okr-col2">
+								<Typography variant="">Contributor(s)</Typography>
+							</ListItem>
+							<ListItem className="okr-col3">
+								<Typography variant="">Due date<FilterIcon /></Typography>
+							</ListItem>
+							<ListItem className="okr-col4">
+								<Typography variant="">Progress<FilterIcon /></Typography>
+							</ListItem>
+						</List>
+					</div>
+					<div className="okr-listing-content">
+						<List component="ul">
+							<ListItem className="okr-col1">
+								<OkrDetails />
+							</ListItem>
+							<ListItem className="okr-col2">
+								<div className="contributors">
+									<Contributors />
+								</div>
+							</ListItem>
+							<ListItem className="okr-col3">
+								<Typography>June 30</Typography>
+								<Typography variant="body2">Cycle: Q2, 2020</Typography>
+							</ListItem>
+							<ListItem className="okr-col4">
+								<div className="okr-progress">
+									<OkrProgress />
+								</div>
+								<div className='feedback-menu'>
+									<Feedback />
+								</div>
+							</ListItem>
+						</List>
+						<List component="ul">
+							<ListItem className="okr-col1">
+								<OkrDetails />
+							</ListItem>
+							<ListItem className="okr-col2">
+								<div className="contributors">
+									<Contributors />
+								</div>
+							</ListItem>
+							<ListItem className="okr-col3">
+								<Typography>June 30</Typography>
+								<Typography variant="body2">Cycle: Q2, 2020</Typography>
+							</ListItem>
+							<ListItem className="okr-col4">
+								<div className="okr-progress">
+									<OkrProgress />
+								</div>
+								<div className='feedback-menu'>
+									<Feedback />
+								</div>
+							</ListItem>
+						</List>
+						<List component="ul">
+							<ListItem className="okr-col1">
+								<OkrDetails />
+							</ListItem>
+							<ListItem className="okr-col2">
+								<div className="contributors">
+									<Contributors />
+								</div>
+							</ListItem>
+							<ListItem className="okr-col3">
+								<Typography>June 30</Typography>
+								<Typography variant="body2">Cycle: Q2, 2020</Typography>
+							</ListItem>
+							<ListItem className="okr-col4">
+								<div className="okr-progress">
+									<OkrProgress />
+								</div>
+								<div className='feedback-menu'>
+									<Feedback />
+								</div>
+							</ListItem>
+						</List>
 					</div>
 				</div>
 				<div className='feedback-okr-listing'>
@@ -155,12 +244,12 @@ export default function MyGoal(props) {
 							</ExpansionPanel>
 						))
 					) : (
-						<Typography>
-							{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0
-								? 'No Okr Available'
-								: ''}
-						</Typography>
-					)}
+							<Typography>
+								{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0
+									? 'No Okr Available'
+									: ''}
+							</Typography>
+						)}
 				</div>
 			</div>
 		</Fragment>

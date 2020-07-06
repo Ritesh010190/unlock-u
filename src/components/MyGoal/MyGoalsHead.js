@@ -1,25 +1,7 @@
 import React, { Fragment, useRef, useState } from 'react';
-import {
-	Button,
-	Typography,
-	ListItemAvatar,
-	ListItemText,
-	Divider,
-	ListItem,
-	List,
-	makeStyles,
-	Popper,
-	Paper,
-} from '@material-ui/core';
+import { Button, Typography, ListItemAvatar, ListItemText, Divider, ListItem, List, makeStyles, Popper, Paper, } from '@material-ui/core';
 import '../../styles/mygoal.scss';
-import {
-	DownloadIcon,
-	AddIcon,
-	RemoveIcon,
-	CreateObjective,
-	AlignObjectives,
-	ImportPreviousObjective,
-} from '../../config/svg/MyGoalSvg';
+import { DownloadIcon, AddIcon, RemoveIcon, CreateObjective, AlignObjectives, ImportPreviousObjective, } from '../../config/svg/MyGoalSvg';
 import { ObjectiveDrawer } from './ObjectiveDrawer';
 
 const useStyles = makeStyles((theme) => ({

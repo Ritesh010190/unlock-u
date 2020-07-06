@@ -11,17 +11,23 @@ export const KebabIcon = () => (
 export const DownloadIcon = () => (
 	<svg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M9.74999 9.75H11.0925C11.43 9.75 11.595 10.155 11.3625 10.3875L9.26999 12.48C9.11999 12.63 8.88749 12.63 8.73749 12.48L6.64499 10.3875C6.40499 10.155 6.56999 9.75 6.90749 9.75H8.24999V3C8.24999 2.5875 8.58749 2.25 8.99999 2.25C9.41249 2.25 9.74999 2.5875 9.74999 3V9.75ZM3.75 15.75C3.3375 15.75 3 15.4125 3 15C3 14.5875 3.3375 14.25 3.75 14.25H14.25C14.6625 14.25 15 14.5875 15 15C15 15.4125 14.6625 15.75 14.25 15.75H3.75Z'
 			fill='#A1ABB9'
 		/>
 	</svg>
 );
 export const AddIcon = () => (
-	<svg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<path d='M15 9L3 9' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' />
-		<path d='M9 3L9 15' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' />
+	<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M15 9L3 9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+		<path d="M9 3L9 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+	</svg>
+);
+export const FilterIcon = () => (
+	<svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M4.85343 1.89644L3.10344 0.146437C2.90844 -0.0488125 2.59144 -0.0488125 2.39644 0.146437L0.646437 1.89644C0.451188 2.09169 0.451188 2.40819 0.646437 2.60344C0.841437 2.79869 1.15844 2.79869 1.35344 2.60344L2.24994 1.70694V11.4999C2.24994 11.7759 2.47394 11.9999 2.74994 11.9999C3.02594 11.9999 3.24994 11.7759 3.24994 11.4999V1.70694L4.14644 2.60344C4.24393 2.70119 4.37193 2.74994 4.49993 2.74994C4.62793 2.74994 4.75593 2.70119 4.85343 2.60344C5.04868 2.40819 5.04868 2.09169 4.85343 1.89644Z" fill="#A1ABB9" />
+		<path d="M9.35344 9.3965C9.15819 9.20125 8.84169 9.20125 8.64644 9.3965L7.74994 10.293V0.5C7.74994 0.224 7.52594 0 7.24994 0C6.97394 0 6.74994 0.224 6.74994 0.5V10.293L5.85344 9.3965C5.65819 9.20125 5.34144 9.20125 5.14644 9.3965C4.95119 9.59175 4.95119 9.90825 5.14644 10.1035L6.89644 11.8535C6.99419 11.9513 7.12194 12 7.24994 12C7.37794 12 7.50569 11.9513 7.60344 11.8535L9.35344 10.1035C9.54869 9.90825 9.54869 9.59175 9.35344 9.3965Z" fill="#A1ABB9" />
 	</svg>
 );
 
@@ -78,5 +84,10 @@ export const ImportPreviousObjective = () => (
 		<path d='M1 6H16' stroke='#A1ABB9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
 		<path d='M11 1L16 6' stroke='#A1ABB9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
 		<path d='M11 11L16 6' stroke='#A1ABB9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+	</svg>
+);
+export const ContributorAddIcon = () => (
+	<svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M6.9375 3.98047C6.9375 4.53275 7.38522 4.98047 7.9375 4.98047H10.6953C11.2476 4.98047 11.6953 5.42818 11.6953 5.98047V6.03125C11.6953 6.58353 11.2476 7.03125 10.6953 7.03125H7.9375C7.38522 7.03125 6.9375 7.47897 6.9375 8.03125V11.4219C6.9375 11.9742 6.48978 12.4219 5.9375 12.4219H5.75781C5.20553 12.4219 4.75781 11.9742 4.75781 11.4219V8.03125C4.75781 7.47897 4.3101 7.03125 3.75781 7.03125H1C0.447715 7.03125 0 6.58353 0 6.03125V5.98047C0 5.42818 0.447715 4.98047 1 4.98047H3.75781C4.3101 4.98047 4.75781 4.53275 4.75781 3.98047V1C4.75781 0.447715 5.20553 0 5.75781 0H5.9375C6.48978 0 6.9375 0.447715 6.9375 1V3.98047Z" fill="#39A3FA" />
 	</svg>
 );
