@@ -1,0 +1,26 @@
+import React, { Fragment, useState } from 'react';
+import { Slider, Typography } from '@material-ui/core'
+
+export default function OkrProgress() {
+    const [value, setValue] = useState(0);
+
+    const handleSliderChange = (event, newValue) => {
+        setValue(newValue);
+    };
+    const handleNumberChange = (event) => {
+        setValue(event.target.value === '' ? '' : Number(event.target.value));
+    };
+    return (
+        <Fragment>
+            <Typography onChange={handleNumberChange}>{value}%</Typography>
+            <Slider
+                value={typeof value === 'number' ? value : 0}
+                onChange={handleSliderChange}
+                valueLabelDisplay="off"
+                aria-label="Progress Slider"
+                marks={false}
+            />
+            <Typography variant="body2">Not updated yet</Typography>
+        </Fragment>
+    );
+}

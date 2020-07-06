@@ -11,8 +11,8 @@ export const KebabIcon = () => (
 export const DownloadIcon = () => (
 	<svg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M9.74999 9.75H11.0925C11.43 9.75 11.595 10.155 11.3625 10.3875L9.26999 12.48C9.11999 12.63 8.88749 12.63 8.73749 12.48L6.64499 10.3875C6.40499 10.155 6.56999 9.75 6.90749 9.75H8.24999V3C8.24999 2.5875 8.58749 2.25 8.99999 2.25C9.41249 2.25 9.74999 2.5875 9.74999 3V9.75ZM3.75 15.75C3.3375 15.75 3 15.4125 3 15C3 14.5875 3.3375 14.25 3.75 14.25H14.25C14.6625 14.25 15 14.5875 15 15C15 15.4125 14.6625 15.75 14.25 15.75H3.75Z'
 			fill='#A1ABB9'
 		/>
@@ -84,5 +84,10 @@ export const ImportPreviousObjective = () => (
 		<path d='M1 6H16' stroke='#A1ABB9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
 		<path d='M11 1L16 6' stroke='#A1ABB9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
 		<path d='M11 11L16 6' stroke='#A1ABB9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+	</svg>
+);
+export const ContributorAddIcon = () => (
+	<svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M6.9375 3.98047C6.9375 4.53275 7.38522 4.98047 7.9375 4.98047H10.6953C11.2476 4.98047 11.6953 5.42818 11.6953 5.98047V6.03125C11.6953 6.58353 11.2476 7.03125 10.6953 7.03125H7.9375C7.38522 7.03125 6.9375 7.47897 6.9375 8.03125V11.4219C6.9375 11.9742 6.48978 12.4219 5.9375 12.4219H5.75781C5.20553 12.4219 4.75781 11.9742 4.75781 11.4219V8.03125C4.75781 7.47897 4.3101 7.03125 3.75781 7.03125H1C0.447715 7.03125 0 6.58353 0 6.03125V5.98047C0 5.42818 0.447715 4.98047 1 4.98047H3.75781C4.3101 4.98047 4.75781 4.53275 4.75781 3.98047V1C4.75781 0.447715 5.20553 0 5.75781 0H5.9375C6.48978 0 6.9375 0.447715 6.9375 1V3.98047Z" fill="#39A3FA" />
 	</svg>
 );

@@ -45,7 +45,7 @@ const FeedbackMenu = (props) => {
 				{({ TransitionProps, placement }) => (
 					<Grow
 						{...TransitionProps}
-						style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
+						style={{ transformOrigin: placement === 'bottom' ? 'left top' : 'left bottom' }}
 					>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>

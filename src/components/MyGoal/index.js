@@ -8,6 +8,8 @@ import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
 import OkrDetails from './OkrDetails';
+import Contributors from './Contributors';
+import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { FilterIcon } from '../../config/svg/MyGoalSvg';
 
@@ -34,7 +36,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -48,7 +50,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -93,10 +95,6 @@ export default function MyGoal(props) {
 		removeLocalStorageItem('currentUser');
 		props.history.push('/my-goal');
 	};
-
-	function valuetext(value) {
-		return `${value}`;
-	}
 	return (
 		<Fragment>
 			<MyGoalHead {...props} />
@@ -142,23 +140,21 @@ export default function MyGoal(props) {
 								<OkrDetails />
 							</ListItem>
 							<ListItem className="okr-col2">
-								<div className="contributors"><Avatar /></div>
+								<div className="contributors">
+									<Contributors />
+								</div>
 							</ListItem>
 							<ListItem className="okr-col3">
 								<Typography>June 30</Typography>
 								<Typography variant="body2">Cycle: Q2, 2020</Typography>
 							</ListItem>
 							<ListItem className="okr-col4">
-								<Slider
-									defaultValue={30}
-									getAriaValueText={valuetext}
-									aria-labelledby="discrete-slider"
-									valueLabelDisplay="off"
-									step={10}
-									marks={false}
-									min={10}
-									max={100}
-								/>
+								<div className="okr-progress">
+									<OkrProgress />
+								</div>
+								<div className='feedback-menu'>
+									<Feedback />
+								</div>
 							</ListItem>
 						</List>
 						<List component="ul">
@@ -166,23 +162,21 @@ export default function MyGoal(props) {
 								<OkrDetails />
 							</ListItem>
 							<ListItem className="okr-col2">
-								<div className="contributors"><Avatar /></div>
+								<div className="contributors">
+									<Contributors />
+								</div>
 							</ListItem>
 							<ListItem className="okr-col3">
 								<Typography>June 30</Typography>
 								<Typography variant="body2">Cycle: Q2, 2020</Typography>
 							</ListItem>
 							<ListItem className="okr-col4">
-								<Slider
-									defaultValue={30}
-									getAriaValueText={valuetext}
-									aria-labelledby="discrete-slider"
-									valueLabelDisplay="auto"
-									step={10}
-									marks={false}
-									min={10}
-									max={100}
-								/>
+								<div className="okr-progress">
+									<OkrProgress />
+								</div>
+								<div className='feedback-menu'>
+									<Feedback />
+								</div>
 							</ListItem>
 						</List>
 						<List component="ul">
@@ -190,23 +184,21 @@ export default function MyGoal(props) {
 								<OkrDetails />
 							</ListItem>
 							<ListItem className="okr-col2">
-								<div className="contributors"><Avatar /></div>
+								<div className="contributors">
+									<Contributors />
+								</div>
 							</ListItem>
 							<ListItem className="okr-col3">
 								<Typography>June 30</Typography>
 								<Typography variant="body2">Cycle: Q2, 2020</Typography>
 							</ListItem>
 							<ListItem className="okr-col4">
-								<Slider
-									defaultValue={0}
-									getAriaValueText={valuetext}
-									aria-labelledby="discrete-slider"
-									valueLabelDisplay="auto"
-									step={10}
-									marks={false}
-									min={10}
-									max={100}
-								/>
+								<div className="okr-progress">
+									<OkrProgress />
+								</div>
+								<div className='feedback-menu'>
+									<Feedback />
+								</div>
 							</ListItem>
 						</List>
 					</div>
@@ -252,12 +244,12 @@ export default function MyGoal(props) {
 							</ExpansionPanel>
 						))
 					) : (
-						<Typography>
-							{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0
-								? 'No Okr Available'
-								: ''}
-						</Typography>
-					)}
+							<Typography>
+								{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0
+									? 'No Okr Available'
+									: ''}
+							</Typography>
+						)}
 				</div>
 			</div>
 		</Fragment>
