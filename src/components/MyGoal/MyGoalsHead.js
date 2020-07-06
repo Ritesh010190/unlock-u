@@ -1,69 +1,56 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { Button, Typography, ListItemAvatar, ListItemText, Divider, ListItem, List, makeStyles, Popper, Paper, } from '@material-ui/core';
+import { Button, Typography, ListItemAvatar, ListItemText, ListItem, List, Popper, Paper, Grow } from '@material-ui/core';
 import '../../styles/mygoal.scss';
 import { DownloadIcon, AddIcon, RemoveIcon, CreateObjective, AlignObjectives, ImportPreviousObjective, } from '../../config/svg/MyGoalSvg';
 import { ObjectiveDrawer } from './ObjectiveDrawer';
 
-const useStyles = makeStyles((theme) => ({
-	root: {
-		width: '100%',
-		maxWidth: '300px',
-		backgroundColor: theme.palette.background.paper,
-	},
-	inline: {
-		display: 'inline',
-	},
-}));
 
 const OkrItemLists = (props) => {
-	const classes = useStyles();
 
 	return (
-		<List className={classes.root}>
-			<ListItem alignItems='flex-start' onClick={(e) => props.openDrawer(e)}>
+		<List>
+			<ListItem onClick={(e) => props.openDrawer(e)}>
 				<ListItemAvatar>
 					<AlignObjectives />
 				</ListItemAvatar>
 				<ListItemText
 					primary='Align to Objectives'
 					secondary={
-						<React.Fragment>
-							<Typography component='span' variant='body2' className={classes.inline} color='textPrimary'>
+						<Fragment>
+							<Typography component='span' variant='body2' color='textPrimary'>
 								Align to Objectives
 							</Typography>
-						</React.Fragment>
+						</Fragment>
 					}
 				/>
 			</ListItem>
-			<Divider variant='fullWidth' component='li' />
-			<ListItem alignItems='flex-start' onClick={(e) => props.openDrawer(e)}>
+			<ListItem onClick={(e) => props.openDrawer(e)}>
 				<ListItemAvatar>
 					<CreateObjective />
 				</ListItemAvatar>
 				<ListItemText
 					primary='	Create New Objective'
 					secondary={
-						<React.Fragment>
-							<Typography component='span' variant='body2' className={classes.inline} color='textPrimary'>
+						<Fragment>
+							<Typography component='span' variant='body2' color='textPrimary'>
 								Create New Objective
 							</Typography>
-						</React.Fragment>
+						</Fragment>
 					}
 				/>
 			</ListItem>
-			<Divider variant='fullWidth' component='li' />
-			<ListItem alignItems='flex-start' onClick={(e) => props.openDrawer(e)}>
+			<ListItem onClick={(e) => props.openDrawer(e)}>
 				<ListItemAvatar>
 					<ImportPreviousObjective />
 				</ListItemAvatar>
 				<ListItemText
 					primary='Import Previous Objectives'
 					secondary={
-						<React.Fragment>
-							<Typography component='span' variant='body2' className={classes.inline} color='textPrimary'>
+						<Fragment>
+							<Typography component='span' variant='body2' color='textPrimary'>
 								Import Previous Objectives
 							</Typography>
-						</React.Fragment>
+						</Fragment>
 					}
 				/>
 			</ListItem>
@@ -120,13 +107,19 @@ export default function MyGoalHead(props) {
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button>
-					<Button aria-describedby={id} className='add-btn' color='primary' ref={anchorRef} onClick={handleToggle}>
-						{open ? <RemoveIcon /> : <AddIcon />}
+					<Button aria-describedby={id} className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
+						<AddIcon />
 					</Button>
-					<Popper id={id} open={open} anchorEl={anchorEl} placement={'bottom-end'} transition>
-						<Paper>
-							<OkrItemLists openDrawer={openDrawer} />
-						</Paper>
+					<Popper className="my-goal-actions" id={id} open={open} anchorEl={anchorEl} placement={'bottom-end'} transition>
+						{({ TransitionProps }) => (
+							<Grow
+								{...TransitionProps}
+							>
+								<Paper>
+									<OkrItemLists openDrawer={openDrawer} />
+								</Paper>
+							</Grow>
+						)}
 					</Popper>
 				</div>
 			</div>
