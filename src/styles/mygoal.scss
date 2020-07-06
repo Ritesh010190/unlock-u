@@ -164,3 +164,29 @@
         }
     }
 }
+.my-goal-actions{
+    max-width: 350px;
+    width:100%;
+    .MuiPaper-root{
+        margin-top:0.5em;
+        @include border-radius(6px);
+        box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+        overflow: hidden;
+    }
+    ul{
+        padding:0;
+        li{
+            cursor:pointer;
+            border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+            .MuiListItemAvatar-root{
+                min-width: 3.25em;
+            }
+            &:last-child{
+                border-bottom: none;
+            }
+            &:hover{
+                background: $color1Light1;
+            }
+        }
+    }    
+}
