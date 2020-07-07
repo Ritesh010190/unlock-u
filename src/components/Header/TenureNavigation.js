@@ -14,6 +14,10 @@ import {
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
 import { getTenure } from '../../config/utils';
 
+
+import { useHistory } from 'react-router-dom';
+import { MY_GOAL } from '../../config/app-url';
+
 const tenures = getTenure();
 
 const TenureStepper = (props) => {
@@ -60,6 +64,7 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
+	const history = useHistory();
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState(tenures.yearQuarterList);
@@ -74,11 +79,12 @@ export default function TenureNavigation(props) {
 		setOpenTenureList(false);
 	};
 
-	const redirectTo = (id) => {
+	const redirectTo = (id, label) => {
+		localStorage.setItem('selectedTenure', label);
 		handleDrawerClose();
 		setExpanded(false);
 		updateStepper(id);
-
+		history.push(`${MY_GOAL}`);
 	};
 
 	const updateStepper = (id) => {
@@ -125,7 +131,7 @@ export default function TenureNavigation(props) {
 											{Object.values(keys).map((quarter, idx) =>
 												quarter.map((data) => (
 													<ListItem button>
-														<ListItemText primary={data.label} onClick={() => redirectTo(data.id)} />
+														<ListItemText primary={data.label} onClick={() => redirectTo(data.id, data.label)} />
 													</ListItem>
 												))
 											)}

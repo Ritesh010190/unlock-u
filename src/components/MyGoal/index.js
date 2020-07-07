@@ -19,8 +19,11 @@ export default function MyGoal(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
-	let { quarter, currentYear } = getQuarterStartEnd();
 	const [expanded, setExpanded] = useState('panel1');
+	let { quarter, currentYear } = getQuarterStartEnd();
+	const selectedSession = localStorage.getItem('selectedTenure');
+    const selectedYear = selectedSession ? parseInt(selectedSession.slice(3)) : currentYear;
+    const selectedQuarter = selectedSession ? parseInt(selectedSession.slice(1, 2)) : quarter;
 
 	const handleChange = (panel) => (event, newExpanded) => {
 		setExpanded(newExpanded ? panel : false);
@@ -81,12 +84,11 @@ export default function MyGoal(props) {
 
 	/** fetch Okr */
 	const fetchOkr = () => {
-		//
 		if (!currentUser && userDetail && userDetail.employeeId) {
-			const data = `empId=${userDetail.employeeId}&quarter=${quarter}&year=${currentYear}`;
+			const data = `empId=${userDetail.employeeId}&quarter=${selectedQuarter}&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId) {
-			const data = `empId=${currentUser.employeeId}&quarter=${quarter}&year=${currentYear}`;
+			const data = `empId=${currentUser.employeeId}&quarter=${selectedQuarter}&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		}
 	};
