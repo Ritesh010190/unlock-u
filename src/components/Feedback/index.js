@@ -81,7 +81,7 @@ export default function Feedback(props) {
 			handleFeedbackClose();
 		}
 		return () => {
-			resetFeedback();
+			//resetFeedback();
 		};
 	}, [giveFeedbackStatus, askFeedbackStatus]);
 
