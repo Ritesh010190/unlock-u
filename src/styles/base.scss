@@ -280,6 +280,17 @@ body {
       background: $backgroundColor1;
     }
   }
+  .filter-btn{
+    min-width:auto;
+    width: 32px;
+    height: 32px;
+    background: $backgroundColor1;
+    @include border-radius(100%);
+    border:1px solid $color2Light4;
+    &:hover{
+      background: $backgroundColor1;
+    }
+  }
   .add-btn2{
     min-width:auto;
     width: 30px;

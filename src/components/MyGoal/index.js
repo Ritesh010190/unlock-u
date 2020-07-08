@@ -11,7 +11,7 @@ import OkrDetails from './OkrDetails';
 import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
-import { FilterIcon } from '../../config/svg/MyGoalSvg';
+import { SortIcon } from '../../config/svg/MyGoalSvg';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -22,8 +22,8 @@ export default function MyGoal(props) {
 	const [expanded, setExpanded] = useState('panel1');
 	let { quarter, currentYear } = getQuarterStartEnd();
 	const selectedSession = localStorage.getItem('selectedTenure');
-    const selectedYear = selectedSession ? parseInt(selectedSession.slice(3)) : currentYear;
-    const selectedQuarter = selectedSession ? parseInt(selectedSession.slice(1, 2)) : quarter;
+	const selectedYear = selectedSession ? parseInt(selectedSession.slice(3)) : currentYear;
+	const selectedQuarter = selectedSession ? parseInt(selectedSession.slice(1, 2)) : quarter;
 
 	const handleChange = (panel) => (event, newExpanded) => {
 		setExpanded(newExpanded ? panel : false);
@@ -129,10 +129,10 @@ export default function MyGoal(props) {
 								<Typography variant="">Contributor(s)</Typography>
 							</ListItem>
 							<ListItem className="okr-col3">
-								<Typography variant="">Due date<FilterIcon /></Typography>
+								<Typography variant="">Due date<SortIcon /></Typography>
 							</ListItem>
 							<ListItem className="okr-col4">
-								<Typography variant="">Progress<FilterIcon /></Typography>
+								<Typography variant="">Progress<SortIcon /></Typography>
 							</ListItem>
 						</List>
 					</div>

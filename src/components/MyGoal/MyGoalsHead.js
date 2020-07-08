@@ -1,7 +1,7 @@
 import React, { Fragment, useRef, useState } from 'react';
 import { Button, Typography, ListItemAvatar, ListItemText, ListItem, List, Popper, Paper, Grow } from '@material-ui/core';
 import '../../styles/mygoal.scss';
-import { DownloadIcon, AddIcon, RemoveIcon, CreateObjective, AlignObjectives, ImportPreviousObjective, } from '../../config/svg/MyGoalSvg';
+import { DownloadIcon, AddIcon, RemoveIcon, CreateObjective, AlignObjectives, ImportPreviousObjective, FilterIcon, ArrowIcon } from '../../config/svg/MyGoalSvg';
 import { ObjectiveDrawer } from './ObjectiveDrawer';
 
 
@@ -98,9 +98,29 @@ export default function MyGoalHead(props) {
 	return (
 		<Fragment>
 			<div className={getClass()}>
-				<div className=''>
+				<div className='goal-head-info'>
 					{listOkrResult.okrRequests && listOkrResult.okrRequests.length > 0 && (
-						<Typography variant='h2'>My Goals</Typography>
+						<Fragment>
+							<div className="goal-head-title">
+								<Typography variant='h2'>My Goals</Typography>
+								<List className="">
+									<ListItem>
+										<ListItemText>
+											<Typography>Objectives <span>5</span></Typography>
+										</ListItemText>
+									</ListItem>
+									<ListItem>
+										<ListItemText><Typography>Key Results <span>15</span></Typography></ListItemText>
+									</ListItem>
+								</List>
+							</div>
+							<div className="goal-head-link">
+								<a href="#"><ArrowIcon /> Expand All</a>
+								<Button className='filter-btn' color='primary'>
+									<FilterIcon />
+								</Button>
+							</div>
+						</Fragment>
 					)}
 				</div>
 				<div className='goal-head-action'>
