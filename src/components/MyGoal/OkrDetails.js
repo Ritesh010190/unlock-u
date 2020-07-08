@@ -5,6 +5,7 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 export default function OkrDetails() {
     const [checked, setChecked] = useState(false);
     const handleChange = () => {
+        alert('Hi');
         setChecked((prev) => !prev);
     };
     return (
