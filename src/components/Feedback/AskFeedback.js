@@ -151,13 +151,13 @@ export default function AskFeedback(props) {
 			)}
 			<div className='feedback-body' id='custom-scroll'>
 				<div className='feedback-body-inner'>
-					<div className='feedback-objective'>
+					<div className='okr-objective'>
 						<Typography variant='body2' component='span'>
 							{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
 						</Typography>
 						<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
 					</div>
-					<div className='feedback-keys-list'>
+					<div className='okr-keys'>
 						{type === 'okr' ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
@@ -174,15 +174,15 @@ export default function AskFeedback(props) {
 								</Collapse>
 							</Fragment>
 						) : (
-							<List>
-								<ListItem>
-									<ListItemText
-										className='active-key'
-										primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-									/>
-								</ListItem>
-							</List>
-						)}
+								<List>
+									<ListItem>
+										<ListItemText
+											className='active-key'
+											primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
+										/>
+									</ListItem>
+								</List>
+							)}
 					</div>
 					<div className='feedback-form-area'>
 						<form className='feedback-form' noValidate autoComplete='off'>
@@ -197,8 +197,8 @@ export default function AskFeedback(props) {
 											{'Please select employee'}
 										</Typography>
 									) : (
-										''
-									)}
+											''
+										)}
 								</FormControl>
 							)}
 							<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>

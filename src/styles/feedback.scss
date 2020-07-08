@@ -36,10 +36,10 @@
   }
 }
 .feedback-menu-list{
+  margin-right:1.65em;
   .MuiPaper-elevation1{
     box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
     border-radius: 6px;
-    overflow: hidden;
     ul{
       padding:0;
       li{
@@ -80,7 +80,7 @@
     .feedback-body-inner{
       padding:0 7%;
     }
-    .feedback-objective{
+    .okr-objective{
       padding-bottom: 0.5em;
       .MuiTypography-body2{
         padding-bottom: 0.5em;
@@ -90,7 +90,7 @@
         color: $color5;
       }      
     }
-    .feedback-keys-list{
+    .okr-keys{
       padding-bottom: 3em;
       .btn3{
         svg{

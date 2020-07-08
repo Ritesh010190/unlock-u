@@ -41,11 +41,10 @@ const FeedbackMenu = (props) => {
 			>
 				<KebabIcon />
 			</IconButton>
-			<Popper className='feedback-menu-list' open={open} anchorEl={anchorRef.current} transition>
-				{({ TransitionProps, placement }) => (
+			<Popper className='feedback-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
+				{({ TransitionProps }) => (
 					<Grow
 						{...TransitionProps}
-						style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}
 					>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
@@ -80,7 +79,7 @@ export default function Feedback(props) {
 			handleFeedbackClose();
 		}
 		return () => {
-			resetFeedback();
+			//resetFeedback();
 		};
 	}, [giveFeedbackStatus, askFeedbackStatus]);
 

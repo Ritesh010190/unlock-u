@@ -19,6 +19,10 @@ $backgroundColor1: #ffffff;
 $backgroundColor2: #eef5ff;
 $backgroundColor3: #E1F1FE;
 $backgroundColor4: #FFE3E3;
+$backgroundColor5: #EEEEEE;
+$backgroundColor6: #FA0000;
+$backgroundColor7: #FF9C07;
+$backgroundColor8: #09CC8C;
 
 $fontFamily: 'Roboto', sans-serif;
 $fontWeight: normal;
@@ -256,6 +260,14 @@ body {
     &:hover{
       background: $color1;
     }
+    svg{
+      transition: 0.5s all;
+    }
+    &.active{
+      svg{
+        transform: rotate(45deg);
+      }
+    }
   }
   .download-btn{
     min-width:auto;
@@ -263,10 +275,20 @@ body {
     height: 40px;
     background: $backgroundColor1;
     @include border-radius(100%);
-    box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
     border:1px solid $color2Light4;
     &:hover{
       background: $backgroundColor1;
+    }
+  }
+  .add-btn2{
+    min-width:auto;
+    width: 30px;
+    height: 30px;
+    background: $backgroundColor3;
+    @include border-radius(100%);
+    box-shadow: none;
+    &:hover{
+      background: $backgroundColor3;
     }
   }
   .MuiAvatar-colorDefault{
@@ -299,6 +321,7 @@ body {
   }
 }
 .wrapper{
+  min-height: 100vh;
   max-height: 100vh;
   padding-bottom: 3em;
   overflow:hidden;
