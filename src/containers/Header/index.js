@@ -10,6 +10,7 @@ import {
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import { updateRoute, showLoader, updatePage } from '../../action/common';
+import { getObjectiveList } from '../../action/myGoal';
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
@@ -52,6 +53,7 @@ const mapDispatchToProps = (dispatch) =>
 			readAlerts,
 			resetNotification,
 			updatePage,
+			getObjectiveList,
 		},
 		dispatch
 	);

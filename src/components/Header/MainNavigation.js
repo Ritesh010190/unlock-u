@@ -26,7 +26,9 @@ export default function MainNavigation(props) {
 				className={`home ${currentRoute === HOME ? 'active' : ''}`}
 				onClick={(e) => updateCurrentRoute(e, HOME)}
 			>
-				<Link><HomeIcon /></Link>
+				<Link>
+					<HomeIcon />
+				</Link>
 			</MenuItem>
 			<MenuItem className={currentRoute === MY_GOAL ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
 				<Link>My Goals</Link>

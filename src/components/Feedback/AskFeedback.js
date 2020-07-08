@@ -17,7 +17,7 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import LinearLoader from '../Common/Loader';
 
 export default function AskFeedback(props) {
-	const { isAskFeedback, objective, type, id } = props;
+	const { isAskFeedback, objective, type, id, requestOneOnOne, askFeedbackStatus, giveFeedbackStatus } = props;
 	const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
 
 	const [checked, setChecked] = useState(false);
@@ -29,16 +29,32 @@ export default function AskFeedback(props) {
 	});
 
 	useEffect(() => {
-		if (props.askFeedbackStatus === 'success' || props.askFeedbackStatus === 'error') {
+		if (isAskFeedback) {
+			setFormData({
+				...formData,
+				message:
+					'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+			});
+		} else if (requestOneOnOne) {
+			setFormData({
+				...formData,
+				message: 'I would appreciate your time for 1 to 1.',
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isAskFeedback, requestOneOnOne]);
+
+	useEffect(() => {
+		if (askFeedbackStatus === 'success' || askFeedbackStatus === 'error') {
 			setLoader(false);
 			// props.handleFeedbackClose(event);
-		} else if (props.giveFeedbackStatus === 'success' || props.giveFeedbackStatus === 'error') {
+		} else if (giveFeedbackStatus === 'success' || giveFeedbackStatus === 'error') {
 			setLoader(false);
 			// props.handleFeedbackClose(event);
-		} else if (props.askFeedbackStatus === 'pending' || props.giveFeedbackStatus === 'pending') {
+		} else if (askFeedbackStatus === 'pending' || giveFeedbackStatus === 'pending') {
 			setLoader(true);
 		}
-	}, [props]);
+	}, [askFeedbackStatus, giveFeedbackStatus]);
 
 	const handleChange = () => {
 		setChecked((prev) => !prev);
@@ -63,12 +79,12 @@ export default function AskFeedback(props) {
 			props.handleFeedbackClose(event);
 		} else {
 			if (formData.message.trim() !== '') {
-				feedbackRequest();
+				feedbackRequest(event);
 			}
 		}
 	};
 
-	const feedbackRequest = () => {
+	const feedbackRequest = (e) => {
 		const feedbackOnTypeId = type === 'okr' ? 1 : 2;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (userDetail) {
@@ -84,6 +100,8 @@ export default function AskFeedback(props) {
 					};
 					props.askFeedback(feedbackAsk);
 				}
+			} else if (requestOneOnOne) {
+				props.handleRequestOnToOne(e);
 			} else {
 				if (getLocalStorageItem('currentUser')) {
 					const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
@@ -122,7 +140,11 @@ export default function AskFeedback(props) {
 	return (
 		<div className='feedback-action-area' onClick={handleEvent}>
 			<div className='feedback-head'>
-				<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
+				{!requestOneOnOne ? (
+					<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
+				) : (
+					<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+				)}
 			</div>
 			{loader && (
 				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
@@ -131,7 +153,7 @@ export default function AskFeedback(props) {
 				<div className='feedback-body-inner'>
 					<div className='okr-objective'>
 						<Typography variant='body2' component='span'>
-							{objective.type === 2 ? 'Organizational' : 'Aspirational'}
+							{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
 						</Typography>
 						<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
 					</div>
@@ -164,10 +186,10 @@ export default function AskFeedback(props) {
 					</div>
 					<div className='feedback-form-area'>
 						<form className='feedback-form' noValidate autoComplete='off'>
-							{isAskFeedback && (
+							{(isAskFeedback || requestOneOnOne) && (
 								<FormControl className='feedback-employee-search' variant='outlined'>
 									<InputLabel shrink for='ask-feedback-from' margin={10}>
-										Who are you asking feedback from?
+										{isAskFeedback ? 'Who are you asking feedback from?' : 'With whom you want to set 1 to 1?'}
 									</InputLabel>
 									<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
 									{!formData.selectedUser && formData.submit ? (

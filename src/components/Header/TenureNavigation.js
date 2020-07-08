@@ -13,10 +13,8 @@ import {
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
 import { getTenure } from '../../config/utils';
-
-
-import { useHistory } from 'react-router-dom';
 import { MY_GOAL } from '../../config/app-url';
+import { useHistory } from 'react-router-dom';
 
 const tenures = getTenure();
 
@@ -68,6 +66,8 @@ export default function TenureNavigation(props) {
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState(tenures.yearQuarterList);
+	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	const handleTenureList = () => {
 		setOpenTenureList(true);
@@ -79,15 +79,14 @@ export default function TenureNavigation(props) {
 		setOpenTenureList(false);
 	};
 
-	const redirectTo = (id, label) => {
-		localStorage.setItem('selectedTenure', label);
+	const redirectTo = (id, quarterData) => {
+		console.log(quarterData);
 		handleDrawerClose();
 		setExpanded(false);
-		updateStepper(id);
-		history.push(`${MY_GOAL}`);
+		updateStepper(id, quarterData);
 	};
 
-	const updateStepper = (id) => {
+	const updateStepper = (id, quarterData) => {
 		const updatedStepper = stepper.map((data) => {
 			if (parseInt(data.id) === parseInt(id)) {
 				data.active = true;
@@ -97,6 +96,8 @@ export default function TenureNavigation(props) {
 			return data;
 		});
 		setStepper(updatedStepper);
+		history.push(MY_GOAL);
+		props.updateRoute(MY_GOAL);
 	};
 
 	const { groupByYear } = tenures;
@@ -115,10 +116,7 @@ export default function TenureNavigation(props) {
 					{groupByYear &&
 						groupByYear.map((keys, idx) => {
 							return (
-								<ExpansionPanel 
-									key={`navigation-${idx}`}
-									expanded={expanded === keys} 
-									onChange={handleChange(keys)}>
+								<ExpansionPanel key={`navigation-${idx}`} expanded={expanded === keys} onChange={handleChange(keys)}>
 									<ExpansionPanelSummary
 										expandIcon={<RightArrowIcon />}
 										aria-controls='panel1a-content'
@@ -131,7 +129,7 @@ export default function TenureNavigation(props) {
 											{Object.values(keys).map((quarter, idx) =>
 												quarter.map((data) => (
 													<ListItem button>
-														<ListItemText primary={data.label} onClick={() => redirectTo(data.id, data.label)} />
+														<ListItemText primary={data.label} onClick={() => redirectTo(data.id, data)} />
 													</ListItem>
 												))
 											)}
