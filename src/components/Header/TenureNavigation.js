@@ -16,10 +16,6 @@ import { getTenure } from '../../config/utils';
 import { MY_GOAL } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 
-
-import { useHistory } from 'react-router-dom';
-import { MY_GOAL } from '../../config/app-url';
-
 const tenures = getTenure();
 
 const TenureStepper = (props) => {
@@ -70,7 +66,6 @@ export default function TenureNavigation(props) {
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState(tenures.yearQuarterList);
-	const history = useHistory();
 	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
