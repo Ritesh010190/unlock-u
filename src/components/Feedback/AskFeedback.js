@@ -139,12 +139,12 @@ export default function AskFeedback(props) {
 
 	return (
 		<div className='feedback-action-area' onClick={handleEvent}>
-			<div className='feedback-head'>
+			<div className='drawer-head'>
 				{!requestOneOnOne ? (
 					<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 				) : (
-					<Typography variant='h4'>{'Request 1 to 1'}</Typography>
-				)}
+						<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+					)}
 			</div>
 			{loader && (
 				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
