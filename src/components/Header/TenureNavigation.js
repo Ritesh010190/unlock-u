@@ -79,11 +79,13 @@ export default function TenureNavigation(props) {
 		setOpenTenureList(false);
 	};
 
+
 	const redirectTo = (id, quarterData) => {
-		console.log(quarterData);
+		localStorage.setItem('selectedTenure', quarterData.label);
 		handleDrawerClose();
 		setExpanded(false);
 		updateStepper(id, quarterData);
+		history.push(`${MY_GOAL}`);
 	};
 
 	const updateStepper = (id, quarterData) => {
