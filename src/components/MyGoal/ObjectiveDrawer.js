@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Drawer, IconButton, Typography, FormControl, TextField, InputLabel, ButtonGroup, Button } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+import { MuiPickersUtilsProvider, KeyboardDatePicker, } from '@material-ui/pickers';
+import DateFnsUtils from '@date-io/date-fns';
 
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
+	const [selectedDate, setSelectedDate] = useState(new Date('2020-07-09T21:11:54'));
+
+	const handleDateChange = (date) => {
+		setSelectedDate(date);
+	};
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
 			<IconButton className='drawer-close-btn' onClick={handleDrawerClose}>
@@ -31,14 +38,16 @@ export const ObjectiveDrawer = (props) => {
 									className="objective-description"
 									id="obj-description"
 									label="Objective Description"
-									placeholder="Type your description here..."
+									placeholder='Type your description here...'
+									multiline
+									rows={3}
 									fullWidth
 									InputLabelProps={{
 										shrink: true,
 									}}
 								/>
 								<FormControl className="objective-cycle" variant='outlined' style={{ width: '100%' }}>
-									<InputLabel shrink for='obj-cycle' margin={10}>
+									<InputLabel shrink htmlFor='obj-cycle'>
 										Objective Cycle
 									</InputLabel>
 									<ButtonGroup color="primary" aria-label="outlined primary button group">
@@ -49,29 +58,35 @@ export const ObjectiveDrawer = (props) => {
 									</ButtonGroup>
 								</FormControl>
 								<div className="due-date">
-									<TextField
-										id="date"
-										label="Start Date"
-										type="date"
-										defaultValue="2020-06-01"
-										className="start-date"
-										InputLabelProps={{
-											shrink: true,
-										}}
-									/>
-									<TextField
-										id="date"
-										label="End Date"
-										type="date"
-										defaultValue="2020-09-30"
-										className="end-date"
-										InputLabelProps={{
-											shrink: true,
-										}}
-									/>
+									<MuiPickersUtilsProvider utils={DateFnsUtils}>
+										<KeyboardDatePicker
+											disableToolbar
+											variant="inline"
+											format="MM/dd/yyyy"
+											id="start-date"
+											label="Start Date"
+											value={selectedDate}
+											onChange={handleDateChange}
+											KeyboardButtonProps={{
+												'aria-label': 'change date',
+											}}
+										/>
+										<KeyboardDatePicker
+											disableToolbar
+											variant="inline"
+											format="MM/dd/yyyy"
+											id="end-date"
+											label="End Date"
+											value={selectedDate}
+											onChange={handleDateChange}
+											KeyboardButtonProps={{
+												'aria-label': 'change date',
+											}}
+										/>
+									</MuiPickersUtilsProvider>
 								</div>
 								<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-									<InputLabel shrink for='employee-search' margin={10}>
+									<InputLabel shrink htmlFor='employee-search'>
 										{'Assign a Contributor(s)'}
 									</InputLabel>
 								</FormControl>
