@@ -234,7 +234,7 @@ export default function ViewFeedback(props) {
 												))}
 												{showCommentForm ? (
 													<form
-														className='feedback-form'
+														className='okr-form'
 														onSubmit={(e) => submitComment(e, 1)}
 														noValidate
 														autoComplete='off'
@@ -272,7 +272,7 @@ export default function ViewFeedback(props) {
 																}
 															/>
 														</ListItem>
-														<div className='feedback-form-action'>
+														<div className='okr-form-action'>
 															<Button className='submitBtn btn1' type='submit' color='primary'>
 																Send
 															</Button>
@@ -282,7 +282,7 @@ export default function ViewFeedback(props) {
 														</div>
 													</form>
 												) : (
-														<div className='feedback-form-action'>
+														<div className='okr-form-action'>
 															<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
 																Reply
 														</Button>

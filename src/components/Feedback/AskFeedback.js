@@ -185,7 +185,7 @@ export default function AskFeedback(props) {
 							)}
 					</div>
 					<div className='okr-drawer-form-area'>
-						<form className='feedback-form' noValidate autoComplete='off'>
+						<form className='okr-form' noValidate autoComplete='off'>
 							{(isAskFeedback || requestOneOnOne) && (
 								<FormControl className='feedback-employee-search' variant='outlined'>
 									<InputLabel shrink for='ask-feedback-from' margin={10}>
@@ -215,7 +215,7 @@ export default function AskFeedback(props) {
 									helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
 								/>
 							</FormControl>
-							<div className='feedback-form-action'>
+							<div className='okr-form-action'>
 								<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
 									Send
 								</Button>

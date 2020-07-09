@@ -1,5 +1,5 @@
 import React from 'react';
-import { Drawer, IconButton, Typography, FormControl, InputLabel } from '@material-ui/core';
+import { Drawer, IconButton, Typography, FormControl, TextField } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 
 export const ObjectiveDrawer = (props) => {
@@ -16,11 +16,17 @@ export const ObjectiveDrawer = (props) => {
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
-							<form className='create-okr-form' noValidate autoComplete='off'>
-								<FormControl>
-									<InputLabel shrink for='objective-name' margin={10}>
-										{'Objective Name'}
-									</InputLabel>
+							<form className='okr-form' noValidate autoComplete='off'>
+								<FormControl className="create-objective" variant='outlined' style={{ width: '100%' }}>
+									<TextField
+										id="standard-full-width"
+										label="Objective Name"
+										placeholder="Type Objective Name..."
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+									/>
 								</FormControl>
 							</form>
 						</div>
