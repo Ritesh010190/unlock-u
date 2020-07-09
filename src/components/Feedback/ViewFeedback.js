@@ -115,14 +115,14 @@ export default function ViewFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area' onClick={handleEvent}>
+		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
 				<Typography variant='h4'>Received/View Feedback</Typography>
 			</div>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
-			<div className='feedback-body' id='custom-scroll'>
-				<div className='feedback-body-inner'>
+			<div className='okr-drawer-content' id='custom-scroll'>
+				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
 						<Typography variant='body2' component='span'>
 							{objective.type === 2 ? 'Organizational' : 'Aspirational'}

@@ -67,18 +67,18 @@
   min-height: 63px;
   border-bottom:1px solid $color2Light1;
 }
-.feedback-action-area{
+.okr-drawer-area{
   background-image: url(../images/feedback-bg1.svg);
   background-repeat: repeat-x;
   background-position: center bottom;
   
-  .feedback-body{
+  .okr-drawer-content{
     overflow-y: auto;
     min-height: calc(100vh - 64px);
     max-height: calc(100vh - 64px);
     margin: 1.5em 3%;
     padding-bottom: 5em;
-    .feedback-body-inner{
+    .okr-drawer-content-inner{
       padding:0 7%;
     }
     .okr-objective{
@@ -139,7 +139,7 @@
         }
       }
     }
-    .feedback-form-area{
+    .okr-drawer-form-area{
       .feedback-form{
         .feedback-employee-search{
           width:100%;
