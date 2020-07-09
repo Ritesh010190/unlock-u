@@ -116,14 +116,14 @@ export default function ViewFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area' onClick={handleEvent}>
+		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
 				<Typography variant='h4'>Received/View Feedback</Typography>
 			</div>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
-			<div className='feedback-body' id='custom-scroll'>
-				<div className='feedback-body-inner'>
+			<div className='okr-drawer-content' id='custom-scroll'>
+				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
 						<Typography variant='body2' component='span'>
 							{objective.type === 2 ? 'Organizational' : 'Aspirational'}
@@ -235,7 +235,7 @@ export default function ViewFeedback(props) {
 												))}
 												{showCommentForm ? (
 													<form
-														className='feedback-form'
+														className='okr-form'
 														onSubmit={(e) => submitComment(e, 1)}
 														noValidate
 														autoComplete='off'
@@ -273,7 +273,7 @@ export default function ViewFeedback(props) {
 																}
 															/>
 														</ListItem>
-														<div className='feedback-form-action'>
+														<div className='okr-form-action'>
 															<Button className='submitBtn btn1' type='submit' color='primary'>
 																Send
 															</Button>
@@ -283,9 +283,9 @@ export default function ViewFeedback(props) {
 														</div>
 													</form>
 												) : (
-													<div className='feedback-form-action'>
-														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
-															Reply
+														<div className='okr-form-action'>
+															<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
+																Reply
 														</Button>
 														<Button
 															className='request-btn btn4'

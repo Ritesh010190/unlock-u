@@ -140,7 +140,7 @@ export default function AskFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area' onClick={handleEvent}>
+		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
 				{!requestOneOnOne ? (
 					<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
@@ -151,8 +151,8 @@ export default function AskFeedback(props) {
 			{loader && (
 				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
 			)}
-			<div className='feedback-body' id='custom-scroll'>
-				<div className='feedback-body-inner'>
+			<div className='okr-drawer-content' id='custom-scroll'>
+				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
 						<Typography variant='body2' component='span'>
 							{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
@@ -186,8 +186,8 @@ export default function AskFeedback(props) {
 							</List>
 						)}
 					</div>
-					<div className='feedback-form-area'>
-						<form className='feedback-form' noValidate autoComplete='off'>
+					<div className='okr-drawer-form-area'>
+						<form className='okr-form' noValidate autoComplete='off'>
 							{(isAskFeedback || requestOneOnOne) && (
 								<FormControl className='feedback-employee-search' variant='outlined'>
 									<InputLabel shrink for='ask-feedback-from' margin={10}>
@@ -217,7 +217,7 @@ export default function AskFeedback(props) {
 									helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
 								/>
 							</FormControl>
-							<div className='feedback-form-action'>
+							<div className='okr-form-action'>
 								<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
 									Send
 								</Button>
