@@ -237,18 +237,21 @@
 .okr-drawer{
     z-index: 9990!important;
     .MuiDrawer-paper{
-      overflow: inherit;
-      width: 65%;
+        overflow: inherit;
+        width: 65%;
     }
-  }
-  .drawer-head{
+}
+.drawer-head{
     @include flex;
     align-items: center;
     padding: 0 10%;
     min-height: 63px;
     border-bottom:1px solid $color2Light1;
-  }
-  .okr-drawer-area{
+    h4{
+        color: $color5!important;
+    }
+}
+.okr-drawer-area{
     background-image: url(../images/feedback-bg1.svg);
     background-repeat: repeat-x;
     background-position: center bottom;    
@@ -326,6 +329,9 @@
             width:100%;
             padding-bottom: 3em;
           }
+          .MuiFormControl-root{
+              padding-bottom:3em;
+          }
           .MuiFormLabel-root{
             position: static;
             font-size: $textSize3;
@@ -368,11 +374,33 @@
             }
             input,textarea{
               border-bottom: 1px solid $color2Light1;
-              padding: 0 1.25em;
+              padding: 0.5em 1.25em;
             }
           }
           .okr-form-action{
             padding-top: 2em;
+          }
+          .objective-cycle{
+              button{
+                  text-transform: none;
+                  border: 1px solid $color2Light1;
+                  min-width: 8em;
+                  padding: 0.5em 2em;
+                  &:hover{
+                    background: $color1Light1;
+                  }
+              }
+          }
+          .due-date{
+              .MuiFormControl-root{
+                  margin-right:4em;
+                  &.end-date{
+                      margin-right: 0;
+                  }
+                  input{
+                      padding: 0.5em 0;
+                  }
+              }
           }
         }
       }
