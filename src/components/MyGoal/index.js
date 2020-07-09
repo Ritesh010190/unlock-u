@@ -1,6 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, Link, List, ListItem, Avatar, Slider } from '@material-ui/core';
+import {
+	Typography,
+	ExpansionPanel,
+	ExpansionPanelSummary,
+	ExpansionPanelDetails,
+	Link,
+	List,
+	ListItem,
+	Avatar,
+	Slider,
+} from '@material-ui/core';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/feedback.scss';
@@ -39,7 +49,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -53,7 +63,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -81,11 +91,11 @@ export default function MyGoal(props) {
 		};
 	}, [props.history.location]);
 
-	useEffect (() => {
+	useEffect(() => {
 		if (props.listOkrSuccess) {
 			console.log('listOkrResult', props.listOkrResult);
 		}
-	}, [props.listOkrSuccess])
+	}, [props.listOkrSuccess]);
 
 	/** fetch Okr */
 	const fetchOkr = () => {
@@ -119,43 +129,56 @@ export default function MyGoal(props) {
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
 					props.listOkrResult.okrRequests.map((okr) => (
-						<div className="my-goal-content-area">
-							<div className="okr-listing-head">
-								<List component="ul">
-									<ListItem className="okr-col1">
-										<Typography variant="">Objective(s)</Typography>
+						<div className='my-goal-content-area'>
+							<div className='okr-listing-head'>
+								<List component='ul'>
+									<ListItem className='okr-col1'>
+										<Typography variant=''>Objective(s)</Typography>
 									</ListItem>
-									<ListItem className="okr-col2">
-										<Typography variant="">Contributor(s)</Typography>
+									<ListItem className='okr-col2'>
+										<Typography variant=''>Contributor(s)</Typography>
 									</ListItem>
-									<ListItem className="okr-col3">
-										<Typography variant="">Due date<SortIcon /></Typography>
+									<ListItem className='okr-col3'>
+										<Typography variant=''>
+											Due date
+											<SortIcon />
+										</Typography>
 									</ListItem>
-									<ListItem className="okr-col4">
-										<Typography variant="">Progress<SortIcon /></Typography>
+									<ListItem className='okr-col4'>
+										<Typography variant=''>
+											Progress
+											<SortIcon />
+										</Typography>
 									</ListItem>
 								</List>
 							</div>
-							<div className="okr-listing-content">
-								<List component="ul">
-									<ListItem className="okr-col1">
-										<OkrDetails okr={okr}/>
+							<div className='okr-listing-content'>
+								<List component='ul'>
+									<ListItem className='okr-col1'>
+										<OkrDetails okr={okr} />
 									</ListItem>
-									<ListItem className="okr-col2">
-										<div className="contributors">
+									<ListItem className='okr-col2'>
+										<div className='contributors'>
 											<Contributors />
 										</div>
 									</ListItem>
-									<ListItem className="okr-col3">
+									<ListItem className='okr-col3'>
 										<Typography>June 30</Typography>
-										<Typography variant="body2">Cycle: Q2, 2020</Typography>
+										<Typography variant='body2'>Cycle: Q2, 2020</Typography>
 									</ListItem>
-									<ListItem className="okr-col4">
-										<div className="okr-progress">
+									<ListItem className='okr-col4'>
+										<div className='okr-progress'>
 											<OkrProgress />
 										</div>
 										<div className='feedback-menu'>
-											<Feedback />
+											<Feedback
+												type='okr'
+												id={okr.okrId}
+												objective={okr}
+												{...props}
+												currentUser={currentUser}
+												userDetail={userDetail}
+											/>
 										</div>
 									</ListItem>
 								</List>
