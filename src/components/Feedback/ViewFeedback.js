@@ -116,7 +116,7 @@ export default function ViewFeedback(props) {
 
 	return (
 		<div className='feedback-action-area' onClick={handleEvent}>
-			<div className='feedback-head'>
+			<div className='drawer-head'>
 				<Typography variant='h4'>Received/View Feedback</Typography>
 			</div>
 

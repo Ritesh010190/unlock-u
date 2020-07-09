@@ -180,7 +180,7 @@ export default function Feedback(props) {
 				{...props}
 			/>
 
-			<Drawer className='feedback-drawer' anchor='right' open={openAskFeedback}>
+			<Drawer className='okr-drawer' anchor='right' open={openAskFeedback}>
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
@@ -191,7 +191,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 				/>
 			</Drawer>
-			<Drawer className='feedback-drawer' anchor='right' open={openGiveFeedback}>
+			<Drawer className='okr-drawer' anchor='right' open={openGiveFeedback}>
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
@@ -202,7 +202,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 				/>
 			</Drawer>
-			<Drawer className='feedback-drawer' anchor='right' open={openRequestOneOnOne}>
+			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>
@@ -213,7 +213,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 				/>
 			</Drawer>
-			<Drawer className='feedback-drawer' anchor='right' open={openViewFeedback}>
+			<Drawer className='okr-drawer' anchor='right' open={openViewFeedback}>
 				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
 					<RightArrowIcon />
 				</IconButton>

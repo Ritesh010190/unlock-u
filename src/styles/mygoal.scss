@@ -32,6 +32,50 @@
     @include my-goal-head;
     justify-content: space-between;
 }
+.goal-head-info{
+    .goal-head-title{
+        @include flex;
+        align-items: baseline;
+        ul{
+            padding:0;
+            @include flex;
+            li{
+                min-width: 8.5em;
+                width:100%;
+                padding: 0 0 0 1.5em;
+                .MuiListItemText-root{
+                    margin:0;
+                }
+                .MuiTypography-body1{
+                    @include flex;
+                    align-items: center;
+                    justify-content: space-around;
+                    color: $color2;
+                    font-weight: 500;
+                    span{
+                        width:1.75em;
+                        height: 1.75em;
+                        line-height: 1.75em;
+                        border-radius: 100%;
+                        background: #FFDFF8;
+                        color:#FF00C7;
+                        font-size: $textSize2;
+                        text-align: center;
+                    } 
+                }
+            }
+        }
+    }
+    .goal-head-link{
+        padding-top: 2em;
+        a{
+            color:$color3;
+        }
+        .filter-btn{
+            margin-left: 1em;
+        }
+    }
+}
 .goal-head-action{
     @include flex;
     align-items:center;
@@ -101,8 +145,8 @@
                 padding: 1.5em 0;
                 border-radius: 6px;
                 margin-bottom: 1em;
-                li{
-                    
+                li.okr-col1{
+                    background: url(../images/drag_indicator.svg)1.5em 1.5em no-repeat;
                 }
             }
         }

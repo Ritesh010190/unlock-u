@@ -53,24 +53,25 @@
     }
   }
 }
-.feedback-drawer{
+.okr-drawer{
   z-index: 9990!important;
   .MuiDrawer-paper{
     overflow: inherit;
     width: 65%;
   }
 }
+.drawer-head{
+  @include flex;
+  align-items: center;
+  padding: 0 10%;
+  min-height: 63px;
+  border-bottom:1px solid $color2Light1;
+}
 .feedback-action-area{
   background-image: url(../images/feedback-bg1.svg);
   background-repeat: repeat-x;
   background-position: center bottom;
-  .feedback-head{
-    @include flex;
-    align-items: center;
-    padding: 0 10%;
-    min-height: 63px;
-    border-bottom:1px solid $color2Light1;
-  }
+  
   .feedback-body{
     overflow-y: auto;
     min-height: calc(100vh - 64px);
