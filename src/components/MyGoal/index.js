@@ -76,11 +76,16 @@ export default function MyGoal(props) {
 	/** call fetch notification at initial loading */
 	useEffect(() => {
 		fetchOkr();
-		console.log(props.history.location);
 		return () => {
 			props.resetOkr();
 		};
 	}, [props.history.location]);
+
+	useEffect (() => {
+		if (props.listOkrSuccess) {
+			console.log('listOkrResult', props.listOkrResult);
+		}
+	}, [props.listOkrSuccess])
 
 	/** fetch Okr */
 	const fetchOkr = () => {
@@ -112,147 +117,62 @@ export default function MyGoal(props) {
 				</Typography>
 			</div>
 			<div className='inner-wrapper' id='custom-scroll'>
-				<div className='welcome-content'>
-					<div align='center'>
-						<WelcomeImage />
-						<Typography variant='h2'>Setting goal is the first step towards success</Typography>
-						<Typography>Start Aligning to Organizational Objectives</Typography>
-					</div>
-				</div>
-				<div className="my-goal-content-area">
-					<div className="okr-listing-head">
-						<List component="ul">
-							<ListItem className="okr-col1">
-								<Typography variant="">Objective(s)</Typography>
-							</ListItem>
-							<ListItem className="okr-col2">
-								<Typography variant="">Contributor(s)</Typography>
-							</ListItem>
-							<ListItem className="okr-col3">
-								<Typography variant="">Due date<SortIcon /></Typography>
-							</ListItem>
-							<ListItem className="okr-col4">
-								<Typography variant="">Progress<SortIcon /></Typography>
-							</ListItem>
-						</List>
-					</div>
-					<div className="okr-listing-content">
-						<List component="ul">
-							<ListItem className="okr-col1">
-								<OkrDetails />
-							</ListItem>
-							<ListItem className="okr-col2">
-								<div className="contributors">
-									<Contributors />
-								</div>
-							</ListItem>
-							<ListItem className="okr-col3">
-								<Typography>June 30</Typography>
-								<Typography variant="body2">Cycle: Q2, 2020</Typography>
-							</ListItem>
-							<ListItem className="okr-col4">
-								<div className="okr-progress">
-									<OkrProgress />
-								</div>
-								<div className='feedback-menu'>
-									<Feedback />
-								</div>
-							</ListItem>
-						</List>
-						<List component="ul">
-							<ListItem className="okr-col1">
-								<OkrDetails />
-							</ListItem>
-							<ListItem className="okr-col2">
-								<div className="contributors">
-									<Contributors />
-								</div>
-							</ListItem>
-							<ListItem className="okr-col3">
-								<Typography>June 30</Typography>
-								<Typography variant="body2">Cycle: Q2, 2020</Typography>
-							</ListItem>
-							<ListItem className="okr-col4">
-								<div className="okr-progress">
-									<OkrProgress />
-								</div>
-								<div className='feedback-menu'>
-									<Feedback />
-								</div>
-							</ListItem>
-						</List>
-						<List component="ul">
-							<ListItem className="okr-col1">
-								<OkrDetails />
-							</ListItem>
-							<ListItem className="okr-col2">
-								<div className="contributors">
-									<Contributors />
-								</div>
-							</ListItem>
-							<ListItem className="okr-col3">
-								<Typography>June 30</Typography>
-								<Typography variant="body2">Cycle: Q2, 2020</Typography>
-							</ListItem>
-							<ListItem className="okr-col4">
-								<div className="okr-progress">
-									<OkrProgress />
-								</div>
-								<div className='feedback-menu'>
-									<Feedback />
-								</div>
-							</ListItem>
-						</List>
-					</div>
-				</div>
-				<div className='feedback-okr-listing'>
-					{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
-						props.listOkrResult.okrRequests.map((item) => (
-							<ExpansionPanel
-								key={`okr-${item.okrId}`}
-								expanded={expanded === 'panel' + item.okrId}
-								onChange={handleChange('panel' + item.okrId)}
-							>
-								<ExpansionPanelSummary aria-controls='panel1d-content' id='panel1d-header'>
-									<Typography variant='h4'>{item.okrObjective}</Typography>
-									<div className='feedback-menu'>
-										<Feedback
-											type='okr'
-											id={item.okrId}
-											objective={item}
-											{...props}
-											currentUser={currentUser}
-											userDetail={userDetail}
-										/>
-									</div>
-								</ExpansionPanelSummary>
-								<ExpansionPanelDetails>
-									{item.okrDetailsList.map((kr, kId) => (
-										<div className='feedback-key-result' key={`kr-${kId}`}>
-											<Typography>{kr.keyDesc}</Typography>
-											<div className='feedback-menu'>
-												<Feedback
-													type='kr'
-													id={kr.keyId}
-													objective={item}
-													{...props}
-													currentUser={currentUser}
-													userDetail={userDetail}
-												/>
-											</div>
+				{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
+					props.listOkrResult.okrRequests.map((okr) => (
+						<div className="my-goal-content-area">
+							<div className="okr-listing-head">
+								<List component="ul">
+									<ListItem className="okr-col1">
+										<Typography variant="">Objective(s)</Typography>
+									</ListItem>
+									<ListItem className="okr-col2">
+										<Typography variant="">Contributor(s)</Typography>
+									</ListItem>
+									<ListItem className="okr-col3">
+										<Typography variant="">Due date<SortIcon /></Typography>
+									</ListItem>
+									<ListItem className="okr-col4">
+										<Typography variant="">Progress<SortIcon /></Typography>
+									</ListItem>
+								</List>
+							</div>
+							<div className="okr-listing-content">
+								<List component="ul">
+									<ListItem className="okr-col1">
+										<OkrDetails okr={okr}/>
+									</ListItem>
+									<ListItem className="okr-col2">
+										<div className="contributors">
+											<Contributors />
 										</div>
-									))}
-								</ExpansionPanelDetails>
-							</ExpansionPanel>
-						))
-					) : (
-							<Typography>
-								{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length === 0
-									? 'No Okr Available'
-									: ''}
-							</Typography>
-						)}
-				</div>
+									</ListItem>
+									<ListItem className="okr-col3">
+										<Typography>June 30</Typography>
+										<Typography variant="body2">Cycle: Q2, 2020</Typography>
+									</ListItem>
+									<ListItem className="okr-col4">
+										<div className="okr-progress">
+											<OkrProgress />
+										</div>
+										<div className='feedback-menu'>
+											<Feedback />
+										</div>
+									</ListItem>
+								</List>
+							</div>
+						</div>
+					))
+				) : props.listOkrSuccess ? (
+					<div className='welcome-content'>
+						<div align='center'>
+							<WelcomeImage />
+							<Typography variant='h2'>Setting goal is the first step towards success</Typography>
+							<Typography>Start Aligning to Organizational Objectives</Typography>
+						</div>
+					</div>
+				) : (
+					<Typography></Typography>
+				)}
 			</div>
 		</Fragment>
 	);
