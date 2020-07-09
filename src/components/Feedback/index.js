@@ -43,9 +43,7 @@ const FeedbackMenu = (props) => {
 			</IconButton>
 			<Popper className='feedback-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
-					<Grow
-						{...TransitionProps}
-					>
+					<Grow {...TransitionProps}>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
@@ -142,10 +140,10 @@ export default function Feedback(props) {
 		//=== reset feedback data
 	};
 
-	const handleRequestOnToOne = (e, feedbackDetailId, employeeId) => {
+	const handleRequestOnToOne = (e, typeId, id, employeeId, message) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setFeedbackDetail({ id: feedbackDetailId, employeeId });
+		setFeedbackDetail({ typeId, id, employeeId, message });
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
 		setModalOpen(true);
@@ -156,10 +154,13 @@ export default function Feedback(props) {
 		const { userDetail } = props;
 		if (type === 1) {
 			const data = {
-				feedbackDetailId: feedbackDetail.id,
+				requestId: feedbackDetail.typeId,
+				requestType: feedbackDetail.id,
 				requstedTo: feedbackDetail.employeeId,
 				requestedFrom: userDetail.employeeId,
-				onetoOneRemark: 'Thank you for the feedback. Can I request you for a 1 on 1?',
+				onetoOneRemark: feedbackDetail.message
+					? feedbackDetail.message
+					: 'Thank you for the feedback. Can I request you for a 1 on 1?',
 			};
 			setModalOpen(false);
 			props.requestOneToOneFeedback(data);
