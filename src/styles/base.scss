@@ -188,7 +188,7 @@ body {
     @include border-radius(30px);
     color: $backgroundColor1;
     background: $color1;
-
+    padding: 0 1.5em;
     &:hover {
       background: $color1;
       color: $backgroundColor1;
@@ -326,7 +326,7 @@ body {
           background-color: #FFE5DF;
           background-image: url(../images/error-icon.svg);
           color:#F56160;
-      }
+        }
       }
     }
   }

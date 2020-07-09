@@ -217,7 +217,7 @@ export default function AskFeedback(props) {
 									helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
 								/>
 							</FormControl>
-							<div className='okr-form-action'>
+							<div className='okr-form-action feedback-action'>
 								<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
 									Send
 								</Button>

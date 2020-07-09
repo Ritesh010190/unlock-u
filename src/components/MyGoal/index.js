@@ -133,19 +133,19 @@ export default function MyGoal(props) {
 							<div className='okr-listing-head'>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
-										<Typography variant=''>Objective(s)</Typography>
+										<Typography>Objective(s)</Typography>
 									</ListItem>
 									<ListItem className='okr-col2'>
-										<Typography variant=''>Contributor(s)</Typography>
+										<Typography>Contributor(s)</Typography>
 									</ListItem>
 									<ListItem className='okr-col3'>
-										<Typography variant=''>
+										<Typography>
 											Due date
 											<SortIcon />
 										</Typography>
 									</ListItem>
 									<ListItem className='okr-col4'>
-										<Typography variant=''>
+										<Typography>
 											Progress
 											<SortIcon />
 										</Typography>
