@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
-import { Drawer, IconButton, Typography, FormControl, TextField, InputLabel, ButtonGroup, Button } from '@material-ui/core';
+import {
+	Drawer,
+	IconButton,
+	Typography,
+	FormControl,
+	TextField,
+	InputLabel,
+	ButtonGroup,
+	Button,
+} from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { MuiPickersUtilsProvider, KeyboardDatePicker, } from '@material-ui/pickers';
+import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 
@@ -26,19 +35,19 @@ export const ObjectiveDrawer = (props) => {
 						<div className='okr-drawer-form-area'>
 							<form className='okr-form' noValidate autoComplete='off'>
 								<TextField
-									className="objective-name"
-									id="obj-name"
-									label="Objective Name"
-									placeholder="Type Objective Name..."
+									className='objective-name'
+									id='obj-name'
+									label='Objective Name'
+									placeholder='Type Objective Name...'
 									fullWidth
 									InputLabelProps={{
 										shrink: true,
 									}}
 								/>
 								<TextField
-									className="objective-description"
-									id="obj-description"
-									label="Objective Description"
+									className='objective-description'
+									id='obj-description'
+									label='Objective Description'
 									placeholder='Type your description here...'
 									multiline
 									rows={3}
@@ -47,25 +56,25 @@ export const ObjectiveDrawer = (props) => {
 										shrink: true,
 									}}
 								/>
-								<FormControl className="objective-cycle" variant='outlined' style={{ width: '100%' }}>
+								<FormControl className='objective-cycle' variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='obj-cycle'>
 										Objective Cycle
 									</InputLabel>
-									<ButtonGroup color="primary" aria-label="outlined primary button group">
+									<ButtonGroup color='primary' aria-label='outlined primary button group'>
 										<Button>Quarterly</Button>
 										<Button>1/2 Yearly</Button>
 										<Button>Annual</Button>
 										<Button>3 Years</Button>
 									</ButtonGroup>
 								</FormControl>
-								<div className="due-date">
+								<div className='due-date'>
 									<MuiPickersUtilsProvider utils={DateFnsUtils}>
 										<KeyboardDatePicker
 											disableToolbar
-											variant="inline"
-											format="MM/dd/yyyy"
-											id="start-date"
-											label="Start Date"
+											variant='inline'
+											format='MM/dd/yyyy'
+											id='start-date'
+											label='Start Date'
 											value={selectedDate}
 											onChange={handleDateChange}
 											KeyboardButtonProps={{
@@ -74,10 +83,10 @@ export const ObjectiveDrawer = (props) => {
 										/>
 										<KeyboardDatePicker
 											disableToolbar
-											variant="inline"
-											format="MM/dd/yyyy"
-											id="end-date"
-											label="End Date"
+											variant='inline'
+											format='MM/dd/yyyy'
+											id='end-date'
+											label='End Date'
 											value={selectedDate}
 											onChange={handleDateChange}
 											KeyboardButtonProps={{

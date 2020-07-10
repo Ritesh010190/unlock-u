@@ -34,7 +34,7 @@
     "aos": "^2.3.4",
     "autosuggest-highlight": "^3.1.1",
     "axios": "^0.19.2",
-    "date-fns": "^2.14.0",
+    "date-fns": "^2.11.1",
     "humps": "^2.0.0",
     "i18next": "^19.4.5",
     "lodash": "^4.17.15",
