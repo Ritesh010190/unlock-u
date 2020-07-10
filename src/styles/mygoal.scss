@@ -331,6 +331,9 @@
           }
           .MuiFormControl-root{
               padding-bottom:3em;
+              &.assign-contributor{
+                  padding-bottom:1em;
+              }
           }
           .MuiFormLabel-root{
             position: static;

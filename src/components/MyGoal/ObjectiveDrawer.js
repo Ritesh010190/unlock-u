@@ -3,6 +3,7 @@ import { Drawer, IconButton, Typography, FormControl, TextField, InputLabel, But
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { MuiPickersUtilsProvider, KeyboardDatePicker, } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
+import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
@@ -90,6 +91,12 @@ export const ObjectiveDrawer = (props) => {
 										{'Assign a Contributor(s)'}
 									</InputLabel>
 								</FormControl>
+								<div className="add-krs">
+									<Button className="add-btn2">
+										<ContributorAddIcon />
+									</Button>
+									Add Key Result
+								</div>
 								<div className='okr-form-action'>
 									<Button className='submitBtn btn1' color='primary'>
 										{'Save & Add Another'}
