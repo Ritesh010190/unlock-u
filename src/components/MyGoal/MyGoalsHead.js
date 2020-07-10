@@ -28,7 +28,7 @@ const OkrItemLists = (props) => {
 					<CreateObjective />
 				</ListItemAvatar>
 				<ListItemText
-					primary='	Create New Objective'
+					primary='Create New Objective'
 					secondary={
 						<Fragment>
 							<Typography component='span' variant='body2' color='textPrimary'>
@@ -59,8 +59,8 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
-	const [anchorEl, setAnchorEl] = React.useState(null);
+	const { listOkrResult, listOkrSuccess } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState(false);
 	const open = Boolean(anchorEl);
 	const id = open ? 'transitions-popper' : undefined;
@@ -69,21 +69,14 @@ export default function MyGoalHead(props) {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 	};
 
-	const handleClose = (event) => {
-		event.preventDefault();
-		event.stopPropagation();
-
-		if (anchorRef.current && anchorRef.current.contains(event.target)) {
-			return;
-		}
-		setAnchorEl(null);
-	};
-
 	const getClass = () => {
 		if (listOkrResult.okrRequests && listOkrResult.okrRequests.length > 0) {
 			return 'my-goal-head';
+		} else if (listOkrSuccess) {
+			return 'no-goal-head';
 		}
-		return 'no-goal-head';
+		return '';
+		
 	};
 
 	const openDrawer = () => {
@@ -96,20 +89,20 @@ export default function MyGoalHead(props) {
 
 	return (
 		<Fragment>
-			<div className={getClass()}>
-				<div className='goal-head-info'>
-					{listOkrResult.okrRequests && listOkrResult.okrRequests.length > 0 && (
+			{ listOkrSuccess && (
+				<div className={getClass()}>
+					<div className='goal-head-info'>
 						<Fragment>
 							<div className="goal-head-title">
 								<Typography variant='h2'>My Goals</Typography>
 								<List className="">
 									<ListItem>
 										<ListItemText>
-											<Typography>Objectives <span>5</span></Typography>
+											<Typography>Objectives <span>{listOkrResult.okrRequests.length}</span></Typography>
 										</ListItemText>
 									</ListItem>
 									<ListItem>
-										<ListItemText><Typography>Key Results <span>15</span></Typography></ListItemText>
+										<ListItemText><Typography>Key Results <span>{listOkrResult.okrRequests.length}</span></Typography></ListItemText>
 									</ListItem>
 								</List>
 							</div>
@@ -120,28 +113,28 @@ export default function MyGoalHead(props) {
 								</Button>
 							</div>
 						</Fragment>
-					)}
+					</div>
+					<div className='goal-head-action'>
+							<Button className='download-btn' color='primary'>
+								<DownloadIcon />
+							</Button>
+							<Button aria-describedby={id} className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
+								<AddIcon />
+							</Button>
+							<Popper className="my-goal-actions" id={id} open={open} anchorEl={anchorEl} placement={'bottom-end'} transition>
+								{({ TransitionProps }) => (
+									<Grow
+										{...TransitionProps}
+									>
+										<Paper>
+											<OkrItemLists openDrawer={openDrawer} />
+										</Paper>
+									</Grow>
+								)}
+							</Popper>
+						</div>
 				</div>
-				<div className='goal-head-action'>
-					<Button className='download-btn' color='primary'>
-						<DownloadIcon />
-					</Button>
-					<Button aria-describedby={id} className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
-						<AddIcon />
-					</Button>
-					<Popper className="my-goal-actions" id={id} open={open} anchorEl={anchorEl} placement={'bottom-end'} transition>
-						{({ TransitionProps }) => (
-							<Grow
-								{...TransitionProps}
-							>
-								<Paper>
-									<OkrItemLists openDrawer={openDrawer} />
-								</Paper>
-							</Grow>
-						)}
-					</Popper>
-				</div>
-			</div>
+			)}
 			{drawer && <ObjectiveDrawer handleDrawerClose={handleDrawerClose} />}
 		</Fragment>
 	);

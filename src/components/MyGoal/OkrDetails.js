@@ -4,9 +4,11 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 
 export default function OkrDetails(props) {
     const [checked, setChecked] = useState(false);
-    const handleChange = () => {
-        setChecked((prev) => !prev);
+    const handleChange = (e) => {
+		e.stopPropagation();
+		setChecked((prev) => !prev);
     };
+    
     return (
         <Fragment>
             <div className='okr-objective'>
@@ -15,7 +17,7 @@ export default function OkrDetails(props) {
             </div>
             <div className='okr-keys'>
                 <Fragment>
-                    <Button variant='contained' className={'btn3 btn-collapsed'} onChange={handleChange}>
+                    <Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onChange={handleChange}>
                         {`${props.okr.okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
                     </Button>
                     <Collapse in={checked}>
