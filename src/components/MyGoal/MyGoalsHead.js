@@ -1,11 +1,28 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { Button, Typography, ListItemAvatar, ListItemText, ListItem, List, Popper, Paper, Grow } from '@material-ui/core';
-import { DownloadIcon, AddIcon, RemoveIcon, CreateObjective, AlignObjectives, ImportPreviousObjective, FilterIcon, ArrowIcon } from '../../config/svg/MyGoalSvg';
+import {
+	Button,
+	Typography,
+	ListItemAvatar,
+	ListItemText,
+	ListItem,
+	List,
+	Popper,
+	Paper,
+	Grow,
+} from '@material-ui/core';
+import {
+	DownloadIcon,
+	AddIcon,
+	RemoveIcon,
+	CreateObjective,
+	AlignObjectives,
+	ImportPreviousObjective,
+	FilterIcon,
+	ArrowIcon,
+} from '../../config/svg/MyGoalSvg';
 import { ObjectiveDrawer } from './ObjectiveDrawer';
 
-
 const OkrItemLists = (props) => {
-
 	return (
 		<List>
 			<ListItem onClick={(e) => props.openDrawer(e)}>
@@ -76,7 +93,6 @@ export default function MyGoalHead(props) {
 			return 'no-goal-head';
 		}
 		return '';
-		
 	};
 
 	const openDrawer = () => {
@@ -89,25 +105,33 @@ export default function MyGoalHead(props) {
 
 	return (
 		<Fragment>
-			{ listOkrSuccess && (
+			{listOkrSuccess && (
 				<div className={getClass()}>
 					<div className='goal-head-info'>
 						<Fragment>
-							<div className="goal-head-title">
+							<div className='goal-head-title'>
 								<Typography variant='h2'>My Goals</Typography>
-								<List className="">
+								<List className=''>
 									<ListItem>
 										<ListItemText>
-											<Typography>Objectives <span>{listOkrResult.okrRequests.length}</span></Typography>
+											<Typography>
+												Objectives <span>{listOkrResult.okrRequests.length}</span>
+											</Typography>
 										</ListItemText>
 									</ListItem>
 									<ListItem>
-										<ListItemText><Typography>Key Results <span>{listOkrResult.okrRequests.length}</span></Typography></ListItemText>
+										<ListItemText>
+											<Typography>
+												Key Results <span>{listOkrResult.okrRequests.length}</span>
+											</Typography>
+										</ListItemText>
 									</ListItem>
 								</List>
 							</div>
-							<div className="goal-head-link">
-								<a href="#"><ArrowIcon /> Expand All</a>
+							<div className='goal-head-link'>
+								<a href='#'>
+									<ArrowIcon /> Expand All
+								</a>
 								<Button className='filter-btn' color='primary'>
 									<FilterIcon />
 								</Button>
@@ -115,24 +139,35 @@ export default function MyGoalHead(props) {
 						</Fragment>
 					</div>
 					<div className='goal-head-action'>
-							<Button className='download-btn' color='primary'>
-								<DownloadIcon />
-							</Button>
-							<Button aria-describedby={id} className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
-								<AddIcon />
-							</Button>
-							<Popper className="my-goal-actions" id={id} open={open} anchorEl={anchorEl} placement={'bottom-end'} transition>
-								{({ TransitionProps }) => (
-									<Grow
-										{...TransitionProps}
-									>
-										<Paper>
-											<OkrItemLists openDrawer={openDrawer} />
-										</Paper>
-									</Grow>
-								)}
-							</Popper>
-						</div>
+						<Button className='download-btn' color='primary'>
+							<DownloadIcon />
+						</Button>
+						<Button
+							aria-describedby={id}
+							className={open ? 'add-btn active' : 'add-btn'}
+							color='primary'
+							ref={anchorRef}
+							onClick={handleToggle}
+						>
+							<AddIcon />
+						</Button>
+						<Popper
+							className='my-goal-actions'
+							id={id}
+							open={open}
+							anchorEl={anchorEl}
+							placement={'bottom-end'}
+							transition
+						>
+							{({ TransitionProps }) => (
+								<Grow {...TransitionProps}>
+									<Paper>
+										<OkrItemLists openDrawer={openDrawer} />
+									</Paper>
+								</Grow>
+							)}
+						</Popper>
+					</div>
 				</div>
 			)}
 			{drawer && <ObjectiveDrawer handleDrawerClose={handleDrawerClose} />}
