@@ -1,27 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import {
-	Typography,
-	ExpansionPanel,
-	ExpansionPanelSummary,
-	ExpansionPanelDetails,
-	Link,
-	List,
-	ListItem,
-	Avatar,
-	Slider,
-} from '@material-ui/core';
+import { Typography, Button, Link, List, ListItem, ListItemText, Avatar, Slider, Collapse } from '@material-ui/core';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
-import OkrDetails from './OkrDetails';
+// import OkrDetails from './OkrDetails';
 import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
+import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
+import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -29,15 +21,15 @@ export default function MyGoal(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
-	const [expanded, setExpanded] = useState('panel1');
+	// const [expanded, setExpanded] = useState('panel1');
 	let { quarter, currentYear } = getQuarterStartEnd();
 	const selectedSession = localStorage.getItem('selectedTenure');
 	const selectedYear = selectedSession ? parseInt(selectedSession.slice(3)) : currentYear;
 	const selectedQuarter = selectedSession ? parseInt(selectedSession.slice(1, 2)) : quarter;
 
-	const handleChange = (panel) => (event, newExpanded) => {
-		setExpanded(newExpanded ? panel : false);
-	};
+	// const handleChange = (panel) => (event, newExpanded) => {
+	// 	setExpanded(newExpanded ? panel : false);
+	// };
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -49,7 +41,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -63,7 +55,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -112,6 +104,13 @@ export default function MyGoal(props) {
 		removeLocalStorageItem('currentUser');
 		props.history.push('/my-goal');
 	};
+	const [checked, setChecked] = useState(false);
+	const handleChange = (e) => {
+		console.log('---------->');
+		//e.stopPropagation();
+		setChecked((prev) => !prev);
+	};
+
 	return (
 		<Fragment>
 			<MyGoalHead {...props} />
@@ -155,7 +154,22 @@ export default function MyGoal(props) {
 							<div className='okr-listing-content' key={`okr${okr.okrId}`}>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
-										<OkrDetails okr={okr} />
+										<div className='okr-objective'>
+											<Typography variant='body2' component='span'>
+												{props.type === 2 ? '' : ''}
+											</Typography>
+											<Typography>{okr.okrObjective}</Typography>
+										</div>
+										<div className='okr-keys'>
+											<Button
+												variant='contained'
+												className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+												onClick={(e) => handleChange(e)}
+											>
+												{`${okr.okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
+											</Button>
+										</div>
+										{/* <OkrDetails okr={okr} /> */}
 									</ListItem>
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
@@ -182,6 +196,45 @@ export default function MyGoal(props) {
 										</div>
 									</ListItem>
 								</List>
+								<Collapse className="okr-keys-listing" in={checked}>
+									{okr.okrDetailsList.map((item) => (
+										<List>
+											<ListItem className="okr-col1" key={`krDesc${item.keyId}`}>
+												<ListItemText primary={item.keyDesc} />
+											</ListItem>
+											<ListItem className='okr-col2'>
+												<div className='contributors'>
+													<Contributors />
+												</div>
+											</ListItem>
+											<ListItem className='okr-col3'>
+												<Typography>June 30</Typography>
+												<Typography variant='body2'>Cycle: Q2, 2020</Typography>
+											</ListItem>
+											<ListItem className='okr-col4'>
+												<div className='okr-progress'>
+													<OkrProgress />
+												</div>
+												<div className='feedback-menu'>
+													<Feedback
+														type='okr'
+														id={okr.okrId}
+														objective={okr}
+														{...props}
+														currentUser={currentUser}
+														userDetail={userDetail}
+													/>
+												</div>
+											</ListItem>
+										</List>
+									))}
+									<div className="add-kr-btn">
+										<Button className="add-btn2">
+											<ContributorAddIcon />
+										</Button>
+										Add Key Result
+									</div>
+								</Collapse>
 							</div>
 						))}
 					</div>
@@ -194,8 +247,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 		</Fragment>
 	);
