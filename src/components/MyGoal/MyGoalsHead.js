@@ -1,6 +1,5 @@
 import React, { Fragment, useRef, useState } from 'react';
 import { Button, Typography, ListItemAvatar, ListItemText, ListItem, List, Popper, Paper, Grow } from '@material-ui/core';
-import '../../styles/mygoal.scss';
 import { DownloadIcon, AddIcon, RemoveIcon, CreateObjective, AlignObjectives, ImportPreviousObjective, FilterIcon, ArrowIcon } from '../../config/svg/MyGoalSvg';
 import { ObjectiveDrawer } from './ObjectiveDrawer';
 

@@ -15,6 +15,7 @@ import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import LinearLoader from '../Common/Loader';
+import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 
 export default function AskFeedback(props) {
 	const { isAskFeedback, objective, type, id, requestOneOnOne, askFeedbackStatus, giveFeedbackStatus } = props;
@@ -85,7 +86,7 @@ export default function AskFeedback(props) {
 	};
 
 	const feedbackRequest = (e) => {
-		const feedbackOnTypeId = type === 'okr' ? 1 : 2;
+		const feedbackOnTypeId = type === 'okr' ? REQUEST_TYPE_OKR : REQUEST_TYPE_KR;
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (userDetail) {
 			if (isAskFeedback) {
@@ -101,7 +102,8 @@ export default function AskFeedback(props) {
 					props.askFeedback(feedbackAsk);
 				}
 			} else if (requestOneOnOne) {
-				props.handleRequestOnToOne(e);
+				const typeId = type === 'okr' ? objective.okrId : getSelectedKR();
+				props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, objective.employeeId, formData.message);
 			} else {
 				if (getLocalStorageItem('currentUser')) {
 					const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
@@ -138,19 +140,19 @@ export default function AskFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area' onClick={handleEvent}>
+		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
 				{!requestOneOnOne ? (
 					<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 				) : (
-						<Typography variant='h4'>{'Request 1 to 1'}</Typography>
-					)}
+					<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+				)}
 			</div>
 			{loader && (
 				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
 			)}
-			<div className='feedback-body' id='custom-scroll'>
-				<div className='feedback-body-inner'>
+			<div className='okr-drawer-content' id='custom-scroll'>
+				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
 						<Typography variant='body2' component='span'>
 							{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
@@ -174,18 +176,18 @@ export default function AskFeedback(props) {
 								</Collapse>
 							</Fragment>
 						) : (
-								<List>
-									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-										/>
-									</ListItem>
-								</List>
-							)}
+							<List>
+								<ListItem>
+									<ListItemText
+										className='active-key'
+										primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
+									/>
+								</ListItem>
+							</List>
+						)}
 					</div>
-					<div className='feedback-form-area'>
-						<form className='feedback-form' noValidate autoComplete='off'>
+					<div className='okr-drawer-form-area'>
+						<form className='okr-form' noValidate autoComplete='off'>
 							{(isAskFeedback || requestOneOnOne) && (
 								<FormControl className='feedback-employee-search' variant='outlined'>
 									<InputLabel shrink for='ask-feedback-from' margin={10}>
@@ -197,8 +199,8 @@ export default function AskFeedback(props) {
 											{'Please select employee'}
 										</Typography>
 									) : (
-											''
-										)}
+										''
+									)}
 								</FormControl>
 							)}
 							<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
@@ -215,7 +217,7 @@ export default function AskFeedback(props) {
 									helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
 								/>
 							</FormControl>
-							<div className='feedback-form-action'>
+							<div className='okr-form-action feedback-action'>
 								<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
 									Send
 								</Button>

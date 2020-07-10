@@ -1,9 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, ExpansionPanel, ExpansionPanelSummary, ExpansionPanelDetails, Link, List, ListItem, Avatar, Slider } from '@material-ui/core';
+import {
+	Typography,
+	ExpansionPanel,
+	ExpansionPanelSummary,
+	ExpansionPanelDetails,
+	Link,
+	List,
+	ListItem,
+	Avatar,
+	Slider,
+} from '@material-ui/core';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import '../../styles/feedback.scss';
+import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
@@ -81,11 +91,11 @@ export default function MyGoal(props) {
 		};
 	}, [props.history.location]);
 
-	useEffect (() => {
+	useEffect(() => {
 		if (props.listOkrSuccess) {
 			console.log('listOkrResult', props.listOkrResult);
 		}
-	}, [props.listOkrSuccess])
+	}, [props.listOkrSuccess]);
 
 	/** fetch Okr */
 	const fetchOkr = () => {
@@ -141,21 +151,28 @@ export default function MyGoal(props) {
 									<ListItem className="okr-col1">
 										<OkrDetails okr={okr}/>
 									</ListItem>
-									<ListItem className="okr-col2">
-										<div className="contributors">
+									<ListItem className='okr-col2'>
+										<div className='contributors'>
 											<Contributors />
 										</div>
 									</ListItem>
-									<ListItem className="okr-col3">
+									<ListItem className='okr-col3'>
 										<Typography>June 30</Typography>
-										<Typography variant="body2">Cycle: Q2, 2020</Typography>
+										<Typography variant='body2'>Cycle: Q2, 2020</Typography>
 									</ListItem>
-									<ListItem className="okr-col4">
-										<div className="okr-progress">
+									<ListItem className='okr-col4'>
+										<div className='okr-progress'>
 											<OkrProgress />
 										</div>
 										<div className='feedback-menu'>
-											<Feedback />
+											<Feedback
+												type='okr'
+												id={okr.okrId}
+												objective={okr}
+												{...props}
+												currentUser={currentUser}
+												userDetail={userDetail}
+											/>
 										</div>
 									</ListItem>
 								</List>
@@ -172,8 +189,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 		</Fragment>
 	);

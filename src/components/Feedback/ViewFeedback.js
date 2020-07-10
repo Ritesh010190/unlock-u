@@ -17,6 +17,7 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import LinearLoader from '../Common/Loader';
 import { getTime, getUserName } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 
 export default function ViewFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -115,14 +116,14 @@ export default function ViewFeedback(props) {
 	};
 
 	return (
-		<div className='feedback-action-area' onClick={handleEvent}>
+		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
 				<Typography variant='h4'>Received/View Feedback</Typography>
 			</div>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
-			<div className='feedback-body' id='custom-scroll'>
-				<div className='feedback-body-inner'>
+			<div className='okr-drawer-content' id='custom-scroll'>
+				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
 						<Typography variant='body2' component='span'>
 							{objective.type === 2 ? 'Organizational' : 'Aspirational'}
@@ -146,15 +147,15 @@ export default function ViewFeedback(props) {
 								</Collapse>
 							</Fragment>
 						) : (
-								<List>
-									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-										/>
-									</ListItem>
-								</List>
-							)}
+							<List>
+								<ListItem>
+									<ListItemText
+										className='active-key'
+										primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
+									/>
+								</ListItem>
+							</List>
+						)}
 					</div>
 					<div className='feedback-comments-area'>
 						{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
@@ -194,8 +195,8 @@ export default function ViewFeedback(props) {
 													{feedback.imagePath ? (
 														<Avatar src={feedback.imagePath} />
 													) : (
-															<Avatar>{getUserName(feedback)}</Avatar>
-														)}
+														<Avatar>{getUserName(feedback)}</Avatar>
+													)}
 												</ListItemAvatar>
 												<ListItemText
 													primary={`${feedback.firstName} ${feedback.lastName}`}
@@ -216,8 +217,8 @@ export default function ViewFeedback(props) {
 															{comment.imagePath ? (
 																<Avatar src={comment.imagePath} />
 															) : (
-																	<Avatar>{getUserName(comment)}</Avatar>
-																)}
+																<Avatar>{getUserName(comment)}</Avatar>
+															)}
 														</ListItemAvatar>
 														<ListItemText
 															primary={`${comment.firstName} ${comment.lastName}`}
@@ -234,7 +235,7 @@ export default function ViewFeedback(props) {
 												))}
 												{showCommentForm ? (
 													<form
-														className='feedback-form'
+														className='okr-form'
 														onSubmit={(e) => submitComment(e, 1)}
 														noValidate
 														autoComplete='off'
@@ -244,8 +245,8 @@ export default function ViewFeedback(props) {
 																{userDetail.imagePath ? (
 																	<Avatar src={userDetail.imagePath} />
 																) : (
-																		<Avatar>{getUserName(userDetail)}</Avatar>
-																	)}
+																	<Avatar>{getUserName(userDetail)}</Avatar>
+																)}
 															</ListItemAvatar>
 															<ListItemText
 																primary={`${userDetail.firstName} ${userDetail.lastName}`}
@@ -272,7 +273,7 @@ export default function ViewFeedback(props) {
 																}
 															/>
 														</ListItem>
-														<div className='feedback-form-action'>
+														<div className='okr-form-action'>
 															<Button className='submitBtn btn1' type='submit' color='primary'>
 																Send
 															</Button>
@@ -282,21 +283,26 @@ export default function ViewFeedback(props) {
 														</div>
 													</form>
 												) : (
-														<div className='feedback-form-action'>
+														<div className='okr-form-action'>
 															<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
 																Reply
 														</Button>
-															<Button
-																className='request-btn btn4'
-																color='primary'
-																onClick={(e) =>
-																	props.handleRequestOnToOne(e, feedback.feedbackDetailId, feedback.employeeId)
-																}
-															>
-																Request 1:1
+														<Button
+															className='request-btn btn4'
+															color='primary'
+															onClick={(e) =>
+																props.handleRequestOnToOne(
+																	e,
+																	REQUEST_TYPE_FEEDBACK,
+																	feedback.feedbackDetailId,
+																	feedback.employeeId
+																)
+															}
+														>
+															Request 1:1
 														</Button>
-														</div>
-													)}
+													</div>
+												)}
 											</List>
 										</List>
 									</div>
@@ -305,8 +311,8 @@ export default function ViewFeedback(props) {
 						) : props.fetchFeedbackSuccess ? (
 							<Typography>No Feedback Available</Typography>
 						) : (
-									<Typography></Typography>
-								)}
+							<Typography></Typography>
+						)}
 					</div>
 				</div>
 			</div>

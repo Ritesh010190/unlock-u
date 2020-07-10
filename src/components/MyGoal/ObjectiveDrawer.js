@@ -1,16 +1,107 @@
-import React from 'react';
-import { Drawer, IconButton, Typography } from '@material-ui/core';
+import React, { useState } from 'react';
+import { Drawer, IconButton, Typography, FormControl, TextField, InputLabel, ButtonGroup, Button } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+import { MuiPickersUtilsProvider, KeyboardDatePicker, } from '@material-ui/pickers';
+import DateFnsUtils from '@date-io/date-fns';
 
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
+	const [selectedDate, setSelectedDate] = useState(new Date('2020-07-09T21:11:54'));
+
+	const handleDateChange = (date) => {
+		setSelectedDate(date);
+	};
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
 			<IconButton className='drawer-close-btn' onClick={handleDrawerClose}>
 				<RightArrowIcon />
 			</IconButton>
-			<div className='drawer-head'>
-				<Typography variant='h4'>{'Create Objective	'}</Typography>
+			<div className='okr-drawer-area'>
+				<div className='drawer-head'>
+					<Typography variant='h4'>{'Create New Objective	'}</Typography>
+				</div>
+				<div className='okr-drawer-content' id='custom-scroll'>
+					<div className='okr-drawer-content-inner'>
+						<div className='okr-drawer-form-area'>
+							<form className='okr-form' noValidate autoComplete='off'>
+								<TextField
+									className="objective-name"
+									id="obj-name"
+									label="Objective Name"
+									placeholder="Type Objective Name..."
+									fullWidth
+									InputLabelProps={{
+										shrink: true,
+									}}
+								/>
+								<TextField
+									className="objective-description"
+									id="obj-description"
+									label="Objective Description"
+									placeholder='Type your description here...'
+									multiline
+									rows={3}
+									fullWidth
+									InputLabelProps={{
+										shrink: true,
+									}}
+								/>
+								<FormControl className="objective-cycle" variant='outlined' style={{ width: '100%' }}>
+									<InputLabel shrink htmlFor='obj-cycle'>
+										Objective Cycle
+									</InputLabel>
+									<ButtonGroup color="primary" aria-label="outlined primary button group">
+										<Button>Quarterly</Button>
+										<Button>1/2 Yearly</Button>
+										<Button>Annual</Button>
+										<Button>3 Years</Button>
+									</ButtonGroup>
+								</FormControl>
+								<div className="due-date">
+									<MuiPickersUtilsProvider utils={DateFnsUtils}>
+										<KeyboardDatePicker
+											disableToolbar
+											variant="inline"
+											format="MM/dd/yyyy"
+											id="start-date"
+											label="Start Date"
+											value={selectedDate}
+											onChange={handleDateChange}
+											KeyboardButtonProps={{
+												'aria-label': 'change date',
+											}}
+										/>
+										<KeyboardDatePicker
+											disableToolbar
+											variant="inline"
+											format="MM/dd/yyyy"
+											id="end-date"
+											label="End Date"
+											value={selectedDate}
+											onChange={handleDateChange}
+											KeyboardButtonProps={{
+												'aria-label': 'change date',
+											}}
+										/>
+									</MuiPickersUtilsProvider>
+								</div>
+								<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+									<InputLabel shrink htmlFor='employee-search'>
+										{'Assign a Contributor(s)'}
+									</InputLabel>
+								</FormControl>
+								<div className='okr-form-action'>
+									<Button className='submitBtn btn1' color='primary'>
+										{'Save & Add Another'}
+									</Button>
+									<Button className='cancel-btn btn2' color='primary'>
+										{'Save & Exit'}
+									</Button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
 			</div>
 		</Drawer>
 	);
