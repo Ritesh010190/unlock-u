@@ -130,7 +130,7 @@ export default function TenureNavigation(props) {
 										<List component='nav' aria-label='tenure list'>
 											{Object.values(keys).map((quarter, idx) =>
 												quarter.map((data) => (
-													<ListItem button>
+													<ListItem button key={`tenure${data.id}`}>
 														<ListItemText primary={data.label} onClick={() => redirectTo(data.id, data)} />
 													</ListItem>
 												))

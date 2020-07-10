@@ -118,25 +118,25 @@ export default function MyGoal(props) {
 			</div>
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
-					props.listOkrResult.okrRequests.map((okr) => (
-						<div className="my-goal-content-area">
-							<div className="okr-listing-head">
-								<List component="ul">
-									<ListItem className="okr-col1">
-										<Typography variant="">Objective(s)</Typography>
-									</ListItem>
-									<ListItem className="okr-col2">
-										<Typography variant="">Contributor(s)</Typography>
-									</ListItem>
-									<ListItem className="okr-col3">
-										<Typography variant="">Due date<SortIcon /></Typography>
-									</ListItem>
-									<ListItem className="okr-col4">
-										<Typography variant="">Progress<SortIcon /></Typography>
-									</ListItem>
-								</List>
-							</div>
-							<div className="okr-listing-content">
+					<div className="my-goal-content-area">
+						<div className="okr-listing-head">
+							<List component="ul">
+								<ListItem className="okr-col1">
+									<Typography variant="">Objective(s)</Typography>
+								</ListItem>
+								<ListItem className="okr-col2">
+									<Typography variant="">Contributor(s)</Typography>
+								</ListItem>
+								<ListItem className="okr-col3">
+									<Typography variant="">Due date<SortIcon /></Typography>
+								</ListItem>
+								<ListItem className="okr-col4">
+									<Typography variant="">Progress<SortIcon /></Typography>
+								</ListItem>
+							</List>
+						</div>
+						{ props.listOkrResult.okrRequests.map((okr) => (
+							<div className="okr-listing-content" key={`okr${okr.okrId}`}>
 								<List component="ul">
 									<ListItem className="okr-col1">
 										<OkrDetails okr={okr}/>
@@ -160,8 +160,9 @@ export default function MyGoal(props) {
 									</ListItem>
 								</List>
 							</div>
-						</div>
-					))
+						))
+						}
+					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
 						<div align='center'>
