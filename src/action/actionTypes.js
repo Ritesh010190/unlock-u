@@ -38,6 +38,11 @@ export const SEARCH_FAILED = 'SEARCH_FAILED';
 export const FETCH_OKR_PENDING = 'FETCH_OKR_PENDING';
 export const FETCH_OKR_SUCCESS = 'FETCH_OKR_SUCCESS';
 export const FETCH_OKR_FAILED = 'FETCH_OKR_FAILED';
+
+export const ADD_GOALS_PENDING = 'ADD_GOALS_PENDING';
+export const ADD_GOALS_SUCCESS = 'ADD_GOALS_SUCCESS';
+export const ADD_GOALS_FAILED = 'ADD_GOALS_FAILED';
+
 export const RESET_OKR = 'RESET_OKR';
 /**=========================== OKR END ================================**/
 
@@ -61,7 +66,6 @@ export const FEEDBACK_1_TO_1_FAILED = 'FEEDBACK_1_TO_1_FAILED';
 export const COMMENT_FEEDBACK_PENDING = 'COMMENT_FEEDBACK_PENDING';
 export const COMMENT_FEEDBACK_SUCCESS = 'COMMENT_FEEDBACK_SUCCESS';
 export const COMMENT_FEEDBACK_FAILED = 'COMMENT_FEEDBACK_FAILED';
-
 
 export const RESET_FEEDBACK = 'RESET_FEEDBACK';
 /**========================= Feedback End =============================**/

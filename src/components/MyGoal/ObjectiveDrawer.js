@@ -13,14 +13,22 @@ import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { GoalModel } from '../../config/constant';
 
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
 	const [selectedDate, setSelectedDate] = useState(new Date('2020-07-09T21:11:54'));
+	const [goal, setGoal] = useState(GoalModel);
+	const [isFormSubmit, setIsFormSubmit] = useState(false);
 
 	const handleDateChange = (date) => {
 		setSelectedDate(date);
 	};
+
+	const submitRequest = () => {
+		setIsFormSubmit(true);
+	};
+
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
 			<IconButton className='drawer-close-btn' onClick={handleDrawerClose}>
@@ -43,6 +51,8 @@ export const ObjectiveDrawer = (props) => {
 									InputLabelProps={{
 										shrink: true,
 									}}
+									error={isFormSubmit && goal.objectiveName === ''}
+									helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
 								/>
 								<TextField
 									className='objective-description'
@@ -100,17 +110,17 @@ export const ObjectiveDrawer = (props) => {
 										{'Assign a Contributor(s)'}
 									</InputLabel>
 								</FormControl>
-								<div className="add-krs">
-									<Button className="add-btn2">
+								<div className='add-krs'>
+									<Button className='add-btn2'>
 										<ContributorAddIcon />
 									</Button>
 									Add Key Result
 								</div>
 								<div className='okr-form-action'>
-									<Button className='submitBtn btn1' color='primary'>
+									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
 										{'Save & Add Another'}
 									</Button>
-									<Button className='cancel-btn btn2' color='primary'>
+									<Button className='cancel-btn btn2' color='primary' onClick={(e) => submitRequest(e, 2)}>
 										{'Save & Exit'}
 									</Button>
 								</div>
