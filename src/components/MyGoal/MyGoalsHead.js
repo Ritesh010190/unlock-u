@@ -87,7 +87,7 @@ export default function MyGoalHead(props) {
 	};
 
 	const getClass = () => {
-		if (listOkrResult.okrRequests && listOkrResult.okrRequests.length > 0) {
+		if (listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0) {
 			return 'my-goal-head';
 		} else if (listOkrSuccess) {
 			return 'no-goal-head';
@@ -115,14 +115,14 @@ export default function MyGoalHead(props) {
 									<ListItem>
 										<ListItemText>
 											<Typography>
-												Objectives <span>{listOkrResult.okrRequests.length}</span>
+												Objectives <span>{listOkrResult.okrCount}</span>
 											</Typography>
 										</ListItemText>
 									</ListItem>
 									<ListItem>
 										<ListItemText>
 											<Typography>
-												Key Results <span>{listOkrResult.okrRequests.length}</span>
+												Key Results <span>{listOkrResult.keyCount}</span>
 											</Typography>
 										</ListItemText>
 									</ListItem>
@@ -170,7 +170,7 @@ export default function MyGoalHead(props) {
 					</div>
 				</div>
 			)}
-			{drawer && <ObjectiveDrawer handleDrawerClose={handleDrawerClose} />}
+			{drawer && <ObjectiveDrawer handleDrawerClose={handleDrawerClose} {...props} />}
 		</Fragment>
 	);
 }

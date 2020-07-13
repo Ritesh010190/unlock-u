@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes';
-import { getObjectiveListApi } from '../services/OkrService';
+import { getObjectiveListApi, addGoalsAPI } from '../services/OkrService';
 import { showLoader } from './common';
 
 const fetchOkrPending = () => ({
@@ -13,6 +13,7 @@ const fetchOkrFailed = (error) => ({
 	type: actionTypes.FETCH_OKR_FAILED,
 	error,
 });
+
 export const getObjectiveList = (data) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
@@ -24,6 +25,38 @@ export const getObjectiveList = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchOkrFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+const addGoalsPending = () => ({
+	type: actionTypes.ADD_GOALS_PENDING,
+});
+const addGoalsCompleted = (payload) => ({
+	type: actionTypes.ADD_GOALS_SUCCESS,
+	payload,
+});
+const addGoalsFailed = (error) => ({
+	type: actionTypes.ADD_GOALS_FAILED,
+	error,
+});
+
+export const addMyGoals = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(addGoalsPending());
+		return addGoalsAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(addGoalsCompleted(response.data));
+				} else {
+					dispatch(addGoalsFailed('failed'));
+				}
+				dispatch(showLoader(false));
+			})
+			.catch(() => {
+				dispatch(addGoalsFailed('failed'));
 				dispatch(showLoader(false));
 			});
 	};

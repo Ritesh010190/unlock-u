@@ -9,7 +9,7 @@ import {
 	ButtonGroup,
 	Button,
 	Select,
-	MenuItem
+	MenuItem,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -38,7 +38,7 @@ export const ObjectiveDrawer = (props) => {
 					<Select
 						value={okrLink}
 						onChange={handleLinkChange}
-						className="drawer-okr-links"
+						className='drawer-okr-links'
 						inputProps={{
 							name: 'category',
 							id: 'category-name',
@@ -62,6 +62,8 @@ export const ObjectiveDrawer = (props) => {
 									InputLabelProps={{
 										shrink: true,
 									}}
+									error={isFormSubmit && goal.objectiveName === ''}
+									helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
 								/>
 								<TextField
 									className='objective-description'
@@ -119,17 +121,17 @@ export const ObjectiveDrawer = (props) => {
 										{'Assign a Contributor(s)'}
 									</InputLabel>
 								</FormControl>
-								<div className="add-kr-btn">
-									<Button className="add-btn2">
+								<div className='add-kr-btn'>
+									<Button className='add-btn2'>
 										<ContributorAddIcon />
 									</Button>
-									<a href="">Add Key Result</a>
+									<a href=''>Add Key Result</a>
 								</div>
 								<div className='okr-form-action'>
-									<Button className='submitBtn btn1' color='primary'>
+									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
 										{'Save & Add Another'}
 									</Button>
-									<Button className='cancel-btn btn2' color='primary'>
+									<Button className='cancel-btn btn2' color='primary' onClick={(e) => submitRequest(e, 2)}>
 										{'Save & Exit'}
 									</Button>
 								</div>

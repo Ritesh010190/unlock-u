@@ -12,7 +12,8 @@ export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
 
 /** ------OkrManagement------- */
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
-export const OKR_LISTING = `${OkrManagement}/Okr/Dashboard`;
+export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
+export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
 
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/UserManagement/UploadImage';
