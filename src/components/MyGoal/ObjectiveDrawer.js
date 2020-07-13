@@ -10,6 +10,8 @@ import {
 	Button,
 	Select,
 	MenuItem,
+	FormControlLabel,
+	Checkbox,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -22,21 +24,25 @@ export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
 	const [selectedDate, setSelectedDate] = useState(new Date('2020-07-09T21:11:54'));
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const [goal, setGoal] = useState(GoalModel);
+	const [isFormSubmit, setIsFormSubmit] = useState(false);
+	const [checkedType, setCheckedType] = useState(false);
+
 	const handleDateChange = (date) => {
 		setSelectedDate(date);
 	};
 	const handleLinkChange = (event) => {
 		setOkrLink(event.target.value);
 	};
-
-	const [goal, setGoal] = useState(GoalModel);
-	const [isFormSubmit, setIsFormSubmit] = useState(false);
-
 	const submitRequest = () => {
 		setIsFormSubmit(true);
 		const data = [{ ...goal }];
 		props.addMyGoals(data);
 	};
+	const handleTypeChange = () => {
+		setCheckedType(true);
+	}
+
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
 			<IconButton className='drawer-close-btn' onClick={handleDrawerClose}>
@@ -63,18 +69,34 @@ export const ObjectiveDrawer = (props) => {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
-								<TextField
-									className='objective-name'
-									id='obj-name'
-									label='Objective Name'
-									placeholder='Type Objective Name...'
-									fullWidth
-									InputLabelProps={{
-										shrink: true,
-									}}
-									error={isFormSubmit && goal.objectiveName === ''}
-									helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
-								/>
+								<div className="objective-field">
+									<TextField
+										className='objective-name'
+										id='obj-name'
+										label='Objective Name'
+										placeholder='Type Objective Name...'
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+										error={isFormSubmit && goal.objectiveName === ''}
+										helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
+									/>
+									<div className="objective-label">
+										<FormControlLabel
+											control={
+												<Checkbox
+													checked={checkedType}
+													onChange={handleTypeChange}
+													name="private"
+													color="primary"
+												/>
+											}
+											label="Private"
+										/>
+										<Typography variant="body2">Select if you don't want this obj. to be visible to all.</Typography>
+									</div>
+								</div>
 								<TextField
 									className='objective-description'
 									id='obj-description'
