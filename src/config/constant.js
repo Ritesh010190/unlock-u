@@ -6,8 +6,8 @@ export const GoalModel = {
 	goalObjectiveId: 0,
 	employeeId: 14328,
 	isPrivate: false,
-	objectiveName: 'Test objective',
-	objectiveDescription: 'description',
+	objectiveName: 'Test objective1',
+	objectiveDescription: 'description1',
 	objectiveCycleId: 17,
 	startDate: '2020-07-13T07:34:39.235Z',
 	endDate: '2020-07-13T07:34:39.235Z',
@@ -17,7 +17,7 @@ export const GoalModel = {
 	myGoalsDetails: [
 		{
 			goalKeyId: 0,
-			keyDescription: 'key 1',
+			keyDescription: 'key 2',
 			score: 0,
 			dueDate: '2020-07-13T07:34:39.235Z',
 			contributors: [12843],

@@ -10,6 +10,7 @@ import {
 	Button,
 	Select,
 	MenuItem,
+	Link,
 	FormControlLabel,
 	Checkbox,
 } from '@material-ui/core';
@@ -27,6 +28,7 @@ export const ObjectiveDrawer = (props) => {
 	const [goal, setGoal] = useState(GoalModel);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [checkedType, setCheckedType] = useState(false);
+	const [showKeyResult, setShowKeyResult] = useState(false);
 
 	const handleDateChange = (date) => {
 		setSelectedDate(date);
@@ -34,14 +36,20 @@ export const ObjectiveDrawer = (props) => {
 	const handleLinkChange = (event) => {
 		setOkrLink(event.target.value);
 	};
+
 	const submitRequest = () => {
 		setIsFormSubmit(true);
 		const data = [{ ...goal }];
 		props.addMyGoals(data);
 	};
+
+	const handleChange = () => {};
+	const showAddKeyResult = (showKey) => {
+		setShowKeyResult(showKey);
+	};
 	const handleTypeChange = () => {
 		setCheckedType(true);
-	}
+	};
 
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -69,7 +77,7 @@ export const ObjectiveDrawer = (props) => {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
-								<div className="objective-field">
+								<div className='objective-field'>
 									<TextField
 										className='objective-name'
 										id='obj-name'
@@ -82,24 +90,20 @@ export const ObjectiveDrawer = (props) => {
 										error={isFormSubmit && goal.objectiveName === ''}
 										helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
 									/>
-									<div className="objective-label">
+									<div className='objective-label'>
 										<FormControlLabel
 											control={
-												<Checkbox
-													checked={checkedType}
-													onChange={handleTypeChange}
-													name="private"
-													color="primary"
-												/>
+												<Checkbox checked={checkedType} onChange={handleTypeChange} name='private' color='primary' />
 											}
-											label="Private"
+											label='Private'
 										/>
-										<Typography variant="body2">Select if you don't want this obj. to be visible to all.</Typography>
+										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
 									</div>
 								</div>
 								<TextField
 									className='objective-description'
 									id='obj-description'
+									name='obj-description'
 									label='Objective Description'
 									placeholder='Type your description here...'
 									multiline
@@ -115,9 +119,6 @@ export const ObjectiveDrawer = (props) => {
 									</InputLabel>
 									<ButtonGroup color='primary' aria-label='outlined primary button group'>
 										<Button>Quarterly</Button>
-										<Button>1/2 Yearly</Button>
-										<Button>Annual</Button>
-										<Button>3 Years</Button>
 									</ButtonGroup>
 								</FormControl>
 								<div className='due-date'>
@@ -141,7 +142,7 @@ export const ObjectiveDrawer = (props) => {
 											id='end-date'
 											label='End Date'
 											value={selectedDate}
-											onChange={handleDateChange}
+											onChange={() => handleDateChange}
 											KeyboardButtonProps={{
 												'aria-label': 'change date',
 											}}
@@ -153,11 +154,11 @@ export const ObjectiveDrawer = (props) => {
 										{'Assign a Contributor(s)'}
 									</InputLabel>
 								</FormControl>
-								<div className='add-kr-btn'>
+								<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 									<Button className='add-btn2'>
 										<ContributorAddIcon />
 									</Button>
-									<a href=''>Add Key Result</a>
+									<Link>Add Key Result</Link>
 								</div>
 								<div className='okr-form-action'>
 									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>

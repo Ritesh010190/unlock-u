@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import { Typography, Button, Link, List, ListItem, ListItemText, Avatar, Slider, Collapse } from '@material-ui/core';
-import { getQuarterStartEnd } from '../../config/utils';
+import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
@@ -83,9 +83,15 @@ export default function MyGoal(props) {
 		};
 	}, [props.history.location]);
 
+	const [goalList, setGoalList] = useState([]);
+
 	useEffect(() => {
 		if (props.listOkrSuccess) {
 			console.log('listOkrResult', props.listOkrResult);
+			if (props.listOkrResult) {
+				const goalListUpdated = updateExpandOption(false);
+				setGoalList(goalListUpdated);
+			}
 		}
 	}, [props.listOkrSuccess]);
 
@@ -100,20 +106,49 @@ export default function MyGoal(props) {
 		}
 	};
 
+	const updateExpandOption = (isExpand) => {
+		return (
+			props.listOkrResult.myGoalOkrResponses &&
+			props.listOkrResult.myGoalOkrResponses.map((item) => {
+				item.expand = isExpand;
+				return item;
+			})
+		);
+	};
+
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
 		props.history.push('/my-goal');
 	};
-	const [checked, setChecked] = useState(false);
-	const handleChange = (e) => {
-		console.log('---------->');
+
+	const [expandAll, setExpandAll] = useState(true);
+
+	const handleChange = (e, goal) => {
+		e.preventDefault();
+		console.log('---------->', goalList);
 		//e.stopPropagation();
-		setChecked((prev) => !prev);
+		const updatedList = goalList.map((item) => {
+			if (item.goalObjectiveId === goal.goalObjectiveId) {
+				if (item.expand) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
+			}
+			return item;
+		});
+		setGoalList(updatedList);
+		// setChecked((prev) => !prev);
+	};
+
+	const expandAllObjective = () => {
+		setExpandAll((prev) => !prev);
+		updateExpandOption(expandAll);
 	};
 
 	return (
 		<Fragment>
-			<MyGoalHead {...props} />
+			<MyGoalHead {...props} expandAllObjective={expandAllObjective} />
 			{currentUser && (
 				<div className='top-heading-area'>
 					<Typography variant='h2'>
@@ -151,7 +186,7 @@ export default function MyGoal(props) {
 								</ListItem>
 							</List>
 						</div>
-						{props.listOkrResult.myGoalOkrResponses.map((okr) => (
+						{goalList.map((okr) => (
 							<div className='okr-listing-content' key={`okr${okr.okrId}`}>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
@@ -164,8 +199,8 @@ export default function MyGoal(props) {
 										<div className='okr-keys'>
 											<Button
 												variant='contained'
-												className={checked ? 'btn3 btn-collapsed' : 'btn3'}
-												onClick={(e) => handleChange(e)}
+												className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
+												onClick={(e) => handleChange(e, okr)}
 											>
 												{`${okr.myGoalKeyResponses.length} Keys Result(s)`} <FeedbackRightArrow />
 											</Button>
@@ -178,7 +213,7 @@ export default function MyGoal(props) {
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
-										<Typography>June 30</Typography>
+										<Typography>{getMonthDate(okr.dueDate)}</Typography>
 										<Typography variant='body2'>{`Cycle: ${okr.dueCycle}`}</Typography>
 									</ListItem>
 									<ListItem className='okr-col4'>
@@ -197,7 +232,7 @@ export default function MyGoal(props) {
 										</div>
 									</ListItem>
 								</List>
-								<Collapse className='okr-keys-listing' in={checked}>
+								<Collapse className='okr-keys-listing' in={okr.expand}>
 									{okr.myGoalKeyResponses.map((item) => (
 										<List>
 											<ListItem className='okr-col1' key={`krDesc${item.keyId}`}>
@@ -209,8 +244,8 @@ export default function MyGoal(props) {
 												</div>
 											</ListItem>
 											<ListItem className='okr-col3'>
-												<Typography>June 30</Typography>
-												<Typography variant='body2'>Cycle: Q2, 2020</Typography>
+												<Typography>{getMonthDate(item.dueDate)}</Typography>
+												<Typography variant='body2'>Cycle: {okr.dueCycle}</Typography>
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<div className='okr-progress'>
@@ -233,7 +268,7 @@ export default function MyGoal(props) {
 										<Button className='add-btn2'>
 											<ContributorAddIcon />
 										</Button>
-										<a href="">Add Key Result</a>
+										<a href=''>Add Key Result</a>
 									</div>
 								</Collapse>
 							</div>

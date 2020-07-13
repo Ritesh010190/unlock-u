@@ -9,6 +9,8 @@ import {
 	Popper,
 	Paper,
 	Grow,
+	Link,
+	ClickAwayListener,
 } from '@material-ui/core';
 import {
 	DownloadIcon,
@@ -24,53 +26,55 @@ import { ObjectiveDrawer } from './ObjectiveDrawer';
 
 const OkrItemLists = (props) => {
 	return (
-		<List>
-			<ListItem onClick={(e) => props.openDrawer(e)}>
-				<ListItemAvatar>
-					<AlignObjectives />
-				</ListItemAvatar>
-				<ListItemText
-					primary='Align to Objectives'
-					secondary={
-						<Fragment>
-							<Typography component='span' variant='body2' color='textPrimary'>
-								Align to Objectives
-							</Typography>
-						</Fragment>
-					}
-				/>
-			</ListItem>
-			<ListItem onClick={(e) => props.openDrawer(e)}>
-				<ListItemAvatar>
-					<CreateObjective />
-				</ListItemAvatar>
-				<ListItemText
-					primary='Create New Objective'
-					secondary={
-						<Fragment>
-							<Typography component='span' variant='body2' color='textPrimary'>
-								Create New Objective
-							</Typography>
-						</Fragment>
-					}
-				/>
-			</ListItem>
-			<ListItem onClick={(e) => props.openDrawer(e)}>
-				<ListItemAvatar>
-					<ImportPreviousObjective />
-				</ListItemAvatar>
-				<ListItemText
-					primary='Import Previous Objectives'
-					secondary={
-						<Fragment>
-							<Typography component='span' variant='body2' color='textPrimary'>
-								Import Previous Objectives
-							</Typography>
-						</Fragment>
-					}
-				/>
-			</ListItem>
-		</List>
+		<ClickAwayListener>
+			<List>
+				<ListItem onClick={(e) => props.openDrawer(e)}>
+					<ListItemAvatar>
+						<AlignObjectives />
+					</ListItemAvatar>
+					<ListItemText
+						primary='Align to Objectives'
+						secondary={
+							<Fragment>
+								<Typography component='span' variant='body2' color='textPrimary'>
+									Align to Objectives
+								</Typography>
+							</Fragment>
+						}
+					/>
+				</ListItem>
+				<ListItem onClick={(e) => props.openDrawer(e)}>
+					<ListItemAvatar>
+						<CreateObjective />
+					</ListItemAvatar>
+					<ListItemText
+						primary='Create New Objective'
+						secondary={
+							<Fragment>
+								<Typography component='span' variant='body2' color='textPrimary'>
+									Create New Objective
+								</Typography>
+							</Fragment>
+						}
+					/>
+				</ListItem>
+				<ListItem onClick={(e) => props.openDrawer(e)}>
+					<ListItemAvatar>
+						<ImportPreviousObjective />
+					</ListItemAvatar>
+					<ListItemText
+						primary='Import Previous Objectives'
+						secondary={
+							<Fragment>
+								<Typography component='span' variant='body2' color='textPrimary'>
+									Import Previous Objectives
+								</Typography>
+							</Fragment>
+						}
+					/>
+				</ListItem>
+			</List>
+		</ClickAwayListener>
 	);
 };
 
@@ -129,9 +133,9 @@ export default function MyGoalHead(props) {
 								</List>
 							</div>
 							<div className='goal-head-link'>
-								<a href='#'>
+								<Link onClick={props.expandAllObjective}>
 									<ArrowIcon /> Expand All
-								</a>
+								</Link>
 								<Button className='filter-btn' color='primary'>
 									<FilterIcon />
 								</Button>
