@@ -145,8 +145,8 @@ export default function AskFeedback(props) {
 				{!requestOneOnOne ? (
 					<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 				) : (
-					<Typography variant='h4'>{'Request 1 to 1'}</Typography>
-				)}
+						<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+					)}
 			</div>
 			{loader && (
 				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
@@ -176,18 +176,18 @@ export default function AskFeedback(props) {
 								</Collapse>
 							</Fragment>
 						) : (
-							<List>
-								<ListItem>
-									<ListItemText
-										className='active-key'
-										primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-									/>
-								</ListItem>
-							</List>
-						)}
+								<List>
+									<ListItem>
+										<ListItemText
+											className='active-key'
+											primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
+										/>
+									</ListItem>
+								</List>
+							)}
 					</div>
 					<div className='okr-drawer-form-area'>
-						<form className='okr-form' noValidate autoComplete='off'>
+						<form className='okr-form-fields' noValidate autoComplete='off'>
 							{(isAskFeedback || requestOneOnOne) && (
 								<FormControl className='feedback-employee-search' variant='outlined'>
 									<InputLabel shrink for='ask-feedback-from' margin={10}>
@@ -199,8 +199,8 @@ export default function AskFeedback(props) {
 											{'Please select employee'}
 										</Typography>
 									) : (
-										''
-									)}
+											''
+										)}
 								</FormControl>
 							)}
 							<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>

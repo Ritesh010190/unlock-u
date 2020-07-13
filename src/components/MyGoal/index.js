@@ -232,7 +232,7 @@ export default function MyGoal(props) {
 										<Button className="add-btn2">
 											<ContributorAddIcon />
 										</Button>
-										Add Key Result
+										<a href="">Add Key Result</a>
 									</div>
 								</Collapse>
 							</div>

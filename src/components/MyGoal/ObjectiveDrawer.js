@@ -8,18 +8,24 @@ import {
 	InputLabel,
 	ButtonGroup,
 	Button,
+	Select,
+	MenuItem
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import AddKeyResult from './OkrkeyResults';
 
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
 	const [selectedDate, setSelectedDate] = useState(new Date('2020-07-09T21:11:54'));
-
+	const [okrLink, setOkrLink] = useState('Align to Objectives');
 	const handleDateChange = (date) => {
 		setSelectedDate(date);
+	};
+	const handleLinkChange = (event) => {
+		setOkrLink(event.target.value);
 	};
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -29,11 +35,24 @@ export const ObjectiveDrawer = (props) => {
 			<div className='okr-drawer-area'>
 				<div className='drawer-head'>
 					<Typography variant='h4'>{'Create New Objective	'}</Typography>
+					<Select
+						value={okrLink}
+						onChange={handleLinkChange}
+						className="drawer-okr-links"
+						inputProps={{
+							name: 'category',
+							id: 'category-name',
+						}}
+					>
+						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
+						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
+						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
-							<form className='okr-form' noValidate autoComplete='off'>
+							<form className='okr-form-fields' noValidate autoComplete='off'>
 								<TextField
 									className='objective-name'
 									id='obj-name'
@@ -100,11 +119,11 @@ export const ObjectiveDrawer = (props) => {
 										{'Assign a Contributor(s)'}
 									</InputLabel>
 								</FormControl>
-								<div className="add-krs">
+								<div className="add-kr-btn">
 									<Button className="add-btn2">
 										<ContributorAddIcon />
 									</Button>
-									Add Key Result
+									<a href="">Add Key Result</a>
 								</div>
 								<div className='okr-form-action'>
 									<Button className='submitBtn btn1' color='primary'>
@@ -116,6 +135,7 @@ export const ObjectiveDrawer = (props) => {
 								</div>
 							</form>
 						</div>
+						<AddKeyResult />
 					</div>
 				</div>
 			</div>
