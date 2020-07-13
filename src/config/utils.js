@@ -7,6 +7,13 @@ export const getTime = (time = new Date()) => {
 	return moment(date).fromNow();
 };
 
+export const getMonthDate = (time) => {
+	// time = time + 'Z';
+
+	let date = new Date(time);
+	return moment(date).format('MMMM D');
+};
+
 export const getTenure = () => {
 	let now = new Date();
 	let currentYear = now.getFullYear();

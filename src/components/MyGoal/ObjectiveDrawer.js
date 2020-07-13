@@ -10,6 +10,7 @@ import {
 	Button,
 	Select,
 	MenuItem,
+	Link,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -31,12 +32,19 @@ export const ObjectiveDrawer = (props) => {
 
 	const [goal, setGoal] = useState(GoalModel);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
+	const [showKeyResult, setShowKeyResult] = useState(false);
 
 	const submitRequest = () => {
 		setIsFormSubmit(true);
 		const data = [{ ...goal }];
 		props.addMyGoals(data);
 	};
+
+	const handleChange = () => {};
+	const showAddKeyResult = (showKey) => {
+		setShowKeyResult(showKey);
+	};
+
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
 			<IconButton className='drawer-close-btn' onClick={handleDrawerClose}>
@@ -66,18 +74,21 @@ export const ObjectiveDrawer = (props) => {
 								<TextField
 									className='objective-name'
 									id='obj-name'
+									name='obj-name'
 									label='Objective Name'
 									placeholder='Type Objective Name...'
 									fullWidth
 									InputLabelProps={{
 										shrink: true,
 									}}
+									onChange={() => handleChange()}
 									error={isFormSubmit && goal.objectiveName === ''}
 									helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
 								/>
 								<TextField
 									className='objective-description'
 									id='obj-description'
+									name='obj-description'
 									label='Objective Description'
 									placeholder='Type your description here...'
 									multiline
@@ -93,9 +104,6 @@ export const ObjectiveDrawer = (props) => {
 									</InputLabel>
 									<ButtonGroup color='primary' aria-label='outlined primary button group'>
 										<Button>Quarterly</Button>
-										<Button>1/2 Yearly</Button>
-										<Button>Annual</Button>
-										<Button>3 Years</Button>
 									</ButtonGroup>
 								</FormControl>
 								<div className='due-date'>
@@ -119,7 +127,7 @@ export const ObjectiveDrawer = (props) => {
 											id='end-date'
 											label='End Date'
 											value={selectedDate}
-											onChange={handleDateChange}
+											onChange={() => handleDateChange}
 											KeyboardButtonProps={{
 												'aria-label': 'change date',
 											}}
@@ -131,11 +139,11 @@ export const ObjectiveDrawer = (props) => {
 										{'Assign a Contributor(s)'}
 									</InputLabel>
 								</FormControl>
-								<div className='add-kr-btn'>
+								<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 									<Button className='add-btn2'>
 										<ContributorAddIcon />
 									</Button>
-									<a href=''>Add Key Result</a>
+									<Link>Add Key Result</Link>
 								</div>
 								<div className='okr-form-action'>
 									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
