@@ -196,9 +196,7 @@
                     }
                 }
                 .add-kr-btn{
-                    padding-left:3.5em;
-                    color: $color1;
-                    font-size: $textSize3;
+                    padding-left:4em;
                     button{
                         margin-right:0.5em;
                     }
@@ -331,6 +329,12 @@
       }
       .okr-keys{
         padding-bottom: 3em;
+        .okr-keys-cycle{
+            @include flex;
+            .MuiTypography-body2{
+                margin-left:1em;
+            }
+        }
         .btn3{
           svg{
             margin-left: 0.5em;
@@ -369,6 +373,10 @@
               @include border-radius(1em);
               background: $backgroundColor3;
             }
+            .add-kr-btn{
+                position: absolute;
+                left:0;
+            }
             .active-key{
               .MuiTypography-body1{
                 color: $color5;
@@ -379,87 +387,87 @@
       }
       .okr-drawer-form-area{
           padding: 1em 0;
-        .okr-form{
-          .feedback-employee-search{
-            width:100%;
-            padding-bottom: 3em;
+      }
+      .okr-form-fields{
+        .feedback-employee-search{
+          width:100%;
+          padding-bottom: 3em;
+        }
+        .MuiFormControl-root{
+            padding-bottom:3em;
+            &.assign-contributor{
+                padding-bottom:1em;
+            }
+        }
+        .MuiFormLabel-root{
+          position: static;
+          font-size: $textSize3;
+          transform: unset;
+          color:$color3;
+          padding-bottom: 1em;
+        }
+        .rbt-input-main{
+          width:100%;
+          border: none;
+          border-bottom: 1px solid $color2Light1;
+          line-height: 2.25em;
+          padding: 0 1.75em 0 1.25em;
+          background-color: transparent;
+          background-image: url(../images/user-icon1.svg);
+          background-repeat: no-repeat;
+          background-position: right 0.5em center;
+        }
+        .rbt-menu {
+          box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+          max-height: 330px!important;
+          max-width: 311px;
+          border-top: none;
+          .search-result{
+            padding: 1em 1.25em;
+            border-bottom: 1px solid $color2Light3;
+            &:hover{
+              border-radius: unset;
+            }
           }
-          .MuiFormControl-root{
-              padding-bottom:3em;
-              &.assign-contributor{
-                  padding-bottom:1em;
-              }
+        }
+        .MuiInput-root{
+          padding:0;
+          line-height: 1.45; 
+          margin:0;
+          font-size: 1em;
+          &::before,
+          &::after{
+            display:none;
           }
-          .MuiFormLabel-root{
-            position: static;
-            font-size: $textSize3;
-            transform: unset;
-            color:$color3;
-            padding-bottom: 1em;
-          }
-          .rbt-input-main{
-            width:100%;
-            border: none;
+          input,textarea{
             border-bottom: 1px solid $color2Light1;
-            line-height: 2.25em;
-            padding: 0 1.75em 0 1.25em;
-            background-color: transparent;
-            background-image: url(../images/user-icon1.svg);
-            background-repeat: no-repeat;
-            background-position: right 0.5em center;
+            padding: 0.5em 1.25em;
           }
-          .rbt-menu {
-            box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
-            max-height: 330px!important;
-            max-width: 311px;
-            border-top: none;
-            .search-result{
-              padding: 1em 1.25em;
-              border-bottom: 1px solid $color2Light3;
-              &:hover{
-                border-radius: unset;
-              }
+        }
+        .okr-form-action{
+          padding-top: 2em;
+        }
+        .objective-cycle{
+            button{
+                text-transform: none;
+                border: 1px solid $color2Light1;
+                min-width: 8em;
+                padding: 0.5em 2em;
+                &:hover{
+                  background: $color1Light1;
+                }
             }
-          }
-          .MuiInput-root{
-            padding:0;
-            line-height: 1.45; 
-            margin:0;
-            font-size: 1em;
-            &::before,
-            &::after{
-              display:none;
+        }
+        .due-date{
+            .MuiFormControl-root{
+                margin-right:4em;
+                &.end-date{
+                    margin-right: 0;
+                }
+                input{
+                    padding: 0.5em 0;
+                }
             }
-            input,textarea{
-              border-bottom: 1px solid $color2Light1;
-              padding: 0.5em 1.25em;
-            }
-          }
-          .okr-form-action{
-            padding-top: 2em;
-          }
-          .objective-cycle{
-              button{
-                  text-transform: none;
-                  border: 1px solid $color2Light1;
-                  min-width: 8em;
-                  padding: 0.5em 2em;
-                  &:hover{
-                    background: $color1Light1;
-                  }
-              }
-          }
-          .due-date{
-              .MuiFormControl-root{
-                  margin-right:4em;
-                  &.end-date{
-                      margin-right: 0;
-                  }
-                  input{
-                      padding: 0.5em 0;
-                  }
-              }
-          }
         }
       }
       .okr-form-action{
@@ -475,6 +483,11 @@
           background-position: 1em center;
           background-repeat: no-repeat;
         }
-      } 
+      }
+      .add-kr-btn{
+        button{
+            margin-right:0.5em;
+        }
+      }
    }
 }

@@ -15,6 +15,7 @@ import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import AddKeyResult from './OkrkeyResults';
 
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
@@ -51,7 +52,7 @@ export const ObjectiveDrawer = (props) => {
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
-							<form className='okr-form' noValidate autoComplete='off'>
+							<form className='okr-form-fields' noValidate autoComplete='off'>
 								<TextField
 									className='objective-name'
 									id='obj-name'
@@ -118,11 +119,11 @@ export const ObjectiveDrawer = (props) => {
 										{'Assign a Contributor(s)'}
 									</InputLabel>
 								</FormControl>
-								<div className="add-krs">
+								<div className="add-kr-btn">
 									<Button className="add-btn2">
 										<ContributorAddIcon />
 									</Button>
-									Add Key Result
+									<a href="">Add Key Result</a>
 								</div>
 								<div className='okr-form-action'>
 									<Button className='submitBtn btn1' color='primary'>
@@ -134,6 +135,7 @@ export const ObjectiveDrawer = (props) => {
 								</div>
 							</form>
 						</div>
+						<AddKeyResult />
 					</div>
 				</div>
 			</div>
