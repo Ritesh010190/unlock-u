@@ -92,10 +92,10 @@ export default function MyGoal(props) {
 	/** fetch Okr */
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId) {
-			const data = `empId=${userDetail.employeeId}&quarter=${selectedQuarter}&year=${selectedYear}`;
+			const data = `empId=${userDetail.employeeId}&cycle=17`;
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId) {
-			const data = `empId=${currentUser.employeeId}&quarter=${selectedQuarter}&year=${selectedYear}`;
+			const data = `empId=${currentUser.employeeId}&cycle=17`;
 			props.getObjectiveList(data);
 		}
 	};
@@ -114,19 +114,20 @@ export default function MyGoal(props) {
 	return (
 		<Fragment>
 			<MyGoalHead {...props} />
-			<div className='top-heading-area'>
-				<Typography variant='h2'>
-					{/* My Goals */}
-					{
-						<Fragment>
-							{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
-							{currentUser && <Link onClick={goBack}>Go Back</Link>}
-						</Fragment>
-					}
-				</Typography>
-			</div>
+			{currentUser && (
+				<div className='top-heading-area'>
+					<Typography variant='h2'>
+						{
+							<Fragment>
+								{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
+								{currentUser && <Link onClick={goBack}>Go Back</Link>}
+							</Fragment>
+						}
+					</Typography>
+				</div>
+			)}
 			<div className='inner-wrapper' id='custom-scroll'>
-				{props.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0 ? (
+				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
 						<div className='okr-listing-head'>
 							<List component='ul'>
@@ -150,7 +151,7 @@ export default function MyGoal(props) {
 								</ListItem>
 							</List>
 						</div>
-						{props.listOkrResult.okrRequests.map((okr) => (
+						{props.listOkrResult.myGoalOkrResponses.map((okr) => (
 							<div className='okr-listing-content' key={`okr${okr.okrId}`}>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
@@ -158,7 +159,7 @@ export default function MyGoal(props) {
 											<Typography variant='body2' component='span'>
 												{props.type === 2 ? '' : ''}
 											</Typography>
-											<Typography>{okr.okrObjective}</Typography>
+											<Typography>{okr.objectiveName}</Typography>
 										</div>
 										<div className='okr-keys'>
 											<Button
@@ -166,7 +167,7 @@ export default function MyGoal(props) {
 												className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 												onClick={(e) => handleChange(e)}
 											>
-												{`${okr.okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
+												{`${okr.myGoalKeyResponses.length} Keys Result(s)`} <FeedbackRightArrow />
 											</Button>
 										</div>
 										{/* <OkrDetails okr={okr} /> */}
@@ -178,7 +179,7 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col3'>
 										<Typography>June 30</Typography>
-										<Typography variant='body2'>Cycle: Q2, 2020</Typography>
+										<Typography variant='body2'>{`Cycle: ${okr.dueCycle}`}</Typography>
 									</ListItem>
 									<ListItem className='okr-col4'>
 										<div className='okr-progress'>
@@ -187,7 +188,7 @@ export default function MyGoal(props) {
 										<div className='feedback-menu'>
 											<Feedback
 												type='okr'
-												id={okr.okrId}
+												id={okr.goalObjectiveId}
 												objective={okr}
 												{...props}
 												currentUser={currentUser}
@@ -197,10 +198,10 @@ export default function MyGoal(props) {
 									</ListItem>
 								</List>
 								<Collapse className='okr-keys-listing' in={checked}>
-									{okr.okrDetailsList.map((item) => (
+									{okr.myGoalKeyResponses.map((item) => (
 										<List>
 											<ListItem className='okr-col1' key={`krDesc${item.keyId}`}>
-												<ListItemText primary={item.keyDesc} />
+												<ListItemText primary={item.keyDescription} />
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
@@ -218,7 +219,7 @@ export default function MyGoal(props) {
 												<div className='feedback-menu'>
 													<Feedback
 														type='okr'
-														id={okr.okrId}
+														id={okr.goalObjectiveId}
 														objective={okr}
 														{...props}
 														currentUser={currentUser}

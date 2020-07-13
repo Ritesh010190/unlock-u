@@ -8,7 +8,7 @@ export const GoalModel = {
 	isPrivate: false,
 	objectiveName: 'Test objective',
 	objectiveDescription: 'description',
-	objectiveCycleId: 1,
+	objectiveCycleId: 17,
 	startDate: '2020-07-13T07:34:39.235Z',
 	endDate: '2020-07-13T07:34:39.235Z',
 	importedType: 0,
