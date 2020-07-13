@@ -399,6 +399,16 @@
                 padding-bottom:1em;
             }
         }
+        .objective-field{
+            padding-bottom:2em;
+            .MuiFormControl-root{
+                padding-bottom:0;
+            }
+            .objective-label{
+                display: flex;
+                align-items: center;
+            }
+        }
         .MuiFormLabel-root{
           position: static;
           font-size: $textSize3;
