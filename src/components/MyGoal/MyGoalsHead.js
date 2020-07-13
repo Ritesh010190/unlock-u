@@ -170,7 +170,7 @@ export default function MyGoalHead(props) {
 					</div>
 				</div>
 			)}
-			{drawer && <ObjectiveDrawer handleDrawerClose={handleDrawerClose} />}
+			{drawer && <ObjectiveDrawer handleDrawerClose={handleDrawerClose} {...props} />}
 		</Fragment>
 	);
 }

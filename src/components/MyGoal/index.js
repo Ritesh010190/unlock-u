@@ -41,7 +41,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -55,7 +55,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -196,10 +196,10 @@ export default function MyGoal(props) {
 										</div>
 									</ListItem>
 								</List>
-								<Collapse className="okr-keys-listing" in={checked}>
+								<Collapse className='okr-keys-listing' in={checked}>
 									{okr.okrDetailsList.map((item) => (
 										<List>
-											<ListItem className="okr-col1" key={`krDesc${item.keyId}`}>
+											<ListItem className='okr-col1' key={`krDesc${item.keyId}`}>
 												<ListItemText primary={item.keyDesc} />
 											</ListItem>
 											<ListItem className='okr-col2'>
@@ -228,8 +228,8 @@ export default function MyGoal(props) {
 											</ListItem>
 										</List>
 									))}
-									<div className="add-kr-btn">
-										<Button className="add-btn2">
+									<div className='add-kr-btn'>
+										<Button className='add-btn2'>
 											<ContributorAddIcon />
 										</Button>
 										Add Key Result
@@ -247,8 +247,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 		</Fragment>
 	);

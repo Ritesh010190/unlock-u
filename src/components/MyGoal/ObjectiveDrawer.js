@@ -27,6 +27,8 @@ export const ObjectiveDrawer = (props) => {
 
 	const submitRequest = () => {
 		setIsFormSubmit(true);
+		const data = [{ ...goal }];
+		props.addMyGoals(data);
 	};
 
 	return (
