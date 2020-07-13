@@ -8,6 +8,8 @@ import {
 	InputLabel,
 	ButtonGroup,
 	Button,
+	Select,
+	MenuItem
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -17,9 +19,12 @@ import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
 	const [selectedDate, setSelectedDate] = useState(new Date('2020-07-09T21:11:54'));
-
+	const [okrLink, setOkrLink] = useState('Align to Objectives');
 	const handleDateChange = (date) => {
 		setSelectedDate(date);
+	};
+	const handleLinkChange = (event) => {
+		setOkrLink(event.target.value);
 	};
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -29,6 +34,19 @@ export const ObjectiveDrawer = (props) => {
 			<div className='okr-drawer-area'>
 				<div className='drawer-head'>
 					<Typography variant='h4'>{'Create New Objective	'}</Typography>
+					<Select
+						value={okrLink}
+						onChange={handleLinkChange}
+						className="drawer-okr-links"
+						inputProps={{
+							name: 'category',
+							id: 'category-name',
+						}}
+					>
+						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
+						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
+						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
