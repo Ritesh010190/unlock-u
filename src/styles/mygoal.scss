@@ -407,6 +407,9 @@
             .objective-label{
                 display: flex;
                 align-items: center;
+                .MuiTypography-body2{
+                    font-style: italic;
+                }
             }
         }
         .MuiFormLabel-root{
