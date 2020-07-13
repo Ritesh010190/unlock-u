@@ -16,6 +16,7 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import DateFnsUtils from '@date-io/date-fns';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import AddKeyResult from './OkrkeyResults';
+import { GoalModel } from '../../config/constant';
 
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
@@ -26,6 +27,15 @@ export const ObjectiveDrawer = (props) => {
 	};
 	const handleLinkChange = (event) => {
 		setOkrLink(event.target.value);
+	};
+
+	const [goal, setGoal] = useState(GoalModel);
+	const [isFormSubmit, setIsFormSubmit] = useState(false);
+
+	const submitRequest = () => {
+		setIsFormSubmit(true);
+		const data = [{ ...goal }];
+		props.addMyGoals(data);
 	};
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
