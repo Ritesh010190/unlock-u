@@ -52,7 +52,7 @@ export default function AddKeyResult() {
                                 <ListItem>
                                     <form className='okr-form-fields' noValidate autoComplete='off'>
                                         <TextField
-                                            className='keyresult-name'
+                                            className='key-result-name'
                                             id='kr-name'
                                             placeholder='Type Key Result Name...'
                                             fullWidth
