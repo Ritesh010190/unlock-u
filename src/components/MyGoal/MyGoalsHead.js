@@ -115,6 +115,7 @@ export default function MyGoalHead(props) {
 		<Fragment>
 			{listOkrSuccess && (
 				<div className={getClass()}>
+					{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 &&
 					<div className='goal-head-info'>
 						<Fragment>
 							<div className='goal-head-title'>
@@ -146,6 +147,7 @@ export default function MyGoalHead(props) {
 							</div>
 						</Fragment>
 					</div>
+					}
 					<div className='goal-head-action'>
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />

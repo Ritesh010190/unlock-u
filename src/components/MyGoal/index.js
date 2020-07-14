@@ -98,10 +98,10 @@ export default function MyGoal(props) {
 	/** fetch Okr */
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId) {
-			const data = `empId=${userDetail.employeeId}&cycle=17`;
+			const data = `empId=${userDetail.employeeId}&cycle=13`;
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId) {
-			const data = `empId=${currentUser.employeeId}&cycle=17`;
+			const data = `empId=${currentUser.employeeId}&cycle=13`;
 			props.getObjectiveList(data);
 		}
 	};
