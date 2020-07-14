@@ -174,6 +174,7 @@ export const AddObjective = (props) => {
 										<div className='due-date'>
 											<MuiPickersUtilsProvider utils={DateFnsUtils}>
 												<KeyboardDatePicker
+													disableToolbar
 													variant='inline'
 													format='MM/dd/yyyy'
 													id='start-date'
@@ -185,6 +186,7 @@ export const AddObjective = (props) => {
 													}}
 												/>
 												<KeyboardDatePicker
+													disableToolbar
 													variant='inline'
 													format='MM/dd/yyyy'
 													id='end-date'
@@ -229,7 +231,7 @@ export const AddObjective = (props) => {
 									</Button>
 									<Button
 										disabled={goal.objectiveName === '' || goal.myGoalsDetails.length === 0}
-										className='cancel-btn btn2'
+										className='btn5'
 										color='primary'
 										onClick={(e) => submitRequest(e, 2)}
 									>

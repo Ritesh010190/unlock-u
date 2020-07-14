@@ -196,6 +196,10 @@ body {
         rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
       transition: all ease-in-out 0.25s;
     }
+    &.Mui-disabled{
+      background-color: rgba(0, 0, 0, 0.12);
+      color:rgba(0, 0, 0, 0.26);
+    }
   }
 
   .btn2 {
@@ -236,6 +240,17 @@ body {
   .btn4{
     @include btn;
     box-shadow: 6px 9px 26px $color2Light3;
+  }
+  .btn5{
+    @include btn;
+    min-width: 10em;
+    background-color: transparent;
+    border:1px solid $color1;
+    color: $color1;
+    border-radius: 3em;
+    &.Mui-disabled{
+      border:1px solid rgba(0, 0, 0, 0.12);
+    }
   }
   .drawer-close-btn{
     width: 1.5em;
