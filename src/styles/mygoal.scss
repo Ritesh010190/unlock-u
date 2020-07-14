@@ -297,11 +297,24 @@
 .drawer-head{
     @include flex;
     align-items: center;
+    justify-content: space-between;
     padding: 0 10%;
     min-height: 63px;
     border-bottom:1px solid $color2Light1;
     h4{
         color: $color5!important;
+    }
+    .drawer-okr-links{
+        .MuiSelect-select{
+            font-size: 0.875em;
+            border: 1px solid $color2;
+            padding: 0.65em 2.25em 0.65em 1.5em;
+            border-radius: 2em;
+        }
+        &:before,
+        &:after{
+            display:none;
+        }
     }
 }
 .okr-drawer-area{
@@ -407,6 +420,9 @@
             .objective-label{
                 display: flex;
                 align-items: center;
+                .MuiTypography-body2{
+                    font-style: italic;
+                }
             }
         }
         .MuiFormLabel-root{
