@@ -21,7 +21,7 @@ export default function AddKeyResult(props) {
 	const [checked, setChecked] = useState(true);
 	const [addKeys, setAddKeys] = useState(false);
 	const [dueDate, setDueDate] = useState(null);
-	const [errorObj, setErrorObj] = useState({ isValidKey: true, validDueDate: true });
+	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 
 	const handleDateChange = (date) => {
 		setKeyDetail({ ...keyDetail, dueDate: getFormatedDate(date) });
@@ -32,7 +32,8 @@ export default function AddKeyResult(props) {
 	};
 	const addKeysForm = (e) => {
 		e.preventDefault();
-		if (keyDetail.keyDescription.trim() === '') {
+		console.log(errorObj);
+		if (keyDetail.keyDescription.trim() === '' && !addKeys) {
 			setErrorObj({ validDueDate: true, validKey: false });
 		} else if (!keyDetail.dueDate) {
 			setErrorObj({ validKey: true, validDueDate: false });
@@ -106,9 +107,9 @@ export default function AddKeyResult(props) {
 											}}
 											value={keyDetail.keyDescription}
 											onChange={(e) => handleKeyChange(e)}
-											error={keyDetail.keyDescription === '' && !errorObj.isValidKey}
+											error={keyDetail.keyDescription === '' && !errorObj.validKey}
 											helperText={
-												keyDetail.keyDescription === '' && !errorObj.isValidKey ? 'Please enter key result' : ''
+												keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''
 											}
 										/>
 										<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
@@ -131,7 +132,7 @@ export default function AddKeyResult(props) {
 														'aria-label': 'change date',
 													}}
 													error={!errorObj.validDueDate && !keyDetail.dueDate}
-													helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter start date' : ''}
+													helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
 												/>
 											</MuiPickersUtilsProvider>
 										</div>

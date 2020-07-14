@@ -83,7 +83,6 @@ export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
 	const { listOkrResult, listOkrSuccess, openKeyResult, addGoalsStatus } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [checkSaveType, setCheckSaveType] = useState(1);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,
 		createObjective: false,
@@ -96,12 +95,6 @@ export default function MyGoalHead(props) {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openKeyResult]);
-
-	useEffect(() => {
-		if (addGoalsStatus === 'success' && checkSaveType === 2) {
-			handleDrawerClose();
-		}
-	}, [addGoalsStatus, checkSaveType]);
 
 	const open = Boolean(anchorEl);
 	const id = open ? 'transitions-popper' : undefined;
@@ -143,10 +136,6 @@ export default function MyGoalHead(props) {
 				importObjective: true,
 			});
 		}
-	};
-
-	const saveType = (type) => {
-		setCheckSaveType(type);
 	};
 
 	const handleDrawerClose = () => {
@@ -228,7 +217,7 @@ export default function MyGoalHead(props) {
 			)}
 
 			{drawer.alignObjective && <AlignObjective handleDrawerClose={handleDrawerClose} {...props} />}
-			{drawer.createObjective && <AddObjective handleDrawerClose={handleDrawerClose} {...props} saveType={saveType} />}
+			{drawer.createObjective && <AddObjective handleDrawerClose={handleDrawerClose} {...props} />}
 			{drawer.importObjective && <ImportObjective handleDrawerClose={handleDrawerClose} {...props} />}
 		</Fragment>
 	);

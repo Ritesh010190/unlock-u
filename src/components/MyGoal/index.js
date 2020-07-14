@@ -85,6 +85,7 @@ export default function MyGoal(props) {
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
 			enqueueSnackbar('Goal added successfully', { variant: 'success', autoHideDuration: 3000 });
+			fetchOkr();
 		} else if (addGoalsStatus === 'error') {
 			enqueueSnackbar('Error while adding Goal', { variant: 'error', autoHideDuration: 3000 });
 		}
