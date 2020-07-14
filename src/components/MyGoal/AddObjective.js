@@ -47,7 +47,7 @@ export const AddObjective = (props) => {
 	const handleDateChange = (date, name) => {
 		setGoal({ ...goal, [name]: date });
 	};
-	const handleLinkChange = event => {
+	const handleLinkChange = (event) => {
 		setOkrLink(event.target.value);
 	};
 
@@ -79,12 +79,16 @@ export const AddObjective = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-		const isCheck = target.checked && target.checked ? true : false;
+		const isCheck = target.checked ? true : false;
 		setGoal({ ...goal, [name]: name === 'private' ? isCheck : target.value });
 	};
 
 	const showAddKeyResult = (showKey) => {
-		setShowKeyResult(showKey);
+		if (goal.objectiveName !== '' && goal.startDate && goal.endDate) {
+			setShowKeyResult(showKey);
+		} else {
+			setIsFormSubmit(true);
+		}
 	};
 
 	const addKeyDetail = (detail) => {
@@ -99,12 +103,7 @@ export const AddObjective = (props) => {
 			<div className='okr-drawer-area'>
 				<div className='drawer-head'>
 					<Typography variant='h4'>{'Create New Objective	'}</Typography>
-					<Select
-						value={okrLink}
-						onChange={handleLinkChange}
-						className='drawer-okr-links'
-						id="okr-link-name"
-					>
+					<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
 						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
 						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
@@ -167,13 +166,15 @@ export const AddObjective = (props) => {
 											<InputLabel shrink htmlFor='obj-cycle'>
 												Objective Cycle
 											</InputLabel>
-											<ButtonGroup className="active-cycle" color='primary' aria-label='outlined primary button group'>
+											<ButtonGroup className='active-cycle' color='primary' aria-label='outlined primary button group'>
 												<Button>Quarterly</Button>
 											</ButtonGroup>
 										</FormControl>
 										<div className='due-date'>
 											<MuiPickersUtilsProvider utils={DateFnsUtils}>
 												<KeyboardDatePicker
+													disableToolbar
+													autoOk
 													variant='inline'
 													format='MM/dd/yyyy'
 													id='start-date'
@@ -183,8 +184,12 @@ export const AddObjective = (props) => {
 													KeyboardButtonProps={{
 														'aria-label': 'change date',
 													}}
+													error={isFormSubmit && !goal.startDate}
+													helperText={isFormSubmit && !goal.startDate ? 'Please enter start date' : ''}
 												/>
 												<KeyboardDatePicker
+													disableToolbar
+													autoOk
 													variant='inline'
 													format='MM/dd/yyyy'
 													id='end-date'
@@ -194,6 +199,8 @@ export const AddObjective = (props) => {
 													KeyboardButtonProps={{
 														'aria-label': 'change date',
 													}}
+													error={isFormSubmit && !goal.endDate}
+													helperText={isFormSubmit && !goal.endDate ? 'Please enter end date' : ''}
 												/>
 											</MuiPickersUtilsProvider>
 										</div>
@@ -203,20 +210,20 @@ export const AddObjective = (props) => {
 											</InputLabel>
 										</FormControl>
 										<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
-											<Button className='add-btn2' disabled={goal.objectiveName === ''}>
+											<Button className='add-btn2'>
 												<ContributorAddIcon />
 											</Button>
-											<Link disabled={goal.objectiveName === ''}>Add Key Result</Link>
+											<Link>Add Key Result</Link>
 										</div>
 									</Fragment>
 								) : (
-										<Fragment>
-											<Button className='btn1' onClick={() => setShowKeyResult(false)}>
-												Objective Attribute
+									<Fragment>
+										<Button className='btn1' onClick={() => setShowKeyResult(false)}>
+											Objective Attribute
 										</Button>
-											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
-										</Fragment>
-									)}
+										<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
+									</Fragment>
+								)}
 
 								<div className='okr-form-action'>
 									<Button
