@@ -1,4 +1,4 @@
-import React, { useState, Fragment } from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import {
 	Drawer,
 	IconButton,
@@ -20,13 +20,16 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
+import LinearLoader from '../Common/Loader';
 
 export const AddObjective = (props) => {
+	const { addGoalsStatus } = props;
+
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 	const { handleDrawerClose } = props;
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
-	const [goal, setGoal] = useState({
+	const staticData = {
 		objectiveId: 0,
 		goalObjectiveId: 0,
 		employeeId: userDetail.employeeId,
@@ -40,9 +43,11 @@ export const AddObjective = (props) => {
 		importedId: 0,
 		contributors: [],
 		myGoalsDetails: [],
-	});
+	};
+	const [goal, setGoal] = useState(staticData);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
+	const [loader, setLoader] = useState(false);
 
 	const handleDateChange = (date, name) => {
 		setGoal({ ...goal, [name]: date });
@@ -51,10 +56,28 @@ export const AddObjective = (props) => {
 		setOkrLink(event.target.value);
 	};
 
+	useEffect(() => {
+		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
+			setLoader(false);
+			if (addGoalsStatus === 'success') {
+				resetData();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [addGoalsStatus]);
+
+	const resetData = () => {
+		setIsFormSubmit(false);
+		setShowKeyResult(false);
+		setGoal(staticData);
+	};
+
 	const submitRequest = (type) => {
 		setIsFormSubmit(true);
 		const data = [{ ...goal }];
 		if (checkValidation()) {
+			props.saveType(type);
+			setLoader(true);
 			props.addMyGoals(data);
 		}
 	};
@@ -109,6 +132,7 @@ export const AddObjective = (props) => {
 						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 					</Select>
 				</div>
+				{loader && <LinearLoader data={props.addGoalStatus === 'success'} />}
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
@@ -226,20 +250,10 @@ export const AddObjective = (props) => {
 								)}
 
 								<div className='okr-form-action'>
-									<Button
-										className='submitBtn btn1'
-										disabled={goal.objectiveName === '' || goal.myGoalsDetails.length === 0}
-										color='primary'
-										onClick={(e) => submitRequest(e, 1)}
-									>
+									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
 										{'Save & Add Another'}
 									</Button>
-									<Button
-										disabled={goal.objectiveName === '' || goal.myGoalsDetails.length === 0}
-										className='cancel-btn btn2'
-										color='primary'
-										onClick={(e) => submitRequest(e, 2)}
-									>
+									<Button className='cancel-btn btn2' color='primary' onClick={(e) => submitRequest(e, 2)}>
 										{'Save & Exit'}
 									</Button>
 								</div>

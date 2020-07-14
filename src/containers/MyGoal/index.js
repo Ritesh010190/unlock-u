@@ -36,6 +36,7 @@ const mapStateToProps = (state) => {
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 
 		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
+		addGoalsStatus: state.okrReducer.addGoalsStatus,
 	};
 };
 
