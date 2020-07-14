@@ -20,7 +20,9 @@ import { getMonthDate, getFormatedDate } from '../../config/utils';
 export default function AddKeyResult(props) {
 	const [checked, setChecked] = useState(true);
 	const [addKeys, setAddKeys] = useState(false);
-	const [dueDate, setDueDate] = useState(new Date('2020-07-09T21:11:54'));
+	const [dueDate, setDueDate] = useState(null);
+	const [errorObj, setErrorObj] = useState({ isValidKey: true, validDueDate: true });
+
 	const handleDateChange = (date) => {
 		setKeyDetail({ ...keyDetail, dueDate: getFormatedDate(date) });
 		setDueDate(date);
@@ -30,8 +32,25 @@ export default function AddKeyResult(props) {
 	};
 	const addKeysForm = (e) => {
 		e.preventDefault();
-		setAddKeys(true);
-		props.addKeyDetail(keyDetail);
+		if (keyDetail.keyDescription.trim() === '') {
+			setErrorObj({ validDueDate: true, validKey: false });
+		} else if (!keyDetail.dueDate) {
+			setErrorObj({ validKey: true, validDueDate: false });
+		} else {
+			setKeyDetail(() => ({
+				keyId: 0,
+				goalKeyId: 0,
+				keyDescription: '',
+				score: 0,
+				dueDate: null,
+				contributors: [],
+				importedType: 0,
+				importedId: 0,
+			}));
+			setAddKeys(true);
+			setErrorObj(() => ({ validKey: true, validDueDate: true }));
+			props.addKeyDetail(keyDetail);
+		}
 	};
 
 	const { goal } = props;
@@ -40,7 +59,7 @@ export default function AddKeyResult(props) {
 		goalKeyId: 0,
 		keyDescription: '',
 		score: 0,
-		dueDate: '',
+		dueDate: null,
 		contributors: [],
 		importedType: 0,
 		importedId: 0,
@@ -87,6 +106,10 @@ export default function AddKeyResult(props) {
 											}}
 											value={keyDetail.keyDescription}
 											onChange={(e) => handleKeyChange(e)}
+											error={keyDetail.keyDescription === '' && !errorObj.isValidKey}
+											helperText={
+												keyDetail.keyDescription === '' && !errorObj.isValidKey ? 'Please enter key result' : ''
+											}
 										/>
 										<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 											<InputLabel shrink htmlFor='employee-search'>
@@ -96,6 +119,7 @@ export default function AddKeyResult(props) {
 										<div className='due-date'>
 											<MuiPickersUtilsProvider utils={DateFnsUtils}>
 												<KeyboardDatePicker
+													autoOk
 													disableToolbar
 													variant='inline'
 													format='MM/dd/yyyy'
@@ -106,6 +130,8 @@ export default function AddKeyResult(props) {
 													KeyboardButtonProps={{
 														'aria-label': 'change date',
 													}}
+													error={!errorObj.validDueDate && !keyDetail.dueDate}
+													helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter start date' : ''}
 												/>
 											</MuiPickersUtilsProvider>
 										</div>

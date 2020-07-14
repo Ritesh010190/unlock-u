@@ -17,7 +17,14 @@ import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { giveFeedbackStatus, askFeedbackStatus, resetFeedback, feedbackOneOnOneStatus, commentFeedbackStatus } = props;
+	const {
+		giveFeedbackStatus,
+		askFeedbackStatus,
+		resetFeedback,
+		feedbackOneOnOneStatus,
+		commentFeedbackStatus,
+		addGoalsStatus,
+	} = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -41,7 +48,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -55,7 +62,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -71,10 +78,17 @@ export default function MyGoal(props) {
 		if (commentFeedbackStatus === 'success') {
 			enqueueSnackbar('Comment added successfully', { variant: 'success', autoHideDuration: 3000 });
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', { variant: 'error', autoHideDuration: 3000000 });
+			enqueueSnackbar('Error while adding comment', { variant: 'error', autoHideDuration: 3000 });
 		}
 	}, [commentFeedbackStatus]);
 
+	useEffect(() => {
+		if (addGoalsStatus === 'success') {
+			enqueueSnackbar('Goal added successfully', { variant: 'success', autoHideDuration: 3000 });
+		} else if (addGoalsStatus === 'error') {
+			enqueueSnackbar('Error while adding Goal', { variant: 'error', autoHideDuration: 3000 });
+		}
+	}, [addGoalsStatus]);
 	/** call fetch notification at initial loading */
 	useEffect(() => {
 		fetchOkr();
@@ -289,8 +303,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 		</Fragment>
 	);

@@ -5,6 +5,7 @@ const INITIAL_STATE = {
 	listOkrSuccess: false,
 	listOkrResult: [],
 	listOkrError: '',
+	addGoalsStatus: '',
 	addGoalsSuccess: false,
 	addGoalsPending: false,
 	addGoalsError: false,
@@ -38,6 +39,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				addGoalsError: false,
 				addGoalsPending: true,
 				addGoalsSuccess: false,
+				addGoalsStatus: 'pending',
 			};
 		case actionTypes.ADD_GOALS_SUCCESS:
 			return {
@@ -45,6 +47,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				addGoalsError: false,
 				addGoalsPending: false,
 				addGoalsSuccess: true,
+				addGoalsStatus: 'success',
 			};
 		case actionTypes.ADD_GOALS_FAILED:
 			return {
@@ -52,6 +55,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				addGoalsError: true,
 				addGoalsPending: false,
 				addGoalsSuccess: false,
+				addGoalsStatus: 'error',
 			};
 		case actionTypes.RESET_OKR: {
 			return {
