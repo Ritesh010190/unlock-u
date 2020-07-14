@@ -14,6 +14,7 @@ import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import AlertDialog from '../Common/Dialog';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -113,10 +114,10 @@ export default function MyGoal(props) {
 	/** fetch Okr */
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId) {
-			const data = `empId=${userDetail.employeeId}&cycle=17`;
+			const data = `empId=${userDetail.employeeId}&cycle=17&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId) {
-			const data = `empId=${currentUser.employeeId}&cycle=17`;
+			const data = `empId=${currentUser.employeeId}&cycle=17&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		}
 	};
@@ -167,9 +168,48 @@ export default function MyGoal(props) {
 		setOpenKeyResult({ open: true, objective: okr });
 	};
 
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const handleDeleteObjective = (id, type) => {
+		setModalProps({
+			open: true,
+			message: `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`,
+			id,
+			type,
+			isDeleteApiCalled: true,
+		});
+	};
+
+	const handleCloseModal = async (type) => {
+		if (type !== 1) {
+			let data = '';
+			let message = '';
+			if (modalProps.type === 'okr') {
+				message = 'Objective';
+				data = `goalKeyId=0&goalObjectiveId=${modalProps.id}`;
+			} else {
+				message = 'Key Result';
+				data = `goalKeyId=${modalProps.id}&goalObjectiveId=0`;
+			}
+			setModalProps({ open: false, message: '' });
+			const response = await props.deleteObjective(data);
+			if (response.data.status === 200) {
+				fetchOkr();
+				enqueueSnackbar(`${message} deleted successfully`, { variant: 'success', autoHideDuration: 3000 });
+			} else {
+				enqueueSnackbar(`Problem while deleting ${message}`, { variant: 'success', autoHideDuration: 3000 });
+			}
+		}
+		setModalProps({ open: false, message: '' });
+	};
+
 	return (
 		<Fragment>
-			<MyGoalHead {...props} expandAllObjective={expandAllObjective} openKeyResult={openKeyResult} />
+			<MyGoalHead
+				{...props}
+				isDeleteApiCalled={modalProps.isDeleteApiCalled}
+				expandAllObjective={expandAllObjective}
+				openKeyResult={openKeyResult}
+			/>
 			{currentUser && (
 				<div className='top-heading-area'>
 					<Typography variant='h2'>
@@ -188,19 +228,19 @@ export default function MyGoal(props) {
 						<div className='okr-listing-head'>
 							<List component='ul'>
 								<ListItem className='okr-col1'>
-									<Typography variant=''>Objective(s)</Typography>
+									<Typography>Objective(s)</Typography>
 								</ListItem>
 								<ListItem className='okr-col2'>
-									<Typography variant=''>Contributor(s)</Typography>
+									<Typography>Contributor(s)</Typography>
 								</ListItem>
 								<ListItem className='okr-col3'>
-									<Typography variant=''>
+									<Typography>
 										Due date
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col4'>
-									<Typography variant=''>
+									<Typography>
 										Progress
 										<SortIcon />
 									</Typography>
@@ -249,14 +289,15 @@ export default function MyGoal(props) {
 												{...props}
 												currentUser={currentUser}
 												userDetail={userDetail}
+												handleDeleteObjective={handleDeleteObjective}
 											/>
 										</div>
 									</ListItem>
 								</List>
 								<Collapse className='okr-keys-listing' in={okr.expand}>
 									{okr.myGoalKeyResponses.map((item) => (
-										<List>
-											<ListItem className='okr-col1' key={`krDesc${item.keyId}`}>
+										<List key={`krDesc${item.goalKeyId}`}>
+											<ListItem className='okr-col1'>
 												<ListItemText primary={item.keyDescription} />
 											</ListItem>
 											<ListItem className='okr-col2'>
@@ -274,12 +315,13 @@ export default function MyGoal(props) {
 												</div>
 												<div className='feedback-menu'>
 													<Feedback
-														type='okr'
-														id={okr.goalObjectiveId}
+														type='kr'
+														id={item.goalKeyId}
 														objective={okr}
 														{...props}
 														currentUser={currentUser}
 														userDetail={userDetail}
+														handleDeleteObjective={handleDeleteObjective}
 													/>
 												</div>
 											</ListItem>
@@ -307,6 +349,14 @@ export default function MyGoal(props) {
 					<Typography></Typography>
 				)}
 			</div>
+			{modalProps.open && (
+				<AlertDialog
+					module='myGoal'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Fragment>
 	);
 }

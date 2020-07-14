@@ -19,11 +19,11 @@ export default function LinearLoader(props) {
 				if (oldProgress === 100) {
 					return 0;
 				}
-				const diff = Math.random() * 5;
-				let progress = Math.min(oldProgress + diff, 90);
-				if (data) {
-					progress = Math.min(oldProgress + diff, 100);
-				}
+				const diff = Math.random() * 2;
+				let progress = Math.min(oldProgress + diff, 100);
+				// if (data) {
+				// 	progress = Math.min(oldProgress + diff, 100);
+				// }
 				return progress;
 			});
 		}, 500);

@@ -28,7 +28,8 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail } = props;
+	const { currentUser, userDetail, type, id } = props;
+	console.log(type);
 
 	return (
 		<Fragment>
@@ -46,6 +47,17 @@ const FeedbackMenu = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
+									{!currentUser &&
+										type === 'okr' && [
+											<MenuItem onClick={props.handleEditObjective}>Edit Objective</MenuItem>,
+											<MenuItem onClick={props.handleDeleteObjective}>Add Key Result</MenuItem>,
+										]}
+									{!currentUser && type === 'kr' && (
+										<MenuItem onClick={() => props.handleEditObjective(props.id)}>Edit Key Result</MenuItem>
+									)}
+									{!currentUser && <MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>}
+									{!currentUser && <MenuItem onClick={props.handleAssignObjective}>Assign to</MenuItem>}
+
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
 									{currentUser && userDetail.employeeId !== (currentUser && currentUser.employeeId) && (
 										<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
@@ -69,7 +81,7 @@ export default function Feedback(props) {
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
-	const { resetFeedback, askFeedbackStatus, giveFeedbackStatus } = props;
+	const { resetFeedback, askFeedbackStatus, giveFeedbackStatus, handleDeleteObjective } = props;
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
@@ -177,6 +189,7 @@ export default function Feedback(props) {
 				handleViewFeedback={handleViewFeedback}
 				handleRequestOnToOne={handleRequestOnToOne}
 				handleRequestOneOnOne={handleRequestOneOnOne}
+				handleDeleteObjective={handleDeleteObjective}
 				{...props}
 			/>
 
