@@ -26,7 +26,7 @@ import { ObjectiveDrawer } from './ObjectiveDrawer';
 
 const OkrItemLists = (props) => {
 	return (
-		<ClickAwayListener>
+		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
 				<ListItem onClick={(e) => props.openDrawer(e)}>
 					<ListItemAvatar>
@@ -88,6 +88,10 @@ export default function MyGoalHead(props) {
 
 	const handleToggle = (event) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
+	};
+
+	const closePopup = () => {
+		setAnchorEl(null);
 	};
 
 	const getClass = () => {
@@ -166,7 +170,7 @@ export default function MyGoalHead(props) {
 							{({ TransitionProps }) => (
 								<Grow {...TransitionProps}>
 									<Paper>
-										<OkrItemLists openDrawer={openDrawer} />
+										<OkrItemLists openDrawer={openDrawer} closePopup={closePopup} />
 									</Paper>
 								</Grow>
 							)}

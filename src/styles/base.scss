@@ -394,3 +394,6 @@ body {
 @-webkit-keyframes fadeOut{0%{opacity:1}to{opacity:0}}@keyframes fadeOut{0%{opacity:1}to{opacity:0}}
 
 
+.MuiPopover-root {
+z-index: 9999 !important;
+}
