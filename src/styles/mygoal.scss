@@ -297,6 +297,7 @@
 .drawer-head{
     @include flex;
     align-items: center;
+    justify-content: space-between;
     padding: 0 10%;
     min-height: 63px;
     border-bottom:1px solid $color2Light1;

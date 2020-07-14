@@ -65,7 +65,7 @@ export const ImportObjective = (props) => {
 			</IconButton>
 			<div className='okr-drawer-area'>
 				<div className='drawer-head'>
-					<Typography variant='h4'>{'Import Objective	'}</Typography>
+					<Typography variant='h4'>{'Import Previous Objectives'}</Typography>
 					<Select
 						value={okrLink}
 						onChange={handleLinkChange}
@@ -76,132 +76,14 @@ export const ImportObjective = (props) => {
 						}}
 					>
 						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
-						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
-							<form className='okr-form-fields' noValidate autoComplete='off'>
-								{!showKeyResult ? (
-									<Fragment>
-										<div className='objective-field'>
-											<TextField
-												className='objective-name'
-												id='obj-name'
-												label='Objective Name'
-												placeholder='Type Objective Name...'
-												fullWidth
-												InputLabelProps={{
-													shrink: true,
-												}}
-												value={goal.objectiveName}
-												onChange={(e) => handleChange(e, 'objectiveName')}
-												error={isFormSubmit && goal.objectiveName === ''}
-												helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
-											/>
-											<div className='objective-label'>
-												<FormControlLabel
-													control={
-														<Checkbox
-															checked={goal.private}
-															onChange={(e) => handleChange(e, 'private')}
-															name='private'
-															color='primary'
-														/>
-													}
-													label='Private'
-												/>
-												<Typography variant='body2'>
-													Select if you don't want this obj. to be visible to all.
-												</Typography>
-											</div>
-										</div>
-										<TextField
-											className='objective-description'
-											id='obj-description'
-											name='obj-description'
-											label='Objective Description'
-											placeholder='Type your description here...'
-											value={goal.objectiveDescription}
-											onChange={(e) => handleChange(e, 'objectiveDescription')}
-											multiline
-											rows={3}
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-										/>
-										<FormControl className='objective-cycle' variant='outlined' style={{ width: '100%' }}>
-											<InputLabel shrink htmlFor='obj-cycle'>
-												Objective Cycle
-											</InputLabel>
-											<ButtonGroup color='primary' aria-label='outlined primary button group'>
-												<Button>Quarterly</Button>
-											</ButtonGroup>
-										</FormControl>
-										<div className='due-date'>
-											<MuiPickersUtilsProvider utils={DateFnsUtils}>
-												<KeyboardDatePicker
-													variant='inline'
-													format='MM/dd/yyyy'
-													id='start-date'
-													label='Start Date'
-													value={goal.startDate ? goal.startDate : new Date()}
-													onChange={(e) => handleDateChange(e, 'startDate')}
-													KeyboardButtonProps={{
-														'aria-label': 'change date',
-													}}
-												/>
-												<KeyboardDatePicker
-													variant='inline'
-													format='MM/dd/yyyy'
-													id='end-date'
-													label='End Date'
-													value={goal.endDate ? goal.endDate : new Date()}
-													onChange={(e) => handleDateChange(e, 'endDate')}
-													KeyboardButtonProps={{
-														'aria-label': 'change date',
-													}}
-												/>
-											</MuiPickersUtilsProvider>
-										</div>
-										<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-											<InputLabel shrink htmlFor='employee-search'>
-												{'Assign a Contributor(s)'}
-											</InputLabel>
-										</FormControl>
-										<div
-											className='add-kr-btn'
-											disabled={goal.objectiveName === ''}
-											role='button'
-											onClick={showAddKeyResult}
-										>
-											<Button className='add-btn2'>
-												<ContributorAddIcon />
-											</Button>
-											<Link>Add Key Result</Link>
-										</div>
-									</Fragment>
-								) : (
-									<Fragment>
-										<Button className='btn1' onClick={() => setShowKeyResult(false)}>
-											Objective Attribute
-										</Button>
-										<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
-									</Fragment>
-								)}
 
-								<div className='okr-form-action'>
-									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-										{'Save & Add Another'}
-									</Button>
-									<Button className='cancel-btn btn2' color='primary' onClick={(e) => submitRequest(e, 2)}>
-										{'Save & Exit'}
-									</Button>
-								</div>
-							</form>
 						</div>
 					</div>
 				</div>
