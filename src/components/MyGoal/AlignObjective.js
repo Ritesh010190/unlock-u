@@ -24,7 +24,7 @@ import { Fragment } from 'react';
 
 export const AlignObjective = (props) => {
 	const { handleDrawerClose } = props;
-	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const [okrLink, setOkrLink] = useState('Import Previous Objectives');
 	const [goal, setGoal] = useState(GoalModel);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [checkedType, setCheckedType] = useState(false);
@@ -75,7 +75,6 @@ export const AlignObjective = (props) => {
 							id: 'category-name',
 						}}
 					>
-						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
 						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
 					</Select>
@@ -185,13 +184,13 @@ export const AlignObjective = (props) => {
 										</div>
 									</Fragment>
 								) : (
-									<Fragment>
-										<Button className='btn1' onClick={() => setShowKeyResult(false)}>
-											Objective Attribute
+										<Fragment>
+											<Button className='btn1' onClick={() => setShowKeyResult(false)}>
+												Objective Attribute
 										</Button>
-										<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
-									</Fragment>
-								)}
+											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
+										</Fragment>
+									)}
 
 								<div className='okr-form-action'>
 									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
