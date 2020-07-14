@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useRef, useState, useEffect } from 'react';
 import {
 	Button,
 	Typography,
@@ -21,9 +21,9 @@ import {
 	FilterIcon,
 	ArrowIcon,
 } from '../../config/svg/MyGoalSvg';
-import {AlignObjective} from './AlignObjective';
-import {AddObjective} from './AddObjective';
-import {ImportObjective} from './ImportObjective';
+import { AlignObjective } from './AlignObjective';
+import { AddObjective } from './AddObjective';
+import { ImportObjective } from './ImportObjective';
 
 const OkrItemLists = (props) => {
 	return (
@@ -81,13 +81,21 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult, listOkrSuccess } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const { listOkrResult, listOkrSuccess, openKeyResult } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,
 		createObjective: false,
-		importObjective: false
+		importObjective: false,
 	});
+
+	useEffect(() => {
+		if (openKeyResult.open) {
+			setDrawer({ ...drawer, createObjective: true });
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [openKeyResult]);
+
 	const open = Boolean(anchorEl);
 	const id = open ? 'transitions-popper' : undefined;
 
@@ -113,19 +121,19 @@ export default function MyGoalHead(props) {
 			setDrawer({
 				alignObjective: true,
 				createObjective: false,
-				importObjective: false
+				importObjective: false,
 			});
 		} else if (type === 'createObjective') {
 			setDrawer({
 				alignObjective: false,
 				createObjective: true,
-				importObjective: false
+				importObjective: false,
 			});
 		} else if (type === 'importObjective') {
 			setDrawer({
 				alignObjective: false,
 				createObjective: false,
-				importObjective: true
+				importObjective: true,
 			});
 		}
 	};
@@ -134,7 +142,7 @@ export default function MyGoalHead(props) {
 		setDrawer({
 			alignObjective: false,
 			createObjective: false,
-			importObjective: false
+			importObjective: false,
 		});
 	};
 
@@ -142,7 +150,7 @@ export default function MyGoalHead(props) {
 		<Fragment>
 			{listOkrSuccess && (
 				<div className={getClass()}>
-					{listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0 &&
+					{listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0 && (
 						<div className='goal-head-info'>
 							<Fragment>
 								<div className='goal-head-title'>
@@ -174,7 +182,7 @@ export default function MyGoalHead(props) {
 								</div>
 							</Fragment>
 						</div>
-					}
+					)}
 					<div className='goal-head-action'>
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
@@ -211,7 +219,6 @@ export default function MyGoalHead(props) {
 			{drawer.alignObjective && <AlignObjective handleDrawerClose={handleDrawerClose} {...props} />}
 			{drawer.createObjective && <AddObjective handleDrawerClose={handleDrawerClose} {...props} />}
 			{drawer.importObjective && <ImportObjective handleDrawerClose={handleDrawerClose} {...props} />}
-
 		</Fragment>
 	);
 }

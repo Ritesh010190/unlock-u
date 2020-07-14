@@ -145,9 +145,16 @@ export default function MyGoal(props) {
 		updateExpandOption(expandAll);
 	};
 
+	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '' });
+
+	const openAddKeyResult = (e, okr) => {
+		e.preventDefault();
+		setOpenKeyResult({ open: true, objective: okr });
+	};
+
 	return (
 		<Fragment>
-			<MyGoalHead {...props} expandAllObjective={expandAllObjective} />
+			<MyGoalHead {...props} expandAllObjective={expandAllObjective} openKeyResult={openKeyResult} />
 			{currentUser && (
 				<div className='top-heading-area'>
 					<Typography variant='h2'>
@@ -267,7 +274,7 @@ export default function MyGoal(props) {
 										<Button className='add-btn2'>
 											<ContributorAddIcon />
 										</Button>
-										<a href=''>Add Key Result</a>
+										<Link onClick={(e) => openAddKeyResult(e, okr)}>Add Key Result</Link>
 									</div>
 								</Collapse>
 							</div>

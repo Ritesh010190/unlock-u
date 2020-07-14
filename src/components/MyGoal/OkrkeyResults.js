@@ -47,7 +47,9 @@ export default function AddKeyResult(props) {
 	});
 
 	const handleKeyChange = (e) => {
-		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
+		if (e.target.value !== '') {
+			setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
+		}
 	};
 	console.log(goal);
 	return (
