@@ -47,7 +47,7 @@ export const AddObjective = (props) => {
 	const handleDateChange = (date, name) => {
 		setGoal({ ...goal, [name]: date });
 	};
-	const handleLinkChange = (event) => {
+	const handleLinkChange = event => {
 		setOkrLink(event.target.value);
 	};
 
@@ -103,14 +103,11 @@ export const AddObjective = (props) => {
 						value={okrLink}
 						onChange={handleLinkChange}
 						className='drawer-okr-links'
-						inputProps={{
-							name: 'category',
-							id: 'category-name',
-						}}
+						id="okr-link-name"
 					>
 						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
-						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
@@ -170,7 +167,7 @@ export const AddObjective = (props) => {
 											<InputLabel shrink htmlFor='obj-cycle'>
 												Objective Cycle
 											</InputLabel>
-											<ButtonGroup color='primary' aria-label='outlined primary button group'>
+											<ButtonGroup className="active-cycle" color='primary' aria-label='outlined primary button group'>
 												<Button>Quarterly</Button>
 											</ButtonGroup>
 										</FormControl>
@@ -213,13 +210,13 @@ export const AddObjective = (props) => {
 										</div>
 									</Fragment>
 								) : (
-									<Fragment>
-										<Button className='btn1' onClick={() => setShowKeyResult(false)}>
-											Objective Attribute
+										<Fragment>
+											<Button className='btn1' onClick={() => setShowKeyResult(false)}>
+												Objective Attribute
 										</Button>
-										<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
-									</Fragment>
-								)}
+											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
+										</Fragment>
+									)}
 
 								<div className='okr-form-action'>
 									<Button

@@ -47,9 +47,7 @@ export default function AddKeyResult(props) {
 	});
 
 	const handleKeyChange = (e) => {
-		if (e.target.value !== '') {
-			setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
-		}
+		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
 	};
 	console.log(goal);
 	return (
@@ -66,7 +64,7 @@ export default function AddKeyResult(props) {
 						<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
 							{`${goal.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
 						</Button>
-						<Typography variant='body2'>{getMonthDate(goal.endDate)}, Cycle: Q2, 2020</Typography>
+						<Typography variant='body2'>{getMonthDate(goal.endDate)} Cycle: Q2, 2020</Typography>
 					</div>
 					<Collapse in={checked}>
 						<List>
