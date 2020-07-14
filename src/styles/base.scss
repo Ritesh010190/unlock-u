@@ -182,6 +182,33 @@ body {
     color: $color3;
     font-weight: 400;
   }
+  .MuiPickersCalendarHeader-dayLabel{
+    color: $color2;
+    font-weight: 500;
+  }
+  .MuiPickersDay-day{
+    .MuiTypography-body2{
+      color: $color5;
+      font-weight:500;
+    }
+  }
+  .MuiPickersDay-daySelected{
+    color: $backgroundColor1;
+    background-color: $color1;
+    .MuiTypography-body2{
+      color: $backgroundColor1;
+    }
+  }
+  .MuiPickersDay-current{
+    color: $color1;
+    .MuiTypography-body2{
+      color: $color1;
+    }
+    &.MuiPickersDay-daySelected{
+      color: $color1;
+      background-color: transparent;
+    }
+  }
 
   .btn1 {
     @include btn;
@@ -321,6 +348,9 @@ body {
     a{
       color: $color1;
       font-size: $textSize3;
+      &:hover{
+        text-decoration: none;
+      }
     }
   }
   .MuiAvatar-colorDefault{

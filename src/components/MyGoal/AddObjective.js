@@ -17,7 +17,7 @@ import {
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { ContributorAddIcon, ArrowIcon } from '../../config/svg/MyGoalSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
@@ -269,9 +269,12 @@ export const AddObjective = (props) => {
 										</Fragment>
 									) : (
 											<Fragment>
-												<Button className='btn1' onClick={() => setShowKeyResult(false)}>
-													Objective Attribute
-											</Button>
+												<div className="objective-attribute">
+													<Button className='objective-attribute-btn' onClick={() => setShowKeyResult(false)}>
+														<ArrowIcon />
+														Objective Attribute
+												</Button>
+												</div>
 												<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
 											</Fragment>
 										)}

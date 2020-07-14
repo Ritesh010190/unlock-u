@@ -510,6 +510,21 @@
                 }
             }
         }
+        .objective-attribute{
+            @include flex;
+            justify-content: flex-end;
+            svg{
+                margin-right: 0.5em;
+            }
+            .objective-attribute-btn{
+                font-size:0.875em;
+                text-transform: inherit;
+                padding:0;
+                &:hover{
+                    background: none;
+                }
+            }
+        }
       }
       .okr-form-action{
         padding-top: 1.5em;
