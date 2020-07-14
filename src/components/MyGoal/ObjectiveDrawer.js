@@ -24,7 +24,7 @@ import { GoalModel } from '../../config/constant';
 export const ObjectiveDrawer = (props) => {
 	const { handleDrawerClose } = props;
 	const [selectedDate, setSelectedDate] = useState(new Date('2020-07-09T21:11:54'));
-	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const [okrLink, setOkrLink] = useState('');
 	const [goal, setGoal] = useState(GoalModel);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [checkedType, setCheckedType] = useState(false);
@@ -33,7 +33,7 @@ export const ObjectiveDrawer = (props) => {
 	const handleDateChange = (date) => {
 		setSelectedDate(date);
 	};
-	const handleLinkChange = (event) => {
+	const handleLinkChange = event => {
 		setOkrLink(event.target.value);
 	};
 
@@ -42,8 +42,6 @@ export const ObjectiveDrawer = (props) => {
 		const data = [{ ...goal }];
 		props.addMyGoals(data);
 	};
-
-	const handleChange = () => {};
 	const showAddKeyResult = (showKey) => {
 		setShowKeyResult(showKey);
 	};
@@ -63,14 +61,11 @@ export const ObjectiveDrawer = (props) => {
 						value={okrLink}
 						onChange={handleLinkChange}
 						className='drawer-okr-links'
-						inputProps={{
-							name: 'category',
-							id: 'category-name',
-						}}
+						id="okr-link-name"
 					>
-						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
-						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
-						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+						<MenuItem value={0}>{'Align to Objectives'}</MenuItem>
+						<MenuItem value={1}>{'Import Previous Objectives'}</MenuItem>
+						<MenuItem value={2}>{'Create New Objective'}</MenuItem>
 					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
