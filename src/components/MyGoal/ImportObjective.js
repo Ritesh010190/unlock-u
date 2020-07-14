@@ -22,7 +22,7 @@ import AddKeyResult from './OkrkeyResults';
 import { GoalModel } from '../../config/constant';
 import { Fragment } from 'react';
 
-export const ObjectiveDrawer = (props) => {
+export const ImportObjective = (props) => {
 	const { handleDrawerClose } = props;
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
 	const [goal, setGoal] = useState(GoalModel);
@@ -65,7 +65,7 @@ export const ObjectiveDrawer = (props) => {
 			</IconButton>
 			<div className='okr-drawer-area'>
 				<div className='drawer-head'>
-					<Typography variant='h4'>{'Create New Objective	'}</Typography>
+					<Typography variant='h4'>{'Import Objective	'}</Typography>
 					<Select
 						value={okrLink}
 						onChange={handleLinkChange}
