@@ -304,6 +304,18 @@
     h4{
         color: $color5!important;
     }
+    .drawer-okr-links{
+        .MuiSelect-select{
+            font-size: 0.875em;
+            border: 1px solid $color2;
+            padding: 0.65em 2.25em 0.65em 1.5em;
+            border-radius: 2em;
+        }
+        &:before,
+        &:after{
+            display:none;
+        }
+    }
 }
 .okr-drawer-area{
     background-image: url(../images/feedback-bg1.svg);

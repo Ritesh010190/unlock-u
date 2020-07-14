@@ -1,18 +1,5 @@
 import React, { useState } from 'react';
-import {
-	Drawer,
-	IconButton,
-	Typography,
-	FormControl,
-	TextField,
-	InputLabel,
-	ButtonGroup,
-	Button,
-	Select,
-	MenuItem,
-	Link,
-	FormControlLabel,
-	Checkbox,
+import {Drawer,IconButton,Typography,FormControl,TextField,InputLabel,ButtonGroup,Button,Select,MenuItem,Link,FormControlLabel,Checkbox,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import DateFnsUtils from '@date-io/date-fns';
@@ -83,7 +70,7 @@ export const ImportObjective = (props) => {
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
-
+							
 						</div>
 					</div>
 				</div>

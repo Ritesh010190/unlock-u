@@ -105,9 +105,9 @@ export const AddObjective = (props) => {
 						className='drawer-okr-links'
 						id="okr-link-name"
 					>
-						<MenuItem value={0}>{'Align to Objectives'}</MenuItem>
-						<MenuItem value={1}>{'Import Previous Objectives'}</MenuItem>
-						<MenuItem value={2}>{'Create New Objective'}</MenuItem>
+						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
+						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
@@ -167,7 +167,7 @@ export const AddObjective = (props) => {
 											<InputLabel shrink htmlFor='obj-cycle'>
 												Objective Cycle
 											</InputLabel>
-											<ButtonGroup color='primary' aria-label='outlined primary button group'>
+											<ButtonGroup className="active-cycle" color='primary' aria-label='outlined primary button group'>
 												<Button>Quarterly</Button>
 											</ButtonGroup>
 										</FormControl>
