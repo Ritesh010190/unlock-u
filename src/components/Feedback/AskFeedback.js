@@ -19,8 +19,8 @@ import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 
 export default function AskFeedback(props) {
 	const { isAskFeedback, objective, type, id, requestOneOnOne, askFeedbackStatus, giveFeedbackStatus } = props;
-	const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
-
+	const { objectiveName, myGoalKeyResponses } = objective || { objectiveName: '', myGoalKeyResponses: [] };
+	console.log(objective);
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = useState({
@@ -96,13 +96,13 @@ export default function AskFeedback(props) {
 						raisedForId: formData.selectedUser[0].employeeId,
 						feedbackById: userDetail.employeeId,
 						feedbackOnTypeId,
-						feedbackOnId: type === 'okr' ? objective.okrId : getSelectedKR(),
+						feedbackOnId: type === 'okr' ? objective.goalObjectiveId : getSelectedKR(),
 						requestRemark: formData.message,
 					};
 					props.askFeedback(feedbackAsk);
 				}
 			} else if (requestOneOnOne) {
-				const typeId = type === 'okr' ? objective.okrId : getSelectedKR();
+				const typeId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
 				props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, objective.employeeId, formData.message);
 			} else {
 				if (getLocalStorageItem('currentUser')) {
@@ -113,7 +113,7 @@ export default function AskFeedback(props) {
 						raisedForId: currentUser.employeeId,
 						feedbackRequestId: 0,
 						feedbackOnTypeId,
-						feedbackOnId: type === 'okr' ? objective.okrId : getSelectedKR(),
+						feedbackOnId: type === 'okr' ? objective.goalObjectiveId : getSelectedKR(),
 						sharedRemark: formData.message,
 						status: 1,
 					};
@@ -130,7 +130,7 @@ export default function AskFeedback(props) {
 	};
 
 	const getSelectedKR = () => {
-		const selectedKR = okrDetailsList.find((item) => item.keyId === id);
+		const selectedKR = myGoalKeyResponses.find((item) => item.goalKeyId === id);
 		return selectedKR.keyId;
 	};
 
@@ -145,8 +145,8 @@ export default function AskFeedback(props) {
 				{!requestOneOnOne ? (
 					<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 				) : (
-						<Typography variant='h4'>{'Request 1 to 1'}</Typography>
-					)}
+					<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+				)}
 			</div>
 			{loader && (
 				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
@@ -157,34 +157,35 @@ export default function AskFeedback(props) {
 						<Typography variant='body2' component='span'>
 							{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
 						</Typography>
-						<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
+						<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
 					</div>
 					<div className='okr-keys'>
 						{type === 'okr' ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
+									{`${myGoalKeyResponses ? myGoalKeyResponses.length : 0} Keys Result(s)`} <FeedbackRightArrow />
 								</Button>
 								<Collapse in={checked}>
 									<List>
-										{okrDetailsList.map((item) => (
-											<ListItem key={`krDesc${item.keyId}`}>
-												<ListItemText primary={item.keyDesc} />
-											</ListItem>
-										))}
+										{myGoalKeyResponses &&
+											myGoalKeyResponses.map((item) => (
+												<ListItem key={`krDesc${item.goalKeyId}`}>
+													<ListItemText primary={item.keyDesc} />
+												</ListItem>
+											))}
 									</List>
 								</Collapse>
 							</Fragment>
 						) : (
-								<List>
-									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-										/>
-									</ListItem>
-								</List>
-							)}
+							<List>
+								<ListItem>
+									<ListItemText
+										className='active-key'
+										primary={myGoalKeyResponses.find((item) => item.goalKeyId === id).keyDescription}
+									/>
+								</ListItem>
+							</List>
+						)}
 					</div>
 					<div className='okr-drawer-form-area'>
 						<form className='okr-form-fields' noValidate autoComplete='off'>
@@ -199,8 +200,8 @@ export default function AskFeedback(props) {
 											{'Please select employee'}
 										</Typography>
 									) : (
-											''
-										)}
+										''
+									)}
 								</FormControl>
 							)}
 							<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
