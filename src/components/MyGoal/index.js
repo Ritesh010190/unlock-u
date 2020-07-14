@@ -187,7 +187,7 @@ export default function MyGoal(props) {
 							</List>
 						</div>
 						{goalList.map((okr) => (
-							<div className='okr-listing-content' key={`okr${okr.okrId}`}>
+							<div className='okr-listing-content' key={`okr${okr.goalObjectiveId}`}>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
 										<div className='okr-objective'>

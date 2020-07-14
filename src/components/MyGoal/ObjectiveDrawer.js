@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Fragment } from 'react';
 import {
 	Drawer,
 	IconButton,
@@ -19,13 +19,28 @@ import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import AddKeyResult from './OkrkeyResults';
-import { GoalModel } from '../../config/constant';
-import { Fragment } from 'react';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export const ObjectiveDrawer = (props) => {
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
 	const { handleDrawerClose } = props;
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
-	const [goal, setGoal] = useState(GoalModel);
+	const [goal, setGoal] = useState({
+		objectiveId: 0,
+		goalObjectiveId: 0,
+		employeeId: userDetail.employeeId,
+		isPrivate: false,
+		objectiveName: '',
+		objectiveDescription: '',
+		objectiveCycleId: 17,
+		startDate: null,
+		endDate: null,
+		importedType: 0,
+		importedId: 0,
+		contributors: [],
+		myGoalsDetails: [],
+	});
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [checkedType, setCheckedType] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
@@ -37,10 +52,29 @@ export const ObjectiveDrawer = (props) => {
 		setOkrLink(event.target.value);
 	};
 
-	const submitRequest = () => {
+	const submitRequest = (type) => {
 		setIsFormSubmit(true);
 		const data = [{ ...goal }];
-		props.addMyGoals(data);
+		if (checkValidation()) {
+			props.addMyGoals(data);
+		}
+	};
+
+	const checkValidation = () => {
+		if (goal.objectiveName === '') {
+			return false;
+		} else if (!goal.startDate) {
+			return false;
+		} else if (!goal.endDate) {
+			return false;
+		} else if (
+			goal.myGoalsDetails.length === 0 ||
+			goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)
+		) {
+			return false;
+		}
+
+		return true;
 	};
 
 	const handleChange = (e, name) => {
@@ -55,7 +89,7 @@ export const ObjectiveDrawer = (props) => {
 	};
 
 	const addKeyDetail = (detail) => {
-		setGoal({ ...goal, myGoalsDetails: [{ ...goal.myGoalsDetails }, { ...detail }] });
+		setGoal({ ...goal, myGoalsDetails: [...goal.myGoalsDetails, { ...goal.myGoalsDetails, ...detail }] });
 	};
 
 	return (
@@ -148,7 +182,7 @@ export const ObjectiveDrawer = (props) => {
 													format='MM/dd/yyyy'
 													id='start-date'
 													label='Start Date'
-													value={goal.startDate ? goal.startDate : new Date()}
+													value={goal.startDate ? goal.startDate : null}
 													onChange={(e) => handleDateChange(e, 'startDate')}
 													KeyboardButtonProps={{
 														'aria-label': 'change date',
@@ -159,7 +193,7 @@ export const ObjectiveDrawer = (props) => {
 													format='MM/dd/yyyy'
 													id='end-date'
 													label='End Date'
-													value={goal.endDate ? goal.endDate : new Date()}
+													value={goal.endDate ? goal.endDate : null}
 													onChange={(e) => handleDateChange(e, 'endDate')}
 													KeyboardButtonProps={{
 														'aria-label': 'change date',
@@ -172,16 +206,11 @@ export const ObjectiveDrawer = (props) => {
 												{'Assign a Contributor(s)'}
 											</InputLabel>
 										</FormControl>
-										<div
-											className='add-kr-btn'
-											disabled={goal.objectiveName === ''}
-											role='button'
-											onClick={showAddKeyResult}
-										>
-											<Button className='add-btn2'>
+										<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
+											<Button className='add-btn2' disabled={goal.objectiveName === ''}>
 												<ContributorAddIcon />
 											</Button>
-											<Link>Add Key Result</Link>
+											<Link disabled={goal.objectiveName === ''}>Add Key Result</Link>
 										</div>
 									</Fragment>
 								) : (
@@ -194,10 +223,20 @@ export const ObjectiveDrawer = (props) => {
 								)}
 
 								<div className='okr-form-action'>
-									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+									<Button
+										className='submitBtn btn1'
+										disabled={goal.objectiveName === '' || goal.myGoalsDetails.length === 0}
+										color='primary'
+										onClick={(e) => submitRequest(e, 1)}
+									>
 										{'Save & Add Another'}
 									</Button>
-									<Button className='cancel-btn btn2' color='primary' onClick={(e) => submitRequest(e, 2)}>
+									<Button
+										disabled={goal.objectiveName === '' || goal.myGoalsDetails.length === 0}
+										className='cancel-btn btn2'
+										color='primary'
+										onClick={(e) => submitRequest(e, 2)}
+									>
 										{'Save & Exit'}
 									</Button>
 								</div>

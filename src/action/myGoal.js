@@ -20,7 +20,12 @@ export const getObjectiveList = (data) => {
 		dispatch(fetchOkrPending());
 		return getObjectiveListApi(data)
 			.then((response) => {
-				dispatch(fetchOkrCompleted(response.data));
+				if (response.status === 200) {
+					dispatch(fetchOkrCompleted(response.data));
+				} else {
+					dispatch(fetchOkrFailed('error'));
+				}
+
 				dispatch(showLoader(false));
 			})
 			.catch((error) => {
@@ -44,7 +49,6 @@ const addGoalsFailed = (error) => ({
 
 export const addMyGoals = (data) => {
 	return (dispatch) => {
-		dispatch(showLoader(true));
 		dispatch(addGoalsPending());
 		return addGoalsAPI(data)
 			.then((response) => {
@@ -53,11 +57,9 @@ export const addMyGoals = (data) => {
 				} else {
 					dispatch(addGoalsFailed('failed'));
 				}
-				dispatch(showLoader(false));
 			})
 			.catch(() => {
 				dispatch(addGoalsFailed('failed'));
-				dispatch(showLoader(false));
 			});
 	};
 };
