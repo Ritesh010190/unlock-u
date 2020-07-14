@@ -211,6 +211,7 @@ export default function Feedback(props) {
 					requestOneOnOne={true}
 					{...props}
 					handleFeedbackClose={handleFeedbackClose}
+					handleRequestOnToOne={handleRequestOnToOne}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openViewFeedback}>

@@ -15,12 +15,14 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import DateFnsUtils from '@date-io/date-fns';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { getMonthDate, getFormatedDate } from '../../config/utils';
 
 export default function AddKeyResult(props) {
 	const [checked, setChecked] = useState(true);
 	const [addKeys, setAddKeys] = useState(false);
 	const [dueDate, setDueDate] = useState(new Date('2020-07-09T21:11:54'));
 	const handleDateChange = (date) => {
+		setKeyDetail({ ...keyDetail, dueDate: getFormatedDate(date) });
 		setDueDate(date);
 	};
 	const handleChange = () => {
@@ -47,7 +49,7 @@ export default function AddKeyResult(props) {
 	const handleKeyChange = (e) => {
 		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
 	};
-
+	console.log(goal);
 	return (
 		<Fragment>
 			<div className='okr-objective'>
@@ -62,13 +64,13 @@ export default function AddKeyResult(props) {
 						<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
 							{`${goal.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
 						</Button>
-						<Typography variant='body2'>{}, Cycle: Q2, 2020</Typography>
+						<Typography variant='body2'>{getMonthDate(goal.endDate)}, Cycle: Q2, 2020</Typography>
 					</div>
 					<Collapse in={checked}>
 						<List>
 							{goal.myGoalsDetails.map((item) => (
 								<ListItem key={item.keyId}>
-									<ListItemText primary={item.key} />
+									<ListItemText primary={item.keyDescription} />
 								</ListItem>
 							))}
 

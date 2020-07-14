@@ -14,6 +14,10 @@ export const getMonthDate = (time) => {
 	return moment(date).format('MMMM D');
 };
 
+export const getFormatedDate = (date) => {
+	return moment(new Date(date)).format('MM/DD/YYYY');
+};
+
 export const getTenure = () => {
 	let now = new Date();
 	let currentYear = now.getFullYear();
