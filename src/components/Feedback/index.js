@@ -4,7 +4,6 @@ import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, M
 import { KebabIcon } from '../../config/svg/MyGoalSvg';
 import AskFeedback from '../Feedback/AskFeedback';
 import ViewFeedback from '../Feedback/ViewFeedback';
-import { SystemAlert } from '../Common/SystemAlert';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';

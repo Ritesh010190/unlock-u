@@ -15,20 +15,21 @@ import {
 import {
 	DownloadIcon,
 	AddIcon,
-	RemoveIcon,
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
 	FilterIcon,
 	ArrowIcon,
 } from '../../config/svg/MyGoalSvg';
-import { ObjectiveDrawer } from './ObjectiveDrawer';
+import {AlignObjective} from './AlignObjective';
+import {AddObjective} from './AddObjective';
+import {ImportObjective} from './ImportObjective';
 
 const OkrItemLists = (props) => {
 	return (
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
-				<ListItem onClick={(e) => props.openDrawer(e)}>
+				<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 					<ListItemAvatar>
 						<AlignObjectives />
 					</ListItemAvatar>
@@ -43,7 +44,7 @@ const OkrItemLists = (props) => {
 						}
 					/>
 				</ListItem>
-				<ListItem onClick={(e) => props.openDrawer(e)}>
+				<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
 					<ListItemAvatar>
 						<CreateObjective />
 					</ListItemAvatar>
@@ -58,7 +59,7 @@ const OkrItemLists = (props) => {
 						}
 					/>
 				</ListItem>
-				<ListItem onClick={(e) => props.openDrawer(e)}>
+				<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
 					<ListItemAvatar>
 						<ImportPreviousObjective />
 					</ListItemAvatar>
@@ -82,7 +83,11 @@ export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
 	const { listOkrResult, listOkrSuccess } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [drawer, setDrawer] = useState(false);
+	const [drawer, setDrawer] = useState({
+		alignObjective: false,
+		createObjective: false,
+		importObjective: false
+	});
 	const open = Boolean(anchorEl);
 	const id = open ? 'transitions-popper' : undefined;
 
@@ -103,50 +108,72 @@ export default function MyGoalHead(props) {
 		return '';
 	};
 
-	const openDrawer = () => {
-		setDrawer(true);
+	const openDrawer = (e, type) => {
+		if (type === 'alignObjective') {
+			setDrawer({
+				alignObjective: true,
+				createObjective: false,
+				importObjective: false
+			});
+		} else if (type === 'createObjective') {
+			setDrawer({
+				alignObjective: false,
+				createObjective: true,
+				importObjective: false
+			});
+		} else if (type === 'importObjective') {
+			setDrawer({
+				alignObjective: false,
+				createObjective: false,
+				importObjective: true
+			});
+		}
 	};
 
 	const handleDrawerClose = () => {
-		setDrawer(false);
+		setDrawer({
+			alignObjective: false,
+			createObjective: false,
+			importObjective: false
+		});
 	};
 
 	return (
 		<Fragment>
 			{listOkrSuccess && (
 				<div className={getClass()}>
-					{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 &&
-					<div className='goal-head-info'>
-						<Fragment>
-							<div className='goal-head-title'>
-								<Typography variant='h2'>My Goals</Typography>
-								<List className=''>
-									<ListItem>
-										<ListItemText>
-											<Typography>
-												Objectives <span>{listOkrResult.okrCount}</span>
-											</Typography>
-										</ListItemText>
-									</ListItem>
-									<ListItem>
-										<ListItemText>
-											<Typography>
-												Key Results <span>{listOkrResult.keyCount}</span>
-											</Typography>
-										</ListItemText>
-									</ListItem>
-								</List>
-							</div>
-							<div className='goal-head-link'>
-								<Link onClick={props.expandAllObjective}>
-									<ArrowIcon /> Expand All
-								</Link>
-								<Button className='filter-btn' color='primary'>
-									<FilterIcon />
-								</Button>
-							</div>
-						</Fragment>
-					</div>
+					{listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0 &&
+						<div className='goal-head-info'>
+							<Fragment>
+								<div className='goal-head-title'>
+									<Typography variant='h2'>My Goals</Typography>
+									<List className=''>
+										<ListItem>
+											<ListItemText>
+												<Typography>
+													Objectives <span>{listOkrResult.okrCount}</span>
+												</Typography>
+											</ListItemText>
+										</ListItem>
+										<ListItem>
+											<ListItemText>
+												<Typography>
+													Key Results <span>{listOkrResult.keyCount}</span>
+												</Typography>
+											</ListItemText>
+										</ListItem>
+									</List>
+								</div>
+								<div className='goal-head-link'>
+									<Link onClick={props.expandAllObjective}>
+										<ArrowIcon /> Expand All
+									</Link>
+									<Button className='filter-btn' color='primary'>
+										<FilterIcon />
+									</Button>
+								</div>
+							</Fragment>
+						</div>
 					}
 					<div className='goal-head-action'>
 						<Button className='download-btn' color='primary'>
@@ -180,7 +207,11 @@ export default function MyGoalHead(props) {
 					</div>
 				</div>
 			)}
-			{drawer && <ObjectiveDrawer handleDrawerClose={handleDrawerClose} {...props} />}
+
+			{drawer.alignObjective && <AlignObjective handleDrawerClose={handleDrawerClose} {...props} />}
+			{drawer.createObjective && <AddObjective handleDrawerClose={handleDrawerClose} {...props} />}
+			{drawer.importObjective && <ImportObjective handleDrawerClose={handleDrawerClose} {...props} />}
+
 		</Fragment>
 	);
 }

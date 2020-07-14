@@ -22,7 +22,7 @@ import AddKeyResult from './OkrkeyResults';
 import { GoalModel } from '../../config/constant';
 import { Fragment } from 'react';
 
-export const ObjectiveDrawer = (props) => {
+export const ImportObjective = (props) => {
 	const { handleDrawerClose } = props;
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
 	const [goal, setGoal] = useState(GoalModel);
@@ -33,7 +33,7 @@ export const ObjectiveDrawer = (props) => {
 	const handleDateChange = (date, name) => {
 		setGoal({ ...goal, [name]: date });
 	};
-	const handleLinkChange = event => {
+	const handleLinkChange = (event) => {
 		setOkrLink(event.target.value);
 	};
 
@@ -65,16 +65,19 @@ export const ObjectiveDrawer = (props) => {
 			</IconButton>
 			<div className='okr-drawer-area'>
 				<div className='drawer-head'>
-					<Typography variant='h4'>{'Create New Objective	'}</Typography>
+					<Typography variant='h4'>{'Import Objective	'}</Typography>
 					<Select
 						value={okrLink}
 						onChange={handleLinkChange}
 						className='drawer-okr-links'
-						id="okr-link-name"
+						inputProps={{
+							name: 'category',
+							id: 'category-name',
+						}}
 					>
-						<MenuItem value={0}>{'Align to Objectives'}</MenuItem>
-						<MenuItem value={1}>{'Import Previous Objectives'}</MenuItem>
-						<MenuItem value={2}>{'Create New Objective'}</MenuItem>
+						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
+						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
+						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
 					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
@@ -182,13 +185,13 @@ export const ObjectiveDrawer = (props) => {
 										</div>
 									</Fragment>
 								) : (
-										<Fragment>
-											<Button className='btn1' onClick={() => setShowKeyResult(false)}>
-												Objective Attribute
+									<Fragment>
+										<Button className='btn1' onClick={() => setShowKeyResult(false)}>
+											Objective Attribute
 										</Button>
-											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
-										</Fragment>
-									)}
+										<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
+									</Fragment>
+								)}
 
 								<div className='okr-form-action'>
 									<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>

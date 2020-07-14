@@ -125,7 +125,6 @@ export default function MyGoal(props) {
 
 	const handleChange = (e, goal) => {
 		e.preventDefault();
-		console.log('---------->', goalList);
 		//e.stopPropagation();
 		const updatedList = goalList.map((item) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
