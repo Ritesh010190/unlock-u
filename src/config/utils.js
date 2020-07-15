@@ -14,7 +14,7 @@ export const getMonthDate = (time) => {
 	return moment(date).format('MMMM D');
 };
 
-export const getFormatedDate = (date) => {
+export const formatDate = (date) => {
 	return moment(new Date(date)).format('MM/DD/YYYY');
 };
 

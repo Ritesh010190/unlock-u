@@ -22,6 +22,7 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
+import { formatDate } from '../../config/utils';
 
 export const AddObjective = (props) => {
 	const { addGoalsStatus } = props;
@@ -109,8 +110,15 @@ export const AddObjective = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-		const isCheck = target.checked ? true : false;
-		setGoal({ ...goal, [name]: name === 'private' ? isCheck : target.value });
+		if (name === 'startDate' || name === 'endDate') {
+			setGoal({ ...goal, [name]: formatDate(target.value) });
+		} else {
+			setGoal({ ...goal, [name]: target.value });
+		}
+	};
+
+	const handleCheckChange = (event) => {
+		setGoal(() => ({ ...goal, isPrivate: event.target.checked }));
 	};
 
 	const showAddKeyResult = (showKey) => {
@@ -140,6 +148,7 @@ export const AddObjective = (props) => {
 		}
 		setModalOpen(false);
 	};
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -181,9 +190,9 @@ export const AddObjective = (props) => {
 													<FormControlLabel
 														control={
 															<Checkbox
-																checked={goal.private}
-																onChange={(e) => handleChange(e, 'private')}
-																name='private'
+																id='private'
+																checked={goal.isPrivate ? true : false}
+																onChange={handleCheckChange}
 																color='primary'
 															/>
 														}
@@ -235,10 +244,12 @@ export const AddObjective = (props) => {
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
+														disablePast
 														error={isFormSubmit && !goal.startDate}
 														helperText={isFormSubmit && !goal.startDate ? 'Please enter start date' : ''}
 													/>
 													<KeyboardDatePicker
+														disablePast
 														disableToolbar
 														autoOk
 														variant='inline'
@@ -250,6 +261,7 @@ export const AddObjective = (props) => {
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
+														minDate={goal.startDate}
 														error={isFormSubmit && !goal.endDate}
 														helperText={isFormSubmit && !goal.endDate ? 'Please enter end date' : ''}
 													/>
@@ -268,16 +280,16 @@ export const AddObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-											<Fragment>
-												<div className="objective-attribute">
-													<Button className='objective-attribute-btn' onClick={() => setShowKeyResult(false)}>
-														<ArrowIcon />
-														Objective Attribute
+										<Fragment>
+											<div className='objective-attribute'>
+												<Button className='objective-attribute-btn' onClick={() => setShowKeyResult(false)}>
+													<ArrowIcon />
+													Objective Attribute
 												</Button>
-												</div>
-												<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
-											</Fragment>
-										)}
+											</div>
+											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
+										</Fragment>
+									)}
 
 									<div className='okr-form-action'>
 										<Button
