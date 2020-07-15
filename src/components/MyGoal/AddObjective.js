@@ -98,7 +98,6 @@ export const AddObjective = (props) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
 		const data = [{ ...goal, contributors: [...goal.selectedUser.map((item) => item.employeeId)] }];
-		console.log(data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
@@ -161,7 +160,6 @@ export const AddObjective = (props) => {
 		setModalOpen(false);
 	};
 	const onSelectedUser = (selected) => {
-		console.log(selected);
 		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
 			setGoal(() => ({
@@ -174,8 +172,6 @@ export const AddObjective = (props) => {
 	const removeUser = ({ employeeId }) => {
 		setGoal({ ...goal, selectedUser: goal.selectedUser.filter((item) => item.employeeId !== employeeId) });
 	};
-
-	console.log(goal);
 
 	return (
 		<Fragment>

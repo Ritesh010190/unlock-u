@@ -29,7 +29,6 @@ const FeedbackMenu = (props) => {
 	};
 
 	const { currentUser, userDetail, type, id } = props;
-	console.log(type);
 
 	return (
 		<Fragment>

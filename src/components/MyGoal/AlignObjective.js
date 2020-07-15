@@ -4,9 +4,12 @@ import {
 	IconButton,
 	Typography,
 	FormControl,
-	InputLabel, Button,
-	Select, MenuItem,
-	List, ListItem,
+	InputLabel,
+	Button,
+	Select,
+	MenuItem,
+	List,
+	ListItem,
 	FormControlLabel,
 	Checkbox,
 	ListItemText,
@@ -41,7 +44,7 @@ export const AlignObjective = (props) => {
 					return true;
 				}
 			});
-			alert(goalIdExist)
+			alert(goalIdExist);
 
 			if (type === 'kr') {
 				alignData.push({
@@ -79,14 +82,10 @@ export const AlignObjective = (props) => {
 		} else {
 			//remove from alignData
 			if (type === 'kr') {
-				
 			} else if (type === 'okr') {
-
 			}
 		}
-
-		console.log(alignData);
-	}
+	};
 	const resetData = () => {
 		// will work
 	};
@@ -100,7 +99,6 @@ export const AlignObjective = (props) => {
 		props.addMyGoals(alignData);
 	};
 
-	
 	const [selectedUser, setSelectedUser] = useState(0);
 	const onSelectedUser = (selected) => {
 		setLoader(true);
@@ -108,7 +106,6 @@ export const AlignObjective = (props) => {
 		const data = `empId=${selectedUser}&cycle=17&year=${currentYear}`;
 		props.getAlignObjective(data);
 	};
-
 
 	const [goalList, setGoalList] = useState([]);
 	useEffect(() => {
@@ -184,7 +181,6 @@ export const AlignObjective = (props) => {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
-
 								<FormControl className='feedback-employee-search' variant='outlined'>
 									<InputLabel shrink for='ask-feedback-from' margin={10}>
 										Search Objectives
@@ -192,28 +188,29 @@ export const AlignObjective = (props) => {
 									<GlobalSearch module={'alignObjective'} onSelectedUser={onSelectedUser} {...props} />
 								</FormControl>
 
-								{props.listAlignOkrResult.myGoalOkrResponses && props.listAlignOkrResult.myGoalOkrResponses.length > 0 ? (
-										goalList.map((okr) => (
-											<div className='okr-listing-content' key={`okr${okr.goalObjectiveId}`}>
-												<List component='ul'>
-													<ListItem className='okr-col1'>
-														<FormControlLabel
-															control={
-																<Checkbox
-																	onClick={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
-																	color='primary'
-																	value={okr.goalObjectiveId}
-																/>
-															}
-															label=''
-														/>
-														<div className='okr-objective'>
-															<Typography variant='body2' component='span'>
-																{props.type === 2 ? '' : ''}
-															</Typography>
-															<Typography>{okr.objectiveName}</Typography>
-														</div>
-														<div className='okr-keys'>
+								{props.listAlignOkrResult.myGoalOkrResponses &&
+								props.listAlignOkrResult.myGoalOkrResponses.length > 0 ? (
+									goalList.map((okr) => (
+										<div className='okr-listing-content' key={`okr${okr.goalObjectiveId}`}>
+											<List component='ul'>
+												<ListItem className='okr-col1'>
+													<FormControlLabel
+														control={
+															<Checkbox
+																onClick={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
+																color='primary'
+																value={okr.goalObjectiveId}
+															/>
+														}
+														label=''
+													/>
+													<div className='okr-objective'>
+														<Typography variant='body2' component='span'>
+															{props.type === 2 ? '' : ''}
+														</Typography>
+														<Typography>{okr.objectiveName}</Typography>
+													</div>
+													<div className='okr-keys'>
 														<Fragment>
 															<Button
 																variant='contained'
@@ -242,21 +239,18 @@ export const AlignObjective = (props) => {
 																</List>
 															</Collapse>
 														</Fragment>
-															
-														</div>
-													</ListItem>
-												</List>
+													</div>
+												</ListItem>
+											</List>
 										</div>
-									)) 
+									))
 								) : props.listAlignOkrSuccess ? (
 									<div className='welcome-content'>
-										<div align='center'>
-											No goal list available
-										</div>
+										<div align='center'>No goal list available</div>
 									</div>
 								) : (
-											<Typography></Typography>
-										)}
+									<Typography></Typography>
+								)}
 
 								<div className='okr-form-action'>
 									<Button

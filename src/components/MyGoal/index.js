@@ -15,7 +15,7 @@ import { SortIcon } from '../../config/svg/MyGoalSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
-import _ from "lodash";
+import _ from 'lodash';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -45,7 +45,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -59,7 +59,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -196,10 +196,10 @@ export default function MyGoal(props) {
 
 	const [sortOrder, setSortOrder] = useState('asc');
 	const sortGoalList = (e, column) => {
-		let list = _.orderBy(goalList, column, sortOrder); 
+		let list = _.orderBy(goalList, column, sortOrder);
 		setGoalList(list);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-	} 
+	};
 
 	return (
 		<Fragment>
@@ -221,7 +221,7 @@ export default function MyGoal(props) {
 					</Typography>
 				</div>
 			)}
-			{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 &&
+			{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 && (
 				<div className='okr-listing-head'>
 					<List component='ul'>
 						<ListItem className='okr-col1'>
@@ -244,7 +244,7 @@ export default function MyGoal(props) {
 						</ListItem>
 					</List>
 				</div>
-			}
+			)}
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
@@ -271,7 +271,7 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
-											<Contributors />
+											<Contributors type='list' contributors={okr.okrcontributerDetails} />
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -303,7 +303,7 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
-													<Contributors />
+													<Contributors type='key' contributors={okr.contributerDetails} />
 												</div>
 											</ListItem>
 											<ListItem className='okr-col3'>
@@ -347,8 +347,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

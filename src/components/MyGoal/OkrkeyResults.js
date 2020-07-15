@@ -10,13 +10,16 @@ import {
 	Button,
 	Collapse,
 	Link,
+	Avatar,
+	Box,
 } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
-import { getMonthDate, formatDate } from '../../config/utils';
+import { getMonthDate, formatDate, getUserName } from '../../config/utils';
 import GlobalSearch from '../Common/GlobalSearch';
+import Contributors from './Contributors';
 
 export default function AddKeyResult(props) {
 	const [checked, setChecked] = useState(true);
@@ -52,6 +55,7 @@ export default function AddKeyResult(props) {
 				importedType: 0,
 				importedId: 0,
 				keyAdded: true,
+				selectedUser: [...goal.selectedUser],
 			});
 		}
 	};
@@ -72,9 +76,12 @@ export default function AddKeyResult(props) {
 	const onSelectedUser = (selected) => {
 		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
+			const allUser = [...keyDetail.selectedUser, { ...keyDetail.selectedUser, ...selected[0] }];
+			const allUserIds = allUser.map((item) => item.employeeId);
 			setKeyDetail(() => ({
 				...keyDetail,
-				selectedUser: [...keyDetail.selectedUser, { ...keyDetail.selectedUser, ...selected[0] }],
+				selectedUser: allUser,
+				contributors: allUserIds,
 			}));
 		}
 	};
@@ -83,6 +90,21 @@ export default function AddKeyResult(props) {
 		setAddKeys(false);
 		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
 	};
+
+	const removeUser = ({ employeeId }) => {
+		setKeyDetail({
+			...keyDetail,
+			selectedUser: keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId),
+		});
+	};
+
+	const getContributorAndDueDate = (item) => (
+		<Box display='flex'>
+			<Contributors type='add' contributors={item.selectedUser} />
+			{getMonthDate(item.dueDate)}
+		</Box>
+	);
+
 	return (
 		<Fragment>
 			<div className='okr-objective'>
@@ -103,7 +125,7 @@ export default function AddKeyResult(props) {
 						<List>
 							{goal.myGoalsDetails.map((item) => (
 								<ListItem key={item.keyId}>
-									<ListItemText primary={item.keyDescription} secondary={getMonthDate(item.dueDate)} />
+									<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
 								</ListItem>
 							))}
 
@@ -127,6 +149,21 @@ export default function AddKeyResult(props) {
 											{'Assign a Contributor(s)'}
 										</InputLabel>
 										<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
+										<div className='contributors-chip'>
+											<List>
+												{keyDetail.selectedUser &&
+													keyDetail.selectedUser.length > 0 &&
+													keyDetail.selectedUser.map((item) => (
+														<ListItem>
+															{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
+															<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
+															<Button className='cancel-btn' onClick={() => removeUser(item)}>
+																X
+															</Button>
+														</ListItem>
+													))}
+											</List>
+										</div>
 									</FormControl>
 									<div className='due-date'>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
