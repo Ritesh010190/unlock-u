@@ -113,6 +113,9 @@ const GlobalSearch = (props) => {
 		if (props.module === 'feedback') {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
+		} else if (props.module === 'alignObjective') {
+			props.onSelectedUser(selected);
+			setInitial({ ...initial, selected });
 		} else {
 			ref.current.clear();
 			props.updateRoute(MY_GOAL);

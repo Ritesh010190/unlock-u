@@ -21,15 +21,10 @@ export default function MyGoal(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
-	// const [expanded, setExpanded] = useState('panel1');
 	let { quarter, currentYear } = getQuarterStartEnd();
 	const selectedSession = localStorage.getItem('selectedTenure');
 	const selectedYear = selectedSession ? parseInt(selectedSession.slice(3)) : currentYear;
 	const selectedQuarter = selectedSession ? parseInt(selectedSession.slice(1, 2)) : quarter;
-
-	// const handleChange = (panel) => (event, newExpanded) => {
-	// 	setExpanded(newExpanded ? panel : false);
-	// };
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -41,7 +36,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -55,7 +50,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -125,6 +120,7 @@ export default function MyGoal(props) {
 
 	const handleChange = (e, goal) => {
 		e.preventDefault();
+		console.log('---------->', goalList);
 		//e.stopPropagation();
 		const updatedList = goalList.map((item) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
@@ -145,16 +141,9 @@ export default function MyGoal(props) {
 		updateExpandOption(expandAll);
 	};
 
-	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '' });
-
-	const openAddKeyResult = (e, okr) => {
-		e.preventDefault();
-		setOpenKeyResult({ open: true, objective: okr });
-	};
-
 	return (
 		<Fragment>
-			<MyGoalHead {...props} expandAllObjective={expandAllObjective} openKeyResult={openKeyResult} />
+			<MyGoalHead {...props} expandAllObjective={expandAllObjective} />
 			{currentUser && (
 				<div className='top-heading-area'>
 					<Typography variant='h2'>
@@ -193,7 +182,7 @@ export default function MyGoal(props) {
 							</List>
 						</div>
 						{goalList.map((okr) => (
-							<div className='okr-listing-content' key={`okr${okr.goalObjectiveId}`}>
+							<div className='okr-listing-content' key={`okr${okr.okrId}`}>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
 										<div className='okr-objective'>
@@ -274,7 +263,7 @@ export default function MyGoal(props) {
 										<Button className='add-btn2'>
 											<ContributorAddIcon />
 										</Button>
-										<Link onClick={(e) => openAddKeyResult(e, okr)}>Add Key Result</Link>
+										<a href=''>Add Key Result</a>
 									</div>
 								</Collapse>
 							</div>
@@ -289,8 +278,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 		</Fragment>
 	);

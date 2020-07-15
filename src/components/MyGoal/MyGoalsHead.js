@@ -90,9 +90,9 @@ export default function MyGoalHead(props) {
 	});
 
 	useEffect(() => {
-		if (openKeyResult.open) {
-			setDrawer({ ...drawer, createObjective: true });
-		}
+		// if (openKeyResult.open) {
+		// 	setDrawer({ ...drawer, createObjective: true });
+		// }
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openKeyResult]);
 

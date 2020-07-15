@@ -35,6 +35,41 @@ export const getObjectiveList = (data) => {
 	};
 };
 
+
+const fetchAlignOkrPending = () => ({
+	type: actionTypes.FETCH_ALIGN_OKR_PENDING,
+});
+const fetchAlignOkrCompleted = (payload) => ({
+	type: actionTypes.FETCH_ALIGN_OKR_SUCCESS,
+	payload,
+});
+const fetchAlignOkrFailed = (error) => ({
+	type: actionTypes.FETCH_ALIGN_OKR_FAILED,
+	error,
+});
+
+export const getAlignObjective = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchAlignOkrPending());
+		return getObjectiveListApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchAlignOkrCompleted(response.data));
+				} else {
+					dispatch(fetchAlignOkrFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchAlignOkrFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+
 const addGoalsPending = () => ({
 	type: actionTypes.ADD_GOALS_PENDING,
 });

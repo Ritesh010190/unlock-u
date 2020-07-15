@@ -5,6 +5,10 @@ const INITIAL_STATE = {
 	listOkrSuccess: false,
 	listOkrResult: [],
 	listOkrError: '',
+	listAlignOkrPending: false,
+	listAlignOkrSuccess: false,
+	listAlignOkrResult: [],
+	listAlignOkrError: '',
 	addGoalsSuccess: false,
 	addGoalsPending: false,
 	addGoalsError: false,
@@ -31,6 +35,26 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				listOkrPending: false,
 				listOkrSuccess: false,
 				listOkrError: action.error,
+			};
+		case actionTypes.FETCH_ALIGN_OKR_PENDING:
+			return {
+				...state,
+				listAlignOkrPending: true,
+				listAlignOkrSuccess: false,
+			};
+		case actionTypes.FETCH_ALIGN_OKR_SUCCESS:
+			return {
+				...state,
+				listAlignOkrPending: false,
+				listAlignOkrSuccess: true,
+				listAlignOkrResult: action.payload.entity,
+			};
+		case actionTypes.FETCH_ALIGN_OKR_FAILED:
+			return {
+				...state,
+				listAlignOkrPending: false,
+				listAlignOkrSuccess: false,
+				listAlignOkrError: action.error,
 			};
 		case actionTypes.ADD_GOALS_PENDING:
 			return {
