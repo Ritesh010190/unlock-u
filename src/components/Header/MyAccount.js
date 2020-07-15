@@ -45,7 +45,13 @@ export default function MyAccount(props) {
 				aria-controls={open ? 'menu-list-grow' : undefined}
 				onClick={handleToggle}
 			>
-				{userDetail && userDetail.imagePath ? <Avatar src={userDetail.imagePath} /> : (userDetail && userDetail.firstName ) ? <Avatar>{getUserName(userDetail)}</Avatar> : <Avatar></Avatar> }
+				{userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' ? (
+					<Avatar src={userDetail.imagePath} />
+				) : userDetail && userDetail.firstName ? (
+					<Avatar>{getUserName(userDetail)}</Avatar>
+				) : (
+					<Avatar></Avatar>
+				)}
 			</IconButton>
 			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
@@ -57,7 +63,7 @@ export default function MyAccount(props) {
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
 									<MenuItem className='profile-btn' onClick={handleClose}>
-										<Link to={'#'} onClick={(e)=> e.preventDefault()}>
+										<Link to={'#'} onClick={(e) => e.preventDefault()}>
 											<ProfileIcon />
 											<Typography variant='subtitle1'>Profile</Typography>
 										</Link>
