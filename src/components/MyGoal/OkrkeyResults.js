@@ -16,6 +16,7 @@ import DateFnsUtils from '@date-io/date-fns';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import { getMonthDate, getFormatedDate } from '../../config/utils';
+import GlobalSearch from '../Common/GlobalSearch';
 
 export default function AddKeyResult(props) {
 	const [checked, setChecked] = useState(true);
@@ -38,6 +39,9 @@ export default function AddKeyResult(props) {
 		} else if (!keyDetail.dueDate) {
 			setErrorObj({ validKey: true, validDueDate: false });
 		} else {
+			setAddKeys(true);
+			setErrorObj(() => ({ validKey: true, validDueDate: true }));
+			props.addKeyDetail(keyDetail);
 			setKeyDetail(() => ({
 				keyId: 0,
 				goalKeyId: 0,
@@ -48,9 +52,6 @@ export default function AddKeyResult(props) {
 				importedType: 0,
 				importedId: 0,
 			}));
-			setAddKeys(true);
-			setErrorObj(() => ({ validKey: true, validDueDate: true }));
-			props.addKeyDetail(keyDetail);
 		}
 	};
 
@@ -66,10 +67,14 @@ export default function AddKeyResult(props) {
 		importedId: 0,
 	});
 
+	const onSelectedUser = (selected) => {
+		setKeyDetail(() => ({ ...keyDetail, contributors: [...selected.map((item) => item.employeeId)] }));
+	};
+
 	const handleKeyChange = (e) => {
 		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
 	};
-	console.log(goal);
+
 	return (
 		<Fragment>
 			<div className='okr-objective'>
@@ -90,7 +95,7 @@ export default function AddKeyResult(props) {
 						<List>
 							{goal.myGoalsDetails.map((item) => (
 								<ListItem key={item.keyId}>
-									<ListItemText primary={item.keyDescription} />
+									<ListItemText primary={item.keyDescription} secondary={getMonthDate(item.dueDate)} />
 								</ListItem>
 							))}
 
@@ -116,6 +121,7 @@ export default function AddKeyResult(props) {
 											<InputLabel shrink htmlFor='employee-search'>
 												{'Assign a Contributor(s)'}
 											</InputLabel>
+											<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
 										</FormControl>
 										<div className='due-date'>
 											<MuiPickersUtilsProvider utils={DateFnsUtils}>

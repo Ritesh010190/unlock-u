@@ -22,6 +22,7 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
+import GlobalSearch from '../Common/GlobalSearch';
 
 export const AddObjective = (props) => {
 	const { addGoalsStatus } = props;
@@ -82,6 +83,7 @@ export const AddObjective = (props) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
 		const data = [{ ...goal }];
+		console.log(data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
@@ -140,6 +142,10 @@ export const AddObjective = (props) => {
 		}
 		setModalOpen(false);
 	};
+	const onSelectedUser = (selected) => {
+		setGoal(() => ({ ...goal, contributors: [...selected.map((item) => item.employeeId)] }));
+	};
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -259,6 +265,7 @@ export const AddObjective = (props) => {
 												<InputLabel shrink htmlFor='employee-search'>
 													{'Assign a Contributor(s)'}
 												</InputLabel>
+												<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
 											</FormControl>
 											<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 												<Button className='add-btn2'>
@@ -268,13 +275,13 @@ export const AddObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-											<Fragment>
-												<Button className='btn1' onClick={() => setShowKeyResult(false)}>
-													Objective Attribute
+										<Fragment>
+											<Button className='btn1' onClick={() => setShowKeyResult(false)}>
+												Objective Attribute
 											</Button>
-												<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
-											</Fragment>
-										)}
+											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} {...props} />
+										</Fragment>
+									)}
 
 									<div className='okr-form-action'>
 										<Button

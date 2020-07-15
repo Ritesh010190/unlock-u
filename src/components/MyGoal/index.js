@@ -103,7 +103,6 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (props.listOkrSuccess) {
-			console.log('listOkrResult', props.listOkrResult);
 			if (props.listOkrResult) {
 				const goalListUpdated = updateExpandOption(false);
 				setGoalList(goalListUpdated);

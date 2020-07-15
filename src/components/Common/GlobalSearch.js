@@ -110,7 +110,7 @@ const GlobalSearch = (props) => {
 	const _handleOnChange = (selected) => {
 		props.updatePage(1);
 
-		if (props.module === 'feedback') {
+		if (props.module === 'feedback' || props.module === 'myGoal') {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 		} else {
@@ -128,7 +128,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const handleClickAway = (e) => {
-		if (props.module !== 'feedback' || initial.selected.length === 0) {
+		if (props.module !== 'feedback' || props.module === 'myGoal' || initial.selected.length === 0) {
 			ref.current.clear();
 			setInitial({
 				isLoading: false,
@@ -148,6 +148,7 @@ const GlobalSearch = (props) => {
 			<AsyncTypeahead
 				{...initial}
 				id='async-pagination'
+				multiple={props.multiple}
 				paginate
 				ref={ref}
 				delay={400}
