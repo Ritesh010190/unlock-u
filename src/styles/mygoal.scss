@@ -30,6 +30,7 @@
 .my-goal-head{
     @include flex;
     @include my-goal-head;
+    min-height:8.5em;
     justify-content: space-between;
 }
 .goal-head-info{
@@ -83,6 +84,39 @@
         margin-left: 0.75em;
     }
 }
+.okr-listing-head{
+    padding: 0.5em 3%;
+    ul{
+        padding:0;
+            @include flex;            
+            justify-content: space-between;
+            align-items: center;
+        li{
+            text-transform: uppercase;
+            display: block;
+            padding:0;
+            &.okr-col1{
+                width: 44%;
+                padding-left: 4em;
+            }
+            &.okr-col2{
+                width: 18%;
+            }
+            &.okr-col3{
+                width: 15%;
+            }
+            &.okr-col4{
+                width: 23%;
+                @include flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            svg{
+                margin-left: 0.25em;
+            }
+        }
+    }
+}
 .inner-wrapper{
     max-height: calc(100vh - 240px);
     min-height: calc(100vh - 240px);
@@ -132,17 +166,6 @@
                             transform: rotate(90deg);
                             }
                         }
-                    }
-                }
-            }
-        }
-        .okr-listing-head{
-            padding: 0.5em 0;
-            ul{
-                li{
-                    text-transform: uppercase;
-                    svg{
-                        margin-left: 0.25em;
                     }
                 }
             }
@@ -523,6 +546,19 @@
                 &:hover{
                     background: none;
                 }
+            }
+        }
+        .assign-contributor{
+            .rbt-input-main{
+                width:100%!important;
+                border:none!important;
+                border-bottom: 1px solid rgba(161, 171, 185, 0.5)!important;
+                padding: 0 1.75em 0 1.25em!important;
+                background-color: transparent!important;
+            }
+            .rbt-input-multi.focus{
+                box-shadow:none;
+                border:none;
             }
         }
       }

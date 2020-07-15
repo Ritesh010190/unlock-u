@@ -60,7 +60,6 @@ export const ImportObjective = (props) => {
 					>
 						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
 						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
-						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>

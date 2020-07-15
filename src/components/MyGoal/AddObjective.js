@@ -23,6 +23,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate } from '../../config/utils';
+import GlobalSearch from '../Common/GlobalSearch';
 
 export const AddObjective = (props) => {
 	const { addGoalsStatus } = props;
@@ -148,6 +149,9 @@ export const AddObjective = (props) => {
 		}
 		setModalOpen(false);
 	};
+	const onSelectedUser = (selected) => {
+		setGoal(() => ({ ...goal, contributors: [...selected.map((item) => item.employeeId)] }));
+	};
 
 	return (
 		<Fragment>
@@ -160,7 +164,6 @@ export const AddObjective = (props) => {
 						<Typography variant='h4'>{'Create New Objective	'}</Typography>
 						<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 							<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
 							<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 						</Select>
 					</div>
@@ -271,6 +274,7 @@ export const AddObjective = (props) => {
 												<InputLabel shrink htmlFor='employee-search'>
 													{'Assign a Contributor(s)'}
 												</InputLabel>
+												<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
 											</FormControl>
 											<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 												<Button className='add-btn2'>
@@ -287,7 +291,7 @@ export const AddObjective = (props) => {
 													Objective Attribute
 												</Button>
 											</div>
-											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
+											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} {...props} />
 										</Fragment>
 									)}
 

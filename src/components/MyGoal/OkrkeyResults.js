@@ -16,6 +16,7 @@ import DateFnsUtils from '@date-io/date-fns';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import { getMonthDate, formatDate } from '../../config/utils';
+import GlobalSearch from '../Common/GlobalSearch';
 
 export default function AddKeyResult(props) {
 	const [checked, setChecked] = useState(true);
@@ -48,7 +49,6 @@ export default function AddKeyResult(props) {
 				contributors: [],
 				importedType: 0,
 				importedId: 0,
-				keyAdded: true,
 			});
 		}
 	};
@@ -63,13 +63,15 @@ export default function AddKeyResult(props) {
 		contributors: [],
 		importedType: 0,
 		importedId: 0,
-		keyAdded: false,
 	});
 
-	const handleKeyChange = (e) => {
-		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value, keyAdded: false });
+	const onSelectedUser = (selected) => {
+		setKeyDetail(() => ({ ...keyDetail, contributors: [...selected.map((item) => item.employeeId)] }));
 	};
-	console.log(keyDetail);
+
+	const handleKeyChange = (e) => {
+		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
+	};
 	return (
 		<Fragment>
 			<div className='okr-objective'>
@@ -113,19 +115,17 @@ export default function AddKeyResult(props) {
 										<InputLabel shrink htmlFor='employee-search'>
 											{'Assign a Contributor(s)'}
 										</InputLabel>
+										<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
 									</FormControl>
 									<div className='due-date'>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												autoOk
 												disableToolbar
-												disablePast
 												variant='inline'
 												format='MM/dd/yyyy'
 												id='due-date'
 												label='Due Date'
-												maxDate={goal.endDate}
-												maxDateMessage={'Key Due date can not be greater than Objective end date'}
 												value={keyDetail.dueDate}
 												onChange={handleDateChange}
 												KeyboardButtonProps={{
