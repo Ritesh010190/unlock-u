@@ -35,20 +35,57 @@ export const AlignObjective = (props) => {
 		const { target } = e;
 		const isCheck = target.checked && target.checked ? true : false;
 		if (isCheck) {
-			//add in alignData
-			if (type === 'kr') {
-				// then add objective as well as that kr
-			} else if (type === 'okr') {
+			//first check goal id is already added or not
+			let goalIdExist = alignData.map((item) => {
+				if (item.goalObjectiveId === objective.goalObjectiveId) {
+					return true;
+				}
+			});
+			alert(goalIdExist)
 
+			if (type === 'kr') {
+				alignData.push({
+					objectiveId: 0,
+					goalObjectiveId: objective.goalObjectiveId,
+					employeeId: selectedUser,
+					isPrivate: false,
+					objectiveName: objective.objectiveName,
+					objectiveDescription: '',
+					objectiveCycleId: 17,
+					startDate: objective.startDate,
+					endDate: objective.endDate,
+					importedType: 2,
+					importedId: id,
+					contributors: [],
+					myGoalsDetails: objective.myGoalsDetails,
+				});
+			} else if (type === 'okr') {
+				alignData.push({
+					objectiveId: 0,
+					goalObjectiveId: objective.goalObjectiveId,
+					employeeId: selectedUser,
+					isPrivate: false,
+					objectiveName: objective.objectiveName,
+					objectiveDescription: '',
+					objectiveCycleId: 17,
+					startDate: objective.startDate,
+					endDate: objective.endDate,
+					importedType: 1,
+					importedId: id,
+					contributors: [],
+					myGoalsDetails: objective.myGoalsDetails,
+				});
 			}
 		} else {
 			//remove from alignData
 			if (type === 'kr') {
-				// then add objective as well as that kr
+				
 			} else if (type === 'okr') {
 
 			}
 		}
+
+		console.log(alignData);
 	}
 	const resetData = () => {
 		// will work
@@ -60,12 +97,15 @@ export const AlignObjective = (props) => {
 		setCheckSaveType(type);
 		setLoader(true);
 
-		//props.addMyGoals(alignData);
+		props.addMyGoals(alignData);
 	};
 
+	
+	const [selectedUser, setSelectedUser] = useState(0);
 	const onSelectedUser = (selected) => {
 		setLoader(true);
-		const data = `empId=${selected[0].employeeId}&cycle=17&year=${currentYear}`;
+		setSelectedUser(selected[0].employeeId);
+		const data = `empId=${selectedUser}&cycle=17&year=${currentYear}`;
 		props.getAlignObjective(data);
 	};
 
