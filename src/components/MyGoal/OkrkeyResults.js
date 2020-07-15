@@ -33,6 +33,7 @@ export default function AddKeyResult(props) {
 	const addKeysForm = async (e) => {
 		setAddKeys(() => false);
 		e.preventDefault();
+		// setKeyDetail({ ...keyDetail, contributors: [...goal.selectedUser.map((item) => item.employeeId)] });
 		if (keyDetail.keyDescription.trim() === '') {
 			setErrorObj({ validDueDate: true, validKey: false });
 		} else if (!keyDetail.dueDate) {
@@ -65,10 +66,17 @@ export default function AddKeyResult(props) {
 		contributors: [],
 		importedType: 0,
 		importedId: 0,
+		selectedUser: [...goal.selectedUser],
 	});
 
 	const onSelectedUser = (selected) => {
-		setKeyDetail(() => ({ ...keyDetail, contributors: [...selected.map((item) => item.employeeId)] }));
+		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		if (selected.length > 0 && !isExist) {
+			setKeyDetail(() => ({
+				...keyDetail,
+				selectedUser: [...keyDetail.selectedUser, { ...keyDetail.selectedUser, ...selected[0] }],
+			}));
+		}
 	};
 
 	const handleKeyChange = (e) => {
