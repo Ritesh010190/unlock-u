@@ -13,6 +13,11 @@ import {
 	Link,
 	FormControlLabel,
 	Checkbox,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Avatar
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import DateFnsUtils from '@date-io/date-fns';
@@ -24,6 +29,7 @@ import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate } from '../../config/utils';
 import GlobalSearch from '../Common/GlobalSearch';
+import KeyList from '../MyGoal/keyList';
 
 export const AddObjective = (props) => {
 	const { addGoalsStatus } = props;
@@ -275,7 +281,17 @@ export const AddObjective = (props) => {
 													{'Assign a Contributor(s)'}
 												</InputLabel>
 												<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
+												<div className="contributors-chip">
+													<List>
+														<ListItem>
+															<Avatar></Avatar>
+															<Typography>Rashmi Tiwari</Typography>
+															<Button className="cancel-btn">X</Button>
+														</ListItem>
+													</List>
+												</div>
 											</FormControl>
+											<KeyList />
 											<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 												<Button className='add-btn2'>
 													<ContributorAddIcon />
