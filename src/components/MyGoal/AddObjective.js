@@ -22,7 +22,7 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate } from '../../config/utils';
+import { formatDate, getQuarterStartEnd } from '../../config/utils';
 import GlobalSearch from '../Common/GlobalSearch';
 
 export const AddObjective = (props) => {
@@ -32,7 +32,9 @@ export const AddObjective = (props) => {
 
 	const { handleDrawerClose } = props;
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const { currentYear } = getQuarterStartEnd();
 	const staticData = {
+		year: currentYear,
 		objectiveId: 0,
 		goalObjectiveId: 0,
 		employeeId: userDetail.employeeId,
@@ -54,7 +56,7 @@ export const AddObjective = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 
 	const handleDateChange = (date, name) => {
-		setGoal({ ...goal, [name]: date });
+		setGoal({ ...goal, [name]: formatDate(date) });
 	};
 	const handleLinkChange = (event) => {
 		setOkrLink(event.target.value);
@@ -111,11 +113,7 @@ export const AddObjective = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-		if (name === 'startDate' || name === 'endDate') {
-			setGoal({ ...goal, [name]: formatDate(target.value) });
-		} else {
-			setGoal({ ...goal, [name]: target.value });
-		}
+		setGoal({ ...goal, [name]: target.value });
 	};
 
 	const handleCheckChange = (event) => {
