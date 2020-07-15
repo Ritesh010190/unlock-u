@@ -274,16 +274,16 @@ export const AddObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-										<Fragment>
-											<div className='objective-attribute'>
-												<Button className='objective-attribute-btn' onClick={() => setShowKeyResult(false)}>
-													<ArrowIcon />
+											<Fragment>
+												<div className='objective-attribute'>
+													<Button className='objective-attribute-btn' onClick={() => setShowKeyResult(false)}>
+														<ArrowIcon />
 													Objective Attribute
 												</Button>
-											</div>
-											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
-										</Fragment>
-									)}
+												</div>
+												<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} />
+											</Fragment>
+										)}
 
 									<div className='okr-form-action'>
 										<Button
