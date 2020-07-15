@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { getObjectiveList, resetOkr, addMyGoals, deleteObjective } from '../../action/myGoal';
+import { getObjectiveList, resetOkr, addMyGoals, deleteObjective, getAlignObjective } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
@@ -25,6 +25,11 @@ const mapStateToProps = (state) => {
 		listOkrSuccess: state.okrReducer.listOkrSuccess,
 		listOkrError: state.okrReducer.listOkrError,
 
+		listAlignOkrPending: state.okrReducer.listAlignOkrPending,
+		listAlignOkrResult: state.okrReducer.listAlignOkrResult,
+		listAlignOkrSuccess: state.okrReducer.listAlignOkrSuccess,
+		listAlignOkrError: state.okrReducer.listAlignOkrError,
+
 		fetchFeedbackPending: state.feedbackReducer.fetchFeedbackPending,
 		fetchFeedbackSuccess: state.feedbackReducer.fetchFeedbackSuccess,
 		fetchFeedbackResult: state.feedbackReducer.fetchFeedbackResult,
@@ -44,6 +49,7 @@ const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
 			getObjectiveList,
+			getAlignObjective,
 			fetchFeedback,
 			searchEmployee,
 			giveFeedback,
