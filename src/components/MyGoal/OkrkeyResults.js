@@ -15,34 +15,33 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import DateFnsUtils from '@date-io/date-fns';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
-import { getMonthDate, getFormatedDate } from '../../config/utils';
+import { getMonthDate, formatDate } from '../../config/utils';
 import GlobalSearch from '../Common/GlobalSearch';
 
 export default function AddKeyResult(props) {
 	const [checked, setChecked] = useState(true);
 	const [addKeys, setAddKeys] = useState(false);
-	const [dueDate, setDueDate] = useState(null);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 
 	const handleDateChange = (date) => {
-		setKeyDetail({ ...keyDetail, dueDate: getFormatedDate(date) });
-		setDueDate(date);
+		setKeyDetail({ ...keyDetail, dueDate: formatDate(date) });
 	};
+
 	const handleChange = () => {
 		setChecked((prev) => !prev);
 	};
-	const addKeysForm = (e) => {
+	const addKeysForm = async (e) => {
+		setAddKeys(() => false);
 		e.preventDefault();
-		console.log(errorObj);
-		if (keyDetail.keyDescription.trim() === '' && !addKeys) {
+		if (keyDetail.keyDescription.trim() === '') {
 			setErrorObj({ validDueDate: true, validKey: false });
 		} else if (!keyDetail.dueDate) {
 			setErrorObj({ validKey: true, validDueDate: false });
 		} else {
+			await props.addKeyDetail(keyDetail);
 			setAddKeys(true);
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
-			props.addKeyDetail(keyDetail);
-			setKeyDetail(() => ({
+			setKeyDetail({
 				keyId: 0,
 				goalKeyId: 0,
 				keyDescription: '',
@@ -51,7 +50,8 @@ export default function AddKeyResult(props) {
 				contributors: [],
 				importedType: 0,
 				importedId: 0,
-			}));
+				keyAdded: true,
+			});
 		}
 	};
 
@@ -72,9 +72,9 @@ export default function AddKeyResult(props) {
 	};
 
 	const handleKeyChange = (e) => {
+		setAddKeys(false);
 		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
 	};
-
 	return (
 		<Fragment>
 			<div className='okr-objective'>
@@ -99,52 +99,51 @@ export default function AddKeyResult(props) {
 								</ListItem>
 							))}
 
-							{(addKeys || goal.myGoalsDetails.length === 0) && (
-								<ListItem>
-									<form className='okr-form-fields' noValidate autoComplete='off'>
-										<TextField
-											className='key-result-name'
-											id='kr-name'
-											placeholder='Type Key Result Name...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={keyDetail.keyDescription}
-											onChange={(e) => handleKeyChange(e)}
-											error={keyDetail.keyDescription === '' && !errorObj.validKey}
-											helperText={
-												keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''
-											}
-										/>
-										<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-											<InputLabel shrink htmlFor='employee-search'>
-												{'Assign a Contributor(s)'}
-											</InputLabel>
-											<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
-										</FormControl>
-										<div className='due-date'>
-											<MuiPickersUtilsProvider utils={DateFnsUtils}>
-												<KeyboardDatePicker
-													autoOk
-													disableToolbar
-													variant='inline'
-													format='MM/dd/yyyy'
-													id='due-date'
-													label='Due Date'
-													value={dueDate}
-													onChange={handleDateChange}
-													KeyboardButtonProps={{
-														'aria-label': 'change date',
-													}}
-													error={!errorObj.validDueDate && !keyDetail.dueDate}
-													helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
-												/>
-											</MuiPickersUtilsProvider>
-										</div>
-									</form>
-								</ListItem>
-							)}
+							<ListItem>
+								<form className='okr-form-fields' noValidate autoComplete='off'>
+									<TextField
+										className='key-result-name'
+										id='kr-name'
+										placeholder='Type Key Result Name...'
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+										value={keyDetail.keyDescription}
+										onChange={(e) => handleKeyChange(e)}
+										error={keyDetail.keyDescription === '' && !errorObj.validKey}
+										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''}
+									/>
+									<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+										<InputLabel shrink htmlFor='employee-search'>
+											{'Assign a Contributor(s)'}
+										</InputLabel>
+										<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
+									</FormControl>
+									<div className='due-date'>
+										<MuiPickersUtilsProvider utils={DateFnsUtils}>
+											<KeyboardDatePicker
+												autoOk
+												disableToolbar
+												disablePast
+												variant='inline'
+												format='MM/dd/yyyy'
+												id='due-date'
+												label='Due Date'
+												maxDate={goal.endDate}
+												maxDateMessage={'Key Due date can not be greater than Objective end date'}
+												value={keyDetail.dueDate}
+												onChange={handleDateChange}
+												KeyboardButtonProps={{
+													'aria-label': 'change date',
+												}}
+												error={!errorObj.validDueDate && !keyDetail.dueDate}
+												helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
+											/>
+										</MuiPickersUtilsProvider>
+									</div>
+								</form>
+							</ListItem>
 							<ListItem>
 								<div className='add-kr-btn'>
 									<Button className='add-btn2' onClick={addKeysForm}>

@@ -81,16 +81,16 @@ export default function Feedback(props) {
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
-	const { resetFeedback, askFeedbackStatus, giveFeedbackStatus, handleDeleteObjective } = props;
+	const { resetFeedback, askFeedbackStatus, giveFeedbackStatus, handleDeleteObjective, feedbackOneOnOneStatus } = props;
 
 	useEffect(() => {
-		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
+		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus) {
 			handleFeedbackClose();
 		}
 		return () => {
 			//resetFeedback();
 		};
-	}, [giveFeedbackStatus, askFeedbackStatus]);
+	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
 
 	const handleClose = () => {
 		//===
