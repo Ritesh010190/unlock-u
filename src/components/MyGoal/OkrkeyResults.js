@@ -31,8 +31,9 @@ export default function AddKeyResult(props) {
 		setChecked((prev) => !prev);
 	};
 	const addKeysForm = async (e) => {
+		setAddKeys(() => false);
 		e.preventDefault();
-		if (keyDetail.keyDescription.trim() === '' && !addKeys) {
+		if (keyDetail.keyDescription.trim() === '') {
 			setErrorObj({ validDueDate: true, validKey: false });
 		} else if (!keyDetail.dueDate) {
 			setErrorObj({ validKey: true, validDueDate: false });
@@ -49,6 +50,7 @@ export default function AddKeyResult(props) {
 				contributors: [],
 				importedType: 0,
 				importedId: 0,
+				keyAdded: true,
 			});
 		}
 	};
@@ -70,6 +72,7 @@ export default function AddKeyResult(props) {
 	};
 
 	const handleKeyChange = (e) => {
+		setAddKeys(false);
 		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
 	};
 	return (
@@ -122,10 +125,13 @@ export default function AddKeyResult(props) {
 											<KeyboardDatePicker
 												autoOk
 												disableToolbar
+												disablePast
 												variant='inline'
 												format='MM/dd/yyyy'
 												id='due-date'
 												label='Due Date'
+												maxDate={goal.endDate}
+												maxDateMessage={'Key Due date can not be greater than Objective end date'}
 												value={keyDetail.dueDate}
 												onChange={handleDateChange}
 												KeyboardButtonProps={{
