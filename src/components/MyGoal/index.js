@@ -15,6 +15,7 @@ import { SortIcon } from '../../config/svg/MyGoalSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
+import _ from "lodash";
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -95,7 +96,6 @@ export default function MyGoal(props) {
 	}, [props.history.location]);
 
 	const [goalList, setGoalList] = useState([]);
-
 	useEffect(() => {
 		if (props.listOkrSuccess) {
 			if (props.listOkrResult) {
@@ -132,10 +132,8 @@ export default function MyGoal(props) {
 	};
 
 	const [expandAll, setExpandAll] = useState(true);
-
 	const handleChange = (e, goal) => {
 		e.preventDefault();
-		console.log('---------->', goalList);
 		//e.stopPropagation();
 		const updatedList = goalList.map((item) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
@@ -157,7 +155,6 @@ export default function MyGoal(props) {
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '' });
-
 	const openAddKeyResult = (e, okr) => {
 		e.preventDefault();
 		setOpenKeyResult({ open: true, objective: okr });
@@ -197,6 +194,13 @@ export default function MyGoal(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
+	const [sortOrder, setSortOrder] = useState('asc');
+	const sortGoalList = (e, column) => {
+		let list = _.orderBy(goalList, column, sortOrder); 
+		setGoalList(list);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+	} 
+
 	return (
 		<Fragment>
 			<MyGoalHead
@@ -227,15 +231,15 @@ export default function MyGoal(props) {
 							<Typography>Contributor(s)</Typography>
 						</ListItem>
 						<ListItem className='okr-col3'>
-							<Typography>
+							<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
 								Due date
-										<SortIcon />
+								<SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<Typography>
+							<Typography onClick={(e) => sortGoalList(e, 'progress')}>
 								Progress
-										<SortIcon />
+								<SortIcon />
 							</Typography>
 						</ListItem>
 					</List>
@@ -245,7 +249,7 @@ export default function MyGoal(props) {
 				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{goalList.map((okr) => (
-							<div className='okr-listing-content' key={`okr${okr.okrId}`}>
+							<div className='okr-listing-content' key={`okr${okr.goalObjectiveId}`}>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
 										<div className='okr-objective'>
