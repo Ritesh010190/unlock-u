@@ -1,11 +1,8 @@
 import React, { useState } from 'react';
-import {Drawer,IconButton,Typography,FormControl,TextField,InputLabel,ButtonGroup,Button,Select,MenuItem,Link,FormControlLabel,Checkbox,
+import {
+	Drawer, IconButton, Typography, FormControl, TextField, InputLabel, ButtonGroup, Button, Select, MenuItem, Link, FormControlLabel, Checkbox,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import DateFnsUtils from '@date-io/date-fns';
-import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
-import AddKeyResult from './OkrkeyResults';
 import { GoalModel } from '../../config/constant';
 import { Fragment } from 'react';
 
@@ -14,7 +11,6 @@ export const ImportObjective = (props) => {
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
 	const [goal, setGoal] = useState(GoalModel);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
-	const [checkedType, setCheckedType] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
 
 	const handleDateChange = (date, name) => {
@@ -70,7 +66,7 @@ export const ImportObjective = (props) => {
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
-							
+
 						</div>
 					</div>
 				</div>

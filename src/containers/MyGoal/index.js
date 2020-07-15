@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { getObjectiveList, getAlignObjective, resetOkr, addMyGoals } from '../../action/myGoal';
+import { getObjectiveList, resetOkr, addMyGoals, deleteObjective, getAlignObjective } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
@@ -41,6 +41,7 @@ const mapStateToProps = (state) => {
 		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
 
 		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
+		addGoalsStatus: state.okrReducer.addGoalsStatus,
 	};
 };
 
@@ -59,6 +60,7 @@ const mapDispatchToProps = (dispatch) =>
 			commentFeedback,
 			updatePage,
 			addMyGoals,
+			deleteObjective,
 		},
 		dispatch
 	);

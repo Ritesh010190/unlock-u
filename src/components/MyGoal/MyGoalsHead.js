@@ -81,7 +81,7 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult, listOkrSuccess, openKeyResult } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const { listOkrResult, listOkrSuccess, openKeyResult, addGoalsStatus } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,

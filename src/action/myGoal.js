@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes';
-import { getObjectiveListApi, addGoalsAPI } from '../services/OkrService';
+import { getObjectiveListApi, addGoalsAPI, deleteGoalsAPI } from '../services/OkrService';
 import { showLoader } from './common';
 
 const fetchOkrPending = () => ({
@@ -96,6 +96,12 @@ export const addMyGoals = (data) => {
 			.catch(() => {
 				dispatch(addGoalsFailed('failed'));
 			});
+	};
+};
+
+export const deleteObjective = (data) => {
+	return () => {
+		return deleteGoalsAPI(data);
 	};
 };
 

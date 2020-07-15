@@ -310,10 +310,17 @@
             border: 1px solid $color2;
             padding: 0.65em 2.25em 0.65em 1.5em;
             border-radius: 2em;
+            width: 12.5em;
+            &:focus{
+                background-color: transparent;
+            }
         }
         &:before,
         &:after{
             display:none;
+        }
+        .MuiSelect-icon{
+            right:0.25em;
         }
     }
 }
@@ -472,6 +479,9 @@
         }
         .okr-form-action{
           padding-top: 2em;
+          .btn5{
+              margin-left:1.5em;
+          }
         }
         .objective-cycle{
             button{
@@ -483,6 +493,11 @@
                   background: $color1Light1;
                 }
             }
+            .active-cycle{
+                button{
+                    background: $color1Light1;
+                }
+            }
         }
         .due-date{
             .MuiFormControl-root{
@@ -492,6 +507,21 @@
                 }
                 input{
                     padding: 0.5em 0;
+                }
+            }
+        }
+        .objective-attribute{
+            @include flex;
+            justify-content: flex-end;
+            svg{
+                margin-right: 0.5em;
+            }
+            .objective-attribute-btn{
+                font-size:0.875em;
+                text-transform: inherit;
+                padding:0;
+                &:hover{
+                    background: none;
                 }
             }
         }

@@ -182,6 +182,33 @@ body {
     color: $color3;
     font-weight: 400;
   }
+  .MuiPickersCalendarHeader-dayLabel{
+    color: $color2;
+    font-weight: 500;
+  }
+  .MuiPickersDay-day{
+    .MuiTypography-body2{
+      color: $color5;
+      font-weight:500;
+    }
+  }
+  .MuiPickersDay-daySelected{
+    color: $backgroundColor1;
+    background-color: $color1;
+    .MuiTypography-body2{
+      color: $backgroundColor1;
+    }
+  }
+  .MuiPickersDay-current{
+    color: $color1;
+    .MuiTypography-body2{
+      color: $color1;
+    }
+    &.MuiPickersDay-daySelected{
+      color: $color1;
+      background-color: transparent;
+    }
+  }
 
   .btn1 {
     @include btn;
@@ -195,6 +222,10 @@ body {
       box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px,
         rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
       transition: all ease-in-out 0.25s;
+    }
+    &.Mui-disabled{
+      background-color: rgba(0, 0, 0, 0.12);
+      color:rgba(0, 0, 0, 0.26);
     }
   }
 
@@ -236,6 +267,17 @@ body {
   .btn4{
     @include btn;
     box-shadow: 6px 9px 26px $color2Light3;
+  }
+  .btn5{
+    @include btn;
+    min-width: 10em;
+    background-color: transparent;
+    border:1px solid $color1;
+    color: $color1;
+    border-radius: 3em;
+    &.Mui-disabled{
+      border:1px solid rgba(0, 0, 0, 0.12);
+    }
   }
   .drawer-close-btn{
     width: 1.5em;
@@ -306,6 +348,9 @@ body {
     a{
       color: $color1;
       font-size: $textSize3;
+      &:hover{
+        text-decoration: none;
+      }
     }
   }
   .MuiAvatar-colorDefault{
