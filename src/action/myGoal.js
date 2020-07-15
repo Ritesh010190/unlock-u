@@ -50,7 +50,6 @@ const fetchAlignOkrFailed = (error) => ({
 
 export const getAlignObjective = (data) => {
 	return (dispatch) => {
-		dispatch(showLoader(true));
 		dispatch(fetchAlignOkrPending());
 		return getObjectiveListApi(data)
 			.then((response) => {
@@ -59,12 +58,9 @@ export const getAlignObjective = (data) => {
 				} else {
 					dispatch(fetchAlignOkrFailed('error'));
 				}
-
-				dispatch(showLoader(false));
 			})
 			.catch((error) => {
 				dispatch(fetchAlignOkrFailed(error));
-				dispatch(showLoader(false));
 			});
 	};
 };
