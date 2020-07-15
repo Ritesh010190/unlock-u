@@ -30,6 +30,7 @@
 .my-goal-head{
     @include flex;
     @include my-goal-head;
+    min-height:8.5em;
     justify-content: space-between;
 }
 .goal-head-info{
