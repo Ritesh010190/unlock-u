@@ -135,7 +135,6 @@ export const AlignObjective = (props) => {
 							id: 'category-name',
 						}}
 					>
-						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
 						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
 					</Select>
@@ -216,9 +215,9 @@ export const AlignObjective = (props) => {
 										</div>
 									</div>
 								) : (
-									<Typography></Typography>
-								)}
-							
+											<Typography></Typography>
+										)}
+
 								<div className='okr-form-action'>
 									<Button
 										disabled={addGoalsStatus === 'pending'}

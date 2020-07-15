@@ -151,7 +151,6 @@ export const AddObjective = (props) => {
 						<Typography variant='h4'>{'Create New Objective	'}</Typography>
 						<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 							<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
 							<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
 						</Select>
 					</div>
