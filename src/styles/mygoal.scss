@@ -560,6 +560,29 @@
                 box-shadow:none;
                 border:none;
             }
+            .contributors-chip{
+                ul{
+                    @include flex;
+                    flex-wrap:wrap;
+                    li{
+                        padding:0;
+                        background: #e4e4e4;
+                        width: auto;
+                        border-radius: 40px;
+                        overflow: hidden;
+                        margin:0 0.5em 0.5em 0;
+                        .MuiAvatar-root{
+                            margin-right:0.5em;
+                        }
+                        button{
+                            min-width:auto;
+                            &:hover{
+                                background: none;
+                            }
+                        }
+                    }
+                }
+            }
         }
       }
       .okr-form-action{
