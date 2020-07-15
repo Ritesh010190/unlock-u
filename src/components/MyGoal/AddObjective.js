@@ -32,7 +32,7 @@ import GlobalSearch from '../Common/GlobalSearch';
 import KeyList from '../MyGoal/keyList';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus } = props;
+	const { addGoalsStatus, addKey } = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
@@ -86,6 +86,20 @@ export const AddObjective = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addGoalsStatus]);
+
+	useEffect(() => {
+		if (addKey.open) {
+			const { objective } = addKey;
+			setGoal({
+				...objective,
+				selectedUser: objective.okrcontributerDetails,
+				myGoalsDetails: objective.myGoalKeyResponses,
+			});
+			if (addKey.type === 'addKey') {
+				setShowKeyResult(true);
+			}
+		}
+	}, [addKey]);
 
 	const resetData = () => {
 		setIsFormSubmit(false);

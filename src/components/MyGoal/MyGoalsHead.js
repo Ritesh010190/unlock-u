@@ -90,10 +90,10 @@ export default function MyGoalHead(props) {
 	});
 
 	useEffect(() => {
-		// if (openKeyResult.open) {
-		// 	setDrawer({ ...drawer, createObjective: true });
-		// }
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		if (openKeyResult.open) {
+			setDrawer({ ...drawer, createObjective: true });
+		}
+		//eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [openKeyResult]);
 
 	const open = Boolean(anchorEl);
@@ -217,7 +217,9 @@ export default function MyGoalHead(props) {
 			)}
 
 			{drawer.alignObjective && <AlignObjective handleDrawerClose={handleDrawerClose} {...props} />}
-			{drawer.createObjective && <AddObjective handleDrawerClose={handleDrawerClose} {...props} />}
+			{drawer.createObjective && (
+				<AddObjective handleDrawerClose={handleDrawerClose} addKey={openKeyResult} {...props} />
+			)}
 			{drawer.importObjective && <ImportObjective handleDrawerClose={handleDrawerClose} {...props} />}
 		</Fragment>
 	);

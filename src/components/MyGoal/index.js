@@ -154,10 +154,10 @@ export default function MyGoal(props) {
 		updateExpandOption(expandAll);
 	};
 
-	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '' });
-	const openAddKeyResult = (e, okr) => {
+	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
+	const openAddKeyResult = (e, okr, type) => {
 		e.preventDefault();
-		setOpenKeyResult({ open: true, objective: okr });
+		setOpenKeyResult({ open: true, objective: okr, type });
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -291,6 +291,7 @@ export default function MyGoal(props) {
 												currentUser={currentUser}
 												userDetail={userDetail}
 												handleDeleteObjective={handleDeleteObjective}
+												openAddKeyResult={openAddKeyResult}
 											/>
 										</div>
 									</ListItem>
@@ -323,16 +324,17 @@ export default function MyGoal(props) {
 														currentUser={currentUser}
 														userDetail={userDetail}
 														handleDeleteObjective={handleDeleteObjective}
+														openAddKeyResult={openAddKeyResult}
 													/>
 												</div>
 											</ListItem>
 										</List>
 									))}
 									<div className='add-kr-btn'>
-										<Button className='add-btn2'>
+										<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, okr, 'addKey')}>
 											<ContributorAddIcon />
 										</Button>
-										<a href=''>Add Key Result</a>
+										<Link onClick={(e) => openAddKeyResult(e, okr, 'addKey')}>Add Key Result</Link>
 									</div>
 								</Collapse>
 							</div>
