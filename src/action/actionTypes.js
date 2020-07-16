@@ -47,6 +47,10 @@ export const ADD_GOALS_PENDING = 'ADD_GOALS_PENDING';
 export const ADD_GOALS_SUCCESS = 'ADD_GOALS_SUCCESS';
 export const ADD_GOALS_FAILED = 'ADD_GOALS_FAILED';
 
+export const UPDATE_KR_PROGRESS_PENDING = 'UPDATE_KR_PROGRESS_PENDING';
+export const UPDATE_KR_PROGRESS_SUCCESS = 'UPDATE_KR_PROGRESS_SUCCESS';
+export const UPDATE_KR_PROGRESS_FAILED = 'UPDATE_KR_PROGRESS_FAILED';
+
 export const RESET_OKR = 'RESET_OKR';
 /**=========================== OKR END ================================**/
 

@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes';
-import { getObjectiveListApi, addGoalsAPI, deleteGoalsAPI } from '../services/OkrService';
+import { getObjectiveListApi, addGoalsAPI, deleteGoalsAPI, updateKrProgressAPI } from '../services/OkrService';
 import { showLoader } from './common';
 
 const fetchOkrPending = () => ({
@@ -91,6 +91,36 @@ export const addMyGoals = (data) => {
 			})
 			.catch(() => {
 				dispatch(addGoalsFailed('failed'));
+			});
+	};
+};
+
+
+const updateKrProgressPending = () => ({
+	type: actionTypes.UPDATE_KR_PROGRESS_PENDING,
+});
+const updateKrProgressCompleted = (payload) => ({
+	type: actionTypes.UPDATE_KR_PROGRESS_SUCCESS,
+	payload,
+});
+const updateKrProgressFailed = (error) => ({
+	type: actionTypes.UPDATE_KR_PROGRESS_FAILED,
+	error,
+});
+
+export const updateKrProgress = (data) => {
+	return (dispatch) => {
+		dispatch(updateKrProgressPending());
+		return updateKrProgressAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(updateKrProgressCompleted(response.data));
+				} else {
+					dispatch(updateKrProgressFailed('failed'));
+				}
+			})
+			.catch(() => {
+				dispatch(updateKrProgressFailed('failed'));
 			});
 	};
 };
