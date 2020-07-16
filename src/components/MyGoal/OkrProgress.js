@@ -2,16 +2,14 @@ import React, { Fragment, useState } from 'react';
 import { Slider, Typography } from '@material-ui/core'
 
 export default function OkrProgress(props) {
-    const [value, setValue] = useState(0);
+    const [value, setValue] = useState(props.value);
 
     const handleSliderChange = (event, newValue) => {
         setValue(newValue);
-        const data = {
-            goalKeyId: props.id,
-            score: newValue
-        };
-        console.log('updateKrProgress',data)
+        const data = `goalKeyId=${props.id}&score=${newValue}`;
         props.updateKrProgress(data);
+
+        props.updateObjectiveSlider(props.okr, props.id, newValue);
     };
     const handleNumberChange = (event) => {
         setValue(event.target.value === '' ? '' : Number(event.target.value));
@@ -40,7 +38,7 @@ export default function OkrProgress(props) {
                 />
 
             )}
-            <Typography variant="body2">Not updated yet</Typography>
+            {/* <Typography variant="body2">Not updated yet</Typography> */}
         </Fragment>
     );
 }

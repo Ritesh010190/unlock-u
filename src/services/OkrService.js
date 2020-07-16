@@ -5,4 +5,4 @@ export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`
 
 export const addGoalsAPI = (data) => postRequest(`${ADD_GOALS}`, data);
 export const deleteGoalsAPI = (data) => deleteRequest(`${ADD_GOALS}?${data}`, data);
-export const updateKrProgressAPI = (data) => putRequest(`${UPDATE_KR_PROGRESS}`, data);
+export const updateKrProgressAPI = (data) => putRequest(`${UPDATE_KR_PROGRESS}?${data}`, data);
