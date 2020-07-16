@@ -189,10 +189,11 @@ export const AlignObjective = (props) => {
 									</InputLabel>
 									<GlobalSearch module={'alignObjective'} onSelectedUser={onSelectedUser} {...props} />
 								</FormControl>
-								{props.listAlignOkrResult.myGoalOkrResponses && props.listAlignOkrResult.myGoalOkrResponses.length > 0 ? (
+								{props.listAlignOkrResult.myGoalOkrResponses &&
+								props.listAlignOkrResult.myGoalOkrResponses.length > 0 ? (
 									goalList.map((okr) => (
 										<div className='import-okr-list' key={`okr${okr.goalObjectiveId}`}>
-											<List component='ul' className="">
+											<List component='ul' className=''>
 												<ListItem className='import-okr-col1'>
 													<FormControlLabel
 														control={
@@ -219,7 +220,7 @@ export const AlignObjective = (props) => {
 																		className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																		onClick={(e) => handleChange(e, okr)}
 																	>
-																		{`${okr.myGoalKeyResponses.length} Keys Result(s)`} <FeedbackRightArrow />
+																		{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
 																	</Button>
 																	<Typography variant='body2'>Cycle: Q2, 2020</Typography>
 																</div>
@@ -233,10 +234,10 @@ export const AlignObjective = (props) => {
 													</div>
 												</ListItem>
 											</List>
-											<Collapse in={okr.expand} className="import-keys-list">
-												{okr.myGoalKeyResponses.map((item) => (
+											<Collapse in={okr.expand} className='import-keys-list'>
+												{okr.myGoalsDetails.map((item) => (
 													<List>
-														<ListItem className="import-okr-col1" key={`krDesc${item.goalKeyId}`}>
+														<ListItem className='import-okr-col1' key={`krDesc${item.goalKeyId}`}>
 															<FormControlLabel
 																control={
 																	<Checkbox
@@ -247,10 +248,12 @@ export const AlignObjective = (props) => {
 																}
 																label=''
 															/>
-															<div className="import-key-details">
+															<div className='import-key-details'>
 																<Typography>{item.keyDescription}</Typography>
-																<div class="contributors"><Contributors /></div>
-																<Typography variant="body2">Cycle: Q2-2020</Typography>
+																<div class='contributors'>
+																	<Contributors />
+																</div>
+																<Typography variant='body2'>Cycle: Q2-2020</Typography>
 															</div>
 														</ListItem>
 														<ListItem className='import-okr-col2'>
@@ -268,8 +271,8 @@ export const AlignObjective = (props) => {
 										<div align='center'>No goal list available</div>
 									</div>
 								) : (
-											<Typography></Typography>
-										)}
+									<Typography></Typography>
+								)}
 
 								<div className='okr-form-action'>
 									<Button

@@ -19,7 +19,7 @@ import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 
 export default function AskFeedback(props) {
 	const { isAskFeedback, objective, type, id, requestOneOnOne, askFeedbackStatus, giveFeedbackStatus } = props;
-	const { objectiveName, myGoalKeyResponses } = objective || { objectiveName: '', myGoalKeyResponses: [] };
+	const { objectiveName, myGoalsDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	console.log(objective);
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
@@ -130,7 +130,7 @@ export default function AskFeedback(props) {
 	};
 
 	const getSelectedKR = () => {
-		const selectedKR = myGoalKeyResponses.find((item) => item.goalKeyId === id);
+		const selectedKR = myGoalsDetails.find((item) => item.goalKeyId === id);
 		return selectedKR.keyId;
 	};
 
@@ -163,12 +163,12 @@ export default function AskFeedback(props) {
 						{type === 'okr' ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${myGoalKeyResponses ? myGoalKeyResponses.length : 0} Keys Result(s)`} <FeedbackRightArrow />
+									{`${myGoalsDetails ? myGoalsDetails.length : 0} Keys Result(s)`} <FeedbackRightArrow />
 								</Button>
 								<Collapse in={checked}>
 									<List>
-										{myGoalKeyResponses &&
-											myGoalKeyResponses.map((item) => (
+										{myGoalsDetails &&
+											myGoalsDetails.map((item) => (
 												<ListItem key={`krDesc${item.goalKeyId}`}>
 													<ListItemText primary={item.keyDesc} />
 												</ListItem>
@@ -181,7 +181,7 @@ export default function AskFeedback(props) {
 								<ListItem>
 									<ListItemText
 										className='active-key'
-										primary={myGoalKeyResponses.find((item) => item.goalKeyId === id).keyDescription}
+										primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
 									/>
 								</ListItem>
 							</List>

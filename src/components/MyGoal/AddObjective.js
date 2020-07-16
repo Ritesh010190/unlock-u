@@ -97,8 +97,7 @@ export const AddObjective = (props) => {
 			setGoal({
 				...objective,
 				year: currentYear,
-				selectedUser: objective.okrcontributerDetails,
-				myGoalsDetails: objective.myGoalKeyResponses,
+				selectedUser: objective.contributors,
 			});
 			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignOkr') {
 				setShowKeyResult(true);

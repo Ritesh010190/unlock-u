@@ -202,26 +202,25 @@ export default function MyGoal(props) {
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 	};
 
-
 	const updateObjectiveSlider = (newOkr, id, value) => {
 		const updatedList = goalList.map((okr) => {
 			if (okr.goalObjectiveId === newOkr.goalObjectiveId) {
 				let progressKeys = 0;
-				okr.myGoalKeyResponses.map((kr) => {
+				okr.myGoalsDetails.map((kr) => {
 					if (kr.goalKeyId === id) {
 						kr.score = value;
 					}
-					progressKeys = progressKeys + parseInt(kr.score)
+					progressKeys = progressKeys + parseInt(kr.score);
 					return kr;
 				});
-				okr.score = progressKeys / (okr.myGoalKeyResponses.length);
+				okr.score = progressKeys / okr.myGoalsDetails.length;
 			}
-			console.log('OKR',okr);
+			console.log('OKR', okr);
 			return okr;
 		});
-		console.log('updatedList', updatedList)
+		console.log('updatedList', updatedList);
 		setGoalList(updatedList);
-	}
+	};
 
 	return (
 		<Fragment>
@@ -289,14 +288,14 @@ export default function MyGoal(props) {
 												className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 												onClick={(e) => handleChange(e, okr)}
 											>
-												{`${okr.myGoalKeyResponses.length} Keys Result(s)`} <FeedbackRightArrow />
+												{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
 											</Button>
 										</div>
 										{/* <OkrDetails okr={okr} /> */}
 									</ListItem>
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
-											<Contributors type='list' contributors={okr.okrcontributerDetails} />
+											<Contributors type='list' contributors={okr.contributors} />
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -305,10 +304,14 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col4'>
 										<div className='okr-progress'>
-											<OkrProgress type='okr' id={okr.goalObjectiveId} 
-												okr={okr} value={okr.score} 
+											<OkrProgress
+												type='okr'
+												id={okr.goalObjectiveId}
+												okr={okr}
+												value={okr.score}
 												updateObjectiveSlider={updateObjectiveSlider}
-												{...props} />
+												{...props}
+											/>
 										</div>
 										<div className='feedback-menu'>
 											<Feedback
@@ -325,14 +328,14 @@ export default function MyGoal(props) {
 									</ListItem>
 								</List>
 								<Collapse className='okr-keys-listing' in={okr.expand}>
-									{okr.myGoalKeyResponses.map((item) => (
+									{okr.myGoalsDetails.map((item) => (
 										<List key={`krDesc${item.goalKeyId}`}>
 											<ListItem className='okr-col1'>
 												<ListItemText primary={item.keyDescription} />
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
-													<Contributors type='key' contributors={okr.contributerDetails} />
+													<Contributors type='key' contributors={item.contributors} />
 												</div>
 											</ListItem>
 											<ListItem className='okr-col3'>
@@ -341,9 +344,14 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<div className='okr-progress'>
-													<OkrProgress type='kr' id={item.goalKeyId} 
-														okr={okr} value={item.score} 
-														updateObjectiveSlider={updateObjectiveSlider} {...props} />
+													<OkrProgress
+														type='kr'
+														id={item.goalKeyId}
+														okr={okr}
+														value={item.score}
+														updateObjectiveSlider={updateObjectiveSlider}
+														{...props}
+													/>
 												</div>
 												<div className='feedback-menu'>
 													<Feedback
