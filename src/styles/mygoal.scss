@@ -71,6 +71,11 @@
         padding-top: 2em;
         a{
             color:$color3;
+            &.expand-active{
+                svg{
+                    transform: rotate(180deg);
+                }
+            }
         }
         .filter-btn{
             margin-left: 1em;
@@ -257,31 +262,6 @@
     }
     .okr-progress{
         width:80%;        
-        .MuiSlider-root{
-            padding:0;
-            height: 6px;
-            .MuiSlider-rail{
-                height: 6px;
-                opacity: 1;
-                background: $backgroundColor5;
-                @include border-radius(6px);
-            }
-            .MuiSlider-track{
-                height: 6px;
-                @include border-radius(6px);
-                background: $backgroundColor6;
-            }
-            .MuiSlider-thumb{
-                width: 14px;
-                height: 14px;
-                margin-top:-7px;
-                margin-left: -5px;
-                top:50%;
-                background: $backgroundColor1;
-                border: 1px solid $color2;
-                opacity: 0.5;
-            }
-        }
     }
 }
 .my-goal-actions{
