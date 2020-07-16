@@ -191,8 +191,8 @@ export const AlignObjective = (props) => {
 								{props.listAlignOkrResult.myGoalOkrResponses && props.listAlignOkrResult.myGoalOkrResponses.length > 0 ? (
 									goalList.map((okr) => (
 										<div className='import-okr-list' key={`okr${okr.goalObjectiveId}`}>
-											<List component='ul'>
-												<ListItem className='okr-col1'>
+											<List component='ul' className="">
+												<ListItem className='import-okr-col1'>
 													<FormControlLabel
 														control={
 															<Checkbox
@@ -226,7 +226,7 @@ export const AlignObjective = (props) => {
 														</div>
 													</div>
 												</ListItem>
-												<ListItem className='okr-col4'>
+												<ListItem className='import-okr-col2'>
 													<div className='okr-progress'>
 														<OkrProgress />
 													</div>

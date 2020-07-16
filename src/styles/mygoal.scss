@@ -638,7 +638,7 @@
       li{
         padding:0;
         display:block;
-        &.okr-col1{
+        &.import-okr-col1{
             width:72%;
             @include flex;
             align-items: flex-start;
@@ -650,7 +650,7 @@
                 }
             }
         }
-        &.okr-col4{
+        &.import-okr-col2{
             width: 25%;
         }
         .okr-objective{
