@@ -280,7 +280,7 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col4'>
 										<div className='okr-progress'>
-											<OkrProgress />
+											<OkrProgress type='okr' id={okr.goalObjectiveId} okr={okr} {...props}/>
 										</div>
 										<div className='feedback-menu'>
 											<Feedback
@@ -313,7 +313,7 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<div className='okr-progress'>
-													<OkrProgress />
+													<OkrProgress type='kr' id={item.goalKeyId} okr={okr} {...props}/>
 												</div>
 												<div className='feedback-menu'>
 													<Feedback
