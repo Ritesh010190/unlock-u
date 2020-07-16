@@ -192,6 +192,12 @@ body {
       font-weight:500;
     }
   }
+  .MuiPickersDay-dayDisabled{
+    color: $color2;
+    .MuiTypography-body2{
+      color: $color2;
+    }
+  }
   .MuiPickersDay-daySelected{
     color: $backgroundColor1;
     background-color: $color1;
