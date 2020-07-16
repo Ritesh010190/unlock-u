@@ -22,6 +22,7 @@ import GlobalSearch from '../Common/GlobalSearch';
 import Contributors from './Contributors';
 
 export default function AddKeyResult(props) {
+	const { addKey } = props;
 	const [checked, setChecked] = useState(true);
 	const [addKeys, setAddKeys] = useState(false);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
@@ -131,19 +132,23 @@ export default function AddKeyResult(props) {
 
 							<ListItem>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
-									<TextField
-										className='key-result-name'
-										id='kr-name'
-										placeholder='Type Key Result Name...'
-										fullWidth
-										InputLabelProps={{
-											shrink: true,
-										}}
-										value={keyDetail.keyDescription}
-										onChange={(e) => handleKeyChange(e)}
-										error={keyDetail.keyDescription === '' && !errorObj.validKey}
-										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''}
-									/>
+									{addKey.type !== 'assignOkr' && (
+										<TextField
+											className='key-result-name'
+											id='kr-name'
+											placeholder='Type Key Result Name...'
+											fullWidth
+											InputLabelProps={{
+												shrink: true,
+											}}
+											value={keyDetail.keyDescription}
+											onChange={(e) => handleKeyChange(e)}
+											error={keyDetail.keyDescription === '' && !errorObj.validKey}
+											helperText={
+												keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''
+											}
+										/>
+									)}
 									<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 										<InputLabel shrink htmlFor='employee-search'>
 											{'Assign a Contributor(s)'}
@@ -189,14 +194,18 @@ export default function AddKeyResult(props) {
 									</div>
 								</form>
 							</ListItem>
-							<ListItem>
-								<div className='add-kr-btn'>
-									<Button className='add-btn2' onClick={addKeysForm}>
-										<ContributorAddIcon />
-									</Button>
-									<Link onClick={addKeysForm}>Add Key Result</Link>
-								</div>
-							</ListItem>
+							{addKey.type === 'addObjective' ||
+								addKey.type === 'editOkr' ||
+								(addKey.type === 'addKey' && (
+									<ListItem>
+										<div className='add-kr-btn'>
+											<Button className='add-btn2' onClick={addKeysForm}>
+												<ContributorAddIcon />
+											</Button>
+											<Link onClick={addKeysForm}>Add Key Result</Link>
+										</div>
+									</ListItem>
+								))}
 						</List>
 					</Collapse>
 				</Fragment>

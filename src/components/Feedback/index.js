@@ -48,19 +48,23 @@ const FeedbackMenu = (props) => {
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
 									{!currentUser &&
 										type === 'okr' && [
-											<MenuItem onClick={(e) => props.openAddKeyResult(e, objective, 'editOkr')}>
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr')}>
 												Edit Objective
 											</MenuItem>,
-											<MenuItem onClick={(e) => props.openAddKeyResult(e, objective, 'addKey')}>
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey')}>
 												Add Key Result
 											</MenuItem>,
 										]}
 									{!currentUser && type === 'kr' && (
-										<MenuItem onClick={(e) => props.openAddKeyResult(e, objective, 'editKr')}>Edit Key Result</MenuItem>
+										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey')}>
+											Edit Key Result
+										</MenuItem>
 									)}
 									{!currentUser && <MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>}
 									{!currentUser && (
-										<MenuItem onClick={(e) => props.openAddKeyResult(e, objective, 'assignOkr')}>Assign to</MenuItem>
+										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr')}>
+											Assign to
+										</MenuItem>
 									)}
 
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}

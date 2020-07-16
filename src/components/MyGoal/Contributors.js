@@ -3,6 +3,7 @@ import { Avatar, Button } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { getUserName } from '../../config/utils';
 
 export default function Contributors(props) {
 	const { type, contributors } = props;
@@ -18,9 +19,13 @@ export default function Contributors(props) {
 			)}
 			{contributors && (
 				<AvatarGroup max={3} className='contributor-list'>
-					{contributors.map((item) => (
-						<Avatar key={`contributor${item.employeeId}`} alt={`${item.firstName} item.lastName`} src={item.imagePath ? item.imagePath : ''} />
-					))}
+					{contributors.map((item) =>
+						item.imagePath ? (
+							<Avatar key={`contributor${item.employeeId}`} lt={`${item.firstName} item.lastName`} src={item.imagePath ? item.imagePath : ''} />
+						) : (
+							<Avatar key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
+						)
+					)}
 				</AvatarGroup>
 			)}
 			{type === 'list' && (

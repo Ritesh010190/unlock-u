@@ -264,6 +264,34 @@
         width:80%;        
     }
 }
+.okr-progress{
+    .MuiSlider-root{
+        padding:0;
+        height: 6px;
+        .MuiSlider-rail{
+            height: 6px;
+            opacity: 1;
+            background: $backgroundColor5;
+            @include border-radius(6px);
+        }
+        .MuiSlider-track{
+            height: 6px;
+            @include border-radius(6px);
+            background: $backgroundColor6;
+        }
+        .MuiSlider-thumb{
+            width: 14px;
+            height: 14px;
+            margin-top:-7px;
+            margin-left: -5px;
+            top:50%;
+            background: $backgroundColor1;
+            border: 1px solid $color2;
+            opacity: 0.5;
+        }
+    }
+}
+
 .my-goal-actions{
     max-width: 350px;
     width:100%;
@@ -594,6 +622,7 @@
     border:1px solid $color2Light1;
     @include border-radius(6px);
     margin-bottom: 0.75em;
+    padding: 1em;
     &:hover{
       box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
       border:1px solid #CB00FF;
@@ -605,16 +634,10 @@
       box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
     }
     ul{
-        padding: 0.75em 1em 0.75em 1em;
+        padding: 0;
         display: flex;
         justify-content: space-between;
         align-items: center;
-      &.comments-list{
-        padding-bottom: 1.5em;
-      }
-      &.comments-sub-list{
-        padding-left: 4em;
-      }
       li{
         padding:0;
         display:block;
@@ -649,5 +672,44 @@
             }
         }
       }
+    }
+    .import-keys-list{
+        position: relative;
+        padding-top: 0.35em;
+        margin-top: -0.35em;
+        &:before{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 3.25em;
+            height: 100%;
+            width: 0.1em;
+            background: #E1F1FE;
+            border-radius: .25em;
+        }
+        ul{
+            padding: 0.75em 0 0;
+            &::before {
+                content: '';
+                position: absolute;
+                left: 2.975em;
+                top: 1.5em;
+                width: 0.75em;
+                height: 0.75em;
+                border-radius: 1em;
+                background: #E1F1FE;
+            }
+            li{
+                &.import-okr-col1{
+                    width:85%;
+                }
+                &.import-okr-col2{
+                    width:15%;
+                }
+               label{
+                   margin-right: 3em;
+               }              
+            }
+        }
     }
   }

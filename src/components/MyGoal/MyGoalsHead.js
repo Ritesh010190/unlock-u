@@ -125,6 +125,8 @@ export default function MyGoalHead(props) {
 				importObjective: false,
 			});
 		} else if (type === 'createObjective') {
+			props.openAddKeyResult(e, false, 'addObjective', '');
+
 			setDrawer({
 				alignObjective: false,
 				createObjective: true,
@@ -139,7 +141,8 @@ export default function MyGoalHead(props) {
 		}
 	};
 
-	const handleDrawerClose = () => {
+	const handleDrawerClose = (e) => {
+		props.openAddKeyResult(e, false, '', '');
 		setDrawer({
 			alignObjective: false,
 			createObjective: false,
@@ -219,7 +222,12 @@ export default function MyGoalHead(props) {
 
 			{drawer.alignObjective && <AlignObjective handleDrawerClose={handleDrawerClose} {...props} />}
 			{drawer.createObjective && (
-				<AddObjective handleDrawerClose={handleDrawerClose} addKey={openKeyResult} {...props} />
+				<AddObjective
+					fetchOkr={props.fetchOkr}
+					handleDrawerClose={handleDrawerClose}
+					addKey={openKeyResult}
+					{...props}
+				/>
 			)}
 			{drawer.importObjective && <ImportObjective handleDrawerClose={handleDrawerClose} {...props} />}
 		</Fragment>

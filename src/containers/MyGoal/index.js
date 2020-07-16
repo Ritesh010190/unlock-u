@@ -2,7 +2,15 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { getObjectiveList, resetOkr, addMyGoals, updateKrProgress, deleteObjective, getAlignObjective } from '../../action/myGoal';
+import {
+	getObjectiveList,
+	resetOkr,
+	addMyGoals,
+	updateKrProgress,
+	deleteObjective,
+	getAlignObjective,
+	editMyGoals,
+} from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
@@ -63,6 +71,7 @@ const mapDispatchToProps = (dispatch) =>
 			addMyGoals,
 			deleteObjective,
 			updateKrProgress,
+			editMyGoals,
 		},
 		dispatch
 	);
