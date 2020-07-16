@@ -1,5 +1,11 @@
 import * as actionTypes from './actionTypes';
-import { getObjectiveListApi, addGoalsAPI, deleteGoalsAPI, updateKrProgressAPI } from '../services/OkrService';
+import {
+	getObjectiveListApi,
+	addGoalsAPI,
+	deleteGoalsAPI,
+	updateKrProgressAPI,
+	updateGoalsAPI,
+} from '../services/OkrService';
 import { showLoader } from './common';
 
 const fetchOkrPending = () => ({
@@ -35,7 +41,6 @@ export const getObjectiveList = (data) => {
 	};
 };
 
-
 const fetchAlignOkrPending = () => ({
 	type: actionTypes.FETCH_ALIGN_OKR_PENDING,
 });
@@ -64,7 +69,6 @@ export const getAlignObjective = (data) => {
 			});
 	};
 };
-
 
 const addGoalsPending = () => ({
 	type: actionTypes.ADD_GOALS_PENDING,
@@ -95,6 +99,34 @@ export const addMyGoals = (data) => {
 	};
 };
 
+const editGoalsPending = () => ({
+	type: actionTypes.EDIT_GOALS_PENDING,
+});
+const editGoalsCompleted = (payload) => ({
+	type: actionTypes.EDIT_GOALS_SUCCESS,
+	payload,
+});
+const editGoalsFailed = (error) => ({
+	type: actionTypes.EDIT_GOALS_FAILED,
+	error,
+});
+
+export const editMyGoals = (data) => {
+	return (dispatch) => {
+		dispatch(editGoalsPending());
+		return updateGoalsAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(editGoalsCompleted(response.data));
+				} else {
+					dispatch(editGoalsFailed('failed'));
+				}
+			})
+			.catch(() => {
+				dispatch(editGoalsFailed('failed'));
+			});
+	};
+};
 
 const updateKrProgressPending = () => ({
 	type: actionTypes.UPDATE_KR_PROGRESS_PENDING,
