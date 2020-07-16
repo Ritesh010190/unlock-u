@@ -45,7 +45,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -59,7 +59,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -209,6 +209,7 @@ export default function MyGoal(props) {
 				isDeleteApiCalled={modalProps.isDeleteApiCalled}
 				expandAllObjective={expandAllObjective}
 				openKeyResult={openKeyResult}
+				expandAll={expandAll}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>
@@ -281,7 +282,7 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col4'>
 										<div className='okr-progress'>
-											<OkrProgress type='okr' id={okr.goalObjectiveId} okr={okr} {...props}/>
+											<OkrProgress type='okr' id={okr.goalObjectiveId} okr={okr} {...props} />
 										</div>
 										<div className='feedback-menu'>
 											<Feedback
@@ -314,7 +315,7 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<div className='okr-progress'>
-													<OkrProgress type='kr' id={item.goalKeyId} okr={okr} {...props}/>
+													<OkrProgress type='kr' id={item.goalKeyId} okr={okr} {...props} />
 												</div>
 												<div className='feedback-menu'>
 													<Feedback
@@ -350,8 +351,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
