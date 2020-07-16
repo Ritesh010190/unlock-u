@@ -566,7 +566,7 @@
                     flex-wrap:wrap;
                     li{
                         padding:0;
-                        background: #e4e4e4;
+                        background: #F1F2F4;
                         width: auto;
                         border-radius: 40px;
                         overflow: hidden;
@@ -606,3 +606,68 @@
       }
    }
 }
+.import-okr-list{
+    background: $backgroundColor1;
+    -webkit-transition: all 0.5s ease-in-out;
+    -moz-transition: all 0.5s ease-in-out;
+    transition: all 0.5s ease-in-out;
+    border:1px solid $color2Light1;
+    @include border-radius(6px);
+    margin-bottom: 0.75em;
+    &:hover{
+      box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+      border:1px solid #CB00FF;
+    }
+    &.active{
+      -webkit-transform: scale(1.03);
+      -moz-transform: scale(1.03);
+      transform: scale(1.03);
+      box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    ul{
+        padding: 0.75em 1em 0.75em 1em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      &.comments-list{
+        padding-bottom: 1.5em;
+      }
+      &.comments-sub-list{
+        padding-left: 4em;
+      }
+      li{
+        padding:0;
+        display:block;
+        &.okr-col1{
+            width:72%;
+            @include flex;
+            align-items: flex-start;
+            label{
+                margin-left:0;
+                margin-right:0.5em;
+                span{
+                    padding:0;
+                }
+            }
+        }
+        &.okr-col4{
+            width: 25%;
+        }
+        .okr-objective{
+            @include flex;
+            align-items: inherit;
+            .MuiFormControlLabel-root{
+                margin-right:0.5em;
+            }
+        }
+        .okr-keys{
+            padding:0!important;
+        }
+        .okr-progress{
+            .MuiTypography-body2{
+                display:none;
+            }
+        }
+      }
+    }
+  }
