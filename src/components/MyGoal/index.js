@@ -211,6 +211,7 @@ export default function MyGoal(props) {
 				openKeyResult={openKeyResult}
 				openAddKeyResult={openAddKeyResult}
 				fetchOkr={fetchOkr}
+				expandAll={expandAll}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>

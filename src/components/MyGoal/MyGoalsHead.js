@@ -20,6 +20,7 @@ import {
 	ImportPreviousObjective,
 	FilterIcon,
 	ArrowIcon,
+	DownArrowIcon
 } from '../../config/svg/MyGoalSvg';
 import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
@@ -177,7 +178,7 @@ export default function MyGoalHead(props) {
 								</div>
 								<div className='goal-head-link'>
 									<Link onClick={props.expandAllObjective}>
-										<ArrowIcon /> Expand All
+										{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
 									</Link>
 									<Button className='filter-btn' color='primary'>
 										<FilterIcon />

@@ -20,6 +20,8 @@ import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
+import OkrProgress from './OkrProgress';
+import Contributors from './Contributors';
 
 export const AlignObjective = (props) => {
 	const { handleDrawerClose, addGoalsStatus } = props;
@@ -162,7 +164,7 @@ export const AlignObjective = (props) => {
 			</IconButton>
 			<div className='okr-drawer-area'>
 				<div className='drawer-head'>
-					<Typography variant='h4'>{'Align Objective	'}</Typography>
+					<Typography variant='h4'>{'Align Objective'}</Typography>
 					<Select
 						value={okrLink}
 						onChange={handleLinkChange}
@@ -187,13 +189,11 @@ export const AlignObjective = (props) => {
 									</InputLabel>
 									<GlobalSearch module={'alignObjective'} onSelectedUser={onSelectedUser} {...props} />
 								</FormControl>
-
-								{props.listAlignOkrResult.myGoalOkrResponses &&
-								props.listAlignOkrResult.myGoalOkrResponses.length > 0 ? (
+								{props.listAlignOkrResult.myGoalOkrResponses && props.listAlignOkrResult.myGoalOkrResponses.length > 0 ? (
 									goalList.map((okr) => (
-										<div className='okr-listing-content' key={`okr${okr.goalObjectiveId}`}>
-											<List component='ul'>
-												<ListItem className='okr-col1'>
+										<div className='import-okr-list' key={`okr${okr.goalObjectiveId}`}>
+											<List component='ul' className="">
+												<ListItem className='import-okr-col1'>
 													<FormControlLabel
 														control={
 															<Checkbox
@@ -204,44 +204,63 @@ export const AlignObjective = (props) => {
 														}
 														label=''
 													/>
-													<div className='okr-objective'>
-														<Typography variant='body2' component='span'>
-															{props.type === 2 ? '' : ''}
-														</Typography>
-														<Typography>{okr.objectiveName}</Typography>
+													<div>
+														<div className='okr-objective'>
+															<Typography variant='body2' component='span'>
+																{props.type === 2 ? '' : ''}
+															</Typography>
+															<Typography>{okr.objectiveName}</Typography>
+														</div>
+														<div className='okr-keys'>
+															<Fragment>
+																<div className='okr-keys-cycle'>
+																	<Button
+																		variant='contained'
+																		className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
+																		onClick={(e) => handleChange(e, okr)}
+																	>
+																		{`${okr.myGoalKeyResponses.length} Keys Result(s)`} <FeedbackRightArrow />
+																	</Button>
+																	<Typography variant='body2'>Cycle: Q2, 2020</Typography>
+																</div>
+															</Fragment>
+														</div>
 													</div>
-													<div className='okr-keys'>
-														<Fragment>
-															<Button
-																variant='contained'
-																className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
-																onClick={(e) => handleChange(e, okr)}
-															>
-																{`${okr.myGoalKeyResponses.length} Keys Result(s)`} <FeedbackRightArrow />
-															</Button>
-															<Collapse in={okr.expand}>
-																<List>
-																	{okr.myGoalKeyResponses.map((item) => (
-																		<ListItem key={`krDesc${item.goalKeyId}`}>
-																			<FormControlLabel
-																				control={
-																					<Checkbox
-																						onClick={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
-																						color='primary'
-																						value={item.goalKeyId}
-																					/>
-																				}
-																				label=''
-																			/>
-																			<ListItemText primary={item.keyDescription} />
-																		</ListItem>
-																	))}
-																</List>
-															</Collapse>
-														</Fragment>
+												</ListItem>
+												<ListItem className='import-okr-col2'>
+													<div className='okr-progress'>
+														<OkrProgress />
 													</div>
 												</ListItem>
 											</List>
+											<Collapse in={okr.expand} className="import-keys-list">
+												{okr.myGoalKeyResponses.map((item) => (
+													<List>
+														<ListItem className="import-okr-col1" key={`krDesc${item.goalKeyId}`}>
+															<FormControlLabel
+																control={
+																	<Checkbox
+																		onClick={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
+																		color='primary'
+																		value={item.goalKeyId}
+																	/>
+																}
+																label=''
+															/>
+															<div className="import-key-details">
+																<Typography>{item.keyDescription}</Typography>
+																<div class="contributors"><Contributors /></div>
+																<Typography variant="body2">Cycle: Q2-2020</Typography>
+															</div>
+														</ListItem>
+														<ListItem className='import-okr-col2'>
+															<div className='okr-progress'>
+																<OkrProgress />
+															</div>
+														</ListItem>
+													</List>
+												))}
+											</Collapse>
 										</div>
 									))
 								) : props.listAlignOkrSuccess ? (
@@ -249,8 +268,8 @@ export const AlignObjective = (props) => {
 										<div align='center'>No goal list available</div>
 									</div>
 								) : (
-									<Typography></Typography>
-								)}
+											<Typography></Typography>
+										)}
 
 								<div className='okr-form-action'>
 									<Button

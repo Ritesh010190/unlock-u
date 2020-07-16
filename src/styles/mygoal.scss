@@ -71,6 +71,11 @@
         padding-top: 2em;
         a{
             color:$color3;
+            &.expand-active{
+                svg{
+                    transform: rotate(180deg);
+                }
+            }
         }
         .filter-btn{
             margin-left: 1em;
@@ -257,33 +262,36 @@
     }
     .okr-progress{
         width:80%;        
-        .MuiSlider-root{
-            padding:0;
+    }
+}
+.okr-progress{
+    .MuiSlider-root{
+        padding:0;
+        height: 6px;
+        .MuiSlider-rail{
             height: 6px;
-            .MuiSlider-rail{
-                height: 6px;
-                opacity: 1;
-                background: $backgroundColor5;
-                @include border-radius(6px);
-            }
-            .MuiSlider-track{
-                height: 6px;
-                @include border-radius(6px);
-                background: $backgroundColor6;
-            }
-            .MuiSlider-thumb{
-                width: 14px;
-                height: 14px;
-                margin-top:-7px;
-                margin-left: -5px;
-                top:50%;
-                background: $backgroundColor1;
-                border: 1px solid $color2;
-                opacity: 0.5;
-            }
+            opacity: 1;
+            background: $backgroundColor5;
+            @include border-radius(6px);
+        }
+        .MuiSlider-track{
+            height: 6px;
+            @include border-radius(6px);
+            background: $backgroundColor6;
+        }
+        .MuiSlider-thumb{
+            width: 14px;
+            height: 14px;
+            margin-top:-7px;
+            margin-left: -5px;
+            top:50%;
+            background: $backgroundColor1;
+            border: 1px solid $color2;
+            opacity: 0.5;
         }
     }
 }
+
 .my-goal-actions{
     max-width: 350px;
     width:100%;
@@ -566,7 +574,7 @@
                     flex-wrap:wrap;
                     li{
                         padding:0;
-                        background: #e4e4e4;
+                        background: #F1F2F4;
                         width: auto;
                         border-radius: 40px;
                         overflow: hidden;
@@ -606,3 +614,102 @@
       }
    }
 }
+.import-okr-list{
+    background: $backgroundColor1;
+    -webkit-transition: all 0.5s ease-in-out;
+    -moz-transition: all 0.5s ease-in-out;
+    transition: all 0.5s ease-in-out;
+    border:1px solid $color2Light1;
+    @include border-radius(6px);
+    margin-bottom: 0.75em;
+    padding: 0.75em 1em 0.75em 1em;
+    &:hover{
+      box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+      border:1px solid #CB00FF;
+    }
+    &.active{
+      -webkit-transform: scale(1.03);
+      -moz-transform: scale(1.03);
+      transform: scale(1.03);
+      box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    ul{
+        padding: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      li{
+        padding:0;
+        display:block;
+        &.import-okr-col1{
+            width:72%;
+            @include flex;
+            align-items: flex-start;
+            label{
+                margin-left:0;
+                margin-right:0.5em;
+                span{
+                    padding:0;
+                }
+            }
+        }
+        &.import-okr-col2{
+            width: 25%;
+        }
+        .okr-objective{
+            @include flex;
+            align-items: inherit;
+            .MuiFormControlLabel-root{
+                margin-right:0.5em;
+            }
+        }
+        .okr-keys{
+            padding:0!important;
+        }
+        .okr-progress{
+            .MuiTypography-body2{
+                display:none;
+            }
+        }
+      }
+    }
+    .import-keys-list{
+        position: relative;
+        padding-top: 0.35em;
+        margin-top: -0.35em;
+        &:before{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 3.25em;
+            height: 100%;
+            width: 0.1em;
+            background: #E1F1FE;
+            border-radius: .25em;
+        }
+        ul{
+            padding: 0.75em 0 0;
+            &::before {
+                content: '';
+                position: absolute;
+                left: 2.975em;
+                top: 1.5em;
+                width: 0.75em;
+                height: 0.75em;
+                border-radius: 1em;
+                background: #E1F1FE;
+            }
+            li{
+                &.import-okr-col1{
+                    width:85%;
+                }
+                &.import-okr-col2{
+                    width:15%;
+                }
+               label{
+                   margin-right: 3em;
+               }              
+            }
+        }
+    }
+  }
