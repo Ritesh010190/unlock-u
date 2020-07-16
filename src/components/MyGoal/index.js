@@ -172,7 +172,6 @@ export default function MyGoal(props) {
 	};
 
 	const handleCloseModal = async (e, type) => {
-		console.log(type);
 		if (type === 1) {
 			let data = '';
 			let message = '';
@@ -215,10 +214,8 @@ export default function MyGoal(props) {
 				});
 				okr.score = progressKeys / okr.myGoalsDetails.length;
 			}
-			console.log('OKR', okr);
 			return okr;
 		});
-		console.log('updatedList', updatedList);
 		setGoalList(updatedList);
 	};
 

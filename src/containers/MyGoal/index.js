@@ -10,6 +10,7 @@ import {
 	deleteObjective,
 	getAlignObjective,
 	editMyGoals,
+	updateStatus,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -50,6 +51,7 @@ const mapStateToProps = (state) => {
 
 		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
 		addGoalsStatus: state.okrReducer.addGoalsStatus,
+		editGoalsStatus: state.okrReducer.editGoalsStatus,
 		updateKrProgressStatus: state.okrReducer.updateKrProgressStatus,
 	};
 };
@@ -72,6 +74,7 @@ const mapDispatchToProps = (dispatch) =>
 			deleteObjective,
 			updateKrProgress,
 			editMyGoals,
+			updateStatus,
 		},
 		dispatch
 	);

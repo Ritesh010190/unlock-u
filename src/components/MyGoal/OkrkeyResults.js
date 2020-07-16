@@ -105,7 +105,7 @@ export default function AddKeyResult(props) {
 			{getMonthDate(item.dueDate)}
 		</Box>
 	);
-	console.log('---------->', addKey);
+
 	return (
 		<Fragment>
 			<div className='okr-objective'>
