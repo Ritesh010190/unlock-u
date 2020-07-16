@@ -171,8 +171,9 @@ export default function MyGoal(props) {
 		});
 	};
 
-	const handleCloseModal = async (type) => {
-		if (type !== 1) {
+	const handleCloseModal = async (e, type) => {
+		console.log(type);
+		if (type === 1) {
 			let data = '';
 			let message = '';
 			if (modalProps.type === 'okr') {
