@@ -96,6 +96,7 @@ export const AddObjective = (props) => {
 				objectiveCycleId: 17,
 				year: currentYear,
 				selectedUser: objective.contributors,
+				contributors: [...objective.contributors.map((item) => item.employeeId)],
 			});
 			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignOkr') {
 				setShowKeyResult(true);
@@ -220,7 +221,9 @@ export const AddObjective = (props) => {
 	};
 
 	const removeUser = ({ employeeId }) => {
-		setGoal({ ...goal, selectedUser: goal.selectedUser.filter((item) => item.employeeId !== employeeId) });
+		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
+		setGoal({ ...goal, selectedUser: user, contributors: userIds });
 	};
 
 	return (
@@ -370,7 +373,7 @@ export const AddObjective = (props) => {
 												</div>
 											</FormControl>
 											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
-											{addKey.type === 'addObjective' && (
+											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>
 														<ContributorAddIcon />
@@ -387,7 +390,14 @@ export const AddObjective = (props) => {
 													Objective Attribute
 												</Button>
 											</div>
-											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} {...props} addKey={addKey} />
+											<AddKeyResult
+												handleDateChange={handleDateChange}
+												onSelectedUserOkr={onSelectedUser}
+												goal={goal}
+												addKeyDetail={addKeyDetail}
+												{...props}
+												addKey={addKey}
+											/>
 										</Fragment>
 									)}
 

@@ -61,7 +61,11 @@ const FeedbackMenu = (props) => {
 										</MenuItem>
 									)}
 									{!currentUser && <MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>}
-									{!currentUser && (
+									{!currentUser && type === 'kr' ? (
+										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, id)}>
+											Assign to
+										</MenuItem>
+									) : (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
 											Assign to
 										</MenuItem>
