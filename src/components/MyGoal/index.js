@@ -92,6 +92,7 @@ export default function MyGoal(props) {
 		fetchOkr();
 		return () => {
 			props.resetOkr();
+			setGoalList([]);
 		};
 	}, [props.history.location]);
 
@@ -155,9 +156,8 @@ export default function MyGoal(props) {
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
-	const openAddKeyResult = (e, okr, type) => {
-		e.preventDefault();
-		setOpenKeyResult({ open: true, objective: okr, type });
+	const openAddKeyResult = (e, open, okr, type) => {
+		setOpenKeyResult({ open, objective: okr, type });
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -209,6 +209,8 @@ export default function MyGoal(props) {
 				isDeleteApiCalled={modalProps.isDeleteApiCalled}
 				expandAllObjective={expandAllObjective}
 				openKeyResult={openKeyResult}
+				openAddKeyResult={openAddKeyResult}
+				fetchOkr={fetchOkr}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>
@@ -281,7 +283,7 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col4'>
 										<div className='okr-progress'>
-											<OkrProgress type='okr' id={okr.goalObjectiveId} okr={okr} {...props}/>
+											<OkrProgress type='okr' id={okr.goalObjectiveId} okr={okr} {...props} />
 										</div>
 										<div className='feedback-menu'>
 											<Feedback
@@ -314,7 +316,7 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<div className='okr-progress'>
-													<OkrProgress type='kr' id={item.goalKeyId} okr={okr} {...props}/>
+													<OkrProgress type='kr' id={item.goalKeyId} okr={okr} {...props} />
 												</div>
 												<div className='feedback-menu'>
 													<Feedback
@@ -332,10 +334,10 @@ export default function MyGoal(props) {
 										</List>
 									))}
 									<div className='add-kr-btn'>
-										<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, okr, 'addKey')}>
+										<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
 											<ContributorAddIcon />
 										</Button>
-										<Link onClick={(e) => openAddKeyResult(e, okr, 'addKey')}>Add Key Result</Link>
+										<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
 									</div>
 								</Collapse>
 							</div>
