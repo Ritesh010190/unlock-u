@@ -21,6 +21,7 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
+import Contributors from './Contributors';
 
 export const AlignObjective = (props) => {
 	const { handleDrawerClose, addGoalsStatus } = props;
@@ -203,7 +204,7 @@ export const AlignObjective = (props) => {
 														}
 														label=''
 													/>
-													<div className="">
+													<div>
 														<div className='okr-objective'>
 															<Typography variant='body2' component='span'>
 																{props.type === 2 ? '' : ''}
@@ -232,10 +233,10 @@ export const AlignObjective = (props) => {
 													</div>
 												</ListItem>
 											</List>
-											<Collapse in={okr.expand}>
-												<List>
-													{okr.myGoalKeyResponses.map((item) => (
-														<ListItem key={`krDesc${item.goalKeyId}`}>
+											<Collapse in={okr.expand} className="import-keys-list">
+												{okr.myGoalKeyResponses.map((item) => (
+													<List>
+														<ListItem className="import-okr-col1" key={`krDesc${item.goalKeyId}`}>
 															<FormControlLabel
 																control={
 																	<Checkbox
@@ -246,10 +247,19 @@ export const AlignObjective = (props) => {
 																}
 																label=''
 															/>
-															<ListItemText primary={item.keyDescription} />
+															<div className="import-key-details">
+																<Typography>{item.keyDescription}</Typography>
+																<div class="contributors"><Contributors /></div>
+																<Typography variant="body2">Cycle: Q2-2020</Typography>
+															</div>
 														</ListItem>
-													))}
-												</List>
+														<ListItem className='import-okr-col2'>
+															<div className='okr-progress'>
+																<OkrProgress />
+															</div>
+														</ListItem>
+													</List>
+												))}
 											</Collapse>
 										</div>
 									))
