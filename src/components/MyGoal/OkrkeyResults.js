@@ -105,7 +105,7 @@ export default function AddKeyResult(props) {
 			{getMonthDate(item.dueDate)}
 		</Box>
 	);
-
+	console.log('---------->', addKey);
 	return (
 		<Fragment>
 			<div className='okr-objective'>
@@ -194,18 +194,16 @@ export default function AddKeyResult(props) {
 									</div>
 								</form>
 							</ListItem>
-							{addKey.type === 'addObjective' ||
-								addKey.type === 'editOkr' ||
-								(addKey.type === 'addKey' && (
-									<ListItem>
-										<div className='add-kr-btn'>
-											<Button className='add-btn2' onClick={addKeysForm}>
-												<ContributorAddIcon />
-											</Button>
-											<Link onClick={addKeysForm}>Add Key Result</Link>
-										</div>
-									</ListItem>
-								))}
+							{(addKey.type === 'addObjective' || addKey.type === 'editOkr' || addKey.type === 'addKey') && (
+								<ListItem>
+									<div className='add-kr-btn'>
+										<Button className='add-btn2' onClick={addKeysForm}>
+											<ContributorAddIcon />
+										</Button>
+										<Link onClick={addKeysForm}>Add Key Result</Link>
+									</div>
+								</ListItem>
+							)}
 						</List>
 					</Collapse>
 				</Fragment>
