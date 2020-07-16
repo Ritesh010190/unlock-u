@@ -572,6 +572,9 @@
                 ul{
                     @include flex;
                     flex-wrap:wrap;
+                    &:before{
+                        display:none;
+                    }
                     li{
                         padding:0;
                         background: #F1F2F4;
@@ -579,6 +582,10 @@
                         border-radius: 40px;
                         overflow: hidden;
                         margin:0 0.5em 0.5em 0;
+                        @include flex;
+                        &:before{
+                            display:none;
+                        }
                         .MuiAvatar-root{
                             margin-right:0.5em;
                         }
