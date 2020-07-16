@@ -4,9 +4,12 @@ import {
 	IconButton,
 	Typography,
 	FormControl,
-	InputLabel, Button,
-	Select, MenuItem,
-	List, ListItem,
+	InputLabel,
+	Button,
+	Select,
+	MenuItem,
+	List,
+	ListItem,
 	FormControlLabel,
 	Checkbox,
 	ListItemText,
@@ -42,7 +45,7 @@ export const AlignObjective = (props) => {
 					return true;
 				}
 			});
-			alert(goalIdExist)
+			alert(goalIdExist);
 
 			if (type === 'kr') {
 				alignData.push({
@@ -80,14 +83,10 @@ export const AlignObjective = (props) => {
 		} else {
 			//remove from alignData
 			if (type === 'kr') {
-
 			} else if (type === 'okr') {
-
 			}
 		}
-
-		console.log(alignData);
-	}
+	};
 	const resetData = () => {
 		// will work
 	};
@@ -101,7 +100,6 @@ export const AlignObjective = (props) => {
 		props.addMyGoals(alignData);
 	};
 
-
 	const [selectedUser, setSelectedUser] = useState(0);
 	const onSelectedUser = (selected) => {
 		setLoader(true);
@@ -109,7 +107,6 @@ export const AlignObjective = (props) => {
 		const data = `empId=${selectedUser}&cycle=17&year=${currentYear}`;
 		props.getAlignObjective(data);
 	};
-
 
 	const [goalList, setGoalList] = useState([]);
 	useEffect(() => {
@@ -185,7 +182,6 @@ export const AlignObjective = (props) => {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
-
 								<FormControl className='feedback-employee-search' variant='outlined'>
 									<InputLabel shrink for='ask-feedback-from' margin={10}>
 										Search Objectives
@@ -259,9 +255,7 @@ export const AlignObjective = (props) => {
 									))
 								) : props.listAlignOkrSuccess ? (
 									<div className='welcome-content'>
-										<div align='center'>
-											No goal list available
-										</div>
+										<div align='center'>No goal list available</div>
 									</div>
 								) : (
 											<Typography></Typography>

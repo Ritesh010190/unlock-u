@@ -2,20 +2,32 @@ import React, { Fragment } from 'react';
 import { Avatar, Button } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { getLocalStorageItem } from '../../services/StorageService';
 
-export default function Contributors() {
-    return (
-        <Fragment>
-            <Avatar className="contributor-owner"></Avatar>
-            <AvatarGroup max={3} className="contributor-list">
-                <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
-                <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
-                <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
-                <Avatar alt="Agnes Walker" src="/static/images/avatar/4.jpg" />
-            </AvatarGroup>
-            <Button className="add-btn2">
-                <ContributorAddIcon />
-            </Button>
-        </Fragment>
-    );
+export default function Contributors(props) {
+	const { type, contributors } = props;
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	return (
+		<Fragment>
+			{type === 'list' && (
+				<Avatar
+					alt={`${userDetail.firstName} userDetail.lastName`}
+					src={userDetail.imagePath ? userDetail.imagePath : ''}
+					className='contributor-owner'
+				></Avatar>
+			)}
+			{contributors && (
+				<AvatarGroup max={3} className='contributor-list'>
+					{contributors.map((item) => (
+						<Avatar alt={`${item.firstName} item.lastName`} src={item.imagePath ? item.imagePath : ''} />
+					))}
+				</AvatarGroup>
+			)}
+			{type === 'list' && (
+				<Button className='add-btn2'>
+					<ContributorAddIcon />
+				</Button>
+			)}
+		</Fragment>
+	);
 }

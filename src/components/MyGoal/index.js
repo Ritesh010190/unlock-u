@@ -15,6 +15,7 @@ import { SortIcon } from '../../config/svg/MyGoalSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
+import _ from 'lodash';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -44,7 +45,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -58,7 +59,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -95,7 +96,6 @@ export default function MyGoal(props) {
 	}, [props.history.location]);
 
 	const [goalList, setGoalList] = useState([]);
-
 	useEffect(() => {
 		if (props.listOkrSuccess) {
 			if (props.listOkrResult) {
@@ -132,10 +132,8 @@ export default function MyGoal(props) {
 	};
 
 	const [expandAll, setExpandAll] = useState(true);
-
 	const handleChange = (e, goal) => {
 		e.preventDefault();
-		console.log('---------->', goalList);
 		//e.stopPropagation();
 		const updatedList = goalList.map((item) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
@@ -156,11 +154,10 @@ export default function MyGoal(props) {
 		updateExpandOption(expandAll);
 	};
 
-	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '' });
-
-	const openAddKeyResult = (e, okr) => {
+	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
+	const openAddKeyResult = (e, okr, type) => {
 		e.preventDefault();
-		setOpenKeyResult({ open: true, objective: okr });
+		setOpenKeyResult({ open: true, objective: okr, type });
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -197,6 +194,13 @@ export default function MyGoal(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
+	const [sortOrder, setSortOrder] = useState('asc');
+	const sortGoalList = (e, column) => {
+		let list = _.orderBy(goalList, column, sortOrder);
+		setGoalList(list);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+	};
+
 	return (
 		<Fragment>
 			<MyGoalHead
@@ -217,7 +221,7 @@ export default function MyGoal(props) {
 					</Typography>
 				</div>
 			)}
-			{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 &&
+			{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 && (
 				<div className='okr-listing-head'>
 					<List component='ul'>
 						<ListItem className='okr-col1'>
@@ -227,25 +231,25 @@ export default function MyGoal(props) {
 							<Typography>Contributor(s)</Typography>
 						</ListItem>
 						<ListItem className='okr-col3'>
-							<Typography>
+							<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
 								Due date
-										<SortIcon />
+								<SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<Typography>
+							<Typography onClick={(e) => sortGoalList(e, 'progress')}>
 								Progress
-										<SortIcon />
+								<SortIcon />
 							</Typography>
 						</ListItem>
 					</List>
 				</div>
-			}
+			)}
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{goalList.map((okr) => (
-							<div className='okr-listing-content' key={`okr${okr.okrId}`}>
+							<div className='okr-listing-content' key={`okr${okr.goalObjectiveId}`}>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
 										<div className='okr-objective'>
@@ -267,7 +271,7 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
-											<Contributors />
+											<Contributors type='list' contributors={okr.okrcontributerDetails} />
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -276,7 +280,7 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col4'>
 										<div className='okr-progress'>
-											<OkrProgress />
+											<OkrProgress type='okr' id={okr.goalObjectiveId} okr={okr} {...props}/>
 										</div>
 										<div className='feedback-menu'>
 											<Feedback
@@ -287,6 +291,7 @@ export default function MyGoal(props) {
 												currentUser={currentUser}
 												userDetail={userDetail}
 												handleDeleteObjective={handleDeleteObjective}
+												openAddKeyResult={openAddKeyResult}
 											/>
 										</div>
 									</ListItem>
@@ -299,7 +304,7 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
-													<Contributors />
+													<Contributors type='key' contributors={okr.contributerDetails} />
 												</div>
 											</ListItem>
 											<ListItem className='okr-col3'>
@@ -308,7 +313,7 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<div className='okr-progress'>
-													<OkrProgress />
+													<OkrProgress type='kr' id={item.goalKeyId} okr={okr} {...props}/>
 												</div>
 												<div className='feedback-menu'>
 													<Feedback
@@ -319,16 +324,17 @@ export default function MyGoal(props) {
 														currentUser={currentUser}
 														userDetail={userDetail}
 														handleDeleteObjective={handleDeleteObjective}
+														openAddKeyResult={openAddKeyResult}
 													/>
 												</div>
 											</ListItem>
 										</List>
 									))}
 									<div className='add-kr-btn'>
-										<Button className='add-btn2'>
+										<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, okr, 'addKey')}>
 											<ContributorAddIcon />
 										</Button>
-										<a href=''>Add Key Result</a>
+										<Link onClick={(e) => openAddKeyResult(e, okr, 'addKey')}>Add Key Result</Link>
 									</div>
 								</Collapse>
 							</div>
@@ -343,8 +349,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

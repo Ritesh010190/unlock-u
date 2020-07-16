@@ -17,7 +17,7 @@ import {
 	ListItem,
 	ListItemAvatar,
 	ListItemText,
-	Avatar
+	Avatar,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import DateFnsUtils from '@date-io/date-fns';
@@ -27,18 +27,20 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate } from '../../config/utils';
+import { formatDate, getQuarterStartEnd, getUserName } from '../../config/utils';
 import GlobalSearch from '../Common/GlobalSearch';
 import KeyList from '../MyGoal/keyList';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus } = props;
+	const { addGoalsStatus, addKey } = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 	const { handleDrawerClose } = props;
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const { currentYear } = getQuarterStartEnd();
 	const staticData = {
+		year: currentYear,
 		objectiveId: 0,
 		goalObjectiveId: 0,
 		employeeId: userDetail.employeeId,
@@ -52,15 +54,21 @@ export const AddObjective = (props) => {
 		importedId: 0,
 		contributors: [],
 		myGoalsDetails: [],
+		selectedUser: [],
 	};
 	const [goal, setGoal] = useState(staticData);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
-
+	const [globalObject, setGlobalObject] = useState({
+		editKey: false,
+		editObjective: false,
+		assign: false,
+		addKey: false,
+	});
 	const handleDateChange = (date, name) => {
-		setGoal({ ...goal, [name]: date });
+		setGoal({ ...goal, [name]: formatDate(date) });
 	};
 	const handleLinkChange = (event) => {
 		setOkrLink(event.target.value);
@@ -79,6 +87,20 @@ export const AddObjective = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addGoalsStatus]);
 
+	useEffect(() => {
+		if (addKey.open) {
+			const { objective } = addKey;
+			setGoal({
+				...objective,
+				selectedUser: objective.okrcontributerDetails,
+				myGoalsDetails: objective.myGoalKeyResponses,
+			});
+			if (addKey.type === 'addKey') {
+				setShowKeyResult(true);
+			}
+		}
+	}, [addKey]);
+
 	const resetData = () => {
 		setIsFormSubmit(false);
 		setShowKeyResult(false);
@@ -89,7 +111,7 @@ export const AddObjective = (props) => {
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
-		const data = [{ ...goal }];
+		const data = [{ ...goal, contributors: [...goal.selectedUser.map((item) => item.employeeId)] }];
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
@@ -117,11 +139,7 @@ export const AddObjective = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-		if (name === 'startDate' || name === 'endDate') {
-			setGoal({ ...goal, [name]: formatDate(target.value) });
-		} else {
-			setGoal({ ...goal, [name]: target.value });
-		}
+		setGoal({ ...goal, [name]: target.value });
 	};
 
 	const handleCheckChange = (event) => {
@@ -156,7 +174,17 @@ export const AddObjective = (props) => {
 		setModalOpen(false);
 	};
 	const onSelectedUser = (selected) => {
-		setGoal(() => ({ ...goal, contributors: [...selected.map((item) => item.employeeId)] }));
+		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		if (selected.length > 0 && !isExist) {
+			setGoal(() => ({
+				...goal,
+				selectedUser: [...goal.selectedUser, { ...goal.selectedUser, ...selected[0] }],
+			}));
+		}
+	};
+
+	const removeUser = ({ employeeId }) => {
+		setGoal({ ...goal, selectedUser: goal.selectedUser.filter((item) => item.employeeId !== employeeId) });
 	};
 
 	return (
@@ -280,18 +308,28 @@ export const AddObjective = (props) => {
 												<InputLabel shrink htmlFor='employee-search'>
 													{'Assign a Contributor(s)'}
 												</InputLabel>
-												<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
-												<div className="contributors-chip">
+												<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
+												<div className='contributors-chip'>
 													<List>
-														<ListItem>
-															<Avatar></Avatar>
-															<Typography>Rashmi Tiwari</Typography>
-															<Button className="cancel-btn">X</Button>
-														</ListItem>
+														{goal.selectedUser &&
+															goal.selectedUser.length > 0 &&
+															goal.selectedUser.map((item) => (
+																<ListItem>
+																	{item.imagePath ? (
+																		<Avatar src={item.imagePath} />
+																	) : (
+																		<Avatar>{getUserName(item)}</Avatar>
+																	)}
+																	<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
+																	<Button className='cancel-btn' onClick={() => removeUser(item)}>
+																		X
+																	</Button>
+																</ListItem>
+															))}
 													</List>
 												</div>
 											</FormControl>
-											<KeyList />
+											{/**<KeyList /> */}
 											<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 												<Button className='add-btn2'>
 													<ContributorAddIcon />

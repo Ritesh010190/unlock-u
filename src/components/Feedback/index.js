@@ -28,8 +28,7 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, id } = props;
-	console.log(type);
+	const { currentUser, userDetail, type, id, objective } = props;
 
 	return (
 		<Fragment>
@@ -49,14 +48,20 @@ const FeedbackMenu = (props) => {
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
 									{!currentUser &&
 										type === 'okr' && [
-											<MenuItem onClick={props.handleEditObjective}>Edit Objective</MenuItem>,
-											<MenuItem onClick={props.handleDeleteObjective}>Add Key Result</MenuItem>,
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, objective, 'editOkr')}>
+												Edit Objective
+											</MenuItem>,
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, objective, 'addKey')}>
+												Add Key Result
+											</MenuItem>,
 										]}
 									{!currentUser && type === 'kr' && (
-										<MenuItem onClick={() => props.handleEditObjective(props.id)}>Edit Key Result</MenuItem>
+										<MenuItem onClick={(e) => props.openAddKeyResult(e, objective, 'editKr')}>Edit Key Result</MenuItem>
 									)}
 									{!currentUser && <MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>}
-									{!currentUser && <MenuItem onClick={props.handleAssignObjective}>Assign to</MenuItem>}
+									{!currentUser && (
+										<MenuItem onClick={(e) => props.openAddKeyResult(e, objective, 'assignOkr')}>Assign to</MenuItem>
+									)}
 
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
 									{currentUser && userDetail.employeeId !== (currentUser && currentUser.employeeId) && (
@@ -81,7 +86,15 @@ export default function Feedback(props) {
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
-	const { resetFeedback, askFeedbackStatus, giveFeedbackStatus, handleDeleteObjective, feedbackOneOnOneStatus } = props;
+	const {
+		openAddKeyResult,
+		resetFeedback,
+		askFeedbackStatus,
+		giveFeedbackStatus,
+		handleDeleteObjective,
+		feedbackOneOnOneStatus,
+		objective,
+	} = props;
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus) {
@@ -190,6 +203,8 @@ export default function Feedback(props) {
 				handleRequestOnToOne={handleRequestOnToOne}
 				handleRequestOneOnOne={handleRequestOneOnOne}
 				handleDeleteObjective={handleDeleteObjective}
+				openAddKeyResult={openAddKeyResult}
+				objective={objective}
 				{...props}
 			/>
 
