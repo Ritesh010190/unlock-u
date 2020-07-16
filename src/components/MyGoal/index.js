@@ -202,6 +202,27 @@ export default function MyGoal(props) {
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 	};
 
+
+	const updateObjectiveSlider = (newOkr, id, value) => {
+		const updatedList = goalList.map((okr) => {
+			if (okr.goalObjectiveId === newOkr.goalObjectiveId) {
+				let progressKeys = 0;
+				okr.myGoalKeyResponses.map((kr) => {
+					if (kr.goalKeyId === id) {
+						kr.score = value;
+					}
+					progressKeys = progressKeys + parseInt(kr.score)
+					return kr;
+				});
+				okr.score = progressKeys / (okr.myGoalKeyResponses.length);
+			}
+			console.log('OKR',okr);
+			return okr;
+		});
+		console.log('updatedList', updatedList)
+		setGoalList(updatedList);
+	}
+
 	return (
 		<Fragment>
 			<MyGoalHead
@@ -284,7 +305,10 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col4'>
 										<div className='okr-progress'>
-											<OkrProgress type='okr' id={okr.goalObjectiveId} okr={okr} {...props} />
+											<OkrProgress type='okr' id={okr.goalObjectiveId} 
+												okr={okr} value={okr.score} 
+												updateObjectiveSlider={updateObjectiveSlider}
+												{...props} />
 										</div>
 										<div className='feedback-menu'>
 											<Feedback
@@ -317,7 +341,9 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<div className='okr-progress'>
-													<OkrProgress type='kr' id={item.goalKeyId} okr={okr} {...props} />
+													<OkrProgress type='kr' id={item.goalKeyId} 
+														okr={okr} value={item.score} 
+														updateObjectiveSlider={updateObjectiveSlider} {...props} />
 												</div>
 												<div className='feedback-menu'>
 													<Feedback

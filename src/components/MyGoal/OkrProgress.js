@@ -2,26 +2,19 @@ import React, { Fragment, useState } from 'react';
 import { Slider, Typography } from '@material-ui/core'
 
 export default function OkrProgress(props) {
-    const [value, setValue] = useState(0);
 
     const handleSliderChange = (event, newValue) => {
-        setValue(newValue);
-        const data = {
-            goalKeyId: props.id,
-            score: newValue
-        };
-        console.log('updateKrProgress',data)
+        const data = `goalKeyId=${props.id}&score=${newValue}`;
         props.updateKrProgress(data);
-    };
-    const handleNumberChange = (event) => {
-        setValue(event.target.value === '' ? '' : Number(event.target.value));
+
+        props.updateObjectiveSlider(props.okr, props.id, newValue);
     };
     return (
         <Fragment>
-            <Typography onChange={handleNumberChange}>{value}%</Typography>
+            <Typography>{props.value}%</Typography>
             { props.type === 'okr' ? (
                 <Slider
-                    value={typeof value === 'number' ? value : 0}
+                    value={typeof props.value === 'number' ? props.value : 0}
                     onChange={handleSliderChange}
                     valueLabelDisplay="off"
                     aria-label="Progress Slider"
@@ -31,7 +24,7 @@ export default function OkrProgress(props) {
                 />
             ) : (
                 <Slider
-                    value={typeof value === 'number' ? value : 0}
+                    value={typeof props.value === 'number' ? props.value : 0}
                     onChange={handleSliderChange}
                     valueLabelDisplay="off"
                     aria-label="Progress Slider"
@@ -40,7 +33,7 @@ export default function OkrProgress(props) {
                 />
 
             )}
-            <Typography variant="body2">Not updated yet</Typography>
+            {/* <Typography variant="body2">Not updated yet</Typography> */}
         </Fragment>
     );
 }

@@ -209,6 +209,23 @@ body {
       background-color: transparent;
     }
   }
+  .MuiCheckbox-root{
+    svg{
+      width:1em;
+        height:1em;
+      path{        
+        fill: $color2;
+        stroke-linejoin: round;
+      }
+    }
+    &.Mui-checked{
+      svg{
+        path{
+          fill: $color1;
+        }
+      }
+    }
+  }
 
   .btn1 {
     @include btn;
