@@ -22,15 +22,17 @@
         }
     }
 }
+
 .rbt-menu {
     background-color: $backgroundColor1;
     box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
-    max-height: 330px!important;
+    max-height: 330px !important;
     border-radius: 0 0 6px 6px;
     border-top: 1px solid $color2Light2;
     padding: 1em 0;
     margin: 0;
     z-index: 1;
+
     a {
         color: $color2;
         display: block;
@@ -45,6 +47,7 @@
         .search-no-record {
             height: 100%;
             padding-top: 1.5em;
+
             img {
                 margin-top: 2em;
             }
@@ -59,9 +62,11 @@
             @include flex;
             padding: 1em;
             border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+
             &:hover {
                 box-shadow: 1px 1px 10px rgba(107, 107, 107, 0.25);
             }
+
             .search-user-img {
                 margin-right: 10px;
             }
@@ -73,14 +78,20 @@
                 }
             }
         }
-        &:last-child{
+
+        &:last-child {
             .search-result {
-                border-bottom:none;
+                border-bottom: none;
             }
         }
-        &.rbt-menu-pagination-option{
+
+        &.rbt-menu-pagination-option {
             padding-top: 1em;
             color: $color1;
         }
     }
+}
+
+.rbt-loader {
+    display: none !important;
 }

@@ -20,7 +20,7 @@ import {
 	ImportPreviousObjective,
 	FilterIcon,
 	ArrowIcon,
-	DownArrowIcon
+	DownArrowIcon,
 } from '../../config/svg/MyGoalSvg';
 import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
@@ -125,7 +125,7 @@ export default function MyGoalHead(props) {
 				importObjective: false,
 			});
 		} else if (type === 'createObjective') {
-			props.openAddKeyResult(e, false, 'addObjective', '');
+			props.openAddKeyResult(e, false, '', 'addObjective');
 
 			setDrawer({
 				alignObjective: false,

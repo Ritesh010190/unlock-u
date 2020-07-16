@@ -15,8 +15,6 @@ import {
 	Checkbox,
 	List,
 	ListItem,
-	ListItemAvatar,
-	ListItemText,
 	Avatar,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
@@ -33,7 +31,6 @@ import KeyList from '../MyGoal/keyList';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 
 export const AddObjective = (props) => {
-	console.log(props);
 	const { addGoalsStatus, addKey, editGoalsStatus, fetchOkr } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { handleDrawerClose } = props;
@@ -66,7 +63,6 @@ export const AddObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	useEffect(() => {
-		console.log(props, '=======>');
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
 			setLoader(false);
 			if (checkSaveType === 2) {
@@ -86,18 +82,21 @@ export const AddObjective = (props) => {
 			setLoader(false);
 			fetchOkr();
 		} else if (editGoalsStatus === 'error') {
+			setLoader(false);
+			props.updateStatus();
 			enqueueSnackbar('Error edited adding Goal', { variant: 'error', autoHideDuration: 3000 });
 		}
 	}, [editGoalsStatus]);
 
 	useEffect(() => {
-		console.log(addKey, '---->');
 		if (addKey.open) {
 			const { objective } = addKey;
 			setGoal({
 				...objective,
+				objectiveCycleId: 17,
 				year: currentYear,
 				selectedUser: objective.contributors,
+				contributors: [...objective.contributors.map((item) => item.employeeId)],
 			});
 			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignOkr') {
 				setShowKeyResult(true);
@@ -142,6 +141,7 @@ export const AddObjective = (props) => {
 	const submitEditRequest = () => {
 		setIsFormSubmit(true);
 		const data = [{ ...goal }];
+		console.log('====>', data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(0);
@@ -185,7 +185,9 @@ export const AddObjective = (props) => {
 	};
 
 	const addKeyDetail = (detail) => {
-		setGoal({ ...goal, myGoalsDetails: [...goal.myGoalsDetails, { ...goal.myGoalsDetails, ...detail }] });
+		const updatedKeyDetail = [...goal.myGoalsDetails, detail];
+		console.log(goal, detail, updatedKeyDetail);
+		setGoal({ ...goal, myGoalsDetails: updatedKeyDetail });
 	};
 
 	const handleDrawerConfirmation = () => {
@@ -219,7 +221,9 @@ export const AddObjective = (props) => {
 	};
 
 	const removeUser = ({ employeeId }) => {
-		setGoal({ ...goal, selectedUser: goal.selectedUser.filter((item) => item.employeeId !== employeeId) });
+		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
+		setGoal({ ...goal, selectedUser: user, contributors: userIds });
 	};
 
 	return (
@@ -230,7 +234,11 @@ export const AddObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Create New Objective	'}</Typography>
+						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create New Objective	'}</Typography>}
+						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
+						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
+						{addKey.type === 'assignOkr' && <Typography variant='h4'>{'Assign Contributor'}</Typography>}
+						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 							<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
 							<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
@@ -365,7 +373,7 @@ export const AddObjective = (props) => {
 												</div>
 											</FormControl>
 											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
-											{addKey.type === 'addObjective' && (
+											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>
 														<ContributorAddIcon />
@@ -382,7 +390,14 @@ export const AddObjective = (props) => {
 													Objective Attribute
 												</Button>
 											</div>
-											<AddKeyResult goal={goal} addKeyDetail={addKeyDetail} {...props} addKey={addKey} />
+											<AddKeyResult
+												handleDateChange={handleDateChange}
+												onSelectedUserOkr={onSelectedUser}
+												goal={goal}
+												addKeyDetail={addKeyDetail}
+												{...props}
+												addKey={addKey}
+											/>
 										</Fragment>
 									)}
 
@@ -409,7 +424,7 @@ export const AddObjective = (props) => {
 										) : (
 											<Fragment>
 												<Button
-													disabled={addGoalsStatus === 'pending'}
+													disabled={editGoalsStatus === 'pending'}
 													className='submitBtn btn1'
 													color='primary'
 													onClick={submitEditRequest}
@@ -417,7 +432,7 @@ export const AddObjective = (props) => {
 													{'Save & Exit'}
 												</Button>
 												<Button
-													disabled={addGoalsStatus === 'pending'}
+													disabled={editGoalsStatus === 'pending'}
 													className='btn5'
 													color='primary'
 													onClick={handleDrawerConfirmation}

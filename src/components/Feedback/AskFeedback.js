@@ -20,7 +20,6 @@ import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 export default function AskFeedback(props) {
 	const { isAskFeedback, objective, type, id, requestOneOnOne, askFeedbackStatus, giveFeedbackStatus } = props;
 	const { objectiveName, myGoalsDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
-	console.log(objective);
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = useState({
@@ -126,7 +125,6 @@ export default function AskFeedback(props) {
 
 	const onSelectedUser = (selected) => {
 		setFormData({ ...formData, selectedUser: selected });
-		console.log(selected, '------->');
 	};
 
 	const getSelectedKR = () => {

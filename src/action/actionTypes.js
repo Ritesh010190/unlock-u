@@ -56,6 +56,7 @@ export const UPDATE_KR_PROGRESS_SUCCESS = 'UPDATE_KR_PROGRESS_SUCCESS';
 export const UPDATE_KR_PROGRESS_FAILED = 'UPDATE_KR_PROGRESS_FAILED';
 
 export const RESET_OKR = 'RESET_OKR';
+export const UPDATE_STATUS = 'UPDATE_STATUS';
 /**=========================== OKR END ================================**/
 
 /**========================== Feedback ================================**/

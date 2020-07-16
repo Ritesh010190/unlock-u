@@ -166,3 +166,7 @@ export const deleteObjective = (data) => {
 export const resetOkr = () => ({
 	type: actionTypes.RESET_OKR,
 });
+
+export const updateStatus = () => ({
+	type: actionTypes.UPDATE_STATUS,
+});
