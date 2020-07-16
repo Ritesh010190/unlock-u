@@ -219,7 +219,7 @@ export default function MyGoal(props) {
 			console.log('OKR',okr);
 			return okr;
 		});
-		
+		console.log('updatedList', updatedList)
 		setGoalList(updatedList);
 	}
 
