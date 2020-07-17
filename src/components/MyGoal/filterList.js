@@ -4,11 +4,6 @@ import { Popper, Grow } from '@material-ui/core';
 export default function FilterList(props) {
     const [open, setOpen] = useState(false);
     const anchorRef = useRef(null);
-    const handleToggle = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setOpen((prev) => !prev);
-    };
 
     const handleClose = (event) => {
         event.preventDefault();
