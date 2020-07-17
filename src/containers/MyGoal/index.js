@@ -11,6 +11,7 @@ import {
 	getAlignObjective,
 	editMyGoals,
 	updateStatus,
+	deleteContributor,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -75,6 +76,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateKrProgress,
 			editMyGoals,
 			updateStatus,
+			deleteContributor,
 		},
 		dispatch
 	);

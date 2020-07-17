@@ -1,4 +1,5 @@
 import { SHOW_LOADER, UPDATE_ROUTE, UPDATE_PAGE } from './actionTypes';
+import { getCycleDetailsApi } from '../services/CommonService';
 
 /**
  * renders loader on screen on update of props
@@ -30,5 +31,11 @@ export const updatePage = (page) => {
 	return {
 		type: UPDATE_PAGE,
 		payload: page,
+	};
+};
+
+export const getCycleDetails = (id) => {
+	return () => {
+		return getCycleDetailsApi(id);
 	};
 };

@@ -79,7 +79,6 @@ export default function TenureNavigation(props) {
 		setOpenTenureList(false);
 	};
 
-
 	const redirectTo = (id, quarterData) => {
 		localStorage.setItem('selectedTenure', quarterData.label);
 		handleDrawerClose();

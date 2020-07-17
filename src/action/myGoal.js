@@ -5,6 +5,7 @@ import {
 	deleteGoalsAPI,
 	updateKrProgressAPI,
 	updateGoalsAPI,
+	deleteContributorAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -160,6 +161,12 @@ export const updateKrProgress = (data) => {
 export const deleteObjective = (data) => {
 	return () => {
 		return deleteGoalsAPI(data);
+	};
+};
+
+export const deleteContributor = (data) => {
+	return () => {
+		return deleteContributorAPI(data);
 	};
 };
 

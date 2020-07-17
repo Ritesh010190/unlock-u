@@ -1,4 +1,4 @@
-import React, { useState, Fragment } from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import {
 	Typography,
 	List,
@@ -11,6 +11,7 @@ import {
 	Link,
 	Box,
 } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import { getMonthDate, formatDate } from '../../config/utils';
@@ -19,17 +20,32 @@ import DatePicker from '../Common/DatePicker';
 import AssignContributor from './AssignContributor';
 
 export default function AddKeyResult(props) {
+	const { enqueueSnackbar } = useSnackbar();
+
 	const { addKey } = props;
 	const [checked, setChecked] = useState(true);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 
 	const handleDateChange = (date) => {
 		setKeyDetail({ ...keyDetail, dueDate: formatDate(date) });
+		if (addKey.type === 'editKey') {
+			props.updateKeyDetail(formatDate(date), 'dueDate');
+		}
 	};
 
 	const handleChange = () => {
 		setChecked((prev) => !prev);
 	};
+
+	useEffect(() => {
+		if (addKey.type === 'editKey') {
+			const keyDetail = goal.myGoalsDetails.find((item) => item.goalKeyId === addKey.id);
+			setKeyDetail({
+				...keyDetail,
+				selectedUser: [],
+			});
+		}
+	}, [addKey]);
 
 	const addKeysForm = async (e) => {
 		e.preventDefault();
@@ -62,7 +78,7 @@ export default function AddKeyResult(props) {
 		keyDescription: '',
 		score: 0,
 		dueDate: null,
-		contributors: [],
+		contributors: [...goal.contributors],
 		importedType: 0,
 		importedId: 0,
 		selectedUser: [...goal.selectedUser],
@@ -70,7 +86,12 @@ export default function AddKeyResult(props) {
 
 	const onSelectedUser = (selected) => {
 		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
-		if (selected.length > 0 && !isExist) {
+		const isExistInKey =
+			goal.myGoalsDetails &&
+			goal.myGoalsDetails.find(
+				(item) => item.selectedUser && item.selectedUser.find((user) => user.employeeId === selected[0].employeeId)
+			);
+		if (selected.length > 0 && !isExist && !isExistInKey) {
 			const allUser = [...keyDetail.selectedUser, { ...keyDetail.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => item.employeeId);
 			setKeyDetail(() => ({
@@ -78,18 +99,38 @@ export default function AddKeyResult(props) {
 				selectedUser: allUser,
 				contributors: allUserIds,
 			}));
+			if (addKey.type === 'editKey') {
+				props.updateKeyDetail(allUserIds, 'contributors');
+			}
 		}
 	};
 
 	const handleKeyChange = (e) => {
-		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
+		const value = e.target.value;
+		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: value });
+		if (addKey.type === 'editKey') {
+			props.updateKeyDetail(value, 'keyDescription');
+		}
 	};
 
-	const removeUser = ({ employeeId }) => {
-		setKeyDetail({
-			...keyDetail,
-			selectedUser: keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId),
-		});
+	const removeUser = async ({ employeeId }) => {
+		const user = keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const userIds = keyDetail.selectedUser
+			.filter((item) => item.employeeId !== employeeId)
+			.map((item) => item.employeeId);
+		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
+		if (addKey.type === 'editKey') {
+			props.updateKeyDetail([...userIds], 'contributors');
+		}
+		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}`;
+		if (addKey.type !== 'addObjective') {
+			const resp = await props.deleteContributor(data);
+			if (resp.status === 200) {
+				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else {
+				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+			}
+		}
 	};
 
 	const getContributorAndDueDate = (item) => (
@@ -135,7 +176,12 @@ export default function AddKeyResult(props) {
 			<div className='okr-keys'>
 				<Fragment>
 					<div className='okr-keys-cycle'>
-						<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
+						<Button
+							disabled={addKey.type === 'editKey'}
+							variant='contained'
+							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+							onClick={handleChange}
+						>
 							{`${goal.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
 						</Button>
 						{addKey.type !== 'assignOkr' && (
@@ -144,11 +190,12 @@ export default function AddKeyResult(props) {
 					</div>
 					<Collapse in={checked}>
 						<List>
-							{goal.myGoalsDetails.map((item) => (
-								<ListItem key={item.keyId}>
-									<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
-								</ListItem>
-							))}
+							{addKey.type !== 'editKey' &&
+								goal.myGoalsDetails.map((item) => (
+									<ListItem key={item.keyId}>
+										<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
+									</ListItem>
+								))}
 
 							{addKey.type !== 'assignOkr' && (
 								<ListItem>
