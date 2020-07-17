@@ -92,6 +92,7 @@ export const AddObjective = (props) => {
 		if (addKey.open) {
 			const { objective } = addKey;
 			const updated = objective.myGoalsDetails.map((item) => {
+				item.selectedUser = [...item.contributors];
 				item.contributors = item.contributors.map((data) => data.employeeId);
 				return item;
 			});
@@ -137,10 +138,18 @@ export const AddObjective = (props) => {
 		setGoal(staticData);
 	};
 
+	const deleteJsonKey = (data) => {
+		delete data['selectedUser'];
+		data.forEach((item) => delete item.selectedUser);
+
+		return data;
+	};
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
-		const data = [{ ...goal }];
+		let data = [{ ...goal }];
+		data = deleteJsonKey(data);
+		console.log(data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
@@ -150,7 +159,9 @@ export const AddObjective = (props) => {
 
 	const submitEditRequest = () => {
 		setIsFormSubmit(true);
-		const data = [{ ...goal }];
+		let data = [{ ...goal }];
+		data = deleteJsonKey(data);
+		console.log(data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(0);
@@ -254,12 +265,14 @@ export const AddObjective = (props) => {
 		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		setGoal({ ...goal, selectedUser: user, contributors: [...userIds.map((item) => item.employeeId)] });
-		const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
-		const resp = await props.deleteContributor(data);
-		if (resp.status === 200) {
-			enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
-		} else {
-			enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+		if (goal.goalObjectiveId) {
+			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
+			const resp = await props.deleteContributor(data);
+			if (resp.status === 200) {
+				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else {
+				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+			}
 		}
 	};
 	const handleObjectiveAttribute = () => {
