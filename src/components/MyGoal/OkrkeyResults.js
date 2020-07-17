@@ -5,26 +5,22 @@ import {
 	ListItem,
 	ListItemText,
 	FormControl,
-	InputLabel,
 	TextField,
 	Button,
 	Collapse,
 	Link,
-	Avatar,
 	Box,
 } from '@material-ui/core';
-import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import DateFnsUtils from '@date-io/date-fns';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
-import { getMonthDate, formatDate, getUserName } from '../../config/utils';
-import GlobalSearch from '../Common/GlobalSearch';
+import { getMonthDate, formatDate } from '../../config/utils';
 import Contributors from './Contributors';
+import DatePicker from '../Common/DatePicker';
+import AssignContributor from './AssignContributor';
 
 export default function AddKeyResult(props) {
 	const { addKey } = props;
 	const [checked, setChecked] = useState(true);
-	const [addKeys, setAddKeys] = useState(false);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 
 	const handleDateChange = (date) => {
@@ -34,17 +30,15 @@ export default function AddKeyResult(props) {
 	const handleChange = () => {
 		setChecked((prev) => !prev);
 	};
+
 	const addKeysForm = async (e) => {
-		setAddKeys(() => false);
 		e.preventDefault();
-		// setKeyDetail({ ...keyDetail, contributors: [...goal.selectedUser.map((item) => item.employeeId)] });
 		if (keyDetail.keyDescription.trim() === '') {
 			setErrorObj({ validDueDate: true, validKey: false });
 		} else if (!keyDetail.dueDate) {
 			setErrorObj({ validKey: true, validDueDate: false });
 		} else {
 			await props.addKeyDetail(keyDetail);
-			setAddKeys(true);
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
 			setKeyDetail({
 				keyId: 0,
@@ -88,7 +82,6 @@ export default function AddKeyResult(props) {
 	};
 
 	const handleKeyChange = (e) => {
-		setAddKeys(false);
 		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
 	};
 
@@ -120,45 +113,21 @@ export default function AddKeyResult(props) {
 			{addKey.type === 'assignOkr' && (
 				<Fragment>
 					<FormControl className='assign-contributor' variant='outlined' style={{ width: '50%' }}>
-						<InputLabel shrink htmlFor='employee-search'>
-							{'Assign a Contributor(s)'}
-						</InputLabel>
-						<GlobalSearch module={'myGoal'} onSelectedUser={props.onSelectedUserOkr} {...props} />
-						<div className='contributors-chip'>
-							<List>
-								{goal.selectedUser &&
-									goal.selectedUser.length > 0 &&
-									goal.selectedUser.map((item) => (
-										<ListItem>
-											{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
-											<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
-											<Button className='cancel-btn' onClick={() => removeUser(item)}>
-												X
-											</Button>
-										</ListItem>
-									))}
-							</List>
-						</div>
+						<AssignContributor
+							{...props}
+							goal={goal}
+							onSelectedUser={props.onSelectedUserOkr}
+							removeUser={props.removeUser}
+						/>
 					</FormControl>
 					<FormControl variant='outlined' style={{ width: '50%' }}>
-						<div className='due-date' style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
-							<MuiPickersUtilsProvider utils={DateFnsUtils}>
-								<KeyboardDatePicker
-									disablePast
-									disableToolbar
-									autoOk
-									variant='inline'
-									format='MM/dd/yyyy'
-									id='end-date'
-									label='Due Date'
-									value={goal.endDate ? goal.endDate : null}
-									onChange={(e) => props.handleDateChange(e, 'endDate')}
-									KeyboardButtonProps={{
-										'aria-label': 'change date',
-									}}
-									minDate={goal.startDate}
-								/>
-							</MuiPickersUtilsProvider>
+						<div className='due-date' style={{ display: 'flex', justifyContent: 'center' }}>
+							<DatePicker
+								value={goal.endDate}
+								handleDateChange={props.handleDateChange}
+								name={'endDate'}
+								minDate={goal.startDate}
+							/>
 						</div>
 					</FormControl>
 				</Fragment>
@@ -200,51 +169,22 @@ export default function AddKeyResult(props) {
 											}
 										/>
 										<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-											<InputLabel shrink htmlFor='employee-search'>
-												{'Assign a Contributor(s)'}
-											</InputLabel>
-											<GlobalSearch module={'myGoal'} multiple={true} onSelectedUser={onSelectedUser} {...props} />
-											<div className='contributors-chip'>
-												<List>
-													{keyDetail.selectedUser &&
-														keyDetail.selectedUser.length > 0 &&
-														keyDetail.selectedUser.map((item) => (
-															<ListItem>
-																{item.imagePath ? (
-																	<Avatar src={item.imagePath} />
-																) : (
-																	<Avatar>{getUserName(item)}</Avatar>
-																)}
-																<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
-																<Button className='cancel-btn' onClick={() => removeUser(item)}>
-																	X
-																</Button>
-															</ListItem>
-														))}
-												</List>
-											</div>
+											<AssignContributor
+												{...props}
+												goal={keyDetail}
+												onSelectedUser={onSelectedUser}
+												removeUser={removeUser}
+											/>
 										</FormControl>
 										<div className='due-date'>
-											<MuiPickersUtilsProvider utils={DateFnsUtils}>
-												<KeyboardDatePicker
-													autoOk
-													disableToolbar
-													disablePast
-													variant='inline'
-													format='MM/dd/yyyy'
-													id='due-date'
-													label='Due Date'
-													maxDate={goal.endDate}
-													maxDateMessage={'Key Due date can not be greater than Objective end date'}
-													value={keyDetail.dueDate}
-													onChange={handleDateChange}
-													KeyboardButtonProps={{
-														'aria-label': 'change date',
-													}}
-													error={!errorObj.validDueDate && !keyDetail.dueDate}
-													helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
-												/>
-											</MuiPickersUtilsProvider>
+											<DatePicker
+												value={keyDetail.dueDate}
+												handleDateChange={handleDateChange}
+												name={'endDate'}
+												maxDate={goal.endDate}
+												error={!errorObj.validDueDate && !keyDetail.dueDate}
+												helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
+											/>
 										</div>
 									</form>
 								</ListItem>

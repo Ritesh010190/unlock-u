@@ -1,0 +1,32 @@
+import React, { Fragment } from 'react';
+import { InputLabel, List, ListItem, Button, Avatar, Typography } from '@material-ui/core';
+import GlobalSearch from '../Common/GlobalSearch';
+import { getUserName } from '../../config/utils';
+
+export default function AssignContributor(props) {
+	const { goal, onSelectedUser, removeUser } = props;
+	return (
+		<Fragment>
+			<InputLabel shrink htmlFor='employee-search'>
+				{'Assign a Contributor(s)'}
+			</InputLabel>
+			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
+			<div className='contributors-chip'>
+				<List>
+					{goal &&
+						goal.selectedUser &&
+						goal.selectedUser.length > 0 &&
+						goal.selectedUser.map((item) => (
+							<ListItem>
+								{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
+								<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
+								<Button className='cancel-btn' onClick={() => removeUser(item)}>
+									X
+								</Button>
+							</ListItem>
+						))}
+				</List>
+			</div>
+		</Fragment>
+	);
+}
