@@ -337,7 +337,6 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col3'>
 												<Typography>{getMonthDate(item.dueDate)}</Typography>
-												<Typography variant='body2'>Cycle: {okr.dueCycle}</Typography>
 											</ListItem>
 											<ListItem className='okr-col4'>
 												<div className='okr-progress'>

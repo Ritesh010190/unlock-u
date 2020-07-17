@@ -29,6 +29,7 @@ import { formatDate, getQuarterStartEnd, getUserName } from '../../config/utils'
 import GlobalSearch from '../Common/GlobalSearch';
 import KeyList from '../MyGoal/keyList';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+import AssignContributor from './AssignContributor';
 
 export const AddObjective = (props) => {
 	const { addGoalsStatus, addKey, editGoalsStatus, fetchOkr } = props;
@@ -71,6 +72,7 @@ export const AddObjective = (props) => {
 			if (addGoalsStatus === 'success') {
 				resetData();
 			}
+			props.updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addGoalsStatus]);
@@ -78,14 +80,15 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (editGoalsStatus === 'success') {
 			enqueueSnackbar('Goal edited successfully', { variant: 'success', autoHideDuration: 3000 });
+			resetData();
 			props.handleDrawerClose();
 			setLoader(false);
 			fetchOkr();
 		} else if (editGoalsStatus === 'error') {
 			setLoader(false);
-			props.updateStatus();
 			enqueueSnackbar('Error edited adding Goal', { variant: 'error', autoHideDuration: 3000 });
 		}
+		props.updateStatus();
 	}, [editGoalsStatus]);
 
 	useEffect(() => {
@@ -223,7 +226,7 @@ export const AddObjective = (props) => {
 	const removeUser = ({ employeeId }) => {
 		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
-		setGoal({ ...goal, selectedUser: user, contributors: userIds });
+		setGoal({ ...goal, selectedUser: user, contributors: [...userIds.map((item) => item.employeeId)] });
 	};
 
 	return (
@@ -348,29 +351,12 @@ export const AddObjective = (props) => {
 												</MuiPickersUtilsProvider>
 											</div>
 											<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-												<InputLabel shrink htmlFor='employee-search'>
-													{'Assign a Contributor(s)'}
-												</InputLabel>
-												<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
-												<div className='contributors-chip'>
-													<List>
-														{goal.selectedUser &&
-															goal.selectedUser.length > 0 &&
-															goal.selectedUser.map((item) => (
-																<ListItem>
-																	{item.imagePath ? (
-																		<Avatar src={item.imagePath} />
-																	) : (
-																		<Avatar>{getUserName(item)}</Avatar>
-																	)}
-																	<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
-																	<Button className='cancel-btn' onClick={() => removeUser(item)}>
-																		X
-																	</Button>
-																</ListItem>
-															))}
-													</List>
-												</div>
+												<AssignContributor
+													{...props}
+													goal={goal}
+													onSelectedUser={onSelectedUser}
+													removeUser={removeUser}
+												/>
 											</FormControl>
 											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
