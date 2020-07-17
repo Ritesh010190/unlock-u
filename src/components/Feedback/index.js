@@ -77,6 +77,7 @@ const FeedbackMenu = (props) => {
 									)}
 									{<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
 									<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
+									<MenuItem>View Alignment map</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
