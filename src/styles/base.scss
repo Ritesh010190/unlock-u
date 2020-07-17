@@ -370,7 +370,7 @@ body {
   .add-kr-btn{
     a{
       color: $color1;
-      font-size: $textSize3;
+      font-size: $textSize1;
       &:hover{
         text-decoration: none;
       }
@@ -435,11 +435,6 @@ body {
     background-color: #c4c4c4;
     border-radius: 30px;
   }
-  // &:hover{
-  //   &::-webkit-scrollbar {
-  //     width: 12px;
-  //   }
-  // }
 }
 
 /** loader styling **/
