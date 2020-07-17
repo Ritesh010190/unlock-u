@@ -13,20 +13,16 @@ import {
 	Link,
 	FormControlLabel,
 	Checkbox,
-	List,
-	ListItem,
-	Avatar,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { ContributorAddIcon, ArrowIcon } from '../../config/svg/MyGoalSvg';
+import { ContributorAddIcon, ArrowIcon, DownArrowIcon } from '../../config/svg/MyGoalSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd, getUserName } from '../../config/utils';
-import GlobalSearch from '../Common/GlobalSearch';
+import { formatDate, getQuarterStartEnd } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AssignContributor from './AssignContributor';
@@ -84,11 +80,12 @@ export const AddObjective = (props) => {
 			props.handleDrawerClose();
 			setLoader(false);
 			fetchOkr();
+			props.updateStatus();
 		} else if (editGoalsStatus === 'error') {
 			setLoader(false);
 			enqueueSnackbar('Error edited adding Goal', { variant: 'error', autoHideDuration: 3000 });
+			props.updateStatus();
 		}
-		props.updateStatus();
 	}, [editGoalsStatus]);
 
 	useEffect(() => {
@@ -169,6 +166,17 @@ export const AddObjective = (props) => {
 		return true;
 	};
 
+	const checkObjAttribute = () => {
+		if (goal.objectiveName === '') {
+			return false;
+		} else if (!goal.startDate) {
+			return false;
+		} else if (!goal.endDate) {
+			return false;
+		}
+		return true;
+	};
+
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
@@ -192,6 +200,8 @@ export const AddObjective = (props) => {
 		console.log(goal, detail, updatedKeyDetail);
 		setGoal({ ...goal, myGoalsDetails: updatedKeyDetail });
 	};
+
+	const updateKeyDetail = () => {};
 
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(goal) !== JSON.stringify(staticData)) {
@@ -223,11 +233,26 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const removeUser = ({ employeeId }) => {
+	const removeUser = async ({ employeeId }) => {
 		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		setGoal({ ...goal, selectedUser: user, contributors: [...userIds.map((item) => item.employeeId)] });
+		const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
+		const resp = await props.deleteContributor(data);
+		if (resp.status === 200) {
+			enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+		} else {
+			enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+		}
 	};
+	const handleObjectiveAttribute = () => {
+		if (addKey.type === 'addObjective' || addKey.type === 'editOkr') {
+			setShowKeyResult(false);
+		} else {
+			setShowKeyResult(!showKeyResult);
+		}
+	};
+	console.log(addKey, '---------->');
 
 	return (
 		<Fragment>
@@ -252,6 +277,16 @@ export const AddObjective = (props) => {
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
+									<div className='objective-attribute'>
+										<Button
+											disabled={!checkObjAttribute()}
+											className='objective-attribute-btn'
+											onClick={() => handleObjectiveAttribute()}
+										>
+											{showKeyResult ? <ArrowIcon /> : <DownArrowIcon />}
+											Objective Attribute
+										</Button>
+									</div>
 									{!showKeyResult ? (
 										<Fragment>
 											<div className='objective-field'>
@@ -370,12 +405,6 @@ export const AddObjective = (props) => {
 										</Fragment>
 									) : (
 										<Fragment>
-											<div className='objective-attribute'>
-												<Button className='objective-attribute-btn' onClick={() => setShowKeyResult(false)}>
-													<ArrowIcon />
-													Objective Attribute
-												</Button>
-											</div>
 											<AddKeyResult
 												handleDateChange={handleDateChange}
 												onSelectedUserOkr={onSelectedUser}

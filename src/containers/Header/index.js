@@ -9,7 +9,7 @@ import {
 } from '../../action/notification';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
-import { updateRoute, showLoader, updatePage } from '../../action/common';
+import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../action/common';
 import { getObjectiveList } from '../../action/myGoal';
 import Header from '../../components/Header';
 
@@ -54,6 +54,7 @@ const mapDispatchToProps = (dispatch) =>
 			resetNotification,
 			updatePage,
 			getObjectiveList,
+			getCycleDetails,
 		},
 		dispatch
 	);

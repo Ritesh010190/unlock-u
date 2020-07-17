@@ -156,8 +156,8 @@ export default function MyGoal(props) {
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
-	const openAddKeyResult = (e, open, okr, type) => {
-		setOpenKeyResult({ open, objective: okr, type });
+	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
+		setOpenKeyResult({ open, objective: okr, type, okrType, id });
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -219,16 +219,13 @@ export default function MyGoal(props) {
 		setGoalList(updatedList);
 	};
 
-
 	const filterList = (minScore, maxScore) => {
-		let filterGoalList = props.listOkrResult.myGoalOkrResponses.filter(item => {
-			return (
-			  item.score > minScore && item.score <= maxScore  
-			);
+		let filterGoalList = props.listOkrResult.myGoalOkrResponses.filter((item) => {
+			return item.score > minScore && item.score <= maxScore;
 		});
 		setGoalList(filterGoalList);
-	} 
-	
+	};
+
 	return (
 		<Fragment>
 			<MyGoalHead
