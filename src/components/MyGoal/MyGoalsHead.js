@@ -180,7 +180,7 @@ export default function MyGoalHead(props) {
 									<Link onClick={props.expandAllObjective}>
 										{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
 									</Link>
-									<Button className='filter-btn' color='primary'>
+									<Button onClick={() => props.filterList('progress', 19, 60)} className='filter-btn' color='primary'>
 										<FilterIcon />
 									</Button>
 								</div>

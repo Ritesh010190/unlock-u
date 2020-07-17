@@ -219,6 +219,16 @@ export default function MyGoal(props) {
 		setGoalList(updatedList);
 	};
 
+
+	const filterList = (minScore, maxScore) => {
+		let filterGoalList = props.listOkrResult.myGoalOkrResponses.filter(item => {
+			return (
+			  item.score > minScore && item.score <= maxScore  
+			);
+		});
+		setGoalList(filterGoalList);
+	} 
+	
 	return (
 		<Fragment>
 			<MyGoalHead
@@ -229,6 +239,7 @@ export default function MyGoal(props) {
 				openAddKeyResult={openAddKeyResult}
 				fetchOkr={fetchOkr}
 				expandAll={expandAll}
+				filterList={filterList}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>
