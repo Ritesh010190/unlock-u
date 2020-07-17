@@ -156,8 +156,8 @@ export default function MyGoal(props) {
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
-	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		setOpenKeyResult({ open, objective: okr, type, okrType, id });
+	const openAddKeyResult = (e, open, okr, type) => {
+		setOpenKeyResult({ open, objective: okr, type });
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -219,13 +219,34 @@ export default function MyGoal(props) {
 		setGoalList(updatedList);
 	};
 
-	const filterList = (minScore, maxScore) => {
-		let filterGoalList = props.listOkrResult.myGoalOkrResponses.filter((item) => {
-			return item.score > minScore && item.score <= maxScore;
-		});
-		setGoalList(filterGoalList);
-	};
 
+	const filterCondition = {
+		score: [
+			{name:'Not Started', min: 0, max:0}, 
+			{name:'At Risk', min: 40, max:90} 
+		],
+		private: [
+			{name: 'Private', value: true}
+		]
+	}
+	const filterList = () => {
+		const array = props.listOkrResult.myGoalOkrResponses.filter(item => {
+			const scoreArray = filterCondition.score;
+			const scoreObject = scoreArray.find(scoreItem => scoreItem.min < item.score && scoreItem.max > item.score);
+			if (!scoreObject) {
+				return false;
+			}
+		
+			const privateArray = filterCondition.private;
+			const privateObject = privateArray.find(privateItem => privateItem.value == item.private);
+			if (!privateObject) {
+				return false;
+			}
+			return true;
+		});
+		console.log('---------------', array);
+	} 
+	
 	return (
 		<Fragment>
 			<MyGoalHead
