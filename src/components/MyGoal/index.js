@@ -1,13 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, Button, Link, List, ListItem, ListItemText, Avatar, Slider, Collapse } from '@material-ui/core';
+import { Typography, Button, Link, List, ListItem, ListItemText, Avatar, Slider, Collapse, ListItemAvatar } from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
-// import OkrDetails from './OkrDetails';
 import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
@@ -304,6 +303,53 @@ export default function MyGoal(props) {
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
 											<Contributors type='list' contributors={okr.contributors} />
+											<div className="contributor-details">
+												<div className="contributor-parent">
+													<List>
+														<ListItem>
+															<ListItemAvatar>
+																<Avatar>RT</Avatar>
+															</ListItemAvatar>
+															<ListItemText
+																primary="Rashmi Tiwari"
+																secondary={"Designation only"}
+															/>
+														</ListItem>
+													</List>
+												</div>
+												<div className="contributor-child" id="custom-scroll">
+													<Typography variant="body2">Contributor(s)</Typography>
+													<List>
+														<ListItem>
+															<ListItemAvatar>
+																<Avatar>MC</Avatar>
+															</ListItemAvatar>
+															<ListItemText
+																primary="Mary W. Clay"
+																secondary={"Designation only"}
+															/>
+														</ListItem>
+														<ListItem alignItems="flex-start">
+															<ListItemAvatar>
+																<Avatar>JB</Avatar>
+															</ListItemAvatar>
+															<ListItemText
+																primary="Jean H. Bryant"
+																secondary={"Designation only"}
+															/>
+														</ListItem>
+														<ListItem alignItems="flex-start">
+															<ListItemAvatar>
+																<Avatar>RL</Avatar>
+															</ListItemAvatar>
+															<ListItemText
+																primary="Ramon S. Lamantia"
+																secondary={"Designation only"}
+															/>
+														</ListItem>
+													</List>
+												</div>
+											</div>
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -395,16 +441,19 @@ export default function MyGoal(props) {
 					</div>
 				) : (
 							<Typography></Typography>
-						)}
-			</div>
-			{modalProps.open && (
-				<AlertDialog
-					module='myGoal'
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
-		</Fragment>
+						)
+				}
+			</div >
+			{
+				modalProps.open && (
+					<AlertDialog
+						module='myGoal'
+						message={modalProps.message}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalProps.open}
+					/>
+				)
+			}
+		</Fragment >
 	);
 }
