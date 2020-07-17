@@ -103,7 +103,12 @@ export const AddObjective = (props) => {
 				contributors: [...objective.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: updated,
 			});
-			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignOkr') {
+			if (
+				addKey.type === 'addKey' ||
+				addKey.type === 'editKey' ||
+				addKey.type === 'assignOkr' ||
+				addKey.type === 'assignKr'
+			) {
 				setShowKeyResult(true);
 			} else {
 				setShowKeyResult(false);

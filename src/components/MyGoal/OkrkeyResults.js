@@ -78,7 +78,7 @@ export default function AddKeyResult(props) {
 		keyDescription: '',
 		score: 0,
 		dueDate: null,
-		contributors: [],
+		contributors: [...goal.contributors],
 		importedType: 0,
 		importedId: 0,
 		selectedUser: [...goal.selectedUser],
