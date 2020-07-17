@@ -91,12 +91,17 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (addKey.open) {
 			const { objective } = addKey;
+			const updated = objective.myGoalsDetails.map((item) => {
+				item.contributors = item.contributors.map((data) => data.employeeId);
+				return item;
+			});
 			setGoal({
 				...objective,
 				objectiveCycleId: 17,
 				year: currentYear,
 				selectedUser: objective.contributors,
 				contributors: [...objective.contributors.map((item) => item.employeeId)],
+				myGoalsDetails: updated,
 			});
 			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignOkr') {
 				setShowKeyResult(true);
@@ -141,7 +146,6 @@ export const AddObjective = (props) => {
 	const submitEditRequest = () => {
 		setIsFormSubmit(true);
 		const data = [{ ...goal }];
-		console.log('====>', data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(0);
@@ -197,11 +201,19 @@ export const AddObjective = (props) => {
 
 	const addKeyDetail = (detail) => {
 		const updatedKeyDetail = [...goal.myGoalsDetails, detail];
-		console.log(goal, detail, updatedKeyDetail);
 		setGoal({ ...goal, myGoalsDetails: updatedKeyDetail });
 	};
 
-	const updateKeyDetail = () => {};
+	const updateKeyDetail = (value, name) => {
+		const updatedList = goal.myGoalsDetails.map((item) => {
+			if (item.goalKeyId === addKey.id) {
+				item[name] = value;
+			}
+
+			return item;
+		});
+		setGoal({ ...goal, myGoalsDetails: updatedList });
+	};
 
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(goal) !== JSON.stringify(staticData)) {
@@ -252,7 +264,6 @@ export const AddObjective = (props) => {
 			setShowKeyResult(!showKeyResult);
 		}
 	};
-	console.log(addKey, '---------->');
 
 	return (
 		<Fragment>
@@ -410,6 +421,7 @@ export const AddObjective = (props) => {
 												onSelectedUserOkr={onSelectedUser}
 												goal={goal}
 												addKeyDetail={addKeyDetail}
+												updateKeyDetail={updateKeyDetail}
 												{...props}
 												addKey={addKey}
 											/>

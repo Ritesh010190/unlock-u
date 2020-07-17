@@ -28,6 +28,9 @@ export default function AddKeyResult(props) {
 
 	const handleDateChange = (date) => {
 		setKeyDetail({ ...keyDetail, dueDate: formatDate(date) });
+		if (addKey.type === 'editKey') {
+			props.updateKeyDetail(formatDate(date), 'dueDate');
+		}
 	};
 
 	const handleChange = () => {
@@ -37,7 +40,10 @@ export default function AddKeyResult(props) {
 	useEffect(() => {
 		if (addKey.type === 'editKey') {
 			const keyDetail = goal.myGoalsDetails.find((item) => item.goalKeyId === addKey.id);
-			setKeyDetail(keyDetail);
+			setKeyDetail({
+				...keyDetail,
+				selectedUser: [],
+			});
 		}
 	}, [addKey]);
 
@@ -82,8 +88,9 @@ export default function AddKeyResult(props) {
 		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		const isExistInKey =
 			goal.myGoalsDetails &&
-			goal.myGoalsDetails.find((item) => item.selectedUser.find((user) => user.employeeId === selected[0].employeeId));
-
+			goal.myGoalsDetails.find(
+				(item) => item.selectedUser && item.selectedUser.find((user) => user.employeeId === selected[0].employeeId)
+			);
 		if (selected.length > 0 && !isExist && !isExistInKey) {
 			const allUser = [...keyDetail.selectedUser, { ...keyDetail.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => item.employeeId);
@@ -92,18 +99,29 @@ export default function AddKeyResult(props) {
 				selectedUser: allUser,
 				contributors: allUserIds,
 			}));
+			if (addKey.type === 'editKey') {
+				props.updateKeyDetail(allUserIds, 'contributors');
+			}
 		}
 	};
 
 	const handleKeyChange = (e) => {
-		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: e.target.value });
-		// props.updateKeyDetail(keyDetail);
+		const value = e.target.value;
+		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: value });
+		if (addKey.type === 'editKey') {
+			props.updateKeyDetail(value, 'keyDescription');
+		}
 	};
 
 	const removeUser = async ({ employeeId }) => {
 		const user = keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId);
-		const userIds = keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId);
-		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds.map((item) => item.employeeId)] });
+		const userIds = keyDetail.selectedUser
+			.filter((item) => item.employeeId !== employeeId)
+			.map((item) => item.employeeId);
+		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
+		if (addKey.type === 'editKey') {
+			props.updateKeyDetail([...userIds], 'contributors');
+		}
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}`;
 		if (addKey.type !== 'addObjective') {
 			const resp = await props.deleteContributor(data);
