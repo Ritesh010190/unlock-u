@@ -140,7 +140,7 @@ export const AddObjective = (props) => {
 
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
-		data.forEach((item) => delete item.selectedUser);
+		data.forEach((item) => delete item['selectedUser']);
 
 		return data;
 	};
@@ -294,7 +294,9 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create New Objective	'}</Typography>}
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
-						{addKey.type === 'assignOkr' && <Typography variant='h4'>{'Assign Contributor'}</Typography>}
+						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
+							<Typography variant='h4'>{'Assign Contributor(s)'}</Typography>
+						)}
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 							<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
@@ -447,26 +449,7 @@ export const AddObjective = (props) => {
 									)}
 
 									<div className='okr-form-action'>
-										{addKey.type === 'addObjective' ? (
-											<Fragment>
-												<Button
-													disabled={addGoalsStatus === 'pending'}
-													className='submitBtn btn1'
-													color='primary'
-													onClick={(e) => submitRequest(e, 1)}
-												>
-													{'Save & Add Another'}
-												</Button>
-												<Button
-													disabled={addGoalsStatus === 'pending'}
-													className='btn5'
-													color='primary'
-													onClick={(e) => submitRequest(e, 2)}
-												>
-													{'Save & Exit'}
-												</Button>
-											</Fragment>
-										) : (
+										{addKey.type !== 'addObjective' ? (
 											<Fragment>
 												<Button
 													disabled={editGoalsStatus === 'pending'}
@@ -483,6 +466,25 @@ export const AddObjective = (props) => {
 													onClick={handleDrawerConfirmation}
 												>
 													{'Cancel'}
+												</Button>
+											</Fragment>
+										) : (
+											<Fragment>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 1)}
+												>
+													{'Save & Add Another'}
+												</Button>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='btn5'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
+													{'Save & Exit'}
 												</Button>
 											</Fragment>
 										)}
