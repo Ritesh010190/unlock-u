@@ -20,7 +20,7 @@ import { Fragment } from 'react';
 
 export const ImportObjective = (props) => {
 	const { handleDrawerClose } = props;
-	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const [okrLink, setOkrLink] = useState('importObjective');
 	const [goal, setGoal] = useState(GoalModel);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
@@ -29,6 +29,7 @@ export const ImportObjective = (props) => {
 		setGoal({ ...goal, [name]: date });
 	};
 	const handleLinkChange = (event) => {
+		props.openDrawer(event, event.target.value);
 		setOkrLink(event.target.value);
 	};
 
@@ -70,8 +71,10 @@ export const ImportObjective = (props) => {
 							id: 'category-name',
 						}}
 					>
-						<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
-						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+						<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
+
+						<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
+						<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
 					</Select>
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>

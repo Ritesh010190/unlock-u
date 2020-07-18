@@ -50,7 +50,7 @@ export const AddObjective = (props) => {
 		selectedUser: [],
 	};
 
-	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const [okrLink, setOkrLink] = useState('createObjective');
 	const [goal, setGoal] = useState(staticData);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
@@ -129,6 +129,7 @@ export const AddObjective = (props) => {
 	};
 
 	const handleLinkChange = (event) => {
+		props.openDrawer(event, event.target.value);
 		setOkrLink(event.target.value);
 	};
 
@@ -282,7 +283,7 @@ export const AddObjective = (props) => {
 			setShowKeyResult(!showKeyResult);
 		}
 	};
-
+	console.log(addKey);
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -299,8 +300,9 @@ export const AddObjective = (props) => {
 						)}
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-							<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
+							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.addGoalStatus === 'success'} />}
