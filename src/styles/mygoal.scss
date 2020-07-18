@@ -583,9 +583,7 @@
                 &:hover{
                   background: $color1Light1;
                 }
-            }
-            .active-cycle{
-                button{
+                &.active-cycle{
                     background: $color1Light1;
                 }
             }
