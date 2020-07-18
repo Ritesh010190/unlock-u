@@ -25,6 +25,7 @@ import {
 import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
 import { ImportObjective } from './ImportObjective';
+import OkrFilter from './OkrFilter';
 
 const OkrItemLists = (props) => {
 	return (
@@ -180,9 +181,10 @@ export default function MyGoalHead(props) {
 									<Link onClick={props.expandAllObjective}>
 										{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
 									</Link>
-									<Button className='filter-btn' color='primary' onClick={props.filterList}>
+									{/* <Button className='filter-btn' color='primary' onClick={props.filterList}>
 										<FilterIcon />
-									</Button>
+									</Button> */}
+									<OkrFilter />
 								</div>
 							</Fragment>
 						</div>
