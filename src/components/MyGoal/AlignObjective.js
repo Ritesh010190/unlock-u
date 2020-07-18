@@ -31,6 +31,8 @@ export const AlignObjective = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 
 	let { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	const handleLinkChange = (event) => {
 		props.openDrawer(event, event.target.value); /*  */
@@ -136,7 +138,7 @@ export const AlignObjective = (props) => {
 		setLoader(true);
 		if (selected.length > 0) {
 			const empId = selected[0].employeeId;
-			const data = `empId=${empId}&cycle=17&year=${currentYear}`;
+			const data = `empId=${empId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getAlignObjective(data);
 		}
 	};
