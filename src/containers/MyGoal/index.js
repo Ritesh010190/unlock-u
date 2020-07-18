@@ -16,7 +16,7 @@ import {
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
-import { updatePage } from '../../action/common';
+import { updatePage, getPreviousCycleDetails } from '../../action/common';
 
 import {
 	giveFeedback,
@@ -77,6 +77,7 @@ const mapDispatchToProps = (dispatch) =>
 			editMyGoals,
 			updateStatus,
 			deleteContributor,
+			getPreviousCycleDetails,
 		},
 		dispatch
 	);

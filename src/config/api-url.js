@@ -36,3 +36,4 @@ export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}Comment`;
 
 /** common */
 export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;
+export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;

@@ -390,6 +390,7 @@ export default function MyGoal(props) {
 												userDetail={userDetail}
 												handleDeleteObjective={handleDeleteObjective}
 												openAddKeyResult={openAddKeyResult}
+												dueDate={okr.dueDate}
 											/>
 										</div>
 									</ListItem>
@@ -417,6 +418,7 @@ export default function MyGoal(props) {
 														value={item.score}
 														updateObjectiveSlider={updateObjectiveSlider}
 														{...props}
+														dueDate={item.dueDate}
 													/>
 												</div>
 												<div className='feedback-menu'>

@@ -120,7 +120,8 @@ export const AlignObjective = (props) => {
 
 	const resetData = () => {
 		// will work
-		props.resetData();
+		setGoalList([]);
+		props.resetOkr();
 	};
 
 	const [checkSaveType, setCheckSaveType] = useState(1);

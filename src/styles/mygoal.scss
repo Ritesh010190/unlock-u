@@ -329,7 +329,7 @@
         .MuiSlider-track{
             height: 6px;
             @include border-radius(6px);
-            background: $backgroundColor6;
+            //background: $backgroundColor6; // commented for color coding slider
         }
         .MuiSlider-thumb{
             width: 14px;
