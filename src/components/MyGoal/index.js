@@ -221,7 +221,7 @@ export default function MyGoal(props) {
 
 	const filterCondition = {
 		score: [
-			{name:'Not Started', min: 0, max:0}, 
+			{name:'Not Started', min: 0, max:10}, 
 			{name:'At Risk', min: 40, max:90} 
 		],
 		private: [
@@ -229,6 +229,7 @@ export default function MyGoal(props) {
 		]
 	}
 	const filterList = () => {
+		alert('kkkkk');
 		const array = props.listOkrResult.myGoalOkrResponses.filter(item => {
 			const scoreArray = filterCondition.score;
 			const scoreObject = scoreArray.find(scoreItem => scoreItem.min < item.score && scoreItem.max > item.score);
@@ -236,11 +237,11 @@ export default function MyGoal(props) {
 				return false;
 			}
 		
-			const privateArray = filterCondition.private;
-			const privateObject = privateArray.find(privateItem => privateItem.value == item.private);
-			if (!privateObject) {
-				return false;
-			}
+			// const privateArray = filterCondition.private;
+			// const privateObject = privateArray.find(privateItem => privateItem.value == item.private);
+			// if (!privateObject) {
+			// 	return false;
+			// }
 			return true;
 		});
 		console.log('---------------', array);
