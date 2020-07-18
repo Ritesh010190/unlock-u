@@ -1,6 +1,18 @@
 import React, { useState } from 'react';
 import {
-	Drawer, IconButton, Typography, FormControl, TextField, InputLabel, ButtonGroup, Button, Select, MenuItem, Link, FormControlLabel, Checkbox,
+	Drawer,
+	IconButton,
+	Typography,
+	FormControl,
+	TextField,
+	InputLabel,
+	ButtonGroup,
+	Button,
+	Select,
+	MenuItem,
+	Link,
+	FormControlLabel,
+	Checkbox,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { GoalModel } from '../../config/constant';
@@ -64,9 +76,7 @@ export const ImportObjective = (props) => {
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
-						<div className='okr-drawer-form-area'>
-
-						</div>
+						<div className='okr-drawer-form-area'></div>
 					</div>
 				</div>
 			</div>

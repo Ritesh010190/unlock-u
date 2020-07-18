@@ -15,18 +15,20 @@ import { FilterIcon } from '../../config/svg/MyGoalSvg';
 
 export default function OkrFilter() {
 	const [openFilter, setOpenFilter] = useState(false);
+	const [anchorEl, setAnchorEl] = React.useState(null);
 	const anchorRef = useRef(null);
 
-	const handleToggleFilter = (e) => {
+	const handleToggleFilter = (event) => {
 		// e.preventDefault();
 		// e.stopPropagation();
+		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
 	};
 
 	const handleClose = (event) => {
 		// event.preventDefault();
 		// event.stopPropagation();
-
+		setAnchorEl(null);
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
 		}
@@ -37,7 +39,16 @@ export default function OkrFilter() {
 			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
 				<FilterIcon />
 			</Button>
-			<Popper className='okr-filter' open={openFilter} anchorEl={anchorRef.current} placement='top-end' transition>
+			<Popper
+				className='okr-filter'
+				open={openFilter}
+				anchorOrigin={{
+					vertical: 'bottom',
+					horizontal: 'left',
+				}}
+				anchorEl={anchorEl}
+				transition
+			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<ClickAwayListener onClickAway={handleClose}>
