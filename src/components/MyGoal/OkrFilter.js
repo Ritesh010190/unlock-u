@@ -37,7 +37,7 @@ export default function OkrFilter() {
 			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
 				<FilterIcon />
 			</Button>
-			<Popper className='okr-filter' open={openFilter} anchorEl={anchorRef.current} placement='top-end' transition container>
+			<Popper className='okr-filter' open={openFilter} anchorEl={anchorRef.current} placement='top-end' transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<ClickAwayListener onClickAway={handleClose}>
