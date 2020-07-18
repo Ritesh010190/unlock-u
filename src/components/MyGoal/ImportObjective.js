@@ -1,57 +1,24 @@
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import {
-	Drawer,
-	IconButton,
-	Typography,
-	FormControl,
-	TextField,
-	InputLabel,
-	ButtonGroup,
-	Button,
-	Select,
-	MenuItem,
-	Link,
-	FormControlLabel,
-	Checkbox,
+	List, ListItem, FormControl, FormControlLabel, Checkbox, InputLabel, ButtonGroup, Button, Drawer, IconButton, Typography, Select, MenuItem, Collapse
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { GoalModel } from '../../config/constant';
-import { Fragment } from 'react';
+import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
+import OkrProgress from './OkrProgress';
+import Contributors from './Contributors';
 
 export const ImportObjective = (props) => {
 	const { handleDrawerClose } = props;
 	const [okrLink, setOkrLink] = useState('importObjective');
-	const [goal, setGoal] = useState(GoalModel);
-	const [isFormSubmit, setIsFormSubmit] = useState(false);
-	const [showKeyResult, setShowKeyResult] = useState(false);
-
-	const handleDateChange = (date, name) => {
-		setGoal({ ...goal, [name]: date });
+	const [checked, setChecked] = useState(false);
+	const handleChange = (e) => {
+		e.stopPropagation();
+		setChecked((prev) => !prev);
 	};
+
 	const handleLinkChange = (event) => {
-		props.openDrawer(event, event.target.value);
+		props.openDrawer(event, event.target.value); /*  */
 		setOkrLink(event.target.value);
-	};
-
-	const submitRequest = () => {
-		setIsFormSubmit(true);
-		const data = [{ ...goal }];
-		props.addMyGoals(data);
-	};
-
-	const handleChange = (e, name) => {
-		e.preventDefault();
-		const { target } = e;
-		const isCheck = target.checked && target.checked ? true : false;
-		setGoal({ ...goal, [name]: name === 'private' ? isCheck : target.value });
-	};
-
-	const showAddKeyResult = (showKey) => {
-		setShowKeyResult(showKey);
-	};
-
-	const addKeyDetail = (detail) => {
-		setGoal({ ...goal, myGoalsDetails: [{ ...goal.myGoalsDetails }, { ...detail }] });
 	};
 
 	return (
@@ -79,7 +46,104 @@ export const ImportObjective = (props) => {
 				</div>
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
-						<div className='okr-drawer-form-area'></div>
+						<div className='okr-drawer-form-area'>
+							<form className='okr-form-fields' noValidate autoComplete='off'>
+								<FormControl className='objective-cycle' variant='outlined' style={{ width: '100%' }}>
+									<InputLabel shrink htmlFor='obj-cycle'>
+										Objective Cycle
+												</InputLabel>
+									<ButtonGroup
+										className='active-cycle'
+										color='primary'
+										aria-label='outlined primary button group'
+									>
+										<Button className="active-cycle">Q2, 2020</Button>
+										<Button>Q1, 2020</Button>
+										<Button>Q4, 2019</Button>
+										<Button>Q3, 2019</Button>
+									</ButtonGroup>
+								</FormControl>
+								<div className='import-okr-list'>
+									<List component='ul' className=''>
+										<ListItem className='import-okr-col1'>
+											<FormControlLabel
+												control={
+													<Checkbox
+														color='primary'
+													/>
+												}
+												label=''
+											/>
+											<div>
+												<div className='okr-objective'>
+													<Typography variant='body2' component='span'></Typography>
+													<Typography>{'At vero eos et accusamus et iusto odio'}</Typography>
+												</div>
+												<div className='okr-keys'>
+													<Fragment>
+														<div className='okr-keys-cycle'>
+															<Button
+																variant='contained'
+																className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+																onClick={handleChange}
+															>
+																{`3 Keys Result(s)`} <FeedbackRightArrow />
+															</Button>
+															<Typography variant='body2'>June 30, Session: Q2 2020</Typography>
+														</div>
+													</Fragment>
+												</div>
+											</div>
+										</ListItem>
+										<ListItem className='import-okr-col2'>
+											<div className='okr-progress'>
+												<OkrProgress />
+											</div>
+										</ListItem>
+									</List>
+									<Collapse in={checked} className='import-keys-list'>
+										<List>
+											<ListItem className='import-okr-col1'>
+												<FormControlLabel
+													control={
+														<Checkbox
+															color='primary'
+														/>
+													}
+													label=''
+												/>
+												<div className='import-key-details'>
+													<Typography>{'Key 1'}</Typography>
+													<div class='contributors'>
+														<Contributors />
+													</div>
+													<Typography variant='body2'>{'June 28'}</Typography>
+												</div>
+											</ListItem>
+											<ListItem className='import-okr-col2'>
+												<div className='okr-progress'>
+													<OkrProgress />
+												</div>
+											</ListItem>
+										</List>
+									</Collapse>
+								</div>
+								<div className='okr-form-action'>
+									<Button
+										className='submitBtn btn1'
+										color='primary'
+									>
+										{'Save & Add Another'}
+									</Button>
+									<Button
+										className='btn5'
+										color='primary'
+									>
+										{'Save & Exit'}
+									</Button>
+								</div>
+							</form>
+						</div>
 					</div>
 				</div>
 			</div>
