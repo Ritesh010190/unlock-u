@@ -32,15 +32,18 @@ export const AddObjective = (props) => {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { handleDrawerClose } = props;
 	const { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+
 	const staticData = {
-		year: currentYear,
+		year: selectedYear,
 		objectiveId: 0,
 		goalObjectiveId: 0,
 		employeeId: userDetail.employeeId,
 		isPrivate: false,
 		objectiveName: '',
 		objectiveDescription: '',
-		objectiveCycleId: 17,
+		objectiveCycleId: cycleId,
 		startDate: null,
 		endDate: null,
 		importedType: 0,
@@ -98,7 +101,7 @@ export const AddObjective = (props) => {
 			});
 			setGoal({
 				...objective,
-				objectiveCycleId: 17,
+				objectiveCycleId: cycleId,
 				year: currentYear,
 				selectedUser: objective.contributors,
 				contributors: [...objective.contributors.map((item) => item.employeeId)],

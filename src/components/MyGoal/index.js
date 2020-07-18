@@ -1,6 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, Button, Link, List, ListItem, ListItemText, Avatar, Slider, Collapse, ListItemAvatar } from '@material-ui/core';
+import {
+	Typography,
+	Button,
+	Link,
+	List,
+	ListItem,
+	ListItemText,
+	Avatar,
+	Slider,
+	Collapse,
+	ListItemAvatar,
+} from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
@@ -29,10 +40,9 @@ export default function MyGoal(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
-	let { quarter, currentYear } = getQuarterStartEnd();
-	const selectedSession = localStorage.getItem('selectedTenure');
-	const selectedYear = selectedSession ? parseInt(selectedSession.slice(3)) : currentYear;
-	const selectedQuarter = selectedSession ? parseInt(selectedSession.slice(1, 2)) : quarter;
+	let { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -44,7 +54,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -58,7 +68,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -108,10 +118,10 @@ export default function MyGoal(props) {
 	/** fetch Okr */
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId) {
-			const data = `empId=${userDetail.employeeId}&cycle=17&year=${selectedYear}`;
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId) {
-			const data = `empId=${currentUser.employeeId}&cycle=17&year=${selectedYear}`;
+			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		}
 	};
@@ -218,24 +228,21 @@ export default function MyGoal(props) {
 		setGoalList(updatedList);
 	};
 
-
 	const filterCondition = {
 		score: [
-			{name:'Not Started', min: 0, max:10}, 
-			{name:'At Risk', min: 40, max:90} 
+			{ name: 'Not Started', min: 0, max: 10 },
+			{ name: 'At Risk', min: 40, max: 90 },
 		],
-		private: [
-			{name: 'Private', value: true}
-		]
-	}
+		private: [{ name: 'Private', value: true }],
+	};
 	const filterList = () => {
-		const filteredArray = props.listOkrResult.myGoalOkrResponses.filter(item => {
+		const filteredArray = props.listOkrResult.myGoalOkrResponses.filter((item) => {
 			const scoreArray = filterCondition.score;
-			const scoreObject = scoreArray.find(scoreItem => scoreItem.min < item.score && scoreItem.max > item.score);
+			const scoreObject = scoreArray.find((scoreItem) => scoreItem.min < item.score && scoreItem.max > item.score);
 			if (!scoreObject) {
 				return false;
 			}
-		
+
 			// const privateArray = filterCondition.private;
 			// const privateObject = privateArray.find(privateItem => privateItem.value == item.private);
 			// if (!privateObject) {
@@ -244,8 +251,8 @@ export default function MyGoal(props) {
 			return true;
 		});
 		setGoalList(filteredArray);
-	} 
-	
+	};
+
 	return (
 		<Fragment>
 			<MyGoalHead
@@ -321,49 +328,37 @@ export default function MyGoal(props) {
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
 											<Contributors type='list' contributors={okr.contributors} />
-											<div className="contributor-details">
-												<div className="contributor-parent">
+											<div className='contributor-details'>
+												<div className='contributor-parent'>
 													<List>
 														<ListItem>
 															<ListItemAvatar>
 																<Avatar>RT</Avatar>
 															</ListItemAvatar>
-															<ListItemText
-																primary="Rashmi Tiwari"
-																secondary={"Designation only"}
-															/>
+															<ListItemText primary='Rashmi Tiwari' secondary={'Designation only'} />
 														</ListItem>
 													</List>
 												</div>
-												<div className="contributor-child" id="custom-scroll">
-													<Typography variant="body2">Contributor(s)</Typography>
+												<div className='contributor-child' id='custom-scroll'>
+													<Typography variant='body2'>Contributor(s)</Typography>
 													<List>
 														<ListItem>
 															<ListItemAvatar>
 																<Avatar>MC</Avatar>
 															</ListItemAvatar>
-															<ListItemText
-																primary="Mary W. Clay"
-																secondary={"Designation only"}
-															/>
+															<ListItemText primary='Mary W. Clay' secondary={'Designation only'} />
 														</ListItem>
-														<ListItem alignItems="flex-start">
+														<ListItem alignItems='flex-start'>
 															<ListItemAvatar>
 																<Avatar>JB</Avatar>
 															</ListItemAvatar>
-															<ListItemText
-																primary="Jean H. Bryant"
-																secondary={"Designation only"}
-															/>
+															<ListItemText primary='Jean H. Bryant' secondary={'Designation only'} />
 														</ListItem>
-														<ListItem alignItems="flex-start">
+														<ListItem alignItems='flex-start'>
 															<ListItemAvatar>
 																<Avatar>RL</Avatar>
 															</ListItemAvatar>
-															<ListItemText
-																primary="Ramon S. Lamantia"
-																secondary={"Designation only"}
-															/>
+															<ListItemText primary='Ramon S. Lamantia' secondary={'Designation only'} />
 														</ListItem>
 													</List>
 												</div>
@@ -458,8 +453,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
