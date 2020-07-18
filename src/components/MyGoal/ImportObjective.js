@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import {
-	Drawer, IconButton, Typography, FormControl, TextField, InputLabel, ButtonGroup, Button, Select, MenuItem, Link, FormControlLabel, Checkbox,
+	Drawer, IconButton, Typography, Select, MenuItem,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { GoalModel } from '../../config/constant';
-import { Fragment } from 'react';
 
 export const ImportObjective = (props) => {
 	const { handleDrawerClose } = props;
