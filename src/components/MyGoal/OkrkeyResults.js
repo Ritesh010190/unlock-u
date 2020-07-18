@@ -142,21 +142,19 @@ export default function AddKeyResult(props) {
 	const KeyContributor = () => {
 		return (
 			<Fragment>
-				<FormControl className='assign-contributor' variant='outlined' style={{ width: '50%' }}>
+				<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 					<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
 				</FormControl>
-				<FormControl variant='outlined' style={{ width: '50%' }}>
-					<div className='due-date' style={{ display: 'flex', justifyContent: 'center' }}>
-						<DatePicker
-							value={keyDetail.dueDate}
-							handleDateChange={handleDateChange}
-							name={'endDate'}
-							maxDate={goal.endDate}
-							error={!errorObj.validDueDate && !keyDetail.dueDate}
-							helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
-						/>
-					</div>
-				</FormControl>
+				<div className='due-date'>
+					<DatePicker
+						value={keyDetail.dueDate}
+						handleDateChange={handleDateChange}
+						name={'endDate'}
+						maxDate={goal.endDate}
+						error={!errorObj.validDueDate && !keyDetail.dueDate}
+						helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
+					/>
+				</div>
 			</Fragment>
 		);
 	};
@@ -174,7 +172,7 @@ export default function AddKeyResult(props) {
 			</div>
 			{addKey.type === 'assignOkr' && (
 				<Fragment>
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '50%' }}>
+					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 						<AssignContributor
 							{...props}
 							goal={goal}
@@ -182,16 +180,14 @@ export default function AddKeyResult(props) {
 							removeUser={props.removeUser}
 						/>
 					</FormControl>
-					<FormControl variant='outlined' style={{ width: '50%' }}>
-						<div className='due-date' style={{ display: 'flex', justifyContent: 'center' }}>
-							<DatePicker
-								value={goal.endDate}
-								handleDateChange={props.handleDateChange}
-								name={'endDate'}
-								minDate={goal.startDate}
-							/>
-						</div>
-					</FormControl>
+					<div className='due-date'>
+						<DatePicker
+							value={goal.endDate}
+							handleDateChange={props.handleDateChange}
+							name={'endDate'}
+							minDate={goal.startDate}
+						/>
+					</div>
 				</Fragment>
 			)}
 			<div className='okr-keys'>
