@@ -229,8 +229,7 @@ export default function MyGoal(props) {
 		]
 	}
 	const filterList = () => {
-		alert('kkkkk');
-		const array = props.listOkrResult.myGoalOkrResponses.filter(item => {
+		const filteredArray = props.listOkrResult.myGoalOkrResponses.filter(item => {
 			const scoreArray = filterCondition.score;
 			const scoreObject = scoreArray.find(scoreItem => scoreItem.min < item.score && scoreItem.max > item.score);
 			if (!scoreObject) {
@@ -244,7 +243,7 @@ export default function MyGoal(props) {
 			// }
 			return true;
 		});
-		console.log('---------------', array);
+		setGoalList(filteredArray);
 	} 
 	
 	return (
