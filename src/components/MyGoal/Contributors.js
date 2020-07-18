@@ -23,7 +23,7 @@ export default function Contributors(props) {
 						item && item.imagePath ? (
 							<Avatar
 								key={`contributor${item.employeeId}`}
-								lt={`${item.firstName} item.lastName`}
+								alt={`${item.firstName} item.lastName`}
 								src={item.imagePath ? item.imagePath : ''}
 							/>
 						) : (

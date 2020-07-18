@@ -284,7 +284,7 @@ export const AlignObjective = (props) => {
 													</ListItem>
 													<ListItem className='import-okr-col2'>
 														<div className='okr-progress'>
-															<OkrProgress />
+															<OkrProgress type='okr' />
 														</div>
 													</ListItem>
 												</List>

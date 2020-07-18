@@ -19,6 +19,7 @@ import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
 import Contributors from './Contributors';
+import ContributorsList from './ContributorsList';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
@@ -328,41 +329,7 @@ export default function MyGoal(props) {
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
 											<Contributors type='list' contributors={okr.contributors} />
-											<div className='contributor-details'>
-												<div className='contributor-parent'>
-													<List>
-														<ListItem>
-															<ListItemAvatar>
-																<Avatar>RT</Avatar>
-															</ListItemAvatar>
-															<ListItemText primary='Rashmi Tiwari' secondary={'Designation only'} />
-														</ListItem>
-													</List>
-												</div>
-												<div className='contributor-child' id='custom-scroll'>
-													<Typography variant='body2'>Contributor(s)</Typography>
-													<List>
-														<ListItem>
-															<ListItemAvatar>
-																<Avatar>MC</Avatar>
-															</ListItemAvatar>
-															<ListItemText primary='Mary W. Clay' secondary={'Designation only'} />
-														</ListItem>
-														<ListItem alignItems='flex-start'>
-															<ListItemAvatar>
-																<Avatar>JB</Avatar>
-															</ListItemAvatar>
-															<ListItemText primary='Jean H. Bryant' secondary={'Designation only'} />
-														</ListItem>
-														<ListItem alignItems='flex-start'>
-															<ListItemAvatar>
-																<Avatar>RL</Avatar>
-															</ListItemAvatar>
-															<ListItemText primary='Ramon S. Lamantia' secondary={'Designation only'} />
-														</ListItem>
-													</List>
-												</div>
-											</div>
+											<ContributorsList okr={okr} />
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -377,6 +344,7 @@ export default function MyGoal(props) {
 												okr={okr}
 												value={okr.score}
 												updateObjectiveSlider={updateObjectiveSlider}
+												dueDate={okr.dueDate}
 												{...props}
 											/>
 										</div>
@@ -390,7 +358,6 @@ export default function MyGoal(props) {
 												userDetail={userDetail}
 												handleDeleteObjective={handleDeleteObjective}
 												openAddKeyResult={openAddKeyResult}
-												dueDate={okr.dueDate}
 											/>
 										</div>
 									</ListItem>

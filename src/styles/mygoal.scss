@@ -331,6 +331,9 @@
             @include border-radius(6px);
             //background: $backgroundColor6; // commented for color coding slider
         }
+        .Mui-disabled{
+            display: none;
+        }
         .MuiSlider-thumb{
             width: 14px;
             height: 14px;

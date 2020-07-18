@@ -1,0 +1,48 @@
+import React from 'react';
+import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
+import { getUserName } from '../../config/utils';
+
+const ContributorsList = (props) => {
+	const { okr } = props;
+	const { firstName, lastName, imagePath, contributors } = okr;
+
+	const renderContributors = contributors.map((item) => (
+		<ListItem key={`contributorsList_${item.employeeId}`}>
+			<ListItemAvatar>
+				{imagePath ? (
+					<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
+				) : (
+					<Avatar>{getUserName(item)}</Avatar>
+				)}
+			</ListItemAvatar>
+			<ListItemText primary={`${item.firstName} ${item.lastName}`} secondary={'Designation only'} />
+		</ListItem>
+	));
+
+	return (
+		<div className='contributor-details'>
+			<div className='contributor-parent'>
+				<List>
+					<ListItem>
+						<ListItemAvatar>
+							{imagePath ? (
+								<Avatar alt={`${firstName} ${lastName}`} src={imagePath} />
+							) : (
+								<Avatar>{getUserName(okr)}</Avatar>
+							)}
+						</ListItemAvatar>
+						<ListItemText primary={`${firstName} ${lastName}`} secondary={'Designation only'} />
+					</ListItem>
+				</List>
+			</div>
+			{contributors?.length > 0 && (
+				<div className='contributor-child' id='custom-scroll'>
+					<Typography variant='body2'>Contributor(s)</Typography>
+					<List>{renderContributors}</List>
+				</div>
+			)}
+		</div>
+	);
+};
+
+export default ContributorsList;
