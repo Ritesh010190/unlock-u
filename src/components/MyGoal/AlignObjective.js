@@ -323,8 +323,8 @@ export const AlignObjective = (props) => {
 											<div align='center'>No goal list available</div>
 										</div>
 									) : (
-										<Typography></Typography>
-									)}
+												<Typography></Typography>
+											)}
 
 									<div className='okr-form-action'>
 										<Button
