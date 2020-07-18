@@ -26,13 +26,14 @@ import AlertDialog from '../Common/Dialog';
 
 export const AlignObjective = (props) => {
 	const { handleDrawerClose, addGoalsStatus } = props;
-	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const [okrLink, setOkrLink] = useState('alignObjective');
 	const [loader, setLoader] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 
 	let { currentYear } = getQuarterStartEnd();
 
 	const handleLinkChange = (event) => {
+		props.openDrawer(event, event.target.value); /*  */
 		setOkrLink(event.target.value);
 	};
 
@@ -223,8 +224,9 @@ export const AlignObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
-							<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Align Objectives'}</MenuItem>
+							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
@@ -323,8 +325,8 @@ export const AlignObjective = (props) => {
 											<div align='center'>No goal list available</div>
 										</div>
 									) : (
-												<Typography></Typography>
-											)}
+										<Typography></Typography>
+									)}
 
 									<div className='okr-form-action'>
 										<Button

@@ -20,7 +20,7 @@ import {
 	ImportPreviousObjective,
 	FilterIcon,
 	ArrowIcon,
-	DownArrowIcon
+	DownArrowIcon,
 } from '../../config/svg/MyGoalSvg';
 import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
@@ -126,7 +126,7 @@ export default function MyGoalHead(props) {
 				importObjective: false,
 			});
 		} else if (type === 'createObjective') {
-			props.openAddKeyResult(e, false, 'addObjective', '');
+			props.openAddKeyResult(e, false, '', 'addObjective');
 
 			setDrawer({
 				alignObjective: false,
@@ -222,16 +222,21 @@ export default function MyGoalHead(props) {
 				</div>
 			)}
 
-			{drawer.alignObjective && <AlignObjective handleDrawerClose={handleDrawerClose} {...props} />}
+			{drawer.alignObjective && (
+				<AlignObjective openDrawer={openDrawer} handleDrawerClose={handleDrawerClose} {...props} />
+			)}
 			{drawer.createObjective && (
 				<AddObjective
 					fetchOkr={props.fetchOkr}
 					handleDrawerClose={handleDrawerClose}
 					addKey={openKeyResult}
+					openDrawer={openDrawer}
 					{...props}
 				/>
 			)}
-			{drawer.importObjective && <ImportObjective handleDrawerClose={handleDrawerClose} {...props} />}
+			{drawer.importObjective && (
+				<ImportObjective openDrawer={openDrawer} handleDrawerClose={handleDrawerClose} {...props} />
+			)}
 		</Fragment>
 	);
 }
