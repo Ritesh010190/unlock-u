@@ -86,9 +86,6 @@ export default function TenureNavigation(props) {
 			setOrganizationCycle(cycleDetails);
 			setStepperDetail(cycleDetails);
 		}
-		if (getLocalStorageItem('navigationId')) {
-			updateCurrentSelected('navigationId');
-		}
 	}, []);
 
 	const setYearAndQuarter = (data) => {
@@ -107,7 +104,8 @@ export default function TenureNavigation(props) {
 		data.cycleDetails.forEach((item) => {
 			item.quarterDetails.forEach((q, idx) => {
 				const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
-				json.active = q.isCurrentQuarter;
+				const navId = getLocalStorageItem('navigationId');
+				json.active = navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
 				json.label = `${q.symbol} ${item.year}`;
 				json.id = `${idx + 1}${item.year}`;
 				json.organisationCycleId = q.organisationCycleId;
