@@ -12,7 +12,6 @@ import {
 	ListItem,
 	FormControlLabel,
 	Checkbox,
-	ListItemText,
 	Collapse,
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
@@ -22,91 +21,123 @@ import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
+import { getLocalStorageItem } from '../../services/StorageService';
+import AlertDialog from '../Common/Dialog';
 
 export const AlignObjective = (props) => {
 	const { handleDrawerClose, addGoalsStatus } = props;
 	const [okrLink, setOkrLink] = useState('Align to Objectives');
-	const [alignData, setAlignData] = useState([]);
 	const [loader, setLoader] = useState(false);
+	const [modalOpen, setModalOpen] = useState(false);
 
 	let { currentYear } = getQuarterStartEnd();
-	const [checked, setChecked] = useState(false);
 
 	const handleLinkChange = (event) => {
 		setOkrLink(event.target.value);
 	};
 
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
+	const findAllCheckedValues = () => {
+		const checkedObjective = [
+			...goalList
+				.filter((item) => item.checked === true)
+				.map((obj) => {
+					obj.importedType = 1;
+					obj.importedId = obj.goalObjectiveId;
+					obj.employeeId = userDetail.employeeId;
+					obj.contributors = [];
+					obj.year = currentYear;
+					obj.score = 0;
+					return obj;
+				}),
+		];
+		let checkedKeys = [];
+		goalList.forEach((item) => {
+			if (item.checked === false) {
+				checkedKeys = [
+					...checkedKeys,
+					...item.myGoalsDetails
+						.filter((goal) => goal.checked === true)
+						.map((obj) => {
+							obj.year = currentYear;
+							obj.goalObjectiveId = 0;
+							obj.employeeId = userDetail.employeeId;
+							obj.objectiveName = obj.keyDescription;
+							obj.objectiveDescription = '';
+							obj.importedType = 2;
+							obj.importedId = obj.goalKeyId;
+							obj.myGoalsDetails = [];
+							obj.contributors = [];
+							obj.startDate = item.startDate;
+							obj.endDate = obj.dueDate;
+							obj.score = 0;
+							delete obj['goalKeyId'];
+							delete obj['keyDescription'];
+							return obj;
+						}),
+				];
+			}
+		});
+
+		return [...checkedObjective, ...checkedKeys];
+	};
+
 	const alignToObjective = (e, type, id, objective) => {
 		const { target } = e;
 		const isCheck = target.checked && target.checked ? true : false;
-		if (isCheck) {
-			//first check goal id is already added or not
-			let goalIdExist = alignData.map((item) => {
-				if (item.goalObjectiveId === objective.goalObjectiveId) {
-					return true;
+		const updatedList = goalList.map((obj) => {
+			if (type === 'okr') {
+				if (obj.goalObjectiveId === id) {
+					obj.checked = isCheck;
+					obj.myGoalsDetails = [
+						...obj.myGoalsDetails.map((keys) => {
+							keys.checked = isCheck;
+							return keys;
+						}),
+					];
 				}
-			});
-			alert(goalIdExist);
-
-			if (type === 'kr') {
-				alignData.push({
-					objectiveId: 0,
-					goalObjectiveId: objective.goalObjectiveId,
-					employeeId: selectedUser,
-					isPrivate: false,
-					objectiveName: objective.objectiveName,
-					objectiveDescription: '',
-					objectiveCycleId: 17,
-					startDate: objective.startDate,
-					endDate: objective.endDate,
-					importedType: 2,
-					importedId: id,
-					contributors: [],
-					myGoalsDetails: objective.myGoalsDetails,
-				});
-			} else if (type === 'okr') {
-				alignData.push({
-					objectiveId: 0,
-					goalObjectiveId: objective.goalObjectiveId,
-					employeeId: selectedUser,
-					isPrivate: false,
-					objectiveName: objective.objectiveName,
-					objectiveDescription: '',
-					objectiveCycleId: 17,
-					startDate: objective.startDate,
-					endDate: objective.endDate,
-					importedType: 1,
-					importedId: id,
-					contributors: [],
-					myGoalsDetails: objective.myGoalsDetails,
-				});
+			} else if (type === 'kr') {
+				if (objective.goalObjectiveId === obj.goalObjectiveId) {
+					obj.checked = false;
+					obj.myGoalsDetails = [
+						...obj.myGoalsDetails.map((keys) => {
+							if (keys.goalKeyId === id) {
+								keys.checked = isCheck;
+							}
+							return keys;
+						}),
+					];
+				}
 			}
-		} else {
-			//remove from alignData
-			if (type === 'kr') {
-			} else if (type === 'okr') {
-			}
-		}
+			return obj;
+		});
+		setGoalList([...updatedList]);
 	};
+
 	const resetData = () => {
 		// will work
+		props.resetData();
 	};
 
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const submitRequest = (e, type) => {
 		e.preventDefault();
-		setCheckSaveType(type);
-		setLoader(true);
-
-		props.addMyGoals(alignData);
+		const dataToBeSave = findAllCheckedValues();
+		if (dataToBeSave) {
+			setCheckSaveType(type);
+			setLoader(true);
+			props.addMyGoals(dataToBeSave);
+		}
 	};
 
-	const [selectedUser, setSelectedUser] = useState(0);
 	const onSelectedUser = (selected) => {
 		setLoader(true);
-		setSelectedUser(selected[0].employeeId);
-		const data = `empId=${selectedUser}&cycle=17&year=${currentYear}`;
-		props.getAlignObjective(data);
+		if (selected.length > 0) {
+			const empId = selected[0].employeeId;
+			const data = `empId=${empId}&cycle=17&year=${currentYear}`;
+			props.getAlignObjective(data);
+		}
 	};
 
 	const [goalList, setGoalList] = useState([]);
@@ -119,6 +150,7 @@ export const AlignObjective = (props) => {
 			}
 		}
 	}, [props.listAlignOkrSuccess]);
+
 	const handleChange = (e, goal) => {
 		e.preventDefault();
 		const updatedList = goalList.map((item) => {
@@ -157,146 +189,175 @@ export const AlignObjective = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addGoalsStatus]);
 
-	return (
-		<Drawer className='okr-drawer' anchor='right' open={true}>
-			<IconButton className='drawer-close-btn' onClick={handleDrawerClose}>
-				<RightArrowIcon />
-			</IconButton>
-			<div className='okr-drawer-area'>
-				<div className='drawer-head'>
-					<Typography variant='h4'>{'Align Objective'}</Typography>
-					<Select
-						value={okrLink}
-						onChange={handleLinkChange}
-						className='drawer-okr-links'
-						inputProps={{
-							name: 'category',
-							id: 'category-name',
-						}}
-					>
-						<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
-						<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
-					</Select>
-				</div>
-				{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
-				<div className='okr-drawer-content' id='custom-scroll'>
-					<div className='okr-drawer-content-inner'>
-						<div className='okr-drawer-form-area'>
-							<form className='okr-form-fields' noValidate autoComplete='off'>
-								<FormControl className='feedback-employee-search' variant='outlined'>
-									<InputLabel shrink for='ask-feedback-from' margin={10}>
-										Search Objectives
-									</InputLabel>
-									<GlobalSearch module={'alignObjective'} onSelectedUser={onSelectedUser} {...props} />
-								</FormControl>
-								{props.listAlignOkrResult.myGoalOkrResponses &&
-								props.listAlignOkrResult.myGoalOkrResponses.length > 0 ? (
-									goalList.map((okr) => (
-										<div className='import-okr-list' key={`okr${okr.goalObjectiveId}`}>
-											<List component='ul' className=''>
-												<ListItem className='import-okr-col1'>
-													<FormControlLabel
-														control={
-															<Checkbox
-																onClick={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
-																color='primary'
-																value={okr.goalObjectiveId}
-															/>
-														}
-														label=''
-													/>
-													<div>
-														<div className='okr-objective'>
-															<Typography variant='body2' component='span'>
-																{props.type === 2 ? '' : ''}
-															</Typography>
-															<Typography>{okr.objectiveName}</Typography>
-														</div>
-														<div className='okr-keys'>
-															<Fragment>
-																<div className='okr-keys-cycle'>
-																	<Button
-																		variant='contained'
-																		className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
-																		onClick={(e) => handleChange(e, okr)}
-																	>
-																		{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
-																	</Button>
-																	<Typography variant='body2'>Cycle: Q2, 2020</Typography>
-																</div>
-															</Fragment>
-														</div>
-													</div>
-												</ListItem>
-												<ListItem className='import-okr-col2'>
-													<div className='okr-progress'>
-														<OkrProgress />
-													</div>
-												</ListItem>
-											</List>
-											<Collapse in={okr.expand} className='import-keys-list'>
-												{okr.myGoalsDetails.map((item) => (
-													<List>
-														<ListItem className='import-okr-col1' key={`krDesc${item.goalKeyId}`}>
-															<FormControlLabel
-																control={
-																	<Checkbox
-																		onClick={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
-																		color='primary'
-																		value={item.goalKeyId}
-																	/>
-																}
-																label=''
-															/>
-															<div className='import-key-details'>
-																<Typography>{item.keyDescription}</Typography>
-																<div class='contributors'>
-																	<Contributors />
-																</div>
-																<Typography variant='body2'>Cycle: Q2-2020</Typography>
-															</div>
-														</ListItem>
-														<ListItem className='import-okr-col2'>
-															<div className='okr-progress'>
-																<OkrProgress />
-															</div>
-														</ListItem>
-													</List>
-												))}
-											</Collapse>
-										</div>
-									))
-								) : props.listAlignOkrSuccess ? (
-									<div className='welcome-content'>
-										<div align='center'>No goal list available</div>
-									</div>
-								) : (
-									<Typography></Typography>
-								)}
+	const handleDrawerConfirmation = () => {
+		if (goalList.length > 0) {
+			setModalOpen(true);
+		} else {
+			handleDrawerClose();
+		}
+	};
 
-								<div className='okr-form-action'>
-									<Button
-										disabled={addGoalsStatus === 'pending'}
-										className='submitBtn btn1'
-										color='primary'
-										onClick={(e) => submitRequest(e, 1)}
-									>
-										{'Save & Add Another'}
-									</Button>
-									<Button
-										disabled={addGoalsStatus === 'pending'}
-										className='btn5'
-										color='primary'
-										onClick={(e) => submitRequest(e, 2)}
-									>
-										{'Save & Exit'}
-									</Button>
-								</div>
-							</form>
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			handleDrawerClose();
+		}
+		setModalOpen(false);
+	};
+
+	return (
+		<Fragment>
+			<Drawer className='okr-drawer' anchor='right' open={true}>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+					<RightArrowIcon />
+				</IconButton>
+				<div className='okr-drawer-area'>
+					<div className='drawer-head'>
+						<Typography variant='h4'>{'Align Objective'}</Typography>
+						<Select
+							value={okrLink}
+							onChange={handleLinkChange}
+							className='drawer-okr-links'
+							inputProps={{
+								name: 'category',
+								id: 'category-name',
+							}}
+						>
+							<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
+							<MenuItem value={'Create New Objective'}>{'Create New Objective'}</MenuItem>
+						</Select>
+					</div>
+					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
+					<div className='okr-drawer-content' id='custom-scroll'>
+						<div className='okr-drawer-content-inner'>
+							<div className='okr-drawer-form-area'>
+								<form className='okr-form-fields' noValidate autoComplete='off'>
+									<FormControl className='feedback-employee-search' variant='outlined'>
+										<InputLabel shrink for='ask-feedback-from' margin={10}>
+											Search Objectives
+										</InputLabel>
+										<GlobalSearch module={'alignObjective'} onSelectedUser={onSelectedUser} {...props} />
+									</FormControl>
+									{goalList && goalList.length > 0 ? (
+										goalList.map((okr) => (
+											<div className='import-okr-list' key={`okr${okr.goalObjectiveId}`}>
+												<List component='ul' className=''>
+													<ListItem className='import-okr-col1'>
+														<FormControlLabel
+															control={
+																<Checkbox
+																	checked={okr.checked ? true : false}
+																	onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
+																	color='primary'
+																	value={okr.goalObjectiveId}
+																/>
+															}
+															label=''
+														/>
+														<div>
+															<div className='okr-objective'>
+																<Typography variant='body2' component='span'>
+																	{props.type === 2 ? '' : ''}
+																</Typography>
+																<Typography>{okr.objectiveName}</Typography>
+															</div>
+															<div className='okr-keys'>
+																<Fragment>
+																	<div className='okr-keys-cycle'>
+																		<Button
+																			variant='contained'
+																			className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
+																			onClick={(e) => handleChange(e, okr)}
+																		>
+																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
+																		</Button>
+																		<Typography variant='body2'>Cycle: {okr.dueCycle}</Typography>
+																	</div>
+																</Fragment>
+															</div>
+														</div>
+													</ListItem>
+													<ListItem className='import-okr-col2'>
+														<div className='okr-progress'>
+															<OkrProgress />
+														</div>
+													</ListItem>
+												</List>
+												<Collapse in={okr.expand} className='import-keys-list'>
+													{okr.myGoalsDetails.map((item) => {
+														return (
+															<List>
+																<ListItem className='import-okr-col1' key={`krDesc${item.goalKeyId}`}>
+																	<FormControlLabel
+																		control={
+																			<Checkbox
+																				checked={item.checked ? true : false}
+																				onChange={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
+																				color='primary'
+																				value={item.goalKeyId}
+																			/>
+																		}
+																		label={''}
+																	/>
+																	<div className='import-key-details'>
+																		<Typography>{item.keyDescription}</Typography>
+																		<div class='contributors'>
+																			<Contributors />
+																		</div>
+																		<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
+																	</div>
+																</ListItem>
+																<ListItem className='import-okr-col2'>
+																	<div className='okr-progress'>
+																		<OkrProgress />
+																	</div>
+																</ListItem>
+															</List>
+														);
+													})}
+												</Collapse>
+											</div>
+										))
+									) : props.listAlignOkrSuccess ? (
+										<div className='welcome-content'>
+											<div align='center'>No goal list available</div>
+										</div>
+									) : (
+										<Typography></Typography>
+									)}
+
+									<div className='okr-form-action'>
+										<Button
+											disabled={addGoalsStatus === 'pending'}
+											className='submitBtn btn1'
+											color='primary'
+											onClick={(e) => submitRequest(e, 1)}
+										>
+											{'Save & Add Another'}
+										</Button>
+										<Button
+											disabled={addGoalsStatus === 'pending'}
+											className='btn5'
+											color='primary'
+											onClick={(e) => submitRequest(e, 2)}
+										>
+											{'Save & Exit'}
+										</Button>
+									</div>
+								</form>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		</Drawer>
+			</Drawer>
+			{modalOpen && (
+				<AlertDialog
+					module='mygoal'
+					message={'You have unsaved items. Are you sure you want cancel it?'}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
+			)}
+		</Fragment>
 	);
 };
