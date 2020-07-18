@@ -6,6 +6,8 @@ import {
 	updateKrProgressAPI,
 	updateGoalsAPI,
 	deleteContributorAPI,
+	unlockRequestAPI,
+	alignGoalsAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -57,7 +59,7 @@ const fetchAlignOkrFailed = (error) => ({
 export const getAlignObjective = (data) => {
 	return (dispatch) => {
 		dispatch(fetchAlignOkrPending());
-		return getObjectiveListApi(data)
+		return alignGoalsAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchAlignOkrCompleted(response.data));
@@ -96,6 +98,35 @@ export const addMyGoals = (data) => {
 			})
 			.catch(() => {
 				dispatch(addGoalsFailed('failed'));
+			});
+	};
+};
+
+const alignGoalsPending = () => ({
+	type: actionTypes.ALIGN_GOALS_PENDING,
+});
+const alignGoalsCompleted = (payload) => ({
+	type: actionTypes.ALIGN_GOALS_SUCCESS,
+	payload,
+});
+const alignGoalsFailed = (error) => ({
+	type: actionTypes.ALIGN_GOALS_FAILED,
+	error,
+});
+
+export const alignMyGoals = (data) => {
+	return (dispatch) => {
+		dispatch(alignGoalsPending());
+		return addGoalsAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(alignGoalsCompleted(response.data));
+				} else {
+					dispatch(alignGoalsFailed('failed'));
+				}
+			})
+			.catch(() => {
+				dispatch(alignGoalsFailed('failed'));
 			});
 	};
 };
@@ -167,6 +198,12 @@ export const deleteObjective = (data) => {
 export const deleteContributor = (data) => {
 	return () => {
 		return deleteContributorAPI(data);
+	};
+};
+
+export const unlockRequest = (data) => {
+	return () => {
+		return unlockRequestAPI(data);
 	};
 };
 

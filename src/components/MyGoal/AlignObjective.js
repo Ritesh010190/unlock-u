@@ -13,7 +13,10 @@ import {
 	FormControlLabel,
 	Checkbox,
 	Collapse,
+	Tooltip,
 } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
+
 import GlobalSearch from '../Common/GlobalSearch';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
@@ -25,7 +28,9 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import AlertDialog from '../Common/Dialog';
 
 export const AlignObjective = (props) => {
-	const { handleDrawerClose, addGoalsStatus } = props;
+	const { enqueueSnackbar } = useSnackbar();
+
+	const { handleDrawerClose, alignGoalsStatus } = props;
 	const [okrLink, setOkrLink] = useState('alignObjective');
 	const [loader, setLoader] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -46,7 +51,9 @@ export const AlignObjective = (props) => {
 			...goalList
 				.filter((item) => item.checked === true)
 				.map((obj) => {
+					obj.goalObjectiveId = 0;
 					obj.importedType = 1;
+					obj.objectiveCycleId = cycleId;
 					obj.importedId = obj.goalObjectiveId;
 					obj.employeeId = userDetail.employeeId;
 					obj.contributors = [];
@@ -63,6 +70,7 @@ export const AlignObjective = (props) => {
 					...item.myGoalsDetails
 						.filter((goal) => goal.checked === true)
 						.map((obj) => {
+							obj.objectiveCycleId = cycleId;
 							obj.year = currentYear;
 							obj.goalObjectiveId = 0;
 							obj.employeeId = userDetail.employeeId;
@@ -128,10 +136,11 @@ export const AlignObjective = (props) => {
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		const dataToBeSave = findAllCheckedValues();
+		console.log(dataToBeSave);
 		if (dataToBeSave) {
-			setCheckSaveType(type);
 			setLoader(true);
-			props.addMyGoals(dataToBeSave);
+			setCheckSaveType(type);
+			props.alignMyGoals(dataToBeSave);
 		}
 	};
 
@@ -181,17 +190,18 @@ export const AlignObjective = (props) => {
 	};
 
 	useEffect(() => {
-		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
+		if (alignGoalsStatus === 'success') {
 			setLoader(false);
+			resetData();
 			if (checkSaveType === 2) {
+				props.fetchOkr();
 				props.handleDrawerClose();
 			}
-			if (addGoalsStatus === 'success') {
-				resetData();
-			}
+			enqueueSnackbar('Goal aligned successfully', { variant: 'success', autoHideDuration: 3000 });
+		} else if (alignGoalsStatus === 'error') {
+			enqueueSnackbar('Error while aligning Goal', { variant: 'error', autoHideDuration: 3000 });
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [addGoalsStatus]);
+	}, [alignGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
 		if (goalList.length > 0) {
@@ -250,12 +260,18 @@ export const AlignObjective = (props) => {
 													<ListItem className='import-okr-col1'>
 														<FormControlLabel
 															control={
-																<Checkbox
-																	checked={okr.checked ? true : false}
-																	onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
-																	color='primary'
-																	value={okr.goalObjectiveId}
-																/>
+																<Tooltip
+																	open={okr.isObjectiveDisabled}
+																	title={'You are already aligned with this Objective'}
+																>
+																	<Checkbox
+																		disabled={okr.isObjectiveDisabled === true}
+																		checked={okr.checked || okr.isObjectiveDisabled ? true : false}
+																		onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
+																		color='primary'
+																		value={okr.goalObjectiveId}
+																	/>
+																</Tooltip>
 															}
 															label=''
 														/>
@@ -295,12 +311,18 @@ export const AlignObjective = (props) => {
 																<ListItem className='import-okr-col1' key={`krDesc${item.goalKeyId}`}>
 																	<FormControlLabel
 																		control={
-																			<Checkbox
-																				checked={item.checked ? true : false}
-																				onChange={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
-																				color='primary'
-																				value={item.goalKeyId}
-																			/>
+																			<Tooltip
+																				open={item.isKeyDisabled}
+																				title={'You are already aligned with this Key Result'}
+																			>
+																				<Checkbox
+																					disabled={item.isKeyDisabled === true}
+																					checked={item.checked || item.isKeyDisabled ? true : false}
+																					onChange={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
+																					color='primary'
+																					value={item.goalKeyId}
+																				/>
+																			</Tooltip>
 																		}
 																		label={''}
 																	/>
@@ -333,7 +355,7 @@ export const AlignObjective = (props) => {
 
 									<div className='okr-form-action'>
 										<Button
-											disabled={addGoalsStatus === 'pending'}
+											disabled={alignGoalsStatus === 'pending'}
 											className='submitBtn btn1'
 											color='primary'
 											onClick={(e) => submitRequest(e, 1)}
@@ -341,7 +363,7 @@ export const AlignObjective = (props) => {
 											{'Save & Add Another'}
 										</Button>
 										<Button
-											disabled={addGoalsStatus === 'pending'}
+											disabled={alignGoalsStatus === 'pending'}
 											className='btn5'
 											color='primary'
 											onClick={(e) => submitRequest(e, 2)}

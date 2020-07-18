@@ -38,13 +38,14 @@ export default function MyGoal(props) {
 		commentFeedbackStatus,
 		addGoalsStatus,
 	} = props;
+
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-
+	const [maxObjectiveId, setMaxObjectiveId] = useState();
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
 			enqueueSnackbar('Feedback has given successfully', { variant: 'success' });
@@ -110,6 +111,11 @@ export default function MyGoal(props) {
 	useEffect(() => {
 		if (props.listOkrSuccess) {
 			if (props.listOkrResult) {
+				setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
+				setTimeout(() => {
+					setMaxObjectiveId(null);
+					removeLocalStorageItem('maxGoalObjectiveId');
+				}, 10000);
 				const goalListUpdated = updateExpandOption(false);
 				setGoalList(goalListUpdated);
 			}
@@ -183,22 +189,40 @@ export default function MyGoal(props) {
 
 	const handleCloseModal = async (e, type) => {
 		if (type === 1) {
-			let data = '';
-			let message = '';
-			if (modalProps.type === 'okr') {
-				message = 'Objective';
-				data = `goalKeyId=0&goalObjectiveId=${modalProps.id}`;
-			} else {
-				message = 'Key Result';
-				data = `goalKeyId=${modalProps.id}&goalObjectiveId=0`;
-			}
-			setModalProps({ open: false, message: '' });
-			const response = await props.deleteObjective(data);
-			if (response.data.status === 200) {
-				fetchOkr();
-				enqueueSnackbar(`${message} deleted successfully`, { variant: 'success', autoHideDuration: 3000 });
-			} else {
-				enqueueSnackbar(`Problem while deleting ${message}`, { variant: 'success', autoHideDuration: 3000 });
+			if (modalProps.isDeleteApiCalled) {
+				try {
+					let data = '';
+					let message = 'okr';
+					if (modalProps.type === 'okr') {
+						message = 'Objective';
+						data = `goalKeyId=0&goalObjectiveId=${modalProps.id}`;
+					} else {
+						message = 'Key Result';
+						data = `goalKeyId=${modalProps.id}&goalObjectiveId=0`;
+					}
+					setModalProps({ open: false, message: '' });
+					const response = await props.deleteObjective(data);
+					if (response.data.status === 200) {
+						fetchOkr();
+						enqueueSnackbar(`${message} deleted successfully`, { variant: 'success', autoHideDuration: 5000 });
+					} else {
+						enqueueSnackbar(`Problem while deleting ${message}`, { variant: 'error', autoHideDuration: 5000 });
+					}
+				} catch (e) {
+					enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
+				}
+			} else if (modalProps.unlockRequest) {
+				const data = `employeeId=${userDetail.employeeId}`;
+				try {
+					const response = await props.unlockRequest(data);
+					if (response.data.status === 200) {
+						enqueueSnackbar(`Unlock request raised successfully`, { variant: 'success', autoHideDuration: 5000 });
+					} else {
+						enqueueSnackbar(`Problem while raising Unlock request`, { variant: 'error', autoHideDuration: 5000 });
+					}
+				} catch (e) {
+					enqueueSnackbar(`Problem while raising Unlock request`, { variant: 'error', autoHideDuration: 5000 });
+				}
 			}
 		}
 		setModalProps({ open: false, message: '' });
@@ -254,6 +278,14 @@ export default function MyGoal(props) {
 		setGoalList(filteredArray);
 	};
 
+	const sendUnlockRequest = () => {
+		setModalProps({
+			open: true,
+			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
+			unlockRequest: true,
+		});
+	};
+
 	return (
 		<Fragment>
 			<MyGoalHead
@@ -265,6 +297,7 @@ export default function MyGoal(props) {
 				fetchOkr={fetchOkr}
 				expandAll={expandAll}
 				filterList={filterList}
+				sendUnlockRequest={sendUnlockRequest}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>
@@ -306,7 +339,14 @@ export default function MyGoal(props) {
 				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{goalList.map((okr) => (
-							<div className='okr-listing-content' key={`okr${okr.goalObjectiveId}`}>
+							<div
+								className={
+									maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+										? 'newly-highlighted okr-listing-content'
+										: 'okr-listing-content'
+								}
+								key={`okr${okr.goalObjectiveId}`}
+							>
 								<List component='ul'>
 									<ListItem className='okr-col1'>
 										<div className='okr-objective'>
@@ -358,6 +398,7 @@ export default function MyGoal(props) {
 												userDetail={userDetail}
 												handleDeleteObjective={handleDeleteObjective}
 												openAddKeyResult={openAddKeyResult}
+												isLocked={props.listOkrResult.isLocked}
 											/>
 										</div>
 									</ListItem>
@@ -398,17 +439,20 @@ export default function MyGoal(props) {
 														userDetail={userDetail}
 														handleDeleteObjective={handleDeleteObjective}
 														openAddKeyResult={openAddKeyResult}
+														isLocked={props.listOkrResult.isLocked}
 													/>
 												</div>
 											</ListItem>
 										</List>
 									))}
-									<div className='add-kr-btn'>
-										<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
-											<ContributorAddIcon />
-										</Button>
-										<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
-									</div>
+									{!props.listOkrResult.isLocked && (
+										<div className='add-kr-btn'>
+											<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
+												<ContributorAddIcon />
+											</Button>
+											<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
+										</div>
+									)}
 								</Collapse>
 							</div>
 						))}

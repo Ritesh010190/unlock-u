@@ -28,7 +28,7 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, id, objective } = props;
+	const { currentUser, userDetail, type, id, objective, isLocked } = props;
 
 	return (
 		<Fragment>
@@ -47,7 +47,8 @@ const FeedbackMenu = (props) => {
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
 									{!currentUser &&
-										type === 'okr' && [
+										type === 'okr' &&
+										!isLocked && [
 											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, id)}>
 												Edit Objective
 											</MenuItem>,
@@ -55,20 +56,24 @@ const FeedbackMenu = (props) => {
 												Add Key Result
 											</MenuItem>,
 										]}
-									{!currentUser && type === 'kr' && (
+									{!currentUser && type === 'kr' && !isLocked && (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, id)}>
 											Edit Key Result
 										</MenuItem>
 									)}
-									{!currentUser && <MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>}
-									{!currentUser && type === 'kr' ? (
+									{!currentUser && !isLocked && (
+										<MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>
+									)}
+									{!currentUser && !isLocked && type === 'kr' ? (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, id)}>
 											Assign to
 										</MenuItem>
 									) : (
-										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
-											Assign to
-										</MenuItem>
+										!isLocked && (
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
+												Assign to
+											</MenuItem>
+										)
 									)}
 
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
@@ -103,6 +108,7 @@ export default function Feedback(props) {
 		handleDeleteObjective,
 		feedbackOneOnOneStatus,
 		objective,
+		isLocked,
 	} = props;
 
 	useEffect(() => {
@@ -214,6 +220,7 @@ export default function Feedback(props) {
 				handleDeleteObjective={handleDeleteObjective}
 				openAddKeyResult={openAddKeyResult}
 				objective={objective}
+				isLocked={isLocked}
 				{...props}
 			/>
 
