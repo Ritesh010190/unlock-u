@@ -20,12 +20,11 @@ import {
 	ImportPreviousObjective,
 	FilterIcon,
 	ArrowIcon,
-	DownArrowIcon,
+	DownArrowIcon
 } from '../../config/svg/MyGoalSvg';
 import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
 import { ImportObjective } from './ImportObjective';
-import OkrFilter from './OkrFilter';
 
 const OkrItemLists = (props) => {
 	return (
@@ -90,6 +89,7 @@ export default function MyGoalHead(props) {
 		createObjective: false,
 		importObjective: false,
 	});
+
 	useEffect(() => {
 		if (openKeyResult.open) {
 			setDrawer({ ...drawer, createObjective: true });
@@ -125,7 +125,7 @@ export default function MyGoalHead(props) {
 				importObjective: false,
 			});
 		} else if (type === 'createObjective') {
-			props.openAddKeyResult(e, false, '', 'addObjective');
+			props.openAddKeyResult(e, false, 'addObjective', '');
 
 			setDrawer({
 				alignObjective: false,
@@ -180,10 +180,9 @@ export default function MyGoalHead(props) {
 									<Link onClick={props.expandAllObjective}>
 										{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
 									</Link>
-									{/* <Button onClick={() => props.filterList('progress', 19, 60)} className='filter-btn' color='primary'>
+									<Button className='filter-btn' color='primary' onClick={props.filterList}>
 										<FilterIcon />
-									</Button> */}
-									<OkrFilter />
+									</Button>
 								</div>
 							</Fragment>
 						</div>

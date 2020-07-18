@@ -91,6 +91,9 @@
 }
 .okr-listing-head{
     padding: 0.5em 3%;
+    .MuiTypography-body1{
+        font-size: $textSize1;
+    }
     ul{
         padding:0;
             @include flex;            
@@ -187,6 +190,9 @@
                     }
                     .okr-objective{
                         padding-right:3em;
+                        .MuiTypography-body1{
+                            font-size: $textSize3;
+                        }
                     }
                 }   
             }
@@ -261,7 +267,6 @@
             }
         }
         .contributor-details{
-            display:none;
             position: absolute;
             left:0;
             top:100%;
@@ -272,6 +277,11 @@
             box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
             border-radius: 0.5em;
             overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            -webkit-transform: translateY(1em);
+            transform: translateY(1em);
+            transition: .5s all cubic-bezier(.785,.135,.15,.86);
             ul{
                 display:block;
                 li{
@@ -295,7 +305,10 @@
         }
         &:hover{
             .contributor-details{
-                display:block;
+                opacity: 1;
+                visibility: visible;
+                -webkit-transform: translateY(0);
+                transform: translateY(0);
             }
         }
     }
@@ -409,6 +422,9 @@
       }
       .okr-objective{
         padding-bottom: 0.5em;
+        .MuiTypography-body1{
+            font-size: $textSize3;
+        }
         .MuiTypography-body2{
           padding-bottom: 0.5em;
           display: block;
@@ -504,10 +520,15 @@
         }
         .MuiFormLabel-root{
           position: static;
-          font-size: $textSize3;
+          font-size: $textSize1;
           transform: unset;
           color:$color3;
           padding-bottom: 1em;
+        }
+        .objective-name{
+            .MuiFormLabel-root{
+                font-size: $textSize3;
+            }
         }
         .rbt-input-main{
           width:100%;
@@ -626,7 +647,9 @@
                             display:none;
                         }
                         .MuiAvatar-root{
-                            margin-right:0.5em;
+                            margin-right:1px 0.5em 1px 1px;
+                            width: 2.25em;
+                            height: 2.25em;
                         }
                         button{
                             min-width:auto;
@@ -705,6 +728,9 @@
         .okr-objective{
             @include flex;
             align-items: inherit;
+            .MuiTypography-body1{
+                font-size: $textSize3;
+            }
             .MuiFormControlLabel-root{
                 margin-right:0.5em;
             }
