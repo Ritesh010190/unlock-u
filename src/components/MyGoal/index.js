@@ -11,6 +11,7 @@ import {
 	Slider,
 	Collapse,
 	ListItemAvatar,
+	Tooltip,
 } from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -214,6 +215,7 @@ export default function MyGoal(props) {
 			} else if (modalProps.unlockRequest) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				try {
+					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
 						enqueueSnackbar(`Unlock request raised successfully`, { variant: 'success', autoHideDuration: 5000 });
@@ -353,7 +355,11 @@ export default function MyGoal(props) {
 											<Typography variant='body2' component='span'>
 												{props.type === 2 ? '' : ''}
 											</Typography>
-											<Typography>{okr.objectiveName}</Typography>
+											<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
+												<Typography>
+													{okr.objectiveName.length > 120 ? `${okr.objectiveName.slice(0, 120)}...` : okr.objectiveName}
+												</Typography>
+											</Tooltip>
 										</div>
 										<div className='okr-keys'>
 											<Button
@@ -369,7 +375,7 @@ export default function MyGoal(props) {
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
 											<Contributors type='list' contributors={okr.contributors} />
-											<ContributorsList okr={okr} />
+											<ContributorsList okr={okr} contributors={okr.contributors} />
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -407,11 +413,22 @@ export default function MyGoal(props) {
 									{okr.myGoalsDetails.map((item) => (
 										<List key={`krDesc${item.goalKeyId}`}>
 											<ListItem className='okr-col1'>
-												<ListItemText primary={item.keyDescription} />
+												<ListItemText
+													primary={
+														<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
+															<Typography>
+																{item.keyDescription.length > 130
+																	? `${item.keyDescription.slice(0, 130)}...`
+																	: item.keyDescription}
+															</Typography>
+														</Tooltip>
+													}
+												/>
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
 													<Contributors type='key' contributors={item.contributors} />
+													<ContributorsList okr={okr} contributors={item.contributors} />
 												</div>
 											</ListItem>
 											<ListItem className='okr-col3'>
