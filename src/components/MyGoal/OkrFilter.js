@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { FilterIcon } from '../../config/svg/MyGoalSvg';
 
-export default function OkrFilter() {
+export default function OkrFilter(props) {
 	const [openFilter, setOpenFilter] = useState(false);
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const anchorRef = useRef(null);
@@ -59,29 +59,32 @@ export default function OkrFilter() {
 										<List>
 											<ListItem>
 												<FormControlLabel
-													control={<Checkbox id='organizational' color='primary' />}
+													control={<Checkbox id='organizational' color='primary' onClick={(e) => props.filterList(e, 'Oraganizational', {"id": 1, "objectiveName": "Oraganizational"})}/>}
 													label='Organizational'
 												/>
 											</ListItem>
 											<ListItem>
-												<FormControlLabel control={<Checkbox id='private' color='primary' />} label='Private' />
-											</ListItem>
+												<FormControlLabel 
+													control={<Checkbox id='private' color='primary' onClick={(e) => props.filterList(e, 'isPrivate', {"id": 2, "objectiveName": "Private"})}/>} 
+													label='Private' 
+												/>
+											</ListItem>       
 										</List>
 									</div>
 									<div className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
 											<ListItem>
-												<FormControlLabel control={<Checkbox id='not-started' color='primary' />} label='No Started' />
+												<FormControlLabel control={<Checkbox id='1' onClick={(e) => props.filterList(e, 'score', {"id": 1, "statusName": "Not Started", "description": "Not Started", "minPercentage": 0, "maxPercentage": 0})} color='primary' />} label='Not Started' />
 											</ListItem>
 											<ListItem>
-												<FormControlLabel control={<Checkbox id='at-risk' color='primary' />} label='At Risk' />
+												<FormControlLabel control={<Checkbox id='2' onClick={(e) => props.filterList(e, 'score', {"id": 2, "statusName": "In Progress", "description": "In Progress", "minPercentage": 20, "maxPercentage": 30})} color='primary'  />} label='At Risk' />
 											</ListItem>
 											<ListItem>
-												<FormControlLabel control={<Checkbox id='in-progress' color='primary' />} label='In Progress' />
+												<FormControlLabel control={<Checkbox id='3' onClick={(e) => props.filterList(e, 'score', {"id": 3, "statusName": "At Risk", "description": "At Risk", "minPercentage": 40, "maxPercentage": 90})} color='primary' />} label='In Progress' />
 											</ListItem>
 											<ListItem>
-												<FormControlLabel control={<Checkbox id='completed' color='primary' />} label='Completed' />
+												<FormControlLabel control={<Checkbox id='4' onClick={(e) => props.filterList(e, 'score', {"id": 4, "statusName": "Completed", "description": "Completed", "minPercentage": 20, "maxPercentage": 30})} color='primary' />} label='Completed' />
 											</ListItem>
 										</List>
 									</div>
