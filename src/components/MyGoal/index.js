@@ -404,7 +404,7 @@ export default function MyGoal(props) {
 												userDetail={userDetail}
 												handleDeleteObjective={handleDeleteObjective}
 												openAddKeyResult={openAddKeyResult}
-												isLocked={!props.listOkrResult.isLocked}
+												isLocked={props.listOkrResult.isLocked}
 											/>
 										</div>
 									</ListItem>
@@ -458,7 +458,7 @@ export default function MyGoal(props) {
 														userDetail={userDetail}
 														handleDeleteObjective={handleDeleteObjective}
 														openAddKeyResult={openAddKeyResult}
-														isLocked={!props.listOkrResult.isLocked}
+														isLocked={props.listOkrResult.isLocked}
 													/>
 												</div>
 											</ListItem>

@@ -206,7 +206,7 @@ export default function MyGoalHead(props) {
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button>
-						{listOkrResult.isLocked && (
+						{!listOkrResult.isLocked && (
 							<Button
 								aria-describedby={id}
 								className={open ? 'add-btn active' : 'add-btn'}
