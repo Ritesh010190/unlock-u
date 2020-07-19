@@ -18,6 +18,7 @@ const INITIAL_STATE = {
 	updateKrProgressSuccess: false,
 	updateKrProgressPending: false,
 	updateKrProgressError: false,
+	alignGoalsStatus: '',
 };
 
 export default function okrReducer(state = INITIAL_STATE, action) {
@@ -126,9 +127,25 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				updateKrProgressSuccess: false,
 				updateKrProgressStatus: 'error',
 			};
+		case actionTypes.ALIGN_GOALS_PENDING:
+			return {
+				...state,
+				alignGoalsStatus: 'pending',
+			};
+		case actionTypes.ALIGN_GOALS_SUCCESS:
+			return {
+				...state,
+				alignGoalsStatus: 'success',
+			};
+		case actionTypes.ALIGN_GOALS_FAILED:
+			return {
+				...state,
+				alignGoalsStatus: 'error',
+			};
 		case actionTypes.UPDATE_STATUS: {
 			return {
 				...state,
+				alignGoalsStatus: '',
 				addGoalsStatus: '',
 				editGoalsStatus: '',
 				addGoalsSuccess: false,
@@ -138,6 +155,10 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				updateKrProgressSuccess: false,
 				updateKrProgressPending: false,
 				updateKrProgressError: false,
+				listAlignOkrPending: false,
+				listAlignOkrSuccess: false,
+				listAlignOkrResult: [],
+				listAlignOkrError: '',
 			};
 		}
 		case actionTypes.RESET_OKR: {

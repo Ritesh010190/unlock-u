@@ -32,15 +32,18 @@ export const AddObjective = (props) => {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { handleDrawerClose } = props;
 	const { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+
 	const staticData = {
-		year: currentYear,
+		year: selectedYear,
 		objectiveId: 0,
 		goalObjectiveId: 0,
 		employeeId: userDetail.employeeId,
 		isPrivate: false,
 		objectiveName: '',
 		objectiveDescription: '',
-		objectiveCycleId: 17,
+		objectiveCycleId: cycleId,
 		startDate: null,
 		endDate: null,
 		importedType: 0,
@@ -50,7 +53,7 @@ export const AddObjective = (props) => {
 		selectedUser: [],
 	};
 
-	const [okrLink, setOkrLink] = useState('Align to Objectives');
+	const [okrLink, setOkrLink] = useState('createObjective');
 	const [goal, setGoal] = useState(staticData);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
@@ -92,18 +95,24 @@ export const AddObjective = (props) => {
 		if (addKey.open) {
 			const { objective } = addKey;
 			const updated = objective.myGoalsDetails.map((item) => {
+				item.selectedUser = [...item.contributors];
 				item.contributors = item.contributors.map((data) => data.employeeId);
 				return item;
 			});
 			setGoal({
 				...objective,
-				objectiveCycleId: 17,
+				objectiveCycleId: cycleId,
 				year: currentYear,
 				selectedUser: objective.contributors,
 				contributors: [...objective.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: updated,
 			});
-			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignOkr') {
+			if (
+				addKey.type === 'addKey' ||
+				addKey.type === 'editKey' ||
+				addKey.type === 'assignOkr' ||
+				addKey.type === 'assignKr'
+			) {
 				setShowKeyResult(true);
 			} else {
 				setShowKeyResult(false);
@@ -123,6 +132,7 @@ export const AddObjective = (props) => {
 	};
 
 	const handleLinkChange = (event) => {
+		props.openDrawer(event, event.target.value);
 		setOkrLink(event.target.value);
 	};
 
@@ -132,10 +142,18 @@ export const AddObjective = (props) => {
 		setGoal(staticData);
 	};
 
+	const deleteJsonKey = (data) => {
+		delete data['selectedUser'];
+		data.forEach((item) => delete item['selectedUser']);
+
+		return data;
+	};
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
-		const data = [{ ...goal }];
+		let data = [{ ...goal }];
+		data = deleteJsonKey(data);
+		console.log(data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
@@ -145,7 +163,9 @@ export const AddObjective = (props) => {
 
 	const submitEditRequest = () => {
 		setIsFormSubmit(true);
-		const data = [{ ...goal }];
+		let data = [{ ...goal }];
+		data = deleteJsonKey(data);
+		console.log(data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(0);
@@ -249,12 +269,14 @@ export const AddObjective = (props) => {
 		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		setGoal({ ...goal, selectedUser: user, contributors: [...userIds.map((item) => item.employeeId)] });
-		const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
-		const resp = await props.deleteContributor(data);
-		if (resp.status === 200) {
-			enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
-		} else {
-			enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+		if (goal.goalObjectiveId) {
+			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
+			const resp = await props.deleteContributor(data);
+			if (resp.status === 200) {
+				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else {
+				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+			}
 		}
 	};
 	const handleObjectiveAttribute = () => {
@@ -264,7 +286,7 @@ export const AddObjective = (props) => {
 			setShowKeyResult(!showKeyResult);
 		}
 	};
-
+	console.log(addKey);
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -276,11 +298,14 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create New Objective	'}</Typography>}
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
-						{addKey.type === 'assignOkr' && <Typography variant='h4'>{'Assign Contributor'}</Typography>}
+						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
+							<Typography variant='h4'>{'Assign Contributor(s)'}</Typography>
+						)}
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-							<MenuItem value={'Align to Objectives'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'Import Previous Objectives'}>{'Import Previous Objectives'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
+							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.addGoalStatus === 'success'} />}
@@ -352,11 +377,10 @@ export const AddObjective = (props) => {
 													Objective Cycle
 												</InputLabel>
 												<ButtonGroup
-													className='active-cycle'
 													color='primary'
 													aria-label='outlined primary button group'
 												>
-													<Button>Quarterly</Button>
+													<Button className='active-cycle'>Quarterly</Button>
 												</ButtonGroup>
 											</FormControl>
 											<div className='due-date'>
@@ -415,40 +439,21 @@ export const AddObjective = (props) => {
 											)}
 										</Fragment>
 									) : (
-										<Fragment>
-											<AddKeyResult
-												handleDateChange={handleDateChange}
-												onSelectedUserOkr={onSelectedUser}
-												goal={goal}
-												addKeyDetail={addKeyDetail}
-												updateKeyDetail={updateKeyDetail}
-												{...props}
-												addKey={addKey}
-											/>
-										</Fragment>
-									)}
+											<Fragment>
+												<AddKeyResult
+													handleDateChange={handleDateChange}
+													onSelectedUserOkr={onSelectedUser}
+													goal={goal}
+													addKeyDetail={addKeyDetail}
+													updateKeyDetail={updateKeyDetail}
+													{...props}
+													addKey={addKey}
+												/>
+											</Fragment>
+										)}
 
 									<div className='okr-form-action'>
-										{addKey.type === 'addObjective' ? (
-											<Fragment>
-												<Button
-													disabled={addGoalsStatus === 'pending'}
-													className='submitBtn btn1'
-													color='primary'
-													onClick={(e) => submitRequest(e, 1)}
-												>
-													{'Save & Add Another'}
-												</Button>
-												<Button
-													disabled={addGoalsStatus === 'pending'}
-													className='btn5'
-													color='primary'
-													onClick={(e) => submitRequest(e, 2)}
-												>
-													{'Save & Exit'}
-												</Button>
-											</Fragment>
-										) : (
+										{addKey.type !== 'addObjective' ? (
 											<Fragment>
 												<Button
 													disabled={editGoalsStatus === 'pending'}
@@ -467,7 +472,26 @@ export const AddObjective = (props) => {
 													{'Cancel'}
 												</Button>
 											</Fragment>
-										)}
+										) : (
+												<Fragment>
+													<Button
+														disabled={addGoalsStatus === 'pending'}
+														className='submitBtn btn1'
+														color='primary'
+														onClick={(e) => submitRequest(e, 1)}
+													>
+														{'Save & Add Another'}
+													</Button>
+													<Button
+														disabled={addGoalsStatus === 'pending'}
+														className='btn5'
+														color='primary'
+														onClick={(e) => submitRequest(e, 2)}
+													>
+														{'Save & Exit'}
+													</Button>
+												</Fragment>
+											)}
 									</div>
 								</form>
 							</div>

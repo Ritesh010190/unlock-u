@@ -1,39 +1,42 @@
-import React, { Fragment, useState } from 'react';
-import { Slider, Typography } from '@material-ui/core'
+import React, { Fragment } from 'react';
+import { Slider, Typography } from '@material-ui/core';
+import { getOkrProgressDetails } from '../../config/utils';
 
 export default function OkrProgress(props) {
+	const { getPercent, color } = getOkrProgressDetails(props);
 
-    const handleSliderChange = (event, newValue) => {
-        const data = `goalKeyId=${props.id}&score=${newValue}`;
-        props.updateKrProgress(data);
+	const handleSliderChange = (event, newValue) => {
+		const data = `goalKeyId=${props.id}&score=${newValue}`;
+		props.updateKrProgress(data);
 
-        props.updateObjectiveSlider(props.okr, props.id, newValue);
-    };
-    return (
-        <Fragment>
-            <Typography>{props.value}%</Typography>
-            { props.type === 'okr' ? (
-                <Slider
-                    value={typeof props.value === 'number' ? props.value : 0}
-                    onChange={handleSliderChange}
-                    valueLabelDisplay="off"
-                    aria-label="Progress Slider"
-                    marks={false}
-                    step={10}
-                    disabled
-                />
-            ) : (
-                <Slider
-                    value={typeof props.value === 'number' ? props.value : 0}
-                    onChange={handleSliderChange}
-                    valueLabelDisplay="off"
-                    aria-label="Progress Slider"
-                    marks={false}
-                    step={10}
-                />
-
-            )}
-            {/* <Typography variant="body2">Not updated yet</Typography> */}
-        </Fragment>
-    );
+		props.updateObjectiveSlider(props.okr, props.id, newValue);
+	};
+	return (
+		<Fragment>
+			<Typography>{getPercent}%</Typography>
+			{props.type === 'okr' ? (
+				<Slider
+					value={typeof getPercent === 'number' ? getPercent : 0}
+					onChange={handleSliderChange}
+					valueLabelDisplay='off'
+					aria-label='Progress Slider'
+					marks={false}
+					step={10}
+					disabled
+					style={{ color }}
+				/>
+			) : (
+				<Slider
+					value={typeof getPercent === 'number' ? getPercent : 0}
+					onChange={handleSliderChange}
+					valueLabelDisplay='off'
+					aria-label='Progress Slider'
+					marks={false}
+					step={10}
+					style={{ color }}
+				/>
+			)}
+			{/* <Typography variant="body2">Not updated yet</Typography> */}
+		</Fragment>
+	);
 }

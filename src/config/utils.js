@@ -91,3 +91,27 @@ export const getQuarterStartEnd = () => {
 		diffInDays: diffInDays,
 	};
 };
+
+/** color coding */
+export const getOkrProgressDetails = (props) => {
+	const getPercent = Math.round(props.value);
+	const targetNotAchieved = 100 - getPercent;
+	const currentDate = new Date();
+	const dueDate = new Date(props.dueDate);
+	const Difference_In_Time = dueDate.getTime() - currentDate.getTime();
+	const Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
+	let timeLeft = Math.round((Difference_In_Days / 90) * 100);
+	timeLeft = Math.sign(timeLeft) === -1 ? 0 : timeLeft;
+	const deviation = targetNotAchieved - timeLeft;
+
+	let color = '';
+	if (deviation >= 20 && deviation <= 30) {
+		color = '#ffc200';
+	} else if (deviation > 30) {
+		color = '#ff2200';
+	} else if (deviation < 20) {
+		color = '#008000';
+	}
+
+	return { getPercent, targetNotAchieved, timeLeft, deviation, color };
+};

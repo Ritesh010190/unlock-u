@@ -38,11 +38,10 @@ export default function AddKeyResult(props) {
 	};
 
 	useEffect(() => {
-		if (addKey.type === 'editKey') {
+		if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
 			const keyDetail = goal.myGoalsDetails.find((item) => item.goalKeyId === addKey.id);
 			setKeyDetail({
 				...keyDetail,
-				selectedUser: [],
 			});
 		}
 	}, [addKey]);
@@ -78,7 +77,7 @@ export default function AddKeyResult(props) {
 		keyDescription: '',
 		score: 0,
 		dueDate: null,
-		contributors: [],
+		contributors: [...goal.contributors],
 		importedType: 0,
 		importedId: 0,
 		selectedUser: [...goal.selectedUser],
@@ -99,7 +98,7 @@ export default function AddKeyResult(props) {
 				selectedUser: allUser,
 				contributors: allUserIds,
 			}));
-			if (addKey.type === 'editKey') {
+			if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
 				props.updateKeyDetail(allUserIds, 'contributors');
 			}
 		}
@@ -119,7 +118,7 @@ export default function AddKeyResult(props) {
 			.filter((item) => item.employeeId !== employeeId)
 			.map((item) => item.employeeId);
 		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
-		if (addKey.type === 'editKey') {
+		if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
 			props.updateKeyDetail([...userIds], 'contributors');
 		}
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}`;
@@ -140,6 +139,26 @@ export default function AddKeyResult(props) {
 		</Box>
 	);
 
+	const KeyContributor = () => {
+		return (
+			<Fragment>
+				<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+					<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
+				</FormControl>
+				<div className='due-date'>
+					<DatePicker
+						value={keyDetail.dueDate}
+						handleDateChange={handleDateChange}
+						name={'endDate'}
+						maxDate={goal.endDate}
+						error={!errorObj.validDueDate && !keyDetail.dueDate}
+						helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
+					/>
+				</div>
+			</Fragment>
+		);
+	};
+
 	return (
 		<Fragment>
 			<div className='okr-objective'>
@@ -153,7 +172,7 @@ export default function AddKeyResult(props) {
 			</div>
 			{addKey.type === 'assignOkr' && (
 				<Fragment>
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '50%' }}>
+					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 						<AssignContributor
 							{...props}
 							goal={goal}
@@ -161,16 +180,14 @@ export default function AddKeyResult(props) {
 							removeUser={props.removeUser}
 						/>
 					</FormControl>
-					<FormControl variant='outlined' style={{ width: '50%' }}>
-						<div className='due-date' style={{ display: 'flex', justifyContent: 'center' }}>
-							<DatePicker
-								value={goal.endDate}
-								handleDateChange={props.handleDateChange}
-								name={'endDate'}
-								minDate={goal.startDate}
-							/>
-						</div>
-					</FormControl>
+					<div className='due-date'>
+						<DatePicker
+							value={goal.endDate}
+							handleDateChange={props.handleDateChange}
+							name={'endDate'}
+							minDate={goal.startDate}
+						/>
+					</div>
 				</Fragment>
 			)}
 			<div className='okr-keys'>
@@ -191,15 +208,24 @@ export default function AddKeyResult(props) {
 					<Collapse in={checked}>
 						<List>
 							{addKey.type !== 'editKey' &&
+								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails.map((item) => (
 									<ListItem key={item.keyId}>
 										<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
 									</ListItem>
 								))}
+							{addKey.type === 'assignKr' && (
+								<Fragment>
+									<ListItem key={keyDetail.goalKeyId}>
+										<ListItemText primary={keyDetail.keyDescription} secondary={getContributorAndDueDate(keyDetail)} />
+										<KeyContributor />
+									</ListItem>
+								</Fragment>
+							)}
 
-							{addKey.type !== 'assignOkr' && (
+							{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
 								<ListItem>
-									<form className='okr-form-fields' noValidate autoComplete='off'>
+									{addKey.type !== 'assignKr' && (
 										<TextField
 											className='key-result-name'
 											id='kr-name'
@@ -215,25 +241,8 @@ export default function AddKeyResult(props) {
 												keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''
 											}
 										/>
-										<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-											<AssignContributor
-												{...props}
-												goal={keyDetail}
-												onSelectedUser={onSelectedUser}
-												removeUser={removeUser}
-											/>
-										</FormControl>
-										<div className='due-date'>
-											<DatePicker
-												value={keyDetail.dueDate}
-												handleDateChange={handleDateChange}
-												name={'endDate'}
-												maxDate={goal.endDate}
-												error={!errorObj.validDueDate && !keyDetail.dueDate}
-												helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
-											/>
-										</div>
-									</form>
+									)}
+									<KeyContributor />
 								</ListItem>
 							)}
 

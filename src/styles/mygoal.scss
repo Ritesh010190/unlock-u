@@ -91,6 +91,9 @@
 }
 .okr-listing-head{
     padding: 0.5em 3%;
+    .MuiTypography-body1{
+        font-size: $textSize1;
+    }
     ul{
         padding:0;
             @include flex;            
@@ -187,6 +190,9 @@
                     }
                     .okr-objective{
                         padding-right:3em;
+                        .MuiTypography-body1{
+                            font-size: $textSize3;
+                        }
                     }
                 }   
             }
@@ -214,7 +220,7 @@
                                 content: '';
                                 position:absolute;
                                 left:4.675em;
-                                top:0.75em;
+                                top:0.65em;
                                 width: 0.75em;
                                 height:0.75em;
                                 @include border-radius(1em);
@@ -230,19 +236,21 @@
                     }
                 }
             }
+            
         }
     }
     .contributors{
         @include flex;
         align-items:center;
+        position:relative;
         .contributor-list{
             @include flex;
             align-items:center;
             margin: 0 0.5em;
             .MuiAvatarGroup-avatar{
                 border:none;
-                width: 2.25em;
-                height: 2.25em;
+                width: 30px;
+                height: 30px;
                 box-shadow: -1px 0px 2px rgba(0,0,0,0.1);
                 &:first-child{
                     z-index: 0!important;
@@ -250,13 +258,58 @@
                 &:nth-child(2){
                     z-index: 1!important;
                 }
-                &:last-child{
-                    width: 2em;
-                    height: 2em;
+                &.MuiAvatar-colorDefault{
+                    width: 24px;
+                    height: 24px;
                     background-color: $color1;
                     color: $backgroundColor1;
                     z-index: 2!important;
                 }
+            }
+        }
+        .contributor-details{
+            position: absolute;
+            left:0;
+            top:100%;
+            width: 260px;
+            max-height: 296px;
+            background: $backgroundColor1;
+            z-index:3;
+            box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+            border-radius: 0.5em;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            -webkit-transform: translateY(1em);
+            transform: translateY(1em);
+            transition: .5s all cubic-bezier(.785,.135,.15,.86);
+            ul{
+                display:block;
+                li{
+                   display:flex;
+                   padding: 0.5em 0.5em 0.5em 1em; 
+                }
+            }
+            .contributor-parent{
+                box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+            }
+            .contributor-child{
+                margin:1em 0.5em 1em 1em;
+                max-height: 210px;
+                overflow-y: auto;
+                ul{
+                    li{
+                        padding: 0.5em 0;
+                    }
+                }
+            }
+        }
+        &:hover{
+            .contributor-details{
+                opacity: 1;
+                visibility: visible;
+                -webkit-transform: translateY(0);
+                transform: translateY(0);
             }
         }
     }
@@ -277,7 +330,10 @@
         .MuiSlider-track{
             height: 6px;
             @include border-radius(6px);
-            background: $backgroundColor6;
+            //background: $backgroundColor6; // commented for color coding slider
+        }
+        .Mui-disabled{
+            display: none;
         }
         .MuiSlider-thumb{
             width: 14px;
@@ -369,7 +425,10 @@
         padding:0 7%;
       }
       .okr-objective{
-        padding-bottom: 0.5em;
+        padding-bottom: 1em;
+        .MuiTypography-body1{
+            font-size: $textSize3;
+        }
         .MuiTypography-body2{
           padding-bottom: 0.5em;
           display: block;
@@ -465,10 +524,15 @@
         }
         .MuiFormLabel-root{
           position: static;
-          font-size: $textSize3;
+          font-size: $textSize1;
           transform: unset;
           color:$color3;
-          padding-bottom: 1em;
+          padding-bottom: 0.5em;
+        }
+        .objective-name{
+            .MuiFormLabel-root{
+                font-size: $textSize3;
+            }
         }
         .rbt-input-main{
           width:100%;
@@ -523,9 +587,7 @@
                 &:hover{
                   background: $color1Light1;
                 }
-            }
-            .active-cycle{
-                button{
+                &.active-cycle{
                     background: $color1Light1;
                 }
             }
@@ -587,7 +649,9 @@
                             display:none;
                         }
                         .MuiAvatar-root{
-                            margin-right:0.5em;
+                            margin:2px 0.5em 2px 2px;
+                            width: 30px;
+                            height: 30px;
                         }
                         button{
                             min-width:auto;
@@ -666,6 +730,9 @@
         .okr-objective{
             @include flex;
             align-items: inherit;
+            .MuiTypography-body1{
+                font-size: $textSize3;
+            }
             .MuiFormControlLabel-root{
                 margin-right:0.5em;
             }
@@ -682,8 +749,7 @@
     }
     .import-keys-list{
         position: relative;
-        padding-top: 0.35em;
-        margin-top: -0.35em;
+        padding-top: 0.5em;
         &:before{
             content: '';
             position: absolute;
@@ -695,12 +761,12 @@
             border-radius: .25em;
         }
         ul{
-            padding: 0.75em 0 0;
+            padding: 0.75em 0;
             &::before {
                 content: '';
                 position: absolute;
                 left: 2.975em;
-                top: 1.5em;
+                top: 1.2em;
                 width: 0.75em;
                 height: 0.75em;
                 border-radius: 1em;
@@ -720,3 +786,7 @@
         }
     }
   }
+
+.newly-highlighted {
+    background-color: #FFF5EF !important;
+    }

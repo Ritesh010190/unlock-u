@@ -21,11 +21,13 @@ import {
 	FilterIcon,
 	ArrowIcon,
 	DownArrowIcon,
+	LockIcon,
 } from '../../config/svg/MyGoalSvg';
 import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
 import { ImportObjective } from './ImportObjective';
 import OkrFilter from './OkrFilter';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 const OkrItemLists = (props) => {
 	return (
@@ -83,13 +85,14 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult, listOkrSuccess, openKeyResult, addGoalsStatus } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const { listOkrResult, listOkrSuccess, openKeyResult, sendUnlockRequest } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,
 		createObjective: false,
 		importObjective: false,
 	});
+
 	useEffect(() => {
 		if (openKeyResult.open) {
 			setDrawer({ ...drawer, createObjective: true });
@@ -118,6 +121,9 @@ export default function MyGoalHead(props) {
 	};
 
 	const openDrawer = (e, type) => {
+		const maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0);
+		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		closePopup();
 		if (type === 'alignObjective') {
 			setDrawer({
 				alignObjective: true,
@@ -180,7 +186,7 @@ export default function MyGoalHead(props) {
 									<Link onClick={props.expandAllObjective}>
 										{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
 									</Link>
-									{/* <Button onClick={() => props.filterList('progress', 19, 60)} className='filter-btn' color='primary'>
+									{/* <Button className='filter-btn' color='primary' onClick={props.filterList}>
 										<FilterIcon />
 									</Button> */}
 									<OkrFilter />
@@ -189,18 +195,25 @@ export default function MyGoalHead(props) {
 						</div>
 					)}
 					<div className='goal-head-action'>
+						{listOkrResult.isLocked && (
+							<Button class='download-btn' onClick={sendUnlockRequest}>
+								<LockIcon />
+							</Button>
+						)}
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button>
-						<Button
-							aria-describedby={id}
-							className={open ? 'add-btn active' : 'add-btn'}
-							color='primary'
-							ref={anchorRef}
-							onClick={handleToggle}
-						>
-							<AddIcon />
-						</Button>
+						{listOkrResult.isLocked && (
+							<Button
+								aria-describedby={id}
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								ref={anchorRef}
+								onClick={handleToggle}
+							>
+								<AddIcon />
+							</Button>
+						)}
 						<Popper
 							className='my-goal-actions'
 							id={id}
@@ -221,16 +234,31 @@ export default function MyGoalHead(props) {
 				</div>
 			)}
 
-			{drawer.alignObjective && <AlignObjective handleDrawerClose={handleDrawerClose} {...props} />}
+			{drawer.alignObjective && (
+				<AlignObjective
+					fetchOkr={props.fetchOkr}
+					openDrawer={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					{...props}
+				/>
+			)}
 			{drawer.createObjective && (
 				<AddObjective
 					fetchOkr={props.fetchOkr}
 					handleDrawerClose={handleDrawerClose}
 					addKey={openKeyResult}
+					openDrawer={openDrawer}
 					{...props}
 				/>
 			)}
-			{drawer.importObjective && <ImportObjective handleDrawerClose={handleDrawerClose} {...props} />}
+			{drawer.importObjective && (
+				<ImportObjective
+					fetchOkr={props.fetchOkr}
+					openDrawer={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 }

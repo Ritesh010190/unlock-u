@@ -20,8 +20,12 @@ export default function Contributors(props) {
 			{contributors && (
 				<AvatarGroup max={3} className='contributor-list'>
 					{contributors.map((item) =>
-						item.imagePath ? (
-							<Avatar key={`contributor${item.employeeId}`} lt={`${item.firstName} item.lastName`} src={item.imagePath ? item.imagePath : ''} />
+						item && item.imagePath ? (
+							<Avatar
+								key={`contributor${item.employeeId}`}
+								alt={`${item.firstName} item.lastName`}
+								src={item.imagePath ? item.imagePath : ''}
+							/>
 						) : (
 							<Avatar key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
 						)
