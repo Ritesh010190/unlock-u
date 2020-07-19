@@ -308,6 +308,7 @@
             }
         }
         .contributors-avatar-group{
+            @include flex;
             &:hover{
                 .contributor-details{
                     opacity: 1;
