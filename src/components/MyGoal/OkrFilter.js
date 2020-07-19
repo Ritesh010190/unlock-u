@@ -19,15 +19,11 @@ export default function OkrFilter() {
 	const anchorRef = useRef(null);
 
 	const handleToggleFilter = (event) => {
-		// e.preventDefault();
-		// e.stopPropagation();
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
 	};
 
 	const handleClose = (event) => {
-		// event.preventDefault();
-		// event.stopPropagation();
 		setAnchorEl(null);
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
@@ -48,6 +44,7 @@ export default function OkrFilter() {
 				}}
 				anchorEl={anchorEl}
 				transition
+				placement='bottom-start'
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
