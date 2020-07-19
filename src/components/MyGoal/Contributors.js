@@ -17,7 +17,7 @@ export default function Contributors(props) {
 						className='contributor-owner'
 					></Avatar>
 				) : (
-					<Avatar key={`contributor${okr.employeeId}`}>{getUserName(okr)}</Avatar>
+					<Avatar key={`contributor${okr.employeeId}`}>{okr ? getUserName(okr) : ''}</Avatar>
 				))}
 			{contributors && (
 				<AvatarGroup max={3} className='contributor-list'>
@@ -34,7 +34,7 @@ export default function Contributors(props) {
 					)}
 				</AvatarGroup>
 			)}
-			<ContributorsList okr={okr} contributors={okr.contributors} />
+			{okr && <ContributorsList okr={okr} contributors={okr ? okr.contributors : []} />}
 		</div>
 	);
 }

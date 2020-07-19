@@ -3,7 +3,7 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import DateFnsUtils from '@date-io/date-fns';
 
 export default function DatePicker(props) {
-	const { value, handleDateChange, name, minDate, maxDate, error, helperText } = props;
+	const { value, handleDateChange, name, minDate, maxDate, error, helperText, format } = props;
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
@@ -11,7 +11,7 @@ export default function DatePicker(props) {
 				disableToolbar
 				autoOk
 				variant='inline'
-				format='MM/dd/yyyy'
+				format={format}
 				id='end-date'
 				label='Due Date'
 				value={value ? value : null}

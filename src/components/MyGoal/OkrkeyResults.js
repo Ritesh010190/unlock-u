@@ -27,6 +27,7 @@ export default function AddKeyResult(props) {
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 
 	const handleDateChange = (date) => {
+		setErrorObj(() => ({ validKey: true, validDueDate: true }));
 		setKeyDetail({ ...keyDetail, dueDate: formatDate(date) });
 		if (addKey.type === 'editKey') {
 			props.updateKeyDetail(formatDate(date), 'dueDate');
@@ -50,7 +51,7 @@ export default function AddKeyResult(props) {
 		e.preventDefault();
 		if (keyDetail.keyDescription.trim() === '') {
 			setErrorObj({ validDueDate: true, validKey: false });
-		} else if (!keyDetail.dueDate) {
+		} else if (!keyDetail.dueDate || keyDetail.dueDate === 'Invalid date') {
 			setErrorObj({ validKey: true, validDueDate: false });
 		} else {
 			await props.addKeyDetail(keyDetail);
@@ -84,13 +85,10 @@ export default function AddKeyResult(props) {
 	});
 
 	const onSelectedUser = (selected) => {
-		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		// const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		const isExistInKey =
-			goal.myGoalsDetails &&
-			goal.myGoalsDetails.find(
-				(item) => item.selectedUser && item.selectedUser.find((user) => user.employeeId === selected[0].employeeId)
-			);
-		if (selected.length > 0 && !isExist && !isExistInKey) {
+			keyDetail.selectedUser && keyDetail.selectedUser.find((user) => user.employeeId === selected[0].employeeId);
+		if (selected.length > 0 && !isExistInKey) {
 			const allUser = [...keyDetail.selectedUser, { ...keyDetail.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => item.employeeId);
 			setKeyDetail(() => ({
@@ -149,10 +147,11 @@ export default function AddKeyResult(props) {
 					<DatePicker
 						value={keyDetail.dueDate}
 						handleDateChange={handleDateChange}
+						format='MMMM d'
 						name={'endDate'}
 						maxDate={goal.endDate}
-						error={!errorObj.validDueDate && !keyDetail.dueDate}
-						helperText={!errorObj.validDueDate && !keyDetail.dueDate ? 'Please enter due date' : ''}
+						error={!errorObj.validDueDate}
+						helperText={!errorObj.validDueDate ? 'Please enter due date' : ''}
 					/>
 				</div>
 			</Fragment>
