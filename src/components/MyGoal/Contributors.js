@@ -1,15 +1,15 @@
 import React, { Fragment } from 'react';
 import { Avatar, Button } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName } from '../../config/utils';
+import ContributorsList from './ContributorsList';
 
 export default function Contributors(props) {
 	const { type, contributors } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	return (
-		<Fragment>
+		<div className="contributors-avatar-group">
 			{type === 'list' && (
 				<Avatar
 					alt={`${userDetail.firstName} userDetail.lastName`}
@@ -27,16 +27,12 @@ export default function Contributors(props) {
 								src={item.imagePath ? item.imagePath : ''}
 							/>
 						) : (
-							<Avatar key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
-						)
+								<Avatar key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
+							)
 					)}
 				</AvatarGroup>
 			)}
-			{(type === 'list' || type === 'key') && (
-				<Button className='add-btn2'>
-					<ContributorAddIcon />
-				</Button>
-			)}
-		</Fragment>
+			<ContributorsList okr={okr} contributors={okr.contributors} />
+		</div>
 	);
 }
