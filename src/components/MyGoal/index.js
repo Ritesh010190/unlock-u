@@ -374,7 +374,7 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
-											<Contributors type='list' contributors={okr.contributors} />
+											<Contributors type='list' okr={okr} contributors={okr.contributors} />
 											<ContributorsList okr={okr} contributors={okr.contributors} />
 										</div>
 									</ListItem>
@@ -404,7 +404,7 @@ export default function MyGoal(props) {
 												userDetail={userDetail}
 												handleDeleteObjective={handleDeleteObjective}
 												openAddKeyResult={openAddKeyResult}
-												isLocked={props.listOkrResult.isLocked}
+												isLocked={!props.listOkrResult.isLocked}
 											/>
 										</div>
 									</ListItem>
@@ -427,7 +427,7 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
-													<Contributors type='key' contributors={item.contributors} />
+													<Contributors type='key' okr={okr} contributors={item.contributors} />
 													<ContributorsList okr={okr} contributors={item.contributors} />
 												</div>
 											</ListItem>
@@ -456,7 +456,7 @@ export default function MyGoal(props) {
 														userDetail={userDetail}
 														handleDeleteObjective={handleDeleteObjective}
 														openAddKeyResult={openAddKeyResult}
-														isLocked={props.listOkrResult.isLocked}
+														isLocked={!props.listOkrResult.isLocked}
 													/>
 												</div>
 											</ListItem>
