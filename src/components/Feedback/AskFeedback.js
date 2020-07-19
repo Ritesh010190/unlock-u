@@ -16,12 +16,15 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
+import AlertDialog from '../Common/Dialog';
 
 export default function AskFeedback(props) {
 	const { isAskFeedback, objective, type, id, requestOneOnOne, askFeedbackStatus, giveFeedbackStatus } = props;
 	const { objectiveName, myGoalsDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
+	const [modalOpen, setModalOpen] = useState(false);
+
 	const [formData, setFormData] = useState({
 		message:
 			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
@@ -76,7 +79,7 @@ export default function AskFeedback(props) {
 				message: '',
 				submit: false,
 			});
-			props.handleFeedbackClose(event);
+			props.handleDrawerConfirmation(event);
 		} else {
 			if (formData.message.trim() !== '') {
 				feedbackRequest(event);
@@ -138,99 +141,105 @@ export default function AskFeedback(props) {
 	};
 
 	return (
-		<div className='okr-drawer-area' onClick={handleEvent}>
-			<div className='drawer-head'>
-				{!requestOneOnOne ? (
-					<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
-				) : (
-					<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+		<Fragment>
+			<div className='okr-drawer-area' onClick={handleEvent}>
+				<div className='drawer-head'>
+					{!requestOneOnOne ? (
+						<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
+					) : (
+						<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+					)}
+				</div>
+				{loader && (
+					<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
 				)}
-			</div>
-			{loader && (
-				<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
-			)}
-			<div className='okr-drawer-content' id='custom-scroll'>
-				<div className='okr-drawer-content-inner'>
-					<div className='okr-objective'>
-						<Typography variant='body2' component='span'>
-							{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
-						</Typography>
-						<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
-					</div>
-					<div className='okr-keys'>
-						{type === 'okr' ? (
-							<Fragment>
-								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${myGoalsDetails ? myGoalsDetails.length : 0} Keys Result(s)`} <FeedbackRightArrow />
-								</Button>
-								<Collapse in={checked}>
-									<List>
-										{myGoalsDetails &&
-											myGoalsDetails.map((item) => (
-												<ListItem key={`krDesc${item.goalKeyId}`}>
-													<ListItemText primary={item.keyDesc} />
-												</ListItem>
-											))}
-									</List>
-								</Collapse>
-							</Fragment>
-						) : (
-							<List>
-								<ListItem>
-									<ListItemText
-										className='active-key'
-										primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
-									/>
-								</ListItem>
-							</List>
-						)}
-					</div>
-					<div className='okr-drawer-form-area'>
-						<form className='okr-form-fields' noValidate autoComplete='off'>
-							{(isAskFeedback || requestOneOnOne) && (
-								<FormControl className='feedback-employee-search' variant='outlined'>
-									<InputLabel shrink for='ask-feedback-from' margin={10}>
-										{isAskFeedback ? 'Who are you asking feedback from?' : 'With whom you want to set 1 to 1?'}
-									</InputLabel>
-									<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-									{!formData.selectedUser && formData.submit ? (
-										<Typography variant='caption' color='error'>
-											{'Please select employee'}
-										</Typography>
-									) : (
-										''
-									)}
-								</FormControl>
+				<div className='okr-drawer-content' id='custom-scroll'>
+					<div className='okr-drawer-content-inner'>
+						<div className='okr-objective'>
+							<Typography variant='body2' component='span'>
+								{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
+							</Typography>
+							<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
+						</div>
+						<div className='okr-keys'>
+							{type === 'okr' ? (
+								<Fragment>
+									<Button
+										variant='contained'
+										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+										onClick={handleChange}
+									>
+										{`${myGoalsDetails ? myGoalsDetails.length : 0} Keys Result(s)`} <FeedbackRightArrow />
+									</Button>
+									<Collapse in={checked}>
+										<List>
+											{myGoalsDetails &&
+												myGoalsDetails.map((item) => (
+													<ListItem key={`krDesc${item.goalKeyId}`}>
+														<ListItemText primary={item.keyDesc} />
+													</ListItem>
+												))}
+										</List>
+									</Collapse>
+								</Fragment>
+							) : (
+								<List>
+									<ListItem>
+										<ListItemText
+											className='active-key'
+											primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
+										/>
+									</ListItem>
+								</List>
 							)}
-							<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-								<TextField
-									id='standard-multiline-static'
-									label='Message'
-									multiline
-									rows={4}
-									placeholder='Type your message here'
-									value={formData.message}
-									onFocus={handleEvent}
-									onChange={setMessageValue}
-									error={formData.submit && formData.message.trim() === ''}
-									helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
-								/>
-							</FormControl>
-							<div className='okr-form-action feedback-action'>
-								<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
-									Send
-								</Button>
-								<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-									Cancel
-								</Button>
-								{/** <Button className='request-btn btn4' color='primary'>
+						</div>
+						<div className='okr-drawer-form-area'>
+							<form className='okr-form-fields' noValidate autoComplete='off'>
+								{(isAskFeedback || requestOneOnOne) && (
+									<FormControl className='feedback-employee-search' variant='outlined'>
+										<InputLabel shrink for='ask-feedback-from' margin={10}>
+											{isAskFeedback ? 'Who are you asking feedback from?' : 'With whom you want to set 1 to 1?'}
+										</InputLabel>
+										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+										{!formData.selectedUser && formData.submit ? (
+											<Typography variant='caption' color='error'>
+												{'Please select employee'}
+											</Typography>
+										) : (
+											''
+										)}
+									</FormControl>
+								)}
+								<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+									<TextField
+										id='standard-multiline-static'
+										label='Message'
+										multiline
+										rows={4}
+										placeholder='Type your message here'
+										value={formData.message}
+										onFocus={handleEvent}
+										onChange={setMessageValue}
+										error={formData.submit && formData.message.trim() === ''}
+										helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
+									/>
+								</FormControl>
+								<div className='okr-form-action feedback-action'>
+									<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+										Send
+									</Button>
+									<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+										Cancel
+									</Button>
+									{/** <Button className='request-btn btn4' color='primary'>
 								Request 1:1
 							</Button> **/}
-							</div>
-						</form>
+								</div>
+							</form>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
+		</Fragment>
 	);
 }

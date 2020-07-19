@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { FilterIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
 
-export default function OkrFilter() {
+export default function OkrFilter(props) {
 	const [openFilter, setOpenFilter] = useState(false);
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const anchorRef = useRef(null);
@@ -37,21 +37,41 @@ export default function OkrFilter() {
 			</Button>
 			<div className="filter-chip">
 				<List>
-					<ListItem>
-						<Typography>Organizational</Typography>
-						<Button className='cancel-btn'>
-							<CancelIcon />
-						</Button>
-					</ListItem>
-					<ListItem>
-						<Typography>In Progress</Typography>
-						<Button className='cancel-btn'>
-							<CancelIcon />
-						</Button>
-					</ListItem>
-					<ListItem className="clear-all">
-						<Typography>Clear All</Typography>
-					</ListItem>
+					{
+						props.filterCondition.type
+							.filter(item => item.checked)
+							.map((item) => (
+							<ListItem>
+								<Typography>{item.objectiveName}</Typography>
+								<Button className='cancel-btn'>
+									<CancelIcon 
+										// onClick={props.uncheckFilterCondition('type', item)}
+									/>
+								</Button>
+							</ListItem>
+						)
+					)}
+					{
+						props.filterCondition.score
+							.filter(item => item.checked)
+							.map((item) => (
+							<ListItem>
+								<Typography>{item.statusName}</Typography>
+								<Button className='cancel-btn'>
+									<CancelIcon 
+										// onClick={props.uncheckFilterCondition('score', item)}
+									/>
+								</Button>
+							</ListItem>
+						)
+					)}
+
+					{ ( props.filterCondition.score.filter(item => item.checked).length > 0 ||
+						props.filterCondition.type.filter(item => item.checked).length > 0 ) &&
+						<ListItem className="clear-all">
+							<Typography>Clear All</Typography>
+						</ListItem>
+					}
 				</List>
 			</div>
 			<Popper
@@ -73,32 +93,21 @@ export default function OkrFilter() {
 									<div className='okr-type-filter'>
 										<Typography variant='body2'>By Type:</Typography>
 										<List>
-											<ListItem>
-												<FormControlLabel
-													control={<Checkbox id='organizational' color='primary' />}
-													label='Organizational'
-												/>
-											</ListItem>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id='private' color='primary' />} label='Private' />
-											</ListItem>
+											{props.filterCondition.type.map((item) => (
+												<ListItem>
+													<FormControlLabel control={<Checkbox id={`type${item.id}`} checked={item.checked} color='primary' onClick={(e) => props.filterList(e, 'type', item)}/>} label={item.objectiveName} />
+												</ListItem>  
+											))}    
 										</List>
 									</div>
 									<div className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
-											<ListItem className="not-started">
-												<FormControlLabel control={<Checkbox id='not-started' color='primary' />} label='Not Started' />
-											</ListItem>
-											<ListItem className="at-risk">
-												<FormControlLabel control={<Checkbox id='at-risk' color='primary' />} label='At Risk' />
-											</ListItem>
-											<ListItem className="in-progress">
-												<FormControlLabel control={<Checkbox id='in-progress' color='primary' />} label='In Progress' />
-											</ListItem>
-											<ListItem className="completed">
-												<FormControlLabel control={<Checkbox id='completed' color='primary' />} label='Completed' />
-											</ListItem>
+											{props.filterCondition.score.map((item) => (
+												<ListItem>
+													<FormControlLabel control={<Checkbox id={`score${item.id}`} checked={item.checked} color='primary' onClick={(e) => props.filterList(e, 'score', item)}  />} label={item.statusName} />
+												</ListItem>
+											))}
 										</List>
 									</div>
 								</Fragment>

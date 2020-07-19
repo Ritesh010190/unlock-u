@@ -207,6 +207,18 @@ export default function Feedback(props) {
 		setModalOpen(false);
 	};
 
+	const handleDrawerConfirmation = (event) => {
+		setModalOpen(true);
+	};
+
+	const handleWaringCloseModal = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			handleFeedbackClose(e);
+		}
+		setModalOpen(false);
+	};
+
 	const { t } = useTranslation();
 
 	return (
@@ -225,7 +237,7 @@ export default function Feedback(props) {
 			/>
 
 			<Drawer className='okr-drawer' anchor='right' open={openAskFeedback}>
-				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -233,10 +245,11 @@ export default function Feedback(props) {
 					requestOneOnOne={false}
 					{...props}
 					handleFeedbackClose={handleFeedbackClose}
+					handleDrawerConfirmation={handleDrawerConfirmation}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openGiveFeedback}>
-				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -244,10 +257,11 @@ export default function Feedback(props) {
 					requestOneOnOne={false}
 					{...props}
 					handleFeedbackClose={handleFeedbackClose}
+					handleDrawerConfirmation={handleDrawerConfirmation}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>
-				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<AskFeedback
@@ -256,16 +270,18 @@ export default function Feedback(props) {
 					{...props}
 					handleFeedbackClose={handleFeedbackClose}
 					handleRequestOnToOne={handleRequestOnToOne}
+					handleDrawerConfirmation={handleDrawerConfirmation}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openViewFeedback}>
-				<IconButton className='drawer-close-btn' onClick={handleFeedbackClose}>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<ViewFeedback
 					{...props}
 					handleFeedbackClose={handleFeedbackClose}
 					handleRequestOnToOne={handleRequestOnToOne}
+					handleDrawerConfirmation={handleDrawerConfirmation}
 				/>
 			</Drawer>
 
@@ -274,6 +290,14 @@ export default function Feedback(props) {
 					module='oneToOne'
 					message={t('requestOnToOneMsg')}
 					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
+			)}
+			{modalOpen && (
+				<AlertDialog
+					module='mygoal'
+					message={'You have unsaved items. Are you sure you want cancel it?'}
+					handleCloseModal={handleWaringCloseModal}
 					modalOpen={modalOpen}
 				/>
 			)}

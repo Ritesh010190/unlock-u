@@ -34,7 +34,7 @@ export const AddObjective = (props) => {
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-
+	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
 	const staticData = {
 		year: selectedYear,
 		objectiveId: 0,
@@ -44,8 +44,8 @@ export const AddObjective = (props) => {
 		objectiveName: '',
 		objectiveDescription: '',
 		objectiveCycleId: cycleId,
-		startDate: null,
-		endDate: null,
+		startDate: formatDate(new Date()),
+		endDate: formatDate(cycleEndDate),
 		importedType: 0,
 		importedId: 0,
 		contributors: [],
@@ -66,7 +66,7 @@ export const AddObjective = (props) => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
 			setLoader(false);
 			if (checkSaveType === 2) {
-				props.handleDrawerClose();
+				props.handleDrawerClose('', addGoalsStatus);
 			}
 			if (addGoalsStatus === 'success') {
 				resetData();
@@ -82,7 +82,6 @@ export const AddObjective = (props) => {
 			resetData();
 			props.handleDrawerClose('', editGoalsStatus);
 			setLoader(false);
-			props.updateStatus();
 		} else if (editGoalsStatus === 'error') {
 			setLoader(false);
 			enqueueSnackbar('Error edited adding Goal', { variant: 'error', autoHideDuration: 3000 });
@@ -127,7 +126,7 @@ export const AddObjective = (props) => {
 	}, [addKey]);
 
 	const handleDateChange = (date, name) => {
-		setGoal({ ...goal, [name]: formatDate(date) });
+		setGoal({ ...goal, [name]: date ? formatDate(date) : null });
 	};
 
 	const handleLinkChange = (event) => {
@@ -211,11 +210,18 @@ export const AddObjective = (props) => {
 	};
 
 	const showAddKeyResult = (showKey) => {
-		if (goal.objectiveName !== '' && goal.startDate && goal.endDate) {
+		if (
+			goal.objectiveName &&
+			goal.startDate &&
+			goal.startDate !== 'Invalid date' &&
+			goal.endDate &&
+			goal.endDate !== 'Invalid date'
+		) {
 			setShowKeyResult(showKey);
-		} else {
-			setIsFormSubmit(true);
 		}
+		//  else {
+		// 			setIsFormSubmit(true);
+		// 		}
 	};
 
 	const addKeyDetail = (detail) => {
@@ -260,6 +266,10 @@ export const AddObjective = (props) => {
 				...goal,
 				selectedUser: allUser,
 				contributors: allUserIds,
+				myGoalsDetails: goal.myGoalsDetails.map((item) => {
+					item.contributors = [...new Set([...item.contributors, ...allUserIds])];
+					return item;
+				}),
 			}));
 		}
 	};
@@ -267,7 +277,16 @@ export const AddObjective = (props) => {
 	const removeUser = async ({ employeeId }) => {
 		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
-		setGoal({ ...goal, selectedUser: user, contributors: [...userIds.map((item) => item.employeeId)] });
+		const goalDetails = goal.myGoalsDetails.map((item) => {
+			item.contributors = item.contributors.filter((item) => item !== employeeId);
+			return item;
+		});
+		setGoal({
+			...goal,
+			selectedUser: user,
+			contributors: [...userIds.map((item) => item.employeeId)],
+			myGoalsDetails: goalDetails,
+		});
 		if (goal.goalObjectiveId) {
 			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
 			const resp = await props.deleteContributor(data);
@@ -285,7 +304,8 @@ export const AddObjective = (props) => {
 			setShowKeyResult(!showKeyResult);
 		}
 	};
-	console.log(addKey);
+	console.log(addKey, goal);
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -388,14 +408,15 @@ export const AddObjective = (props) => {
 														format='MM/dd/yyyy'
 														id='start-date'
 														label='Start Date'
-														value={goal.startDate ? goal.startDate : null}
+														value={goal.startDate ? goal.startDate : new Date()}
 														onChange={(e) => handleDateChange(e, 'startDate')}
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
 														disablePast
-														error={isFormSubmit && !goal.startDate}
-														helperText={isFormSubmit && !goal.startDate ? 'Please enter start date' : ''}
+														minDate={new Date()}
+														invalidDateMessage={'Please enter valid Start Date'}
+														minDateMessage={'Start Date should not be before current Date'}
 													/>
 													<KeyboardDatePicker
 														disablePast
@@ -405,14 +426,16 @@ export const AddObjective = (props) => {
 														format='MM/dd/yyyy'
 														id='end-date'
 														label='End Date'
-														value={goal.endDate ? goal.endDate : null}
+														value={goal.endDate ? goal.endDate : cycleEndDate}
 														onChange={(e) => handleDateChange(e, 'endDate')}
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
 														minDate={goal.startDate}
-														error={isFormSubmit && !goal.endDate}
-														helperText={isFormSubmit && !goal.endDate ? 'Please enter end date' : ''}
+														maxDate={cycleEndDate}
+														invalidDateMessage={'Please enter valid End Date'}
+														minDateMessage={'End Date should not be before Start Date'}
+														maxDateMessage={'End Date should not be after Cycle End Date'}
 													/>
 												</MuiPickersUtilsProvider>
 											</div>
