@@ -20,7 +20,6 @@ import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
 import Contributors from './Contributors';
-import ContributorsList from './ContributorsList';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
@@ -375,7 +374,9 @@ export default function MyGoal(props) {
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
 											<Contributors type='list' okr={okr} contributors={okr.contributors} />
-											<ContributorsList okr={okr} contributors={okr.contributors} />
+											<Button className='add-btn2'>
+												<ContributorAddIcon />
+											</Button>
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -427,8 +428,10 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
-													<Contributors type='key' okr={okr} contributors={item.contributors} />
-													<ContributorsList okr={okr} contributors={item.contributors} />
+													<Contributors okr={okr} type='key' contributors={item.contributors} />
+													<Button className='add-btn2'>
+														<ContributorAddIcon />
+													</Button>
 												</div>
 											</ListItem>
 											<ListItem className='okr-col3'>

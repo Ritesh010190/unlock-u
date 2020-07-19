@@ -1,22 +1,24 @@
-import React, { Fragment } from 'react';
-import { Avatar, Button } from '@material-ui/core';
+import React from 'react';
+import { Avatar } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
-import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName } from '../../config/utils';
+import ContributorsList from './ContributorsList';
 
 export default function Contributors(props) {
-	const { type, contributors } = props;
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const { type, contributors, okr } = props;
+
 	return (
-		<Fragment>
-			{type === 'list' && (
-				<Avatar
-					alt={`${userDetail.firstName} userDetail.lastName`}
-					src={userDetail.imagePath ? userDetail.imagePath : ''}
-					className='contributor-owner'
-				></Avatar>
-			)}
+		<div className='contributors-avatar-group'>
+			{type === 'list' &&
+				(okr && okr.imagePath ? (
+					<Avatar
+						alt={`${okr.firstName} okr.lastName`}
+						src={okr.imagePath ? okr.imagePath : ''}
+						className='contributor-owner'
+					></Avatar>
+				) : (
+					<Avatar key={`contributor${okr.employeeId}`}>{getUserName(okr)}</Avatar>
+				))}
 			{contributors && (
 				<AvatarGroup max={3} className='contributor-list'>
 					{contributors.map((item) =>
@@ -32,11 +34,7 @@ export default function Contributors(props) {
 					)}
 				</AvatarGroup>
 			)}
-			{(type === 'list' || type === 'key') && (
-				<Button className='add-btn2'>
-					<ContributorAddIcon />
-				</Button>
-			)}
-		</Fragment>
+			<ContributorsList okr={okr} contributors={okr.contributors} />
+		</div>
 	);
 }
