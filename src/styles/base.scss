@@ -217,11 +217,10 @@ body {
   }
   .MuiCheckbox-root{
     svg{
-      width:1em;
-        height:1em;
+      width:20px;
+        height:20px;
       path{        
         fill: $color2;
-        stroke-linejoin: round;
       }
     }
     &.Mui-checked{
