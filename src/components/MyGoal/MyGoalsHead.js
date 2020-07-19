@@ -147,8 +147,11 @@ export default function MyGoalHead(props) {
 		}
 	};
 
-	const handleDrawerClose = (e) => {
+	const handleDrawerClose = (e, status) => {
 		props.openAddKeyResult(e, false, '', '');
+		if (status === 'success') {
+			props.fetchOkr();
+		}
 		setDrawer({
 			alignObjective: false,
 			createObjective: false,
@@ -189,21 +192,24 @@ export default function MyGoalHead(props) {
 									{/* <Button className='filter-btn' color='primary' onClick={props.filterList}>
 										<FilterIcon />
 									</Button> */}
-									<OkrFilter {...props} filterList={props.filterList} />
+									<OkrFilter {...props} 
+										// uncheckFilterCondition={props.uncheckFilterCondition}
+										filterCondition={props.filterCondition} 
+										filterList={props.filterList} />
 								</div>
 							</Fragment>
 						</div>
 					)}
 					<div className='goal-head-action'>
 						{listOkrResult.isLocked && (
-							<Button class='download-btn' onClick={sendUnlockRequest}>
+							<Button className='download-btn' onClick={sendUnlockRequest}>
 								<LockIcon />
 							</Button>
 						)}
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button>
-						{listOkrResult.isLocked && (
+						{!listOkrResult.isLocked && (
 							<Button
 								aria-describedby={id}
 								className={open ? 'add-btn active' : 'add-btn'}

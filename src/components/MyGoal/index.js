@@ -8,6 +8,7 @@ import {
 	ListItem,
 	ListItemText,
 	Collapse,
+	Tooltip,
 } from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -16,7 +17,6 @@ import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
 import Contributors from './Contributors';
-import ContributorsList from './ContributorsList';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
@@ -90,7 +90,6 @@ export default function MyGoal(props) {
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
 			enqueueSnackbar('Goal added successfully', { variant: 'success', autoHideDuration: 3000 });
-			fetchOkr();
 		} else if (addGoalsStatus === 'error') {
 			enqueueSnackbar('Error while adding Goal', { variant: 'error', autoHideDuration: 3000 });
 		}
@@ -211,6 +210,7 @@ export default function MyGoal(props) {
 			} else if (modalProps.unlockRequest) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				try {
+					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
 						enqueueSnackbar(`Unlock request raised successfully`, { variant: 'success', autoHideDuration: 5000 });
@@ -252,46 +252,112 @@ export default function MyGoal(props) {
 
 	
 	const [filterCondition, setFilterCondition] = useState({
-		score: [],
-		private: []
+		score: [{
+			"id": 1,
+			"statusName": "Not Started",
+			"description": "Not Started",
+			"minPercentage": 0,
+			"maxPercentage": 0,
+			"checked": true
+		  },
+		  {
+			"id": 2,
+			"statusName": "In Progress",
+			"description": "In Progress",
+			"minPercentage": 20,
+			"maxPercentage": 30,
+			"checked": false
+		  },
+		  {
+			"id": 3,
+			"statusName": "At Risk",
+			"description": "At Risk",
+			"minPercentage": 40,
+			"maxPercentage": 90,
+			"checked": false
+		  },
+		  {
+			"id": 4,
+			"statusName": "Completed",
+			"description": "Completed",
+			"minPercentage": 100,
+			"maxPercentage": 100,
+			"checked": false
+		  }],
+		type: [{
+			"id": 1,
+			"objectiveName": "Oraganizational",
+			"checked": false
+		  },
+		  {
+			"id": 2,
+			"objectiveName": "Private",
+			"checked": false
+		  }]
 	});
 	const filterList = (event, type, obj) => {
+		event.stopPropagation();
 		if (event.target.checked ) {
 			if ( type === 'score') {
-				console.log('before', filterCondition);
-				let newScore = filterCondition.score.push({id: obj.id, name: obj.statusName, min: obj.minPercentage, max: obj.maxPercentage });
-				setFilterCondition({...filterCondition, score: newScore});
-			} else if (type === 'isPrivate') {
-				console.log('before', filterCondition);
-				let newPrivate = filterCondition.private.push({id: obj.id, name: obj.objectiveName, value: true });
-				setFilterCondition({...filterCondition, private: newPrivate});
+				const updatedFilterCond = filterCondition.score.map((item) => {
+					if (item.id === obj.id) {
+						item.checked = true;
+					}
+					return item;
+				});
+				setFilterCondition({...filterCondition, score: updatedFilterCond});
+			} else if (type === 'type') {
+				const updatedFilterCond = filterCondition.type.map((item) => {
+					if (item.id === obj.id) {
+						item.checked = true;
+					}
+					return item;
+				});
+				setFilterCondition({...filterCondition, type: updatedFilterCond});
 			}
 		} else {
-			if ( type === 'score') {
-				console.log('before', filterCondition);
-				filterCondition.score = filterCondition.score.filter(item => item.id != obj.id)
-				setFilterCondition({...filterCondition, score: filterCondition.score});
-			} else if (type === 'isPrivate') {
-				console.log('before', filterCondition);
-				filterCondition.private = filterCondition.private.filter(item => item.id != obj.id)
-				setFilterCondition({...filterCondition, private: filterCondition.private});
-			}
+			uncheckFilterCondition(type, obj)
 		}
 
-		console.log('=====> filterCondition <=======', filterCondition);
+		console.log('filterCondition==========>', filterCondition)
 		filterGoalList();
+	}
+
+	const uncheckFilterCondition = (type, obj) => {
+		console.log('-------->', ',,,,,,,,,,,,,,,,')
+		if ( type === 'score') {
+			const updatedFilterCond = filterCondition.score.map((item) => {
+				if (item.id === obj.id) {
+					item.checked = false;
+				}
+				return item;
+			});
+			setFilterCondition({...filterCondition, score: updatedFilterCond});
+		} else if (type === 'type') {
+			const updatedFilterCond = filterCondition.type.map((item) => {
+				if (item.id === obj.id) {
+					item.checked = false;
+				}
+				return item;
+			});
+			setFilterCondition({...filterCondition, type: updatedFilterCond});
+		}
 	}
 	const filterGoalList = () => {
 		const filteredArray = props.listOkrResult.myGoalOkrResponses.filter(item => {
 
 			const scoreArray = filterCondition.score;
-			const scoreObject = scoreArray.find((scoreItem) => scoreItem.min < item.score && scoreItem.max > item.score);
+			const scoreObject = scoreArray
+								.filter(item => item.checked)
+								.find((scoreItem) => scoreItem.min < item.score && scoreItem.max > item.score);
 			if (!scoreObject) {
 				return false;
 			}
 
 			const privateArray = filterCondition.private;
-			const privateObject = privateArray.find(privateItem => privateItem.value == item.isPrivate);
+			const privateObject = privateArray
+									.filter(item => item.checked)
+									.find(privateItem => privateItem.value == item.isPrivate);
 			if (!privateObject) {
 				return false;
 			}
@@ -320,6 +386,8 @@ export default function MyGoal(props) {
 				expandAll={expandAll}
 				filterList={filterList}
 				sendUnlockRequest={sendUnlockRequest}
+				filterCondition={filterCondition}
+				uncheckFilterCondition={uncheckFilterCondition}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>
@@ -375,7 +443,11 @@ export default function MyGoal(props) {
 											<Typography variant='body2' component='span'>
 												{props.type === 2 ? '' : ''}
 											</Typography>
-											<Typography>{okr.objectiveName}</Typography>
+											<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
+												<Typography>
+													{okr.objectiveName.length > 120 ? `${okr.objectiveName.slice(0, 120)}...` : okr.objectiveName}
+												</Typography>
+											</Tooltip>
 										</div>
 										<div className='okr-keys'>
 											<Button
@@ -390,8 +462,10 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
-											<Contributors type='list' contributors={okr.contributors} />
-											<ContributorsList okr={okr} />
+											<Contributors type='list' okr={okr} contributors={okr.contributors} />
+											<Button className='add-btn2'>
+												<ContributorAddIcon />
+											</Button>
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -429,11 +503,24 @@ export default function MyGoal(props) {
 									{okr.myGoalsDetails.map((item) => (
 										<List key={`krDesc${item.goalKeyId}`}>
 											<ListItem className='okr-col1'>
-												<ListItemText primary={item.keyDescription} />
+												<ListItemText
+													primary={
+														<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
+															<Typography>
+																{item.keyDescription.length > 130
+																	? `${item.keyDescription.slice(0, 130)}...`
+																	: item.keyDescription}
+															</Typography>
+														</Tooltip>
+													}
+												/>
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
-													<Contributors type='key' contributors={item.contributors} />
+													<Contributors okr={okr} type='key' contributors={item.contributors} />
+													<Button className='add-btn2'>
+														<ContributorAddIcon />
+													</Button>
 												</div>
 											</ListItem>
 											<ListItem className='okr-col3'>
