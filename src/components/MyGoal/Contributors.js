@@ -32,7 +32,7 @@ export default function Contributors(props) {
 					)}
 				</AvatarGroup>
 			)}
-			{type === 'list' && (
+			{(type === 'list' || type === 'key') && (
 				<Button className='add-btn2'>
 					<ContributorAddIcon />
 				</Button>

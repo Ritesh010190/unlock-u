@@ -3,8 +3,8 @@ import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText } from
 import { getUserName } from '../../config/utils';
 
 const ContributorsList = (props) => {
-	const { okr } = props;
-	const { firstName, lastName, imagePath, contributors } = okr;
+	const { okr, contributors } = props;
+	const { firstName, lastName, imagePath } = okr;
 
 	const renderContributors = contributors.map((item) => (
 		<ListItem key={`contributorsList_${item.employeeId}`}>
@@ -15,7 +15,10 @@ const ContributorsList = (props) => {
 					<Avatar>{getUserName(item)}</Avatar>
 				)}
 			</ListItemAvatar>
-			<ListItemText primary={`${item.firstName} ${item.lastName}`} secondary={'Designation only'} />
+			<ListItemText
+				primary={`${item.firstName} ${item.lastName}`}
+				secondary={item.designation ? item.designation : ''}
+			/>
 		</ListItem>
 	));
 
@@ -31,7 +34,7 @@ const ContributorsList = (props) => {
 								<Avatar>{getUserName(okr)}</Avatar>
 							)}
 						</ListItemAvatar>
-						<ListItemText primary={`${firstName} ${lastName}`} secondary={'Designation only'} />
+						<ListItemText primary={`${firstName} ${lastName}`} secondary={okr.designation ? okr.designation : ''} />
 					</ListItem>
 				</List>
 			</div>
