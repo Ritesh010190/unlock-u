@@ -20,7 +20,6 @@ import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
 import MyGoalHead from './MyGoalsHead';
 import Contributors from './Contributors';
-import ContributorsList from './ContributorsList';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
@@ -57,7 +56,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -71,7 +70,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -375,7 +374,9 @@ export default function MyGoal(props) {
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
 											<Contributors type='list' contributors={okr.contributors} />
-											<ContributorsList okr={okr} contributors={okr.contributors} />
+											<Button className='add-btn2'>
+												<ContributorAddIcon />
+											</Button>
 										</div>
 									</ListItem>
 									<ListItem className='okr-col3'>
@@ -428,7 +429,9 @@ export default function MyGoal(props) {
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
 													<Contributors type='key' contributors={item.contributors} />
-													<ContributorsList okr={okr} contributors={item.contributors} />
+													<Button className='add-btn2'>
+														<ContributorAddIcon />
+													</Button>
 												</div>
 											</ListItem>
 											<ListItem className='okr-col3'>
@@ -483,8 +486,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

@@ -11,7 +11,7 @@ import {
 	FormControlLabel,
 	Button,
 } from '@material-ui/core';
-import { FilterIcon } from '../../config/svg/MyGoalSvg';
+import { FilterIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
 
 export default function OkrFilter() {
 	const [openFilter, setOpenFilter] = useState(false);
@@ -35,6 +35,25 @@ export default function OkrFilter() {
 			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
 				<FilterIcon />
 			</Button>
+			<div className="filter-chip">
+				<List>
+					<ListItem>
+						<Typography>Organizational</Typography>
+						<Button className='cancel-btn'>
+							<CancelIcon />
+						</Button>
+					</ListItem>
+					<ListItem>
+						<Typography>In Progress</Typography>
+						<Button className='cancel-btn'>
+							<CancelIcon />
+						</Button>
+					</ListItem>
+					<ListItem className="clear-all">
+						<Typography>Clear All</Typography>
+					</ListItem>
+				</List>
+			</div>
 			<Popper
 				className='okr-filter'
 				open={openFilter}
