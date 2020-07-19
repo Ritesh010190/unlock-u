@@ -287,14 +287,14 @@ export const ImportObjective = (props) => {
 										<ButtonGroup className='active-cycle' color='primary' aria-label='outlined primary button group'>
 											{importCycle && importCycle.length > 0
 												? importCycle.map((item, idx) => (
-													<Button
-														className={idx === active ? 'active-cycle' : ''}
-														onClick={(e) => handleClick(e, item, idx)}
-														key={`${idx}`}
-													>
-														{item.symbol}, {item.cycleYear}
-													</Button>
-												))
+														<Button
+															className={idx === active ? 'active-cycle' : ''}
+															onClick={(e) => handleClick(e, item, idx)}
+															key={`${idx}`}
+														>
+															{item.symbol}, {item.cycleYear}
+														</Button>
+												  ))
 												: 'No Cycle found'}
 										</ButtonGroup>
 									</FormControl>
@@ -341,7 +341,14 @@ export const ImportObjective = (props) => {
 															</ListItem>
 															<ListItem className='import-okr-col2'>
 																<div className='okr-progress'>
-																	<OkrProgress type='okr' dueDate={okr.dueDate} />
+																	<OkrProgress
+																		type='okr'
+																		id={okr.goalObjectiveId}
+																		okr={okr}
+																		value={okr.score}
+																		dueDate={okr.dueDate}
+																		{...props}
+																	/>
 																</div>
 															</ListItem>
 														</List>
@@ -370,7 +377,14 @@ export const ImportObjective = (props) => {
 																		</ListItem>
 																		<ListItem className='import-okr-col2'>
 																			<div className='okr-progress'>
-																				<OkrProgress type='okr' />
+																				<OkrProgress
+																					type='okr'
+																					id={kr.goalKeyId}
+																					okr={kr}
+																					value={kr.score}
+																					dueDate={kr.dueDate}
+																					{...props}
+																				/>
 																			</div>
 																		</ListItem>
 																	</List>
@@ -380,28 +394,32 @@ export const ImportObjective = (props) => {
 												);
 											})}{' '}
 										</div>
+									) : listAlignOkrSuccess && goalList.length === 0 ? (
+										'No record found'
 									) : (
-											<LoadSkeleton />
-										)}
+										<LoadSkeleton />
+									)}
 
-									<div className='okr-form-action'>
-										<Button
-											disabled={addGoalsStatus === 'pending'}
-											className='submitBtn btn1'
-											color='primary'
-											onClick={(e) => submitRequest(e, 1)}
-										>
-											{'Save & Add Another'}
-										</Button>
-										<Button
-											disabled={addGoalsStatus === 'pending'}
-											className='btn5'
-											color='primary'
-											onClick={(e) => submitRequest(e, 2)}
-										>
-											{'Save & Exit'}
-										</Button>
-									</div>
+									{goalList && goalList.length > 0 && (
+										<div className='okr-form-action'>
+											<Button
+												disabled={addGoalsStatus === 'pending'}
+												className='submitBtn btn1'
+												color='primary'
+												onClick={(e) => submitRequest(e, 1)}
+											>
+												{'Save & Add Another'}
+											</Button>
+											<Button
+												disabled={addGoalsStatus === 'pending'}
+												className='btn5'
+												color='primary'
+												onClick={(e) => submitRequest(e, 2)}
+											>
+												{'Save & Exit'}
+											</Button>
+										</div>
+									)}
 								</form>
 							</div>
 						</div>

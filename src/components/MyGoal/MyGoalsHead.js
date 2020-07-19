@@ -147,8 +147,11 @@ export default function MyGoalHead(props) {
 		}
 	};
 
-	const handleDrawerClose = (e) => {
+	const handleDrawerClose = (e, status) => {
 		props.openAddKeyResult(e, false, '', '');
+		if (status === 'success') {
+			props.fetchOkr();
+		}
 		setDrawer({
 			alignObjective: false,
 			createObjective: false,

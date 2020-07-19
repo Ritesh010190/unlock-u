@@ -195,8 +195,7 @@ export const AlignObjective = (props) => {
 			setLoader(false);
 			resetData();
 			if (checkSaveType === 2) {
-				props.fetchOkr();
-				props.handleDrawerClose();
+				props.handleDrawerClose('event', alignGoalsStatus);
 			}
 			enqueueSnackbar('Goal aligned successfully', { variant: 'success', autoHideDuration: 3000 });
 		} else if (alignGoalsStatus === 'error') {
