@@ -38,9 +38,8 @@ export const ImportObjective = (props) => {
 							id: 'category-name',
 						}}
 					>
-						<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
-
 						<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
+
 						<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
 					</Select>
 				</div>
