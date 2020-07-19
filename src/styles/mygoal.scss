@@ -259,7 +259,7 @@
                 &:nth-child(2){
                     z-index: 1!important;
                 }
-                &.MuiAvatar-colorDefault{
+                &.MuiAvatar-colorDefault:last-child{
                     width: 24px;
                     height: 24px;
                     background-color: $color1;
@@ -808,6 +808,43 @@
             border-bottom:1px solid rgba(161, 171, 185, 0.2);
             &:hover{
                 background: $color1Light1;
+            }
+        }
+    }
+    .okr-progress-filter{
+        ul{
+            li{
+                position:relative;
+                &:before{
+                    width:6px;
+                    height: 6px;
+                    border-radius:6px;
+                    position: absolute;
+                    right:10%;
+                    top:50%;
+                    transform: translateY(-50%);
+                    content: '';
+                }
+                &.not-started {
+                    &:before{
+                        background-color: rgba(161, 171, 185, 0.5);
+                    }
+                }
+                &.at-risk {
+                    &:before{
+                        background-color:#FA0000;
+                    }
+                }
+                &.in-progress {
+                    &:before{
+                        background-color: #FF9C07;
+                    }
+                }
+                &.completed {
+                    &:before{
+                        background-color: #09CC8C;
+                    }
+                }
             }
         }
     }

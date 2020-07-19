@@ -68,16 +68,16 @@ export default function OkrFilter() {
 									<div className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id='not-started' color='primary' />} label='No Started' />
+											<ListItem className="not-started">
+												<FormControlLabel control={<Checkbox id='not-started' color='primary' />} label='Not Started' />
 											</ListItem>
-											<ListItem>
+											<ListItem className="at-risk">
 												<FormControlLabel control={<Checkbox id='at-risk' color='primary' />} label='At Risk' />
 											</ListItem>
-											<ListItem>
+											<ListItem className="in-progress">
 												<FormControlLabel control={<Checkbox id='in-progress' color='primary' />} label='In Progress' />
 											</ListItem>
-											<ListItem>
+											<ListItem className="completed">
 												<FormControlLabel control={<Checkbox id='completed' color='primary' />} label='Completed' />
 											</ListItem>
 										</List>
