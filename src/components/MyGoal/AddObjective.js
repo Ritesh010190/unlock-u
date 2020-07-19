@@ -32,15 +32,18 @@ export const AddObjective = (props) => {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { handleDrawerClose } = props;
 	const { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+
 	const staticData = {
-		year: currentYear,
+		year: selectedYear,
 		objectiveId: 0,
 		goalObjectiveId: 0,
 		employeeId: userDetail.employeeId,
 		isPrivate: false,
 		objectiveName: '',
 		objectiveDescription: '',
-		objectiveCycleId: 17,
+		objectiveCycleId: cycleId,
 		startDate: null,
 		endDate: null,
 		importedType: 0,
@@ -98,7 +101,7 @@ export const AddObjective = (props) => {
 			});
 			setGoal({
 				...objective,
-				objectiveCycleId: 17,
+				objectiveCycleId: cycleId,
 				year: currentYear,
 				selectedUser: objective.contributors,
 				contributors: [...objective.contributors.map((item) => item.employeeId)],
@@ -374,11 +377,10 @@ export const AddObjective = (props) => {
 													Objective Cycle
 												</InputLabel>
 												<ButtonGroup
-													className='active-cycle'
 													color='primary'
 													aria-label='outlined primary button group'
 												>
-													<Button>Quarterly</Button>
+													<Button className='active-cycle'>Quarterly</Button>
 												</ButtonGroup>
 											</FormControl>
 											<div className='due-date'>
@@ -437,18 +439,18 @@ export const AddObjective = (props) => {
 											)}
 										</Fragment>
 									) : (
-										<Fragment>
-											<AddKeyResult
-												handleDateChange={handleDateChange}
-												onSelectedUserOkr={onSelectedUser}
-												goal={goal}
-												addKeyDetail={addKeyDetail}
-												updateKeyDetail={updateKeyDetail}
-												{...props}
-												addKey={addKey}
-											/>
-										</Fragment>
-									)}
+											<Fragment>
+												<AddKeyResult
+													handleDateChange={handleDateChange}
+													onSelectedUserOkr={onSelectedUser}
+													goal={goal}
+													addKeyDetail={addKeyDetail}
+													updateKeyDetail={updateKeyDetail}
+													{...props}
+													addKey={addKey}
+												/>
+											</Fragment>
+										)}
 
 									<div className='okr-form-action'>
 										{addKey.type !== 'addObjective' ? (
@@ -471,25 +473,25 @@ export const AddObjective = (props) => {
 												</Button>
 											</Fragment>
 										) : (
-											<Fragment>
-												<Button
-													disabled={addGoalsStatus === 'pending'}
-													className='submitBtn btn1'
-													color='primary'
-													onClick={(e) => submitRequest(e, 1)}
-												>
-													{'Save & Add Another'}
-												</Button>
-												<Button
-													disabled={addGoalsStatus === 'pending'}
-													className='btn5'
-													color='primary'
-													onClick={(e) => submitRequest(e, 2)}
-												>
-													{'Save & Exit'}
-												</Button>
-											</Fragment>
-										)}
+												<Fragment>
+													<Button
+														disabled={addGoalsStatus === 'pending'}
+														className='submitBtn btn1'
+														color='primary'
+														onClick={(e) => submitRequest(e, 1)}
+													>
+														{'Save & Add Another'}
+													</Button>
+													<Button
+														disabled={addGoalsStatus === 'pending'}
+														className='btn5'
+														color='primary'
+														onClick={(e) => submitRequest(e, 2)}
+													>
+														{'Save & Exit'}
+													</Button>
+												</Fragment>
+											)}
 									</div>
 								</form>
 							</div>

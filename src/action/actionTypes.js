@@ -57,6 +57,11 @@ export const UPDATE_KR_PROGRESS_FAILED = 'UPDATE_KR_PROGRESS_FAILED';
 
 export const RESET_OKR = 'RESET_OKR';
 export const UPDATE_STATUS = 'UPDATE_STATUS';
+
+export const ALIGN_GOALS_PENDING = 'ALIGN_GOALS_PENDING';
+export const ALIGN_GOALS_SUCCESS = 'ALIGN_GOALS_SUCCESS';
+export const ALIGN_GOALS_FAILED = 'ALIGN_GOALS_FAILED';
+
 /**=========================== OKR END ================================**/
 
 /**========================== Feedback ================================**/

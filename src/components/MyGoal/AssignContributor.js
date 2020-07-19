@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import { InputLabel, List, ListItem, Button, Avatar, Typography } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getUserName } from '../../config/utils';
+import { CancelIcon } from '../../config/svg/MyGoalSvg';
 
 export default function AssignContributor(props) {
 	const { goal, onSelectedUser, removeUser } = props;
@@ -21,7 +22,7 @@ export default function AssignContributor(props) {
 								{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
 								<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
 								<Button className='cancel-btn' onClick={() => removeUser(item)}>
-									X
+									<CancelIcon />
 								</Button>
 							</ListItem>
 						))}

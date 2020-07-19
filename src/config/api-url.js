@@ -14,9 +14,10 @@ export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
 export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
+export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
-
+export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/UserManagement/UploadImage';
 
@@ -36,3 +37,4 @@ export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}Comment`;
 
 /** common */
 export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;
+export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
