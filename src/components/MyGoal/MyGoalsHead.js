@@ -192,7 +192,10 @@ export default function MyGoalHead(props) {
 									{/* <Button className='filter-btn' color='primary' onClick={props.filterList}>
 										<FilterIcon />
 									</Button> */}
-									<OkrFilter />
+									<OkrFilter {...props} 
+										// uncheckFilterCondition={props.uncheckFilterCondition}
+										filterCondition={props.filterCondition} 
+										filterList={props.filterList} />
 								</div>
 							</Fragment>
 						</div>
