@@ -236,6 +236,7 @@
                     }
                 }
             }
+            
         }
     }
     .contributors{
@@ -329,7 +330,10 @@
         .MuiSlider-track{
             height: 6px;
             @include border-radius(6px);
-            background: $backgroundColor6;
+            //background: $backgroundColor6; // commented for color coding slider
+        }
+        .Mui-disabled{
+            display: none;
         }
         .MuiSlider-thumb{
             width: 14px;
@@ -782,3 +786,7 @@
         }
     }
   }
+
+.newly-highlighted {
+    background-color: #FFF5EF !important;
+    }

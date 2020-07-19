@@ -12,11 +12,13 @@ import {
 	editMyGoals,
 	updateStatus,
 	deleteContributor,
+	unlockRequest,
+	alignMyGoals,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
-import { updatePage } from '../../action/common';
+import { updatePage, getPreviousCycleDetails } from '../../action/common';
 
 import {
 	giveFeedback,
@@ -54,6 +56,7 @@ const mapStateToProps = (state) => {
 		addGoalsStatus: state.okrReducer.addGoalsStatus,
 		editGoalsStatus: state.okrReducer.editGoalsStatus,
 		updateKrProgressStatus: state.okrReducer.updateKrProgressStatus,
+		alignGoalsStatus: state.okrReducer.alignGoalsStatus,
 	};
 };
 
@@ -77,6 +80,9 @@ const mapDispatchToProps = (dispatch) =>
 			editMyGoals,
 			updateStatus,
 			deleteContributor,
+			getPreviousCycleDetails,
+			unlockRequest,
+			alignMyGoals,
 		},
 		dispatch
 	);

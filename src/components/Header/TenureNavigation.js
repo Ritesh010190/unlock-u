@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
 import {
 	MobileStepper,
@@ -12,11 +13,10 @@ import {
 	ListItemText,
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
-import { getTenure } from '../../config/utils';
 import { MY_GOAL } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
-
-const tenures = getTenure();
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { ORGANIZATION_ID } from '../../config/constant';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -25,12 +25,12 @@ const TenureStepper = (props) => {
 	const theme = '';
 	const handleNext = () => {
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
-		props.updateStepper(stepper[activeStep + 1].id);
+		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
 	};
 
 	const handleBack = () => {
 		setActiveStep((prevActiveStep) => prevActiveStep - 1);
-		props.updateStepper(stepper[activeStep - 1].id);
+		props.updateStepper(stepper[activeStep - 1]?.id, stepper[activeStep - 1], stepper[activeStep - 1]?.year);
 	};
 
 	useEffect(() => {
@@ -39,7 +39,7 @@ const TenureStepper = (props) => {
 	return (
 		<div className='tenure-stepper'>
 			<Button variant='contained' className='tenure-stepper-text' onClick={handleTenureList}>
-				{stepper[activeStep].label}
+				{stepper[activeStep] ? stepper[activeStep].label : ''}
 			</Button>
 			<MobileStepper
 				steps={maxSteps}
@@ -62,12 +62,58 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
+	const { getCycleDetails } = props;
+
 	const history = useHistory();
+	const [organizationCycle, setOrganizationCycle] = useState([]);
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
-	const [stepper, setStepper] = useState(tenures.yearQuarterList);
+	const [stepper, setStepper] = useState([]);
 	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+
+	useEffect(() => {
+		if (!getLocalStorageItem('cycleDetail')) {
+			getCycleDetails(`organisationId=${ORGANIZATION_ID}`).then((resp) => {
+				if (resp.status === 200) {
+					setLocalStorageItem('cycleDetail', JSON.stringify(resp.data));
+					setOrganizationCycle(resp.data);
+					setStepperDetail(resp.data);
+				}
+			});
+		} else {
+			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+			setOrganizationCycle(cycleDetails);
+			setStepperDetail(cycleDetails);
+		}
+	}, []);
+
+	const setYearAndQuarter = (data) => {
+		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
+		if (cycleDetails) {
+			const { year } = cycleDetails;
+			const { organisationCycleId } = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
+			localStorage.setItem('year', year);
+			localStorage.setItem('cycleId', organisationCycleId);
+		}
+	};
+
+	const setStepperDetail = (data) => {
+		let updatedDetail = [];
+		setYearAndQuarter(data);
+		data.cycleDetails.forEach((item) => {
+			item.quarterDetails.forEach((q, idx) => {
+				const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
+				const navId = getLocalStorageItem('navigationId');
+				json.active = navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
+				json.label = `${q.symbol} ${item.year}`;
+				json.id = `${idx + 1}${item.year}`;
+				json.organisationCycleId = q.organisationCycleId;
+				updatedDetail = [...updatedDetail, json];
+			});
+		});
+		setStepper(updatedDetail);
+	};
 
 	const handleTenureList = () => {
 		setOpenTenureList(true);
@@ -79,15 +125,22 @@ export default function TenureNavigation(props) {
 		setOpenTenureList(false);
 	};
 
-	const redirectTo = (id, quarterData) => {
-		localStorage.setItem('selectedTenure', quarterData.label);
+	const redirectTo = (id, quarterData, year) => {
 		handleDrawerClose();
 		setExpanded(false);
-		updateStepper(id, quarterData);
-		history.push(`${MY_GOAL}`);
+		updateStepper(id, quarterData, year);
 	};
 
-	const updateStepper = (id, quarterData) => {
+	const updateStepper = (id, quarterData, year) => {
+		updateCurrentSelected(id);
+		setLocalStorageItem('navigationId', id);
+		setLocalStorageItem('year', year);
+		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
+		history.push(MY_GOAL);
+		props.updateRoute(MY_GOAL);
+	};
+
+	const updateCurrentSelected = (id) => {
 		const updatedStepper = stepper.map((data) => {
 			if (parseInt(data.id) === parseInt(id)) {
 				data.active = true;
@@ -97,14 +150,13 @@ export default function TenureNavigation(props) {
 			return data;
 		});
 		setStepper(updatedStepper);
-		history.push(MY_GOAL);
-		props.updateRoute(MY_GOAL);
 	};
 
-	const { groupByYear } = tenures;
 	return (
 		<div className='tenure-navigation'>
-			<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+			{stepper.length > 0 && (
+				<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+			)}
 			<Drawer
 				className='tenure-drawer'
 				anchor='top'
@@ -112,10 +164,13 @@ export default function TenureNavigation(props) {
 				onEscapeKeyDown={handleDrawerClose}
 				onBackdropClick={handleDrawerClose}
 			>
-				<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+				{stepper.length > 0 && (
+					<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+				)}
 				<div className='tenure-list'>
-					{groupByYear &&
-						groupByYear.map((keys, idx) => {
+					{organizationCycle &&
+						organizationCycle.cycleDetails &&
+						organizationCycle.cycleDetails.map((keys, idx) => {
 							return (
 								<ExpansionPanel key={`navigation-${idx}`} expanded={expanded === keys} onChange={handleChange(keys)}>
 									<ExpansionPanelSummary
@@ -123,17 +178,19 @@ export default function TenureNavigation(props) {
 										aria-controls='panel1a-content'
 										id='panel1a-header'
 									>
-										<Typography>Year {Object.keys(keys)[0]}</Typography>
+										<Typography>Year {keys.year}</Typography>
 									</ExpansionPanelSummary>
 									<ExpansionPanelDetails>
 										<List component='nav' aria-label='tenure list'>
-											{Object.values(keys).map((quarter, idx) =>
-												quarter.map((data) => (
-													<ListItem button key={`tenure${data.id}`}>
-														<ListItemText primary={data.label} onClick={() => redirectTo(data.id, data)} />
+											{keys.quarterDetails &&
+												keys.quarterDetails.map((quarter, idx) => (
+													<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+														<ListItemText
+															primary={`${quarter.symbol} ${keys.year}`}
+															onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
+														/>
 													</ListItem>
-												))
-											)}
+												))}
 										</List>
 									</ExpansionPanelDetails>
 								</ExpansionPanel>

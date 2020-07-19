@@ -1,5 +1,5 @@
 import { SHOW_LOADER, UPDATE_ROUTE, UPDATE_PAGE } from './actionTypes';
-import { getCycleDetailsApi } from '../services/CommonService';
+import { getCycleDetailsApi, getPreviousCycleDetailsApi } from '../services/CommonService';
 
 /**
  * renders loader on screen on update of props
@@ -37,5 +37,11 @@ export const updatePage = (page) => {
 export const getCycleDetails = (id) => {
 	return () => {
 		return getCycleDetailsApi(id);
+	};
+};
+
+export const getPreviousCycleDetails = (id) => {
+	return () => {
+		return getPreviousCycleDetailsApi(id);
 	};
 };
