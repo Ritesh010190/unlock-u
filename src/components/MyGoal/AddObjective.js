@@ -80,9 +80,8 @@ export const AddObjective = (props) => {
 		if (editGoalsStatus === 'success') {
 			enqueueSnackbar('Goal edited successfully', { variant: 'success', autoHideDuration: 3000 });
 			resetData();
-			props.handleDrawerClose();
+			props.handleDrawerClose('', editGoalsStatus);
 			setLoader(false);
-			fetchOkr();
 			props.updateStatus();
 		} else if (editGoalsStatus === 'error') {
 			setLoader(false);
@@ -376,10 +375,7 @@ export const AddObjective = (props) => {
 												<InputLabel shrink htmlFor='obj-cycle'>
 													Objective Cycle
 												</InputLabel>
-												<ButtonGroup
-													color='primary'
-													aria-label='outlined primary button group'
-												>
+												<ButtonGroup color='primary' aria-label='outlined primary button group'>
 													<Button className='active-cycle'>Quarterly</Button>
 												</ButtonGroup>
 											</FormControl>
@@ -439,18 +435,18 @@ export const AddObjective = (props) => {
 											)}
 										</Fragment>
 									) : (
-											<Fragment>
-												<AddKeyResult
-													handleDateChange={handleDateChange}
-													onSelectedUserOkr={onSelectedUser}
-													goal={goal}
-													addKeyDetail={addKeyDetail}
-													updateKeyDetail={updateKeyDetail}
-													{...props}
-													addKey={addKey}
-												/>
-											</Fragment>
-										)}
+										<Fragment>
+											<AddKeyResult
+												handleDateChange={handleDateChange}
+												onSelectedUserOkr={onSelectedUser}
+												goal={goal}
+												addKeyDetail={addKeyDetail}
+												updateKeyDetail={updateKeyDetail}
+												{...props}
+												addKey={addKey}
+											/>
+										</Fragment>
+									)}
 
 									<div className='okr-form-action'>
 										{addKey.type !== 'addObjective' ? (
@@ -473,25 +469,25 @@ export const AddObjective = (props) => {
 												</Button>
 											</Fragment>
 										) : (
-												<Fragment>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='submitBtn btn1'
-														color='primary'
-														onClick={(e) => submitRequest(e, 1)}
-													>
-														{'Save & Add Another'}
-													</Button>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='btn5'
-														color='primary'
-														onClick={(e) => submitRequest(e, 2)}
-													>
-														{'Save & Exit'}
-													</Button>
-												</Fragment>
-											)}
+											<Fragment>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 1)}
+												>
+													{'Save & Add Another'}
+												</Button>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='btn5'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
+													{'Save & Exit'}
+												</Button>
+											</Fragment>
+										)}
 									</div>
 								</form>
 							</div>

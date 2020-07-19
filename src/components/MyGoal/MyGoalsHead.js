@@ -147,8 +147,11 @@ export default function MyGoalHead(props) {
 		}
 	};
 
-	const handleDrawerClose = (e) => {
+	const handleDrawerClose = (e, status) => {
 		props.openAddKeyResult(e, false, '', '');
+		if (status === 'success') {
+			props.fetchOkr();
+		}
 		setDrawer({
 			alignObjective: false,
 			createObjective: false,
@@ -196,7 +199,7 @@ export default function MyGoalHead(props) {
 					)}
 					<div className='goal-head-action'>
 						{listOkrResult.isLocked && (
-							<Button class='download-btn' onClick={sendUnlockRequest}>
+							<Button className='download-btn' onClick={sendUnlockRequest}>
 								<LockIcon />
 							</Button>
 						)}

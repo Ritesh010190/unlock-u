@@ -11,7 +11,7 @@ import {
 	FormControlLabel,
 	Button,
 } from '@material-ui/core';
-import { FilterIcon } from '../../config/svg/MyGoalSvg';
+import { FilterIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
 
 export default function OkrFilter() {
 	const [openFilter, setOpenFilter] = useState(false);
@@ -19,15 +19,11 @@ export default function OkrFilter() {
 	const anchorRef = useRef(null);
 
 	const handleToggleFilter = (event) => {
-		// e.preventDefault();
-		// e.stopPropagation();
 		setAnchorEl(event.currentTarget);
 		setOpenFilter((prev) => !prev);
 	};
 
 	const handleClose = (event) => {
-		// event.preventDefault();
-		// event.stopPropagation();
 		setAnchorEl(null);
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
@@ -39,6 +35,25 @@ export default function OkrFilter() {
 			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
 				<FilterIcon />
 			</Button>
+			<div className="filter-chip">
+				<List>
+					<ListItem>
+						<Typography>Organizational</Typography>
+						<Button className='cancel-btn'>
+							<CancelIcon />
+						</Button>
+					</ListItem>
+					<ListItem>
+						<Typography>In Progress</Typography>
+						<Button className='cancel-btn'>
+							<CancelIcon />
+						</Button>
+					</ListItem>
+					<ListItem className="clear-all">
+						<Typography>Clear All</Typography>
+					</ListItem>
+				</List>
+			</div>
 			<Popper
 				className='okr-filter'
 				open={openFilter}
@@ -48,6 +63,7 @@ export default function OkrFilter() {
 				}}
 				anchorEl={anchorEl}
 				transition
+				placement='bottom-start'
 			>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
@@ -71,16 +87,16 @@ export default function OkrFilter() {
 									<div className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
-											<ListItem>
-												<FormControlLabel control={<Checkbox id='not-started' color='primary' />} label='No Started' />
+											<ListItem className="not-started">
+												<FormControlLabel control={<Checkbox id='not-started' color='primary' />} label='Not Started' />
 											</ListItem>
-											<ListItem>
+											<ListItem className="at-risk">
 												<FormControlLabel control={<Checkbox id='at-risk' color='primary' />} label='At Risk' />
 											</ListItem>
-											<ListItem>
+											<ListItem className="in-progress">
 												<FormControlLabel control={<Checkbox id='in-progress' color='primary' />} label='In Progress' />
 											</ListItem>
-											<ListItem>
+											<ListItem className="completed">
 												<FormControlLabel control={<Checkbox id='completed' color='primary' />} label='Completed' />
 											</ListItem>
 										</List>

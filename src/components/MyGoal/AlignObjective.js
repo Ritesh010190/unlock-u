@@ -129,7 +129,7 @@ export const AlignObjective = (props) => {
 	const resetData = () => {
 		// will work
 		setGoalList([]);
-		props.resetOkr();
+		props.updateStatus();
 	};
 
 	const [checkSaveType, setCheckSaveType] = useState(1);
@@ -143,10 +143,11 @@ export const AlignObjective = (props) => {
 			props.alignMyGoals(dataToBeSave);
 		}
 	};
-
+	const [selected, setSelected] = useState([]);
 	const onSelectedUser = (selected) => {
 		setLoader(true);
 		if (selected.length > 0) {
+			setSelected(selected);
 			const empId = selected[0].employeeId;
 			const data = `empId=${empId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getAlignObjective(data);
@@ -194,8 +195,7 @@ export const AlignObjective = (props) => {
 			setLoader(false);
 			resetData();
 			if (checkSaveType === 2) {
-				props.fetchOkr();
-				props.handleDrawerClose();
+				props.handleDrawerClose('event', alignGoalsStatus);
 			}
 			enqueueSnackbar('Goal aligned successfully', { variant: 'success', autoHideDuration: 3000 });
 		} else if (alignGoalsStatus === 'error') {
@@ -251,7 +251,7 @@ export const AlignObjective = (props) => {
 										<InputLabel shrink for='ask-feedback-from' margin={10}>
 											Search Objectives
 										</InputLabel>
-										<GlobalSearch module={'alignObjective'} onSelectedUser={onSelectedUser} {...props} />
+										<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (
@@ -261,8 +261,8 @@ export const AlignObjective = (props) => {
 														<FormControlLabel
 															control={
 																<Tooltip
-																	open={okr.isObjectiveDisabled}
-																	title={'You are already aligned with this Objective'}
+																	title={okr.isObjectiveDisabled ? 'You are already aligned with this Objective' : ''}
+																	placement='bottom-start'
 																>
 																	<Checkbox
 																		disabled={okr.isObjectiveDisabled === true}
@@ -280,7 +280,17 @@ export const AlignObjective = (props) => {
 																<Typography variant='body2' component='span'>
 																	{props.type === 2 ? '' : ''}
 																</Typography>
-																<Typography>{okr.objectiveName}</Typography>
+																<Tooltip
+																	title={okr.objectiveName.length > 120 ? okr.objectiveName : ''}
+																	arrow
+																	placement='bottom-start'
+																>
+																	<Typography>
+																		{okr.objectiveName.length > 120
+																			? `${okr.objectiveName.slice(0, 120)}...`
+																			: okr.objectiveName}
+																	</Typography>
+																</Tooltip>
 															</div>
 															<div className='okr-keys'>
 																<Fragment>
@@ -300,7 +310,14 @@ export const AlignObjective = (props) => {
 													</ListItem>
 													<ListItem className='import-okr-col2'>
 														<div className='okr-progress'>
-															<OkrProgress type='okr' />
+															<OkrProgress
+																type='okr'
+																id={okr.goalObjectiveId}
+																okr={okr}
+																value={okr.score}
+																dueDate={okr.dueDate}
+																{...props}
+															/>
 														</div>
 													</ListItem>
 												</List>
@@ -312,8 +329,8 @@ export const AlignObjective = (props) => {
 																	<FormControlLabel
 																		control={
 																			<Tooltip
-																				open={item.isKeyDisabled}
-																				title={'You are already aligned with this Key Result'}
+																				title={item.isKeyDisabled ? 'You are already aligned with this Key Result' : ''}
+																				placement='bottom-start'
 																			>
 																				<Checkbox
 																					disabled={item.isKeyDisabled === true}
@@ -327,7 +344,13 @@ export const AlignObjective = (props) => {
 																		label={''}
 																	/>
 																	<div className='import-key-details'>
-																		<Typography>{item.keyDescription}</Typography>
+																		<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
+																			<Typography>
+																				{item.keyDescription.length > 130
+																					? `${item.keyDescription.slice(0, 130)}...`
+																					: item.keyDescription}
+																			</Typography>
+																		</Tooltip>
 																		<div class='contributors'>
 																			<Contributors />
 																		</div>
@@ -336,7 +359,14 @@ export const AlignObjective = (props) => {
 																</ListItem>
 																<ListItem className='import-okr-col2'>
 																	<div className='okr-progress'>
-																		<OkrProgress />
+																		<OkrProgress
+																			type='okr'
+																			id={item.goalKeyId}
+																			okr={okr}
+																			value={item.score}
+																			dueDate={item.dueDate}
+																			{...props}
+																		/>
 																	</div>
 																</ListItem>
 															</List>
@@ -353,24 +383,26 @@ export const AlignObjective = (props) => {
 										<Typography></Typography>
 									)}
 
-									<div className='okr-form-action'>
-										<Button
-											disabled={alignGoalsStatus === 'pending'}
-											className='submitBtn btn1'
-											color='primary'
-											onClick={(e) => submitRequest(e, 1)}
-										>
-											{'Save & Add Another'}
-										</Button>
-										<Button
-											disabled={alignGoalsStatus === 'pending'}
-											className='btn5'
-											color='primary'
-											onClick={(e) => submitRequest(e, 2)}
-										>
-											{'Save & Exit'}
-										</Button>
-									</div>
+									{goalList && goalList.length > 0 && (
+										<div className='okr-form-action'>
+											<Button
+												disabled={alignGoalsStatus === 'pending'}
+												className='submitBtn btn1'
+												color='primary'
+												onClick={(e) => submitRequest(e, 1)}
+											>
+												{'Save & Add Another'}
+											</Button>
+											<Button
+												disabled={alignGoalsStatus === 'pending'}
+												className='btn5'
+												color='primary'
+												onClick={(e) => submitRequest(e, 2)}
+											>
+												{'Save & Exit'}
+											</Button>
+										</div>
+									)}
 								</form>
 							</div>
 						</div>
