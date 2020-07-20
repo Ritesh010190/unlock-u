@@ -261,7 +261,7 @@
                 &:nth-child(2){
                     z-index: 1!important;
                 }
-                &.MuiAvatar-colorDefault:last-child{
+                &.MuiAvatar-colorDefault:nth-child(3){
                     width: 24px;
                     height: 24px;
                     background-color: $color1;
@@ -886,8 +886,9 @@
             }
             &.clear-all{
                 padding:0 1em;
-                .MuiTypography-body1{
+                a{
                     color:$color1;
+                    text-decoration: none;
                 }
             }
         }

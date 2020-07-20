@@ -60,39 +60,40 @@ export const AlignObjective = (props) => {
 					obj.contributors = [];
 					obj.year = currentYear;
 					obj.score = 0;
+					obj.myGoalsDetails = obj.myGoalsDetails.filter((goal) => goal.checked === true);
 					return obj;
 				}),
 		];
-		let checkedKeys = [];
-		goalList.forEach((item) => {
-			if (item.checked === false) {
-				checkedKeys = [
-					...checkedKeys,
-					...item.myGoalsDetails
-						.filter((goal) => goal.checked === true)
-						.map((obj) => {
-							obj.importedType = 2;
-							obj.importedId = obj.goalKeyId;
-							obj.objectiveCycleId = cycleId;
-							obj.year = currentYear;
-							obj.goalObjectiveId = 0;
-							obj.employeeId = userDetail.employeeId;
-							obj.objectiveName = obj.keyDescription;
-							obj.objectiveDescription = '';
-							obj.myGoalsDetails = [];
-							obj.contributors = [];
-							obj.startDate = item.startDate;
-							obj.endDate = obj.dueDate;
-							obj.score = 0;
-							delete obj['goalKeyId'];
-							delete obj['keyDescription'];
-							return obj;
-						}),
-				];
-			}
-		});
+		// let checkedKeys = [];
+		// goalList.forEach((item) => {
+		// 	if (item.checked === false) {
+		// 		checkedKeys = [
+		// 			...checkedKeys,
+		// 			...item.myGoalsDetails
+		// 				.filter((goal) => goal.checked === true)
+		// 				.map((obj) => {
+		// 					obj.importedType = 2;
+		// 					obj.importedId = obj.goalKeyId;
+		// 					obj.objectiveCycleId = cycleId;
+		// 					obj.year = currentYear;
+		// 					obj.goalObjectiveId = 0;
+		// 					obj.employeeId = userDetail.employeeId;
+		// 					obj.objectiveName = obj.keyDescription;
+		// 					obj.objectiveDescription = '';
+		// 					obj.myGoalsDetails = [];
+		// 					obj.contributors = [];
+		// 					obj.startDate = item.startDate;
+		// 					obj.endDate = obj.dueDate;
+		// 					obj.score = 0;
+		// 					delete obj['goalKeyId'];
+		// 					delete obj['keyDescription'];
+		// 					return obj;
+		// 				}),
+		// 		];
+		// 	}
+		// });
 
-		return [...checkedObjective, ...checkedKeys];
+		return checkedObjective;
 	};
 
 	const alignToObjective = (e, type, id, objective) => {
@@ -111,7 +112,6 @@ export const AlignObjective = (props) => {
 				}
 			} else if (type === 'kr') {
 				if (objective.goalObjectiveId === obj.goalObjectiveId) {
-					obj.checked = false;
 					obj.myGoalsDetails = [
 						...obj.myGoalsDetails.map((keys) => {
 							if (keys.goalKeyId === id) {
@@ -120,6 +120,12 @@ export const AlignObjective = (props) => {
 							return keys;
 						}),
 					];
+					const checkedLength = obj.myGoalsDetails.filter((keys) => keys.checked === true);
+					if (checkedLength.length === 0) {
+						obj.checked = false;
+					} else {
+						obj.checked = true;
+					}
 				}
 			}
 			return obj;
@@ -136,7 +142,6 @@ export const AlignObjective = (props) => {
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		const dataToBeSave = findAllCheckedValues();
-		console.log(dataToBeSave);
 		if (dataToBeSave) {
 			setLoader(true);
 			setCheckSaveType(type);
@@ -254,23 +259,24 @@ export const AlignObjective = (props) => {
 											<div className='import-okr-list' key={`okr${okr.goalObjectiveId}`}>
 												<List component='ul' className=''>
 													<ListItem className='import-okr-col1'>
-														<FormControlLabel
-															control={
-																<Tooltip
-																	title={okr.isObjectiveDisabled ? 'You are already aligned with this Objective' : ''}
-																	placement='bottom-start'
-																>
+														<Tooltip
+															title={okr.isObjectiveDisabled ? 'You are already aligned with this Objective' : ''}
+															placement='bottom-start'
+														>
+															<FormControlLabel
+																control={
 																	<Checkbox
 																		disabled={okr.isObjectiveDisabled === true}
-																		checked={okr.checked || okr.isObjectiveDisabled ? true : false}
+																		checked={okr.checked ? true : false}
 																		onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
 																		color='primary'
 																		value={okr.goalObjectiveId}
 																	/>
-																</Tooltip>
-															}
-															label=''
-														/>
+																}
+																label=''
+															/>
+														</Tooltip>
+
 														<div>
 															<div className='okr-objective'>
 																<Typography variant='body2' component='span'>
@@ -324,25 +330,23 @@ export const AlignObjective = (props) => {
 															return (
 																<List>
 																	<ListItem className='import-okr-col1' key={`krDesc${item.goalKeyId}`}>
-																		<FormControlLabel
-																			control={
-																				<Tooltip
-																					title={
-																						item.isKeyDisabled ? 'You are already aligned with this Key Result' : ''
-																					}
-																					placement='bottom-start'
-																				>
+																		<Tooltip
+																			title={item.isKeyDisabled ? 'You are already aligned with this Key Result' : ''}
+																			placement='bottom-start'
+																		>
+																			<FormControlLabel
+																				control={
 																					<Checkbox
 																						disabled={item.isKeyDisabled === true}
-																						checked={item.checked || item.isKeyDisabled ? true : false}
+																						checked={item.checked ? true : false}
 																						onChange={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
 																						color='primary'
 																						value={item.goalKeyId}
 																					/>
-																				</Tooltip>
-																			}
-																			label={''}
-																		/>
+																				}
+																				label={''}
+																			/>
+																		</Tooltip>
 																		<div className='import-key-details'>
 																			<Tooltip
 																				title={

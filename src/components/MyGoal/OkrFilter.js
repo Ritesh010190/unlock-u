@@ -10,6 +10,7 @@ import {
 	ClickAwayListener,
 	FormControlLabel,
 	Button,
+	Link,
 } from '@material-ui/core';
 import { FilterIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
 
@@ -35,43 +36,35 @@ export default function OkrFilter(props) {
 			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
 				<FilterIcon />
 			</Button>
-			<div className="filter-chip">
+			<div className='filter-chip'>
 				<List>
-					{
-						props.filterCondition.type
-							.filter(item => item.checked)
-							.map((item) => (
+					{props.filterCondition.type
+						.filter((item) => item.checked)
+						.map((item) => (
 							<ListItem key={`typeC${item.id}`}>
 								<Typography>{item.objectiveName}</Typography>
-								<Button className='cancel-btn'>
-									<CancelIcon 
-										// onClick={props.uncheckFilterCondition('type', item)}
-									/>
+								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition('type', item)}>
+									<CancelIcon />
 								</Button>
 							</ListItem>
-						)
-					)}
-					{
-						props.filterCondition.score
-							.filter(item => item.checked)
-							.map((item) => (
+						))}
+					{props.filterCondition.score
+						.filter((item) => item.checked)
+						.map((item) => (
 							<ListItem key={`progressC${item.id}`}>
 								<Typography>{item.statusName}</Typography>
-								<Button className='cancel-btn'>
-									<CancelIcon 
-										// onClick={props.uncheckFilterCondition('score', item)}
-									/>
+								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition('score', item)}>
+									<CancelIcon />
 								</Button>
 							</ListItem>
-						)
-					)}
+						))}
 
-					{ ( props.filterCondition.score.filter(item => item.checked).length > 0 ||
-						props.filterCondition.type.filter(item => item.checked).length > 0 ) &&
-						<ListItem className="clear-all">
-							<Typography>Clear All</Typography>
+					{(props.filterCondition.score.filter((item) => item.checked).length > 0 ||
+						props.filterCondition.type.filter((item) => item.checked).length > 0) && (
+						<ListItem className='clear-all'>
+							<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
 						</ListItem>
-					}
+					)}
 				</List>
 			</div>
 			<Popper
@@ -94,10 +87,20 @@ export default function OkrFilter(props) {
 										<Typography variant='body2'>By Type:</Typography>
 										<List>
 											{props.filterCondition.type.map((item) => (
-												<ListItem key={`typeChk${item.id}`}>
-													<FormControlLabel control={<Checkbox id={`type${item.id}`} checked={item.checked} color='primary' onClick={(e) => props.filterList(e, 'type', item)}/>} label={item.objectiveName} />
-												</ListItem>  
-											))}    
+												<ListItem key={`typeChk${item.objectiveId}`}>
+													<FormControlLabel
+														control={
+															<Checkbox
+																id={`type${item.objectiveId}`}
+																checked={item.checked ? true : false}
+																color='primary'
+																onClick={(e) => props.filterList(e, 'type', item)}
+															/>
+														}
+														label={item.objectiveName}
+													/>
+												</ListItem>
+											))}
 										</List>
 									</div>
 									<div className='okr-progress-filter'>
@@ -105,7 +108,17 @@ export default function OkrFilter(props) {
 										<List>
 											{props.filterCondition.score.map((item) => (
 												<ListItem key={`progressChk${item.id}`}>
-													<FormControlLabel control={<Checkbox id={`score${item.id}`} checked={item.checked} color='primary' onClick={(e) => props.filterList(e, 'score', item)}  />} label={item.statusName} />
+													<FormControlLabel
+														control={
+															<Checkbox
+																id={`score${item.id}`}
+																checked={item.checked}
+																color='primary'
+																onClick={(e) => props.filterList(e, 'score', item)}
+															/>
+														}
+														label={item.statusName}
+													/>
 												</ListItem>
 											))}
 										</List>

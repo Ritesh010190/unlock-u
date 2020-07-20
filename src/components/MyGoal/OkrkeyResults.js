@@ -41,9 +41,7 @@ export default function AddKeyResult(props) {
 	useEffect(() => {
 		if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
 			const keyDetail = goal.myGoalsDetails.find((item) => item.goalKeyId === addKey.id);
-			setKeyDetail({
-				...keyDetail,
-			});
+			setKeyDetail(keyDetail);
 		}
 	}, [addKey]);
 
@@ -166,7 +164,9 @@ export default function AddKeyResult(props) {
 				</Typography>
 				<Typography className=''>{goal.objectiveName}</Typography>
 				{addKey.type === 'assignOkr' && (
-					<Typography variant='body2'>{getMonthDate(goal.endDate)} Cycle: Q2, 2020</Typography>
+					<Typography variant='body2'>
+						{getMonthDate(goal.endDate)} Cycle: {goal.dueCycle}
+					</Typography>
 				)}
 			</div>
 			{addKey.type === 'assignOkr' && (
@@ -201,7 +201,9 @@ export default function AddKeyResult(props) {
 							{`${goal.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
 						</Button>
 						{addKey.type !== 'assignOkr' && (
-							<Typography variant='body2'>{getMonthDate(goal.endDate)} Cycle: Q2, 2020</Typography>
+							<Typography variant='body2'>
+								{getMonthDate(goal.endDate)} Cycle: {goal.dueCycle}
+							</Typography>
 						)}
 					</div>
 					<Collapse in={checked}>
