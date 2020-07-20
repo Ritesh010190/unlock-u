@@ -92,9 +92,10 @@ export default function TenureNavigation(props) {
 		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
 		if (cycleDetails) {
 			const { year } = cycleDetails;
-			const { organisationCycleId } = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
+			const { organisationCycleId, endDate } = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
 			localStorage.setItem('year', year);
 			localStorage.setItem('cycleId', organisationCycleId);
+			localStorage.setItem('cycleEndDate', endDate);
 		}
 	};
 

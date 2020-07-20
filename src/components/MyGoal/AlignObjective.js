@@ -129,7 +129,6 @@ export const AlignObjective = (props) => {
 	const resetData = () => {
 		// will work
 		setGoalList([]);
-		props.updateStatus();
 	};
 
 	const [checkSaveType, setCheckSaveType] = useState(1);
@@ -193,10 +192,10 @@ export const AlignObjective = (props) => {
 	useEffect(() => {
 		if (alignGoalsStatus === 'success') {
 			setLoader(false);
-			resetData();
 			if (checkSaveType === 2) {
 				props.handleDrawerClose('event', alignGoalsStatus);
 			}
+			resetData();
 			enqueueSnackbar('Goal aligned successfully', { variant: 'success', autoHideDuration: 3000 });
 		} else if (alignGoalsStatus === 'error') {
 			enqueueSnackbar('Error while aligning Goal', { variant: 'error', autoHideDuration: 3000 });
@@ -204,11 +203,7 @@ export const AlignObjective = (props) => {
 	}, [alignGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		if (goalList.length > 0) {
-			setModalOpen(true);
-		} else {
-			handleDrawerClose();
-		}
+		setModalOpen(true);
 	};
 
 	const handleCloseModal = (e, type) => {
@@ -377,7 +372,7 @@ export const AlignObjective = (props) => {
 										))
 									) : props.listAlignOkrSuccess ? (
 										<div className='welcome-content'>
-											<div align='center'>No goal list available</div>
+											<div align='center'>{selected && selected.length > 0 ? 'No goal list available' : ''}</div>
 										</div>
 									) : (
 										<Typography></Typography>

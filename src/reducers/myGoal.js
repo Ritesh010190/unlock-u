@@ -179,6 +179,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				listAlignOkrSuccess: false,
 				listAlignOkrResult: [],
 				listAlignOkrError: '',
+				listOkrError: '',
 			};
 		}
 		case actionTypes.RESET_OKR: {

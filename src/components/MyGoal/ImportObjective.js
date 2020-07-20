@@ -203,11 +203,13 @@ export const ImportObjective = (props) => {
 
 	const resetData = () => {
 		// will work
-		props.updateStatus();
-		setGoalList([]);
-		importCycle.forEach((item) => {
-			removeLocalStorageItem(item.organizationCycleId);
-		});
+		// setGoalList([]);
+		try {
+			importCycle.forEach((item) => {
+				removeLocalStorageItem(item.organizationCycleId);
+			});
+		} catch (e) {}
+		getPreviousCycle();
 	};
 
 	const [checkSaveType, setCheckSaveType] = useState(1);
@@ -225,7 +227,7 @@ export const ImportObjective = (props) => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
 			setLoader(false);
 			if (checkSaveType === 2) {
-				handleDrawerClose();
+				handleDrawerClose('', addGoalsStatus);
 			}
 			if (addGoalsStatus === 'success') {
 				resetData();
@@ -235,19 +237,14 @@ export const ImportObjective = (props) => {
 	}, [addGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		if (goalList.length > 0) {
-			setModalOpen(true);
-		} else {
-			resetData();
-			handleDrawerClose();
-		}
+		setModalOpen(true);
 	};
 
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		resetData();
 		if (type === 1) {
-			handleDrawerClose();
+			handleDrawerClose('', addGoalsStatus);
 		}
 		setModalOpen(false);
 	};
@@ -403,7 +400,7 @@ export const ImportObjective = (props) => {
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>
 											<Button
-												disabled={addGoalsStatus === 'pending'}
+												disabled={addGoalsStatus === 'pending' || !goalList.find((item) => item.checked)}
 												className='submitBtn btn1'
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
@@ -411,7 +408,7 @@ export const ImportObjective = (props) => {
 												{'Save & Add Another'}
 											</Button>
 											<Button
-												disabled={addGoalsStatus === 'pending'}
+												disabled={addGoalsStatus === 'pending' || !goalList.find((item) => item.checked)}
 												className='btn5'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
