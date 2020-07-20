@@ -8,6 +8,7 @@ import {
 	deleteContributorAPI,
 	unlockRequestAPI,
 	alignGoalsAPI,
+	getOkrStatusListApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -188,6 +189,45 @@ export const updateKrProgress = (data) => {
 			});
 	};
 };
+
+
+
+
+
+
+const fetchOkrStatusPending = () => ({
+	type: actionTypes.FETCH_OKR_STATUS_PENDING,
+});
+const fetchOkrStatusCompleted = (payload) => ({
+	type: actionTypes.FETCH_OKR_STATUS_SUCCESS,
+	payload,
+});
+const fetchOkrStatusFailed = (error) => ({
+	type: actionTypes.FETCH_OKR_STATUS_FAILED,
+	error,
+});
+
+export const getOkrStatusList = (data) => {
+	return (dispatch) => {
+		dispatch(fetchOkrStatusPending());
+		return getOkrStatusListApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchOkrStatusCompleted(response.data));
+				} else {
+					dispatch(fetchOkrStatusFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchOkrStatusFailed(error));
+			});
+	};
+};
+
+
+
+
+
 
 export const deleteObjective = (data) => {
 	return () => {

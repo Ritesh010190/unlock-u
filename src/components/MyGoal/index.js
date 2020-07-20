@@ -34,6 +34,7 @@ export default function MyGoal(props) {
 		feedbackOneOnOneStatus,
 		commentFeedbackStatus,
 		addGoalsStatus,
+		getOkrStatusList,
 	} = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -96,6 +97,7 @@ export default function MyGoal(props) {
 	}, [addGoalsStatus]);
 	/** call fetch notification at initial loading */
 	useEffect(() => {
+		getOkrStatusList('');
 		fetchOkr();
 		return () => {
 			props.resetOkr();
@@ -118,6 +120,15 @@ export default function MyGoal(props) {
 		}
 	}, [props.listOkrSuccess]);
 
+	useEffect(() => {
+		if (props.listOkrStatusSuccess) {
+			if (props.listOkrStatusResult) {
+				const updateChecked = updateCheckedOption(false);
+				setFilterCondition({...filterCondition, score: updateChecked});
+			}
+		}
+	}, [props.listOkrStatusSuccess]);
+
 	/** fetch Okr */
 	const fetchOkr = () => {
 		if (!currentUser && userDetail && userDetail.employeeId) {
@@ -138,7 +149,7 @@ export default function MyGoal(props) {
 			})
 		);
 	};
-
+	
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
 		props.history.push('/my-goal');
@@ -252,38 +263,7 @@ export default function MyGoal(props) {
 
 	
 	const [filterCondition, setFilterCondition] = useState({
-		score: [{
-			"id": 1,
-			"statusName": "Not Started",
-			"description": "Not Started",
-			"minPercentage": 0,
-			"maxPercentage": 0,
-			"checked": true
-		  },
-		  {
-			"id": 2,
-			"statusName": "In Progress",
-			"description": "In Progress",
-			"minPercentage": 20,
-			"maxPercentage": 30,
-			"checked": false
-		  },
-		  {
-			"id": 3,
-			"statusName": "At Risk",
-			"description": "At Risk",
-			"minPercentage": 40,
-			"maxPercentage": 90,
-			"checked": false
-		  },
-		  {
-			"id": 4,
-			"statusName": "Completed",
-			"description": "Completed",
-			"minPercentage": 100,
-			"maxPercentage": 100,
-			"checked": false
-		  }],
+		score: [],
 		type: [{
 			"id": 1,
 			"objectiveName": "Oraganizational",
@@ -324,7 +304,7 @@ export default function MyGoal(props) {
 	}
 
 	const uncheckFilterCondition = (type, obj) => {
-		console.log('-------->', ',,,,,,,,,,,,,,,,')
+		console.log('-------->', 'uncheckFilterCondition')
 		if ( type === 'score') {
 			const updatedFilterCond = filterCondition.score.map((item) => {
 				if (item.id === obj.id) {
@@ -365,6 +345,15 @@ export default function MyGoal(props) {
 		});
 		setGoalList(filteredArray);
 	};
+	const updateCheckedOption = (checked) => {
+		return (
+			props.listOkrStatusResult && props.listOkrStatusResult.map((item) => {
+				item.checked = checked;
+				return item;
+			})
+		);
+	};
+
 
 	const sendUnlockRequest = () => {
 		setModalProps({
