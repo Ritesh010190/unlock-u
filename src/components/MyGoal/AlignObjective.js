@@ -192,11 +192,11 @@ export const AlignObjective = (props) => {
 
 	useEffect(() => {
 		if (alignGoalsStatus === 'success') {
+			resetData();
 			setLoader(false);
 			if (checkSaveType === 2) {
 				props.handleDrawerClose('event', alignGoalsStatus);
 			}
-			resetData();
 			enqueueSnackbar('Goal aligned successfully', { variant: 'success', autoHideDuration: 3000 });
 		} else if (alignGoalsStatus === 'error') {
 			enqueueSnackbar('Error while aligning Goal', { variant: 'error', autoHideDuration: 3000 });
@@ -318,56 +318,67 @@ export const AlignObjective = (props) => {
 													</ListItem>
 												</List>
 												<Collapse in={okr.expand} className='import-keys-list'>
-													{okr.myGoalsDetails.map((item) => {
-														return (
-															<List>
-																<ListItem className='import-okr-col1' key={`krDesc${item.goalKeyId}`}>
-																	<FormControlLabel
-																		control={
-																			<Tooltip
-																				title={item.isKeyDisabled ? 'You are already aligned with this Key Result' : ''}
-																				placement='bottom-start'
-																			>
-																				<Checkbox
-																					disabled={item.isKeyDisabled === true}
-																					checked={item.checked || item.isKeyDisabled ? true : false}
-																					onChange={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
-																					color='primary'
-																					value={item.goalKeyId}
-																				/>
-																			</Tooltip>
-																		}
-																		label={''}
-																	/>
-																	<div className='import-key-details'>
-																		<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
-																			<Typography>
-																				{item.keyDescription.length > 130
-																					? `${item.keyDescription.slice(0, 130)}...`
-																					: item.keyDescription}
-																			</Typography>
-																		</Tooltip>
-																		<div class='contributors'>
-																			<Contributors type='key' contributors={item.selectedUser} />
-																		</div>
-																		<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
-																	</div>
-																</ListItem>
-																<ListItem className='import-okr-col2'>
-																	<div className='okr-progress'>
-																		<OkrProgress
-																			type='okr'
-																			id={item.goalKeyId}
-																			okr={okr}
-																			value={item.score}
-																			dueDate={item.dueDate}
-																			{...props}
+													{okr.myGoalsDetails &&
+														okr.myGoalsDetails.length > 0 &&
+														okr.myGoalsDetails.map((item) => {
+															return (
+																<List>
+																	<ListItem className='import-okr-col1' key={`krDesc${item.goalKeyId}`}>
+																		<FormControlLabel
+																			control={
+																				<Tooltip
+																					title={
+																						item.isKeyDisabled ? 'You are already aligned with this Key Result' : ''
+																					}
+																					placement='bottom-start'
+																				>
+																					<Checkbox
+																						disabled={item.isKeyDisabled === true}
+																						checked={item.checked || item.isKeyDisabled ? true : false}
+																						onChange={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
+																						color='primary'
+																						value={item.goalKeyId}
+																					/>
+																				</Tooltip>
+																			}
+																			label={''}
 																		/>
-																	</div>
-																</ListItem>
-															</List>
-														);
-													})}
+																		<div className='import-key-details'>
+																			<Tooltip
+																				title={
+																					item.keyDescription && item.keyDescription.length > 130
+																						? item.keyDescription
+																						: ''
+																				}
+																				arrow
+																			>
+																				<Typography>
+																					{item.keyDescription && item.keyDescription.length > 130
+																						? `${item.keyDescription.slice(0, 130)}...`
+																						: item.keyDescription}
+																				</Typography>
+																			</Tooltip>
+																			<div class='contributors'>
+																				<Contributors type='key' contributors={item.selectedUser} />
+																			</div>
+																			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
+																		</div>
+																	</ListItem>
+																	<ListItem className='import-okr-col2'>
+																		<div className='okr-progress'>
+																			<OkrProgress
+																				type='okr'
+																				id={item.goalKeyId}
+																				okr={okr}
+																				value={item.score}
+																				dueDate={item.dueDate}
+																				{...props}
+																			/>
+																		</div>
+																	</ListItem>
+																</List>
+															);
+														})}
 												</Collapse>
 											</div>
 										))
