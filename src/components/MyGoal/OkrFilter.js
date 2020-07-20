@@ -91,7 +91,7 @@ export default function OkrFilter(props) {
 														control={
 															<Checkbox
 																id={`type${item.id}`}
-																checked={item.checked}
+																checked={item.checked ? true : false}
 																color='primary'
 																onClick={(e) => props.filterList(e, 'type', item)}
 															/>
