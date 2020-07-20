@@ -61,7 +61,12 @@ export const AlignObjective = (props) => {
 					obj.contributors = [];
 					obj.year = currentYear;
 					obj.score = 0;
-					obj.myGoalsDetails = obj.myGoalsDetails.filter((goal) => goal.checked === true);
+					obj.myGoalsDetails = obj.myGoalsDetails
+						.filter((goal) => goal.checked === true)
+						.map((item) => {
+							item.contributors = [];
+							return item;
+						});
 					return obj;
 				}),
 		];
