@@ -347,7 +347,7 @@ export const AlignObjective = (props) => {
 																			</Typography>
 																		</Tooltip>
 																		<div class='contributors'>
-																			<Contributors />
+																			<Contributors type='key' contributors={item.selectedUser} />
 																		</div>
 																		<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 																	</div>
