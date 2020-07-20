@@ -14,6 +14,7 @@ import {
 	deleteContributor,
 	unlockRequest,
 	alignMyGoals,
+	getOkrStatusList,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -57,6 +58,9 @@ const mapStateToProps = (state) => {
 		editGoalsStatus: state.okrReducer.editGoalsStatus,
 		updateKrProgressStatus: state.okrReducer.updateKrProgressStatus,
 		alignGoalsStatus: state.okrReducer.alignGoalsStatus,
+
+		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
+		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
 	};
 };
 
@@ -83,6 +87,7 @@ const mapDispatchToProps = (dispatch) =>
 			getPreviousCycleDetails,
 			unlockRequest,
 			alignMyGoals,
+			getOkrStatusList,
 		},
 		dispatch
 	);
