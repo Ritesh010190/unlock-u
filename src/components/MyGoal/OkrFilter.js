@@ -42,7 +42,7 @@ export default function OkrFilter(props) {
 						.map((item) => (
 							<ListItem key={`typeC${item.id}`}>
 								<Typography>{item.objectiveName}</Typography>
-								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition(e, 'type', item)}>
+								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition('type', item)}>
 									<CancelIcon />
 								</Button>
 							</ListItem>
@@ -52,7 +52,7 @@ export default function OkrFilter(props) {
 						.map((item) => (
 							<ListItem key={`progressC${item.id}`}>
 								<Typography>{item.statusName}</Typography>
-								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition(e, 'score', item)}>
+								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition('score', item)}>
 									<CancelIcon />
 								</Button>
 							</ListItem>
