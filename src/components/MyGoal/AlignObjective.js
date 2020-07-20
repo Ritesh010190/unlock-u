@@ -26,6 +26,7 @@ import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem } from '../../services/StorageService';
 import AlertDialog from '../Common/Dialog';
+import { TipsIcon } from '../../config/svg/MyGoalSvg';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -233,7 +234,7 @@ export const AlignObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Align Objective'}</Typography>
+						<Typography variant='h4'>{'Align to Objectives'}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -243,7 +244,7 @@ export const AlignObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'alignObjective'}>{'Align Objectives'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
 							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
 							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
 						</Select>
@@ -255,7 +256,7 @@ export const AlignObjective = (props) => {
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<FormControl className='feedback-employee-search' variant='outlined'>
 										<InputLabel shrink for='ask-feedback-from' margin={10}>
-											Search Objectives
+											Search Objectives <TipsIcon />
 										</InputLabel>
 										<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
 									</FormControl>
@@ -396,8 +397,8 @@ export const AlignObjective = (props) => {
 											<div align='center'>{selected && selected.length > 0 ? 'No goal list available' : ''}</div>
 										</div>
 									) : (
-										<Typography></Typography>
-									)}
+												<Typography></Typography>
+											)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>
