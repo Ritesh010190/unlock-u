@@ -51,10 +51,11 @@ export const AlignObjective = (props) => {
 			...goalList
 				.filter((item) => item.checked === true)
 				.map((obj) => {
-					obj.goalObjectiveId = 0;
-					obj.importedType = 1;
-					obj.objectiveCycleId = cycleId;
 					obj.importedId = obj.goalObjectiveId;
+					obj.importedType = 1;
+
+					obj.goalObjectiveId = 0;
+					obj.objectiveCycleId = cycleId;
 					obj.employeeId = userDetail.employeeId;
 					obj.contributors = [];
 					obj.year = currentYear;
@@ -70,14 +71,14 @@ export const AlignObjective = (props) => {
 					...item.myGoalsDetails
 						.filter((goal) => goal.checked === true)
 						.map((obj) => {
+							obj.importedType = 2;
+							obj.importedId = obj.goalKeyId;
 							obj.objectiveCycleId = cycleId;
 							obj.year = currentYear;
 							obj.goalObjectiveId = 0;
 							obj.employeeId = userDetail.employeeId;
 							obj.objectiveName = obj.keyDescription;
 							obj.objectiveDescription = '';
-							obj.importedType = 2;
-							obj.importedId = obj.goalKeyId;
 							obj.myGoalsDetails = [];
 							obj.contributors = [];
 							obj.startDate = item.startDate;
