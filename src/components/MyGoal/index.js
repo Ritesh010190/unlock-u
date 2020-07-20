@@ -296,6 +296,7 @@ export default function MyGoal(props) {
 				setFilterCondition({...filterCondition, type: updatedFilterCond});
 			}
 		} else {
+			console.log('when check false==========>', filterCondition)
 			uncheckFilterCondition(type, obj)
 		}
 
@@ -303,8 +304,8 @@ export default function MyGoal(props) {
 		filterGoalList();
 	}
 
-	const uncheckFilterCondition = (type, obj) => {
-		console.log('-------->', 'uncheckFilterCondition')
+	const uncheckFilterCondition = (e, type, obj) => {
+		console.log('-------->', 'uncheckFilterCondition');
 		if ( type === 'score') {
 			const updatedFilterCond = filterCondition.score.map((item) => {
 				if (item.id === obj.id) {
@@ -377,6 +378,7 @@ export default function MyGoal(props) {
 				sendUnlockRequest={sendUnlockRequest}
 				filterCondition={filterCondition}
 				uncheckFilterCondition={uncheckFilterCondition}
+				updateCheckedOption={updateCheckedOption}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>

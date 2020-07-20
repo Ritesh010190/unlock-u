@@ -45,7 +45,7 @@ export default function OkrFilter(props) {
 								<Typography>{item.objectiveName}</Typography>
 								<Button className='cancel-btn'>
 									<CancelIcon 
-										// onClick={props.uncheckFilterCondition('type', item)}
+										onClick={(e) => props.uncheckFilterCondition(e, 'type', item)}
 									/>
 								</Button>
 							</ListItem>
@@ -59,7 +59,7 @@ export default function OkrFilter(props) {
 								<Typography>{item.statusName}</Typography>
 								<Button className='cancel-btn'>
 									<CancelIcon 
-										// onClick={props.uncheckFilterCondition('score', item)}
+										onClick={(e) => props.uncheckFilterCondition(e, 'score', item)}
 									/>
 								</Button>
 							</ListItem>
@@ -69,7 +69,8 @@ export default function OkrFilter(props) {
 					{ ( props.filterCondition.score.filter(item => item.checked).length > 0 ||
 						props.filterCondition.type.filter(item => item.checked).length > 0 ) &&
 						<ListItem className="clear-all">
-							<Typography>Clear All</Typography>
+							<Typography 
+								onClick={() => props.updateCheckedOption(false)}>Clear All</Typography>
 						</ListItem>
 					}
 				</List>
