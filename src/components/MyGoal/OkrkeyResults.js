@@ -89,7 +89,7 @@ export default function AddKeyResult(props) {
 		const isExistInKey =
 			keyDetail.selectedUser && keyDetail.selectedUser.find((user) => user.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExistInKey) {
-			const allUser = [...keyDetail.selectedUser, { ...keyDetail.selectedUser, ...selected[0] }];
+			const allUser = [...keyDetail.selectedUser, selected[0]];
 			const allUserIds = allUser.map((item) => item.employeeId);
 			setKeyDetail(() => ({
 				...keyDetail,

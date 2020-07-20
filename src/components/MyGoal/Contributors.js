@@ -34,7 +34,7 @@ export default function Contributors(props) {
 					)}
 				</AvatarGroup>
 			)}
-			{okr && <ContributorsList okr={okr} contributors={okr ? okr.contributors : []} />}
+			{okr && <ContributorsList okr={okr} contributors={okr ? contributors : []} />}
 		</div>
 	);
 }

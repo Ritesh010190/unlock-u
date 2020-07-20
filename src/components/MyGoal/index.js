@@ -1,15 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import {
-	Typography,
-	Button,
-	Link,
-	List,
-	ListItem,
-	ListItemText,
-	Collapse,
-	Tooltip,
-} from '@material-ui/core';
+import { Typography, Button, Link, List, ListItem, ListItemText, Collapse, Tooltip } from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
@@ -34,6 +25,7 @@ export default function MyGoal(props) {
 		feedbackOneOnOneStatus,
 		commentFeedbackStatus,
 		addGoalsStatus,
+		getOkrStatusList,
 	} = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -96,6 +88,7 @@ export default function MyGoal(props) {
 	}, [addGoalsStatus]);
 	/** call fetch notification at initial loading */
 	useEffect(() => {
+		getOkrStatusList('');
 		fetchOkr();
 		return () => {
 			props.resetOkr();
@@ -117,6 +110,15 @@ export default function MyGoal(props) {
 			}
 		}
 	}, [props.listOkrSuccess]);
+
+	useEffect(() => {
+		if (props.listOkrStatusSuccess) {
+			if (props.listOkrStatusResult) {
+				const updateChecked = updateCheckedOption(false);
+				setFilterCondition({ ...filterCondition, score: updateChecked });
+			}
+		}
+	}, [props.listOkrStatusSuccess]);
 
 	/** fetch Okr */
 	const fetchOkr = () => {
@@ -168,8 +170,8 @@ export default function MyGoal(props) {
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
-	const openAddKeyResult = (e, open, okr, type) => {
-		setOpenKeyResult({ open, objective: okr, type });
+	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
+		setOpenKeyResult({ open, objective: okr, type, okrType, id });
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -250,62 +252,32 @@ export default function MyGoal(props) {
 		setGoalList(updatedList);
 	};
 
-	
 	const [filterCondition, setFilterCondition] = useState({
-		score: [{
-			"id": 1,
-			"statusName": "Not Started",
-			"description": "Not Started",
-			"minPercentage": 0,
-			"maxPercentage": 0,
-			"checked": true
-		  },
-		  {
-			"id": 2,
-			"statusName": "In Progress",
-			"description": "In Progress",
-			"minPercentage": 20,
-			"maxPercentage": 30,
-			"checked": false
-		  },
-		  {
-			"id": 3,
-			"statusName": "At Risk",
-			"description": "At Risk",
-			"minPercentage": 40,
-			"maxPercentage": 90,
-			"checked": false
-		  },
-		  {
-			"id": 4,
-			"statusName": "Completed",
-			"description": "Completed",
-			"minPercentage": 100,
-			"maxPercentage": 100,
-			"checked": false
-		  }],
-		type: [{
-			"id": 1,
-			"objectiveName": "Oraganizational",
-			"checked": false
-		  },
-		  {
-			"id": 2,
-			"objectiveName": "Private",
-			"checked": false
-		  }]
+		score: [],
+		type: [
+			{
+				id: 1,
+				objectiveName: 'Oraganizational',
+				checked: false,
+			},
+			{
+				id: 2,
+				objectiveName: 'Private',
+				checked: false,
+			},
+		],
 	});
 	const filterList = (event, type, obj) => {
 		event.stopPropagation();
-		if (event.target.checked ) {
-			if ( type === 'score') {
+		if (event.target.checked) {
+			if (type === 'score') {
 				const updatedFilterCond = filterCondition.score.map((item) => {
 					if (item.id === obj.id) {
 						item.checked = true;
 					}
 					return item;
 				});
-				setFilterCondition({...filterCondition, score: updatedFilterCond});
+				setFilterCondition({ ...filterCondition, score: updatedFilterCond });
 			} else if (type === 'type') {
 				const updatedFilterCond = filterCondition.type.map((item) => {
 					if (item.id === obj.id) {
@@ -313,26 +285,26 @@ export default function MyGoal(props) {
 					}
 					return item;
 				});
-				setFilterCondition({...filterCondition, type: updatedFilterCond});
+				setFilterCondition({ ...filterCondition, type: updatedFilterCond });
 			}
 		} else {
-			uncheckFilterCondition(type, obj)
+			uncheckFilterCondition(type, obj);
 		}
 
-		console.log('filterCondition==========>', filterCondition)
+		console.log('filterCondition==========>', filterCondition);
 		filterGoalList();
-	}
+	};
 
 	const uncheckFilterCondition = (type, obj) => {
-		console.log('-------->', ',,,,,,,,,,,,,,,,')
-		if ( type === 'score') {
+		console.log('-------->', 'uncheckFilterCondition');
+		if (type === 'score') {
 			const updatedFilterCond = filterCondition.score.map((item) => {
 				if (item.id === obj.id) {
 					item.checked = false;
 				}
 				return item;
 			});
-			setFilterCondition({...filterCondition, score: updatedFilterCond});
+			setFilterCondition({ ...filterCondition, score: updatedFilterCond });
 		} else if (type === 'type') {
 			const updatedFilterCond = filterCondition.type.map((item) => {
 				if (item.id === obj.id) {
@@ -340,30 +312,38 @@ export default function MyGoal(props) {
 				}
 				return item;
 			});
-			setFilterCondition({...filterCondition, type: updatedFilterCond});
+			setFilterCondition({ ...filterCondition, type: updatedFilterCond });
 		}
-	}
+	};
 	const filterGoalList = () => {
-		const filteredArray = props.listOkrResult.myGoalOkrResponses.filter(item => {
-
+		const filteredArray = props.listOkrResult.myGoalOkrResponses.filter((item) => {
 			const scoreArray = filterCondition.score;
 			const scoreObject = scoreArray
-								.filter(item => item.checked)
-								.find((scoreItem) => scoreItem.min < item.score && scoreItem.max > item.score);
+				.filter((item) => item.checked)
+				.find((scoreItem) => scoreItem.min < item.score && scoreItem.max > item.score);
 			if (!scoreObject) {
 				return false;
 			}
 
 			const privateArray = filterCondition.private;
 			const privateObject = privateArray
-									.filter(item => item.checked)
-									.find(privateItem => privateItem.value == item.isPrivate);
+				.filter((item) => item.checked)
+				.find((privateItem) => privateItem.value == item.isPrivate);
 			if (!privateObject) {
 				return false;
 			}
 			return true;
 		});
 		setGoalList(filteredArray);
+	};
+	const updateCheckedOption = (checked) => {
+		return (
+			props.listOkrStatusResult &&
+			props.listOkrStatusResult.map((item) => {
+				item.checked = checked;
+				return item;
+			})
+		);
 	};
 
 	const sendUnlockRequest = () => {
