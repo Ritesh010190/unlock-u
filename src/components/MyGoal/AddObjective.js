@@ -142,7 +142,10 @@ export const AddObjective = (props) => {
 
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
-		data.forEach((item) => delete item['selectedUser']);
+		data.forEach((item) => {
+			delete item['selectedUser'];
+			item.myGoalsDetails.forEach((keys) => delete keys['selectedUser']);
+		});
 
 		return data;
 	};

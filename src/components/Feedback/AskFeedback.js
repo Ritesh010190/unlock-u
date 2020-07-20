@@ -176,7 +176,7 @@ export default function AskFeedback(props) {
 											{myGoalsDetails &&
 												myGoalsDetails.map((item) => (
 													<ListItem key={`krDesc${item.goalKeyId}`}>
-														<ListItemText primary={item.keyDesc} />
+														<ListItemText primary={item.keyDescription} />
 													</ListItem>
 												))}
 										</List>

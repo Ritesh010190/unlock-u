@@ -8,6 +8,7 @@ const ContributorsList = (props) => {
 
 	const renderContributors = contributors.map(
 		(item) =>
+			item &&
 			item.employeeId && (
 				<ListItem key={`contributorsList_${item.employeeId}`}>
 					<ListItemAvatar>

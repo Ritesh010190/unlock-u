@@ -18,7 +18,7 @@ export default function AssignContributor(props) {
 						goal.selectedUser &&
 						goal.selectedUser.length > 0 &&
 						goal.selectedUser.map((item) => (
-							<ListItem>
+							<ListItem key={`assign_contributor_${item.employeeId}`}>
 								{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
 								<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
 								<Button className='cancel-btn' onClick={() => removeUser(item)}>
