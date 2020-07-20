@@ -304,7 +304,7 @@ export default function MyGoal(props) {
 	}
 
 	const uncheckFilterCondition = (type, obj) => {
-		console.log('-------->', ',,,,,,,,,,,,,,,,')
+		console.log('-------->', 'uncheckFilterCondition')
 		if ( type === 'score') {
 			const updatedFilterCond = filterCondition.score.map((item) => {
 				if (item.id === obj.id) {
