@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { List, ListItem, ListItemText, Button, Collapse, Link, Box } from '@material-ui/core';
+import { List, ListItem, ListItemText, Button, Collapse, Link, Box, Typography } from '@material-ui/core';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import Contributors from './Contributors';
@@ -14,9 +14,9 @@ export default function KeyList(props) {
 	};
 
 	const getContributorAndDueDate = (item) => (
-		<Box display='flex'>
+		<Box display='flex' alignItems='center'>
 			<Contributors type='add' contributors={item.selectedUser} />
-			{getMonthDate(item.dueDate)}
+			<Typography variant="body2">{getMonthDate(item.dueDate)}</Typography>
 		</Box>
 	);
 
