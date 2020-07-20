@@ -9,7 +9,7 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 /** ------UserManagement------- */
 export const UserManagement = 'https://management-dev.compunnel.com/api';
 export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
-export const OKR_STATUS = `${UserManagement}/Master/GetAllOKRStatus`;
+export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 
 /** ------OkrManagement------- */
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';

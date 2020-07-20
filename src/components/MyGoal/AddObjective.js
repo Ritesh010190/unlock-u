@@ -414,6 +414,7 @@ export const AddObjective = (props) => {
 															'aria-label': 'change date',
 														}}
 														disablePast
+														maxDate={cycleEndDate}
 														minDate={new Date()}
 														invalidDateMessage={'Please enter valid Start Date'}
 														minDateMessage={'Start Date should not be before current Date'}

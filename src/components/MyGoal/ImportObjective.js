@@ -367,7 +367,11 @@ export const ImportObjective = (props) => {
 																			<div className='import-key-details'>
 																				<Typography>{kr.keyDescription}</Typography>
 																				<div class='contributors'>
-																					<Contributors contributors={kr.contributors} dueDate={kr.dueDate} />
+																					<Contributors
+																						type='key'
+																						contributors={kr.contributors}
+																						dueDate={kr.dueDate}
+																					/>
 																				</div>
 																				<Typography variant='body2'>{getMonthDate(kr.dueDate)}</Typography>
 																			</div>
