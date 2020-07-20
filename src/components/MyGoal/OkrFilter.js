@@ -35,44 +35,35 @@ export default function OkrFilter(props) {
 			<Button onClick={handleToggleFilter} className='filter-btn' color='primary'>
 				<FilterIcon />
 			</Button>
-			<div className="filter-chip">
+			<div className='filter-chip'>
 				<List>
-					{
-						props.filterCondition.type
-							.filter(item => item.checked)
-							.map((item) => (
+					{props.filterCondition.type
+						.filter((item) => item.checked)
+						.map((item) => (
 							<ListItem key={`typeC${item.id}`}>
 								<Typography>{item.objectiveName}</Typography>
-								<Button className='cancel-btn'>
-									<CancelIcon 
-										onClick={(e) => props.uncheckFilterCondition(e, 'type', item)}
-									/>
+								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition(e, 'type', item)}>
+									<CancelIcon />
 								</Button>
 							</ListItem>
-						)
-					)}
-					{
-						props.filterCondition.score
-							.filter(item => item.checked)
-							.map((item) => (
+						))}
+					{props.filterCondition.score
+						.filter((item) => item.checked)
+						.map((item) => (
 							<ListItem key={`progressC${item.id}`}>
 								<Typography>{item.statusName}</Typography>
-								<Button className='cancel-btn'>
-									<CancelIcon 
-										onClick={(e) => props.uncheckFilterCondition(e, 'score', item)}
-									/>
+								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition(e, 'score', item)}>
+									<CancelIcon />
 								</Button>
 							</ListItem>
-						)
-					)}
+						))}
 
-					{ ( props.filterCondition.score.filter(item => item.checked).length > 0 ||
-						props.filterCondition.type.filter(item => item.checked).length > 0 ) &&
-						<ListItem className="clear-all">
-							<Typography 
-								onClick={() => props.updateCheckedOption(false)}>Clear All</Typography>
+					{(props.filterCondition.score.filter((item) => item.checked).length > 0 ||
+						props.filterCondition.type.filter((item) => item.checked).length > 0) && (
+						<ListItem className='clear-all'>
+							<Typography onClick={() => props.updateCheckedOption(false)}>Clear All</Typography>
 						</ListItem>
-					}
+					)}
 				</List>
 			</div>
 			<Popper
@@ -96,9 +87,19 @@ export default function OkrFilter(props) {
 										<List>
 											{props.filterCondition.type.map((item) => (
 												<ListItem key={`typeChk${item.id}`}>
-													<FormControlLabel control={<Checkbox id={`type${item.id}`} checked={item.checked} color='primary' onClick={(e) => props.filterList(e, 'type', item)}/>} label={item.objectiveName} />
-												</ListItem>  
-											))}    
+													<FormControlLabel
+														control={
+															<Checkbox
+																id={`type${item.id}`}
+																checked={item.checked}
+																color='primary'
+																onClick={(e) => props.filterList(e, 'type', item)}
+															/>
+														}
+														label={item.objectiveName}
+													/>
+												</ListItem>
+											))}
 										</List>
 									</div>
 									<div className='okr-progress-filter'>
@@ -106,7 +107,17 @@ export default function OkrFilter(props) {
 										<List>
 											{props.filterCondition.score.map((item) => (
 												<ListItem key={`progressChk${item.id}`}>
-													<FormControlLabel control={<Checkbox id={`score${item.id}`} checked={item.checked} color='primary' onClick={(e) => props.filterList(e, 'score', item)}  />} label={item.statusName} />
+													<FormControlLabel
+														control={
+															<Checkbox
+																id={`score${item.id}`}
+																checked={item.checked}
+																color='primary'
+																onClick={(e) => props.filterList(e, 'score', item)}
+															/>
+														}
+														label={item.statusName}
+													/>
 												</ListItem>
 											))}
 										</List>
