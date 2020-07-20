@@ -10,6 +10,7 @@ import {
 	ClickAwayListener,
 	FormControlLabel,
 	Button,
+	Link,
 } from '@material-ui/core';
 import { FilterIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
 
@@ -61,7 +62,7 @@ export default function OkrFilter(props) {
 					{(props.filterCondition.score.filter((item) => item.checked).length > 0 ||
 						props.filterCondition.type.filter((item) => item.checked).length > 0) && (
 						<ListItem className='clear-all'>
-							<Typography onClick={() => props.clearAllFilter()}>Clear All</Typography>
+							<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
 						</ListItem>
 					)}
 				</List>
