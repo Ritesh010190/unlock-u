@@ -9,7 +9,7 @@ const ContributorsList = (props) => {
 	const renderContributors = contributors.map((item) => (
 		<ListItem key={`contributorsList_${item.employeeId}`}>
 			<ListItemAvatar>
-				{imagePath ? (
+				{item.imagePath ? (
 					<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
 				) : (
 					<Avatar>{getUserName(item)}</Avatar>

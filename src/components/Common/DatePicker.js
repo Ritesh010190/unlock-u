@@ -2,12 +2,12 @@ import React from 'react';
 import { TextField } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function DatePicker(props) {
 	const { value, handleDateChange, name, minDate, maxDate, error, helperText, format } = props;
-	const TextFieldComponent = (props) => {
-		return <TextField {...props} disable='true' />
-	}
+	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
+
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
@@ -24,10 +24,9 @@ export default function DatePicker(props) {
 					'aria-label': 'change date',
 				}}
 				minDate={minDate ? minDate : new Date()}
-				maxDate={maxDate ? maxDate : new Date('09/30/2020')}
+				maxDate={maxDate ? maxDate : new Date(cycleEndDate)}
 				error={error}
 				helperText={helperText}
-				TextFieldComponent={TextFieldComponent}
 			/>
 		</MuiPickersUtilsProvider>
 	);
