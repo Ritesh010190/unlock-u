@@ -41,7 +41,7 @@ export default function OkrFilter(props) {
 						props.filterCondition.type
 							.filter(item => item.checked)
 							.map((item) => (
-							<ListItem>
+							<ListItem key={`typeC${item.id}`}>
 								<Typography>{item.objectiveName}</Typography>
 								<Button className='cancel-btn'>
 									<CancelIcon 
@@ -55,7 +55,7 @@ export default function OkrFilter(props) {
 						props.filterCondition.score
 							.filter(item => item.checked)
 							.map((item) => (
-							<ListItem>
+							<ListItem key={`progressC${item.id}`}>
 								<Typography>{item.statusName}</Typography>
 								<Button className='cancel-btn'>
 									<CancelIcon 
@@ -94,7 +94,7 @@ export default function OkrFilter(props) {
 										<Typography variant='body2'>By Type:</Typography>
 										<List>
 											{props.filterCondition.type.map((item) => (
-												<ListItem>
+												<ListItem key={`typeChk${item.id}`}>
 													<FormControlLabel control={<Checkbox id={`type${item.id}`} checked={item.checked} color='primary' onClick={(e) => props.filterList(e, 'type', item)}/>} label={item.objectiveName} />
 												</ListItem>  
 											))}    
@@ -104,7 +104,7 @@ export default function OkrFilter(props) {
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
 											{props.filterCondition.score.map((item) => (
-												<ListItem>
+												<ListItem key={`progressChk${item.id}`}>
 													<FormControlLabel control={<Checkbox id={`score${item.id}`} checked={item.checked} color='primary' onClick={(e) => props.filterList(e, 'score', item)}  />} label={item.statusName} />
 												</ListItem>
 											))}
