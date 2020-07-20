@@ -195,6 +195,7 @@ export default function MyGoalHead(props) {
 										<FilterIcon />
 									</Button> */}
 									<OkrFilter {...props} 
+										clearAllFilter={props.clearAllFilter}
 										uncheckFilterCondition={props.uncheckFilterCondition}
 										filterCondition={props.filterCondition} 
 										filterList={props.filterList} />

@@ -886,8 +886,9 @@
             }
             &.clear-all{
                 padding:0 1em;
-                .MuiTypography-body1{
+                a{
                     color:$color1;
+                    text-decoration: none;
                 }
             }
         }
