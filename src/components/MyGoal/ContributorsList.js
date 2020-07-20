@@ -6,21 +6,24 @@ const ContributorsList = (props) => {
 	const { okr, contributors } = props;
 	const { firstName, lastName, imagePath } = okr;
 
-	const renderContributors = contributors.map((item) => (
-		<ListItem key={`contributorsList_${item.employeeId}`}>
-			<ListItemAvatar>
-				{item.imagePath ? (
-					<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
-				) : (
-					<Avatar>{getUserName(item)}</Avatar>
-				)}
-			</ListItemAvatar>
-			<ListItemText
-				primary={`${item.firstName} ${item.lastName}`}
-				secondary={item.designation ? item.designation : ''}
-			/>
-		</ListItem>
-	));
+	const renderContributors = contributors.map(
+		(item) =>
+			item.employeeId && (
+				<ListItem key={`contributorsList_${item.employeeId}`}>
+					<ListItemAvatar>
+						{item.imagePath ? (
+							<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />
+						) : (
+							<Avatar>{getUserName(item)}</Avatar>
+						)}
+					</ListItemAvatar>
+					<ListItemText
+						primary={`${item.firstName} ${item.lastName}`}
+						secondary={item.designation ? item.designation : ''}
+					/>
+				</ListItem>
+			)
+	);
 
 	return (
 		<div className='contributor-details'>
