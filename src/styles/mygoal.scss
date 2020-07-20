@@ -858,6 +858,7 @@
     ul{
         @include flex;
         flex-wrap:wrap;
+        padding:0;
         &:before{
             display:none;
         }
