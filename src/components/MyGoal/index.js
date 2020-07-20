@@ -291,12 +291,10 @@ export default function MyGoal(props) {
 			uncheckFilterCondition(type, obj);
 		}
 
-		console.log('filterCondition==========>', filterCondition);
 		filterGoalList();
 	};
 
 	const uncheckFilterCondition = (type, obj) => {
-		console.log('-------->', 'uncheckFilterCondition');
 		if (type === 'score') {
 			const updatedFilterCond = filterCondition.score.map((item) => {
 				if (item.id === obj.id) {
@@ -443,7 +441,10 @@ export default function MyGoal(props) {
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
 											<Contributors type='list' okr={okr} contributors={okr.contributors} />
-											<Button className='add-btn2'>
+											<Button
+												className='add-btn2'
+												onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', okr.goalObjectiveId)}
+											>
 												<ContributorAddIcon />
 											</Button>
 										</div>
@@ -498,7 +499,10 @@ export default function MyGoal(props) {
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
 													<Contributors okr={okr} type='key' contributors={item.contributors} />
-													<Button className='add-btn2'>
+													<Button
+														className='add-btn2'
+														onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
+													>
 														<ContributorAddIcon />
 													</Button>
 												</div>

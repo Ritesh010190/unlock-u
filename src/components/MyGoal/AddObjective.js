@@ -28,7 +28,7 @@ import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AssignContributor from './AssignContributor';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus, addKey, editGoalsStatus, fetchOkr } = props;
+	const { addGoalsStatus, addKey, editGoalsStatus } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { handleDrawerClose } = props;
 	const { currentYear } = getQuarterStartEnd();
@@ -151,7 +151,6 @@ export const AddObjective = (props) => {
 		setIsFormSubmit(true);
 		let data = [{ ...goal }];
 		data = deleteJsonKey(data);
-		console.log(data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
@@ -163,7 +162,6 @@ export const AddObjective = (props) => {
 		setIsFormSubmit(true);
 		let data = [{ ...goal }];
 		data = deleteJsonKey(data);
-		console.log(data);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(0);
@@ -459,18 +457,18 @@ export const AddObjective = (props) => {
 											)}
 										</Fragment>
 									) : (
-											<Fragment>
-												<AddKeyResult
-													handleDateChange={handleDateChange}
-													onSelectedUserOkr={onSelectedUser}
-													goal={goal}
-													addKeyDetail={addKeyDetail}
-													updateKeyDetail={updateKeyDetail}
-													{...props}
-													addKey={addKey}
-												/>
-											</Fragment>
-										)}
+										<Fragment>
+											<AddKeyResult
+												handleDateChange={handleDateChange}
+												onSelectedUserOkr={onSelectedUser}
+												goal={goal}
+												addKeyDetail={addKeyDetail}
+												updateKeyDetail={updateKeyDetail}
+												{...props}
+												addKey={addKey}
+											/>
+										</Fragment>
+									)}
 
 									<div className='okr-form-action'>
 										{addKey.type !== 'addObjective' ? (
@@ -493,25 +491,25 @@ export const AddObjective = (props) => {
 												</Button>
 											</Fragment>
 										) : (
-												<Fragment>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='submitBtn btn1'
-														color='primary'
-														onClick={(e) => submitRequest(e, 1)}
-													>
-														{'Save & Add Another'}
-													</Button>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='btn5'
-														color='primary'
-														onClick={(e) => submitRequest(e, 2)}
-													>
-														{'Save & Exit'}
-													</Button>
-												</Fragment>
-											)}
+											<Fragment>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 1)}
+												>
+													{'Save & Add Another'}
+												</Button>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='btn5'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
+													{'Save & Exit'}
+												</Button>
+											</Fragment>
+										)}
 									</div>
 								</form>
 							</div>
