@@ -88,7 +88,7 @@ export default function MyGoal(props) {
 	}, [addGoalsStatus]);
 	/** call fetch notification at initial loading */
 	useEffect(() => {
-		getOkrStatusList('');
+		getOkrStatusList('organisationId=24');
 		fetchOkr();
 		return () => {
 			props.resetOkr();
@@ -253,18 +253,7 @@ export default function MyGoal(props) {
 
 	const [filterCondition, setFilterCondition] = useState({
 		score: [],
-		type: [
-			{
-				id: 1,
-				objectiveName: 'Oraganizational',
-				checked: false,
-			},
-			{
-				id: 2,
-				objectiveName: 'Private',
-				checked: false,
-			},
-		],
+		type: [],
 	});
 	const filterList = (event, type, obj) => {
 		event.stopPropagation();
@@ -279,24 +268,21 @@ export default function MyGoal(props) {
 				setFilterCondition({ ...filterCondition, score: updatedFilterCond });
 			} else if (type === 'type') {
 				const updatedFilterCond = filterCondition.type.map((item) => {
-					if (item.id === obj.id) {
+					if (item.objectiveId === obj.objectiveId) {
 						item.checked = true;
 					}
 					return item;
 				});
 				setFilterCondition({ ...filterCondition, type: updatedFilterCond });
 			}
+
+			filterGoalList();
 		} else {
-			console.log('when check false==========>', filterCondition);
 			uncheckFilterCondition(type, obj);
 		}
-
-		console.log('filterCondition==========>', filterCondition);
-		filterGoalList();
 	};
 
 	const uncheckFilterCondition = (type, obj) => {
-		console.log('--------> uncheckFilterCondition', type, obj);
 		if (type === 'score') {
 			const updatedFilterCond = filterCondition.score.map((item) => {
 				if (item.id === obj.id) {
@@ -307,13 +293,15 @@ export default function MyGoal(props) {
 			setFilterCondition({ ...filterCondition, score: updatedFilterCond });
 		} else if (type === 'type') {
 			const updatedFilterCond = filterCondition.type.map((item) => {
-				if (item.id === obj.id) {
+				if (item.objectiveId === obj.objectiveId) {
 					item.checked = false;
 				}
 				return item;
 			});
 			setFilterCondition({ ...filterCondition, type: updatedFilterCond });
 		}
+
+		filterGoalList();
 	};
 	const filterGoalList = () => {
 		const filteredArray = props.listOkrResult.myGoalOkrResponses.filter((item) => {
@@ -330,7 +318,7 @@ export default function MyGoal(props) {
 			const privateArray = filterCondition.type;
 			const checkedType = privateArray.filter((it) => it.checked);
 			if (checkedType.length > 0) {
-				const privateObject = checkedType.find((privateItem) => privateItem.value === item.isPrivate);
+				const privateObject = checkedType.find((privateItem) => privateItem.checked === item.isPrivate);
 				if (typeof privateObject === 'undefined') {
 					return false;
 				}
@@ -338,10 +326,13 @@ export default function MyGoal(props) {
 
 			return true;
 		});
-
-		console.log('filteredArray', filteredArray);
 		setGoalList(filteredArray);
 	};
+
+	const clearAllFilter = () => {
+		updateCheckedOption(false);
+		filterGoalList();
+	}
 	const updateCheckedOption = (checked) => {
 		let okrStatusDetails =
 			props.listOkrStatusResult.okrStatusDetails &&
@@ -356,6 +347,7 @@ export default function MyGoal(props) {
 				return item;
 			});
 		setFilterCondition({ ...filterCondition, score: okrStatusDetails, type: objectiveDetails });
+
 	};
 
 	const sendUnlockRequest = () => {
@@ -380,7 +372,7 @@ export default function MyGoal(props) {
 				sendUnlockRequest={sendUnlockRequest}
 				filterCondition={filterCondition}
 				uncheckFilterCondition={uncheckFilterCondition}
-				updateCheckedOption={updateCheckedOption}
+				clearAllFilter={clearAllFilter}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>

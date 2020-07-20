@@ -61,7 +61,7 @@ export default function OkrFilter(props) {
 					{(props.filterCondition.score.filter((item) => item.checked).length > 0 ||
 						props.filterCondition.type.filter((item) => item.checked).length > 0) && (
 						<ListItem className='clear-all'>
-							<Typography onClick={() => props.updateCheckedOption(false)}>Clear All</Typography>
+							<Typography onClick={() => props.clearAllFilter()}>Clear All</Typography>
 						</ListItem>
 					)}
 				</List>
@@ -86,11 +86,11 @@ export default function OkrFilter(props) {
 										<Typography variant='body2'>By Type:</Typography>
 										<List>
 											{props.filterCondition.type.map((item) => (
-												<ListItem key={`typeChk${item.id}`}>
+												<ListItem key={`typeChk${item.objectiveId}`}>
 													<FormControlLabel
 														control={
 															<Checkbox
-																id={`type${item.id}`}
+																id={`type${item.objectiveId}`}
 																checked={item.checked ? true : false}
 																color='primary'
 																onClick={(e) => props.filterList(e, 'type', item)}
