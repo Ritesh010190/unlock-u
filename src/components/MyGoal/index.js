@@ -135,6 +135,7 @@ export default function MyGoal(props) {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
 				item.expand = isExpand;
+				item.noOfContributor = (item.contributors.length + 1)
 				return item;
 			})
 		);
@@ -394,7 +395,10 @@ export default function MyGoal(props) {
 							<Typography>Objective(s)</Typography>
 						</ListItem>
 						<ListItem className='okr-col2'>
-							<Typography>Contributor(s)</Typography>
+							<Typography  onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+								Contributor(s)
+								<SortIcon />
+							</Typography>
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
