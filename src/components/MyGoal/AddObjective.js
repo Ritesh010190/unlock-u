@@ -475,6 +475,7 @@ export const AddObjective = (props) => {
 												updateKeyDetail={updateKeyDetail}
 												{...props}
 												addKey={addKey}
+												removeUser={removeUser}
 											/>
 										</Fragment>
 									)}
