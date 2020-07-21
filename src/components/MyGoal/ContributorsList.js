@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
-import { getUserName } from '../../config/utils';
+import { getUserName, createUUID } from '../../config/utils';
 
 const ContributorsList = (props) => {
 	const { okr, contributors } = props;
@@ -10,7 +10,7 @@ const ContributorsList = (props) => {
 		(item) =>
 			item &&
 			item.employeeId && (
-				<ListItem key={`contributorsList_${item.employeeId}`}>
+				<ListItem key={`contributorsList_${item.employeeId}_${createUUID()}`}>
 					<ListItemAvatar>
 						{item.imagePath ? (
 							<Avatar alt={`${item.firstName} ${item.lastName}`} src={item.imagePath} />

@@ -1,13 +1,13 @@
 import React from 'react';
 import { Avatar } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
-import { getUserName } from '../../config/utils';
+import { getUserName, createUUID } from '../../config/utils';
 import ContributorsList from './ContributorsList';
 import { Fragment } from 'react';
 
 export default function Contributors(props) {
 	const { type, contributors, okr } = props;
-	console.log(type, contributors, okr);
+
 	return (
 		<Fragment>
 			<div className='contributors-avatar-group'>
@@ -18,6 +18,7 @@ export default function Contributors(props) {
 								alt={`${okr.firstName} okr.lastName`}
 								src={okr.imagePath ? okr.imagePath : ''}
 								className='contributor-owner'
+								key={`${createUUID()}`}
 							></Avatar>
 						) : (
 							<Avatar key={`contributor${okr.employeeId}`}>{okr ? getUserName(okr) : ''}</Avatar>
@@ -30,7 +31,7 @@ export default function Contributors(props) {
 								item.imagePath && [
 									item.imagePath ? (
 										<Avatar
-											key={`contributor${item.employeeId}`}
+											key={`contributor${item.employeeId}_${createUUID()}`}
 											alt={`${item.firstName} item.lastName`}
 											src={item.imagePath ? item.imagePath : ''}
 										/>

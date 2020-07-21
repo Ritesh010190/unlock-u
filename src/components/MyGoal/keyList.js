@@ -15,7 +15,7 @@ export default function KeyList(props) {
 
 	const getContributorAndDueDate = (item) => (
 		<Box display='flex' alignItems='center'>
-			<Contributors type='add' contributors={item.selectedUser} />
+			<Contributors type='edit' contributors={item.selectedUser} />
 			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 		</Box>
 	);

@@ -170,7 +170,7 @@ export default function MyGoal(props) {
 
 	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		setOpenKeyResult({ open, objective: okr, type, okrType, id });
+		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -359,6 +359,7 @@ export default function MyGoal(props) {
 		});
 	};
 
+	console.log(myGoalList, 'mygoallist');
 	return (
 		<Fragment>
 			<MyGoalHead

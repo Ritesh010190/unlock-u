@@ -17,6 +17,7 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 import AlertDialog from '../Common/Dialog';
+import { createUUID } from '../../config/utils';
 
 export default function AskFeedback(props) {
 	const { isAskFeedback, objective, type, id, requestOneOnOne, askFeedbackStatus, giveFeedbackStatus } = props;
@@ -24,7 +25,7 @@ export default function AskFeedback(props) {
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
-
+	const uuid = createUUID();
 	const [formData, setFormData] = useState({
 		message:
 			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
@@ -175,7 +176,7 @@ export default function AskFeedback(props) {
 										<List>
 											{myGoalsDetails &&
 												myGoalsDetails.map((item) => (
-													<ListItem key={`krDesc${item.goalKeyId}`}>
+													<ListItem key={`krDesc${item.goalKeyId}_${uuid}`}>
 														<ListItemText primary={item.keyDescription} />
 													</ListItem>
 												))}
