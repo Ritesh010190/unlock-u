@@ -7,6 +7,7 @@ import ViewFeedback from '../Feedback/ViewFeedback';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
+import { createUUID } from '../../config/utils';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
@@ -45,7 +46,7 @@ const FeedbackMenu = (props) => {
 					<Grow {...TransitionProps}>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
-								<MenuList autoFocusItem={open} id='menu-list-grow'>
+								<MenuList autoFocusItem={open} id='menu-list-grow' key={createUUID()}>
 									{!currentUser &&
 										type === 'okr' &&
 										!isLocked && [

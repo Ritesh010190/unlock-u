@@ -200,7 +200,7 @@ export default function AskFeedback(props) {
 							<form className='okr-form-fields' noValidate autoComplete='off'>
 								{(isAskFeedback || requestOneOnOne) && (
 									<FormControl className='feedback-employee-search' variant='outlined'>
-										<InputLabel shrink for='ask-feedback-from' margin={10}>
+										<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 											{isAskFeedback ? 'Who are you asking feedback from?' : 'With whom you want to set 1 to 1?'}
 										</InputLabel>
 										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
