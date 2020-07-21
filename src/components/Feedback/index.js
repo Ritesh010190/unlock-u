@@ -99,6 +99,8 @@ export default function Feedback(props) {
 	const [openRequestOneOnOne, setOpenRequestOneOnOne] = useState(false);
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
+	const [modalWaringOpen, setWarningModalOpen] = useState(false);
+
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
 	const {
 		openAddKeyResult,
@@ -208,7 +210,7 @@ export default function Feedback(props) {
 	};
 
 	const handleDrawerConfirmation = (event) => {
-		setModalOpen(true);
+		setWarningModalOpen(true);
 	};
 
 	const handleWaringCloseModal = (e, type) => {
@@ -216,7 +218,7 @@ export default function Feedback(props) {
 		if (type === 1) {
 			handleFeedbackClose(e);
 		}
-		setModalOpen(false);
+		setWarningModalOpen(false);
 	};
 
 	const { t } = useTranslation();
@@ -293,12 +295,12 @@ export default function Feedback(props) {
 					modalOpen={modalOpen}
 				/>
 			)}
-			{modalOpen && (
+			{modalWaringOpen && (
 				<AlertDialog
 					module='mygoal'
 					message={'You have unsaved items. Are you sure you want cancel it?'}
 					handleCloseModal={handleWaringCloseModal}
-					modalOpen={modalOpen}
+					modalOpen={modalWaringOpen}
 				/>
 			)}
 		</Fragment>

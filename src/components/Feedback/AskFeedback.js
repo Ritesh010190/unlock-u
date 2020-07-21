@@ -105,8 +105,10 @@ export default function AskFeedback(props) {
 					props.askFeedback(feedbackAsk);
 				}
 			} else if (requestOneOnOne) {
-				const typeId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
-				props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, objective.employeeId, formData.message);
+				if (formData.selectedUser && formData.selectedUser[0]) {
+					const typeId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
+					props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, objective.employeeId, formData.message);
+				}
 			} else {
 				if (getLocalStorageItem('currentUser')) {
 					const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
