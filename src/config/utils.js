@@ -104,16 +104,20 @@ export const getOkrProgressDetails = (props) => {
 	timeLeft = Math.sign(timeLeft) === -1 ? 0 : timeLeft;
 	const deviation = targetNotAchieved - timeLeft;
 
-	let color = '';
+	let color = '#bdbdbd';
+	let okrProgress = 'notStarted';
 	if (deviation >= 20 && deviation <= 30) {
-		color = '#ffc200';
+		color = '#ffc200';//yellow
+		okrProgress = 'inProgress';
 	} else if (deviation > 30) {
-		color = '#ff2200';
+		color = '#ff2200';//red
+		okrProgress = 'atRisk';
 	} else if (deviation < 20) {
-		color = '#008000';
+		color = '#008000'; //green
+		okrProgress = 'completed';
 	}
 
-	return { getPercent, targetNotAchieved, timeLeft, deviation, color };
+	return { getPercent, targetNotAchieved, timeLeft, deviation, color, okrProgress };
 };
 
 export const createUUID = () =>
