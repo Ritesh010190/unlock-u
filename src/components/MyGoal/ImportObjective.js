@@ -239,10 +239,8 @@ export const ImportObjective = (props) => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
 			setLoader(false);
 			if (checkSaveType === 2) {
-				handleDrawerClose('', addGoalsStatus);
-			}
-			if (addGoalsStatus === 'success') {
 				resetData();
+				handleDrawerClose('', addGoalsStatus);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -254,8 +252,9 @@ export const ImportObjective = (props) => {
 
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
-		resetData();
 		if (type === 1) {
+			resetData();
+
 			handleDrawerClose('', addGoalsStatus);
 		}
 		setModalOpen(false);
