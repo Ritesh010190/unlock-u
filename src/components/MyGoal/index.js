@@ -15,6 +15,8 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';
+import { getOkrProgressDetails } from '../../config/utils';
+import NoDataFound from '../Common/NoDataFound';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -97,6 +99,7 @@ export default function MyGoal(props) {
 	}, [props.history.location]);
 
 	const [myGoalList, setMyGoalList] = useState([]);
+	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
 	useEffect(() => {
 		if (props.listOkrSuccess) {
 			if (props.listOkrResult) {
@@ -130,14 +133,21 @@ export default function MyGoal(props) {
 		}
 	};
 
+
 	const updateExpandOption = (isExpand) => {
-		return (
+	 	let goalist = (
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
 				item.expand = isExpand;
+				item.noOfContributor = (item.contributors.length + 1);
+				let { okrProgress } = getOkrProgressDetails({value: item.score, dueDate: item.dueDate});
+				item.okrProgress = okrProgress;
 				return item;
 			})
 		);
+
+		setOriginalGoalList(goalist)
+		return goalist;
 	};
 
 	const goBack = () => {
@@ -306,12 +316,13 @@ export default function MyGoal(props) {
 		filterGoalList();
 	};
 	const filterGoalList = () => {
-		const filteredArray = props.listOkrResult.myGoalOkrResponses.filter((item) => {
+		console.log('originalGoalList', originalGoalList)
+		const filteredArray = originalGoalList.filter((item) => {
 			const scoreArray = filterCondition.score;
 			const checkedProgress = scoreArray.filter((it) => it.checked);
 			if (checkedProgress.length > 0) {
 				const scoreObject = checkedProgress.find(
-					(scoreItem) => item.score >= scoreItem.minPercentage && item.score <= scoreItem.maxPercentage
+					(scoreItem) => item.okrProgress === scoreItem.code
 				);
 				if (typeof scoreObject === 'undefined') {
 					return false;
@@ -394,7 +405,10 @@ export default function MyGoal(props) {
 							<Typography>Objective(s)</Typography>
 						</ListItem>
 						<ListItem className='okr-col2'>
-							<Typography>Contributor(s)</Typography>
+							<Typography  onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+								Contributor(s)
+								<SortIcon />
+							</Typography>
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
@@ -414,155 +428,160 @@ export default function MyGoal(props) {
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
-						{myGoalList.map((okr) => (
-							<div
-								className={
-									maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-										? 'newly-highlighted okr-listing-content'
-										: 'okr-listing-content'
-								}
-								key={`okr${okr.goalObjectiveId}`}
-							>
-								<List component='ul'>
-									<ListItem className='okr-col1'>
-										<div className='okr-objective'>
-											<Typography variant='body2' component='span'>
-												{props.type === 2 ? '' : ''}
-											</Typography>
-											<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
-												<Typography>
-													{okr.objectiveName.length > 120 ? `${okr.objectiveName.slice(0, 120)}...` : okr.objectiveName}
+						{myGoalList.length > 0 ? (
+							myGoalList.map((okr) => (
+								<div
+									className={
+										maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+											? 'newly-highlighted okr-listing-content'
+											: 'okr-listing-content'
+									}
+									key={`okr${okr.goalObjectiveId}`}
+								>
+									<List component='ul'>
+										<ListItem className='okr-col1'>
+											<div className='okr-objective'>
+												<Typography variant='body2' component='span'>
+													{props.type === 2 ? '' : ''}
 												</Typography>
-											</Tooltip>
-										</div>
-										<div className='okr-keys'>
-											<Button
-												variant='contained'
-												className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
-												onClick={(e) => handleChange(e, okr)}
-											>
-												{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
-											</Button>
-										</div>
-										{/* <OkrDetails okr={okr} /> */}
-									</ListItem>
-									<ListItem className='okr-col2'>
-										<div className='contributors'>
-											<Contributors
-												type='list'
-												owner={true}
-												showList={true}
-												okr={okr}
-												contributors={okr.contributors}
-											/>
-											<Button
-												className='add-btn2'
-												onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
-											>
-												<ContributorAddIcon />
-											</Button>
-										</div>
-									</ListItem>
-									<ListItem className='okr-col3'>
-										<Typography>{getMonthDate(okr.dueDate)}</Typography>
-										<Typography variant='body2'>{`Cycle: ${okr.dueCycle}`}</Typography>
-									</ListItem>
-									<ListItem className='okr-col4'>
-										<div className='okr-progress'>
-											<OkrProgress
-												type='okr'
-												id={okr.goalObjectiveId}
-												okr={okr}
-												value={okr.score}
-												updateObjectiveSlider={updateObjectiveSlider}
-												dueDate={okr.dueDate}
-												{...props}
-											/>
-										</div>
-										<div className='feedback-menu'>
-											<Feedback
-												type='okr'
-												id={okr.goalObjectiveId}
-												objective={okr}
-												{...props}
-												currentUser={currentUser}
-												userDetail={userDetail}
-												handleDeleteObjective={handleDeleteObjective}
-												openAddKeyResult={openAddKeyResult}
-												isLocked={props.listOkrResult.isLocked}
-											/>
-										</div>
-									</ListItem>
-								</List>
-								<Collapse className='okr-keys-listing' in={okr.expand}>
-									{okr.myGoalsDetails.map((item) => (
-										<List key={`krDesc${item.goalKeyId}`}>
-											<ListItem className='okr-col1'>
-												<ListItemText
-													primary={
-														<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
-															<Typography>
-																{item.keyDescription.length > 130
-																	? `${item.keyDescription.slice(0, 130)}...`
-																	: item.keyDescription}
-															</Typography>
-														</Tooltip>
-													}
+												<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
+													<Typography>
+														{okr.objectiveName.length > 120 ? `${okr.objectiveName.slice(0, 120)}...` : okr.objectiveName}
+													</Typography>
+												</Tooltip>
+											</div>
+											<div className='okr-keys'>
+												<Button
+													variant='contained'
+													className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
+													onClick={(e) => handleChange(e, okr)}
+												>
+													{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
+												</Button>
+											</div>
+											{/* <OkrDetails okr={okr} /> */}
+										</ListItem>
+										<ListItem className='okr-col2'>
+											<div className='contributors'>
+												<Contributors
+													type='list'
+													owner={true}
+													showList={true}
+													okr={okr}
+													contributors={okr.contributors}
 												/>
-											</ListItem>
-											<ListItem className='okr-col2'>
-												<div className='contributors'>
-													<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
-													<Button
-														className='add-btn2'
-														onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
-													>
-														<ContributorAddIcon />
-													</Button>
-												</div>
-											</ListItem>
-											<ListItem className='okr-col3'>
-												<Typography>{getMonthDate(item.dueDate)}</Typography>
-											</ListItem>
-											<ListItem className='okr-col4'>
-												<div className='okr-progress'>
-													<OkrProgress
-														type='kr'
-														id={item.goalKeyId}
-														okr={okr}
-														value={item.score}
-														updateObjectiveSlider={updateObjectiveSlider}
-														{...props}
-														dueDate={item.dueDate}
+												<Button
+													className='add-btn2'
+													onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
+												>
+													<ContributorAddIcon />
+												</Button>
+											</div>
+										</ListItem>
+										<ListItem className='okr-col3'>
+											<Typography>{getMonthDate(okr.dueDate)}</Typography>
+											<Typography variant='body2'>{`Cycle: ${okr.dueCycle}`}</Typography>
+										</ListItem>
+										<ListItem className='okr-col4'>
+											<div className='okr-progress'>
+												<OkrProgress
+													type='okr'
+													id={okr.goalObjectiveId}
+													okr={okr}
+													value={okr.score}
+													updateObjectiveSlider={updateObjectiveSlider}
+													dueDate={okr.dueDate}
+													{...props}
+												/>
+											</div>
+											<div className='feedback-menu'>
+												<Feedback
+													type='okr'
+													id={okr.goalObjectiveId}
+													objective={okr}
+													{...props}
+													currentUser={currentUser}
+													userDetail={userDetail}
+													handleDeleteObjective={handleDeleteObjective}
+													openAddKeyResult={openAddKeyResult}
+													isLocked={props.listOkrResult.isLocked}
+												/>
+											</div>
+										</ListItem>
+									</List>
+									<Collapse className='okr-keys-listing' in={okr.expand}>
+										{okr.myGoalsDetails.map((item) => (
+											<List key={`krDesc${item.goalKeyId}`}>
+												<ListItem className='okr-col1'>
+													<ListItemText
+														primary={
+															<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
+																<Typography>
+																	{item.keyDescription.length > 130
+																		? `${item.keyDescription.slice(0, 130)}...`
+																		: item.keyDescription}
+																</Typography>
+															</Tooltip>
+														}
 													/>
-												</div>
-												<div className='feedback-menu'>
-													<Feedback
-														type='kr'
-														id={item.goalKeyId}
-														objective={okr}
-														{...props}
-														currentUser={currentUser}
-														userDetail={userDetail}
-														handleDeleteObjective={handleDeleteObjective}
-														openAddKeyResult={openAddKeyResult}
-														isLocked={props.listOkrResult.isLocked}
-													/>
-												</div>
-											</ListItem>
-										</List>
-									))}
-									{!props.listOkrResult.isLocked && (
-										<div className='add-kr-btn'>
-											<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
-												<ContributorAddIcon />
-											</Button>
-											<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
-										</div>
-									)}
-								</Collapse>
-							</div>
-						))}
+												</ListItem>
+												<ListItem className='okr-col2'>
+													<div className='contributors'>
+														<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
+														<Button
+															className='add-btn2'
+															onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
+														>
+															<ContributorAddIcon />
+														</Button>
+													</div>
+												</ListItem>
+												<ListItem className='okr-col3'>
+													<Typography>{getMonthDate(item.dueDate)}</Typography>
+												</ListItem>
+												<ListItem className='okr-col4'>
+													<div className='okr-progress'>
+														<OkrProgress
+															type='kr'
+															id={item.goalKeyId}
+															okr={okr}
+															value={item.score}
+															updateObjectiveSlider={updateObjectiveSlider}
+															{...props}
+															dueDate={item.dueDate}
+														/>
+													</div>
+													<div className='feedback-menu'>
+														<Feedback
+															type='kr'
+															id={item.goalKeyId}
+															objective={okr}
+															{...props}
+															currentUser={currentUser}
+															userDetail={userDetail}
+															handleDeleteObjective={handleDeleteObjective}
+															openAddKeyResult={openAddKeyResult}
+															isLocked={props.listOkrResult.isLocked}
+														/>
+													</div>
+												</ListItem>
+											</List>
+										))}
+										{!props.listOkrResult.isLocked && (
+											<div className='add-kr-btn'>
+												<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
+													<ContributorAddIcon />
+												</Button>
+												<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
+											</div>
+										)}
+									</Collapse>
+								</div>
+							))
+						) : (
+							<NoDataFound />
+						)}
+						
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
