@@ -71,8 +71,9 @@ export const AddObjective = (props) => {
 			}
 			if (addGoalsStatus === 'success') {
 				resetData();
+			} else {
+				props.updateStatus();
 			}
-			props.updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addGoalsStatus]);
@@ -250,14 +251,14 @@ export const AddObjective = (props) => {
 		if (JSON.stringify(goal) !== JSON.stringify(staticData)) {
 			setModalOpen(true);
 		} else {
-			handleDrawerClose();
+			handleDrawerClose('', addGoalsStatus);
 		}
 	};
 
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
-			handleDrawerClose();
+			handleDrawerClose('', addGoalsStatus);
 		}
 		setModalOpen(false);
 	};
