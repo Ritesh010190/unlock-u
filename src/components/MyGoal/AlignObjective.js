@@ -260,7 +260,7 @@ export const AlignObjective = (props) => {
 										<InputLabel shrink for='ask-feedback-from' margin={10}>
 											Search Objectives <TipsIcon />
 										</InputLabel>
-										<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
+										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (
