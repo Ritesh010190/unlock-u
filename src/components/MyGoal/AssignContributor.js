@@ -6,7 +6,6 @@ import { CancelIcon } from '../../config/svg/MyGoalSvg';
 
 export default function AssignContributor(props) {
 	const { goal, onSelectedUser, removeUser } = props;
-
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>

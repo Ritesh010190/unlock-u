@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
 import { Avatar, Typography, ClickAwayListener } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
@@ -7,11 +7,9 @@ import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { MY_GOAL } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
-import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
+import { setLocalStorageItem } from '../../services/StorageService';
 
 const GlobalSearch = (props) => {
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-
 	const history = useHistory();
 	const ref = React.createRef();
 	const [initial, setInitial] = useState({
@@ -44,12 +42,8 @@ const GlobalSearch = (props) => {
 		}
 		const resp = await props.searchEmployee(query, page, 6);
 		const { entityList, paggingInfo } = resp.data;
-		let list = entityList;
-		if (props.module === 'feedback' || props.module === 'myGoal') {
-			list = entityList && entityList.filter((item) => item.employeeId !== userDetail.employeeId);
-		}
-		if (list) {
-			const options = list;
+		if (entityList) {
+			const options = entityList;
 			return { options, totalCount: paggingInfo.totalRecords };
 		} else {
 			return { options: [], totalCount: 0 };
@@ -117,9 +111,7 @@ const GlobalSearch = (props) => {
 		props.updatePage(1);
 
 		if (props.module === 'feedback' || props.module === 'myGoal') {
-			if (!selected.find((item) => item.employeeId === userDetail.employeeId)) {
-				props.onSelectedUser(selected);
-			}
+			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 			if (props.module === 'myGoal') {
 				ref.current.clear();
@@ -182,26 +174,23 @@ const GlobalSearch = (props) => {
 				emptyLabel={<NoRecordFound text={''} />}
 				labelKey={(option) => `${option.firstName} ${option.lastName}`}
 				renderMenuItemChildren={(option, props) => {
-					console.log(option);
 					if (option.length === 0) {
 						return null;
 					}
 					return (
-						<Fragment>
-							<div className='search-result'>
-								<div className='search-user-img'>
-									{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
-								</div>
-								<div className='search-user-info'>
-									<Typography key={option.employeeId}>
-										<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
-									</Typography>
-									<Typography variant='body2' color='textSecondary'>
-										{option.employeeId}
-									</Typography>
-								</div>
+						<div className='search-result'>
+							<div className='search-user-img'>
+								{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 							</div>
-						</Fragment>
+							<div className='search-user-info'>
+								<Typography key={option.employeeId}>
+									<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+								</Typography>
+								<Typography variant='body2' color='textSecondary'>
+									{option.employeeId}
+								</Typography>
+							</div>
+						</div>
 					);
 				}}
 				useCache={false}
