@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import {
 	Drawer,
@@ -203,9 +204,9 @@ export const AlignObjective = (props) => {
 
 	useEffect(() => {
 		if (alignGoalsStatus === 'success') {
-			resetData();
 			setLoader(false);
 			if (checkSaveType === 2) {
+				resetData();
 				props.handleDrawerClose('event', alignGoalsStatus);
 			}
 			enqueueSnackbar('Goal aligned successfully', { variant: 'success', autoHideDuration: 3000 });
@@ -221,7 +222,8 @@ export const AlignObjective = (props) => {
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
-			handleDrawerClose();
+			resetData();
+			handleDrawerClose('', alignGoalsStatus);
 		}
 		setModalOpen(false);
 	};
@@ -258,7 +260,7 @@ export const AlignObjective = (props) => {
 										<InputLabel shrink for='ask-feedback-from' margin={10}>
 											Search Objectives <TipsIcon />
 										</InputLabel>
-										<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
+										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (

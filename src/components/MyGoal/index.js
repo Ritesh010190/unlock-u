@@ -359,7 +359,6 @@ export default function MyGoal(props) {
 		});
 	};
 
-	console.log(myGoalList, 'mygoallist');
 	return (
 		<Fragment>
 			<MyGoalHead
