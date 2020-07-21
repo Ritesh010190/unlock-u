@@ -556,6 +556,7 @@
           max-height: 330px!important;
           max-width: 311px;
           border-top: none;
+          z-index: 9;
           .search-result{
             padding: 1em 1.25em;
             border-bottom: 1px solid $color2Light3;
@@ -864,7 +865,7 @@
             display:none;
         }
         li{
-            padding: 0 0 0 1em;
+            padding: 0.4em 0.5em 0.4em 1em;
             background: $backgroundColor1;
             width: auto;
             border-radius: 40px;
@@ -880,7 +881,10 @@
                 height: 30px;
             }
             button{
+                margin-left:0.2em;
+                padding:0;
                 min-width:auto;
+                border-radius: 100%;
                 &:hover{
                     background: none;
                 }

@@ -129,10 +129,10 @@ export default function AddKeyResult(props) {
 	};
 
 	const getContributorAndDueDate = (item) => (
-		<Typography display='flex'>
+		<Fragment>
 			<Contributors type='add' contributors={item.selectedUser} />
-			{getMonthDate(item.dueDate)}
-		</Typography>
+			<Typography variant="body2">{getMonthDate(item.dueDate)}</Typography>
+		</Fragment>
 	);
 
 	const KeyContributor = () => {
@@ -212,13 +212,19 @@ export default function AddKeyResult(props) {
 								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails.map((item) => (
 									<ListItem key={item.keyId}>
-										<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
+										<Typography>{item.keyDescription}</Typography>
+										<Box display="flex" alignItems="center" mb={2}>
+											{getContributorAndDueDate(item)}
+										</Box>
 									</ListItem>
 								))}
 							{addKey.type === 'assignKr' && (
 								<Fragment>
 									<ListItem key={keyDetail.goalKeyId}>
-										<ListItemText primary={keyDetail.keyDescription} secondary={getContributorAndDueDate(keyDetail)} />
+										<Typography>{keyDetail.keyDescription}</Typography>
+										<Box display="flex" alignItems="center" mb={2}>
+											{getContributorAndDueDate(keyDetail)}
+										</Box>
 										<KeyContributor />
 									</ListItem>
 								</Fragment>
