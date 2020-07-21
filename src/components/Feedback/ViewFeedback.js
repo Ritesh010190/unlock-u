@@ -23,7 +23,7 @@ export default function ViewFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { objective, type, id } = props;
 	const feedbackOnTypeId = type === 'okr' ? 1 : 2;
-	const { okrObjective, okrDetailsList } = objective || { okrObjective: '', okrDetailsList: [] };
+	const { objectiveName, myGoalsDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(true);
 	const [showCommentForm, setShowCommentForm] = useState(false);
@@ -128,34 +128,34 @@ export default function ViewFeedback(props) {
 						<Typography variant='body2' component='span'>
 							{objective.type === 2 ? 'Organizational' : 'Aspirational'}
 						</Typography>
-						<Typography className={type === 'okr' ? 'active-obj' : ''}>{okrObjective}</Typography>
+						<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
 					</div>
 					<div className='okr-keys'>
 						{type === 'okr' ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${okrDetailsList.length} Keys Result(s)`} <FeedbackRightArrow />
+									{`${myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
 								</Button>
 								<Collapse in={checked}>
 									<List>
-										{okrDetailsList.map((item) => (
+										{myGoalsDetails.map((item) => (
 											<ListItem key={`krDesc${item.keyId}`}>
-												<ListItemText primary={item.keyDesc} />
+												<ListItemText primary={item.keyDescription} />
 											</ListItem>
 										))}
 									</List>
 								</Collapse>
 							</Fragment>
 						) : (
-								<List>
-									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={okrDetailsList.find((item) => item.keyId === id).keyDesc}
-										/>
-									</ListItem>
-								</List>
-							)}
+							<List>
+								<ListItem>
+									<ListItemText
+										className='active-key'
+										primary={myGoalsDetails.find((item) => item.keyId === id).keyDescription}
+									/>
+								</ListItem>
+							</List>
+						)}
 					</div>
 					<div className='feedback-comments-area'>
 						{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
@@ -195,8 +195,8 @@ export default function ViewFeedback(props) {
 													{feedback.imagePath ? (
 														<Avatar src={feedback.imagePath} />
 													) : (
-															<Avatar>{getUserName(feedback)}</Avatar>
-														)}
+														<Avatar>{getUserName(feedback)}</Avatar>
+													)}
 												</ListItemAvatar>
 												<ListItemText
 													primary={`${feedback.firstName} ${feedback.lastName}`}
@@ -217,8 +217,8 @@ export default function ViewFeedback(props) {
 															{comment.imagePath ? (
 																<Avatar src={comment.imagePath} />
 															) : (
-																	<Avatar>{getUserName(comment)}</Avatar>
-																)}
+																<Avatar>{getUserName(comment)}</Avatar>
+															)}
 														</ListItemAvatar>
 														<ListItemText
 															primary={`${comment.firstName} ${comment.lastName}`}
@@ -245,8 +245,8 @@ export default function ViewFeedback(props) {
 																{userDetail.imagePath ? (
 																	<Avatar src={userDetail.imagePath} />
 																) : (
-																		<Avatar>{getUserName(userDetail)}</Avatar>
-																	)}
+																	<Avatar>{getUserName(userDetail)}</Avatar>
+																)}
 															</ListItemAvatar>
 															<ListItemText
 																primary={`${userDetail.firstName} ${userDetail.lastName}`}
@@ -283,26 +283,26 @@ export default function ViewFeedback(props) {
 														</div>
 													</form>
 												) : (
-														<div className='okr-form-action'>
-															<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
-																Reply
-															</Button>
-															<Button
-																className='request-btn btn4'
-																color='primary'
-																onClick={(e) =>
-																	props.handleRequestOnToOne(
-																		e,
-																		REQUEST_TYPE_FEEDBACK,
-																		feedback.feedbackDetailId,
-																		feedback.employeeId
-																	)
-																}
-															>
-																Request 1:1
+													<div className='okr-form-action'>
+														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
+															Reply
 														</Button>
-														</div>
-													)}
+														<Button
+															className='request-btn btn4'
+															color='primary'
+															onClick={(e) =>
+																props.handleRequestOnToOne(
+																	e,
+																	REQUEST_TYPE_FEEDBACK,
+																	feedback.feedbackDetailId,
+																	feedback.employeeId
+																)
+															}
+														>
+															Request 1:1
+														</Button>
+													</div>
+												)}
 											</List>
 										</List>
 									</div>
@@ -311,8 +311,8 @@ export default function ViewFeedback(props) {
 						) : props.fetchFeedbackSuccess ? (
 							<Typography>No Feedback Available</Typography>
 						) : (
-									<Typography></Typography>
-								)}
+							<Typography></Typography>
+						)}
 					</div>
 				</div>
 			</div>
