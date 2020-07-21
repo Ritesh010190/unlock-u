@@ -188,6 +188,7 @@ export default function Feedback(props) {
 		setFeedbackDetail({ typeId, id, employeeId, message });
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
+		setOpenRequestOneOnOne(false);
 		setModalOpen(true);
 	};
 	const handleCloseModal = (e, type) => {

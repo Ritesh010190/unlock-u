@@ -107,7 +107,13 @@ export default function AskFeedback(props) {
 			} else if (requestOneOnOne) {
 				if (formData.selectedUser && formData.selectedUser[0]) {
 					const typeId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
-					props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, objective.employeeId, formData.message);
+					props.handleRequestOnToOne(
+						e,
+						feedbackOnTypeId,
+						typeId,
+						formData.selectedUser[0].employeeId,
+						formData.message
+					);
 				}
 			} else {
 				if (getLocalStorageItem('currentUser')) {
