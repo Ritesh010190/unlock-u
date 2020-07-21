@@ -27,18 +27,17 @@ export default function Contributors(props) {
 				{contributors && (
 					<AvatarGroup max={3} className='contributor-list'>
 						{contributors.map((item) => [
-							item &&
-								item.imagePath && [
-									item.imagePath ? (
-										<Avatar
-											key={`contributor${item.employeeId}_${createUUID()}`}
-											alt={`${item.firstName} item.lastName`}
-											src={item.imagePath ? item.imagePath : ''}
-										/>
-									) : (
-										<Avatar key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
-									),
-								],
+							item && [
+								item.imagePath ? (
+									<Avatar
+										key={`contributor${item.employeeId}_${createUUID()}`}
+										alt={`${item.firstName} item.lastName`}
+										src={item.imagePath ? item.imagePath : ''}
+									/>
+								) : (
+									<Avatar key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
+								),
+							],
 						])}
 					</AvatarGroup>
 				)}
