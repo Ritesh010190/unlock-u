@@ -20,7 +20,7 @@ import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
-import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
+import { getQuarterStartEnd, getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
@@ -39,7 +39,7 @@ export const AlignObjective = (props) => {
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-
+	const uuid = createUUID();
 	const handleLinkChange = (event) => {
 		props.openDrawer(event, event.target.value); /*  */
 		setOkrLink(event.target.value);
@@ -262,7 +262,7 @@ export const AlignObjective = (props) => {
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (
-											<div className='import-okr-list' key={`okr${okr.goalObjectiveId}`}>
+											<div className='import-okr-list' key={`okr${okr.goalObjectiveId}_${uuid}`}>
 												<List component='ul' className=''>
 													<ListItem className='import-okr-col1'>
 														<Tooltip
@@ -369,7 +369,7 @@ export const AlignObjective = (props) => {
 																				</Typography>
 																			</Tooltip>
 																			<div class='contributors'>
-																				<Contributors type='key' contributors={item.selectedUser} />
+																				<Contributors type='align' contributors={item.selectedUser} />
 																			</div>
 																			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 																		</div>
@@ -397,8 +397,8 @@ export const AlignObjective = (props) => {
 											<div align='center'>{selected && selected.length > 0 ? 'No goal list available' : ''}</div>
 										</div>
 									) : (
-												<Typography></Typography>
-											)}
+										<Typography></Typography>
+									)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>

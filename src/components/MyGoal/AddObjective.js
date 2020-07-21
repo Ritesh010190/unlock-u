@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect } from 'react';
 import {
 	Drawer,
@@ -91,19 +92,23 @@ export const AddObjective = (props) => {
 
 	useEffect(() => {
 		if (addKey.open) {
-			const { objective } = addKey;
-			const updated = objective.myGoalsDetails.map((item) => {
-				item.selectedUser = [...item.contributors];
-				item.contributors = item.contributors.map((data) => data.employeeId);
-				return item;
+			const { objective } = props;
+			const clone = { ...objective };
+			const { myGoalsDetails } = clone;
+			const updated = myGoalsDetails.map((item) => {
+				const newItems = { ...item };
+				newItems.selectedUser = [...item.contributors];
+				newItems.contributors = [...item.contributors.map((data) => data.employeeId)];
+				return newItems;
 			});
+
 			setGoal({
-				...objective,
+				...clone,
 				objectiveCycleId: cycleId,
 				year: currentYear,
-				selectedUser: objective.contributors,
-				contributors: [...objective.contributors.map((item) => item.employeeId)],
-				myGoalsDetails: updated,
+				selectedUser: clone.contributors,
+				contributors: [...clone.contributors.map((item) => item.employeeId)],
+				myGoalsDetails: [...updated],
 			});
 			if (
 				addKey.type === 'addKey' ||
@@ -142,7 +147,10 @@ export const AddObjective = (props) => {
 
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
-		data.forEach((item) => delete item['selectedUser']);
+		data.forEach((item) => {
+			delete item['selectedUser'];
+			item.myGoalsDetails.forEach((keys) => delete keys['selectedUser']);
+		});
 
 		return data;
 	};
