@@ -129,10 +129,10 @@ export default function AddKeyResult(props) {
 	};
 
 	const getContributorAndDueDate = (item) => (
-		<Box display='flex'>
+		<Typography display='flex'>
 			<Contributors type='add' contributors={item.selectedUser} />
 			{getMonthDate(item.dueDate)}
-		</Box>
+		</Typography>
 	);
 
 	const KeyContributor = () => {

@@ -20,12 +20,13 @@ import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
-import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
+import { getQuarterStartEnd, getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem } from '../../services/StorageService';
 import AlertDialog from '../Common/Dialog';
+import { TipsIcon } from '../../config/svg/MyGoalSvg';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -38,7 +39,7 @@ export const AlignObjective = (props) => {
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-
+	const uuid = createUUID();
 	const handleLinkChange = (event) => {
 		props.openDrawer(event, event.target.value); /*  */
 		setOkrLink(event.target.value);
@@ -60,7 +61,12 @@ export const AlignObjective = (props) => {
 					obj.contributors = [];
 					obj.year = currentYear;
 					obj.score = 0;
-					obj.myGoalsDetails = obj.myGoalsDetails.filter((goal) => goal.checked === true);
+					obj.myGoalsDetails = obj.myGoalsDetails
+						.filter((goal) => goal.checked === true)
+						.map((item) => {
+							item.contributors = [];
+							return item;
+						});
 					return obj;
 				}),
 		];
@@ -228,7 +234,7 @@ export const AlignObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Align Objective'}</Typography>
+						<Typography variant='h4'>{'Align to Objectives'}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -238,7 +244,7 @@ export const AlignObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'alignObjective'}>{'Align Objectives'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
 							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
 							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
 						</Select>
@@ -250,13 +256,13 @@ export const AlignObjective = (props) => {
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<FormControl className='feedback-employee-search' variant='outlined'>
 										<InputLabel shrink for='ask-feedback-from' margin={10}>
-											Search Objectives
+											Search Objectives <TipsIcon />
 										</InputLabel>
 										<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (
-											<div className='import-okr-list' key={`okr${okr.goalObjectiveId}`}>
+											<div className='import-okr-list' key={`okr${okr.goalObjectiveId}_${uuid}`}>
 												<List component='ul' className=''>
 													<ListItem className='import-okr-col1'>
 														<Tooltip
@@ -363,7 +369,7 @@ export const AlignObjective = (props) => {
 																				</Typography>
 																			</Tooltip>
 																			<div class='contributors'>
-																				<Contributors type='key' contributors={item.selectedUser} />
+																				<Contributors type='align' contributors={item.selectedUser} />
 																			</div>
 																			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 																		</div>

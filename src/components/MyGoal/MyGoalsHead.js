@@ -194,11 +194,13 @@ export default function MyGoalHead(props) {
 									{/* <Button className='filter-btn' color='primary' onClick={props.filterList}>
 										<FilterIcon />
 									</Button> */}
-									<OkrFilter {...props} 
+									<OkrFilter
+										{...props}
 										clearAllFilter={props.clearAllFilter}
 										uncheckFilterCondition={props.uncheckFilterCondition}
-										filterCondition={props.filterCondition} 
-										filterList={props.filterList} />
+										filterCondition={props.filterCondition}
+										filterList={props.filterList}
+									/>
 								</div>
 							</Fragment>
 						</div>
@@ -257,6 +259,7 @@ export default function MyGoalHead(props) {
 					handleDrawerClose={handleDrawerClose}
 					addKey={openKeyResult}
 					openDrawer={openDrawer}
+					objective={openKeyResult.objective}
 					{...props}
 				/>
 			)}

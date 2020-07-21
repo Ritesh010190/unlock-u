@@ -15,8 +15,8 @@ export default function KeyList(props) {
 
 	const getContributorAndDueDate = (item) => (
 		<Box display='flex' alignItems='center'>
-			<Contributors type='add' contributors={item.selectedUser} />
-			<Typography variant="body2">{getMonthDate(item.dueDate)}</Typography>
+			<Contributors type='edit' contributors={item.selectedUser} />
+			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 		</Box>
 	);
 
@@ -30,7 +30,7 @@ export default function KeyList(props) {
 					<List>
 						{goal.myGoalsDetails &&
 							goal.myGoalsDetails.map((item) => (
-								<ListItem>
+								<ListItem key={`kr_list${item.goalKeyId}`}>
 									<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
 								</ListItem>
 							))}

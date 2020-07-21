@@ -7,7 +7,9 @@ import { getLocalStorageItem } from '../../services/StorageService';
 export default function DatePicker(props) {
 	const { value, handleDateChange, name, minDate, maxDate, error, helperText, format } = props;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
-
+	const TextFieldComponent = (props) => {
+		return <TextField {...props} inputProps={{ readOnly: true }} />;
+	};
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
@@ -27,6 +29,7 @@ export default function DatePicker(props) {
 				maxDate={maxDate ? maxDate : new Date(cycleEndDate)}
 				error={error}
 				helperText={helperText}
+				TextFieldComponent={TextFieldComponent}
 			/>
 		</MuiPickersUtilsProvider>
 	);

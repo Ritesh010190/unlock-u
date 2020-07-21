@@ -92,11 +92,11 @@ export default function MyGoal(props) {
 		fetchOkr();
 		return () => {
 			props.resetOkr();
-			setGoalList([]);
+			setMyGoalList([]);
 		};
 	}, [props.history.location]);
 
-	const [goalList, setGoalList] = useState([]);
+	const [myGoalList, setMyGoalList] = useState([]);
 	useEffect(() => {
 		if (props.listOkrSuccess) {
 			if (props.listOkrResult) {
@@ -106,7 +106,7 @@ export default function MyGoal(props) {
 					removeLocalStorageItem('maxGoalObjectiveId');
 				}, 10000);
 				const goalListUpdated = updateExpandOption(false);
-				setGoalList(goalListUpdated);
+				setMyGoalList(goalListUpdated);
 			}
 		}
 	}, [props.listOkrSuccess]);
@@ -149,7 +149,7 @@ export default function MyGoal(props) {
 	const handleChange = (e, goal) => {
 		e.preventDefault();
 		//e.stopPropagation();
-		const updatedList = goalList.map((item) => {
+		const updatedList = myGoalList.map((item) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
 				if (item.expand) {
 					item.expand = false;
@@ -159,7 +159,7 @@ export default function MyGoal(props) {
 			}
 			return item;
 		});
-		setGoalList(updatedList);
+		setMyGoalList(updatedList);
 		// setChecked((prev) => !prev);
 	};
 
@@ -170,7 +170,7 @@ export default function MyGoal(props) {
 
 	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		setOpenKeyResult({ open, objective: okr, type, okrType, id });
+		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -228,13 +228,13 @@ export default function MyGoal(props) {
 
 	const [sortOrder, setSortOrder] = useState('asc');
 	const sortGoalList = (e, column) => {
-		let list = _.orderBy(goalList, column, sortOrder);
-		setGoalList(list);
+		let list = _.orderBy(myGoalList, column, sortOrder);
+		setMyGoalList(list);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 	};
 
 	const updateObjectiveSlider = (newOkr, id, value) => {
-		const updatedList = goalList.map((okr) => {
+		const updatedList = myGoalList.map((okr) => {
 			if (okr.goalObjectiveId === newOkr.goalObjectiveId) {
 				let progressKeys = 0;
 				okr.myGoalsDetails.map((kr) => {
@@ -248,7 +248,7 @@ export default function MyGoal(props) {
 			}
 			return okr;
 		});
-		setGoalList(updatedList);
+		setMyGoalList(updatedList);
 	};
 
 	const [filterCondition, setFilterCondition] = useState({
@@ -328,7 +328,7 @@ export default function MyGoal(props) {
 
 			return true;
 		});
-		setGoalList(filteredArray);
+		setMyGoalList(filteredArray);
 	};
 
 	const clearAllFilter = () => {
@@ -414,7 +414,7 @@ export default function MyGoal(props) {
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
-						{goalList.map((okr) => (
+						{myGoalList.map((okr) => (
 							<div
 								className={
 									maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
@@ -448,10 +448,16 @@ export default function MyGoal(props) {
 									</ListItem>
 									<ListItem className='okr-col2'>
 										<div className='contributors'>
-											<Contributors type='list' okr={okr} contributors={okr.contributors} />
+											<Contributors
+												type='list'
+												owner={true}
+												showList={true}
+												okr={okr}
+												contributors={okr.contributors}
+											/>
 											<Button
 												className='add-btn2'
-												onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', okr.goalObjectiveId)}
+												onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
 											>
 												<ContributorAddIcon />
 											</Button>
@@ -506,7 +512,7 @@ export default function MyGoal(props) {
 											</ListItem>
 											<ListItem className='okr-col2'>
 												<div className='contributors'>
-													<Contributors okr={okr} type='key' contributors={item.contributors} />
+													<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
 													<Button
 														className='add-btn2'
 														onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
