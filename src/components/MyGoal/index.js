@@ -350,7 +350,14 @@ export default function MyGoal(props) {
 			const privateArray = filterCondition.type;
 			const checkedType = privateArray.filter((it) => it.checked);
 			if (checkedType.length > 0) {
-				const privateObject = checkedType.find((privateItem) => privateItem.checked === item.isPrivate);
+				console.log('checkedType', checkedType)
+				const privateObject = checkedType.find((privateItem) => {
+					if (privateItem.objectiveId === 1) {
+						return item.isPrivate === false;
+					} else if (privateItem.objectiveId === 2) {
+						return item.isPrivate === true;
+					}
+				});
 				if (typeof privateObject === 'undefined') {
 					return false;
 				}
