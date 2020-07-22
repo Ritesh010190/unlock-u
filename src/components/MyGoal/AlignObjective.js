@@ -17,7 +17,6 @@ import {
 	Tooltip,
 	Box
 } from '@material-ui/core';
-import { Skeleton } from '@material-ui/lab';
 import { useSnackbar } from 'notistack';
 
 import GlobalSearch from '../Common/GlobalSearch';
@@ -31,6 +30,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import AlertDialog from '../Common/Dialog';
 import { TipsIcon } from '../../config/svg/MyGoalSvg';
 import noFound from '../../images/no-found.svg';
+import LoadSkeleton from '../Common/LoadSkeleton';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -400,26 +400,7 @@ export const AlignObjective = (props) => {
 										))
 									) : props.listAlignOkrSuccess ? (
 										<Fragment>
-											<Box className="no-data-found" display="flex" justifyContent="space-between" mb={2}>
-												<div>
-													<Skeleton width={20} height={20} animation='false' />
-												</div>
-												<div>
-													<Fragment>
-														<Skeleton width={300} animation='false' />
-														<Box display="flex" mr={20}>
-															<Skeleton width={70} animation='false' />
-															<Skeleton width={70} animation='false' />
-														</Box>
-													</Fragment>
-												</div>
-												<div>
-													<Skeleton width={20} animation='false' />
-													<Skeleton width={200} animation='false'>
-														<Typography>.</Typography>
-													</Skeleton>
-												</div>
-											</Box>
+											<LoadSkeleton />
 											<div className="no-record-message" align="center">
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}
