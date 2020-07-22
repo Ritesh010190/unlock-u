@@ -15,7 +15,9 @@ import {
 	Checkbox,
 	Collapse,
 	Tooltip,
+	Box
 } from '@material-ui/core';
+import { Skeleton } from '@material-ui/lab';
 import { useSnackbar } from 'notistack';
 
 import GlobalSearch from '../Common/GlobalSearch';
@@ -28,6 +30,7 @@ import Contributors from './Contributors';
 import { getLocalStorageItem } from '../../services/StorageService';
 import AlertDialog from '../Common/Dialog';
 import { TipsIcon } from '../../config/svg/MyGoalSvg';
+import noFound from '../../images/no-found.svg';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -395,12 +398,39 @@ export const AlignObjective = (props) => {
 											</div>
 										))
 									) : props.listAlignOkrSuccess ? (
-										<div className='welcome-content'>
-											<div align='center'>{selected && selected.length > 0 ? 'No goal list available' : ''}</div>
-										</div>
+										<Fragment>
+											<Box className="no-data-found" display="flex" justifyContent="space-between" mb={2}>
+												<div>
+													<Skeleton width={20} height={20} />
+												</div>
+												<div>
+													<Fragment>
+														<Skeleton width={300} />
+														<Box display="flex" mr={20}>
+															<Skeleton width={70} />
+															<Skeleton width={70} />
+														</Box>
+													</Fragment>
+												</div>
+												<div>
+													<Skeleton width={20} />
+													<Skeleton width={200}>
+														<Typography>.</Typography>
+													</Skeleton>
+												</div>
+											</Box>
+											<div className="no-record-message" align="center">
+												<Typography variant='h1' component='h2'>
+													{'OOPS!'}
+												</Typography>
+												<Typography variant='h3'>{'No record found'}</Typography>
+												<Typography>It seems you need to harum quidem rerum facils</Typography>
+												<img alt={'No Record Found'} src={noFound} />
+											</div>
+										</Fragment>
 									) : (
-										<Typography></Typography>
-									)}
+												<Typography></Typography>
+											)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>
