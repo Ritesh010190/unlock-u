@@ -234,8 +234,9 @@ export const AddObjective = (props) => {
 	};
 
 	const addKeyDetail = (detail) => {
+		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
 		const updatedKeyDetail = [...goal.myGoalsDetails, detail];
-		setGoal({ ...goal, myGoalsDetails: updatedKeyDetail });
+		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 	};
 
 	const updateKeyDetail = (value, name) => {
@@ -243,10 +244,17 @@ export const AddObjective = (props) => {
 			if (item.goalKeyId === addKey.id) {
 				item[name] = value;
 			}
-
 			return item;
 		});
-		setGoal({ ...goal, myGoalsDetails: updatedList });
+		if (name === 'contributors') {
+			setGoal({
+				...goal,
+				contributors: [...new Set([...goal.contributors, ...value])],
+				myGoalsDetails: updatedList,
+			});
+		} else {
+			setGoal({ ...goal, myGoalsDetails: updatedList });
+		}
 		setIsUpdate(true);
 	};
 
@@ -301,9 +309,9 @@ export const AddObjective = (props) => {
 			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
-				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 30000 });
 			} else {
-				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 30000 });
 			}
 		}
 	};
