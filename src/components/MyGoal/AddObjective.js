@@ -62,6 +62,7 @@ export const AddObjective = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const { enqueueSnackbar } = useSnackbar();
+	const [isUpdate, setIsUpdate] = useState(false);
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
@@ -144,6 +145,7 @@ export const AddObjective = (props) => {
 		setIsFormSubmit(false);
 		setShowKeyResult(false);
 		setGoal(staticData);
+		setIsUpdate(false);
 	};
 
 	const deleteJsonKey = (data) => {
@@ -245,6 +247,7 @@ export const AddObjective = (props) => {
 			return item;
 		});
 		setGoal({ ...goal, myGoalsDetails: updatedList });
+		setIsUpdate(true);
 	};
 
 	const handleDrawerConfirmation = () => {
@@ -310,6 +313,28 @@ export const AddObjective = (props) => {
 		} else {
 			setShowKeyResult(!showKeyResult);
 		}
+	};
+
+	const checkForNewChanges = () => {
+		const { objective } = props;
+		const { objectiveName, endDate, objectiveDescription, myGoalsDetails, contributors, startDate } = objective;
+		if (objectiveName !== goal.objectiveName) {
+			return false;
+		} else if (startDate !== goal.startDate) {
+			return false;
+		} else if (endDate !== goal.endDate) {
+			return false;
+		} else if (contributors.length !== goal.contributors.length) {
+			return false;
+		} else if (objectiveDescription !== goal.objectiveDescription) {
+			return false;
+		} else if (myGoalsDetails.length !== goal.myGoalsDetails.length) {
+			return false;
+		} else if (isUpdate) {
+			return false;
+		}
+
+		return true;
 	};
 	console.log(addKey, goal);
 
@@ -484,7 +509,7 @@ export const AddObjective = (props) => {
 										{addKey.type !== 'addObjective' ? (
 											<Fragment>
 												<Button
-													disabled={editGoalsStatus === 'pending'}
+													disabled={editGoalsStatus === 'pending' || checkForNewChanges()}
 													className='submitBtn btn1'
 													color='primary'
 													onClick={submitEditRequest}
