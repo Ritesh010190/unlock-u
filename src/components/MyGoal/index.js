@@ -110,6 +110,8 @@ export default function MyGoal(props) {
 				}, 10000);
 				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
+
+				updateCheckedOption(false);
 			}
 		}
 	}, [props.listOkrSuccess]);
