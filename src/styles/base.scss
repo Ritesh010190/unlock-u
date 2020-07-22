@@ -380,7 +380,7 @@ body {
     color:$color6;
     font-size: $textSize1;
   }
-  .makeStyles-root-3{
+  /**.makeStyles-root-3{
     z-index: 9992;
     min-width:35%!important;
     .custom-snackbar{
@@ -402,7 +402,30 @@ body {
         }
       }
     }
-  }
+  }*/
+    
+    .custom-snackbar{
+      z-index: 9992;
+      min-width:35%!important;
+      .MuiSnackbarContent-root{
+        width: 100%;
+        padding: 1.5em 2em 1.5em 5.5em;
+        background-color: #DDFFEB;
+        background-image: url(../images/success-icon.svg);
+        background-position: 1.5em center;
+        background-repeat: no-repeat;
+        box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
+        @include border-radius(6px);
+        font-size: $textSize3;
+        color:#3DD37A;
+        &.custom-snackbar-error{
+          background-color: #FFE5DF;
+          background-image: url(../images/error-icon.svg);
+          color:#F56160;
+        }
+      }
+    }
+  
 }
 .wrapper{
   min-height: 100vh;

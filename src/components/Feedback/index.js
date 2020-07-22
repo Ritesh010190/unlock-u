@@ -7,6 +7,7 @@ import ViewFeedback from '../Feedback/ViewFeedback';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
+import { createUUID } from '../../config/utils';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
@@ -45,7 +46,7 @@ const FeedbackMenu = (props) => {
 					<Grow {...TransitionProps}>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
-								<MenuList autoFocusItem={open} id='menu-list-grow'>
+								<MenuList autoFocusItem={open} id='menu-list-grow' key={createUUID()}>
 									{!currentUser &&
 										type === 'okr' &&
 										!isLocked && [
@@ -99,6 +100,8 @@ export default function Feedback(props) {
 	const [openRequestOneOnOne, setOpenRequestOneOnOne] = useState(false);
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
+	const [modalWaringOpen, setWarningModalOpen] = useState(false);
+
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
 	const {
 		openAddKeyResult,
@@ -185,6 +188,7 @@ export default function Feedback(props) {
 		setFeedbackDetail({ typeId, id, employeeId, message });
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
+		setOpenRequestOneOnOne(false);
 		setModalOpen(true);
 	};
 	const handleCloseModal = (e, type) => {
@@ -208,7 +212,7 @@ export default function Feedback(props) {
 	};
 
 	const handleDrawerConfirmation = (event) => {
-		setModalOpen(true);
+		setWarningModalOpen(true);
 	};
 
 	const handleWaringCloseModal = (e, type) => {
@@ -216,7 +220,7 @@ export default function Feedback(props) {
 		if (type === 1) {
 			handleFeedbackClose(e);
 		}
-		setModalOpen(false);
+		setWarningModalOpen(false);
 	};
 
 	const { t } = useTranslation();
@@ -293,12 +297,12 @@ export default function Feedback(props) {
 					modalOpen={modalOpen}
 				/>
 			)}
-			{modalOpen && (
+			{modalWaringOpen && (
 				<AlertDialog
 					module='mygoal'
 					message={'You have unsaved items. Are you sure you want cancel it?'}
 					handleCloseModal={handleWaringCloseModal}
-					modalOpen={modalOpen}
+					modalOpen={modalWaringOpen}
 				/>
 			)}
 		</Fragment>

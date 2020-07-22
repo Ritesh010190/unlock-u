@@ -3,7 +3,7 @@ import { Slider, Typography } from '@material-ui/core';
 import { getOkrProgressDetails } from '../../config/utils';
 
 export default function OkrProgress(props) {
-	const { getPercent, color } = getOkrProgressDetails(props);
+	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
 
 	const handleSliderChange = (event, newValue) => {
 		const data = `goalKeyId=${props.id}&score=${newValue}`;
@@ -36,7 +36,7 @@ export default function OkrProgress(props) {
 					style={{ color }}
 				/>
 			)}
-			{/* <Typography variant="body2">Not updated yet</Typography> */}
+			{/* <Typography variant="body2">{okrProgress}</Typography> */}
 		</Fragment>
 	);
 }
