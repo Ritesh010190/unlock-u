@@ -445,6 +445,7 @@ body {
 #custom-scroll {
   &::-webkit-scrollbar-track {
     background-color: #eef2f4;
+    border-radius: 6px;
   }
 
   &::-webkit-scrollbar {
