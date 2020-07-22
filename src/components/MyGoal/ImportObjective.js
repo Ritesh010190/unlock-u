@@ -20,7 +20,7 @@ import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, getMonthDate, createUUID } from '../../config/utils';
+import { getQuarterStartEnd, getMonthDate, createUUID, formatDate } from '../../config/utils';
 import { ORGANIZATION_ID } from '../../config/constant';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
@@ -38,6 +38,7 @@ export const ImportObjective = (props) => {
 	const [importCycle, setImportCycle] = useState([]);
 	const [active, setActive] = useState(0);
 	const [loader, setLoader] = useState(false);
+	const cycleEndDate = getLocalStorageItem('cycleEndDate') || null;
 
 	const getPreviousCycle = useCallback(() => {
 		const data = `organisationId=${ORGANIZATION_ID}&currentCycleId=${cycleId}&cycleYear=${selectedYear}`;
@@ -169,44 +170,20 @@ export const ImportObjective = (props) => {
 							obj.year = currentYear;
 							obj.score = 0;
 							obj.objectiveCycleId = cycleId;
+							obj.startDate = formatDate(new Date());
+							obj.endDate = formatDate(cycleEndDate);
+							obj.dueDate = formatDate(cycleEndDate);
 							obj.myGoalsDetails = obj.myGoalsDetails
 								.filter((goal) => goal.checked === true)
 								.map((item) => {
 									item.contributors = [];
+									obj.dueDate = formatDate(cycleEndDate);
 									return item;
 								});
 
 							return obj;
 						}),
 				];
-
-				// data.forEach((item) => {
-				// 	if (item.checked === false) {
-				// 		checkedKeys = [
-				// 			...checkedKeys,
-				// 			...item.myGoalsDetails
-				// 				.filter((goal) => goal.checked === true)
-				// 				.map((obj) => {
-				// 					obj.objectiveCycleId = cycleId;
-				// 					obj.year = currentYear;
-				// 					obj.goalObjectiveId = 0;
-				// 					obj.employeeId = userDetail.employeeId;
-				// 					obj.objectiveName = obj.keyDescription;
-				// 					obj.objectiveDescription = '';
-				// 					obj.importedType = 2;
-				// 					obj.importedId = obj.goalKeyId;
-				// 					obj.myGoalsDetails = [];
-				// 					obj.contributors = [];
-				// 					obj.startDate = item.startDate;
-				// 					obj.endDate = obj.dueDate;
-				// 					obj.score = 0;
-				// 					delete obj['goalKeyId'];
-				// 					delete obj['keyDescription'];
-				// 					return obj;
-				// 				}),
-				// 		];
-				// 	}
-				// });
 			}
 		});
 
@@ -215,13 +192,14 @@ export const ImportObjective = (props) => {
 
 	const resetData = () => {
 		// will work
-		// setGoalList([]);
+
 		try {
+			setGoalList([]);
 			importCycle.forEach((item) => {
 				removeLocalStorageItem(item.organizationCycleId);
 			});
 		} catch (e) {}
-		getPreviousCycle();
+		// getPreviousCycle();
 	};
 
 	const [checkSaveType, setCheckSaveType] = useState(1);

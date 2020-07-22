@@ -62,6 +62,7 @@ export const AddObjective = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const { enqueueSnackbar } = useSnackbar();
+	const [isUpdate, setIsUpdate] = useState(false);
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
@@ -144,6 +145,7 @@ export const AddObjective = (props) => {
 		setIsFormSubmit(false);
 		setShowKeyResult(false);
 		setGoal(staticData);
+		setIsUpdate(false);
 	};
 
 	const deleteJsonKey = (data) => {
@@ -232,8 +234,9 @@ export const AddObjective = (props) => {
 	};
 
 	const addKeyDetail = (detail) => {
+		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
 		const updatedKeyDetail = [...goal.myGoalsDetails, detail];
-		setGoal({ ...goal, myGoalsDetails: updatedKeyDetail });
+		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 	};
 
 	const updateKeyDetail = (value, name) => {
@@ -241,10 +244,18 @@ export const AddObjective = (props) => {
 			if (item.goalKeyId === addKey.id) {
 				item[name] = value;
 			}
-
 			return item;
 		});
-		setGoal({ ...goal, myGoalsDetails: updatedList });
+		if (name === 'contributors') {
+			setGoal({
+				...goal,
+				contributors: [...new Set([...goal.contributors, ...value])],
+				myGoalsDetails: updatedList,
+			});
+		} else {
+			setGoal({ ...goal, myGoalsDetails: updatedList });
+		}
+		setIsUpdate(true);
 	};
 
 	const handleDrawerConfirmation = () => {
@@ -298,9 +309,9 @@ export const AddObjective = (props) => {
 			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
-				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 30000 });
 			} else {
-				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 30000 });
 			}
 		}
 	};
@@ -310,6 +321,28 @@ export const AddObjective = (props) => {
 		} else {
 			setShowKeyResult(!showKeyResult);
 		}
+	};
+
+	const checkForNewChanges = () => {
+		const { objective } = props;
+		const { objectiveName, endDate, objectiveDescription, myGoalsDetails, contributors, startDate } = objective;
+		if (objectiveName !== goal.objectiveName) {
+			return false;
+		} else if (startDate !== goal.startDate) {
+			return false;
+		} else if (endDate !== goal.endDate) {
+			return false;
+		} else if (contributors.length !== goal.contributors.length) {
+			return false;
+		} else if (objectiveDescription !== goal.objectiveDescription) {
+			return false;
+		} else if (myGoalsDetails.length !== goal.myGoalsDetails.length) {
+			return false;
+		} else if (isUpdate) {
+			return false;
+		}
+
+		return true;
 	};
 	console.log(addKey, goal);
 
@@ -484,7 +517,7 @@ export const AddObjective = (props) => {
 										{addKey.type !== 'addObjective' ? (
 											<Fragment>
 												<Button
-													disabled={editGoalsStatus === 'pending'}
+													disabled={editGoalsStatus === 'pending' || checkForNewChanges()}
 													className='submitBtn btn1'
 													color='primary'
 													onClick={submitEditRequest}

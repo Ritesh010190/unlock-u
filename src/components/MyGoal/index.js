@@ -47,7 +47,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -61,7 +61,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -135,19 +135,17 @@ export default function MyGoal(props) {
 		}
 	};
 
-
 	const updateExpandOption = (isExpand) => {
-	 	let goalist = (
+		let goalist =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
 				item.expand = isExpand;
-				item.noOfContributor = (item.contributors.length + 1);
-				let { okrProgress } = getOkrProgressDetails({value: item.score, dueDate: item.dueDate});
+				item.noOfContributor = item.contributors.length + 1;
+				let { okrProgress } = getOkrProgressDetails({ value: item.score, dueDate: item.dueDate });
 				item.okrProgress = okrProgress;
 				return item;
-			})
-		);
-		setOriginalGoalList(goalist)
+			});
+		setOriginalGoalList(goalist);
 		return goalist;
 	};
 
@@ -274,7 +272,7 @@ export default function MyGoal(props) {
 					return kr;
 				});
 				okr.score = progressKeys / okr.myGoalsDetails.length;
-				let { okrProgress } = getOkrProgressDetails({value: okr.score, dueDate: okr.dueDate});
+				let { okrProgress } = getOkrProgressDetails({ value: okr.score, dueDate: okr.dueDate });
 				okr.okrProgress = okrProgress;
 			}
 			return okr;
@@ -337,14 +335,12 @@ export default function MyGoal(props) {
 		filterGoalList();
 	};
 	const filterGoalList = () => {
-		console.log('originalGoalList', originalGoalList)
+		console.log('originalGoalList', originalGoalList);
 		const filteredArray = originalGoalList.filter((item) => {
 			const scoreArray = filterCondition.score;
 			const checkedProgress = scoreArray.filter((it) => it.checked);
 			if (checkedProgress.length > 0) {
-				const scoreObject = checkedProgress.find(
-					(scoreItem) => item.okrProgress === scoreItem.code
-				);
+				const scoreObject = checkedProgress.find((scoreItem) => item.okrProgress === scoreItem.code);
 				if (typeof scoreObject === 'undefined') {
 					return false;
 				}
@@ -352,7 +348,7 @@ export default function MyGoal(props) {
 			const privateArray = filterCondition.type;
 			const checkedType = privateArray.filter((it) => it.checked);
 			if (checkedType.length > 0) {
-				console.log('checkedType', checkedType)
+				console.log('checkedType', checkedType);
 				const privateObject = checkedType.find((privateItem) => {
 					if (privateItem.objectiveId === 1) {
 						return item.isPrivate === false;
@@ -433,7 +429,7 @@ export default function MyGoal(props) {
 							<Typography>Objective(s)</Typography>
 						</ListItem>
 						<ListItem className='okr-col2'>
-							<Typography  onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+							<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
 								Contributor(s)
 								<SortIcon />
 							</Typography>
@@ -474,7 +470,9 @@ export default function MyGoal(props) {
 												</Typography>
 												<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
 													<Typography>
-														{okr.objectiveName.length > 120 ? `${okr.objectiveName.slice(0, 120)}...` : okr.objectiveName}
+														{okr.objectiveName.length > 120
+															? `${okr.objectiveName.slice(0, 120)}...`
+															: okr.objectiveName}
 													</Typography>
 												</Tooltip>
 											</div>
@@ -609,7 +607,6 @@ export default function MyGoal(props) {
 						) : (
 							<NoDataFound />
 						)}
-						
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -620,8 +617,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
