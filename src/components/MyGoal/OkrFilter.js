@@ -1,5 +1,6 @@
 import React, { Fragment, useState, useRef } from 'react';
 import {
+	Badge,
 	Popper,
 	Grow,
 	Typography,
@@ -119,6 +120,10 @@ export default function OkrFilter(props) {
 														}
 														label={item.statusName}
 													/>
+													<Badge
+														variant='dot'
+														className={item.code}
+													></Badge>
 												</ListItem>
 											))}
 										</List>
