@@ -61,8 +61,8 @@ export default function NoDataFound() {
 				<Typography variant='h1' component='h2'>
 					{'OOPS!'}
 				</Typography>
-				<Typography variant='h3'>{'No record found'}</Typography>
-				<Typography>It seems you need to harum quidem rerum facils</Typography>
+				<Typography variant='h3'>{'All done here'}</Typography>
+				<Typography>Nothing to see! Now why don't you spend this time to progress your KRs?</Typography>
 				<img alt={'No Record Found'} src={noFound} />
 			</div>
 		</Fragment>
