@@ -145,7 +145,6 @@ export default function MyGoal(props) {
 				return item;
 			})
 		);
-
 		setOriginalGoalList(goalist)
 		return goalist;
 	};
@@ -259,6 +258,26 @@ export default function MyGoal(props) {
 			return okr;
 		});
 		setMyGoalList(updatedList);
+		updateOriginalGoalList(newOkr, id, value);
+	};
+	const updateOriginalGoalList = (newOkr, id, value) => {
+		const updatedList = originalGoalList.map((okr) => {
+			if (okr.goalObjectiveId === newOkr.goalObjectiveId) {
+				let progressKeys = 0;
+				okr.myGoalsDetails.map((kr) => {
+					if (kr.goalKeyId === id) {
+						kr.score = value;
+					}
+					progressKeys = progressKeys + parseInt(kr.score);
+					return kr;
+				});
+				okr.score = progressKeys / okr.myGoalsDetails.length;
+				let { okrProgress } = getOkrProgressDetails({value: okr.score, dueDate: okr.dueDate});
+				okr.okrProgress = okrProgress;
+			}
+			return okr;
+		});
+		setOriginalGoalList(updatedList);
 	};
 
 	const [filterCondition, setFilterCondition] = useState({
