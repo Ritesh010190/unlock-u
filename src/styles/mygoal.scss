@@ -73,6 +73,7 @@
         align-items: center;
         a{
             color:$color3;
+            text-decoration:none;
             &.expand-active{
                 svg{
                     transform: rotate(180deg);
@@ -205,8 +206,8 @@
             }
             .okr-keys-listing{
                 position: relative;
-                padding-top: 0.35em;
-                margin-top: -0.35em;
+                // padding-top: 0.35em;
+                // margin-top: -0.35em;
                 &::before{
                     content: '';
                     position: absolute;
@@ -474,7 +475,7 @@
             top: 0;
             left: 1em;
             height: 100%;
-            width: 0.1em;
+            width: 1px;
             background: $backgroundColor3;
             border-radius: .25em;
           }
