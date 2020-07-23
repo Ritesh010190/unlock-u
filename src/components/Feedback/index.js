@@ -197,8 +197,8 @@ export default function Feedback(props) {
 		const { userDetail } = props;
 		if (type === 1) {
 			const data = {
-				requestId: feedbackDetail.typeId,
-				requestType: feedbackDetail.id,
+				requestId: feedbackDetail.id,
+				requestType: feedbackDetail.typeId,
 				requstedTo: feedbackDetail.employeeId,
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message
