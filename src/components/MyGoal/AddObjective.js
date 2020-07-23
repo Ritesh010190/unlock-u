@@ -325,8 +325,18 @@ export const AddObjective = (props) => {
 
 	const checkForNewChanges = () => {
 		const { objective } = props;
-		const { objectiveName, endDate, objectiveDescription, myGoalsDetails, contributors, startDate } = objective;
+		const {
+			objectiveName,
+			endDate,
+			objectiveDescription,
+			myGoalsDetails,
+			contributors,
+			startDate,
+			isPrivate,
+		} = objective;
 		if (objectiveName !== goal.objectiveName) {
+			return false;
+		} else if (isPrivate !== goal.isPrivate) {
 			return false;
 		} else if (startDate !== goal.startDate) {
 			return false;
