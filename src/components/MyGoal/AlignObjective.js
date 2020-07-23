@@ -15,7 +15,7 @@ import {
 	Checkbox,
 	Collapse,
 	Tooltip,
-	Box
+	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 
@@ -68,6 +68,9 @@ export const AlignObjective = (props) => {
 					obj.myGoalsDetails = obj.myGoalsDetails
 						.filter((goal) => goal.checked === true)
 						.map((item) => {
+							item.importedId = item.goalKeyId;
+							item.importedType = 2;
+							item.goalKeyId = 0;
 							item.contributors = [];
 							return item;
 						});
@@ -401,7 +404,7 @@ export const AlignObjective = (props) => {
 									) : props.listAlignOkrSuccess ? (
 										<Fragment>
 											<LoadSkeleton />
-											<div className="no-record-message" align="center">
+											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}
 												</Typography>
@@ -411,8 +414,8 @@ export const AlignObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-												<Typography></Typography>
-											)}
+										<Typography></Typography>
+									)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>
