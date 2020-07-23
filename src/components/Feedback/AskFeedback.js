@@ -61,10 +61,8 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (askFeedbackStatus === 'success' || askFeedbackStatus === 'error') {
 			setLoader(false);
-			props.handleFeedbackClose(event);
 		} else if (giveFeedbackStatus === 'success' || giveFeedbackStatus === 'error') {
 			setLoader(false);
-			props.handleFeedbackClose(event);
 		} else if (askFeedbackStatus === 'pending' || giveFeedbackStatus === 'pending') {
 			setLoader(true);
 		}
