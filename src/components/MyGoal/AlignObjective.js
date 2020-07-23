@@ -15,6 +15,7 @@ import {
 	Checkbox,
 	Collapse,
 	Tooltip,
+	Box
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 
@@ -28,6 +29,8 @@ import Contributors from './Contributors';
 import { getLocalStorageItem } from '../../services/StorageService';
 import AlertDialog from '../Common/Dialog';
 import { TipsIcon } from '../../config/svg/MyGoalSvg';
+import noFound from '../../images/no-found.svg';
+import LoadSkeleton from '../Common/LoadSkeleton';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -396,12 +399,20 @@ export const AlignObjective = (props) => {
 											</div>
 										))
 									) : props.listAlignOkrSuccess ? (
-										<div className='welcome-content'>
-											<div align='center'>{selected && selected.length > 0 ? 'No goal list available' : ''}</div>
-										</div>
+										<Fragment>
+											<LoadSkeleton />
+											<div className="no-record-message" align="center">
+												<Typography variant='h1' component='h2'>
+													{'OOPS!'}
+												</Typography>
+												<Typography variant='h3'>{'No record found'}</Typography>
+												<Typography>It seems you need to harum quidem rerum facils</Typography>
+												<img alt={'No Record Found'} src={noFound} />
+											</div>
+										</Fragment>
 									) : (
-										<Typography></Typography>
-									)}
+												<Typography></Typography>
+											)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>
