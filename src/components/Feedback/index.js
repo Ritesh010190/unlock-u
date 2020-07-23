@@ -50,10 +50,16 @@ const FeedbackMenu = (props) => {
 									{!currentUser &&
 										type === 'okr' &&
 										!isLocked && [
-											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, id)}>
+											<MenuItem
+												key={`menu_${createUUID()}`}
+												onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, id)}
+											>
 												Edit Objective
 											</MenuItem>,
-											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, id)}>
+											<MenuItem
+												key={`menu_${createUUID()}`}
+												onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, id)}
+											>
 												Add Key Result
 											</MenuItem>,
 										]}
@@ -70,6 +76,7 @@ const FeedbackMenu = (props) => {
 											Assign to
 										</MenuItem>
 									) : (
+										!currentUser &&
 										!isLocked && (
 											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
 												Assign to
