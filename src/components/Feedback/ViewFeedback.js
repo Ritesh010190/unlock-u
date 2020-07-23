@@ -22,8 +22,7 @@ import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 export default function ViewFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { objective, type, id } = props;
-	const feedbackOnTypeId = type === 'okr' ? 1 : 2;
-	const { objectiveName, myGoalsDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
+	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(true);
 	const [showCommentForm, setShowCommentForm] = useState(false);
@@ -32,6 +31,11 @@ export default function ViewFeedback(props) {
 		message: '',
 		submit: false,
 	});
+
+	const feedbackOnTypeId = keyDetails ? objective.feedbackOnTypeId : type === 'okr' ? 1 : 2;
+	const typeOnId = keyDetails ? objective.feedbackOnId : id;
+
+	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
 
 	const setMessageValue = (event) => {
 		event.stopPropagation();
@@ -70,7 +74,7 @@ export default function ViewFeedback(props) {
 	};
 
 	useEffect(() => {
-		let data = `${feedbackOnTypeId}/${id}`;
+		let data = `${feedbackOnTypeId}/${typeOnId}`;
 		props.fetchFeedback(data);
 	}, []);
 
@@ -82,7 +86,7 @@ export default function ViewFeedback(props) {
 				setShowCommentForm(false);
 				resetFormData();
 				//=== fetch latest comment
-				let data = `${feedbackOnTypeId}/${id}`;
+				let data = `${feedbackOnTypeId}/${typeOnId}`;
 				props.fetchFeedback(data);
 			}
 		}
@@ -125,22 +129,20 @@ export default function ViewFeedback(props) {
 			<div className='okr-drawer-content' id='custom-scroll'>
 				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
-						<Typography variant='body2' component='span'>
-							{objective.type === 2 ? 'Organizational' : 'Aspirational'}
-						</Typography>
+						<Typography variant='body2' component='span'></Typography>
 						<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
 					</div>
 					<div className='okr-keys'>
 						{type === 'okr' ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
+									{`${keysDetail.length} Keys Result(s)`} <FeedbackRightArrow />
 								</Button>
 								<Collapse in={checked}>
 									<List>
-										{myGoalsDetails.map((item) => (
+										{keysDetail.map((item) => (
 											<ListItem key={`krDesc${item.keyId}`}>
-												<ListItemText primary={item.keyDescription} />
+												<ListItemText primary={keysDetail ? item : item.keyDescription} />
 											</ListItem>
 										))}
 									</List>

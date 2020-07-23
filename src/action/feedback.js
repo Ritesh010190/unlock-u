@@ -4,6 +4,7 @@ import {
 	fetchFeedbackAPI,
 	feedback1To1API,
 	commentFeedbackAPI,
+	redirectFeedbackAPI,
 } from '../services/FeedbackService';
 import * as actionTypes from './actionTypes';
 
@@ -145,3 +146,9 @@ export const commentFeedback = (data) => {
 export const resetFeedback = () => ({
 	type: actionTypes.RESET_FEEDBACK,
 });
+
+export const redirectToFeedback = (data) => {
+	return () => {
+		return redirectFeedbackAPI(data);
+	};
+};

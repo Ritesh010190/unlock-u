@@ -308,7 +308,7 @@ export const ImportObjective = (props) => {
 														<List component='ul' className='' key={createUUID()}>
 															<ListItem className='import-okr-col1'>
 																<Tooltip
-																	title={okr.isObjectiveDisabled ? 'You are already imported this Objective' : ''}
+																	title={okr.isObjectiveDisabled ? 'You have already imported this Objective' : ''}
 																	placement='bottom-start'
 																>
 																	<FormControlLabel
@@ -365,7 +365,7 @@ export const ImportObjective = (props) => {
 																	<List key={`previous${kr.goalKeyId}`}>
 																		<ListItem className='import-okr-col1'>
 																			<Tooltip
-																				title={kr.isKeyDisabled ? 'You are already imported this Key Result' : ''}
+																				title={kr.isKeyDisabled ? 'You have already imported this Key Result' : ''}
 																				placement='bottom-start'
 																			>
 																				<FormControlLabel

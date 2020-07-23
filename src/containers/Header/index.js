@@ -11,6 +11,16 @@ import { searchEmployee, searchCompleted, searchFailed } from '../../action/sear
 import { logoutAction } from '../../action/signin';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../action/common';
 import { getObjectiveList } from '../../action/myGoal';
+import {
+	redirectToFeedback,
+	resetFeedback,
+	giveFeedback,
+	askFeedback,
+	requestOneToOneFeedback,
+	commentFeedback,
+	fetchFeedback,
+} from '../../action/feedback';
+
 import Header from '../../components/Header';
 
 const mapStateToProps = (state) => {
@@ -35,6 +45,15 @@ const mapStateToProps = (state) => {
 		listNotificationError: state.notificationReducer.listNotificationError,
 		readNotificationSuccess: state.notificationReducer.readNotificationSuccess,
 		deleteNotificationSuccess: state.notificationReducer.deleteNotificationSuccess,
+		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
+		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
+		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
+
+		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
+		fetchFeedbackPending: state.feedbackReducer.fetchFeedbackPending,
+		fetchFeedbackSuccess: state.feedbackReducer.fetchFeedbackSuccess,
+		fetchFeedbackResult: state.feedbackReducer.fetchFeedbackResult,
+		fetchFeedbackError: state.feedbackReducer.fetchFeedbackError,
 	};
 };
 
@@ -55,6 +74,13 @@ const mapDispatchToProps = (dispatch) =>
 			updatePage,
 			getObjectiveList,
 			getCycleDetails,
+			redirectToFeedback,
+			resetFeedback,
+			giveFeedback,
+			askFeedback,
+			requestOneToOneFeedback,
+			commentFeedback,
+			fetchFeedback,
 		},
 		dispatch
 	);

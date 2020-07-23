@@ -20,6 +20,7 @@ import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { SystemAlert } from '../Common/SystemAlert';
 import { getLocalStorageItem } from '../../services/StorageService';
+import Feedback from '../Feedback';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -56,7 +57,10 @@ export default function Notification(props) {
 	const [value, setValue] = useState(0);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [notificationId, setNotificationId] = useState(0);
-
+	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
+	const [feedbackData, setFeedbackData] = useState();
+	const [feedbackType, setFeedbackType] = useState(0);
+	const [notificationBy, setNotificationBy] = useState(0);
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess, resetNotification } = props;
 
@@ -152,10 +156,26 @@ export default function Notification(props) {
 	const readNotifications = async (e, item) => {
 		e.preventDefault();
 		try {
-			const resp = await props.readSingleNotification(item.id);
-			if (resp) {
-				fetchNotifications();
+			if (item.url && item.url.includes('Feedback')) {
+				const itemArray = item.url.split('/');
+				const type = itemArray[1] ? itemArray[1] : 0;
+				const id = itemArray[2] ? itemArray[2] : 0;
+				if (id && id !== 0 && type && type !== 0) {
+					setNotificationBy(item.notificationsBy);
+					setFeedbackType(type);
+					const feedbackDetail = await props.redirectToFeedback(`feedbckRequestId=${id}`);
+					if (feedbackDetail.status === 200) {
+						setFeedbackRedirection(true);
+						setFeedbackData(feedbackDetail.data);
+						handleNotificationClose();
+					}
+				}
 			}
+			props.readSingleNotification(item.id).then((resp) => {
+				if (resp) {
+					fetchNotifications();
+				}
+			});
 		} catch (e) {}
 	};
 
@@ -305,6 +325,18 @@ export default function Notification(props) {
 					/>
 				)}
 			</Drawer>
+			{feedbackRedirection && (
+				<Feedback
+					type='okr'
+					id={0}
+					objective={feedbackData ? feedbackData.entity : {}}
+					{...props}
+					userDetail={userDetail}
+					feedbackRedirection={feedbackRedirection}
+					showGiveFeedback={feedbackType}
+					notificationBy={notificationBy}
+				/>
+			)}
 		</div>
 	);
 }
