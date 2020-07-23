@@ -309,9 +309,9 @@ export const AddObjective = (props) => {
 			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
-				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 30000 });
+				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else {
-				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 30000 });
+				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
 			}
 		}
 	};
