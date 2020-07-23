@@ -164,8 +164,9 @@ export const AlignObjective = (props) => {
 	};
 	const [selected, setSelected] = useState([]);
 	const onSelectedUser = (selected) => {
-		setLoader(true);
 		if (selected.length > 0) {
+			setLoader(true);
+
 			setSelected(selected);
 			const empId = selected[0].employeeId;
 			const data = `empId=${empId}&cycle=${cycleId}&year=${selectedYear}`;
@@ -215,6 +216,10 @@ export const AlignObjective = (props) => {
 			if (checkSaveType === 2) {
 				resetData();
 				props.handleDrawerClose('event', alignGoalsStatus);
+			} else {
+				const empId = selected[0].employeeId;
+				const data = `empId=${empId}&cycle=${cycleId}&year=${selectedYear}`;
+				props.getAlignObjective(data);
 			}
 			enqueueSnackbar('Goal aligned successfully', { variant: 'success', autoHideDuration: 3000 });
 		} else if (alignGoalsStatus === 'error') {

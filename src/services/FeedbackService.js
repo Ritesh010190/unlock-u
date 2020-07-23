@@ -1,8 +1,16 @@
 import { postRequest, getRequest } from '../config/auth';
-import { GIVE_FEEDBACK, ASK_FEEDBACK, FETCH_FEEDBACK, FEEDBACK_1To1, COMMENT_FEEDBACK } from '../config/api-url';
+import {
+	GIVE_FEEDBACK,
+	ASK_FEEDBACK,
+	FETCH_FEEDBACK,
+	FEEDBACK_1To1,
+	COMMENT_FEEDBACK,
+	REDIRECT_FEEDBACK,
+} from '../config/api-url';
 
 export const fetchFeedbackAPI = (data) => getRequest(`${FETCH_FEEDBACK}/${data}`, data);
 export const giveFeedbackAPI = (data) => postRequest(`${GIVE_FEEDBACK}`, data);
 export const askFeedbackAPI = (data) => postRequest(`${ASK_FEEDBACK}`, data);
 export const feedback1To1API = (data) => postRequest(`${FEEDBACK_1To1}`, data);
 export const commentFeedbackAPI = (data) => postRequest(`${COMMENT_FEEDBACK}`, data);
+export const redirectFeedbackAPI = (data) => postRequest(`${REDIRECT_FEEDBACK}?${data}`, data);

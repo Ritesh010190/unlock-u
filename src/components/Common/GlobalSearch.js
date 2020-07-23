@@ -148,17 +148,19 @@ const GlobalSearch = (props) => {
 	};
 
 	const handleClickAway = (e) => {
-		if (props.module !== 'feedback' || props.module === 'myGoal' || initial.selected.length === 0) {
-			ref.current.clear();
-			setInitial({
-				isLoading: false,
-				options: [],
-				query: null,
-				page: 1,
-				selected: [],
-			});
-		}
-		props.updatePage(1);
+		try {
+			if (props.module !== 'feedback' || props.module === 'myGoal' || initial.selected.length === 0) {
+				ref.current.clear();
+				setInitial({
+					isLoading: false,
+					options: [],
+					query: null,
+					page: 1,
+					selected: [],
+				});
+			}
+			props.updatePage(1);
+		} catch (e) {}
 	};
 
 	// 				promptText={<NoRecordFound text={'It seems you need to type'} />}
