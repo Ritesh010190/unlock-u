@@ -308,13 +308,14 @@ export const ImportObjective = (props) => {
 														<List component='ul' className='' key={createUUID()}>
 															<ListItem className='import-okr-col1'>
 																<Tooltip
-																	title={okr.isObjectiveDisabled ? 'You are already aligned with this Objective' : ''}
+																	title={okr.isObjectiveDisabled ? 'You are already imported this Objective' : ''}
 																	placement='bottom-start'
 																>
 																	<FormControlLabel
 																		control={
 																			<Checkbox
 																				color='primary'
+																				disabled={okr.isObjectiveDisabled}
 																				checked={okr.checked ? true : false}
 																				onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
 																			/>
@@ -364,13 +365,14 @@ export const ImportObjective = (props) => {
 																	<List key={`previous${kr.goalKeyId}`}>
 																		<ListItem className='import-okr-col1'>
 																			<Tooltip
-																				title={kr.isKeyDisabled ? 'You are already aligned with this Key Result' : ''}
+																				title={kr.isKeyDisabled ? 'You are already imported this Key Result' : ''}
 																				placement='bottom-start'
 																			>
 																				<FormControlLabel
 																					control={
 																						<Checkbox
 																							color='primary'
+																							disabled={kr.isKeyDisabled}
 																							checked={kr.checked ? true : false}
 																							onChange={(e) => alignToObjective(e, 'kr', kr.goalKeyId, okr)}
 																						/>
