@@ -73,15 +73,11 @@ export default function AskFeedback(props) {
 	const submitRequest = (event, type) => {
 		event.preventDefault();
 		event.stopPropagation();
-		setFormData({ ...formData, submit: true });
 		if (type === 2) {
-			setFormData({
-				...formData,
-				message: '',
-				submit: false,
-			});
 			props.handleDrawerConfirmation(event);
 		} else {
+			setFormData({ ...formData, submit: true });
+
 			if (formData.message.trim() !== '') {
 				feedbackRequest(event);
 			}
