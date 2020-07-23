@@ -14,7 +14,7 @@ import {
 import { useSnackbar } from 'notistack';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
-import { getMonthDate, formatDate } from '../../config/utils';
+import { getMonthDate, formatDate, createUUID } from '../../config/utils';
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
 import AssignContributor from './AssignContributor';
@@ -211,7 +211,7 @@ export default function AddKeyResult(props) {
 							{addKey.type !== 'editKey' &&
 								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails.map((item) => (
-									<ListItem key={item.keyId}>
+									<ListItem key={`${item.keyId}_${createUUID()}`}>
 										<Typography>{item.keyDescription}</Typography>
 										<Box display='flex' alignItems='center' mb={2}>
 											{getContributorAndDueDate(item)}
