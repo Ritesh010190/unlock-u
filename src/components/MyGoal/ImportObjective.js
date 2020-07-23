@@ -14,6 +14,7 @@ import {
 	Select,
 	MenuItem,
 	Collapse,
+	Box
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
@@ -25,6 +26,7 @@ import { ORGANIZATION_ID } from '../../config/constant';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import LoadSkeleton from '../Common/LoadSkeleton';
+import noFound from '../../images/no-found.svg';
 
 export const ImportObjective = (props) => {
 	const { addGoalsStatus, handleDrawerClose, getPreviousCycleDetails, listAlignOkrSuccess, listAlignOkrResult } = props;
@@ -198,7 +200,7 @@ export const ImportObjective = (props) => {
 			importCycle.forEach((item) => {
 				removeLocalStorageItem(item.organizationCycleId);
 			});
-		} catch (e) {}
+		} catch (e) { }
 		// getPreviousCycle();
 	};
 
@@ -273,14 +275,14 @@ export const ImportObjective = (props) => {
 										<ButtonGroup className='active-cycle' color='primary' aria-label='outlined primary button group'>
 											{importCycle && importCycle.length > 0
 												? importCycle.map((item, idx) => (
-														<Button
-															className={idx === active ? 'active-cycle' : ''}
-															onClick={(e) => handleClick(e, item, idx)}
-															key={`${idx}`}
-														>
-															{item.symbol}, {item.cycleYear}
-														</Button>
-												  ))
+													<Button
+														className={idx === active ? 'active-cycle' : ''}
+														onClick={(e) => handleClick(e, item, idx)}
+														key={`${idx}`}
+													>
+														{item.symbol}, {item.cycleYear}
+													</Button>
+												))
 												: 'No Cycle found'}
 										</ButtonGroup>
 									</FormControl>
@@ -385,10 +387,20 @@ export const ImportObjective = (props) => {
 											})}{' '}
 										</div>
 									) : listAlignOkrSuccess && goalList.length === 0 ? (
-										'No record found'
+										<Fragment>
+											<LoadSkeleton />
+											<div className="no-record-message" align="center">
+												<Typography variant='h1' component='h2'>
+													{'OOPS!'}
+												</Typography>
+												<Typography variant='h3'>{'No record found'}</Typography>
+												<Typography>It seems you need to harum quidem rerum facils</Typography>
+												<img alt={'No Record Found'} src={noFound} />
+											</div>
+										</Fragment>
 									) : (
-										<LoadSkeleton />
-									)}
+												<LoadSkeleton />
+											)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>

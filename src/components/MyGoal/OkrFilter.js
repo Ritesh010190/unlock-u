@@ -62,10 +62,10 @@ export default function OkrFilter(props) {
 
 					{(props.filterCondition.score.filter((item) => item.checked).length > 0 ||
 						props.filterCondition.type.filter((item) => item.checked).length > 0) && (
-						<ListItem className='clear-all'>
-							<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
-						</ListItem>
-					)}
+							<ListItem className='clear-all'>
+								<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
+							</ListItem>
+						)}
 				</List>
 			</div>
 			<Popper
@@ -108,7 +108,7 @@ export default function OkrFilter(props) {
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
 											{props.filterCondition.score.map((item) => (
-												<ListItem key={`progressChk${item.id}`}>
+												<ListItem key={`progressChk${item.id}`} className={item.code}>
 													<FormControlLabel
 														control={
 															<Checkbox
@@ -120,10 +120,6 @@ export default function OkrFilter(props) {
 														}
 														label={item.statusName}
 													/>
-													<Badge
-														variant='dot'
-														className={item.code}
-													></Badge>
 												</ListItem>
 											))}
 										</List>
