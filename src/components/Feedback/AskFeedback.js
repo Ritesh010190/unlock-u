@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-restricted-globals */
 import React, { useState, useEffect, Fragment } from 'react';
 import {
@@ -121,31 +122,31 @@ export default function AskFeedback(props) {
 						formData.message
 					);
 				}
-			} else {
-				if (getLocalStorageItem('currentUser') || keyDetails) {
-					const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
-					let feedTypeId = feedbackOnTypeId;
-					let feedbackOnId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
-					let raisedForId = currentUser ? currentUser.employeeId : 0;
+			} else if (getLocalStorageItem('currentUser') || keyDetails) {
+				console.log('give');
+				const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
+				let feedTypeId = feedbackOnTypeId;
+				let feedbackOnId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
+				let raisedForId = currentUser ? currentUser.employeeId : 0;
 
-					if (keyDetails) {
-						feedTypeId = objective.feedbackOnTypeId;
-						feedbackOnId = objective.feedbackOnId;
-						raisedForId = notificationBy;
-					}
-					const giveFeedback = {
-						feedbackDetailId: 0,
-						raisedTypeId: 1,
-						raisedForId,
-						feedbackRequestId: 0,
-						feedbackOnTypeId: feedTypeId,
-						feedbackOnId,
-						sharedRemark: formData.message,
-						status: 1,
-					};
-					props.giveFeedback(giveFeedback);
+				if (keyDetails) {
+					feedTypeId = objective.feedbackOnTypeId;
+					feedbackOnId = objective.feedbackOnId;
+					raisedForId = notificationBy;
 				}
+				const giveFeedback = {
+					feedbackDetailId: 0,
+					raisedTypeId: 1,
+					raisedForId,
+					feedbackRequestId: 0,
+					feedbackOnTypeId: feedTypeId,
+					feedbackOnId,
+					sharedRemark: formData.message,
+					status: 1,
+				};
+				props.giveFeedback(giveFeedback);
 			}
+
 			// eslint-disable-next-line no-restricted-globals
 		}
 	};
@@ -156,7 +157,8 @@ export default function AskFeedback(props) {
 
 	const getSelectedKR = () => {
 		const selectedKR = myGoalsDetails.find((item) => item.goalKeyId === id);
-		return selectedKR.keyId;
+		console.log(selectedKR, 'selectedKR');
+		return selectedKR.goalKeyId;
 	};
 
 	const handleEvent = (event) => {

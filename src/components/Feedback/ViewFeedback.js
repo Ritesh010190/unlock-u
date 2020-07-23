@@ -141,7 +141,7 @@ export default function ViewFeedback(props) {
 								<Collapse in={checked}>
 									<List>
 										{keysDetail.map((item) => (
-											<ListItem key={`krDesc${item.keyId}`}>
+											<ListItem key={`krDesc${item.goalKeyId}`}>
 												<ListItemText primary={keysDetail ? item : item.keyDescription} />
 											</ListItem>
 										))}
@@ -153,7 +153,7 @@ export default function ViewFeedback(props) {
 								<ListItem>
 									<ListItemText
 										className='active-key'
-										primary={myGoalsDetails.find((item) => item.keyId === id).keyDescription}
+										primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
 									/>
 								</ListItem>
 							</List>
