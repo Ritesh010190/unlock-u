@@ -18,7 +18,6 @@ import {
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
-	FilterIcon,
 	ArrowIcon,
 	DownArrowIcon,
 	LockIcon,
@@ -191,9 +190,6 @@ export default function MyGoalHead(props) {
 									<Link onClick={props.expandAllObjective}>
 										{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
 									</Link>
-									{/* <Button className='filter-btn' color='primary' onClick={props.filterList}>
-										<FilterIcon />
-									</Button> */}
 									<OkrFilter
 										{...props}
 										clearAllFilter={props.clearAllFilter}

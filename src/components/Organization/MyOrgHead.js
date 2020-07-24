@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState, useEffect } from 'react';
+import React, { Fragment, useRef} from 'react';
 import {
 	Button,
 	Typography,
@@ -10,13 +10,11 @@ import {
 } from '@material-ui/core';
 import {
 	DownloadIcon,
-	AddIcon,
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
 	LockIcon,
 } from '../../config/svg/MyGoalSvg';
-import { setLocalStorageItem } from '../../services/StorageService';
 
 const OkrItemLists = (props) => {
 	return (
@@ -75,53 +73,26 @@ const OkrItemLists = (props) => {
 export default function MyOrgHead(props) {
 	const anchorRef = useRef(null);
 	
-
-
 	return (
 		<Fragment>
-			
-				<div className='no-goal-head'>
-					
-					<div className='goal-head-info'>
-						<Fragment>
-							<div className='goal-head-title'>
-								<Typography variant='h2'>My Goals</Typography>
-								<List className=''>
-									<ListItem>
-										<ListItemText>
-											<Typography>
-												Objectives
-											</Typography>
-										</ListItemText>
-									</ListItem>
-									<ListItem>
-										<ListItemText>
-											<Typography>
-												Key Results
-											</Typography>
-										</ListItemText>
-									</ListItem>
-								</List>
-							</div>
-							<div className='goal-head-link'>
-								
-							</div>
-						</Fragment>
-					</div>
-					
-					<div className='goal-head-action'>
-						
-						<Button className='download-btn'>
-							<LockIcon />
-						</Button>
-						
-						<Button className='download-btn' color='primary'>
-							<DownloadIcon />
-						</Button>
-						
-					</div>
+			<div className='no-goal-head'>
+				<div className='goal-head-info'>
+					<Fragment>
+						<div className='goal-head-title'>
+							<Typography variant='h2'>Organization</Typography>
+						</div>
+						<div className='goal-head-link'>
+							
+						</div>
+					</Fragment>
 				</div>
-			
+				
+				<div className='goal-head-action'>
+					<Button className='download-btn' color='primary'>
+						<DownloadIcon />
+					</Button>
+				</div>
+			</div>
 		</Fragment>
 	);
 }

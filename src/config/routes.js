@@ -68,10 +68,11 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
-			</RenderRoute>
-			<RenderAdminRoute>
 				<PrivateRoute path='/organization' exact component={Organization} />
-			</RenderAdminRoute>
+			</RenderRoute>
+			{/* <RenderAdminRoute>
+				<PrivateRoute path='/organization' exact component={Organization} />
+			</RenderAdminRoute> */}
 		</Switch>
 	);
 }

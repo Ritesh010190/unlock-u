@@ -1,17 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment, useState, useEffect } from 'react';
-import { Typography,  List, ListItem, ListItemText, Collapse, Tooltip } from '@material-ui/core';
-import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import React, { Fragment, useState } from 'react';
+import { Typography,  List, ListItem } from '@material-ui/core';
+import { getQuarterStartEnd } from '../../config/utils';
+import { getLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import MyOrgHead from './MyOrgHead';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';
-import NoDataFound from '../Common/NoDataFound';
 
 export default function Organization(props) {
-
+	console.log('you are in Organization')
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -29,7 +28,6 @@ export default function Organization(props) {
 				{...props}
 			/>
 			
-		
 			<div className='okr-listing-head'>
 				<List component='ul'>
 					<ListItem className='okr-col1'>

@@ -1,30 +1,35 @@
 import { connect } from 'react-redux';
+import Organization from '../../components/Organization';
 import {
 	getOrgList,
+	addOrg,
 } from '../../action/organization';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import Organization from '../../components/Organization';
 
 const mapStateToProps = (state) => {
+	console.log('Organization mapStateToProps ')
 	return {
-		listOrgPending: state.OrgReducer.listOrgPending,
-		listOrgResult: state.OrgReducer.listOrgResult,
-		listOrgSuccess: state.OrgReducer.listOrgSuccess,
-		listOrgError: state.OrgReducer.listOrgError,
+		listOrgPending: state.organizationReducer.listOrgPending,
+		listOrgResult: state.organizationReducer.listOrgResult,
+		listOrgSuccess: state.organizationReducer.listOrgSuccess,
+		listOrgError: state.organizationReducer.listOrgError,
 
-		addOrgSuccess: state.OrgReducer.addOrgSuccess,
-		addOrgPending: state.OrgReducer.addOrgPending,
-		addOrgError: state.OrgReducer.addOrgError,
+		addOrgSuccess: state.organizationReducer.addOrgSuccess,
+		addOrgPending: state.organizationReducer.addOrgPending,
+		addOrgError: state.organizationReducer.addOrgError,
 	};
 };
 
 const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
-			getOrgList
+			getOrgList,
+			addOrg,
 		},
 		dispatch
 	);
 
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Organization));
+
+
