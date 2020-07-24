@@ -1,0 +1,66 @@
+import * as actionTypes from '../action/actionTypes';
+
+const INITIAL_STATE = {
+	listOrgPending: false,
+	listOrgSuccess: false,
+	listOrgResult: [],
+	listOrgError: '',
+	addOrgSuccess: false,
+	addOrgPending: false,
+	addOrgError: false,
+};
+
+
+export default function organizationReducer(state = INITIAL_STATE, action) {
+	switch (action.type) {
+		case actionTypes.FETCH_ORG_PENDING:
+			return {
+				...state,
+				listOrgPending: true,
+				listOrgSuccess: false,
+			};
+		case actionTypes.FETCH_ORG_SUCCESS:
+			return {
+				...state,
+				listOrgPending: false,
+				listOrgSuccess: true,
+				listOrgResult: action.payload.entity,
+			};
+		case actionTypes.FETCH_ORG_FAILED:
+			return {
+				...state,
+				listOrgPending: false,
+				listOrgSuccess: false,
+				listOrgError: action.error,
+			};
+		case actionTypes.ADD_ORG_PENDING:
+			return {
+				...state,
+				addOrgError: false,
+				addOrgPending: true,
+				addOrgSuccess: false,
+			};
+		case actionTypes.ADD_ORG_SUCCESS:
+			return {
+				...state,
+				addOrgError: false,
+				addOrgPending: false,
+				addOrgSuccess: true,
+			};
+		case actionTypes.ADD_GOALS_FAILED:
+			return {
+				...state,
+				addOrgError: true,
+				addOrgPending: false,
+				addOrgSuccess: false,
+			};
+
+		/*case actionTypes.RESET_ORG: {
+			return {
+				...INITIAL_STATE,
+			};
+		}*/
+		default:
+			return state;
+	}
+}
