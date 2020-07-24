@@ -190,11 +190,6 @@ export const updateKrProgress = (data) => {
 	};
 };
 
-
-
-
-
-
 const fetchOkrStatusPending = () => ({
 	type: actionTypes.FETCH_OKR_STATUS_PENDING,
 });
@@ -223,11 +218,6 @@ export const getOkrStatusList = (data) => {
 			});
 	};
 };
-
-
-
-
-
 
 export const deleteObjective = (data) => {
 	return () => {
