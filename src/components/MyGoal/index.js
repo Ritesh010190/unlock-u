@@ -39,7 +39,7 @@ export default function MyGoal(props) {
 	const [maxObjectiveId, setMaxObjectiveId] = useState();
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has given successfully', { variant: 'success' });
+			enqueueSnackbar('Feedback has been given successfully', { variant: 'success' });
 		} else if (giveFeedbackStatus === 'error') {
 			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
 		}
@@ -47,13 +47,13 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
 		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has requested successfully', { variant: 'success' });
+			enqueueSnackbar('Feedback has been requested successfully', { variant: 'success' });
 		} else if (askFeedbackStatus === 'error') {
 			enqueueSnackbar('Error while requesting feedback', { variant: 'error' });
 		}
@@ -61,13 +61,13 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
 	useEffect(() => {
 		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', { variant: 'success' });
+			enqueueSnackbar('Request 1:1 has been raised successfully', { variant: 'success' });
 		} else if (feedbackOneOnOneStatus === 'error') {
 			enqueueSnackbar('Error while raising Request 1:1', { variant: 'error' });
 		}
@@ -606,8 +606,8 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-							<NoDataFound />
-						)}
+								<NoDataFound />
+							)}
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -618,8 +618,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
