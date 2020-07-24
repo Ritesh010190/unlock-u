@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-restricted-globals */
 import React, { useState, useEffect, Fragment } from 'react';
 import {
@@ -16,16 +17,25 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
-import AlertDialog from '../Common/Dialog';
 import { createUUID } from '../../config/utils';
 
 export default function AskFeedback(props) {
-	const { isAskFeedback, objective, type, id, requestOneOnOne, askFeedbackStatus, giveFeedbackStatus } = props;
-	const { objectiveName, myGoalsDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
+	const {
+		notificationBy,
+		isAskFeedback,
+		objective,
+		type,
+		id,
+		requestOneOnOne,
+		askFeedbackStatus,
+		giveFeedbackStatus,
+	} = props;
+
+	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const [modalOpen, setModalOpen] = useState(false);
 	const uuid = createUUID();
+	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
 	const [formData, setFormData] = useState({
 		message:
 			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
@@ -51,10 +61,8 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (askFeedbackStatus === 'success' || askFeedbackStatus === 'error') {
 			setLoader(false);
-			// props.handleFeedbackClose(event);
 		} else if (giveFeedbackStatus === 'success' || giveFeedbackStatus === 'error') {
 			setLoader(false);
-			// props.handleFeedbackClose(event);
 		} else if (askFeedbackStatus === 'pending' || giveFeedbackStatus === 'pending') {
 			setLoader(true);
 		}
@@ -79,6 +87,7 @@ export default function AskFeedback(props) {
 			setFormData({ ...formData, submit: true });
 
 			if (formData.message.trim() !== '') {
+				setLoader(true);
 				feedbackRequest(event);
 			}
 		}
@@ -111,22 +120,31 @@ export default function AskFeedback(props) {
 						formData.message
 					);
 				}
-			} else {
-				if (getLocalStorageItem('currentUser')) {
-					const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
-					const giveFeedback = {
-						feedbackDetailId: 0,
-						raisedTypeId: 1,
-						raisedForId: currentUser.employeeId,
-						feedbackRequestId: 0,
-						feedbackOnTypeId,
-						feedbackOnId: type === 'okr' ? objective.goalObjectiveId : getSelectedKR(),
-						sharedRemark: formData.message,
-						status: 1,
-					};
-					props.giveFeedback(giveFeedback);
+			} else if (getLocalStorageItem('currentUser') || keyDetails) {
+				console.log('give');
+				const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
+				let feedTypeId = feedbackOnTypeId;
+				let feedbackOnId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
+				let raisedForId = currentUser ? currentUser.employeeId : 0;
+
+				if (keyDetails) {
+					feedTypeId = objective.feedbackOnTypeId;
+					feedbackOnId = objective.feedbackOnId;
+					raisedForId = notificationBy;
 				}
+				const giveFeedback = {
+					feedbackDetailId: 0,
+					raisedTypeId: 1,
+					raisedForId,
+					feedbackRequestId: 0,
+					feedbackOnTypeId: feedTypeId,
+					feedbackOnId,
+					sharedRemark: formData.message,
+					status: 1,
+				};
+				props.giveFeedback(giveFeedback);
 			}
+
 			// eslint-disable-next-line no-restricted-globals
 		}
 	};
@@ -137,7 +155,8 @@ export default function AskFeedback(props) {
 
 	const getSelectedKR = () => {
 		const selectedKR = myGoalsDetails.find((item) => item.goalKeyId === id);
-		return selectedKR.keyId;
+		console.log(selectedKR, 'selectedKR');
+		return selectedKR.goalKeyId;
 	};
 
 	const handleEvent = (event) => {
@@ -174,14 +193,15 @@ export default function AskFeedback(props) {
 										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 										onClick={handleChange}
 									>
-										{`${myGoalsDetails ? myGoalsDetails.length : 0} Keys Result(s)`} <FeedbackRightArrow />
+										{`${keysDetail ? keysDetail.length : 0} Keys Result(s)`}
+										<FeedbackRightArrow />
 									</Button>
 									<Collapse in={checked}>
 										<List>
-											{myGoalsDetails &&
-												myGoalsDetails.map((item) => (
+											{keysDetail &&
+												keysDetail.map((item) => (
 													<ListItem key={`krDesc${item.goalKeyId}_${uuid}`}>
-														<ListItemText primary={item.keyDescription} />
+														<ListItemText primary={keyDetails ? item : item.keyDescription} />
 													</ListItem>
 												))}
 										</List>

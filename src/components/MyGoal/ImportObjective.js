@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useCallback } from 'react';
 import {
 	List,
@@ -14,7 +15,7 @@ import {
 	Select,
 	MenuItem,
 	Collapse,
-	Box
+	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
@@ -31,7 +32,6 @@ import noFound from '../../images/no-found.svg';
 export const ImportObjective = (props) => {
 	const { addGoalsStatus, handleDrawerClose, getPreviousCycleDetails, listAlignOkrSuccess, listAlignOkrResult } = props;
 	const [okrLink, setOkrLink] = useState('importObjective');
-	const [checked, setChecked] = useState(false);
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -104,9 +104,19 @@ export const ImportObjective = (props) => {
 		props.getAlignObjective(data);
 	};
 
-	const handleChange = (e) => {
+	const handleChange = (e, goal) => {
 		e.stopPropagation();
-		setChecked((prev) => !prev);
+		const updatedList = goalList.map((item) => {
+			if (item.goalObjectiveId === goal.goalObjectiveId) {
+				if (item.expand) {
+					item.expand = false;
+				} else {
+					item.expand = true;
+				}
+			}
+			return item;
+		});
+		setGoalList(updatedList);
 	};
 
 	const handleLinkChange = (event) => {
@@ -164,10 +174,10 @@ export const ImportObjective = (props) => {
 					...data
 						.filter((item) => item.checked === true)
 						.map((obj) => {
-							obj.goalObjectiveId = 0;
 							obj.importedType = 1;
 							obj.importedId = obj.goalObjectiveId;
 							obj.employeeId = userDetail.employeeId;
+							obj.goalObjectiveId = 0;
 							obj.contributors = [];
 							obj.year = currentYear;
 							obj.score = 0;
@@ -178,6 +188,9 @@ export const ImportObjective = (props) => {
 							obj.myGoalsDetails = obj.myGoalsDetails
 								.filter((goal) => goal.checked === true)
 								.map((item) => {
+									item.importedId = item.goalKeyId;
+									item.importedType = 2;
+									item.goalKeyId = 0;
 									item.contributors = [];
 									obj.dueDate = formatDate(cycleEndDate);
 									return item;
@@ -200,7 +213,7 @@ export const ImportObjective = (props) => {
 			importCycle.forEach((item) => {
 				removeLocalStorageItem(item.organizationCycleId);
 			});
-		} catch (e) { }
+		} catch (e) {}
 		// getPreviousCycle();
 	};
 
@@ -275,14 +288,14 @@ export const ImportObjective = (props) => {
 										<ButtonGroup className='active-cycle' color='primary' aria-label='outlined primary button group'>
 											{importCycle && importCycle.length > 0
 												? importCycle.map((item, idx) => (
-													<Button
-														className={idx === active ? 'active-cycle' : ''}
-														onClick={(e) => handleClick(e, item, idx)}
-														key={`${idx}`}
-													>
-														{item.symbol}, {item.cycleYear}
-													</Button>
-												))
+														<Button
+															className={idx === active ? 'active-cycle' : ''}
+															onClick={(e) => handleClick(e, item, idx)}
+															key={`${idx}`}
+														>
+															{item.symbol}, {item.cycleYear}
+														</Button>
+												  ))
 												: 'No Cycle found'}
 										</ButtonGroup>
 									</FormControl>
@@ -294,16 +307,22 @@ export const ImportObjective = (props) => {
 													<Fragment key={createUUID()}>
 														<List component='ul' className='' key={createUUID()}>
 															<ListItem className='import-okr-col1'>
-																<FormControlLabel
-																	control={
-																		<Checkbox
-																			color='primary'
-																			checked={okr.checked ? true : false}
-																			onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
-																		/>
-																	}
-																	label=''
-																/>
+																<Tooltip
+																	title={okr.isObjectiveDisabled ? 'You have already imported this Objective' : ''}
+																	placement='bottom-start'
+																>
+																	<FormControlLabel
+																		control={
+																			<Checkbox
+																				color='primary'
+																				disabled={okr.isObjectiveDisabled}
+																				checked={okr.checked ? true : false}
+																				onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
+																			/>
+																		}
+																		label=''
+																	/>
+																</Tooltip>
 																<div>
 																	<div className='okr-objective'>
 																		<Typography variant='body2' component='span'></Typography>
@@ -314,8 +333,8 @@ export const ImportObjective = (props) => {
 																			<div className='okr-keys-cycle'>
 																				<Button
 																					variant='contained'
-																					className={checked ? 'btn3 btn-collapsed' : 'btn3'}
-																					onClick={handleChange}
+																					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
+																					onClick={(e) => handleChange(e, okr)}
 																				>
 																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
 																				</Button>
@@ -340,21 +359,27 @@ export const ImportObjective = (props) => {
 																</div>
 															</ListItem>
 														</List>
-														<Collapse in={checked} className='import-keys-list'>
+														<Collapse in={okr.expand} className='import-keys-list'>
 															{okr.myGoalsDetails &&
 																okr.myGoalsDetails.map((kr) => (
 																	<List key={`previous${kr.goalKeyId}`}>
 																		<ListItem className='import-okr-col1'>
-																			<FormControlLabel
-																				control={
-																					<Checkbox
-																						color='primary'
-																						checked={kr.checked ? true : false}
-																						onChange={(e) => alignToObjective(e, 'kr', kr.goalKeyId, okr)}
-																					/>
-																				}
-																				label=''
-																			/>
+																			<Tooltip
+																				title={kr.isKeyDisabled ? 'You have already imported this Key Result' : ''}
+																				placement='bottom-start'
+																			>
+																				<FormControlLabel
+																					control={
+																						<Checkbox
+																							color='primary'
+																							disabled={kr.isKeyDisabled}
+																							checked={kr.checked ? true : false}
+																							onChange={(e) => alignToObjective(e, 'kr', kr.goalKeyId, okr)}
+																						/>
+																					}
+																					label=''
+																				/>
+																			</Tooltip>
 																			<div className='import-key-details'>
 																				<Typography>{kr.keyDescription}</Typography>
 																				<div class='contributors'>
@@ -389,7 +414,7 @@ export const ImportObjective = (props) => {
 									) : listAlignOkrSuccess && goalList.length === 0 ? (
 										<Fragment>
 											<LoadSkeleton />
-											<div className="no-record-message" align="center">
+											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}
 												</Typography>
@@ -399,8 +424,8 @@ export const ImportObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-												<LoadSkeleton />
-											)}
+										<LoadSkeleton />
+									)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>

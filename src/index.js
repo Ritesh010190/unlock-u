@@ -27,6 +27,7 @@ render(
 					maxSnack={3}
 					ref={notiStackRef}
 					classes={{
+						containerRoot: 'custom-snackbar',
 						variantSuccess: 'custom-snackbar-success',
 						variantError: 'custom-snackbar-error',
 						variantWarning: 'custom-snackbar-warning',

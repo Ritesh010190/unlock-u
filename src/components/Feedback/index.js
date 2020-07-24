@@ -119,16 +119,26 @@ export default function Feedback(props) {
 		feedbackOneOnOneStatus,
 		objective,
 		isLocked,
+		feedbackRedirection,
+		showGiveFeedback,
+		notificationBy,
 	} = props;
 
 	useEffect(() => {
+		console.log(showGiveFeedback);
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus) {
 			handleFeedbackClose();
+		}
+		if (showGiveFeedback && parseInt(showGiveFeedback) === 1) {
+			console.log(showGiveFeedback, 'showGiveFeedback');
+			setOpenGiveFeedback(true);
+		} else if (showGiveFeedback && parseInt(showGiveFeedback) === 2) {
+			setOpenViewFeedback(true);
 		}
 		return () => {
 			//resetFeedback();
 		};
-	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
+	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus, showGiveFeedback]);
 
 	const handleClose = () => {
 		//===
@@ -177,8 +187,6 @@ export default function Feedback(props) {
 	};
 	// eslint-disable-next-line no-restricted-globals
 	const handleFeedbackClose = (e = event) => {
-		e.preventDefault();
-		e.stopPropagation();
 		resetFeedback();
 		handleClose();
 		setOpenAskFeedback(false);
@@ -234,18 +242,20 @@ export default function Feedback(props) {
 
 	return (
 		<Fragment>
-			<FeedbackMenu
-				handleAskFeedback={handleAskFeedback}
-				handleGiveFeedback={handleGiveFeedback}
-				handleViewFeedback={handleViewFeedback}
-				handleRequestOnToOne={handleRequestOnToOne}
-				handleRequestOneOnOne={handleRequestOneOnOne}
-				handleDeleteObjective={handleDeleteObjective}
-				openAddKeyResult={openAddKeyResult}
-				objective={objective}
-				isLocked={isLocked}
-				{...props}
-			/>
+			{!feedbackRedirection && (
+				<FeedbackMenu
+					handleAskFeedback={handleAskFeedback}
+					handleGiveFeedback={handleGiveFeedback}
+					handleViewFeedback={handleViewFeedback}
+					handleRequestOnToOne={handleRequestOnToOne}
+					handleRequestOneOnOne={handleRequestOneOnOne}
+					handleDeleteObjective={handleDeleteObjective}
+					openAddKeyResult={openAddKeyResult}
+					objective={objective}
+					isLocked={isLocked}
+					{...props}
+				/>
+			)}
 
 			<Drawer className='okr-drawer' anchor='right' open={openAskFeedback}>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
@@ -269,6 +279,7 @@ export default function Feedback(props) {
 					{...props}
 					handleFeedbackClose={handleFeedbackClose}
 					handleDrawerConfirmation={handleDrawerConfirmation}
+					notificationBy={notificationBy}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>

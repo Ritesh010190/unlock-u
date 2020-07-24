@@ -40,6 +40,7 @@ export const ASK_FEEDBACK = `${FEEDBACK_BASE_URL}Ask`;
 export const FETCH_FEEDBACK = `${FEEDBACK_BASE_URL}Feedback`;
 export const FEEDBACK_1To1 = `${FEEDBACK_BASE_URL}OneToOne/Request`;
 export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}Comment`;
+export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}MyGoalFeedbackResponse`;
 
 /** common */
 export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;

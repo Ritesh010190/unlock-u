@@ -108,6 +108,7 @@ export default function MyGoal(props) {
 					setMaxObjectiveId(null);
 					removeLocalStorageItem('maxGoalObjectiveId');
 				}, 10000);
+
 				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
 
@@ -136,7 +137,7 @@ export default function MyGoal(props) {
 	};
 
 	const updateExpandOption = (isExpand) => {
-		let goalist =
+		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
 				item.expand = isExpand;
@@ -145,8 +146,8 @@ export default function MyGoal(props) {
 				item.okrProgress = okrProgress;
 				return item;
 			});
-		setOriginalGoalList(goalist);
-		return goalist;
+		setOriginalGoalList(goalList);
+		return goalList;
 	};
 
 	const goBack = () => {
