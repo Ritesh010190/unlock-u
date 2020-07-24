@@ -29,6 +29,7 @@ export default function AskFeedback(props) {
 		requestOneOnOne,
 		askFeedbackStatus,
 		giveFeedbackStatus,
+		feedbackOneOnOneStatus,
 	} = props;
 
 	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
@@ -63,10 +64,16 @@ export default function AskFeedback(props) {
 			setLoader(false);
 		} else if (giveFeedbackStatus === 'success' || giveFeedbackStatus === 'error') {
 			setLoader(false);
-		} else if (askFeedbackStatus === 'pending' || giveFeedbackStatus === 'pending') {
+		} else if (feedbackOneOnOneStatus === 'success' || feedbackOneOnOneStatus === 'error') {
+			setLoader(false);
+		} else if (
+			askFeedbackStatus === 'pending' ||
+			giveFeedbackStatus === 'pending' ||
+			feedbackOneOnOneStatus === 'pending'
+		) {
 			setLoader(true);
 		}
-	}, [askFeedbackStatus, giveFeedbackStatus]);
+	}, [askFeedbackStatus, giveFeedbackStatus, feedbackOneOnOneStatus]);
 
 	const handleChange = () => {
 		setChecked((prev) => !prev);
@@ -87,7 +94,6 @@ export default function AskFeedback(props) {
 			setFormData({ ...formData, submit: true });
 
 			if (formData.message.trim() !== '') {
-				setLoader(true);
 				feedbackRequest(event);
 			}
 		}
@@ -117,7 +123,8 @@ export default function AskFeedback(props) {
 						feedbackOnTypeId,
 						typeId,
 						formData.selectedUser[0].employeeId,
-						formData.message
+						formData.message,
+						2
 					);
 				}
 			} else if (getLocalStorageItem('currentUser') || keyDetails) {
@@ -210,10 +217,14 @@ export default function AskFeedback(props) {
 							) : (
 								<List>
 									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
-										/>
+										{keyDetails ? (
+											<ListItemText className='active-key' primary={keysDetail.find((item) => item)} />
+										) : (
+											<ListItemText
+												className='active-key'
+												primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
+											/>
+										)}
 									</ListItem>
 								</List>
 							)}
