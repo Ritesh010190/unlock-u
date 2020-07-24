@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useRef, useEffect } from 'react';
+import { useSnackbar } from 'notistack';
 import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/MyGoalSvg';
 import AskFeedback from '../Feedback/AskFeedback';
@@ -109,6 +110,8 @@ export default function Feedback(props) {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [modalWaringOpen, setWarningModalOpen] = useState(false);
 
+	const { enqueueSnackbar } = useSnackbar();
+
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
 	const {
 		openAddKeyResult,
@@ -122,25 +125,75 @@ export default function Feedback(props) {
 		feedbackRedirection,
 		showGiveFeedback,
 		notificationBy,
+		resetNotificationData,
+		commentFeedbackStatus,
 	} = props;
 
 	useEffect(() => {
-		console.log(showGiveFeedback);
-		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus) {
+		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
 			handleFeedbackClose();
+		} else if (feedbackOneOnOneStatus === 'success') {
+			if (feedbackDetail.type !== 1) {
+				handleFeedbackClose();
+			}
 		}
+	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
+
+	useEffect(() => {
+		if (giveFeedbackStatus === 'success') {
+			enqueueSnackbar('Feedback has given successfully', { variant: 'success' });
+		} else if (giveFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (e) {}
+		};
+	}, [giveFeedbackStatus]);
+
+	useEffect(() => {
+		if (askFeedbackStatus === 'success') {
+			enqueueSnackbar('Feedback has requested successfully', { variant: 'success', autoHideDuration: 3000 });
+		} else if (askFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while requesting feedback', { variant: 'error', autoHideDuration: 3000 });
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (e) {}
+		};
+	}, [askFeedbackStatus]);
+
+	useEffect(() => {
+		if (feedbackOneOnOneStatus === 'success') {
+			enqueueSnackbar('Request 1:1 has raised successfully', { variant: 'success', autoHideDuration: 3000 });
+		} else if (feedbackOneOnOneStatus === 'error') {
+			enqueueSnackbar('Error while raising Request 1:1', { variant: 'error', autoHideDuration: 3000 });
+		}
+	}, [feedbackOneOnOneStatus]);
+
+	useEffect(() => {
+		if (commentFeedbackStatus === 'success') {
+			enqueueSnackbar('Comment added successfully', { variant: 'success', autoHideDuration: 3000 });
+		} else if (commentFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while adding comment', { variant: 'error', autoHideDuration: 3000 });
+		}
+	}, [commentFeedbackStatus]);
+
+	useEffect(() => {
 		if (showGiveFeedback && parseInt(showGiveFeedback) === 1) {
 			console.log(showGiveFeedback, 'showGiveFeedback');
-			setOpenGiveFeedback(true);
+			handleGiveFeedback();
 		} else if (showGiveFeedback && parseInt(showGiveFeedback) === 2) {
-			setOpenViewFeedback(true);
+			handleViewFeedback();
 		}
-		return () => {
-			//resetFeedback();
-		};
-	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus, showGiveFeedback]);
+	}, [showGiveFeedback]);
 
 	const handleClose = () => {
+		//	resetNotificationData();
 		//===
 	};
 
@@ -155,8 +208,8 @@ export default function Feedback(props) {
 		setOpenRequestOneOnOne(false);
 	};
 	const handleGiveFeedback = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+		//	e.preventDefault();
+		//	e.stopPropagation();
 		resetFeedback();
 		handleClose();
 		setOpenGiveFeedback(true);
@@ -165,8 +218,8 @@ export default function Feedback(props) {
 		setOpenRequestOneOnOne(false);
 	};
 	const handleViewFeedback = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+		//	e.preventDefault();
+		//	e.stopPropagation();
 		resetFeedback();
 		handleClose();
 		setOpenViewFeedback(true);
@@ -180,30 +233,34 @@ export default function Feedback(props) {
 		e.stopPropagation();
 		resetFeedback();
 		handleClose();
-		setOpenViewFeedback(false);
+		// setOpenViewFeedback(false);
 		setOpenGiveFeedback(false);
 		setOpenAskFeedback(false);
 		setOpenRequestOneOnOne(true);
 	};
 	// eslint-disable-next-line no-restricted-globals
 	const handleFeedbackClose = (e = event) => {
-		resetFeedback();
 		handleClose();
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
 		setOpenViewFeedback(false);
 		setOpenRequestOneOnOne(false);
+		// resetFeedback();
+		if (showGiveFeedback) {
+			try {
+				resetNotificationData();
+			} catch (e) {}
+		}
 		//=== on close right section
 		//=== reset feedback data
 	};
 
-	const handleRequestOnToOne = (e, typeId, id, employeeId, message) => {
+	const handleRequestOnToOne = (e, typeId, id, employeeId, message, type) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setFeedbackDetail({ typeId, id, employeeId, message });
+		setFeedbackDetail({ typeId, id, employeeId, message, type });
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
-		setOpenRequestOneOnOne(false);
 		setModalOpen(true);
 	};
 	const handleCloseModal = (e, type) => {
@@ -234,6 +291,9 @@ export default function Feedback(props) {
 		e.preventDefault();
 		if (type === 1) {
 			handleFeedbackClose(e);
+			try {
+				resetNotificationData();
+			} catch (e) {}
 		}
 		setWarningModalOpen(false);
 	};

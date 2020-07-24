@@ -29,12 +29,12 @@ export default function AskFeedback(props) {
 		requestOneOnOne,
 		askFeedbackStatus,
 		giveFeedbackStatus,
+		feedbackOneOnOneStatus,
 	} = props;
 
 	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const uuid = createUUID();
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
 	const [formData, setFormData] = useState({
 		message:
@@ -63,12 +63,19 @@ export default function AskFeedback(props) {
 			setLoader(false);
 		} else if (giveFeedbackStatus === 'success' || giveFeedbackStatus === 'error') {
 			setLoader(false);
-		} else if (askFeedbackStatus === 'pending' || giveFeedbackStatus === 'pending') {
+		} else if (feedbackOneOnOneStatus === 'success' || feedbackOneOnOneStatus === 'error') {
+			setLoader(false);
+		} else if (
+			askFeedbackStatus === 'pending' ||
+			giveFeedbackStatus === 'pending' ||
+			feedbackOneOnOneStatus === 'pending'
+		) {
 			setLoader(true);
 		}
-	}, [askFeedbackStatus, giveFeedbackStatus]);
+	}, [askFeedbackStatus, giveFeedbackStatus, feedbackOneOnOneStatus]);
 
-	const handleChange = () => {
+	const handleChange = (e) => {
+		e.preventDefault();
 		setChecked((prev) => !prev);
 	};
 
@@ -87,7 +94,6 @@ export default function AskFeedback(props) {
 			setFormData({ ...formData, submit: true });
 
 			if (formData.message.trim() !== '') {
-				setLoader(true);
 				feedbackRequest(event);
 			}
 		}
@@ -117,11 +123,11 @@ export default function AskFeedback(props) {
 						feedbackOnTypeId,
 						typeId,
 						formData.selectedUser[0].employeeId,
-						formData.message
+						formData.message,
+						2
 					);
 				}
 			} else if (getLocalStorageItem('currentUser') || keyDetails) {
-				console.log('give');
 				const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
 				let feedTypeId = feedbackOnTypeId;
 				let feedbackOnId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
@@ -155,7 +161,6 @@ export default function AskFeedback(props) {
 
 	const getSelectedKR = () => {
 		const selectedKR = myGoalsDetails.find((item) => item.goalKeyId === id);
-		console.log(selectedKR, 'selectedKR');
 		return selectedKR.goalKeyId;
 	};
 
@@ -191,7 +196,7 @@ export default function AskFeedback(props) {
 									<Button
 										variant='contained'
 										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
-										onClick={handleChange}
+										onClick={(e) => handleChange(e)}
 									>
 										{`${keysDetail ? keysDetail.length : 0} Keys Result(s)`}
 										<FeedbackRightArrow />
@@ -200,7 +205,7 @@ export default function AskFeedback(props) {
 										<List>
 											{keysDetail &&
 												keysDetail.map((item) => (
-													<ListItem key={`krDesc${item.goalKeyId}_${uuid}`}>
+													<ListItem key={createUUID()}>
 														<ListItemText primary={keyDetails ? item : item.keyDescription} />
 													</ListItem>
 												))}
