@@ -20,15 +20,7 @@ import NoDataFound from '../Common/NoDataFound';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		giveFeedbackStatus,
-		askFeedbackStatus,
-		resetFeedback,
-		feedbackOneOnOneStatus,
-		commentFeedbackStatus,
-		addGoalsStatus,
-		getOkrStatusList,
-	} = props;
+	const { addGoalsStatus, getOkrStatusList } = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
@@ -37,49 +29,6 @@ export default function MyGoal(props) {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState();
-	useEffect(() => {
-		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has given successfully', { variant: 'success' });
-		} else if (giveFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
-		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (e) {}
-		};
-	}, [giveFeedbackStatus]);
-
-	useEffect(() => {
-		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has requested successfully', { variant: 'success' });
-		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while requesting feedback', { variant: 'error' });
-		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (e) {}
-		};
-	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', { variant: 'success' });
-		} else if (feedbackOneOnOneStatus === 'error') {
-			enqueueSnackbar('Error while raising Request 1:1', { variant: 'error' });
-		}
-	}, [feedbackOneOnOneStatus]);
-
-	useEffect(() => {
-		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', { variant: 'success', autoHideDuration: 3000 });
-		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', { variant: 'error', autoHideDuration: 3000 });
-		}
-	}, [commentFeedbackStatus]);
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
