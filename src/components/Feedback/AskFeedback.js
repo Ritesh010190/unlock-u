@@ -35,7 +35,6 @@ export default function AskFeedback(props) {
 	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const uuid = createUUID();
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
 	const [formData, setFormData] = useState({
 		message:
@@ -75,7 +74,8 @@ export default function AskFeedback(props) {
 		}
 	}, [askFeedbackStatus, giveFeedbackStatus, feedbackOneOnOneStatus]);
 
-	const handleChange = () => {
+	const handleChange = (e) => {
+		e.preventDefault();
 		setChecked((prev) => !prev);
 	};
 
@@ -128,7 +128,6 @@ export default function AskFeedback(props) {
 					);
 				}
 			} else if (getLocalStorageItem('currentUser') || keyDetails) {
-				console.log('give');
 				const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
 				let feedTypeId = feedbackOnTypeId;
 				let feedbackOnId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
@@ -162,7 +161,6 @@ export default function AskFeedback(props) {
 
 	const getSelectedKR = () => {
 		const selectedKR = myGoalsDetails.find((item) => item.goalKeyId === id);
-		console.log(selectedKR, 'selectedKR');
 		return selectedKR.goalKeyId;
 	};
 
@@ -198,7 +196,7 @@ export default function AskFeedback(props) {
 									<Button
 										variant='contained'
 										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
-										onClick={handleChange}
+										onClick={(e) => handleChange(e)}
 									>
 										{`${keysDetail ? keysDetail.length : 0} Keys Result(s)`}
 										<FeedbackRightArrow />
@@ -207,7 +205,7 @@ export default function AskFeedback(props) {
 										<List>
 											{keysDetail &&
 												keysDetail.map((item) => (
-													<ListItem key={`krDesc${item.goalKeyId}_${uuid}`}>
+													<ListItem key={createUUID()}>
 														<ListItemText primary={keyDetails ? item : item.keyDescription} />
 													</ListItem>
 												))}
@@ -217,14 +215,10 @@ export default function AskFeedback(props) {
 							) : (
 								<List>
 									<ListItem>
-										{keyDetails ? (
-											<ListItemText className='active-key' primary={keysDetail.find((item) => item)} />
-										) : (
-											<ListItemText
-												className='active-key'
-												primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
-											/>
-										)}
+										<ListItemText
+											className='active-key'
+											primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
+										/>
 									</ListItem>
 								</List>
 							)}
