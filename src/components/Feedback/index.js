@@ -110,8 +110,6 @@ export default function Feedback(props) {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [modalWaringOpen, setWarningModalOpen] = useState(false);
 
-	const { enqueueSnackbar } = useSnackbar();
-
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
 	const {
 		openAddKeyResult,
@@ -126,7 +124,6 @@ export default function Feedback(props) {
 		showGiveFeedback,
 		notificationBy,
 		resetNotificationData,
-		commentFeedbackStatus,
 	} = props;
 
 	useEffect(() => {
@@ -138,50 +135,6 @@ export default function Feedback(props) {
 			}
 		}
 	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
-
-	useEffect(() => {
-		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has given successfully', { variant: 'success' });
-		} else if (giveFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
-		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (e) {}
-		};
-	}, [giveFeedbackStatus]);
-
-	useEffect(() => {
-		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has requested successfully', { variant: 'success', autoHideDuration: 3000 });
-		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while requesting feedback', { variant: 'error', autoHideDuration: 3000 });
-		}
-
-		return () => {
-			try {
-				resetFeedback();
-			} catch (e) {}
-		};
-	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', { variant: 'success', autoHideDuration: 3000 });
-		} else if (feedbackOneOnOneStatus === 'error') {
-			enqueueSnackbar('Error while raising Request 1:1', { variant: 'error', autoHideDuration: 3000 });
-		}
-	}, [feedbackOneOnOneStatus]);
-
-	useEffect(() => {
-		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', { variant: 'success', autoHideDuration: 3000 });
-		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', { variant: 'error', autoHideDuration: 3000 });
-		}
-	}, [commentFeedbackStatus]);
 
 	useEffect(() => {
 		if (showGiveFeedback && parseInt(showGiveFeedback) === 1) {
