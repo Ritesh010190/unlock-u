@@ -608,8 +608,8 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-							<NoDataFound />
-						)}
+								<NoDataFound />
+							)}
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -620,8 +620,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
