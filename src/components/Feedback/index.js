@@ -122,25 +122,31 @@ export default function Feedback(props) {
 		feedbackRedirection,
 		showGiveFeedback,
 		notificationBy,
+		resetNotificationData,
 	} = props;
 
 	useEffect(() => {
-		console.log(showGiveFeedback);
-		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success' || feedbackOneOnOneStatus) {
+		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
 			handleFeedbackClose();
+		} else if (feedbackOneOnOneStatus === 'success') {
+			handleFeedbackClose();
+
+			// if (feedbackDetail.type !== 1) {
+			// }
 		}
+	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
+
+	useEffect(() => {
 		if (showGiveFeedback && parseInt(showGiveFeedback) === 1) {
 			console.log(showGiveFeedback, 'showGiveFeedback');
-			setOpenGiveFeedback(true);
+			handleGiveFeedback();
 		} else if (showGiveFeedback && parseInt(showGiveFeedback) === 2) {
-			setOpenViewFeedback(true);
+			handleViewFeedback();
 		}
-		return () => {
-			//resetFeedback();
-		};
-	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus, showGiveFeedback]);
+	}, [showGiveFeedback]);
 
 	const handleClose = () => {
+		//	resetNotificationData();
 		//===
 	};
 
@@ -155,8 +161,8 @@ export default function Feedback(props) {
 		setOpenRequestOneOnOne(false);
 	};
 	const handleGiveFeedback = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+		//	e.preventDefault();
+		//	e.stopPropagation();
 		resetFeedback();
 		handleClose();
 		setOpenGiveFeedback(true);
@@ -165,8 +171,8 @@ export default function Feedback(props) {
 		setOpenRequestOneOnOne(false);
 	};
 	const handleViewFeedback = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+		//	e.preventDefault();
+		//	e.stopPropagation();
 		resetFeedback();
 		handleClose();
 		setOpenViewFeedback(true);
@@ -187,23 +193,22 @@ export default function Feedback(props) {
 	};
 	// eslint-disable-next-line no-restricted-globals
 	const handleFeedbackClose = (e = event) => {
-		resetFeedback();
 		handleClose();
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
 		setOpenViewFeedback(false);
 		setOpenRequestOneOnOne(false);
+		resetFeedback();
 		//=== on close right section
 		//=== reset feedback data
 	};
 
-	const handleRequestOnToOne = (e, typeId, id, employeeId, message) => {
+	const handleRequestOnToOne = (e, typeId, id, employeeId, message, type) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setFeedbackDetail({ typeId, id, employeeId, message });
+		setFeedbackDetail({ typeId, id, employeeId, message, type });
 		setOpenAskFeedback(false);
 		setOpenGiveFeedback(false);
-		setOpenRequestOneOnOne(false);
 		setModalOpen(true);
 	};
 	const handleCloseModal = (e, type) => {
@@ -234,6 +239,9 @@ export default function Feedback(props) {
 		e.preventDefault();
 		if (type === 1) {
 			handleFeedbackClose(e);
+			try {
+				resetNotificationData();
+			} catch (e) {}
 		}
 		setWarningModalOpen(false);
 	};
