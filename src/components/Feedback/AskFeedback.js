@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-restricted-globals */
 import React, { useState, useEffect, Fragment } from 'react';
 import {
@@ -28,6 +29,7 @@ export default function AskFeedback(props) {
 		requestOneOnOne,
 		askFeedbackStatus,
 		giveFeedbackStatus,
+		feedbackOneOnOneStatus,
 	} = props;
 
 	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
@@ -60,14 +62,18 @@ export default function AskFeedback(props) {
 	useEffect(() => {
 		if (askFeedbackStatus === 'success' || askFeedbackStatus === 'error') {
 			setLoader(false);
-			props.handleFeedbackClose(event);
 		} else if (giveFeedbackStatus === 'success' || giveFeedbackStatus === 'error') {
 			setLoader(false);
-			props.handleFeedbackClose(event);
-		} else if (askFeedbackStatus === 'pending' || giveFeedbackStatus === 'pending') {
+		} else if (feedbackOneOnOneStatus === 'success' || feedbackOneOnOneStatus === 'error') {
+			setLoader(false);
+		} else if (
+			askFeedbackStatus === 'pending' ||
+			giveFeedbackStatus === 'pending' ||
+			feedbackOneOnOneStatus === 'pending'
+		) {
 			setLoader(true);
 		}
-	}, [askFeedbackStatus, giveFeedbackStatus]);
+	}, [askFeedbackStatus, giveFeedbackStatus, feedbackOneOnOneStatus]);
 
 	const handleChange = () => {
 		setChecked((prev) => !prev);
@@ -88,7 +94,6 @@ export default function AskFeedback(props) {
 			setFormData({ ...formData, submit: true });
 
 			if (formData.message.trim() !== '') {
-				setLoader(true);
 				feedbackRequest(event);
 			}
 		}
@@ -118,34 +123,35 @@ export default function AskFeedback(props) {
 						feedbackOnTypeId,
 						typeId,
 						formData.selectedUser[0].employeeId,
-						formData.message
+						formData.message,
+						2
 					);
 				}
-			} else {
-				if (getLocalStorageItem('currentUser') || keyDetails) {
-					const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
-					let feedTypeId = feedbackOnTypeId;
-					let feedbackOnId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
-					let raisedForId = currentUser ? currentUser.employeeId : 0;
+			} else if (getLocalStorageItem('currentUser') || keyDetails) {
+				console.log('give');
+				const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
+				let feedTypeId = feedbackOnTypeId;
+				let feedbackOnId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
+				let raisedForId = currentUser ? currentUser.employeeId : 0;
 
-					if (keyDetails) {
-						feedTypeId = objective.feedbackOnTypeId;
-						feedbackOnId = objective.feedbackOnId;
-						raisedForId = notificationBy;
-					}
-					const giveFeedback = {
-						feedbackDetailId: 0,
-						raisedTypeId: 1,
-						raisedForId,
-						feedbackRequestId: 0,
-						feedbackOnTypeId: feedTypeId,
-						feedbackOnId,
-						sharedRemark: formData.message,
-						status: 1,
-					};
-					props.giveFeedback(giveFeedback);
+				if (keyDetails) {
+					feedTypeId = objective.feedbackOnTypeId;
+					feedbackOnId = objective.feedbackOnId;
+					raisedForId = notificationBy;
 				}
+				const giveFeedback = {
+					feedbackDetailId: 0,
+					raisedTypeId: 1,
+					raisedForId,
+					feedbackRequestId: 0,
+					feedbackOnTypeId: feedTypeId,
+					feedbackOnId,
+					sharedRemark: formData.message,
+					status: 1,
+				};
+				props.giveFeedback(giveFeedback);
 			}
+
 			// eslint-disable-next-line no-restricted-globals
 		}
 	};
@@ -156,7 +162,8 @@ export default function AskFeedback(props) {
 
 	const getSelectedKR = () => {
 		const selectedKR = myGoalsDetails.find((item) => item.goalKeyId === id);
-		return selectedKR.keyId;
+		console.log(selectedKR, 'selectedKR');
+		return selectedKR.goalKeyId;
 	};
 
 	const handleEvent = (event) => {
@@ -210,10 +217,14 @@ export default function AskFeedback(props) {
 							) : (
 								<List>
 									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
-										/>
+										{keyDetails ? (
+											<ListItemText className='active-key' primary={keysDetail.find((item) => item)} />
+										) : (
+											<ListItemText
+												className='active-key'
+												primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
+											/>
+										)}
 									</ListItem>
 								</List>
 							)}

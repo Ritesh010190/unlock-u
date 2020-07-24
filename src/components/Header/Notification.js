@@ -152,6 +152,13 @@ export default function Notification(props) {
 		return '';
 	};
 
+	const resetNotificationData = () => {
+		setFeedbackRedirection(false);
+		setFeedbackData({});
+		setNotificationBy(0);
+		setFeedbackType(0);
+	};
+
 	/** read single notification */
 	const readNotifications = async (e, item) => {
 		e.preventDefault();
@@ -335,6 +342,7 @@ export default function Notification(props) {
 					feedbackRedirection={feedbackRedirection}
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
+					resetNotificationData={resetNotificationData}
 				/>
 			)}
 		</div>

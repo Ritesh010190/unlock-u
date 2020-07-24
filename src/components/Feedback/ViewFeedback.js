@@ -32,10 +32,13 @@ export default function ViewFeedback(props) {
 		submit: false,
 	});
 
+	console.log(keyDetails);
+
 	const feedbackOnTypeId = keyDetails ? objective.feedbackOnTypeId : type === 'okr' ? 1 : 2;
 	const typeOnId = keyDetails ? objective.feedbackOnId : id;
 
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
+	console.log(keysDetail);
 
 	const setMessageValue = (event) => {
 		event.stopPropagation();
@@ -141,8 +144,8 @@ export default function ViewFeedback(props) {
 								<Collapse in={checked}>
 									<List>
 										{keysDetail.map((item) => (
-											<ListItem key={`krDesc${item.keyId}`}>
-												<ListItemText primary={keysDetail ? item : item.keyDescription} />
+											<ListItem key={`krDesc${item.goalKeyId}`}>
+												<ListItemText primary={keyDetails ? item : item.keyDescription} />
 											</ListItem>
 										))}
 									</List>
@@ -153,7 +156,7 @@ export default function ViewFeedback(props) {
 								<ListItem>
 									<ListItemText
 										className='active-key'
-										primary={myGoalsDetails.find((item) => item.keyId === id).keyDescription}
+										primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
 									/>
 								</ListItem>
 							</List>
@@ -297,7 +300,9 @@ export default function ViewFeedback(props) {
 																	e,
 																	REQUEST_TYPE_FEEDBACK,
 																	feedback.feedbackDetailId,
-																	feedback.employeeId
+																	feedback.employeeId,
+																	'',
+																	1
 																)
 															}
 														>

@@ -81,13 +81,13 @@ export const AddObjective = (props) => {
 
 	useEffect(() => {
 		if (editGoalsStatus === 'success') {
-			enqueueSnackbar('Goal edited successfully', { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar('Goal updated successfully', { variant: 'success', autoHideDuration: 5000 });
 			resetData();
 			props.handleDrawerClose('', editGoalsStatus);
 			setLoader(false);
 		} else if (editGoalsStatus === 'error') {
 			setLoader(false);
-			enqueueSnackbar('Error edited adding Goal', { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar('Error while updating Goal', { variant: 'error', autoHideDuration: 5000 });
 			props.updateStatus();
 		}
 	}, [editGoalsStatus]);
