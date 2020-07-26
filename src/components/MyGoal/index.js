@@ -90,7 +90,7 @@ export default function MyGoal(props) {
 			enqueueSnackbar('Error while adding Goal', { variant: 'error', autoHideDuration: 3000 });
 		}
 	}, [addGoalsStatus]);
-	/** call fetch notification at initial loading */
+	
 	useEffect(() => {
 		getOkrStatusList('organisationId=24');
 		fetchOkr();

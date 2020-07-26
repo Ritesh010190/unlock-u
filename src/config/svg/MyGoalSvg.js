@@ -151,3 +151,10 @@ export const TipsIcon = () => (
 		<path d="M7.99999 6.24995C7.84999 6.24995 7.74999 6.14995 7.74999 5.99995C7.74999 5.04996 6.94999 4.24996 6 4.24996C5.85 4.24996 5.75 4.14996 5.75 3.99996C5.75 3.84997 5.85 3.74997 6 3.74997C7.24999 3.74997 8.24999 4.74996 8.24999 5.99995C8.24999 6.14995 8.14999 6.24995 7.99999 6.24995Z" fill="#AF0CD9" />
 	</svg>
 );
+
+export const SearchIcon = () => (
+	<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<circle cx="20" cy="20" r="20" fill="white"/>
+		<circle cx="20" cy="20" r="19.5" stroke="#A1ABB9" stroke-opacity="0.4"/>
+	</svg>
+);

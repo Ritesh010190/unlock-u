@@ -13,7 +13,8 @@ import {
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
-	LockIcon,
+	SearchIcon,
+	AddIcon
 } from '../../config/svg/MyGoalSvg';
 
 const OkrItemLists = (props) => {
@@ -71,11 +72,19 @@ const OkrItemLists = (props) => {
 };
 
 export default function MyOrgHead(props) {
+	const getClass = () => {
+		if (props.listOrgResult && props.listOrgResult.length > 0) {
+			return 'my-goal-head';
+		} else if (props.listOrgSuccess) {
+			return 'no-goal-head';
+		}
+		return '';
+	};
 	const anchorRef = useRef(null);
 	
 	return (
 		<Fragment>
-			<div className='no-goal-head'>
+			<div className={getClass()}>
 				<div className='goal-head-info'>
 					<Fragment>
 						<div className='goal-head-title'>
@@ -88,8 +97,14 @@ export default function MyOrgHead(props) {
 				</div>
 				
 				<div className='goal-head-action'>
+					<Button color='primary'>
+						<SearchIcon />
+					</Button>
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
+					</Button>
+					<Button className='add-btn' color='primary'>
+						<AddIcon />
 					</Button>
 				</div>
 			</div>

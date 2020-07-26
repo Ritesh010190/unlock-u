@@ -24,7 +24,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				...state,
 				listOrgPending: false,
 				listOrgSuccess: true,
-				listOrgResult: action.payload.entity,
+				listOrgResult: action.payload
 			};
 		case actionTypes.FETCH_ORG_FAILED:
 			return {
