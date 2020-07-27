@@ -247,12 +247,10 @@ export const AddObjective = (props) => {
 			return item;
 		});
 		if (name === 'contributors') {
-			console.log(keyToRemove);
 			if (keyToRemove) {
 				const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
 					detail.contributors.find((item) => item === keyToRemove)
 				);
-				console.log('ifExistInMyGoal', ifExistInMyGoal);
 				if (!ifExistInMyGoal) {
 					setGoal({
 						...goal,
