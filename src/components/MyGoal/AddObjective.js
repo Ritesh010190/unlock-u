@@ -15,6 +15,7 @@ import {
 	FormControlLabel,
 	Checkbox,
 } from '@material-ui/core';
+import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -29,6 +30,7 @@ import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AssignContributor from './AssignContributor';
 
 export const AddObjective = (props) => {
+	const regex = /\s+/gi;
 	const { addGoalsStatus, addKey, editGoalsStatus } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { handleDrawerClose } = props;
@@ -208,10 +210,23 @@ export const AddObjective = (props) => {
 		return true;
 	};
 
+	const checkWordCounter = (value) => {
+		if (_.size(_.words(value.trim())) >= 35) {
+			return false;
+		}
+		return true;
+	};
+
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-		setGoal({ ...goal, [name]: target.value });
+
+		console.log(checkWordCounter(target.value), target.value);
+		if (name === 'objectiveName' && !checkWordCounter(target.value)) {
+			return false;
+		} else {
+			setGoal({ ...goal, [name]: target.value });
+		}
 	};
 
 	const handleCheckChange = (event) => {
@@ -367,7 +382,7 @@ export const AddObjective = (props) => {
 
 		return true;
 	};
-
+	console.log(_.size(_.words(goal.objectiveName)));
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -458,7 +473,9 @@ export const AddObjective = (props) => {
 													Objective Cycle
 												</InputLabel>
 												<ButtonGroup color='primary' aria-label='outlined primary button group'>
-													<Button className='active-cycle' disabled>Quarterly</Button>
+													<Button className='active-cycle' disabled>
+														Quarterly
+													</Button>
 												</ButtonGroup>
 											</FormControl>
 											<div className='due-date'>
@@ -521,19 +538,19 @@ export const AddObjective = (props) => {
 											)}
 										</Fragment>
 									) : (
-											<Fragment>
-												<AddKeyResult
-													handleDateChange={handleDateChange}
-													onSelectedUserOkr={onSelectedUser}
-													goal={goal}
-													addKeyDetail={addKeyDetail}
-													updateKeyDetail={updateKeyDetail}
-													{...props}
-													addKey={addKey}
-													removeUser={removeUser}
-												/>
-											</Fragment>
-										)}
+										<Fragment>
+											<AddKeyResult
+												handleDateChange={handleDateChange}
+												onSelectedUserOkr={onSelectedUser}
+												goal={goal}
+												addKeyDetail={addKeyDetail}
+												updateKeyDetail={updateKeyDetail}
+												{...props}
+												addKey={addKey}
+												removeUser={removeUser}
+											/>
+										</Fragment>
+									)}
 
 									<div className='okr-form-action'>
 										{addKey.type !== 'addObjective' ? (
@@ -556,25 +573,25 @@ export const AddObjective = (props) => {
 												</Button>
 											</Fragment>
 										) : (
-												<Fragment>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='submitBtn btn1'
-														color='primary'
-														onClick={(e) => submitRequest(e, 1)}
-													>
-														{'Save & Add Another'}
-													</Button>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='btn5'
-														color='primary'
-														onClick={(e) => submitRequest(e, 2)}
-													>
-														{'Save & Exit'}
-													</Button>
-												</Fragment>
-											)}
+											<Fragment>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 1)}
+												>
+													{'Save & Add Another'}
+												</Button>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='btn5'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
+													{'Save & Exit'}
+												</Button>
+											</Fragment>
+										)}
 									</div>
 								</form>
 							</div>

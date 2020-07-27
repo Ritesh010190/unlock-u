@@ -302,17 +302,23 @@ export const AlignObjective = (props) => {
 																<Typography variant='body2' component='span'>
 																	{props.type === 2 ? '' : ''}
 																</Typography>
-																<Tooltip
-																	title={okr.objectiveName.length > 120 ? okr.objectiveName : ''}
-																	arrow
-																	placement='bottom-start'
+																<Box
+																	style={{
+																		overflow: 'hidden',
+																		textOverflow: 'ellipsis',
+																		display: '-webkit-box',
+																		WebkitLineClamp: 2,
+																		WebkitBoxOrient: 'vertical',
+																	}}
 																>
-																	<Typography>
-																		{okr.objectiveName.length > 120
-																			? `${okr.objectiveName.slice(0, 120)}...`
-																			: okr.objectiveName}
-																	</Typography>
-																</Tooltip>
+																	<Tooltip
+																		title={okr.objectiveName.length > 120 ? okr.objectiveName : ''}
+																		arrow
+																		placement='bottom-start'
+																	>
+																		<Typography>{okr.objectiveName}</Typography>
+																	</Tooltip>
+																</Box>
 															</div>
 															<div className='okr-keys'>
 																<Fragment>
@@ -368,20 +374,26 @@ export const AlignObjective = (props) => {
 																			/>
 																		</Tooltip>
 																		<div className='import-key-details'>
-																			<Tooltip
-																				title={
-																					item.keyDescription && item.keyDescription.length > 130
-																						? item.keyDescription
-																						: ''
-																				}
-																				arrow
+																			<Box
+																				style={{
+																					overflow: 'hidden',
+																					textOverflow: 'ellipsis',
+																					display: '-webkit-box',
+																					WebkitLineClamp: 2,
+																					WebkitBoxOrient: 'vertical',
+																				}}
 																			>
-																				<Typography>
-																					{item.keyDescription && item.keyDescription.length > 130
-																						? `${item.keyDescription.slice(0, 130)}...`
-																						: item.keyDescription}
-																				</Typography>
-																			</Tooltip>
+																				<Tooltip
+																					title={
+																						item.keyDescription && item.keyDescription.length > 130
+																							? item.keyDescription
+																							: ''
+																					}
+																					arrow
+																				>
+																					<Typography>{item.keyDescription}</Typography>
+																				</Tooltip>
+																			</Box>
 																			<div class='contributors'>
 																				<Contributors type='align' contributors={item.selectedUser} />
 																			</div>

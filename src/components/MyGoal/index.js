@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, Button, Link, List, ListItem, ListItemText, Collapse, Tooltip } from '@material-ui/core';
+import { Typography, Button, Link, List, ListItem, ListItemText, Collapse, Tooltip, Box } from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
@@ -48,7 +48,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -62,7 +62,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -468,13 +468,19 @@ export default function MyGoal(props) {
 												<Typography variant='body2' component='span'>
 													{props.type === 2 ? '' : ''}
 												</Typography>
-												<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
-													<Typography>
-														{okr.objectiveName.length > 120
-															? `${okr.objectiveName.slice(0, 120)}...`
-															: okr.objectiveName}
-													</Typography>
-												</Tooltip>
+												<Box
+													style={{
+														overflow: 'hidden',
+														textOverflow: 'ellipsis',
+														display: '-webkit-box',
+														WebkitLineClamp: 2,
+														WebkitBoxOrient: 'vertical',
+													}}
+												>
+													<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
+														<Typography>{okr.objectiveName}</Typography>
+													</Tooltip>
+												</Box>
 											</div>
 											<div className='okr-keys'>
 												<Button
@@ -541,13 +547,19 @@ export default function MyGoal(props) {
 												<ListItem className='okr-col1'>
 													<ListItemText
 														primary={
-															<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
-																<Typography>
-																	{item.keyDescription.length > 130
-																		? `${item.keyDescription.slice(0, 130)}...`
-																		: item.keyDescription}
-																</Typography>
-															</Tooltip>
+															<Box
+																style={{
+																	overflow: 'hidden',
+																	textOverflow: 'ellipsis',
+																	display: '-webkit-box',
+																	WebkitLineClamp: 2,
+																	WebkitBoxOrient: 'vertical',
+																}}
+															>
+																<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
+																	<Typography>{item.keyDescription}</Typography>
+																</Tooltip>
+															</Box>
 														}
 													/>
 												</ListItem>
@@ -605,8 +617,8 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-								<NoDataFound />
-							)}
+							<NoDataFound />
+						)}
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -617,8 +629,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
