@@ -32,13 +32,10 @@ export default function ViewFeedback(props) {
 		submit: false,
 	});
 
-	console.log(keyDetails);
-
 	const feedbackOnTypeId = keyDetails ? objective.feedbackOnTypeId : type === 'okr' ? 1 : 2;
 	const typeOnId = keyDetails ? objective.feedbackOnId : id;
 
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
-	console.log(keysDetail);
 
 	const setMessageValue = (event) => {
 		event.stopPropagation();
@@ -136,7 +133,7 @@ export default function ViewFeedback(props) {
 						<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
 					</div>
 					<div className='okr-keys'>
-						{type === 'okr' ? (
+						{type === 'okr' || feedbackOnTypeId === 1 ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
 									{`${keysDetail.length} Keys Result(s)`} <FeedbackRightArrow />
@@ -145,7 +142,7 @@ export default function ViewFeedback(props) {
 									<List>
 										{keysDetail.map((item) => (
 											<ListItem key={`krDesc${item.goalKeyId}`}>
-												<ListItemText primary={keyDetails ? item : item.keyDescription} />
+												<ListItemText primary={item.keyDescription} />
 											</ListItem>
 										))}
 									</List>
@@ -156,7 +153,7 @@ export default function ViewFeedback(props) {
 								<ListItem>
 									<ListItemText
 										className='active-key'
-										primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
+										primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
 									/>
 								</ListItem>
 							</List>

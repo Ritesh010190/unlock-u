@@ -138,7 +138,6 @@ export default function Feedback(props) {
 
 	useEffect(() => {
 		if (showGiveFeedback && parseInt(showGiveFeedback) === 1) {
-			console.log(showGiveFeedback, 'showGiveFeedback');
 			handleGiveFeedback();
 		} else if (showGiveFeedback && parseInt(showGiveFeedback) === 2) {
 			handleViewFeedback();
