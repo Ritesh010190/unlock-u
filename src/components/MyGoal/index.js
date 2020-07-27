@@ -53,7 +53,6 @@ export default function MyGoal(props) {
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
-		console.log(askFeedbackStatus);
 		if (askFeedbackStatus === 'success') {
 			enqueueSnackbar('Feedback has requested successfully', { variant: 'success', autoHideDuration: 3000 });
 		} else if (askFeedbackStatus === 'error') {
@@ -338,7 +337,6 @@ export default function MyGoal(props) {
 		filterGoalList();
 	};
 	const filterGoalList = () => {
-		console.log('originalGoalList', originalGoalList);
 		const filteredArray = originalGoalList.filter((item) => {
 			const scoreArray = filterCondition.score;
 			const checkedProgress = scoreArray.filter((it) => it.checked);
@@ -351,7 +349,6 @@ export default function MyGoal(props) {
 			const privateArray = filterCondition.type;
 			const checkedType = privateArray.filter((it) => it.checked);
 			if (checkedType.length > 0) {
-				console.log('checkedType', checkedType);
 				const privateObject = checkedType.find((privateItem) => {
 					if (privateItem.objectiveId === 1) {
 						return item.isPrivate === false;

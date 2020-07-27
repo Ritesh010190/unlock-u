@@ -184,7 +184,6 @@ const GlobalSearch = (props) => {
 				emptyLabel={<NoRecordFound text={''} />}
 				labelKey={(option) => `${option.firstName} ${option.lastName}`}
 				renderMenuItemChildren={(option, props) => {
-					console.log(option);
 					if (option.length === 0) {
 						return null;
 					}

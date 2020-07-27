@@ -115,7 +115,7 @@ export default function AddKeyResult(props) {
 			.map((item) => item.employeeId);
 		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
 		if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
-			props.updateKeyDetail([...userIds], 'contributors');
+			props.updateKeyDetail([...userIds], 'contributors', employeeId);
 		}
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}`;
 		if (addKey.type !== 'addObjective') {
