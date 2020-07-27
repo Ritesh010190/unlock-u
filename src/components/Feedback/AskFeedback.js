@@ -136,7 +136,8 @@ export default function AskFeedback(props) {
 			} else if (getLocalStorageItem('currentUser') || keyDetails) {
 				const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
 				let feedTypeId = feedbackOnTypeId;
-				let feedbackOnId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
+				let feedbackOnId =
+					type === 'okr' || objective.feedbackOnTypeId === 1 ? objective.goalObjectiveId : getSelectedKR();
 				let raisedForId = currentUser ? currentUser.employeeId : 0;
 
 				if (keyDetails) {
@@ -167,7 +168,7 @@ export default function AskFeedback(props) {
 
 	const getSelectedKR = () => {
 		const selectedKR = keysDetail.find((item) => item.goalKeyId === typeOnId);
-		return selectedKR.goalKeyId;
+		return selectedKR?.goalKeyId;
 	};
 
 	const handleEvent = (event) => {
