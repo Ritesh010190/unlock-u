@@ -846,12 +846,12 @@
                         background-color:#FA0000;
                     }
                 }
-                &.inProgress {
+                &.lagging {
                     &:before{
                         background-color: #FF9C07;
                     }
                 }
-                &.completed {
+                &.onTrack {
                     &:before{
                         background-color: #09CC8C;
                     }
