@@ -32,10 +32,16 @@ export default function AskFeedback(props) {
 		feedbackOneOnOneStatus,
 	} = props;
 
-	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
+	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId } = objective || {
+		feedbackOnTypeId: 0,
+		objectiveName: '',
+		myGoalsDetails: [],
+	};
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
+	const typeOnId = keyDetails ? objective.feedbackOnId : id;
+
 	const [formData, setFormData] = useState({
 		message:
 			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
@@ -160,7 +166,7 @@ export default function AskFeedback(props) {
 	};
 
 	const getSelectedKR = () => {
-		const selectedKR = myGoalsDetails.find((item) => item.goalKeyId === id);
+		const selectedKR = keysDetail.find((item) => item.goalKeyId === typeOnId);
 		return selectedKR.goalKeyId;
 	};
 
@@ -191,7 +197,7 @@ export default function AskFeedback(props) {
 							<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
 						</div>
 						<div className='okr-keys'>
-							{type === 'okr' ? (
+							{type === 'okr' || feedbackOnTypeId === 1 ? (
 								<Fragment>
 									<Button
 										variant='contained'
@@ -206,7 +212,7 @@ export default function AskFeedback(props) {
 											{keysDetail &&
 												keysDetail.map((item) => (
 													<ListItem key={createUUID()}>
-														<ListItemText primary={keyDetails ? item : item.keyDescription} />
+														<ListItemText primary={item.keyDescription} />
 													</ListItem>
 												))}
 										</List>
@@ -217,7 +223,7 @@ export default function AskFeedback(props) {
 									<ListItem>
 										<ListItemText
 											className='active-key'
-											primary={myGoalsDetails.find((item) => item.goalKeyId === id).keyDescription}
+											primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
 										/>
 									</ListItem>
 								</List>

@@ -108,6 +108,11 @@ export default function Notification(props) {
 
 	/** open notification */
 	const handleNotificationOpen = () => {
+		setNotificationId(0);
+		setFeedbackRedirection(false);
+		setFeedbackData({});
+		setFeedbackType(0);
+		setNotificationBy(0);
 		setOpenNotification(true);
 	};
 
@@ -334,7 +339,6 @@ export default function Notification(props) {
 			</Drawer>
 			{feedbackRedirection && (
 				<Feedback
-					type='okr'
 					id={0}
 					objective={feedbackData ? feedbackData.entity : {}}
 					{...props}
