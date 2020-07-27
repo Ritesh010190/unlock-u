@@ -239,7 +239,7 @@ export const AddObjective = (props) => {
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 	};
 
-	const updateKeyDetail = (value, name) => {
+	const updateKeyDetail = (value, name, keyToRemove) => {
 		const updatedList = goal.myGoalsDetails.map((item) => {
 			if (item.goalKeyId === addKey.id) {
 				item[name] = value;
@@ -247,11 +247,24 @@ export const AddObjective = (props) => {
 			return item;
 		});
 		if (name === 'contributors') {
-			setGoal({
-				...goal,
-				contributors: [...new Set([...goal.contributors, ...value])],
-				myGoalsDetails: updatedList,
-			});
+			if (keyToRemove) {
+				const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
+					detail.contributors.find((item) => item === keyToRemove)
+				);
+				if (!ifExistInMyGoal) {
+					setGoal({
+						...goal,
+						contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+						myGoalsDetails: updatedList,
+					});
+				}
+			} else {
+				setGoal({
+					...goal,
+					contributors: [...new Set([...goal.contributors, ...value])],
+					myGoalsDetails: updatedList,
+				});
+			}
 		} else {
 			setGoal({ ...goal, myGoalsDetails: updatedList });
 		}
@@ -354,7 +367,6 @@ export const AddObjective = (props) => {
 
 		return true;
 	};
-	console.log(addKey, goal);
 
 	return (
 		<Fragment>

@@ -59,7 +59,11 @@ export const deleteNotification = (data) => {
 		dispatch(deleteNotificationPending());
 		return deleteNotificationAPI(data)
 			.then((response) => {
-				dispatch(deleteNotificationCompleted(response.data));
+				if (response.status === 200) {
+					dispatch(deleteNotificationCompleted(response.data));
+				} else {
+					dispatch(deleteNotificationFailed(''));
+				}
 			})
 			.catch((error) => {
 				dispatch(deleteNotificationFailed(error));
