@@ -119,8 +119,6 @@ export default function ViewFeedback(props) {
 		event.stopPropagation();
 	};
 
-	console.log(feedbackOnTypeId, type);
-
 	return (
 		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>

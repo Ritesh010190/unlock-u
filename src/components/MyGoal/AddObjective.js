@@ -367,7 +367,6 @@ export const AddObjective = (props) => {
 
 		return true;
 	};
-	console.log(addKey, goal);
 
 	return (
 		<Fragment>
