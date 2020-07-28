@@ -6,7 +6,7 @@ import {
 	CONTRIBUTORS,
 	UNLOCK_REQUEST,
 	ALIGN_GOALS,
-	OKR_STATUS
+	OKR_STATUS,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -17,6 +17,6 @@ export const updateGoalsAPI = (data) => putRequest(`${ADD_GOALS}`, data);
 export const deleteGoalsAPI = (data) => deleteRequest(`${ADD_GOALS}?${data}`, data);
 export const deleteContributorAPI = (data) => deleteRequest(`${CONTRIBUTORS}?${data}`, data);
 
-export const updateKrProgressAPI = (data) => putRequest(`${UPDATE_KR_PROGRESS}?${data}`, data);
+export const updateKrProgressAPI = (data) => putRequest(`${UPDATE_KR_PROGRESS}`, data);
 export const unlockRequestAPI = (data) => getRequest(`${UNLOCK_REQUEST}?${data}`, data);
 export const getOkrStatusListApi = (data) => getRequest(`${OKR_STATUS}?${data}`, data);

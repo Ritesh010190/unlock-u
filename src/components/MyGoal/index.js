@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, Button, Link, List, ListItem, ListItemText, Collapse, Tooltip, Box } from '@material-ui/core';
+import { Typography, Button, Link, List, ListItem, Collapse } from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';

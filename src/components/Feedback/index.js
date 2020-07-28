@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useRef, useEffect } from 'react';
-import { useSnackbar } from 'notistack';
 import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/MyGoalSvg';
 import AskFeedback from '../Feedback/AskFeedback';

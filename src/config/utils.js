@@ -108,14 +108,14 @@ export const getOkrProgressDetails = (props) => {
 	let okrProgress = 'notStarted';
 	if (getPercent > 0) {
 		if (deviation >= 20 && deviation <= 30) {
-			color = '#ffc200';//yellow
-			okrProgress = 'inProgress';
+			color = '#ffc200'; //yellow
+			okrProgress = 'lagging';
 		} else if (deviation > 30) {
-			color = '#ff2200';//red
+			color = '#ff2200'; //red
 			okrProgress = 'atRisk';
 		} else if (deviation < 20) {
 			color = '#008000'; //green
-			okrProgress = 'completed';
+			okrProgress = 'onTrack';
 		}
 	}
 

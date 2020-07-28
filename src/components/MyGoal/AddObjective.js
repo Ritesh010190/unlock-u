@@ -30,7 +30,6 @@ import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AssignContributor from './AssignContributor';
 
 export const AddObjective = (props) => {
-	const regex = /\s+/gi;
 	const { addGoalsStatus, addKey, editGoalsStatus } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { handleDrawerClose } = props;
@@ -601,7 +600,7 @@ export const AddObjective = (props) => {
 			</Drawer>
 			{modalOpen && (
 				<AlertDialog
-					module='mygoal'
+					module='myGoal'
 					message={'You have unsaved items. Are you sure you want cancel it?'}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}

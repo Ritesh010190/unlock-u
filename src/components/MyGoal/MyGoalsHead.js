@@ -18,7 +18,6 @@ import {
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
-	FilterIcon,
 	ArrowIcon,
 	DownArrowIcon,
 	LockIcon,
