@@ -30,11 +30,22 @@ import LoadSkeleton from '../Common/LoadSkeleton';
 import noFound from '../../images/no-found.svg';
 
 export const ImportObjective = (props) => {
-	const { addGoalsStatus, handleDrawerClose, getPreviousCycleDetails, listAlignOkrSuccess, listAlignOkrResult } = props;
+	const {
+		addGoalsStatus,
+		handleDrawerClose,
+		getPreviousCycleDetails,
+		listAlignOkrSuccess,
+		listAlignOkrResult,
+		goalList,
+		handleChange,
+		cycleId,
+		selectedYear,
+		alignToObjective,
+		updateExpandOption,
+		setGoalList,
+		findAllCheckedValues,
+	} = props;
 	const [okrLink, setOkrLink] = useState('importObjective');
-	let { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const { employeeId } = JSON.parse(getLocalStorageItem('userDetail'));
 	const [modalOpen, setModalOpen] = useState(false);
 	const [importCycle, setImportCycle] = useState([]);
@@ -57,8 +68,6 @@ export const ImportObjective = (props) => {
 		getPreviousCycle();
 	}, [getPreviousCycle]);
 
-	const [goalList, setGoalList] = useState([]);
-
 	useEffect(() => {
 		if (listAlignOkrSuccess) {
 			setLoader(false);
@@ -70,16 +79,6 @@ export const ImportObjective = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [listAlignOkrSuccess]);
-
-	const updateExpandOption = (isExpand) => {
-		return (
-			props.listAlignOkrResult.myGoalOkrResponses &&
-			props.listAlignOkrResult.myGoalOkrResponses.map((item) => {
-				item.expand = isExpand;
-				return item;
-			})
-		);
-	};
 
 	const handleClick = (e, item, index) => {
 		e.preventDefault();
@@ -104,106 +103,91 @@ export const ImportObjective = (props) => {
 		props.getAlignObjective(data);
 	};
 
-	const handleChange = (e, goal) => {
-		e.stopPropagation();
-		const updatedList = goalList.map((item) => {
-			if (item.goalObjectiveId === goal.goalObjectiveId) {
-				if (item.expand) {
-					item.expand = false;
-				} else {
-					item.expand = true;
-				}
-			}
-			return item;
-		});
-		setGoalList(updatedList);
-	};
-
 	const handleLinkChange = (event) => {
 		props.openDrawer(event, event.target.value); /*  */
 		setOkrLink(event.target.value);
 	};
 
-	const alignToObjective = (e, type, id, objective) => {
-		const { target } = e;
-		const isCheck = target.checked && target.checked ? true : false;
-		const updatedList = goalList.map((obj) => {
-			if (type === 'okr') {
-				if (obj.goalObjectiveId === id) {
-					obj.checked = isCheck;
-					obj.myGoalsDetails = [
-						...obj.myGoalsDetails.map((keys) => {
-							keys.checked = isCheck;
-							return keys;
-						}),
-					];
-				}
-			} else if (type === 'kr') {
-				if (objective.goalObjectiveId === obj.goalObjectiveId) {
-					obj.myGoalsDetails = [
-						...obj.myGoalsDetails.map((keys) => {
-							if (keys.goalKeyId === id) {
-								keys.checked = isCheck;
-							}
-							return keys;
-						}),
-					];
-					const checkedLength = obj.myGoalsDetails.filter((keys) => keys.checked === true);
-					if (checkedLength.length === 0) {
-						obj.checked = false;
-					} else {
-						obj.checked = true;
-					}
-				}
-			}
-			return obj;
-		});
-		setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
-		setGoalList([...updatedList]);
-	};
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	// const alignToObjective = (e, type, id, objective) => {
+	// 	const { target } = e;
+	// 	const isCheck = target.checked && target.checked ? true : false;
+	// 	const updatedList = goalList.map((obj) => {
+	// 		if (type === 'okr') {
+	// 			if (obj.goalObjectiveId === id) {
+	// 				obj.checked = isCheck;
+	// 				obj.myGoalsDetails = [
+	// 					...obj.myGoalsDetails.map((keys) => {
+	// 						keys.checked = isCheck;
+	// 						return keys;
+	// 					}),
+	// 				];
+	// 			}
+	// 		} else if (type === 'kr') {
+	// 			if (objective.goalObjectiveId === obj.goalObjectiveId) {
+	// 				obj.myGoalsDetails = [
+	// 					...obj.myGoalsDetails.map((keys) => {
+	// 						if (keys.goalKeyId === id) {
+	// 							keys.checked = isCheck;
+	// 						}
+	// 						return keys;
+	// 					}),
+	// 				];
+	// 				const checkedLength = obj.myGoalsDetails.filter((keys) => keys.checked === true);
+	// 				if (checkedLength.length === 0) {
+	// 					obj.checked = false;
+	// 				} else {
+	// 					obj.checked = true;
+	// 				}
+	// 			}
+	// 		}
+	// 		return obj;
+	// 	});
+	// 	setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
+	// 	setGoalList([...updatedList]);
+	// };
+	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-	const findAllCheckedValues = () => {
-		let checkedObjective = [];
-		let checkedKeys = [];
-		importCycle.forEach((item) => {
-			const storage = getLocalStorageItem(item.organizationCycleId);
-			const data = storage && storage.length > 0 ? JSON.parse(storage) : [];
-			if (data.length > 0) {
-				checkedObjective = [
-					...data
-						.filter((item) => item.checked === true)
-						.map((obj) => {
-							obj.importedType = 1;
-							obj.importedId = obj.goalObjectiveId;
-							obj.employeeId = userDetail.employeeId;
-							obj.goalObjectiveId = 0;
-							obj.contributors = [];
-							obj.year = currentYear;
-							obj.score = 0;
-							obj.objectiveCycleId = cycleId;
-							obj.startDate = formatDate(new Date());
-							obj.endDate = formatDate(cycleEndDate);
-							obj.dueDate = formatDate(cycleEndDate);
-							obj.myGoalsDetails = obj.myGoalsDetails
-								.filter((goal) => goal.checked === true)
-								.map((item) => {
-									item.importedId = item.goalKeyId;
-									item.importedType = 2;
-									item.goalKeyId = 0;
-									item.contributors = [];
-									obj.dueDate = formatDate(cycleEndDate);
-									return item;
-								});
+	// const findAllCheckedValues = () => {
+	// 	let checkedObjective = [];
+	// 	let checkedKeys = [];
+	// 	importCycle.forEach((item) => {
+	// 		const storage = getLocalStorageItem(item.organizationCycleId);
+	// 		const data = storage && storage.length > 0 ? JSON.parse(storage) : [];
+	// 		if (data.length > 0) {
+	// 			checkedObjective = [
+	// 				...data
+	// 					.filter((item) => item.checked === true)
+	// 					.map((obj) => {
+	// 						obj.importedType = 1;
+	// 						obj.importedId = obj.goalObjectiveId;
+	// 						obj.employeeId = userDetail.employeeId;
+	// 						obj.goalObjectiveId = 0;
+	// 						obj.contributors = [];
+	// 						obj.year = currentYear;
+	// 						obj.score = 0;
+	// 						obj.objectiveCycleId = cycleId;
+	// 						obj.startDate = formatDate(new Date());
+	// 						obj.endDate = formatDate(cycleEndDate);
+	// 						obj.dueDate = formatDate(cycleEndDate);
+	// 						obj.myGoalsDetails = obj.myGoalsDetails
+	// 							.filter((goal) => goal.checked === true)
+	// 							.map((item) => {
+	// 								item.importedId = item.goalKeyId;
+	// 								item.importedType = 2;
+	// 								item.goalKeyId = 0;
+	// 								item.contributors = [];
+	// 								obj.dueDate = formatDate(cycleEndDate);
+	// 								return item;
+	// 							});
 
-							return obj;
-						}),
-				];
-			}
-		});
+	// 						return obj;
+	// 					}),
+	// 			];
+	// 		}
+	// 	});
 
-		return [...checkedObjective, ...checkedKeys];
-	};
+	// 	return [...checkedObjective, ...checkedKeys];
+	// };
 
 	const resetData = () => {
 		// will work
