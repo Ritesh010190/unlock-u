@@ -11,12 +11,13 @@ import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
-import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
 import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';
 import { getOkrProgressDetails } from '../../config/utils';
 import NoDataFound from '../Common/NoDataFound';
+import GoalList from '../Common/GoalList';
+import GoalKeys from '../Common/GoalKeys';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -463,36 +464,7 @@ export default function MyGoal(props) {
 									key={`okr${okr.goalObjectiveId}`}
 								>
 									<List component='ul'>
-										<ListItem className='okr-col1'>
-											<div className='okr-objective'>
-												<Typography variant='body2' component='span'>
-													{props.type === 2 ? '' : ''}
-												</Typography>
-												<Box
-													style={{
-														overflow: 'hidden',
-														textOverflow: 'ellipsis',
-														display: '-webkit-box',
-														WebkitLineClamp: 2,
-														WebkitBoxOrient: 'vertical',
-													}}
-												>
-													<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
-														<Typography>{okr.objectiveName}</Typography>
-													</Tooltip>
-												</Box>
-											</div>
-											<div className='okr-keys'>
-												<Button
-													variant='contained'
-													className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
-													onClick={(e) => handleChange(e, okr)}
-												>
-													{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
-												</Button>
-											</div>
-											{/* <OkrDetails okr={okr} /> */}
-										</ListItem>
+										<GoalList okr={okr} handleChange={handleChange} {...props} />
 										<ListItem className='okr-col2'>
 											<div className='contributors'>
 												<Contributors
@@ -544,25 +516,7 @@ export default function MyGoal(props) {
 									<Collapse className='okr-keys-listing' in={okr.expand}>
 										{okr.myGoalsDetails.map((item) => (
 											<List key={`krDesc${item.goalKeyId}`}>
-												<ListItem className='okr-col1'>
-													<ListItemText
-														primary={
-															<Box
-																style={{
-																	overflow: 'hidden',
-																	textOverflow: 'ellipsis',
-																	display: '-webkit-box',
-																	WebkitLineClamp: 2,
-																	WebkitBoxOrient: 'vertical',
-																}}
-															>
-																<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
-																	<Typography>{item.keyDescription}</Typography>
-																</Tooltip>
-															</Box>
-														}
-													/>
-												</ListItem>
+												<GoalKeys item={item} {...props} />
 												<ListItem className='okr-col2'>
 													<div className='contributors'>
 														<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
