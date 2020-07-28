@@ -23,11 +23,10 @@ import {
 	DownArrowIcon,
 	LockIcon,
 } from '../../config/svg/MyGoalSvg';
-import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
-import { ImportObjective } from './ImportObjective';
 import OkrFilter from './OkrFilter';
 import { setLocalStorageItem } from '../../services/StorageService';
+import CommonAlign from './CommonAlign';
 
 const OkrItemLists = (props) => {
 	return (
@@ -246,11 +245,12 @@ export default function MyGoalHead(props) {
 			)}
 
 			{drawer.alignObjective && (
-				<AlignObjective
+				<CommonAlign
 					fetchOkr={props.fetchOkr}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
 					{...props}
+					isAlign={true}
 				/>
 			)}
 			{drawer.createObjective && (
@@ -264,11 +264,12 @@ export default function MyGoalHead(props) {
 				/>
 			)}
 			{drawer.importObjective && (
-				<ImportObjective
+				<CommonAlign
 					fetchOkr={props.fetchOkr}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
 					{...props}
+					isAlign={false}
 				/>
 			)}
 		</Fragment>

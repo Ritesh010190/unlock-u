@@ -13,6 +13,9 @@ export default function CommonAlign(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [goalList, setGoalList] = useState([]);
 
+	/**
+	 * find checked values
+	 */
 	const findAllCheckedValues = () => {
 		const checkedObjective = [
 			...goalList
@@ -43,9 +46,7 @@ export default function CommonAlign(props) {
 		return checkedObjective;
 	};
 
-	const alignToObjective = (e, type, id, objective) => {
-		const { target } = e;
-		const isCheck = target.checked && target.checked ? true : false;
+	const alignToObjective = (e, type, id, objective, isCheck) => {
 		const updatedList = goalList.map((obj) => {
 			if (type === 'okr') {
 				if (obj.goalObjectiveId === id) {
@@ -77,7 +78,7 @@ export default function CommonAlign(props) {
 			}
 			return obj;
 		});
-		setGoalList([...updatedList]);
+		return updatedList;
 	};
 
 	const handleChange = (e, goal) => {
@@ -115,6 +116,9 @@ export default function CommonAlign(props) {
 					selectedYear={selectedYear}
 					cycleId={cycleId}
 					findAllCheckedValues={findAllCheckedValues}
+					setGoalList={setGoalList}
+					goalList={goalList}
+					{...props}
 				/>
 			) : (
 				<ImportObjective
@@ -124,6 +128,9 @@ export default function CommonAlign(props) {
 					selectedYear={selectedYear}
 					cycleId={cycleId}
 					findAllCheckedValues={findAllCheckedValues}
+					setGoalList={setGoalList}
+					goalList={goalList}
+					{...props}
 				/>
 			)}
 		</Fragment>

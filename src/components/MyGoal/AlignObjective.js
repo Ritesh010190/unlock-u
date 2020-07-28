@@ -18,7 +18,6 @@ import {
 	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-
 import GlobalSearch from '../Common/GlobalSearch';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
@@ -82,6 +81,13 @@ export const AlignObjective = (props) => {
 		// will work
 		setGoalList([]);
 		setSelected([]);
+	};
+
+	const getAlignObjective = (e, type, id, objective) => {
+		const { target } = e;
+		const isCheck = target.checked && target.checked ? true : false;
+		const updatedList = alignToObjective(e, type, id, objective, isCheck);
+		setGoalList([...updatedList]);
 	};
 
 	const [selected, setSelected] = useState([]);
@@ -174,7 +180,7 @@ export const AlignObjective = (props) => {
 																	<Checkbox
 																		disabled={okr.isObjectiveDisabled === true}
 																		checked={okr.checked ? true : false}
-																		onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
+																		onChange={(e) => getAlignObjective(e, 'okr', okr.goalObjectiveId, okr)}
 																		color='primary'
 																		value={okr.goalObjectiveId}
 																	/>
@@ -251,7 +257,7 @@ export const AlignObjective = (props) => {
 																					<Checkbox
 																						disabled={item.isKeyDisabled === true}
 																						checked={item.checked ? true : false}
-																						onChange={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
+																						onChange={(e) => getAlignObjective(e, 'kr', item.goalKeyId, okr)}
 																						color='primary'
 																						value={item.goalKeyId}
 																					/>
