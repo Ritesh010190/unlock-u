@@ -2,7 +2,7 @@ import React, { Fragment, useState } from 'react';
 import { AlignObjective } from './AlignObjective';
 import { ImportObjective } from './ImportObjective';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd } from '../../config/utils';
+import { getQuarterStartEnd, formatDate } from '../../config/utils';
 
 export default function CommonAlign(props) {
 	const { isAlign } = props;
@@ -11,25 +11,30 @@ export default function CommonAlign(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const cycleEndDate = getLocalStorageItem('cycleEndDate') || new Date();
 	const [goalList, setGoalList] = useState([]);
 
 	/**
 	 * find checked values
 	 */
-	const findAllCheckedValues = () => {
+	const findAllCheckedValues = (data, type) => {
 		const checkedObjective = [
-			...goalList
+			...data
 				.filter((item) => item.checked === true)
 				.map((obj) => {
 					obj.importedId = obj.goalObjectiveId;
 					obj.importedType = 1;
-
 					obj.goalObjectiveId = 0;
 					obj.objectiveCycleId = cycleId;
 					obj.employeeId = userDetail.employeeId;
 					obj.contributors = [];
 					obj.year = currentYear;
 					obj.score = 0;
+					if (type === 2) {
+						obj.startDate = formatDate(new Date());
+						obj.endDate = formatDate(cycleEndDate);
+						obj.dueDate = formatDate(cycleEndDate);
+					}
 					obj.myGoalsDetails = obj.myGoalsDetails
 						.filter((goal) => goal.checked === true)
 						.map((item) => {
@@ -37,6 +42,9 @@ export default function CommonAlign(props) {
 							item.importedType = 2;
 							item.goalKeyId = 0;
 							item.contributors = [];
+							if (type === 2) {
+								item.dueDate = formatDate(cycleEndDate);
+							}
 							return item;
 						});
 					return obj;

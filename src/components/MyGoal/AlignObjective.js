@@ -66,10 +66,14 @@ export const AlignObjective = (props) => {
 		setOkrLink(event.target.value);
 	};
 
+	const findValues = () => {
+		return findAllCheckedValues(goalList, 1);
+	};
+
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const submitRequest = (e, type) => {
 		e.preventDefault();
-		const dataToBeSave = findAllCheckedValues(type);
+		const dataToBeSave = findValues();
 		if (dataToBeSave) {
 			setLoader(true);
 			setCheckSaveType(type);

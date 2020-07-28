@@ -118,14 +118,12 @@ export const ImportObjective = (props) => {
 
 	const findValues = () => {
 		let checkedObjective = [];
-		let checkedKeys = [];
 		importCycle.forEach((item) => {
 			const storage = getLocalStorageItem(item.organizationCycleId);
 			const data = storage && storage.length > 0 ? JSON.parse(storage) : [];
-			findAllCheckedValues(data);
+			checkedObjective = [...checkedObjective, ...findAllCheckedValues(data, 2)];
 		});
-
-		return [...checkedObjective, ...checkedKeys];
+		return checkedObjective;
 	};
 
 	const resetData = () => {
