@@ -838,22 +838,22 @@
                 }
                 &.notStarted {
                     &:before{
-                        background-color: rgba(161, 171, 185, 0.5);
+                        background-color: $backgroundColor5;
                     }
                 }
                 &.atRisk {
                     &:before{
-                        background-color:#FA0000;
+                        background-color: $backgroundColor6;
                     }
                 }
                 &.lagging {
                     &:before{
-                        background-color: #FF9C07;
+                        background-color: $backgroundColor7;
                     }
                 }
                 &.onTrack {
                     &:before{
-                        background-color: #09CC8C;
+                        background-color: $backgroundColor8;
                     }
                 }
             }
@@ -907,4 +907,106 @@
     background: rgba(0,0,0,0.02);
     padding: 2em 1em;
     border-radius: 0.25em;
+}
+.view-people-info{
+    @include flex;
+    align-items: center;
+    .view-people-img{
+        width: 5.5em;
+        height:5.5em;
+        @include border-radius(100%);
+        margin-right:1em;
+    }
+    .back-to-main{
+        padding-bottom: 0.25em;
+        a{
+            color: $color1;
+            font-style: normal;
+        }
+        p{
+            font-size: $textSize2;
+            color: $color2;
+            font-style: italic;
+        }
+    }
+    ul{
+        padding:0;
+        @include flex;
+        li{
+            padding:0;
+            width: auto;
+        }
+        &.view-profiles-okrs{
+            margin:0.75em 0;
+            li{
+                margin-right:0.5em;
+                background-color: rgba(255, 255, 255, 0.6);
+                padding:0.5em 1em;
+                @include border-radius(2em);
+            }
+        }
+        &.view-profile-progress{
+            li{
+                margin-right: 1em;
+                span{
+                    width: 1.5em;
+                    height:1.5em;
+                    @include flex;
+                    align-items: center;
+                    justify-content: center;
+                    @include border-radius(1.5em);
+                    font-weight:500;
+                    margin-right:0.5em;
+                    font-size: 0.875em;
+                }
+                p{
+                    font-weight:500;
+                    font-size: 0.875em
+                }
+                &.notStarted{
+                    span{
+                        background:$color2Light2;
+                        color:$color3;
+                    }
+                }
+                &.atRisk{
+                    span{
+                        background:#FFBBBB;
+                        color:$backgroundColor6;
+                    }
+                }
+                &.lagging{
+                    span{
+                        background:#FFCA99;
+                        color:$backgroundColor7;
+                    }
+                }
+                &.onTrack{
+                    span{
+                        background:rgba(9, 204, 140, 0.3);
+                        color:#01A871;
+                    }
+                }
+            }
+        }
+    }
+    .view-profile-user{
+        ul{
+            padding-top:0.25em;
+            li{
+                font-size: $textSize2;
+                font-weight:300;
+                padding-right:0.25em;
+                margin-right:0.25em;
+                border-right:1px solid $color3;
+                line-height: 1;
+                &:last-child{
+                    border:none;
+                    padding:0;
+                    margin:0;
+                }
+            }
+        }
+    }
+
 }
