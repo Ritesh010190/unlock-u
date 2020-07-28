@@ -1,17 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Button } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
-import { MY_GOAL } from '../../config/app-url';
+import { MY_GOAL, ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 
 const GlobalSearch = (props) => {
+	const { module } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-
 	const history = useHistory();
 	const ref = React.createRef();
 	const [initial, setInitial] = useState({
@@ -134,8 +134,8 @@ const GlobalSearch = (props) => {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 		} else {
-			ref.current.clear();
-			props.updateRoute(MY_GOAL);
+			// ref.current.clear();
+			// props.updateRoute(MY_GOAL);
 			setInitial({
 				isLoading: false,
 				options: [],
@@ -143,7 +143,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 			});
 			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
-			history.push(`${MY_GOAL}?search=true`);
+			//	history.push(`${MY_GOAL}?search=true`);
 		}
 	};
 
@@ -163,8 +163,17 @@ const GlobalSearch = (props) => {
 		} catch (e) {}
 	};
 
-	// 				promptText={<NoRecordFound text={'It seems you need to type'} />}
+	const changeRoute = (type) => {
+		if (type === 1) {
+			history.push(ALIGNMENT_MAP);
+			props.updateRoute(ALIGNMENT_MAP);
+		} else if (type === 2) {
+			history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+		}
+	};
 
+	console.log(props.module === 'global');
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<AsyncTypeahead
@@ -200,6 +209,17 @@ const GlobalSearch = (props) => {
 									<Typography variant='body2' color='textSecondary'>
 										{option.employeeId}
 									</Typography>
+									{module === 'global' && (
+										<div className='okr-form-action'>
+											{' '}
+											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(1)}>
+												{'Alignment'}
+											</Button>{' '}
+											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(2)}>
+												{'Profile'}
+											</Button>
+										</div>
+									)}
 								</div>
 							</div>
 						</Fragment>

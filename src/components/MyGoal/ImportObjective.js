@@ -114,7 +114,6 @@ export const ImportObjective = (props) => {
 		setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
 		setGoalList([...updatedList]);
 	};
-	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 	const findValues = () => {
 		let checkedObjective = [];
