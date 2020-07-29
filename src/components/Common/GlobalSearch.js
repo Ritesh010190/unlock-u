@@ -122,6 +122,9 @@ const GlobalSearch = (props) => {
 			}
 			setInitial({ ...initial, selected });
 			if (props.module === 'myGoal') {
+				try {
+					ref.current.blur();
+				} catch (e) {}
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -134,22 +137,23 @@ const GlobalSearch = (props) => {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 		} else {
-			// ref.current.clear();
-			// props.updateRoute(MY_GOAL);
-			setInitial({
-				isLoading: false,
-				options: [],
-				query: null,
-				page: 1,
-			});
-			// setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
-			//	history.push(`${MY_GOAL}?search=true`);
+			try {
+				ref.current.clear();
+				setInitial({
+					isLoading: false,
+					options: [],
+					query: null,
+					page: 1,
+				});
+			} catch (e) {}
 		}
 	};
 
 	const handleClickAway = (e) => {
 		try {
 			if (props.module !== 'feedback' || props.module === 'myGoal' || initial.selected.length === 0) {
+				ref.current.blur();
+
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -165,12 +169,23 @@ const GlobalSearch = (props) => {
 
 	const changeRoute = (type, option) => {
 		setLocalStorageItem('currentUser', JSON.stringify(option));
+		try {
+			console.log(ref.current);
+			ref.current.blur();
+			setInitial({
+				isLoading: false,
+				options: [],
+				query: null,
+				page: 1,
+			});
+		} catch (e) {}
 		if (type === 1) {
 			history.push(ALIGNMENT_MAP);
 			props.updateRoute(ALIGNMENT_MAP);
 		} else if (type === 2) {
 			history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
+			ref.current.clear();
 		}
 	};
 

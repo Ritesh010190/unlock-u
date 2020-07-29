@@ -3,14 +3,16 @@ import { Avatar, Typography, Link, List, ListItem } from '@material-ui/core';
 import { BackArrow } from '../../config/svg/MyGoalSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
+import { MY_GOAL } from '../../config/app-url';
 
 export default function SearchView(props) {
 	const { currentUser, listOkrResult, listOkrStatusResult } = props;
 	const { okrStatusDetails } = listOkrStatusResult;
-	console.log(okrStatusDetails);
+
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
-		props.history.push('/my-goal');
+		props.history.push(MY_GOAL);
+		props.updateRoute(MY_GOAL);
 	};
 
 	return (
