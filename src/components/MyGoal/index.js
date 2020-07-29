@@ -1,6 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, Button, Link, List, ListItem, Collapse, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
+import {
+	Typography,
+	Button,
+	Link,
+	List,
+	ListItem,
+	Collapse,
+	Dialog,
+	DialogContent,
+	DialogContentText,
+} from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
@@ -37,7 +47,7 @@ export default function MyGoal(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const [maxObjectiveId, setMaxObjectiveId] = useState();
+	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -49,7 +59,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -63,7 +73,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -103,12 +113,18 @@ export default function MyGoal(props) {
 
 	const [myGoalList, setMyGoalList] = useState([]);
 	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
+	const [openDialog, setOpenDialog] = useState(false);
+
+	const handleDialogClose = () => {
+		setOpenDialog(false);
+	};
+
 	useEffect(() => {
 		if (props.listOkrSuccess) {
 			if (props.listOkrResult) {
 				setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
 				setTimeout(() => {
-					setMaxObjectiveId(null);
+					setMaxObjectiveId(0);
 					removeLocalStorageItem('maxGoalObjectiveId');
 				}, 10000);
 
@@ -116,8 +132,15 @@ export default function MyGoal(props) {
 				setMyGoalList(goalListUpdated);
 
 				updateCheckedOption(false);
+				if (currentUser) {
+					setOpenDialog(true);
+					setTimeout(() => {
+						setOpenDialog(false);
+					}, 3000);
+				}
 			}
 		}
+		return () => clearTimeout();
 	}, [props.listOkrSuccess]);
 
 	useEffect(() => {
@@ -390,30 +413,22 @@ export default function MyGoal(props) {
 			unlockRequest: true,
 		});
 	};
-	const [openDialog, setOpenDialog] = useState(false);
-	const handleDialogClose = () => {
-		setOpenDialog(false);
-	};
-	useEffect(() => {
-		const timer = setTimeout(() => {
-			setOpenDialog(true);
-		}, 1000);
-		return () => clearTimeout(timer);
-	}, []);
 
 	return (
 		<Fragment>
 			{currentUser && (
 				<Dialog
-					className="search-dialog"
+					className='search-dialog'
 					open={openDialog}
 					onClose={handleDialogClose}
-					aria-labelledby="responsive-dialog-title"
+					aria-labelledby='responsive-dialog-title'
 				>
 					<DialogContent>
 						<DialogContentText>
 							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Objectives ` : ''}
-							<Button autoFocus onClick={handleDialogClose} color="primary"><CancelIcon /></Button>
+							<Button autoFocus onClick={handleDialogClose} color='primary'>
+								<CancelIcon />
+							</Button>
 						</DialogContentText>
 					</DialogContent>
 				</Dialog>
@@ -596,8 +611,8 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-								<NoDataFound />
-							)}
+							<NoDataFound />
+						)}
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -608,8 +623,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

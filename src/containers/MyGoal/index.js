@@ -20,7 +20,7 @@ import {
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
-import { updatePage, getPreviousCycleDetails } from '../../action/common';
+import { updatePage, getPreviousCycleDetails, updateRoute } from '../../action/common';
 
 import {
 	giveFeedback,
@@ -90,6 +90,7 @@ const mapDispatchToProps = (dispatch) =>
 			alignMyGoals,
 			getOkrStatusList,
 			getEmployeeViewGoals,
+			updateRoute,
 		},
 		dispatch
 	);

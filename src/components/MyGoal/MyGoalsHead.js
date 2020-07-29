@@ -181,14 +181,14 @@ export default function MyGoalHead(props) {
 						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}
 					<div className='goal-head-action'>
+						<Button className='download-btn' color='primary'>
+							<DownloadIcon />
+						</Button>
 						{(listOkrResult.isLocked || currentUser) && (
 							<Button disabled={currentUser ? true : false} className='download-btn' onClick={sendUnlockRequest}>
 								<LockIcon />
 							</Button>
 						)}
-						<Button className='download-btn' color='primary'>
-							<DownloadIcon />
-						</Button>
 						{!listOkrResult.isLocked && !currentUser && (
 							<Button
 								aria-describedby={id}
@@ -200,6 +200,7 @@ export default function MyGoalHead(props) {
 								<AddIcon />
 							</Button>
 						)}
+
 						<Popper
 							className='my-goal-actions'
 							id={id}

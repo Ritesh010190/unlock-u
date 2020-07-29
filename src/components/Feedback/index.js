@@ -8,6 +8,7 @@ import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { createUUID } from '../../config/utils';
+import { ALIGNMENT_MAP } from '../../config/app-url';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
@@ -98,7 +99,7 @@ const FeedbackMenu = (props) => {
 											</MenuItem>
 										)
 									)}
-									<MenuItem>View Alignment map</MenuItem>
+									<MenuItem onClick={(e) => props.handleAlignmentMap(e)}>View Alignment map</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
@@ -154,6 +155,11 @@ export default function Feedback(props) {
 	const handleClose = () => {
 		//	resetNotificationData();
 		//===
+	};
+
+	const handleAlignmentMap = (e) => {
+		props.updateRoute(ALIGNMENT_MAP);
+		props.history.push(ALIGNMENT_MAP);
 	};
 
 	const handleAskFeedback = (e) => {
@@ -288,6 +294,7 @@ export default function Feedback(props) {
 					handleDeleteObjective={handleDeleteObjective}
 					openAddKeyResult={openAddKeyResult}
 					handlePeopleRequestOneOnOne={handlePeopleRequestOneOnOne}
+					handleAlignmentMap={handleAlignmentMap}
 					objective={objective}
 					isLocked={isLocked}
 					{...props}
