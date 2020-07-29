@@ -160,7 +160,7 @@ const GlobalSearch = (props) => {
 				});
 			}
 			props.updatePage(1);
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	const changeRoute = (type, option) => {
@@ -203,14 +203,16 @@ const GlobalSearch = (props) => {
 									{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 								</div>
 								<div className='search-user-info'>
-									<Typography key={option.employeeId}>
-										<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
-									</Typography>
-									<Typography variant='body2' color='textSecondary'>
-										{option.employeeId}
-									</Typography>
+									<div className="user-info">
+										<Typography key={option.employeeId}>
+											<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+										</Typography>
+										<Typography variant='body2' color='textSecondary'>
+											{option.employeeId}
+										</Typography>
+									</div>
 									{module === 'global' && (
-										<div className='okr-form-action'>
+										<div className='search-action'>
 											{' '}
 											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(1, option)}>
 												{'Alignment'}

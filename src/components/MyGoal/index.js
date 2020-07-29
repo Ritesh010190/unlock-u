@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, Button, Link, List, ListItem, Collapse } from '@material-ui/core';
+import { Typography, Button, Link, List, ListItem, Collapse, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
@@ -11,7 +11,7 @@ import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { ContributorAddIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';
 import { getOkrProgressDetails } from '../../config/utils';
@@ -49,7 +49,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -63,7 +63,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -390,9 +390,34 @@ export default function MyGoal(props) {
 			unlockRequest: true,
 		});
 	};
+	const [openDialog, setOpenDialog] = useState(false);
+	const handleDialogClose = () => {
+		setOpenDialog(false);
+	};
+	useEffect(() => {
+		const timer = setTimeout(() => {
+			setOpenDialog(true);
+		}, 1000);
+		return () => clearTimeout(timer);
+	}, []);
 
 	return (
 		<Fragment>
+			{currentUser && (
+				<Dialog
+					className="search-dialog"
+					open={openDialog}
+					onClose={handleDialogClose}
+					aria-labelledby="responsive-dialog-title"
+				>
+					<DialogContent>
+						<DialogContentText>
+							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Objectives ` : ''}
+							<Button autoFocus onClick={handleDialogClose} color="primary"><CancelIcon /></Button>
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
+			)}
 			<MyGoalHead
 				{...props}
 				isDeleteApiCalled={modalProps.isDeleteApiCalled}
@@ -571,8 +596,8 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-							<NoDataFound />
-						)}
+								<NoDataFound />
+							)}
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -583,8 +608,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
