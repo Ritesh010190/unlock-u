@@ -174,7 +174,6 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	console.log(props.module === 'global');
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<AsyncTypeahead

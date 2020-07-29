@@ -12,7 +12,6 @@ export default function SearchView(props) {
 	};
 
 	const objectiveScore = () => {
-		console.log(listOkrResult.myGoalOkrResponses);
 		return listOkrResult.myGoalOkrResponses.reduce((accumulator, currentValue) => {
 			return accumulator + currentValue.score;
 		}, 0);

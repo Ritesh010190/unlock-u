@@ -90,6 +90,7 @@ export default function MyGoal(props) {
 			enqueueSnackbar('Error while adding Goal', { variant: 'error', autoHideDuration: 3000 });
 		}
 	}, [addGoalsStatus]);
+
 	/** call fetch notification at initial loading */
 	useEffect(() => {
 		getOkrStatusList('organisationId=24');
@@ -134,7 +135,7 @@ export default function MyGoal(props) {
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getObjectiveList(data);
+			props.getEmployeeViewGoals(data);
 		}
 	};
 
@@ -150,11 +151,6 @@ export default function MyGoal(props) {
 			});
 		setOriginalGoalList(goalList);
 		return goalList;
-	};
-
-	const goBack = () => {
-		removeLocalStorageItem('currentUser');
-		props.history.push('/my-goal');
 	};
 
 	const [expandAll, setExpandAll] = useState(true);

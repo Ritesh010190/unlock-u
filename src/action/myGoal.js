@@ -9,6 +9,7 @@ import {
 	unlockRequestAPI,
 	alignGoalsAPI,
 	getOkrStatusListApi,
+	getEmployeeViewGoalsApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -29,6 +30,27 @@ export const getObjectiveList = (data) => {
 		dispatch(showLoader(true));
 		dispatch(fetchOkrPending());
 		return getObjectiveListApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchOkrCompleted(response.data));
+				} else {
+					dispatch(fetchOkrFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchOkrFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+export const getEmployeeViewGoals = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchOkrPending());
+		return getEmployeeViewGoalsApi(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchOkrCompleted(response.data));
