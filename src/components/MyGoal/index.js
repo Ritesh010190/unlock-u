@@ -470,12 +470,14 @@ export default function MyGoal(props) {
 													okr={okr}
 													contributors={okr.contributors}
 												/>
-												<Button
-													className='add-btn2'
-													onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
-												>
-													<ContributorAddIcon />
-												</Button>
+												{!currentUser && (
+													<Button
+														className='add-btn2'
+														onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
+													>
+														<ContributorAddIcon />
+													</Button>
+												)}
 											</div>
 										</ListItem>
 										<ListItem className='okr-col3'>
@@ -516,12 +518,14 @@ export default function MyGoal(props) {
 												<ListItem className='okr-col2'>
 													<div className='contributors'>
 														<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
-														<Button
-															className='add-btn2'
-															onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
-														>
-															<ContributorAddIcon />
-														</Button>
+														{!currentUser && (
+															<Button
+																className='add-btn2'
+																onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
+															>
+																<ContributorAddIcon />
+															</Button>
+														)}
 													</div>
 												</ListItem>
 												<ListItem className='okr-col3'>
@@ -555,7 +559,7 @@ export default function MyGoal(props) {
 												</ListItem>
 											</List>
 										))}
-										{!props.listOkrResult.isLocked && (
+										{!props.listOkrResult.isLocked && !currentUser && (
 											<div className='add-kr-btn'>
 												<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
 													<ContributorAddIcon />

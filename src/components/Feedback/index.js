@@ -85,16 +85,18 @@ const FeedbackMenu = (props) => {
 									)}
 
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
-									{currentUser && userDetail.employeeId !== (currentUser && currentUser.employeeId) && (
+									{currentUser && userDetail.employeeId !== currentUser.employeeId && (
 										<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 									)}
 									{!currentUser && <MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
 									{!currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
-										<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
-											Request 1:1
-										</MenuItem>
+										userDetail.employeeId !== currentUser.employeeId && (
+											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+												Request 1:1
+											</MenuItem>
+										)
 									)}
 									<MenuItem>View Alignment map</MenuItem>
 								</MenuList>
