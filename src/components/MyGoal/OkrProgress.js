@@ -1,6 +1,7 @@
 import React, { Fragment } from 'react';
 import { Slider, Typography } from '@material-ui/core';
 import { getOkrProgressDetails } from '../../config/utils';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function OkrProgress(props) {
 	const { listOkrStatusResult, id, okr } = props;
@@ -29,6 +30,8 @@ export default function OkrProgress(props) {
 		}
 	};
 
+	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+
 	return (
 		<Fragment>
 			<Typography>{getPercent}%</Typography>
@@ -52,6 +55,7 @@ export default function OkrProgress(props) {
 					marks={false}
 					step={10}
 					style={{ color }}
+					disabled={currentUser ? true : false}
 				/>
 			)}
 			{/* <Typography variant="body2">{okrProgress}</Typography> */}

@@ -1,49 +1,71 @@
 import React from 'react';
 import { Avatar, Typography, Link, List, ListItem } from '@material-ui/core';
 import { BackArrow } from '../../config/svg/MyGoalSvg';
+import { removeLocalStorageItem } from '../../services/StorageService';
+import { getFullName, getUserName } from '../../config/utils';
 
-export default function SearchView() {
-    return (
-        <div className="view-people-info">
-            <Avatar alt="Sundeep Pardal" src="../../images/user-img.png" className='view-people-img' />
-            <div className="view-people-details">
-                <div className="back-to-main">
-                    <Typography>
-                        <Link><BackArrow /> Back</Link> You are watching Sundeep's Objectives.
-                    </Typography>
-                </div>
-                <div className="view-profile-user">
-                    <Typography variant="h4">Sundeep Singh Pardal</Typography>
-                    <List>
-                        <ListItem>Designation</ListItem>
-                        <ListItem>Department</ListItem>
-                        <ListItem>Team</ListItem>
-                    </List>
-                </div>
-                <List className="view-profiles-okrs">
-                    <ListItem>72% Score</ListItem>
-                    <ListItem>5 Objectives</ListItem>
-                    <ListItem>14 Key Results</ListItem>
-                </List>
-                <List className="view-profile-progress">
-                    <ListItem className="notStarted">
-                        <Typography variant="span">3</Typography>
-                        <Typography>Not Started</Typography>
-                    </ListItem>
-                    <ListItem className="atRisk">
-                        <Typography variant="span">3</Typography>
-                        <Typography>At Risk</Typography>
-                    </ListItem>
-                    <ListItem className="lagging">
-                        <Typography variant="span">14</Typography>
-                        <Typography>Lagging</Typography>
-                    </ListItem>
-                    <ListItem className="onTrack">
-                        <Typography variant="span">3</Typography>
-                        <Typography>Completed</Typography>
-                    </ListItem>
-                </List>
-            </div>
-        </div>
-    );
+export default function SearchView(props) {
+	const { currentUser, listOkrResult } = props;
+	const goBack = () => {
+		removeLocalStorageItem('currentUser');
+		props.history.push('/my-goal');
+	};
+
+	const objectiveScore = () => {
+		console.log(listOkrResult.myGoalOkrResponses);
+		return listOkrResult.myGoalOkrResponses.reduce((accumulator, currentValue) => {
+			return accumulator + currentValue.score;
+		}, 0);
+	};
+
+	return (
+		<div className='view-people-info'>
+			{currentUser.imagePath ? (
+				<Avatar alt={getFullName(currentUser)} src={currentUser.imagePath} className='view-people-img' />
+			) : (
+				<Avatar>{getUserName(currentUser)}</Avatar>
+			)}
+			<div className='view-people-details'>
+				<div className='back-to-main'>
+					<Typography>
+						<Link onClick={goBack}>
+							<BackArrow /> Back
+						</Link>{' '}
+						You are watching {currentUser.firstName}'s Objectives.
+					</Typography>
+				</div>
+				<div className='view-profile-user'>
+					<Typography variant='h4'>{getFullName(currentUser)}</Typography>
+					<List>
+						<ListItem>Designation</ListItem>
+						<ListItem>Department</ListItem>
+						<ListItem>Team</ListItem>
+					</List>
+				</div>
+				<List className='view-profiles-okrs'>
+					<ListItem>{Math.round(objectiveScore())}% Score</ListItem>
+					<ListItem>{listOkrResult.okrCount} Objectives</ListItem>
+					<ListItem>{listOkrResult.keyCount} Key Results</ListItem>
+				</List>
+				<List className='view-profile-progress'>
+					<ListItem className='notStarted'>
+						<Typography variant='span'>3</Typography>
+						<Typography>Not Started</Typography>
+					</ListItem>
+					<ListItem className='atRisk'>
+						<Typography variant='span'>3</Typography>
+						<Typography>At Risk</Typography>
+					</ListItem>
+					<ListItem className='lagging'>
+						<Typography variant='span'>14</Typography>
+						<Typography>Lagging</Typography>
+					</ListItem>
+					<ListItem className='onTrack'>
+						<Typography variant='span'>3</Typography>
+						<Typography>Completed</Typography>
+					</ListItem>
+				</List>
+			</div>
+		</div>
+	);
 }

@@ -18,7 +18,6 @@ import { getOkrProgressDetails } from '../../config/utils';
 import NoDataFound from '../Common/NoDataFound';
 import GoalList from '../Common/GoalList';
 import GoalKeys from '../Common/GoalKeys';
-import SearchView from './SearchView';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -50,7 +49,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -64,7 +63,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -414,8 +413,7 @@ export default function MyGoal(props) {
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>
-					<SearchView />
-					{/* <Typography variant='h2'>
+					{/* <SearchView /> <Typography variant='h2'>
 						{
 							<Fragment>
 								{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
@@ -573,8 +571,8 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-								<NoDataFound />
-							)}
+							<NoDataFound />
+						)}
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -585,8 +583,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

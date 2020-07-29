@@ -66,6 +66,12 @@ export const getUserName = ({ firstName, lastName }) => {
 	return firstName ? firstName.slice(2) : null;
 };
 
+export const getFullName = ({ firstName, lastName }) => {
+	if (firstName && lastName) {
+		return `${firstName} ${lastName}`;
+	}
+	return firstName ? firstName : '';
+};
 /**
  * quarter start & end date
  */

@@ -142,7 +142,7 @@ const GlobalSearch = (props) => {
 				query: null,
 				page: 1,
 			});
-			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
+			// setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
 			//	history.push(`${MY_GOAL}?search=true`);
 		}
 	};
@@ -163,7 +163,8 @@ const GlobalSearch = (props) => {
 		} catch (e) {}
 	};
 
-	const changeRoute = (type) => {
+	const changeRoute = (type, option) => {
+		setLocalStorageItem('currentUser', JSON.stringify(option));
 		if (type === 1) {
 			history.push(ALIGNMENT_MAP);
 			props.updateRoute(ALIGNMENT_MAP);
@@ -212,10 +213,10 @@ const GlobalSearch = (props) => {
 									{module === 'global' && (
 										<div className='okr-form-action'>
 											{' '}
-											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(1)}>
+											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(1, option)}>
 												{'Alignment'}
 											</Button>{' '}
-											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(2)}>
+											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(2, option)}>
 												{'Profile'}
 											</Button>
 										</div>
