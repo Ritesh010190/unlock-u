@@ -220,7 +220,6 @@ export const AddObjective = (props) => {
 		e.preventDefault();
 		const { target } = e;
 
-		console.log(checkWordCounter(target.value), target.value);
 		if (name === 'objectiveName' && !checkWordCounter(target.value)) {
 			return false;
 		} else {
@@ -381,7 +380,6 @@ export const AddObjective = (props) => {
 
 		return true;
 	};
-	console.log(_.size(_.words(goal.objectiveName)));
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>

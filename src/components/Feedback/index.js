@@ -85,11 +85,19 @@ const FeedbackMenu = (props) => {
 									)}
 
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
-									{currentUser && userDetail.employeeId !== (currentUser && currentUser.employeeId) && (
+									{currentUser && userDetail.employeeId !== currentUser.employeeId && (
 										<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 									)}
-									{<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
-									<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
+									{!currentUser && <MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
+									{!currentUser ? (
+										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
+									) : (
+										userDetail.employeeId !== currentUser.employeeId && (
+											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+												Request 1:1
+											</MenuItem>
+										)
+									)}
 									<MenuItem>View Alignment map</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
@@ -206,6 +214,19 @@ export default function Feedback(props) {
 		//=== reset feedback data
 	};
 
+	const handlePeopleRequestOneOnOne = (e, type, id, objective, currentUser) => {
+		e.preventDefault();
+		e.stopPropagation();
+		const typeId = type === 'okr' ? 1 : 2;
+		const { employeeId } = currentUser;
+
+		setFeedbackDetail({ typeId, id, employeeId, type: 1 });
+		setOpenAskFeedback(false);
+		setOpenGiveFeedback(false);
+		setModalOpen(true);
+	};
+
+	/** ========= */
 	const handleRequestOnToOne = (e, typeId, id, employeeId, message, type) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -214,6 +235,8 @@ export default function Feedback(props) {
 		setOpenGiveFeedback(false);
 		setModalOpen(true);
 	};
+
+	/** request 1:1 api calling */
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -234,10 +257,12 @@ export default function Feedback(props) {
 		setModalOpen(false);
 	};
 
+	/** open popup for warning */
 	const handleDrawerConfirmation = (event) => {
 		setWarningModalOpen(true);
 	};
 
+	/** open warning popup */
 	const handleWaringCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -262,6 +287,7 @@ export default function Feedback(props) {
 					handleRequestOneOnOne={handleRequestOneOnOne}
 					handleDeleteObjective={handleDeleteObjective}
 					openAddKeyResult={openAddKeyResult}
+					handlePeopleRequestOneOnOne={handlePeopleRequestOneOnOne}
 					objective={objective}
 					isLocked={isLocked}
 					{...props}

@@ -5,7 +5,9 @@ import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
 
 export default function SearchView(props) {
-	const { currentUser, listOkrResult } = props;
+	const { currentUser, listOkrResult, listOkrStatusResult } = props;
+	const { okrStatusDetails } = listOkrStatusResult;
+	console.log(okrStatusDetails);
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
 		props.history.push('/my-goal');
@@ -30,9 +32,9 @@ export default function SearchView(props) {
 		<Fragment>
 			<div className='view-people-info'>
 				{currentUser.imagePath ? (
-					<Avatar onClick={handlAvatarOpen} alt={getFullName(currentUser)} src={currentUser.imagePath} className='view-people-img' />
+					<Avatar alt={getFullName(currentUser)} src={currentUser.imagePath} className='view-people-img' />
 				) : (
-						<Avatar>{getUserName(currentUser)}</Avatar>
+						<Avatar className='view-people-img'>{getUserName(currentUser)}</Avatar>
 					)}
 				<div className='view-people-details'>
 					<div className='back-to-main'>
@@ -46,33 +48,40 @@ export default function SearchView(props) {
 					<div className='view-profile-user'>
 						<Typography variant='h4'>{getFullName(currentUser)}</Typography>
 						<List>
-							<ListItem>Designation</ListItem>
-							<ListItem>Department</ListItem>
-							<ListItem>Team</ListItem>
+							<ListItem>{listOkrResult.designation}</ListItem>
+							<ListItem>{listOkrResult.department}</ListItem>
+							<ListItem>{listOkrResult.team}</ListItem>
 						</List>
 					</div>
 					<List className='view-profiles-okrs'>
-						<ListItem>{Math.round(objectiveScore())}% Score</ListItem>
+						<ListItem>{listOkrResult.avgScore}% Score</ListItem>
 						<ListItem>{listOkrResult.okrCount} Objectives</ListItem>
 						<ListItem>{listOkrResult.keyCount} Key Results</ListItem>
 					</List>
 					<List className='view-profile-progress'>
-						<ListItem className='notStarted'>
-							<Typography variant='span'>3</Typography>
-							<Typography>Not Started</Typography>
-						</ListItem>
-						<ListItem className='atRisk'>
-							<Typography variant='span'>3</Typography>
-							<Typography>At Risk</Typography>
-						</ListItem>
-						<ListItem className='lagging'>
-							<Typography variant='span'>14</Typography>
-							<Typography>Lagging</Typography>
-						</ListItem>
-						<ListItem className='onTrack'>
-							<Typography variant='span'>3</Typography>
-							<Typography>Completed</Typography>
-						</ListItem>
+						{okrStatusDetails &&
+							okrStatusDetails.map((item) => (
+								<ListItem className={item.code}>
+									<Typography variant='span'>{listOkrResult[item.code]}</Typography>
+									<Typography>{item.statusName}</Typography>
+								</ListItem>
+							))}
+						{/**<ListItem className='notStarted'>
+						<Typography variant='span'>3</Typography>
+						<Typography>Not Started</Typography>
+					</ListItem>
+					<ListItem className='atRisk'>
+						<Typography variant='span'>3</Typography>
+						<Typography>At Risk</Typography>
+					</ListItem>
+					<ListItem className='lagging'>
+						<Typography variant='span'>14</Typography>
+						<Typography>Lagging</Typography>
+					</ListItem>
+					<ListItem className='onTrack'>
+						<Typography variant='span'>3</Typography>
+						<Typography>Completed</Typography>
+					</ListItem>**/}
 					</List>
 				</div>
 			</div>
