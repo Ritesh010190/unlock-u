@@ -11,7 +11,7 @@ import {
 	Paper,
 	Typography,
 } from '@material-ui/core';
-import { ProfileIcon, LogOutIcon } from '../../config/svg/ProfileSvg';
+import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName } from '../../config/utils';
 
@@ -70,13 +70,13 @@ export default function MyAccount(props) {
 									</MenuItem>
 									<MenuItem className='admin-btn' onClick={handleClose}>
 										<Link to={'#'} onClick={(e) => e.preventDefault()}>
-											<ProfileIcon />
+											<SwitchToAdmin />
 											<Typography variant='subtitle1'>Switch to Admin</Typography>
 										</Link>
 									</MenuItem>
 									<MenuItem className='user-btn' onClick={handleClose}>
 										<Link to={'#'} onClick={(e) => e.preventDefault()}>
-											<ProfileIcon />
+											<SwitchToAdmin />
 											<Typography variant='subtitle1'>Switch to User</Typography>
 										</Link>
 									</MenuItem>
