@@ -1,6 +1,5 @@
 import React, { Fragment, useState, useRef } from 'react';
 import {
-	Badge,
 	Popper,
 	Grow,
 	Typography,
@@ -62,10 +61,10 @@ export default function OkrFilter(props) {
 
 					{(props.filterCondition.score.filter((item) => item.checked).length > 0 ||
 						props.filterCondition.type.filter((item) => item.checked).length > 0) && (
-							<ListItem className='clear-all'>
-								<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
-							</ListItem>
-						)}
+						<ListItem className='clear-all'>
+							<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
+						</ListItem>
+					)}
 				</List>
 			</div>
 			<Popper

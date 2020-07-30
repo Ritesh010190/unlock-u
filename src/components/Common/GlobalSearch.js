@@ -1,17 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import { AsyncTypeahead, Highlighter } from 'react-bootstrap-typeahead';
-import { Avatar, Typography, ClickAwayListener } from '@material-ui/core';
+import { Avatar, Typography, ClickAwayListener, Button } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
-import { MY_GOAL } from '../../config/app-url';
+import { MY_GOAL, ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 
 const GlobalSearch = (props) => {
+	const { module } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-
 	const history = useHistory();
 	const ref = React.createRef();
 	const [initial, setInitial] = useState({
@@ -122,6 +122,9 @@ const GlobalSearch = (props) => {
 			}
 			setInitial({ ...initial, selected });
 			if (props.module === 'myGoal') {
+				try {
+					ref.current.blur();
+				} catch (e) {}
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -134,22 +137,23 @@ const GlobalSearch = (props) => {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 		} else {
-			ref.current.clear();
-			props.updateRoute(MY_GOAL);
-			setInitial({
-				isLoading: false,
-				options: [],
-				query: null,
-				page: 1,
-			});
-			setLocalStorageItem('currentUser', JSON.stringify(selected[0]));
-			history.push(`${MY_GOAL}?search=true`);
+			try {
+				ref.current.clear();
+				setInitial({
+					isLoading: false,
+					options: [],
+					query: null,
+					page: 1,
+				});
+			} catch (e) {}
 		}
 	};
 
 	const handleClickAway = (e) => {
 		try {
 			if (props.module !== 'feedback' || props.module === 'myGoal' || initial.selected.length === 0) {
+				ref.current.blur();
+
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -160,10 +164,30 @@ const GlobalSearch = (props) => {
 				});
 			}
 			props.updatePage(1);
-		} catch (e) {}
+		} catch (e) { }
 	};
 
-	// 				promptText={<NoRecordFound text={'It seems you need to type'} />}
+	const changeRoute = (type, option) => {
+		setLocalStorageItem('currentUser', JSON.stringify(option));
+		try {
+			console.log(ref.current);
+			ref.current.blur();
+			setInitial({
+				isLoading: false,
+				options: [],
+				query: null,
+				page: 1,
+			});
+		} catch (e) {}
+		if (type === 1) {
+			history.push(ALIGNMENT_MAP);
+			props.updateRoute(ALIGNMENT_MAP);
+		} else if (type === 2) {
+			history.push(USER_VIEW);
+			props.updateRoute(USER_VIEW);
+			ref.current.clear();
+		}
+	};
 
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
@@ -184,7 +208,6 @@ const GlobalSearch = (props) => {
 				emptyLabel={<NoRecordFound text={''} />}
 				labelKey={(option) => `${option.firstName} ${option.lastName}`}
 				renderMenuItemChildren={(option, props) => {
-					console.log(option);
 					if (option.length === 0) {
 						return null;
 					}
@@ -195,12 +218,25 @@ const GlobalSearch = (props) => {
 									{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 								</div>
 								<div className='search-user-info'>
-									<Typography key={option.employeeId}>
-										<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
-									</Typography>
-									<Typography variant='body2' color='textSecondary'>
-										{option.employeeId}
-									</Typography>
+									<div className="user-info">
+										<Typography key={option.employeeId}>
+											<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+										</Typography>
+										<Typography variant='body2' color='textSecondary'>
+											{option.employeeId}
+										</Typography>
+									</div>
+									{module === 'global' && (
+										<div className='search-action'>
+											{' '}
+											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(1, option)}>
+												{'Alignment'}
+											</Button>{' '}
+											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(2, option)}>
+												{'Profile'}
+											</Button>
+										</div>
+									)}
 								</div>
 							</div>
 						</Fragment>

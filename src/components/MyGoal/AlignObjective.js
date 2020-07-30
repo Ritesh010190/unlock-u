@@ -18,15 +18,13 @@ import {
 	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-
 import GlobalSearch from '../Common/GlobalSearch';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
-import { getQuarterStartEnd, getMonthDate, createUUID } from '../../config/utils';
+import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
-import { getLocalStorageItem } from '../../services/StorageService';
 import AlertDialog from '../Common/Dialog';
 import { TipsIcon } from '../../config/svg/MyGoalSvg';
 import noFound from '../../images/no-found.svg';
@@ -35,146 +33,24 @@ import LoadSkeleton from '../Common/LoadSkeleton';
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 
-	const { handleDrawerClose, alignGoalsStatus } = props;
+	const {
+		handleDrawerClose,
+		alignGoalsStatus,
+		goalList,
+		handleChange,
+		cycleId,
+		selectedYear,
+		alignToObjective,
+		updateExpandOption,
+		findAllCheckedValues,
+		setGoalList,
+	} = props;
 	const [okrLink, setOkrLink] = useState('alignObjective');
-	const [loader, setLoader] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
+	const [loader, setLoader] = useState(false);
 
-	let { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
-	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const uuid = createUUID();
-	const handleLinkChange = (event) => {
-		props.openDrawer(event, event.target.value); /*  */
-		setOkrLink(event.target.value);
-	};
 
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-
-	const findAllCheckedValues = () => {
-		const checkedObjective = [
-			...goalList
-				.filter((item) => item.checked === true)
-				.map((obj) => {
-					obj.importedId = obj.goalObjectiveId;
-					obj.importedType = 1;
-
-					obj.goalObjectiveId = 0;
-					obj.objectiveCycleId = cycleId;
-					obj.employeeId = userDetail.employeeId;
-					obj.contributors = [];
-					obj.year = currentYear;
-					obj.score = 0;
-					obj.myGoalsDetails = obj.myGoalsDetails
-						.filter((goal) => goal.checked === true)
-						.map((item) => {
-							item.importedId = item.goalKeyId;
-							item.importedType = 2;
-							item.goalKeyId = 0;
-							item.contributors = [];
-							return item;
-						});
-					return obj;
-				}),
-		];
-		// let checkedKeys = [];
-		// goalList.forEach((item) => {
-		// 	if (item.checked === false) {
-		// 		checkedKeys = [
-		// 			...checkedKeys,
-		// 			...item.myGoalsDetails
-		// 				.filter((goal) => goal.checked === true)
-		// 				.map((obj) => {
-		// 					obj.importedType = 2;
-		// 					obj.importedId = obj.goalKeyId;
-		// 					obj.objectiveCycleId = cycleId;
-		// 					obj.year = currentYear;
-		// 					obj.goalObjectiveId = 0;
-		// 					obj.employeeId = userDetail.employeeId;
-		// 					obj.objectiveName = obj.keyDescription;
-		// 					obj.objectiveDescription = '';
-		// 					obj.myGoalsDetails = [];
-		// 					obj.contributors = [];
-		// 					obj.startDate = item.startDate;
-		// 					obj.endDate = obj.dueDate;
-		// 					obj.score = 0;
-		// 					delete obj['goalKeyId'];
-		// 					delete obj['keyDescription'];
-		// 					return obj;
-		// 				}),
-		// 		];
-		// 	}
-		// });
-
-		return checkedObjective;
-	};
-
-	const alignToObjective = (e, type, id, objective) => {
-		const { target } = e;
-		const isCheck = target.checked && target.checked ? true : false;
-		const updatedList = goalList.map((obj) => {
-			if (type === 'okr') {
-				if (obj.goalObjectiveId === id) {
-					obj.checked = isCheck;
-					obj.myGoalsDetails = [
-						...obj.myGoalsDetails.map((keys) => {
-							keys.checked = isCheck;
-							return keys;
-						}),
-					];
-				}
-			} else if (type === 'kr') {
-				if (objective.goalObjectiveId === obj.goalObjectiveId) {
-					obj.myGoalsDetails = [
-						...obj.myGoalsDetails.map((keys) => {
-							if (keys.goalKeyId === id) {
-								keys.checked = isCheck;
-							}
-							return keys;
-						}),
-					];
-					const checkedLength = obj.myGoalsDetails.filter((keys) => keys.checked === true);
-					if (checkedLength.length === 0) {
-						obj.checked = false;
-					} else {
-						obj.checked = true;
-					}
-				}
-			}
-			return obj;
-		});
-		setGoalList([...updatedList]);
-	};
-
-	const resetData = () => {
-		// will work
-		setGoalList([]);
-		setSelected([]);
-	};
-
-	const [checkSaveType, setCheckSaveType] = useState(1);
-	const submitRequest = (e, type) => {
-		e.preventDefault();
-		const dataToBeSave = findAllCheckedValues();
-		if (dataToBeSave) {
-			setLoader(true);
-			setCheckSaveType(type);
-			props.alignMyGoals(dataToBeSave);
-		}
-	};
-	const [selected, setSelected] = useState([]);
-	const onSelectedUser = (selected) => {
-		if (selected.length > 0) {
-			setLoader(true);
-
-			setSelected(selected);
-			const empId = selected[0].employeeId;
-			const data = `empId=${empId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getAlignObjective(data);
-		}
-	};
-
-	const [goalList, setGoalList] = useState([]);
 	useEffect(() => {
 		if (props.listAlignOkrSuccess) {
 			setLoader(false);
@@ -185,29 +61,49 @@ export const AlignObjective = (props) => {
 		}
 	}, [props.listAlignOkrSuccess]);
 
-	const handleChange = (e, goal) => {
-		e.preventDefault();
-		const updatedList = goalList.map((item) => {
-			if (item.goalObjectiveId === goal.goalObjectiveId) {
-				if (item.expand) {
-					item.expand = false;
-				} else {
-					item.expand = true;
-				}
-			}
-			return item;
-		});
-		setGoalList(updatedList);
+	const handleLinkChange = (event) => {
+		props.openDrawer(event, event.target.value); /*  */
+		setOkrLink(event.target.value);
 	};
 
-	const updateExpandOption = (isExpand) => {
-		return (
-			props.listAlignOkrResult.myGoalOkrResponses &&
-			props.listAlignOkrResult.myGoalOkrResponses.map((item) => {
-				item.expand = isExpand;
-				return item;
-			})
-		);
+	const findValues = () => {
+		return findAllCheckedValues(goalList, 1);
+	};
+
+	const [checkSaveType, setCheckSaveType] = useState(1);
+	const submitRequest = (e, type) => {
+		e.preventDefault();
+		const dataToBeSave = findValues();
+		if (dataToBeSave) {
+			setLoader(true);
+			setCheckSaveType(type);
+			props.alignMyGoals(dataToBeSave);
+		}
+	};
+
+	const resetData = () => {
+		// will work
+		setGoalList([]);
+		setSelected([]);
+	};
+
+	const getAlignObjective = (e, type, id, objective) => {
+		const { target } = e;
+		const isCheck = target.checked && target.checked ? true : false;
+		const updatedList = alignToObjective(e, type, id, objective, isCheck);
+		setGoalList([...updatedList]);
+	};
+
+	const [selected, setSelected] = useState([]);
+	const onSelectedUser = (selected) => {
+		if (selected.length > 0) {
+			setLoader(true);
+
+			setSelected(selected);
+			const empId = selected[0].employeeId;
+			const data = `empId=${empId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getAlignObjective(data);
+		}
 	};
 
 	useEffect(() => {
@@ -288,7 +184,7 @@ export const AlignObjective = (props) => {
 																	<Checkbox
 																		disabled={okr.isObjectiveDisabled === true}
 																		checked={okr.checked ? true : false}
-																		onChange={(e) => alignToObjective(e, 'okr', okr.goalObjectiveId, okr)}
+																		onChange={(e) => getAlignObjective(e, 'okr', okr.goalObjectiveId, okr)}
 																		color='primary'
 																		value={okr.goalObjectiveId}
 																	/>
@@ -302,17 +198,23 @@ export const AlignObjective = (props) => {
 																<Typography variant='body2' component='span'>
 																	{props.type === 2 ? '' : ''}
 																</Typography>
-																<Tooltip
-																	title={okr.objectiveName.length > 120 ? okr.objectiveName : ''}
-																	arrow
-																	placement='bottom-start'
+																<Box
+																	style={{
+																		overflow: 'hidden',
+																		textOverflow: 'ellipsis',
+																		display: '-webkit-box',
+																		WebkitLineClamp: 2,
+																		WebkitBoxOrient: 'vertical',
+																	}}
 																>
-																	<Typography>
-																		{okr.objectiveName.length > 120
-																			? `${okr.objectiveName.slice(0, 120)}...`
-																			: okr.objectiveName}
-																	</Typography>
-																</Tooltip>
+																	<Tooltip
+																		title={okr.objectiveName.length > 120 ? okr.objectiveName : ''}
+																		arrow
+																		placement='bottom-start'
+																	>
+																		<Typography>{okr.objectiveName}</Typography>
+																	</Tooltip>
+																</Box>
 															</div>
 															<div className='okr-keys'>
 																<Fragment>
@@ -359,7 +261,7 @@ export const AlignObjective = (props) => {
 																					<Checkbox
 																						disabled={item.isKeyDisabled === true}
 																						checked={item.checked ? true : false}
-																						onChange={(e) => alignToObjective(e, 'kr', item.goalKeyId, okr)}
+																						onChange={(e) => getAlignObjective(e, 'kr', item.goalKeyId, okr)}
 																						color='primary'
 																						value={item.goalKeyId}
 																					/>
@@ -368,20 +270,26 @@ export const AlignObjective = (props) => {
 																			/>
 																		</Tooltip>
 																		<div className='import-key-details'>
-																			<Tooltip
-																				title={
-																					item.keyDescription && item.keyDescription.length > 130
-																						? item.keyDescription
-																						: ''
-																				}
-																				arrow
+																			<Box
+																				style={{
+																					overflow: 'hidden',
+																					textOverflow: 'ellipsis',
+																					display: '-webkit-box',
+																					WebkitLineClamp: 2,
+																					WebkitBoxOrient: 'vertical',
+																				}}
 																			>
-																				<Typography>
-																					{item.keyDescription && item.keyDescription.length > 130
-																						? `${item.keyDescription.slice(0, 130)}...`
-																						: item.keyDescription}
-																				</Typography>
-																			</Tooltip>
+																				<Tooltip
+																					title={
+																						item.keyDescription && item.keyDescription.length > 130
+																							? item.keyDescription
+																							: ''
+																					}
+																					arrow
+																				>
+																					<Typography>{item.keyDescription}</Typography>
+																				</Tooltip>
+																			</Box>
 																			<div class='contributors'>
 																				<Contributors type='align' contributors={item.selectedUser} />
 																			</div>

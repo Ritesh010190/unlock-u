@@ -22,11 +22,12 @@ import {
 	DownArrowIcon,
 	LockIcon,
 } from '../../config/svg/MyGoalSvg';
-import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
-import { ImportObjective } from './ImportObjective';
 import OkrFilter from './OkrFilter';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
+import CommonAlign from './CommonAlign';
+import SearchView from './SearchView';
+import MainHeaderView from './MainHeaderView';
 
 const OkrItemLists = (props) => {
 	return (
@@ -160,57 +161,35 @@ export default function MyGoalHead(props) {
 		});
 	};
 
+	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+
 	return (
 		<Fragment>
 			{listOkrSuccess && (
 				<div className={getClass()}>
-					{listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0 && (
-						<div className='goal-head-info'>
-							<Fragment>
-								<div className='goal-head-title'>
-									<Typography variant='h2'>My Goals</Typography>
-									<List className=''>
-										<ListItem>
-											<ListItemText>
-												<Typography>
-													Objectives <span>{listOkrResult.okrCount}</span>
-												</Typography>
-											</ListItemText>
-										</ListItem>
-										<ListItem>
-											<ListItemText>
-												<Typography>
-													Key Results <span>{listOkrResult.keyCount}</span>
-												</Typography>
-											</ListItemText>
-										</ListItem>
-									</List>
-								</div>
-								<div className='goal-head-link'>
-									<Link onClick={props.expandAllObjective}>
-										{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
-									</Link>
-									<OkrFilter
-										{...props}
-										clearAllFilter={props.clearAllFilter}
-										uncheckFilterCondition={props.uncheckFilterCondition}
-										filterCondition={props.filterCondition}
-										filterList={props.filterList}
-									/>
-								</div>
-							</Fragment>
-						</div>
+					{listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0 && !currentUser ? (
+						<MainHeaderView
+							{...props}
+							currentUser={currentUser}
+							listOkrResult={listOkrResult}
+							clearAllFilter={props.clearAllFilter}
+							uncheckFilterCondition={props.uncheckFilterCondition}
+							filterCondition={props.filterCondition}
+							filterList={props.filterList}
+						/>
+					) : (
+						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}
 					<div className='goal-head-action'>
-						{listOkrResult.isLocked && (
-							<Button className='download-btn' onClick={sendUnlockRequest}>
-								<LockIcon />
-							</Button>
-						)}
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button>
-						{!listOkrResult.isLocked && (
+						{(listOkrResult.isLocked || currentUser) && (
+							<Button disabled={currentUser ? true : false} className='download-btn' onClick={sendUnlockRequest}>
+								<LockIcon />
+							</Button>
+						)}
+						{!listOkrResult.isLocked && !currentUser && (
 							<Button
 								aria-describedby={id}
 								className={open ? 'add-btn active' : 'add-btn'}
@@ -221,6 +200,7 @@ export default function MyGoalHead(props) {
 								<AddIcon />
 							</Button>
 						)}
+
 						<Popper
 							className='my-goal-actions'
 							id={id}
@@ -242,11 +222,12 @@ export default function MyGoalHead(props) {
 			)}
 
 			{drawer.alignObjective && (
-				<AlignObjective
+				<CommonAlign
 					fetchOkr={props.fetchOkr}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
 					{...props}
+					isAlign={true}
 				/>
 			)}
 			{drawer.createObjective && (
@@ -260,11 +241,12 @@ export default function MyGoalHead(props) {
 				/>
 			)}
 			{drawer.importObjective && (
-				<ImportObjective
+				<CommonAlign
 					fetchOkr={props.fetchOkr}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
 					{...props}
+					isAlign={false}
 				/>
 			)}
 		</Fragment>

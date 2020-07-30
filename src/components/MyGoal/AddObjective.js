@@ -15,6 +15,7 @@ import {
 	FormControlLabel,
 	Checkbox,
 } from '@material-ui/core';
+import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -208,10 +209,22 @@ export const AddObjective = (props) => {
 		return true;
 	};
 
+	const checkWordCounter = (value) => {
+		if (_.size(_.words(value.trim())) >= 35) {
+			return false;
+		}
+		return true;
+	};
+
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-		setGoal({ ...goal, [name]: target.value });
+
+		if (name === 'objectiveName' && !checkWordCounter(target.value)) {
+			return false;
+		} else {
+			setGoal({ ...goal, [name]: target.value });
+		}
 	};
 
 	const handleCheckChange = (event) => {
@@ -239,7 +252,7 @@ export const AddObjective = (props) => {
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 	};
 
-	const updateKeyDetail = (value, name) => {
+	const updateKeyDetail = (value, name, keyToRemove) => {
 		const updatedList = goal.myGoalsDetails.map((item) => {
 			if (item.goalKeyId === addKey.id) {
 				item[name] = value;
@@ -247,11 +260,24 @@ export const AddObjective = (props) => {
 			return item;
 		});
 		if (name === 'contributors') {
-			setGoal({
-				...goal,
-				contributors: [...new Set([...goal.contributors, ...value])],
-				myGoalsDetails: updatedList,
-			});
+			if (keyToRemove) {
+				const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
+					detail.contributors.find((item) => item === keyToRemove)
+				);
+				if (!ifExistInMyGoal) {
+					setGoal({
+						...goal,
+						contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+						myGoalsDetails: updatedList,
+					});
+				}
+			} else {
+				setGoal({
+					...goal,
+					contributors: [...new Set([...goal.contributors, ...value])],
+					myGoalsDetails: updatedList,
+				});
+			}
 		} else {
 			setGoal({ ...goal, myGoalsDetails: updatedList });
 		}
@@ -354,8 +380,6 @@ export const AddObjective = (props) => {
 
 		return true;
 	};
-	console.log(addKey, goal);
-
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -446,7 +470,9 @@ export const AddObjective = (props) => {
 													Objective Cycle
 												</InputLabel>
 												<ButtonGroup color='primary' aria-label='outlined primary button group'>
-													<Button className='active-cycle'>Quarterly</Button>
+													<Button className='active-cycle' disabled>
+														Quarterly
+													</Button>
 												</ButtonGroup>
 											</FormControl>
 											<div className='due-date'>
@@ -572,7 +598,7 @@ export const AddObjective = (props) => {
 			</Drawer>
 			{modalOpen && (
 				<AlertDialog
-					module='mygoal'
+					module='myGoal'
 					message={'You have unsaved items. Are you sure you want cancel it?'}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}

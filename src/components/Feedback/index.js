@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useRef, useEffect } from 'react';
-import { useSnackbar } from 'notistack';
 import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/MyGoalSvg';
 import AskFeedback from '../Feedback/AskFeedback';
@@ -9,6 +8,7 @@ import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { createUUID } from '../../config/utils';
+import { ALIGNMENT_MAP } from '../../config/app-url';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
@@ -86,12 +86,20 @@ const FeedbackMenu = (props) => {
 									)}
 
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
-									{currentUser && userDetail.employeeId !== (currentUser && currentUser.employeeId) && (
+									{currentUser && userDetail.employeeId !== currentUser.employeeId && (
 										<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 									)}
-									{<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
-									<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
-									<MenuItem>View Alignment map</MenuItem>
+									{!currentUser && <MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
+									{!currentUser ? (
+										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
+									) : (
+										userDetail.employeeId !== currentUser.employeeId && (
+											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+												Request 1:1
+											</MenuItem>
+										)
+									)}
+									<MenuItem onClick={(e) => props.handleAlignmentMap(e)}>View Alignment map</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
@@ -138,7 +146,6 @@ export default function Feedback(props) {
 
 	useEffect(() => {
 		if (showGiveFeedback && parseInt(showGiveFeedback) === 1) {
-			console.log(showGiveFeedback, 'showGiveFeedback');
 			handleGiveFeedback();
 		} else if (showGiveFeedback && parseInt(showGiveFeedback) === 2) {
 			handleViewFeedback();
@@ -148,6 +155,11 @@ export default function Feedback(props) {
 	const handleClose = () => {
 		//	resetNotificationData();
 		//===
+	};
+
+	const handleAlignmentMap = (e) => {
+		props.updateRoute(ALIGNMENT_MAP);
+		props.history.push(ALIGNMENT_MAP);
 	};
 
 	const handleAskFeedback = (e) => {
@@ -208,6 +220,19 @@ export default function Feedback(props) {
 		//=== reset feedback data
 	};
 
+	const handlePeopleRequestOneOnOne = (e, type, id, objective, currentUser) => {
+		e.preventDefault();
+		e.stopPropagation();
+		const typeId = type === 'okr' ? 1 : 2;
+		const { employeeId } = currentUser;
+
+		setFeedbackDetail({ typeId, id, employeeId, type: 1 });
+		setOpenAskFeedback(false);
+		setOpenGiveFeedback(false);
+		setModalOpen(true);
+	};
+
+	/** ========= */
 	const handleRequestOnToOne = (e, typeId, id, employeeId, message, type) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -216,6 +241,8 @@ export default function Feedback(props) {
 		setOpenGiveFeedback(false);
 		setModalOpen(true);
 	};
+
+	/** request 1:1 api calling */
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -236,10 +263,12 @@ export default function Feedback(props) {
 		setModalOpen(false);
 	};
 
+	/** open popup for warning */
 	const handleDrawerConfirmation = (event) => {
 		setWarningModalOpen(true);
 	};
 
+	/** open warning popup */
 	const handleWaringCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -264,6 +293,8 @@ export default function Feedback(props) {
 					handleRequestOneOnOne={handleRequestOneOnOne}
 					handleDeleteObjective={handleDeleteObjective}
 					openAddKeyResult={openAddKeyResult}
+					handlePeopleRequestOneOnOne={handlePeopleRequestOneOnOne}
+					handleAlignmentMap={handleAlignmentMap}
 					objective={objective}
 					isLocked={isLocked}
 					{...props}

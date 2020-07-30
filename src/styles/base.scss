@@ -176,11 +176,14 @@ body {
     color: $color3;
     font-weight: 300;
   }
-
   .MuiTypography-subtitle1 {
     font-size: $textSize3;
     color: $color3;
     font-weight: 400;
+  }
+  .MuiTooltip-tooltip{
+    font-size: $textSize2;
+    padding:0.75em;
   }
   .MuiPickersCalendarHeader-dayLabel{
     color: $color2;
@@ -491,5 +494,4 @@ z-index: 9999 !important;
 
 .MuiTooltip-popper {
 z-index: 9999 !important;
-
 }
