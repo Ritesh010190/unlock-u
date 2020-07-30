@@ -68,18 +68,23 @@ export default function MyAccount(props) {
 											<Typography variant='subtitle1'>Profile</Typography>
 										</Link>
 									</MenuItem>
-									<MenuItem className='admin-btn' onClick={handleClose}>
-										<Link to={'#'} onClick={(e) => props.switchUser(e, 'admin')}>
-											<SwitchToAdmin />
-											<Typography variant='subtitle1'>Switch to Admin</Typography>
-										</Link>
-									</MenuItem>
-									<MenuItem className='user-btn' onClick={handleClose}>
-										<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
-											<SwitchToAdmin />
-											<Typography variant='subtitle1'>Switch to User</Typography>
-										</Link>
-									</MenuItem>
+									{ props.loginAs === 'admin' ? (
+										<MenuItem className='user-btn' onClick={handleClose}>
+											<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
+												<SwitchToAdmin />
+												<Typography variant='subtitle1'>Switch to User</Typography>
+											</Link>
+										</MenuItem>
+									) : (
+										<MenuItem className='admin-btn' onClick={handleClose}>
+											<Link to={'#'} onClick={(e) => props.switchUser(e, 'admin')}>
+												<SwitchToAdmin />
+												<Typography variant='subtitle1'>Switch to Admin</Typography>
+											</Link>
+										</MenuItem>
+									)
+									}
+									
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogOutIcon />
 										<Typography variant='subtitle1'>Logout</Typography>
