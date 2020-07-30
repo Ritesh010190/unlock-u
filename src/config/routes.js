@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Route, Redirect } from 'react-router';
 import { Switch } from 'react-router-dom';
 import SignIn from '../containers/SignIn';
@@ -8,15 +8,28 @@ import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
 import People from '../containers/People';
 import Organization from '../containers/Organization';
-import { getLocalStorageItem } from '../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export default function AppRoutes(props) {
+
+	const [loginAs, setLoginAs] = useState(getLocalStorageItem('LoginAs'));
+	const switchUser = (e, type) => {
+		e.preventDefault();
+		if (type === 'admin') {
+			setLocalStorageItem('LoginAs', 'admin');
+			setLoginAs('admin');
+		} else if (type === 'user') {
+			setLocalStorageItem('LoginAs', 'user');
+			setLoginAs('user');
+		}
+	}
+
 	/** render route with header */
 	const RenderRoute = (props) => {
 		return (
 			<Fragment>
-				<div className='wrapper'>
-					<Header {...props} />
+				<div className={loginAs === 'admin' ? 'admin wrapper' : 'user wrapper'}>
+					<Header {...props} switchUser={switchUser} loginAs={loginAs}/>
 					<main role='main' className='main-wrapper'>
 						{props.children}
 					</main>
