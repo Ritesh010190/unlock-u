@@ -1,11 +1,14 @@
 import React from 'react';
 import { Typography } from '@material-ui/core';
+import MainHead from './MainHead';
+import OkrObjective from './OkrObjective';
 
 export default function People() {
 	return (
 		<div className="top-heading-area">
-			<Typography variant="h2">People</Typography>
-			<Typography>Coming soon...</Typography>
+			<MainHead />
+			<Typography className="objective-info">The people you are contributing to and all the people who are contributing to your Objectives</Typography>
+			<OkrObjective />
 		</div>
 	);
 }
