@@ -1,35 +1,146 @@
 import React from 'react'
-import { Card, CardHeader, Avatar, IconButton, CardMedia, CardContent, Typography } from '@material-ui/core';
+import { Card, CardHeader, Avatar, IconButton, CardMedia, CardContent, Typography, Button } from '@material-ui/core';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import UserImg from '../../images/user-img.png';
+import { CurveLine1 } from '../../config/svg/CurveLine';
 
 export default function OkrObjective() {
     return (
         <div className='objective-info'>
-            <Card className='objective-info-card'>
-                <CardHeader
-                    action={
-                    <IconButton aria-label="settings" className='more-action-btn'>
-                        <MoreVertIcon />
-                    </IconButton>
-                    }
-                />
-                <CardContent>
-                    
-                    <Avatar aria-label="recipe" className='user-img' >
-                        <img src={UserImg} alt="user-image" />
-                    </Avatar>
-                    <div className='user-detail'>
-                        <Typography variant='h3'>Scott Margason</Typography>
-                        <Typography variant='body'>Designation</Typography>
-                        <Typography variant='body'>Department Name</Typography>
-                    </div>
-                    <Typography variant="body2" color="textSecondary" component="p">
-                    This impressive paella is a perfect party dish and a fun meal to cook together with your
-                    guests. Add 1 cup of frozen peas along with the mussels, if you like.
-                    </Typography>
-                </CardContent>
-            </Card>
+            <div className='objective-info-inner'>
+                <Card className='objective-info-inner-card'>
+                    <CardHeader
+                        action={
+                        <IconButton aria-label="settings" className='more-action-btn'>
+                            <MoreVertIcon />
+                        </IconButton>
+                        }
+                    />
+                    <CardContent className='card-content'>
+                        
+                        <Avatar aria-label="recipe" className='user-img' >
+                            <img src={UserImg} alt="user-image" />
+                        </Avatar>
+                        <div className='user-detail'>
+                            <Typography variant='h3'>Scott Margason</Typography>
+                            <Typography variant='body'>Designation</Typography>
+                            <Typography variant='body'>Department Name</Typography>
+                        </div>
+                        <Button  className='result-btn' > 1 Objectives, 2 Key Results </Button>
+                    </CardContent>
+                </Card>
+                <Card className='objective-info-inner-card'>
+                    <CardHeader
+                        action={
+                        <IconButton aria-label="settings" className='more-action-btn'>
+                            <MoreVertIcon />
+                        </IconButton>
+                        }
+                    />
+                    <CardContent className='card-content'>
+                        
+                        <Avatar aria-label="recipe" className='user-img' >
+                            <img src={UserImg} alt="user-image" />
+                        </Avatar>
+                        <div className='user-detail'>
+                            <Typography variant='h3'>Scott Margason</Typography>
+                            <Typography variant='body'>Designation</Typography>
+                            <Typography variant='body'>Department Name</Typography>
+                        </div>
+                        <Button  className='result-btn' > 1 Objectives, 2 Key Results </Button>
+                    </CardContent>
+                </Card>
+                <Card className='objective-info-inner-card'>
+                    <CardHeader
+                        action={
+                        <IconButton aria-label="settings" className='more-action-btn'>
+                            <MoreVertIcon />
+                        </IconButton>
+                        }
+                    />
+                    <CardContent className='card-content'>
+                        
+                        <Avatar aria-label="recipe" className='user-img' >
+                            <img src={UserImg} alt="user-image" />
+                        </Avatar>
+                        <div className='user-detail'>
+                            <Typography variant='h3'>Scott Margason</Typography>
+                            <Typography variant='body'>Designation</Typography>
+                            <Typography variant='body'>Department Name</Typography>
+                        </div>
+                        <Button  className='result-btn' > 1 Objectives, 2 Key Results </Button>
+                    </CardContent>
+                </Card>
+            </div>
+            {/* <CurveLine1 /> */}
+            <img src={UserImg} className='people-user-img' alt='user-img' />
+            
+
+            <div className='objective-info-inner'>
+                <Card className='objective-info-inner-card'>
+                    <CardHeader
+                        action={
+                        <IconButton aria-label="settings" className='more-action-btn'>
+                            <MoreVertIcon />
+                        </IconButton>
+                        }
+                    />
+                    <CardContent className='card-content'>
+                        
+                        <Avatar aria-label="recipe" className='user-img' >
+                            <img src={UserImg} alt="user-image" />
+                        </Avatar>
+                        <div className='user-detail'>
+                            <Typography variant='h3'>Scott Margason</Typography>
+                            <Typography variant='body'>Designation</Typography>
+                            <Typography variant='body'>Department Name</Typography>
+                        </div>
+                        <Button  className='result-btn' > 1 Objectives, 2 Key Results </Button>
+                    </CardContent>
+                </Card>
+                <Card className='objective-info-inner-card'>
+                    <CardHeader
+                        action={
+                        <IconButton aria-label="settings" className='more-action-btn'>
+                            <MoreVertIcon />
+                        </IconButton>
+                        }
+                    />
+                    <CardContent className='card-content'>
+                        
+                        <Avatar aria-label="recipe" className='user-img' >
+                            <img src={UserImg} alt="user-image" />
+                        </Avatar>
+                        <div className='user-detail'>
+                            <Typography variant='h3'>Scott Margason</Typography>
+                            <Typography variant='body'>Designation</Typography>
+                            <Typography variant='body'>Department Name</Typography>
+                        </div>
+                        <Button  className='result-btn' > 1 Objectives, 2 Key Results </Button>
+                    </CardContent>
+                </Card>
+                <Card className='objective-info-inner-card'>
+                    <CardHeader
+                        action={
+                        <IconButton aria-label="settings" className='more-action-btn'>
+                            <MoreVertIcon />
+                        </IconButton>
+                        }
+                    />
+                    <CardContent className='card-content'>
+                        
+                        <Avatar aria-label="recipe" className='user-img' >
+                            <img src={UserImg} alt="user-image" />
+                        </Avatar>
+                        <div className='user-detail'>
+                            <Typography variant='h3'>Scott Margason</Typography>
+                            <Typography variant='body'>Designation</Typography>
+                            <Typography variant='body'>Department Name</Typography>
+                        </div>
+                        <Button  className='result-btn' > 1 Objectives, 2 Key Results </Button>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
     )
 }

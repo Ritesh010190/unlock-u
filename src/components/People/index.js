@@ -2,6 +2,7 @@ import React from 'react';
 import { Typography } from '@material-ui/core';
 import MainHead from './MainHead';
 import OkrObjective from './OkrObjective';
+import UserImg from '../../images/user-img.png';
 
 export default function People() {
 	return (

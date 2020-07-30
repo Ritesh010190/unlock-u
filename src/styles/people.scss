@@ -81,38 +81,68 @@
 }
 
 .objective-info {
-    margin: 5em;
+    margin: 3em 5em;
 
-    .objective-info-card {
-        max-width: 23em;
+    .objective-info-inner {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 4em;
 
-        .more-action-btn {
-            padding: 0;
-        }
-        .user-img {
-            display: inline-block;
-        }
-        .user-detail {
-            display: inline-block;
-            padding: .4em 0 .5em 1em;
-            vertical-align: top;
-
-            h3 {
-                font-size: $textSize1;
-                color: $color3;
-                font-weight: 500;  
-                padding-bottom: 0.5em;
+        .objective-info-inner-card {
+            max-width: 23em;
+    
+            .more-action-btn {
+                padding: 0;
             }
-            span {
-                font-size: $textSize2;
-                color: $color3;
-                display: block;
-                margin-bottom: .5em;
+            .user-img {
+                display: inline-block;
+            }
+            .user-detail {
+                display: inline-block;
+                padding: .4em 0 .5em 1em;
+                vertical-align: top;
+    
+                h3 {
+                    font-size: $textSize1;
+                    color: $color3;
+                    font-weight: 500;  
+                    padding-bottom: 0.5em;
+                }
+                span {
+                    font-size: $textSize2;
+                    color: $color3;
+                    display: block;
+                    margin-bottom: .5em;
+                }
+            }
+            .MuiCardHeader-root {
+                padding: 1em .5em 0 0;
+            }
+            .card-content {
+                margin-top: -1.65em;
+                padding-bottom: 16px;
+
+                .result-btn {
+                    margin-top: 3em;
+                    background: $color1Light1;
+                    border-radius: 5px;
+                    font-size: 12px;
+                    color: $color1;
+                    text-transform: none;
+                    padding: 4px 15px;
+                }
             }
         }
-        .MuiCardHeader-root {
-            padding: 16px 16px 0 0;
-        }
+    }
+    .people-user-img {
+        width: 150px;
+        height: 150px;
+        display: block;
+        margin: auto;
+        margin-top: 10em;
+        margin-bottom: 10em;
     }
     
 }
+
+
