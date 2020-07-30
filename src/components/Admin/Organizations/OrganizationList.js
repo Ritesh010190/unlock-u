@@ -19,7 +19,7 @@ export default function OrganizationList(props) {
 
 	return (
 		<Fragment>
-			<OrganizationChart datasource={listOrgResult} />;
+			<OrganizationChart dataSource={listOrgResult} />;
 		</Fragment>
 	);
 }

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { dragNodeService, selectNodeService } from './service';
 import './node.css';
@@ -236,7 +236,7 @@ const ChartNode = ({
 				{NodeTemplate ? (
 					<NodeTemplate nodeData={datasource} />
 				) : (
-					<>
+					<Fragment>
 						<div className='oc-heading'>
 							{datasource.relationship && datasource.relationship.charAt(2) === '1' && (
 								<i className='oci oci-leader oc-symbol' />
@@ -244,7 +244,7 @@ const ChartNode = ({
 							{datasource.name}
 						</div>
 						<div className='oc-content'>{datasource.title}</div>
-					</>
+					</Fragment>
 				)}
 				{collapsible && datasource.relationship && datasource.relationship.charAt(0) === '1' && (
 					<i
@@ -255,7 +255,7 @@ const ChartNode = ({
 					/>
 				)}
 				{collapsible && datasource.relationship && datasource.relationship.charAt(1) === '1' && (
-					<>
+					<Fragment>
 						<i
 							className={`oc-edge horizontalEdge rightEdge oci ${
 								rightEdgeExpanded === undefined ? '' : rightEdgeExpanded ? 'oci-chevron-left' : 'oci-chevron-right'
@@ -268,7 +268,7 @@ const ChartNode = ({
 							}`}
 							onClick={hEdgeClickHandler}
 						/>
-					</>
+					</Fragment>
 				)}
 				{collapsible && datasource.relationship && datasource.relationship.charAt(2) === '1' && (
 					<i

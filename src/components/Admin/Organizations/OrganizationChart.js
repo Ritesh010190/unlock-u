@@ -53,35 +53,65 @@ const useStyles = makeStyles((theme) => ({
 	},
 }));
 
-const OrganizationChart = () => {
+const OrganizationChart = (props) => {
+	const { dataSource } = props;
 	const orgchart = useRef();
-	const datasource = {
-		id: 'n1',
-		name: 'IP',
-		title: 'InfoPro Learning',
-		children: [
-			{ id: 'n2', name: 'DP', title: 'Department One' },
-			{
-				id: 'n3',
-				name: 'D',
-				title: 'Department Two',
-				children: [
-					{ id: 'n4', name: 'T', title: 'Team One' },
-					{
-						id: 'n5',
-						name: 'T',
-						title: 'Team Two',
-					},
-				],
-			},
-			{
-				id: 'n10',
-				name: 'D',
-				title: 'Department Three',
-				children: [],
-			},
-		],
-	};
+	const datasource = [
+		{
+			id: 'n1',
+			name: 'IP',
+			title: 'InfoPro Learning',
+			children: [
+				{ id: 'n2', name: 'DP', title: 'Department One' },
+				{
+					id: 'n3',
+					name: 'D',
+					title: 'Department Two',
+					children: [
+						{ id: 'n4', name: 'T', title: 'Team One' },
+						{
+							id: 'n5',
+							name: 'T',
+							title: 'Team Two',
+						},
+					],
+				},
+				{
+					id: 'n10',
+					name: 'D',
+					title: 'Department Three',
+					children: [],
+				},
+			],
+		},
+		{
+			id: 'n11',
+			name: 'IP',
+			title: 'Compunnel Digital',
+			children: [
+				{ id: 'n21', name: 'DP', title: 'Department One' },
+				{
+					id: 'n31',
+					name: 'D',
+					title: 'Department Two',
+					children: [
+						{ id: 'n41', name: 'T', title: 'Team One' },
+						{
+							id: 'n51',
+							name: 'T',
+							title: 'Team Two',
+						},
+					],
+				},
+				{
+					id: 'n101',
+					name: 'D',
+					title: 'Department Three',
+					children: [],
+				},
+			],
+		},
+	];
 	const [ds, setDS] = useState(datasource);
 	const dsDigger = new JSONDigger(ds, 'id', 'children');
 
@@ -210,7 +240,9 @@ const OrganizationChart = () => {
 						title={
 							<Fragment>
 								<Box display='flex' alignItems='center' justifyContent={'center'} style={{ marginLeft: '45px' }}>
-									{nodeData.id === 'n1' && <img alt='' className={classes.avatarSize} src={orgImg} />}
+									{(nodeData.id === 'n1' || nodeData.id === 'n11') && (
+										<img alt='' className={classes.avatarSize} src={orgImg} />
+									)}
 								</Box>
 							</Fragment>
 						}
@@ -241,13 +273,12 @@ const OrganizationChart = () => {
 		<div className='edit-chart-wrapper'>
 			<Chart
 				ref={orgchart}
-				datasource={ds}
-				// collapsible={!isEditMode}
-				multipleSelect={isMultipleSelect}
+				datasource={datasource}
+				multipleSelect={false}
 				onClickNode={readSelectedNode}
 				onClickChart={clearSelectedNode}
 				NodeTemplate={MyNode}
-				isChildrenCollapsed={false}
+				isChildrenCollapsed={true}
 				pan={true}
 				zoom={true}
 			/>
