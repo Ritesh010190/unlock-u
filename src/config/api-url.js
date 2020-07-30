@@ -6,6 +6,11 @@ export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
 export const NOTIFICATION_V2 = `${NOTIFICATION_BASE_V2_URL}/Notifications`;
 export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
+/** ------Organization------- */
+export const OrgManagement = 'https://management-dev.compunnel.com/api';
+export const LIST_ORG = `${OrgManagement}/Organisation/GetAllActiveOrganisations`;
+export const ADD_ORG = `${OrgManagement}/Organisation/AddOrganisation`;
+
 /** ------UserManagement------- */
 export const UserManagement = 'https://management-dev.compunnel.com/api';
 export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
@@ -14,6 +19,8 @@ export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 /** ------OkrManagement------- */
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
+export const EMPLOYEE_VIEW = `${OkrManagement}/People/EmployeeView`;
+
 export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
 export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;

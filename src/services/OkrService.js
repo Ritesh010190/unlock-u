@@ -7,9 +7,11 @@ import {
 	UNLOCK_REQUEST,
 	ALIGN_GOALS,
 	OKR_STATUS,
+	EMPLOYEE_VIEW,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
+export const getEmployeeViewGoalsApi = (data) => getRequest(`${EMPLOYEE_VIEW}?${data}`, data);
 
 export const addGoalsAPI = (data) => postRequest(`${ADD_GOALS}`, data);
 export const alignGoalsAPI = (data) => getRequest(`${ALIGN_GOALS}?${data}`, data);

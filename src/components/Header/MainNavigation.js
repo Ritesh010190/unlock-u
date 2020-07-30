@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
-import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE } from '../../config/app-url';
+import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, ORGANIZATIONS } from '../../config/app-url';
 import { HomeIcon } from '../../config/svg/HeaderSvg';
+import { removeLocalStorageItem } from '../../services/StorageService';
 
 export default function MainNavigation(props) {
 	const { currentRoute, updateRoute, location } = props;
@@ -14,7 +15,9 @@ export default function MainNavigation(props) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	/** update current route */
 	const updateCurrentRoute = (e, route) => {
+		removeLocalStorageItem('currentUser');
 		e.preventDefault();
 		updateRoute(route);
 		history.push(route);
@@ -42,6 +45,7 @@ export default function MainNavigation(props) {
 			<MenuItem className={currentRoute === PEOPLE ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, PEOPLE)}>
 				<Link>People</Link>
 			</MenuItem>
+			
 		</MenuList>
 	);
 }
