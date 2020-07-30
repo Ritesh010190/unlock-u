@@ -91,3 +91,14 @@ export const COMMENT_FEEDBACK_FAILED = 'COMMENT_FEEDBACK_FAILED';
 
 export const RESET_FEEDBACK = 'RESET_FEEDBACK';
 /**========================= Feedback End =============================**/
+
+
+/**========================== Organization ====================================**/
+export const FETCH_ORG_PENDING = 'FETCH_ORG_PENDING';
+export const FETCH_ORG_SUCCESS = 'FETCH_ORG_SUCCESS';
+export const FETCH_ORG_FAILED = 'FETCH_ORG_FAILED';
+
+export const ADD_ORG_PENDING = 'ADD_ORG_PENDING';
+export const ADD_ORG_SUCCESS = 'ADD_ORG_SUCCESS';
+export const ADD_ORG_FAILED = 'ADD_ORG_FAILED';
+/**========================== Organization END ================================**/

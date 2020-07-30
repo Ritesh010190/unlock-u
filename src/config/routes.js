@@ -7,11 +7,25 @@ import Header from '../containers/Header';
 import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
 import People from '../containers/People';
+import Organization from '../containers/Organization';
 import { getLocalStorageItem } from '../services/StorageService';
 
 export default function AppRoutes(props) {
 	/** render route with header */
 	const RenderRoute = (props) => {
+		return (
+			<Fragment>
+				<div className='wrapper'>
+					<Header {...props} />
+					<main role='main' className='main-wrapper'>
+						{props.children}
+					</main>
+				</div>
+			</Fragment>
+		);
+	};
+
+	const RenderAdminRoute = (props) => {
 		return (
 			<Fragment>
 				<div className='wrapper'>
@@ -54,8 +68,12 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
+				<PrivateRoute path='/organization' exact component={Organization} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
 			</RenderRoute>
+			{/* <RenderAdminRoute>
+				<PrivateRoute path='/organization' exact component={Organization} />
+			</RenderAdminRoute> */}
 		</Switch>
 	);
 }
