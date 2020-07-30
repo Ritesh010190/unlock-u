@@ -28,8 +28,8 @@ export default function AppRoutes(props) {
 	const RenderRoute = (props) => {
 		return (
 			<Fragment>
-				<div className={loginAs === 'admin' ? 'admin wrapper' : 'user wrapper'}>
-					<Header {...props} switchUser={switchUser} loginAs={loginAs}/>
+				<div className={loginAs === 'admin' ? 'admin-wrapper wrapper' : 'user-wrapper wrapper'}>
+					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 					<main role='main' className='main-wrapper'>
 						{props.children}
 					</main>
@@ -46,13 +46,13 @@ export default function AppRoutes(props) {
 				getLocalStorageItem('userDetail') ? (
 					<Component {...props} />
 				) : (
-					<Redirect
-						to={{
-							pathname: '/',
-							state: { from: props.location },
-						}}
-					/>
-				)
+						<Redirect
+							to={{
+								pathname: '/',
+								state: { from: props.location },
+							}}
+						/>
+					)
 			}
 		/>
 	);
