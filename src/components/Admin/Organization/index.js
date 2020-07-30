@@ -1,12 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import { Typography,  List, ListItem } from '@material-ui/core';
-import { getQuarterStartEnd } from '../../config/utils';
-import { getLocalStorageItem } from '../../services/StorageService';
-import '../../styles/mygoal.scss';
+import { getQuarterStartEnd } from '../../../config/utils';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import '../../../styles/mygoal.scss';
 import MyOrgHead from './MyOrgHead';
-import { ReactComponent as OrganizationImage } from '../../images/my-org-bg.svg';
-import AlertDialog from '../Common/Dialog';
+import { ReactComponent as OrganizationImage } from '../../../images/my-org-bg.svg';
+import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 

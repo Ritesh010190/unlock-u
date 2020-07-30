@@ -15,7 +15,7 @@ import {
 	ImportPreviousObjective,
 	SearchIcon,
 	AddIcon
-} from '../../config/svg/MyGoalSvg';
+} from '../../../config/svg/MyGoalSvg';
 
 const OkrItemLists = (props) => {
 	return (

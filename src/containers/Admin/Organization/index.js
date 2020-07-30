@@ -1,9 +1,9 @@
 import { connect } from 'react-redux';
-import Organization from '../../components/Organization';
+import Organization from '../../../components/Admin/Organization';
 import {
 	getOrgList,
 	addOrg,
-} from '../../action/organization';
+} from '../../../action/organization';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 
