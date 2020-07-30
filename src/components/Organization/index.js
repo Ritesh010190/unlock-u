@@ -1,27 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography,  List, ListItem } from '@material-ui/core';
-import { getQuarterStartEnd } from '../../config/utils';
-import { getLocalStorageItem } from '../../services/StorageService';
-import '../../styles/mygoal.scss';
+import { Typography, List, ListItem } from '@material-ui/core';
 import MyOrgHead from './MyOrgHead';
 import { ReactComponent as OrganizationImage } from '../../images/my-org-bg.svg';
 import AlertDialog from '../Common/Dialog';
-import _ from 'lodash';
-import { useSnackbar } from 'notistack';
+import '../../styles/mygoal.scss';
 
 export default function Organization(props) {
-	const { enqueueSnackbar } = useSnackbar();
-	const {
-		getOrgList,
-		addOrg,
-	} = props;
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
-	let { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
-
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
 		setModalProps({ open: false, message: '' });
@@ -41,15 +26,13 @@ export default function Organization(props) {
 
 	const fetchOrg = () => {
 		props.getOrgList('');
-	}
+	};
 
 	return (
 		<Fragment>
-			<MyOrgHead
-				{...props}
-			/>
+			<MyOrgHead {...props} />
 
-			{props.listOrgResult && props.listOrgResult.length > 0  ? (
+			{props.listOrgResult && props.listOrgResult.length > 0 ? (
 				props.listOrgResult.map((org) => (
 					<div className='okr-listing-head'>
 						<List component='ul'>
@@ -71,7 +54,6 @@ export default function Organization(props) {
 			) : (
 				<Typography></Typography>
 			)}
-
 
 			{modalProps.open && (
 				<AlertDialog
