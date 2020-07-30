@@ -4,15 +4,18 @@ import { useHistory } from 'react-router-dom';
 import { Logo, MenuIcon, LeftArrowIcon } from '../../config/svg/HeaderSvg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
+import AdminNavigation from './AdminNavigation';
 import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export default function Header(props) {
+
+	const { loaderStatus, listOkrResult } = props;
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const token = localStorage.getItem('tokenId');
@@ -34,7 +37,20 @@ export default function Header(props) {
 		setOpen(false);
 	};
 
-	const { loaderStatus, listOkrResult } = props;
+	
+	const [loginAs, setLoginAs] = useState(getLocalStorageItem('LoginAs'));
+	const switchUser = (e, type) => {
+		e.preventDefault();
+		if (type === 'admin') {
+			setLocalStorageItem('LoginAs', 'admin');
+			setLoginAs('admin');
+		} else if (type === 'user') {
+			setLocalStorageItem('LoginAs', 'user');
+			setLoginAs('user');
+		}
+	}
+
+	
 
 	return (
 		<Fragment>
@@ -58,12 +74,18 @@ export default function Header(props) {
 						<PrimarySearch {...props} />
 					</div>
 					<nav className='main-nav' aria-label='Main'>
-						<MainNavigation {...props} />
+						{ loginAs === 'admin' ? (
+								<AdminNavigation {...props} />
+							) : (
+								<MainNavigation {...props} />
+							)
+						}
+
 					</nav>
 					<div className='header-right'>
 						<TenureNavigation {...props} />
 						<Notification {...props} />
-						<MyAccount {...props} />
+						<MyAccount {...props} switchUser={switchUser} />
 					</div>
 				</Toolbar>
 			</AppBar>

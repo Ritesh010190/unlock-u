@@ -12,7 +12,7 @@ import {
 	Typography,
 } from '@material-ui/core';
 import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { getUserName } from '../../config/utils';
 
 export default function MyAccount(props) {
@@ -69,13 +69,13 @@ export default function MyAccount(props) {
 										</Link>
 									</MenuItem>
 									<MenuItem className='admin-btn' onClick={handleClose}>
-										<Link to={'#'} onClick={(e) => e.preventDefault()}>
+										<Link to={'#'} onClick={(e) => props.switchUser(e, 'admin')}>
 											<SwitchToAdmin />
 											<Typography variant='subtitle1'>Switch to Admin</Typography>
 										</Link>
 									</MenuItem>
 									<MenuItem className='user-btn' onClick={handleClose}>
-										<Link to={'#'} onClick={(e) => e.preventDefault()}>
+										<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
 											<SwitchToAdmin />
 											<Typography variant='subtitle1'>Switch to User</Typography>
 										</Link>
