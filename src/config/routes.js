@@ -25,19 +25,6 @@ export default function AppRoutes(props) {
 		);
 	};
 
-	const RenderAdminRoute = (props) => {
-		return (
-			<Fragment>
-				<div className='wrapper'>
-					<Header {...props} />
-					<main role='main' className='main-wrapper'>
-						{props.children}
-					</main>
-				</div>
-			</Fragment>
-		);
-	};
-
 	/** render router only when user is loggedIn */
 	const PrivateRoute = ({ component: Component, ...rest }) => (
 		<Route
