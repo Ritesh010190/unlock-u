@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Provider } from 'react-redux';
 import { createBrowserHistory } from 'history';
 import { I18nextProvider } from 'react-i18next';

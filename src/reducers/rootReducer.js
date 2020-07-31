@@ -5,6 +5,9 @@ import notificationReducer from '../reducers/notification';
 import signReducer from '../reducers/signin';
 import okrReducer from '../reducers/myGoal';
 import feedbackReducer from '../reducers/feedback';
+import organizationReducer from '../reducers/organization';
+import rolesReducer from '../reducers/roles';
+import usersReducer from '../reducers/users';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -13,6 +16,9 @@ const mainReducer = combineReducers({
 	signReducer,
 	okrReducer,
 	feedbackReducer,
+	organizationReducer,
+	rolesReducer,
+	usersReducer,
 });
 
 const rootReducer = (state, action) => {

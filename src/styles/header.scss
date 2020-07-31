@@ -391,7 +391,7 @@ body{
   }
   .my-account{
     .MuiPaper-elevation1 {
-      width: 158px;
+      width: 170px;
       box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
       position: relative;
       margin-top: 1.65em;
@@ -445,14 +445,25 @@ body{
                   fill: $color1;
                 }
               }
-              .MuiTypography-subtitle1{
+              .MuiTypography-body1{
                 -webkit-transform: translateX(5px);
                 transform: translateX(5px);
                 color: $color1;
               }
           }
+          &.admin-btn,
+          &.user-btn{
+            &:hover{
+              svg{
+                path{
+                  fill: $color1;
+                  stroke: $color1;
+                }
+              }
+            }
+          }
 
-          .MuiTypography-subtitle1{
+          .MuiTypography-body1{
             padding:0;
           }
         }

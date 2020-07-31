@@ -4,15 +4,18 @@ import { useHistory } from 'react-router-dom';
 import { Logo, MenuIcon, LeftArrowIcon } from '../../config/svg/HeaderSvg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
+import AdminNavigation from './AdminNavigation';
 import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export default function Header(props) {
+
+	const { loaderStatus, listOkrResult } = props;
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const token = localStorage.getItem('tokenId');
@@ -33,8 +36,6 @@ export default function Header(props) {
 	const handleDrawerClose = () => {
 		setOpen(false);
 	};
-
-	const { loaderStatus, listOkrResult } = props;
 
 	return (
 		<Fragment>
@@ -58,12 +59,18 @@ export default function Header(props) {
 						<PrimarySearch {...props} />
 					</div>
 					<nav className='main-nav' aria-label='Main'>
-						<MainNavigation {...props} />
+						{ props.loginAs === 'admin' ? (
+								<AdminNavigation {...props} />
+							) : (
+								<MainNavigation {...props} />
+							)
+						}
+
 					</nav>
 					<div className='header-right'>
 						<TenureNavigation {...props} />
 						<Notification {...props} />
-						<MyAccount {...props} />
+						<MyAccount {...props} switchUser={props.switchUser} loginAs={props.loginAs} />
 					</div>
 				</Toolbar>
 			</AppBar>
