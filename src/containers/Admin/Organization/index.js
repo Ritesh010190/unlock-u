@@ -8,7 +8,6 @@ import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 
 const mapStateToProps = (state) => {
-	console.log('Organization mapStateToProps state', state)
 	return {
 		listOrgPending: state.organizationReducer.listOrgPending,
 		listOrgResult: state.organizationReducer.listOrgResult,

@@ -15,20 +15,16 @@ export default function Organization(props) {
 	};
 
 	useEffect(() => {
-		fetchOrg();
+		props.getUsersList('');
 	}, [props.history.location]);
 
 	useEffect(() => {
-		if (props.listOrgSuccess) {
-			if (props.listOrgResult) {
-				console.log('props.listOrgResult', props.listOrgResult);
+		if (props.listUsersSuccess) {
+			if (props.listUsersResult) {
+				console.log('props.listUsersResult', props.listUsersResult);
 			}
 		}
-	}, [props.listOrgSuccess]);
-
-	const fetchOrg = () => {
-		props.getOrgList('');
-	}
+	}, [props.listUsersSuccess]);
 
 	return (
 		<Fragment>
@@ -36,8 +32,8 @@ export default function Organization(props) {
 				{...props}
 			/>
 
-			{props.listOrgResult && props.listOrgResult.length > 0  ? (
-				props.listOrgResult.map((org) => (
+			{props.listUsersResult && props.listUsersResult.length > 0  ? (
+				props.listUsersResult.map((org) => (
 					<div className='okr-listing-head'>
 						<List component='ul'>
 							<ListItem className='okr-col1'>
@@ -48,11 +44,11 @@ export default function Organization(props) {
 						</List>
 					</div>
 				))
-			) : props.listOrgSuccess ? (
+			) : props.listUsersSuccess ? (
 				<div className='welcome-content'>
 					<div align='center'>
 						<OrganizationImage />
-						<Typography variant='h2'>No Organization</Typography>
+						<Typography variant='h2'>No Users</Typography>
 					</div>
 				</div>
 			) : (
