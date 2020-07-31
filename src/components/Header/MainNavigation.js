@@ -45,12 +45,6 @@ export default function MainNavigation(props) {
 			<MenuItem className={currentRoute === PEOPLE ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, PEOPLE)}>
 				<Link>People</Link>
 			</MenuItem>
-			<MenuItem
-				className={currentRoute === ORGANIZATIONS ? 'active' : ''}
-				onClick={(e) => updateCurrentRoute(e, ORGANIZATIONS)}
-			>
-				<Link>Organization</Link>
-			</MenuItem>
 		</MenuList>
 	);
 }

@@ -184,7 +184,7 @@ export default function MyGoalHead(props) {
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button>
-						{(listOkrResult.isLocked || currentUser) && (
+						{listOkrResult.isLocked && (
 							<Button disabled={currentUser ? true : false} className='download-btn' onClick={sendUnlockRequest}>
 								<LockIcon />
 							</Button>
