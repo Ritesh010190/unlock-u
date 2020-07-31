@@ -6,15 +6,19 @@ export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
 export const NOTIFICATION_V2 = `${NOTIFICATION_BASE_V2_URL}/Notifications`;
 export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
-/** ------Organization------- */
-export const OrgManagement = 'https://management-dev.compunnel.com/api';
-export const LIST_ORG = `${OrgManagement}/Organisation/GetAllActiveOrganisations`;
-export const ADD_ORG = `${OrgManagement}/Organisation/AddOrganisation`;
-
 /** ------UserManagement------- */
 export const UserManagement = 'https://management-dev.compunnel.com/api';
 export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
+
+export const LIST_USERS = `${UserManagement}/User/GetUser`;
+export const ADD_USERS = `${UserManagement}/User/AddUser`;
+
+export const LIST_ROLES = `${UserManagement}/Role/GetAllRole`;
+export const ADD_ROLES = `${UserManagement}//api/Role/AddRole`;
+
+export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
+export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
 
 /** ------OkrManagement------- */
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
