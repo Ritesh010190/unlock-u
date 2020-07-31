@@ -7,12 +7,14 @@ import Header from '../containers/Header';
 import Dashboard from '../containers/Dashboard';
 import AlignmentMap from '../containers/AlignmentMap';
 import People from '../containers/People';
-import Organization from '../containers/Organization';
+import Organization from '../containers/Admin/Organization';
+import Roles from '../containers/Admin/Roles';
+import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export default function AppRoutes(props) {
 
-	const [loginAs, setLoginAs] = useState(getLocalStorageItem('LoginAs'));
+	const [loginAs, setLoginAs] = useState(getLocalStorageItem('LoginAs') === 'user' ? 'user' : 'admin');
 	const switchUser = (e, type) => {
 		e.preventDefault();
 		if (type === 'admin') {
@@ -28,8 +30,8 @@ export default function AppRoutes(props) {
 	const RenderRoute = (props) => {
 		return (
 			<Fragment>
-				<div className={loginAs === 'admin' ? 'admin wrapper' : 'user wrapper'}>
-					<Header {...props} switchUser={switchUser} loginAs={loginAs}/>
+				<div className={loginAs === 'admin' ? 'admin-wrapper wrapper' : 'user-wrapper wrapper'}>
+					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 					<main role='main' className='main-wrapper'>
 						{props.children}
 					</main>
@@ -46,13 +48,13 @@ export default function AppRoutes(props) {
 				getLocalStorageItem('userDetail') ? (
 					<Component {...props} />
 				) : (
-					<Redirect
-						to={{
-							pathname: '/',
-							state: { from: props.location },
-						}}
-					/>
-				)
+						<Redirect
+							to={{
+								pathname: '/',
+								state: { from: props.location },
+							}}
+						/>
+					)
 			}
 		/>
 	);
@@ -68,12 +70,11 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
-				<PrivateRoute path='/organization' exact component={Organization} />
+				<PrivateRoute path='/organizations' exact component={Organization} />
+				<PrivateRoute path='/roles' exact component={Roles} />
+				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
 			</RenderRoute>
-			{/* <RenderAdminRoute>
-				<PrivateRoute path='/organization' exact component={Organization} />
-			</RenderAdminRoute> */}
 		</Switch>
 	);
 }

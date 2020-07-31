@@ -1,0 +1,69 @@
+import * as actionTypes from './actionTypes';
+import {
+	getUsersListApi,
+	addUsersAPI,
+} from '../services/UsersService';
+import { showLoader } from './common';
+
+const fetchUsersPending = () => ({
+	type: actionTypes.FETCH_USERS_PENDING,
+});
+const fetchUsersCompleted = (payload) => ({
+	type: actionTypes.FETCH_USERS_SUCCESS,
+	payload,
+});
+const fetchUsersFailed = (error) => ({
+	type: actionTypes.FETCH_USERS_FAILED,
+	error,
+});
+
+export const getUsersList = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchUsersPending());
+		return getUsersListApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchUsersCompleted(response.data));
+				} else {
+					dispatch(fetchUsersFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchUsersFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+const addUsersPending = () => ({
+	type: actionTypes.ADD_USERS_PENDING,
+});
+const addUsersCompleted = (payload) => ({
+	type: actionTypes.ADD_USERS_SUCCESS,
+	payload,
+});
+const addUsersFailed = (error) => ({
+	type: actionTypes.ADD_USERS_FAILED,
+	error,
+});
+
+export const addUsers = (data) => {
+	return (dispatch) => {
+		dispatch(addUsersPending());
+		return addUsersAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(addUsersCompleted(response.data));
+				} else {
+					dispatch(addUsersFailed('failed'));
+				}
+			})
+			.catch(() => {
+				dispatch(addUsersFailed('failed'));
+			});
+	};
+};
+
