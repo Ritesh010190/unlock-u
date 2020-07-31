@@ -52,10 +52,6 @@
     "react-scripts": "^3.4.1",
     "redux": "^4.0.1",
     "redux-thunk": "^2.3.0",
-    "html2canvas": "^1.0.0-rc.5",
-    "json-digger": "^1.1.5",
-    "jspdf": "^1.5.3",
-    "rxjs": "^6.5.4",
     "uuid": "^7.0.2"
   },
   "scripts": {
