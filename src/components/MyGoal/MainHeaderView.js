@@ -6,9 +6,9 @@ import OkrFilter from './OkrFilter';
 export default function MainHeaderView(props) {
 	const { listOkrResult } = props;
 	return (
-		<div className='goal-head-info'>
+		<div className='global-head-info'>
 			<Fragment>
-				<div className='goal-head-title'>
+				<div className='global-head-title'>
 					<Typography variant='h2'>My Goals</Typography>
 					<List className=''>
 						<ListItem>
@@ -27,7 +27,7 @@ export default function MainHeaderView(props) {
 						</ListItem>
 					</List>
 				</div>
-				<div className='goal-head-link'>
+				<div className='global-head-link'>
 					<Link onClick={props.expandAllObjective}>
 						{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
 					</Link>

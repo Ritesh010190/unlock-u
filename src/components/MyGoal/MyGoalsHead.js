@@ -113,9 +113,9 @@ export default function MyGoalHead(props) {
 
 	const getClass = () => {
 		if (listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0) {
-			return 'my-goal-head';
+			return 'global-header';
 		} else if (listOkrSuccess) {
-			return 'no-goal-head';
+			return 'no-data-header';
 		}
 		return '';
 	};
@@ -178,9 +178,9 @@ export default function MyGoalHead(props) {
 							filterList={props.filterList}
 						/>
 					) : (
-						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-					)}
-					<div className='goal-head-action'>
+							<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+						)}
+					<div className='global-head-action'>
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button>
