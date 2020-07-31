@@ -1,20 +1,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
 @import '../styles/reset.scss';
-
 $color1: #39a3fa;
-$color1Light1: rgba(57, 163, 250, 0.15);
-
+$color1Light1: rgba(57,
+163,
+250,
+0.15);
 $color2: #a1abb9;
-$color2Light1: rgba(161, 171, 185, 0.5);
-$color2Light2: rgba(161, 171, 185, 0.3);
-$color2Light3: rgba(161, 171, 185, 0.2);
-$color2Light4: rgba(161, 171, 185, 0.4);
-
+$color2Light1: rgba(161,
+171,
+185,
+0.5);
+$color2Light2: rgba(161,
+171,
+185,
+0.3);
+$color2Light3: rgba(161,
+171,
+185,
+0.2);
+$color2Light4: rgba(161,
+171,
+185,
+0.4);
 $color3: #626262;
 $color4: #ffe55a;
 $color5: #292929;
 $color6: #FF9E9E;
-
 $backgroundColor1: #ffffff;
 $backgroundColor2: #eef5ff;
 $backgroundColor3: #E1F1FE;
@@ -23,13 +34,11 @@ $backgroundColor5: #EEEEEE;
 $backgroundColor6: #FA0000;
 $backgroundColor7: #FF9C07;
 $backgroundColor8: #09CC8C;
-
-$fontFamily: 'Roboto', sans-serif;
+$fontFamily: 'Roboto',
+sans-serif;
 $fontWeight: normal;
-
 $fullWidth: 100%;
 $headerHeight: 64px;
-
 $heading1textSize: 36px;
 $heading2textSize: 26px;
 $heading3textSize: 20px;
@@ -37,353 +46,337 @@ $heading4textSize: 18px;
 $textSize1: 14px;
 $textSize2: 12px;
 $textSize3: 16px;
-
 @mixin btn {
-  min-width: 7.5em;
-  height: 35px;
-  line-height: 35px;
-  text-transform: inherit;
-}
-
-@mixin border-radius($radius) {
-  -webkit-border-radius: $radius;
-  -moz-border-radius: $radius;
-  border-radius: $radius;
-}
-
-@mixin flex {
-  display: -webkit-flex;
-  display: flex;
-}
-
-input {
-  font-family: $fontFamily;
-}
-
-input::-webkit-input-placeholder {
-  color: $color2;
-}
-
-::-moz-placeholder {
-  color: $color2;
-}
-
-:-ms-input-placeholder {
-  color: $color2;
-}
-
-::-webkit-input-placeholder {
-  color: $color2;
-}
-
-::placeholder {
-  color: $color2;
-}
-
-.MuiBadge-badge {
-  &:after {
-    width: 4px;
-    height: 4px;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    content: '';
-    background-color: $backgroundColor1;
-    @include border-radius(4px);
-  }
-}
-
-.default-dialog {
-  z-index: 9991 !important;
-
-  .MuiDialog-paper {
-    padding: 1.5em 6em;
-    max-width: 432px;
-
-    .MuiDialogContent-root {
-      padding: 0;
-      text-align: center;
-
-      svg {
-        margin-bottom: 1em;
-      }
-
-      p {
-        font-size: 16px;
-        padding-bottom: 2em;
-        margin: 0;
-      }
-    }
-
-    .MuiDialogActions-root {
-      padding: 0;
-      justify-content: center;
-    }
-  }
-}
-
-body {
-  background: $backgroundColor2;
-  font-family: $fontFamily;
-  font-size: $textSize1;
-  font-weight: $fontWeight;
-  color: $color3;
-
-  .MuiButton-root,
-  .MuiIconButton-root {
-    color: $color3;
-    font-weight: $fontWeight;
-  }
-
-  .MuiTypography-h1 {
-    font-size: $heading1textSize;
-    font-weight: 300;
-    line-height: 1.2;
-    padding: 0;
-  }
-
-  .MuiTypography-h2 {
-    font-size: $heading2textSize;
-    font-weight: 300;
-    line-height: 1.1;
-    padding: 0;
-  }
-
-  .MuiTypography-h3 {
-    font-size: $heading3textSize;
-    font-weight: 300;
-    line-height: 1.1;
-    padding: 0;
-  }
-
-  .MuiTypography-h4 {
-    font-size: $heading4textSize;
-    font-weight: 400;
-    line-height: 1.33;
-    padding: 0;
-    color: $color3;
-  }
-
-  .MuiTypography-body1,
-  .MuiMenuItem-root {
-    font-size: $textSize1;
-    color: $color3;
-  }
-
-  .MuiTypography-body2 {
-    font-size: $textSize2;
-    color: $color3;
-    font-weight: 300;
-  }
-  .MuiTypography-subtitle1 {
-    font-size: $textSize3;
-    color: $color3;
-    font-weight: 400;
-  }
-  .MuiTooltip-tooltip{
-    font-size: $textSize2;
-    padding:0.75em;
-  }
-  .MuiPickersCalendarHeader-dayLabel{
-    color: $color2;
-    font-weight: 500;
-  }
-  .MuiPickersDay-day{
-    .MuiTypography-body2{
-      color: $color5;
-      font-weight:500;
-    }
-  }
-  .MuiPickersDay-dayDisabled{
-    color: $color2;
-    .MuiTypography-body2{
-      color: $color2;
-    }
-  }
-  .MuiPickersDay-daySelected{
-    color: $backgroundColor1;
-    background-color: $color1;
-    .MuiTypography-body2{
-      color: $backgroundColor1;
-    }
-  }
-  .MuiPickersDay-current{
-    color: $color1;
-    .MuiTypography-body2{
-      color: $color1;
-    }
-    &.MuiPickersDay-daySelected{
-      color: $color1;
-      background-color: transparent;
-    }
-  }
-  .MuiCheckbox-root{
-    svg{
-      width:20px;
-        height:20px;
-      path{        
-        fill: $color2;
-      }
-    }
-    &.Mui-checked{
-      svg{
-        path{
-          fill: $color1;
-        }
-      }
-    }
-  }
-
-  .btn1 {
-    @include btn;
-    @include border-radius(30px);
-    color: $backgroundColor1;
-    background: $color1;
-    padding: 0 1.5em;
-    &:hover {
-      background: $color1;
-      color: $backgroundColor1;
-      box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px,
-        rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
-      transition: all ease-in-out 0.25s;
-    }
-    &.Mui-disabled{
-      background-color: rgba(0, 0, 0, 0.12);
-      color:rgba(0, 0, 0, 0.26);
-    }
-  }
-
-  .btn2 {
-    min-width:auto;
+    min-width: 7.5em;
     height: 35px;
     line-height: 35px;
     text-transform: inherit;
-    color: $color1;
-    text-decoration: underline;
-    padding:0;
-    margin-left:2em;
-    &:hover {
-      background: none;
+}
+
+@mixin border-radius($radius) {
+    -webkit-border-radius: $radius;
+    -moz-border-radius: $radius;
+    border-radius: $radius;
+}
+
+@mixin flex {
+    display: -webkit-flex;
+    display: flex;
+}
+
+input {
+    font-family: $fontFamily;
+}
+
+input::-webkit-input-placeholder {
+    color: $color2;
+}
+
+::-moz-placeholder {
+    color: $color2;
+}
+
+:-ms-input-placeholder {
+    color: $color2;
+}
+
+::-webkit-input-placeholder {
+    color: $color2;
+}
+
+::placeholder {
+    color: $color2;
+}
+
+.MuiBadge-badge {
+    &:after {
+        width: 4px;
+        height: 4px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        content: '';
+        background-color: $backgroundColor1;
+        @include border-radius(4px);
     }
-    .MuiTouchRipple-root{
-      display:none;
+}
+
+.default-dialog {
+    z-index: 9991 !important;
+    .MuiDialog-paper {
+        padding: 1.5em 6em;
+        max-width: 432px;
+        .MuiDialogContent-root {
+            padding: 0;
+            text-align: center;
+            svg {
+                margin-bottom: 1em;
+            }
+            p {
+                font-size: 16px;
+                padding-bottom: 2em;
+                margin: 0;
+            }
+        }
+        .MuiDialogActions-root {
+            padding: 0;
+            justify-content: center;
+        }
     }
-    &.cancel-btn{
-      margin-left: 2.5em;
-    }
-  }
-  .btn3{
-    @include btn;
-    height: 1.75em;
-    line-height: 1.75em;
-    padding: 0 0.75em 0 1em;
-    color: $color1;
-    background: $color1Light1;
-    font-size: $textSize2;
-    font-weight: 500;
-    box-shadow: none;
-    border-radius: 0.5em;
-    &:hover {
-      background: $color1Light1;
-      box-shadow: none;
-    }
-  }
-  .btn4{
-    @include btn;
-    box-shadow: 6px 9px 26px $color2Light3;
-  }
-  .btn5{
-    @include btn;
-    min-width: 10em;
-    background-color: transparent;
-    border:1px solid $color1;
-    color: $color1;
-    border-radius: 3em;
-    &.Mui-disabled{
-      border:1px solid rgba(0, 0, 0, 0.12);
-    }
-  }
-  .drawer-close-btn{
-    width: 1.5em;
-    height: 1.5em;
-    position: absolute;
-    left: -0.75em;
-    top: 1.75em;
-    background: $backgroundColor1;
-    z-index: 1;
-    box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
-    &:hover{
-      background: $backgroundColor1;
-    }    
-  }
-  .add-btn{
-    min-width:auto;
-    width: 50px;
-    height: 50px;
-    background: $color1;
-    @include border-radius(100%);
-    box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
-    &:hover{
-      background: $color1;
-    }
-    svg{
-      transition: 0.5s all;
-    }
-    &.active{
-      svg{
-        transform: rotate(45deg);
-      }
-    }
-  }
-  .download-btn{
-    min-width:auto;
-    width: 40px;
-    height: 40px;
-    background: $backgroundColor1;
-    @include border-radius(100%);
-    border:1px solid $color2Light4;
-    &:hover{
-      background: $backgroundColor1;
-    }
-  }
-  .filter-btn{
-    min-width:auto;
-    width: 32px;
-    height: 32px;
-    background: $backgroundColor1;
-    @include border-radius(100%);
-    border:1px solid $color2Light4;
-    &:hover{
-      background: $backgroundColor1;
-    }
-  }
-  .add-btn2{
-    min-width:auto;
-    width: 30px;
-    height: 30px;
-    background: $backgroundColor3;
-    @include border-radius(100%);
-    box-shadow: none;
-    &:hover{
-      background: $backgroundColor3;
-    }
-  }
-  .add-kr-btn{
-    a{
-      color: $color1;
-      font-size: $textSize1;
-      &:hover{
-        text-decoration: none;
-      }
-    }
-  }
-  .MuiAvatar-colorDefault{
-    background: $backgroundColor4;
-    color:$color6;
+}
+
+body {
+    background: $backgroundColor2;
+    font-family: $fontFamily;
     font-size: $textSize1;
-  }
-  /**.makeStyles-root-3{
+    font-weight: $fontWeight;
+    color: $color3;
+    .MuiButton-root,
+    .MuiIconButton-root {
+        color: $color3;
+        font-weight: $fontWeight;
+    }
+    .MuiTypography-h1 {
+        font-size: $heading1textSize;
+        font-weight: 300;
+        line-height: 1.2;
+        padding: 0;
+    }
+    .MuiTypography-h2 {
+        font-size: $heading2textSize;
+        font-weight: 300;
+        line-height: 1.1;
+        padding: 0;
+    }
+    .MuiTypography-h3 {
+        font-size: $heading3textSize;
+        font-weight: 300;
+        line-height: 1.1;
+        padding: 0;
+    }
+    .MuiTypography-h4 {
+        font-size: $heading4textSize;
+        font-weight: 400;
+        line-height: 1.33;
+        padding: 0;
+        color: $color3;
+    }
+    .MuiTypography-body1,
+    .MuiMenuItem-root {
+        font-size: $textSize1;
+        color: $color3;
+    }
+    .MuiTypography-body2 {
+        font-size: $textSize2;
+        color: $color3;
+        font-weight: 300;
+    }
+    .MuiTypography-subtitle1 {
+        font-size: $textSize3;
+        color: $color3;
+        font-weight: 400;
+    }
+    .MuiTooltip-tooltip {
+        font-size: $textSize2;
+        padding: 0.75em;
+    }
+    .MuiPickersCalendarHeader-dayLabel {
+        color: $color2;
+        font-weight: 500;
+    }
+    .MuiPickersDay-day {
+        .MuiTypography-body2 {
+            color: $color5;
+            font-weight: 500;
+        }
+    }
+    .MuiPickersDay-dayDisabled {
+        color: $color2;
+        .MuiTypography-body2 {
+            color: $color2;
+        }
+    }
+    .MuiPickersDay-daySelected {
+        color: $backgroundColor1;
+        background-color: $color1;
+        .MuiTypography-body2 {
+            color: $backgroundColor1;
+        }
+    }
+    .MuiPickersDay-current {
+        color: $color1;
+        .MuiTypography-body2 {
+            color: $color1;
+        }
+        &.MuiPickersDay-daySelected {
+            color: $color1;
+            background-color: transparent;
+        }
+    }
+    .MuiCheckbox-root {
+        svg {
+            width: 20px;
+            height: 20px;
+            path {
+                fill: $color2;
+            }
+        }
+        &.Mui-checked {
+            svg {
+                path {
+                    fill: $color1;
+                }
+            }
+        }
+    }
+    .btn1 {
+        @include btn;
+        @include border-radius(30px);
+        color: $backgroundColor1;
+        background: $color1;
+        padding: 0 1.5em;
+        &:hover {
+            background: $color1;
+            color: $backgroundColor1;
+            box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
+            transition: all ease-in-out 0.25s;
+        }
+        &.Mui-disabled {
+            background-color: rgba(0, 0, 0, 0.12);
+            color: rgba(0, 0, 0, 0.26);
+        }
+    }
+    .btn2 {
+        min-width: auto;
+        height: 35px;
+        line-height: 35px;
+        text-transform: inherit;
+        color: $color1;
+        text-decoration: underline;
+        padding: 0;
+        margin-left: 2em;
+        &:hover {
+            background: none;
+        }
+        .MuiTouchRipple-root {
+            display: none;
+        }
+        &.cancel-btn {
+            margin-left: 2.5em;
+        }
+    }
+    .btn3 {
+        @include btn;
+        height: 1.75em;
+        line-height: 1.75em;
+        padding: 0 0.75em 0 1em;
+        color: $color1;
+        background: $color1Light1;
+        font-size: $textSize2;
+        font-weight: 500;
+        box-shadow: none;
+        border-radius: 0.5em;
+        &:hover {
+            background: $color1Light1;
+            box-shadow: none;
+        }
+    }
+    .btn4 {
+        @include btn;
+        box-shadow: 6px 9px 26px $color2Light3;
+    }
+    .btn5 {
+        @include btn;
+        min-width: 10em;
+        background-color: transparent;
+        border: 1px solid $color1;
+        color: $color1;
+        border-radius: 3em;
+        &.Mui-disabled {
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+    }
+    .drawer-close-btn {
+        width: 1.5em;
+        height: 1.5em;
+        position: absolute;
+        left: -0.75em;
+        top: 1.75em;
+        background: $backgroundColor1;
+        z-index: 1;
+        box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
+        &:hover {
+            background: $backgroundColor1;
+        }
+    }
+    .add-btn {
+        min-width: auto;
+        width: 50px;
+        height: 50px;
+        background: $color1;
+        @include border-radius(100%);
+        box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
+        &:hover {
+            background: $color1;
+        }
+        svg {
+            transition: 0.5s all;
+        }
+        &.active {
+            svg {
+                transform: rotate(45deg);
+            }
+        }
+    }
+    .download-btn {
+        min-width: auto;
+        width: 40px;
+        height: 40px;
+        background: $backgroundColor1;
+        @include border-radius(100%);
+        border: 1px solid $color2Light4;
+        &:hover {
+            background: $backgroundColor1;
+        }
+    }
+    .filter-btn {
+        min-width: auto;
+        width: 32px;
+        height: 32px;
+        background: $backgroundColor1;
+        @include border-radius(100%);
+        border: 1px solid $color2Light4;
+        &:hover {
+            background: $backgroundColor1;
+        }
+    }
+    .add-btn2 {
+        min-width: auto;
+        width: 30px;
+        height: 30px;
+        background: $backgroundColor3;
+        @include border-radius(100%);
+        box-shadow: none;
+        &:hover {
+            background: $backgroundColor3;
+        }
+    }
+    .add-kr-btn {
+        a {
+            color: $color1;
+            font-size: $textSize1;
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+    .MuiAvatar-colorDefault {
+        background: $backgroundColor4;
+        color: $color6;
+        font-size: $textSize1;
+    }
+    /**.makeStyles-root-3{
     z-index: 9992;
     min-width:35%!important;
     .custom-snackbar{
@@ -406,92 +399,139 @@ body {
       }
     }
   }*/
-    
-    .custom-snackbar{
-      z-index: 9992;
-      min-width:35%!important;
-      .MuiSnackbarContent-root{
-        width: 100%;
-        padding: 1.5em 2em 1.5em 5.5em;
-        background-color: #DDFFEB;
-        background-image: url(../images/success-icon.svg);
-        background-position: 1.5em center;
-        background-repeat: no-repeat;
-        box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
-        @include border-radius(6px);
-        font-size: $textSize3;
-        color:#3DD37A;
-        &.custom-snackbar-error{
-          background-color: #FFE5DF;
-          background-image: url(../images/error-icon.svg);
-          color:#F56160;
+    .custom-snackbar {
+        z-index: 9992;
+        min-width: 35%!important;
+        .MuiSnackbarContent-root {
+            width: 100%;
+            padding: 1.5em 2em 1.5em 5.5em;
+            background-color: #DDFFEB;
+            background-image: url(../images/success-icon.svg);
+            background-position: 1.5em center;
+            background-repeat: no-repeat;
+            box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
+            @include border-radius(6px);
+            font-size: $textSize3;
+            color: #3DD37A;
+            &.custom-snackbar-error {
+                background-color: #FFE5DF;
+                background-image: url(../images/error-icon.svg);
+                color: #F56160;
+            }
         }
-      }
     }
-  
 }
-.wrapper{
-  min-height: 100vh;
-  max-height: 100vh;
-  padding-bottom: 3em;
-  // overflow:hidden;
+
+.wrapper {
+    min-height: 100vh;
+    max-height: 100vh;
+    padding-bottom: 3em;
+    overflow: hidden;
 }
+
 .main-wrapper {
-  max-width: 98%;
-  margin: 40px auto;
+    max-width: 98%;
+    margin: 40px auto;
 }
 
 .top-heading-area {
-  padding-bottom: 1.5em;
+    padding-bottom: 1.5em;
 }
+
 #async-pagination,
 #custom-scroll {
-  &::-webkit-scrollbar-track {
-    background-color: #eef2f4;
-    border-radius: 6px;
-  }
-
-  &::-webkit-scrollbar {
-    width: 8px;
-    background-color: #eef2f4;
-    border-radius: 30px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: #c4c4c4;
-    border-radius: 30px;
-  }
+    &::-webkit-scrollbar-track {
+        background-color: #eef2f4;
+        border-radius: 6px;
+    }
+    &::-webkit-scrollbar {
+        width: 8px;
+        background-color: #eef2f4;
+        border-radius: 30px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background-color: #c4c4c4;
+        border-radius: 30px;
+    }
 }
+
 
 /** loader styling **/
+
 .MuiLinearProgress-colorPrimary {
-  background-color: #dcdbdc;
-
-  .MuiLinearProgress-barColorPrimary {
-    background-color: #af0cd9;
-  }
+    background-color: #dcdbdc;
+    .MuiLinearProgress-barColorPrimary {
+        background-color: #af0cd9;
+    }
 }
 
-@keyframes pulse_animation{
-	0%{transform:scale(1)}
-	30%{transform:scale(1.1)}
-	40%{transform:scale(1.21)}
-	50%{transform:scale(1)}
-	60%{transform:scale(1)}
-	70%{transform:scale(1.09)}
-	80%{transform:scale(1.05)}
-	100%{transform:scale(1)}
+@keyframes pulse_animation {
+    0% {
+        transform: scale(1)
+    }
+    30% {
+        transform: scale(1.1)
+    }
+    40% {
+        transform: scale(1.21)
+    }
+    50% {
+        transform: scale(1)
+    }
+    60% {
+        transform: scale(1)
+    }
+    70% {
+        transform: scale(1.09)
+    }
+    80% {
+        transform: scale(1.05)
+    }
+    100% {
+        transform: scale(1)
+    }
 }
 
-@-webkit-keyframes fadeIn{0%{opacity:0}to{opacity:1}}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}
+@-webkit-keyframes fadeIn {
+    0% {
+        opacity: 0
+    }
+    to {
+        opacity: 1
+    }
+}
 
-@-webkit-keyframes fadeOut{0%{opacity:1}to{opacity:0}}@keyframes fadeOut{0%{opacity:1}to{opacity:0}}
+@keyframes fadeIn {
+    0% {
+        opacity: 0
+    }
+    to {
+        opacity: 1
+    }
+}
 
+@-webkit-keyframes fadeOut {
+    0% {
+        opacity: 1
+    }
+    to {
+        opacity: 0
+    }
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1
+    }
+    to {
+        opacity: 0
+    }
+}
 
 .MuiPopover-root {
-z-index: 9999 !important;
+    z-index: 9999 !important;
 }
 
 .MuiTooltip-popper {
-z-index: 9999 !important;
+    z-index: 9999 !important;
 }

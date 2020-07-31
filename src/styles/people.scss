@@ -1,63 +1,62 @@
 @import "../styles/base.scss";
-
-
 .people-head {
     @include flex;
     justify-content: flex-start;
     align-items: flex-start;
-    min-height:9em;
+    min-height: 9em;
     padding: 0 3%;
     justify-content: space-between;
-
     .people-head-info {
-
-    .people-head-title {
-        @include flex;
-        align-items: baseline;
-
-        ul {
-            display: flex;
-            padding-left: 2.5em;
-
-            li {
+        .people-head-title {
+            @include flex;
+            align-items: baseline;
+            ul {
+                @include flex;
                 padding: 0;
-                min-width: 9em;
-                width: 100%;
-
-                .MuiTypography-body1 {
-                    display: flex;
-                    align-items: center;
-                    color: $color2;
-                    font-weight: 500;
-                    span {
-                        width: 1.75em;
-                        height: 1.75em;
-                        line-height: 1.85em;
-                        border-radius: 100%;
-                        background: #FFDFF8;
-                        color: #FF00C7;
-                        font-size: $textSize2;
-                        text-align: center;
-                        margin-left: .5rem;
+                li {
+                    min-width: 8.5em;
+                    width: 100%;
+                    padding: 0 0 0 1.5em;
+                    &:last-child {
+                        min-width: 11em;
+                    }
+                    .MuiTypography-body1 {
+                        @include flex;
+                        align-items: center;
+                        color: $color2;
+                        font-weight: 500;
+                        span {
+                            width: 1.75em;
+                            height: 1.75em;
+                            line-height: 1.85em;
+                            border-radius: 100%;
+                            background: #FFDFF8;
+                            color: #FF00C7;
+                            font-size: $textSize2;
+                            text-align: center;
+                            margin-left: .5rem;
+                        }
                     }
                 }
             }
         }
+        .connections-btn {
+            background: $color1;
+            border-radius: 6px;
+            color: $backgroundColor1;
+            border-color: $color1;
+            margin-top: 2em;
+            text-transform: capitalize;
+            min-width: 11.75em;
+            width: 100%;
+            padding: .3em 0 .3em 1.3em;
+            display: flex;
+            justify-content: left;
+            .MuiSvgIcon-root {
+                margin-left: .5em;
+            }
+        }
     }
-
-    .connections-btn {
-        background: $color1;
-        border-radius: 6px;
-        color: $backgroundColor1;
-        border-color: $color1;
-        margin-top: 2em;
-        text-transform: capitalize;
-        min-width: 164px;
-        width: 100%;
-        padding: 5px 3px;
-    }
-    }
-
     .actions-btn {
         .lock-btn {
             min-width: auto;
@@ -71,26 +70,35 @@
     }
 }
 
-.MuiTypography-root{
-
-    &.objective-info {
-        max-width: 350px;
-        margin: 0 auto;
-        text-align: center;
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .MuiTypography-root {
+        &.objective-info {
+            max-width: 350px;
+            text-align: center;
+        }
     }
 }
 
+
 .objective-info {
-    margin: 3em 5em;
-
+    max-height: calc(100vh - 300px);
+    min-height: calc(100vh - 570px);
+    overflow: auto;
+    padding: 0 0% 3em;
     .objective-info-inner {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        grid-gap: 4em;
-
+        @include flex;
+        justify-content: center;
+        // flex-wrap: nowrap;
+        // overflow-x: auto;
         .objective-info-inner-card {
-            max-width: 23em;
-    
+            margin: 0 2em;
+            width: 300px;
+            flex: 0 0 auto;
+            border: 1px solid rgba(161, 171, 185, 0.3);
+            box-shadow: none;
             .more-action-btn {
                 padding: 0;
             }
@@ -101,11 +109,10 @@
                 display: inline-block;
                 padding: .4em 0 .5em 1em;
                 vertical-align: top;
-    
                 h3 {
                     font-size: $textSize1;
                     color: $color3;
-                    font-weight: 500;  
+                    font-weight: 500;
                     padding-bottom: 0.5em;
                 }
                 span {
@@ -121,7 +128,6 @@
             .card-content {
                 margin-top: -1.65em;
                 padding-bottom: 16px;
-
                 .result-btn {
                     margin-top: 3em;
                     background: $color1Light1;
@@ -132,6 +138,15 @@
                     padding: 4px 15px;
                 }
             }
+            .objective-popper {
+                left: -5em !important;
+            }
+        }
+        &:last-child {
+            padding-bottom: 3em;
+        }
+        &.inner-objectives {
+            justify-content: unset;
         }
     }
     .people-user-img {
@@ -142,7 +157,21 @@
         margin-top: 10em;
         margin-bottom: 10em;
     }
-    
 }
 
-
+.scrollbar {
+    &::-webkit-scrollbar-track {
+        background-color: #eef2f4;
+        border-radius: 6px;
+    }
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 6px;
+        background-color: #eef2f4;
+        border-radius: 30px;
+    }
+    &::-webkit-scrollbar-thumb {
+        background-color: #c4c4c4;
+        border-radius: 30px;
+    }
+}

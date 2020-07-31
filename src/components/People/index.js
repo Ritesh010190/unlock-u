@@ -8,7 +8,9 @@ export default function People() {
 	return (
 		<div className="top-heading-area">
 			<MainHead />
+			<div className="main-content">
 			<Typography className="objective-info">The people you are contributing to and all the people who are contributing to your Objectives</Typography>
+			</div>
 			<OkrObjective />
 		</div>
 	);
