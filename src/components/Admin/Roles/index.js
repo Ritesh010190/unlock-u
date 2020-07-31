@@ -6,6 +6,7 @@ import MyRoleHead from './MyRoleHead';
 import { ReactComponent as OrganizationImage } from '../../../images/my-org-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import RoleList from './RoleList';
 
 export default function Organization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -29,7 +30,8 @@ export default function Organization(props) {
 	return (
 		<Fragment>
 			<MyRoleHead {...props} />
-
+			{/* Jhumur Coding Start */}
+			<RoleList />
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
 				<div className='okr-listing-head'>
 					<List component='ul'>
