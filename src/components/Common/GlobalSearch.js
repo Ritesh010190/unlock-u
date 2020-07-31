@@ -164,10 +164,12 @@ const GlobalSearch = (props) => {
 				});
 			}
 			props.updatePage(1);
-		} catch (e) { }
+		} catch (e) {}
 	};
 
-	const changeRoute = (type, option) => {
+	const changeRoute = (e, type, option) => {
+		e.preventDefault();
+		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
 		try {
 			console.log(ref.current);
@@ -218,7 +220,7 @@ const GlobalSearch = (props) => {
 									{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 								</div>
 								<div className='search-user-info'>
-									<div className="user-info">
+									<div className='user-info'>
 										<Typography key={option.employeeId}>
 											<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 										</Typography>
@@ -229,10 +231,10 @@ const GlobalSearch = (props) => {
 									{module === 'global' && (
 										<div className='search-action'>
 											{' '}
-											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(1, option)}>
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
 												{'Alignment'}
 											</Button>{' '}
-											<Button className='submitBtn btn1' color='primary' onClick={() => changeRoute(2, option)}>
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
 												{'Profile'}
 											</Button>
 										</div>
