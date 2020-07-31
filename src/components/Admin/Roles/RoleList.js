@@ -410,6 +410,234 @@ export default function RoleList() {
                             </List>
                         </div>
                     </div>
+                    <div className="inner-view-wrapper">
+                        <div className="list-header">
+                            <Typography variant="h4">
+                            Edit Admin
+                            </Typography>
+                        </div>
+                        <div className="list-wrapper">
+                            <List className="">
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                            </List>
+                        </div>
+                    </div>
+                    <div className="inner-view-wrapper">
+                        <div className="list-header">
+                            <Typography variant="h4">
+                            Edit Admin
+                            </Typography>
+                        </div>
+                        <div className="list-wrapper">
+                            <List className="">
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                            </List>
+                        </div>
+                    </div>
+                    <div className="inner-view-wrapper">
+                        <div className="list-header">
+                            <Typography variant="h4">
+                            Edit Admin
+                            </Typography>
+                        </div>
+                        <div className="list-wrapper">
+                            <List className="">
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                            </List>
+                        </div>
+                    </div>
+                    <div className="inner-view-wrapper">
+                        <div className="list-header">
+                            <Typography variant="h4">
+                            Edit Admin
+                            </Typography>
+                        </div>
+                        <div className="list-wrapper">
+                            <List className="">
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                            </List>
+                        </div>
+                    </div>
+                    <div className="inner-view-wrapper">
+                        <div className="list-header">
+                            <Typography variant="h4">
+                            Edit Admin
+                            </Typography>
+                        </div>
+                        <div className="list-wrapper">
+                            <List className="">
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                            </List>
+                        </div>
+                    </div>
+                    <div className="inner-view-wrapper">
+                        <div className="list-header">
+                            <Typography variant="h4">
+                            Edit Admin
+                            </Typography>
+                        </div>
+                        <div className="list-wrapper">
+                            <List className="">
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                                <ListItem className="">
+                                    <ListItemText>
+                                    <Checkbox
+                                            defaultChecked
+                                            color="primary"
+                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                    />
+                                    </ListItemText>
+                                </ListItem>
+                            </List>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
