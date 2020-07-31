@@ -7,29 +7,24 @@ const INITIAL_STATE = {
 
 export default function peopleReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
-		case actionTypes.FETCH_OKR_PENDING:
+		case actionTypes.FETCH_PEOPLE_PENDING:
 			return {
 				...state,
 				peopleViewStatus: 'pending',
 				peopleViewResult: [],
 			};
-		case actionTypes.FETCH_OKR_SUCCESS:
+		case actionTypes.FETCH_PEOPLE_SUCCESS:
 			return {
 				...state,
 				peopleViewStatus: 'success',
-				peopleViewResult: action.payload.entity,
+				peopleViewResult: action.payload.entityList,
 			};
-		case actionTypes.FETCH_OKR_FAILED:
+		case actionTypes.FETCH_PEOPLE_FAILED:
 			return {
 				...state,
 				peopleViewStatus: 'error',
 				peopleViewResult: [],
 			};
-		case actionTypes.RESET_DATA: {
-			return {
-				...INITIAL_STATE,
-			};
-		}
 		default:
 			return state;
 	}

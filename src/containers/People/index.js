@@ -2,16 +2,14 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { getPeopleViewList } from '../../action/People';
+import { getPeopleViewList } from '../../action/people';
 import People from '../../components/People';
 import { updatePage, updateRoute } from '../../action/common';
 
 const mapStateToProps = (state) => {
 	return {
-		listOkrPending: state.okrReducer.listOkrPending,
-		listOkrResult: state.okrReducer.listOkrResult,
-		listOkrSuccess: state.okrReducer.listOkrSuccess,
-		listOkrError: state.okrReducer.listOkrError,
+		peopleViewStatus: state.peopleReducer.peopleViewStatus,
+		peopleViewResult: state.peopleReducer.peopleViewResult,
 	};
 };
 
