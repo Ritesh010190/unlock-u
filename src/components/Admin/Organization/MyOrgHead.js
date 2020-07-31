@@ -66,9 +66,9 @@ const OkrItemLists = (props) => {
 export default function MyOrgHead(props) {
 	const getClass = () => {
 		if (props.listOrgResult && props.listOrgResult.length > 0) {
-			return 'my-goal-head';
+			return 'global-header';
 		} else if (props.listOrgSuccess) {
-			return 'no-goal-head';
+			return 'no-data-header';
 		}
 		return '';
 	};
@@ -77,16 +77,16 @@ export default function MyOrgHead(props) {
 	return (
 		<Fragment>
 			<div className={getClass()}>
-				<div className='goal-head-info'>
+				<div className='global-head-info'>
 					<Fragment>
-						<div className='goal-head-title'>
+						<div className='global-head-title'>
 							<Typography variant='h2'>Organization</Typography>
 						</div>
-						<div className='goal-head-link'></div>
+						<div className='global-head-link'></div>
 					</Fragment>
 				</div>
 
-				<div className='goal-head-action'>
+				<div className='global-head-action'>
 					<Button color='primary'>
 						<SearchIcon />
 					</Button>
