@@ -23,7 +23,10 @@ export default function AdminNavigation(props) {
 
 	return (
 		<MenuList>
-			<MenuItem className={currentRoute === ORGANIZATIONS ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, ORGANIZATIONS)}>
+			<MenuItem
+				className={currentRoute === ORGANIZATIONS ? 'active' : ''}
+				onClick={(e) => updateCurrentRoute(e, ORGANIZATIONS)}
+			>
 				<Link>Organizations</Link>
 			</MenuItem>
 			<MenuItem className={currentRoute === ROLES ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, ROLES)}>

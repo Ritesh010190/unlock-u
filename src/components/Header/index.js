@@ -37,21 +37,6 @@ export default function Header(props) {
 		setOpen(false);
 	};
 
-	
-	const [loginAs, setLoginAs] = useState(getLocalStorageItem('LoginAs'));
-	const switchUser = (e, type) => {
-		e.preventDefault();
-		if (type === 'admin') {
-			setLocalStorageItem('LoginAs', 'admin');
-			setLoginAs('admin');
-		} else if (type === 'user') {
-			setLocalStorageItem('LoginAs', 'user');
-			setLoginAs('user');
-		}
-	}
-
-	
-
 	return (
 		<Fragment>
 			<AppBar className='app-header' position='relative'>
@@ -74,7 +59,7 @@ export default function Header(props) {
 						<PrimarySearch {...props} />
 					</div>
 					<nav className='main-nav' aria-label='Main'>
-						{ loginAs === 'admin' ? (
+						{ props.loginAs === 'admin' ? (
 								<AdminNavigation {...props} />
 							) : (
 								<MainNavigation {...props} />
@@ -85,7 +70,7 @@ export default function Header(props) {
 					<div className='header-right'>
 						<TenureNavigation {...props} />
 						<Notification {...props} />
-						<MyAccount {...props} switchUser={switchUser} />
+						<MyAccount {...props} switchUser={props.switchUser} loginAs={props.loginAs} />
 					</div>
 				</Toolbar>
 			</AppBar>

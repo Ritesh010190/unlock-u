@@ -1,34 +1,24 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import { Typography,  List, ListItem } from '@material-ui/core';
-import { getQuarterStartEnd } from '../../config/utils';
-import { getLocalStorageItem } from '../../services/StorageService';
-import '../../styles/mygoal.scss';
+import { getQuarterStartEnd } from '../../../config/utils';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import '../../../styles/mygoal.scss';
 import MyOrgHead from './MyOrgHead';
-import { ReactComponent as OrganizationImage } from '../../images/my-org-bg.svg';
-import AlertDialog from '../Common/Dialog';
+import { ReactComponent as OrganizationImage } from '../../../images/my-org-bg.svg';
+import AlertDialog from '../../Common/Dialog';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 
 export default function Organization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		getOrgList,
-		addOrg,
-	} = props;
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
-	let { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
-
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
 		setModalProps({ open: false, message: '' });
 	};
 
 	useEffect(() => {
-		fetchOrg();
+		props.getOrgList('');
 	}, [props.history.location]);
 
 	useEffect(() => {
@@ -38,10 +28,6 @@ export default function Organization(props) {
 			}
 		}
 	}, [props.listOrgSuccess]);
-
-	const fetchOrg = () => {
-		props.getOrgList('');
-	}
 
 	return (
 		<Fragment>

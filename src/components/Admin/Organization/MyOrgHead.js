@@ -1,27 +1,19 @@
-import React, { Fragment, useRef} from 'react';
-import {
-	Button,
-	Typography,
-	ListItemAvatar,
-	ListItemText,
-	ListItem,
-	List,
-	ClickAwayListener,
-} from '@material-ui/core';
+import React, { Fragment, useRef } from 'react';
+import { Button, Typography, ListItemAvatar, ListItemText, ListItem, List, ClickAwayListener } from '@material-ui/core';
 import {
 	DownloadIcon,
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
 	SearchIcon,
-	AddIcon
-} from '../../config/svg/MyGoalSvg';
+	AddIcon,
+} from '../../../config/svg/MyGoalSvg';
 
 const OkrItemLists = (props) => {
 	return (
-		<ClickAwayListener >
+		<ClickAwayListener>
 			<List>
-				<ListItem >
+				<ListItem>
 					<ListItemAvatar>
 						<AlignObjectives />
 					</ListItemAvatar>
@@ -36,7 +28,7 @@ const OkrItemLists = (props) => {
 						}
 					/>
 				</ListItem>
-				<ListItem >
+				<ListItem>
 					<ListItemAvatar>
 						<CreateObjective />
 					</ListItemAvatar>
@@ -51,7 +43,7 @@ const OkrItemLists = (props) => {
 						}
 					/>
 				</ListItem>
-				<ListItem >
+				<ListItem>
 					<ListItemAvatar>
 						<ImportPreviousObjective />
 					</ListItemAvatar>
@@ -74,29 +66,27 @@ const OkrItemLists = (props) => {
 export default function MyOrgHead(props) {
 	const getClass = () => {
 		if (props.listOrgResult && props.listOrgResult.length > 0) {
-			return 'my-goal-head';
+			return 'global-header';
 		} else if (props.listOrgSuccess) {
-			return 'no-goal-head';
+			return 'no-data-header';
 		}
 		return '';
 	};
 	const anchorRef = useRef(null);
-	
+
 	return (
 		<Fragment>
 			<div className={getClass()}>
-				<div className='goal-head-info'>
+				<div className='global-head-info'>
 					<Fragment>
-						<div className='goal-head-title'>
+						<div className='global-head-title'>
 							<Typography variant='h2'>Organization</Typography>
 						</div>
-						<div className='goal-head-link'>
-							
-						</div>
+						<div className='global-head-link'></div>
 					</Fragment>
 				</div>
-				
-				<div className='goal-head-action'>
+
+				<div className='global-head-action'>
 					<Button color='primary'>
 						<SearchIcon />
 					</Button>
