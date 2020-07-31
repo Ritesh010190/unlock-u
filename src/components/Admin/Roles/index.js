@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography,  List, ListItem } from '@material-ui/core';
+import { Typography, List, ListItem } from '@material-ui/core';
 import '../../../styles/mygoal.scss';
 import MyRoleHead from './MyRoleHead';
 import { ReactComponent as OrganizationImage } from '../../../images/my-org-bg.svg';
@@ -26,13 +26,9 @@ export default function Organization(props) {
 		}
 	}, [props.listRolesSuccess]);
 
-	
-
 	return (
 		<Fragment>
-			<MyRoleHead
-				{...props}
-			/>
+			<MyRoleHead {...props} />
 
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
 				<div className='okr-listing-head'>
@@ -54,7 +50,7 @@ export default function Organization(props) {
 			)}
 
 			<div className='inner-wrapper' id='custom-scroll'>
-				{props.listRolesResult && props.listRolesResult.length > 0  ? (
+				{props.listRolesResult && props.listRolesResult.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{props.listRolesResult.map((org) => (
 							<div className='okr-listing-content'>
@@ -73,7 +69,7 @@ export default function Organization(props) {
 									</ListItem>
 								</List>
 							</div>
-						)) }
+						))}
 					</div>
 				) : props.listOrgSuccess ? (
 					<div className='welcome-content'>
@@ -86,7 +82,6 @@ export default function Organization(props) {
 					<Typography></Typography>
 				)}
 			</div>
-
 
 			{modalProps.open && (
 				<AlertDialog
