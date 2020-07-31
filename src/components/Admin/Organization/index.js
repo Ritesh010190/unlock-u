@@ -18,7 +18,7 @@ export default function Organization(props) {
 	};
 
 	useEffect(() => {
-		fetchOrg();
+		props.getOrgList('');
 	}, [props.history.location]);
 
 	useEffect(() => {
@@ -28,10 +28,6 @@ export default function Organization(props) {
 			}
 		}
 	}, [props.listOrgSuccess]);
-
-	const fetchOrg = () => {
-		props.getOrgList('');
-	}
 
 	return (
 		<Fragment>

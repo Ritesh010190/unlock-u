@@ -15,7 +15,7 @@ export default function Organization(props) {
 	};
 
 	useEffect(() => {
-		props.getRolesList();
+		props.getRolesList('');
 	}, [props.history.location]);
 
 	useEffect(() => {
