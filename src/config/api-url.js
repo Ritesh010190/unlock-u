@@ -24,12 +24,13 @@ export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
 export const EMPLOYEE_VIEW = `${OkrManagement}/People/EmployeeView`;
-
+export const PEOPLE_ALIGNMENT_VIEW = `${OkrManagement}/People/PeopleAlignmentView`;
 export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
 export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
+
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/UserManagement/UploadImage';
 

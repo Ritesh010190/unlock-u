@@ -92,7 +92,6 @@ export const COMMENT_FEEDBACK_FAILED = 'COMMENT_FEEDBACK_FAILED';
 export const RESET_FEEDBACK = 'RESET_FEEDBACK';
 /**========================= Feedback End =============================**/
 
-
 /**========================== Organization ====================================**/
 export const FETCH_ORG_PENDING = 'FETCH_ORG_PENDING';
 export const FETCH_ORG_SUCCESS = 'FETCH_ORG_SUCCESS';
@@ -122,3 +121,9 @@ export const ADD_USERS_PENDING = 'ADD_USERS_PENDING';
 export const ADD_USERS_SUCCESS = 'ADD_USERS_SUCCESS';
 export const ADD_USERS_FAILED = 'ADD_USERS_FAILED';
 /**========================== Users END ================================**/
+
+/**======================= PEOPLE ======================================= */
+export const FETCH_PEOPLE_PENDING = 'FETCH_PEOPLE_PENDING';
+export const FETCH_PEOPLE_SUCCESS = 'FETCH_PEOPLE_SUCCESS';
+export const FETCH_PEOPLE_FAILED = 'FETCH_PEOPLE_FAILED';
+/** ====================================================================== */
