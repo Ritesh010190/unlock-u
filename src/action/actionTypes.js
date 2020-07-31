@@ -102,3 +102,23 @@ export const ADD_ORG_PENDING = 'ADD_ORG_PENDING';
 export const ADD_ORG_SUCCESS = 'ADD_ORG_SUCCESS';
 export const ADD_ORG_FAILED = 'ADD_ORG_FAILED';
 /**========================== Organization END ================================**/
+
+/**========================== Roles ====================================**/
+export const FETCH_ROLES_PENDING = 'FETCH_ROLES_PENDING';
+export const FETCH_ROLES_SUCCESS = 'FETCH_ROLES_SUCCESS';
+export const FETCH_ROLES_FAILED = 'FETCH_ROLES_FAILED';
+
+export const ADD_ROLES_PENDING = 'ADD_ROLES_PENDING';
+export const ADD_ROLES_SUCCESS = 'ADD_ROLES_SUCCESS';
+export const ADD_ROLES_FAILED = 'ADD_ROLES_FAILED';
+/**========================== Roles END ================================**/
+
+/**========================== Users ====================================**/
+export const FETCH_USERS_PENDING = 'FETCH_USERS_PENDING';
+export const FETCH_USERS_SUCCESS = 'FETCH_USERS_SUCCESS';
+export const FETCH_USERS_FAILED = 'FETCH_USERS_FAILED';
+
+export const ADD_USERS_PENDING = 'ADD_USERS_PENDING';
+export const ADD_USERS_SUCCESS = 'ADD_USERS_SUCCESS';
+export const ADD_USERS_FAILED = 'ADD_USERS_FAILED';
+/**========================== Users END ================================**/

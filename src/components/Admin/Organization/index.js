@@ -12,16 +12,6 @@ import { useSnackbar } from 'notistack';
 
 export default function Organization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		getOrgList,
-		addOrg,
-	} = props;
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
-	let { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
-
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
 		setModalProps({ open: false, message: '' });
