@@ -1,5 +1,8 @@
-import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
+import LineTo from 'react-lineto';
+
+// import LeaderLine from 'leader-line';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
@@ -73,6 +76,10 @@ const ChartContainer = forwardRef(
 			if (data.children) {
 				data.children.forEach(function (item) {
 					attachRel(item, '1' + (data.children.length > 1 ? 1 : 0));
+				});
+			} else if (data.parent) {
+				data.parent.forEach(function (item) {
+					attachRel(item, '2' + (data.parent.length > 1 ? 1 : 0));
 				});
 			}
 			return data;
@@ -279,6 +286,43 @@ const ChartContainer = forwardRef(
 			},
 		}));
 
+		const [check, setCheck] = useState(false);
+
+		useEffect(() => {
+			if (!check) {
+				setTimeout(() => {
+					setCheck(true);
+				}, 200);
+			}
+		}, [check]);
+
+		const drawLine = () => {
+			return (
+				<Fragment>
+					<LineTo
+						from='parent_110773'
+						to='parent_2'
+						delay={500}
+						zIndex={-1}
+						borderWidth={'2px'}
+						borderColor={'#3fa9fff2'}
+					/>
+					<LineTo
+						from='parent_114482'
+						to='parent_2'
+						delay={500}
+						zIndex={-1}
+						borderWidth={'2px'}
+						borderColor={'#3fa9fff2'}
+					/>
+				</Fragment>
+			);
+			// setTimeout(() => {
+			// 	console.log('hii');
+			// ;
+			// }, 1000);
+		};
+
 		return (
 			<div
 				ref={container}
@@ -286,31 +330,59 @@ const ChartContainer = forwardRef(
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 			>
-				{ds.map((item) => {
-					return (
-						<div
-							ref={chart}
-							className={'orgchart ' + chartClass}
-							style={{ transform: transform, cursor: cursor }}
-							onClick={clickChartHandler}
-							onMouseDown={pan ? panStartHandler : undefined}
-							onMouseMove={pan && panning ? panHandler : undefined}
-						>
-							<ul>
-								<ChartNode
-									datasource={attachRel(item, '00')}
-									NodeTemplate={NodeTemplate}
-									draggable={draggable}
-									collapsible={collapsible}
-									multipleSelect={multipleSelect}
-									changeHierarchy={changeHierarchy}
-									onClickNode={onClickNode}
-									childrenCollapsed={isChildrenCollapsed}
-								/>
-							</ul>
-						</div>
-					);
-				})}
+				{/**drawLine()*/}
+				<div
+					ref={chart}
+					className={'orgchart ' + chartClass}
+					style={{ transform: transform, cursor: cursor }}
+					onClick={clickChartHandler}
+					onMouseDown={pan ? panStartHandler : undefined}
+					onMouseMove={pan && panning ? panHandler : undefined}
+				>
+					{ds.parent && datasource.parent.length > 0 && (
+						<ul className={'parent'}>
+							{ds.parent.map((node) => (
+								<Fragment>
+									<ChartNode
+										datasource={node}
+										NodeTemplate={NodeTemplate}
+										id={node.employeeId}
+										key={node.id}
+										className={'parent_1' + node.employeeId}
+										draggable={draggable}
+										collapsible={collapsible}
+										multipleSelect={multipleSelect}
+										changeHierarchy={changeHierarchy}
+										onClickNode={onClickNode}
+									/>
+									<LineTo
+										from={'parent_1' + node.employeeId}
+										to={'child_2' + ds.employeeId}
+										delay={500}
+										zIndex={-1}
+										borderWidth={'2px'}
+										borderColor={'#3fa9fff2'}
+									/>
+									{/** drawLine(node.employeeId, ds.employeeId) **/}
+								</Fragment>
+							))}
+						</ul>
+					)}
+					<ul>
+						<ChartNode
+							datasource={attachRel(ds, '00')}
+							NodeTemplate={NodeTemplate}
+							draggable={draggable}
+							collapsible={collapsible}
+							multipleSelect={multipleSelect}
+							changeHierarchy={changeHierarchy}
+							onClickNode={onClickNode}
+							childrenCollapsed={isChildrenCollapsed}
+							className={'child_2' + ds.employeeId}
+						/>
+					</ul>
+				</div>
+
 				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>
 					&nbsp;
 				</a>

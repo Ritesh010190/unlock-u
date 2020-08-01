@@ -27,6 +27,7 @@ const ChartNode = ({
 	multipleSelect,
 	changeHierarchy,
 	onClickNode,
+	className,
 	childrenCollapsed,
 }) => {
 	const node = useRef();
@@ -43,6 +44,7 @@ const ChartNode = ({
 		isChildrenCollapsed ? 'isChildrenCollapsed' : '',
 		allowedDrop ? 'allowedDrop' : '',
 		selected ? 'selected' : '',
+		className,
 	]
 		.filter((item) => item)
 		.join(' ');
@@ -217,12 +219,12 @@ const ChartNode = ({
 		dragNodeService.clearDragInfo();
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
-
+	console.log(datasource);
 	return (
 		<li className='oc-hierarchy'>
 			<div
 				ref={node}
-				id={datasource.id}
+				id={datasource.employeeId}
 				className={nodeClass}
 				draggable={draggable ? 'true' : undefined}
 				onClick={clickNodeHandler}
@@ -285,8 +287,8 @@ const ChartNode = ({
 						<ChartNode
 							datasource={node}
 							NodeTemplate={NodeTemplate}
-							id={node.id}
-							key={node.id}
+							id={node.employeeId}
+							key={node.employeeId}
 							draggable={draggable}
 							collapsible={collapsible}
 							multipleSelect={multipleSelect}
