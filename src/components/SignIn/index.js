@@ -23,7 +23,8 @@ class SignIn extends Component {
 
 	componentDidMount() {
 		if (getLocalStorageItem('userDetail')) {
-			this.props.history.push('/unlock-me');
+			this.props.history.push('/organizations');
+			//this.props.history.push('/unlock-me');
 		}
 	}
 
@@ -34,7 +35,8 @@ class SignIn extends Component {
 				localStorage.setItem('userDetail', JSON.stringify(this.props.entity));
 				localStorage.setItem('tokenId', JSON.stringify(this.props.entity.tokenId));
 				localStorage.setItem('isAbleToDesign', false);
-				this.props.history.push('/unlock-me');
+				this.props.history.push('/organizations');
+				//this.props.history.push('/unlock-me');
 				window.location.reload();
 				this.setState({
 					isLoading: false,

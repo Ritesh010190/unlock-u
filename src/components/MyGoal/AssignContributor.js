@@ -5,7 +5,7 @@ import { getUserName } from '../../config/utils';
 import { CancelIcon } from '../../config/svg/MyGoalSvg';
 
 export default function AssignContributor(props) {
-	const { goal, onSelectedUser, removeUser } = props;
+	const { formData, onSelectedUser, removeUser } = props;
 
 	return (
 		<Fragment>
@@ -15,10 +15,10 @@ export default function AssignContributor(props) {
 			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
 			<div className='contributors-chip'>
 				<List>
-					{goal &&
-						goal.selectedUser &&
-						goal.selectedUser.length > 0 &&
-						goal.selectedUser.map((item) => (
+					{formData &&
+						formData.selectedUser &&
+						formData.selectedUser.length > 0 &&
+						formData.selectedUser.map((item) => (
 							<ListItem key={`assign_contributor_${item.employeeId}`}>
 								{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
 								<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
