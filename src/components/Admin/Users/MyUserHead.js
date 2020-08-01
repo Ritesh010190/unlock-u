@@ -1,4 +1,4 @@
-import React, { Fragment, useRef} from 'react';
+import React, { Fragment, useRef } from 'react';
 import {
 	Button,
 	Typography,
@@ -20,29 +20,29 @@ import {
 export default function MyUserHead(props) {
 	const getClass = () => {
 		if (props.listUsersResult && props.listUsersResult.length > 0) {
-			return 'my-goal-head';
+			return 'global-header';
 		} else if (props.listUsersSuccess) {
-			return 'no-goal-head';
+			return 'no-data-header';
 		}
 		return '';
 	};
 	const anchorRef = useRef(null);
-	
+
 	return (
 		<Fragment>
 			<div className={getClass()}>
-				<div className='goal-head-info'>
+				<div className='global-head-info'>
 					<Fragment>
-						<div className='goal-head-title'>
+						<div className='global-head-title'>
 							<Typography variant='h2'>Users</Typography>
 						</div>
-						<div className='goal-head-link'>
-							
+						<div className='global-head-link'>
+
 						</div>
 					</Fragment>
 				</div>
-				
-				<div className='goal-head-action'>
+
+				<div className='global-head-action'>
 					<Button color='primary'>
 						<SearchIcon />
 					</Button>
