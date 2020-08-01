@@ -2,6 +2,8 @@
 import React, { useEffect, Fragment } from 'react';
 import { Typography } from '@material-ui/core';
 import { getLocalStorageItem } from '../../services/StorageService';
+import MainHead from './MainHead';
+import PeopleView from './PeopleView';
 
 export default function People(props) {
 	console.log(props);
@@ -14,16 +16,19 @@ export default function People(props) {
 		getPeopleViewList(data);
 	}, []);
 
-	const PeopleView = () => {
-		return <div>Hii</div>;
-	};
-
 	return (
 		<Fragment>
 			<div className='top-heading-area'>
-				<Typography variant='h2'>People</Typography>
+				<MainHead />
+				<div className='main-content'>
+					<Typography className='objective-info'>
+						The people you are contributing to and all the people who are contributing to your Objectives
+					</Typography>
+				</div>
+				{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.length > 0 && (
+					<PeopleView {...props} data={peopleViewResult} />
+				)}
 			</div>
-			{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.length > 0 && <PeopleView />}
 		</Fragment>
 	);
 }
