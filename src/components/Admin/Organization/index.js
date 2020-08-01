@@ -21,14 +21,6 @@ export default function Organization(props) {
 		props.getOrgList('');
 	}, [props.history.location]);
 
-	useEffect(() => {
-		if (props.listOrgSuccess) {
-			if (props.listOrgResult) {
-				console.log('props.listOrgResult', props.listOrgResult);
-			}
-		}
-	}, [props.listOrgSuccess]);
-
 	return (
 		<Fragment>
 			<MyOrgHead

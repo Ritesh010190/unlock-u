@@ -1,0 +1,213 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, Fragment, useEffect } from 'react';
+import {
+	Drawer,
+	IconButton,
+	Typography,
+	FormControl,
+	TextField,
+	InputLabel,
+	ButtonGroup,
+	Button,
+	Select,
+	MenuItem,
+	Link,
+	FormControlLabel,
+	Checkbox,
+} from '@material-ui/core';
+import _ from 'lodash';
+import { useSnackbar } from 'notistack';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import LinearLoader from '../../Common/Loader';
+import AlertDialog from '../../Common/Dialog';
+import { formatDate, getQuarterStartEnd } from '../../../config/utils';
+import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import AssignRole from './AssignRole';
+
+export const AddRole = (props) => {
+	const [loader, setLoader] = useState(false);
+	const [isFormSubmit, setIsFormSubmit] = useState(false);
+	const staticData = {
+		roleName: "",
+		roleDescription: "",
+		status: true,
+		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
+		selectedUser:[]
+	};
+
+	const [formData, setFormData] = useState(staticData);
+	const handleDrawerConfirmation = () => {
+		
+	};
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+	};
+	const onSelectedUser = (selected) => {
+		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		if (selected.length > 0 && !isExist) {
+			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
+			const allUserIds = allUser.map((item) => {
+				return {
+					employeeCode: item.employeeCode,
+					employeeId: item.employeeId,
+				}
+			});
+
+			setFormData(() => ({
+				...formData,
+				selectedUser: allUser,
+				assignUsers: allUserIds,
+			}));
+		}
+	};
+
+	const removeUser = async ({ employeeId }) => {
+		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const userIds =formData.assignUsers.forEach((keys) => delete keys.employeeId === employeeId);
+
+		setFormData({
+			...formData,
+			selectedUser: user,
+			assignUsers: userIds
+		});
+		// if (formData.goalObjectiveId) {
+		// 	const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
+		// 	const resp = await props.deleteContributor(data);
+		// 	if (resp.status === 200) {
+		// 		enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+		// 	} else {
+		// 		enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+		// 	}
+		// }
+	};
+
+	const checkWordCounter = (value) => {
+		if (_.size(_.words(value.trim())) >= 35) {
+			return false;
+		}
+		return true;
+	};
+	const handleChange = (e, name) => {
+		e.preventDefault();
+		const { target } = e;
+
+		if (name === 'roleName' && !checkWordCounter(target.value)) {
+			return false;
+		} else {
+			setFormData({ ...formData, [name]: target.value });
+		}
+	};
+
+	const checkValidation = () => {
+		if (formData.roleName === '') {
+			return false;
+		} else if (formData.roleDescription === '') {
+			return false;
+		}
+
+		return true;
+	};
+	const deleteJsonKey = (data) => {
+		delete data['selectedUser'];
+		return data;
+	};
+	const submitRequest = (e, type) => {
+		e.preventDefault();
+		setIsFormSubmit(true);
+		let data = formData;
+		data = deleteJsonKey(data);
+		if (checkValidation()) {
+			setLoader(true);
+			//setCheckSaveType(type);
+			props.addRoles('12843', data);
+		}
+	};
+
+	return (
+		<Fragment>
+			<Drawer className='okr-drawer' anchor='right' open={true}>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+					<RightArrowIcon />
+				</IconButton>
+
+				<div className='okr-drawer-area'>
+					<div className='drawer-head'>
+						<Typography variant='h4'>{'Add Role'}</Typography>
+					</div>
+				</div>
+				{loader && <LinearLoader data={props.addRolesSuccess === 'success'} />}
+
+				<div className='okr-drawer-content' id='custom-scroll'>
+					<div className='okr-drawer-content-inner'>
+						<div className='okr-drawer-form-area'>
+							<form className='okr-form-fields' noValidate autoComplete='off'>
+								<Fragment>
+									<div className='roles-field'>
+										<TextField
+											className='roles-name'
+											id='obj-name'
+											label='roles Name'
+											placeholder='Type roles Name...'
+											fullWidth
+											InputLabelProps={{
+												shrink: true,
+											}}
+											value={formData.roleName}
+											onChange={(e) => handleChange(e, 'roleName')}
+											error={isFormSubmit && formData.roleName === ''}
+											helperText={isFormSubmit && formData.roleName === '' ? 'Please enter Role name' : ''}
+										/>
+									</div>
+									<TextField
+										className='roles-description'
+										id='roles-description'
+										name='roles-description'
+										label='roles Description'
+										placeholder='Type your description here...'
+										value={formData.roleDescription}
+										onChange={(e) => handleChange(e, 'roleDescription')}
+										multiline
+										rows={3}
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+									/>
+
+									<FormControl className='assign-users' variant='outlined' style={{ width: '100%' }}>
+										<AssignRole
+											{...props}
+											formData={formData}
+											onSelectedUser={onSelectedUser}
+											removeUser={removeUser}
+										/>
+									</FormControl>
+
+									<Button
+										disabled={props.addRolesSuccess === 'pending'}
+										className='submitBtn btn1'
+										color='primary'
+										onClick={(e) => submitRequest(e, 1)}
+									>
+										{'Save & Add Another'}
+									</Button>
+									<Button
+										disabled={props.addRolesSuccess === 'pending'}
+										className='btn5'
+										color='primary'
+										onClick={(e) => submitRequest(e, 2)}
+									>
+										{'Save & Exit'}
+									</Button>
+
+								</Fragment>
+							</form>
+						</div>
+					</div>
+				</div>
+
+			</Drawer>
+			
+		</Fragment>
+	);
+};
