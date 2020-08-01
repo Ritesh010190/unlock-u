@@ -32,8 +32,12 @@ export default function MyRoleHead(props) {
 		setAnchorEl(null);
 	};
 	
-	const handleDrawerClose = (e) => {
-		//props.openAddKeyResult(e, false, '', '');
+	
+	const handleDrawerClose = (e, status) => {
+		if (status === 'success') {
+			props.fetchRoles();
+			props.updateStatus();
+		}
 		setDrawer({
 			createRole: false,
 		});

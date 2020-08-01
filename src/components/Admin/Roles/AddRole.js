@@ -25,8 +25,10 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignRole from './AssignRole';
 
 export const AddRole = (props) => {
+	const { addRolesStatus, handleDrawerClose  } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
+	const [modalOpen, setModalOpen] = useState(false);
 	const staticData = {
 		roleName: "",
 		roleDescription: "",
@@ -37,10 +39,18 @@ export const AddRole = (props) => {
 
 	const [formData, setFormData] = useState(staticData);
 	const handleDrawerConfirmation = () => {
-		
+		if (JSON.stringify(formData) !== JSON.stringify(staticData)) {
+			setModalOpen(true);
+		} else {
+			handleDrawerClose('', addRolesStatus);
+		}
 	};
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
+		if (type === 1) {
+			handleDrawerClose('', addRolesStatus);
+		}
+		setModalOpen(false);
 	};
 	const onSelectedUser = (selected) => {
 		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
@@ -135,7 +145,7 @@ export const AddRole = (props) => {
 						<Typography variant='h4'>{'Add Role'}</Typography>
 					</div>
 				</div>
-				{loader && <LinearLoader data={props.addRolesSuccess === 'success'} />}
+				{loader && <LinearLoader data={props.addRolesStatus === 'success'} />}
 
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
@@ -166,6 +176,8 @@ export const AddRole = (props) => {
 										placeholder='Type your description here...'
 										value={formData.roleDescription}
 										onChange={(e) => handleChange(e, 'roleDescription')}
+										error={isFormSubmit && formData.roleDescription === ''}
+										helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
 										multiline
 										rows={3}
 										fullWidth
@@ -184,7 +196,7 @@ export const AddRole = (props) => {
 									</FormControl>
 
 									<Button
-										disabled={props.addRolesSuccess === 'pending'}
+										disabled={props.addRolesStatus === 'pending'}
 										className='submitBtn btn1'
 										color='primary'
 										onClick={(e) => submitRequest(e, 1)}
@@ -192,7 +204,7 @@ export const AddRole = (props) => {
 										{'Save & Add Another'}
 									</Button>
 									<Button
-										disabled={props.addRolesSuccess === 'pending'}
+										disabled={props.addRolesStatus === 'pending'}
 										className='btn5'
 										color='primary'
 										onClick={(e) => submitRequest(e, 2)}
@@ -205,9 +217,15 @@ export const AddRole = (props) => {
 						</div>
 					</div>
 				</div>
-
 			</Drawer>
-			
+			{modalOpen && (
+				<AlertDialog
+					module='myGoal'
+					message={'You have unsaved items. Are you sure you want cancel it?'}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</Fragment>
 	);
 };
