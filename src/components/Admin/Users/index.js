@@ -3,7 +3,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { Typography,  List, ListItem } from '@material-ui/core';
 import '../../../styles/mygoal.scss';
 import MyUserHead from './MyUserHead';
-import { ReactComponent as OrganizationImage } from '../../../images/my-org-bg.svg';
+import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 
@@ -27,8 +27,7 @@ export default function Users(props) {
 			<MyUserHead
 				{...props}
 			/>
-
-
+			
 			{props.listUsersResult && props.listUsersResult.length > 0 && (
 				<div className='okr-listing-head'>
 					<List component='ul'>
@@ -96,7 +95,7 @@ export default function Users(props) {
 				) : props.listUsersSuccess ? (
 					<div className='welcome-content'>
 						<div align='center'>
-							<OrganizationImage />
+							<UserImage />
 							<Typography variant='h2'>No Users Found</Typography>
 						</div>
 					</div>
