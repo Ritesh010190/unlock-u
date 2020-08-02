@@ -20,9 +20,9 @@ export const request = async (path, data, method) => {
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
-			Authorization: `Bearer ${tokenId}`,
-			controlerheader: `${tokenId}`,
-			ControllerHeader: `${tokenId}`,
+			'authorization': `Bearer ${tokenId}`,
+			// controlerheader: `${tokenId}`,
+			// ControllerHeader: `${tokenId}`,
 		};
 	} else {
 		headers = {

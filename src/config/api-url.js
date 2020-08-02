@@ -11,8 +11,8 @@ export const UserManagement = 'https://management-dev.compunnel.com/api';
 export const SIGN_IN = `${UserManagement}/User/Login`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 
-export const LIST_USERS = `${UserManagement}/User/GetUser`;
-export const ADD_USERS = `${UserManagement}/User/AddUser`;
+export const LIST_USER = `${UserManagement}/User/GetAllusers`;
+export const ADD_USER = `${UserManagement}/User/AddUser`;
 
 export const LIST_ROLES = `${UserManagement}/Role/GetAllRole`;
 export const ADD_ROLES = `${UserManagement}/Role/AddRole`;
