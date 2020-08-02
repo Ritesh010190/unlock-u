@@ -15,12 +15,24 @@ export default function People(props) {
 	const orgchart = useRef();
 
 	useEffect(() => {
-		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}`;
+		// ${userDetail.employeeCode}
+		const data = `empId=14328&cycle=${cycleId}`;
 		getPeopleViewList(data);
 	}, []);
 
 	useEffect(() => {
 		if (peopleViewResult && peopleViewResult.length > 0) {
+			const firstLevel = [...peopleViewResult].filter((item) => item.alignLevel === 1);
+			const firstLevelChild = firstLevel.map((item) => {
+				const child = [...peopleViewResult].filter((emp) => emp.alignFromId === item.employeeId);
+				if (child && child.find((ele) => ele.alignFromId === item.employeeId)) {
+					item.children = child;
+				} else {
+					item.children = [];
+				}
+
+				return item;
+			});
 			const currentUser = {
 				parent: [...peopleViewResult].filter((item) => item.alignLevel === 0),
 				alignFromId: 10773,
@@ -35,7 +47,7 @@ export default function People(props) {
 				lastName: userDetail.lastName,
 				objectiveCount: 1,
 				currentUser: true,
-				children: [...peopleViewResult].filter((item) => item.alignLevel === 1),
+				children: firstLevelChild,
 			};
 			setCreateData({ ...currentUser });
 		}

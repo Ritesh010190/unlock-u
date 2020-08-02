@@ -335,7 +335,8 @@ const ChartContainer = forwardRef(
 										zIndex={-1}
 										borderWidth={'2px'}
 										borderColor={'#3fa9fff2'}
-										fromAnchor={'bottom center'}
+										fromAnchor={'center'}
+										toAnchor={'right center'}
 									/>
 									{/** drawLine(node.employeeId, ds.employeeId) **/}
 								</Fragment>

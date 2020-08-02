@@ -187,11 +187,13 @@ const ChartNode = ({
 	};
 
 	const clickNodeHandler = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
 		if (onClickNode) {
 			onClickNode(datasource);
 		}
 
-		selectNodeService.sendSelectedNodeInfo(datasource.id);
+		// selectNodeService.sendSelectedNodeInfo(datasource.id);
 	};
 
 	const dragstartHandler = (event) => {
@@ -219,7 +221,7 @@ const ChartNode = ({
 		dragNodeService.clearDragInfo();
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
-	console.log(datasource);
+	// console.log(datasource);
 	return (
 		<li className='oc-hierarchy'>
 			<div
