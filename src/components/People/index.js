@@ -34,6 +34,7 @@ export default function People(props) {
 				keyResultCount: 1,
 				lastName: userDetail.lastName,
 				objectiveCount: 1,
+				currentUser: true,
 				children: [...peopleViewResult].filter((item) => item.alignLevel === 1),
 			};
 			setCreateData({ ...currentUser });
@@ -50,15 +51,17 @@ export default function People(props) {
 					</Typography>
 				</div>
 				{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.length > 0 && (
-					<Chart
-						ref={orgchart}
-						datasource={createData}
-						multipleSelect={false}
-						NodeTemplate={PeopleView}
-						isChildrenCollapsed={false}
-						pan={true}
-						zoom={true}
-					/>
+					<div>
+						<Chart
+							ref={orgchart}
+							datasource={createData}
+							multipleSelect={false}
+							NodeTemplate={PeopleView}
+							isChildrenCollapsed={false}
+							pan={true}
+							zoom={true}
+						/>
+					</div>
 				)}
 			</div>
 		</Fragment>

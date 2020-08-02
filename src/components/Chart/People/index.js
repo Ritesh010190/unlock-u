@@ -296,33 +296,6 @@ const ChartContainer = forwardRef(
 			}
 		}, [check]);
 
-		const drawLine = () => {
-			return (
-				<Fragment>
-					<LineTo
-						from='parent_110773'
-						to='parent_2'
-						delay={500}
-						zIndex={-1}
-						borderWidth={'2px'}
-						borderColor={'#3fa9fff2'}
-					/>
-					<LineTo
-						from='parent_114482'
-						to='parent_2'
-						delay={500}
-						zIndex={-1}
-						borderWidth={'2px'}
-						borderColor={'#3fa9fff2'}
-					/>
-				</Fragment>
-			);
-			// setTimeout(() => {
-			// 	console.log('hii');
-			// ;
-			// }, 1000);
-		};
-
 		return (
 			<div
 				ref={container}
@@ -356,12 +329,13 @@ const ChartContainer = forwardRef(
 										onClickNode={onClickNode}
 									/>
 									<LineTo
-										from={'parent_1' + node.employeeId}
-										to={'child_2' + ds.employeeId}
+										from={'child_2' + ds.employeeId}
+										to={'parent_1' + node.employeeId}
 										delay={500}
 										zIndex={-1}
 										borderWidth={'2px'}
 										borderColor={'#3fa9fff2'}
+										fromAnchor={'bottom center'}
 									/>
 									{/** drawLine(node.employeeId, ds.employeeId) **/}
 								</Fragment>
