@@ -5,7 +5,7 @@
   display: flex;
   margin: 0;
   transition: transform 0.3s, opacity 0.3s;
-}
+justify-content: center;}
 
 .orgchart ul li {
   display: inline-block;

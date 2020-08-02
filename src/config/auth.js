@@ -20,9 +20,9 @@ export const request = async (path, data, method) => {
 	if (loginRequired) {
 		headers = {
 			'Content-Type': 'application/json',
-			'authorization': `Bearer ${tokenId}`,
-			// controlerheader: `${tokenId}`,
-			// ControllerHeader: `${tokenId}`,
+			authorization: `Bearer ${tokenId}`,
+			controlerheader: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IjEwNzczIiwicm9sZSI6IjIiLCJlbWFpbCI6IkhpbWFuc2h1Lkt1bWFyQGluZm9wcm9sZWFybmluZy5jb20iLCJuYmYiOjE1OTYzNTkxMDQsImV4cCI6MTU5NjQ0NTUwNCwiaWF0IjoxNTk2MzU5MTA0fQ.B5nsRH3YML9fhIUExtYtSKzj2z8CDhnyq5NBcOsggn0`,
+			ControllerHeader: `${tokenId}`,
 		};
 	} else {
 		headers = {
