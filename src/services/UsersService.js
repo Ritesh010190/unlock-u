@@ -1,8 +1,8 @@
 import { getRequest, postRequest } from '../config/auth';
 import {
-	LIST_USERS,
-	ADD_USERS,
+	LIST_USER,
+	ADD_USER,
 } from '../config/api-url';
 
-export const getUsersListApi = (data) => getRequest(`${LIST_USERS}?${data}`, data);
-export const addUsersAPI = (data) => postRequest(`${ADD_USERS}`, data);
+export const getUsersListApi = (data) => getRequest(`${LIST_USER}`, data);
+export const addUsersAPI = (data) => postRequest(`${ADD_USER}`, data);
