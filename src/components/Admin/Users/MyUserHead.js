@@ -1,21 +1,6 @@
 import React, { Fragment, useRef } from 'react';
-import {
-	Button,
-	Typography,
-	ListItemAvatar,
-	ListItemText,
-	ListItem,
-	List,
-	ClickAwayListener,
-} from '@material-ui/core';
-import {
-	DownloadIcon,
-	CreateObjective,
-	AlignObjectives,
-	ImportPreviousObjective,
-	SearchIcon,
-	AddIcon
-} from '../../../config/svg/MyGoalSvg';
+import { Button, Typography } from '@material-ui/core';
+import { DownloadIcon, SearchIcon, AddIcon } from '../../../config/svg/MyGoalSvg';
 
 export default function MyUserHead(props) {
 	const getClass = () => {
@@ -30,7 +15,8 @@ export default function MyUserHead(props) {
 
 	return (
 		<Fragment>
-			<div className={getClass()}>
+			{/* <div className={getClass()}> */}
+			<div className="global-header">
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
