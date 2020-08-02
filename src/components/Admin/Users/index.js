@@ -19,14 +19,6 @@ export default function Organization(props) {
 		props.getUsersList('');
 	}, [props.history.location]);
 
-	useEffect(() => {
-		if (props.listUsersSuccess) {
-			if (props.listUsersResult) {
-				console.log('props.listUsersResult', props.listUsersResult);
-			}
-		}
-	}, [props.listUsersSuccess]);
-
 	return (
 		<Fragment>
 			<MyUserHead

@@ -50,10 +50,10 @@ const addRolesFailed = (error) => ({
 	error,
 });
 
-export const addRoles = (data) => {
+export const addRoles = (employeeCode, data) => {
 	return (dispatch) => {
 		dispatch(addRolesPending());
-		return addRolesAPI(data)
+		return addRolesAPI(employeeCode, data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(addRolesCompleted(response.data));

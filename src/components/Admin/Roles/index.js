@@ -15,20 +15,19 @@ export default function Organization(props) {
 	};
 
 	useEffect(() => {
-		props.getRolesList('');
+		fetchRoles();
 	}, [props.history.location]);
 
-	useEffect(() => {
-		if (props.listRolesSuccess) {
-			if (props.listRolesResult) {
-				console.log('props.listRolesResult', props.listRolesResult);
-			}
-		}
-	}, [props.listRolesSuccess]);
+	const fetchRoles = () => {
+		props.getRolesList('');
+	}
 
 	return (
 		<Fragment>
-			<MyRoleHead {...props} />
+			<MyRoleHead
+				fetchRoles={fetchRoles}
+				{...props}
+			/>
 
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
 				<div className='okr-listing-head'>
