@@ -29,6 +29,7 @@ const ChartNode = ({
 	onClickNode,
 	className,
 	childrenCollapsed,
+	updateChart,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -68,11 +69,11 @@ const ChartNode = ({
 		const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
 			if (selectedNodeInfo) {
 				if (multipleSelect) {
-					if (selectedNodeInfo.selectedNodeId === datasource.id) {
+					if (selectedNodeInfo.selectedNodeId === datasource.employeeId) {
 						setSelected(true);
 					}
 				} else {
-					setSelected(selectedNodeInfo.selectedNodeId === datasource.id);
+					setSelected(selectedNodeInfo.selectedNodeId === datasource.employeeId);
 				}
 			} else {
 				setSelected(false);
@@ -141,6 +142,7 @@ const ChartNode = ({
 	};
 
 	const bottomEdgeClickHandler = (e) => {
+		updateChart();
 		e.stopPropagation();
 		setIsChildrenCollapsed(!isChildrenCollapsed);
 		setBottomEdgeExpanded(!bottomEdgeExpanded);
@@ -193,7 +195,7 @@ const ChartNode = ({
 			onClickNode(datasource);
 		}
 
-		// selectNodeService.sendSelectedNodeInfo(datasource.id);
+		// selectNodeService.sendSelectedNodeInfo(datasource.employeeId);
 	};
 
 	const dragstartHandler = (event) => {
@@ -250,30 +252,6 @@ const ChartNode = ({
 						<div className='oc-content'>{datasource.title}</div>
 					</Fragment>
 				)}
-				{collapsible && datasource.relationship && datasource.relationship.charAt(0) === '1' && (
-					<i
-						className={`oc-edge verticalEdge topEdge oci ${
-							topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-down' : 'oci-chevron-up'
-						}`}
-						onClick={topEdgeClickHandler}
-					/>
-				)}
-				{collapsible && datasource.relationship && datasource.relationship.charAt(1) === '1' && (
-					<Fragment>
-						<i
-							className={`oc-edge horizontalEdge rightEdge oci ${
-								rightEdgeExpanded === undefined ? '' : rightEdgeExpanded ? 'oci-chevron-left' : 'oci-chevron-right'
-							}`}
-							onClick={hEdgeClickHandler}
-						/>
-						<i
-							className={`oc-edge horizontalEdge leftEdge oci ${
-								leftEdgeExpanded === undefined ? '' : leftEdgeExpanded ? 'oci-chevron-right' : 'oci-chevron-left'
-							}`}
-							onClick={hEdgeClickHandler}
-						/>
-					</Fragment>
-				)}
 				{collapsible && datasource.relationship && datasource.relationship.charAt(2) === '1' && (
 					<i
 						className={`oc-edge verticalEdge bottomEdge oci ${
@@ -297,6 +275,7 @@ const ChartNode = ({
 							changeHierarchy={changeHierarchy}
 							onClickNode={onClickNode}
 							childrenCollapsed={childrenCollapsed}
+							updateChart={updateChart}
 						/>
 					))}
 				</ul>

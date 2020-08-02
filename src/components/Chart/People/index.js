@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import LineTo from 'react-lineto';
-
-// import LeaderLine from 'leader-line';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import ChartNode from './Node';
+import { createUUID } from '../../../config/utils';
+
 import './style.css';
 
 const propTypes = {
@@ -286,6 +286,15 @@ const ChartContainer = forwardRef(
 			},
 		}));
 
+		const updateChart = () => {
+			const updatedData = ds.parent.map((item) => {
+				item.changedId = createUUID();
+				item.delay = 0;
+				return item;
+			});
+			setDS({ ...ds, parent: updatedData });
+		};
+
 		const [check, setCheck] = useState(false);
 
 		useEffect(() => {
@@ -312,7 +321,7 @@ const ChartContainer = forwardRef(
 					onMouseDown={pan ? panStartHandler : undefined}
 					onMouseMove={pan && panning ? panHandler : undefined}
 				>
-					{ds.parent && datasource.parent.length > 0 && (
+					{ds.parent && ds.parent.length > 0 && (
 						<ul className={'parent'}>
 							{ds.parent.map((node) => (
 								<Fragment>
@@ -327,18 +336,18 @@ const ChartContainer = forwardRef(
 										multipleSelect={multipleSelect}
 										changeHierarchy={changeHierarchy}
 										onClickNode={onClickNode}
+										updateChart={updateChart}
 									/>
 									<LineTo
 										from={'child_2' + ds.employeeId}
 										to={'parent_1' + node.employeeId}
-										delay={500}
+										delay={node.delay ? false : 1}
 										zIndex={-1}
 										borderWidth={'2px'}
 										borderColor={'#3fa9fff2'}
-										fromAnchor={'center'}
-										toAnchor={'right center'}
+										fromAnchor={'center center'}
+										toAnchor={'center center'}
 									/>
-									{/** drawLine(node.employeeId, ds.employeeId) **/}
 								</Fragment>
 							))}
 						</ul>
@@ -354,6 +363,7 @@ const ChartContainer = forwardRef(
 							onClickNode={onClickNode}
 							childrenCollapsed={isChildrenCollapsed}
 							className={'child_2' + ds.employeeId}
+							updateChart={updateChart}
 						/>
 					</ul>
 				</div>
