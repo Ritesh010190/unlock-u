@@ -25,7 +25,7 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignRole from './AssignRole';
 
 export const AddRole = (props) => {
-	const { addRolesStatus, handleDrawerClose  } = props;
+	const { addRolesStatus, handleDrawerClose } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -34,7 +34,7 @@ export const AddRole = (props) => {
 		roleDescription: "",
 		status: true,
 		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
-		selectedUser:[]
+		selectedUser: []
 	};
 
 	const [formData, setFormData] = useState(staticData);
@@ -73,7 +73,7 @@ export const AddRole = (props) => {
 
 	const removeUser = async ({ employeeId }) => {
 		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-		const userIds =formData.assignUsers.forEach((keys) => delete keys.employeeId === employeeId);
+		const userIds = formData.assignUsers.forEach((keys) => delete keys.employeeId === employeeId);
 
 		setFormData({
 			...formData,
@@ -142,78 +142,82 @@ export const AddRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Add Role'}</Typography>
+						<Typography variant='h4'>{'Create Role'}</Typography>
 					</div>
-				</div>
-				{loader && <LinearLoader data={props.addRolesStatus === 'success'} />}
 
-				<div className='okr-drawer-content' id='custom-scroll'>
-					<div className='okr-drawer-content-inner'>
-						<div className='okr-drawer-form-area'>
-							<form className='okr-form-fields' noValidate autoComplete='off'>
-								<Fragment>
-									<div className='roles-field'>
+					{loader && <LinearLoader data={props.addRolesStatus === 'success'} />}
+
+					<div className='okr-drawer-content' id='custom-scroll'>
+						<div className='okr-drawer-content-inner'>
+							<div className='okr-drawer-form-area'>
+								<form className='okr-form-fields' noValidate autoComplete='off'>
+									<Fragment>
+										<div className='roles-field'>
+											<TextField
+												className='roles-name'
+												id='obj-name'
+												label='Roles Name'
+												placeholder='Type Roles Name...'
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={formData.roleName}
+												onChange={(e) => handleChange(e, 'roleName')}
+												error={isFormSubmit && formData.roleName === ''}
+												helperText={isFormSubmit && formData.roleName === '' ? 'Please enter Role name' : ''}
+											/>
+										</div>
 										<TextField
-											className='roles-name'
-											id='obj-name'
-											label='roles Name'
-											placeholder='Type roles Name...'
+											className='roles-description'
+											id='roles-description'
+											name='roles-description'
+											label='Roles Description'
+											placeholder='Type your description here...'
+											value={formData.roleDescription}
+											onChange={(e) => handleChange(e, 'roleDescription')}
+											error={isFormSubmit && formData.roleDescription === ''}
+											helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
+											multiline
+											rows={3}
 											fullWidth
 											InputLabelProps={{
 												shrink: true,
 											}}
-											value={formData.roleName}
-											onChange={(e) => handleChange(e, 'roleName')}
-											error={isFormSubmit && formData.roleName === ''}
-											helperText={isFormSubmit && formData.roleName === '' ? 'Please enter Role name' : ''}
 										/>
-									</div>
-									<TextField
-										className='roles-description'
-										id='roles-description'
-										name='roles-description'
-										label='roles Description'
-										placeholder='Type your description here...'
-										value={formData.roleDescription}
-										onChange={(e) => handleChange(e, 'roleDescription')}
-										error={isFormSubmit && formData.roleDescription === ''}
-										helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
-										multiline
-										rows={3}
-										fullWidth
-										InputLabelProps={{
-											shrink: true,
-										}}
-									/>
 
-									<FormControl className='assign-users' variant='outlined' style={{ width: '100%' }}>
-										<AssignRole
-											{...props}
-											formData={formData}
-											onSelectedUser={onSelectedUser}
-											removeUser={removeUser}
-										/>
-									</FormControl>
-
-									<Button
-										disabled={props.addRolesStatus === 'pending'}
-										className='submitBtn btn1'
-										color='primary'
-										onClick={(e) => submitRequest(e, 1)}
-									>
-										{'Save & Add Another'}
-									</Button>
-									<Button
-										disabled={props.addRolesStatus === 'pending'}
-										className='btn5'
-										color='primary'
-										onClick={(e) => submitRequest(e, 2)}
-									>
-										{'Save & Exit'}
-									</Button>
-
-								</Fragment>
-							</form>
+										<FormControl className='assign-users' variant='outlined' style={{ width: '100%' }}>
+											<AssignRole
+												{...props}
+												formData={formData}
+												onSelectedUser={onSelectedUser}
+												removeUser={removeUser}
+											/>
+										</FormControl>
+										<div className='okr-form-action'>
+											<Button
+												disabled={props.addRolesStatus === 'pending'}
+												className='submitBtn btn1'
+												color='primary'
+												onClick={(e) => submitRequest(e, 1)}
+											>
+												{'Save & Add Another'}
+											</Button>
+											<Button
+												disabled={props.addRolesStatus === 'pending'}
+												className='btn5'
+												color='primary'
+												onClick={(e) => submitRequest(e, 2)}
+											>
+												{'Save & Exit'}
+											</Button>
+										</div>
+										<div className="okr-form-notes">
+											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										</div>
+									</Fragment>
+								</form>
+							</div>
 						</div>
 					</div>
 				</div>
