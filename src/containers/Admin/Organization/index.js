@@ -1,11 +1,10 @@
 import { connect } from 'react-redux';
 import Organization from '../../../components/Admin/Organizations';
-import { getOrgList, addOrg } from '../../../action/organization';
+import { getOrgList, addOrg, fetchOrgCompleted, fetchOrgFailed } from '../../../action/organization';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 
 const mapStateToProps = (state) => {
-	console.log('Organization mapStateToProps state', state);
 	return {
 		listOrgPending: state.organizationReducer.listOrgPending,
 		listOrgResult: state.organizationReducer.listOrgResult,
@@ -23,6 +22,8 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			getOrgList,
 			addOrg,
+			fetchOrgCompleted,
+			fetchOrgFailed,
 		},
 		dispatch
 	);

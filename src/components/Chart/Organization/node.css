@@ -1,10 +1,11 @@
-
 .orgchart ul {
   padding-left: 0;
   text-align: center;
   display: flex;
   margin: 0;
   transition: transform 0.3s, opacity 0.3s;
+  justify-content: center;
+
 }
 
 .orgchart ul li {
@@ -13,7 +14,7 @@
 }
 
 /* excluding root node */
-.orgchart > ul > li > ul li::before {
+.orgchart>ul>li>ul li::before {
   content: "";
   position: absolute;
   top: -11px;
@@ -23,22 +24,23 @@
   box-sizing: border-box;
 }
 
-.orgchart > ul > li > ul li.isSiblingsCollapsed::before {
+.orgchart>ul>li>ul li.isSiblingsCollapsed::before {
   content: none;
 }
 
-.orgchart > ul > li > ul li:first-child::before {
+.orgchart>ul>li>ul li:first-child::before {
   left: calc(50% - 1px);
   width: calc(50% + 1px);
 }
 
-.orgchart > ul > li > ul li:last-child::before {
+.orgchart>ul>li>ul li:last-child::before {
   width: calc(50% + 1px);
 }
 
-.orgchart > ul > li > ul li:only-child::before {
+.orgchart>ul>li>ul li:only-child::before {
   width: 2px;
 }
+
 .orgchart ul li .oc-node {
   box-sizing: border-box;
   display: inline-block;
@@ -47,20 +49,25 @@
   border: 2px dashed transparent;
   margin-bottom: 20px;
 }
+
 .orgchart ul li .oc-node.allowedDrop {
   border-color: rgba(68, 157, 68, 0.9);
 }
+
 .orgchart ul li .oc-node.currentDropTarget {
   background-color: rgba(68, 157, 68, 0.9);
 }
+
 .orgchart ul li .oc-node.selected {
   background-color: rgba(238, 217, 54, 0.5);
 }
+
 .orgchart ul li .oc-node:hover {
   background-color: rgba(238, 217, 54, 0.5);
 }
+
 /* excluding root node */
-.orgchart > ul > li > ul li > .oc-node::before {
+.orgchart>ul>li>ul li>.oc-node::before {
   content: "";
   position: absolute;
   top: -11px;
@@ -70,12 +77,12 @@
   background-color: #3fa9fff2;
 }
 
-.orgchart > ul > li > ul li.isSiblingsCollapsed > .oc-node::before {
+.orgchart>ul>li>ul li.isSiblingsCollapsed>.oc-node::before {
   top: -13px;
   height: 11px;
 }
 
-.orgchart > ul > li > ul li.isAncestorsCollapsed > .oc-node::before {
+.orgchart>ul>li>ul li.isAncestorsCollapsed>.oc-node::before {
   content: none;
 }
 
@@ -446,6 +453,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }

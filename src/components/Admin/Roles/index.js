@@ -6,6 +6,7 @@ import MyRoleHead from './MyRoleHead';
 import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import RoleList from './RoleList';
 
 export default function Organization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -20,14 +21,11 @@ export default function Organization(props) {
 
 	const fetchRoles = () => {
 		props.getRolesList('');
-	}
+	};
 
 	return (
 		<Fragment>
-			<MyRoleHead
-				fetchRoles={fetchRoles}
-				{...props}
-			/>
+			<MyRoleHead fetchRoles={fetchRoles} {...props} />
 
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
 				<div className='okr-listing-head'>
