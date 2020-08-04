@@ -725,6 +725,14 @@ z-index: 9999 !important;
             &.assign-contributor{
                 padding-bottom:1em;
             }
+            &.role-status{
+                ul{
+                    display:flex;
+                    li{
+                        width:auto;
+                    }
+                }
+            }
         }
         .objective-field{
             padding-bottom:2em;
