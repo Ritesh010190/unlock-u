@@ -1,27 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
 @import '../styles/reset.scss';
+
 $color1: #39a3fa;
-$color1Light1: rgba(57,
-163,
-250,
-0.15);
+$color1Light1: rgba(57,163,250,0.15);
+
 $color2: #a1abb9;
-$color2Light1: rgba(161,
-171,
-185,
-0.5);
-$color2Light2: rgba(161,
-171,
-185,
-0.3);
-$color2Light3: rgba(161,
-171,
-185,
-0.2);
-$color2Light4: rgba(161,
-171,
-185,
-0.4);
+$color2Light1: rgba(161, 171, 185, 0.5);
+$color2Light2: rgba(161, 171, 185, 0.3);
+$color2Light3: rgba(161, 171, 185, 0.2);
+$color2Light4: rgba(161, 171, 185, 0.4);
+
 $color3: #626262;
 $color4: #ffe55a;
 $color5: #292929;
@@ -848,7 +836,7 @@ z-index: 9999 !important;
             .rbt-input-main{
                 width:100%!important;
                 border:none!important;
-                border-bottom: 1px solid rgba(161, 171, 185, 0.5)!important;
+                border-bottom: 1px solid $color2Light1!important;
                 padding: 0 1.75em 0 1.25em!important;
                 background-color: transparent!important;
             }
