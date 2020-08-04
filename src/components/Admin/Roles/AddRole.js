@@ -196,13 +196,14 @@ export const AddRole = (props) => {
 												removeUser={removeUser}
 											/>
 										</FormControl>
-										<FormControl className='assign-users' variant='outlined' style={{ width: '100%' }}>
-											<List>
-												<ListItem>Off</ListItem>
+										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
+											<Typography>Status</Typography>
+											<List component="ul">
+												<ListItem>Active</ListItem>
 												<ListItem>
 													<Switch checked={state} onChange={handleSwitch} />
 												</ListItem>
-												<ListItem>On</ListItem>
+												<ListItem>Inactive</ListItem>
 											</List>
 										</FormControl>
 										<div className='okr-form-action'>
