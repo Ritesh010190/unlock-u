@@ -25,7 +25,7 @@
             li {
                 text-transform: none;
                 background-color: $backgroundColor1;
-                padding: 1.25em 1.5em 1.6em;
+                padding: 1.25em 0.5em 1.6em 1.5em;
                 max-width: 20em;
                 width: 100%;
                 box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
@@ -64,6 +64,15 @@
                     line-height: 1.2;
                     font-size: 0.8em;
 
+                    &.more-option {
+                        position: absolute;
+                        right: 0%;
+                        top: 1.8em;
+
+                        &:hover {
+                            background-color: transparent;
+                        }
+                    }
                     &.active {
                         background: rgba(9, 204, 140, 0.1);
                         color: $backgroundColor8;
@@ -74,7 +83,7 @@
                         margin-left: .5em;
                         .bold {
                             font-weight: 600;
-                            margin-right: 2px;
+                            margin-right: 0.125em;
                         }
                     }
                     &.inactive {
@@ -121,6 +130,15 @@
                     svg {
                         margin-left: 0;
                     }
+                    &.disabled {
+
+                        svg {
+                            path {
+                                fill: $color2;
+                                opacity: 0.6;
+                            }
+                        }
+                    }
                 }
             }
             
@@ -133,6 +151,24 @@
     }
 }
 
+.MuiPopover-paper {
+    max-width: 12em !important;
+    width: 100%;
+    top: 22.5em !important;
+    left: 8em !important;
+    box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
+
+    ul{
+        li {
+            border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+
+            &:last-child {
+                border-bottom: 0;
+            }
+        }
+    }
+}
+
 
 .scrollbar {
     &::-webkit-scrollbar-track {
@@ -140,8 +176,8 @@
         border-radius: 6px;
     }
     &::-webkit-scrollbar {
-        width: 8px;
-        height: 6px;
+        width: 0.5em;
+        height: 0.375em;
         background-color: #eef2f4;
         border-radius: 30px;
     }
