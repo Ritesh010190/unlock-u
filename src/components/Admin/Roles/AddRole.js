@@ -6,14 +6,10 @@ import {
 	Typography,
 	FormControl,
 	TextField,
-	InputLabel,
-	ButtonGroup,
 	Button,
-	Select,
-	MenuItem,
-	Link,
-	FormControlLabel,
-	Checkbox,
+	List,
+	ListItem,
+	Switch
 } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
@@ -23,6 +19,7 @@ import AlertDialog from '../../Common/Dialog';
 import { formatDate, getQuarterStartEnd } from '../../../config/utils';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignRole from './AssignRole';
+import { withStyles } from '@material-ui/core/styles'
 
 export const AddRole = (props) => {
 	const { addRolesStatus, handleDrawerClose } = props;
@@ -133,6 +130,11 @@ export const AddRole = (props) => {
 		}
 	};
 
+	const [state, setState] = useState(false);
+	const handleSwitch = (event) => {
+		setState(event.target.checked);
+	};
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -193,6 +195,15 @@ export const AddRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
+										</FormControl>
+										<FormControl className='assign-users' variant='outlined' style={{ width: '100%' }}>
+											<List>
+												<ListItem>Off</ListItem>
+												<ListItem>
+													<Switch checked={state} onChange={handleSwitch} />
+												</ListItem>
+												<ListItem>On</ListItem>
+											</List>
 										</FormControl>
 										<div className='okr-form-action'>
 											<Button
