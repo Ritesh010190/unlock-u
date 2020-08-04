@@ -12,12 +12,6 @@ export default function RoleList() {
     const handleClick = (event) => {
         setAnchorEl(event.currentTarget);
     };
-    const handleClick3 = (event) => {
-        setAnchorEl(event.currentTarget);
-    };
-    const handleClick2 = (event) => {
-        setAnchorEl(event.currentTarget);
-    };
 
     const handleClose = () => {
         setAnchorEl(null);
