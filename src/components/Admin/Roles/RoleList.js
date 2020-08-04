@@ -3,6 +3,7 @@ import '../../../styles/rolesList.scss'
 import { Typography, ListItem, List, ListItemText, Button, Checkbox, IconButton, Popper, Paper, Fade, Menu, MenuItem } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
+import MoreMenu from '../../../images/kebab-icon.svg'
 
 export default function RoleList() {
     const [anchorEl, setAnchorEl] = React.useState(null);
@@ -33,14 +34,7 @@ export default function RoleList() {
                         <List className="">
                             <ListItem className="role-col1">
                                 <ListItemText>
-                                    <IconButton className="more-option"
-                                        aria-label="more"
-                                        aria-controls="long-menu"
-                                        aria-haspopup="true"
-                                        onClick={handleClick}
-                                    >
-                                        <MoreVertIcon />
-                                    </IconButton>
+                                    <img src={MoreMenu} className="more-option" onClick={handleClick}/>
                                     <Menu
                                         id="fade-menu"
                                         anchorEl={anchorEl}
@@ -65,14 +59,7 @@ export default function RoleList() {
                             </ListItem>
                             <ListItem className="role-col2 disabled">
                                 <ListItemText>
-                                    <IconButton className="more-option"
-                                            aria-label="more"
-                                            aria-controls="long-menu"
-                                            aria-haspopup="true"
-                                            onClick={handleClick2}
-                                        >
-                                            <MoreVertIcon />
-                                        </IconButton>
+                                    <img src={MoreMenu} className="more-option" onClick={handleClick}/>
                                         <Menu
                                             id="fade-menu"
                                             anchorEl={anchorEl}
@@ -97,14 +84,7 @@ export default function RoleList() {
                             </ListItem>
                             <ListItem className="role-col3">
                                 <ListItemText>
-                                    <IconButton className="more-option"
-                                            aria-label="more"
-                                            aria-controls="long-menu"
-                                            aria-haspopup="true"
-                                            onClick={handleClick3}
-                                        >
-                                            <MoreVertIcon />
-                                    </IconButton>
+                                    <img src={MoreMenu} className="more-option" onClick={handleClick}/>
                                     <Menu
                                         id="fade-menu"
                                         anchorEl={anchorEl}

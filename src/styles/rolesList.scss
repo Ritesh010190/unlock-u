@@ -64,18 +64,7 @@
                     line-height: 1.2;
                     font-size: 0.8em;
 
-                    &.more-option {
-                        position: absolute;
-                        right: 0.6em;
-                        top: 1.8em;
-                        padding: 0;
-                        line-height: unset;
-                        border-radius: 0;
-
-                        &:hover {
-                            background-color: transparent;
-                        }
-                    }
+                    
                     &.active {
                         background: rgba(9, 204, 140, 0.1);
                         color: $backgroundColor8;
@@ -98,7 +87,19 @@
         }
         
     }
+    .more-option {
+        position: absolute;
+        right: 0.4em;
+        top: 1.5em;
+        padding: 0;
+        line-height: unset;
+        border-radius: 0;
+        cursor: pointer;
 
+        &:hover {
+            background-color: transparent;
+        }
+    }
     .checklist-inner-wrapper {
         display: flex;
         flex-wrap: nowrap;
