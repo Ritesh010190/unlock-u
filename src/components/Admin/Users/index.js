@@ -43,9 +43,6 @@ export default function Users(props) {
 						<ListItem className='4'>
 							<Typography>DEPARTMENT</Typography>
 						</ListItem>
-						<ListItem className='5'>
-							<Typography>TEAM</Typography>
-						</ListItem>
 						<ListItem className='6'>
 							<Typography>ROLE</Typography>
 						</ListItem>
@@ -64,7 +61,7 @@ export default function Users(props) {
 								<List component='ul'>
 									<ListItem className='1'>
 										<Typography>{user.firstName} {user.lastName}</Typography>
-										<Typography>Designation (Static)</Typography>
+										<Typography>{user.designation}</Typography>
 										<Typography>{user.emailId}</Typography>
 									</ListItem>
 									<ListItem className='2'>
@@ -76,9 +73,6 @@ export default function Users(props) {
 									</ListItem>
 									<ListItem className='4'>
 										<Typography>{user.organisationName}</Typography>
-									</ListItem>
-									<ListItem className='5'>
-										<Typography>Team (static)</Typography>
 									</ListItem>
 									<ListItem className='6'>
 										{user.roleDetails.map((role) => (
