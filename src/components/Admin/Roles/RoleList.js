@@ -25,19 +25,19 @@ export default function RoleList() {
                                 <ListItemText>
                                     <Typography variant="h3">
                                         Super Admin 
-                                        <IconButton
+                                        {/* <IconButton
                                             aria-label="more"
                                             aria-controls="long-menu"
                                             aria-haspopup="true"
                                         >
                                             <MoreVertIcon />
-                                        </IconButton>
+                                        </IconButton> */}
                                     </Typography>
                                     <Typography>
                                         Lorem ipsum dolor sit amet, consectetur
                                     </Typography>
                                     <Button className="active">Active</Button>
-                                    <Button className="users">2 users</Button>
+                                    <Button className="users"><span className="bold">2</span> users</Button>
                                 </ListItemText>
                             </ListItem>
                             <ListItem className="role-col2 disabled">
@@ -49,7 +49,7 @@ export default function RoleList() {
                                         Lorem ipsum dolor sit amet
                                     </Typography>
                                     <Button className="inactive">Active</Button>
-                                    <Button className="users">2 users</Button>
+                                    <Button className="users"><span className="bold">10</span> users</Button>
                                 </ListItemText>
                             </ListItem>
                             <ListItem className="role-col3">
@@ -61,7 +61,7 @@ export default function RoleList() {
                                         Lorem ipsum dolor sit amet
                                     </Typography>
                                     <Button className="active">Active</Button>
-                                    <Button className="users">2 users</Button>
+                                    <Button className="users"><span className="bold">269</span> users</Button>
                                 </ListItemText>
                             </ListItem>
                         </List>
@@ -135,7 +135,7 @@ export default function RoleList() {
                                 <ListItem className="">
                                     <ListItemText>
                                         <Checkbox
-                                            defaultChecked
+                                            
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
                                         />
@@ -164,7 +164,6 @@ export default function RoleList() {
                                 <ListItem className="disabled">
                                     <ListItemText>
                                         <Checkbox
-                                            defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
                                         />
@@ -202,7 +201,6 @@ export default function RoleList() {
                                 <ListItem className="disabled">
                                     <ListItemText>
                                         <Checkbox
-                                            defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
                                         />
@@ -240,7 +238,6 @@ export default function RoleList() {
                                 <ListItem className="disabled">
                                     <ListItemText>
                                         <Checkbox
-                                            defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
                                         />
