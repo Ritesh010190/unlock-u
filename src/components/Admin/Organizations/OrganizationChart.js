@@ -4,10 +4,10 @@ import { v4 as uuidv4 } from 'uuid';
 import { lightBlue, orange, green } from '@material-ui/core/colors';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import { toTree } from '../../../config/utils';
+import { DeleteIcon } from '../../../config/svg/AdminSvg';
 
 import Add from '@material-ui/icons/Add';
 import {
-	makeStyles,
 	Typography,
 	Card,
 	CardContent,
@@ -18,6 +18,12 @@ import {
 	Avatar,
 	MenuItem,
 	Menu,
+	CardActions,
+	Popper,
+	Grow,
+	Paper,
+	ClickAwayListener,
+	MenuList
 } from '@material-ui/core';
 import AssignmentIcon from '@material-ui/icons/Assignment';
 
@@ -26,35 +32,6 @@ import orgImg from './org-img.svg';
 import blankImg from './blank-img.svg';
 // import './edit-chart.css';
 
-const useStyles = makeStyles((theme) => ({
-	root: {
-		padding: theme.spacing(1),
-		width: 195,
-	},
-	cardHeader: {
-		padding: theme.spacing(0),
-		textAlign: 'center',
-	},
-	paper: {
-		padding: theme.spacing(0.75, 2), //'6px 16px',
-	},
-	secondaryTail: {
-		backgroundColor: theme.palette.secondary.main,
-	},
-	green: {
-		color: '#fff',
-		backgroundColor: green[500],
-	},
-	avatarSize: {
-		height: theme.spacing(7),
-		width: theme.spacing(7),
-	},
-	addIcon: {
-		marginLeft: theme.spacing(0.5),
-		backgroundColor: lightBlue['100'],
-	},
-}));
-
 const OrganizationChart = (props) => {
 	const { dataSource } = props;
 	console.log(props);
@@ -62,68 +39,87 @@ const OrganizationChart = (props) => {
 	// console.log(result);
 	const orgchart = useRef();
 
-	const [anchorEl, setAnchorEl] = React.useState(null);
+	// const [anchorEl, setAnchorEl] = React.useState(null);
 
-	const handleClick = (event, nodeData) => {
-		event.preventDefault();
-		event.stopPropagation();
-		setAnchorEl(event.currentTarget);
+	// const handleClick = (event, nodeData) => {
+	// 	event.preventDefault();
+	// 	event.stopPropagation();
+	// 	setAnchorEl(event.currentTarget);
+	// };
+
+	// const handleClose = () => {
+	// 	setAnchorEl(null);
+	// };
+	const [open, setOpen] = useState(false);
+	const anchorRef = useRef(null);
+	const handleToggle = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setOpen((prev) => !prev);
 	};
 
-	const handleClose = () => {
-		setAnchorEl(null);
+	const handleClose = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+
+		if (anchorRef.current && anchorRef.current.contains(event.target)) {
+			return;
+		}
+		setOpen(false);
 	};
 
 	const MyNode = ({ nodeData }) => {
-		const classes = useStyles();
 
 		return (
 			<div>
-				<Card className={classes.root} style={{ boxShadow: '0 0 5px 0px #989292' }}>
+				<Card className="org-node-card">
+					<div className="card-head-action">
+						<IconButton
+							aria-label='settings'
+							aria-controls='simple-menu'
+							aria-haspopup='true'
+							onClick={handleToggle}
+						>
+							<MoreVertIcon />
+						</IconButton>
+						<Popper className='global-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
+							{({ TransitionProps }) => (
+								<Grow {...TransitionProps}>
+									<Paper>
+										<ClickAwayListener onClickAway={handleClose}>
+											<MenuList autoFocusItem={open} id='menu-list-grow'>
+												<MenuItem>Edit</MenuItem>
+												<MenuItem>Add Parent</MenuItem>
+												<MenuItem>Add Child</MenuItem>
+												<MenuItem>Add User(s)</MenuItem>
+											</MenuList>
+										</ClickAwayListener>
+									</Paper>
+								</Grow>
+							)}
+						</Popper>
+					</div>
 					<CardHeader
-						className={classes.cardHeader}
-						action={
-							<Fragment>
-								<IconButton
-									aria-label='settings'
-									aria-controls='simple-menu'
-									aria-haspopup='true'
-									onClick={(event) => handleClick(event, nodeData)}
-								>
-									<MoreVertIcon />
-								</IconButton>
-								<Menu id='simple-menu' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose}>
-									<MenuItem onClick={handleClose}>Edit</MenuItem>
-								</Menu>
-							</Fragment>
+						avatar={
+							<Avatar alt={nodeData.organisationName} className="" src={nodeData.headImage} />
 						}
 						title={
-							<Fragment>
-								<Box display='flex' alignItems='center' justifyContent={'center'} style={{ marginLeft: '45px' }}>
-									<Avatar alt={nodeData.organisationName} className={classes.avatarSize} src={nodeData.headImage} />
-								</Box>
-							</Fragment>
+							<Typography variant="h4">{nodeData.organisationName}</Typography>
 						}
 					/>
-					<CardContent className={classes.cardHeader}>
-						<Box display='flex' alignItems='center' justifyContent={'center'}>
-							<Typography variant='h6' component='h6'>
-								{nodeData.organisationName}
-							</Typography>
-						</Box>
-						<Box
-							display='flex'
-							flexDirection='column'
-							alignItems='center'
-							justifyContent={'center'}
-							style={{ marginTop: '30px' }}
-						>
-							<Avatar src={blankImg} />
-							<Typography variant='caption'>{nodeData.organisationHead}</Typography>
-						</Box>
+					<CardContent>
+						<Avatar src={blankImg} />
+						<Typography>{nodeData.organisationHead}</Typography>
+						<Typography variant="body2">{'Leader'}</Typography>
+						<Typography className="org-people-count">000</Typography>
 					</CardContent>
+					<CardActions>
+						<IconButton aria-label="delete">
+							<DeleteIcon />
+						</IconButton>
+					</CardActions>
 				</Card>
-			</div>
+			</div >
 		);
 	};
 
