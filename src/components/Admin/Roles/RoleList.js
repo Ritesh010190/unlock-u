@@ -5,11 +5,11 @@ import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import { MoreVertIcon } from '@material-ui/icons/MoreVert';
 
 export default function RoleList() {
-    const [checked, setChecked] = React.useState(true);
+    // const [checked, setChecked] = React.useState(true);
 
-    const handleChange = (event) => {
-      setChecked(event.target.checked);
-    };
+    // const handleChange = (event) => {
+    //   setChecked(event.target.checked);
+    // };
   
 
     return (
@@ -25,13 +25,13 @@ export default function RoleList() {
                                 <ListItemText>
                                     <Typography variant="h3">
                                         Super Admin 
-                                        {/* <IconButton
+                                        <IconButton
                                             aria-label="more"
                                             aria-controls="long-menu"
                                             aria-haspopup="true"
                                         >
                                             <MoreVertIcon />
-                                        </IconButton> */}
+                                        </IconButton>
                                     </Typography>
                                     <Typography>
                                         Lorem ipsum dolor sit amet, consectetur 
@@ -85,7 +85,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -123,7 +123,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -161,7 +161,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -199,7 +199,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -237,7 +237,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -275,7 +275,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -313,7 +313,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -351,7 +351,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -389,7 +389,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -427,7 +427,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -465,7 +465,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -503,7 +503,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -541,7 +541,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -579,7 +579,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
@@ -617,7 +617,7 @@ export default function RoleList() {
                                     />
                                     </ListItemText>
                                 </ListItem>
-                                <ListItem className="">
+                                <ListItem className="disabled">
                                     <ListItemText>
                                     <Checkbox
                                             defaultChecked
