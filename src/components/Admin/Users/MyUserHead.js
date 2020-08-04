@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useEffect, useState} from 'react';
+import React, { Fragment, useRef, useEffect, useState } from 'react';
 import {
 	Button,
 	Typography,
@@ -14,7 +14,7 @@ import {
 import { AddUser } from './AddUser';
 
 export default function MyUserHead(props) {
-	
+
 	const anchorRef = useRef(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
@@ -31,8 +31,8 @@ export default function MyUserHead(props) {
 	const closePopup = () => {
 		setAnchorEl(null);
 	};
-	
-	
+
+
 	const handleDrawerClose = (e, status) => {
 		if (status === 'success') {
 			props.fetchUsers();
@@ -63,7 +63,8 @@ export default function MyUserHead(props) {
 
 	return (
 		<Fragment>
-			<div className={getClass()}>
+			{/* <div className={getClass()}> */}
+			<div className="global-header">
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>

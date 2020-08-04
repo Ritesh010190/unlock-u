@@ -8,9 +8,9 @@ export default function RoleList() {
     const [checked, setChecked] = React.useState(true);
 
     const handleChange = (event) => {
-      setChecked(event.target.checked);
+        setChecked(event.target.checked);
     };
-  
+
 
     return (
         <div className="okr-listing-head">
@@ -24,7 +24,7 @@ export default function RoleList() {
                             <ListItem className="role-col1">
                                 <ListItemText>
                                     <Typography variant="h3">
-                                        Super Admin 
+                                        Super Admin
                                         {/* <IconButton
                                             aria-label="more"
                                             aria-controls="long-menu"
@@ -34,7 +34,7 @@ export default function RoleList() {
                                         </IconButton> */}
                                     </Typography>
                                     <Typography>
-                                        Lorem ipsum dolor sit amet, consectetur 
+                                        Lorem ipsum dolor sit amet, consectetur
                                     </Typography>
                                     <Button className="active">Active</Button>
                                     <Button className="users">2 users</Button>
@@ -43,10 +43,10 @@ export default function RoleList() {
                             <ListItem className="role-col2 disabled">
                                 <ListItemText>
                                     <Typography variant="h3">
-                                    Admin
+                                        Admin
                                     </Typography>
                                     <Typography>
-                                        Lorem ipsum dolor sit amet 
+                                        Lorem ipsum dolor sit amet
                                     </Typography>
                                     <Button className="inactive">Active</Button>
                                     <Button className="users">2 users</Button>
@@ -55,10 +55,10 @@ export default function RoleList() {
                             <ListItem className="role-col3">
                                 <ListItemText>
                                     <Typography variant="h3">
-                                    User
+                                        User
                                     </Typography>
                                     <Typography>
-                                        Lorem ipsum dolor sit amet 
+                                        Lorem ipsum dolor sit amet
                                     </Typography>
                                     <Button className="active">Active</Button>
                                     <Button className="users">2 users</Button>
@@ -71,36 +71,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -109,36 +109,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            View Objective
+                                View Objective
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -147,36 +147,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Give Feedback
+                                Give Feedback
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -185,36 +185,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -223,36 +223,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -261,36 +261,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -299,36 +299,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -337,36 +337,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -375,36 +375,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -413,36 +413,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -451,36 +451,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -489,36 +489,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -527,36 +527,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -565,36 +565,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>
@@ -603,36 +603,36 @@ export default function RoleList() {
                     <div className="inner-view-wrapper">
                         <div className="list-header">
                             <Typography variant="h4">
-                            Edit Admin
+                                Edit Admin
                             </Typography>
                         </div>
                         <div className="list-wrapper">
                             <List className="">
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                                 <ListItem className="">
                                     <ListItemText>
-                                    <Checkbox
+                                        <Checkbox
                                             defaultChecked
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                    />
+                                        />
                                     </ListItemText>
                                 </ListItem>
                             </List>

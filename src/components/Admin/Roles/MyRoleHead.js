@@ -63,7 +63,8 @@ export default function MyRoleHead(props) {
 
 	return (
 		<Fragment>
-			<div className={getClass()}>
+			{/* <div className=""{getClass()}> */}
+			<div className="global-header">
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>

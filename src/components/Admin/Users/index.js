@@ -1,11 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography,  List, ListItem } from '@material-ui/core';
-import '../../../styles/mygoal.scss';
+import { Typography, List, ListItem } from '@material-ui/core';
+import '../../../styles/admin.scss';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import '../../../styles/admin.scss';
 
 export default function Users(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -15,7 +16,7 @@ export default function Users(props) {
 	};
 
 	useEffect(() => {
-		fetchUsers();	
+		fetchUsers();
 	}, [props.history.location]);
 
 	const fetchUsers = () => {
@@ -27,7 +28,7 @@ export default function Users(props) {
 			<MyUserHead
 				{...props}
 			/>
-			
+
 			{props.listUsersResult && props.listUsersResult.length > 0 && (
 				<div className='okr-listing-head'>
 					<List component='ul'>
@@ -100,8 +101,8 @@ export default function Users(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 
 			{modalProps.open && (

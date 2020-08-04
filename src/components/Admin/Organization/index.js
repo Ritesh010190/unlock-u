@@ -1,9 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography,  List, ListItem } from '@material-ui/core';
+import { Typography, List, ListItem } from '@material-ui/core';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import '../../../styles/mygoal.scss';
+import '../../../styles/admin.scss';
 import MyOrgHead from './MyOrgHead';
 import { ReactComponent as OrganizationImage } from '../../../images/my-org-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -27,7 +27,7 @@ export default function Organization(props) {
 				{...props}
 			/>
 
-			{props.listOrgResult && props.listOrgResult.length > 0  ? (
+			{props.listOrgResult && props.listOrgResult.length > 0 ? (
 				props.listOrgResult.map((org) => (
 					<div className='okr-listing-head'>
 						<List component='ul'>
@@ -47,8 +47,8 @@ export default function Organization(props) {
 					</div>
 				</div>
 			) : (
-				<Typography></Typography>
-			)}
+						<Typography></Typography>
+					)}
 
 
 			{modalProps.open && (

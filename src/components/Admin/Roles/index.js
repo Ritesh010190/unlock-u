@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import { Typography, List, ListItem } from '@material-ui/core';
-import '../../../styles/mygoal.scss';
+import '../../../styles/admin.scss';
 import MyRoleHead from './MyRoleHead';
 import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -76,8 +76,8 @@ export default function Organization(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 
 			{modalProps.open && (
