@@ -1,40 +1,22 @@
 import * as actionTypes from './actionTypes';
-import {
-	getOrgListApi,
-	addOrgAPI,
-} from '../services/OrgService';
-import { showLoader } from './common';
+import { getOrgListApi, addOrgAPI } from '../services/OrgService';
 
 const fetchOrgPending = () => ({
 	type: actionTypes.FETCH_ORG_PENDING,
 });
-const fetchOrgCompleted = (payload) => ({
+export const fetchOrgCompleted = (payload) => ({
 	type: actionTypes.FETCH_ORG_SUCCESS,
 	payload,
 });
-const fetchOrgFailed = (error) => ({
+export const fetchOrgFailed = (error) => ({
 	type: actionTypes.FETCH_ORG_FAILED,
 	error,
 });
 
-export const getOrgList = (data) => {
+export const getOrgList = () => {
 	return (dispatch) => {
-		dispatch(showLoader(true));
 		dispatch(fetchOrgPending());
-		return getOrgListApi(data)
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(fetchOrgCompleted(response.data));
-				} else {
-					dispatch(fetchOrgFailed('error'));
-				}
-
-				dispatch(showLoader(false));
-			})
-			.catch((error) => {
-				dispatch(fetchOrgFailed(error));
-				dispatch(showLoader(false));
-			});
+		return getOrgListApi();
 	};
 };
 
@@ -66,4 +48,3 @@ export const addOrg = (data) => {
 			});
 	};
 };
-

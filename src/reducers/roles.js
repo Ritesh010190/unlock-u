@@ -8,6 +8,7 @@ const INITIAL_STATE = {
 	addRolesSuccess: false,
 	addRolesPending: false,
 	addRolesError: false,
+	addRolesStatus: '',
 };
 
 
@@ -39,6 +40,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				addRolesError: false,
 				addRolesPending: true,
 				addRolesSuccess: false,
+				addRolesStatus: 'pending',
 			};
 		case actionTypes.ADD_ROLES_SUCCESS:
 			return {
@@ -46,6 +48,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				addRolesError: false,
 				addRolesPending: false,
 				addRolesSuccess: true,
+				addRolesStatus: 'success',
 			};
 		case actionTypes.ADD_ROLES_FAILED:
 			return {
@@ -53,6 +56,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				addRolesError: true,
 				addRolesPending: false,
 				addRolesSuccess: false,
+				addRolesStatus: 'error',
 			};
 		default:
 			return state;

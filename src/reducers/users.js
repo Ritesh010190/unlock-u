@@ -8,6 +8,7 @@ const INITIAL_STATE = {
 	addUsersSuccess: false,
 	addUsersPending: false,
 	addUsersError: false,
+	addUsersStatus: 'pending',
 };
 
 
@@ -39,6 +40,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				addUsersError: false,
 				addUsersPending: true,
 				addUsersSuccess: false,
+				addUsersStatus: 'pending',
 			};
 		case actionTypes.ADD_USERS_SUCCESS:
 			return {
@@ -46,6 +48,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				addUsersError: false,
 				addUsersPending: false,
 				addUsersSuccess: true,
+				addUsersStatus: 'success',
 			};
 		case actionTypes.ADD_USERS_FAILED:
 			return {
@@ -53,6 +56,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				addUsersError: true,
 				addUsersPending: false,
 				addUsersSuccess: false,
+				addUsersStatus: 'error',
 			};
 		default:
 			return state;

@@ -8,14 +8,14 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const UserManagement = 'https://management-dev.compunnel.com/api';
-export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
+export const SIGN_IN = `${UserManagement}/User/Login`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 
-export const LIST_USERS = `${UserManagement}/User/GetUser`;
-export const ADD_USERS = `${UserManagement}/User/AddUser`;
+export const LIST_USER = `${UserManagement}/User/GetAllusers`;
+export const ADD_USER = `${UserManagement}/User/AddUser`;
 
 export const LIST_ROLES = `${UserManagement}/Role/GetAllRole`;
-export const ADD_ROLES = `${UserManagement}//api/Role/AddRole`;
+export const ADD_ROLES = `${UserManagement}/Role/AddRole`;
 
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
@@ -24,20 +24,21 @@ export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
 export const EMPLOYEE_VIEW = `${OkrManagement}/People/EmployeeView`;
-
+export const PEOPLE_ALIGNMENT_VIEW = `${OkrManagement}/People/PeopleAlignmentView`;
 export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
 export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
+
 /** ------S3FileUpload------- */
-export const S3FileUpload = 'https://management-dev.compunnel.com/api/UserManagement/UploadImage';
+export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
 
 /** ------Reports------- */
 export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';
 
 /** Global Search */
-export const GLOBAL_SEARCH = `${UserManagement}/UserManagement/Search`;
+export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 
 /** Feedback */
 export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api/Feedback/';

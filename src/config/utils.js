@@ -132,3 +132,32 @@ export const createUUID = () =>
 	([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
 		(c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)
 	);
+
+export const toTree = (flat, pid = 0) => {
+	const result = [];
+	flat.forEach((node) => {
+		// No parentId means top level
+		if (!node.parentId) return result.push(node);
+
+		// Insert node as child of parent in flat array
+		const parentIndex = flat.findIndex((el) => el.organisationId === node.parentId);
+		if (!flat[parentIndex].children) {
+			return (flat[parentIndex].children = [node]);
+		}
+
+		flat[parentIndex].children.push(node);
+	});
+
+	return result;
+	// return data.reduce((r, e) => {
+	// 	if (e.parentId === pid) {
+	// 		const obj = { ...e };
+	// 		console.log(obj);
+	// 		const children = toTree(data, e.parentId);
+	// 		if (children.length) obj.children = children;
+	// 		r.push(obj);
+	// 	}
+	// 	console.log(r);
+	// 	return r;
+	// }, []);
+};

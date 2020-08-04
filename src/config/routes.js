@@ -13,7 +13,6 @@ import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export default function AppRoutes(props) {
-
 	const [loginAs, setLoginAs] = useState(getLocalStorageItem('LoginAs') === 'user' ? 'user' : 'admin');
 	const switchUser = (e, type) => {
 		e.preventDefault();
@@ -24,7 +23,7 @@ export default function AppRoutes(props) {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
 		}
-	}
+	};
 
 	/** render route with header */
 	const RenderRoute = (props) => {
@@ -48,13 +47,13 @@ export default function AppRoutes(props) {
 				getLocalStorageItem('userDetail') ? (
 					<Component {...props} />
 				) : (
-						<Redirect
-							to={{
-								pathname: '/',
-								state: { from: props.location },
-							}}
-						/>
-					)
+					<Redirect
+						to={{
+							pathname: '/',
+							state: { from: props.location },
+						}}
+					/>
+				)
 			}
 		/>
 	);
@@ -70,7 +69,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
-				<PrivateRoute path='/organizations' exact component={Organization} />
+				<PrivateRoute path='/organization' exact component={Organization} />
 				<PrivateRoute path='/roles' exact component={Roles} />
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
