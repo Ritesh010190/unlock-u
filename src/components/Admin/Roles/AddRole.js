@@ -29,7 +29,7 @@ export const AddRole = (props) => {
 	const staticData = {
 		roleName: "",
 		roleDescription: "",
-		status: true,
+		status: false,
 		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
 		selectedUser: []
 	};
@@ -130,9 +130,8 @@ export const AddRole = (props) => {
 		}
 	};
 
-	const [state, setState] = useState(false);
 	const handleSwitch = (event) => {
-		setState(event.target.checked);
+		setFormData({ ...formData, ['status']: event.target.checked });
 	};
 
 	return (
@@ -201,7 +200,7 @@ export const AddRole = (props) => {
 											<List component="ul">
 												<ListItem>Active</ListItem>
 												<ListItem>
-													<Switch checked={state} onChange={handleSwitch} />
+													<Switch checked={formData.status} onChange={handleSwitch} />
 												</ListItem>
 												<ListItem>Inactive</ListItem>
 											</List>
