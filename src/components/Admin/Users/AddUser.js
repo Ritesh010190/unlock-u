@@ -24,7 +24,7 @@ import { formatDate, getQuarterStartEnd } from '../../../config/utils';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 
 export const AddUser = (props) => {
-	const { addUsersStatus, handleDrawerClose  } = props;
+	const { addUsersStatus, handleDrawerClose } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -110,127 +110,127 @@ export const AddUser = (props) => {
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
 					</div>
-				</div>
-				{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
+					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
-				<div className='okr-drawer-content' id='custom-scroll'>
-					<div className='okr-drawer-content-inner'>
-						<div className='okr-drawer-form-area'>
-							<form className='okr-form-fields' noValidate autoComplete='off'>
-								<Fragment>
-									<div className='users-field'>
-										<TextField
-											className='first-name'
-											id='first-name'
-											label='First Name'
-											placeholder='Type First Name...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={formData.firstName}
-											onChange={(e) => handleChange(e, 'firstName')}
-											error={isFormSubmit && formData.firstName === ''}
-											helperText={isFormSubmit && formData.firstName === '' ? 'Please enter First Name' : ''}
-										/>
-										<TextField
-											className='last-name'
-											id='last-name'
-											label='Last Name'
-											placeholder='Type Last Name...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={formData.lastName}
-											onChange={(e) => handleChange(e, 'lastName')}
-											error={isFormSubmit && formData.lastName === ''}
-											helperText={isFormSubmit && formData.lastName === '' ? 'Please enter Last Name' : ''}
-										/>
-									</div>
-									
-									<div className='users-field'>
-										<TextField
-											className='employee-code'
-											id='employee-code'
-											label='Employee Code'
-											placeholder='Type Employee Code...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={formData.employeeCode}
-											onChange={(e) => handleChange(e, 'employeeCode')}
-											error={isFormSubmit && formData.employeeCode === ''}
-											helperText={isFormSubmit && formData.employeeCode === '' ? 'Please enter Employee Code' : ''}
-										/>
-										<TextField
-											className='email-id'
-											id='email-id'
-											label='Email Id'
-											placeholder='Type Email Id...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={formData.emailId}
-											onChange={(e) => handleChange(e, 'emailId')}
-											error={isFormSubmit && formData.emailId === ''}
-											helperText={isFormSubmit && formData.emailId === '' ? 'Please enter Email Id' : ''}
-										/>
-									</div>
+					<div className='okr-drawer-content' id='custom-scroll'>
+						<div className='okr-drawer-content-inner'>
+							<div className='okr-drawer-form-area'>
+								<form className='okr-form-fields' noValidate autoComplete='off'>
+									<Fragment>
+										<div className='users-field'>
+											<TextField
+												className='first-name'
+												id='first-name'
+												label='First Name'
+												placeholder='Type First Name...'
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={formData.firstName}
+												onChange={(e) => handleChange(e, 'firstName')}
+												error={isFormSubmit && formData.firstName === ''}
+												helperText={isFormSubmit && formData.firstName === '' ? 'Please enter First Name' : ''}
+											/>
+											<TextField
+												className='last-name'
+												id='last-name'
+												label='Last Name'
+												placeholder='Type Last Name...'
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={formData.lastName}
+												onChange={(e) => handleChange(e, 'lastName')}
+												error={isFormSubmit && formData.lastName === ''}
+												helperText={isFormSubmit && formData.lastName === '' ? 'Please enter Last Name' : ''}
+											/>
+										</div>
 
-									<div className='users-field'>
-										<TextField
-											className='designation'
-											id='designation'
-											label='Designation'
-											placeholder='Type Designation...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={formData.designation}
-											onChange={(e) => handleChange(e, 'designation')}
-											error={isFormSubmit && formData.designation === ''}
-											helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
-										/>
-										<TextField
-											className='role-id'
-											id='role-id'
-											label='Role'
-											placeholder='Type Role...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={formData.roleId}
-											onChange={(e) => handleChange(e, 'roleId')}
-											error={isFormSubmit && formData.roleId === ''}
-											helperText={isFormSubmit && formData.roleId === '' ? 'Please enter Role' : ''}
-										/>
-									</div>
-									
+										<div className='users-field'>
+											<TextField
+												className='employee-code'
+												id='employee-code'
+												label='Employee Code'
+												placeholder='Type Employee Code...'
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={formData.employeeCode}
+												onChange={(e) => handleChange(e, 'employeeCode')}
+												error={isFormSubmit && formData.employeeCode === ''}
+												helperText={isFormSubmit && formData.employeeCode === '' ? 'Please enter Employee Code' : ''}
+											/>
+											<TextField
+												className='email-id'
+												id='email-id'
+												label='Email Id'
+												placeholder='Type Email Id...'
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={formData.emailId}
+												onChange={(e) => handleChange(e, 'emailId')}
+												error={isFormSubmit && formData.emailId === ''}
+												helperText={isFormSubmit && formData.emailId === '' ? 'Please enter Email Id' : ''}
+											/>
+										</div>
 
-									<Button
-										disabled={props.addUsersStatus === 'pending'}
-										className='submitBtn btn1'
-										color='primary'
-										onClick={(e) => submitRequest(e, 1)}
-									>
-										{'Save & Add Another'}
-									</Button>
-									<Button
-										disabled={props.addUsersStatus === 'pending'}
-										className='btn5'
-										color='primary'
-										onClick={(e) => submitRequest(e, 2)}
-									>
-										{'Save & Exit'}
-									</Button>
+										<div className='users-field'>
+											<TextField
+												className='designation'
+												id='designation'
+												label='Designation'
+												placeholder='Type Designation...'
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={formData.designation}
+												onChange={(e) => handleChange(e, 'designation')}
+												error={isFormSubmit && formData.designation === ''}
+												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
+											/>
+											<TextField
+												className='role-id'
+												id='role-id'
+												label='Role'
+												placeholder='Type Role...'
+												fullWidth
+												InputLabelProps={{
+													shrink: true,
+												}}
+												value={formData.roleId}
+												onChange={(e) => handleChange(e, 'roleId')}
+												error={isFormSubmit && formData.roleId === ''}
+												helperText={isFormSubmit && formData.roleId === '' ? 'Please enter Role' : ''}
+											/>
+										</div>
 
-								</Fragment>
-							</form>
+										<div className='okr-form-action'>
+											<Button
+												disabled={props.addUsersStatus === 'pending'}
+												className='submitBtn btn1'
+												color='primary'
+												onClick={(e) => submitRequest(e, 1)}
+											>
+												{'Save & Add Another'}
+											</Button>
+											<Button
+												disabled={props.addUsersStatus === 'pending'}
+												className='btn5'
+												color='primary'
+												onClick={(e) => submitRequest(e, 2)}
+											>
+												{'Save & Exit'}
+											</Button>
+										</div>
+									</Fragment>
+								</form>
+							</div>
 						</div>
 					</div>
 				</div>
