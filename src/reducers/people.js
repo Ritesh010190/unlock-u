@@ -17,7 +17,7 @@ export default function peopleReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				peopleViewStatus: 'success',
-				peopleViewResult: action.payload.entityList,
+				peopleViewResult: action.payload.entity,
 			};
 		case actionTypes.FETCH_PEOPLE_FAILED:
 			return {
