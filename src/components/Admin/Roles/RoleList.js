@@ -41,22 +41,18 @@ export default function RoleList() {
                                     >
                                         <MoreVertIcon />
                                     </IconButton>
-                                    <Popper open={open} anchorEl={anchorEl} transition onClose={handleClose}>
-                                        {({ TransitionProps }) => (
-                                        <Menu
-                                            id="fade-menu"
-                                            anchorEl={anchorEl}
-                                            keepMounted
-                                            open={open}
-                                            onClose={handleClose}
-                                            TransitionComponent={Fade} className="roles-menu"
-                                        >
-                                            <MenuItem onClick={handleClose}>Edit</MenuItem>
-                                            <MenuItem onClick={handleClose}>Assign User(s)</MenuItem>
-                                            <MenuItem onClick={handleClose}>Inactive</MenuItem>
-                                        </Menu>
-                                        )}
-                                    </Popper>
+                                    <Menu
+                                        id="fade-menu"
+                                        anchorEl={anchorEl}
+                                        keepMounted
+                                        open={open}
+                                        onClose={handleClose}
+                                        TransitionComponent={Fade} className="roles-menu"
+                                    >
+                                        <MenuItem onClick={handleClose}>Edit</MenuItem>
+                                        <MenuItem onClick={handleClose}>Assign User(s)</MenuItem>
+                                        <MenuItem onClick={handleClose}>Inactive</MenuItem>
+                                    </Menu>
                                     <Typography variant="h3">
                                         Super Admin 
                                     </Typography>
@@ -77,22 +73,18 @@ export default function RoleList() {
                                         >
                                             <MoreVertIcon />
                                         </IconButton>
-                                        <Popper open={open} anchorEl={anchorEl} transition onClose={handleClose}>
-                                            {({ TransitionProps }) => (
-                                            <Menu
-                                                id="fade-menu"
-                                                anchorEl={anchorEl}
-                                                keepMounted
-                                                open={open}
-                                                onClose={handleClose}
-                                                TransitionComponent={Fade} className="roles-menu"
-                                            >
-                                                <MenuItem onClick={handleClose}>Edit</MenuItem>
-                                                <MenuItem onClick={handleClose}>Assign User(s)</MenuItem>
-                                                <MenuItem onClick={handleClose}>Active</MenuItem>
-                                            </Menu>
-                                            )}
-                                        </Popper>
+                                        <Menu
+                                            id="fade-menu"
+                                            anchorEl={anchorEl}
+                                            keepMounted
+                                            open={open}
+                                            onClose={handleClose}
+                                            TransitionComponent={Fade} className="roles-menu"
+                                        >
+                                            <MenuItem onClick={handleClose}>Edit</MenuItem>
+                                            <MenuItem onClick={handleClose}>Assign User(s)</MenuItem>
+                                            <MenuItem onClick={handleClose}>Active</MenuItem>
+                                        </Menu>
                                     <Typography variant="h3">
                                         Admin
                                     </Typography>
@@ -113,22 +105,18 @@ export default function RoleList() {
                                         >
                                             <MoreVertIcon />
                                     </IconButton>
-                                        <Popper open={open} anchorEl={anchorEl} transition onClose={handleClose}>
-                                            {({ TransitionProps }) => (
-                                            <Menu
-                                                id="fade-menu"
-                                                anchorEl={anchorEl}
-                                                keepMounted
-                                                open={open}
-                                                onClose={handleClose}
-                                                TransitionComponent={Fade} className="roles-menu"
-                                            >
-                                                <MenuItem onClick={handleClose}>Edit</MenuItem>
-                                                <MenuItem onClick={handleClose}>Assign User(s)</MenuItem>
-                                                <MenuItem onClick={handleClose}>Inactive</MenuItem>
-                                            </Menu>
-                                            )}
-                                        </Popper>
+                                    <Menu
+                                        id="fade-menu"
+                                        anchorEl={anchorEl}
+                                        keepMounted
+                                        open={open}
+                                        onClose={handleClose}
+                                        TransitionComponent={Fade} className="roles-menu"
+                                    >
+                                        <MenuItem onClick={handleClose}>Edit</MenuItem>
+                                        <MenuItem onClick={handleClose}>Assign User(s)</MenuItem>
+                                        <MenuItem onClick={handleClose}>Inactive</MenuItem>
+                                    </Menu>
                                     <Typography variant="h3">
                                         User
                                     </Typography>

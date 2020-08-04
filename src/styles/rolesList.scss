@@ -66,8 +66,11 @@
 
                     &.more-option {
                         position: absolute;
-                        right: 0%;
+                        right: 0.6em;
                         top: 1.8em;
+                        padding: 0;
+                        line-height: unset;
+                        border-radius: 0;
 
                         &:hover {
                             background-color: transparent;
