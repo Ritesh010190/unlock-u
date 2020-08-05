@@ -28,7 +28,7 @@ export default function RoleList() {
                         <List className="">
                             <ListItem className="role-col1">
                                 <ListItemText>
-                                    <img src={MoreMenu} className="more-option" onClick={handleClick}/>
+                                    <img src={MoreMenu} className="more-option" onClick={handleClick} />
                                     <Menu
                                         id="fade-menu"
                                         anchorEl={anchorEl}
@@ -42,9 +42,9 @@ export default function RoleList() {
                                         <MenuItem onClick={handleClose}>Inactive</MenuItem>
                                     </Menu>
                                     <Typography variant="h3">
-                                        Super Admin 
+                                        Super Admin
                                     </Typography>
-                                    <Typography>
+                                    <Typography variant="body2">
                                         Lorem ipsum dolor sit amet, consectetur
                                     </Typography>
                                     <Button className="active">Active</Button>
@@ -53,23 +53,23 @@ export default function RoleList() {
                             </ListItem>
                             <ListItem className="role-col2 disabled">
                                 <ListItemText>
-                                    <img src={MoreMenu} className="more-option" onClick={handleClick}/>
-                                        <Menu
-                                            id="fade-menu"
-                                            anchorEl={anchorEl}
-                                            keepMounted
-                                            open={open}
-                                            onClose={handleClose}
-                                            TransitionComponent={Fade} className="roles-menu"
-                                        >
-                                            <MenuItem onClick={handleClose}>Edit</MenuItem>
-                                            <MenuItem onClick={handleClose}>Assign User(s)</MenuItem>
-                                            <MenuItem onClick={handleClose}>Active</MenuItem>
-                                        </Menu>
+                                    <img src={MoreMenu} className="more-option" onClick={handleClick} />
+                                    <Menu
+                                        id="fade-menu"
+                                        anchorEl={anchorEl}
+                                        keepMounted
+                                        open={open}
+                                        onClose={handleClose}
+                                        TransitionComponent={Fade} className="roles-menu"
+                                    >
+                                        <MenuItem onClick={handleClose}>Edit</MenuItem>
+                                        <MenuItem onClick={handleClose}>Assign User(s)</MenuItem>
+                                        <MenuItem onClick={handleClose}>Active</MenuItem>
+                                    </Menu>
                                     <Typography variant="h3">
                                         Admin
                                     </Typography>
-                                    <Typography>
+                                    <Typography variant="body2">
                                         Lorem ipsum dolor sit amet
                                     </Typography>
                                     <Button className="inactive">Inactive</Button>
@@ -78,7 +78,7 @@ export default function RoleList() {
                             </ListItem>
                             <ListItem className="role-col3">
                                 <ListItemText>
-                                    <img src={MoreMenu} className="more-option" onClick={handleClick}/>
+                                    <img src={MoreMenu} className="more-option" onClick={handleClick} />
                                     <Menu
                                         id="fade-menu"
                                         anchorEl={anchorEl}
@@ -94,7 +94,7 @@ export default function RoleList() {
                                     <Typography variant="h3">
                                         User
                                     </Typography>
-                                    <Typography>
+                                    <Typography variant="body2">
                                         Lorem ipsum dolor sit amet
                                     </Typography>
                                     <Button className="active">Active</Button>
@@ -174,7 +174,7 @@ export default function RoleList() {
                                 <ListItem className="">
                                     <ListItemText>
                                         <Checkbox
-                                            
+
                                             color="primary"
                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
                                         />
