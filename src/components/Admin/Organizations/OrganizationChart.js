@@ -1,23 +1,15 @@
 import React, { useRef, useState, Fragment } from 'react';
-import JSONDigger from 'json-digger';
-import { v4 as uuidv4 } from 'uuid';
-import { lightBlue, orange, green } from '@material-ui/core/colors';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
-import { toTree } from '../../../config/utils';
 import { DeleteIcon } from '../../../config/svg/AdminSvg';
 
-import Add from '@material-ui/icons/Add';
 import {
 	Typography,
 	Card,
 	CardContent,
-	Button,
 	CardHeader,
 	IconButton,
-	Box,
 	Avatar,
 	MenuItem,
-	Menu,
 	CardActions,
 	Popper,
 	Grow,
@@ -25,43 +17,26 @@ import {
 	ClickAwayListener,
 	MenuList,
 } from '@material-ui/core';
-import AssignmentIcon from '@material-ui/icons/Assignment';
 
 import Chart from '../../Chart/Organization';
-import orgImg from './org-img.svg';
-import blankImg from './blank-img.svg';
 // import './edit-chart.css';
 
 const OrganizationChart = (props) => {
 	const { dataSource } = props;
 	console.log(props);
-	//const result = toTree(dataSource);
-	// console.log(result);
 	const orgchart = useRef();
 
-	// const [anchorEl, setAnchorEl] = React.useState(null);
-
-	// const handleClick = (event, nodeData) => {
-	// 	event.preventDefault();
-	// 	event.stopPropagation();
-	// 	setAnchorEl(event.currentTarget);
-	// };
-
-	// const handleClose = () => {
-	// 	setAnchorEl(null);
-	// };
 	const [open, setOpen] = useState(false);
+	const [anchorEl, setAnchorEl] = useState(null);
 	const anchorRef = useRef(null);
-	const handleToggle = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+
+	const handleToggle = (event) => {
+		setAnchorEl(event.currentTarget);
 		setOpen((prev) => !prev);
 	};
 
 	const handleClose = (event) => {
-		event.preventDefault();
-		event.stopPropagation();
-
+		setAnchorEl(null);
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
 		}
@@ -79,22 +54,26 @@ const OrganizationChart = (props) => {
 						<Popper
 							className='global-menu-list'
 							open={open}
-							anchorEl={anchorRef.current}
-							placement='bottom-end'
+							anchorOrigin={{
+								vertical: 'bottom',
+								horizontal: 'right',
+							}}
+							anchorEl={anchorEl}
 							transition
+							placement='bottom-end'
 						>
 							{({ TransitionProps }) => (
 								<Grow {...TransitionProps}>
-									<Paper>
-										<ClickAwayListener onClickAway={handleClose}>
+									<ClickAwayListener onClickAway={handleClose}>
+										<Paper>
 											<MenuList autoFocusItem={open} id='menu-list-grow'>
 												<MenuItem>Edit</MenuItem>
 												<MenuItem>Add Parent</MenuItem>
 												<MenuItem>Add Child</MenuItem>
 												<MenuItem>Add User(s)</MenuItem>
 											</MenuList>
-										</ClickAwayListener>
-									</Paper>
+										</Paper>
+									</ClickAwayListener>
 								</Grow>
 							)}
 						</Popper>
