@@ -1,13 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography,  List, ListItem } from '@material-ui/core';
-import '../../../styles/mygoal.scss';
+import { Typography, List, ListItem } from '@material-ui/core';
+import '../../../styles/admin.scss';
 import MyRoleHead from './MyRoleHead';
-import { ReactComponent as OrganizationImage } from '../../../images/my-org-bg.svg';
+import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
+import RoleList from './RoleList';
 
 export default function Organization(props) {
+
+	const [roleId, setRoleId] = useState(0);
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
@@ -15,24 +18,65 @@ export default function Organization(props) {
 	};
 
 	useEffect(() => {
-		props.getRolesList('');
+		fetchRoles();
 	}, [props.history.location]);
 
-	useEffect(() => {
-		if (props.listRolesSuccess) {
-			if (props.listRolesResult) {
-				console.log('props.listRolesResult', props.listRolesResult);
-			}
-		}
-	}, [props.listRolesSuccess]);
+	const fetchRoles = () => {
+		props.getRolesList('');
+	};
 
+
+
+
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [drawer, setDrawer] = useState({
+		createRole: false,
+		assignRole: false
+	});
+
+	// const open = Boolean(anchorEl);
+	// const id = open ? 'transitions-popper' : undefined;
+
+	const closePopup = () => {
+		setAnchorEl(null);
+	};
 	
+	
+	const handleDrawerClose = (e, status) => {
+		if (status === 'success') {
+			fetchRoles();
+			props.updateStatus();
+		}
+		setDrawer({
+			createRole: false,
+			assignRole: false,
+		});
+	};
+	const openDrawer = (e, type, id=0) => {
+		closePopup();
+		if (type === 'createRole') {
+			setDrawer({
+				createRole: true,
+				assignRole: false,
+			});
+		} else if (type === 'assignRole') {
+			setRoleId(id);
+			setDrawer({
+				createRole: false,
+				assignRole: true,
+			});
+		}
+	};
+
 
 	return (
 		<Fragment>
-			<MyRoleHead
-				{...props}
-			/>
+			<MyRoleHead fetchRoles={fetchRoles} 
+				openDrawer={openDrawer}
+				handleDrawerClose={handleDrawerClose}
+				drawer={drawer}
+				roleId={roleId}
+				{...props} />
 
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
 				<div className='okr-listing-head'>
@@ -54,7 +98,7 @@ export default function Organization(props) {
 			)}
 
 			<div className='inner-wrapper' id='custom-scroll'>
-				{props.listRolesResult && props.listRolesResult.length > 0  ? (
+				{props.listRolesResult && props.listRolesResult.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{props.listRolesResult.map((org) => (
 							<div className='okr-listing-content'>
@@ -68,25 +112,24 @@ export default function Organization(props) {
 									<ListItem className='okr-col3'>
 										<Typography>{org.totalAssignedUser}</Typography>
 									</ListItem>
-									<ListItem className='okr-col4'>
-										<Typography></Typography>
+									<ListItem className='okr-col4' onClick={(e) => openDrawer(e, 'assignRole', org.roleId)}>
+										<Typography >Assign User</Typography>
 									</ListItem>
 								</List>
 							</div>
-						)) }
+						))}
 					</div>
 				) : props.listOrgSuccess ? (
 					<div className='welcome-content'>
 						<div align='center'>
-							<OrganizationImage />
-							<Typography variant='h2'>No Organization</Typography>
+							<RoleImage />
+							<Typography variant='h2'>No Roles</Typography>
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
-
 
 			{modalProps.open && (
 				<AlertDialog

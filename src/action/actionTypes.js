@@ -92,7 +92,6 @@ export const COMMENT_FEEDBACK_FAILED = 'COMMENT_FEEDBACK_FAILED';
 export const RESET_FEEDBACK = 'RESET_FEEDBACK';
 /**========================= Feedback End =============================**/
 
-
 /**========================== Organization ====================================**/
 export const FETCH_ORG_PENDING = 'FETCH_ORG_PENDING';
 export const FETCH_ORG_SUCCESS = 'FETCH_ORG_SUCCESS';
@@ -111,6 +110,10 @@ export const FETCH_ROLES_FAILED = 'FETCH_ROLES_FAILED';
 export const ADD_ROLES_PENDING = 'ADD_ROLES_PENDING';
 export const ADD_ROLES_SUCCESS = 'ADD_ROLES_SUCCESS';
 export const ADD_ROLES_FAILED = 'ADD_ROLES_FAILED';
+
+export const ASSIGN_ROLES_PENDING = 'ASSIGN_ROLES_PENDING';
+export const ASSIGN_ROLES_SUCCESS = 'ASSIGN_ROLES_SUCCESS';
+export const ASSIGN_ROLES_FAILED = 'ASSIGN_ROLES_FAILED';
 /**========================== Roles END ================================**/
 
 /**========================== Users ====================================**/
@@ -122,3 +125,9 @@ export const ADD_USERS_PENDING = 'ADD_USERS_PENDING';
 export const ADD_USERS_SUCCESS = 'ADD_USERS_SUCCESS';
 export const ADD_USERS_FAILED = 'ADD_USERS_FAILED';
 /**========================== Users END ================================**/
+
+/**======================= PEOPLE ======================================= */
+export const FETCH_PEOPLE_PENDING = 'FETCH_PEOPLE_PENDING';
+export const FETCH_PEOPLE_SUCCESS = 'FETCH_PEOPLE_SUCCESS';
+export const FETCH_PEOPLE_FAILED = 'FETCH_PEOPLE_FAILED';
+/** ====================================================================== */

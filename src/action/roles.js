@@ -2,6 +2,7 @@ import * as actionTypes from './actionTypes';
 import {
 	getRolesListApi,
 	addRolesAPI,
+	assignRolesAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -50,10 +51,10 @@ const addRolesFailed = (error) => ({
 	error,
 });
 
-export const addRoles = (data) => {
+export const addRoles = (employeeCode, data) => {
 	return (dispatch) => {
 		dispatch(addRolesPending());
-		return addRolesAPI(data)
+		return addRolesAPI(employeeCode, data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(addRolesCompleted(response.data));
@@ -67,3 +68,36 @@ export const addRoles = (data) => {
 	};
 };
 
+
+const assignRolesPending = () => ({
+	type: actionTypes.ASSIGN_ROLES_PENDING,
+});
+const assignRolesCompleted = (payload) => ({
+	type: actionTypes.ASSIGN_ROLES_SUCCESS,
+	payload,
+});
+const assignRolesFailed = (error) => ({
+	type: actionTypes.ASSIGN_ROLES_FAILED,
+	error,
+});
+
+export const assignRoles = (employeeCode, data) => {
+	return (dispatch) => {
+		dispatch(assignRolesPending());
+		return assignRolesAPI(employeeCode, data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(assignRolesCompleted(response.data));
+				} else {
+					dispatch(assignRolesFailed('failed'));
+				}
+			})
+			.catch(() => {
+				dispatch(assignRolesFailed('failed'));
+			});
+	};
+};
+
+export const updateStatus = () => ({
+	type: actionTypes.UPDATE_STATUS,
+});

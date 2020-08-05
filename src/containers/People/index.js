@@ -1,4 +1,26 @@
 import { connect } from 'react-redux';
-import People from '../../components/People';
 
-export default connect()(People);
+import { bindActionCreators } from 'redux';
+import { withRouter } from 'react-router-dom';
+import { getPeopleViewList } from '../../action/people';
+import People from '../../components/People';
+import { updatePage, updateRoute } from '../../action/common';
+
+const mapStateToProps = (state) => {
+	return {
+		peopleViewStatus: state.peopleReducer.peopleViewStatus,
+		peopleViewResult: state.peopleReducer.peopleViewResult,
+	};
+};
+
+const mapDispatchToProps = (dispatch) =>
+	bindActionCreators(
+		{
+			getPeopleViewList,
+			updatePage,
+			updateRoute,
+		},
+		dispatch
+	);
+
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(People));

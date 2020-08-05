@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Route, Redirect } from 'react-router';
+import { Route, Redirect, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
 import SignIn from '../containers/SignIn';
 import MyGoal from '../containers/MyGoal';
@@ -11,20 +11,28 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import { ORGANIZATIONS, HOME } from './app-url';
+import { updateRoute } from '../action/common';
+import store from '../store/configureStore';
 
 export default function AppRoutes(props) {
-
+	const history = useHistory();
 	const [loginAs, setLoginAs] = useState(getLocalStorageItem('LoginAs') === 'user' ? 'user' : 'admin');
 	const switchUser = (e, type) => {
 		e.preventDefault();
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
+			history.push(ORGANIZATIONS);
+
+			store.dispatch(updateRoute(ORGANIZATIONS));
 		} else if (type === 'user') {
 			setLocalStorageItem('LoginAs', 'user');
 			setLoginAs('user');
+			store.dispatch(updateRoute(HOME));
+			history.push(HOME);
 		}
-	}
+	};
 
 	/** render route with header */
 	const RenderRoute = (props) => {
@@ -48,13 +56,13 @@ export default function AppRoutes(props) {
 				getLocalStorageItem('userDetail') ? (
 					<Component {...props} />
 				) : (
-						<Redirect
-							to={{
-								pathname: '/',
-								state: { from: props.location },
-							}}
-						/>
-					)
+					<Redirect
+						to={{
+							pathname: '/',
+							state: { from: props.location },
+						}}
+					/>
+				)
 			}
 		/>
 	);
@@ -70,7 +78,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
-				<PrivateRoute path='/organizations' exact component={Organization} />
+				<PrivateRoute path='/organization' exact component={Organization} />
 				<PrivateRoute path='/roles' exact component={Roles} />
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />

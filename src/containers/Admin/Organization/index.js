@@ -1,11 +1,18 @@
 import { connect } from 'react-redux';
-import Organization from '../../../components/Admin/Organization';
+import Organization from '../../../components/Admin/Organizations';
 import {
 	getOrgList,
 	addOrg,
+	fetchOrgCompleted,
+	fetchOrgFailed,
+	addOrgCompleted,
+	addOrgFailed,
+	addParent,
 } from '../../../action/organization';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
+import { searchEmployee } from '../../../action/search';
+import { updatePage, updateRoute } from '../../../action/common';
 
 const mapStateToProps = (state) => {
 	return {
@@ -13,10 +20,11 @@ const mapStateToProps = (state) => {
 		listOrgResult: state.organizationReducer.listOrgResult,
 		listOrgSuccess: state.organizationReducer.listOrgSuccess,
 		listOrgError: state.organizationReducer.listOrgError,
-
-		addOrgSuccess: state.organizationReducer.addOrgSuccess,
+		addUpdateOrgStatus: state.organizationReducer.listOrgError,
+		addOrgSuccess: state.organizationReducer.addUpdateOrgStatus,
 		addOrgPending: state.organizationReducer.addOrgPending,
 		addOrgError: state.organizationReducer.addOrgError,
+		searchResult: state.searchReducer.searchResult,
 	};
 };
 
@@ -25,10 +33,16 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			getOrgList,
 			addOrg,
+			fetchOrgCompleted,
+			fetchOrgFailed,
+			searchEmployee,
+			updatePage,
+			updateRoute,
+			addOrgCompleted,
+			addOrgFailed,
+			addParent,
 		},
 		dispatch
 	);
 
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Organization));
-
-

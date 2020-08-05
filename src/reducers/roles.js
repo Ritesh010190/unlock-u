@@ -8,6 +8,12 @@ const INITIAL_STATE = {
 	addRolesSuccess: false,
 	addRolesPending: false,
 	addRolesError: false,
+	addRolesStatus: '',
+
+	assignRolesSuccess: false,
+	assignRolesPending: false,
+	assignRolesError: false,
+	assignRolesStatus: '',
 };
 
 
@@ -39,6 +45,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				addRolesError: false,
 				addRolesPending: true,
 				addRolesSuccess: false,
+				addRolesStatus: 'pending',
 			};
 		case actionTypes.ADD_ROLES_SUCCESS:
 			return {
@@ -46,6 +53,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				addRolesError: false,
 				addRolesPending: false,
 				addRolesSuccess: true,
+				addRolesStatus: 'success',
 			};
 		case actionTypes.ADD_ROLES_FAILED:
 			return {
@@ -53,7 +61,50 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				addRolesError: true,
 				addRolesPending: false,
 				addRolesSuccess: false,
+				addRolesStatus: 'error',
 			};
+		case actionTypes.ASSIGN_ROLES_PENDING:
+			return {
+				...state,
+				assignRolesError: false,
+				assignRolesPending: true,
+				assignRolesSuccess: false,
+				assignRolesStatus: 'pending',
+			};
+		case actionTypes.ASSIGN_ROLES_SUCCESS:
+			return {
+				...state,
+				assignRolesError: false,
+				assignRolesPending: false,
+				assignRolesSuccess: true,
+				assignRolesStatus: 'success',
+			};
+		case actionTypes.ASSIGN_ROLES_FAILED:
+			return {
+				...state,
+				assignRolesError: true,
+				assignRolesPending: false,
+				assignRolesSuccess: false,
+				assignRolesStatus: 'error',
+			};
+
+		case actionTypes.UPDATE_STATUS: {
+			return {
+				...state,
+				listRolesPending: false,
+				listRolesSuccess: false,
+				listRolesResult: [],
+				listRolesError: '',
+				addRolesSuccess: false,
+				addRolesPending: false,
+				addRolesError: false,
+				addRolesStatus: '',
+				assignRolesSuccess: false,
+				assignRolesPending: false,
+				assignRolesError: false,
+				assignRolesStatus: '',
+			}
+		};
 		default:
 			return state;
 	}

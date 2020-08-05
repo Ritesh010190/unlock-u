@@ -1,12 +1,7 @@
-import React, { Fragment, useRef} from 'react';
+import React, { Fragment, useRef, useEffect, useState} from 'react';
 import {
 	Button,
 	Typography,
-	ListItemAvatar,
-	ListItemText,
-	ListItem,
-	List,
-	ClickAwayListener,
 } from '@material-ui/core';
 import {
 	DownloadIcon,
@@ -16,44 +11,53 @@ import {
 	SearchIcon,
 	AddIcon
 } from '../../../config/svg/MyGoalSvg';
+import { AddRole } from './AddRole';
+import {AssignRole} from './AssignRole';
 
 export default function MyRoleHead(props) {
-	const getClass = () => {
-		if (props.listRolesResult && props.listRolesResult.length > 0) {
-			return 'my-goal-head';
-		} else if (props.listRolesSuccess) {
-			return 'no-goal-head';
-		}
-		return '';
-	};
-	const anchorRef = useRef(null);
-	
+	const { openDrawer, handleDrawerClose, drawer } = props;
+
 	return (
 		<Fragment>
-			<div className={getClass()}>
-				<div className='goal-head-info'>
+			<div className="global-header">
+				<div className='global-head-info'>
 					<Fragment>
-						<div className='goal-head-title'>
+						<div className='global-head-title'>
 							<Typography variant='h2'>Roles</Typography>
 						</div>
-						<div className='goal-head-link'>
-							
+						<div className='global-head-link'>
+
 						</div>
 					</Fragment>
 				</div>
-				
-				<div className='goal-head-action'>
+
+				<div className='global-head-action'>
 					<Button color='primary'>
 						<SearchIcon />
 					</Button>
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button>
-					<Button className='add-btn' color='primary'>
+					<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
 						<AddIcon />
 					</Button>
 				</div>
 			</div>
+			{drawer.createRole && (
+				<AddRole
+					fetchRoles={props.fetchRoles}
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					{...props}
+				/>
+			)}
+			{drawer.assignRole && (
+				<AssignRole
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 }
