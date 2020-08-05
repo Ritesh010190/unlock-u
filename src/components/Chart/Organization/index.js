@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 // import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
 //import ChartNode from './Node';
 // import './style.css';
 
@@ -198,20 +197,20 @@ const ChartContainer = forwardRef(
 		const exportPDF = (canvas, exportFilename) => {
 			const canvasWidth = Math.floor(canvas.width);
 			const canvasHeight = Math.floor(canvas.height);
-			const doc =
-				canvasWidth > canvasHeight
-					? new jsPDF({
-							orientation: 'landscape',
-							unit: 'px',
-							format: [canvasWidth, canvasHeight],
-					  })
-					: new jsPDF({
-							orientation: 'portrait',
-							unit: 'px',
-							format: [canvasHeight, canvasWidth],
-					  });
-			doc.addImage(canvas.toDataURL('image/jpeg', 1.0), 'JPEG', 0, 0);
-			doc.save(exportFilename + '.pdf');
+			// const doc =
+			// 	canvasWidth > canvasHeight
+			// 		? new jsPDF({
+			// 				orientation: 'landscape',
+			// 				unit: 'px',
+			// 				format: [canvasWidth, canvasHeight],
+			// 		  })
+			// 		: new jsPDF({
+			// 				orientation: 'portrait',
+			// 				unit: 'px',
+			// 				format: [canvasHeight, canvasWidth],
+			// 		  });
+			// doc.addImage(canvas.toDataURL('image/jpeg', 1.0), 'JPEG', 0, 0);
+			// doc.save(exportFilename + '.pdf');
 		};
 
 		const exportPNG = (canvas, exportFilename) => {
