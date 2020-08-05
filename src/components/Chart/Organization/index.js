@@ -71,11 +71,12 @@ const ChartContainer = forwardRef(
 		const [download, setDownload] = useState('');
 		const [open, setOpen] = useState(false);
 		const [anchorEl, setAnchorEl] = useState(null);
-
-		const handleToggle = (event, targetVal) => {
+		const [currentOrg, setCurrentOrg] = useState({});
+		const handleToggle = (event, targetVal, currentItem) => {
 			event.preventDefault();
 			event.stopPropagation();
 			setAnchorEl(targetVal);
+			setCurrentOrg(currentItem);
 			setOpen((prev) => !prev);
 		};
 
@@ -341,6 +342,7 @@ const ChartContainer = forwardRef(
 						closeSlider={closeSlider}
 						openDrawer={openDrawer}
 						anchorEl={anchorEl}
+						currentOrg={currentOrg}
 					/>
 				)}
 			</div>

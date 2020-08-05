@@ -1,5 +1,13 @@
 import * as actionTypes from './actionTypes';
-import { getOrgListApi, addOrgAPI, addParentAPI } from '../services/OrgService';
+import {
+	getOrgListApi,
+	addOrgAPI,
+	addParentAPI,
+	getOrganizationAPI,
+	deleteOrganizationAPI,
+	updateOrganizationAPI,
+	addChildAPI,
+} from '../services/OrgService';
 
 const fetchOrgPending = () => ({
 	type: actionTypes.FETCH_ORG_PENDING,
@@ -43,5 +51,29 @@ export const addParent = (data) => {
 	return (dispatch) => {
 		dispatch(addOrgPending());
 		return addParentAPI(data);
+	};
+};
+
+export const addChild = (data) => {
+	return () => {
+		return addChildAPI(data);
+	};
+};
+
+export const getOrganization = (data) => {
+	return () => {
+		return getOrganizationAPI(data);
+	};
+};
+
+export const updateOrganization = (data) => {
+	return () => {
+		return updateOrganizationAPI(data);
+	};
+};
+
+export const deleteOrganization = (data) => {
+	return () => {
+		return deleteOrganizationAPI(data);
 	};
 };

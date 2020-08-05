@@ -48,41 +48,41 @@ const ChartNode = ({
 		.filter((item) => item)
 		.join(' ');
 
-	useEffect(() => {
-		const subs1 = dragNodeService.getDragInfo().subscribe((draggedInfo) => {
-			if (draggedInfo) {
-				setAllowedDrop(
-					!document
-						.querySelector('#' + draggedInfo.draggedNodeId)
-						.closest('li')
-						.querySelector('#' + node.current.id)
-						? true
-						: false
-				);
-			} else {
-				setAllowedDrop(false);
-			}
-		});
+	// useEffect(() => {
+	// 	const subs1 = dragNodeService.getDragInfo().subscribe((draggedInfo) => {
+	// 		if (draggedInfo) {
+	// 			setAllowedDrop(
+	// 				!document
+	// 					.querySelector('#' + draggedInfo.draggedNodeId)
+	// 					.closest('li')
+	// 					.querySelector('#' + node.current.id)
+	// 					? true
+	// 					: false
+	// 			);
+	// 		} else {
+	// 			setAllowedDrop(false);
+	// 		}
+	// 	});
 
-		const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
-			if (selectedNodeInfo) {
-				if (multipleSelect) {
-					if (selectedNodeInfo.selectedNodeId === datasource.id) {
-						setSelected(true);
-					}
-				} else {
-					setSelected(selectedNodeInfo.selectedNodeId === datasource.id);
-				}
-			} else {
-				setSelected(false);
-			}
-		});
+	// 	const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
+	// 		if (selectedNodeInfo) {
+	// 			if (multipleSelect) {
+	// 				if (selectedNodeInfo.selectedNodeId === datasource.id) {
+	// 					setSelected(true);
+	// 				}
+	// 			} else {
+	// 				setSelected(selectedNodeInfo.selectedNodeId === datasource.id);
+	// 			}
+	// 		} else {
+	// 			setSelected(false);
+	// 		}
+	// 	});
 
-		return () => {
-			subs1.unsubscribe();
-			subs2.unsubscribe();
-		};
-	}, [multipleSelect, datasource]);
+	// 	return () => {
+	// 		subs1.unsubscribe();
+	// 		subs2.unsubscribe();
+	// 	};
+	// }, [multipleSelect, datasource]);
 
 	const addArrows = (e) => {
 		const node = e.target.closest('li');

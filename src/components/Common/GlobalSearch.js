@@ -224,7 +224,7 @@ const GlobalSearch = (props) => {
 											<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
 										</Typography>
 										<Typography variant='body2' color='textSecondary'>
-											{option.employeeId}
+											{option.designation}
 										</Typography>
 									</div>
 									{module === 'global' && (
