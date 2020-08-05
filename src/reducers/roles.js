@@ -9,6 +9,11 @@ const INITIAL_STATE = {
 	addRolesPending: false,
 	addRolesError: false,
 	addRolesStatus: '',
+
+	assignRolesSuccess: false,
+	assignRolesPending: false,
+	assignRolesError: false,
+	assignRolesStatus: '',
 };
 
 
@@ -57,6 +62,30 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				addRolesPending: false,
 				addRolesSuccess: false,
 				addRolesStatus: 'error',
+			};
+		case actionTypes.ASSIGN_ROLES_PENDING:
+			return {
+				...state,
+				assignRolesError: false,
+				assignRolesPending: true,
+				assignRolesSuccess: false,
+				assignRolesStatus: 'pending',
+			};
+		case actionTypes.ASSIGN_ROLES_SUCCESS:
+			return {
+				...state,
+				assignRolesError: false,
+				assignRolesPending: false,
+				assignRolesSuccess: true,
+				assignRolesStatus: 'success',
+			};
+		case actionTypes.ASSIGN_ROLES_FAILED:
+			return {
+				...state,
+				assignRolesError: true,
+				assignRolesPending: false,
+				assignRolesSuccess: false,
+				assignRolesStatus: 'error',
 			};
 		default:
 			return state;
