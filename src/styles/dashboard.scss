@@ -15,7 +15,7 @@
 
         .donutchart-innertext-value {
             font-weight: 900;
-            font-size: 26px;
+            font-size: 1.625em;
         }
     }
 }
@@ -25,43 +25,30 @@
 .progress-card {
     @include flex;
     align-items:center;
-    padding: 10px;
+    padding: 0.625em;
     margin-bottom: 1.5em;
     &:hover {
         background-color: #fff;
         box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
-        border-radius: 6px;
+        border-radius: 0.375em;
     }
 }
 
-.flex {
-    @include flex;
-    align-items: center;
-}
-
 .point {
-    width: 18px;
-    height: 18px;
-    line-height: 18px;
+    width: 1.125em;
+    height: 1.125em;
+    line-height: 1.125em;
     border-radius: 100%;
     background: #FFDFF8;
     color: #FF00C7;
-    font-size: 12px;
+    font-size: 0.75em;
     text-align: center;
     display: inline-block;
     font-weight: 500;
-    margin-left: 5px;
+    margin-left: 0.313em;
 }
 
 /***progress card css****/
-
-/******common spacing classes*****/
-
-.margin-bot5 {margin-bottom: .5em  !important;}
-.margin-bot15 {margin-bottom: 1.5em  !important;}
-.margin-left1 {margin-left: 1em  !important;}
-
-/******common spacing classes*****/
 
 /*****pie css***/
 

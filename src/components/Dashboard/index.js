@@ -21,9 +21,9 @@ export default function Dashboard() {
 		<Fragment>
 
 <div className="dashboard-bg">
-			<div className="my-goal-head">
+			<div className="global-header">
 
-				<div className="goal-head-info">
+				<div className="global-head-info">
 					<Typography variant='h2' className="margin-bot5">Hey Steve</Typography>
 					<Typography variant='subtitle1'>
 						Have a nice day at work! Quam posuere orci etiam nisi elementum laoreet vehicula massanunc.
@@ -31,7 +31,7 @@ export default function Dashboard() {
 				</div>
 
 
-				<div className='goal-head-action'>
+				<div className='global-head-action'>
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button>
