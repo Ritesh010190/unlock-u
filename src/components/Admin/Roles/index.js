@@ -77,7 +77,7 @@ export default function Organization(props) {
 				drawer={drawer}
 				roleId={roleId}
 				{...props} />
-
+			<RoleList />
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
 				<div className='okr-listing-head'>
 					<List component='ul'>

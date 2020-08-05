@@ -1,5 +1,9 @@
 @import './base.scss';
 
+.role-listing-head {
+    padding: 0.5em 3%;
+}
+
 .list-main-wrapper {
     @include flex;
     .list-inner-wrapper {
@@ -22,10 +26,11 @@
         
         ul {
             display: block;
+            padding: 0;
             li {
                 text-transform: none;
                 background-color: $backgroundColor1;
-                padding: 1.25em 1.5em 1.6em;
+                padding: 1.25em 1.5em 1.6em 1.5em;
                 max-width: 20em;
                 width: 100%;
                 box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
@@ -33,37 +38,30 @@
                 height: 9em;
 
                 &.role-col1 {
-                    border-radius: 5px 0 0 0;
+                    @include border-radius(5px 0 0 0);
                 }
                 &.disabled {
                     background: #FAFAFA;
                 }
                 &.role-col3 {
-                    border-radius: 0 0 0 5px;
+                    @include border-radius( 0 0 0 5px);
                 }
                 h3 {
                     font-size: $textSize1;
-                    color: $color3;
                     line-height: 1.5;
-                    font-weight: normal;
-                    text-transform: unset;
+                    font-weight: $fontWeight;
                 }
                 p{
-                    line-height: 1.2;
-                    font-size: $textSize2;
-                    color: $color3; 
-                    text-align: left;
-                    padding-left: 0;
-                    letter-spacing: 0.5px;
-                    max-width: 14em;
                     margin-bottom: .7em;
                 }
                 button {
-                    border-radius: 5px;
-                    padding: .2em .7em;
+                    @include border-radius(5px);
+                    padding: 0.2em 0.7em;
                     line-height: 1.2;
                     font-size: 0.8em;
+                    cursor: default;
 
+                    
                     &.active {
                         background: rgba(9, 204, 140, 0.1);
                         color: $backgroundColor8;
@@ -71,7 +69,11 @@
                     &.users {
                         background: rgba(236, 59, 154, 0.1);
                         color: $color7;
-                        margin-left: .5em;
+                        margin-left: 0.5em;
+                        .bold {
+                            font-weight: 600;
+                            margin-right: 0.25em;
+                        }
                     }
                     &.inactive {
                         background: $color2Light2;
@@ -82,18 +84,31 @@
         }
         
     }
+    .more-option {
+        position: absolute;
+        right: 0.4em;
+        top: 1.5em;
+        padding: 0;
+        line-height: unset;
+        cursor: pointer;
+        @include border-radius(0);
 
+        &:hover {
+            background-color: transparent;
+        }
+    }
     .checklist-inner-wrapper {
-        display: flex;
+       @include flex;
         flex-wrap: nowrap;
         overflow-x: auto;
         padding-bottom: 0.5em;
 
         .inner-view-wrapper {
             flex: 0 0 auto;
+            box-shadow: 0 4px 2px -2px rgba(174, 174, 174, 0.2);
 
             .list-header {
-                display: flex;
+               @include flex;
                 justify-content: center;
 
                 h4 {
@@ -108,8 +123,22 @@
                 li {
                     padding: 2.7em 1.5em;
                     box-shadow: none;
+
+                    input[type="checkbox"] {
+                        @include border-radius(4px);
+                        border: 1px solid #A1ABB9;
+                    }
                     svg {
                         margin-left: 0;
+                    }
+                    &.disabled {
+
+                        svg {
+                            path {
+                                fill: $color2;
+                                opacity: 0.6;
+                            }
+                        }
                     }
                 }
             }
@@ -123,20 +152,39 @@
     }
 }
 
+.MuiPopover-paper {
+    max-width: 12em !important;
+    width: 100%;
+    top: 22.5em !important;
+    left: 9em !important;
+    box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
+
+    ul{
+        li {
+            border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+            padding: 0.625em 1.250em;
+
+            &:last-child {
+                border-bottom: 0;
+            }
+        }
+    }
+}
+
 
 .scrollbar {
     &::-webkit-scrollbar-track {
         background-color: #eef2f4;
-        border-radius: 6px;
+        @include border-radius(6px);
     }
     &::-webkit-scrollbar {
-        width: 8px;
-        height: 6px;
+        width: 0.5em;
+        height: 0.375em;
         background-color: #eef2f4;
-        border-radius: 30px;
+        @include border-radius(30px);
     }
     &::-webkit-scrollbar-thumb {
         background-color: #c4c4c4;
-        border-radius: 30px;
+        @include border-radius(30px);
     }
 }
