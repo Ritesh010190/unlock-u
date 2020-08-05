@@ -46,7 +46,7 @@ export default function People(props) {
 
 	return (
 		<Fragment>
-			<div className='top-heading-area'>
+			<div className='top-heading-area people'>
 				<MainHead peopleViewResult={peopleViewResult} />
 				<div className='main-content'>
 					<Typography className='objective-info'>

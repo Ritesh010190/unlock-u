@@ -28,7 +28,7 @@ const defaultProps = {
 	zoom: false,
 	zoomoutLimit: 0.5,
 	zoominLimit: 7,
-	containerClass: '',
+	containerClass: 'organization-chart',
 	chartClass: '',
 	draggable: false,
 	collapsible: true,
@@ -303,28 +303,31 @@ const ChartContainer = forwardRef(
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 			>
-				<div
-					ref={chart}
-					className={'orgchart ' + chartClass}
-					style={{ transform: transform, cursor: cursor }}
-					onClick={clickChartHandler}
-					onMouseDown={pan ? panStartHandler : undefined}
-					onMouseMove={pan && panning ? panHandler : undefined}
-				>
-					<ul>
-						<ChartNode
-							datasource={attachRel(ds, '00')}
-							NodeTemplate={NodeTemplate}
-							draggable={draggable}
-							collapsible={collapsible}
-							multipleSelect={multipleSelect}
-							changeHierarchy={changeHierarchy}
-							onClickNode={onClickNode}
-							childrenCollapsed={isChildrenCollapsed}
-							handleToggle={handleToggle}
-						/>
-					</ul>
-				</div>
+				{ds &&
+					ds.map((item) => (
+						<div
+							ref={chart}
+							className={'orgchart ' + chartClass}
+							style={{ transform: transform, cursor: cursor }}
+							onClick={clickChartHandler}
+							onMouseDown={pan ? panStartHandler : undefined}
+							onMouseMove={pan && panning ? panHandler : undefined}
+						>
+							<ul>
+								<ChartNode
+									datasource={attachRel(item, '00')}
+									NodeTemplate={NodeTemplate}
+									draggable={draggable}
+									collapsible={collapsible}
+									multipleSelect={multipleSelect}
+									changeHierarchy={changeHierarchy}
+									onClickNode={onClickNode}
+									childrenCollapsed={isChildrenCollapsed}
+									handleToggle={handleToggle}
+								/>
+							</ul>
+						</div>
+					))}
 				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>
 					&nbsp;
 				</a>

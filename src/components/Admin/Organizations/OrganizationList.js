@@ -11,12 +11,16 @@ export default function OrganizationList(props) {
 		getOrgList()
 			.then((response) => {
 				if (response.status === 200) {
-					fetchOrgCompleted(response.data);
-					const data = [...response.data];
-					const result = toTree(data);
-					setOrgData(result[0]);
+					if (response.data && response.data.entityList) {
+						fetchOrgCompleted(response.data.entityList);
+						const data = [...response.data.entityList];
+						const result = toTree(data);
+						console.log(result);
+						setOrgData(result);
+					} else {
+						fetchOrgFailed('error');
+					}
 				} else {
-					fetchOrgFailed('error');
 				}
 			})
 			.catch((error) => {

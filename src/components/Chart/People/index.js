@@ -7,7 +7,7 @@ import html2canvas from 'html2canvas';
 import ChartNode from './Node';
 import { createUUID } from '../../../config/utils';
 
-import './style.css';
+import './style.scss';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -30,7 +30,7 @@ const defaultProps = {
 	zoom: false,
 	zoomoutLimit: 0.5,
 	zoominLimit: 7,
-	containerClass: '',
+	containerClass: 'people-chart',
 	chartClass: '',
 	draggable: false,
 	collapsible: true,
