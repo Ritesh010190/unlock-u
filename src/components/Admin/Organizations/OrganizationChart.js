@@ -51,17 +51,16 @@ const OrganizationChart = (props) => {
 	// 	setAnchorEl(null);
 	// };
 	const [open, setOpen] = useState(false);
+	const [anchorEl, setAnchorEl] = useState(null);
 	const anchorRef = useRef(null);
-	const handleToggle = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+
+	const handleToggle = (event) => {
+		setAnchorEl(event.currentTarget);
 		setOpen((prev) => !prev);
 	};
 
 	const handleClose = (event) => {
-		event.preventDefault();
-		event.stopPropagation();
-
+		setAnchorEl(null);
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
 		}
@@ -82,19 +81,29 @@ const OrganizationChart = (props) => {
 						>
 							<MoreVertIcon />
 						</IconButton>
-						<Popper className='global-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
+						<Popper
+							className='global-menu-list'
+							open={open}
+							anchorOrigin={{
+								vertical: 'bottom',
+								horizontal: 'right',
+							}}
+							anchorEl={anchorEl}
+							transition
+							placement='bottom-end'
+						>
 							{({ TransitionProps }) => (
 								<Grow {...TransitionProps}>
-									<Paper>
-										<ClickAwayListener onClickAway={handleClose}>
+									<ClickAwayListener onClickAway={handleClose}>
+										<Paper>
 											<MenuList autoFocusItem={open} id='menu-list-grow'>
 												<MenuItem>Edit</MenuItem>
 												<MenuItem>Add Parent</MenuItem>
 												<MenuItem>Add Child</MenuItem>
 												<MenuItem>Add User(s)</MenuItem>
 											</MenuList>
-										</ClickAwayListener>
-									</Paper>
+										</Paper>
+									</ClickAwayListener>
 								</Grow>
 							)}
 						</Popper>
