@@ -19,11 +19,10 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
-import { formatDate } from '../../../config/utils';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentOrgId } = props;
+	const { createType, currentOrgId, closeSlider } = props;
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState({
 		organisationName: '',
@@ -105,7 +104,7 @@ export default function CreateOrganization(props) {
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
-				<IconButton className='drawer-close-btn'>
+				<IconButton className='drawer-close-btn' onClick={props.closeSlider}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area'>

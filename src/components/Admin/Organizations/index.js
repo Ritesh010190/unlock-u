@@ -12,11 +12,15 @@ export default function Organizations(props) {
 		}
 	};
 
+	const closeSlider = () => {
+		setDrawerProps({ createType: 0, header: '' });
+	};
+
 	return (
 		<div className='admin-area'>
 			<OrgHeader {...props} drawerProps={drawerProps} openDrawer={openDrawer} />
 			<OrganizationList {...props} />
-			{drawerProps.createType === 1 && <CreateOrganization {...props} {...drawerProps} />}
+			{drawerProps.createType === 1 && <CreateOrganization {...props} {...drawerProps} closeSlider={closeSlider} />}
 		</div>
 	);
 }
