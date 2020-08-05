@@ -3,6 +3,7 @@ import Roles from '../../../components/Admin/Roles';
 import {
 	getRolesList,
 	addRoles,
+	assignRoles,
 } from '../../../action/roles';
 import { searchEmployee } from '../../../action/search';
 import { bindActionCreators } from 'redux';
@@ -22,6 +23,12 @@ const mapStateToProps = (state) => {
 		addRolesSuccess: state.rolesReducer.addRolesSuccess,
 		addRolesPending: state.rolesReducer.addRolesPending,
 		addRolesError: state.rolesReducer.addRolesError,
+		addRolesStatus: state.rolesReducer.addRolesStatus,
+
+		assignRolesError: state.rolesReducer.assignRolesError,
+		assignRolesPending: state.rolesReducer.assignRolesPending,
+		assignRolesSuccess: state.rolesReducer.assignRolesSuccess,
+		assignRolesStatus: state.rolesReducer.assignRolesStatus,
 	};
 };
 
@@ -33,6 +40,7 @@ const mapDispatchToProps = (dispatch) =>
 			searchEmployee,
 			updatePage,
 			updateRoute,
+			assignRoles,
 		},
 		dispatch
 	);

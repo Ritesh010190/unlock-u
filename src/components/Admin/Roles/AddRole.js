@@ -18,7 +18,7 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { formatDate, getQuarterStartEnd } from '../../../config/utils';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
-import AssignRole from './AssignRole';
+import AssignUser from './AssignUser';
 import { withStyles } from '@material-ui/core/styles'
 
 export const AddRole = (props) => {
@@ -188,7 +188,7 @@ export const AddRole = (props) => {
 										/>
 
 										<FormControl className='assign-users' variant='outlined' style={{ width: '100%' }}>
-											<AssignRole
+											<AssignUser
 												{...props}
 												formData={formData}
 												onSelectedUser={onSelectedUser}
