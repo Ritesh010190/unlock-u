@@ -37,6 +37,9 @@ export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
 
+/** ---------- dashboard --------------- */
+export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
+
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
 

@@ -1,4 +1,103 @@
 import { connect } from 'react-redux';
-import Dashboard from '../../components/Dashboard';
 
-export default connect()(Dashboard);
+import { bindActionCreators } from 'redux';
+import { withRouter } from 'react-router-dom';
+import {
+	getObjectiveList,
+	resetOkr,
+	addMyGoals,
+	updateKrProgress,
+	deleteObjective,
+	getAlignObjective,
+	editMyGoals,
+	updateStatus,
+	deleteContributor,
+	unlockRequest,
+	alignMyGoals,
+	getOkrStatusList,
+	getEmployeeViewGoals,
+	getDashboardDetail,
+} from '../../action/myGoal';
+import { fetchFeedback } from '../../action/feedback';
+import MyGoal from '../../components/MyGoal';
+import { searchEmployee } from '../../action/search';
+import { updatePage, getPreviousCycleDetails, updateRoute } from '../../action/common';
+import {
+	giveFeedback,
+	askFeedback,
+	resetFeedback,
+	requestOneToOneFeedback,
+	commentFeedback,
+} from '../../action/feedback';
+
+const mapStateToProps = (state) => {
+	return {
+		globalSearchPage: state.commonReducer.globalSearchPage,
+
+		listOkrPending: state.okrReducer.listOkrPending,
+		listOkrResult: state.okrReducer.listOkrResult,
+		listOkrSuccess: state.okrReducer.listOkrSuccess,
+		listOkrError: state.okrReducer.listOkrError,
+
+		listAlignOkrPending: state.okrReducer.listAlignOkrPending,
+		listAlignOkrResult: state.okrReducer.listAlignOkrResult,
+		listAlignOkrSuccess: state.okrReducer.listAlignOkrSuccess,
+		listAlignOkrError: state.okrReducer.listAlignOkrError,
+
+		fetchFeedbackPending: state.feedbackReducer.fetchFeedbackPending,
+		fetchFeedbackSuccess: state.feedbackReducer.fetchFeedbackSuccess,
+		fetchFeedbackResult: state.feedbackReducer.fetchFeedbackResult,
+		fetchFeedbackError: state.feedbackReducer.fetchFeedbackError,
+
+		searchResult: state.searchReducer.searchResult,
+		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
+		askFeedbackStatus: state.feedbackReducer.askFeedbackStatus,
+		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
+
+		commentFeedbackStatus: state.feedbackReducer.commentFeedbackStatus,
+		addGoalsStatus: state.okrReducer.addGoalsStatus,
+		editGoalsStatus: state.okrReducer.editGoalsStatus,
+		updateKrProgressStatus: state.okrReducer.updateKrProgressStatus,
+		alignGoalsStatus: state.okrReducer.alignGoalsStatus,
+
+		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
+		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
+
+		dashboardStatus: state.dashboardReducer.dashboardStatus,
+		dashboardResult: state.dashboardReducer.dashboardResult,
+		isDashboard: true,
+	};
+};
+
+const mapDispatchToProps = (dispatch) =>
+	bindActionCreators(
+		{
+			getObjectiveList,
+			getAlignObjective,
+			fetchFeedback,
+			searchEmployee,
+			giveFeedback,
+			askFeedback,
+			resetFeedback,
+			requestOneToOneFeedback,
+			resetOkr,
+			commentFeedback,
+			updatePage,
+			addMyGoals,
+			deleteObjective,
+			updateKrProgress,
+			editMyGoals,
+			updateStatus,
+			deleteContributor,
+			getPreviousCycleDetails,
+			unlockRequest,
+			alignMyGoals,
+			getOkrStatusList,
+			getEmployeeViewGoals,
+			updateRoute,
+			getDashboardDetail,
+		},
+		dispatch
+	);
+
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(MyGoal));

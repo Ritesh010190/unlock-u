@@ -8,6 +8,7 @@ import {
 	ALIGN_GOALS,
 	OKR_STATUS,
 	EMPLOYEE_VIEW,
+	DASHBOARD_LIST,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -22,3 +23,5 @@ export const deleteContributorAPI = (data) => deleteRequest(`${CONTRIBUTORS}?${d
 export const updateKrProgressAPI = (data) => putRequest(`${UPDATE_KR_PROGRESS}`, data);
 export const unlockRequestAPI = (data) => getRequest(`${UNLOCK_REQUEST}?${data}`, data);
 export const getOkrStatusListApi = (data) => getRequest(`${OKR_STATUS}?${data}`, data);
+
+export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data}`, data);
