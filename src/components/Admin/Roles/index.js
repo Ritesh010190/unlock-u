@@ -23,9 +23,56 @@ export default function Organization(props) {
 		props.getRolesList('');
 	};
 
+
+
+
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [drawer, setDrawer] = useState({
+		createRole: false,
+		assignRole: false
+	});
+
+	// const open = Boolean(anchorEl);
+	// const id = open ? 'transitions-popper' : undefined;
+
+	const closePopup = () => {
+		setAnchorEl(null);
+	};
+	
+	
+	const handleDrawerClose = (e, status) => {
+		if (status === 'success') {
+			fetchRoles();
+			props.updateStatus();
+		}
+		setDrawer({
+			createRole: false,
+			assignRole: false,
+		});
+	};
+	const openDrawer = (e, type) => {
+		closePopup();
+		if (type === 'createRole') {
+			setDrawer({
+				createRole: true,
+				assignRole: false,
+			});
+		} else if (type === 'assignRole') {
+			setDrawer({
+				createRole: false,
+				assignRole: true,
+			});
+		}
+	};
+
+
 	return (
 		<Fragment>
-			<MyRoleHead fetchRoles={fetchRoles} {...props} />
+			<MyRoleHead fetchRoles={fetchRoles} 
+				openDrawer={openDrawer}
+				handleDrawerClose={handleDrawerClose}
+				drawer={drawer}
+				{...props} />
 
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
 				<div className='okr-listing-head'>
@@ -61,8 +108,8 @@ export default function Organization(props) {
 									<ListItem className='okr-col3'>
 										<Typography>{org.totalAssignedUser}</Typography>
 									</ListItem>
-									<ListItem className='okr-col4'>
-										<Typography></Typography>
+									<ListItem className='okr-col4' onClick={(e) => openDrawer(e, 'assignRole')}>
+										<Typography >Assign User</Typography>
 									</ListItem>
 								</List>
 							</div>
