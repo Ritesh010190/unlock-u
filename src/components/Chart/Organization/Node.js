@@ -185,11 +185,10 @@ const ChartNode = ({
 	};
 
 	const clickNodeHandler = (event) => {
-		if (onClickNode) {
-			onClickNode(datasource);
-		}
-
-		selectNodeService.sendSelectedNodeInfo(datasource.id);
+		// if (onClickNode) {
+		// 	onClickNode(datasource);
+		// }
+		// selectNodeService.sendSelectedNodeInfo(datasource.id);
 	};
 
 	const dragstartHandler = (event) => {
@@ -218,11 +217,14 @@ const ChartNode = ({
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
 
+	// onMouseEnter={addArrows}
+	// onMouseLeave={removeArrows}
+
 	return (
 		<li className='oc-hierarchy'>
 			<div
 				ref={node}
-				id={datasource.id}
+				id={datasource.organisationId}
 				className={nodeClass}
 				draggable={draggable ? 'true' : undefined}
 				onClick={clickNodeHandler}
@@ -230,8 +232,6 @@ const ChartNode = ({
 				onDragOver={dragoverHandler}
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
-				onMouseEnter={addArrows}
-				onMouseLeave={removeArrows}
 			>
 				{NodeTemplate ? (
 					<NodeTemplate nodeData={datasource} />
@@ -285,8 +285,8 @@ const ChartNode = ({
 						<ChartNode
 							datasource={node}
 							NodeTemplate={NodeTemplate}
-							id={node.id}
-							key={node.id}
+							id={node.organisationId}
+							key={node.organisationId}
 							draggable={draggable}
 							collapsible={collapsible}
 							multipleSelect={multipleSelect}

@@ -459,33 +459,35 @@ export default function MyGoal(props) {
 					</Typography> */}
 				</div>
 			)}
-			{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 && (
-				<div className='okr-listing-head'>
-					<List component='ul'>
-						<ListItem className='okr-col1'>
-							<Typography>Objective(s)</Typography>
-						</ListItem>
-						<ListItem className='okr-col2'>
-							<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-								Contributor(s)
-								<SortIcon />
-							</Typography>
-						</ListItem>
-						<ListItem className='okr-col3'>
-							<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
-								Due date
-								<SortIcon />
-							</Typography>
-						</ListItem>
-						<ListItem className='okr-col4'>
-							<Typography onClick={(e) => sortGoalList(e, 'score')}>
-								Progress
-								<SortIcon />
-							</Typography>
-						</ListItem>
-					</List>
-				</div>
-			)}
+			{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 && (
+					<div className='okr-listing-head'>
+						<List component='ul'>
+							<ListItem className='okr-col1'>
+								<Typography>Objective(s)</Typography>
+							</ListItem>
+							<ListItem className='okr-col2'>
+								<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+									Contributor(s)
+									<SortIcon />
+								</Typography>
+							</ListItem>
+							<ListItem className='okr-col3'>
+								<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
+									Due date
+									<SortIcon />
+								</Typography>
+							</ListItem>
+							<ListItem className='okr-col4'>
+								<Typography onClick={(e) => sortGoalList(e, 'score')}>
+									Progress
+									<SortIcon />
+								</Typography>
+							</ListItem>
+						</List>
+					</div>
+				)}
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>

@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import PropTypes from 'prop-types';
-import { selectNodeService } from './service';
+// import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
-import jsPDF from 'jspdf';
 import ChartNode from './Node';
-import './style.css';
+// import './style.css';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -86,12 +85,12 @@ const ChartContainer = forwardRef(
 		const dsDigger = new JSONDigger(datasource, 'id', 'children');
 
 		const clickChartHandler = (event) => {
-			if (!event.target.closest('.oc-node')) {
-				if (onClickChart) {
-					onClickChart();
-				}
-				selectNodeService.clearSelectedNodeInfo();
-			}
+			// if (!event.target.closest('.oc-node')) {
+			// 	if (onClickChart) {
+			// 		onClickChart();
+			// 	}
+			// 	selectNodeService.clearSelectedNodeInfo();
+			// }
 		};
 
 		const panEndHandler = () => {
@@ -196,22 +195,22 @@ const ChartContainer = forwardRef(
 		};
 
 		const exportPDF = (canvas, exportFilename) => {
-			const canvasWidth = Math.floor(canvas.width);
-			const canvasHeight = Math.floor(canvas.height);
-			const doc =
-				canvasWidth > canvasHeight
-					? new jsPDF({
-							orientation: 'landscape',
-							unit: 'px',
-							format: [canvasWidth, canvasHeight],
-					  })
-					: new jsPDF({
-							orientation: 'portrait',
-							unit: 'px',
-							format: [canvasHeight, canvasWidth],
-					  });
-			doc.addImage(canvas.toDataURL('image/jpeg', 1.0), 'JPEG', 0, 0);
-			doc.save(exportFilename + '.pdf');
+			// const canvasWidth = Math.floor(canvas.width);
+			// const canvasHeight = Math.floor(canvas.height);
+			// const doc =
+			// 	canvasWidth > canvasHeight
+			// 		? new jsPDF({
+			// 				orientation: 'landscape',
+			// 				unit: 'px',
+			// 				format: [canvasWidth, canvasHeight],
+			// 		  })
+			// 		: new jsPDF({
+			// 				orientation: 'portrait',
+			// 				unit: 'px',
+			// 				format: [canvasHeight, canvasWidth],
+			// 		  });
+			// doc.addImage(canvas.toDataURL('image/jpeg', 1.0), 'JPEG', 0, 0);
+			// doc.save(exportFilename + '.pdf');
 		};
 
 		const exportPNG = (canvas, exportFilename) => {
