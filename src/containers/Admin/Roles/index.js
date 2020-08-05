@@ -4,6 +4,7 @@ import {
 	getRolesList,
 	addRoles,
 	assignRoles,
+	updateStatus,
 } from '../../../action/roles';
 import { searchEmployee } from '../../../action/search';
 import { bindActionCreators } from 'redux';
@@ -40,6 +41,7 @@ const mapDispatchToProps = (dispatch) =>
 			searchEmployee,
 			updatePage,
 			updateRoute,
+			updateStatus,
 			assignRoles,
 		},
 		dispatch

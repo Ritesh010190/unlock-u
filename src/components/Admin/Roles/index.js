@@ -9,6 +9,8 @@ import { useSnackbar } from 'notistack';
 import RoleList from './RoleList';
 
 export default function Organization(props) {
+
+	const [roleId, setRoleId] = useState(0);
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
@@ -50,7 +52,7 @@ export default function Organization(props) {
 			assignRole: false,
 		});
 	};
-	const openDrawer = (e, type) => {
+	const openDrawer = (e, type, id=0) => {
 		closePopup();
 		if (type === 'createRole') {
 			setDrawer({
@@ -58,6 +60,7 @@ export default function Organization(props) {
 				assignRole: false,
 			});
 		} else if (type === 'assignRole') {
+			setRoleId(id);
 			setDrawer({
 				createRole: false,
 				assignRole: true,
@@ -72,6 +75,7 @@ export default function Organization(props) {
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
+				roleId={roleId}
 				{...props} />
 
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
@@ -108,7 +112,7 @@ export default function Organization(props) {
 									<ListItem className='okr-col3'>
 										<Typography>{org.totalAssignedUser}</Typography>
 									</ListItem>
-									<ListItem className='okr-col4' onClick={(e) => openDrawer(e, 'assignRole')}>
+									<ListItem className='okr-col4' onClick={(e) => openDrawer(e, 'assignRole', org.roleId)}>
 										<Typography >Assign User</Typography>
 									</ListItem>
 								</List>
