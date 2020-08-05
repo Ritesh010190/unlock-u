@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
 import ChartNode from './Node';
+import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
 // import './style.css';
 
 const propTypes = {
@@ -51,6 +52,8 @@ const ChartContainer = forwardRef(
 			onClickNode,
 			onClickChart,
 			isChildrenCollapsed,
+			closeSlider,
+			openDrawer,
 		},
 		ref
 	) => {
@@ -66,6 +69,21 @@ const ChartContainer = forwardRef(
 		const [exporting, setExporting] = useState(false);
 		const [dataURL, setDataURL] = useState('');
 		const [download, setDownload] = useState('');
+		const [open, setOpen] = useState(false);
+		const [anchorEl, setAnchorEl] = useState(null);
+
+		const handleToggle = (event, targetVal) => {
+			event.preventDefault();
+			event.stopPropagation();
+			setAnchorEl(targetVal);
+			setOpen((prev) => !prev);
+		};
+
+		const handleClose = (event) => {
+			setAnchorEl(null);
+
+			setOpen(false);
+		};
 
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
@@ -303,6 +321,7 @@ const ChartContainer = forwardRef(
 							changeHierarchy={changeHierarchy}
 							onClickNode={onClickNode}
 							childrenCollapsed={isChildrenCollapsed}
+							handleToggle={handleToggle}
 						/>
 					</ul>
 				</div>
@@ -312,6 +331,15 @@ const ChartContainer = forwardRef(
 				<div className={`oc-mask ${exporting ? '' : 'hidden'}`}>
 					<i className='oci oci-spinner spinner'></i>
 				</div>
+				{open && (
+					<OrganizationMenu
+						open={open}
+						handleClose={handleClose}
+						closeSlider={closeSlider}
+						openDrawer={openDrawer}
+						anchorEl={anchorEl}
+					/>
+				)}
 			</div>
 		);
 	}

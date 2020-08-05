@@ -4,7 +4,7 @@ import OrganizationChart from './OrganizationChart';
 import { toTree } from '../../../config/utils';
 
 export default function OrganizationList(props) {
-	const { getOrgList, history, fetchOrgCompleted, fetchOrgFailed, handleToggle } = props;
+	const { getOrgList, history, fetchOrgCompleted, fetchOrgFailed } = props;
 	const [orgData, setOrgData] = useState([]);
 
 	useEffect(() => {
@@ -26,7 +26,7 @@ export default function OrganizationList(props) {
 
 	return (
 		<Fragment>
-			<OrganizationChart dataSource={orgData} handleToggle={handleToggle} />;
+			<OrganizationChart dataSource={orgData} closeSlider={props.closeDrawer} openDrawer={props.openDrawer} />;
 		</Fragment>
 	);
 }

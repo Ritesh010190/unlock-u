@@ -7,7 +7,6 @@ import PeopleView from './PeopleView';
 import Chart from '../Chart/People';
 
 export default function People(props) {
-	console.log(props);
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [createData, setCreateData] = useState([]);
@@ -41,7 +40,6 @@ export default function People(props) {
 				currentUser: true,
 				children: firstLevelChild,
 			};
-			console.log(currentUser);
 			setCreateData({ ...currentUser });
 		}
 	}, [peopleViewResult]);

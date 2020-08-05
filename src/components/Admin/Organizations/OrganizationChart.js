@@ -5,11 +5,9 @@ import { DeleteIcon } from '../../../config/svg/AdminSvg';
 import Chart from '../../Chart/Organization';
 
 const OrganizationChart = (props) => {
-	const { dataSource, handleToggle } = props;
+	const { dataSource } = props;
 
-	const MyNode = ({ nodeData }) => {
-		console.log(nodeData, '=======>');
-
+	const MyNode = ({ nodeData, handleToggle }) => {
 		return (
 			<div>
 				<Card className='org-node-card'>
@@ -18,7 +16,7 @@ const OrganizationChart = (props) => {
 							aria-label='settings'
 							aria-controls='simple-menu'
 							aria-haspopup='true'
-							onClick={(e) => handleToggle(e)}
+							onClick={(e) => handleToggle(e, e.currentTarget)}
 						>
 							<MoreVertIcon />
 						</IconButton>
@@ -52,6 +50,8 @@ const OrganizationChart = (props) => {
 				isChildrenCollapsed={true}
 				pan={true}
 				zoom={true}
+				closeSlider={props.closeDrawer}
+				openDrawer={props.openDrawer}
 			/>
 		</div>
 	);

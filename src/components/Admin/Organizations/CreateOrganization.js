@@ -22,13 +22,13 @@ import DateFnsUtils from '@date-io/date-fns';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentOrgId, closeSlider } = props;
+	const { createType, currentOrgId, closeSlider, header } = props;
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState({
 		organisationName: '',
 		organisationLeader: '',
 		imagePath: '',
-		cycleStartDate: '',
+		cycleStartDate: new Date(),
 		cycleDuration: 0,
 		isPrivate: true,
 	});
@@ -90,7 +90,6 @@ export default function CreateOrganization(props) {
 
 	const handleFileChange = async (e) => {
 		const file = e.target.files;
-		console.log(file);
 		const base64 = await toBase64(file[0]);
 		setOrgData({ ...orgData, imagePath: base64 });
 	};
@@ -109,7 +108,7 @@ export default function CreateOrganization(props) {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Create Organization'}</Typography>
+						<Typography variant='h4'>{header}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 					<div className='okr-drawer-content' id='custom-scroll'>

@@ -172,7 +172,6 @@ const GlobalSearch = (props) => {
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
 		try {
-			console.log(ref.current);
 			ref.current.blur();
 			setInitial({
 				isLoading: false,
