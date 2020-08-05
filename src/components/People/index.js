@@ -15,16 +15,18 @@ export default function People(props) {
 	const orgchart = useRef();
 
 	useEffect(() => {
-		// ${userDetail.employeeCode}
-		const data = `empId=14328&cycle=${cycleId}`;
+		//
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}`;
 		getPeopleViewList(data);
 	}, []);
 
 	useEffect(() => {
-		if (peopleViewResult && peopleViewResult.length > 0) {
-			const firstLevel = [...peopleViewResult].filter((item) => item.alignLevel === 1);
+		if (peopleViewResult && peopleViewResult.employeeId) {
+			const firstLevel = peopleViewResult.peopleAlignmentResponse.filter((item) => item.alignLevel === 1);
 			const firstLevelChild = firstLevel.map((item) => {
-				const child = [...peopleViewResult].filter((emp) => emp.alignFromId === item.employeeId);
+				const child = [...peopleViewResult].peopleAlignmentResponse.filter(
+					(emp) => emp.alignFromId === item.employeeId
+				);
 				if (child && child.find((ele) => ele.alignFromId === item.employeeId)) {
 					item.children = child;
 				} else {
@@ -34,21 +36,12 @@ export default function People(props) {
 				return item;
 			});
 			const currentUser = {
-				parent: [...peopleViewResult].filter((item) => item.alignLevel === 0),
-				alignFromId: 10773,
-				alignLevel: -1,
-				alignToId: 10773,
-				department: 'Department',
-				designation: 'Designation',
-				employeeId: userDetail.employeeId,
-				firstName: userDetail.firstName,
-				imagePath: userDetail.imagePath,
-				keyResultCount: 1,
-				lastName: userDetail.lastName,
-				objectiveCount: 1,
+				parent: peopleViewResult.peopleAlignmentResponse.filter((item) => item.alignLevel === 0),
+				...peopleViewResult,
 				currentUser: true,
 				children: firstLevelChild,
 			};
+			console.log(currentUser);
 			setCreateData({ ...currentUser });
 		}
 	}, [peopleViewResult]);
@@ -56,13 +49,13 @@ export default function People(props) {
 	return (
 		<Fragment>
 			<div className='top-heading-area'>
-				<MainHead />
+				<MainHead peopleViewResult={peopleViewResult} />
 				<div className='main-content'>
 					<Typography className='objective-info'>
 						The people you are contributing to and all the people who are contributing to your Objectives
 					</Typography>
 				</div>
-				{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.length > 0 && (
+				{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
 					<div>
 						<Chart
 							ref={orgchart}

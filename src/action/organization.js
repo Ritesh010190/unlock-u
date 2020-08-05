@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes';
-import { getOrgListApi, addOrgAPI } from '../services/OrgService';
+import { getOrgListApi, addOrgAPI, addParentAPI } from '../services/OrgService';
 
 const fetchOrgPending = () => ({
 	type: actionTypes.FETCH_ORG_PENDING,
@@ -23,11 +23,11 @@ export const getOrgList = () => {
 const addOrgPending = () => ({
 	type: actionTypes.ADD_ORG_PENDING,
 });
-const addOrgCompleted = (payload) => ({
+export const addOrgCompleted = (payload) => ({
 	type: actionTypes.ADD_ORG_SUCCESS,
 	payload,
 });
-const addOrgFailed = (error) => ({
+export const addOrgFailed = (error) => ({
 	type: actionTypes.ADD_ORG_FAILED,
 	error,
 });
@@ -35,16 +35,13 @@ const addOrgFailed = (error) => ({
 export const addOrg = (data) => {
 	return (dispatch) => {
 		dispatch(addOrgPending());
-		return addOrgAPI(data)
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(addOrgCompleted(response.data));
-				} else {
-					dispatch(addOrgFailed('failed'));
-				}
-			})
-			.catch(() => {
-				dispatch(addOrgFailed('failed'));
-			});
+		return addOrgAPI(data);
+	};
+};
+
+export const addParent = (data) => {
+	return (dispatch) => {
+		dispatch(addOrgPending());
+		return addParentAPI(data);
 	};
 };

@@ -19,7 +19,7 @@ export default function OrgHeader(props) {
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
-							<Typography variant='h2'>Organization</Typography>
+							<Typography variant='h2'>Organizations</Typography>
 						</div>
 						<div className='global-head-link'></div>
 					</Fragment>
@@ -31,7 +31,7 @@ export default function OrgHeader(props) {
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button>
-					<Button className='add-btn' color='primary'>
+					<Button className='add-btn' color='primary' onClick={() => props.openDrawer(1, 'Create Organization')}>
 						<AddIcon />
 					</Button>
 				</div>
