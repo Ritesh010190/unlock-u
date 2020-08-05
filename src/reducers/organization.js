@@ -8,8 +8,8 @@ const INITIAL_STATE = {
 	addOrgSuccess: false,
 	addOrgPending: false,
 	addOrgError: false,
+	addUpdateOrgStatus: '',
 };
-
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
@@ -24,7 +24,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				...state,
 				listOrgPending: false,
 				listOrgSuccess: true,
-				listOrgResult: action.payload
+				listOrgResult: action.payload,
 			};
 		case actionTypes.FETCH_ORG_FAILED:
 			return {
@@ -39,6 +39,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				addOrgError: false,
 				addOrgPending: true,
 				addOrgSuccess: false,
+				addUpdateOrgStatus: 'pending',
 			};
 		case actionTypes.ADD_ORG_SUCCESS:
 			return {
@@ -46,6 +47,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				addOrgError: false,
 				addOrgPending: false,
 				addOrgSuccess: true,
+				addUpdateOrgStatus: 'success',
 			};
 		case actionTypes.ADD_GOALS_FAILED:
 			return {
@@ -53,6 +55,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				addOrgError: true,
 				addOrgPending: false,
 				addOrgSuccess: false,
+				addUpdateOrgStatus: 'error',
 			};
 
 		/*case actionTypes.RESET_ORG: {

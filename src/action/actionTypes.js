@@ -110,6 +110,10 @@ export const FETCH_ROLES_FAILED = 'FETCH_ROLES_FAILED';
 export const ADD_ROLES_PENDING = 'ADD_ROLES_PENDING';
 export const ADD_ROLES_SUCCESS = 'ADD_ROLES_SUCCESS';
 export const ADD_ROLES_FAILED = 'ADD_ROLES_FAILED';
+
+export const ASSIGN_ROLES_PENDING = 'ASSIGN_ROLES_PENDING';
+export const ASSIGN_ROLES_SUCCESS = 'ASSIGN_ROLES_SUCCESS';
+export const ASSIGN_ROLES_FAILED = 'ASSIGN_ROLES_FAILED';
 /**========================== Roles END ================================**/
 
 /**========================== Users ====================================**/
