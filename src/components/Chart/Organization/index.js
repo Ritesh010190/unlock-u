@@ -86,12 +86,12 @@ const ChartContainer = forwardRef(
 		const dsDigger = new JSONDigger(datasource, 'id', 'children');
 
 		const clickChartHandler = (event) => {
-			if (!event.target.closest('.oc-node')) {
-				if (onClickChart) {
-					onClickChart();
-				}
-				selectNodeService.clearSelectedNodeInfo();
-			}
+			// if (!event.target.closest('.oc-node')) {
+			// 	if (onClickChart) {
+			// 		onClickChart();
+			// 	}
+			// 	selectNodeService.clearSelectedNodeInfo();
+			// }
 		};
 
 		const panEndHandler = () => {

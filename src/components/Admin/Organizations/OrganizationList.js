@@ -4,7 +4,7 @@ import OrganizationChart from './OrganizationChart';
 import { toTree } from '../../../config/utils';
 
 export default function OrganizationList(props) {
-	const { getOrgList, history, fetchOrgCompleted, fetchOrgFailed } = props;
+	const { getOrgList, history, fetchOrgCompleted, fetchOrgFailed, handleToggle } = props;
 	const [orgData, setOrgData] = useState([]);
 
 	useEffect(() => {
@@ -24,16 +24,9 @@ export default function OrganizationList(props) {
 			});
 	}, [history.location]);
 
-	// useEffect(() => {
-	// 	if (listOrgResult && listOrgResult.length > 0) {
-
-	// 		setOrgData(props.listOrgResult);
-	// 	}
-	// }, [listOrgResult]);
-
 	return (
 		<Fragment>
-			<OrganizationChart dataSource={orgData} />;
+			<OrganizationChart dataSource={orgData} handleToggle={handleToggle} />;
 		</Fragment>
 	);
 }
