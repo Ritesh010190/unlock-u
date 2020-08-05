@@ -23,7 +23,7 @@ import {
 	Grow,
 	Paper,
 	ClickAwayListener,
-	MenuList
+	MenuList,
 } from '@material-ui/core';
 import AssignmentIcon from '@material-ui/icons/Assignment';
 
@@ -69,20 +69,20 @@ const OrganizationChart = (props) => {
 	};
 
 	const MyNode = ({ nodeData }) => {
-
 		return (
 			<div>
-				<Card className="org-node-card">
-					<div className="card-head-action">
-						<IconButton
-							aria-label='settings'
-							aria-controls='simple-menu'
-							aria-haspopup='true'
-							onClick={handleToggle}
-						>
+				<Card className='org-node-card'>
+					<div className='card-head-action'>
+						<IconButton aria-label='settings' aria-controls='simple-menu' aria-haspopup='true' onClick={handleToggle}>
 							<MoreVertIcon />
 						</IconButton>
-						<Popper className='global-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
+						<Popper
+							className='global-menu-list'
+							open={open}
+							anchorEl={anchorRef.current}
+							placement='bottom-end'
+							transition
+						>
 							{({ TransitionProps }) => (
 								<Grow {...TransitionProps}>
 									<Paper>
@@ -100,26 +100,22 @@ const OrganizationChart = (props) => {
 						</Popper>
 					</div>
 					<CardHeader
-						avatar={
-							<Avatar alt={nodeData.organisationName} className="" src={nodeData.headImage} />
-						}
-						title={
-							<Typography variant="h4">{nodeData.organisationName}</Typography>
-						}
+						avatar={<Avatar alt={nodeData.organisationName} className='' src={nodeData.orgLogo} />}
+						title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
 					/>
 					<CardContent>
-						<Avatar src={blankImg} />
+						<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
 						<Typography>{nodeData.organisationHead}</Typography>
-						<Typography variant="body2">{'Leader'}</Typography>
-						<Typography className="org-people-count">000</Typography>
+						<Typography variant='body2'>{'Leader'}</Typography>
+						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						<IconButton aria-label="delete">
+						<IconButton aria-label='delete'>
 							<DeleteIcon />
 						</IconButton>
 					</CardActions>
 				</Card>
-			</div >
+			</div>
 		);
 	};
 

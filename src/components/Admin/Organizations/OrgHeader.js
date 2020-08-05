@@ -31,7 +31,7 @@ export default function OrgHeader(props) {
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button>
-					<Button className='add-btn' color='primary'>
+					<Button className='add-btn' color='primary' onClick={() => props.openDrawer(1, 'Create Organization')}>
 						<AddIcon />
 					</Button>
 				</div>
