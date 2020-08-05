@@ -99,7 +99,7 @@ export const AssignRole = (props) => {
 		let data = formData.assignUsers;
 		if (checkValidation()) {
 			setLoader(true);
-			props.assignRoles(1, data);
+			props.assignRoles(props.roleId, data);
 		}
 	};
 

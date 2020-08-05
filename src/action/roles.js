@@ -98,3 +98,6 @@ export const assignRoles = (employeeCode, data) => {
 	};
 };
 
+export const updateStatus = () => ({
+	type: actionTypes.UPDATE_STATUS,
+});

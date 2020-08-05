@@ -87,6 +87,24 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				assignRolesSuccess: false,
 				assignRolesStatus: 'error',
 			};
+
+		case actionTypes.UPDATE_STATUS: {
+			return {
+				...state,
+				listRolesPending: false,
+				listRolesSuccess: false,
+				listRolesResult: [],
+				listRolesError: '',
+				addRolesSuccess: false,
+				addRolesPending: false,
+				addRolesError: false,
+				addRolesStatus: '',
+				assignRolesSuccess: false,
+				assignRolesPending: false,
+				assignRolesError: false,
+				assignRolesStatus: '',
+			}
+		};
 		default:
 			return state;
 	}
