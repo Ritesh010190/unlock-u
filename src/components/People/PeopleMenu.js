@@ -1,0 +1,44 @@
+import React from 'react';
+import { MenuItem, Popper, Grow, Paper, ClickAwayListener, MenuList } from '@material-ui/core';
+import { setLocalStorageItem } from '../../services/StorageService';
+import { useHistory } from 'react-router-dom';
+import { USER_VIEW } from '../../config/app-url';
+
+export default function PeopleMenu(props) {
+	const { open, handleClose, anchorEl, currentData } = props;
+	const history = useHistory();
+
+	const openProfile = (item) => {
+		console.log(item);
+		setLocalStorageItem('currentUser', JSON.stringify(item));
+		history.push(USER_VIEW);
+		props.updateRoute(USER_VIEW);
+		handleClose();
+	};
+
+	return (
+		<Popper
+			className='global-menu-list'
+			open={open}
+			anchorOrigin={{
+				vertical: 'bottom',
+				horizontal: 'right',
+			}}
+			anchorEl={anchorEl}
+			transition
+			placement='bottom-end'
+		>
+			{({ TransitionProps }) => (
+				<Grow {...TransitionProps}>
+					<ClickAwayListener onClickAway={handleClose}>
+						<Paper>
+							<MenuList autoFocusItem={open} id='menu-list-grow'>
+								<MenuItem onClick={() => openProfile(currentData)}>Open Objectives</MenuItem>
+							</MenuList>
+						</Paper>
+					</ClickAwayListener>
+				</Grow>
+			)}
+		</Popper>
+	);
+}

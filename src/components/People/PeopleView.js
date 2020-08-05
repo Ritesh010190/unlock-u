@@ -3,7 +3,7 @@ import { Card, CardHeader, Avatar, IconButton, CardContent, Typography, Button }
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import { getUserName, getFullName } from '../../config/utils';
 
-export default function PeopleView({ nodeData }) {
+export default function PeopleView({ nodeData, handleToggle }) {
 	const item = nodeData;
 
 	return (
@@ -22,7 +22,11 @@ export default function PeopleView({ nodeData }) {
 				<Card className='objective-info-inner-card'>
 					<CardHeader
 						action={
-							<IconButton aria-label='settings' className='more-action-btn'>
+							<IconButton
+								aria-label='settings'
+								className='more-action-btn'
+								onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
+							>
 								<MoreVertIcon />
 							</IconButton>
 						}

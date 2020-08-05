@@ -30,6 +30,7 @@ const ChartNode = ({
 	className,
 	childrenCollapsed,
 	updateChart,
+	handleToggle,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -240,7 +241,7 @@ const ChartNode = ({
 				onMouseLeave={removeArrows}
 			>
 				{NodeTemplate ? (
-					<NodeTemplate nodeData={datasource} />
+					<NodeTemplate nodeData={datasource} handleToggle={handleToggle} />
 				) : (
 					<Fragment>
 						<div className='oc-heading'>
@@ -276,6 +277,7 @@ const ChartNode = ({
 							onClickNode={onClickNode}
 							childrenCollapsed={childrenCollapsed}
 							updateChart={updateChart}
+							handleToggle={handleToggle}
 						/>
 					))}
 				</ul>

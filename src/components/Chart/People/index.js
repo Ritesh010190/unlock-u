@@ -8,6 +8,7 @@ import ChartNode from './Node';
 import { createUUID } from '../../../config/utils';
 
 import './style.scss';
+import PeopleMenu from '../../People/PeopleMenu';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -54,6 +55,7 @@ const ChartContainer = forwardRef(
 			onClickNode,
 			onClickChart,
 			isChildrenCollapsed,
+			updateRoute,
 		},
 		ref
 	) => {
@@ -69,6 +71,22 @@ const ChartContainer = forwardRef(
 		const [exporting, setExporting] = useState(false);
 		const [dataURL, setDataURL] = useState('');
 		const [download, setDownload] = useState('');
+		const [open, setOpen] = useState(false);
+		const [anchorEl, setAnchorEl] = useState(null);
+		const [currentOrg, setCurrentOrg] = useState({});
+		const handleToggle = (event, targetVal, currentItem) => {
+			event.preventDefault();
+			event.stopPropagation();
+			setAnchorEl(targetVal);
+			setCurrentOrg(currentItem);
+			setOpen((prev) => !prev);
+		};
+
+		const handleClose = (event) => {
+			setAnchorEl(null);
+
+			setOpen(false);
+		};
 
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
@@ -336,6 +354,7 @@ const ChartContainer = forwardRef(
 										changeHierarchy={changeHierarchy}
 										onClickNode={onClickNode}
 										updateChart={updateChart}
+										handleToggle={handleToggle}
 									/>
 									<LineTo
 										from={'child_2' + ds.employeeId}
@@ -363,10 +382,19 @@ const ChartContainer = forwardRef(
 							childrenCollapsed={isChildrenCollapsed}
 							className={'child_2' + ds.employeeId}
 							updateChart={updateChart}
+							handleToggle={handleToggle}
 						/>
 					</ul>
 				</div>
-
+				{open && (
+					<PeopleMenu
+						open={open}
+						handleClose={handleClose}
+						updateRoute={updateRoute}
+						anchorEl={anchorEl}
+						currentData={currentOrg}
+					/>
+				)}
 				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>
 					&nbsp;
 				</a>

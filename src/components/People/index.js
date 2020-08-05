@@ -63,6 +63,7 @@ export default function People(props) {
 							isChildrenCollapsed={false}
 							pan={true}
 							zoom={true}
+							{...props}
 						/>
 					</div>
 				)}
