@@ -25,3 +25,5 @@ export const unlockRequestAPI = (data) => getRequest(`${UNLOCK_REQUEST}?${data}`
 export const getOkrStatusListApi = (data) => getRequest(`${OKR_STATUS}?${data}`, data);
 
 export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data}`, data);
+
+export const alignmentMapAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data}`, data);

@@ -132,8 +132,8 @@ export const FETCH_PEOPLE_SUCCESS = 'FETCH_PEOPLE_SUCCESS';
 export const FETCH_PEOPLE_FAILED = 'FETCH_PEOPLE_FAILED';
 /** ====================================================================== */
 
-/** ==================== Dashboard ================================== */
-export const FETCH_DASHBOARD_PENDING = 'FETCH_DASHBOARD_PENDING';
-export const FETCH_DASHBOARD_SUCCESS = 'FETCH_DASHBOARD_SUCCESS';
-export const FETCH_DASHBOARD_FAILED = 'FETCH_DASHBOARD_FAILED';
-/** ==================== Dashboard End ================================== */
+/** ==================== ALIGN ================================== */
+export const FETCH_ALIGN_PENDING = 'FETCH_ALIGN_PENDING';
+export const FETCH_ALIGN_SUCCESS = 'FETCH_ALIGN_SUCCESS';
+export const FETCH_ALIGN_FAILED = 'FETCH_ALIGN_FAILED';
+/** ==================== ALIGN End ================================== */
