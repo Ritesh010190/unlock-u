@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { dragNodeService, selectNodeService } from './service';
+// import { dragNodeService, selectNodeService } from './service';
 import './node.css';
 
 const propTypes = {
@@ -47,41 +47,41 @@ const ChartNode = ({
 		.filter((item) => item)
 		.join(' ');
 
-	useEffect(() => {
-		const subs1 = dragNodeService.getDragInfo().subscribe((draggedInfo) => {
-			if (draggedInfo) {
-				setAllowedDrop(
-					!document
-						.querySelector('#' + draggedInfo.draggedNodeId)
-						.closest('li')
-						.querySelector('#' + node.current.id)
-						? true
-						: false
-				);
-			} else {
-				setAllowedDrop(false);
-			}
-		});
+	// useEffect(() => {
+	// 	const subs1 = dragNodeService.getDragInfo().subscribe((draggedInfo) => {
+	// 		if (draggedInfo) {
+	// 			setAllowedDrop(
+	// 				!document
+	// 					.querySelector('#' + draggedInfo.draggedNodeId)
+	// 					.closest('li')
+	// 					.querySelector('#' + node.current.id)
+	// 					? true
+	// 					: false
+	// 			);
+	// 		} else {
+	// 			setAllowedDrop(false);
+	// 		}
+	// 	});
 
-		const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
-			if (selectedNodeInfo) {
-				if (multipleSelect) {
-					if (selectedNodeInfo.selectedNodeId === datasource.id) {
-						setSelected(true);
-					}
-				} else {
-					setSelected(selectedNodeInfo.selectedNodeId === datasource.id);
-				}
-			} else {
-				setSelected(false);
-			}
-		});
+	// 	const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
+	// 		if (selectedNodeInfo) {
+	// 			if (multipleSelect) {
+	// 				if (selectedNodeInfo.selectedNodeId === datasource.id) {
+	// 					setSelected(true);
+	// 				}
+	// 			} else {
+	// 				setSelected(selectedNodeInfo.selectedNodeId === datasource.id);
+	// 			}
+	// 		} else {
+	// 			setSelected(false);
+	// 		}
+	// 	});
 
-		return () => {
-			subs1.unsubscribe();
-			subs2.unsubscribe();
-		};
-	}, [multipleSelect, datasource]);
+	// 	return () => {
+	// 		subs1.unsubscribe();
+	// 		subs2.unsubscribe();
+	// 	};
+	// }, [multipleSelect, datasource]);
 
 	const addArrows = (e) => {
 		const node = e.target.closest('li');
@@ -181,7 +181,7 @@ const ChartNode = ({
 	};
 
 	const filterAllowedDropNodes = (id) => {
-		dragNodeService.sendDragInfo(id);
+		// dragNodeService.sendDragInfo(id);
 	};
 
 	const clickNodeHandler = (event) => {
@@ -206,14 +206,14 @@ const ChartNode = ({
 
 	const dragendHandler = () => {
 		// reset background of all potential drop targets
-		dragNodeService.clearDragInfo();
+		// dragNodeService.clearDragInfo();
 	};
 
 	const dropHandler = (event) => {
 		if (!event.currentTarget.classList.contains('allowedDrop')) {
 			return;
 		}
-		dragNodeService.clearDragInfo();
+		// dragNodeService.clearDragInfo();
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
 
