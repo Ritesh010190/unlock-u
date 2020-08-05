@@ -219,6 +219,9 @@ body {
             }
         }
     }
+    .MuiPaper-root{
+        color: $color3;
+    }
     .btn1 {
         @include btn;
         @include border-radius(30px);
@@ -712,14 +715,6 @@ z-index: 9999 !important;
             padding-bottom:3em;
             &.assign-contributor{
                 padding-bottom:1em;
-            }
-            &.role-status{
-                ul{
-                    display:flex;
-                    li{
-                        width:auto;
-                    }
-                }
             }
         }
         .objective-field{
