@@ -18,7 +18,7 @@ export default function RoleList() {
     };
 
     return (
-        <div className="okr-listing-head">
+        <div className="role-listing-head">
             <div className="list-main-wrapper">
                 <div className="list-inner-wrapper">
                     <Typography variant="h4">

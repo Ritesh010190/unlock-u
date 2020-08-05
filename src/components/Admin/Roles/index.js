@@ -68,17 +68,12 @@ export default function Organization(props) {
 
 	return (
 		<Fragment>
-<<<<<<< HEAD
-			<MyRoleHead fetchRoles={fetchRoles} {...props} />
-			<RoleList />
-=======
 			<MyRoleHead fetchRoles={fetchRoles} 
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
 				{...props} />
-
->>>>>>> a87dbfedcac6a821836db66fbb8d7edd9872359a
+			<RoleList />
 			{props.listRolesResult && props.listRolesResult.length > 0 && (
 				<div className='okr-listing-head'>
 					<List component='ul'>

@@ -1,5 +1,9 @@
 @import './base.scss';
 
+.role-listing-head {
+    padding: 0.5em 3%;
+}
+
 .list-main-wrapper {
     @include flex;
     .list-inner-wrapper {
