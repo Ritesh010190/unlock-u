@@ -23,7 +23,7 @@ export default function Users(props) {
 	}
 
 
-	const [userId, setUserId] = useState(0);
+	const [userDetail, setUserDetail] = useState({});
 	const anchorRef = useRef(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
@@ -53,7 +53,7 @@ export default function Users(props) {
 			editUser: false,
 		});
 	};
-	const openDrawer = (e, type) => {
+	const openDrawer = (e, type, userDetail={}) => {
 		closePopup();
 		if (type === 'createUser') {
 			setDrawer({
@@ -61,7 +61,7 @@ export default function Users(props) {
 				editUser: false,
 			});
 		} else if (type === 'editUser') {
-			setUserId(id);
+			setUserDetail(userDetail);
 			setDrawer({
 				createUser: false,
 				editUser: true,
@@ -76,7 +76,7 @@ export default function Users(props) {
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
-				userId={userId}
+				userDetail={userDetail}
 				{...props}
 			/>
 
@@ -131,7 +131,7 @@ export default function Users(props) {
 											<Typography>{role.roleName}</Typography>
 										))}
 									</ListItem>
-									<ListItem className='okr-col7'>
+									<ListItem className='okr-col7' onClick={(e) => openDrawer(e, 'editUser', user)}>
 										<Typography>Edit User</Typography>
 									</ListItem>
 								</List>

@@ -9,9 +9,10 @@ import {
 	AddIcon
 } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
+import { EditUser } from './EditUser';
 
 export default function MyUserHead(props) {
-
+	const { openDrawer, handleDrawerClose, drawer, userDetail } = props;
 	return (
 		<Fragment>
 			<div className="global-header">
@@ -43,6 +44,15 @@ export default function MyUserHead(props) {
 					fetchUsers={props.fetchUsers}
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
+					{...props}
+				/>
+			)}
+			{drawer.editUser && (
+				<EditUser
+					fetchUsers={props.fetchUsers}
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					userDetail={userDetail}
 					{...props}
 				/>
 			)}
