@@ -14,7 +14,7 @@ export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 export const LIST_USER = `${UserManagement}/User/GetAllusers`;
 export const ADD_USER = `${UserManagement}/User/AddUser`;
 
-export const LIST_ROLES = `${UserManagement}/Role/GetAllRole`;
+export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
 export const ADD_ROLES = `${UserManagement}/Role/AddRole`;
 export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
 
