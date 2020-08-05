@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { Typography, List, ListItem } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
@@ -22,9 +22,61 @@ export default function Users(props) {
 		props.getUsersList('');
 	}
 
+
+	const [userDetail, setUserDetail] = useState({});
+	const anchorRef = useRef(null);
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [drawer, setDrawer] = useState({
+		createUser: false,
+		editUser: false,
+	});
+
+	const open = Boolean(anchorEl);
+	const id = open ? 'transitions-popper' : undefined;
+
+	const handleToggle = (event) => {
+		setAnchorEl(anchorEl ? null : event.currentTarget);
+	};
+
+	const closePopup = () => {
+		setAnchorEl(null);
+	};
+
+
+	const handleDrawerClose = (e, status) => {
+		if (status === 'success') {
+			props.fetchUsers();
+			props.updateStatus();
+		}
+		setDrawer({
+			createUser: false,
+			editUser: false,
+		});
+	};
+	const openDrawer = (e, type, userDetail={}) => {
+		closePopup();
+		if (type === 'createUser') {
+			setDrawer({
+				createUser: true,
+				editUser: false,
+			});
+		} else if (type === 'editUser') {
+			setUserDetail(userDetail);
+			setDrawer({
+				createUser: false,
+				editUser: true,
+			});
+		}
+	};
+
 	return (
 		<Fragment>
 			<MyUserHead
+				fetchUsers={fetchUsers} 
+				openDrawer={openDrawer}
+				handleDrawerClose={handleDrawerClose}
+				drawer={drawer}
+				userDetail={userDetail}
 				{...props}
 			/>
 
@@ -68,8 +120,8 @@ export default function Users(props) {
 										<Typography>{user.employeeCode}</Typography>
 									</ListItem>
 									<ListItem className='3'>
-										<Typography>{user.reportingTo}</Typography>
-										<Typography>Designation (Static)</Typography>
+										<Typography>{user.reportingToName}</Typography>
+										<Typography>{user.reportingToDesignation}</Typography>
 									</ListItem>
 									<ListItem className='4'>
 										<Typography>{user.organisationName}</Typography>
@@ -79,8 +131,8 @@ export default function Users(props) {
 											<Typography>{role.roleName}</Typography>
 										))}
 									</ListItem>
-									<ListItem className='7'>
-										<Typography></Typography>
+									<ListItem className='okr-col7' onClick={(e) => openDrawer(e, 'editUser', user)}>
+										<Typography>Edit User</Typography>
 									</ListItem>
 								</List>
 							</div>
