@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import PropTypes from 'prop-types';
-import { selectNodeService } from './service';
+// import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
-import ChartNode from './Node';
-import './style.css';
+//import ChartNode from './Node';
+// import './style.css';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -90,7 +90,7 @@ const ChartContainer = forwardRef(
 				if (onClickChart) {
 					onClickChart();
 				}
-				selectNodeService.clearSelectedNodeInfo();
+				// selectNodeService.clearSelectedNodeInfo();
 			}
 		};
 
@@ -295,7 +295,7 @@ const ChartContainer = forwardRef(
 					onMouseMove={pan && panning ? panHandler : undefined}
 				>
 					<ul>
-						<ChartNode
+						{/* <ChartNode
 							datasource={attachRel(ds, '00')}
 							NodeTemplate={NodeTemplate}
 							draggable={draggable}
@@ -304,7 +304,7 @@ const ChartContainer = forwardRef(
 							changeHierarchy={changeHierarchy}
 							onClickNode={onClickNode}
 							childrenCollapsed={isChildrenCollapsed}
-						/>
+						/> */}
 					</ul>
 				</div>
 				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>
