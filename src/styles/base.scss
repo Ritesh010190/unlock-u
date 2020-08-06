@@ -568,8 +568,8 @@ z-index: 9999 !important;
           padding:0;
           @include flex;
           li{
-              min-width: 8.5em;
-              width:100%;
+              width: auto;
+              flex: 0 0 auto;
               padding: 0 0 0 1.5em;
               .MuiListItemText-root{
                   margin:0;
