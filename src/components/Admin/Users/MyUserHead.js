@@ -10,6 +10,7 @@ import {
 } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
+import { BulkUserUpload } from './BulkUserUpload';
 
 export default function MyUserHead(props) {
 	const { openDrawer, handleDrawerClose, drawer, userDetail } = props;
@@ -26,7 +27,7 @@ export default function MyUserHead(props) {
 						</div>
 					</Fragment>
 				</div>
-
+				<BulkUserUpload />
 				<div className='global-head-action'>
 					<Button color='primary'>
 						<SearchIcon />
