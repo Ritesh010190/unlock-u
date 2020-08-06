@@ -99,6 +99,12 @@ export const AddUser = (props) => {
 		}
 	};
 
+	const [age, setAge] = useState('');
+
+	const handleRoleChange = (event) => {
+		setAge(event.target.value);
+	};
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -194,20 +200,30 @@ export const AddUser = (props) => {
 												error={isFormSubmit && formData.designation === ''}
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
 											/>
-											<TextField
-												className='users-fields-col2 role-id'
-												id='role-id'
-												label='Role'
-												placeholder='Type Role...'
-												fullWidth
-												InputLabelProps={{
-													shrink: true,
-												}}
-												value={formData.roleId}
-												onChange={(e) => handleChange(e, 'roleId')}
-												error={isFormSubmit && formData.roleId === ''}
-												helperText={isFormSubmit && formData.roleId === '' ? 'Please enter Role' : ''}
-											/>
+											<FormControl className="users-fields-col2 role-name">
+												<InputLabel id="demo-simple-select-label">Role</InputLabel>
+												<Select
+													labelId="demo-simple-select-label"
+													id="demo-simple-select"
+													value={age}
+													onChange={handleRoleChange}
+													MenuProps={{
+														anchorOrigin: {
+															vertical: "bottom",
+															horizontal: "left"
+														},
+														transformOrigin: {
+															vertical: "top",
+															horizontal: "left"
+														},
+														getContentAnchorEl: null
+													}}
+												>
+													<MenuItem value={10}>Ten</MenuItem>
+													<MenuItem value={20}>Twenty</MenuItem>
+													<MenuItem value={30}>Thirty</MenuItem>
+												</Select>
+											</FormControl>
 										</div>
 
 										<div className='okr-form-action'>
