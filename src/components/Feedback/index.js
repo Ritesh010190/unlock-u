@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
-import { KebabIcon } from '../../config/svg/MyGoalSvg';
+import { KebabIcon } from '../../config/svg/globalSvg';
 import AskFeedback from '../Feedback/AskFeedback';
 import ViewFeedback from '../Feedback/ViewFeedback';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
@@ -77,13 +77,13 @@ const FeedbackMenu = (props) => {
 											Assign to
 										</MenuItem>
 									) : (
-										!currentUser &&
-										!isLocked && (
-											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
-												Assign to
-											</MenuItem>
-										)
-									)}
+											!currentUser &&
+											!isLocked && (
+												<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
+													Assign to
+												</MenuItem>
+											)
+										)}
 
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
 									{currentUser && userDetail.employeeId !== currentUser.employeeId && (
@@ -93,12 +93,12 @@ const FeedbackMenu = (props) => {
 									{!currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
-										userDetail.employeeId !== currentUser.employeeId && (
-											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
-												Request 1:1
-											</MenuItem>
-										)
-									)}
+											userDetail.employeeId !== currentUser.employeeId && (
+												<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+													Request 1:1
+												</MenuItem>
+											)
+										)}
 									<MenuItem onClick={(e) => props.handleAlignmentMap(e)}>View Alignment map</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
@@ -214,7 +214,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (e) { }
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -275,7 +275,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (e) { }
 		}
 		setWarningModalOpen(false);
 	};

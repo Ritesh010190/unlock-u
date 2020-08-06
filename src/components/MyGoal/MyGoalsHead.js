@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import {
 	DownloadIcon,
-	AddIcon,
+	AddIconWhite,
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
@@ -169,21 +169,21 @@ export default function MyGoalHead(props) {
 			{listOkrSuccess && (
 				<div className={getClass()}>
 					{listOkrResult.myGoalOkrResponses &&
-					listOkrResult.myGoalOkrResponses.length > 0 &&
-					!currentUser &&
-					!isDashboard ? (
-						<MainHeaderView
-							{...props}
-							currentUser={currentUser}
-							listOkrResult={listOkrResult}
-							clearAllFilter={props.clearAllFilter}
-							uncheckFilterCondition={props.uncheckFilterCondition}
-							filterCondition={props.filterCondition}
-							filterList={props.filterList}
-						/>
-					) : (
-						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-					)}
+						listOkrResult.myGoalOkrResponses.length > 0 &&
+						!currentUser &&
+						!isDashboard ? (
+							<MainHeaderView
+								{...props}
+								currentUser={currentUser}
+								listOkrResult={listOkrResult}
+								clearAllFilter={props.clearAllFilter}
+								uncheckFilterCondition={props.uncheckFilterCondition}
+								filterCondition={props.filterCondition}
+								filterList={props.filterList}
+							/>
+						) : (
+							<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+						)}
 
 					{isDashboard && (
 						<div className='global-head-info'>
@@ -213,7 +213,7 @@ export default function MyGoalHead(props) {
 								ref={anchorRef}
 								onClick={handleToggle}
 							>
-								<AddIcon />
+								<AddIconWhite />
 							</Button>
 						)}
 

@@ -4,7 +4,7 @@ import MyNode from './Node';
 import '../../styles/feedback.scss';
 import '../../styles/alignment.scss';
 import { ListItemText, ListItem, List, Link, Typography, Button } from '@material-ui/core';
-import { AddIcon, DownloadIcon } from '../../config/svg/MyGoalSvg';
+import { AddIconWhite, DownloadIcon } from '../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 
@@ -56,7 +56,7 @@ export default function AlignmentMap(props) {
 	useEffect(() => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props.getAlignmentList(data);
-		return () => {};
+		return () => { };
 	}, []);
 
 	return (
@@ -90,7 +90,7 @@ export default function AlignmentMap(props) {
 					</Button>
 
 					<Button color='primary' className='add-btn'>
-						<AddIcon />
+						<AddIconWhite />
 					</Button>
 				</div>
 			</div>
