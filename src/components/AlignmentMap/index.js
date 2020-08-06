@@ -56,7 +56,7 @@ export default function AlignmentMap(props) {
 	useEffect(() => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props.getAlignmentList(data);
-		return () => { };
+		return () => {};
 	}, []);
 
 	return (
