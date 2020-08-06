@@ -28,6 +28,7 @@ import { setLocalStorageItem, getLocalStorageItem } from '../../services/Storage
 import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
+import Dashboard from '../Dashboard';
 
 const OkrItemLists = (props) => {
 	return (
@@ -85,7 +86,7 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult, listOkrSuccess, openKeyResult, sendUnlockRequest } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const { listOkrResult, listOkrSuccess, openKeyResult, sendUnlockRequest, isDashboard } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,
@@ -167,7 +168,10 @@ export default function MyGoalHead(props) {
 		<Fragment>
 			{listOkrSuccess && (
 				<div className={getClass()}>
-					{listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0 && !currentUser ? (
+					{listOkrResult.myGoalOkrResponses &&
+					listOkrResult.myGoalOkrResponses.length > 0 &&
+					!currentUser &&
+					!isDashboard ? (
 						<MainHeaderView
 							{...props}
 							currentUser={currentUser}
@@ -178,8 +182,20 @@ export default function MyGoalHead(props) {
 							filterList={props.filterList}
 						/>
 					) : (
-							<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-						)}
+						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+					)}
+
+					{isDashboard && (
+						<div className='global-head-info'>
+							<Typography variant='h2' className='margin-bot5'>
+								Hey Steve
+							</Typography>
+							<Typography variant='subtitle1'>
+								Have a nice day at work! Quam posuere orci etiam nisi elementum laoreet vehicula massanunc.
+							</Typography>
+						</div>
+					)}
+
 					<div className='global-head-action'>
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />

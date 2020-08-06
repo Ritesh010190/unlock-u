@@ -8,6 +8,10 @@ import {
 	addOrgCompleted,
 	addOrgFailed,
 	addParent,
+	addChild,
+	getOrganization,
+	updateOrganization,
+	deleteOrganization,
 } from '../../../action/organization';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -41,6 +45,10 @@ const mapDispatchToProps = (dispatch) =>
 			addOrgCompleted,
 			addOrgFailed,
 			addParent,
+			addChild,
+			getOrganization,
+			updateOrganization,
+			deleteOrganization,
 		},
 		dispatch
 	);

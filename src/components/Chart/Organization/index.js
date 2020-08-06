@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
 import ChartNode from './Node';
+import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
 // import './style.css';
 
 const propTypes = {
@@ -27,7 +28,7 @@ const defaultProps = {
 	zoom: false,
 	zoomoutLimit: 0.5,
 	zoominLimit: 7,
-	containerClass: '',
+	containerClass: 'organization-chart',
 	chartClass: '',
 	draggable: false,
 	collapsible: true,
@@ -51,6 +52,8 @@ const ChartContainer = forwardRef(
 			onClickNode,
 			onClickChart,
 			isChildrenCollapsed,
+			closeSlider,
+			openDrawer,
 		},
 		ref
 	) => {
@@ -66,6 +69,22 @@ const ChartContainer = forwardRef(
 		const [exporting, setExporting] = useState(false);
 		const [dataURL, setDataURL] = useState('');
 		const [download, setDownload] = useState('');
+		const [open, setOpen] = useState(false);
+		const [anchorEl, setAnchorEl] = useState(null);
+		const [currentOrg, setCurrentOrg] = useState({});
+		const handleToggle = (event, targetVal, currentItem) => {
+			event.preventDefault();
+			event.stopPropagation();
+			setAnchorEl(targetVal);
+			setCurrentOrg(currentItem);
+			setOpen((prev) => !prev);
+		};
+
+		const handleClose = (event) => {
+			setAnchorEl(null);
+
+			setOpen(false);
+		};
 
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
@@ -285,33 +304,47 @@ const ChartContainer = forwardRef(
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 			>
-				<div
-					ref={chart}
-					className={'orgchart ' + chartClass}
-					style={{ transform: transform, cursor: cursor }}
-					onClick={clickChartHandler}
-					onMouseDown={pan ? panStartHandler : undefined}
-					onMouseMove={pan && panning ? panHandler : undefined}
-				>
-					<ul>
-						<ChartNode
-							datasource={attachRel(ds, '00')}
-							NodeTemplate={NodeTemplate}
-							draggable={draggable}
-							collapsible={collapsible}
-							multipleSelect={multipleSelect}
-							changeHierarchy={changeHierarchy}
-							onClickNode={onClickNode}
-							childrenCollapsed={isChildrenCollapsed}
-						/>
-					</ul>
-				</div>
+				{ds &&
+					ds.map((item) => (
+						<div
+							ref={chart}
+							className={'orgchart ' + chartClass}
+							style={{ transform: transform, cursor: cursor }}
+							onClick={clickChartHandler}
+							onMouseDown={pan ? panStartHandler : undefined}
+							onMouseMove={pan && panning ? panHandler : undefined}
+						>
+							<ul>
+								<ChartNode
+									datasource={attachRel(item, '00')}
+									NodeTemplate={NodeTemplate}
+									draggable={draggable}
+									collapsible={collapsible}
+									multipleSelect={multipleSelect}
+									changeHierarchy={changeHierarchy}
+									onClickNode={onClickNode}
+									childrenCollapsed={isChildrenCollapsed}
+									handleToggle={handleToggle}
+								/>
+							</ul>
+						</div>
+					))}
 				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>
 					&nbsp;
 				</a>
 				<div className={`oc-mask ${exporting ? '' : 'hidden'}`}>
 					<i className='oci oci-spinner spinner'></i>
 				</div>
+				{open && (
+					<OrganizationMenu
+						open={open}
+						handleClose={handleClose}
+						closeSlider={closeSlider}
+						openDrawer={openDrawer}
+						anchorEl={anchorEl}
+						currentOrg={currentOrg}
+					/>
+				)}
 			</div>
 		);
 	}

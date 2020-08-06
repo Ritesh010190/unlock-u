@@ -7,7 +7,6 @@ import PeopleView from './PeopleView';
 import Chart from '../Chart/People';
 
 export default function People(props) {
-	console.log(props);
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [createData, setCreateData] = useState([]);
@@ -41,14 +40,13 @@ export default function People(props) {
 				currentUser: true,
 				children: firstLevelChild,
 			};
-			console.log(currentUser);
 			setCreateData({ ...currentUser });
 		}
 	}, [peopleViewResult]);
 
 	return (
 		<Fragment>
-			<div className='top-heading-area'>
+			<div className='top-heading-area people'>
 				<MainHead peopleViewResult={peopleViewResult} />
 				<div className='main-content'>
 					<Typography className='objective-info'>
@@ -65,6 +63,7 @@ export default function People(props) {
 							isChildrenCollapsed={false}
 							pan={true}
 							zoom={true}
+							{...props}
 						/>
 					</div>
 				)}

@@ -9,6 +9,7 @@ import organizationReducer from '../reducers/organization';
 import rolesReducer from '../reducers/roles';
 import usersReducer from '../reducers/users';
 import peopleReducer from '../reducers/people';
+import alignReducer from '../reducers/alignment';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -21,6 +22,7 @@ const mainReducer = combineReducers({
 	rolesReducer,
 	usersReducer,
 	peopleReducer,
+	alignReducer,
 });
 
 const rootReducer = (state, action) => {
