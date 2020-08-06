@@ -46,7 +46,7 @@
     "notistack": "^0.9.17",
     "prop-types": "^15.7.2",
     "react": "^16.13.1",
-    "react-bootstrap-typeahead": "^5.0.0-rc.3",
+    "react-bootstrap-typeahead": "^5.0.0-rc.2",
     "react-dom": "^16.13.1",
     "react-donut-chart": "^1.1.8",
     "react-i18next": "^11.5.0",
