@@ -76,9 +76,9 @@ export default function TenureNavigation(props) {
 		if (!getLocalStorageItem('cycleDetail')) {
 			getCycleDetails(`organisationId=${ORGANIZATION_ID}`).then((resp) => {
 				if (resp.status === 200) {
-					setLocalStorageItem('cycleDetail', JSON.stringify(resp.data));
-					setOrganizationCycle(resp.data);
-					setStepperDetail(resp.data);
+					setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+					setOrganizationCycle(resp.data.entity);
+					setStepperDetail(resp.data.entity);
 				}
 			});
 		} else {

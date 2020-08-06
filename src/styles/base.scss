@@ -219,6 +219,9 @@ body {
             }
         }
     }
+    .MuiPaper-root{
+        color: $color3;
+    }
     .btn1 {
         @include btn;
         @include border-radius(30px);
@@ -713,14 +716,6 @@ z-index: 9999 !important;
             &.assign-contributor{
                 padding-bottom:1em;
             }
-            &.role-status{
-                ul{
-                    display:flex;
-                    li{
-                        width:auto;
-                    }
-                }
-            }
         }
         .objective-field{
             padding-bottom:2em;
@@ -908,4 +903,15 @@ z-index: 9999 !important;
         }
       }
     }
+}
+
+
+.margin-bot5 {margin-bottom: .5em  !important;}
+.margin-bot15 {margin-bottom: 1.5em  !important;}
+.margin-left1 {margin-left: 1em  !important;}
+
+
+.flex {
+    @include flex;
+    align-items: center;
 }

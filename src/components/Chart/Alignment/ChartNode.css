@@ -5,7 +5,7 @@
   display: flex;
   margin: 0;
   transition: transform 0.3s, opacity 0.3s;
-justify-content: center;}
+}
 
 .orgchart ul li {
   display: inline-block;
@@ -53,7 +53,12 @@ justify-content: center;}
 .orgchart ul li .oc-node.currentDropTarget {
   background-color: rgba(68, 157, 68, 0.9);
 }
-
+.orgchart ul li .oc-node.selected {
+  background-color: rgba(238, 217, 54, 0.5);
+}
+.orgchart ul li .oc-node:hover {
+  background-color: rgba(238, 217, 54, 0.5);
+}
 /* excluding root node */
 .orgchart > ul > li > ul li > .oc-node::before {
   content: "";

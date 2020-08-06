@@ -8,13 +8,11 @@
 }
 
 .orgchart {
-  width: 100%;
   box-sizing: border-box;
   display: inline-block;
   background-size: 10px 10px;
   border: 1px dashed rgba(0,0,0,0);
   padding: 20px 20px 0 20px;
-overflow: hidden;
 }
 
 .orgchart-container .hidden {

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
-// import { dragNodeService, selectNodeService } from './service';
-import './node.css';
+import { dragNodeService, selectNodeService } from './service';
+import './node.scss';
 
 const propTypes = {
 	datasource: PropTypes.object,
@@ -28,6 +28,7 @@ const ChartNode = ({
 	changeHierarchy,
 	onClickNode,
 	childrenCollapsed,
+	handleToggle,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -217,9 +218,6 @@ const ChartNode = ({
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
 
-	// onMouseEnter={addArrows}
-	// onMouseLeave={removeArrows}
-
 	return (
 		<li className='oc-hierarchy'>
 			<div
@@ -232,9 +230,11 @@ const ChartNode = ({
 				onDragOver={dragoverHandler}
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
+				onMouseEnter={addArrows}
+				onMouseLeave={removeArrows}
 			>
 				{NodeTemplate ? (
-					<NodeTemplate nodeData={datasource} />
+					<NodeTemplate nodeData={datasource} handleToggle={handleToggle} />
 				) : (
 					<Fragment>
 						<div className='oc-heading'>
@@ -293,6 +293,7 @@ const ChartNode = ({
 							changeHierarchy={changeHierarchy}
 							onClickNode={onClickNode}
 							childrenCollapsed={childrenCollapsed}
+							handleToggle={handleToggle}
 						/>
 					))}
 				</ul>

@@ -6,7 +6,8 @@ import html2canvas from 'html2canvas';
 import ChartNode from './Node';
 import { createUUID } from '../../../config/utils';
 
-import './style.css';
+import './style.scss';
+import PeopleMenu from '../../People/PeopleMenu';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -29,7 +30,7 @@ const defaultProps = {
 	zoom: false,
 	zoomoutLimit: 0.5,
 	zoominLimit: 7,
-	containerClass: '',
+	containerClass: 'people-chart',
 	chartClass: '',
 	draggable: false,
 	collapsible: true,
@@ -53,6 +54,7 @@ const ChartContainer = forwardRef(
 			onClickNode,
 			onClickChart,
 			isChildrenCollapsed,
+			updateRoute,
 		},
 		ref
 	) => {
@@ -68,6 +70,22 @@ const ChartContainer = forwardRef(
 		const [exporting, setExporting] = useState(false);
 		const [dataURL, setDataURL] = useState('');
 		const [download, setDownload] = useState('');
+		const [open, setOpen] = useState(false);
+		const [anchorEl, setAnchorEl] = useState(null);
+		const [currentOrg, setCurrentOrg] = useState({});
+		const handleToggle = (event, targetVal, currentItem) => {
+			event.preventDefault();
+			event.stopPropagation();
+			setAnchorEl(targetVal);
+			setCurrentOrg(currentItem);
+			setOpen((prev) => !prev);
+		};
+
+		const handleClose = (event) => {
+			setAnchorEl(null);
+
+			setOpen(false);
+		};
 
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
@@ -201,8 +219,8 @@ const ChartContainer = forwardRef(
 		};
 
 		const exportPDF = (canvas, exportFilename) => {
-			const canvasWidth = Math.floor(canvas.width);
-			const canvasHeight = Math.floor(canvas.height);
+			// const canvasWidth = Math.floor(canvas.width);
+			// const canvasHeight = Math.floor(canvas.height);
 			// const doc =
 			// 	canvasWidth > canvasHeight
 			// 		? new jsPDF({
@@ -335,6 +353,7 @@ const ChartContainer = forwardRef(
 										changeHierarchy={changeHierarchy}
 										onClickNode={onClickNode}
 										updateChart={updateChart}
+										handleToggle={handleToggle}
 									/>
 									<LineTo
 										from={'child_2' + ds.employeeId}
@@ -362,10 +381,19 @@ const ChartContainer = forwardRef(
 							childrenCollapsed={isChildrenCollapsed}
 							className={'child_2' + ds.employeeId}
 							updateChart={updateChart}
+							handleToggle={handleToggle}
 						/>
 					</ul>
 				</div>
-
+				{open && (
+					<PeopleMenu
+						open={open}
+						handleClose={handleClose}
+						updateRoute={updateRoute}
+						anchorEl={anchorEl}
+						currentData={currentOrg}
+					/>
+				)}
 				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>
 					&nbsp;
 				</a>
