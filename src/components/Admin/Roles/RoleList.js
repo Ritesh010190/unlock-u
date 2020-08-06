@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState}from 'react';
 import '../../../styles/rolesList.scss'
 import { Typography, ListItem, List, ListItemText, Button, Checkbox, IconButton, Popper, Paper, Fade, Menu, MenuItem, Table, TableRow, TableBody, TableHead, TableContainer, TableCell } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
@@ -11,15 +11,16 @@ export default function RoleList(props) {
     console.log('rolePermissionData', rolePermissionData);
     console.log('listMasterData', listMasterData);
 
-    const [anchorEl, setAnchorEl] = React.useState(null);
-    const open = Boolean(anchorEl);
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [openMenu, setOpenMenu] = useState(0);
 
-    const handleClick = (event) => {
-        setAnchorEl(event.currentTarget);
+    const handleClick = (roleId) => {
+        setOpenMenu(roleId);
     };
 
     const handleClose = () => {
         setAnchorEl(null);
+        setOpenMenu(0);
     };
 
     const getPermissionStatus = (permissions, perId) => {
@@ -38,12 +39,12 @@ export default function RoleList(props) {
                             {rolePermissionData.map((role, idx) => (
                                 <ListItem className={role.status ? `role-col${idx+1}` : `role-col${idx+1} disabled`}>
                                     <ListItemText>
-                                        <img src={MoreMenu} className="more-option" onClick={handleClick} />
+                                        <img src={MoreMenu} className="more-option" onClick={() => handleClick(role.roleId)} />
                                         <Menu
-                                            id="fade-menu"
+                                            id={`fade-menu${role.roleId}`}
                                             anchorEl={anchorEl}
                                             keepMounted
-                                            open={open}
+                                            open={openMenu === role.roleId}
                                             onClose={handleClose}
                                             TransitionComponent={Fade} className="roles-menu"
                                         >
