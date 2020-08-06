@@ -11,6 +11,7 @@ import RoleList from './RoleList';
 export default function Organization(props) {
 
 	const [roleId, setRoleId] = useState(0);
+	const [roleDetail, setRoleDetail] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
@@ -21,17 +22,22 @@ export default function Organization(props) {
 		fetchRoles();
 	}, [props.history.location]);
 
+	useEffect(() => {
+		if (props.listMasterDataSuccess) {
+			console.log('listMasterDataResult', props.listMasterDataResult);
+		}
+	}, [props.listMasterDataSuccess]);
+
 	const fetchRoles = () => {
+		props.getMasterData('');
 		props.getRolesList('');
 	};
-
-
-
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		createRole: false,
-		assignRole: false
+		assignRole: false,
+		editRole: false,
 	});
 
 	// const open = Boolean(anchorEl);
@@ -50,20 +56,30 @@ export default function Organization(props) {
 		setDrawer({
 			createRole: false,
 			assignRole: false,
+			editRole: false,
 		});
 	};
-	const openDrawer = (e, type, id=0) => {
+	const openDrawer = (e, type, roleDetail) => {
 		closePopup();
 		if (type === 'createRole') {
 			setDrawer({
 				createRole: true,
 				assignRole: false,
+				editRole: false,
 			});
 		} else if (type === 'assignRole') {
-			setRoleId(id);
+			setRoleId(roleDetail.roleId);
 			setDrawer({
 				createRole: false,
 				assignRole: true,
+				editRole: false,
+			});
+		} else if (type === 'editRole') {
+			setRoleDetail(roleDetail);
+			setDrawer({
+				createRole: false,
+				assignRole: false,
+				editRole: true,
 			});
 		}
 	};
@@ -76,60 +92,24 @@ export default function Organization(props) {
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
 				roleId={roleId}
+				roleDetail={roleDetail}
 				{...props} />
-			<RoleList />
-			{props.listRolesResult && props.listRolesResult.length > 0 && (
-				<div className='okr-listing-head'>
-					<List component='ul'>
-						<ListItem className='okr-col1'>
-							<Typography>Role Name</Typography>
-						</ListItem>
-						<ListItem className='okr-col2'>
-							<Typography>Description</Typography>
-						</ListItem>
-						<ListItem className='okr-col3'>
-							<Typography>Assigned User</Typography>
-						</ListItem>
-						<ListItem className='okr-col4'>
-							<Typography></Typography>
-						</ListItem>
-					</List>
-				</div>
-			)}
 
-			<div className='inner-wrapper' id='custom-scroll'>
-				{props.listRolesResult && props.listRolesResult.length > 0 ? (
-					<div className='my-goal-content-area'>
-						{props.listRolesResult.map((org) => (
-							<div className='okr-listing-content'>
-								<List component='ul'>
-									<ListItem className='okr-col1'>
-										<Typography>{org.roleName}</Typography>
-									</ListItem>
-									<ListItem className='okr-col2'>
-										<Typography>{org.roleDescription}</Typography>
-									</ListItem>
-									<ListItem className='okr-col3'>
-										<Typography>{org.totalAssignedUser}</Typography>
-									</ListItem>
-									<ListItem className='okr-col4' onClick={(e) => openDrawer(e, 'assignRole', org.roleId)}>
-										<Typography >Assign User</Typography>
-									</ListItem>
-								</List>
-							</div>
-						))}
-					</div>
-				) : props.listOrgSuccess ? (
-					<div className='welcome-content'>
-						<div align='center'>
-							<RoleImage />
-							<Typography variant='h2'>No Roles</Typography>
-						</div>
-					</div>
-				) : (
-							<Typography></Typography>
-						)}
-			</div>
+			{props.listMasterDataResult.roleMasterDetails && props.listMasterDataResult.roleMasterDetails.length > 0 ? (
+				<RoleList 
+					rolePermissionData={props.listRolesResult} 
+					listMasterData={props.listMasterDataResult} 
+					{...props} />
+            ) : props.listMasterDataSuccess ? (
+                <div className='welcome-content'>
+                    <div align='center'>
+                        <RoleImage />
+                        <Typography variant='h2'>No Roles</Typography>
+                    </div>
+                </div>
+            ) : (
+                <Typography></Typography>
+            )}
 
 			{modalProps.open && (
 				<AlertDialog

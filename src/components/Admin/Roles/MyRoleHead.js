@@ -13,6 +13,7 @@ import {
 } from '../../../config/svg/MyGoalSvg';
 import { AddRole } from './AddRole';
 import {AssignRole} from './AssignRole';
+import {EditRole} from './EditRole';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer } = props;
@@ -53,6 +54,14 @@ export default function MyRoleHead(props) {
 			)}
 			{drawer.assignRole && (
 				<AssignRole
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					{...props}
+				/>
+			)}
+			{drawer.editRole && (
+				<EditRole
+					roleDetail={props.roleDetail}
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
 					{...props}
