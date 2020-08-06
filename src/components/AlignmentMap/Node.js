@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
-import Add from '@material-ui/icons/Add';
+import { KebabIcon } from '../../config/svg/globalSvg';
+import { AddIcon } from '../../config/svg/MyGoalSvg';
 import { lightBlue, orange } from '@material-ui/core/colors';
 import {
 	makeStyles,
@@ -88,7 +88,7 @@ const MyNode = ({ nodeData }) => {
 			<Card className={classes.root}>
 				<CardHeader
 					className={classes.cardHeader}
-					action={<MoreVertIcon />}
+					action={<KebabIcon />}
 					title='Organizational'
 					titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
 				/>
@@ -126,7 +126,7 @@ const MyNode = ({ nodeData }) => {
 						</AvatarGroup>
 
 						<IconButton size='small' className={classes.addIcon}>
-							<Add />
+							<AddIcon />
 						</IconButton>
 					</Box>
 					<Box pt={1}>

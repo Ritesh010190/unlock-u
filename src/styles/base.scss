@@ -577,7 +577,6 @@ z-index: 9999 !important;
               .MuiTypography-body1{
                   @include flex;
                   align-items: center;
-                  justify-content: space-around;
                   color: $color2;
                   font-weight: 500;
                   span{
@@ -589,6 +588,7 @@ z-index: 9999 !important;
                       color:#FF00C7;
                       font-size: $textSize2;
                       text-align: center;
+                      margin-left: 0.5em;
                   } 
               }
           }

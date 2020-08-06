@@ -2,7 +2,7 @@ import React from 'react';
 import '../../../styles/rolesList.scss'
 import { Typography, ListItem, List, ListItemText, Button, Checkbox, IconButton, Popper, Paper, Fade, Menu, MenuItem, Table, TableRow, TableBody, TableHead, TableContainer, TableCell } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
+import { KebabIcon } from '../../../config/svg/globalSvg';
 import MoreMenu from '../../../images/kebab-icon.svg'
 
 export default function RoleList() {
@@ -106,353 +106,353 @@ export default function RoleList() {
                 </div>
                 <div className="checklist-inner-wrapper scrollbar">
                     <div className="inner-view-wrapper">
-                    <div className="listing-table">
-                        <Table aria-label="simple table">
-                            <TableHead>
-                            <TableRow>
-                                <TableCell>Edit Admin</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell>
-                                <TableCell>View Objective</TableCell> 
-                                <TableCell>View Objective</TableCell>
-                            </TableRow>
-                            </TableHead>
-                            <TableBody>
-                                <TableRow>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell align="right" className="disabled">
-                                        <Checkbox
-                                            defaultChecked
-                                            disabled
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                    <TableCell align="right">
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </TableCell>
-                                </TableRow>
-                            </TableBody>
-                        </Table>
-                    </div>
+                        <div className="listing-table">
+                            <Table aria-label="simple table">
+                                <TableHead>
+                                    <TableRow>
+                                        <TableCell>Edit Admin</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                        <TableCell>View Objective</TableCell>
+                                    </TableRow>
+                                </TableHead>
+                                <TableBody>
+                                    <TableRow>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                    </TableRow>
+                                    <TableRow>
+                                        <TableCell align="right" className="disabled">
+                                            <Checkbox
+                                                defaultChecked
+                                                disabled
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                    </TableRow>
+                                    <TableRow>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                        <TableCell align="right">
+                                            <Checkbox
+                                                defaultChecked
+                                                color="primary"
+                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                            />
+                                        </TableCell>
+                                    </TableRow>
+                                </TableBody>
+                            </Table>
+                        </div>
                     </div>
                 </div>
             </div>
