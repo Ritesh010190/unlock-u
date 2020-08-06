@@ -21,7 +21,7 @@ import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
-import { ContributorAddIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
+import { AddIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';
 import { getOkrProgressDetails } from '../../config/utils';
@@ -61,7 +61,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -75,7 +75,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -525,7 +525,7 @@ export default function MyGoal(props) {
 														className='add-btn2'
 														onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
 													>
-														<ContributorAddIcon />
+														<AddIcon />
 													</Button>
 												)}
 											</div>
@@ -573,7 +573,7 @@ export default function MyGoal(props) {
 																className='add-btn2'
 																onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
 															>
-																<ContributorAddIcon />
+																<AddIcon />
 															</Button>
 														)}
 													</div>
@@ -612,7 +612,7 @@ export default function MyGoal(props) {
 										{!props.listOkrResult.isLocked && !currentUser && (
 											<div className='add-kr-btn'>
 												<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
-													<ContributorAddIcon />
+													<AddIcon />
 												</Button>
 												<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
 											</div>
@@ -621,8 +621,8 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-							<NoDataFound />
-						)}
+								<NoDataFound />
+							)}
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -633,8 +633,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
