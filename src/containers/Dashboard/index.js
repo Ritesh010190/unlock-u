@@ -62,9 +62,6 @@ const mapStateToProps = (state) => {
 
 		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
 		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
-
-		dashboardStatus: state.dashboardReducer.dashboardStatus,
-		dashboardResult: state.dashboardReducer.dashboardResult,
 		isDashboard: true,
 	};
 };

@@ -1,0 +1,150 @@
+@import "../styles/base.scss";
+
+.alignemnt-bg {
+    background: url('../images/alignment-bg.png') center 0;
+}
+.align-center {
+    text-align: center;
+}
+
+.orgchart {
+    &.myChart {
+        ul {
+            li {
+                .oc-node {
+                             margin-bottom: 8px;
+                    > div {
+                        box-shadow: none !important; margin: 0 15px;
+                    }
+
+                    &:hover {
+                        background-color: transparent !important;
+                    }
+                    &.selected {
+                        background-color: transparent !important;
+                    }
+
+                    .oci-chevron-down {
+                        &:before {
+                            background: url('../images/slide-icon.png') no-repeat 0 0;
+                            width: 28px;
+                            height: 28px;
+                            content: '';
+                            border: none;
+                            transform: rotate(180deg);
+                            bottom: -9px !important;
+                            left: calc(50% - 14px);
+                        }
+                    }
+
+                    .oci-chevron-up {
+                        &:before {
+                            background: url('../images/slide-icon.png') no-repeat 0 0;
+                            width: 28px;
+                            height: 28px;
+                            content: '';
+                            border: none;
+                            transform: rotate(0deg);
+                            bottom: -9px !important;
+                            left: calc(50% - 14px);
+                            z-index: 1;
+                        }
+                    }
+
+                    .oci-chevron-right {
+                        &:before {
+                            background: url('../images/slide-icon.png') no-repeat 0 0;
+                            width: 28px;
+                            height: 28px;
+                            content: '';
+                            border: none;
+                            transform: rotate(-85deg);
+                            bottom: -9px !important;
+                            left: calc(50% - 14px);
+                            z-index: 1;
+                        }
+                    }
+
+                    .oci-chevron-left {
+                        &:before {
+                            background: url('../images/slide-icon.png') no-repeat 0 0;
+                            width: 28px;
+                            height: 28px;
+                            content: '';
+                            border: none;
+                            transform: rotate(85deg);
+                            bottom: -9px !important;
+                            left: calc(50% - 14px);
+                            z-index: 1;  
+                        }
+                    }
+
+                    &:not(:only-child):after { bottom: -6px;}
+
+                    .rightEdge {
+                        right: 13px;
+                    }
+
+                    .leftEdge {
+                        left: 10px;
+                    }
+
+                }
+            }
+        }
+
+        .MuiCard-root { padding: 10px 20px;}
+        .MuiSvgIcon-root { font-size: 1rem;}
+        .MuiCardHeader-root {
+            .MuiCardHeader-action {
+                margin-top: 0;
+                margin-right: -13px;
+                cursor: pointer;
+            }
+            .MuiCardHeader-title {
+                font-weight: 300;
+                font-size: 12px;
+                color: #626262;
+                padding-bottom: 10px;
+            }
+        }
+        .MuiCardContent-root {
+            .MuiTypography-body2 {
+                font-size: 14px;
+                line-height: 20px;
+                color: #626262;
+            }
+            .MuiAvatar-colorDefault {
+                width: 18px;
+                height: 18px;
+                background: #39A3FA;
+                color: white;
+                z-index: 9999;
+                top: 6px;
+                border: none;
+                font-size: 10px;
+            }
+        }
+
+        .MuiCardActions-root {
+            .MuiButton-label {
+                font-size: 10px;
+                font-weight: 500;
+
+                svg {
+                    margin-left: 8px;
+                }
+            }
+        }
+
+    }
+}
+
+
+.wrapper {overflow: auto !important;}
+
+.MuiPaper-elevation1 {box-shadow: none !important; border-radius: 6px !important; border: 1px solid rgba(161, 171, 185, 0.3) !important;}
+.MuiCardActions-root.MuiCardActions-spacing {padding: 15px 0 0 0;}
+.orgchart.myChart>ul>li>ul li:before { top: -5px;}
+.orgchart.myChart
+>ul>li>ul li>.oc-node:before { top: -5px;}

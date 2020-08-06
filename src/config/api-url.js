@@ -40,6 +40,9 @@ export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
 
+/** ---------- alignment --------------- */
+export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentMapView`;
+
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
 
