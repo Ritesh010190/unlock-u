@@ -8,8 +8,8 @@
             height: 2em;
             background: $color1;
             min-width: auto;
-            border-radius: 100%;
             margin-right: 0.313em;
+            @include border-radius(100%);
         }
     }
 }
@@ -34,7 +34,7 @@
         align-items: center;
         background-size: cover;
         border: 1px solid #E3E6EA;
-        border-radius: 10px;
+        @include border-radius(10px);
         @include flex;
 
         &-inner {
@@ -78,19 +78,19 @@
         .savebutton-btn1 {
             background: $color1;
             color: $backgroundColor1;
-            border-radius: 30px;
             font-size: $textSize1;
             text-transform: unset;
             padding: 0.5em 1.5em;
             margin-right: 1.25em;
+            @include border-radius(30px);
         }
         .savebutton-btn2 {
             border: 1px solid $color1;
             color: $color1;
-            border-radius: 30px;
             padding: 0.5em 2.5em;
             text-transform: unset;
             background-color: transparent;
+            @include border-radius(30px);
         }
     }
     .note-content {
