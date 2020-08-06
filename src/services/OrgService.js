@@ -1,6 +1,18 @@
-import { getRequest, postRequest } from '../config/auth';
-import { LIST_ORG, ADD_ORG, ADD_PARENT } from '../config/api-url';
+import { getRequest, postRequest, putRequest } from '../config/auth';
+import {
+	LIST_ORG,
+	ADD_ORG,
+	ADD_PARENT,
+	GET_ORGANIZATION,
+	ADD_CHILD,
+	UPDATE_ORGANIZATION,
+	DELETE_ORGANIZATION,
+} from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);
 export const addOrgAPI = (data) => postRequest(`${ADD_ORG}`, data);
 export const addParentAPI = (data) => postRequest(`${ADD_PARENT}`, data);
+export const getOrganizationAPI = (data) => getRequest(`${GET_ORGANIZATION}?${data}`, data);
+export const addChildAPI = (data) => postRequest(`${ADD_CHILD}`, data);
+export const updateOrganizationAPI = (data) => putRequest(`${UPDATE_ORGANIZATION}`, data);
+export const deleteOrganizationAPI = (data) => postRequest(`${DELETE_ORGANIZATION}?${data}`, data);

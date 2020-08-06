@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Button,
 	FormControl,
@@ -22,16 +22,25 @@ import DateFnsUtils from '@date-io/date-fns';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentOrgId, closeSlider } = props;
+	const { createType, currentItem, closeSlider, header, getOrganization } = props;
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState({
 		organisationName: '',
 		organisationLeader: '',
 		imagePath: '',
-		cycleStartDate: '',
+		cycleStartDate: new Date(),
 		cycleDuration: 0,
 		isPrivate: true,
 	});
+
+	useEffect(() => {
+		if (createType === 'editOrg') {
+			console.log(currentItem);
+		}
+		return () => {
+			setOrgData({});
+		};
+	}, [createType]);
 
 	const submitRequest = async (e, type) => {
 		// if (validRequest()) {
@@ -44,9 +53,9 @@ export default function CreateOrganization(props) {
 			data.cycleDuration = parseInt(data.cycleDuration);
 			const message = '';
 			let resp = '';
-			if (createType === 1) {
+			if (createType === 'addOrg') {
 				resp = props.addOrg(data);
-			} else if (createType === 2) {
+			} else if (createType === 'addParent') {
 				data.organisationId = 25;
 				resp = props.addParent(data);
 			}
@@ -90,7 +99,6 @@ export default function CreateOrganization(props) {
 
 	const handleFileChange = async (e) => {
 		const file = e.target.files;
-		console.log(file);
 		const base64 = await toBase64(file[0]);
 		setOrgData({ ...orgData, imagePath: base64 });
 	};
@@ -109,7 +117,7 @@ export default function CreateOrganization(props) {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Create Organization'}</Typography>
+						<Typography variant='h4'>{header}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 					<div className='okr-drawer-content' id='custom-scroll'>

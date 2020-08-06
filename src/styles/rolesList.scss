@@ -176,3 +176,27 @@
         @include border-radius(30px);
     }
 }
+
+.okr-drawer-area {
+    .okr-drawer-content {
+        .okr-form-fields{
+            .role-status{
+                padding:0;
+                ul{
+                   @include flex;
+                    li{
+                        width:auto;
+                        padding: 0;
+                    }
+                }
+            }
+        }
+        .users-fields{
+            @include flex;
+            justify-content: space-between;
+            .users-fields-col2{
+                width:47.5%;
+            }
+        } 
+    }
+}

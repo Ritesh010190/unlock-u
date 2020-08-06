@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { dragNodeService, selectNodeService } from './service';
-import './node.css';
+import './node.scss';
 
 const propTypes = {
 	datasource: PropTypes.object,
@@ -28,6 +28,7 @@ const ChartNode = ({
 	changeHierarchy,
 	onClickNode,
 	childrenCollapsed,
+	handleToggle,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -47,41 +48,41 @@ const ChartNode = ({
 		.filter((item) => item)
 		.join(' ');
 
-	useEffect(() => {
-		const subs1 = dragNodeService.getDragInfo().subscribe((draggedInfo) => {
-			if (draggedInfo) {
-				setAllowedDrop(
-					!document
-						.querySelector('#' + draggedInfo.draggedNodeId)
-						.closest('li')
-						.querySelector('#' + node.current.id)
-						? true
-						: false
-				);
-			} else {
-				setAllowedDrop(false);
-			}
-		});
+	// useEffect(() => {
+	// 	const subs1 = dragNodeService.getDragInfo().subscribe((draggedInfo) => {
+	// 		if (draggedInfo) {
+	// 			setAllowedDrop(
+	// 				!document
+	// 					.querySelector('#' + draggedInfo.draggedNodeId)
+	// 					.closest('li')
+	// 					.querySelector('#' + node.current.id)
+	// 					? true
+	// 					: false
+	// 			);
+	// 		} else {
+	// 			setAllowedDrop(false);
+	// 		}
+	// 	});
 
-		const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
-			if (selectedNodeInfo) {
-				if (multipleSelect) {
-					if (selectedNodeInfo.selectedNodeId === datasource.id) {
-						setSelected(true);
-					}
-				} else {
-					setSelected(selectedNodeInfo.selectedNodeId === datasource.id);
-				}
-			} else {
-				setSelected(false);
-			}
-		});
+	// 	const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
+	// 		if (selectedNodeInfo) {
+	// 			if (multipleSelect) {
+	// 				if (selectedNodeInfo.selectedNodeId === datasource.id) {
+	// 					setSelected(true);
+	// 				}
+	// 			} else {
+	// 				setSelected(selectedNodeInfo.selectedNodeId === datasource.id);
+	// 			}
+	// 		} else {
+	// 			setSelected(false);
+	// 		}
+	// 	});
 
-		return () => {
-			subs1.unsubscribe();
-			subs2.unsubscribe();
-		};
-	}, [multipleSelect, datasource]);
+	// 	return () => {
+	// 		subs1.unsubscribe();
+	// 		subs2.unsubscribe();
+	// 	};
+	// }, [multipleSelect, datasource]);
 
 	const addArrows = (e) => {
 		const node = e.target.closest('li');
@@ -217,9 +218,6 @@ const ChartNode = ({
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
 
-	// onMouseEnter={addArrows}
-	// onMouseLeave={removeArrows}
-
 	return (
 		<li className='oc-hierarchy'>
 			<div
@@ -232,9 +230,11 @@ const ChartNode = ({
 				onDragOver={dragoverHandler}
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
+				onMouseEnter={addArrows}
+				onMouseLeave={removeArrows}
 			>
 				{NodeTemplate ? (
-					<NodeTemplate nodeData={datasource} />
+					<NodeTemplate nodeData={datasource} handleToggle={handleToggle} />
 				) : (
 					<Fragment>
 						<div className='oc-heading'>
@@ -293,6 +293,7 @@ const ChartNode = ({
 							changeHierarchy={changeHierarchy}
 							onClickNode={onClickNode}
 							childrenCollapsed={childrenCollapsed}
+							handleToggle={handleToggle}
 						/>
 					))}
 				</ul>

@@ -28,6 +28,7 @@ import { getOkrProgressDetails } from '../../config/utils';
 import NoDataFound from '../Common/NoDataFound';
 import GoalList from '../Common/GoalList';
 import GoalKeys from '../Common/GoalKeys';
+import Dashboard from '../Dashboard';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -39,6 +40,7 @@ export default function MyGoal(props) {
 		giveFeedbackStatus,
 		commentFeedbackStatus,
 		feedbackOneOnOneStatus,
+		isDashboard,
 	} = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -153,12 +155,15 @@ export default function MyGoal(props) {
 
 	/** fetch Okr */
 	const fetchOkr = () => {
-		if (!currentUser && userDetail && userDetail.employeeId) {
+		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
+		} else if (isDashboard) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardDetail(data);
 		}
 	};
 
@@ -446,7 +451,10 @@ export default function MyGoal(props) {
 				filterCondition={filterCondition}
 				uncheckFilterCondition={uncheckFilterCondition}
 				clearAllFilter={clearAllFilter}
+				isDashboard={isDashboard}
 			/>
+			{isDashboard && <Dashboard listOkrResult={props.listOkrResult} />}
+
 			{currentUser && (
 				<div className='top-heading-area'>
 					{/* <SearchView /> <Typography variant='h2'>

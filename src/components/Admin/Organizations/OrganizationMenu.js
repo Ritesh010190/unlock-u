@@ -2,8 +2,13 @@ import React from 'react';
 import { MenuItem, Popper, Grow, Paper, ClickAwayListener, MenuList } from '@material-ui/core';
 
 export default function OrganizationMenu(props) {
-	const { open, handleClose, anchorEl } = props;
-	console.log(anchorEl);
+	const { open, handleClose, anchorEl, currentOrg, openDrawer } = props;
+
+	const openOrgDrawer = (type, header, item) => {
+		handleClose();
+		openDrawer(type, header, item);
+	};
+
 	return (
 		<Popper
 			className='global-menu-list'
@@ -21,9 +26,9 @@ export default function OrganizationMenu(props) {
 					<ClickAwayListener onClickAway={handleClose}>
 						<Paper>
 							<MenuList autoFocusItem={open} id='menu-list-grow'>
-								<MenuItem>Edit</MenuItem>
-								<MenuItem>Add Parent</MenuItem>
-								<MenuItem>Add Child</MenuItem>
+								<MenuItem onClick={() => openOrgDrawer('editOrg', 'Edit Organization', currentOrg)}>Edit</MenuItem>
+								<MenuItem onClick={() => openOrgDrawer('addParent', 'Add Parent', currentOrg)}>Add Parent</MenuItem>
+								<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>Add Child</MenuItem>
 								<MenuItem>Add User(s)</MenuItem>
 							</MenuList>
 						</Paper>

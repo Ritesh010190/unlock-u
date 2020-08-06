@@ -99,6 +99,12 @@ export const AddUser = (props) => {
 		}
 	};
 
+	const [age, setAge] = useState('');
+
+	const handleRoleChange = (event) => {
+		setAge(event.target.value);
+	};
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -117,9 +123,9 @@ export const AddUser = (props) => {
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<Fragment>
-										<div className='users-field'>
+										<div className='users-fields'>
 											<TextField
-												className='first-name'
+												className='users-fields-col2 first-name'
 												id='first-name'
 												label='First Name'
 												placeholder='Type First Name...'
@@ -133,7 +139,7 @@ export const AddUser = (props) => {
 												helperText={isFormSubmit && formData.firstName === '' ? 'Please enter First Name' : ''}
 											/>
 											<TextField
-												className='last-name'
+												className='users-fields-col2 last-name'
 												id='last-name'
 												label='Last Name'
 												placeholder='Type Last Name...'
@@ -148,9 +154,9 @@ export const AddUser = (props) => {
 											/>
 										</div>
 
-										<div className='users-field'>
+										<div className='users-fields'>
 											<TextField
-												className='employee-code'
+												className='users-fields-col2 employee-code'
 												id='employee-code'
 												label='Employee Code'
 												placeholder='Type Employee Code...'
@@ -164,7 +170,7 @@ export const AddUser = (props) => {
 												helperText={isFormSubmit && formData.employeeCode === '' ? 'Please enter Employee Code' : ''}
 											/>
 											<TextField
-												className='email-id'
+												className='users-fields-col2 email-id'
 												id='email-id'
 												label='Email Id'
 												placeholder='Type Email Id...'
@@ -179,9 +185,9 @@ export const AddUser = (props) => {
 											/>
 										</div>
 
-										<div className='users-field'>
+										<div className='users-fields'>
 											<TextField
-												className='designation'
+												className='users-fields-col2 designation'
 												id='designation'
 												label='Designation'
 												placeholder='Type Designation...'
@@ -194,20 +200,30 @@ export const AddUser = (props) => {
 												error={isFormSubmit && formData.designation === ''}
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
 											/>
-											<TextField
-												className='role-id'
-												id='role-id'
-												label='Role'
-												placeholder='Type Role...'
-												fullWidth
-												InputLabelProps={{
-													shrink: true,
-												}}
-												value={formData.roleId}
-												onChange={(e) => handleChange(e, 'roleId')}
-												error={isFormSubmit && formData.roleId === ''}
-												helperText={isFormSubmit && formData.roleId === '' ? 'Please enter Role' : ''}
-											/>
+											<FormControl className="users-fields-col2 role-name">
+												<InputLabel id="demo-simple-select-label">Role</InputLabel>
+												<Select
+													labelId="demo-simple-select-label"
+													id="demo-simple-select"
+													value={age}
+													onChange={handleRoleChange}
+													MenuProps={{
+														anchorOrigin: {
+															vertical: "bottom",
+															horizontal: "left"
+														},
+														transformOrigin: {
+															vertical: "top",
+															horizontal: "left"
+														},
+														getContentAnchorEl: null
+													}}
+												>
+													<MenuItem value={10}>Ten</MenuItem>
+													<MenuItem value={20}>Twenty</MenuItem>
+													<MenuItem value={30}>Thirty</MenuItem>
+												</Select>
+											</FormControl>
 										</div>
 
 										<div className='okr-form-action'>
