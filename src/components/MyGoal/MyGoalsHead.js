@@ -29,6 +29,7 @@ import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
 import Dashboard from '../Dashboard';
+import { getFullName } from '../../config/utils';
 
 const OkrItemLists = (props) => {
 	return (
@@ -161,6 +162,7 @@ export default function MyGoalHead(props) {
 			importObjective: false,
 		});
 	};
+	const user = props.userDetail;
 
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -169,26 +171,26 @@ export default function MyGoalHead(props) {
 			{listOkrSuccess && (
 				<div className={getClass()}>
 					{listOkrResult.myGoalOkrResponses &&
-						listOkrResult.myGoalOkrResponses.length > 0 &&
-						!currentUser &&
-						!isDashboard ? (
-							<MainHeaderView
-								{...props}
-								currentUser={currentUser}
-								listOkrResult={listOkrResult}
-								clearAllFilter={props.clearAllFilter}
-								uncheckFilterCondition={props.uncheckFilterCondition}
-								filterCondition={props.filterCondition}
-								filterList={props.filterList}
-							/>
-						) : (
-							<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-						)}
+					listOkrResult.myGoalOkrResponses.length > 0 &&
+					!currentUser &&
+					!isDashboard ? (
+						<MainHeaderView
+							{...props}
+							currentUser={currentUser}
+							listOkrResult={listOkrResult}
+							clearAllFilter={props.clearAllFilter}
+							uncheckFilterCondition={props.uncheckFilterCondition}
+							filterCondition={props.filterCondition}
+							filterList={props.filterList}
+						/>
+					) : (
+						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+					)}
 
 					{isDashboard && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className='margin-bot5'>
-								Hey Steve
+								{getFullName(user)}
 							</Typography>
 							<Typography variant='subtitle1'>
 								Have a nice day at work! Quam posuere orci etiam nisi elementum laoreet vehicula massanunc.
