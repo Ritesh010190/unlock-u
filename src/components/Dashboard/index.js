@@ -1,6 +1,7 @@
 import React, { Fragment } from 'react';
 import { Typography, Grid, Button } from '@material-ui/core';
 import { DownloadIcon } from '../../config/svg/MyGoalSvg';
+import { GoalIcon } from '../../config/svg/DashboardSvg';
 import DonutChart from 'react-donut-chart';
 import '../../styles/dashboard.scss';
 import reactDonutChart from 'react-donut-chart';
@@ -79,7 +80,7 @@ export default function Dashboard(props) {
 		<Fragment>
 			<div className='dashboard-bg'>
 				<div className='my-progress margin-bot15 common-section'>
-					<Typography variant='h4' className='margin-bot15'>
+					<Typography variant='h4' className='margin-bot15 font-weight-300'>
 						My Progress
 					</Typography>
 					<Grid container spacing={3} alignItems='center'>
@@ -103,9 +104,12 @@ export default function Dashboard(props) {
 			</div>
 			<div className="common-section">
 				<div className="flex margin-bot15">
-					<Typography variant='h4'>My Goals</Typography>
+					<Typography variant='h4' className='font-weight-300'>My Goals</Typography>
 					<Button className='download-btn margin-left1' color='primary'>
-						<DownloadIcon />
+						<GoalIcon />
+					</Button>
+					<Button className='clear-filter-btn margin-left1' color='primary'>
+						Clear Filter
 					</Button>
 				</div>
 			</div>
