@@ -41,7 +41,7 @@ export default function MainHead(props) {
 				</ButtonGroup>
 			</div>
 			<div className='global-head-action'>
-				<Pdf targetRef={chartRef} filename='people.pdf' options={options}>
+				<Pdf targetRef={chartRef} filename='people.pdf' options={options} x={0.5} y={0.5}>
 					{({ toPdf }) => (
 						<Button className='download-btn' onClick={toPdf}>
 							<DownloadIcon />
