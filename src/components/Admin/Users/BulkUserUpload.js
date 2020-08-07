@@ -21,7 +21,7 @@ export const BulkUserUpload = (props) => {
             </IconButton>
 
             <div className='okr-drawer-area'>
-                <div className='drawer-head'>
+                <div className='drawer-head bulk-content'>
                     <Typography variant='h4'>Bulk Upload</Typography>
                     <Typography>
                         <Button className='add-user-btn' color='primary'>
