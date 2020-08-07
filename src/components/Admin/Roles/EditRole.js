@@ -20,33 +20,39 @@ import AssignUser from './AssignUser';
 import { withStyles } from '@material-ui/core/styles'
 
 export const EditRole = (props) => {
-	const { addRolesStatus, handleDrawerClose } = props;
+	const { editRolesStatus, handleDrawerClose, roleDetail, updateStatus } = props;
+
+	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
-	const staticData = {
-		roleName: "",
-		roleDescription: "",
-		status: false,
-		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
+	const [checkSaveType, setCheckSaveType] = useState(1);
+	const roleData = {
+		roleId: roleDetail.roleId,
+		roleName: roleDetail.roleName,
+		roleDescription: roleDetail.roleDescription,
+		status: roleDetail.status,
+		assignUsers: roleDetail.assignUsers, 
 		selectedUser: []
-	};
-
-	const [formData, setFormData] = useState(staticData);
+	  }
+	
+	const [formData, setFormData] = useState(roleData);
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(formData) !== JSON.stringify(staticData)) {
+		if (JSON.stringify(formData) !== JSON.stringify(roleData)) {
 			setModalOpen(true);
 		} else {
-			handleDrawerClose('', addRolesStatus);
+			handleDrawerClose('', editRolesStatus);
 		}
 	};
+
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
-			handleDrawerClose('', addRolesStatus);
+			handleDrawerClose('', editRolesStatus);
 		}
 		setModalOpen(false);
 	};
+
 	const onSelectedUser = (selected) => {
 		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
@@ -92,6 +98,7 @@ export const EditRole = (props) => {
 		}
 		return true;
 	};
+
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
@@ -112,10 +119,12 @@ export const EditRole = (props) => {
 
 		return true;
 	};
+
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
 		return data;
 	};
+
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
@@ -123,13 +132,39 @@ export const EditRole = (props) => {
 		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
-			//setCheckSaveType(type);
+			setCheckSaveType(type);
 			props.addRoles('12843', data);
 		}
 	};
 
 	const handleSwitch = (event) => {
 		setFormData({ ...formData, ['status']: event.target.checked });
+	};
+
+	useEffect(() => {
+		if (editRolesStatus === 'success' || editRolesStatus === 'error') {
+			setLoader(false);
+			if (checkSaveType === 2) {
+				handleDrawerClose('', editRolesStatus);
+			}
+			if (editRolesStatus === 'success') {
+				resetData();
+			} else {
+				updateStatus();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [editRolesStatus]);
+
+	const resetData = () => {
+		setIsFormSubmit(false);
+		setFormData({
+			roleId: 0,
+			roleName: '',
+			roleDescription: '',
+			status: false,
+			assignUsers: []
+		});
 	};
 
 	return (
@@ -141,10 +176,10 @@ export const EditRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Create Role'}</Typography>
+						<Typography variant='h4'>{'Edit Role'}</Typography>
 					</div>
 
-					{loader && <LinearLoader data={props.addRolesStatus === 'success'} />}
+					{loader && <LinearLoader data={props.editRolesStatus === 'success'} />}
 
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
@@ -205,7 +240,7 @@ export const EditRole = (props) => {
 										</FormControl>
 										<div className='okr-form-action'>
 											<Button
-												disabled={props.addRolesStatus === 'pending'}
+												disabled={props.editRolesStatus === 'pending'}
 												className='submitBtn btn1'
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
@@ -213,7 +248,7 @@ export const EditRole = (props) => {
 												{'Save & Add Another'}
 											</Button>
 											<Button
-												disabled={props.addRolesStatus === 'pending'}
+												disabled={props.editRolesStatus === 'pending'}
 												className='btn5'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}

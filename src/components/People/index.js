@@ -5,6 +5,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import MainHead from './MainHead';
 import PeopleView from './PeopleView';
 import Chart from '../Chart/People';
+import '../../styles/people.scss';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
@@ -23,8 +24,8 @@ export default function People(props) {
 		if (peopleViewResult && peopleViewResult.employeeId) {
 			const firstLevel = peopleViewResult.peopleAlignmentResponse.filter((item) => item.alignLevel === 1);
 			const firstLevelChild = firstLevel.map((item) => {
-				const child = [...peopleViewResult].peopleAlignmentResponse.filter(
-					(emp) => emp.alignFromId === item.employeeId
+				const child = peopleViewResult.peopleAlignmentResponse.filter(
+					(emp) => emp.alignFromId === item.employeeId && emp.alignLevel === item.alignLevel
 				);
 				if (child && child.find((ele) => ele.alignFromId === item.employeeId)) {
 					item.children = child;
@@ -46,27 +47,27 @@ export default function People(props) {
 
 	return (
 		<Fragment>
-			<div className='top-heading-area people'>
-				<MainHead peopleViewResult={peopleViewResult} />
-				<div className='main-content'>
-					<Typography className='objective-info'>
-						The people you are contributing to and all the people who are contributing to your Objectives
-					</Typography>
-				</div>
-				{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
-					<div>
-						<Chart
-							ref={orgchart}
-							datasource={createData}
-							multipleSelect={false}
-							NodeTemplate={PeopleView}
-							isChildrenCollapsed={false}
-							pan={true}
-							zoom={true}
-							{...props}
-						/>
+			<MainHead peopleViewResult={peopleViewResult} />
+			<div className="people-wrapper">
+				<div className="people-map-area">
+					<div className="people-top-text">
+						<Typography>The people you are contributing to and all the people who are contributing to your Objectives</Typography>
 					</div>
-				)}
+					{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
+						<div className="people-map">
+							<Chart
+								ref={orgchart}
+								datasource={createData}
+								multipleSelect={false}
+								NodeTemplate={PeopleView}
+								isChildrenCollapsed={false}
+								pan={true}
+								zoom={true}
+								{...props}
+							/>
+						</div>
+					)}
+				</div>
 			</div>
 		</Fragment>
 	);

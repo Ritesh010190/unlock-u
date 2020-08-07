@@ -19,6 +19,9 @@ export const ADD_USER = `${UserManagement}/User/AddUser`;
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
 export const ADD_ROLES = `${UserManagement}/Role/AddRole`;
 export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
+export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
+export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermissiom`;
+
 
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;

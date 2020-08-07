@@ -1,7 +1,7 @@
 import React, { Fragment, useState } from 'react';
 import { List, ListItem, ListItemText, Button, Collapse, Link, Box, Typography } from '@material-ui/core';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { AddIcon } from '../../config/svg/MyGoalSvg';
 import Contributors from './Contributors';
 import { getMonthDate } from '../../config/utils';
 
@@ -37,7 +37,7 @@ export default function KeyList(props) {
 						<ListItem>
 							<div className='add-kr-btn'>
 								<Button className='add-btn2' onClick={() => setShowKeyResult(true)}>
-									<ContributorAddIcon />
+									<AddIcon />
 								</Button>
 								<Link onClick={() => setShowKeyResult(true)}>Add Key Result</Link>
 							</div>

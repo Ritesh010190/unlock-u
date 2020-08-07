@@ -5,6 +5,8 @@ import {
 	addRoles,
 	assignRoles,
 	updateStatus,
+	changeRoleStatus,
+	changeRolePermission,
 } from '../../../action/roles';
 import { searchEmployee } from '../../../action/search';
 import { bindActionCreators } from 'redux';
@@ -49,6 +51,8 @@ const mapDispatchToProps = (dispatch) =>
 			updateStatus,
 			assignRoles,
 			getMasterData,
+			changeRoleStatus,
+			changeRolePermission,
 		},
 		dispatch
 	);

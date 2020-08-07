@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Button, Typography } from '@material-ui/core';
-import { DownloadIcon, SearchIcon, AddIcon } from '../../../config/svg/MyGoalSvg';
+import { DownloadIcon, SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
 
 export default function OrgHeader(props) {
 	/** get class based on organization data length */
@@ -32,7 +32,7 @@ export default function OrgHeader(props) {
 						<DownloadIcon />
 					</Button>
 					<Button className='add-btn' color='primary' onClick={() => props.openDrawer(1, 'Create Organization')}>
-						<AddIcon />
+						<AddIconWhite />
 					</Button>
 				</div>
 			</div>

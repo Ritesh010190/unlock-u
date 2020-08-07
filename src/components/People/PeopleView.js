@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Card, CardHeader, Avatar, IconButton, CardContent, Typography, Button } from '@material-ui/core';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
+import { KebabIcon } from '../../config/svg/globalSvg';
 import { getUserName, getFullName } from '../../config/utils';
 
 export default function PeopleView({ nodeData, handleToggle }) {
@@ -13,42 +13,48 @@ export default function PeopleView({ nodeData, handleToggle }) {
 					{nodeData.imagePath ? (
 						<Avatar aria-label='login user' className='view-people-img' src={nodeData.imagePath} />
 					) : (
-						<Avatar aria-label='login user' className='view-people-img'>
-							{getUserName(nodeData)}
-						</Avatar>
-					)}
+							<Avatar aria-label='login user' className='view-people-img'>
+								{getUserName(nodeData)}
+							</Avatar>
+						)}
 				</div>
 			) : (
-				<Card className='objective-info-inner-card'>
-					<CardHeader
-						action={
-							<IconButton
-								aria-label='settings'
-								className='more-action-btn'
-								onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
-							>
-								<MoreVertIcon />
-							</IconButton>
-						}
-					/>
-					<CardContent className='card-content'>
-						{item.imagePath ? (
-							<Avatar aria-label='recipe' src={item.imagePath} className='user-img' />
-						) : (
-							<Avatar>{getUserName(item)}</Avatar>
-						)}
-						<div className='user-detail'>
-							<Typography variant='h3'>{getFullName(item)}</Typography>
-							<Typography variant='body'>{item.designation}</Typography>
-							<Typography variant='body'>{item.department}</Typography>
-						</div>
-						<Button className='result-btn'>
-							{' '}
-							{item.objectiveCount} Objectives, {item.keyResultCount} Key Results{' '}
-						</Button>
-					</CardContent>
-				</Card>
-			)}
+					<Card className='people-node-card'>
+						<CardHeader
+							avatar={
+								item.imagePath ? (
+									<Avatar alignItems="flex-start" aria-label='user-image' src={item.imagePath} className='user-img' />
+								) : (
+										<Avatar>{getUserName(item)}</Avatar>
+									)
+							}
+							action={
+								<IconButton
+									aria-label='settings'
+									className='more-action-btn'
+									onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
+								>
+									<KebabIcon />
+								</IconButton>
+							}
+							title={
+								<Typography>{getFullName(item)}</Typography>
+							}
+							subheader={
+								<Fragment>
+									<Typography variant="body2">{item.designation}</Typography>
+									<Typography variant="body2">{item.department}</Typography>
+								</Fragment>
+							}
+						/>
+						<CardContent>
+							<div className='people-okrs'>
+								{' '}
+								{item.objectiveCount} Objectives, {item.keyResultCount} Key Results{' '}
+							</div>
+						</CardContent>
+					</Card>
+				)}
 		</Fragment>
 	);
 }

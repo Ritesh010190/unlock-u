@@ -1,10 +1,15 @@
-import { getRequest, postRequest } from '../config/auth';
+import { getRequest, postRequest, putRequest } from '../config/auth';
 import {
 	LIST_ROLES,
 	ADD_ROLES,
 	ASSIGN_ROLES,
+	UPDATE_ROLES_STATUS,
+	UPDATE_ROLES_PERMISSION,
 } from '../config/api-url';
 
 export const getRolesListApi = (data) => getRequest(`${LIST_ROLES}?${data}`, data);
 export const addRolesAPI = (employeeCode, data) => postRequest(`${ADD_ROLES}?loginEmpCode=${employeeCode}`, data);
-export const assignRolesAPI = (roleId, data) => postRequest(`${ASSIGN_ROLES}?roleId=${roleId}`, data);
+export const assignRolesAPI = (data) => postRequest(`${ASSIGN_ROLES}`, data);
+export const changeRoleStatusAPI = (data) => putRequest(`${UPDATE_ROLES_STATUS}?${data}`, data);
+export const changeRolePermissionAPI = (data) => putRequest(`${UPDATE_ROLES_PERMISSION}?${data}`, data);
+
