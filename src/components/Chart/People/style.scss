@@ -1,13 +1,11 @@
 /* global styles for orgchart */
 
-.people {
-  .orgchart-container {
-    box-sizing: border-box;
-    position: relative;
-    margin: 10px;
-    border-radius: 5px;
-    text-align: center;
-  }
+.people-container {
+  box-sizing: border-box;
+  position: relative;
+  margin: 10px;
+  border-radius: 5px;
+  text-align: center;
 
   .orgchart {
     width: 100%;
@@ -19,11 +17,11 @@
     overflow: hidden;
   }
 
-  .orgchart-container .hidden {
+  .hidden {
     display: none !important;
   }
 
-  .orgchart-container>.oc-mask {
+  .oc-mask {
     position: absolute;
     top: 0;
     right: 0;
@@ -32,9 +30,5 @@
     z-index: 999;
     text-align: center;
     background-color: rgba(0, 0, 0, 0.3);
-  }
-
-  .hidden {
-    display: none !important;
   }
 }
