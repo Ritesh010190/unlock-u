@@ -89,7 +89,7 @@ export default function Dashboard(props) {
 								height={240}
 								width={240}
 								strokeColor={'white'}
-								legend={true}
+								legend={false}
 								selectedOffset={0.08}
 								startAngle={-95}
 							/>
