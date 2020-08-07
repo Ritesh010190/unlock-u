@@ -40,7 +40,7 @@ export class BulkUserUploading extends Component {
                         </div>
                     </div>
                 </div>
-                <div className='alert-box'>
+                <div className='confirm-alert-box'>
                     <div className='alert-inner-box failed'>
                         <Typography> <img src={AlertIcon} /> Report has failed</Typography>
                         <Button className='delete-icon'>
