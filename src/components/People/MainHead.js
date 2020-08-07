@@ -53,7 +53,6 @@ export default function MainHead(props) {
 				<ButtonGroup ref={anchorRef} aria-label='split button'>
 					<Button className='connections-btn' onClick={handleToggle}>
 						My Connections
-						<ExpandMore />
 					</Button>
 				</ButtonGroup>
 			</div>

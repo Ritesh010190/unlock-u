@@ -20,6 +20,8 @@ import LinearProgress from '@material-ui/core/LinearProgress';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
 
 import './my-node.css';
+import Contributors from '../MyGoal/Contributors';
+import OkrProgress from '../MyGoal/OkrProgress';
 
 const propTypes = {
 	nodeData: PropTypes.object.isRequired,
@@ -79,60 +81,35 @@ const MyNode = ({ nodeData }) => {
 		setChecked((prev) => !prev);
 	};
 
-	//<div className="position">{nodeData.title}</div>
-	//   <div className="fullname">{nodeData.name}</div>
-	//  // <Avatar className={classes.avatarSize}>N</Avatar>
-	// <Avatar className={classes.avatarSize}>N</Avatar>
 	return (
 		<div onClick={selectNode}>
 			<Card className={classes.root}>
 				<CardHeader
 					className={classes.cardHeader}
 					action={<KebabIcon />}
-					title='Organizational'
+					title={!nodeData.isPrivate ? 'Organizational' : ''}
 					titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
 				/>
 				<CardContent className={classes.cardHeader}>
 					<Typography color='textSecondary' variant='body2' gutterBottom>
-						WIN Team: Ensure brand promises are woven into as measurable loreum lipsum sit ament ut ater put...
+						{nodeData.objectiveName}{' '}
+						{Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''}
 					</Typography>
-					<Box display='flex' alignItems='center'>
-						<Avatar
-							alt='Remy Sharp'
-							className={classes.avatarSize}
-							src='https://material-ui.com/static/images/avatar/1.jpg'
-						/>
-						<AvatarGroup max={3}>
-							<Avatar
-								className={classes.avatarSizeIcon}
-								alt='Travis Howard'
-								src='https://material-ui.com/static/images/avatar/2.jpg'
-							/>
-							<Avatar
-								className={classes.avatarSizeIcon}
-								alt='Cindy Baker'
-								src='https://material-ui.com/static/images/avatar/3.jpg'
-							/>
-							<Avatar
-								className={classes.avatarSizeIcon}
-								alt='Agnes Walker'
-								src='https://material-ui.com/static/images/avatar/4.jpg'
-							/>
-							<Avatar
-								className={classes.avatarSizeIcon}
-								alt='Trevor Henderson'
-								src='https://material-ui.com/static/images/avatar/5.jpg'
-							/>
-						</AvatarGroup>
-
+					<Box display='flex' alignItems='center' className='contributors'>
+						<Contributors type='list' contributors={nodeData.contributors} />
 						<IconButton size='small' className={classes.addIcon}>
 							<AddIcon />
 						</IconButton>
 					</Box>
-					<Box pt={1}>
-						<Typography variant='body2'>50%</Typography>
-						<BorderLinearProgress variant='determinate' value={50} />
-					</Box>
+					<div className='okr-progress'>
+						<OkrProgress
+							type='okr'
+							id={nodeData.goalObjectiveId}
+							okr={nodeData}
+							value={nodeData.score}
+							dueDate={nodeData.dueDate}
+						/>
+					</div>
 				</CardContent>
 				<CardActions>
 					<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
