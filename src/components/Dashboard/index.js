@@ -78,29 +78,27 @@ export default function Dashboard(props) {
 
 	return (
 		<Fragment>
-			<div className='dashboard-bg'>
-				<div className='my-progress margin-bot15 common-section'>
-					<Typography variant='h4' className='margin-bot15 font-weight-300'>
-						My Progress
+			<div className='my-progress margin-bot15 common-section'>
+				<Typography variant='h4' className='margin-bot15 font-weight-300'>
+					My Progress
 					</Typography>
-					<Grid container spacing={3} alignItems='center'>
-						<Grid item xs={3}>
-							<DonutChart
-								data={chartData}
-								colors={['#DAE0EA', '#FF0000', '#FF9401', '#60A917']}
-								height={240}
-								width={240}
-								strokeColor={'white'}
-								legend={false}
-								selectedOffset={0.08}
-								startAngle={-95}
-							/>
-						</Grid>
-						<Grid item xs={6} className='okr-progress-filter'>
-							{renderProgressPoint()}
-						</Grid>
+				<Grid container spacing={3} alignItems='center'>
+					<Grid item xs={3}>
+						<DonutChart
+							data={chartData}
+							colors={['#DAE0EA', '#FF0000', '#FF9401', '#60A917']}
+							height={240}
+							width={240}
+							strokeColor={'white'}
+							legend={false}
+							selectedOffset={0.08}
+							startAngle={-95}
+						/>
 					</Grid>
-				</div>
+					<Grid item xs={6} className='okr-progress-filter'>
+						{renderProgressPoint()}
+					</Grid>
+				</Grid>
 			</div>
 			<div className="common-section">
 				<div className="flex margin-bot15">
