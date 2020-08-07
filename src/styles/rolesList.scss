@@ -140,24 +140,24 @@
     }
 }
 
-.MuiPopover-paper {
-    max-width: 12em !important;
-    width: 100%;
-    top: 22.5em !important;
-    left: 9em !important;
-    box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
+// .MuiPopover-paper {
+//     max-width: 12em !important;
+//     width: 100%;
+//     top: 22.5em !important;
+//     left: 9em !important;
+//     box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
 
-    ul{
-        li {
-            border-bottom: 1px solid rgba(161, 171, 185, 0.2);
-            padding: 0.625em 1.250em;
+//     ul{
+//         li {
+//             border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+//             padding: 0.625em 1.250em;
 
-            &:last-child {
-                border-bottom: 0;
-            }
-        }
-    }
-}
+//             &:last-child {
+//                 border-bottom: 0;
+//             }
+//         }
+//     }
+// }
 
 
 .scrollbar {

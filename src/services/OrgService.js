@@ -1,4 +1,4 @@
-import { getRequest, postRequest, putRequest } from '../config/auth';
+import { getRequest, postRequest, putRequest, deleteRequest } from '../config/auth';
 import {
 	LIST_ORG,
 	ADD_ORG,
@@ -7,6 +7,7 @@ import {
 	ADD_CHILD,
 	UPDATE_ORGANIZATION,
 	DELETE_ORGANIZATION,
+	UPLOAD_LOGO,
 } from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);
@@ -15,4 +16,5 @@ export const addParentAPI = (data) => postRequest(`${ADD_PARENT}`, data);
 export const getOrganizationAPI = (data) => getRequest(`${GET_ORGANIZATION}?${data}`, data);
 export const addChildAPI = (data) => postRequest(`${ADD_CHILD}`, data);
 export const updateOrganizationAPI = (data) => putRequest(`${UPDATE_ORGANIZATION}`, data);
-export const deleteOrganizationAPI = (data) => postRequest(`${DELETE_ORGANIZATION}?${data}`, data);
+export const deleteOrganizationAPI = (data) => deleteRequest(`${DELETE_ORGANIZATION}?${data}`, data);
+export const uploadLogoAPI = (data) => postRequest(`${UPLOAD_LOGO}`, data);

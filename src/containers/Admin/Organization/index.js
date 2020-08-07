@@ -12,6 +12,7 @@ import {
 	getOrganization,
 	updateOrganization,
 	deleteOrganization,
+	uploadLogo,
 } from '../../../action/organization';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -49,6 +50,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOrganization,
 			updateOrganization,
 			deleteOrganization,
+			uploadLogo,
 		},
 		dispatch
 	);

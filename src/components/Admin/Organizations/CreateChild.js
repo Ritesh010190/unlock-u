@@ -25,41 +25,82 @@ import LinearLoader from '../../Common/Loader';
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const { createType, currentItem, closeSlider, header, addChild } = props;
-	const [loader, setLoader] = useState(false);
-	const [orgData, setOrgData] = useState({
+	const defaultValue = {
 		parentOrganisationId: currentItem.organisationId,
 		organisationName: currentItem.organisationName,
-		childName: '',
+		childOrganisationName: '',
 		description: '',
 		leaderId: 0,
-	});
+		employeeList: [0],
+	};
+	const [loader, setLoader] = useState(false);
+	const [orgData, setOrgData] = useState(defaultValue);
+	const [formError, setFormError] = useState({});
 
 	const submitRequest = async (e, type) => {
-		// if (validRequest()) {
-		// }
-		console.log(orgData);
-		try {
-			setLoader(true);
-			let data = orgData;
-			let resp = addChild(data);
-			console.log(resp);
-			if (resp.status === 200 || resp.status === 204) {
+		if (validRequest()) {
+			try {
+				setLoader(true);
+				const data = orgData;
+				const resp = addChild(data);
+				console.log(resp);
+				if (type === 1) {
+					setOrgData(defaultValue);
+				} else if (type === 2) {
+					setOrgData(defaultValue);
+					closeSlider();
+				}
+				if (resp.status === 200 || resp.status === 204) {
+					setLoader(false);
+					if (resp.data && resp.data.status === 400) {
+						const responseAPI = resp.data.messageList;
+						const keys = Object.keys(responseAPI);
+						const messages = keys.map((item) => responseAPI[item]);
+						enqueueSnackbar(`${messages} `, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar('Child added successfully', {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					}
+				} else {
+					setLoader(false);
+					enqueueSnackbar('Error ocurred while adding Child ', {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			} catch (e) {
 				setLoader(false);
-
-				enqueueSnackbar('Child added successfully', { variant: 'success', autoHideDuration: 5000 });
-			} else {
-				setLoader(false);
-
-				enqueueSnackbar('Error ocurred while adding Child ', { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar('Error ocurred while adding Child ', {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
 			}
-		} catch (e) {
+		} else {
 			setLoader(false);
-			enqueueSnackbar('Error ocurred while adding Child ', { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar('Please fill mandatory details ', {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
 		}
 	};
 
-	// will work on it later
-	const validRequest = () => {};
+	const validRequest = () => {
+		setFormError({});
+		if (orgData) {
+			if (!orgData.childOrganisationName) {
+				setFormError({
+					childOrganisationName: true,
+				});
+				return false;
+			}
+		}
+		return true;
+	};
 
 	const handleChange = (e, name) => {
 		const { target } = e;
@@ -68,7 +109,10 @@ export default function CreateChild(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			setOrgData({ ...orgData, leaderId: selected[0].employeeId });
+			setOrgData({
+				...orgData,
+				leaderId: selected[0].employeeId ? parseInt(selected[0].employeeId) : 0,
+			});
 		}
 	};
 
@@ -94,6 +138,7 @@ export default function CreateChild(props) {
 											label='Name'
 											placeholder='Type Name...'
 											fullWidth
+											disabled
 											InputLabelProps={{
 												shrink: true,
 											}}
@@ -111,8 +156,10 @@ export default function CreateChild(props) {
 											InputLabelProps={{
 												shrink: true,
 											}}
-											value={orgData.childName}
-											onChange={(e) => handleChange(e, 'childName')}
+											value={orgData.childOrganisationName}
+											error={formError.childOrganisationName}
+											helperText={formError.childOrganisationName && `Please enter Child Name.`}
+											onChange={(e) => handleChange(e, 'childOrganisationName')}
 										/>
 									</div>
 									<div className='objective-field'>
@@ -154,7 +201,6 @@ export default function CreateChild(props) {
 													<Checkbox />
 													<ListItemText primary={'Select'} />
 												</MenuItem>
-												))}
 											</Select>
 										</FormControl>
 									</div>
