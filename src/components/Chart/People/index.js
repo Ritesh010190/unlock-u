@@ -322,11 +322,11 @@ const ChartContainer = forwardRef(
 				}, 200);
 			}
 		}, [check]);
-
+		console.log(ref);
 		return (
 			<div
 				ref={container}
-				className={'orgchart-container ' + containerClass}
+				className={'people-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 			>

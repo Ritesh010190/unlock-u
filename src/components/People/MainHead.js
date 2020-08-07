@@ -1,32 +1,16 @@
 import React from 'react';
-import {
-	Typography,
-	List,
-	ListItem,
-	ListItemText,
-	ButtonGroup,
-	Button,
-} from '@material-ui/core';
-import { DownloadIcon, LockIcon, ExpandMore } from '../../config/svg/MyGoalSvg';
+import { Typography, List, ListItem, ListItemText, ButtonGroup, Button } from '@material-ui/core';
+import Pdf from 'react-to-pdf';
+import { DownloadIcon, LockIcon } from '../../config/svg/MyGoalSvg';
 
 export default function MainHead(props) {
-	const [open, setOpen] = React.useState(false);
-	const anchorRef = React.useRef(null);
+	const { peopleViewResult, chartRef } = props;
+	const { objectiveCount, isLock } = peopleViewResult;
 
-	const handleToggle = () => {
-		setOpen((prevOpen) => !prevOpen);
+	const options = {
+		orientation: 'landscape',
+		unit: 'in',
 	};
-
-	const handleClose = (event) => {
-		if (anchorRef.current && anchorRef.current.contains(event.target)) {
-			return;
-		}
-
-		setOpen(false);
-	};
-
-	const { peopleViewResult } = props;
-	const { objectiveCount, peopleFollow } = peopleViewResult;
 
 	return (
 		<div className='global-header'>
@@ -50,19 +34,26 @@ export default function MainHead(props) {
 						</ListItem>
 					</List>
 				</div>
-				<ButtonGroup ref={anchorRef} aria-label='split button'>
-					<Button className='connections-btn' onClick={handleToggle}>
+				<ButtonGroup aria-label='split button'>
+					<Button className='connections-btn' disabled>
 						My Connections
 					</Button>
 				</ButtonGroup>
 			</div>
 			<div className='global-head-action'>
-				<Button className='download-btn'>
-					<DownloadIcon />
-				</Button>
-				<Button className='lock-btn'>
-					<LockIcon />
-				</Button>
+				<Pdf targetRef={chartRef} filename='people.pdf' options={options} x={0.5} y={0.5}>
+					{({ toPdf }) => (
+						<Button className='download-btn' onClick={toPdf}>
+							<DownloadIcon />
+						</Button>
+					)}
+				</Pdf>
+
+				{isLock && (
+					<Button className='lock-btn' disabled>
+						<LockIcon />
+					</Button>
+				)}
 			</div>
 		</div>
 	);

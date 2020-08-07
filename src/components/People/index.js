@@ -13,6 +13,7 @@ export default function People(props) {
 	const [createData, setCreateData] = useState([]);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const orgchart = useRef();
+	const ref = React.createRef();
 
 	useEffect(() => {
 		//
@@ -47,14 +48,16 @@ export default function People(props) {
 
 	return (
 		<Fragment>
-			<MainHead peopleViewResult={peopleViewResult} />
-			<div className="people-wrapper">
-				<div className="people-map-area">
-					<div className="people-top-text">
-						<Typography>The people you are contributing to and all the people who are contributing to your Objectives</Typography>
+			<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
+			<div className='people-wrapper'>
+				<div className='people-map-area' ref={ref}>
+					<div className='people-top-text'>
+						<Typography>
+							The people you are contributing to and all the people who are contributing to your Objectives
+						</Typography>
 					</div>
 					{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
-						<div className="people-map">
+						<div className='people-map'>
 							<Chart
 								ref={orgchart}
 								datasource={createData}
