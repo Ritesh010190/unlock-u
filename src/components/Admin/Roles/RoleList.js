@@ -6,10 +6,7 @@ import MoreVertIcon from '@material-ui/icons/MoreVert';
 import MoreMenu from '../../../images/kebab-icon.svg'
 
 export default function RoleList(props) {
-    const { listMasterData, rolePermissionData } = props;
-
-    console.log('rolePermissionData', rolePermissionData);
-    console.log('listMasterData', listMasterData);
+    const { listMasterData, rolePermissionData, openDrawer, updateRoleStatus, updateRolePermission } = props;
 
     const [anchorEl, setAnchorEl] = useState(null);
     const [openMenu, setOpenMenu] = useState(0);
@@ -22,6 +19,19 @@ export default function RoleList(props) {
         setAnchorEl(null);
         setOpenMenu(0);
     };
+
+    const handleMenuClick = (e, type, roleDetail) => {
+        handleClose();
+        if (type === 'editRole') {
+            openDrawer(e, type, roleDetail);
+        } else if (type === 'assignRole') {
+            openDrawer(e, type, roleDetail);
+        } else if (type === 'updateStatus') {
+            updateRoleStatus(roleDetail);
+        } else if (type === 'updatePermission') {
+            updateRolePermission(roleDetail, e.target.checked);
+        }
+    }
 
     const getPermissionStatus = (permissions, perId) => {
         return permissions.find((item)=> (item.permissionId === perId  && item.status) );
@@ -48,9 +58,9 @@ export default function RoleList(props) {
                                             onClose={handleClose}
                                             TransitionComponent={Fade} className="roles-menu"
                                         >
-                                            <MenuItem onClick={(e) => props.openDrawer(e, 'editRole', role)}>Edit</MenuItem>
-                                            <MenuItem onClick={(e) => props.openDrawer(e, 'assignRole', role)}>Assign User(s)</MenuItem>
-                                            <MenuItem >{role.status ? `${role.roleName} Inactive` : `${role.roleName} Active`}</MenuItem>
+                                            <MenuItem onClick={(e) => handleMenuClick(e, 'editRole', role)}>Edit</MenuItem>
+                                            <MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', role)}>Assign User(s)</MenuItem>
+                                            <MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>{role.status ? `Inactive` : `Active`}</MenuItem>
                                         </Menu>
                                         <Typography variant="h3">{role.roleName}</Typography>
                                         <Typography variant="body2">{role.roleDescription}</Typography>
@@ -88,6 +98,7 @@ export default function RoleList(props) {
                                                             checked={getPermissionStatus(role.permission, per.permissionId)}
                                                             color="primary"
                                                             inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                                            onChange={(e) => handleMenuClick(e, 'updatePermission', {roleId: role.roleId, permissionId: per.permissionId})}
                                                         />
                                                     </TableCell>
                                                 ))

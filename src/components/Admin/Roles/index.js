@@ -40,9 +40,6 @@ export default function Organization(props) {
 		editRole: false,
 	});
 
-	// const open = Boolean(anchorEl);
-	// const id = open ? 'transitions-popper' : undefined;
-
 	const closePopup = () => {
 		setAnchorEl(null);
 	};
@@ -59,6 +56,24 @@ export default function Organization(props) {
 			editRole: false,
 		});
 	};
+
+	const updateRoleStatus = async (roleDetail) => {
+		let newStatus = !roleDetail.status;
+		const response = await props.changeRoleStatus(`roleId=${roleDetail.roleId}&isActive=${newStatus}`);
+		if (response.data.status === 200) {
+			enqueueSnackbar('Status Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			fetchRoles();
+		}
+	}
+
+	const updateRolePermission = async (roleDetail, checked) => {
+		const response = await props.changeRolePermission(`roleId=${roleDetail.roleId}&permissionId=${roleDetail.permissionId}&isChecked=${checked}`);
+		if (response.data.status === 200) {
+			enqueueSnackbar('Permission Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			fetchRoles();
+		}
+	}
+
 	const openDrawer = (e, type, roleDetail) => {
 		closePopup();
 		if (type === 'createRole') {
@@ -99,6 +114,11 @@ export default function Organization(props) {
 				<RoleList 
 					rolePermissionData={props.listRolesResult} 
 					listMasterData={props.listMasterDataResult} 
+					openDrawer={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					drawer={drawer}
+					updateRoleStatus={updateRoleStatus}
+					updateRolePermission={updateRolePermission}
 					{...props} />
             ) : props.listMasterDataSuccess ? (
                 <div className='welcome-content'>
