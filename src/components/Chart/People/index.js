@@ -357,14 +357,15 @@ const ChartContainer = forwardRef(
 										updateChart={updateChart}
 										handleToggle={handleToggle}
 									/>
+									{/* <LineTo from={'child_2' + ds.employeeId} to={'parent_1' + node.employeeId} /> */}
 									<SteppedLineTo
 										from={'child_2' + ds.employeeId}
 										to={'parent_1' + node.employeeId}
 										delay={true}
-										zIndex={-1}
 										borderWidth={2}
 										borderColor={'#3fa9fff2'}
-									/>
+										fromAnchor={'top -100%'}
+										toAnchor={'bottom -100%'} />
 								</Fragment>
 							))}
 						</ul>
