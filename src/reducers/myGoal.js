@@ -139,7 +139,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				listOkrStatusSuccess: true,
-				listOkrStatusResult: action.payload,
+				listOkrStatusResult: action.payload.entity,
 			};
 		case actionTypes.FETCH_OKR_STATUS_FAILED:
 			return {

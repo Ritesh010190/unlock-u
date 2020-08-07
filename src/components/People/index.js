@@ -7,7 +7,6 @@ import PeopleView from './PeopleView';
 import Chart from '../Chart/People';
 
 export default function People(props) {
-	console.log(props);
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [createData, setCreateData] = useState([]);
@@ -24,8 +23,8 @@ export default function People(props) {
 		if (peopleViewResult && peopleViewResult.employeeId) {
 			const firstLevel = peopleViewResult.peopleAlignmentResponse.filter((item) => item.alignLevel === 1);
 			const firstLevelChild = firstLevel.map((item) => {
-				const child = [...peopleViewResult].peopleAlignmentResponse.filter(
-					(emp) => emp.alignFromId === item.employeeId
+				const child = peopleViewResult.peopleAlignmentResponse.filter(
+					(emp) => emp.alignFromId === item.employeeId && emp.alignLevel === item.alignLevel
 				);
 				if (child && child.find((ele) => ele.alignFromId === item.employeeId)) {
 					item.children = child;
@@ -41,14 +40,13 @@ export default function People(props) {
 				currentUser: true,
 				children: firstLevelChild,
 			};
-			console.log(currentUser);
 			setCreateData({ ...currentUser });
 		}
 	}, [peopleViewResult]);
 
 	return (
 		<Fragment>
-			<div className='top-heading-area'>
+			<div className='top-heading-area people'>
 				<MainHead peopleViewResult={peopleViewResult} />
 				<div className='main-content'>
 					<Typography className='objective-info'>
@@ -65,6 +63,7 @@ export default function People(props) {
 							isChildrenCollapsed={false}
 							pan={true}
 							zoom={true}
+							{...props}
 						/>
 					</div>
 				)}

@@ -1,0 +1,40 @@
+import React from 'react';
+import { MenuItem, Popper, Grow, Paper, ClickAwayListener, MenuList } from '@material-ui/core';
+
+export default function OrganizationMenu(props) {
+	const { open, handleClose, anchorEl, currentOrg, openDrawer } = props;
+
+	const openOrgDrawer = (type, header, item) => {
+		handleClose();
+		openDrawer(type, header, item);
+	};
+
+	return (
+		<Popper
+			className='global-menu-list'
+			open={open}
+			anchorOrigin={{
+				vertical: 'bottom',
+				horizontal: 'right',
+			}}
+			anchorEl={anchorEl}
+			transition
+			placement='bottom-end'
+		>
+			{({ TransitionProps }) => (
+				<Grow {...TransitionProps}>
+					<ClickAwayListener onClickAway={handleClose}>
+						<Paper>
+							<MenuList autoFocusItem={open} id='menu-list-grow'>
+								<MenuItem onClick={() => openOrgDrawer('editOrg', 'Edit Organization', currentOrg)}>Edit</MenuItem>
+								<MenuItem onClick={() => openOrgDrawer('addParent', 'Add Parent', currentOrg)}>Add Parent</MenuItem>
+								<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>Add Child</MenuItem>
+								<MenuItem>Add User(s)</MenuItem>
+							</MenuList>
+						</Paper>
+					</ClickAwayListener>
+				</Grow>
+			)}
+		</Popper>
+	);
+}

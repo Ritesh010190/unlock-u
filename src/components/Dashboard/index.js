@@ -1,183 +1,104 @@
 import React, { Fragment } from 'react';
-import '../../styles/dashboard.scss';
-import { Typography, Grid, Paper, Button } from '@material-ui/core';
-import {
-	DownloadIcon,
-	AddIcon,
-	SortIcon,
-	ContributorAddIcon,
-	Link
-} from '../../config/svg/MyGoalSvg';
-import List from '@material-ui/core/List';
-import ListItem from '@material-ui/core/ListItem';
+import { Typography, Grid } from '@material-ui/core';
 import DonutChart from 'react-donut-chart';
-import mock from '../mock/graph';
+import '../../styles/dashboard.scss';
+import reactDonutChart from 'react-donut-chart';
 
-
-export default function Dashboard() {
-
+export default function Dashboard(props) {
+	//   console.log(props);
+	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler } = props;
+	const { okrStatusDetails } = listOkrStatusResult;
+	const [chartData, setChartData] = React.useState([]);
+	const [isClicked, setIsClicked] = React.useState(0);
+	React.useEffect(() => {
+		if (listOkrResult) {
+			const details =
+				Boolean(okrStatusDetails) &&
+				okrStatusDetails.length &&
+				okrStatusDetails.map((item) => {
+					const data = listOkrResult[item.code];
+					const details = Boolean(data) && data.length && data[0];
+					const okrCount = listOkrResult.okrCount;
+					const dataValue = (details.objectiveCount / okrCount) * 100;
+					return {
+						label: item.statusName,
+						value: dataValue,
+						className: `${item.code}`,
+					};
+				});
+			setChartData(details);
+		}
+	}, [listOkrResult, listOkrStatusResult]);
+	const progressListItemClick = (item) => {
+		setIsClicked((prev) => (item.id === prev ? 0 : item.id));
+		filterMyGoalsHandler(item);
+		const element = document.querySelector(`.${item.code}`);
+		console.log(element);
+		element.class = 'selected';
+	};
+	const renderProgressPoint = () => {
+		return (
+			Boolean(okrStatusDetails) &&
+			okrStatusDetails.length &&
+			okrStatusDetails.map((item) => {
+				const data = listOkrResult[item.code];
+				const details = Boolean(data) && data.length && data[0];
+				const okrCount = listOkrResult.okrCount;
+				const dataValue = (details.objectiveCount / okrCount) * 100;
+				return (
+					<div
+						className={isClicked === item.id ? 'progress-card-clicked' : 'progress-card'}
+						onClick={() => progressListItemClick(item)}
+					>
+						<div className={`pie-wrapper ${item.code}`}>
+							<div className='csspie' data-value={dataValue}></div>
+						</div>
+						<div className='margin-left1'>
+							<Typography variant='h4' className='margin-bot5'>
+								{item.statusName}
+							</Typography>
+							<div className='flex'>
+								<Typography variant='body2'>
+									Objective(s)
+									<span className='point'>{details.objectiveCount}</span>
+								</Typography>
+								<Typography variant='body2' className='margin-left1'>
+									Key Result(s)
+									<span className='point'>{details.keyResultCount}</span>
+								</Typography>
+							</div>
+						</div>
+					</div>
+				);
+			})
+		);
+	};
 
 	return (
 		<Fragment>
-
-<div className="dashboard-bg">
-			<div className="global-header">
-
-				<div className="global-head-info">
-					<Typography variant='h2' className="margin-bot5">Hey Steve</Typography>
-					<Typography variant='subtitle1'>
-						Have a nice day at work! Quam posuere orci etiam nisi elementum laoreet vehicula massanunc.
+			<div className='dashboard-bg'>
+				<div className='my-progress margin-bot15'>
+					<Typography variant='h4' className='margin-bot15'>
+						My Progress
 					</Typography>
-				</div>
-
-
-				<div className='global-head-action'>
-					<Button className='download-btn' color='primary'>
-						<DownloadIcon />
-					</Button>
-					<Button
-						className='add-btn'
-						color='primary'
-					>
-						<AddIcon />
-					</Button>
-
-
-				</div>
-
-
-			</div>
-
-			<div className='inner-wrapper' id='custom-scroll'>
-				<div className="my-progress margin-bot15">
-					<Typography variant='h4' className="margin-bot15">My Progress</Typography>
-					<Grid container spacing={3} alignItems="center">
+					<Grid container spacing={3} alignItems='center'>
 						<Grid item xs={3}>
-
 							<DonutChart
-								data={mock}
-								colors={['#FF9401', '#60A917', '#DAE0EA', '#FF0000']}
+								data={chartData}
+								colors={['#DAE0EA', '#FF0000', '#FF9401', '#60A917']}
 								height={240}
 								width={240}
 								strokeColor={'white'}
-								legend={false}
-								//outerRadius= {0.10}
+								legend={true}
 								selectedOffset={0.08}
 								startAngle={-95}
 							/>
-
 						</Grid>
-						<Grid item xs={3}>
-							<div className="progress-card">
-								<div className="pie-wrapper green">
-									<div className="csspie" data-value="20"></div>
-								</div>
-								<div className="margin-left1">
-									<Typography variant='h4' className="margin-bot5">On Track</Typography>
-									<div className="flex">
-										<Typography variant='body2'>Objective(s)<span className="point">1</span></Typography>
-										<Typography variant='body2' className="margin-left1">Key Result(s)<span className="point">1</span></Typography>
-									</div>
-								</div>
-							</div>
-							<div className="progress-card">
-								<div className="pie-wrapper orange">
-									<div className="csspie" data-value="20"></div>
-								</div>
-								<div className="margin-left1">
-									<Typography variant='h4' className="margin-bot5">On Track</Typography>
-									<div className="flex">
-										<Typography variant='body2'>Objective(s)<span className="point">1</span></Typography>
-										<Typography variant='body2' className="margin-left1">Key Result(s)<span className="point">1</span></Typography>
-									</div>
-								</div>
-							</div>
-						</Grid>
-						<Grid item xs={3}>
-							<div className="progress-card">
-								<div className="pie-wrapper red">
-									<div className="csspie" data-value="20"></div>
-								</div>
-								<div className="margin-left1">
-									<Typography variant='h4' className="margin-bot5">On Track</Typography>
-									<div className="flex">
-										<Typography variant='body2'>Objective(s)<span className="point">1</span></Typography>
-										<Typography variant='body2' className="margin-left1">Key Result(s)<span className="point">1</span></Typography>
-									</div>
-								</div>
-							</div>
-							<div className="progress-card">
-								<div className="pie-wrapper grey">
-									<div className="csspie" data-value="20"></div>
-								</div>
-								<div className="margin-left1">
-									<Typography variant='h4' className="margin-bot5">On Track</Typography>
-									<div className="flex">
-										<Typography variant='body2'>Objective(s)<span className="point">1</span></Typography>
-										<Typography variant='body2' className="margin-left1">Key Result(s)<span className="point">1</span></Typography>
-									</div>
-								</div>
-							</div>
+						<Grid item xs={3} className='okr-progress-filter'>
+							{renderProgressPoint()}
 						</Grid>
 					</Grid>
 				</div>
-
-				<div className="my-goals">
-					<div className="flex margin-bot15">
-						<Typography variant='h4'>My Goals</Typography>
-						<Button className='download-btn margin-left1' color='primary'>
-							<DownloadIcon />
-						</Button>
-					</div>
-					<div className='okr-listing-head'>
-						<List component='ul'>
-							<ListItem className='okr-col1'>
-								<Typography>Objective(s)</Typography>
-							</ListItem>
-							<ListItem className='okr-col2'>
-								<Typography>
-									Contributor(s)
-								<SortIcon />
-								</Typography>
-							</ListItem>
-							<ListItem className='okr-col3'>
-								<Typography>
-									Due date
-								<SortIcon />
-								</Typography>
-							</ListItem>
-							<ListItem className='okr-col4'>
-								<Typography>
-									Progress
-								<SortIcon />
-								</Typography>
-							</ListItem>
-						</List>
-					</div>
-
-					<div className='my-goal-content-area'>
-						<div className="okr-listing-content">
-							<List component='ul'>
-
-								<ListItem className='okr-col1'>
-									<Typography variant='body2'>Organizational</Typography>
-									<Typography variant='body1'>WIN Team: Ensure brand promises are woven into as measurable outcomes in all proposals going o...</Typography>
-								</ListItem>
-								<ListItem className='okr-col2'>
-									item 1
-      </ListItem>
-								<ListItem className='okr-col3'>
-									item 1
-      </ListItem>
-								<ListItem className='okr-col4'>
-									item 1
-      </ListItem>
-							</List>
-						</div>
-					</div>
-				</div>
-
-			</div>
 			</div>
 		</Fragment>
 	);

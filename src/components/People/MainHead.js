@@ -6,15 +6,8 @@ import {
 	ListItemText,
 	ButtonGroup,
 	Button,
-	MenuItem,
-	MenuList,
-	ClickAwayListener,
-	Paper,
-	Grow,
-	Popper,
 } from '@material-ui/core';
-import { DownloadIcon, LockIcon } from '../../config/svg/MyGoalSvg';
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
+import { DownloadIcon, LockIcon, ExpandMore } from '../../config/svg/MyGoalSvg';
 
 export default function MainHead(props) {
 	const [open, setOpen] = React.useState(false);
@@ -36,9 +29,9 @@ export default function MainHead(props) {
 	const { objectiveCount, peopleFollow } = peopleViewResult;
 
 	return (
-		<div className='people-head'>
-			<div className='people-head-info'>
-				<div className='people-head-title'>
+		<div className='global-header'>
+			<div className='global-head-info'>
+				<div className='global-head-title'>
 					<Typography variant='h2'>My People View</Typography>
 					<List>
 						<ListItem>
@@ -51,7 +44,7 @@ export default function MainHead(props) {
 						<ListItem>
 							<ListItemText>
 								<Typography>
-									People | Follow <span>{peopleFollow || 0}</span>
+									People <span>0</span>
 								</Typography>
 							</ListItemText>
 						</ListItem>
@@ -60,11 +53,11 @@ export default function MainHead(props) {
 				<ButtonGroup ref={anchorRef} aria-label='split button'>
 					<Button className='connections-btn' onClick={handleToggle}>
 						My Connections
-						<ExpandMoreIcon />
+						<ExpandMore />
 					</Button>
 				</ButtonGroup>
 			</div>
-			<div className='actions-btn'>
+			<div className='global-head-action'>
 				<Button className='download-btn'>
 					<DownloadIcon />
 				</Button>

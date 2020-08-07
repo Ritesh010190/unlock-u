@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useEffect, useState} from 'react';
+import React, { Fragment, useRef, useEffect, useState } from 'react';
 import {
 	Button,
 	Typography,
@@ -9,10 +9,11 @@ import {
 	AlignObjectives,
 	ImportPreviousObjective,
 	SearchIcon,
-	AddIcon
+	AddIconWhite
 } from '../../../config/svg/MyGoalSvg';
 import { AddRole } from './AddRole';
 import {AssignRole} from './AssignRole';
+import {EditRole} from './EditRole';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer } = props;
@@ -39,7 +40,7 @@ export default function MyRoleHead(props) {
 						<DownloadIcon />
 					</Button>
 					<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
-						<AddIcon />
+						<AddIconWhite />
 					</Button>
 				</div>
 			</div>
@@ -53,6 +54,14 @@ export default function MyRoleHead(props) {
 			)}
 			{drawer.assignRole && (
 				<AssignRole
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					{...props}
+				/>
+			)}
+			{drawer.editRole && (
+				<EditRole
+					roleDetail={props.roleDetail}
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
 					{...props}

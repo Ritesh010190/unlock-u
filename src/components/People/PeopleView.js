@@ -1,9 +1,9 @@
 import React, { Fragment } from 'react';
 import { Card, CardHeader, Avatar, IconButton, CardContent, Typography, Button } from '@material-ui/core';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
+import { KebabIcon } from '../../config/svg/globalSvg';
 import { getUserName, getFullName } from '../../config/utils';
 
-export default function PeopleView({ nodeData }) {
+export default function PeopleView({ nodeData, handleToggle }) {
 	const item = nodeData;
 
 	return (
@@ -22,8 +22,12 @@ export default function PeopleView({ nodeData }) {
 				<Card className='objective-info-inner-card'>
 					<CardHeader
 						action={
-							<IconButton aria-label='settings' className='more-action-btn'>
-								<MoreVertIcon />
+							<IconButton
+								aria-label='settings'
+								className='more-action-btn'
+								onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
+							>
+								<KebabIcon />
 							</IconButton>
 						}
 					/>

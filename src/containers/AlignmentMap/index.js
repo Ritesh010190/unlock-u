@@ -1,4 +1,23 @@
 import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
 import AlignmentMap from '../../components/AlignmentMap';
+import { updatePage, updateRoute } from '../../action/common';
+import { getAlignmentList } from '../../action/alignment';
+const mapStateToProps = (state) => {
+	return {
+		alignStatus: state.alignReducer.alignStatus,
+		alignResult: state.alignReducer.alignResult,
+	};
+};
 
-export default connect()(AlignmentMap);
+const mapDispatchToProps = (dispatch) =>
+	bindActionCreators(
+		{
+			getAlignmentList,
+			updatePage,
+			updateRoute,
+		},
+		dispatch
+	);
+
+export default connect(mapStateToProps, mapDispatchToProps)(AlignmentMap);

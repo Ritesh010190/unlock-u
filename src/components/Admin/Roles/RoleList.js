@@ -1,19 +1,44 @@
-import React from 'react';
+import React, {useState}from 'react';
 import '../../../styles/rolesList.scss'
-import { Typography, ListItem, List, ListItemText, Button, Checkbox, IconButton } from '@material-ui/core';
+import { Typography, ListItem, List, ListItemText, Button, Checkbox, IconButton, Popper, Paper, Fade, Menu, MenuItem, Table, TableRow, TableBody, TableHead, TableContainer, TableCell } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
-import { MoreVertIcon } from '@material-ui/icons/MoreVert';
+import { KebabIcon } from '../../../config/svg/globalSvg';
+import MoreMenu from '../../../images/kebab-icon.svg'
 
-export default function RoleList() {
-    const [checked, setChecked] = React.useState(true);
+export default function RoleList(props) {
+    const { listMasterData, rolePermissionData, openDrawer, updateRoleStatus, updateRolePermission } = props;
 
-    const handleChange = (event) => {
-        setChecked(event.target.checked);
+    const [anchorEl, setAnchorEl] = useState(null);
+    const [openMenu, setOpenMenu] = useState(0);
+
+    const handleClick = (roleId) => {
+        setOpenMenu(roleId);
     };
 
+    const handleClose = () => {
+        setAnchorEl(null);
+        setOpenMenu(0);
+    };
+
+    const handleMenuClick = (e, type, roleDetail) => {
+        handleClose();
+        if (type === 'editRole') {
+            openDrawer(e, type, roleDetail);
+        } else if (type === 'assignRole') {
+            openDrawer(e, type, roleDetail);
+        } else if (type === 'updateStatus') {
+            updateRoleStatus(roleDetail);
+        } else if (type === 'updatePermission') {
+            updateRolePermission(roleDetail, e.target.checked);
+        }
+    }
+
+    const getPermissionStatus = (permissions, perId) => {
+        return permissions.find((item)=> (item.permissionId === perId  && item.status) );
+    }
 
     return (
-        <div className="okr-listing-head">
+        <div className="role-listing-head">
             <div className="list-main-wrapper">
                 <div className="list-inner-wrapper">
                     <Typography variant="h4">
@@ -21,621 +46,69 @@ export default function RoleList() {
                     </Typography>
                     <div className="list-wrapper">
                         <List className="">
-                            <ListItem className="role-col1">
-                                <ListItemText>
-                                    <Typography variant="h3">
-                                        Super Admin
-                                        {/* <IconButton
-                                            aria-label="more"
-                                            aria-controls="long-menu"
-                                            aria-haspopup="true"
+                            {rolePermissionData.map((role, idx) => (
+                                <ListItem className={role.status ? `role-col${idx+1}` : `role-col${idx+1} disabled`}>
+                                    <ListItemText>
+                                        <img src={MoreMenu} className="more-option" onClick={() => handleClick(role.roleId)} />
+                                        <Menu
+                                            id={`fade-menu${role.roleId}`}
+                                            anchorEl={anchorEl}
+                                            keepMounted
+                                            open={openMenu === role.roleId}
+                                            onClose={handleClose}
+                                            TransitionComponent={Fade} className="roles-menu"
                                         >
-                                            <MoreVertIcon />
-                                        </IconButton> */}
-                                    </Typography>
-                                    <Typography>
-                                        Lorem ipsum dolor sit amet, consectetur
-                                    </Typography>
-                                    <Button className="active">Active</Button>
-                                    <Button className="users">2 users</Button>
-                                </ListItemText>
-                            </ListItem>
-                            <ListItem className="role-col2 disabled">
-                                <ListItemText>
-                                    <Typography variant="h3">
-                                        Admin
-                                    </Typography>
-                                    <Typography>
-                                        Lorem ipsum dolor sit amet
-                                    </Typography>
-                                    <Button className="inactive">Active</Button>
-                                    <Button className="users">2 users</Button>
-                                </ListItemText>
-                            </ListItem>
-                            <ListItem className="role-col3">
-                                <ListItemText>
-                                    <Typography variant="h3">
-                                        User
-                                    </Typography>
-                                    <Typography>
-                                        Lorem ipsum dolor sit amet
-                                    </Typography>
-                                    <Button className="active">Active</Button>
-                                    <Button className="users">2 users</Button>
-                                </ListItemText>
-                            </ListItem>
+                                            <MenuItem onClick={(e) => handleMenuClick(e, 'editRole', role)}>Edit</MenuItem>
+                                            <MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', role)}>Assign User(s)</MenuItem>
+                                            <MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>{role.status ? `Inactive` : `Active`}</MenuItem>
+                                        </Menu>
+                                        <Typography variant="h3">{role.roleName}</Typography>
+                                        <Typography variant="body2">{role.roleDescription}</Typography>
+                                        <Button className="active">{role.status ? 'Active' : 'Inactive'}</Button>
+                                        <Button className="users"><span className="bold">{role.totalAssignedUsers}</span> users</Button>
+                                    </ListItemText>
+                                </ListItem>
+                            ))
+                            }
                         </List>
                     </div>
                 </div>
                 <div className="checklist-inner-wrapper scrollbar">
                     <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                View Objective
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Give Feedback
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
-                        </div>
-                    </div>
-                    <div className="inner-view-wrapper">
-                        <div className="list-header">
-                            <Typography variant="h4">
-                                Edit Admin
-                            </Typography>
-                        </div>
-                        <div className="list-wrapper">
-                            <List className="">
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem className="">
-                                    <ListItemText>
-                                        <Checkbox
-                                            defaultChecked
-                                            color="primary"
-                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                        />
-                                    </ListItemText>
-                                </ListItem>
-                            </List>
+                        <div className="listing-table">
+                            <Table aria-label="simple table">
+                                <TableHead>
+                                    <TableRow>
+                                        {
+                                            listMasterData.permissionMasters.map((per, idx) => (
+                                                <TableCell>{per.permission}</TableCell>
+                                            ))
+                                        }
+                                    </TableRow>
+                                </TableHead>
+
+                                <TableBody>
+                                    {
+                                        rolePermissionData.map((role, idx) => (
+                                            <TableRow>
+                                                {
+                                                    listMasterData.permissionMasters.map((per, idx) => (
+                                                        <TableCell align="right">
+                                                            <Checkbox
+                                                                checked={getPermissionStatus(role.permission, per.permissionId)}
+                                                                color="primary"
+                                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                                                onChange={(e) => handleMenuClick(e, 'updatePermission', {roleId: role.roleId, permissionId: per.permissionId})}
+                                                            />
+                                                        </TableCell>
+                                                    ))
+                                                }
+                                            </TableRow>
+                                        ))
+                                    }
+                                
+                                </TableBody>
+                            </Table>
                         </div>
                     </div>
                 </div>

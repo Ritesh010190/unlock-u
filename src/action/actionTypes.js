@@ -3,6 +3,9 @@ export const SHOW_LOADER = 'SHOW_LOADER';
 export const UPDATE_ROUTE = 'UPDATE_ROUTE';
 export const UPDATE_PAGE = 'UPDATE_PAGE';
 
+export const FETCH_MASTER_DATA_PENDING = 'FETCH_MASTER_DATA_PENDING';
+export const FETCH_MASTER_DATA_SUCCESS = 'FETCH_MASTER_DATA_SUCCESS';
+export const FETCH_MASTER_DATA_FAILED = 'FETCH_MASTER_DATA_FAILED';
 /* =========Common End======= */
 
 /*===================== Noification =====================*/
@@ -131,3 +134,9 @@ export const FETCH_PEOPLE_PENDING = 'FETCH_PEOPLE_PENDING';
 export const FETCH_PEOPLE_SUCCESS = 'FETCH_PEOPLE_SUCCESS';
 export const FETCH_PEOPLE_FAILED = 'FETCH_PEOPLE_FAILED';
 /** ====================================================================== */
+
+/** ==================== ALIGN ================================== */
+export const FETCH_ALIGN_PENDING = 'FETCH_ALIGN_PENDING';
+export const FETCH_ALIGN_SUCCESS = 'FETCH_ALIGN_SUCCESS';
+export const FETCH_ALIGN_FAILED = 'FETCH_ALIGN_FAILED';
+/** ==================== ALIGN End ================================== */
