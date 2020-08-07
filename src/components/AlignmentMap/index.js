@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Chart from '../Chart/Alignment/ChartContainer';
 import MyNode from './Node';
-import '../../styles/feedback.scss';
+import '../../styles/mygoal.scss';
 import '../../styles/alignment.scss';
 import { ListItemText, ListItem, List, Link, Typography, Button } from '@material-ui/core';
 import { AddIconWhite, DownloadIcon } from '../../config/svg/MyGoalSvg';
@@ -77,7 +77,7 @@ export default function AlignmentMap(props) {
 					isChildrenCollapsed={true}
 					datasource={data}
 					chartClass='myChart'
-					draggable={true}
+					draggable={false}
 					NodeTemplate={MyNode}
 					pan={true}
 					zoom={true}
