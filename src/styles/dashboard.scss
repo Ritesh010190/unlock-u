@@ -84,19 +84,19 @@
     transform-origin: right center;
   }
   
-  .pie-wrapper.green .csspie:BEFORE, .csspie:AFTER {
+  .pie-wrapper.onTrack .csspie:BEFORE, .csspie:AFTER {
     background-color: #61A917;
   }
 
-  .pie-wrapper.red .csspie:BEFORE, .csspie:AFTER {
+  .pie-wrapper.atRisk .csspie:BEFORE, .csspie:AFTER {
     background-color: #FF0000;
   }
 
-  .pie-wrapper.orange .csspie:BEFORE, .csspie:AFTER {
+  .pie-wrapper.lagging .csspie:BEFORE, .csspie:AFTER {
     background-color: #FF9401;
   }
 
-  .pie-wrapper.grey .csspie:BEFORE, .csspie:AFTER {
+  .pie-wrapper.notStarted .csspie:BEFORE, .csspie:AFTER {
     background-color: #A1ABB9;
   }
   
