@@ -1,10 +1,8 @@
 import React, { Fragment } from 'react';
 import { Typography, Grid, Button } from '@material-ui/core';
-import { DownloadIcon } from '../../config/svg/MyGoalSvg';
 import { GoalIcon } from '../../config/svg/DashboardSvg';
 import DonutChart from 'react-donut-chart';
 import '../../styles/dashboard.scss';
-import reactDonutChart from 'react-donut-chart';
 
 export default function Dashboard(props) {
 	//   console.log(props);
@@ -12,6 +10,7 @@ export default function Dashboard(props) {
 	const { okrStatusDetails } = listOkrStatusResult;
 	const [chartData, setChartData] = React.useState([]);
 	const [isClicked, setIsClicked] = React.useState(0);
+
 	React.useEffect(() => {
 		if (listOkrResult) {
 			const details =
@@ -81,7 +80,7 @@ export default function Dashboard(props) {
 			<div className='my-progress margin-bot15 common-section'>
 				<Typography variant='h4' className='margin-bot15 font-weight-300'>
 					My Progress
-					</Typography>
+				</Typography>
 				<Grid container spacing={3} alignItems='center'>
 					<Grid item xs={3}>
 						<DonutChart
@@ -100,9 +99,11 @@ export default function Dashboard(props) {
 					</Grid>
 				</Grid>
 			</div>
-			<div className="common-section">
-				<div className="flex margin-bot15">
-					<Typography variant='h4' className='font-weight-300'>My Goals</Typography>
+			<div className='common-section'>
+				<div className='flex margin-bot15'>
+					<Typography variant='h4' className='font-weight-300'>
+						My Goals
+					</Typography>
 					<Button className='download-btn margin-left1' color='primary'>
 						<GoalIcon />
 					</Button>
