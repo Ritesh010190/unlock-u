@@ -26,17 +26,16 @@
                 }
             }            
             .MuiCardContent-root{
+                text-align: left;
                 &:last-child{
-                    padding-bottom: 0.5em;
+                    padding-bottom: 1em;
                 }
             }
             .people-okrs{
                 min-width: 7.5em;
-                height: 35px;
-                line-height: 35px;
                 text-transform: inherit;
-                height: 1.75em;
-                line-height: 1.75em;
+                height: 2em;
+                line-height: 2em;
                 padding: 0 0.75em 0 1em;
                 color: #39a3fa;
                 background: rgba(57, 163, 250, 0.15);
@@ -44,6 +43,7 @@
                 font-weight: 500;
                 box-shadow: none;
                 border-radius: 0.5em;
+                display:inline-block;
             }          
         }
     }
