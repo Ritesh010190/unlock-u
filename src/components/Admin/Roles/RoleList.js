@@ -2,7 +2,7 @@ import React, {useState}from 'react';
 import '../../../styles/rolesList.scss'
 import { Typography, ListItem, List, ListItemText, Button, Checkbox, IconButton, Popper, Paper, Fade, Menu, MenuItem, Table, TableRow, TableBody, TableHead, TableContainer, TableCell } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
+import { KebabIcon } from '../../../config/svg/globalSvg';
 import MoreMenu from '../../../images/kebab-icon.svg'
 
 export default function RoleList(props) {
@@ -75,41 +75,41 @@ export default function RoleList(props) {
                 </div>
                 <div className="checklist-inner-wrapper scrollbar">
                     <div className="inner-view-wrapper">
-                    <div className="listing-table">
-                        <Table aria-label="simple table">
-                            <TableHead>
-                                <TableRow>
+                        <div className="listing-table">
+                            <Table aria-label="simple table">
+                                <TableHead>
+                                    <TableRow>
+                                        {
+                                            listMasterData.permissionMasters.map((per, idx) => (
+                                                <TableCell>{per.permission}</TableCell>
+                                            ))
+                                        }
+                                    </TableRow>
+                                </TableHead>
+
+                                <TableBody>
                                     {
-                                        listMasterData.permissionMasters.map((per, idx) => (
-                                            <TableCell>{per.permission}</TableCell>
+                                        rolePermissionData.map((role, idx) => (
+                                            <TableRow>
+                                                {
+                                                    listMasterData.permissionMasters.map((per, idx) => (
+                                                        <TableCell align="right">
+                                                            <Checkbox
+                                                                checked={getPermissionStatus(role.permission, per.permissionId)}
+                                                                color="primary"
+                                                                inputProps={{ 'aria-label': 'secondary checkbox' }}
+                                                                onChange={(e) => handleMenuClick(e, 'updatePermission', {roleId: role.roleId, permissionId: per.permissionId})}
+                                                            />
+                                                        </TableCell>
+                                                    ))
+                                                }
+                                            </TableRow>
                                         ))
                                     }
-                                </TableRow>
-                            </TableHead>
-
-                            <TableBody>
-                                {
-                                    rolePermissionData.map((role, idx) => (
-                                        <TableRow>
-                                            {
-                                                listMasterData.permissionMasters.map((per, idx) => (
-                                                    <TableCell align="right">
-                                                        <Checkbox
-                                                            checked={getPermissionStatus(role.permission, per.permissionId)}
-                                                            color="primary"
-                                                            inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                                            onChange={(e) => handleMenuClick(e, 'updatePermission', {roleId: role.roleId, permissionId: per.permissionId})}
-                                                        />
-                                                    </TableCell>
-                                                ))
-                                            }
-                                        </TableRow>
-                                    ))
-                                }
-                            
-                            </TableBody>
-                        </Table>
-                    </div>
+                                
+                                </TableBody>
+                            </Table>
+                        </div>
                     </div>
                 </div>
             </div>

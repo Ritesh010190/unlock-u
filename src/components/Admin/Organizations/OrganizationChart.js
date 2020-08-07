@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
+import { KebabIcon } from '../../../config/svg/globalSvg';
 import { DeleteIcon } from '../../../config/svg/AdminSvg';
 import Chart from '../../Chart/Organization';
 
@@ -18,7 +18,7 @@ const OrganizationChart = (props) => {
 							aria-haspopup='true'
 							onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
 						>
-							<MoreVertIcon />
+							<KebabIcon />
 						</IconButton>
 					</div>
 					<CardHeader

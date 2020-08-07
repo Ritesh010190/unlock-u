@@ -141,10 +141,10 @@
 }
 
 
-.wrapper {overflow: auto !important;}
+// .wrapper {overflow: auto !important;}
 
-.MuiPaper-elevation1 {box-shadow: none !important; border-radius: 6px !important; border: 1px solid rgba(161, 171, 185, 0.3) !important;}
-.MuiCardActions-root.MuiCardActions-spacing {padding: 15px 0 0 0;}
+// .MuiPaper-elevation1 {box-shadow: none !important; border-radius: 6px !important; border: 1px solid rgba(161, 171, 185, 0.3) !important;}
+// .MuiCardActions-root.MuiCardActions-spacing {padding: 15px 0 0 0;}
 .orgchart.myChart>ul>li>ul li:before { top: -5px;}
 .orgchart.myChart
 >ul>li>ul li>.oc-node:before { top: -5px;}

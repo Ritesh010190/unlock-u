@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { AddIcon } from '../../config/svg/MyGoalSvg';
 import { getMonthDate, formatDate, createUUID } from '../../config/utils';
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
@@ -257,7 +257,7 @@ export default function AddKeyResult(props) {
 								<ListItem>
 									<div className='add-kr-btn'>
 										<Button className='add-btn2' onClick={addKeysForm}>
-											<ContributorAddIcon />
+											<AddIcon />
 										</Button>
 										<Link onClick={addKeysForm}>Add Key Result</Link>
 									</div>
