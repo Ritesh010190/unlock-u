@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
-import { Typography, Grid } from '@material-ui/core';
+import { Typography, Grid, Button } from '@material-ui/core';
+import { DownloadIcon } from '../../config/svg/MyGoalSvg';
 import DonutChart from 'react-donut-chart';
 import '../../styles/dashboard.scss';
 import reactDonutChart from 'react-donut-chart';
@@ -47,7 +48,7 @@ export default function Dashboard(props) {
 				const dataValue = (details.objectiveCount / okrCount) * 100;
 				return (
 					<div
-						className={isClicked === item.id ? 'progress-card-clicked' : 'progress-card'}
+						className={isClicked === item.id ? 'progress-card clicked' : 'progress-card'}
 						onClick={() => progressListItemClick(item)}
 					>
 						<div className={`pie-wrapper ${item.code}`}>
@@ -77,7 +78,7 @@ export default function Dashboard(props) {
 	return (
 		<Fragment>
 			<div className='dashboard-bg'>
-				<div className='my-progress margin-bot15'>
+				<div className='my-progress margin-bot15 common-section'>
 					<Typography variant='h4' className='margin-bot15'>
 						My Progress
 					</Typography>
@@ -94,10 +95,18 @@ export default function Dashboard(props) {
 								startAngle={-95}
 							/>
 						</Grid>
-						<Grid item xs={3} className='okr-progress-filter'>
+						<Grid item xs={6} className='okr-progress-filter'>
 							{renderProgressPoint()}
 						</Grid>
 					</Grid>
+				</div>
+			</div>
+			<div className="common-section">
+				<div className="flex margin-bot15">
+					<Typography variant='h4'>My Goals</Typography>
+					<Button className='download-btn margin-left1' color='primary'>
+						<DownloadIcon />
+					</Button>
 				</div>
 			</div>
 		</Fragment>
