@@ -1,36 +1,34 @@
 /* global styles for orgchart */
 
-.people {
-    .orgchart-container {
-      box-sizing: border-box;
-      position: relative;
-      margin: 10px;
-      border-radius: 5px;
-      text-align: center;
-    }
+.people-container {
+  box-sizing: border-box;
+  position: relative;
+  margin: 10px;
+  border-radius: 5px;
+  text-align: center;
 
-    .orgchart {
-      width: 100%;
-      box-sizing: border-box;
-      display: inline-block;
-      background-size: 10px 10px;
-      border: 1px dashed rgba(0,0,0,0);
-      padding: 20px 20px 0 20px;
+  .orgchart {
+    width: 100%;
+    box-sizing: border-box;
+    display: inline-block;
+    background-size: 10px 10px;
+    border: 1px dashed rgba(0, 0, 0, 0);
+    padding: 20px 20px 0 20px;
     overflow: hidden;
-    }
+  }
 
-    .orgchart-container .hidden {
-      display: none!important;
-    }
+  .hidden {
+    display: none !important;
+  }
 
-    .orgchart-container > .oc-mask {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 999;
-      text-align: center;
-      background-color: rgba(0,0,0,0.3);
-    }
+  .oc-mask {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 999;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.3);
+  }
 }

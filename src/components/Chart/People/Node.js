@@ -38,16 +38,8 @@ const ChartNode = ({
 	const [rightEdgeExpanded, setRightEdgeExpanded] = useState();
 	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState();
 	const [leftEdgeExpanded, setLeftEdgeExpanded] = useState();
-	const [allowedDrop, setAllowedDrop] = useState(false);
-	const [selected, setSelected] = useState(false);
 
-	const nodeClass = [
-		'oc-node',
-		isChildrenCollapsed ? 'isChildrenCollapsed' : '',
-		allowedDrop ? 'allowedDrop' : '',
-		selected ? 'selected' : '',
-		className,
-	]
+	const nodeClass = ['oc-node', isChildrenCollapsed ? 'isChildrenCollapsed' : '', className]
 		.filter((item) => item)
 		.join(' ');
 
@@ -67,19 +59,19 @@ const ChartNode = ({
 	// 		}
 	// 	});
 
-	// 	const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
-	// 		if (selectedNodeInfo) {
-	// 			if (multipleSelect) {
-	// 				if (selectedNodeInfo.selectedNodeId === datasource.employeeId) {
-	// 					setSelected(true);
-	// 				}
-	// 			} else {
-	// 				setSelected(selectedNodeInfo.selectedNodeId === datasource.employeeId);
+	// const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
+	// 	if (selectedNodeInfo) {
+	// 		if (multipleSelect) {
+	// 			if (selectedNodeInfo.selectedNodeId === datasource.employeeId) {
+	// 				setSelected(true);
 	// 			}
 	// 		} else {
-	// 			setSelected(false);
+	// 			setSelected(selectedNodeInfo.selectedNodeId === datasource.employeeId);
 	// 		}
-	// 	});
+	// 	} else {
+	// 		setSelected(false);
+	// 	}
+	// });
 
 	// 	return () => {
 	// 		subs1.unsubscribe();

@@ -5,8 +5,8 @@ import { updatePage, updateRoute } from '../../action/common';
 import { getAlignmentList } from '../../action/alignment';
 const mapStateToProps = (state) => {
 	return {
-		alignStatus: state.alignReducer.peopleViewStatus,
-		alignResult: state.alignReducer.peopleViewResult,
+		alignStatus: state.alignReducer.alignStatus,
+		alignResult: state.alignReducer.alignResult,
 	};
 };
 

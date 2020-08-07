@@ -27,8 +27,9 @@ export const AssignRole = (props) => {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const staticData = {
+		roleId: props.roleId,
 		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
-		selectedUser: []
+		selectedUser: [],
 	};
 
 	const [formData, setFormData] = useState(staticData);
@@ -96,10 +97,11 @@ export const AssignRole = (props) => {
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
-		let data = formData.assignUsers;
+		let data = formData;
+		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
-			props.assignRoles(props.roleId, data);
+			props.assignRoles(data);
 		}
 	};
 

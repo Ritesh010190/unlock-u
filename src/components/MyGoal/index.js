@@ -50,10 +50,13 @@ export default function MyGoal(props) {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
+	const [previousClicked, setPreviousClicked] = useState(0);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been given successfully', { variant: 'success' });
+			enqueueSnackbar('Feedback has been given successfully', {
+				variant: 'success',
+			});
 		} else if (giveFeedbackStatus === 'error') {
 			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
 		}
@@ -61,45 +64,69 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
 		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been requested successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar('Feedback has been requested successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while requesting feedback', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar('Error while requesting feedback', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
 	useEffect(() => {
 		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar('Request 1:1 has raised successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 		} else if (feedbackOneOnOneStatus === 'error') {
-			enqueueSnackbar('Error while raising Request 1:1', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar('Error while raising Request 1:1', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar('Comment added successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar('Error while adding comment', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 	}, [commentFeedbackStatus]);
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
-			enqueueSnackbar('Goal added successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar('Goal added successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 		} else if (addGoalsStatus === 'error') {
-			enqueueSnackbar('Error while adding Goal', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar('Error while adding Goal', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 	}, [addGoalsStatus]);
 
@@ -173,7 +200,10 @@ export default function MyGoal(props) {
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
 				item.expand = isExpand;
 				item.noOfContributor = item.contributors.length + 1;
-				let { okrProgress } = getOkrProgressDetails({ value: item.score, dueDate: item.dueDate });
+				let { okrProgress } = getOkrProgressDetails({
+					value: item.score,
+					dueDate: item.dueDate,
+				});
 				item.okrProgress = okrProgress;
 				return item;
 			});
@@ -204,7 +234,11 @@ export default function MyGoal(props) {
 		updateExpandOption(expandAll);
 	};
 
-	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
+	const [openKeyResult, setOpenKeyResult] = useState({
+		open: false,
+		objective: '',
+		type: '',
+	});
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
@@ -237,12 +271,21 @@ export default function MyGoal(props) {
 					const response = await props.deleteObjective(data);
 					if (response.data.status === 200) {
 						fetchOkr();
-						enqueueSnackbar(`${message} deleted successfully`, { variant: 'success', autoHideDuration: 5000 });
+						enqueueSnackbar(`${message} deleted successfully`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
 					} else {
-						enqueueSnackbar(`Problem while deleting ${message}`, { variant: 'error', autoHideDuration: 5000 });
+						enqueueSnackbar(`Problem while deleting ${message}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
 					}
 				} catch (e) {
-					enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(`Some error occurred`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				}
 			} else if (modalProps.unlockRequest) {
 				const data = `employeeId=${userDetail.employeeId}`;
@@ -250,12 +293,21 @@ export default function MyGoal(props) {
 					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
-						enqueueSnackbar(`Unlock request raised successfully`, { variant: 'success', autoHideDuration: 5000 });
+						enqueueSnackbar(`Unlock request raised successfully`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
 					} else {
-						enqueueSnackbar(`Problem while raising Unlock request`, { variant: 'error', autoHideDuration: 5000 });
+						enqueueSnackbar(`Problem while raising Unlock request`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
 					}
 				} catch (e) {
-					enqueueSnackbar(`Problem while raising Unlock request`, { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(`Problem while raising Unlock request`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				}
 			}
 		}
@@ -299,7 +351,10 @@ export default function MyGoal(props) {
 					return kr;
 				});
 				okr.score = progressKeys / okr.myGoalsDetails.length;
-				let { okrProgress } = getOkrProgressDetails({ value: okr.score, dueDate: okr.dueDate });
+				let { okrProgress } = getOkrProgressDetails({
+					value: okr.score,
+					dueDate: okr.dueDate,
+				});
 				okr.okrProgress = okrProgress;
 			}
 			return okr;
@@ -408,7 +463,11 @@ export default function MyGoal(props) {
 				item.checked = checked;
 				return item;
 			});
-		setFilterCondition({ ...filterCondition, score: okrStatusDetails, type: objectiveDetails });
+		setFilterCondition({
+			...filterCondition,
+			score: okrStatusDetails,
+			type: objectiveDetails,
+		});
 	};
 
 	const sendUnlockRequest = () => {
@@ -417,6 +476,17 @@ export default function MyGoal(props) {
 			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
 			unlockRequest: true,
 		});
+	};
+	const filterMyGoalsHandler = (item) => {
+		const { id } = item;
+		const originList = [...props.listOkrResult.myGoalOkrResponses];
+		if (id === previousClicked) {
+			setPreviousClicked(0);
+			setMyGoalList(originList);
+		} else {
+			setPreviousClicked(id);
+			setMyGoalList(originList.filter((list) => list.progress === id));
+		}
 	};
 
 	return (
@@ -452,9 +522,8 @@ export default function MyGoal(props) {
 				uncheckFilterCondition={uncheckFilterCondition}
 				clearAllFilter={clearAllFilter}
 				isDashboard={isDashboard}
+				userDetail={userDetail}
 			/>
-			{isDashboard && <Dashboard listOkrResult={props.listOkrResult} />}
-
 			{currentUser && (
 				<div className='top-heading-area'>
 					{/* <SearchView /> <Typography variant='h2'>
@@ -469,7 +538,8 @@ export default function MyGoal(props) {
 			)}
 			{props.listOkrResult &&
 				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 && (
+				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+				!isDashboard && (
 					<div className='okr-listing-head'>
 						<List component='ul'>
 							<ListItem className='okr-col1'>
@@ -497,6 +567,40 @@ export default function MyGoal(props) {
 					</div>
 				)}
 			<div className='inner-wrapper' id='custom-scroll'>
+				{isDashboard && (
+					<Fragment>
+						<Dashboard
+							listOkrResult={props.listOkrResult}
+							listOkrStatusResult={props.listOkrStatusResult}
+							filterMyGoalsHandler={filterMyGoalsHandler}
+						/>
+						<div className='okr-listing-head'>
+							<List component='ul'>
+								<ListItem className='okr-col1'>
+									<Typography>Objective(s)</Typography>
+								</ListItem>
+								<ListItem className='okr-col2'>
+									<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+										Contributor(s)
+										<SortIcon />
+									</Typography>
+								</ListItem>
+								<ListItem className='okr-col3'>
+									<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
+										Due date
+										<SortIcon />
+									</Typography>
+								</ListItem>
+								<ListItem className='okr-col4'>
+									<Typography onClick={(e) => sortGoalList(e, 'score')}>
+										Progress
+										<SortIcon />
+									</Typography>
+								</ListItem>
+							</List>
+						</div>
+					</Fragment>
+				)}
 				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{myGoalList.length > 0 ? (
@@ -621,8 +725,8 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-								<NoDataFound />
-							)}
+							<NoDataFound />
+						)}
 					</div>
 				) : props.listOkrSuccess ? (
 					<div className='welcome-content'>
@@ -633,8 +737,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

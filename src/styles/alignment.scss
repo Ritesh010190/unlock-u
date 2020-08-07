@@ -2,6 +2,9 @@
 
 .alignemnt-bg {
     background: url('../images/alignment-bg.png') center 0;
+    .align-chart-container {
+        overflow: hidden;
+    }
 }
 .align-center {
     text-align: center;
@@ -9,19 +12,20 @@
 
 .orgchart {
     &.myChart {
+        padding: 20px 10px 0 10px;
         ul {
             li {
                 .oc-node {
                              margin-bottom: 8px;
                     > div {
-                        box-shadow: none !important; margin: 0 15px;
+                        box-shadow: none;
                     }
 
                     &:hover {
-                        background-color: transparent !important;
+                        background-color: transparent;
                     }
                     &.selected {
-                        background-color: transparent !important;
+                        background-color: transparent;
                     }
 
                     .oci-chevron-down {
@@ -93,7 +97,7 @@
             }
         }
 
-        .MuiCard-root { padding: 10px 20px;}
+        .MuiCard-root { padding: 10px 20px;  box-shadow: none; border: 1px solid rgba(161, 171, 185, 0.3); border-radius: 6px;}
         .MuiSvgIcon-root { font-size: 1rem;}
         .MuiCardHeader-root {
             .MuiCardHeader-action {
@@ -120,13 +124,15 @@
                 background: #39A3FA;
                 color: white;
                 z-index: 9999;
-                top: 6px;
+                //top: 6px;
                 border: none;
                 font-size: 10px;
             }
         }
 
         .MuiCardActions-root {
+            padding-left: 0px;
+            padding-bottom: 0px;
             .MuiButton-label {
                 font-size: 10px;
                 font-weight: 500;
@@ -141,10 +147,4 @@
 }
 
 
-.wrapper {overflow: auto !important;}
-
-.MuiPaper-elevation1 {box-shadow: none !important; border-radius: 6px !important; border: 1px solid rgba(161, 171, 185, 0.3) !important;}
-.MuiCardActions-root.MuiCardActions-spacing {padding: 15px 0 0 0;}
-.orgchart.myChart>ul>li>ul li:before { top: -5px;}
-.orgchart.myChart
->ul>li>ul li>.oc-node:before { top: -5px;}
+// .wrapper {overflow: auto !important;}

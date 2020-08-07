@@ -30,7 +30,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				listRolesPending: false,
 				listRolesSuccess: true,
-				listRolesResult: action.payload
+				listRolesResult: action.payload.entityList
 			};
 		case actionTypes.FETCH_ROLES_FAILED:
 			return {
