@@ -1,5 +1,5 @@
-import { SHOW_LOADER, UPDATE_ROUTE, UPDATE_PAGE } from './actionTypes';
-import { getCycleDetailsApi, getPreviousCycleDetailsApi } from '../services/CommonService';
+import * as actionTypes from './actionTypes';
+import { getCycleDetailsApi, getPreviousCycleDetailsApi, getMasterDataApi } from '../services/CommonService';
 
 /**
  * renders loader on screen on update of props
@@ -7,7 +7,7 @@ import { getCycleDetailsApi, getPreviousCycleDetailsApi } from '../services/Comm
  */
 export const showLoader = (showLoaderStatus) => {
 	return {
-		type: SHOW_LOADER,
+		type: actionTypes.SHOW_LOADER,
 		payload: showLoaderStatus,
 	};
 };
@@ -18,7 +18,7 @@ export const showLoader = (showLoaderStatus) => {
  */
 export const updateRoute = (route) => {
 	return {
-		type: UPDATE_ROUTE,
+		type: actionTypes.UPDATE_ROUTE,
 		payload: route,
 	};
 };
@@ -29,7 +29,7 @@ export const updateRoute = (route) => {
  */
 export const updatePage = (page) => {
 	return {
-		type: UPDATE_PAGE,
+		type: actionTypes.UPDATE_PAGE,
 		payload: page,
 	};
 };
@@ -43,5 +43,34 @@ export const getCycleDetails = (id) => {
 export const getPreviousCycleDetails = (id) => {
 	return () => {
 		return getPreviousCycleDetailsApi(id);
+	};
+};
+
+const fetchMasterDataPending = () => ({
+	type: actionTypes.FETCH_MASTER_DATA_PENDING,
+});
+const fetchMasterDataCompleted = (payload) => ({
+	type: actionTypes.FETCH_MASTER_DATA_SUCCESS,
+	payload,
+});
+const fetchMasterDataFailed = (error) => ({
+	type: actionTypes.FETCH_MASTER_DATA_FAILED,
+	error,
+});
+
+export const getMasterData = (data) => {
+	return (dispatch) => {
+		dispatch(fetchMasterDataPending());
+		return getMasterDataApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchMasterDataCompleted(response.data));
+				} else {
+					dispatch(fetchMasterDataFailed('error'));
+				}
+			})
+			.catch((error) => {
+				dispatch(fetchMasterDataFailed(error));
+			});
 	};
 };
