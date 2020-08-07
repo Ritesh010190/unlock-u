@@ -1,19 +1,43 @@
-import { SHOW_LOADER, UPDATE_ROUTE, UPDATE_PAGE } from '../action/actionTypes';
+import * as actionTypes from '../action/actionTypes';
 
 const INITIAL_STATE = {
 	loaderStatus: false,
 	currentRoute: '/unlock-me',
 	globalSearchPage: 1,
+	listMasterDataPending: false,
+	listMasterDataSuccess: false,
+	listMasterDataError: {},
+	listMasterDataResult: {},
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
-		case SHOW_LOADER:
+		case actionTypes.SHOW_LOADER:
 			return { ...state, loaderStatus: action.payload };
-		case UPDATE_ROUTE:
+		case actionTypes.UPDATE_ROUTE:
 			return { ...state, currentRoute: action.payload };
-		case UPDATE_PAGE:
+		case actionTypes.UPDATE_PAGE:
 			return { ...state, globalSearchPage: action.payload };
+		case actionTypes.FETCH_MASTER_DATA_PENDING:
+			return {
+				...state,
+				listMasterDataPending: true,
+				listMasterDataSuccess: false,
+			};
+		case actionTypes.FETCH_MASTER_DATA_SUCCESS:
+			return {
+				...state,
+				listMasterDataPending: false,
+				listMasterDataSuccess: true,
+				listMasterDataResult: action.payload.entity,
+			};
+		case actionTypes.FETCH_MASTER_DATA_FAILED:
+			return {
+				...state,
+				listMasterDataPending: false,
+				listMasterDataSuccess: false,
+				listMasterDataError: action.error,
+			};
 		default:
 			return { ...state };
 	}

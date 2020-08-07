@@ -3,6 +3,8 @@ import {
 	getRolesListApi,
 	addRolesAPI,
 	assignRolesAPI,
+	changeRoleStatusAPI,
+	changeRolePermissionAPI,
 } from '../services/RolesService';
 import { showLoader } from './common';
 
@@ -81,10 +83,10 @@ const assignRolesFailed = (error) => ({
 	error,
 });
 
-export const assignRoles = (employeeCode, data) => {
+export const assignRoles = (data) => {
 	return (dispatch) => {
 		dispatch(assignRolesPending());
-		return assignRolesAPI(employeeCode, data)
+		return assignRolesAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(assignRolesCompleted(response.data));
@@ -95,6 +97,18 @@ export const assignRoles = (employeeCode, data) => {
 			.catch(() => {
 				dispatch(assignRolesFailed('failed'));
 			});
+	};
+};
+
+export const changeRoleStatus = (data) => {
+	return () => {
+		return changeRoleStatusAPI(data);
+	};
+};
+
+export const changeRolePermission = (data) => {
+	return () => {
+		return changeRolePermissionAPI(data);
 	};
 };
 
