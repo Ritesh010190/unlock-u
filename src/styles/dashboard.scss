@@ -1,10 +1,5 @@
 @import "../styles/base.scss";
 
-.dashboard-bg {
-    background: url('../images/dashboard-bg.png') no-repeat center 20px;
-    // height: 100vh;
-}
-
 .common-section{
     padding: 0 3%;
 }
@@ -20,10 +15,11 @@
     }
 }
 
-// .wrapper {
-//   overflow: auto !important;
-// }
-
+.inner-wrapper{
+  .okr-listing-head{
+    padding: 0.5em 0;
+  }
+}
 /***progress card css****/
 
 .progress-card {
