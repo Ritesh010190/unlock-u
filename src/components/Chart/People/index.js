@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import LineTo from 'react-lineto';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
+
 import ChartNode from './Node';
 import { createUUID } from '../../../config/utils';
 
 import './style.scss';
 import PeopleMenu from '../../People/PeopleMenu';
+import SteppedLineTo from 'react-lineto';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -356,15 +357,13 @@ const ChartContainer = forwardRef(
 										updateChart={updateChart}
 										handleToggle={handleToggle}
 									/>
-									<LineTo
+									<SteppedLineTo
 										from={'child_2' + ds.employeeId}
 										to={'parent_1' + node.employeeId}
-										delay={node.delay ? false : 1}
+										delay={true}
 										zIndex={-1}
-										borderWidth={'2px'}
+										borderWidth={2}
 										borderColor={'#3fa9fff2'}
-										fromAnchor={'center center'}
-										toAnchor={'center center'}
 									/>
 								</Fragment>
 							))}

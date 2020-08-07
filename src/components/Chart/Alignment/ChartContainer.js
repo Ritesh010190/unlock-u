@@ -2,9 +2,8 @@ import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } f
 import PropTypes from 'prop-types';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
-import html2canvas from 'html2canvas';
 import ChartNode from './ChartNode';
-import './ChartContainer.css';
+import './ChartContainer.scss';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -27,7 +26,7 @@ const defaultProps = {
 	zoom: false,
 	zoomoutLimit: 0.5,
 	zoominLimit: 7,
-	containerClass: '',
+	containerClass: 'align-chart',
 	chartClass: '',
 	draggable: false,
 	collapsible: true,
@@ -212,7 +211,7 @@ const ChartContainer = forwardRef(
 		return (
 			<div
 				ref={container}
-				className={'orgchart-container ' + containerClass}
+				className={'align-chart-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 			>

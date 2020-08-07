@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { dragNodeService, selectNodeService } from './service';
-import './ChartNode.css';
+import './ChartNode.scss';
 
 const propTypes = {
 	datasource: PropTypes.object,
