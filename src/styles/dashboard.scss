@@ -33,6 +33,15 @@
         border-radius: 0.375em;
     }
 }
+.progress-card-clicked {
+  @include flex;
+  align-items:center;
+  padding: 0.625em;
+  margin-bottom: 1.5em;
+  background-color: #fff;
+  box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
+  border-radius: 0.375em;
+}
 
 .point {
     width: 1.125em;
