@@ -63,9 +63,6 @@ const ChartContainer = forwardRef(
 		const [transform, setTransform] = useState('');
 		const [panning, setPanning] = useState(false);
 		const [cursor, setCursor] = useState('default');
-		const [exporting, setExporting] = useState(false);
-		const [dataURL, setDataURL] = useState('');
-		const [download, setDownload] = useState('');
 
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
@@ -194,41 +191,6 @@ const ChartContainer = forwardRef(
 			updateChartScale(newScale);
 		};
 
-		const exportPDF = (canvas, exportFilename) => {
-			const canvasWidth = Math.floor(canvas.width);
-			const canvasHeight = Math.floor(canvas.height);
-			// const doc =
-			// 	canvasWidth > canvasHeight
-			// 		? new jsPDF({
-			// 				orientation: 'landscape',
-			// 				unit: 'px',
-			// 				format: [canvasWidth, canvasHeight],
-			// 		  })
-			// 		: new jsPDF({
-			// 				orientation: 'portrait',
-			// 				unit: 'px',
-			// 				format: [canvasHeight, canvasWidth],
-			// 		  });
-			// doc.addImage(canvas.toDataURL('image/jpeg', 1.0), 'JPEG', 0, 0);
-			// doc.save(exportFilename + '.pdf');
-		};
-
-		const exportPNG = (canvas, exportFilename) => {
-			const isWebkit = 'WebkitAppearance' in document.documentElement.style;
-			const isFf = !!window.sidebar;
-			const isEdge =
-				navigator.appName === 'Microsoft Internet Explorer' ||
-				(navigator.appName === 'Netscape' && navigator.appVersion.indexOf('Edge') > -1);
-
-			if ((!isWebkit && !isFf) || isEdge) {
-				window.navigator.msSaveBlob(canvas.msToBlob(), exportFilename + '.png');
-			} else {
-				setDataURL(canvas.toDataURL());
-				setDownload(exportFilename + '.png');
-				downloadButton.current.click();
-			}
-		};
-
 		const changeHierarchy = async (draggedItemData, dropTargetId) => {
 			await dsDigger.removeNode(draggedItemData.id);
 			await dsDigger.addChildren(dropTargetId, draggedItemData);
@@ -236,39 +198,6 @@ const ChartContainer = forwardRef(
 		};
 
 		useImperativeHandle(ref, () => ({
-			exportTo: (exportFilename, exportFileextension) => {
-				exportFilename = exportFilename || 'OrgChart';
-				exportFileextension = exportFileextension || 'png';
-				setExporting(true);
-				const originalScrollLeft = container.current.scrollLeft;
-				container.current.scrollLeft = 0;
-				const originalScrollTop = container.current.scrollTop;
-				container.current.scrollTop = 0;
-				html2canvas(chart.current, {
-					width: chart.current.clientWidth,
-					height: chart.current.clientHeight,
-					onclone: function (clonedDoc) {
-						clonedDoc.querySelector('.orgchart').style.background = 'none';
-						clonedDoc.querySelector('.orgchart').style.transform = '';
-					},
-				}).then(
-					(canvas) => {
-						if (exportFileextension.toLowerCase() === 'pdf') {
-							exportPDF(canvas, exportFilename);
-						} else {
-							exportPNG(canvas, exportFilename);
-						}
-						setExporting(false);
-						container.current.scrollLeft = originalScrollLeft;
-						container.current.scrollTop = originalScrollTop;
-					},
-					() => {
-						setExporting(false);
-						container.current.scrollLeft = originalScrollLeft;
-						container.current.scrollTop = originalScrollTop;
-					}
-				);
-			},
 			expandAllNodes: () => {
 				chart.current
 					.querySelectorAll('.oc-node.hidden, .oc-hierarchy.hidden, .isSiblingsCollapsed, .isAncestorsCollapsed')
@@ -278,6 +207,8 @@ const ChartContainer = forwardRef(
 			},
 		}));
 
+		console.log(datasource);
+
 		return (
 			<div
 				ref={container}
@@ -285,33 +216,29 @@ const ChartContainer = forwardRef(
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 			>
-				<div
-					ref={chart}
-					className={'orgchart ' + chartClass}
-					style={{ transform: transform, cursor: cursor }}
-					onClick={clickChartHandler}
-					onMouseDown={pan ? panStartHandler : undefined}
-					onMouseMove={pan && panning ? panHandler : undefined}
-				>
-					<ul>
-						<ChartNode
-							datasource={attachRel(ds, '00')}
-							NodeTemplate={NodeTemplate}
-							draggable={draggable}
-							collapsible={collapsible}
-							multipleSelect={multipleSelect}
-							changeHierarchy={changeHierarchy}
-							onClickNode={onClickNode}
-							childrenCollapsed={isChildrenCollapsed}
-						/>
-					</ul>
-				</div>
-				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>
-					&nbsp;
-				</a>
-				<div className={`oc-mask ${exporting ? '' : 'hidden'}`}>
-					<i className='oci oci-spinner spinner'></i>
-				</div>
+				{ds.map((item) => (
+					<div
+						ref={chart}
+						className={'orgchart ' + chartClass}
+						style={{ transform: transform, cursor: cursor }}
+						onClick={clickChartHandler}
+						onMouseDown={pan ? panStartHandler : undefined}
+						onMouseMove={pan && panning ? panHandler : undefined}
+					>
+						<ul>
+							<ChartNode
+								datasource={attachRel(item, '00')}
+								NodeTemplate={NodeTemplate}
+								draggable={draggable}
+								collapsible={collapsible}
+								multipleSelect={multipleSelect}
+								changeHierarchy={changeHierarchy}
+								onClickNode={onClickNode}
+								childrenCollapsed={isChildrenCollapsed}
+							/>
+						</ul>
+					</div>
+				))}
 			</div>
 		);
 	}

@@ -24,8 +24,8 @@ export default function People(props) {
 		if (peopleViewResult && peopleViewResult.employeeId) {
 			const firstLevel = peopleViewResult.peopleAlignmentResponse.filter((item) => item.alignLevel === 1);
 			const firstLevelChild = firstLevel.map((item) => {
-				const child = [...peopleViewResult].peopleAlignmentResponse.filter(
-					(emp) => emp.alignFromId === item.employeeId
+				const child = peopleViewResult.peopleAlignmentResponse.filter(
+					(emp) => emp.alignFromId === item.employeeId && emp.alignLevel === item.alignLevel
 				);
 				if (child && child.find((ele) => ele.alignFromId === item.employeeId)) {
 					item.children = child;

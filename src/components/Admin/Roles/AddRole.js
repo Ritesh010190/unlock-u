@@ -22,10 +22,11 @@ import AssignUser from './AssignUser';
 import { withStyles } from '@material-ui/core/styles'
 
 export const AddRole = (props) => {
-	const { addRolesStatus, handleDrawerClose } = props;
+	const { addRolesStatus, handleDrawerClose, updateStatus } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
+	const [checkSaveType, setCheckSaveType] = useState(1);
 	const staticData = {
 		roleName: "",
 		roleDescription: "",
@@ -125,10 +126,32 @@ export const AddRole = (props) => {
 		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
-			//setCheckSaveType(type);
+			setCheckSaveType(type);
 			props.addRoles('12843', data);
 		}
 	};
+
+	useEffect(() => {
+		if (addRolesStatus === 'success' || addRolesStatus === 'error') {
+			setLoader(false);
+			if (checkSaveType === 2) {
+				handleDrawerClose('', addRolesStatus);
+			}
+			if (addRolesStatus === 'success') {
+				resetData();
+			} else {
+				updateStatus();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [addRolesStatus]);
+
+	
+	const resetData = () => {
+		setIsFormSubmit(false);
+		setFormData(staticData);
+	};
+
 
 	const handleSwitch = (event) => {
 		setFormData({ ...formData, ['status']: event.target.checked });

@@ -5,16 +5,23 @@ import {
 	addRoles,
 	assignRoles,
 	updateStatus,
+	changeRoleStatus,
+	changeRolePermission,
 } from '../../../action/roles';
 import { searchEmployee } from '../../../action/search';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { updatePage, updateRoute } from '../../../action/common';
+import { updatePage, updateRoute, getMasterData } from '../../../action/common';
 
 const mapStateToProps = (state) => {
 	return {
 		globalSearchPage: state.commonReducer.globalSearchPage,
 		searchResult: state.searchReducer.searchResult,
+
+		listMasterDataPending: state.commonReducer.listMasterDataPending,
+		listMasterDataSuccess: state.commonReducer.listMasterDataSuccess,
+		listMasterDataError: state.commonReducer.listMasterDataError,
+		listMasterDataResult: state.commonReducer.listMasterDataResult,
 
 		listRolesPending: state.rolesReducer.listRolesPending,
 		listRolesResult: state.rolesReducer.listRolesResult,
@@ -43,6 +50,9 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			updateStatus,
 			assignRoles,
+			getMasterData,
+			changeRoleStatus,
+			changeRolePermission,
 		},
 		dispatch
 	);

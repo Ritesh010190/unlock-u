@@ -10,7 +10,7 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_ALIGN_PENDING:
 			return {
 				...state,
-				dashboardStatus: 'pending',
+				alignStatus: 'pending',
 			};
 		case actionTypes.FETCH_ALIGN_SUCCESS:
 			return {

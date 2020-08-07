@@ -33,7 +33,7 @@ export default function PeopleMenu(props) {
 					<ClickAwayListener onClickAway={handleClose}>
 						<Paper>
 							<MenuList autoFocusItem={open} id='menu-list-grow'>
-								<MenuItem onClick={() => openProfile(currentData)}>Open Objectives</MenuItem>
+								<MenuItem onClick={() => openProfile(currentData)}>View Objective(s)</MenuItem>
 							</MenuList>
 						</Paper>
 					</ClickAwayListener>

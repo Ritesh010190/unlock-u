@@ -56,8 +56,8 @@ export const ImportObjective = (props) => {
 		const data = `organisationId=${ORGANIZATION_ID}&currentCycleId=${cycleId}&cycleYear=${selectedYear}`;
 		getPreviousCycleDetails(data).then((response) => {
 			if (response.status === 200) {
-				setImportCycle(response.data);
-				getPreviousYearData(response.data[0]);
+				setImportCycle(response.data.entityList);
+				getPreviousYearData(response.data.entityList[0]);
 			}
 		});
 	}, []);

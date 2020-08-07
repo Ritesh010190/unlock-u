@@ -19,15 +19,8 @@ export default function PeopleView({ nodeData, handleToggle }) {
 						)}
 				</div>
 			) : (
-					<Card className='people-node-card'>
+					<Card className='objective-info-inner-card'>
 						<CardHeader
-							avatar={
-								item.imagePath ? (
-									<Avatar alignItems="flex-start" aria-label='user-image' src={item.imagePath} className='user-img' />
-								) : (
-										<Avatar>{getUserName(item)}</Avatar>
-									)
-							}
 							action={
 								<IconButton
 									aria-label='settings'
@@ -37,21 +30,22 @@ export default function PeopleView({ nodeData, handleToggle }) {
 									<KebabIcon />
 								</IconButton>
 							}
-							title={
-								<Typography>{getFullName(item)}</Typography>
-							}
-							subheader={
-								<Fragment>
-									<Typography variant="body2">{item.designation}</Typography>
-									<Typography variant="body2">{item.department}</Typography>
-								</Fragment>
-							}
 						/>
-						<CardContent>
-							<div className='people-okrs'>
+						<CardContent className='card-content'>
+							{item.imagePath ? (
+								<Avatar aria-label='recipe' src={item.imagePath} className='user-img' />
+							) : (
+									<Avatar>{getUserName(item)}</Avatar>
+								)}
+							<div className='user-detail'>
+								<Typography variant='h3'>{getFullName(item)}</Typography>
+								<Typography variant='body'>{item.designation}</Typography>
+								<Typography variant='body'>{item.department}</Typography>
+							</div>
+							<Button className='result-btn'>
 								{' '}
 								{item.objectiveCount} Objectives, {item.keyResultCount} Key Results{' '}
-							</div>
+							</Button>
 						</CardContent>
 					</Card>
 				)}
