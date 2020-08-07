@@ -150,7 +150,7 @@
             width: 89%;
             height: 4.5em;
             z-index: 99;
-            @include border-radius(5px);
+            @include border-radius(5px 0 0 5px);
 
             p {
                 color: $backgroundColor1;
