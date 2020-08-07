@@ -28,7 +28,7 @@ export default function MyUserHead(props) {
 					</Fragment>
 				</div>
 				{/* Jhumur Code Start Here */}
-				{/* <BulkUserUpload /> */}
+				<BulkUserUpload />
 				<div className='global-head-action'>
 					<Button color='primary'>
 						<SearchIcon />

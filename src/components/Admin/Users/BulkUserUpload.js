@@ -10,6 +10,7 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import '../../../styles/bulkUser.scss';
 import { AddIcon } from '../../../config/svg/MyGoalSvg';
 import UploadIcon from '../../../images/upload-icon.svg'
+import BulkUserUploading from './BulkUserUploading';
 
 export const BulkUserUpload = (props) => {
 	const preventDefault = (event) => event.preventDefault();
@@ -50,6 +51,7 @@ export const BulkUserUpload = (props) => {
                                     template
                                 </Link>
                             </Typography>
+                            <BulkUserUploading />
                             <div className='bulkUser-action-btn'>
                                 <Button className="savebutton-btn1">Save &amp; Add Another</Button>
                                 <Button className="savebutton-btn2">Save &amp; Exit</Button>
