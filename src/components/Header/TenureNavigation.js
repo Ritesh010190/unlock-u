@@ -75,7 +75,7 @@ export default function TenureNavigation(props) {
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	useEffect(() => {
-		if (!getLocalStorageItem('cycleDetail')) {
+		if (!getLocalStorageItem('cycleDetail') && userDetail) {
 			getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 				if (resp.status === 200) {
 					setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
