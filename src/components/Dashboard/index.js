@@ -65,7 +65,7 @@ export default function Dashboard(props) {
 						<div className={`pie-wrapper ${item.code}`}>
 							<div className='csspie' data-value={dataValue}></div>
 						</div>
-						<div className=''>
+						<div className='progress-card-content'>
 							<Typography variant='h4' className=''>
 								{item.statusName}
 							</Typography>
@@ -83,7 +83,7 @@ export default function Dashboard(props) {
 	return (
 		<Fragment>
 			<div className='my-progress  '>
-				<Typography variant='h4'>
+				<Typography variant='h4' className="home-title">
 					My Progress
 				</Typography>
 				{listOkrResult && listOkrResult.avgScore && (
@@ -103,7 +103,7 @@ export default function Dashboard(props) {
 									<circle cx='50' cy='50' r='35%' fill='white' />
 									<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
 										{listOkrResult.avgScore}%
-								</text>
+									</text>
 									<text x='33' y='60' style={{ fontSize: '5px' }}>
 										{'OKRs Attained'}
 									</text>

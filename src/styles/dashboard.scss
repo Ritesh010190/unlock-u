@@ -1,7 +1,14 @@
 @import "../styles/base.scss";
 
+.my-progress{
+  .home-title{
+    font-weight: 300;
+    padding-bottom: 1.5em;
+  }  
+}  
 .okr-progress-area{
   @include flex;
+  align-items: center;
   .donut-chart-dashboard{
     max-width: 17em;
   }
@@ -9,8 +16,20 @@
 .okr-progress-filter{
   @include flex;
   flex-wrap: wrap;
+  margin-left: 3em;
+  width: 45em;
   .progress-card{
-    flex: 0 0 50%;
+    flex: 0 0 22em;
+    margin: 0.5em 0.5em 0.5em 0;
+    padding: 0.75em;
+    border-radius: 0.875em;
+    @include flex;
+    @include transition;
+    &:hover{
+      background: $backgroundColor1;
+      box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
+      @include border-radius(6px);
+    }
     .pie-wrapper {
       height: 3.5em;
       width: 3.5em;
@@ -18,9 +37,31 @@
       background: $backgroundColor2;
       @include border-radius(100%);
       border: 0.15em solid #DAE0EA;
+      margin-right: 1em;
     }
-    .okr-details{
-      @include flex;
+    .progress-card-content{
+      .okr-details{
+        @include flex;      
+        h4{
+          color:#292929;
+        }
+        p{
+          margin-right:0.75em;
+        }
+        span{
+          width: 1.75em;
+          height: 1.75em;
+          line-height: 1.75em;
+          border-radius: 100%;
+          background: #FFDFF8;
+          color: #FF00C7;
+          font-size: $textSize2;
+          text-align: center;
+          margin-left: 0.5em;
+          display:inline-block;
+          font-weight:500;
+        }
+      }         
     }
   }
 }

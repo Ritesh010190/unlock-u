@@ -191,7 +191,7 @@ export default function MyGoalHead(props) {
 								Hey Steve
 							</Typography>
 							<Typography variant='subtitle1'>
-								Have a nice day at work! Quam posuere orci etiam nisi elementum laoreet vehicula massanunc.
+								Have a nice day at work! Quam posuere orci etiam nisi<br /> elementum laoreet vehicula massanunc.
 							</Typography>
 						</div>
 					)}
