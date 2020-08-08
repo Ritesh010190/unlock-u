@@ -28,28 +28,38 @@ export default function AlignmentMap(props) {
 		}
 	}, [alignResult]);
 
-	const updateAlignmentList = (arr) => {
+	const updateAlignmentList = (arr, current, child) => {
 		const list = arr.map((item) => {
 			if (item.isAssigned && item.contributors.length > 0) {
 				item.isChild = true;
 				item.isParent = false;
+				if (current && current.goalObjectiveId === item.goalObjectiveId) {
+					item.children = [...child];
+				}
 			} else if (!item.isAssigned && item.importedId !== 0) {
 				item.isChild = false;
 				item.isParent = true;
+				if (current && current.goalObjectiveId === item.goalObjectiveId) {
+					item.children = [...child];
+				}
 			}
 			return item;
 		});
+		console.log(list);
 		setData(list);
 	};
 
-	const getChildOrParent = (item) => {
+	const getChildOrParent = async (item) => {
 		const isAligned = !item.isAssigned;
 		let objId = item.goalObjectiveId;
 		if (isAligned) {
 			objId = item.importedId;
 		}
-		const data = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned};`;
-		getAlignmentObjectivesList(data);
+		const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
+		const response = await getAlignmentObjectivesList(param);
+		if (response.data && response.data.entity) {
+			updateAlignmentList(data, item, response.data.entity);
+		}
 	};
 
 	return (
