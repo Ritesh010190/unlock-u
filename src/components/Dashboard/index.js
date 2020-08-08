@@ -100,7 +100,7 @@ export default function Dashboard(props) {
 								data={chartData}
 								labelStyle={{ ...defaultLabelStyle }}
 								style={{ position: 'relative' }}
-								paddingAngle={3}
+								paddingAngle={2}
 								animate
 								segmentsStyle={{ cursor: 'pointer' }}
 								segmentsShift={(index) => (index === selected ? 6 : 1)}
