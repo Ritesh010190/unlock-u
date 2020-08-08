@@ -29,6 +29,7 @@ import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
 import Dashboard from '../Dashboard';
+import { getFullName } from '../../config/utils';
 
 const OkrItemLists = (props) => {
 	return (
@@ -86,7 +87,7 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult, listOkrSuccess, openKeyResult, sendUnlockRequest, isDashboard } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const { listOkrResult, listOkrSuccess, openKeyResult, sendUnlockRequest, isDashboard, userDetail } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,
@@ -169,26 +170,26 @@ export default function MyGoalHead(props) {
 			{listOkrSuccess && (
 				<div className={getClass()}>
 					{listOkrResult.myGoalOkrResponses &&
-						listOkrResult.myGoalOkrResponses.length > 0 &&
-						!currentUser &&
-						!isDashboard ? (
-							<MainHeaderView
-								{...props}
-								currentUser={currentUser}
-								listOkrResult={listOkrResult}
-								clearAllFilter={props.clearAllFilter}
-								uncheckFilterCondition={props.uncheckFilterCondition}
-								filterCondition={props.filterCondition}
-								filterList={props.filterList}
-							/>
-						) : (
-							<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-						)}
+					listOkrResult.myGoalOkrResponses.length > 0 &&
+					!currentUser &&
+					!isDashboard ? (
+						<MainHeaderView
+							{...props}
+							currentUser={currentUser}
+							listOkrResult={listOkrResult}
+							clearAllFilter={props.clearAllFilter}
+							uncheckFilterCondition={props.uncheckFilterCondition}
+							filterCondition={props.filterCondition}
+							filterList={props.filterList}
+						/>
+					) : (
+						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+					)}
 
 					{isDashboard && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className='margin-bot5'>
-								Hey Steve
+								{getFullName(userDetail)}
 							</Typography>
 							<Typography variant='subtitle1'>
 								Have a nice day at work! Quam posuere orci etiam nisi elementum laoreet vehicula massanunc.

@@ -30,7 +30,6 @@ export default function Dashboard(props) {
 					return {
 						value: dataValue,
 						color: `#${item.color}`,
-						style: { strokeWidth: 9 },
 					};
 				});
 			setChartData(details);
@@ -43,7 +42,7 @@ export default function Dashboard(props) {
 		filterMyGoalsHandler({});
 	};
 	const progressListItemClick = (item) => {
-		setIsClicked((prev) => (item.id === prev ? 0 : item.id));
+		setIsClicked(item.id);
 		setSelected(item.id - 1);
 		filterMyGoalsHandler(item);
 	};
@@ -92,26 +91,30 @@ export default function Dashboard(props) {
 				<Typography variant='h4' className='margin-bot15 font-weight-300'>
 					My Progress
 				</Typography>
-				{listOkrResult && listOkrResult.avgScore && (
+				{listOkrResult && (
 					<Grid container spacing={3} alignItems='center'>
 						<Grid item xs={3} className='donut-chart-dashboard'>
 							<PieChart
-								lineWidth={20}
+								lineWidth={25}
 								data={chartData}
 								labelStyle={{ ...defaultLabelStyle }}
-								style={{ position: 'relative' }}
-								paddingAngle={3}
+								style={{ position: 'relative', overflow: 'visible' }}
+								paddingAngle={1}
 								animate
 								segmentsStyle={{ cursor: 'pointer' }}
 								segmentsShift={(index) => (index === selected ? 6 : 1)}
 							>
-								<circle cx='50' cy='50' r='30%' fill='white' />
-								<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
-									{listOkrResult.avgScore}%
-								</text>
-								<text x='33' y='60' style={{ fontSize: '5px' }}>
-									{'OKRs Attained'}
-								</text>
+								{chartData.length > 0 && (
+									<g>
+										<circle cx='50' cy='50' r='30%' fill='white' />
+										<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
+											{listOkrResult.avgScore}%
+										</text>
+										<text x='33' y='60' style={{ fontSize: '5px' }}>
+											{'OKRs Attained'}
+										</text>
+									</g>
+								)}
 							</PieChart>
 						</Grid>
 						<Grid item xs={6} className='okr-progress-filter'>

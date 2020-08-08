@@ -522,6 +522,7 @@ export default function MyGoal(props) {
 				uncheckFilterCondition={uncheckFilterCondition}
 				clearAllFilter={clearAllFilter}
 				isDashboard={isDashboard}
+				userDetail={userDetail}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>
