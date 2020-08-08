@@ -43,7 +43,6 @@ export default function CreateChild(props) {
 				setLoader(true);
 				const data = orgData;
 				const resp = addChild(data);
-				console.log(resp);
 				if (type === 1) {
 					setOrgData(defaultValue);
 				} else if (type === 2) {

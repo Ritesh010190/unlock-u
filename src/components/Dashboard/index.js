@@ -6,7 +6,6 @@ import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
 
 export default function Dashboard(props) {
-	//   console.log(props);
 	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler } = props;
 	const { okrStatusDetails } = listOkrStatusResult;
 	const [selected, setSelected] = React.useState(-1);

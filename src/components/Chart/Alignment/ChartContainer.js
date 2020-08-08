@@ -206,8 +206,6 @@ const ChartContainer = forwardRef(
 			},
 		}));
 
-		console.log(datasource);
-
 		return (
 			<div
 				ref={container}

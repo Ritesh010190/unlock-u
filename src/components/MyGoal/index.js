@@ -132,7 +132,7 @@ export default function MyGoal(props) {
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
-		getOkrStatusList('organisationId=24');
+		getOkrStatusList(`organisationId=${userDetail.organisationId}`);
 		fetchOkr();
 		return () => {
 			props.resetOkr();

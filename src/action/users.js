@@ -1,8 +1,5 @@
 import * as actionTypes from './actionTypes';
-import {
-	getUsersListApi,
-	addUsersAPI,
-} from '../services/UsersService';
+import { getUsersListApi, addUsersAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -66,4 +63,3 @@ export const addUsers = (data) => {
 			});
 	};
 };
-

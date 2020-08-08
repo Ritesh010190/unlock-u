@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Button,
@@ -33,6 +34,7 @@ export default function CreateOrganization(props) {
 		parentName: '',
 		cycleDurationId: 0,
 		leaderId: 0,
+		leaderName: '',
 	};
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState(defaultValue);
@@ -51,6 +53,7 @@ export default function CreateOrganization(props) {
 							cycleStartDate,
 							cycleDurationId,
 							isPrivate,
+							leaderName,
 						} = response.data.entity;
 						setOrgData({
 							organisationName,
@@ -59,6 +62,7 @@ export default function CreateOrganization(props) {
 							cycleStartDate: new Date(cycleStartDate),
 							cycleDuration: cycleDurationId,
 							isPrivate,
+							leaderName,
 						});
 					}
 				})
@@ -233,7 +237,12 @@ export default function CreateOrganization(props) {
 											<InputLabel shrink htmlFor='obj-cycle'>
 												Leader
 											</InputLabel>
-											<GlobalSearch onSelectedUser={onSelectedUser} {...props} module='feedback' />
+											<GlobalSearch
+												onSelectedUser={onSelectedUser}
+												{...props}
+												module='feedback'
+												defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
+											/>
 										</FormControl>
 									</div>
 									<div>
