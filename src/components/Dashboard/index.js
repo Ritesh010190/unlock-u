@@ -65,19 +65,13 @@ export default function Dashboard(props) {
 						<div className={`pie-wrapper ${item.code}`}>
 							<div className='csspie' data-value={dataValue}></div>
 						</div>
-						<div className='margin-left1'>
-							<Typography variant='h4' className='margin-bot5'>
+						<div className=''>
+							<Typography variant='h4' className=''>
 								{item.statusName}
 							</Typography>
-							<div className='flex'>
-								<Typography variant='body2'>
-									Objective(s)
-									<span className='point'>{details.objectiveCount}</span>
-								</Typography>
-								<Typography variant='body2' className='margin-left1'>
-									Key Result(s)
-									<span className='point'>{details.keyResultCount}</span>
-								</Typography>
+							<div className='okr-details'>
+								<Typography variant='body2'>Objective(s)<span className='point'>{details.objectiveCount}</span></Typography>
+								<Typography variant='body2' className=''>Key Result(s)<span className='point'>{details.keyResultCount}</span></Typography>
 							</div>
 						</div>
 					</div>
@@ -88,55 +82,57 @@ export default function Dashboard(props) {
 
 	return (
 		<Fragment>
-			<div className='my-progress margin-bot15 common-section'>
-				<Typography variant='h4' className='margin-bot15 font-weight-300'>
+			<div className='my-progress  '>
+				<Typography variant='h4'>
 					My Progress
 				</Typography>
 				{listOkrResult && listOkrResult.avgScore && (
-					<Grid container spacing={3} alignItems='center'>
-						<Grid item xs={3} className='donut-chart-dashboard'>
-							<PieChart
-								lineWidth={20}
-								data={chartData}
-								labelStyle={{ ...defaultLabelStyle }}
-								style={{ position: 'relative' }}
-								paddingAngle={2}
-								animate
-								segmentsStyle={{ cursor: 'pointer' }}
-								segmentsShift={(index) => (index === selected ? 6 : 1)}
-							>
-								<circle cx='50' cy='50' r='30%' fill='white' />
-								<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
-									{listOkrResult.avgScore}%
+					<Fragment>
+						<div className="okr-progress-area">
+							<div className='donut-chart-dashboard'>
+								<PieChart
+									lineWidth={20}
+									data={chartData}
+									labelStyle={{ ...defaultLabelStyle }}
+									style={{ position: 'relative' }}
+									paddingAngle={4}
+									animate
+									segmentsStyle={{ cursor: 'pointer' }}
+								//segmentsShift={(index) => (index === selected ? 6 : 1)}
+								>
+									<circle cx='50' cy='50' r='35%' fill='white' />
+									<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
+										{listOkrResult.avgScore}%
 								</text>
-								<text x='33' y='60' style={{ fontSize: '5px' }}>
-									{'OKRs Attained'}
-								</text>
-							</PieChart>
-						</Grid>
-						<Grid item xs={6} className='okr-progress-filter'>
-							{renderProgressPoint()}
-						</Grid>
-					</Grid>
+									<text x='33' y='60' style={{ fontSize: '5px' }}>
+										{'OKRs Attained'}
+									</text>
+								</PieChart>
+							</div>
+							<div className='okr-progress-filter'>
+								{renderProgressPoint()}
+							</div>
+						</div>
+					</Fragment>
 				)}
 			</div>
-			<div className='common-section'>
-				<div className='flex margin-bot15'>
-					<Typography variant='h4' className='font-weight-300'>
+			<div className=''>
+				<div className='flex '>
+					<Typography variant='h4'>
 						My Goals
 					</Typography>
 					{isClicked === 0 && (
-						<Button className='download-btn margin-left1' color='primary'>
+						<Button className='download-btn ' color='primary'>
 							<GoalIcon />
 						</Button>
 					)}
 					{isClicked > 0 && (
-						<Button className='clear-filter-btn margin-left1' color='primary' onClick={clearFilter}>
+						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
 							Clear Filter
 						</Button>
 					)}
 				</div>
 			</div>
-		</Fragment>
+		</Fragment >
 	);
 }

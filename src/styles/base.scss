@@ -946,16 +946,3 @@ z-index: 9999 !important;
       }
     }
 }
-
-.margin-bot5 {margin-bottom: .5em  !important;}
-.margin-bot15 {margin-bottom: 1.5em  !important;}
-.margin-left1 {margin-left: 1em  !important;}
-
-
-.flex {
-    @include flex;
-    align-items: center;
-}
-.font-weight-300 {
-    font-weight: 300 !important;
-}

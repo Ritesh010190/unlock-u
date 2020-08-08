@@ -7,8 +7,8 @@ export default function Dashboard(props) {
 	return (
 		<Fragment>
 			<div className='dashboard-bg'>
-				<div className='my-progress margin-bot15'>
-					<Typography variant='h4' className='margin-bot15'>
+				<div className='my-progress '>
+					<Typography variant='h4' className=''>
 						My Progress
 					</Typography>
 					<Grid container spacing={3} alignItems='center'>
@@ -30,15 +30,15 @@ export default function Dashboard(props) {
 								<div className='pie-wrapper green'>
 									<div className='csspie' data-value='20'></div>
 								</div>
-								<div className='margin-left1'>
-									<Typography variant='h4' className='margin-bot5'>
+								<div className=''>
+									<Typography variant='h4' className=''>
 										On Track
 									</Typography>
 									<div className='flex'>
 										<Typography variant='body2'>
 											Objective(s)<span className='point'>1</span>
 										</Typography>
-										<Typography variant='body2' className='margin-left1'>
+										<Typography variant='body2' className=''>
 											Key Result(s)<span className='point'>1</span>
 										</Typography>
 									</div>
@@ -48,15 +48,15 @@ export default function Dashboard(props) {
 								<div className='pie-wrapper orange'>
 									<div className='csspie' data-value='20'></div>
 								</div>
-								<div className='margin-left1'>
-									<Typography variant='h4' className='margin-bot5'>
+								<div className=''>
+									<Typography variant='h4' className=''>
 										On Track
 									</Typography>
 									<div className='flex'>
 										<Typography variant='body2'>
 											Objective(s)<span className='point'>1</span>
 										</Typography>
-										<Typography variant='body2' className='margin-left1'>
+										<Typography variant='body2' className=''>
 											Key Result(s)<span className='point'>1</span>
 										</Typography>
 									</div>
@@ -68,15 +68,15 @@ export default function Dashboard(props) {
 								<div className='pie-wrapper red'>
 									<div className='csspie' data-value='20'></div>
 								</div>
-								<div className='margin-left1'>
-									<Typography variant='h4' className='margin-bot5'>
+								<div className=''>
+									<Typography variant='h4' className=''>
 										On Track
 									</Typography>
 									<div className='flex'>
 										<Typography variant='body2'>
 											Objective(s)<span className='point'>1</span>
 										</Typography>
-										<Typography variant='body2' className='margin-left1'>
+										<Typography variant='body2' className=''>
 											Key Result(s)<span className='point'>1</span>
 										</Typography>
 									</div>
@@ -86,15 +86,15 @@ export default function Dashboard(props) {
 								<div className='pie-wrapper grey'>
 									<div className='csspie' data-value='20'></div>
 								</div>
-								<div className='margin-left1'>
-									<Typography variant='h4' className='margin-bot5'>
+								<div className=''>
+									<Typography variant='h4' className=''>
 										On Track
 									</Typography>
 									<div className='flex'>
 										<Typography variant='body2'>
 											Objective(s)<span className='point'>1</span>
 										</Typography>
-										<Typography variant='body2' className='margin-left1'>
+										<Typography variant='body2' className=''>
 											Key Result(s)<span className='point'>1</span>
 										</Typography>
 									</div>

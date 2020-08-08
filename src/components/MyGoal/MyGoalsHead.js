@@ -187,7 +187,7 @@ export default function MyGoalHead(props) {
 
 					{isDashboard && (
 						<div className='global-head-info'>
-							<Typography variant='h2' className='margin-bot5'>
+							<Typography variant='h2' className=''>
 								Hey Steve
 							</Typography>
 							<Typography variant='subtitle1'>
