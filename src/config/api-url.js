@@ -22,14 +22,14 @@ export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
 export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
 export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermissiom`;
 
-
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
-export const ADD_PARENT = `${UserManagement}/Organisation/AddParent`;
-export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisation`;
+export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
+export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationById`;
 export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/UpdateOrganisation`;
-export const ADD_CHILD = `${UserManagement}/Organisation/addChild`;
+export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
+export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
 
 /** ------OkrManagement------- */
 export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
