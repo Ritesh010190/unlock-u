@@ -30,7 +30,7 @@ const propTypes = {
 const defaultProps = {
 	pan: false,
 	zoom: false,
-	zoomoutLimit: 0.5,
+	zoomoutLimit: 0.1,
 	zoominLimit: 7,
 	containerClass: 'people-chart',
 	chartClass: '',
@@ -328,6 +328,8 @@ const ChartContainer = forwardRef(
 				className={'people-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
+				onMouseDown={pan ? panStartHandler : undefined}
+				onMouseMove={pan && panning ? panHandler : undefined}
 			>
 				{/**drawLine()*/}
 				<div
@@ -335,8 +337,6 @@ const ChartContainer = forwardRef(
 					className={'orgchart ' + chartClass}
 					style={{ transform: transform, cursor: cursor }}
 					onClick={clickChartHandler}
-					onMouseDown={pan ? panStartHandler : undefined}
-					onMouseMove={pan && panning ? panHandler : undefined}
 				>
 					{ds.parent && ds.parent.length > 0 && (
 						<ul className={'parent'}>
@@ -360,7 +360,7 @@ const ChartContainer = forwardRef(
 										from={'child_2' + ds.employeeId}
 										to={'parent_1' + node.employeeId}
 										delay={true}
-										zIndex={-1}
+										zIndex={1}
 										borderWidth={2}
 										borderColor={'#3fa9fff2'}
 									/>
