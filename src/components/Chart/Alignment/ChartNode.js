@@ -28,6 +28,7 @@ const ChartNode = ({
 	changeHierarchy,
 	onClickNode,
 	childrenCollapsed,
+	getChildOrParent,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -186,7 +187,7 @@ const ChartNode = ({
 						className={`oc-edge verticalEdge bottomEdge oci ${
 							bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-up' : 'oci-chevron-down'
 						}`}
-						onClick={bottomEdgeClickHandler}
+						onClick={(e) => bottomEdgeClickHandler(e)}
 					/>
 				)}
 			</div>
@@ -204,6 +205,7 @@ const ChartNode = ({
 							changeHierarchy={changeHierarchy}
 							onClickNode={onClickNode}
 							childrenCollapsed={childrenCollapsed}
+							getChildOrParent={getChildOrParent}
 						/>
 					))}
 				</ul>

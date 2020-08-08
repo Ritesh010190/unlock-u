@@ -50,6 +50,7 @@ const ChartContainer = forwardRef(
 			onClickNode,
 			onClickChart,
 			isChildrenCollapsed,
+			getChildOrParent,
 		},
 		ref
 	) => {
@@ -232,6 +233,7 @@ const ChartContainer = forwardRef(
 								changeHierarchy={changeHierarchy}
 								onClickNode={onClickNode}
 								childrenCollapsed={isChildrenCollapsed}
+								getChildOrParent={getChildOrParent}
 							/>
 						</ul>
 					</div>

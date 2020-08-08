@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from 'react';
 import Chart from '../Chart/Alignment/ChartContainer';
 import MyNode from './Node';
@@ -9,7 +10,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 
 export default function AlignmentMap(props) {
-	const { alignResult } = props;
+	const { alignResult, getAlignmentList, getAlignmentObjectivesList } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [data, setData] = useState([]);
 	let { currentYear } = getQuarterStartEnd();
@@ -18,14 +19,38 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-		props.getAlignmentList(data);
+		getAlignmentList(data);
 	}, []);
 
 	useEffect(() => {
 		if (alignResult && alignResult.alignmentMapResponse && alignResult.alignmentMapResponse.length > 0) {
-			setData(alignResult.alignmentMapResponse);
+			updateAlignmentList(alignResult.alignmentMapResponse);
 		}
 	}, [alignResult]);
+
+	const updateAlignmentList = (arr) => {
+		const list = arr.map((item) => {
+			if (item.isAssigned && item.contributors.length > 0) {
+				item.isChild = true;
+				item.isParent = false;
+			} else if (!item.isAssigned && item.importedId !== 0) {
+				item.isChild = false;
+				item.isParent = true;
+			}
+			return item;
+		});
+		setData(list);
+	};
+
+	const getChildOrParent = (item) => {
+		const isAligned = !item.isAssigned;
+		let objId = item.goalObjectiveId;
+		if (isAligned) {
+			objId = item.importedId;
+		}
+		const data = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned};`;
+		getAlignmentObjectivesList(data);
+	};
 
 	return (
 		<div className='alignemnt-bg'>
@@ -79,6 +104,7 @@ export default function AlignmentMap(props) {
 					NodeTemplate={MyNode}
 					pan={true}
 					zoom={true}
+					getChildOrParent={getChildOrParent}
 				/>
 			)}
 		</div>
