@@ -6,7 +6,6 @@ import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
 
 export default function Dashboard(props) {
-	//   console.log(props);
 	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler } = props;
 	const { okrStatusDetails } = listOkrStatusResult;
 	const [selected, setSelected] = React.useState(-1);
@@ -30,7 +29,6 @@ export default function Dashboard(props) {
 					return {
 						value: dataValue,
 						color: `#${item.color}`,
-						style: { strokeWidth: 9 },
 					};
 				});
 			setChartData(details);
@@ -43,7 +41,7 @@ export default function Dashboard(props) {
 		filterMyGoalsHandler({});
 	};
 	const progressListItemClick = (item) => {
-		setIsClicked((prev) => (item.id === prev ? 0 : item.id));
+		setIsClicked(item.id);
 		setSelected(item.id - 1);
 		filterMyGoalsHandler(item);
 	};

@@ -16,7 +16,6 @@ import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
 import { MY_GOAL } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { ORGANIZATION_ID } from '../../config/constant';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -69,12 +68,15 @@ export default function TenureNavigation(props) {
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState([]);
-	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	if (!userDetail) {
+		history.push('/');
+	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	useEffect(() => {
-		if (!getLocalStorageItem('cycleDetail')) {
-			getCycleDetails(`organisationId=${ORGANIZATION_ID}`).then((resp) => {
+		if (!getLocalStorageItem('cycleDetail') && userDetail) {
+			getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 				if (resp.status === 200) {
 					setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 					setOrganizationCycle(resp.data.entity);

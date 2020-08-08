@@ -17,7 +17,6 @@ export const GoalModel = {
 	contributors: [],
 	myGoalsDetails: [],
 };
-export const ORGANIZATION_ID = 24; // hard code for now
 export const MaxLength = 120;
 export const Styles = {
 	twoLine: {

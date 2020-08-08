@@ -322,7 +322,6 @@ const ChartContainer = forwardRef(
 				}, 200);
 			}
 		}, [check]);
-		console.log(ref);
 		return (
 			<div
 				ref={container}

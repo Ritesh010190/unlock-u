@@ -23,7 +23,6 @@ import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getMonthDate, createUUID } from '../../config/utils';
-import { ORGANIZATION_ID } from '../../config/constant';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import LoadSkeleton from '../Common/LoadSkeleton';
@@ -46,14 +45,14 @@ export const ImportObjective = (props) => {
 		findAllCheckedValues,
 	} = props;
 	const [okrLink, setOkrLink] = useState('importObjective');
-	const { employeeId } = JSON.parse(getLocalStorageItem('userDetail'));
+	const { employeeId, organisationId } = JSON.parse(getLocalStorageItem('userDetail'));
 	const [modalOpen, setModalOpen] = useState(false);
 	const [importCycle, setImportCycle] = useState([]);
 	const [active, setActive] = useState(0);
 	const [loader, setLoader] = useState(false);
 
 	const getPreviousCycle = useCallback(() => {
-		const data = `organisationId=${ORGANIZATION_ID}&currentCycleId=${cycleId}&cycleYear=${selectedYear}`;
+		const data = `organisationId=${organisationId}&currentCycleId=${cycleId}&cycleYear=${selectedYear}`;
 		getPreviousCycleDetails(data).then((response) => {
 			if (response.status === 200) {
 				setImportCycle(response.data.entityList);

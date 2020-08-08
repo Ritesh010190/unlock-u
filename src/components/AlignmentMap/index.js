@@ -9,7 +9,6 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 
 export default function AlignmentMap(props) {
-	console.log(props);
 	const { alignResult } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [data, setData] = useState([]);
@@ -27,7 +26,6 @@ export default function AlignmentMap(props) {
 			setData(alignResult.alignmentMapResponse);
 		}
 	}, [alignResult]);
-	console.log(data);
 
 	return (
 		<div className='alignemnt-bg'>
