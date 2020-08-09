@@ -27,12 +27,7 @@ export default function Organizations(props) {
 			)}
 			{drawerProps.createType === 'addChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
 			{drawerProps.createType === 'addUser' && (
-				<AddUser
-					fetchUsers={props.fetchUsers}
-					handleDrawerClose={closeDrawer}
-					openDrawer={openDrawer}
-					{...props}
-				/>
+				<AddUser fetchUsers={props.fetchUsers} handleDrawerClose={closeDrawer} openDrawer={openDrawer} {...props} />
 			)}
 		</div>
 	);
