@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
+import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
-import LineTo, { SteppedLineTo } from 'react-lineto';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -52,6 +52,7 @@ const ChartContainer = forwardRef(
 			onClickChart,
 			isChildrenCollapsed,
 			getChildOrParent,
+			updateRoute,
 		},
 		ref
 	) => {
@@ -64,6 +65,9 @@ const ChartContainer = forwardRef(
 		const [transform, setTransform] = useState('');
 		const [panning, setPanning] = useState(false);
 		const [cursor, setCursor] = useState('default');
+		const [open, setOpen] = useState(false);
+		const [anchorEl, setAnchorEl] = useState(null);
+		const [currentOrg, setCurrentOrg] = useState({});
 
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
@@ -208,6 +212,21 @@ const ChartContainer = forwardRef(
 			},
 		}));
 
+		const handleToggle = (event, currentItem) => {
+			console.log('hiiii');
+			event.preventDefault();
+			event.stopPropagation();
+			setAnchorEl(event.target);
+			setCurrentOrg(currentItem);
+			setOpen(true);
+		};
+
+		const handleClose = (event) => {
+			setAnchorEl(null);
+
+			setOpen(false);
+		};
+
 		return (
 			<div
 				ref={container}
@@ -244,6 +263,7 @@ const ChartContainer = forwardRef(
 															multipleSelect={multipleSelect}
 															changeHierarchy={changeHierarchy}
 															onClickNode={onClickNode}
+															handleToggle={handleToggle}
 														/>
 														{/** <LineTo
 															from={'child_2' + item.goalObjectiveId}
@@ -272,8 +292,18 @@ const ChartContainer = forwardRef(
 									className={'child_2' + item.goalObjectiveId}
 									childrenCollapsed={isChildrenCollapsed}
 									getChildOrParent={getChildOrParent}
+									handleToggle={handleToggle}
 								/>
 							</ul>
+							{open && (
+								<AlignmentMenu
+									open={open}
+									handleClose={handleClose}
+									updateRoute={updateRoute}
+									anchorEl={anchorEl}
+									okr={currentOrg}
+								/>
+							)}
 						</Fragment>
 					))}
 				</div>

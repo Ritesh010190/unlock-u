@@ -52,8 +52,7 @@
     position: relative;
     padding: 3px;
     border: 2px dashed transparent;
-    margin-bottom: 20px;
-    margin-top: 50px;
+    margin-top: 30px;
   }
 
   .orgchart ul li .oc-node.allowedDrop {
@@ -68,10 +67,10 @@
   .orgchart>ul>li>ul li>.oc-node::before {
     content: "";
     position: absolute;
-    top: -60px;
+    top: -41px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 50px;
+    height: 30px;
     background-color: #3fa9fff2;
   }
 
@@ -88,10 +87,10 @@
   .orgchart ul li .oc-node:not(:only-child)::after {
     content: "";
     position: absolute;
-    bottom: -60px;
+    bottom: -30px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 50px;
+    height: 30px;
     background-color: #3fa9fff2;
   }
 

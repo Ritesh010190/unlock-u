@@ -26,6 +26,7 @@ export default function PeopleMenu(props) {
 			anchorEl={anchorEl}
 			transition
 			placement='bottom-end'
+			style={{ zIndex: 10 }}
 		>
 			{({ TransitionProps }) => (
 				<Grow {...TransitionProps}>
