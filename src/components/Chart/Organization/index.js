@@ -26,7 +26,7 @@ const propTypes = {
 const defaultProps = {
 	pan: false,
 	zoom: false,
-	zoomoutLimit: 0.5,
+	zoomoutLimit: 0.1,
 	zoominLimit: 7,
 	containerClass: 'organization-chart',
 	chartClass: '',
