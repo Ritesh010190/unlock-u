@@ -25,7 +25,7 @@ export default function Dashboard(props) {
 					const data = listOkrResult[item.code];
 					const details = Boolean(data) && data.length && data[0];
 					const okrCount = listOkrResult.okrCount;
-					const dataValue = (details.objectiveCount / okrCount) * 100;
+					const dataValue = Math.round((details.objectiveCount / okrCount) * 100);
 					return {
 						value: dataValue,
 						color: `#${item.color}`,
@@ -54,7 +54,7 @@ export default function Dashboard(props) {
 				const data = listOkrResult[item.code];
 				const details = Boolean(data) && data.length && data[0];
 				const okrCount = listOkrResult.okrCount;
-				const dataValue = (details.objectiveCount / okrCount) * 100;
+				const dataValue = Math.round((details.objectiveCount / okrCount) * 100);
 				return (
 					<div
 						className={isClicked === item.id ? 'progress-card clicked' : 'progress-card'}
