@@ -61,6 +61,8 @@ export default function AlignmentMap(props) {
 		}
 	};
 
+	console.log(data);
+
 	return (
 		<div className='alignemnt-bg'>
 			<div className='global-header'>

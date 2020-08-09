@@ -29,13 +29,16 @@ const ChartNode = ({
 	onClickNode,
 	childrenCollapsed,
 	getChildOrParent,
+	className,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
 	const [topEdgeExpanded, setTopEdgeExpanded] = useState(false);
 	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState(false);
 
-	const nodeClass = ['oc-node', isChildrenCollapsed ? 'isChildrenCollapsed' : ''].filter((item) => item).join(' ');
+	const nodeClass = ['oc-node', isChildrenCollapsed ? 'isChildrenCollapsed' : '', className]
+		.filter((item) => item)
+		.join(' ');
 
 	const addArrows = (e) => {
 		const node = e.target.closest('li');
