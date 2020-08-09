@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
 import './ChartContainer.scss';
+import LineTo, { SteppedLineTo } from 'react-lineto';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -216,28 +217,66 @@ const ChartContainer = forwardRef(
 				onMouseDown={pan ? panStartHandler : undefined}
 				onMouseMove={pan && panning ? panHandler : undefined}
 			>
-				{ds.map((item) => (
-					<div
-						ref={chart}
-						className={'orgchart ' + chartClass}
-						style={{ transform: transform, cursor: cursor }}
-						onClick={clickChartHandler}
-					>
-						<ul>
-							<ChartNode
-								datasource={attachRel(item, '00')}
-								NodeTemplate={NodeTemplate}
-								draggable={draggable}
-								collapsible={collapsible}
-								multipleSelect={multipleSelect}
-								changeHierarchy={changeHierarchy}
-								onClickNode={onClickNode}
-								childrenCollapsed={isChildrenCollapsed}
-								getChildOrParent={getChildOrParent}
-							/>
-						</ul>
-					</div>
-				))}
+				{' '}
+				<div
+					ref={chart}
+					className={'orgchart ' + chartClass}
+					style={{ transform: transform, cursor: cursor }}
+					onClick={clickChartHandler}
+				>
+					{ds.map((item) => (
+						<Fragment>
+							<ul>
+								<li>
+									<ul>
+										{item.parent && item.parent.length > 0 ? (
+											<Fragment>
+												{item.parent.map((node) => (
+													<Fragment>
+														<ChartNode
+															datasource={node}
+															NodeTemplate={NodeTemplate}
+															id={node.employeeId}
+															key={node.id}
+															className={'parent_1' + node.goalObjectiveId}
+															draggable={draggable}
+															collapsible={collapsible}
+															multipleSelect={multipleSelect}
+															changeHierarchy={changeHierarchy}
+															onClickNode={onClickNode}
+														/>
+														{/** <LineTo
+															from={'child_2' + item.goalObjectiveId}
+															to={'parent_1' + node.goalObjectiveId}
+															delay={true}
+															zIndex={1}
+															borderWidth={2}
+															borderColor={'#3fa9fff2'}
+														/> **/}
+													</Fragment>
+												))}
+											</Fragment>
+										) : (
+											<li></li>
+										)}
+									</ul>
+								</li>
+								<ChartNode
+									datasource={attachRel(item, '00')}
+									NodeTemplate={NodeTemplate}
+									draggable={draggable}
+									collapsible={collapsible}
+									multipleSelect={multipleSelect}
+									changeHierarchy={changeHierarchy}
+									onClickNode={onClickNode}
+									className={'child_2' + item.goalObjectiveId}
+									childrenCollapsed={isChildrenCollapsed}
+									getChildOrParent={getChildOrParent}
+								/>
+							</ul>
+						</Fragment>
+					))}
+				</div>
 			</div>
 		);
 	}
