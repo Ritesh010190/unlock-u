@@ -18,7 +18,7 @@ import { getUsersList } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../../action/search';
-import { updatePage, updateRoute } from '../../../action/common';
+import { updatePage, updateRoute, getUserById } from '../../../action/common';
 
 const mapStateToProps = (state) => {
 	return {
@@ -54,6 +54,7 @@ const mapDispatchToProps = (dispatch) =>
 			deleteOrganization,
 			uploadLogo,
 			getUsersList,
+			getUserById,
 		},
 		dispatch
 	);

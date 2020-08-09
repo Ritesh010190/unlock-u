@@ -39,10 +39,12 @@ export default function AlignmentMap(props) {
 			} else if (!item.isAssigned && item.importedId !== 0) {
 				item.isChild = false;
 				item.isParent = true;
+				if (current && current.goalObjectiveId === item.goalObjectiveId) {
+					item.parent = [...child];
+				}
 			}
 			return item;
 		});
-		console.log(list);
 		setData(list);
 	};
 
@@ -55,14 +57,7 @@ export default function AlignmentMap(props) {
 		const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
 		const response = await getAlignmentObjectivesList(param);
 		if (response.data && response.data.entity) {
-			if (item.isParent) {
-				let filterData = data.filter((dt) => dt.goalObjectiveId !== item.goalObjectiveId);
-				filterData = [...filterData, ...response.data.entity];
-				setData(filterData);
-				updateAlignmentList(filterData, response.data.entity, item);
-			} else {
-				updateAlignmentList(data, item, response.data.entity);
-			}
+			updateAlignmentList(data, item, response.data.entity);
 		}
 	};
 
@@ -95,7 +90,6 @@ export default function AlignmentMap(props) {
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button>
-
 					<Button color='primary' className='add-btn'>
 						<AddIconWhite />
 					</Button>
