@@ -4,7 +4,7 @@ import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
 import './ChartContainer.scss';
-import { SteppedLineTo } from 'react-lineto';
+import LineTo, { SteppedLineTo } from 'react-lineto';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -217,43 +217,50 @@ const ChartContainer = forwardRef(
 				onMouseDown={pan ? panStartHandler : undefined}
 				onMouseMove={pan && panning ? panHandler : undefined}
 			>
-				{ds.map((item) => (
-					<Fragment>
-						<div
-							ref={chart}
-							className={'orgchart ' + chartClass}
-							style={{ transform: transform, cursor: cursor }}
-							onClick={clickChartHandler}
-						>
-							{item.parent && item.parent.length > 0 && (
-								<ul className={'parent'}>
-									{item.parent.map((node) => (
-										<Fragment>
-											<ChartNode
-												datasource={node}
-												NodeTemplate={NodeTemplate}
-												id={node.employeeId}
-												key={node.id}
-												className={'parent_1' + node.goalObjectiveId}
-												draggable={draggable}
-												collapsible={collapsible}
-												multipleSelect={multipleSelect}
-												changeHierarchy={changeHierarchy}
-												onClickNode={onClickNode}
-											/>
-											<SteppedLineTo
-												from={'child_2' + item.goalObjectiveId}
-												to={'parent_1' + node.goalObjectiveId}
-												delay={true}
-												zIndex={1}
-												borderWidth={2}
-												borderColor={'#3fa9fff2'}
-											/>
-										</Fragment>
-									))}
-								</ul>
-							)}
+				{' '}
+				<div
+					ref={chart}
+					className={'orgchart ' + chartClass}
+					style={{ transform: transform, cursor: cursor }}
+					onClick={clickChartHandler}
+				>
+					{ds.map((item) => (
+						<Fragment>
 							<ul>
+								<li>
+									<ul>
+										{item.parent && item.parent.length > 0 ? (
+											<Fragment>
+												{item.parent.map((node) => (
+													<Fragment>
+														<ChartNode
+															datasource={node}
+															NodeTemplate={NodeTemplate}
+															id={node.employeeId}
+															key={node.id}
+															className={'parent_1' + node.goalObjectiveId}
+															draggable={draggable}
+															collapsible={collapsible}
+															multipleSelect={multipleSelect}
+															changeHierarchy={changeHierarchy}
+															onClickNode={onClickNode}
+														/>
+														{/** <LineTo
+															from={'child_2' + item.goalObjectiveId}
+															to={'parent_1' + node.goalObjectiveId}
+															delay={true}
+															zIndex={1}
+															borderWidth={2}
+															borderColor={'#3fa9fff2'}
+														/> **/}
+													</Fragment>
+												))}
+											</Fragment>
+										) : (
+											<li></li>
+										)}
+									</ul>
+								</li>
 								<ChartNode
 									datasource={attachRel(item, '00')}
 									NodeTemplate={NodeTemplate}
@@ -267,9 +274,9 @@ const ChartContainer = forwardRef(
 									getChildOrParent={getChildOrParent}
 								/>
 							</ul>
-						</div>
-					</Fragment>
-				))}
+						</Fragment>
+					))}
+				</div>
 			</div>
 		);
 	}
