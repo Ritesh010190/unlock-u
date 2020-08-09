@@ -18,6 +18,7 @@ $csspieheight: 64px;
 .okr-progress-area{
   @include flex;
   align-items: center;
+  padding-bottom:2em;
   .donut-chart-dashboard{
     max-width: 17em;
   }
@@ -177,4 +178,15 @@ $csspieheight: 64px;
   50% {  box-shadow: 0px 0px 18px 0px rgba(255, 255, 255, 0.75);}
   75%{  box-shadow: 0px 0px 16px 0px rgba(255, 255, 255, 0.75);}
   100%{  box-shadow: 0px 0px 14px 0px rgba(255, 255, 255, 0.75);}
+}
+
+
+.dashboard-my-goals{
+  .my-gaol-title{
+    @include flex;
+    align-items: center;
+    .home-title{
+      margin-right: 0.5em;
+    }
+  }
 }

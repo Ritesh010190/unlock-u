@@ -114,9 +114,9 @@ export default function Dashboard(props) {
 					</Fragment>
 				)}
 			</div>
-			<div className=''>
-				<div className='flex '>
-					<Typography variant='h4'>
+			<div className='dashboard-my-goals'>
+				<div className="my-gaol-title">
+					<Typography variant='h4' className="home-title">
 						My Goals
 					</Typography>
 					{isClicked === 0 && (
