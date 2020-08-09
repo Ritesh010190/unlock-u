@@ -1,0 +1,17 @@
+@import "../styles/base.scss";
+
+.create-org-area{
+    .okr-drawer-content{
+        .okr-form-fields{
+            .due-date{
+                .MuiFormLabel-root{
+                    padding-bottom:0.75em;
+                    display:block;
+                }
+                .MuiFormControl-root{
+                    display:block;
+                }
+            } 
+        } 
+    } 
+} 
