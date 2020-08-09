@@ -15,6 +15,7 @@ export default function Users(props) {
 	};
 
 	useEffect(() => {
+		props.getMasterData();
 		fetchOrganization();
 		fetchUsers();
 	}, [props.history.location]);
@@ -102,6 +103,7 @@ export default function Users(props) {
 				drawer={drawer}
 				userDetail={userDetail}
 				organizationList={organizationList}
+				roleList={props.listMasterDataResult.roleMasterDetails}
 				{...props}
 			/>
 

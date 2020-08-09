@@ -480,11 +480,7 @@ export default function MyGoal(props) {
 	const filterMyGoalsHandler = (item) => {
 		const { id } = item;
 		const originList = [...props.listOkrResult.myGoalOkrResponses];
-<<<<<<< HEAD
-		if (id === previousClicked) {
-=======
 		if (!id || id === previousClicked) {
->>>>>>> e825650a451d22dc53081ce38883ef5dbd6430b9
 			setPreviousClicked(0);
 			setMyGoalList(originList);
 		} else {

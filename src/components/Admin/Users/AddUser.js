@@ -20,7 +20,6 @@ import GlobalSearch from '../../Common/GlobalSearch';
 
 export const AddUser = (props) => {
 	const { addUsersStatus, handleDrawerClose, organizationList } = props;
-	console.log('organizationList', organizationList)
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
