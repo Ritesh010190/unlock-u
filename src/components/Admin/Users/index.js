@@ -158,12 +158,11 @@ export default function Users(props) {
 										{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
 											<Avatar src={user.reportingToImagePath} />
 										) : user && user.reportingToFirstName ? (
-											<Avatar></Avatar>
-											// <Avatar>{getUserName({user.reportingToFirstName, user.reportingToLastName})}</Avatar>
+											<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
 										) : (
 											<Avatar></Avatar>
 										)}
-										<Typography>{user.reportingToName}</Typography>
+										<Typography>{user.reportingToFirstName} {user.reportingToLastName}</Typography>
 										<Typography>{user.reportingToDesignation}</Typography>
 									</ListItem>
 									<ListItem className='4'>
