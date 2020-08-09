@@ -1,11 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem, Button } from '@material-ui/core';
+import { Typography, List, ListItem, Button, Avatar } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
+import { getUserName } from '../../../config/utils';
 
 export default function Users(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -139,6 +140,13 @@ export default function Users(props) {
 							<div className='okr-listing-content'>
 								<List component='ul'>
 									<ListItem className='1'>
+										{user && user.imagePath && user.imagePath.trim() !== '' ? (
+											<Avatar src={user.imagePath} />
+										) : user && user.firstName ? (
+											<Avatar>{getUserName(user)}</Avatar>
+										) : (
+											<Avatar></Avatar>
+										)}
 										<Typography>{user.firstName} {user.lastName}</Typography>
 										<Typography>{user.designation}</Typography>
 										<Typography>{user.emailId}</Typography>
@@ -147,6 +155,14 @@ export default function Users(props) {
 										<Typography>{user.employeeCode}</Typography>
 									</ListItem>
 									<ListItem className='3'>
+										{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
+											<Avatar src={user.reportingToImagePath} />
+										) : user && user.reportingToFirstName ? (
+											<Avatar></Avatar>
+											// <Avatar>{getUserName({user.reportingToFirstName, user.reportingToLastName})}</Avatar>
+										) : (
+											<Avatar></Avatar>
+										)}
 										<Typography>{user.reportingToName}</Typography>
 										<Typography>{user.reportingToDesignation}</Typography>
 									</ListItem>

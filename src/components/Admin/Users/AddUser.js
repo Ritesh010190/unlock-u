@@ -19,10 +19,11 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 
 export const AddUser = (props) => {
-	const { addUsersStatus, handleDrawerClose, organizationList } = props;
+	const { addUsersStatus, handleDrawerClose, updateStatus, organizationList, roleList } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
+	const [checkSaveType, setCheckSaveType] = useState(1);
 	const staticData = {
 		firstName: "",
 		lastName: "",
@@ -36,7 +37,11 @@ export const AddUser = (props) => {
 	};
 
 	const onSelectedUser = (selected) => {
-		setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
+		if (selected.length > 0) {
+			setFormData({ ...formData, reportingTo: selected[0].employeeCode, selectedUser: selected });
+		} else {
+			setFormData({ ...formData, reportingTo: "" });
+		}
 	};
 
 	const [formData, setFormData] = useState(staticData);
@@ -74,16 +79,41 @@ export const AddUser = (props) => {
 		return true;
 	};
 
+	const deleteJsonKey = (data) => {
+		delete data['selectedUser'];
+		return data;
+	};
 	const submitRequest = (e, type) => {
+		console.log('formData', formData);
 		e.preventDefault();
 		setIsFormSubmit(true);
 		let data = formData;
+		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
-			//setCheckSaveType(type);
+			setCheckSaveType(type);
 			props.addUsers(data);
 		}
 	};
+
+	const resetData = () => {
+		setIsFormSubmit(false);
+		setFormData(staticData);
+	};
+	useEffect(() => {
+		if (addUsersStatus === 'success' || addUsersStatus === 'error') {
+			setLoader(false);
+			if (checkSaveType === 2) {
+				handleDrawerClose('', addUsersStatus);
+			}
+			if (addUsersStatus === 'success') {
+				resetData();
+			} else {
+				updateStatus();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [addUsersStatus]);
 
 	const handleChange = (e, name) => {
 		e.preventDefault();
@@ -215,8 +245,8 @@ export const AddUser = (props) => {
 													}}
 												>
 													{
-														organizationList.map((org) => (
-															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+														roleList.map((role) => (
+															<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
 														))
 													}
 												</Select>

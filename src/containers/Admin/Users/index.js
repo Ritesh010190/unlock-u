@@ -3,6 +3,7 @@ import Users from '../../../components/Admin/Users';
 import {
 	getUsersList,
 	addUsers,
+	editUsers,
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -27,6 +28,10 @@ const mapStateToProps = (state) => {
 		addUsersSuccess: state.usersReducer.addUsersSuccess,
 		addUsersPending: state.usersReducer.addUsersPending,
 		addUsersError: state.usersReducer.addUsersError,
+
+		editUsersSuccess: state.usersReducer.editUsersSuccess,
+		editUsersPending: state.usersReducer.editUsersPending,
+		editUsersError: state.usersReducer.editUsersError,
 	};
 };
 
@@ -35,6 +40,7 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			getUsersList,
 			addUsers,
+			editUsers,
 			searchEmployee,
 			updatePage,
 			updateRoute,
