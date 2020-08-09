@@ -6,9 +6,19 @@ import {
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
+import { searchEmployee } from '../../../action/search';
+import { updatePage, updateRoute, getMasterData } from '../../../action/common';
+import {
+	getOrgList,
+} from '../../../action/organization';
 
 const mapStateToProps = (state) => {
 	return {
+		listMasterDataPending: state.commonReducer.listMasterDataPending,
+		listMasterDataSuccess: state.commonReducer.listMasterDataSuccess,
+		listMasterDataError: state.commonReducer.listMasterDataError,
+		listMasterDataResult: state.commonReducer.listMasterDataResult,
+
 		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersResult: state.usersReducer.listUsersResult,
 		listUsersSuccess: state.usersReducer.listUsersSuccess,
@@ -25,6 +35,11 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			getUsersList,
 			addUsers,
+			searchEmployee,
+			updatePage,
+			updateRoute,
+			getOrgList,
+			getMasterData,
 		},
 		dispatch
 	);

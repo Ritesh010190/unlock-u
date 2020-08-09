@@ -7,24 +7,20 @@ import {
 	FormControl,
 	TextField,
 	InputLabel,
-	ButtonGroup,
 	Button,
 	Select,
 	MenuItem,
-	Link,
-	FormControlLabel,
-	Checkbox,
 } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getQuarterStartEnd } from '../../../config/utils';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import GlobalSearch from '../../Common/GlobalSearch';
 
 export const AddUser = (props) => {
-	const { addUsersStatus, handleDrawerClose } = props;
+	const { addUsersStatus, handleDrawerClose, organizationList } = props;
+	console.log('organizationList', organizationList)
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -37,6 +33,11 @@ export const AddUser = (props) => {
 		roleId: 0,
 		organizationId: 0,
 		reportingTo: "",
+		selectedUser: []
+	};
+
+	const onSelectedUser = (selected) => {
+		setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
 	};
 
 	const [formData, setFormData] = useState(staticData);
@@ -60,20 +61,6 @@ export const AddUser = (props) => {
 			return false;
 		}
 		return true;
-	};
-	const handleChange = (e, name) => {
-		e.preventDefault();
-		const { target } = e;
-
-		if (name === 'firstName' && !checkWordCounter(target.value)) {
-			return false;
-		} else if (name === 'lastName' && !checkWordCounter(target.value)) {
-			return false;
-		} else if (name === 'emailId' && !checkWordCounter(target.value)) {
-			return false;
-		} else {
-			setFormData({ ...formData, [name]: target.value });
-		}
 	};
 
 	const checkValidation = () => {
@@ -99,10 +86,19 @@ export const AddUser = (props) => {
 		}
 	};
 
-	const [age, setAge] = useState('');
+	const handleChange = (e, name) => {
+		e.preventDefault();
+		const { target } = e;
 
-	const handleRoleChange = (event) => {
-		setAge(event.target.value);
+		if (name === 'firstName' && !checkWordCounter(target.value)) {
+			return false;
+		} else if (name === 'lastName' && !checkWordCounter(target.value)) {
+			return false;
+		} else if (name === 'emailId' && !checkWordCounter(target.value)) {
+			return false;
+		} else {
+			setFormData({ ...formData, [name]: target.value });
+		}
 	};
 
 	return (
@@ -205,8 +201,8 @@ export const AddUser = (props) => {
 												<Select
 													labelId="demo-simple-select-label"
 													id="demo-simple-select"
-													value={age}
-													onChange={handleRoleChange}
+													value={formData.roleId}
+													onChange={(e) => handleChange(e, 'roleId')}
 													MenuProps={{
 														anchorOrigin: {
 															vertical: "bottom",
@@ -219,10 +215,54 @@ export const AddUser = (props) => {
 														getContentAnchorEl: null
 													}}
 												>
-													<MenuItem value={10}>Ten</MenuItem>
-													<MenuItem value={20}>Twenty</MenuItem>
-													<MenuItem value={30}>Thirty</MenuItem>
+													{
+														organizationList.map((org) => (
+															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+														))
+													}
 												</Select>
+											</FormControl>
+										</div>
+										
+										<div className='users-fields'>
+											<FormControl className="users-fields-col2 role-name">
+												<InputLabel id="demo-simple-select-label">Organization</InputLabel>
+												<Select
+													labelId="demo-simple-select-label"
+													id="demo-simple-select"
+													value={formData.organizationId}
+													onChange={(e) => handleChange(e, 'organizationId')}
+													MenuProps={{
+														anchorOrigin: {
+															vertical: "bottom",
+															horizontal: "left"
+														},
+														transformOrigin: {
+															vertical: "top",
+															horizontal: "left"
+														},
+														getContentAnchorEl: null
+													}}
+												>
+													{
+														organizationList.map((org) => (
+															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+														))
+													}
+												</Select>
+											</FormControl>
+										</div>
+										<div className='users-fields'>
+											<FormControl className='feedback-employee-search' variant='outlined'>
+												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
+												<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+												{!formData.selectedUser && formData.submit ? (
+													<Typography variant='caption' color='error'>
+														{'Please select employee'}
+													</Typography>
+												) : (
+													''
+												)}
 											</FormControl>
 										</div>
 

@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem } from '@material-ui/core';
+import { Typography, List, ListItem, Button } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -15,11 +15,12 @@ export default function Users(props) {
 	};
 
 	useEffect(() => {
+		fetchOrganization();
 		fetchUsers();
 	}, [props.history.location]);
 
 	const fetchUsers = () => {
-		props.getUsersList('');
+		props.getUsersList('pageIndex=1&pageSize=20');
 	}
 
 
@@ -53,6 +54,16 @@ export default function Users(props) {
 			editUser: false,
 		});
 	};
+
+	const handleMenuClick = (e, type, userDetail) => {
+		alert(type);
+		console.log(userDetail)
+        if (type === 'editUser') {
+            openDrawer(e, type, userDetail);
+        } else if (type === 'lockOkr') {
+
+        }
+    }
 	const openDrawer = (e, type, userDetail={}) => {
 		closePopup();
 		if (type === 'createUser') {
@@ -66,8 +77,21 @@ export default function Users(props) {
 				createUser: false,
 				editUser: true,
 			});
+			console.log(drawer, userDetail)
 		}
 	};
+
+	const [organizationList, setOrganizationList] = useState({});
+	const fetchOrganization = () => {
+		props.getOrgList()
+			.then((response) => {
+				if (response.status === 200) {
+					if (response.data && response.data.entityList) {
+						setOrganizationList(response.data.entityList);
+					}
+				}
+			});
+	}
 
 	return (
 		<Fragment>
@@ -77,10 +101,11 @@ export default function Users(props) {
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
 				userDetail={userDetail}
+				organizationList={organizationList}
 				{...props}
 			/>
 
-			{props.listUsersResult && props.listUsersResult.length > 0 && (
+			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
 				<div className='okr-listing-head'>
 					<List component='ul'>
 						<ListItem className='1'>
@@ -106,9 +131,9 @@ export default function Users(props) {
 			)}
 
 			<div className='inner-wrapper' id='custom-scroll'>
-				{props.listUsersResult && props.listUsersResult.length > 0 ? (
+				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='my-goal-content-area'>
-						{props.listUsersResult.map((user) => (
+						{props.listUsersResult.records.map((user) => (
 							<div className='okr-listing-content'>
 								<List component='ul'>
 									<ListItem className='1'>
@@ -131,8 +156,9 @@ export default function Users(props) {
 											<Typography>{role.roleName}</Typography>
 										))}
 									</ListItem>
-									<ListItem className='okr-col7' onClick={(e) => openDrawer(e, 'editUser', user)}>
-										<Typography>Edit User</Typography>
+									<ListItem className='okr-col7'>
+										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>Edit</Button>
+										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
 									</ListItem>
 								</List>
 							</div>
@@ -146,8 +172,8 @@ export default function Users(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 
 			{modalProps.open && (
