@@ -43,6 +43,7 @@ export const AddRole = (props) => {
 			handleDrawerClose('', addRolesStatus);
 		}
 	};
+	
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -50,6 +51,7 @@ export const AddRole = (props) => {
 		}
 		setModalOpen(false);
 	};
+
 	const onSelectedUser = (selected) => {
 		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {

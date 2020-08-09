@@ -162,6 +162,7 @@ export default function MyGoalHead(props) {
 			importObjective: false,
 		});
 	};
+	const user = props.userDetail;
 
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 

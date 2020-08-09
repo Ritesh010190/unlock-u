@@ -127,6 +127,10 @@ export const FETCH_USERS_FAILED = 'FETCH_USERS_FAILED';
 export const ADD_USERS_PENDING = 'ADD_USERS_PENDING';
 export const ADD_USERS_SUCCESS = 'ADD_USERS_SUCCESS';
 export const ADD_USERS_FAILED = 'ADD_USERS_FAILED';
+
+export const EDIT_USERS_PENDING = 'EDIT_USERS_PENDING';
+export const EDIT_USERS_SUCCESS = 'EDIT_USERS_SUCCESS';
+export const EDIT_USERS_FAILED = 'EDIT_USERS_FAILED';
 /**========================== Users END ================================**/
 
 /**======================= PEOPLE ======================================= */

@@ -80,7 +80,7 @@ export default function Dashboard(props) {
 
 	return (
 		<Fragment>
-			<div className='my-progress  '>
+			<div className='my-progress'>
 				<Typography variant='h4' className="home-title">
 					My Progress
 				</Typography>
@@ -92,11 +92,11 @@ export default function Dashboard(props) {
 									lineWidth={20}
 									data={chartData}
 									labelStyle={{ ...defaultLabelStyle }}
-									style={{ position: 'relative' }}
-									paddingAngle={4}
+									style={{ position: 'relative', overflow: 'visible' }}
+									paddingAngle={1}
 									animate
-									segmentsStyle={{ cursor: 'pointer' }}
-								//segmentsShift={(index) => (index === selected ? 6 : 1)}
+									segmentsStyle={(index) => (index === selected ? 6 : 0)}
+									segmentsShift={(index) => (index === selected ? 6 : 0)}
 								>
 									<circle cx='50' cy='50' r='35%' fill='white' />
 									<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
@@ -114,9 +114,9 @@ export default function Dashboard(props) {
 					</Fragment>
 				)}
 			</div>
-			<div className=''>
-				<div className='flex '>
-					<Typography variant='h4'>
+			<div className='dashboard-my-goals'>
+				<div className="my-gaol-title">
+					<Typography variant='h4' className="home-title">
 						My Goals
 					</Typography>
 					{isClicked === 0 && (

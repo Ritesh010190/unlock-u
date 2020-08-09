@@ -1,6 +1,6 @@
 @import "../styles/base.scss";
 
-$csspieheight: 50px;
+$csspieheight: 64px;
 
 // Browser Prefixes
 @mixin transform($transforms) {
@@ -9,12 +9,6 @@ $csspieheight: 50px;
 	-ms-transform: $transforms;
 	transform: $transforms;
 }
-
-// Rotate
-// @mixin rotate ($deg) { 
-// 	@include transform(rotate(#{$deg}deg));
-// }
-
 .my-progress{
   .home-title{
     font-weight: 300;
@@ -24,6 +18,7 @@ $csspieheight: 50px;
 .okr-progress-area{
   @include flex;
   align-items: center;
+  padding-bottom:2em;
   .donut-chart-dashboard{
     max-width: 17em;
   }
@@ -36,27 +31,41 @@ $csspieheight: 50px;
   .progress-card{
     flex: 0 0 22em;
     margin: 0.5em 0.5em 0.5em 0;
-    padding: 0.75em;
+    padding: 0.5em;
     border-radius: 0.875em;
     @include flex;
+    align-items:center;
     @include transition;
     &:hover{
       background: $backgroundColor1;
       box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
       @include border-radius(6px);
       .pie-wrapper{
-        background: $backgroundColor1;   
+        &:after{
+          background: $backgroundColor1;
+        }
       }
     }
     .pie-wrapper {
-      height: 50px;
-      width: 50px;
-      position: relative;
-      background: $backgroundColor2;
+      height: 64px;
+      width: 64px;
+      position: relative;      
       @include border-radius($csspieheight / 2);
-      border: 2px solid #DAE0EA;
-      margin-right: 1em;
+      margin-right: 0.5em;
       @include transition;
+      &:after{
+        width: 50px;
+        height:50px;
+        position: absolute;
+        left:50%;
+        top:50%;
+        transform:translate(-50%,-50%);
+        background: $backgroundColor2;
+        border: 2px solid #DAE0EA;
+        content:'';
+        border-radius: 100%;
+        z-index:0;
+      }
     }
     .progress-card-content{
       .okr-details{
@@ -91,6 +100,7 @@ $csspieheight: 50px;
   height: $csspieheight;
   overflow: hidden;
   transform-origin: left center;
+  z-index: 1;
 
   //the visible part of the pie
   &:BEFORE {
@@ -105,8 +115,25 @@ $csspieheight: 50px;
  }
 
 //add color to pie pieces
-.csspie:BEFORE,.csspie:AFTER {
-  background-color: #FD1579;
+.notStarted {
+  .csspie:BEFORE,.csspie:AFTER {
+    background-color: $color2;
+  }
+}
+.atRisk {
+  .csspie:BEFORE,.csspie:AFTER {
+    background-color: $backgroundColor6;
+  }
+}
+.lagging {
+  .csspie:BEFORE,.csspie:AFTER {
+    background-color: $backgroundColor7;
+  }
+}
+.onTrack {
+  .csspie:BEFORE,.csspie:AFTER {
+    background-color: $backgroundColor8;
+  }
 }
 
 //rotate the amount of the pie that's showing
@@ -151,4 +178,15 @@ $csspieheight: 50px;
   50% {  box-shadow: 0px 0px 18px 0px rgba(255, 255, 255, 0.75);}
   75%{  box-shadow: 0px 0px 16px 0px rgba(255, 255, 255, 0.75);}
   100%{  box-shadow: 0px 0px 14px 0px rgba(255, 255, 255, 0.75);}
+}
+
+
+.dashboard-my-goals{
+  .my-gaol-title{
+    @include flex;
+    align-items: center;
+    .home-title{
+      margin-right: 0.5em;
+    }
+  }
 }
