@@ -1,0 +1,72 @@
+@import "../styles/base.scss";
+
+.create-org-area{
+    .okr-drawer-content{
+        .okr-form-fields{
+            .due-date{
+                .MuiFormLabel-root{
+                    padding-bottom:0.75em;
+                    display:block;
+                }
+                .MuiFormControl-root{
+                    display:block;
+                }
+            }
+            .okr-form-action{
+                padding-top: 0;
+            }
+            .MuiRadio-colorSecondary{
+                &.Mui-checked{
+                    color:$color1;
+                    &:hover{
+                        background: rgba(56,163,250,0.04);
+                    }
+                } 
+            }
+        } 
+    }
+    .upload-wrapper{        
+        .upload-logo{
+            position: relative;
+            margin: 0.5em 0;
+            @include flex;
+        }
+        .file-btn{
+            min-width:8em;
+            height:2.42em;
+            background-color: $color2Light1;
+            border: 1px solid $color2Light1;
+            color: $color3;
+            border-radius: 3em;
+            font-size: $textSize2;
+            font-weight:300;
+        }
+        input[type='file'] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+        }
+        .file-path-wrapper{
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+            li{
+                padding: 0.25em 0.5em 0.25em 1em;
+                background: #ffffff;
+                width: auto;
+                border-radius: 40px;
+                overflow: hidden;
+                margin: 0 0 0 0.5em;
+                display: flex;
+                border: 1px solid $color2Light1;
+                button{
+                    margin-left: 0.2em;
+                    padding: 0;
+                    min-width: auto;
+                    border-radius: 100%;
+                }
+            }
+        }
+    }
+} 
