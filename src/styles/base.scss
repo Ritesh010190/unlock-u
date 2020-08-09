@@ -21,10 +21,9 @@ $backgroundColor3: #E1F1FE;
 $backgroundColor4: #FFE3E3;
 $backgroundColor5: #EEEEEE;
 $backgroundColor6: #FA0000;
-$backgroundColor7: #FF9C07;
-$backgroundColor8: #09CC8C;
-$fontFamily: 'Roboto',
-sans-serif;
+$backgroundColor7: #FF9401;
+$backgroundColor8: #60A917;
+$fontFamily: 'Roboto',sans-serif;
 $fontWeight: normal;
 $fullWidth: 100%;
 $headerHeight: 64px;
@@ -51,6 +50,13 @@ $textSize3: 16px;
 @mixin flex {
     display: -webkit-flex;
     display: flex;
+}
+
+@mixin transition {
+    transition: all ease-in-out 0.25s;
+    -webkit-transition: all ease-in-out 0.25s;
+    -moz-transition: all ease-in-out 0.25s;
+    -o-transition: all ease-in-out 0.25s;
 }
 
 input {
@@ -232,7 +238,7 @@ body {
             background: $color1;
             color: $backgroundColor1;
             box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
-            transition: all ease-in-out 0.25s;
+            @include transition
         }
         &.Mui-disabled {
             background-color: rgba(0, 0, 0, 0.12);
@@ -557,12 +563,12 @@ z-index: 9999 !important;
 @mixin global-header {    
   justify-content: flex-end;
   align-items: flex-start;
-  min-height:9em;
   padding: 0 3%;
 }
 .no-data-header{
   @include flex;
   @include global-header;
+  min-height:9em;
   .add-btn{
       &::after{
           content: 'Create Objectives';
@@ -584,7 +590,6 @@ z-index: 9999 !important;
 .global-header{
   @include flex;
   @include global-header;
-  min-height:8em;
   justify-content: space-between;
 }
 .global-head-info{
@@ -945,17 +950,4 @@ z-index: 9999 !important;
         }
       }
     }
-}
-
-.margin-bot5 {margin-bottom: .5em  !important;}
-.margin-bot15 {margin-bottom: 1.5em  !important;}
-.margin-left1 {margin-left: 1em  !important;}
-
-
-.flex {
-    @include flex;
-    align-items: center;
-}
-.font-weight-300 {
-    font-weight: 300 !important;
 }

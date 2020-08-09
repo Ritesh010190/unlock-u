@@ -1,8 +1,5 @@
 import * as actionTypes from './actionTypes';
-import {
-	getUsersListApi,
-	addUsersAPI,
-} from '../services/UsersService';
+import { getUsersListApi, addUsersAPI, editUsersAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -67,3 +64,31 @@ export const addUsers = (data) => {
 	};
 };
 
+const editUsersPending = () => ({
+	type: actionTypes.EDIT_USERS_PENDING,
+});
+const editUsersCompleted = (payload) => ({
+	type: actionTypes.EDIT_USERS_SUCCESS,
+	payload,
+});
+const editUsersFailed = (error) => ({
+	type: actionTypes.EDIT_USERS_FAILED,
+	error,
+});
+
+export const editUsers = (data) => {
+	return (dispatch) => {
+		dispatch(editUsersPending());
+		return editUsersAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(editUsersCompleted(response.data));
+				} else {
+					dispatch(editUsersFailed('failed'));
+				}
+			})
+			.catch(() => {
+				dispatch(editUsersFailed('failed'));
+			});
+	};
+};

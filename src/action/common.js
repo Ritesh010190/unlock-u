@@ -1,5 +1,10 @@
 import * as actionTypes from './actionTypes';
-import { getCycleDetailsApi, getPreviousCycleDetailsApi, getMasterDataApi } from '../services/CommonService';
+import {
+	getCycleDetailsApi,
+	getPreviousCycleDetailsApi,
+	getMasterDataApi,
+	getUsersByIdAPI,
+} from '../services/CommonService';
 
 /**
  * renders loader on screen on update of props
@@ -72,5 +77,11 @@ export const getMasterData = (data) => {
 			.catch((error) => {
 				dispatch(fetchMasterDataFailed(error));
 			});
+	};
+};
+
+export const getUserById = (data) => {
+	return () => {
+		return getUsersByIdAPI(data);
 	};
 };

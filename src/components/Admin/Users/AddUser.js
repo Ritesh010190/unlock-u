@@ -7,27 +7,23 @@ import {
 	FormControl,
 	TextField,
 	InputLabel,
-	ButtonGroup,
 	Button,
 	Select,
 	MenuItem,
-	Link,
-	FormControlLabel,
-	Checkbox,
 } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getQuarterStartEnd } from '../../../config/utils';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import GlobalSearch from '../../Common/GlobalSearch';
 
 export const AddUser = (props) => {
-	const { addUsersStatus, handleDrawerClose } = props;
+	const { addUsersStatus, handleDrawerClose, updateStatus, organizationList, roleList } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
+	const [checkSaveType, setCheckSaveType] = useState(1);
 	const staticData = {
 		firstName: "",
 		lastName: "",
@@ -37,6 +33,15 @@ export const AddUser = (props) => {
 		roleId: 0,
 		organizationId: 0,
 		reportingTo: "",
+		selectedUser: []
+	};
+
+	const onSelectedUser = (selected) => {
+		if (selected.length > 0) {
+			setFormData({ ...formData, reportingTo: selected[0].employeeCode, selectedUser: selected });
+		} else {
+			setFormData({ ...formData, reportingTo: "" });
+		}
 	};
 
 	const [formData, setFormData] = useState(staticData);
@@ -61,20 +66,6 @@ export const AddUser = (props) => {
 		}
 		return true;
 	};
-	const handleChange = (e, name) => {
-		e.preventDefault();
-		const { target } = e;
-
-		if (name === 'firstName' && !checkWordCounter(target.value)) {
-			return false;
-		} else if (name === 'lastName' && !checkWordCounter(target.value)) {
-			return false;
-		} else if (name === 'emailId' && !checkWordCounter(target.value)) {
-			return false;
-		} else {
-			setFormData({ ...formData, [name]: target.value });
-		}
-	};
 
 	const checkValidation = () => {
 		if (formData.firstName === '') {
@@ -88,21 +79,55 @@ export const AddUser = (props) => {
 		return true;
 	};
 
+	const deleteJsonKey = (data) => {
+		delete data['selectedUser'];
+		return data;
+	};
 	const submitRequest = (e, type) => {
+		console.log('formData', formData);
 		e.preventDefault();
 		setIsFormSubmit(true);
 		let data = formData;
+		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
-			//setCheckSaveType(type);
+			setCheckSaveType(type);
 			props.addUsers(data);
 		}
 	};
 
-	const [age, setAge] = useState('');
+	const resetData = () => {
+		setIsFormSubmit(false);
+		setFormData(staticData);
+	};
+	useEffect(() => {
+		if (addUsersStatus === 'success' || addUsersStatus === 'error') {
+			setLoader(false);
+			if (checkSaveType === 2) {
+				handleDrawerClose('', addUsersStatus);
+			}
+			if (addUsersStatus === 'success') {
+				resetData();
+			} else {
+				updateStatus();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [addUsersStatus]);
 
-	const handleRoleChange = (event) => {
-		setAge(event.target.value);
+	const handleChange = (e, name) => {
+		e.preventDefault();
+		const { target } = e;
+
+		if (name === 'firstName' && !checkWordCounter(target.value)) {
+			return false;
+		} else if (name === 'lastName' && !checkWordCounter(target.value)) {
+			return false;
+		} else if (name === 'emailId' && !checkWordCounter(target.value)) {
+			return false;
+		} else {
+			setFormData({ ...formData, [name]: target.value });
+		}
 	};
 
 	return (
@@ -205,8 +230,8 @@ export const AddUser = (props) => {
 												<Select
 													labelId="demo-simple-select-label"
 													id="demo-simple-select"
-													value={age}
-													onChange={handleRoleChange}
+													value={formData.roleId}
+													onChange={(e) => handleChange(e, 'roleId')}
 													MenuProps={{
 														anchorOrigin: {
 															vertical: "bottom",
@@ -219,10 +244,54 @@ export const AddUser = (props) => {
 														getContentAnchorEl: null
 													}}
 												>
-													<MenuItem value={10}>Ten</MenuItem>
-													<MenuItem value={20}>Twenty</MenuItem>
-													<MenuItem value={30}>Thirty</MenuItem>
+													{
+														roleList.map((role) => (
+															<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
+														))
+													}
 												</Select>
+											</FormControl>
+										</div>
+										
+										<div className='users-fields'>
+											<FormControl className="users-fields-col2 role-name">
+												<InputLabel id="demo-simple-select-label">Organization</InputLabel>
+												<Select
+													labelId="demo-simple-select-label"
+													id="demo-simple-select"
+													value={formData.organizationId}
+													onChange={(e) => handleChange(e, 'organizationId')}
+													MenuProps={{
+														anchorOrigin: {
+															vertical: "bottom",
+															horizontal: "left"
+														},
+														transformOrigin: {
+															vertical: "top",
+															horizontal: "left"
+														},
+														getContentAnchorEl: null
+													}}
+												>
+													{
+														organizationList.map((org) => (
+															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+														))
+													}
+												</Select>
+											</FormControl>
+										</div>
+										<div className='users-fields'>
+											<FormControl className='feedback-employee-search' variant='outlined'>
+												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
+												<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+												{!formData.selectedUser && formData.submit ? (
+													<Typography variant='caption' color='error'>
+														{'Please select employee'}
+													</Typography>
+												) : (
+													''
+												)}
 											</FormControl>
 										</div>
 

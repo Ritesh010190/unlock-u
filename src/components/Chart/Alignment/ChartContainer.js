@@ -24,7 +24,7 @@ const propTypes = {
 const defaultProps = {
 	pan: false,
 	zoom: false,
-	zoomoutLimit: 0.5,
+	zoomoutLimit: 0.1,
 	zoominLimit: 7,
 	containerClass: 'align-chart',
 	chartClass: '',
@@ -50,6 +50,7 @@ const ChartContainer = forwardRef(
 			onClickNode,
 			onClickChart,
 			isChildrenCollapsed,
+			getChildOrParent,
 		},
 		ref
 	) => {
@@ -206,14 +207,14 @@ const ChartContainer = forwardRef(
 			},
 		}));
 
-		console.log(datasource);
-
 		return (
 			<div
 				ref={container}
 				className={'align-chart-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
+				onMouseDown={pan ? panStartHandler : undefined}
+				onMouseMove={pan && panning ? panHandler : undefined}
 			>
 				{ds.map((item) => (
 					<div
@@ -221,8 +222,6 @@ const ChartContainer = forwardRef(
 						className={'orgchart ' + chartClass}
 						style={{ transform: transform, cursor: cursor }}
 						onClick={clickChartHandler}
-						onMouseDown={pan ? panStartHandler : undefined}
-						onMouseMove={pan && panning ? panHandler : undefined}
 					>
 						<ul>
 							<ChartNode
@@ -234,6 +233,7 @@ const ChartContainer = forwardRef(
 								changeHierarchy={changeHierarchy}
 								onClickNode={onClickNode}
 								childrenCollapsed={isChildrenCollapsed}
+								getChildOrParent={getChildOrParent}
 							/>
 						</ul>
 					</div>
