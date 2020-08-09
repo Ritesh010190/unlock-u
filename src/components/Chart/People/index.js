@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
+import LineTo from 'react-lineto';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
@@ -9,7 +10,6 @@ import { createUUID } from '../../../config/utils';
 
 import './style.scss';
 import PeopleMenu from '../../People/PeopleMenu';
-import SteppedLineTo from 'react-lineto';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -30,7 +30,7 @@ const propTypes = {
 const defaultProps = {
 	pan: false,
 	zoom: false,
-	zoomoutLimit: 0.5,
+	zoomoutLimit: 0.1,
 	zoominLimit: 7,
 	containerClass: 'people-chart',
 	chartClass: '',
@@ -75,12 +75,13 @@ const ChartContainer = forwardRef(
 		const [open, setOpen] = useState(false);
 		const [anchorEl, setAnchorEl] = useState(null);
 		const [currentOrg, setCurrentOrg] = useState({});
+
 		const handleToggle = (event, targetVal, currentItem) => {
 			event.preventDefault();
 			event.stopPropagation();
 			setAnchorEl(targetVal);
 			setCurrentOrg(currentItem);
-			setOpen((prev) => !prev);
+			setOpen(true);
 		};
 
 		const handleClose = (event) => {
@@ -322,13 +323,14 @@ const ChartContainer = forwardRef(
 				}, 200);
 			}
 		}, [check]);
-		console.log(ref);
 		return (
 			<div
 				ref={container}
 				className={'people-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
+				onMouseDown={pan ? panStartHandler : undefined}
+				onMouseMove={pan && panning ? panHandler : undefined}
 			>
 				{/**drawLine()*/}
 				<div
@@ -336,8 +338,6 @@ const ChartContainer = forwardRef(
 					className={'orgchart ' + chartClass}
 					style={{ transform: transform, cursor: cursor }}
 					onClick={clickChartHandler}
-					onMouseDown={pan ? panStartHandler : undefined}
-					onMouseMove={pan && panning ? panHandler : undefined}
 				>
 					{ds.parent && ds.parent.length > 0 && (
 						<ul className={'parent'}>
@@ -357,11 +357,12 @@ const ChartContainer = forwardRef(
 										updateChart={updateChart}
 										handleToggle={handleToggle}
 									/>
-									<SteppedLineTo
+									{/* <LineTo from={'child_2' + ds.employeeId} to={'parent_1' + node.employeeId} /> */}
+									<LineTo
 										from={'child_2' + ds.employeeId}
 										to={'parent_1' + node.employeeId}
 										delay={true}
-										zIndex={-1}
+										zIndex={1}
 										borderWidth={2}
 										borderColor={'#3fa9fff2'}
 									/>

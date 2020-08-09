@@ -12,7 +12,6 @@ export default function OrganizationList(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 
 	const handleDeleteOrganization = (e, organisationId) => {
-		console.log(organisationId, 'organisationId');
 		e.preventDefault();
 		e.stopPropagation();
 		setModalProps({
@@ -53,7 +52,6 @@ export default function OrganizationList(props) {
 						fetchOrgCompleted(response.data.entityList);
 						const data = [...response.data.entityList];
 						const result = toTree(data);
-						console.log(result);
 						setOrgData(result);
 					} else {
 						fetchOrgFailed('error');

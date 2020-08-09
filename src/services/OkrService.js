@@ -10,6 +10,7 @@ import {
 	EMPLOYEE_VIEW,
 	DASHBOARD_LIST,
 	ALIGNMENT_LIST,
+	ALIGNMENT_DETAIL_LIST,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -28,3 +29,4 @@ export const getOkrStatusListApi = (data) => getRequest(`${OKR_STATUS}?${data}`,
 export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data}`, data);
 
 export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`, data);
+export const getAlignmentMapByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST}?${data}`, data);

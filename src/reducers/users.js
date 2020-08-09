@@ -25,7 +25,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				...state,
 				listUsersPending: false,
 				listUsersSuccess: true,
-				listUsersResult: action.payload.results
+				listUsersResult: action.payload.entity
 			};
 		case actionTypes.FETCH_USERS_FAILED:
 			return {

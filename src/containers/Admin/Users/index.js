@@ -3,12 +3,23 @@ import Users from '../../../components/Admin/Users';
 import {
 	getUsersList,
 	addUsers,
+	editUsers,
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
+import { searchEmployee } from '../../../action/search';
+import { updatePage, updateRoute, getMasterData } from '../../../action/common';
+import {
+	getOrgList,
+} from '../../../action/organization';
 
 const mapStateToProps = (state) => {
 	return {
+		listMasterDataPending: state.commonReducer.listMasterDataPending,
+		listMasterDataSuccess: state.commonReducer.listMasterDataSuccess,
+		listMasterDataError: state.commonReducer.listMasterDataError,
+		listMasterDataResult: state.commonReducer.listMasterDataResult,
+
 		listUsersPending: state.usersReducer.listUsersPending,
 		listUsersResult: state.usersReducer.listUsersResult,
 		listUsersSuccess: state.usersReducer.listUsersSuccess,
@@ -17,6 +28,10 @@ const mapStateToProps = (state) => {
 		addUsersSuccess: state.usersReducer.addUsersSuccess,
 		addUsersPending: state.usersReducer.addUsersPending,
 		addUsersError: state.usersReducer.addUsersError,
+
+		editUsersSuccess: state.usersReducer.editUsersSuccess,
+		editUsersPending: state.usersReducer.editUsersPending,
+		editUsersError: state.usersReducer.editUsersError,
 	};
 };
 
@@ -25,6 +40,12 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			getUsersList,
 			addUsers,
+			editUsers,
+			searchEmployee,
+			updatePage,
+			updateRoute,
+			getOrgList,
+			getMasterData,
 		},
 		dispatch
 	);

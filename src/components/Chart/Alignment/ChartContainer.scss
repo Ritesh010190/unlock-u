@@ -1,26 +1,29 @@
 /* global styles for orgchart */
 .align-chart-container {
-display: flex;
+  display: flex;
   box-sizing: border-box;
   position: relative;
   margin: 10px;
   border-radius: 5px;
   text-align: center;
+  z-index: 9;
 }
 
 .orgchart {
   box-sizing: border-box;
   display: inline-block;
   background-size: 10px 10px;
-  border: 1px dashed rgba(0,0,0,0);
+  border: 1px dashed rgba(0, 0, 0, 0);
   padding: 20px 20px 0 20px;
+  height: inherit;
+display: flex;
 }
 
 .align-chart-container .hidden {
-  display: none!important;
+  display: none !important;
 }
 
-.align-chart-container > .oc-mask {
+.align-chart-container>.oc-mask {
   position: absolute;
   top: 0;
   right: 0;
@@ -28,16 +31,16 @@ display: flex;
   left: 0;
   z-index: 999;
   text-align: center;
-  background-color: rgba(0,0,0,0.3);
+  background-color: rgba(0, 0, 0, 0.3);
 }
 
-.align-chart-container > .oc-mask .spinner {
+.align-chart-container>.oc-mask .spinner {
   position: absolute;
   top: calc(50% - 50px);
   left: calc(50% - 50px);
 }
 
-.align-chart-container > .oc-mask .spinner::before {
+.align-chart-container>.oc-mask .spinner::before {
   width: 100px;
   height: 100px;
   border-width: 10px;
