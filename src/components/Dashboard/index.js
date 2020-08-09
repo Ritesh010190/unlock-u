@@ -1,17 +1,21 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment } from 'react';
 import { Typography, Grid, Button } from '@material-ui/core';
-import { DownloadIcon } from '../../config/svg/MyGoalSvg';
 import { GoalIcon } from '../../config/svg/DashboardSvg';
-import DonutChart from 'react-donut-chart';
+import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
-import reactDonutChart from 'react-donut-chart';
 
 export default function Dashboard(props) {
-	//   console.log(props);
 	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler } = props;
 	const { okrStatusDetails } = listOkrStatusResult;
+	const [selected, setSelected] = React.useState(-1);
 	const [chartData, setChartData] = React.useState([]);
 	const [isClicked, setIsClicked] = React.useState(0);
+	const defaultLabelStyle = {
+		fontSize: '4px',
+		fill: '#ffffff',
+	};
+
 	React.useEffect(() => {
 		if (listOkrResult) {
 			const details =
@@ -23,21 +27,25 @@ export default function Dashboard(props) {
 					const okrCount = listOkrResult.okrCount;
 					const dataValue = (details.objectiveCount / okrCount) * 100;
 					return {
-						label: item.statusName,
 						value: dataValue,
-						className: `${item.code}`,
+						color: `#${item.color}`,
 					};
 				});
 			setChartData(details);
 		}
 	}, [listOkrResult, listOkrStatusResult]);
-	const progressListItemClick = (item) => {
-		setIsClicked((prev) => (item.id === prev ? 0 : item.id));
-		filterMyGoalsHandler(item);
-		const element = document.querySelector(`.${item.code}`);
-		console.log(element);
-		element.class = 'selected';
+
+	const clearFilter = () => {
+		setIsClicked(0);
+		setSelected(-1);
+		filterMyGoalsHandler({});
 	};
+	const progressListItemClick = (item) => {
+		setIsClicked(item.id);
+		setSelected(item.id - 1);
+		filterMyGoalsHandler(item);
+	};
+
 	const renderProgressPoint = () => {
 		return (
 			Boolean(okrStatusDetails) &&
@@ -81,34 +89,54 @@ export default function Dashboard(props) {
 			<div className='my-progress margin-bot15 common-section'>
 				<Typography variant='h4' className='margin-bot15 font-weight-300'>
 					My Progress
-					</Typography>
-				<Grid container spacing={3} alignItems='center'>
-					<Grid item xs={3}>
-						<DonutChart
-							data={chartData}
-							colors={['#DAE0EA', '#FF0000', '#FF9401', '#60A917']}
-							height={240}
-							width={240}
-							strokeColor={'white'}
-							legend={false}
-							selectedOffset={0.08}
-							startAngle={-95}
-						/>
+				</Typography>
+				{listOkrResult && (
+					<Grid container spacing={3} alignItems='center'>
+						<Grid item xs={3} className='donut-chart-dashboard'>
+							<PieChart
+								lineWidth={25}
+								data={chartData}
+								labelStyle={{ ...defaultLabelStyle }}
+								style={{ position: 'relative', overflow: 'visible' }}
+								paddingAngle={1}
+								animate
+								segmentsStyle={{ cursor: 'pointer' }}
+								segmentsShift={(index) => (index === selected ? 6 : 1)}
+							>
+								{chartData.length > 0 && (
+									<g>
+										<circle cx='50' cy='50' r='30%' fill='white' />
+										<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
+											{listOkrResult.avgScore}%
+										</text>
+										<text x='33' y='60' style={{ fontSize: '5px' }}>
+											{'OKRs Attained'}
+										</text>
+									</g>
+								)}
+							</PieChart>
+						</Grid>
+						<Grid item xs={6} className='okr-progress-filter'>
+							{renderProgressPoint()}
+						</Grid>
 					</Grid>
-					<Grid item xs={6} className='okr-progress-filter'>
-						{renderProgressPoint()}
-					</Grid>
-				</Grid>
+				)}
 			</div>
-			<div className="common-section">
-				<div className="flex margin-bot15">
-					<Typography variant='h4' className='font-weight-300'>My Goals</Typography>
-					<Button className='download-btn margin-left1' color='primary'>
-						<GoalIcon />
-					</Button>
-					<Button className='clear-filter-btn margin-left1' color='primary'>
-						Clear Filter
-					</Button>
+			<div className='common-section'>
+				<div className='flex margin-bot15'>
+					<Typography variant='h4' className='font-weight-300'>
+						My Goals
+					</Typography>
+					{isClicked === 0 && (
+						<Button className='download-btn margin-left1' color='primary'>
+							<GoalIcon />
+						</Button>
+					)}
+					{isClicked > 0 && (
+						<Button className='clear-filter-btn margin-left1' color='primary' onClick={clearFilter}>
+							Clear Filter
+						</Button>
+					)}
 				</div>
 			</div>
 		</Fragment>

@@ -216,7 +216,6 @@ const ChartNode = ({
 		dragNodeService.clearDragInfo();
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
-	// console.log(datasource);
 	return (
 		<li className='oc-hierarchy'>
 			<div

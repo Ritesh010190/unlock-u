@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Button,
@@ -22,20 +23,50 @@ import DateFnsUtils from '@date-io/date-fns';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentItem, closeSlider, header, getOrganization } = props;
-	const [loader, setLoader] = useState(false);
-	const [orgData, setOrgData] = useState({
+	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization } = props;
+	const defaultValue = {
 		organisationName: '',
 		organisationLeader: '',
 		imagePath: '',
 		cycleStartDate: new Date(),
 		cycleDuration: 0,
-		isPrivate: true,
-	});
+		isPrivate: false,
+		parentName: '',
+		cycleDurationId: 0,
+		leaderId: 0,
+		leaderName: '',
+	};
+	const [loader, setLoader] = useState(false);
+	const [orgData, setOrgData] = useState(defaultValue);
+	const [formError, setFormError] = useState({});
 
 	useEffect(() => {
 		if (createType === 'editOrg') {
-			console.log(currentItem);
+			const data = `organisationId=${currentItem.organisationId}`;
+			getOrganization(data)
+				.then((response) => {
+					if (response && response.data && response.data.entity) {
+						const {
+							organisationName,
+							organisationLeader,
+							organisationLogo,
+							cycleStartDate,
+							cycleDurationId,
+							isPrivate,
+							leaderName,
+						} = response.data.entity;
+						setOrgData({
+							organisationName,
+							organisationLeader,
+							imagePath: organisationLogo,
+							cycleStartDate: new Date(cycleStartDate),
+							cycleDuration: cycleDurationId,
+							isPrivate,
+							leaderName,
+						});
+					}
+				})
+				.catch((error) => console.log(error));
 		}
 		return () => {
 			setOrgData({});
@@ -43,39 +74,97 @@ export default function CreateOrganization(props) {
 	}, [createType]);
 
 	const submitRequest = async (e, type) => {
-		// if (validRequest()) {
-		// }
-		console.log(orgData);
-		try {
-			setLoader(true);
-			let data = orgData;
+		if (validRequest()) {
+			try {
+				setLoader(true);
+				const logoDetails = await uploadLogoHandler();
+				let data = orgData;
+				data.cycleDuration = parseInt(data.cycleDuration);
+				data.imagePath = logoDetails;
+				let resp = '';
+				if (createType === 'addOrg') {
+					resp = await props.addOrg(data);
+				} else if (createType === 'addParent') {
+					data.organisationId = currentItem.organisationId;
+					data.parentName = data.organisationName;
+					data.leaderId = data.organisationLeader ? parseInt(data.organisationLeader) : 0;
+					resp = await props.addParent(data);
+				} else if (createType === 'editOrg') {
+					data.organisationId = currentItem.organisationId;
+					resp = await updateOrganization(data);
+				}
 
-			data.cycleDuration = parseInt(data.cycleDuration);
-			const message = '';
-			let resp = '';
-			if (createType === 'addOrg') {
-				resp = props.addOrg(data);
-			} else if (createType === 'addParent') {
-				data.organisationId = 25;
-				resp = props.addParent(data);
-			}
-			if (resp.status === 200) {
-				setLoader(false);
+				if (type === 1) {
+					setOrgData(defaultValue);
+				} else if (type === 2) {
+					setOrgData(defaultValue);
+					closeSlider();
+				}
 
-				enqueueSnackbar('Organization added successfully', { variant: 'success', autoHideDuration: 5000 });
-			} else {
+				if (resp.status === 200) {
+					setLoader(false);
+					let message = 'Organization added successfully';
+					if (resp.data.status === 400) {
+						const responseAPI = resp.data.messageList;
+						const keys = Object.keys(responseAPI);
+						const messages = keys.map((item) => responseAPI[item]);
+						enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+					} else {
+						if (createType === 'addOrg') {
+							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
+						} else if (createType === 'addParent') {
+							message = 'Parent added successfully';
+							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
+						} else if (createType === 'editOrg') {
+							message = 'Organization updated successfully';
+							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
+						}
+					}
+				} else {
+					setLoader(false);
+					enqueueSnackbar('Error ocurred while adding organization ', { variant: 'error', autoHideDuration: 5000 });
+				}
+			} catch (e) {
 				setLoader(false);
 
 				enqueueSnackbar('Error ocurred while adding organization ', { variant: 'error', autoHideDuration: 5000 });
 			}
-		} catch (e) {
+		} else {
 			setLoader(false);
-
-			enqueueSnackbar('Error ocurred while adding organization ', { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar('Please fill mandatory details ', { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
 
-	const validRequest = () => {};
+	const validRequest = () => {
+		setFormError({});
+		if (orgData) {
+			if (!orgData.organisationName) {
+				setFormError({
+					organisationName: true,
+				});
+				return false;
+			}
+			if (!orgData.imagePath) {
+				setFormError({
+					imagePath: true,
+				});
+				return false;
+			}
+			if (!orgData.cycleStartDate) {
+				setFormError({
+					cycleStartDate: true,
+				});
+				return false;
+			}
+			if (!orgData.cycleDuration) {
+				setFormError({
+					cycleDuration: true,
+				});
+				return false;
+			}
+		}
+		return true;
+	};
 
 	const handleChange = (e, name) => {
 		const { target } = e;
@@ -89,18 +178,21 @@ export default function CreateOrganization(props) {
 		setOrgData({ ...orgData, cycleStartDate: date });
 	};
 
-	const toBase64 = (file) =>
-		new Promise((resolve, reject) => {
-			const reader = new FileReader();
-			reader.readAsDataURL(file);
-			reader.onload = () => resolve(reader.result);
-			reader.onerror = (error) => reject(error);
-		});
+	const uploadLogoHandler = async () => {
+		if (orgData.imagePath) {
+			const formData = new FormData();
+			formData.append('file', orgData.imagePath);
+			const response = await uploadLogo(formData);
+			if (Boolean(response) && response.data && response.data.entity) {
+				setOrgData({ ...orgData, imagePath: response.data.entity });
+				return response.data.entity;
+			}
+		}
+	};
 
 	const handleFileChange = async (e) => {
 		const file = e.target.files;
-		const base64 = await toBase64(file[0]);
-		setOrgData({ ...orgData, imagePath: base64 });
+		setOrgData({ ...orgData, imagePath: file[0] });
 	};
 
 	const onSelectedUser = (selected) => {
@@ -134,6 +226,8 @@ export default function CreateOrganization(props) {
 											InputLabelProps={{
 												shrink: true,
 											}}
+											error={formError.organisationName}
+											helperText={formError.organisationName && `Please enter Organization Name.`}
 											value={orgData.organisationName}
 											onChange={(e) => handleChange(e, 'organisationName')}
 										/>
@@ -143,7 +237,12 @@ export default function CreateOrganization(props) {
 											<InputLabel shrink htmlFor='obj-cycle'>
 												Leader
 											</InputLabel>
-											<GlobalSearch onSelectedUser={onSelectedUser} {...props} module='feedback' />
+											<GlobalSearch
+												onSelectedUser={onSelectedUser}
+												{...props}
+												module='feedback'
+												defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
+											/>
 										</FormControl>
 									</div>
 									<div>
@@ -152,6 +251,11 @@ export default function CreateOrganization(props) {
 												Upload Logo <input type='file' onChange={handleFileChange} />
 											</FormLabel>
 											<Typography>Note: File size should below 1 MB and .png/.jpg/.svg</Typography>
+											{formError.imagePath && (
+												<Typography color='error' variant='body1' style={{ color: 'red' }}>
+													Please upload logo.
+												</Typography>
+											)}
 										</FormControl>
 									</div>
 									<div>
@@ -173,6 +277,11 @@ export default function CreateOrganization(props) {
 													inputProps={{ readOnly: true }}
 												/>
 											</MuiPickersUtilsProvider>
+											{formError.cycleStartDate && (
+												<Typography color='error' variant='body1' style={{ color: 'red' }}>
+													Please enter Start Date.
+												</Typography>
+											)}
 										</FormControl>
 									</div>
 									<div>
@@ -182,7 +291,7 @@ export default function CreateOrganization(props) {
 												row
 												aria-label='cycleDuration'
 												name='cycleDuration'
-												value={orgData.cycleDuration}
+												value={`${orgData.cycleDuration}`}
 												onChange={(e) => handleChange(e, 'cycleDuration')}
 											>
 												<FormControlLabel value={'1'} control={<Radio />} label='Quarterly' />
@@ -190,6 +299,11 @@ export default function CreateOrganization(props) {
 												<FormControlLabel value={'3'} control={<Radio />} label='Yearly' />
 												<FormControlLabel value={'4'} control={<Radio />} label='3 Yearly' />
 											</RadioGroup>
+											{formError.cycleDuration && (
+												<Typography color='error' variant='body1' style={{ color: 'red' }}>
+													Please select Cycle Duration.
+												</Typography>
+											)}
 										</FormControl>
 									</div>
 									<div className=''>
@@ -210,12 +324,19 @@ export default function CreateOrganization(props) {
 										</FormControl>
 									</div>
 									<Fragment>
-										<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-											{'Save & Add Another'}
-										</Button>
+										{createType !== 'editOrg' && (
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+												{'Save & Add Another'}
+											</Button>
+										)}
 										<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
 											{'Save & Exit'}
 										</Button>
+										{createType === 'editOrg' && (
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => closeSlider()}>
+												{'Cancel'}
+											</Button>
+										)}
 									</Fragment>
 								</form>
 							</div>

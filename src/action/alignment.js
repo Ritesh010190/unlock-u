@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes';
-import { alignmentMapAPI } from '../services/OkrService';
+import { alignmentMapAPI, getAlignmentMapByObjective } from '../services/OkrService';
 import { showLoader } from './common';
 
 const fetchAlignmentPending = () => ({
@@ -32,5 +32,11 @@ export const getAlignmentList = (data) => {
 				dispatch(fetchAlignmentFailed(error));
 				dispatch(showLoader(false));
 			});
+	};
+};
+
+export const getAlignmentObjectivesList = (data) => {
+	return () => {
+		return getAlignmentMapByObjective(data);
 	};
 };

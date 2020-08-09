@@ -5,15 +5,16 @@ import { Avatar, Typography, ClickAwayListener, Button } from '@material-ui/core
 import { useHistory } from 'react-router-dom';
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 import noRecordFound from '../../images/search-placeholder.svg';
-import { MY_GOAL, ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
+import { ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 
 const GlobalSearch = (props) => {
-	const { module } = props;
+	const { module, defaultValue, getUserById } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
 	const ref = React.createRef();
+	const [defaultId, setDefaultId] = useState(false);
 	const [initial, setInitial] = useState({
 		isLoading: false,
 		options: [],
@@ -22,6 +23,25 @@ const GlobalSearch = (props) => {
 		selected: [],
 		totalCount: 0,
 	});
+
+	useEffect(() => {
+		if (defaultValue && !defaultId) {
+			getUserById(`empId=${defaultValue}`).then((resp) => {
+				if (resp && resp.status === 200) {
+					const { data } = resp;
+					const { entity } = data;
+					setInitial({
+						isLoading: false,
+						options: [{ ...entity }],
+						query: '',
+						page: 1,
+						selected: [{ ...entity }],
+						totalCount: 1,
+					});
+				}
+			});
+		}
+	}, [defaultValue]);
 
 	useEffect(() => {
 		if (ref.current && ref.current.getInput().value !== '') {
@@ -38,6 +58,7 @@ const GlobalSearch = (props) => {
 	}, [props.globalSearchPage]);
 
 	const makeAndHandleRequest = async (query, page = 1) => {
+		setDefaultId(true);
 		setInitial({ ...initial, isLoading: true });
 		if (!query) {
 			query = ref.current.getInput().value;
@@ -109,11 +130,14 @@ const GlobalSearch = (props) => {
 				query: null,
 				page: 1,
 			});
+			//	setDefaultId(0);
+
 			props.updatePage(1);
 		}
 	};
 
 	const _handleOnChange = (selected) => {
+		console.log(selected);
 		props.updatePage(1);
 
 		if (props.module === 'feedback' || props.module === 'myGoal') {
@@ -189,7 +213,6 @@ const GlobalSearch = (props) => {
 			ref.current.clear();
 		}
 	};
-
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<AsyncTypeahead
@@ -207,6 +230,7 @@ const GlobalSearch = (props) => {
 				onInputChange={_handleInputChange}
 				placeholder='Search Employee(s)'
 				emptyLabel={<NoRecordFound text={''} />}
+				selected={initial.selected}
 				labelKey={(option) => `${option.firstName} ${option.lastName}`}
 				renderMenuItemChildren={(option, props) => {
 					if (option.length === 0) {
