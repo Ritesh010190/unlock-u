@@ -6,15 +6,17 @@
   margin: 10px;
   border-radius: 5px;
   text-align: center;
+  z-index: 9;
+
 
   .orgchart {
     width: 100%;
+    height: inherit;
     box-sizing: border-box;
     display: inline-block;
     background-size: 10px 10px;
     border: 1px dashed rgba(0, 0, 0, 0);
     padding: 20px 20px 0 20px;
-    overflow: hidden;
   }
 
   .hidden {

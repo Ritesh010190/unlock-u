@@ -1,6 +1,6 @@
 /* global styles for orgchart */
 .align-chart-container {
-display: flex;
+  display: flex;
   box-sizing: border-box;
   position: relative;
   margin: 10px;
@@ -14,6 +14,7 @@ display: flex;
   background-size: 10px 10px;
   border: 1px dashed rgba(0,0,0,0);
   padding: 20px 20px 0 20px;
+  height: inherit;
 }
 
 .align-chart-container .hidden {
