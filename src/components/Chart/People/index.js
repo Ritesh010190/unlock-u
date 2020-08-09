@@ -75,12 +75,13 @@ const ChartContainer = forwardRef(
 		const [open, setOpen] = useState(false);
 		const [anchorEl, setAnchorEl] = useState(null);
 		const [currentOrg, setCurrentOrg] = useState({});
+
 		const handleToggle = (event, targetVal, currentItem) => {
 			event.preventDefault();
 			event.stopPropagation();
 			setAnchorEl(targetVal);
 			setCurrentOrg(currentItem);
-			setOpen((prev) => !prev);
+			setOpen(true);
 		};
 
 		const handleClose = (event) => {

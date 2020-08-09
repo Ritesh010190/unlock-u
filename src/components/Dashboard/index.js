@@ -68,8 +68,12 @@ export default function Dashboard(props) {
 								{item.statusName}
 							</Typography>
 							<div className='okr-details'>
-								<Typography variant='body2'>Objective(s)<span className='point'>{details.objectiveCount}</span></Typography>
-								<Typography variant='body2' className=''>Key Result(s)<span className='point'>{details.keyResultCount}</span></Typography>
+								<Typography variant='body2'>
+									Objective(s)<span className='point'>{details.objectiveCount}</span>
+								</Typography>
+								<Typography variant='body2' className=''>
+									Key Result(s)<span className='point'>{details.keyResultCount}</span>
+								</Typography>
 							</div>
 						</div>
 					</div>
@@ -81,12 +85,12 @@ export default function Dashboard(props) {
 	return (
 		<Fragment>
 			<div className='my-progress'>
-				<Typography variant='h4' className="home-title">
+				<Typography variant='h4' className='home-title'>
 					My Progress
 				</Typography>
-				{listOkrResult && listOkrResult.avgScore && (
+				{listOkrResult && (
 					<Fragment>
-						<div className="okr-progress-area">
+						<div className='okr-progress-area'>
 							<div className='donut-chart-dashboard'>
 								<PieChart
 									lineWidth={20}
@@ -107,16 +111,14 @@ export default function Dashboard(props) {
 									</text>
 								</PieChart>
 							</div>
-							<div className='okr-progress-filter'>
-								{renderProgressPoint()}
-							</div>
+							<div className='okr-progress-filter'>{renderProgressPoint()}</div>
 						</div>
 					</Fragment>
 				)}
 			</div>
 			<div className='dashboard-my-goals'>
-				<div className="my-gaol-title">
-					<Typography variant='h4' className="home-title">
+				<div className='my-gaol-title'>
+					<Typography variant='h4' className='home-title'>
 						My Goals
 					</Typography>
 					{isClicked === 0 && (
@@ -131,6 +133,6 @@ export default function Dashboard(props) {
 					)}
 				</div>
 			</div>
-		</Fragment >
+		</Fragment>
 	);
 }
