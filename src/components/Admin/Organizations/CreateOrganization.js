@@ -13,6 +13,8 @@ import {
 	Radio,
 	RadioGroup,
 	FormLabel,
+	List,
+	ListItem
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -20,6 +22,7 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
+import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -241,10 +244,18 @@ export default function CreateOrganization(props) {
 											defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 										/>
 									</FormControl>
-									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel>
-											Upload Logo <input type='file' onChange={handleFileChange} />
-										</FormLabel>
+									<FormControl className="upload-wrapper" variant='outlined' style={{ width: '100%' }}>
+										<FormLabel>Upload Logo</FormLabel>
+										<div className="upload-logo">
+											<button class="file-btn">Choose Files</button>
+											<input type='file' onChange={handleFileChange} />
+											<List className="file-path-wrapper">
+												<ListItem>
+													<Typography variant="body2">IPL_logo_2020_06_24.jpg</Typography>
+													<Button className='cancel-btn'><CancelIcon /></Button>
+												</ListItem>
+											</List>
+										</div>
 										<Typography variant="body2">Note: File size should below 1mb and .png/.jpg/.svg</Typography>
 										{formError.imagePath && (
 											<Typography color='error' variant='body2' style={{ color: 'red' }}>
@@ -311,7 +322,7 @@ export default function CreateOrganization(props) {
 										/>
 										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
 									</FormControl>
-									<Fragment>
+									<div class="okr-form-action">
 										{createType !== 'editOrg' && (
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
 												{'Save & Add Another'}
@@ -325,7 +336,7 @@ export default function CreateOrganization(props) {
 												{'Cancel'}
 											</Button>
 										)}
-									</Fragment>
+									</div>
 								</form>
 							</div>
 						</div>
