@@ -16,6 +16,7 @@ export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 export const LIST_USER = `${UserManagement}/User/GetAllusers`;
 export const ADD_USER = `${UserManagement}/User/AddUser`;
 export const EDIT_USER = `${UserManagement}/User/UpdateUser`;
+export const SEARCH_USER = `${UserManagement}/User/Search`
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
