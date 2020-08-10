@@ -295,14 +295,14 @@ export default function CreateOrganization(props) {
 											<input type='file' onChange={handleFileChange} />
 											{orgData.imagePath ? (
 												<List className='file-path-wrapper'>
-													<ListItem>
-														<Typography variant='body2'>
-															{orgData.logoName ? orgData.logoName : orgData.imagePath.slice(0, 10)}
-														</Typography>
-														<Button className='cancel-btn' onClick={(e) => removeLogo(e)}>
-															<CancelIcon />
-														</Button>
-													</ListItem>
+													{orgData.logoName && (
+														<ListItem>
+															<Typography variant='body2'>{orgData.logoName ? orgData.logoName : ''}</Typography>
+															<Button className='cancel-btn' onClick={(e) => removeLogo(e)}>
+																<CancelIcon />
+															</Button>
+														</ListItem>
+													)}
 												</List>
 											) : (
 												''
