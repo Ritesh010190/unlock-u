@@ -14,7 +14,7 @@ import {
 	RadioGroup,
 	FormLabel,
 	List,
-	ListItem
+	ListItem,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
@@ -23,13 +23,14 @@ import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { CancelIcon } from '../../../config/svg/MyGoalSvg';
+import AlertDialog from '../../Common/Dialog';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization } = props;
 	const defaultValue = {
 		organisationName: '',
-		organisationLeader: '',
+		organisationLeader: 0,
 		imagePath: '',
 		cycleStartDate: new Date(),
 		cycleDuration: 0,
@@ -38,13 +39,16 @@ export default function CreateOrganization(props) {
 		cycleDurationId: 0,
 		leaderId: 0,
 		leaderName: '',
+		logoName: '',
 	};
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState(defaultValue);
 	const [formError, setFormError] = useState({});
+	const [modalOpen, setModalOpen] = useState(false);
 
 	useEffect(() => {
 		if (createType === 'editOrg') {
+			setLoader(true);
 			const data = `organisationId=${currentItem.organisationId}`;
 			getOrganization(data)
 				.then((response) => {
@@ -69,21 +73,48 @@ export default function CreateOrganization(props) {
 						});
 					}
 				})
-				.catch((error) => console.log(error));
+				.catch((error) => {
+					setLoader(false);
+					enqueueSnackbar(`Error while getting organization `, { variant: 'error', autoHideDuration: 5000 });
+					console.log(error);
+				});
 		}
 		return () => {
 			setOrgData({});
 		};
 	}, [createType]);
 
+	const handleDrawerConfirmation = () => {
+		if (JSON.stringify(orgData) !== JSON.stringify(defaultValue)) {
+			setModalOpen(true);
+		} else {
+			closeSlider();
+		}
+	};
+
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			closeSlider();
+		}
+		setModalOpen(false);
+	};
+
 	const submitRequest = async (e, type) => {
 		if (validRequest()) {
 			try {
 				setLoader(true);
-				const logoDetails = await uploadLogoHandler();
 				let data = orgData;
+				if (orgData.logoName) {
+					try {
+						const logoDetails = await uploadLogoHandler();
+						data.imagePath = logoDetails;
+					} catch (e) {
+						enqueueSnackbar(`Error while uploading logo `, { variant: 'error', autoHideDuration: 5000 });
+					}
+				}
 				data.cycleDuration = parseInt(data.cycleDuration);
-				data.imagePath = logoDetails;
+
 				let resp = '';
 				if (createType === 'addOrg') {
 					resp = await props.addOrg(data);
@@ -125,12 +156,12 @@ export default function CreateOrganization(props) {
 					}
 				} else {
 					setLoader(false);
-					enqueueSnackbar('Error ocurred while adding organization ', { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar('Error ocurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
 				}
 			} catch (e) {
 				setLoader(false);
 
-				enqueueSnackbar('Error ocurred while adding organization ', { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar('Error ocurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
 			}
 		} else {
 			setLoader(false);
@@ -144,12 +175,6 @@ export default function CreateOrganization(props) {
 			if (!orgData.organisationName) {
 				setFormError({
 					organisationName: true,
-				});
-				return false;
-			}
-			if (!orgData.imagePath) {
-				setFormError({
-					imagePath: true,
 				});
 				return false;
 			}
@@ -194,20 +219,39 @@ export default function CreateOrganization(props) {
 	};
 
 	const handleFileChange = async (e) => {
-		const file = e.target.files;
-		setOrgData({ ...orgData, imagePath: file[0] });
+		setFormError({});
+		const file = e.target.files[0];
+		const fSize = file.size;
+		const size = Math.round(fSize / 1024);
+		const fileType = file.type;
+		const format = ['image/jpg', 'image/svg+xml', 'image/png', 'image/jpeg'];
+		if (size >= 1024) {
+			setFormError({ fileSize: true });
+		} else if (!format.includes(fileType.toLowerCase())) {
+			setFormError({ fileType: true });
+		} else {
+			setFormError({});
+			setOrgData({ ...orgData, imagePath: file, logoName: file.name });
+		}
 	};
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			setOrgData({ ...orgData, organisationLeader: selected[0].employeeCode });
+			setOrgData({ ...orgData, organisationLeader: selected[0].employeeId });
 		}
 	};
 
+	const removeLogo = (e) => {
+		console.log('===> honnn');
+		e.preventDefault();
+		e.stopPropagation();
+		setOrgData({ ...orgData, imagePath: null, logoName: '' });
+	};
+	console.log(orgData);
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
-				<IconButton className='drawer-close-btn' onClick={props.closeSlider}>
+				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area create-org-area'>
@@ -236,7 +280,7 @@ export default function CreateOrganization(props) {
 									<FormControl variant='outlined' style={{ width: '100%' }}>
 										<InputLabel shrink htmlFor='obj-cycle'>
 											Leader
-											</InputLabel>
+										</InputLabel>
 										<GlobalSearch
 											onSelectedUser={onSelectedUser}
 											{...props}
@@ -244,22 +288,35 @@ export default function CreateOrganization(props) {
 											defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 										/>
 									</FormControl>
-									<FormControl className="upload-wrapper" variant='outlined' style={{ width: '100%' }}>
+									<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
 										<FormLabel>Upload Logo</FormLabel>
-										<div className="upload-logo">
-											<button class="file-btn">Choose Files</button>
+										<div className='upload-logo'>
+											<button className='file-btn'>Choose Files</button>
 											<input type='file' onChange={handleFileChange} />
-											<List className="file-path-wrapper">
-												<ListItem>
-													<Typography variant="body2">IPL_logo_2020_06_24.jpg</Typography>
-													<Button className='cancel-btn'><CancelIcon /></Button>
-												</ListItem>
-											</List>
+											{orgData.imagePath ? (
+												<List className='file-path-wrapper'>
+													<ListItem>
+														<Typography variant='body2'>
+															{orgData.logoName ? orgData.logoName : orgData.imagePath.slice(0, 10)}
+														</Typography>
+														<Button className='cancel-btn' onClick={(e) => removeLogo(e)}>
+															<CancelIcon />
+														</Button>
+													</ListItem>
+												</List>
+											) : (
+												''
+											)}
 										</div>
-										<Typography variant="body2">Note: File size should below 1mb and .png/.jpg/.svg</Typography>
-										{formError.imagePath && (
+										<Typography variant='body2'>Note: File size should below 1mb and .png/.jpg/.svg</Typography>
+										{formError.fileSize && (
 											<Typography color='error' variant='body2' style={{ color: 'red' }}>
-												Please upload logo.
+												File size should below 1mb.
+											</Typography>
+										)}
+										{formError.fileType && (
+											<Typography color='error' variant='body2' style={{ color: 'red' }}>
+												File type should be .png/.jpg/.svg.
 											</Typography>
 										)}
 									</FormControl>
@@ -322,7 +379,7 @@ export default function CreateOrganization(props) {
 										/>
 										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
 									</FormControl>
-									<div class="okr-form-action">
+									<div class='okr-form-action'>
 										{createType !== 'editOrg' && (
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
 												{'Save & Add Another'}
@@ -331,8 +388,9 @@ export default function CreateOrganization(props) {
 										<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
 											{'Save & Exit'}
 										</Button>
+
 										{createType === 'editOrg' && (
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => closeSlider()}>
+											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
 												{'Cancel'}
 											</Button>
 										)}
@@ -343,6 +401,14 @@ export default function CreateOrganization(props) {
 					</div>
 				</div>
 			</Drawer>
-		</Fragment >
+			{modalOpen && (
+				<AlertDialog
+					module='organization'
+					message={'You have unsaved items. Are you sure you want cancel it?'}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
+			)}
+		</Fragment>
 	);
 }

@@ -14,18 +14,24 @@ export default function Organizations(props) {
 	};
 
 	const closeDrawer = () => {
-		setDrawerProps({ createType: '', header: '' });
+		setDrawerProps({ createType: '', header: '', callApi: true });
 	};
 
 	return (
 		<div className='admin-area'>
 			<OrgHeader {...props} drawerProps={drawerProps} openDrawer={openDrawer} />
-			<OrganizationList {...props} {...drawerProps} closeSlider={closeDrawer} openDrawer={openDrawer} />
+			<OrganizationList
+				{...props}
+				setDrawerProps={setDrawerProps}
+				{...drawerProps}
+				closeSlider={closeDrawer}
+				openDrawer={openDrawer}
+			/>
 			{(drawerProps.createType === 'addOrg' ||
 				drawerProps.createType === 'addParent' ||
 				drawerProps.createType === 'editOrg') && (
-					<CreateOrganization {...props} {...drawerProps} closeSlider={closeDrawer} />
-				)}
+				<CreateOrganization {...props} {...drawerProps} closeSlider={closeDrawer} />
+			)}
 			{drawerProps.createType === 'addChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
 			{drawerProps.createType === 'addUser' && (
 				<AddUser fetchUsers={props.fetchUsers} handleDrawerClose={closeDrawer} openDrawer={openDrawer} {...props} />
