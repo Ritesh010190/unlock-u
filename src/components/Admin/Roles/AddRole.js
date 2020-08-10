@@ -129,7 +129,7 @@ export const AddRole = (props) => {
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
-			props.addRoles('12843', data);
+			props.addRoles(data);
 		}
 	};
 

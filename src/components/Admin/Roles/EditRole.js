@@ -32,9 +32,10 @@ export const EditRole = (props) => {
 		roleName: roleDetail.roleName,
 		roleDescription: roleDetail.roleDescription,
 		status: roleDetail.status,
-		assignUsers: roleDetail.assignUsers, 
-		selectedUser: []
+		assignUsers: roleDetail.assignedUsers, 
+		selectedUser: roleDetail.assignedUsers,
 	  }
+	  console.log('initialize formData.assignUsers', roleData.assignUsers)
 	
 	const [formData, setFormData] = useState(roleData);
 	const handleDrawerConfirmation = () => {
@@ -72,15 +73,22 @@ export const EditRole = (props) => {
 		}
 	};
 
-	const removeUser = async ({ employeeId }) => {
-		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-		const userIds = formData.assignUsers.forEach((keys) => delete keys.employeeId === employeeId);
+	const removeUser = async ({ employeeCode }) => {
+		console.log('employeeId', employeeCode);
+		console.log('formData before', formData);
+		console.log('updated formData.assignUsers', formData.assignUsers)
+		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeCode);
+		const userIds = formData.assignUsers.forEach((keys) => delete keys.employeeCode === employeeCode);
 
+		console.log('formData user updated', user);
+		console.log('updated formData.assignUsers', formData.assignUsers)
+		console.log('formData userIds updated', userIds);
 		setFormData({
 			...formData,
 			selectedUser: user,
 			assignUsers: userIds
 		});
+		console.log('formData after', formData);
 		// if (formData.goalObjectiveId) {
 		// 	const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
 		// 	const resp = await props.deleteContributor(data);
@@ -133,7 +141,7 @@ export const EditRole = (props) => {
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
-			props.addRoles('12843', data);
+			props.editRoles(data);
 		}
 	};
 

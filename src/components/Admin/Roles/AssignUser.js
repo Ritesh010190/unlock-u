@@ -6,7 +6,7 @@ import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 
 export default function AssignUser(props) {
 	const { formData, onSelectedUser, removeUser } = props;
-
+	console.log('assign User', formData)
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>
@@ -19,7 +19,7 @@ export default function AssignUser(props) {
 						formData.selectedUser &&
 						formData.selectedUser.length > 0 &&
 						formData.selectedUser.map((item) => (
-							<ListItem key={`assign_contributor_${item.employeeId}`}>
+							<ListItem key={`assign_contributor_${item.employeeCode}`}>
 								{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
 								<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
 								<Button className='cancel-btn' onClick={() => removeUser(item)}>
