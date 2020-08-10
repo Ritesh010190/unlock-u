@@ -14,6 +14,8 @@ export default function Organization(props) {
 	const [roleDetail, setRoleDetail] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const [searchText, setSearchText] = useState('');
+	const [filteredList, setFilteredList]  = useState([]);
 	const handleCloseModal = async (e, type) => {
 		setModalProps({ open: false, message: '' });
 	};
@@ -93,6 +95,20 @@ export default function Organization(props) {
 		}
 	};
 
+	/* ======== Search Role ========= */
+	const handleSearch = (event, value) => {
+		let updatedList = props.listRolesResult.filter((role) => {
+			return role.roleName.toLowerCase().includes(searchText.toLowerCase());
+		});
+		setFilteredList(updatedList);
+	};
+	useEffect(() =>{
+		if (props.listRolesSuccess) {
+			setFilteredList(props.listRolesResult);
+			handleSearch();
+		}
+	}, [props.listRolesSuccess])
+	/* ======== Search Role End ========= */
 
 	return (
 		<Fragment>
@@ -104,9 +120,10 @@ export default function Organization(props) {
 				roleDetail={roleDetail}
 				{...props} />
 
-			{props.listMasterDataResult.roleMasterDetails && props.listMasterDataResult.roleMasterDetails.length > 0 ? (
+			{props.listMasterDataResult.roleMasterDetails && props.listMasterDataResult.roleMasterDetails.length > 0 
+			&& filteredList && filteredList.length > 0 ? (
 				<RoleList 
-					rolePermissionData={props.listRolesResult} 
+					rolePermissionData={filteredList} 
 					listMasterData={props.listMasterDataResult} 
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
@@ -114,7 +131,7 @@ export default function Organization(props) {
 					updateRoleStatus={updateRoleStatus}
 					updateRolePermission={updateRolePermission}
 					{...props} />
-            ) : props.listMasterDataSuccess ? (
+            ) : props.listMasterDataSuccess && props.listRolesSuccess ? (
                 <div className='welcome-content'>
                     <div align='center'>
                         <RoleImage />
