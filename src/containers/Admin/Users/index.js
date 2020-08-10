@@ -4,6 +4,7 @@ import {
 	getUsersList,
 	addUsers,
 	editUsers,
+	updateStatus,
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -28,10 +29,12 @@ const mapStateToProps = (state) => {
 		addUsersSuccess: state.usersReducer.addUsersSuccess,
 		addUsersPending: state.usersReducer.addUsersPending,
 		addUsersError: state.usersReducer.addUsersError,
+		addUsersStatus: state.usersReducer.addUsersStatus,
 
 		editUsersSuccess: state.usersReducer.editUsersSuccess,
 		editUsersPending: state.usersReducer.editUsersPending,
 		editUsersError: state.usersReducer.editUsersError,
+		editUsersStatus: state.usersReducer.editUsersStatus,
 	};
 };
 
@@ -46,6 +49,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			getOrgList,
 			getMasterData,
+			updateStatus,
 		},
 		dispatch
 	);
