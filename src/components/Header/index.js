@@ -12,9 +12,10 @@ import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { DASHBOARD_LIST } from '../../config/api-url';
+import { HOME } from '../../config/app-url';
 
 export default function Header(props) {
-
 	const { loaderStatus, listOkrResult } = props;
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -37,6 +38,12 @@ export default function Header(props) {
 		setOpen(false);
 	};
 
+	const navigateToHomePage = () => {
+		props.resetOkr();
+		history.push(HOME);
+		props.updateRoute(HOME);
+	};
+
 	return (
 		<Fragment>
 			<AppBar className='app-header' position='relative'>
@@ -52,20 +59,14 @@ export default function Header(props) {
 							{open ? <LeftArrowIcon /> : <MenuIcon />}
 						</IconButton>
 						<div className='app-logo'>
-							<Typography component='h1'>
+							<IconButton color='inherit' onClick={() => navigateToHomePage()}>
 								<Logo />
-							</Typography>
+							</IconButton>
 						</div>
 						<PrimarySearch {...props} />
 					</div>
 					<nav className='main-nav' aria-label='Main'>
-						{ props.loginAs === 'admin' ? (
-								<AdminNavigation {...props} />
-							) : (
-								<MainNavigation {...props} />
-							)
-						}
-
+						{props.loginAs === 'admin' ? <AdminNavigation {...props} /> : <MainNavigation {...props} />}
 					</nav>
 					<div className='header-right'>
 						<TenureNavigation {...props} />
