@@ -25,7 +25,7 @@ export default function OrgHeader(props) {
 					</Fragment>
 				</div>
 				<div className='global-head-action'>
-					<Button color='primary'>
+					<Button className="search-btn" color='primary'>
 						<SearchIcon />
 					</Button>
 					<Button className='download-btn' color='primary'>

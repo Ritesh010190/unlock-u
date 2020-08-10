@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem, Button, Avatar } from '@material-ui/core';
+import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -8,6 +8,7 @@ import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import Pagination from '@material-ui/lab/Pagination';
+import '../../../styles/users.scss';
 
 export default function Users(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -64,13 +65,13 @@ export default function Users(props) {
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {
-        if (type === 'editUser') {
-            openDrawer(e, type, userDetail);
-        } else if (type === 'lockOkr') {
+		if (type === 'editUser') {
+			openDrawer(e, type, userDetail);
+		} else if (type === 'lockOkr') {
 
-        }
-    }
-	const openDrawer = (e, type, userDetail={}) => {
+		}
+	}
+	const openDrawer = (e, type, userDetail = {}) => {
 		closePopup();
 		if (type === 'createUser') {
 			setDrawer({
@@ -108,10 +109,16 @@ export default function Users(props) {
 	};
 	/***** ==========  Pagination end =========== *****/
 
+	const [checked, setChecked] = useState(false);
+
+	const handleChecked = (event) => {
+		setChecked(event.target.checked);
+	};
+
 	return (
 		<Fragment>
 			<MyUserHead
-				fetchUsers={fetchUsers} 
+				fetchUsers={fetchUsers}
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
@@ -122,25 +129,37 @@ export default function Users(props) {
 			/>
 
 			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
-				<div className='okr-listing-head'>
+				<div className='user-listing-head'>
 					<List component='ul'>
-						<ListItem className='1'>
-							<Typography>NAME</Typography>
+						<ListItem className='user-col1'>
+							<FormControlLabel
+								control={
+									<Checkbox
+										checked={checked}
+										onChange={handleChecked}
+									/>
+								}
+								label=''
+							/>
+							<Typography>Name</Typography>
 						</ListItem>
-						<ListItem className='2'>
-							<Typography>EMPL. ID</Typography>
+						<ListItem className='user-col2'>
+							<Typography>EMP ID</Typography>
 						</ListItem>
-						<ListItem className='3'>
-							<Typography>REPORTING</Typography>
+						<ListItem className='user-col3'>
+							<Typography>Reporting</Typography>
 						</ListItem>
-						<ListItem className='4'>
-							<Typography>DEPARTMENT</Typography>
+						<ListItem className='user-col4'>
+							<Typography>Department</Typography>
 						</ListItem>
-						<ListItem className='6'>
-							<Typography>ROLE</Typography>
+						<ListItem className='user-col5'>
+							<Typography>Team</Typography>
 						</ListItem>
-						<ListItem className='7'>
-							<Typography>ACTION</Typography>
+						<ListItem className='user-col6'>
+							<Typography>Role</Typography>
+						</ListItem>
+						<ListItem className='user-col7'>
+							<Typography>Actions</Typography>
 						</ListItem>
 					</List>
 				</div>
@@ -150,43 +169,61 @@ export default function Users(props) {
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{props.listUsersResult.records.map((user) => (
-							<div className='okr-listing-content'>
+							<div className='user-listing-content'>
 								<List component='ul'>
-									<ListItem className='1'>
-										{user && user.imagePath && user.imagePath.trim() !== '' ? (
-											<Avatar src={user.imagePath} />
-										) : user && user.firstName ? (
-											<Avatar>{getUserName(user)}</Avatar>
-										) : (
-											<Avatar></Avatar>
-										)}
-										<Typography>{user.firstName} {user.lastName}</Typography>
-										<Typography>{user.designation}</Typography>
-										<Typography>{user.emailId}</Typography>
+									<ListItem className='user-col1'>
+										<FormControlLabel
+											control={
+												<Checkbox
+													checked={checked}
+													onChange={handleChecked}
+												/>
+											}
+											label=''
+										/>
+										<div className="user-details">
+											{user && user.imagePath && user.imagePath.trim() !== '' ? (
+												<Avatar src={user.imagePath} />
+											) : user && user.firstName ? (
+												<Avatar>{getUserName(user)}</Avatar>
+											) : (
+														<Avatar></Avatar>
+													)}
+											<div>
+												<Typography>{user.firstName} {user.lastName}</Typography>
+												<Typography variant="body2">{user.designation}</Typography>
+												<Typography variant="span">{user.emailId}</Typography>
+											</div>
+										</div>
 									</ListItem>
-									<ListItem className='2'>
+									<ListItem className='user-col2'>
 										<Typography>{user.employeeCode}</Typography>
 									</ListItem>
-									<ListItem className='3'>
+									<ListItem className='user-col3'>
 										{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
 											<Avatar src={user.reportingToImagePath} />
 										) : user && user.reportingToFirstName ? (
 											<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
 										) : (
-											<Avatar></Avatar>
-										)}
-										<Typography>{user.reportingToFirstName} {user.reportingToLastName}</Typography>
-										<Typography>{user.reportingToDesignation}</Typography>
+													<Avatar></Avatar>
+												)}
+										<div>
+											<Typography>{user.reportingToFirstName} {user.reportingToLastName}</Typography>
+											<Typography variant="body2">{user.reportingToDesignation}</Typography>
+										</div>
 									</ListItem>
-									<ListItem className='4'>
+									<ListItem className='user-col4'>
 										<Typography>{user.organisationName}</Typography>
 									</ListItem>
-									<ListItem className='6'>
+									<ListItem className='user-col5'>
+										<Typography>Team Name</Typography>
+									</ListItem>
+									<ListItem className='user-col6'>
 										{user.roleDetails.map((role) => (
 											<Typography>{role.roleName}</Typography>
 										))}
 									</ListItem>
-									<ListItem className='okr-col7'>
+									<ListItem className='user-col7'>
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>Edit</Button>
 										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
 									</ListItem>
@@ -203,8 +240,8 @@ export default function Users(props) {
 						</div>
 					</div>
 				) : (
-					<Typography></Typography>
-				)}
+							<Typography></Typography>
+						)}
 			</div>
 
 			{modalProps.open && (

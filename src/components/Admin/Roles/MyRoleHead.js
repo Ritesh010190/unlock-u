@@ -12,8 +12,8 @@ import {
 	AddIconWhite
 } from '../../../config/svg/MyGoalSvg';
 import { AddRole } from './AddRole';
-import {AssignRole} from './AssignRole';
-import {EditRole} from './EditRole';
+import { AssignRole } from './AssignRole';
+import { EditRole } from './EditRole';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer } = props;
@@ -33,7 +33,7 @@ export default function MyRoleHead(props) {
 				</div>
 
 				<div className='global-head-action'>
-					<Button color='primary'>
+					<Button className="search-btn" color='primary'>
 						<SearchIcon />
 					</Button>
 					<Button className='download-btn' color='primary'>

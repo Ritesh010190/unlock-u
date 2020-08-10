@@ -327,7 +327,8 @@ body {
             }
         }
     }
-    .download-btn {
+    .download-btn,
+    .search-btn {
         min-width: auto;
         width: 40px;
         height: 40px;
@@ -593,7 +594,8 @@ z-index: 9999 !important;
   justify-content: space-between;
 }
 .global-head-info{
-  .global-head-title{
+    flex: 1;
+    .global-head-title{
       @include flex;
       align-items: baseline;
       ul{
