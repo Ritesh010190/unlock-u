@@ -134,11 +134,11 @@ export default function CreateChild(props) {
 
 	const renderUserList = () => {
 		const { records } = listUsersResult;
-
+		const activeUser = records ? records.filter((user) => user.isActive) : [];
 		return (
-			records &&
-			records.length > 0 &&
-			records.map((item) => (
+			activeUser &&
+			activeUser.length > 0 &&
+			activeUser.map((item) => (
 				<MenuItem key={item.employeeId} value={item}>
 					<Checkbox checked={orgData.employeeList.indexOf(item) > -1} />
 					<ListItemText primary={`${item.firstName} ${item.lastName}`} />
