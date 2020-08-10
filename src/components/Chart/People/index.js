@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
+import LineTo from 'react-lineto';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
@@ -9,7 +10,6 @@ import { createUUID } from '../../../config/utils';
 
 import './style.scss';
 import PeopleMenu from '../../People/PeopleMenu';
-import SteppedLineTo from 'react-lineto';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -75,12 +75,13 @@ const ChartContainer = forwardRef(
 		const [open, setOpen] = useState(false);
 		const [anchorEl, setAnchorEl] = useState(null);
 		const [currentOrg, setCurrentOrg] = useState({});
+
 		const handleToggle = (event, targetVal, currentItem) => {
 			event.preventDefault();
 			event.stopPropagation();
 			setAnchorEl(targetVal);
 			setCurrentOrg(currentItem);
-			setOpen((prev) => !prev);
+			setOpen(true);
 		};
 
 		const handleClose = (event) => {
@@ -356,7 +357,8 @@ const ChartContainer = forwardRef(
 										updateChart={updateChart}
 										handleToggle={handleToggle}
 									/>
-									<SteppedLineTo
+									{/* <LineTo from={'child_2' + ds.employeeId} to={'parent_1' + node.employeeId} /> */}
+									<LineTo
 										from={'child_2' + ds.employeeId}
 										to={'parent_1' + node.employeeId}
 										delay={true}

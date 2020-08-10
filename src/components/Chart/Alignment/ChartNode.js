@@ -29,13 +29,17 @@ const ChartNode = ({
 	onClickNode,
 	childrenCollapsed,
 	getChildOrParent,
+	className,
+	handleToggle,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
 	const [topEdgeExpanded, setTopEdgeExpanded] = useState(false);
 	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState(false);
 
-	const nodeClass = ['oc-node', isChildrenCollapsed ? 'isChildrenCollapsed' : ''].filter((item) => item).join(' ');
+	const nodeClass = ['oc-node', isChildrenCollapsed ? 'isChildrenCollapsed' : '', className]
+		.filter((item) => item)
+		.join(' ');
 
 	const addArrows = (e) => {
 		const node = e.target.closest('li');
@@ -173,11 +177,11 @@ const ChartNode = ({
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
 			>
-				{NodeTemplate && <NodeTemplate nodeData={datasource} />}
+				{NodeTemplate && <NodeTemplate nodeData={datasource} handleToggle={handleToggle} />}
 				{collapsible && datasource.isParent && (
 					<i
 						className={`oc-edge verticalEdge topEdge oci ${
-							topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-down' : 'oci-chevron-up'
+							topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-up'
 						}`}
 						onClick={(e) => topEdgeClickHandler(e, datasource)}
 					/>
@@ -185,7 +189,7 @@ const ChartNode = ({
 				{collapsible && datasource.isChild && (
 					<i
 						className={`oc-edge verticalEdge bottomEdge oci ${
-							bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-up' : 'oci-chevron-down'
+							bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-down'
 						}`}
 						onClick={(e) => bottomEdgeClickHandler(e, datasource)}
 					/>
@@ -206,6 +210,7 @@ const ChartNode = ({
 							onClickNode={onClickNode}
 							childrenCollapsed={childrenCollapsed}
 							getChildOrParent={getChildOrParent}
+							handleToggle={handleToggle}
 						/>
 					))}
 				</ul>

@@ -16,9 +16,6 @@ import {
 	Box,
 	Avatar,
 } from '@material-ui/core';
-import LinearProgress from '@material-ui/core/LinearProgress';
-import AvatarGroup from '@material-ui/lab/AvatarGroup';
-
 import './my-node.css';
 import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
@@ -56,24 +53,7 @@ const useStyles = makeStyles((theme) => ({
 	},
 }));
 
-const BorderLinearProgress = withStyles((theme) => ({
-	root: {
-		height: theme.spacing(0.8),
-		borderRadius: theme.spacing(0.5),
-	},
-	colorPrimary: {
-		backgroundColor: theme.palette.grey[theme.palette.type === 'light' ? 200 : 700],
-	},
-	bar: {
-		borderRadius: 5,
-		backgroundColor: orange['300'],
-	},
-}))(LinearProgress);
-
-const MyNode = ({ nodeData }) => {
-	const selectNode = () => {
-		//alert("Hi All. I'm " + nodeData.name + ". I'm a " + nodeData.title + ".");
-	};
+const MyNode = ({ nodeData, handleToggle }) => {
 	const classes = useStyles();
 	const [checked, setChecked] = useState(false);
 
@@ -82,47 +62,49 @@ const MyNode = ({ nodeData }) => {
 	};
 
 	return (
-		<div onClick={selectNode}>
-			<Card className={classes.root}>
-				<CardHeader
-					className={classes.cardHeader}
-					action={<KebabIcon />}
-					title={!nodeData.isPrivate ? 'Organizational' : ''}
-					titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
-				/>
-				<CardContent className={classes.cardHeader}>
-					<Typography color='textSecondary' variant='body2' gutterBottom>
-						{nodeData.objectiveName}{' '}
-						{Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''}
-					</Typography>
-					<Box display='flex' alignItems='center' className='contributors'>
-						<Contributors type='list' contributors={nodeData.contributors} />
-						<IconButton size='small' className={classes.addIcon}>
-							<AddIcon />
-						</IconButton>
-					</Box>
-					<div className='okr-progress'>
-						<OkrProgress
-							type='okr'
-							id={nodeData.goalObjectiveId}
-							okr={nodeData}
-							value={nodeData.score}
-							dueDate={nodeData.dueDate}
-						/>
-					</div>
-				</CardContent>
-				<CardActions>
-					<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-						{`2 Keys Result(s)`}
-						<svg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'>
-							<path
-								d='M2.04048 1.12627C1.64996 0.735743 1.01679 0.735743 0.626267 1.12627C0.235743 1.51679 0.235743 2.14996 0.626267 2.54048L2.04048 1.12627ZM5.50004 6.00004L6.20715 6.70715C6.39469 6.51961 6.50004 6.26526 6.50004 6.00004C6.50004 5.73483 6.39469 5.48047 6.20715 5.29294L5.50004 6.00004ZM0.626267 9.4596C0.235743 9.85013 0.235743 10.4833 0.626267 10.8738C1.01679 11.2643 1.64996 11.2643 2.04048 10.8738L0.626267 9.4596ZM0.626267 2.54048L4.79294 6.70715L6.20715 5.29294L2.04048 1.12627L0.626267 2.54048ZM4.79294 5.29294L0.626267 9.4596L2.04048 10.8738L6.20715 6.70715L4.79294 5.29294Z'
-								fill='#39A3FA'
+		<div>
+			<div className='okr-drawer-area'>
+				<Card className={classes.root}>
+					<CardHeader
+						className={classes.cardHeader}
+						action={
+							<Button onClick={(e) => handleToggle(e, nodeData)}>
+								<KebabIcon />
+							</Button>
+						}
+						title={!nodeData.isPrivate ? 'Organizational' : ''}
+						titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
+					/>
+					<CardContent className={classes.cardHeader}>
+						<Typography color='textSecondary' variant='body2' gutterBottom>
+							{nodeData.objectiveName}{' '}
+							{Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''}
+						</Typography>
+						<Box display='flex' alignItems='center' className='contributors'>
+							<Contributors type='list' contributors={nodeData.contributors} />
+							<IconButton size='small' className={classes.addIcon}>
+								<AddIcon />
+							</IconButton>
+						</Box>
+						<div className='okr-progress'>
+							<OkrProgress
+								type='okr'
+								id={nodeData.goalObjectiveId}
+								okr={nodeData}
+								value={nodeData.score}
+								dueDate={nodeData.dueDate}
 							/>
-						</svg>
-					</Button>
-				</CardActions>
-			</Card>
+						</div>
+					</CardContent>
+					<CardActions>
+						<div className={'card_main' + nodeData.goalObjectiveId}>
+							<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
+								{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
+							</Button>
+						</div>
+					</CardActions>
+				</Card>
+			</div>
 		</div>
 	);
 };

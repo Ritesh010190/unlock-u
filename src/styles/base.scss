@@ -21,10 +21,9 @@ $backgroundColor3: #E1F1FE;
 $backgroundColor4: #FFE3E3;
 $backgroundColor5: #EEEEEE;
 $backgroundColor6: #FA0000;
-$backgroundColor7: #FF9C07;
-$backgroundColor8: #09CC8C;
-$fontFamily: 'Roboto',
-sans-serif;
+$backgroundColor7: #FF9401;
+$backgroundColor8: #60A917;
+$fontFamily: 'Roboto',sans-serif;
 $fontWeight: normal;
 $fullWidth: 100%;
 $headerHeight: 64px;
@@ -678,7 +677,7 @@ z-index: 9999 !important;
       margin: 1.5em 3%;
       padding-bottom: 5em;
       .okr-drawer-content-inner{
-        padding:0 7%;
+        padding:0 7.5%;
       }
       .okr-objective{
         padding-bottom: 1em;
