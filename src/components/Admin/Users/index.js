@@ -112,13 +112,6 @@ export default function Users(props) {
 	};
 	/***** ==========  Pagination end =========== *****/
 
-<<<<<<< HEAD
-	const [checked, setChecked] = useState(false);
-
-	const handleChecked = (event) => {
-		setChecked(event.target.checked);
-	};
-=======
 	/***** ==========  Searching =========== *****/
 	const [searchText, setSearchText] = useState('');
 	const handleSearch = (event, value) => {
@@ -126,8 +119,11 @@ export default function Users(props) {
 		fetchUsers();
 	};
 	/***** ==========  Searching end =========== *****/
->>>>>>> 2ae753de2c55974568d22d3b09b2913d36976bdc
+	const [checked, setChecked] = useState(false);
 
+	const handleChecked = (event) => {
+		setChecked(event.target.checked);
+	};
 	return (
 		<Fragment>
 			<MyUserHead
