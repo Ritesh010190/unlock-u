@@ -116,7 +116,7 @@ export default function MyGoalHead(props) {
 	const getClass = () => {
 		if (listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0) {
 			return 'global-header';
-		} else if (listOkrSuccess) {
+		} else if (listOkrSuccess === 'success') {
 			return 'no-data-header';
 		}
 		return '';
@@ -168,24 +168,24 @@ export default function MyGoalHead(props) {
 
 	return (
 		<Fragment>
-			{listOkrSuccess && (
+			{listOkrSuccess === 'success' && (
 				<div className={getClass()}>
 					{listOkrResult.myGoalOkrResponses &&
-						listOkrResult.myGoalOkrResponses.length > 0 &&
-						!currentUser &&
-						!isDashboard ? (
-							<MainHeaderView
-								{...props}
-								currentUser={currentUser}
-								listOkrResult={listOkrResult}
-								clearAllFilter={props.clearAllFilter}
-								uncheckFilterCondition={props.uncheckFilterCondition}
-								filterCondition={props.filterCondition}
-								filterList={props.filterList}
-							/>
-						) : (
-							<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-						)}
+					listOkrResult.myGoalOkrResponses.length > 0 &&
+					!currentUser &&
+					!isDashboard ? (
+						<MainHeaderView
+							{...props}
+							currentUser={currentUser}
+							listOkrResult={listOkrResult}
+							clearAllFilter={props.clearAllFilter}
+							uncheckFilterCondition={props.uncheckFilterCondition}
+							filterCondition={props.filterCondition}
+							filterList={props.filterList}
+						/>
+					) : (
+						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+					)}
 
 					{isDashboard && (
 						<div className='global-head-info'>
@@ -193,7 +193,8 @@ export default function MyGoalHead(props) {
 								{getFullName(userDetail)}
 							</Typography>
 							<Typography variant='subtitle1'>
-								Have a nice day at work! Quam posuere orci etiam nisi<br /> elementum laoreet vehicula massanunc.
+								Have a nice day at work! Quam posuere orci etiam nisi
+								<br /> elementum laoreet vehicula massanunc.
 							</Typography>
 						</div>
 					)}
