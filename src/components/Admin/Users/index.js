@@ -23,7 +23,11 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = () => {
-		props.getUsersList(`pageIndex=${page}&pageSize=${pageSize}`);
+		if (searchText !== '') {
+			props.getSearchUsersList(`finder=${searchText}&pageIndex=${page}&pageSize=${pageSize}`);
+		} else {
+			props.getUsersList(`pageIndex=${page}&pageSize=${pageSize}`);
+		}
 	}
 
 
@@ -100,13 +104,20 @@ export default function Users(props) {
 
 	/***** ==========  Pagination =========== *****/
 	const [page, setPage] = useState(1);
-	const [pageSize, setPageSize] = useState(20);
+	const [pageSize, setPageSize] = useState(10);
 	const handleChange = (event, value) => {
 		setPage(value);
 		fetchUsers();
-		console.log('Pagination', value);
 	};
 	/***** ==========  Pagination end =========== *****/
+
+	/***** ==========  Searching =========== *****/
+	const [searchText, setSearchText] = useState('');
+	const handleSearch = (event, value) => {
+		setPage(1);
+		fetchUsers();
+	};
+	/***** ==========  Searching end =========== *****/
 
 	return (
 		<Fragment>

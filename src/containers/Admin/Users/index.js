@@ -2,6 +2,7 @@ import { connect } from 'react-redux';
 import Users from '../../../components/Admin/Users';
 import {
 	getUsersList,
+	getSearchUsersList,
 	addUsers,
 	editUsers,
 	updateStatus,
@@ -42,6 +43,7 @@ const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
 			getUsersList,
+			getSearchUsersList,
 			addUsers,
 			editUsers,
 			searchEmployee,

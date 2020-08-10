@@ -38,6 +38,27 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				listUsersSuccess: false,
 				listUsersError: action.error,
 			};
+		
+		case actionTypes.SEARCH_USERS_PENDING:
+			return {
+				...state,
+				listUsersPending: true,
+				listUsersSuccess: false,
+			};
+		case actionTypes.SEARCH_USERS_SUCCESS:
+			return {
+				...state,
+				listUsersPending: false,
+				listUsersSuccess: true,
+				listUsersResult: action.payload.entity
+			};
+		case actionTypes.SEARCH_USERS_FAILED:
+			return {
+				...state,
+				listUsersPending: false,
+				listUsersSuccess: false,
+				listUsersError: action.error,
+			};
 		case actionTypes.ADD_USERS_PENDING:
 			return {
 				...state,
