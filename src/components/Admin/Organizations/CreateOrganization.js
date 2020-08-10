@@ -52,6 +52,7 @@ export default function CreateOrganization(props) {
 			const data = `organisationId=${currentItem.organisationId}`;
 			getOrganization(data)
 				.then((response) => {
+					setLoader(false);
 					if (response && response.data && response.data.entity) {
 						const {
 							organisationName,
