@@ -10,7 +10,7 @@ import {
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../action/common';
-import { getObjectiveList } from '../../action/myGoal';
+import { getObjectiveList, resetOkr } from '../../action/myGoal';
 import {
 	redirectToFeedback,
 	resetFeedback,
@@ -81,6 +81,7 @@ const mapDispatchToProps = (dispatch) =>
 			requestOneToOneFeedback,
 			commentFeedback,
 			fetchFeedback,
+			resetOkr,
 		},
 		dispatch
 	);

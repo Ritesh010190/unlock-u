@@ -1,5 +1,6 @@
 import * as actionTypes from './actionTypes';
-import { getUsersListApi, addUsersAPI, editUsersAPI } from '../services/UsersService';
+import { getUsersListAPI, addUsersAPI, editUsersAPI, 
+	getSearchUsersListAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -18,7 +19,7 @@ export const getUsersList = (data) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchUsersPending());
-		return getUsersListApi(data)
+		return getUsersListAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchUsersCompleted(response.data));
@@ -30,6 +31,40 @@ export const getUsersList = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchUsersFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+
+const searchUsersPending = () => ({
+	type: actionTypes.SEARCH_USERS_PENDING,
+});
+const searchUsersCompleted = (payload) => ({
+	type: actionTypes.SEARCH_USERS_SUCCESS,
+	payload,
+});
+const searchUsersFailed = (error) => ({
+	type: actionTypes.SEARCH_USERS_FAILED,
+	error,
+});
+
+export const getSearchUsersList = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(searchUsersPending());
+		return getSearchUsersListAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(searchUsersCompleted(response.data));
+				} else {
+					dispatch(searchUsersFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(searchUsersFailed(error));
 				dispatch(showLoader(false));
 			});
 	};
