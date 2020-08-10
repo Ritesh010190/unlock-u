@@ -149,7 +149,7 @@ export default function MyGoal(props) {
 	};
 
 	useEffect(() => {
-		if (props.listOkrSuccess) {
+		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
 				setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
 				setTimeout(() => {
@@ -168,12 +168,17 @@ export default function MyGoal(props) {
 					}, 3000);
 				}
 			}
+		} else if (props.listOkrSuccess === 'error') {
+			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 		return () => clearTimeout();
 	}, [props.listOkrSuccess]);
 
 	useEffect(() => {
-		if (props.listOkrStatusSuccess) {
+		if (props.listOkrStatusSuccess === 'success') {
 			if (props.listOkrStatusResult) {
 				updateCheckedOption(false);
 			}
@@ -567,7 +572,7 @@ export default function MyGoal(props) {
 					</div>
 				)}
 			<div className='inner-wrapper' id='custom-scroll'>
-				{isDashboard && (
+				{isDashboard && myGoalList.length > 0 && (
 					<Fragment>
 						<Dashboard
 							listOkrResult={props.listOkrResult}
