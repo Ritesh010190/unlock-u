@@ -613,7 +613,7 @@ export default function MyGoal(props) {
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
-						{myGoalList.length > 0 ? (
+						{myGoalList && myGoalList.length > 0 ? (
 							myGoalList.map((okr) => (
 								<div
 									className={
