@@ -12,11 +12,11 @@ import {
 	MenuItem,
 } from '@material-ui/core';
 import _ from 'lodash';
-import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
+import { isValidEmail } from '../../../config/utils';
 
 export const EditUser = (props) => {
 	const { editUsersStatus, handleDrawerClose, updateStatus, organizationList, roleList, userDetail } = props;
@@ -73,7 +73,7 @@ export const EditUser = (props) => {
 			return false;
 		} else if (formData.lastName === '') {
 			return false;
-		} else if (formData.emailId === '') {
+		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
 			return false;
 		}
 
@@ -99,7 +99,10 @@ export const EditUser = (props) => {
 
 	const resetData = () => {
 		setIsFormSubmit(false);
-		setFormData(userData);
+		setFormData( {
+			employeeId: 0,firstName: "",lastName: "",employeeCode: "",emailId: "",
+			designation: "",roleId: 0,organizationId: 0,reportingTo: "",
+		});
 	};
 	useEffect(() => {
 		if (editUsersStatus === 'success' || editUsersStatus === 'error') {
@@ -207,7 +210,7 @@ export const EditUser = (props) => {
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
 												error={isFormSubmit && formData.emailId === ''}
-												helperText={isFormSubmit && formData.emailId === '' ? 'Please enter Email Id' : ''}
+												helperText={(isFormSubmit && !isValidEmail(formData.emailId)) ? 'Email Id is not valid' : (isFormSubmit && formData.emailId === '') ? 'Please enter Email Id' : ''}
 											/>
 										</div>
 
@@ -227,23 +230,14 @@ export const EditUser = (props) => {
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
 											/>
 											<FormControl className="users-fields-col2 role-name">
-												<InputLabel id="demo-simple-select-label">Role</InputLabel>
+												<InputLabel>Role</InputLabel>
 												<Select
-													labelId="demo-simple-select-label"
-													id="demo-simple-select"
 													value={formData.roleId}
 													onChange={(e) => handleChange(e, 'roleId')}
-													MenuProps={{
-														anchorOrigin: {
-															vertical: "bottom",
-															horizontal: "left"
-														},
-														transformOrigin: {
-															vertical: "top",
-															horizontal: "left"
-														},
-														getContentAnchorEl: null
-													}}
+													inputProps={{
+														name: 'role',
+														id: 'role-name',
+													}}		
 												>
 													{
 														roleList.map((role) => (
@@ -256,22 +250,13 @@ export const EditUser = (props) => {
 										
 										<div className='users-fields'>
 											<FormControl className="users-fields-col2 role-name">
-												<InputLabel id="demo-simple-select-label">Organization</InputLabel>
+												<InputLabel>Organization</InputLabel>
 												<Select
-													labelId="demo-simple-select-label"
-													id="demo-simple-select"
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
-													MenuProps={{
-														anchorOrigin: {
-															vertical: "bottom",
-															horizontal: "left"
-														},
-														transformOrigin: {
-															vertical: "top",
-															horizontal: "left"
-														},
-														getContentAnchorEl: null
+													inputProps={{
+														name: 'organization',
+														id: 'organization-name',
 													}}
 												>
 													{

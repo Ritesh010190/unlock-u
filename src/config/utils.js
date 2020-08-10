@@ -161,3 +161,7 @@ export const toTree = (flat, pid = 0) => {
 	// 	return r;
 	// }, []);
 };
+
+export const isValidEmail = (email) => {
+	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
+}

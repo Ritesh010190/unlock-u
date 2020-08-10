@@ -8,7 +8,11 @@ const INITIAL_STATE = {
 	addUsersSuccess: false,
 	addUsersPending: false,
 	addUsersError: false,
-	addUsersStatus: 'pending',
+	addUsersStatus: '',
+	editUsersError: false,
+	editUsersPending: false,
+	editUsersSuccess: false,
+	editUsersStatus: '',
 };
 
 
@@ -58,6 +62,49 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				addUsersSuccess: false,
 				addUsersStatus: 'error',
 			};
+
+		case actionTypes.EDIT_USERS_PENDING:
+			return {
+				...state,
+				editUsersError: false,
+				editUsersPending: true,
+				editUsersSuccess: false,
+				editUsersStatus: 'pending',
+			};
+		case actionTypes.EDIT_USERS_SUCCESS:
+			return {
+				...state,
+				editUsersError: false,
+				editUsersPending: false,
+				editUsersSuccess: true,
+				editUsersStatus: 'success',
+			};
+		case actionTypes.EDIT_USERS_FAILED:
+			return {
+				...state,
+				editUsersError: true,
+				editUsersPending: false,
+				editUsersSuccess: false,
+				editUsersStatus: 'error',
+			};
+		
+		case actionTypes.UPDATE_STATUS: {
+			return {
+				...state,
+				listUserPending: false,
+				listUsersSuccess: false,
+				listUsersResult: [],
+				listUsersError: '',
+				addUsersSuccess: false,
+				addUsersPending: false,
+				addUsersError: false,
+				addUsersStatus: '',
+				editUsersError: false,
+				editUsersPending: false,
+				editUsersSuccess: false,
+				editUsersStatus: '',
+			}
+		};
 		default:
 			return state;
 	}

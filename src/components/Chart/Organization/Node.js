@@ -244,14 +244,6 @@ const ChartNode = ({
 						<div className='oc-content'>{datasource.title}</div>
 					</Fragment>
 				)}
-				{collapsible && datasource.relationship && datasource.relationship.charAt(0) === '1' && (
-					<i
-						className={`oc-edge verticalEdge topEdge oci ${
-							topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-down' : 'oci-chevron-up'
-						}`}
-						onClick={topEdgeClickHandler}
-					/>
-				)}
 				{collapsible && datasource.relationship && datasource.relationship.charAt(2) === '1' && (
 					<i
 						className={`oc-edge verticalEdge bottomEdge oci ${
