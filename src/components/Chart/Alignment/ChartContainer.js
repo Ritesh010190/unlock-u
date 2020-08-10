@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
+import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
 
 const propTypes = {
@@ -24,7 +25,7 @@ const propTypes = {
 const defaultProps = {
 	pan: false,
 	zoom: false,
-	zoomoutLimit: 0.5,
+	zoomoutLimit: 0.1,
 	zoominLimit: 7,
 	containerClass: 'align-chart',
 	chartClass: '',
@@ -50,6 +51,8 @@ const ChartContainer = forwardRef(
 			onClickNode,
 			onClickChart,
 			isChildrenCollapsed,
+			getChildOrParent,
+			updateRoute,
 		},
 		ref
 	) => {
@@ -62,6 +65,9 @@ const ChartContainer = forwardRef(
 		const [transform, setTransform] = useState('');
 		const [panning, setPanning] = useState(false);
 		const [cursor, setCursor] = useState('default');
+		const [open, setOpen] = useState(false);
+		const [anchorEl, setAnchorEl] = useState(null);
+		const [currentOrg, setCurrentOrg] = useState({});
 
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
@@ -206,7 +212,20 @@ const ChartContainer = forwardRef(
 			},
 		}));
 
-		console.log(datasource);
+		const handleToggle = (event, currentItem) => {
+			console.log('hiiii');
+			event.preventDefault();
+			event.stopPropagation();
+			setAnchorEl(event.target);
+			setCurrentOrg(currentItem);
+			setOpen(true);
+		};
+
+		const handleClose = (event) => {
+			setAnchorEl(null);
+
+			setOpen(false);
+		};
 
 		return (
 			<div
@@ -214,30 +233,80 @@ const ChartContainer = forwardRef(
 				className={'align-chart-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
+				onMouseDown={pan ? panStartHandler : undefined}
+				onMouseMove={pan && panning ? panHandler : undefined}
 			>
-				{ds.map((item) => (
-					<div
-						ref={chart}
-						className={'orgchart ' + chartClass}
-						style={{ transform: transform, cursor: cursor }}
-						onClick={clickChartHandler}
-						onMouseDown={pan ? panStartHandler : undefined}
-						onMouseMove={pan && panning ? panHandler : undefined}
-					>
-						<ul>
-							<ChartNode
-								datasource={attachRel(item, '00')}
-								NodeTemplate={NodeTemplate}
-								draggable={draggable}
-								collapsible={collapsible}
-								multipleSelect={multipleSelect}
-								changeHierarchy={changeHierarchy}
-								onClickNode={onClickNode}
-								childrenCollapsed={isChildrenCollapsed}
-							/>
-						</ul>
-					</div>
-				))}
+				{' '}
+				<div
+					ref={chart}
+					className={'orgchart ' + chartClass}
+					style={{ transform: transform, cursor: cursor }}
+					onClick={clickChartHandler}
+				>
+					{ds.map((item) => (
+						<Fragment>
+							<ul>
+								<li>
+									<ul>
+										{item.parent && item.parent.length > 0 ? (
+											<Fragment>
+												{item.parent.map((node) => (
+													<Fragment>
+														<ChartNode
+															datasource={node}
+															NodeTemplate={NodeTemplate}
+															id={node.employeeId}
+															key={node.id}
+															className={'parent_1' + node.goalObjectiveId}
+															draggable={draggable}
+															collapsible={collapsible}
+															multipleSelect={multipleSelect}
+															changeHierarchy={changeHierarchy}
+															onClickNode={onClickNode}
+															handleToggle={handleToggle}
+														/>
+														{/** <LineTo
+															from={'child_2' + item.goalObjectiveId}
+															to={'parent_1' + node.goalObjectiveId}
+															delay={true}
+															zIndex={1}
+															borderWidth={2}
+															borderColor={'#3fa9fff2'}
+														/> **/}
+													</Fragment>
+												))}
+											</Fragment>
+										) : (
+											<li></li>
+										)}
+									</ul>
+								</li>
+								<ChartNode
+									datasource={attachRel(item, '00')}
+									NodeTemplate={NodeTemplate}
+									draggable={draggable}
+									collapsible={collapsible}
+									multipleSelect={multipleSelect}
+									changeHierarchy={changeHierarchy}
+									onClickNode={onClickNode}
+									className={'child_2' + item.goalObjectiveId}
+									childrenCollapsed={isChildrenCollapsed}
+									getChildOrParent={getChildOrParent}
+									handleToggle={handleToggle}
+								/>
+							</ul>
+							{open && (
+								<AlignmentMenu
+									open={open}
+									handleClose={handleClose}
+									updateRoute={updateRoute}
+									anchorEl={anchorEl}
+									okr={currentOrg}
+								/>
+							)}
+						</Fragment>
+					))}
+				</div>
 			</div>
 		);
 	}

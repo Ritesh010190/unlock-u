@@ -13,7 +13,7 @@ import { EditUser } from './EditUser';
 import { BulkUserUpload } from './BulkUserUpload';
 
 export default function MyUserHead(props) {
-	const { openDrawer, handleDrawerClose, drawer, userDetail } = props;
+	const { openDrawer, handleDrawerClose, drawer, userDetail, organizationList, roleList } = props;
 	return (
 		<Fragment>
 			<div className="global-header">
@@ -46,6 +46,8 @@ export default function MyUserHead(props) {
 					fetchUsers={props.fetchUsers}
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
+					organizationList={organizationList}
+					roleList={roleList}
 					{...props}
 				/>
 			)}
@@ -55,6 +57,8 @@ export default function MyUserHead(props) {
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
 					userDetail={userDetail}
+					organizationList={organizationList}
+					roleList={roleList}
 					{...props}
 				/>
 			)}

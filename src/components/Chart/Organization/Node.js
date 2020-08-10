@@ -32,10 +32,10 @@ const ChartNode = ({
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
-	const [topEdgeExpanded, setTopEdgeExpanded] = useState();
-	const [rightEdgeExpanded, setRightEdgeExpanded] = useState();
-	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState();
-	const [leftEdgeExpanded, setLeftEdgeExpanded] = useState();
+	const [topEdgeExpanded, setTopEdgeExpanded] = useState(false);
+	const [rightEdgeExpanded, setRightEdgeExpanded] = useState(false);
+	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState(false);
+	const [leftEdgeExpanded, setLeftEdgeExpanded] = useState(false);
 	const [allowedDrop, setAllowedDrop] = useState(false);
 	const [selected, setSelected] = useState(false);
 
@@ -230,8 +230,6 @@ const ChartNode = ({
 				onDragOver={dragoverHandler}
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
-				onMouseEnter={addArrows}
-				onMouseLeave={removeArrows}
 			>
 				{NodeTemplate ? (
 					<NodeTemplate nodeData={datasource} handleToggle={handleToggle} />
@@ -253,22 +251,6 @@ const ChartNode = ({
 						}`}
 						onClick={topEdgeClickHandler}
 					/>
-				)}
-				{collapsible && datasource.relationship && datasource.relationship.charAt(1) === '1' && (
-					<Fragment>
-						<i
-							className={`oc-edge horizontalEdge rightEdge oci ${
-								rightEdgeExpanded === undefined ? '' : rightEdgeExpanded ? 'oci-chevron-left' : 'oci-chevron-right'
-							}`}
-							onClick={hEdgeClickHandler}
-						/>
-						<i
-							className={`oc-edge horizontalEdge leftEdge oci ${
-								leftEdgeExpanded === undefined ? '' : leftEdgeExpanded ? 'oci-chevron-right' : 'oci-chevron-left'
-							}`}
-							onClick={hEdgeClickHandler}
-						/>
-					</Fragment>
 				)}
 				{collapsible && datasource.relationship && datasource.relationship.charAt(2) === '1' && (
 					<i

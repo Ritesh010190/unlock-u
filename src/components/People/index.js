@@ -23,28 +23,36 @@ export default function People(props) {
 
 	useEffect(() => {
 		if (peopleViewResult && peopleViewResult.employeeId) {
-			const firstLevel = peopleViewResult.peopleAlignmentResponse.filter((item) => item.alignLevel === 1);
-			const firstLevelChild = firstLevel.map((item) => {
-				const child = peopleViewResult.peopleAlignmentResponse.filter(
-					(emp) => emp.alignFromId === item.employeeId && emp.alignLevel === item.alignLevel
-				);
-				if (child && child.find((ele) => ele.alignFromId === item.employeeId)) {
-					item.children = child;
-				} else {
-					item.children = [];
-				}
-
-				return item;
-			});
-			const currentUser = {
-				parent: peopleViewResult.peopleAlignmentResponse.filter((item) => item.alignLevel === 0),
-				...peopleViewResult,
-				currentUser: true,
-				children: firstLevelChild,
-			};
+			const currentUser = drawRelationShip(peopleViewResult);
 			setCreateData({ ...currentUser });
 		}
 	}, [peopleViewResult]);
+
+	const drawRelationShip = (peopleResult) => {
+		const peopleData = { ...peopleResult };
+		const noParentLevel = peopleData.peopleAlignmentResponse.filter((item) => item.alignLevel !== 0);
+		const result = [];
+		noParentLevel.forEach((node) => {
+			if (node.alignFromId === peopleResult.employeeId) return result.push(node);
+			const parentIndex = noParentLevel.findIndex(
+				(el) => el.employeeId === node.alignFromId && node.alignLevel === el.alignLevel + 1
+			);
+			if (noParentLevel[parentIndex] && !noParentLevel[parentIndex].children) {
+				return (noParentLevel[parentIndex].children = [node]);
+			}
+
+			noParentLevel[parentIndex] && noParentLevel[parentIndex].children.push(node);
+		});
+
+		const currentUser = {
+			...peopleData,
+			currentUser: true,
+			parent: peopleData.peopleAlignmentResponse.filter((item) => item.alignLevel === 0),
+			children: [...result],
+		};
+
+		return currentUser;
+	};
 
 	return (
 		<Fragment>

@@ -26,7 +26,7 @@ const propTypes = {
 const defaultProps = {
 	pan: false,
 	zoom: false,
-	zoomoutLimit: 0.5,
+	zoomoutLimit: 0.1,
 	zoominLimit: 7,
 	containerClass: 'organization-chart',
 	chartClass: '',
@@ -303,17 +303,17 @@ const ChartContainer = forwardRef(
 				className={'orgchart-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
+				onMouseDown={pan ? panStartHandler : undefined}
+				onMouseMove={pan && panning ? panHandler : undefined}
 			>
-				{ds &&
-					ds.map((item) => (
-						<div
-							ref={chart}
-							className={'orgchart ' + chartClass}
-							style={{ transform: transform, cursor: cursor }}
-							onClick={clickChartHandler}
-							onMouseDown={pan ? panStartHandler : undefined}
-							onMouseMove={pan && panning ? panHandler : undefined}
-						>
+				<div
+					ref={chart}
+					className={'orgchart ' + chartClass}
+					style={{ transform: transform, cursor: cursor }}
+					onClick={clickChartHandler}
+				>
+					{ds &&
+						ds.map((item) => (
 							<ul>
 								<ChartNode
 									datasource={attachRel(item, '00')}
@@ -327,8 +327,8 @@ const ChartContainer = forwardRef(
 									handleToggle={handleToggle}
 								/>
 							</ul>
-						</div>
-					))}
+						))}
+				</div>
 				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>
 					&nbsp;
 				</a>

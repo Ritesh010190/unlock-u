@@ -34,75 +34,11 @@ const ChartNode = ({
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
-	const [topEdgeExpanded, setTopEdgeExpanded] = useState();
-	const [rightEdgeExpanded, setRightEdgeExpanded] = useState();
 	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState();
-	const [leftEdgeExpanded, setLeftEdgeExpanded] = useState();
 
 	const nodeClass = ['oc-node', isChildrenCollapsed ? 'isChildrenCollapsed' : '', className]
 		.filter((item) => item)
 		.join(' ');
-
-	// useEffect(() => {
-	// 	const subs1 = dragNodeService.getDragInfo().subscribe((draggedInfo) => {
-	// 		if (draggedInfo) {
-	// 			setAllowedDrop(
-	// 				!document
-	// 					.querySelector('#' + draggedInfo.draggedNodeId)
-	// 					.closest('li')
-	// 					.querySelector('#' + node.current.id)
-	// 					? true
-	// 					: false
-	// 			);
-	// 		} else {
-	// 			setAllowedDrop(false);
-	// 		}
-	// 	});
-
-	// const subs2 = selectNodeService.getSelectedNodeInfo().subscribe((selectedNodeInfo) => {
-	// 	if (selectedNodeInfo) {
-	// 		if (multipleSelect) {
-	// 			if (selectedNodeInfo.selectedNodeId === datasource.employeeId) {
-	// 				setSelected(true);
-	// 			}
-	// 		} else {
-	// 			setSelected(selectedNodeInfo.selectedNodeId === datasource.employeeId);
-	// 		}
-	// 	} else {
-	// 		setSelected(false);
-	// 	}
-	// });
-
-	// 	return () => {
-	// 		subs1.unsubscribe();
-	// 		subs2.unsubscribe();
-	// 	};
-	// }, [multipleSelect, datasource]);
-
-	const addArrows = (e) => {
-		const node = e.target.closest('li');
-		try {
-			const parent = node.parentNode.closest('li');
-			const isAncestorsCollapsed = node && parent ? parent.firstChild.classList.contains('hidden') : undefined;
-			const isSiblingsCollapsed = Array.from(node.parentNode.children).some((item) =>
-				item.classList.contains('hidden')
-			);
-
-			setTopEdgeExpanded(!isAncestorsCollapsed);
-			setRightEdgeExpanded(!isSiblingsCollapsed);
-			setLeftEdgeExpanded(!isSiblingsCollapsed);
-			setBottomEdgeExpanded(!isChildrenCollapsed);
-		} catch (e) {
-			console.error(e);
-		}
-	};
-
-	const removeArrows = () => {
-		setTopEdgeExpanded(undefined);
-		setRightEdgeExpanded(undefined);
-		setBottomEdgeExpanded(undefined);
-		setLeftEdgeExpanded(undefined);
-	};
 
 	const toggleAncestors = (actionNode) => {
 		let node = actionNode.parentNode.closest('li');
@@ -126,12 +62,6 @@ const ChartNode = ({
 				toggleAncestors(node);
 			}
 		}
-	};
-
-	const topEdgeClickHandler = (e) => {
-		e.stopPropagation();
-		setTopEdgeExpanded(!topEdgeExpanded);
-		toggleAncestors(e.target.closest('li'));
 	};
 
 	const bottomEdgeClickHandler = (e) => {
@@ -168,13 +98,6 @@ const ChartNode = ({
 		if (isAncestorsCollapsed) {
 			toggleAncestors(actionNode);
 		}
-	};
-
-	const hEdgeClickHandler = (e) => {
-		e.stopPropagation();
-		setLeftEdgeExpanded(!leftEdgeExpanded);
-		setRightEdgeExpanded(!rightEdgeExpanded);
-		toggleSiblings(e.target.closest('li'));
 	};
 
 	const filterAllowedDropNodes = (id) => {
@@ -216,7 +139,6 @@ const ChartNode = ({
 		dragNodeService.clearDragInfo();
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
-	// console.log(datasource);
 	return (
 		<li className='oc-hierarchy'>
 			<div
@@ -229,8 +151,6 @@ const ChartNode = ({
 				onDragOver={dragoverHandler}
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
-				onMouseEnter={addArrows}
-				onMouseLeave={removeArrows}
 			>
 				{NodeTemplate ? (
 					<NodeTemplate nodeData={datasource} handleToggle={handleToggle} />
@@ -245,14 +165,17 @@ const ChartNode = ({
 						<div className='oc-content'>{datasource.title}</div>
 					</Fragment>
 				)}
-				{collapsible && datasource.relationship && datasource.relationship.charAt(2) === '1' && (
-					<i
-						className={`oc-edge verticalEdge bottomEdge oci ${
-							bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-up' : 'oci-chevron-down'
-						}`}
-						onClick={bottomEdgeClickHandler}
-					/>
-				)}
+				{collapsible &&
+					!datasource.currentUser &&
+					datasource.relationship &&
+					datasource.relationship.charAt(2) === '1' && (
+						<i
+							className={`oc-edge verticalEdge bottomEdge oci ${
+								bottomEdgeExpanded ? 'oci-chevron-up' : 'oci-chevron-down'
+							}`}
+							onClick={bottomEdgeClickHandler}
+						/>
+					)}
 			</div>
 			{datasource.children && datasource.children.length > 0 && (
 				<ul className={isChildrenCollapsed ? 'hidden' : ''}>

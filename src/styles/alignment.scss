@@ -1,11 +1,12 @@
-@import "../styles/base.scss";
+@import '../styles/base.scss';
 
 .alignemnt-bg {
     background: url('../images/alignment-bg.png') center 0;
-    .align-chart-container {
-        overflow: hidden;
-    }
+    // .align-chart-container {
+    //     overflow: hidden;
+    // }
 }
+
 .align-center {
     text-align: center;
 }
@@ -13,17 +14,20 @@
 .orgchart {
     &.myChart {
         padding: 20px 10px 0 10px;
+
         ul {
             li {
                 .oc-node {
-                             margin-bottom: 8px;
-                    > div {
+                    margin-bottom: 8px;
+
+                    >div {
                         box-shadow: none;
                     }
 
                     &:hover {
                         background-color: transparent;
                     }
+
                     &.selected {
                         background-color: transparent;
                     }
@@ -31,41 +35,40 @@
                     .oci-chevron-down {
                         &:before {
                             background: url('../images/slide-icon.png') no-repeat 0 0;
-                            width: 28px;
-                            height: 28px;
+                            width: 29px;
+                            height: 26px;
                             content: '';
                             border: none;
                             transform: rotate(180deg);
-                            bottom: -9px !important;
                             left: calc(50% - 14px);
+                            border-radius: 50%;
                         }
                     }
 
                     .oci-chevron-up {
                         &:before {
                             background: url('../images/slide-icon.png') no-repeat 0 0;
-                            width: 28px;
-                            height: 28px;
+                            width: 29px;
+                            height: 26px;
                             content: '';
                             border: none;
                             transform: rotate(0deg);
-                            bottom: -9px !important;
                             left: calc(50% - 14px);
-                            z-index: 1;
+                            border-radius: 50%;
                         }
                     }
 
-                    .oci-chevron-right {
+                    .oci-chevron-expand {
                         &:before {
-                            background: url('../images/slide-icon.png') no-repeat 0 0;
-                            width: 28px;
-                            height: 28px;
+                            background: url('../images/slide-icon-minus.svg') no-repeat 0 0;
+                            width: 40px;
+                            height: 40px;
                             content: '';
                             border: none;
-                            transform: rotate(-85deg);
-                            bottom: -9px !important;
-                            left: calc(50% - 14px);
-                            z-index: 1;
+                            transform: rotate(0deg);
+                            bottom: -7px !important;
+                            left: calc(50% - 25px);
+                            z-index: 12;
                         }
                     }
 
@@ -79,11 +82,13 @@
                             transform: rotate(85deg);
                             bottom: -9px !important;
                             left: calc(50% - 14px);
-                            z-index: 1;  
+                            z-index: 1;
                         }
                     }
 
-                    &:not(:only-child):after { bottom: -6px;}
+                    &:not(:only-child):after {
+                        bottom: -6px;
+                    }
 
                     .rightEdge {
                         right: 13px;
@@ -92,19 +97,28 @@
                     .leftEdge {
                         left: 10px;
                     }
-
                 }
             }
         }
 
-        .MuiCard-root { padding: 10px 20px;  box-shadow: none; border: 1px solid rgba(161, 171, 185, 0.3); border-radius: 6px;}
-        .MuiSvgIcon-root { font-size: 1rem;}
+        .MuiCard-root {
+            padding: 10px 20px;
+            box-shadow: none;
+            border: 1px solid rgba(161, 171, 185, 0.3);
+            border-radius: 6px;
+        }
+
+        .MuiSvgIcon-root {
+            font-size: 1rem;
+        }
+
         .MuiCardHeader-root {
             .MuiCardHeader-action {
                 margin-top: 0;
                 margin-right: -13px;
                 cursor: pointer;
             }
+
             .MuiCardHeader-title {
                 font-weight: 300;
                 font-size: 12px;
@@ -112,16 +126,18 @@
                 padding-bottom: 10px;
             }
         }
+
         .MuiCardContent-root {
             .MuiTypography-body2 {
                 font-size: 14px;
                 line-height: 20px;
                 color: #626262;
             }
+
             .MuiAvatar-colorDefault {
                 width: 18px;
                 height: 18px;
-                background: #39A3FA;
+                background: #39a3fa;
                 color: white;
                 z-index: 9999;
                 //top: 6px;
@@ -133,6 +149,7 @@
         .MuiCardActions-root {
             padding-left: 0px;
             padding-bottom: 0px;
+
             .MuiButton-label {
                 font-size: 10px;
                 font-weight: 500;
@@ -142,9 +159,7 @@
                 }
             }
         }
-
     }
 }
-
 
 // .wrapper {overflow: auto !important;}

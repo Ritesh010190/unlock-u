@@ -7,6 +7,7 @@ import {
 	deleteOrganizationAPI,
 	updateOrganizationAPI,
 	addChildAPI,
+	uploadLogoAPI,
 } from '../services/OrgService';
 
 const fetchOrgPending = () => ({
@@ -75,5 +76,11 @@ export const updateOrganization = (data) => {
 export const deleteOrganization = (data) => {
 	return () => {
 		return deleteOrganizationAPI(data);
+	};
+};
+
+export const uploadLogo = (data) => {
+	return () => {
+		return uploadLogoAPI(data);
 	};
 };

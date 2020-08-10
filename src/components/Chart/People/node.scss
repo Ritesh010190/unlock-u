@@ -1,7 +1,8 @@
 .people-chart {
-.hidden {
+  .hidden {
     display: none !important;
   }
+
   .orgchart ul {
     padding-left: 0;
     text-align: center;
@@ -9,6 +10,7 @@
     margin: 0;
     transition: transform 0.3s, opacity 0.3s;
     justify-content: center;
+    margin-top: 21px;
   }
 
   .orgchart ul li {
@@ -50,7 +52,7 @@
     position: relative;
     padding: 3px;
     border: 2px dashed transparent;
-    margin-bottom: 20px;
+    margin-top: 30px;
   }
 
   .orgchart ul li .oc-node.allowedDrop {
@@ -65,10 +67,10 @@
   .orgchart>ul>li>ul li>.oc-node::before {
     content: "";
     position: absolute;
-    top: -11px;
+    top: -41px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 9px;
+    height: 30px;
     background-color: #3fa9fff2;
   }
 
@@ -85,10 +87,10 @@
   .orgchart ul li .oc-node:not(:only-child)::after {
     content: "";
     position: absolute;
-    bottom: -11px;
+    bottom: -30px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 9px;
+    height: 30px;
     background-color: #3fa9fff2;
   }
 

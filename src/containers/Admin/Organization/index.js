@@ -12,11 +12,13 @@ import {
 	getOrganization,
 	updateOrganization,
 	deleteOrganization,
+	uploadLogo,
 } from '../../../action/organization';
+import { getUsersList } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../../action/search';
-import { updatePage, updateRoute } from '../../../action/common';
+import { updatePage, updateRoute, getUserById } from '../../../action/common';
 
 const mapStateToProps = (state) => {
 	return {
@@ -29,6 +31,7 @@ const mapStateToProps = (state) => {
 		addOrgPending: state.organizationReducer.addOrgPending,
 		addOrgError: state.organizationReducer.addOrgError,
 		searchResult: state.searchReducer.searchResult,
+		listUsersResult: state.usersReducer.listUsersResult,
 	};
 };
 
@@ -49,6 +52,9 @@ const mapDispatchToProps = (dispatch) =>
 			getOrganization,
 			updateOrganization,
 			deleteOrganization,
+			uploadLogo,
+			getUsersList,
+			getUserById,
 		},
 		dispatch
 	);
