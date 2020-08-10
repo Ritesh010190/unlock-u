@@ -22,12 +22,6 @@ export default function Organization(props) {
 		fetchRoles();
 	}, [props.history.location]);
 
-	useEffect(() => {
-		if (props.listMasterDataSuccess) {
-			console.log('listMasterDataResult', props.listMasterDataResult);
-		}
-	}, [props.listMasterDataSuccess]);
-
 	const fetchRoles = () => {
 		props.getMasterData('');
 		props.getRolesList('');
