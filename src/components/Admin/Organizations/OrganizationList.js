@@ -7,7 +7,7 @@ import AlertDialog from '../../Common/Dialog';
 
 export default function OrganizationList(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { getOrgList, history, fetchOrgCompleted, fetchOrgFailed } = props;
+	const { getOrgList, history, fetchOrgCompleted, fetchOrgFailed, setDrawerProps, callApi } = props;
 	const [orgData, setOrgData] = useState([]);
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 
@@ -20,6 +20,18 @@ export default function OrganizationList(props) {
 			organisationId,
 		});
 	};
+
+	useEffect(() => {
+		fetchOrganization();
+	}, [history.location]);
+
+	useEffect(() => {
+		if (callApi) {
+			fetchOrganization();
+			setDrawerProps({ createType: '', header: '' });
+		}
+	}, [callApi]);
+
 	const handleCloseModal = async (e, type) => {
 		if (type === 1) {
 			try {
@@ -39,10 +51,6 @@ export default function OrganizationList(props) {
 		}
 		setModalProps({ open: false, message: '' });
 	};
-
-	useEffect(() => {
-		fetchOrganization();
-	}, [history.location]);
 
 	const fetchOrganization = () => {
 		getOrgList()

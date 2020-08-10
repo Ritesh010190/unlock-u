@@ -7,6 +7,7 @@ import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
+import Pagination from '@material-ui/lab/Pagination';
 
 export default function Users(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -22,7 +23,11 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = () => {
-		props.getUsersList('pageIndex=1&pageSize=20');
+		if (searchText !== '') {
+			props.getSearchUsersList(`finder=${searchText}&pageIndex=${page}&pageSize=${pageSize}`);
+		} else {
+			props.getUsersList(`pageIndex=${page}&pageSize=${pageSize}`);
+		}
 	}
 
 
@@ -96,6 +101,23 @@ export default function Users(props) {
 				}
 			});
 	}
+
+	/***** ==========  Pagination =========== *****/
+	const [page, setPage] = useState(1);
+	const [pageSize, setPageSize] = useState(10);
+	const handleChange = (event, value) => {
+		setPage(value);
+		fetchUsers();
+	};
+	/***** ==========  Pagination end =========== *****/
+
+	/***** ==========  Searching =========== *****/
+	const [searchText, setSearchText] = useState('');
+	const handleSearch = (event, value) => {
+		setPage(1);
+		fetchUsers();
+	};
+	/***** ==========  Searching end =========== *****/
 
 	return (
 		<Fragment>
@@ -182,6 +204,7 @@ export default function Users(props) {
 								</List>
 							</div>
 						))}
+						<Pagination count={props.listUsersResult.totalPages} page={page} onChange={handleChange} color="primary" />
 					</div>
 				) : props.listUsersSuccess ? (
 					<div className='welcome-content'>

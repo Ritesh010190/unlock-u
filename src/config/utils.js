@@ -61,9 +61,9 @@ const groupBy = (array) => {
 
 export const getUserName = ({ firstName, lastName }) => {
 	if (firstName && lastName) {
-		return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+		return `${firstName.charAt(0).toUpperCase()}${lastName.charAt(0).toUpperCase()}`;
 	}
-	return firstName ? firstName.slice(2) : null;
+	return firstName ? firstName.slice(2).toUpperCase() : null;
 };
 
 export const getFullName = ({ firstName, lastName }) => {
@@ -164,4 +164,4 @@ export const toTree = (flat, pid = 0) => {
 
 export const isValidEmail = (email) => {
 	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
-}
+};

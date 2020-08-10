@@ -16,6 +16,7 @@ export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 export const LIST_USER = `${UserManagement}/User/GetAllusers`;
 export const ADD_USER = `${UserManagement}/User/AddUser`;
 export const EDIT_USER = `${UserManagement}/User/UpdateUser`;
+export const SEARCH_USER = `${UserManagement}/User/Search`
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
@@ -29,7 +30,7 @@ export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisation
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
 export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
 export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationById`;
-export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/UpdateOrganisation`;
+export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
 export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
