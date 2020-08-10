@@ -657,6 +657,9 @@ z-index: 9999 !important;
         &:hover{
             background: $color1;
         }
+        &.Mui-disabled{
+            color: rgba(255,255,255,0.75)
+        }
     }
 }
 .global-head-action{
