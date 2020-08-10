@@ -12,11 +12,11 @@ import {
 	MenuItem,
 } from '@material-ui/core';
 import _ from 'lodash';
-import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
+import { isValidEmail } from '../../../config/utils';
 
 export const AddUser = (props) => {
 	const { addUsersStatus, handleDrawerClose, updateStatus, organizationList, roleList } = props;
@@ -68,11 +68,12 @@ export const AddUser = (props) => {
 	};
 
 	const checkValidation = () => {
+		
 		if (formData.firstName === '') {
 			return false;
 		} else if (formData.lastName === '') {
 			return false;
-		} else if (formData.emailId === '') {
+		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
 			return false;
 		}
 
@@ -206,7 +207,7 @@ export const AddUser = (props) => {
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
 												error={isFormSubmit && formData.emailId === ''}
-												helperText={isFormSubmit && formData.emailId === '' ? 'Please enter Email Id' : ''}
+												helperText={(isFormSubmit && !isValidEmail(formData.emailId)) ? 'Email Id is not valid' : (isFormSubmit && formData.emailId === '') ? 'Please enter Email Id' : ''}
 											/>
 										</div>
 

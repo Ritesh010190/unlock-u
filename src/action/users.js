@@ -92,3 +92,7 @@ export const editUsers = (data) => {
 			});
 	};
 };
+
+export const updateStatus = () => ({
+	type: actionTypes.UPDATE_STATUS,
+});

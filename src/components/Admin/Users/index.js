@@ -48,7 +48,12 @@ export default function Users(props) {
 
 	const handleDrawerClose = (e, status) => {
 		if (status === 'success') {
-			props.fetchUsers();
+			if (drawer.editUser) {
+				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.createUser) {
+				enqueueSnackbar('User Created successfully', { variant: 'success', autoHideDuration: 3000 });
+			}
+			fetchUsers();
 			props.updateStatus();
 		}
 		setDrawer({
@@ -58,8 +63,6 @@ export default function Users(props) {
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {
-		alert(type);
-		console.log(userDetail)
         if (type === 'editUser') {
             openDrawer(e, type, userDetail);
         } else if (type === 'lockOkr') {
@@ -79,7 +82,6 @@ export default function Users(props) {
 				createUser: false,
 				editUser: true,
 			});
-			console.log(drawer, userDetail)
 		}
 	};
 
