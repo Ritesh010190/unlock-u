@@ -64,7 +64,7 @@ const useStyles = makeStyles((theme) => ({
                             File Name: UserInfoProLearning_June082020.xsl
                         </Typography>
                         <Button className='delete-icon'>
-                            <img src={GreyBin} />
+                            <img src={GreyBin} onClick={handleOpen}  />
                         </Button>
                     </div>
                 </div>
