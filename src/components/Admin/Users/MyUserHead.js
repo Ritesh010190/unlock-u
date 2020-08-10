@@ -6,7 +6,7 @@ import {
 import {
 	DownloadIcon,
 	SearchIcon,
-	AddIcon
+	AddIconWhite
 } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
@@ -28,14 +28,14 @@ export default function MyUserHead(props) {
 				</div>
 
 				<div className='global-head-action'>
-					<Button color='primary'>
+					<Button className="search-btn" color='primary'>
 						<SearchIcon />
 					</Button>
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button>
 					<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
-						<AddIcon />
+						<AddIconWhite />
 					</Button>
 				</div>
 			</div>
