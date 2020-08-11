@@ -21,13 +21,17 @@ const OrganizationChart = (props) => {
 							<KebabIcon />
 						</IconButton>
 					</div>
-					<CardHeader
-						avatar={<Avatar alt={nodeData.organisationName} className='' src={nodeData.orgLogo} />}
-						title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
-					/>
+					{nodeData.parentId === 0 ? (
+						<CardHeader
+							avatar={<Avatar alt={nodeData.organisationName} className='' src={nodeData.orgLogo} />}
+							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
+						/>
+					) : (
+						<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
+					)}
 					<CardContent>
 						<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
-						<Typography>{nodeData.organisationHead}</Typography>
+						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>

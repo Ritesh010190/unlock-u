@@ -1,0 +1,75 @@
+@import "../styles/base.scss";
+
+.user-listing-head{
+    padding: 0.5em 3%;
+    ul{
+        padding: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        li{
+            text-transform: uppercase;
+            display: block;
+            padding: 0;
+            flex:0 0 auto;
+        }
+    }
+}
+.user-listing-content{
+    background-color: #ffffff;
+    padding: 1.5em 0;
+    border-radius: 6px;
+    margin-bottom: 1em;
+    .user-details{
+        @include flex;
+        span{
+            font-size: 0.75em;
+            font-weight: 300;
+        }
+    }
+    ul{
+        li{
+            flex:0 0 auto;
+            &.user-col3{
+                @include flex;
+            }
+            .MuiAvatar-root{
+                margin-right: 0.5em;
+            }
+        }
+    }
+}
+.user-listing-head,
+.user-listing-content{
+    ul{
+        li{
+            &.user-col1{
+                @include flex;
+                width: 25%;
+                padding:0 0.5em 0 1.5em;
+                .MuiFormControlLabel-root{
+                    margin-right:0;
+                }
+            }
+            &.user-col2{
+                width: 8%;
+            }
+            &.user-col3{
+                width: 23%;
+                padding:0 0.5em 0 0;
+            }
+            &.user-col4{
+                width: 15%;
+            }
+            &.user-col5{
+                width: 13%;
+            }
+            &.user-col6{
+                width: 10%;
+            }
+            &.user-col7{
+                width: 6%;
+            }
+        }
+    }
+}

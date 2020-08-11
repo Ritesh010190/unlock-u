@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment } from 'react';
 import { Typography, Grid, Button } from '@material-ui/core';
-import { GoalIcon } from '../../config/svg/DashboardSvg';
 import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
 
@@ -85,11 +84,13 @@ export default function Dashboard(props) {
 	return (
 		<Fragment>
 			<div className='my-progress'>
-				<Typography variant='h4' className='home-title'>
-					My Progress
-				</Typography>
 				{listOkrResult && (
 					<Fragment>
+						{chartData && (
+							<Typography variant='h4' className='home-title'>
+								My Progress
+							</Typography>
+						)}
 						<div className='okr-progress-area'>
 							<div className='donut-chart-dashboard'>
 								<PieChart
@@ -102,13 +103,17 @@ export default function Dashboard(props) {
 									segmentsStyle={(index) => (index === selected ? 6 : 0)}
 									segmentsShift={(index) => (index === selected ? 6 : 0)}
 								>
-									<circle cx='50' cy='50' r='35%' fill='white' />
-									<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
-										{listOkrResult.avgScore}%
-									</text>
-									<text x='33' y='60' style={{ fontSize: '5px' }}>
-										{'OKRs Attained'}
-									</text>
+									{listOkrResult.avgScore && (
+										<Fragment>
+											<circle cx='50' cy='50' r='35%' fill='white' />
+											<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
+												{listOkrResult.avgScore ? listOkrResult.avgScore : 0}%
+											</text>
+											<text x='33' y='60' style={{ fontSize: '5px' }}>
+												{'OKRs Attained'}
+											</text>
+										</Fragment>
+									)}
 								</PieChart>
 							</div>
 							<div className='okr-progress-filter'>{renderProgressPoint()}</div>
@@ -121,11 +126,6 @@ export default function Dashboard(props) {
 					<Typography variant='h4' className='home-title'>
 						My Goals
 					</Typography>
-					{isClicked === 0 && (
-						<Button className='download-btn ' color='primary'>
-							<GoalIcon />
-						</Button>
-					)}
 					{isClicked > 0 && (
 						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
 							Clear Filter

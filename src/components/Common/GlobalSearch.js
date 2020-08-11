@@ -205,9 +205,11 @@ const GlobalSearch = (props) => {
 			});
 		} catch (e) {}
 		if (type === 1) {
+			props.resetOkr();
 			history.push(ALIGNMENT_MAP);
 			props.updateRoute(ALIGNMENT_MAP);
 		} else if (type === 2) {
+			props.resetOkr();
 			history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 			ref.current.clear();
