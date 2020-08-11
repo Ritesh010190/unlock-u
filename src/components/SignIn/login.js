@@ -1,7 +1,7 @@
 import React from 'react';
 import '../../styles/login.scss';
 import { Typography, FormControl, Input, InputAdornment, IconButton, FormGroup, FormControlLabel, Checkbox, Button } from '@material-ui/core';
-import LoginImage from '../../images/login-img.svg';
+import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
 import UserIcon from '../../images/user-icon2.svg';
 import VisibilityOff from '../../images/hide-password-icon.svg';

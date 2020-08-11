@@ -4,12 +4,13 @@
     @include flex;
     height: auto;
     width: 100%;
+    background: url('../images/Default_Background.png') no-repeat center center;
     flex-wrap: wrap;
     .inner {
         flex: 0 0 50%;
 
         &.login-screen {
-            background-color: $backgroundColor1;
+            background: $backgroundColor1;
             padding: 5.3em 7.5em 1.563em;
 
 
@@ -112,6 +113,7 @@
             height: 100vh;
             justify-content: center;
             align-items: center;
+            margin-top: 5em;
         }
     }
 }
