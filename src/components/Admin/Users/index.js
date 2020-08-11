@@ -230,8 +230,10 @@ export default function Users(props) {
 										<Typography>{user.roleName}</Typography>
 									</ListItem>
 									<ListItem className='user-col7'>
-										<Button className="lock-icon"><EditIcon /></Button>
-										<Button className="lock-icon"><LockIcon /></Button>
+										{/* <Button className="lock-icon"></Button>
+										<Button className="lock-icon"><LockIcon /></Button> */}
+										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
+-										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
 									</ListItem>
 								</List>
 							</div>
