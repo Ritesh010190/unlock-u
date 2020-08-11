@@ -6,7 +6,6 @@ import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 
 export default function AssignUser(props) {
 	const { formData, onSelectedUser, removeUser } = props;
-	console.log('assign User', formData)
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>

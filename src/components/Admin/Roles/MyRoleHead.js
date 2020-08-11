@@ -55,6 +55,7 @@ export default function MyRoleHead(props) {
 			{drawer.assignRole && (
 				<AssignRole
 					handleDrawerClose={handleDrawerClose}
+					roleDetail={props.roleDetail}
 					openDrawer={openDrawer}
 					{...props}
 				/>
