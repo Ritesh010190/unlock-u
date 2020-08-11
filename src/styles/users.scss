@@ -1,5 +1,8 @@
 @import "../styles/base.scss";
 
+.user-inner-wrapper{
+    padding:0 3%;
+}
 .user-listing-head{
     padding: 0.5em 3%;
     ul{
@@ -28,13 +31,24 @@
         }
     }
     ul{
+        @include flex;
+        padding: 0;
         li{
+            padding:0;
             flex:0 0 auto;
             &.user-col3{
                 @include flex;
             }
             .MuiAvatar-root{
                 margin-right: 0.5em;
+            }
+            &.user-col7{
+                button{
+                    min-width: auto;
+                    width: 2.25em;
+                    height: 2.25em;
+                    @include border-radius(100%);
+                }
             }
         }
     }

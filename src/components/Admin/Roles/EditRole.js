@@ -32,8 +32,8 @@ export const EditRole = (props) => {
 		roleName: roleDetail.roleName,
 		roleDescription: roleDetail.roleDescription,
 		status: roleDetail.status,
-		assignUsers: roleDetail.assignUsers, 
-		selectedUser: []
+		assignUsers: [], 
+		selectedUser: [],
 	  }
 	
 	const [formData, setFormData] = useState(roleData);
@@ -59,7 +59,6 @@ export const EditRole = (props) => {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => {
 				return {
-					employeeCode: item.employeeCode,
 					employeeId: item.employeeId,
 				}
 			});
@@ -74,22 +73,13 @@ export const EditRole = (props) => {
 
 	const removeUser = async ({ employeeId }) => {
 		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-		const userIds = formData.assignUsers.forEach((keys) => delete keys.employeeId === employeeId);
+		const userIds = formData.assignUsers.filter((keys) => keys.employeeId !== employeeId);
 
 		setFormData({
 			...formData,
 			selectedUser: user,
 			assignUsers: userIds
 		});
-		// if (formData.goalObjectiveId) {
-		// 	const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
-		// 	const resp = await props.deleteContributor(data);
-		// 	if (resp.status === 200) {
-		// 		enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
-		// 	} else {
-		// 		enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
-		// 	}
-		// }
 	};
 
 	const checkWordCounter = (value) => {
@@ -133,7 +123,7 @@ export const EditRole = (props) => {
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
-			props.addRoles('12843', data);
+			props.editRoles(data);
 		}
 	};
 
@@ -142,6 +132,7 @@ export const EditRole = (props) => {
 	};
 
 	useEffect(() => {
+		console.log('editRolesStatus', editRolesStatus)
 		if (editRolesStatus === 'success' || editRolesStatus === 'error') {
 			setLoader(false);
 			if (checkSaveType === 2) {

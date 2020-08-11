@@ -38,7 +38,7 @@ export const AddUser = (props) => {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			setFormData({ ...formData, reportingTo: selected[0].employeeCode, selectedUser: selected });
+			setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
 		} else {
 			setFormData({ ...formData, reportingTo: "" });
 		}
@@ -107,6 +107,7 @@ export const AddUser = (props) => {
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addUsersStatus);
 			}
+			
 			if (addUsersStatus === 'success') {
 				resetData();
 			} else {
