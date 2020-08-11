@@ -17,6 +17,7 @@ import {
 	getOkrStatusList,
 	getEmployeeViewGoals,
 	getDashboardDetail,
+	getDashboardUpdatedDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -93,6 +94,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeeViewGoals,
 			updateRoute,
 			getDashboardDetail,
+			getDashboardUpdatedDetails
 		},
 		dispatch
 	);
