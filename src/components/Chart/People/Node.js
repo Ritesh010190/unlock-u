@@ -101,7 +101,7 @@ const ChartNode = ({
 	};
 
 	const filterAllowedDropNodes = (id) => {
-		dragNodeService.sendDragInfo(id);
+		// dragNodeService.sendDragInfo(id);
 	};
 
 	const clickNodeHandler = (event) => {
@@ -129,14 +129,14 @@ const ChartNode = ({
 
 	const dragendHandler = () => {
 		// reset background of all potential drop targets
-		dragNodeService.clearDragInfo();
+		// 	dragNodeService.clearDragInfo();
 	};
 
 	const dropHandler = (event) => {
 		if (!event.currentTarget.classList.contains('allowedDrop')) {
 			return;
 		}
-		dragNodeService.clearDragInfo();
+		//	dragNodeService.clearDragInfo();
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
 	return (

@@ -116,7 +116,7 @@ const ChartContainer = forwardRef(
 				if (onClickChart) {
 					onClickChart();
 				}
-				selectNodeService.clearSelectedNodeInfo();
+				// selectNodeService.clearSelectedNodeInfo();
 			}
 		};
 
