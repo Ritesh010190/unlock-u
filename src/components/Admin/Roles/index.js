@@ -10,7 +10,6 @@ import RoleList from './RoleList';
 
 export default function Organization(props) {
 
-	const [roleId, setRoleId] = useState(0);
 	const [roleDetail, setRoleDetail] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -43,6 +42,13 @@ export default function Organization(props) {
 	
 	const handleDrawerClose = (e, status) => {
 		if (status === 'success') {
+			if (drawer.editRole) {
+				enqueueSnackbar('Role Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.createRole) {
+				enqueueSnackbar('Role Created successfully', { variant: 'success', autoHideDuration: 3000 });
+			}else if (drawer.assignRole) {
+				enqueueSnackbar('Role assigned successfully', { variant: 'success', autoHideDuration: 3000 });
+			}
 			fetchRoles();
 			props.updateStatus();
 		}
@@ -79,7 +85,7 @@ export default function Organization(props) {
 				editRole: false,
 			});
 		} else if (type === 'assignRole') {
-			setRoleId(roleDetail.roleId);
+			setRoleDetail(roleDetail);
 			setDrawer({
 				createRole: false,
 				assignRole: true,
@@ -116,7 +122,6 @@ export default function Organization(props) {
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
-				roleId={roleId}
 				roleDetail={roleDetail}
 				{...props} />
 

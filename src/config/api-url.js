@@ -13,17 +13,18 @@ export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 
-export const LIST_USER = `${UserManagement}/User/GetAllusers`;
+export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
 export const ADD_USER = `${UserManagement}/User/AddUser`;
-export const EDIT_USER = `${UserManagement}/User/UpdateUser`;
+export const EDIT_USER = `${UserManagement}/User/EditUser`;
 export const SEARCH_USER = `${UserManagement}/User/Search`
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
 export const ADD_ROLES = `${UserManagement}/Role/AddRole`;
+export const EDIT_ROLES = `${UserManagement}/Role/EditRole`;
 export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
 export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
-export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermissiom`;
+export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermission`;
 
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;

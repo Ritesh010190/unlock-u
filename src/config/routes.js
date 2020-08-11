@@ -36,9 +36,11 @@ export default function AppRoutes(props) {
 
 	/** render route with header */
 	const RenderRoute = (props) => {
+		let url = props.location.pathname;
+		url = url.replace('/', '');
 		return (
 			<Fragment>
-				<div className={loginAs === 'admin' ? 'admin-wrapper wrapper' : 'user-wrapper wrapper'}>
+				<div className={loginAs === 'admin' ? `${url}-wrapper admin-wrapper wrapper` : `${url}-wrapper user-wrapper wrapper`}>
 					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 					<main role='main' className='main-wrapper'>
 						{props.children}

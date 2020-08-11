@@ -9,6 +9,8 @@ import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import Pagination from '@material-ui/lab/Pagination';
 import '../../../styles/users.scss';
+import { SortIcon } from '../../../config/svg/MyGoalSvg';
+import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
 
 export default function Users(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -24,11 +26,7 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = () => {
-		if (searchText !== '') {
-			props.getSearchUsersList(`finder=${searchText}&pageIndex=${page}&pageSize=${pageSize}`);
-		} else {
-			props.getUsersList(`pageIndex=${page}&pageSize=${pageSize}`);
-		}
+		props.getUsersList(searchTextArray, `pageIndex=${page}&pageSize=${pageSize}`);
 	}
 
 
@@ -62,6 +60,7 @@ export default function Users(props) {
 			fetchUsers();
 			props.updateStatus();
 		}
+
 		setDrawer({
 			createUser: false,
 			editUser: false,
@@ -113,7 +112,7 @@ export default function Users(props) {
 	/***** ==========  Pagination end =========== *****/
 
 	/***** ==========  Searching =========== *****/
-	const [searchText, setSearchText] = useState('');
+	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (event, value) => {
 		setPage(1);
 		fetchUsers();
@@ -150,31 +149,31 @@ export default function Users(props) {
 								}
 								label=''
 							/>
-							<Typography>Name</Typography>
+							<Typography>Name <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col2'>
-							<Typography>EMP ID</Typography>
+							<Typography>EMP ID <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
-							<Typography>Reporting</Typography>
+							<Typography>Reporting <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
-							<Typography>Department</Typography>
+							<Typography>Department <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col5'>
-							<Typography>Team</Typography>
+							<Typography>Team <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col6'>
-							<Typography>Role</Typography>
+							<Typography>Role <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
-							<Typography>Actions</Typography>
+							<Typography>Actions </Typography>
 						</ListItem>
 					</List>
 				</div>
 			)}
 
-			<div className='inner-wrapper' id='custom-scroll'>
+			<div className='user-inner-wrapper'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{props.listUsersResult.records.map((user) => (
@@ -228,13 +227,13 @@ export default function Users(props) {
 										<Typography>Team Name</Typography>
 									</ListItem>
 									<ListItem className='user-col6'>
-										{user.roleDetails.map((role) => (
-											<Typography>{role.roleName}</Typography>
-										))}
+										<Typography>{user.roleName}</Typography>
 									</ListItem>
 									<ListItem className='user-col7'>
-										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>Edit</Button>
-										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
+										{/* <Button className="lock-icon"></Button>
+										<Button className="lock-icon"><LockIcon /></Button> */}
+										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
+-										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
 									</ListItem>
 								</List>
 							</div>

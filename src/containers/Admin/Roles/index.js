@@ -3,6 +3,7 @@ import Roles from '../../../components/Admin/Roles';
 import {
 	getRolesList,
 	addRoles,
+	editRoles,
 	assignRoles,
 	updateStatus,
 	changeRoleStatus,
@@ -33,6 +34,11 @@ const mapStateToProps = (state) => {
 		addRolesError: state.rolesReducer.addRolesError,
 		addRolesStatus: state.rolesReducer.addRolesStatus,
 
+		editRolesSuccess: state.rolesReducer.editRolesSuccess,
+		editRolesPending: state.rolesReducer.editRolesPending,
+		editRolesError: state.rolesReducer.editRolesError,
+		editRolesStatus: state.rolesReducer.editRolesStatus,
+
 		assignRolesError: state.rolesReducer.assignRolesError,
 		assignRolesPending: state.rolesReducer.assignRolesPending,
 		assignRolesSuccess: state.rolesReducer.assignRolesSuccess,
@@ -45,6 +51,7 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			getRolesList,
 			addRoles,
+			editRoles,
 			searchEmployee,
 			updatePage,
 			updateRoute,
