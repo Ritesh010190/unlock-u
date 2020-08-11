@@ -10,7 +10,7 @@ import {
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../../action/search';
-import { updatePage, updateRoute, getMasterData } from '../../../action/common';
+import { updatePage, updateRoute, getMasterData, getUserById } from '../../../action/common';
 import {
 	getOrgList,
 } from '../../../action/organization';
@@ -52,6 +52,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOrgList,
 			getMasterData,
 			updateStatus,
+			getUserById,
 		},
 		dispatch
 	);

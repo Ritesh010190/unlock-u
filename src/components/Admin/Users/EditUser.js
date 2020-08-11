@@ -32,14 +32,14 @@ export const EditUser = (props) => {
 		emailId: userDetail.emailId,
 		designation: userDetail.designation,
 		roleId: userDetail.roleId,
-		organizationId: userDetail.organizationId,
+		organizationId: userDetail.organisationId,
 		reportingTo: userDetail.reportingTo,
 		selectedUser: []
 	};
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
-			setFormData({ ...formData, reportingTo: selected[0].employeeCode, selectedUser: selected });
+			setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
 		} else {
 			setFormData({ ...formData, reportingTo: "" });
 		}
@@ -85,7 +85,6 @@ export const EditUser = (props) => {
 		return data;
 	};
 	const submitRequest = (e, type) => {
-		console.log('formData', formData);
 		e.preventDefault();
 		setIsFormSubmit(true);
 		let data = formData;
@@ -270,14 +269,11 @@ export const EditUser = (props) => {
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
-												<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-												{!formData.selectedUser && formData.submit ? (
-													<Typography variant='caption' color='error'>
-														{'Please select employee'}
-													</Typography>
-												) : (
-													''
-												)}
+												<GlobalSearch 
+													onSelectedUser={onSelectedUser} 
+													{...props}
+													module='feedback'
+													defaultValue={formData.reportingTo} />
 											</FormControl>
 										</div>
 

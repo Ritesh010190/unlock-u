@@ -6,7 +6,7 @@ import {
 	EDIT_USER,
 } from '../config/api-url';
 
-export const getUsersListAPI = (data) => getRequest(`${LIST_USER}?${data}`, data);
+export const getUsersListAPI = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
 export const getSearchUsersListAPI = (data) => getRequest(`${SEARCH_USER}?${data}`, data);
 export const addUsersAPI = (data) => postRequest(`${ADD_USER}`, data);
 export const editUsersAPI = (data) => putRequest(`${EDIT_USER}`, data);
