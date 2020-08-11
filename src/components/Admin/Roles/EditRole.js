@@ -32,8 +32,8 @@ export const EditRole = (props) => {
 		roleName: roleDetail.roleName,
 		roleDescription: roleDetail.roleDescription,
 		status: roleDetail.status,
-		assignUsers: roleDetail.assignUsers, 
-		selectedUser: roleDetail.assignUsers,
+		assignUsers: [], 
+		selectedUser: [],
 	  }
 	
 	const [formData, setFormData] = useState(roleData);
@@ -59,7 +59,6 @@ export const EditRole = (props) => {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => {
 				return {
-					employeeCode: item.employeeCode,
 					employeeId: item.employeeId,
 				}
 			});
@@ -133,6 +132,7 @@ export const EditRole = (props) => {
 	};
 
 	useEffect(() => {
+		console.log('editRolesStatus', editRolesStatus)
 		if (editRolesStatus === 'success' || editRolesStatus === 'error') {
 			setLoader(false);
 			if (checkSaveType === 2) {

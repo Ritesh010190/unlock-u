@@ -28,8 +28,8 @@ export const AssignRole = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 	const staticData = {
 		roleId: roleDetail.roleId,
-		assignUsers: roleDetail.assignUsers, 
-		selectedUser: roleDetail.assignUsers,
+		assignUsers: [], 
+		selectedUser: [],
 	};
 
 	const [formData, setFormData] = useState(staticData);
