@@ -4,11 +4,12 @@ import { getOkrProgressDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function OkrProgress(props) {
-	const { listOkrStatusResult, id, okr } = props;
+	const { listOkrStatusResult, id, okr, updateObjectiveSlider } = props;
 	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
 
 	const handleSliderChange = (event, newValue, okr, id) => {
-		props.updateObjectiveSlider(props.okr, props.id, newValue, okrProgress);
+		updateObjectiveSlider(okr, id, newValue, okrProgress);
+
 		if (listOkrStatusResult) {
 			const { okrStatusDetails } = listOkrStatusResult;
 			const goalKeyDetail = okr.myGoalsDetails.find((item) => item.goalKeyId === id);
@@ -38,7 +39,6 @@ export default function OkrProgress(props) {
 			{props.type === 'okr' ? (
 				<Slider
 					value={typeof getPercent === 'number' ? getPercent : 0}
-					onChange={handleSliderChange}
 					valueLabelDisplay='off'
 					aria-label='Progress Slider'
 					marks={false}
@@ -49,7 +49,7 @@ export default function OkrProgress(props) {
 			) : (
 				<Slider
 					value={typeof getPercent === 'number' ? getPercent : 0}
-					onChange={(e, value) => handleSliderChange(e, value, okr, id)}
+					onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, id)}
 					valueLabelDisplay='off'
 					aria-label='Progress Slider'
 					marks={false}

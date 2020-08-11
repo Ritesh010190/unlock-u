@@ -198,6 +198,22 @@ export default function MyGoal(props) {
 			props.getDashboardDetail(data, isLoader);
 		}
 	};
+	const [dashboardDetails, setDashboardDetails] = useState();
+	useEffect(()=>{
+		setDashboardDetails(props.listOkrResult);
+	},[props.listOkrResult]);
+	const fetchDashboardUpdatedDetails = ()  => {
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		props.getDashboardUpdatedDetails(data)
+		.then((response) => {
+			if(response && response.data && response.data.entity) {
+				setDashboardDetails(response.data.entity);
+			}
+		})
+		.catch((error) => {
+			console.log(error);
+		});
+	}
 
 	const updateExpandOption = (isExpand) => {
 		let goalList =
@@ -343,6 +359,9 @@ export default function MyGoal(props) {
 		});
 		setMyGoalList(updatedList);
 		updateOriginalGoalList(newOkr, id, value);
+		setTimeout(() => {
+			fetchDashboardUpdatedDetails();
+		}, 1000);
 	};
 	const updateOriginalGoalList = (newOkr, id, value) => {
 		const updatedList = originalGoalList.map((okr) => {
@@ -578,7 +597,7 @@ export default function MyGoal(props) {
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
 						<Fragment>
 							<Dashboard
-								listOkrResult={props.listOkrResult}
+								listOkrResult={dashboardDetails}
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
 							/>
