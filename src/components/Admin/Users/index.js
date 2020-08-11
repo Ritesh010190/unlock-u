@@ -24,11 +24,7 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = () => {
-		if (searchText !== '') {
-			props.getSearchUsersList(`finder=${searchText}&pageIndex=${page}&pageSize=${pageSize}`);
-		} else {
-			props.getUsersList(`pageIndex=${page}&pageSize=${pageSize}`);
-		}
+		props.getUsersList(searchTextArray, `pageIndex=${page}&pageSize=${pageSize}`);
 	}
 
 
@@ -62,6 +58,7 @@ export default function Users(props) {
 			fetchUsers();
 			props.updateStatus();
 		}
+
 		setDrawer({
 			createUser: false,
 			editUser: false,
@@ -113,7 +110,7 @@ export default function Users(props) {
 	/***** ==========  Pagination end =========== *****/
 
 	/***** ==========  Searching =========== *****/
-	const [searchText, setSearchText] = useState('');
+	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (event, value) => {
 		setPage(1);
 		fetchUsers();
@@ -228,9 +225,7 @@ export default function Users(props) {
 										<Typography>Team Name</Typography>
 									</ListItem>
 									<ListItem className='user-col6'>
-										{user.roleDetails.map((role) => (
-											<Typography>{role.roleName}</Typography>
-										))}
+										{user.roleName}
 									</ListItem>
 									<ListItem className='user-col7'>
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>Edit</Button>

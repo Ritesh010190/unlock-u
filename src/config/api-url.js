@@ -13,9 +13,9 @@ export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 
-export const LIST_USER = `${UserManagement}/User/GetAllusers`;
+export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
 export const ADD_USER = `${UserManagement}/User/AddUser`;
-export const EDIT_USER = `${UserManagement}/User/UpdateUser`;
+export const EDIT_USER = `${UserManagement}/User/EditUser`;
 export const SEARCH_USER = `${UserManagement}/User/Search`
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 
