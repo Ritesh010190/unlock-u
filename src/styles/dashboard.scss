@@ -74,6 +74,8 @@ $csspieheight: 64px;
           }
           p{
             margin-right:0.75em;
+            @include flex;
+            align-items: center;
           }
           span{
             width: 1.75em;

@@ -106,6 +106,7 @@ export default function CommonAlign(props) {
 
 	const updateExpandOption = (isExpand) => {
 		return (
+			props.listAlignOkrResult &&
 			props.listAlignOkrResult.myGoalOkrResponses &&
 			props.listAlignOkrResult.myGoalOkrResponses.map((item) => {
 				item.expand = isExpand;

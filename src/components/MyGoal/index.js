@@ -149,7 +149,7 @@ export default function MyGoal(props) {
 	};
 
 	useEffect(() => {
-		if (props.listOkrSuccess) {
+		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
 				setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
 				setTimeout(() => {
@@ -168,12 +168,17 @@ export default function MyGoal(props) {
 					}, 3000);
 				}
 			}
+		} else if (props.listOkrSuccess === 'error') {
+			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 		return () => clearTimeout();
 	}, [props.listOkrSuccess]);
 
 	useEffect(() => {
-		if (props.listOkrStatusSuccess) {
+		if (props.listOkrStatusSuccess === 'success') {
 			if (props.listOkrStatusResult) {
 				updateCheckedOption(false);
 			}
@@ -181,7 +186,7 @@ export default function MyGoal(props) {
 	}, [props.listOkrStatusSuccess]);
 
 	/** fetch Okr */
-	const fetchOkr = () => {
+	const fetchOkr = (isLoader) => {
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
@@ -190,7 +195,7 @@ export default function MyGoal(props) {
 			props.getEmployeeViewGoals(data);
 		} else if (isDashboard) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getDashboardDetail(data);
+			props.getDashboardDetail(data, isLoader);
 		}
 	};
 
@@ -567,43 +572,48 @@ export default function MyGoal(props) {
 					</div>
 				)}
 			<div className='inner-wrapper' id='custom-scroll'>
-				{isDashboard && (
-					<Fragment>
-						<Dashboard
-							listOkrResult={props.listOkrResult}
-							listOkrStatusResult={props.listOkrStatusResult}
-							filterMyGoalsHandler={filterMyGoalsHandler}
-						/>
-						<div className='okr-listing-head'>
-							<List component='ul'>
-								<ListItem className='okr-col1'>
-									<Typography>Objective(s)</Typography>
-								</ListItem>
-								<ListItem className='okr-col2'>
-									<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-										Contributor(s)
-										<SortIcon />
-									</Typography>
-								</ListItem>
-								<ListItem className='okr-col3'>
-									<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
-										Due date
-										<SortIcon />
-									</Typography>
-								</ListItem>
-								<ListItem className='okr-col4'>
-									<Typography onClick={(e) => sortGoalList(e, 'score')}>
-										Progress
-										<SortIcon />
-									</Typography>
-								</ListItem>
-							</List>
-						</div>
-					</Fragment>
-				)}
-				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+				{isDashboard &&
+					props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 && (
+						<Fragment>
+							<Dashboard
+								listOkrResult={props.listOkrResult}
+								listOkrStatusResult={props.listOkrStatusResult}
+								filterMyGoalsHandler={filterMyGoalsHandler}
+							/>
+							<div className='okr-listing-head'>
+								<List component='ul'>
+									<ListItem className='okr-col1'>
+										<Typography>Objective(s)</Typography>
+									</ListItem>
+									<ListItem className='okr-col2'>
+										<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+											Contributor(s)
+											<SortIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='okr-col3'>
+										<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
+											Due date
+											<SortIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='okr-col4'>
+										<Typography onClick={(e) => sortGoalList(e, 'score')}>
+											Progress
+											<SortIcon />
+										</Typography>
+									</ListItem>
+								</List>
+							</div>
+						</Fragment>
+					)}
+				{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
-						{myGoalList.length > 0 ? (
+						{myGoalList && myGoalList.length > 0 ? (
 							myGoalList.map((okr) => (
 								<div
 									className={
