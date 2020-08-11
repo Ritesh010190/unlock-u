@@ -327,7 +327,8 @@ body {
             }
         }
     }
-    .download-btn {
+    .download-btn,
+    .search-btn {
         min-width: auto;
         width: 40px;
         height: 40px;
@@ -593,7 +594,8 @@ z-index: 9999 !important;
   justify-content: space-between;
 }
 .global-head-info{
-  .global-head-title{
+    flex: 1;
+    .global-head-title{
       @include flex;
       align-items: baseline;
       ul{
@@ -656,6 +658,9 @@ z-index: 9999 !important;
         justify-content: left;
         &:hover{
             background: $color1;
+        }
+        &.Mui-disabled{
+            color: rgba(255,255,255,0.75)
         }
     }
 }
@@ -785,9 +790,9 @@ z-index: 9999 !important;
           padding-bottom: 0.5em;
         }
         .objective-name{
-            .MuiFormLabel-root{
-                font-size: $textSize3;
-            }
+            // .MuiFormLabel-root{
+            //     font-size: $textSize3;
+            // }
         }
         .rbt-input-main{
           width:100%;

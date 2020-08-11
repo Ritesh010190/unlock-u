@@ -165,98 +165,115 @@ export default function CreateChild(props) {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
-				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
+			<Drawer className="okr-drawer" anchor="right" open={true}>
+				<IconButton className="drawer-close-btn" onClick={props.closeSlider}>
 					<RightArrowIcon />
 				</IconButton>
-				<div className='okr-drawer-area'>
-					<div className='drawer-head'>
-						<Typography variant='h4'>{header}</Typography>
+				<div className="okr-drawer-area">
+					<div className="drawer-head">
+						<Typography variant="h4">{header}</Typography>
 					</div>
 					{loader && <LinearLoader />}
-					<div className='okr-drawer-content' id='custom-scroll'>
-						<div className='okr-drawer-content-inner'>
-							<div className='okr-drawer-form-area'>
-								<form className='okr-form-fields' noValidate autoComplete='off'>
-									<div className='objective-field'>
-										<TextField
-											className='parent-name-name'
-											id='parent-name'
-											label='Name'
-											placeholder='Type Name...'
-											fullWidth
-											disabled
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={orgData.organisationName}
-											onChange={(e) => handleChange(e, 'organisationName')}
+					<div className="okr-drawer-content" id="custom-scroll">
+						<div className="okr-drawer-content-inner">
+							<div className="okr-drawer-form-area">
+								<form className="okr-form-fields" noValidate autoComplete="off">
+									<TextField
+										className="objective-name"
+										id="obj-name"
+										label="Name"
+										placeholder="Type Name..."
+										fullWidth
+										disabled
+										InputLabelProps={{
+											shrink: true,
+										}}
+										value={orgData.organisationName}
+										onChange={(e) => handleChange(e, 'organisationName')}
+									/>
+									<TextField
+										className="objective-name"
+										id="obj-child"
+										label="Child Name"
+										placeholder="Type Child Name..."
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+										value={orgData.childOrganisationName}
+										error={formError.childOrganisationName}
+										helperText={
+											formError.childOrganisationName &&
+											`Please enter Child Name.`
+										}
+										onChange={(e) => handleChange(e, 'childOrganisationName')}
+									/>
+									<TextField
+										className="objective-name"
+										id="obj-desc"
+										label="Description"
+										placeholder=""
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+										value={orgData.description}
+										onChange={(e) => handleChange(e, 'description')}
+									/>
+									<FormControl
+										className="assign-contributor"
+										variant="outlined"
+										style={{ width: '100%' }}
+									>
+										<InputLabel shrink htmlFor="obj-cycle">
+											Leader
+                      </InputLabel>
+										<GlobalSearch
+											onSelectedUser={onSelectedUser}
+											{...props}
+											module="feedback"
 										/>
-									</div>
-									<div className='child-name-field'>
-										<TextField
-											className='child-name'
-											id='obj-child'
-											label='Child Name'
-											placeholder='Type Child Name...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={orgData.childOrganisationName}
-											error={formError.childOrganisationName}
-											helperText={formError.childOrganisationName && `Please enter Child Name.`}
-											onChange={(e) => handleChange(e, 'childOrganisationName')}
-										/>
-									</div>
-									<div className='description-field'>
-										<TextField
-											className='description'
-											id='obj-desc'
-											label='Description'
-											placeholder=''
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={orgData.description}
-											onChange={(e) => handleChange(e, 'description')}
-										/>
-									</div>
-									<div>
-										<FormControl className='leader' variant='outlined' style={{ width: '100%' }}>
-											<InputLabel shrink htmlFor='obj-cycle'>
-												Leader
-											</InputLabel>
-											<GlobalSearch onSelectedUser={onSelectedUser} {...props} module='feedback' />
-										</FormControl>
-									</div>
-									<div>
-										<FormControl className='user-list' variant='outlined' style={{ width: '100%' }}>
-											<InputLabel id='demo-mutiple-checkbox-label'>Add User(s)</InputLabel>
-											<Select
-												labelId='demo-mutiple-checkbox-label'
-												id='demo-mutiple-checkbox'
-												multiple
-												value={orgData.employeeList}
-												onChange={(e) => handleChange(e, 'employeeList')}
-												input={<Input />}
-												placeholder={'Select from list'}
-												renderValue={(selected) =>
-													selected &&
-													selected.length &&
-													selected.map((item) => `${item.firstName} ${item.lastName}`).join(', ')
-												}
-											>
-												{renderUserList()}
-											</Select>
-										</FormControl>
-									</div>
-									<div class='okr-form-action'>
-										<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+									</FormControl>
+									<FormControl
+										className="assign-contributor"
+										variant="outlined"
+										style={{ width: '100%' }}
+									>
+										<InputLabel id="demo-mutiple-checkbox-label">
+											Add User(s)
+                      </InputLabel>
+										<Select
+											labelId="demo-mutiple-checkbox-label"
+											id="demo-mutiple-checkbox"
+											multiple
+											value={orgData.employeeList}
+											onChange={(e) => handleChange(e, 'employeeList')}
+											input={<Input />}
+											placeholder={'Select from list'}
+											renderValue={(selected) =>
+												selected &&
+												selected.length &&
+												selected
+													.map((item) => `${item.firstName} ${item.lastName}`)
+													.join(', ')
+											}
+										>
+											{renderUserList()}
+										</Select>
+									</FormControl>
+									<div class="okr-form-action">
+										<Button
+											className="submitBtn btn1"
+											color="primary"
+											onClick={(e) => submitRequest(e, 1)}
+										>
 											{'Save & Add Another'}
 										</Button>
-										<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+										<Button
+											className="btn5"
+											color="primary"
+											onClick={(e) => submitRequest(e, 2)}
+										>
 											{'Save & Exit'}
 										</Button>
 									</div>
@@ -266,6 +283,7 @@ export default function CreateChild(props) {
 					</div>
 				</div>
 			</Drawer>
+
 			{modalOpen && (
 				<AlertDialog
 					module='organization'
