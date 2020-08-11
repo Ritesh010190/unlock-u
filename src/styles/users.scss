@@ -29,6 +29,7 @@
     }
     ul{
         li{
+            flex:0 0 auto;
             &.user-col3{
                 @include flex;
             }
