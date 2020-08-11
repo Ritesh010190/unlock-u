@@ -9,6 +9,8 @@ import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import Pagination from '@material-ui/lab/Pagination';
 import '../../../styles/users.scss';
+import { SortIcon } from '../../../config/svg/MyGoalSvg';
+import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
 
 export default function Users(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -147,31 +149,31 @@ export default function Users(props) {
 								}
 								label=''
 							/>
-							<Typography>Name</Typography>
+							<Typography>Name <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col2'>
-							<Typography>EMP ID</Typography>
+							<Typography>EMP ID <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
-							<Typography>Reporting</Typography>
+							<Typography>Reporting <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
-							<Typography>Department</Typography>
+							<Typography>Department <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col5'>
-							<Typography>Team</Typography>
+							<Typography>Team <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col6'>
-							<Typography>Role</Typography>
+							<Typography>Role <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
-							<Typography>Actions</Typography>
+							<Typography>Actions </Typography>
 						</ListItem>
 					</List>
 				</div>
 			)}
 
-			<div className='inner-wrapper' id='custom-scroll'>
+			<div className='user-inner-wrapper'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='my-goal-content-area'>
 						{props.listUsersResult.records.map((user) => (
@@ -225,11 +227,11 @@ export default function Users(props) {
 										<Typography>Team Name</Typography>
 									</ListItem>
 									<ListItem className='user-col6'>
-										{user.roleName}
+										<Typography>{user.roleName}</Typography>
 									</ListItem>
 									<ListItem className='user-col7'>
-										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>Edit</Button>
-										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
+										<Button className="lock-icon"><EditIcon /></Button>
+										<Button className="lock-icon"><LockIcon /></Button>
 									</ListItem>
 								</List>
 							</div>
