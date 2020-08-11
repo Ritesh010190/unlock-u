@@ -1,0 +1,16 @@
+@import 'base.scss';
+
+.login-screen {
+    @include flex;
+    height: 100vh;
+    width: 100%;
+    flex-wrap: wrap;
+    .inner {
+        flex: 0 0 50%;
+        padding: 10px;
+
+        &.login-screen {
+            background-color: $backgroundColor1;
+        }
+    }
+}

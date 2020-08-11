@@ -9,7 +9,7 @@ import {
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import '../../../styles/bulkUser.scss';
 import { AddIcon } from '../../../config/svg/MyGoalSvg';
-import UploadIcon from '../../../images/upload-icon.svg'
+import UploadIcon from '../../../images/upload-icon.svg';
 import BulkUserUploading from './BulkUserUploading';
 
 export const BulkUserUpload = (props) => {

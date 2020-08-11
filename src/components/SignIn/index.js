@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import { Button, FormControl, TextField, Paper, InputLabel, CircularProgress } from '@material-ui/core';
 import { getLocalStorageItem } from '../../services/StorageService';
 import './style.scss';
+import Login from './login';
 
 class SignIn extends Component {
 	constructor(props) {
@@ -97,6 +98,7 @@ class SignIn extends Component {
 
 		return (
 			<section className='sign-in-area'>
+			<Login />
 				<Paper className='login-form'>
 					<form onSubmit={this.submitForm}>
 						<FormControl variant='outlined' style={{ width: '100%' }}>
