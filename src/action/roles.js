@@ -2,6 +2,7 @@ import * as actionTypes from './actionTypes';
 import {
 	getRolesListApi,
 	addRolesAPI,
+	editRolesAPI,
 	assignRolesAPI,
 	changeRoleStatusAPI,
 	changeRolePermissionAPI,
@@ -53,10 +54,10 @@ const addRolesFailed = (error) => ({
 	error,
 });
 
-export const addRoles = (employeeCode, data) => {
+export const addRoles = (data) => {
 	return (dispatch) => {
 		dispatch(addRolesPending());
-		return addRolesAPI(employeeCode, data)
+		return addRolesAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(addRolesCompleted(response.data));
@@ -66,6 +67,36 @@ export const addRoles = (employeeCode, data) => {
 			})
 			.catch(() => {
 				dispatch(addRolesFailed('failed'));
+			});
+	};
+};
+
+
+const editRolesPending = () => ({
+	type: actionTypes.EDIT_ROLES_PENDING,
+});
+const editRolesCompleted = (payload) => ({
+	type: actionTypes.EDIT_ROLES_SUCCESS,
+	payload,
+});
+const editRolesFailed = (error) => ({
+	type: actionTypes.EDIT_ROLES_FAILED,
+	error,
+});
+
+export const editRoles = (data) => {
+	return (dispatch) => {
+		dispatch(editRolesPending());
+		return editRolesAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(editRolesCompleted(response.data));
+				} else {
+					dispatch(editRolesFailed('failed'));
+				}
+			})
+			.catch(() => {
+				dispatch(editRolesFailed('failed'));
 			});
 	};
 };
