@@ -243,12 +243,11 @@ export default function CreateOrganization(props) {
 	};
 
 	const removeLogo = (e) => {
-		console.log('===> honnn');
 		e.preventDefault();
 		e.stopPropagation();
 		setOrgData({ ...orgData, imagePath: null, logoName: '' });
 	};
-	console.log(orgData);
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>

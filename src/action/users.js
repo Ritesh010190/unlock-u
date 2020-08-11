@@ -15,11 +15,11 @@ const fetchUsersFailed = (error) => ({
 	error,
 });
 
-export const getUsersList = (data) => {
+export const getUsersList = (data, queryString) => {
 	return (dispatch) => {
 		dispatch(showLoader(true));
 		dispatch(fetchUsersPending());
-		return getUsersListAPI(data)
+		return getUsersListAPI(data, queryString)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchUsersCompleted(response.data));
@@ -87,10 +87,10 @@ export const addUsers = (data) => {
 		dispatch(addUsersPending());
 		return addUsersAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.data.status === 200) {
 					dispatch(addUsersCompleted(response.data));
 				} else {
-					dispatch(addUsersFailed('failed'));
+					dispatch(addUsersFailed(response.data));
 				}
 			})
 			.catch(() => {
