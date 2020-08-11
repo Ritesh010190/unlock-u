@@ -9,7 +9,6 @@ import {
 	Popper,
 	Paper,
 	Grow,
-	Link,
 	ClickAwayListener,
 } from '@material-ui/core';
 import {
@@ -18,17 +17,13 @@ import {
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
-	ArrowIcon,
-	DownArrowIcon,
 	LockIcon,
 } from '../../config/svg/MyGoalSvg';
 import { AddObjective } from './AddObjective';
-import OkrFilter from './OkrFilter';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
-import Dashboard from '../Dashboard';
 import { getFullName } from '../../config/utils';
 
 const OkrItemLists = (props) => {
@@ -162,15 +157,14 @@ export default function MyGoalHead(props) {
 			importObjective: false,
 		});
 	};
-	const user = props.userDetail;
-
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	return (
 		<Fragment>
 			{listOkrSuccess === 'success' && (
 				<div className={getClass()}>
-					{listOkrResult.myGoalOkrResponses &&
+					{listOkrResult &&
+					listOkrResult.myGoalOkrResponses &&
 					listOkrResult.myGoalOkrResponses.length > 0 &&
 					!currentUser &&
 					!isDashboard ? (
@@ -184,7 +178,7 @@ export default function MyGoalHead(props) {
 							filterList={props.filterList}
 						/>
 					) : (
-						<SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}
 
 					{isDashboard && (
@@ -203,12 +197,12 @@ export default function MyGoalHead(props) {
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button>
-						{listOkrResult.isLocked && (
+						{listOkrResult && listOkrResult.isLocked && (
 							<Button disabled={currentUser ? true : false} className='download-btn' onClick={sendUnlockRequest}>
 								<LockIcon />
 							</Button>
 						)}
-						{!listOkrResult.isLocked && !currentUser && (
+						{listOkrResult && !listOkrResult.isLocked && !currentUser && (
 							<Button
 								aria-describedby={id}
 								className={open ? 'add-btn active' : 'add-btn'}

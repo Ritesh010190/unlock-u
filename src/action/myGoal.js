@@ -47,9 +47,11 @@ export const getObjectiveList = (data) => {
 	};
 };
 
-export const getDashboardDetail = (data) => {
+export const getDashboardDetail = (data, isLoader) => {
 	return (dispatch) => {
-		dispatch(showLoader(true));
+		if (isLoader !== false) {
+			dispatch(showLoader(true));
+		}
 		dispatch(fetchOkrPending());
 		return dashboardMyGoalAPI(data)
 			.then((response) => {
