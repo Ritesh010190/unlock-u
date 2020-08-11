@@ -109,7 +109,7 @@ export default function MyGoalHead(props) {
 	};
 
 	const getClass = () => {
-		if (listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0) {
+		if (listOkrResult && listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0) {
 			return 'global-header';
 		} else if (listOkrSuccess === 'success') {
 			return 'no-data-header';
@@ -118,7 +118,9 @@ export default function MyGoalHead(props) {
 	};
 
 	const openDrawer = (e, type) => {
-		const maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0);
+		const maxGoalObjectiveId = listOkrResult
+			? Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0)
+			: 0;
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		closePopup();
 		props.updateStatus();
