@@ -135,7 +135,7 @@ const ChartNode = ({
 			onClickNode(datasource);
 		}
 
-		selectNodeService.sendSelectedNodeInfo(datasource.id);
+		//	selectNodeService.sendSelectedNodeInfo(datasource.id);
 	};
 
 	const dragstartHandler = (event) => {

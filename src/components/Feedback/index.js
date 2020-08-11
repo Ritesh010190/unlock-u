@@ -7,7 +7,6 @@ import ViewFeedback from '../Feedback/ViewFeedback';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { createUUID } from '../../config/utils';
 import { ALIGNMENT_MAP } from '../../config/app-url';
 
 const FeedbackMenu = (props) => {
@@ -47,18 +46,18 @@ const FeedbackMenu = (props) => {
 					<Grow {...TransitionProps}>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
-								<MenuList autoFocusItem={open} id='menu-list-grow' key={createUUID()}>
+								<MenuList autoFocusItem={open} id='menu-list-grow'>
 									{!currentUser &&
 										type === 'okr' &&
 										!isLocked && [
 											<MenuItem
-												key={`menu_${createUUID()}`}
+												key={`menu_1}`}
 												onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, id)}
 											>
 												Edit Objective
 											</MenuItem>,
 											<MenuItem
-												key={`menu_${createUUID()}`}
+												key={`menu_2}`}
 												onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, id)}
 											>
 												Add Key Result
@@ -77,13 +76,13 @@ const FeedbackMenu = (props) => {
 											Assign to
 										</MenuItem>
 									) : (
-											!currentUser &&
-											!isLocked && (
-												<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
-													Assign to
-												</MenuItem>
-											)
-										)}
+										!currentUser &&
+										!isLocked && (
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
+												Assign to
+											</MenuItem>
+										)
+									)}
 
 									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
 									{currentUser && userDetail.employeeId !== currentUser.employeeId && (
@@ -93,12 +92,12 @@ const FeedbackMenu = (props) => {
 									{!currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
-											userDetail.employeeId !== currentUser.employeeId && (
-												<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
-													Request 1:1
-												</MenuItem>
-											)
-										)}
+										userDetail.employeeId !== currentUser.employeeId && (
+											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+												Request 1:1
+											</MenuItem>
+										)
+									)}
 									<MenuItem onClick={(e) => props.handleAlignmentMap(e)}>View Alignment map</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
@@ -214,7 +213,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (e) { }
+			} catch (e) {}
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -275,7 +274,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (e) { }
+			} catch (e) {}
 		}
 		setWarningModalOpen(false);
 	};

@@ -6,7 +6,7 @@ export default function AlignmentMenu(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
-	const { okr, handleDeleteObjective, openAddKeyResult } = props;
+	const { okr, handleDeleteObjective, openAddKeyResult, alignResult, resetFeedback } = props;
 	return (
 		<div className='feedback-menu'>
 			<Feedback
@@ -18,7 +18,8 @@ export default function AlignmentMenu(props) {
 				userDetail={userDetail}
 				handleDeleteObjective={handleDeleteObjective}
 				openAddKeyResult={openAddKeyResult}
-				isLocked={props.listOkrResult.isLocked}
+				isLocked={alignResult.isLocked}
+				resetFeedback={resetFeedback}
 			/>
 		</div>
 	);

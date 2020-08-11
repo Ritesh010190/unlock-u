@@ -23,8 +23,8 @@ export default function AlignmentMap(props) {
 	}, []);
 
 	useEffect(() => {
-		if (alignResult && alignResult.alignmentMapResponse && alignResult.alignmentMapResponse.length > 0) {
-			updateAlignmentList(alignResult.alignmentMapResponse);
+		if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
+			updateAlignmentList(alignResult.myGoalOkrResponses);
 		}
 	}, [alignResult]);
 
@@ -128,6 +128,8 @@ export default function AlignmentMap(props) {
 					pan={true}
 					zoom={true}
 					getChildOrParent={getChildOrParent}
+					alignResult={alignResult}
+					resetFeedback={props.resetFeedback}
 				/>
 			)}
 		</div>

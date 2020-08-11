@@ -53,6 +53,8 @@ const ChartContainer = forwardRef(
 			isChildrenCollapsed,
 			getChildOrParent,
 			updateRoute,
+			alignResult,
+			resetFeedback,
 		},
 		ref
 	) => {
@@ -68,7 +70,6 @@ const ChartContainer = forwardRef(
 		const [open, setOpen] = useState(false);
 		const [anchorEl, setAnchorEl] = useState(null);
 		const [currentOrg, setCurrentOrg] = useState({});
-
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
 			if (data.children) {
@@ -87,11 +88,12 @@ const ChartContainer = forwardRef(
 		const dsDigger = new JSONDigger(datasource, 'id', 'children');
 
 		const clickChartHandler = (event) => {
+			event.preventDefault();
 			if (!event.target.closest('.oc-node')) {
 				if (onClickChart) {
 					onClickChart();
 				}
-				selectNodeService.clearSelectedNodeInfo();
+				//	selectNodeService.clearSelectedNodeInfo();
 			}
 		};
 
@@ -302,6 +304,8 @@ const ChartContainer = forwardRef(
 									updateRoute={updateRoute}
 									anchorEl={anchorEl}
 									okr={currentOrg}
+									alignResult={alignResult}
+									resetFeedback={resetFeedback}
 								/>
 							)}
 						</Fragment>
