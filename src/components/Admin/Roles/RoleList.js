@@ -1,4 +1,4 @@
-import React, {useState, Fragment}from 'react';
+import React, {useState, Fragment, useEffect}from 'react';
 import '../../../styles/rolesList.scss'
 import { Typography, ListItem, List, ListItemText, Button, Checkbox, 
     Fade, Menu, MenuItem, Table, TableRow,
@@ -6,16 +6,15 @@ import { Typography, ListItem, List, ListItemText, Button, Checkbox,
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import MoreMenu from '../../../images/kebab-icon.svg'
 import AlertDialog from '../../Common/Dialog';
-import _ from 'lodash';
 
 export default function RoleList(props) {
-    const { listMasterData, rolePermissionData, openDrawer, updateRoleStatus, updateRolePermission } = props;
+    const { listMasterData, rolePermissionData, openDrawer, updateRoleStatus, 
+        sortRoleList, updateRolePermission } = props;
 
-    const [roleList, setRoleList] = useState(rolePermissionData);
     const [anchorEl, setAnchorEl] = useState(null);
     const [openMenu, setOpenMenu] = useState(0);
     const [modalProps, setModalProps] = useState({ open: false, message: '', roleDetail: {} });
-
+    
     const handleClick = (roleId) => {
         setOpenMenu(roleId);
     };
@@ -53,14 +52,6 @@ export default function RoleList(props) {
         return permissions.find((item)=> (item.permissionId === perId  && item.status) );
     }
 
-    /*========= Sorting ============*/
-    const [sortOrder, setSortOrder] = useState('asc');
-	const sortRoleList = (e, column) => {
-		let list = _.orderBy(roleList, column, sortOrder);
-		setRoleList(list);
-		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-	};
-    /*========= Sorting End ============*/
     return (
         <Fragment>
             <div className="role-listing-head scrollbar">
@@ -71,7 +62,7 @@ export default function RoleList(props) {
                         </Typography>
                         <div className="list-wrapper">
                             <List className="">
-                                {roleList.map((role, idx) => (
+                                {rolePermissionData.map((role, idx) => (
                                     <ListItem className={role.status ? `role-col${idx+1}` : `role-col${idx+1} disabled`}>
                                         <ListItemText>
                                             <img src={MoreMenu} className="more-option" onClick={() => handleClick(role.roleId)} />
@@ -114,7 +105,7 @@ export default function RoleList(props) {
 
                                     <TableBody>
                                         {
-                                            roleList.map((role, idx) => (
+                                            rolePermissionData.map((role, idx) => (
                                                 <TableRow>
                                                     {
                                                         listMasterData.permissionMasters.map((per, idx) => (
