@@ -50,7 +50,7 @@ export default function Header(props) {
 
 	return (
 		<Fragment>
-			<AppBar className='app-header' position='relative'>
+			<AppBar className='app-header' position='fixed'>
 				<Toolbar>
 					<div className='header-left'>
 						<IconButton

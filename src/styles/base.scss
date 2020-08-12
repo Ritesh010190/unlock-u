@@ -488,7 +488,7 @@ body {
 
 .main-wrapper {
     max-width: 98%;
-    margin: 40px auto;
+    margin: 6.5em auto 3em;
 }
 
 .top-heading-area {
@@ -626,6 +626,9 @@ z-index: 9999 !important;
 }
 .global-head-info{
     flex: 1;
+    .MuiTypography-h2{
+        text-transform: capitalize;
+    }
     .global-head-title{
       @include flex;
       align-items: baseline;
