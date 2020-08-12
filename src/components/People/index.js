@@ -57,7 +57,7 @@ export default function People(props) {
 	return (
 		<Fragment>
 			<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
-			<div className='people-wrapper'>
+			<div className='people-inner-wrapper'>
 				<div className='people-map-area' ref={ref}>
 					<div className='people-top-text'>
 						<Typography>

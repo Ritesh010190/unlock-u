@@ -17,7 +17,8 @@ import store from '../store/configureStore';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
-	const [loginAs, setLoginAs] = useState(getLocalStorageItem('LoginAs') === 'user' ? 'user' : 'admin');
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const [loginAs, setLoginAs] = useState(userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user');
 	const switchUser = (e, type) => {
 		e.preventDefault();
 		if (type === 'admin') {

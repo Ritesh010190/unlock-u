@@ -68,14 +68,15 @@ export default function MyAccount(props) {
 											<Typography>Profile</Typography>
 										</Link>
 									</MenuItem>
-									{props.loginAs === 'admin' ? (
-										<MenuItem className='user-btn' onClick={handleClose}>
-											<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
-												<SwitchToAdmin />
-												<Typography>Switch to User</Typography>
-											</Link>
-										</MenuItem>
-									) : (
+									{ userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && (
+										props.loginAs === 'admin' ? (
+											<MenuItem className='user-btn' onClick={handleClose}>
+												<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
+													<SwitchToAdmin />
+													<Typography>Switch to User</Typography>
+												</Link>
+											</MenuItem>
+										) : (
 											<MenuItem className='admin-btn' onClick={handleClose}>
 												<Link to={'#'} onClick={(e) => props.switchUser(e, 'admin')}>
 													<SwitchToAdmin />
@@ -83,8 +84,7 @@ export default function MyAccount(props) {
 												</Link>
 											</MenuItem>
 										)
-									}
-
+									)}
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogOutIcon />
 										<Typography>Logout</Typography>

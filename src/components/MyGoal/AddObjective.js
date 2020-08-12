@@ -361,7 +361,6 @@ export const AddObjective = (props) => {
 			startDate,
 			isPrivate,
 		} = objective;
-		console.log(contributors, goal.contributors);
 		if (objectiveName !== goal.objectiveName) {
 			return false;
 		} else if (isPrivate !== goal.isPrivate) {
