@@ -132,7 +132,6 @@ export const EditRole = (props) => {
 	};
 
 	useEffect(() => {
-		console.log('editRolesStatus', editRolesStatus)
 		if (editRolesStatus === 'success' || editRolesStatus === 'error') {
 			setLoader(false);
 			if (checkSaveType === 2) {

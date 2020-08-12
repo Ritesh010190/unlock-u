@@ -216,7 +216,6 @@ const ChartContainer = forwardRef(
 		}));
 
 		const handleToggle = (event, currentItem) => {
-			console.log('hiiii');
 			event.preventDefault();
 			event.stopPropagation();
 			setAnchorEl(event.target);
