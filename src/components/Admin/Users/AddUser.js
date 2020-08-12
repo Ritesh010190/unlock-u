@@ -68,7 +68,7 @@ export const AddUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		
+
 		if (formData.firstName === '') {
 			return false;
 		} else if (formData.lastName === '') {
@@ -106,7 +106,7 @@ export const AddUser = (props) => {
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addUsersStatus);
 			}
-			
+
 			if (addUsersStatus === 'success') {
 				resetData();
 			} else {
@@ -184,8 +184,8 @@ export const AddUser = (props) => {
 											<TextField
 												className='users-fields-col2 employee-code'
 												id='employee-code'
-												label='Employee Code'
-												placeholder='Type Employee Code...'
+												label='Employee Id'
+												placeholder='Type Employee Id...'
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
@@ -227,10 +227,10 @@ export const AddUser = (props) => {
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
 											/>
 											<FormControl className="users-fields-col2 role-name">
-												<InputLabel id="demo-simple-select-label">Role</InputLabel>
+												<InputLabel id="role-select-label">Role</InputLabel>
 												<Select
-													labelId="demo-simple-select-label"
-													id="demo-simple-select"
+													labelId="role-select-label"
+													id="role-select"
 													value={formData.roleId}
 													onChange={(e) => handleChange(e, 'roleId')}
 													MenuProps={{
@@ -253,13 +253,13 @@ export const AddUser = (props) => {
 												</Select>
 											</FormControl>
 										</div>
-										
+
 										<div className='users-fields'>
 											<FormControl className="users-fields-col2 role-name">
-												<InputLabel id="demo-simple-select-label">Organization</InputLabel>
+												<InputLabel id="org-select-label">Organization</InputLabel>
 												<Select
-													labelId="demo-simple-select-label"
-													id="demo-simple-select"
+													labelId="org-select-label"
+													id="org-select"
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
 													MenuProps={{
@@ -285,8 +285,8 @@ export const AddUser = (props) => {
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
-												<GlobalSearch 
-													onSelectedUser={onSelectedUser} 
+												<GlobalSearch
+													onSelectedUser={onSelectedUser}
 													{...props}
 													module='feedback'
 													defaultValue={formData.reportingTo} />

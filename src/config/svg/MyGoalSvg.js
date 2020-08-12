@@ -185,7 +185,7 @@ export const SearchIcon = () => (
 
 export const BackArrow = () => (
 	<svg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<path d='M11 4H1M1 4L5 1M1 4L5 7' stroke='#A1ABB9' stroke-linecap='round' stroke-linejoin='round' />
+		<path d='M11 4H1M1 4L5 1M1 4L5 7' stroke='#A1ABB9' strokeLinecap='round' strokeLinejoin='round' />
 	</svg>
 );
 
