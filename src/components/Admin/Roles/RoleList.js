@@ -63,11 +63,7 @@ export default function RoleList(props) {
     /*========= Sorting End ============*/
     return (
         <Fragment>
-<<<<<<< HEAD
             <div className="role-listing-head scrollbar">
-=======
-            <div className="role-listing-head">
->>>>>>> c34dc815ed735f1ad580a24d2ac774ec35890846
                 <div className="list-main-wrapper">
                     <div className="list-inner-wrapper">
                         <Typography variant="h4" onClick={(e) => sortRoleList(e, 'roleName')}>
