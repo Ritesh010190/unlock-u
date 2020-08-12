@@ -290,3 +290,9 @@ export const resetOkr = () => ({
 export const updateStatus = () => ({
 	type: actionTypes.UPDATE_STATUS,
 });
+
+export const getDashboardUpdatedDetails = (data) => {
+	return () => {
+		return dashboardMyGoalAPI(data);
+	};
+};

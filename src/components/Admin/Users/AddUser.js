@@ -85,7 +85,6 @@ export const AddUser = (props) => {
 		return data;
 	};
 	const submitRequest = (e, type) => {
-		console.log('formData', formData);
 		e.preventDefault();
 		setIsFormSubmit(true);
 		let data = formData;
@@ -286,14 +285,11 @@ export const AddUser = (props) => {
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
-												<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-												{!formData.selectedUser && formData.submit ? (
-													<Typography variant='caption' color='error'>
-														{'Please select employee'}
-													</Typography>
-												) : (
-													''
-												)}
+												<GlobalSearch 
+													onSelectedUser={onSelectedUser} 
+													{...props}
+													module='feedback'
+													defaultValue={formData.reportingTo} />
 											</FormControl>
 										</div>
 

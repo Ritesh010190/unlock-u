@@ -48,7 +48,7 @@ function Login() {
                     <form className='login-inner-form'>
                         <FormControl >
                             <Input
-                            id="input-with-icon-adornment"
+                            id="input-with-icon-adornment" className='error'
                             endAdornment={
                                 <InputAdornment position="end">
                                 <img src={UserIcon} />
@@ -103,6 +103,11 @@ function Login() {
                     <div className='footer-content'>
                         &copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link> 
                     </div>
+                </div>
+            </div>
+            <div className='alert-box'>
+                <div className='inner-box danger'>
+
                 </div>
             </div>
         </div>

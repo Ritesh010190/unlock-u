@@ -23,9 +23,13 @@ class SignIn extends Component {
 	}
 
 	componentDidMount() {
-		if (getLocalStorageItem('userDetail')) {
-			this.props.history.push('/organization');
-			//this.props.history.push('/unlock-me');
+		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+		if (userDetail) {
+			if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin'){
+				this.props.history.push('/organization');
+			} else {
+				this.props.history.push('/unlock-me');
+			}
 		}
 	}
 
@@ -36,8 +40,12 @@ class SignIn extends Component {
 				localStorage.setItem('userDetail', JSON.stringify(this.props.entity));
 				localStorage.setItem('tokenId', JSON.stringify(this.props.entity.tokenId));
 				localStorage.setItem('isAbleToDesign', false);
-				this.props.history.push('/organization');
-				//this.props.history.push('/unlock-me');
+
+				if (this.props.entity.loggedInAs && this.props.entity.loggedInAs === 'Admin'){
+					this.props.history.push('/organization');
+				} else {
+					this.props.history.push('/unlock-me');
+				}
 				window.location.reload();
 				this.setState({
 					isLoading: false,

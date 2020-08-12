@@ -6,6 +6,7 @@
     width: 100%;
     background: url('../images/Default_Background.png') no-repeat center center;
     flex-wrap: wrap;
+    position: relative;
     .inner {
         flex: 0 0 50%;
 
@@ -47,6 +48,14 @@
 
                         button {
                             padding: 0;
+                        }
+
+                        &.error{
+                            border-bottom:2px solid #FF0000;
+
+                            &::after {
+                                border-bottom: 0;
+                            }
                         }
                     }
                     .pass-txtbox {
@@ -115,5 +124,21 @@
             align-items: center;
             margin-top: 5em;
         }
+    }
+    .alert-box {
+        position: absolute;
+        width: 100%;
+        max-width: 28em;
+        left: 1.75em;
+        bottom: 1.6em;
+        .inner-box {
+            padding: 2em;
+
+            &.danger {
+                background-color: #FFE5DF;
+            }
+        }
+
+        
     }
 }

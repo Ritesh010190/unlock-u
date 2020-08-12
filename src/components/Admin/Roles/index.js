@@ -12,12 +12,8 @@ export default function Organization(props) {
 
 	const [roleDetail, setRoleDetail] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
-	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [searchText, setSearchText] = useState('');
 	const [filteredList, setFilteredList]  = useState([]);
-	const handleCloseModal = async (e, type) => {
-		setModalProps({ open: false, message: '' });
-	};
 
 	useEffect(() => {
 		fetchRoles();
@@ -146,15 +142,6 @@ export default function Organization(props) {
             ) : (
                 <Typography></Typography>
             )}
-
-			{modalProps.open && (
-				<AlertDialog
-					module='myGoal'
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
 		</Fragment>
 	);
 }
