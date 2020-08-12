@@ -31,6 +31,8 @@ const ChartNode = ({
 	getChildOrParent,
 	className,
 	handleToggle,
+	alignResult,
+	resetFeedback,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -177,7 +179,14 @@ const ChartNode = ({
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
 			>
-				{NodeTemplate && <NodeTemplate nodeData={datasource} handleToggle={handleToggle} />}
+				{NodeTemplate && (
+					<NodeTemplate
+						nodeData={datasource}
+						handleToggle={handleToggle}
+						alignResult={alignResult}
+						resetFeedback={resetFeedback}
+					/>
+				)}
 				{collapsible && datasource.isParent && (
 					<i
 						className={`oc-edge verticalEdge topEdge oci ${
@@ -211,6 +220,8 @@ const ChartNode = ({
 							childrenCollapsed={childrenCollapsed}
 							getChildOrParent={getChildOrParent}
 							handleToggle={handleToggle}
+							alignResult={alignResult}
+							resetFeedback={resetFeedback}
 						/>
 					))}
 				</ul>

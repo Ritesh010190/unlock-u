@@ -5,6 +5,7 @@ import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
 import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
+import LineTo from 'react-lineto';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -238,19 +239,18 @@ const ChartContainer = forwardRef(
 				onMouseDown={pan ? panStartHandler : undefined}
 				onMouseMove={pan && panning ? panHandler : undefined}
 			>
-				{' '}
 				<div
 					ref={chart}
 					className={'orgchart ' + chartClass}
 					style={{ transform: transform, cursor: cursor }}
 					onClick={clickChartHandler}
 				>
-					{ds.map((item) => (
-						<Fragment>
-							<ul>
-								<li>
-									<ul>
-										{item.parent && item.parent.length > 0 ? (
+					<div style={{ display: 'flex' }}>
+						{ds.map((item) => (
+							<Fragment>
+								{item.parent && item.parent.length > 0 && (
+									<div style={{ display: 'flex' }}>
+										<ul>
 											<Fragment>
 												{item.parent.map((node) => (
 													<Fragment>
@@ -266,50 +266,62 @@ const ChartContainer = forwardRef(
 															changeHierarchy={changeHierarchy}
 															onClickNode={onClickNode}
 															handleToggle={handleToggle}
+															alignResult={alignResult}
+															resetFeedback={resetFeedback}
 														/>
-														{/** <LineTo
-															from={'child_2' + item.goalObjectiveId}
-															to={'parent_1' + node.goalObjectiveId}
-															delay={true}
-															zIndex={1}
-															borderWidth={2}
-															borderColor={'#3fa9fff2'}
-														/> **/}
+														{
+															<LineTo
+																from={'child_2' + item.goalObjectiveId}
+																to={'parent_1' + node.goalObjectiveId}
+																delay={true}
+																zIndex={1}
+																borderWidth={2}
+																borderColor={'#3fa9fff2'}
+															/>
+														}
 													</Fragment>
 												))}
 											</Fragment>
-										) : (
-											<li></li>
-										)}
-									</ul>
-								</li>
-								<ChartNode
-									datasource={attachRel(item, '00')}
-									NodeTemplate={NodeTemplate}
-									draggable={draggable}
-									collapsible={collapsible}
-									multipleSelect={multipleSelect}
-									changeHierarchy={changeHierarchy}
-									onClickNode={onClickNode}
-									className={'child_2' + item.goalObjectiveId}
-									childrenCollapsed={isChildrenCollapsed}
-									getChildOrParent={getChildOrParent}
-									handleToggle={handleToggle}
-								/>
-							</ul>
-							{open && (
-								<AlignmentMenu
-									open={open}
-									handleClose={handleClose}
-									updateRoute={updateRoute}
-									anchorEl={anchorEl}
-									okr={currentOrg}
-									alignResult={alignResult}
-									resetFeedback={resetFeedback}
-								/>
-							)}
-						</Fragment>
-					))}
+										</ul>
+									</div>
+								)}
+							</Fragment>
+						))}
+					</div>
+					<div style={{ display: 'flex' }}>
+						{ds.map((item) => (
+							<div>
+								<ul>
+									<ChartNode
+										datasource={attachRel(item, '00')}
+										NodeTemplate={NodeTemplate}
+										draggable={draggable}
+										collapsible={collapsible}
+										multipleSelect={multipleSelect}
+										changeHierarchy={changeHierarchy}
+										onClickNode={onClickNode}
+										className={'child_2' + item.goalObjectiveId}
+										childrenCollapsed={isChildrenCollapsed}
+										getChildOrParent={getChildOrParent}
+										handleToggle={handleToggle}
+										alignResult={alignResult}
+										resetFeedback={resetFeedback}
+									/>
+								</ul>
+							</div>
+						))}
+					</div>
+					{open && (
+						<AlignmentMenu
+							open={open}
+							handleClose={handleClose}
+							updateRoute={updateRoute}
+							anchorEl={anchorEl}
+							okr={currentOrg}
+							alignResult={alignResult}
+							resetFeedback={resetFeedback}
+						/>
+					)}
 				</div>
 			</div>
 		);

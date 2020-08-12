@@ -19,6 +19,11 @@ import {
 import './my-node.css';
 import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
+import Feedback from '../Feedback';
+import { getLocalStorageItem } from '../../services/StorageService';
+
+const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 const propTypes = {
 	nodeData: PropTypes.object.isRequired,
@@ -53,7 +58,7 @@ const useStyles = makeStyles((theme) => ({
 	},
 }));
 
-const MyNode = ({ nodeData, handleToggle }) => {
+const MyNode = ({ nodeData, alignResult, resetFeedback }) => {
 	const classes = useStyles();
 	const [checked, setChecked] = useState(false);
 
@@ -68,9 +73,17 @@ const MyNode = ({ nodeData, handleToggle }) => {
 					<CardHeader
 						className={classes.cardHeader}
 						action={
-							<Button onClick={(e) => handleToggle(e, nodeData)}>
-								<KebabIcon />
-							</Button>
+							<div className='feedback-menu'>
+								<Feedback
+									type='okr'
+									id={nodeData.goalObjectiveId}
+									objective={nodeData}
+									currentUser={currentUser}
+									userDetail={userDetail}
+									isLocked={alignResult.isLocked}
+									resetFeedback={resetFeedback}
+								/>
+							</div>
 						}
 						title={!nodeData.isPrivate ? 'Organizational' : ''}
 						titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
