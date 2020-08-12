@@ -87,19 +87,21 @@ const ChartNode = ({
 
 	const topEdgeClickHandler = (e, item) => {
 		e.stopPropagation();
-		getChildOrParent(item);
+		console.log(item, e.target);
+		getChildOrParent(item, 'parent', topEdgeExpanded);
 		setTopEdgeExpanded(!topEdgeExpanded);
-		toggleAncestors(e.target.closest('li'));
+		// toggleAncestors(e.target.closest('.parent'));
 	};
 
 	const bottomEdgeClickHandler = (e, item) => {
 		e.stopPropagation();
-		getChildOrParent(item);
+		getChildOrParent(item, 'children', bottomEdgeExpanded);
 		setIsChildrenCollapsed(!isChildrenCollapsed);
 		setBottomEdgeExpanded(!bottomEdgeExpanded);
 	};
 
 	const toggleSiblings = (actionNode) => {
+		console.log(actionNode);
 		let node = actionNode.previousSibling;
 		const isSiblingsCollapsed = Array.from(actionNode.parentNode.children).some((item) =>
 			item.classList.contains('hidden')

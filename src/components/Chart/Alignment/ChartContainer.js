@@ -245,7 +245,7 @@ const ChartContainer = forwardRef(
 					style={{ transform: transform, cursor: cursor }}
 					onClick={clickChartHandler}
 				>
-					<div style={{ display: 'flex' }}>
+					<div style={{ display: 'flex' }} className='parent'>
 						{ds.map((item) => (
 							<Fragment>
 								{item.parent && item.parent.length > 0 && (
