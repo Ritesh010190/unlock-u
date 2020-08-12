@@ -1,4 +1,54 @@
 @import "../styles/base.scss";
+.users-wrapper{
+    .global-head-action{
+        justify-content: flex-end;
+    }
+    .contributors-chip{
+        ul{
+            @include flex;
+            flex-wrap:wrap;
+            &:before{
+                display:none;
+            }
+            li{
+                padding:0;
+                background: #F1F2F4;
+                width: auto;
+                border-radius: 40px;
+                overflow: hidden;
+                margin:0 0.5em 0 0;
+                @include flex;
+                &:before{
+                    display:none;
+                }
+                .MuiAvatar-root{
+                    margin:2px 0.5em 2px 2px;
+                    width: 30px;
+                    height: 30px;
+                }
+                button{
+                    min-width:auto;
+                    &:hover{
+                        background: none;
+                    }
+                }
+                &.clear-all{
+                    padding: 0.25em 0.75em;
+                    background: #ffffff;
+                    width: auto;
+                    @include border-radius(40px);
+                    overflow: hidden;
+                    margin: 0 0 0 0.5em;
+                    @include flex;
+                    a{
+                        color: #39a3fa;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+}
 
 .user-inner-wrapper{
     padding:0 3%;
