@@ -134,6 +134,14 @@ export default function Users(props) {
 		setSearchTextArray(updatedValue)
 		fetchUsers(updatedValue);
 	};
+	const clearSearch = (searchText) => {
+		if (searchText === 'all') {
+			setSearchTextArray([]);
+		} else {
+			const newArray = searchTextArray.filter((item) => item !== searchText);
+			setSearchTextArray(newArray);
+		}
+	}
 	/***** ==========  Searching end =========== *****/
 
 	/*========= Sorting ============*/
@@ -188,6 +196,9 @@ export default function Users(props) {
 				fetchUsers={fetchUsers}
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
+				handleSearch={handleSearch}
+				searchTextArray={searchTextArray}
+				clearSearch={clearSearch}
 				drawer={drawer}
 				userDetail={userDetail}
 				organizationList={organizationList}
