@@ -10,10 +10,6 @@ export default function Dashboard(props) {
 	const [selected, setSelected] = React.useState(-1);
 	const [chartData, setChartData] = React.useState([]);
 	const [isClicked, setIsClicked] = React.useState(0);
-	const defaultLabelStyle = {
-		fontSize: '4px',
-		fill: '#ffffff',
-	};
 
 	React.useEffect(() => {
 		if (listOkrResult) {
@@ -94,25 +90,24 @@ export default function Dashboard(props) {
 						<div className='okr-progress-area'>
 							<div className='donut-chart-dashboard'>
 								<PieChart
-									lineWidth={20}
+									lineWidth={22}
 									data={chartData}
-									labelStyle={{ ...defaultLabelStyle }}
 									style={{ position: 'relative', overflow: 'visible' }}
-									paddingAngle={1}
+									paddingAngle={0.5}
 									animate
-									segmentsStyle={(index) => (index === selected ? 6 : 0)}
+									segmentsStyle={(index) => (index === selected ? { strokeWidth: 16 } : 0)}
 									segmentsShift={(index) => (index === selected ? 6 : 0)}
 								>
 									{listOkrResult.avgScore && (
-										<Fragment>
-											<circle cx='50' cy='50' r='35%' fill='white' />
-											<text x='40' y='50' style={{ fontSize: '10px', fontWeight: 700 }}>
+										<g>
+											<circle cx='50' cy='50' r='33%' fill='white' />
+											<text x='40' y='50' style={{ fontSize: '12px', fontWeight: 700 }}>
 												{listOkrResult.avgScore ? listOkrResult.avgScore : 0}%
 											</text>
-											<text x='33' y='60' style={{ fontSize: '5px' }}>
+											<text x='33' y='60' style={{ fontSize: '6px' }}>
 												{'OKRs Attained'}
 											</text>
-										</Fragment>
+										</g>
 									)}
 								</PieChart>
 							</div>
