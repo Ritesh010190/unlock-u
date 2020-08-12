@@ -136,11 +136,14 @@ export default function Users(props) {
 	};
 	/*========= Sorting End ============*/
 	
-	const [checked, setChecked] = useState(false);
-
-	const handleChecked = (event) => {
-		setChecked(event.target.checked);
+	/*========== Select User with checkbox ========*/
+	const [checkedUserId, setCheckedUserId] = useState([]);
+	const [checkedAll, setCheckedAll] = useState(false);
+	const handleChecked = (event, userId) => {
+		//setCheckedUserId(...checkedUserId, userId);
 	};
+	/*========= Select User with checkbox End ========*/
+
 	return (
 		<Fragment>
 			<MyUserHead
@@ -161,8 +164,8 @@ export default function Users(props) {
 							<FormControlLabel
 								control={
 									<Checkbox
-										checked={checked}
-										onChange={handleChecked}
+										checked={checkedAll}
+										onChange={(e) => handleChecked(e, 'all')}
 									/>
 								}
 								label=''
@@ -202,8 +205,8 @@ export default function Users(props) {
 										<FormControlLabel
 											control={
 												<Checkbox
-													checked={checked}
-													onChange={handleChecked}
+													checked={checkedUserId}
+													onChange={(e) => handleChecked(e, user.userId)}
 												/>
 											}
 											label=''
@@ -243,7 +246,7 @@ export default function Users(props) {
 										<Typography>{user.organisationName}</Typography>
 									</ListItem>
 									<ListItem className='user-col5'>
-										<Typography>Team Name</Typography>
+										<Typography>Team Name (static)</Typography>
 									</ListItem>
 									<ListItem className='user-col6'>
 										<Typography>{user.roleName}</Typography>
