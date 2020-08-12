@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, Fragment, useRef, useState } from 'react';
 import { Typography } from '@material-ui/core';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import MainHead from './MainHead';
 import PeopleView from './PeopleView';
 import Chart from '../Chart/People';
@@ -19,6 +19,9 @@ export default function People(props) {
 		//
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}`;
 		getPeopleViewList(data);
+		return () => {
+			removeLocalStorageItem('currentUser');
+		};
 	}, []);
 
 	useEffect(() => {

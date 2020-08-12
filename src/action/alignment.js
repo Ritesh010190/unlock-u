@@ -40,3 +40,9 @@ export const getAlignmentObjectivesList = (data) => {
 		return getAlignmentMapByObjective(data);
 	};
 };
+
+export const resetAlignment = () => {
+	return {
+		type: actionTypes.RESET_ALIGNMENT,
+	};
+};

@@ -6,12 +6,19 @@ import '../../styles/mygoal.scss';
 import '../../styles/alignment.scss';
 import { ListItemText, ListItem, List, Link, Typography, Button } from '@material-ui/core';
 import { AddIconWhite, DownloadIcon } from '../../config/svg/MyGoalSvg';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
+import { useHistory } from 'react-router-dom';
 
 export default function AlignmentMap(props) {
 	const { alignResult, getAlignmentList, getAlignmentObjectivesList } = props;
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const history = useHistory();
+	console.log(history);
+	if (getLocalStorageItem('currentUser')) {
+		userDetail = JSON.parse(getLocalStorageItem('currentUser'));
+	}
+
 	const [data, setData] = useState([]);
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
@@ -20,11 +27,22 @@ export default function AlignmentMap(props) {
 	useEffect(() => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		getAlignmentList(data);
-	}, []);
+		return () => {
+			removeLocalStorageItem('currentUser');
+		};
+	}, [history.location]);
 
 	useEffect(() => {
+		const { state } = history?.location;
+		console.log(alignResult);
 		if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
-			updateAlignmentList(alignResult.myGoalOkrResponses);
+			if (state && state.objective) {
+				updateAlignmentList(
+					alignResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === state.objective?.goalObjectiveId)
+				);
+			} else {
+				updateAlignmentList(alignResult.myGoalOkrResponses);
+			}
 		}
 	}, [alignResult]);
 

@@ -98,7 +98,7 @@ const FeedbackMenu = (props) => {
 											</MenuItem>
 										)
 									)}
-									<MenuItem onClick={(e) => props.handleAlignmentMap(e)}>View Alignment map</MenuItem>
+									<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Alignment map</MenuItem>
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>

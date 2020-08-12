@@ -23,6 +23,10 @@ export default function alignReducer(state = INITIAL_STATE, action) {
 				...state,
 				alignStatus: 'error',
 			};
+		case actionTypes.RESET_ALIGNMENT:
+			return {
+				...INITIAL_STATE,
+			};
 
 		default:
 			return state;
