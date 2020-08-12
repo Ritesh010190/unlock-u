@@ -288,38 +288,40 @@ export default function CreateOrganization(props) {
 											defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 										/>
 									</FormControl>
-									<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
-										<FormLabel>Upload Logo</FormLabel>
-										<div className='upload-logo'>
-											<button className='file-btn'>Choose Files</button>
-											<input type='file' onChange={handleFileChange} />
-											{orgData.imagePath ? (
-												<List className='file-path-wrapper'>
-													{orgData.logoName && (
-														<ListItem>
-															<Typography variant='body2'>{orgData.logoName ? orgData.logoName : ''}</Typography>
-															<Button className='cancel-btn' onClick={(e) => removeLogo(e)}>
-																<CancelIcon />
-															</Button>
-														</ListItem>
-													)}
-												</List>
-											) : (
-												''
+									{currentItem.parentId === 0 && (
+										<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
+											<FormLabel>Upload Logo</FormLabel>
+											<div className='upload-logo'>
+												<button className='file-btn'>Choose Files</button>
+												<input type='file' onChange={handleFileChange} />
+												{orgData.imagePath ? (
+													<List className='file-path-wrapper'>
+														{orgData.logoName && (
+															<ListItem>
+																<Typography variant='body2'>{orgData.logoName ? orgData.logoName : ''}</Typography>
+																<Button className='cancel-btn' onClick={(e) => removeLogo(e)}>
+																	<CancelIcon />
+																</Button>
+															</ListItem>
+														)}
+													</List>
+												) : (
+													''
+												)}
+											</div>
+											<Typography variant='body2'>Note: File size should below 1mb and .png/.jpg/.svg</Typography>
+											{formError.fileSize && (
+												<Typography color='error' variant='body2' style={{ color: 'red' }}>
+													File size should below 1mb.
+												</Typography>
 											)}
-										</div>
-										<Typography variant='body2'>Note: File size should below 1mb and .png/.jpg/.svg</Typography>
-										{formError.fileSize && (
-											<Typography color='error' variant='body2' style={{ color: 'red' }}>
-												File size should below 1mb.
-											</Typography>
-										)}
-										{formError.fileType && (
-											<Typography color='error' variant='body2' style={{ color: 'red' }}>
-												File type should be .png/.jpg/.svg.
-											</Typography>
-										)}
-									</FormControl>
+											{formError.fileType && (
+												<Typography color='error' variant='body2' style={{ color: 'red' }}>
+													File type should be .png/.jpg/.svg.
+												</Typography>
+											)}
+										</FormControl>
+									)}
 									<div className='due-date'>
 										<FormLabel>When does your cycle starts?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
@@ -336,6 +338,7 @@ export default function CreateOrganization(props) {
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
 												inputProps={{ readOnly: true }}
+												disabled={currentItem.parentId !== 0}
 											/>
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (
@@ -353,10 +356,30 @@ export default function CreateOrganization(props) {
 											value={`${orgData.cycleDuration}`}
 											onChange={(e) => handleChange(e, 'cycleDuration')}
 										>
-											<FormControlLabel value={'1'} control={<Radio />} label='Quarterly' />
-											<FormControlLabel value={'2'} control={<Radio />} label='Half Yearly' />
-											<FormControlLabel value={'3'} control={<Radio />} label='Yearly' />
-											<FormControlLabel value={'4'} control={<Radio />} label='3 Yearly' />
+											<FormControlLabel
+												disabled={currentItem.parentId !== 0}
+												value={'1'}
+												control={<Radio />}
+												label='Quarterly'
+											/>
+											<FormControlLabel
+												disabled={currentItem.parentId !== 0}
+												value={'2'}
+												control={<Radio />}
+												label='Half Yearly'
+											/>
+											<FormControlLabel
+												disabled={currentItem.parentId !== 0}
+												value={'3'}
+												control={<Radio />}
+												label='Yearly'
+											/>
+											<FormControlLabel
+												disabled={currentItem.parentId !== 0}
+												value={'4'}
+												control={<Radio />}
+												label='3 Yearly'
+											/>
 										</RadioGroup>
 										{formError.cycleDuration && (
 											<Typography color='error' variant='body1' style={{ color: 'red' }}>
