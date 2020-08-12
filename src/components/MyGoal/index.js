@@ -199,6 +199,7 @@ export default function MyGoal(props) {
 		}
 	};
 	const [dashboardDetails, setDashboardDetails] = useState();
+<<<<<<< HEAD
 	useEffect(()=>{
 		setDashboardDetails(props.listOkrResult);
 	},[props.listOkrResult]);
@@ -214,6 +215,24 @@ export default function MyGoal(props) {
 			console.log(error);
 		});
 	}
+=======
+	useEffect(() => {
+		setDashboardDetails(props.listOkrResult);
+	}, [props.listOkrResult]);
+	const fetchDashboardUpdatedDetails = () => {
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		props
+			.getDashboardUpdatedDetails(data)
+			.then((response) => {
+				if (response && response.data && response.data.entity) {
+					setDashboardDetails(response.data.entity);
+				}
+			})
+			.catch((error) => {
+				console.log(error);
+			});
+	};
+>>>>>>> c34dc815ed735f1ad580a24d2ac774ec35890846
 
 	const updateExpandOption = (isExpand) => {
 		let goalList =
@@ -504,7 +523,7 @@ export default function MyGoal(props) {
 	const filterMyGoalsHandler = (item) => {
 		const { id } = item;
 		const originList = [...props.listOkrResult.myGoalOkrResponses];
-		if (!id || id === previousClicked) {
+		if (!id) {
 			setPreviousClicked(0);
 			setMyGoalList(originList);
 		} else {
