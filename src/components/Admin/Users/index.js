@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox } from '@material-ui/core';
+import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox, TablePagination } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -27,7 +27,7 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = () => {
-		props.getUsersList(searchTextArray, `pageIndex=${page}&pageSize=${pageSize}`);
+		props.getUsersList(searchTextArray, `pageIndex=${page}`);
 	}
 
 
@@ -111,11 +111,16 @@ export default function Users(props) {
 	}
 
 	/***** ==========  Pagination =========== *****/
-	const [page, setPage] = useState(1);
-	const [pageSize, setPageSize] = useState(10);
-	const handleChange = (event, value) => {
-		setPage(value);
-		fetchUsers();
+	const [page, setPage] = React.useState(2);
+	const [rowsPerPage, setRowsPerPage] = React.useState(10);
+
+	const handleChangePage = (event, newPage) => {
+		setPage(newPage);
+	};
+
+	const handleChangeRowsPerPage = (event) => {
+		setRowsPerPage(parseInt(event.target.value, 10));
+		setPage(0);
 	};
 	/***** ==========  Pagination end =========== *****/
 
@@ -128,19 +133,20 @@ export default function Users(props) {
 	/***** ==========  Searching end =========== *****/
 
 	/*========= Sorting ============*/
-    const [sortOrder, setSortOrder] = useState('asc');
+	const [sortOrder, setSortOrder] = useState('asc');
 	const sortUserList = (e, column) => {
 		let list = _.orderBy(userList, column, sortOrder);
 		setUserList(list);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 	};
 	/*========= Sorting End ============*/
-	
+
 	const [checked, setChecked] = useState(false);
 
 	const handleChecked = (event) => {
 		setChecked(event.target.checked);
 	};
+
 	return (
 		<Fragment>
 			<MyUserHead
@@ -191,10 +197,10 @@ export default function Users(props) {
 				</div>
 			)}
 
-			<div className='user-inner-wrapper'>
+			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='my-goal-content-area'>
-						
+
 						{userList && userList.map((user) => (
 							<div className='user-listing-content'>
 								<List component='ul'>
@@ -257,7 +263,17 @@ export default function Users(props) {
 								</List>
 							</div>
 						))}
-						<Pagination count={props.listUsersResult.totalPages} page={page} onChange={handleChange} color="primary" />
+						<TablePagination
+							component="div"
+							className="user-list-pagination"
+							count={props.listUsersResult.totalPages}
+							page={page}
+							onChangePage={handleChangePage}
+							rowsPerPage={rowsPerPage}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+							showFirstButton
+							showLastButton
+						/>
 					</div>
 				) : props.listUsersSuccess ? (
 					<div className='welcome-content'>
