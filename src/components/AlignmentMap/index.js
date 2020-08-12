@@ -11,7 +11,7 @@ import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 
 export default function AlignmentMap(props) {
-	const { alignResult, getAlignmentList, getAlignmentObjectivesList } = props;
+	const { alignResult, getAlignmentList, getAlignmentObjectivesList, resetAlignment } = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
 	console.log(history);
@@ -29,6 +29,7 @@ export default function AlignmentMap(props) {
 		getAlignmentList(data);
 		return () => {
 			removeLocalStorageItem('currentUser');
+			resetAlignment();
 		};
 	}, [history.location]);
 

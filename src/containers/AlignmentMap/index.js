@@ -2,8 +2,9 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import AlignmentMap from '../../components/AlignmentMap';
 import { updatePage, updateRoute } from '../../action/common';
-import { getAlignmentList, getAlignmentObjectivesList } from '../../action/alignment';
+import { getAlignmentList, getAlignmentObjectivesList, resetAlignment } from '../../action/alignment';
 import { resetFeedback } from '../../action/feedback';
+
 const mapStateToProps = (state) => {
 	return {
 		alignStatus: state.alignReducer.alignStatus,
@@ -19,6 +20,7 @@ const mapDispatchToProps = (dispatch) =>
 			updatePage,
 			updateRoute,
 			resetFeedback,
+			resetAlignment,
 		},
 		dispatch
 	);
