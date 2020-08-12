@@ -191,12 +191,5 @@
                 }
             }
         }
-        .users-fields{
-            @include flex;
-            justify-content: space-between;
-            .users-fields-col2{
-                width:47.5%;
-            }
-        } 
     }
 }

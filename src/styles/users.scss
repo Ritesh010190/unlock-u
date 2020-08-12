@@ -1,5 +1,7 @@
 @import "../styles/base.scss";
 .users-wrapper{
+    min-height: auto;
+    max-height: inherit;
     .global-head-action{
         justify-content: flex-end;
     }
@@ -135,5 +137,25 @@
                 width: 6%;
             }
         }
+    }
+}
+.okr-drawer-area {
+    .okr-drawer-content {
+        .okr-form-fields{
+            .users-fields{
+                @include flex;
+                justify-content: space-between;
+                .users-fields-col2{
+                    width:47.5%;
+                }
+                .MuiSelect-selectMenu{
+                    padding-left: 1.5em;
+                    border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+                    &:focus{
+                        background-color: transparent;
+                    }
+                }
+            }
+        } 
     }
 }
