@@ -26,8 +26,8 @@ export default function Users(props) {
 		fetchUsers();
 	}, [props.history.location]);
 
-	const fetchUsers = () => {
-		props.getUsersList(searchTextArray, `pageIndex=${page}`);
+	const fetchUsers = (users = []) => {
+		props.getUsersList(users, `pageIndex=${page}&pageSize=${pageSize}`);
 	}
 
 
@@ -111,24 +111,28 @@ export default function Users(props) {
 	}
 
 	/***** ==========  Pagination =========== *****/
-	const [page, setPage] = React.useState(2);
-	const [rowsPerPage, setRowsPerPage] = React.useState(10);
-
+	const [page, setPage] = useState(1);
+	const [pageSize, setPageSize] = useState(10);
 	const handleChangePage = (event, newPage) => {
 		setPage(newPage);
+		fetchUsers();
 	};
 
 	const handleChangeRowsPerPage = (event) => {
-		setRowsPerPage(parseInt(event.target.value, 10));
+		let pageSize = event.target.value;
+		setPageSize(pageSize);
 		setPage(0);
+		fetchUsers();
 	};
 	/***** ==========  Pagination end =========== *****/
 
 	/***** ==========  Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
-	const handleSearch = (event, value) => {
+	const handleSearch = (value) => {
+		const updatedValue = [...searchTextArray, value];
 		setPage(1);
-		fetchUsers();
+		setSearchTextArray(updatedValue)
+		fetchUsers(updatedValue);
 	};
 	/***** ==========  Searching end =========== *****/
 
@@ -140,12 +144,43 @@ export default function Users(props) {
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 	};
 	/*========= Sorting End ============*/
-
-	const [checked, setChecked] = useState(false);
-
-	const handleChecked = (event) => {
-		setChecked(event.target.checked);
+	
+	/*========== Select User with checkbox ========*/
+	const [checkedUserId, setCheckedUserId] = useState([]);
+	const [checkedAll, setCheckedAll] = useState(false);
+	const handleChecked = (e, userId) => {
+		if (e.target.checked) {
+			setCheckedUserId([...checkedUserId, userId]); 
+		} else {
+			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
+			setCheckedUserId(newCheckedUserId);
+		}
 	};
+	const handleAllChecked = (e) => {
+		if (e.target.checked) {
+			setCheckedAll(true);
+		} else {
+			setCheckedAll(false);
+			setCheckedUserId([]);
+		}
+	}
+	const isChecked = (userId) => {
+		return checkedUserId.find((item)=> item === userId );
+	}
+	const deleteSelectedUser = async () => {
+		if (checkedUserId.length > 0) {
+			const response = await props.deleteUsers(checkedUserId);
+			if (response.data.status === 200) {
+				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUserId([]);
+				fetchUsers();
+			}
+		} else {
+			alert ('select User')
+		}
+	}
+	/*========= Select User with checkbox End ========*/
 
 	return (
 		<Fragment>
@@ -157,6 +192,7 @@ export default function Users(props) {
 				userDetail={userDetail}
 				organizationList={organizationList}
 				roleList={props.listMasterDataResult.roleMasterDetails}
+				deleteSelectedUser={deleteSelectedUser}
 				{...props}
 			/>
 
@@ -167,8 +203,8 @@ export default function Users(props) {
 							<FormControlLabel
 								control={
 									<Checkbox
-										checked={checked}
-										onChange={handleChecked}
+										checked={checkedAll}
+										onChange={(e) => handleAllChecked(e)}
 									/>
 								}
 								label=''
@@ -208,8 +244,9 @@ export default function Users(props) {
 										<FormControlLabel
 											control={
 												<Checkbox
-													checked={checked}
-													onChange={handleChecked}
+													id={`userChk${user.userId}`}
+													checked={isChecked(user.userId)}
+													onChange={(e) => handleChecked(e, user.employeeId)}
 												/>
 											}
 											label=''
@@ -269,7 +306,7 @@ export default function Users(props) {
 							count={props.listUsersResult.totalPages}
 							page={page}
 							onChangePage={handleChangePage}
-							rowsPerPage={rowsPerPage}
+							rowsPerPage={pageSize}
 							onChangeRowsPerPage={handleChangeRowsPerPage}
 						/>
 					</div>
