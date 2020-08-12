@@ -1,6 +1,6 @@
 import * as actionTypes from './actionTypes';
 import { getUsersListAPI, addUsersAPI, editUsersAPI, 
-	getSearchUsersListAPI } from '../services/UsersService';
+	getSearchUsersListAPI, deleteUsersAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -131,3 +131,9 @@ export const editUsers = (data) => {
 export const updateStatus = () => ({
 	type: actionTypes.UPDATE_STATUS,
 });
+
+export const deleteUsers = (data) => {
+	return () => {
+		return deleteUsersAPI(data);
+	};
+};

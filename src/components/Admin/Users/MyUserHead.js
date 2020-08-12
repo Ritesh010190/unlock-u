@@ -18,7 +18,7 @@ import { EditUser } from './EditUser';
 import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 
 export default function MyUserHead(props) {
-	const { openDrawer, handleDrawerClose, drawer, userDetail, 
+	const { openDrawer, handleDrawerClose, drawer, userDetail, deleteSelectedUser,
 		organizationList, roleList, searchTextArray, handleSearch, clearSearch } = props;
 
 	const [searchValue, setSearchValue] = useState('');
@@ -59,7 +59,7 @@ export default function MyUserHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						<Button className='download-btn' color='primary'>
+						<Button className='download-btn' color='primary' onClick={(e) => deleteSelectedUser()}>
 							<DownloadIcon />
 						</Button>
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
@@ -72,11 +72,11 @@ export default function MyUserHead(props) {
 								{ searchTextArray.map((user) => (
 									<ListItem>
 										<Typography>{user}</Typography>
-										<Button className='cancel-btn' onClick={clearSearch(user)}><CancelIcon /></Button>
+										<Button className='cancel-btn' onClick={() => clearSearch(user)}><CancelIcon /></Button>
 									</ListItem>
 								))}
 								<ListItem className='clear-all'>
-									<Link onClick={clearSearch('all')}>Clear All</Link>
+									<Link onClick={() => clearSearch('all')}>Clear All</Link>
 								</ListItem>
 							</List>
 						</div>
