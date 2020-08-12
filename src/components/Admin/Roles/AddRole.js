@@ -102,8 +102,6 @@ export const AddRole = (props) => {
 	const checkValidation = () => {
 		if (formData.roleName === '') {
 			return false;
-		} else if (formData.roleDescription === '') {
-			return false;
 		}
 
 		return true;
@@ -193,8 +191,8 @@ export const AddRole = (props) => {
 											placeholder='Type your description here...'
 											value={formData.roleDescription}
 											onChange={(e) => handleChange(e, 'roleDescription')}
-											error={isFormSubmit && formData.roleDescription === ''}
-											helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
+											// error={isFormSubmit && formData.roleDescription === ''}
+											// helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
 											multiline
 											rows={3}
 											fullWidth
