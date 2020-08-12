@@ -121,10 +121,20 @@ export default function Users(props) {
 
 	/***** ==========  Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
-	const handleSearch = (event, value) => {
+	const handleSearch = (value) => {
 		setPage(1);
+		setSearchTextArray([...searchTextArray, value])
 		fetchUsers();
+		console.log('searchTextArray value', searchTextArray, value)
 	};
+	const clearSearch = (searchText) => {
+		if (searchText === 'all') {
+			setSearchTextArray([]);
+		} else {
+			const newArray = searchTextArray.filter((item) => item !== searchText);
+			setSearchTextArray(newArray);
+		}
+	}
 	/***** ==========  Searching end =========== *****/
 
 	/*========= Sorting ============*/
@@ -139,15 +149,28 @@ export default function Users(props) {
 	/*========== Select User with checkbox ========*/
 	const [checkedUserId, setCheckedUserId] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
-	const handleChecked = (event, userId) => {
-		//setCheckedUserId(...checkedUserId, userId);
+	const handleChecked = (e, userId) => {
+		if (e.target.checked) {
+			setCheckedUserId([...checkedUserId, userId]);
+			//setCheckedUserId(checkedUserId.concat(userId));
+		} else {
+			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
+			setCheckedUserId(newCheckedUserId);
+		}
+		console.log('checkedUserId', checkedUserId);
 	};
+	const isChecked = (userId) => {
+
+	}
 	/*========= Select User with checkbox End ========*/
 
 	return (
 		<Fragment>
 			<MyUserHead
 				fetchUsers={fetchUsers}
+				handleSearch={handleSearch}
+				searchTextArray={searchTextArray}
+				clearSearch={clearSearch}
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
@@ -205,8 +228,8 @@ export default function Users(props) {
 										<FormControlLabel
 											control={
 												<Checkbox
-													checked={checkedUserId}
-													onChange={(e) => handleChecked(e, user.userId)}
+													checked={isChecked(user.userId)}
+													onChange={(e) => handleChecked(e, user.employeeId)}
 												/>
 											}
 											label=''
