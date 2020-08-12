@@ -18,7 +18,20 @@ import { EditUser } from './EditUser';
 import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 
 export default function MyUserHead(props) {
-	const { openDrawer, handleDrawerClose, drawer, userDetail, organizationList, roleList } = props;
+	const { openDrawer, handleDrawerClose, drawer, userDetail, 
+		organizationList, roleList, searchTextArray, handleSearch, clearSearch } = props;
+
+	const [searchValue, setSearchValue] = useState('');
+	const handleChange = (e) => {
+		setSearchValue(e.target.value);
+	}
+	const searchClicked = (e) => {
+		if (e.key === 'Enter') {
+			handleSearch(e.target.value)
+			setSearchValue('');
+		}
+	}
+
 	return (
 		<Fragment>
 			<div className="global-header">
@@ -36,10 +49,13 @@ export default function MyUserHead(props) {
 					<div className='global-head-action'>
 						<div className="search-btn">
 							<div className="search-icon">
-								<SearchIcon />
+								<SearchIcon/>
 							</div>
 							<InputBase
 								placeholder="Search…"
+								value={searchValue}
+								onChange={(e) => handleChange(e)}
+								onKeyDown={(e) => searchClicked(e)}
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
@@ -50,19 +66,21 @@ export default function MyUserHead(props) {
 							<AddIconWhite />
 						</Button>
 					</div>
-					<div className='contributors-chip'>
-						<List>
-
-							<ListItem>
-								<Avatar />
-								<Typography>Ritesh Shrivastava</Typography>
-								<Button className='cancel-btn'><CancelIcon /></Button>
-							</ListItem>
-							<ListItem className='clear-all'>
-								<Link>Clear All</Link>
-							</ListItem>
-						</List>
-					</div>
+					{ searchTextArray && searchTextArray.length > 0 &&
+						<div className='contributors-chip'>
+							<List>
+								{ searchTextArray.map((user) => (
+									<ListItem>
+										<Typography>{user}</Typography>
+										<Button className='cancel-btn' onClick={clearSearch(user)}><CancelIcon /></Button>
+									</ListItem>
+								))}
+								<ListItem className='clear-all'>
+									<Link onClick={clearSearch('all')}>Clear All</Link>
+								</ListItem>
+							</List>
+						</div>
+					}
 				</div>
 			</div>
 			{drawer.createUser && (
