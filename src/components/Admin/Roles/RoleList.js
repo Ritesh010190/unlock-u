@@ -76,7 +76,9 @@ export default function RoleList(props) {
                                             >
                                                 <MenuItem onClick={(e) => handleMenuClick(e, 'editRole', role)}>Edit</MenuItem>
                                                 <MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', role)}>Assign User(s)</MenuItem>
-                                                <MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>{role.status ? `Inactive` : `Active`}</MenuItem>
+                                                { role.roleId !== 3 &&
+                                                    <MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>{role.status ? `Inactive` : `Active`}</MenuItem>
+                                                }
                                             </Menu>
                                             <Typography variant="h3">{role.roleName}</Typography>
                                             <Typography variant="body2">{role.roleDescription}</Typography>
