@@ -8,6 +8,7 @@ const OrganizationChart = (props) => {
 	const { dataSource, handleDeleteOrganization } = props;
 
 	const MyNode = ({ nodeData, handleToggle }) => {
+		console.log(nodeData);
 		return (
 			<div>
 				<Card className='org-node-card'>
@@ -36,7 +37,7 @@ const OrganizationChart = (props) => {
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						<IconButton aria-label='delete' onClick={(e) => handleDeleteOrganization(e, nodeData.organisationId)}>
+						<IconButton aria-label='delete' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
 							<DeleteIcon />
 						</IconButton>
 					</CardActions>

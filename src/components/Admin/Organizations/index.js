@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import OrgHeader from './OrgHeader';
 import OrganizationList from './OrganizationList';
 import CreateOrganization from './CreateOrganization';
 import CreateChild from './CreateChild';
@@ -19,7 +18,6 @@ export default function Organizations(props) {
 
 	return (
 		<div className='admin-area'>
-			<OrgHeader {...props} drawerProps={drawerProps} openDrawer={openDrawer} />
 			<OrganizationList
 				{...props}
 				setDrawerProps={setDrawerProps}

@@ -4,6 +4,7 @@ import { useSnackbar } from 'notistack';
 import OrganizationChart from './OrganizationChart';
 import { toTree } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
+import OrgHeader from './OrgHeader';
 
 export default function OrganizationList(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -11,13 +12,30 @@ export default function OrganizationList(props) {
 	const [orgData, setOrgData] = useState([]);
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 
-	const handleDeleteOrganization = (e, organisationId) => {
+	const handleDeleteOrganization = (e, organisation) => {
 		e.preventDefault();
 		e.stopPropagation();
+
+		let isCancel = false;
+		let message = '';
+		if (organisation.children && organisation.children.length > 0) {
+			isCancel = true;
+			message = 'You have child organization, you can not delete this organization. First Delete the child.';
+		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {
+			message = 'If you will delete this Organization, All the users will be moved to parent organization';
+		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
+			isCancel = true;
+			message =
+				'Go and change the organization of all the user aligned to this organization first otherwise all the user aligned to organization will be deleted on the deletion of this organization.';
+		} else {
+			message = `Are you sure you want to delete this organization? This action can not be undone!`;
+		}
+
 		setModalProps({
 			open: true,
-			message: `Are you sure you want to this organization?`,
-			organisationId,
+			message: message,
+			organisation,
+			isCancel,
 		});
 	};
 
@@ -32,10 +50,20 @@ export default function OrganizationList(props) {
 		}
 	}, [callApi]);
 
+	const filterSearchValue = (text) => {
+		if (text === '') {
+			fetchOrganization();
+		} else {
+			const filterData = orgData.filter((item) => item.organisationName.toLowerCase().includes(text.toLowerCase()));
+			setOrgData(filterData);
+		}
+	};
+
 	const handleCloseModal = async (e, type) => {
-		if (type === 1) {
+		if (type === 1 && !modalProps.isCancel) {
 			try {
-				const data = `organisationId=${modalProps.organisationId}`;
+				const { organisation } = modalProps;
+				const data = `organisationId=${organisation.organisationId}`;
 
 				setModalProps({ open: false, message: '' });
 				const response = await props.deleteOrganization(data);
@@ -74,6 +102,12 @@ export default function OrganizationList(props) {
 
 	return (
 		<Fragment>
+			<OrgHeader
+				{...props}
+				drawerProps={props.drawerProps}
+				openDrawer={props.openDrawer}
+				filterSearchValue={filterSearchValue}
+			/>
 			<OrganizationChart
 				handleDeleteOrganization={handleDeleteOrganization}
 				dataSource={orgData}
@@ -83,10 +117,11 @@ export default function OrganizationList(props) {
 			;
 			{modalProps.open && (
 				<AlertDialog
-					module='myGoal'
+					module='organization'
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+					isCancel={modalProps.isCancel}
 				/>
 			)}{' '}
 		</Fragment>
