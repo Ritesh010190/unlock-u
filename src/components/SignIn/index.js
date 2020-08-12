@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import { Button, FormControl, TextField, Paper, InputLabel, CircularProgress } from '@material-ui/core';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import './style.scss';
+import Login from './login';
 
 class SignIn extends Component {
 	constructor(props) {
@@ -24,9 +25,11 @@ class SignIn extends Component {
 	componentDidMount() {
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (userDetail) {
-			if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin'){
+			if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
+				setLocalStorageItem('LoginAs', 'admin');
 				this.props.history.push('/organization');
 			} else {
+				setLocalStorageItem('LoginAs', 'user');
 				this.props.history.push('/unlock-me');
 			}
 		}
@@ -40,9 +43,11 @@ class SignIn extends Component {
 				localStorage.setItem('tokenId', JSON.stringify(this.props.entity.tokenId));
 				localStorage.setItem('isAbleToDesign', false);
 
-				if (this.props.entity.loggedInAs && this.props.entity.loggedInAs === 'Admin'){
+				if (this.props.entity.loggedInAs && this.props.entity.loggedInAs === 'Admin') {
+					setLocalStorageItem('LoginAs', 'admin');
 					this.props.history.push('/organization');
 				} else {
+					setLocalStorageItem('LoginAs', 'user');
 					this.props.history.push('/unlock-me');
 				}
 				window.location.reload();
@@ -105,6 +110,8 @@ class SignIn extends Component {
 
 		return (
 			<section className='sign-in-area'>
+				{/* Jhumur Code Start Here */}
+				{/* <Login /> */}
 				<Paper className='login-form'>
 					<form onSubmit={this.submitForm}>
 						<FormControl variant='outlined' style={{ width: '100%' }}>

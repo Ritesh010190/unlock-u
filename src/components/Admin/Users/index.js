@@ -271,8 +271,6 @@ export default function Users(props) {
 							onChangePage={handleChangePage}
 							rowsPerPage={rowsPerPage}
 							onChangeRowsPerPage={handleChangeRowsPerPage}
-							showFirstButton
-							showLastButton
 						/>
 					</div>
 				) : props.listUsersSuccess ? (
