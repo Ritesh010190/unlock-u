@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useEffect } from 'react';
 import OrganizationList from './OrganizationList';
 import CreateOrganization from './CreateOrganization';
 import CreateChild from './CreateChild';
@@ -16,6 +17,24 @@ export default function Organizations(props) {
 		setDrawerProps({ createType: '', header: '', callApi: true });
 	};
 
+	/* ==== Add Users ====*/
+	useEffect(() => {
+		props.getMasterData();
+		fetchOrganization();
+	}, [props.history.location]);
+
+	const [organizationList, setOrganizationList] = useState({});
+	const fetchOrganization = () => {
+		props.getOrgList().then((response) => {
+			if (response.status === 200) {
+				if (response.data && response.data.entityList) {
+					setOrganizationList(response.data.entityList);
+				}
+			}
+		});
+	};
+	/* ==== Add Users ==== */
+
 	return (
 		<div className='admin-area'>
 			<OrganizationList
@@ -32,7 +51,14 @@ export default function Organizations(props) {
 			)}
 			{drawerProps.createType === 'addChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
 			{drawerProps.createType === 'addUser' && (
-				<AddUser fetchUsers={props.fetchUsers} handleDrawerClose={closeDrawer} openDrawer={openDrawer} {...props} />
+				<AddUser
+					handleDrawerClose={closeDrawer}
+					openDrawer={openDrawer}
+					{...props}
+					organizationList={organizationList}
+					roleList={props.listMasterDataResult.roleMasterDetails}
+					{...props}
+				/>
 			)}
 		</div>
 	);

@@ -93,10 +93,10 @@ export default function Dashboard(props) {
 									lineWidth={22}
 									data={chartData}
 									style={{ position: 'relative', overflow: 'visible' }}
-									paddingAngle={0.5}
+									paddingAngle={1}
 									animate
 									segmentsStyle={(index) => (index === selected ? { strokeWidth: 16 } : 0)}
-									segmentsShift={(index) => (index === selected ? 6 : 0)}
+									segmentsShift={(index) => (index === selected ? 3 : 0)}
 								>
 									{listOkrResult.avgScore && (
 										<g>

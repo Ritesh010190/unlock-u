@@ -14,11 +14,11 @@ import {
 	deleteOrganization,
 	uploadLogo,
 } from '../../../action/organization';
-import { getUsersList } from '../../../action/users';
+import { getUsersList, addUsers } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../../action/search';
-import { updatePage, updateRoute, getUserById } from '../../../action/common';
+import { updatePage, updateRoute, getUserById, getMasterData } from '../../../action/common';
 
 const mapStateToProps = (state) => {
 	return {
@@ -32,6 +32,14 @@ const mapStateToProps = (state) => {
 		addOrgError: state.organizationReducer.addOrgError,
 		searchResult: state.searchReducer.searchResult,
 		listUsersResult: state.usersReducer.listUsersResult,
+		listMasterDataPending: state.commonReducer.listMasterDataPending,
+		listMasterDataSuccess: state.commonReducer.listMasterDataSuccess,
+		listMasterDataError: state.commonReducer.listMasterDataError,
+		listMasterDataResult: state.commonReducer.listMasterDataResult,
+		addUsersSuccess: state.usersReducer.addUsersSuccess,
+		addUsersPending: state.usersReducer.addUsersPending,
+		addUsersError: state.usersReducer.addUsersError,
+		addUsersStatus: state.usersReducer.addUsersStatus,
 	};
 };
 
@@ -55,6 +63,8 @@ const mapDispatchToProps = (dispatch) =>
 			uploadLogo,
 			getUsersList,
 			getUserById,
+			getMasterData,
+			addUsers
 		},
 		dispatch
 	);
