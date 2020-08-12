@@ -26,8 +26,8 @@ export default function Users(props) {
 		fetchUsers();
 	}, [props.history.location]);
 
-	const fetchUsers = () => {
-		props.getUsersList(searchTextArray, `pageIndex=${page}&pageSize=${pageSize}`);
+	const fetchUsers = (users = []) => {
+		props.getUsersList(users, `pageIndex=${page}&pageSize=${pageSize}`);
 	}
 
 
@@ -122,10 +122,10 @@ export default function Users(props) {
 	/***** ==========  Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value) => {
+		const updatedValue = [...searchTextArray, value];
 		setPage(1);
-		setSearchTextArray([...searchTextArray, value])
-		fetchUsers();
-		console.log('searchTextArray value', searchTextArray, value)
+		setSearchTextArray(updatedValue)
+		fetchUsers(updatedValue);
 	};
 	const clearSearch = (searchText) => {
 		if (searchText === 'all') {
@@ -151,16 +151,35 @@ export default function Users(props) {
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, userId) => {
 		if (e.target.checked) {
-			setCheckedUserId([...checkedUserId, userId]);
-			//setCheckedUserId(checkedUserId.concat(userId));
+			setCheckedUserId([...checkedUserId, userId]); 
 		} else {
 			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
 			setCheckedUserId(newCheckedUserId);
 		}
-		console.log('checkedUserId', checkedUserId);
 	};
+	const handleAllChecked = (e) => {
+		if (e.target.checked) {
+			setCheckedAll(true);
+		} else {
+			setCheckedAll(false);
+			setCheckedUserId([]);
+		}
+	}
 	const isChecked = (userId) => {
-
+		return checkedUserId.find((item)=> item === userId );
+	}
+	const deleteSelectedUser = async () => {
+		if (checkedUserId.length > 0) {
+			const response = await props.deleteUsers(checkedUserId);
+			if (response.data.status === 200) {
+				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUserId([]);
+				fetchUsers();
+			}
+		} else {
+			alert ('select User')
+		}
 	}
 	/*========= Select User with checkbox End ========*/
 
@@ -177,6 +196,7 @@ export default function Users(props) {
 				userDetail={userDetail}
 				organizationList={organizationList}
 				roleList={props.listMasterDataResult.roleMasterDetails}
+				deleteSelectedUser={deleteSelectedUser}
 				{...props}
 			/>
 
@@ -188,7 +208,7 @@ export default function Users(props) {
 								control={
 									<Checkbox
 										checked={checkedAll}
-										onChange={(e) => handleChecked(e, 'all')}
+										onChange={(e) => handleAllChecked(e)}
 									/>
 								}
 								label=''
@@ -228,6 +248,7 @@ export default function Users(props) {
 										<FormControlLabel
 											control={
 												<Checkbox
+													id={`userChk${user.userId}`}
 													checked={isChecked(user.userId)}
 													onChange={(e) => handleChecked(e, user.employeeId)}
 												/>
