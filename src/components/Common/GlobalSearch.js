@@ -137,7 +137,6 @@ const GlobalSearch = (props) => {
 	};
 
 	const _handleOnChange = (selected) => {
-		console.log(selected);
 		props.updatePage(1);
 
 		if (props.module === 'feedback' || props.module === 'myGoal') {
