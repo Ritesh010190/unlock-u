@@ -9,6 +9,12 @@ import Google from '../../images/Google.svg';
 import Microsoft from '../../images/Microsoft.svg';
 import Visibility from '../../images/visible-password.svg';
 import { Link } from 'react-router-dom';
+import AlertIcon from '../../images/alert-icon.svg';
+import DeleteIcon from '../../images/delete-red.png';
+import BlueDelete from '../../images/blue-delete.svg';
+import BlueTick from '../../images/blue-tick-icon.svg';
+import GreenDelete from '../../images/green-delete.svg';
+import GreenThumbsUp from '../../images/green-thumbs-up.svg';
 
 
 
@@ -105,9 +111,14 @@ function Login() {
                     </div>
                 </div>
             </div>
+            
             <div className='alert-box'>
                 <div className='inner-box danger'>
-
+                    <img src={AlertIcon} className='alertIcon' />
+                    <Typography>  Invalid user ID or password. For security, you’ll have one more attempt before your account is locked</Typography>
+                    <Button className='delete-icon'>
+                            <img src={DeleteIcon} />
+                    </Button>
                 </div>
             </div>
         </div>

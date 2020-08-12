@@ -125,14 +125,38 @@
             margin-top: 5em;
         }
     }
+
+    // Alert Box
     .alert-box {
         position: absolute;
         width: 100%;
-        max-width: 28em;
+        max-width: 32em;
         left: 1.75em;
-        bottom: 1.6em;
+        bottom: 1.8em;
         .inner-box {
-            padding: 2em;
+            padding: 1em 2.25em;
+            box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
+            @include border-radius(6px);
+            @include flex;
+            .alertIcon {
+                margin-right: 1.8em;
+            }
+            p {
+                color: #F56160;
+                font-size: $textSize3;
+                line-height: 1.313em;
+            }
+            .delete-icon {
+                padding: 0;
+                min-width: auto;
+                position: absolute;
+                right: 0.625em;
+                top: 0.625em;
+
+                &:hover {
+                    background-color: transparent;
+                }
+            }
 
             &.danger {
                 background-color: #FFE5DF;
