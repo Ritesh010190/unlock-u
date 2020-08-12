@@ -11,6 +11,7 @@ import Pagination from '@material-ui/lab/Pagination';
 import '../../../styles/users.scss';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
+import _ from 'lodash';
 
 export default function Users(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -44,6 +45,13 @@ export default function Users(props) {
 	const handleToggle = (event) => {
 		setAnchorEl(anchorEl ? null : event.currentTarget);
 	};
+
+	const [userList, setUserList] = useState([]);
+	useEffect(() => {
+		if (props.listUsersSuccess) {
+			setUserList(props.listUsersResult.records);
+		}
+	}, [props.listUsersSuccess]);
 
 	const closePopup = () => {
 		setAnchorEl(null);
@@ -118,6 +126,16 @@ export default function Users(props) {
 		fetchUsers();
 	};
 	/***** ==========  Searching end =========== *****/
+
+	/*========= Sorting ============*/
+    const [sortOrder, setSortOrder] = useState('asc');
+	const sortUserList = (e, column) => {
+		let list = _.orderBy(userList, column, sortOrder);
+		setUserList(list);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+	};
+	/*========= Sorting End ============*/
+	
 	const [checked, setChecked] = useState(false);
 
 	const handleChecked = (event) => {
@@ -149,22 +167,22 @@ export default function Users(props) {
 								}
 								label=''
 							/>
-							<Typography>Name <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'firstName')}>Name <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col2'>
-							<Typography>EMP ID <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>EMP ID <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
-							<Typography>Reporting <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'reportingToFirstName')}>Reporting <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
-							<Typography>Department <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>Organisation <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col5'>
 							<Typography>Team <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col6'>
-							<Typography>Role <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'roleName')}>Role <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
 							<Typography>Actions </Typography>
@@ -176,7 +194,8 @@ export default function Users(props) {
 			<div className='user-inner-wrapper'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='my-goal-content-area'>
-						{props.listUsersResult.records.map((user) => (
+						
+						{userList && userList.map((user) => (
 							<div className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>

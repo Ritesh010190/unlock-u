@@ -89,7 +89,6 @@ export const AddUser = (props) => {
 		setIsFormSubmit(true);
 		let data = formData;
 		data = deleteJsonKey(data);
-		console.log('formData', formData);
 		if (checkValidation()) {
 			setLoader(true);
 			setCheckSaveType(type);
