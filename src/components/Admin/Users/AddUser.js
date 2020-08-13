@@ -30,7 +30,7 @@ export const AddUser = (props) => {
 		employeeCode: "",
 		emailId: "",
 		designation: "",
-		roleId: 0,
+		roleId: 3,
 		organizationId: 0,
 		reportingTo: "",
 		selectedUser: []
@@ -74,6 +74,8 @@ export const AddUser = (props) => {
 		} else if (formData.lastName === '') {
 			return false;
 		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
+			return false;
+		} else if (formData.organizationId === 0) {
 			return false;
 		}
 
@@ -262,6 +264,8 @@ export const AddUser = (props) => {
 													id="org-select"
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
+													error={isFormSubmit && formData.organizationId === ''}
+													helperText={(isFormSubmit && formData.organizationId === 0) ? 'Please enter organization' : ''}
 													MenuProps={{
 														anchorOrigin: {
 															vertical: "bottom",
