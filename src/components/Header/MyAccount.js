@@ -11,6 +11,7 @@ import {
 	Paper,
 	Typography,
 } from '@material-ui/core';
+import Profile from '../Profile';
 import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { getUserName } from '../../config/utils';
@@ -18,6 +19,7 @@ import { getUserName } from '../../config/utils';
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
+	const { profileOpen, setProfileOpen } = props;
 	const anchorRef = useRef(null);
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
@@ -63,7 +65,7 @@ export default function MyAccount(props) {
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
 									<MenuItem className='profile-btn' onClick={handleClose}>
-										<Link to={'#'} onClick={(e) => e.preventDefault()}>
+										<Link to={'#'} onClick={() => setProfileOpen(true)}>
 											<ProfileIcon />
 											<Typography>Profile</Typography>
 										</Link>
@@ -95,6 +97,7 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
+			{profileOpen && <Profile open={profileOpen} />}
 		</div>
 	);
 }
