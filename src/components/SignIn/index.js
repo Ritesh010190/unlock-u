@@ -3,6 +3,7 @@ import { Button, FormControl, TextField, Paper, InputLabel, CircularProgress } f
 import { getLocalStorageItem } from '../../services/StorageService';
 import './style.scss';
 import Login from './login';
+import CustomDomain from './CustomDomain';
 
 class SignIn extends Component {
 	constructor(props) {
@@ -107,7 +108,8 @@ class SignIn extends Component {
 		return (
 			<section className='sign-in-area'>
 				{/* Jhumur Code Start Here */}
-				<Login />
+				{/* <Login /> */}
+				<CustomDomain />
 				<Paper className='login-form'>
 					<form onSubmit={this.submitForm}>
 						<FormControl variant='outlined' style={{ width: '100%' }}>

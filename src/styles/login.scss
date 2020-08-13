@@ -31,6 +31,7 @@
                 p {
                     font-size: $textSize3;
                     margin-bottom: 2.250em;
+                    max-width: 17em;
                 }
                 .login-inner-form {
                     .makeStyles-margin-1 {
@@ -51,7 +52,7 @@
                         }
 
                         &.error{
-                            border-bottom:2px solid #FF0000;
+                            border-bottom:1px solid #FF0000;
 
                             &::after {
                                 border-bottom: 0;
@@ -81,6 +82,28 @@
                         margin-bottom: 1.25em;
 
                     }
+                    &.domain-form {
+                        .MuiInput-root {
+                            margin-bottom: 0.2em;
+                            padding-left: 1.2em;
+                        }
+                        p{
+                            font-size: $textSize2;
+                            font-style: italic;
+                            font-weight: 300;
+                            padding-left: 0.7em;
+                            margin-bottom: 0em;
+                        }
+
+                        .login-btn {
+                            margin-top: 1.2em;
+                            margin-right: 2em;
+                        }
+                        a {
+                            color: $color1;
+                            text-decoration: underline;
+                        }
+                    }
                 }
                 .forget-pass {
                     border-top: 1px solid rgba(161, 171, 185, 0.5);
@@ -104,7 +127,7 @@
                         margin-bottom: 7.125em;
                         @include flex;
                         .google-btn {
-                            margin-right: 0.2em;
+                            margin-right: 1.3em;
                         }
                     }
                 }
@@ -114,6 +137,16 @@
                     bottom: 2em;
                     a {
                         color: $color3;
+                    }
+                }
+
+                &.custom-domain-content {
+                    .logo {
+                        margin-bottom: 3.5em;
+                    }
+                    p {
+                        margin-bottom: 1em;
+                        line-height: 1.313em;
                     }
                 }
             }

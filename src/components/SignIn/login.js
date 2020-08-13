@@ -11,10 +11,6 @@ import Visibility from '../../images/visible-password.svg';
 import { Link } from 'react-router-dom';
 import AlertIcon from '../../images/alert-icon.svg';
 import DeleteIcon from '../../images/delete-red.png';
-import BlueDelete from '../../images/blue-delete.svg';
-import BlueTick from '../../images/blue-tick-icon.svg';
-import GreenDelete from '../../images/green-delete.svg';
-import GreenThumbsUp from '../../images/green-thumbs-up.svg';
 
 
 
