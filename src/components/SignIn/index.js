@@ -2,8 +2,7 @@ import React, { Component } from 'react';
 import { Button, FormControl, TextField, Paper, InputLabel, CircularProgress } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import './style.scss';
-import Login from './login';
-import CustomDomain from './CustomDomain';
+import CustomDomainLogin from './CustomDomainLogin';
 
 class SignIn extends Component {
 	constructor(props) {
@@ -113,7 +112,7 @@ class SignIn extends Component {
 			<section className='sign-in-area'>
 				{/* Jhumur Code Start Here */}
 				{/* <Login /> */}
-				<CustomDomain />
+				<CustomDomainLogin />
 				<Paper className='login-form'>
 					<form onSubmit={this.submitForm}>
 						<FormControl variant='outlined' style={{ width: '100%' }}>

@@ -45,6 +45,7 @@
                         border-bottom:1px solid rgba(161, 171, 185, 0.5);
                         margin-bottom: 1.5em;
                         padding-bottom: 0.3em;
+                        color: $color3;
                         @include border-radius(0);
 
                         button {
@@ -65,7 +66,7 @@
                         } 
                     }
                     .rememberMe_box {
-                        margin:  0.3em 0 1.125em 0.5em;
+                        margin:  0.1em 0 1.125em 0.5em;
                         display: block;
                         span {
                             padding: 0.05em;
@@ -147,6 +148,13 @@
                     p {
                         margin-bottom: 1em;
                         line-height: 1.313em;
+                    }
+                }
+
+                &.custom-login {
+                   
+                    p {
+                        margin-bottom: 2em;
                     }
                 }
             }
