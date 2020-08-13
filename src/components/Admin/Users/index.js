@@ -7,13 +7,14 @@ import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
-import Pagination from '@material-ui/lab/Pagination';
 import '../../../styles/users.scss';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
 import _ from 'lodash';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export default function Users(props) {
+	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
@@ -137,9 +138,11 @@ export default function Users(props) {
 	const clearSearch = (searchText) => {
 		if (searchText === 'all') {
 			setSearchTextArray([]);
+			fetchUsers([]);
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
 			setSearchTextArray(newArray);
+			fetchUsers(newArray);
 		}
 	}
 	/***** ==========  Searching end =========== *****/
@@ -252,16 +255,18 @@ export default function Users(props) {
 							<div className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										<FormControlLabel
-											control={
-												<Checkbox
-													id={`userChk${user.userId}`}
-													checked={isChecked(user.userId)}
-													onChange={(e) => handleChecked(e, user.employeeId)}
-												/>
-											}
-											label=''
-										/>
+										{  loginUser && loginUser.employeeId !== user.employeeId &&
+											<FormControlLabel
+												control={
+													<Checkbox
+														id={`userChk${user.userId}`}
+														checked={isChecked(user.userId)}
+														onChange={(e) => handleChecked(e, user.employeeId)}
+													/>
+												}
+												label=''
+											/>
+										}
 										<div className="user-details">
 											{user && user.imagePath && user.imagePath.trim() !== '' ? (
 												<Avatar src={user.imagePath} />
