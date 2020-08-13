@@ -2,12 +2,10 @@ import React, { Fragment, useRef, useEffect, useState } from 'react';
 import {
 	Button,
 	Typography,
+	InputBase,
 } from '@material-ui/core';
 import {
 	DownloadIcon,
-	CreateObjective,
-	AlignObjectives,
-	ImportPreviousObjective,
 	SearchIcon,
 	AddIconWhite
 } from '../../../config/svg/MyGoalSvg';
@@ -16,8 +14,17 @@ import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
 
 export default function MyRoleHead(props) {
-	const { openDrawer, handleDrawerClose, drawer } = props;
+	const { openDrawer, handleDrawerClose, drawer, handleSearch } = props;
 
+	const [searchValue, setSearchValue] = useState('');
+	const handleChange = (e) => {
+		setSearchValue(e.target.value);
+	}
+	const searchClicked = (e) => {
+		if (e.key === 'Enter') {
+			handleSearch(e.target.value);
+		}
+	}
 	return (
 		<Fragment>
 			<div className="global-header">
@@ -33,9 +40,18 @@ export default function MyRoleHead(props) {
 				</div>
 
 				<div className='global-head-action'>
-					<Button className="search-btn" color='primary'>
-						<SearchIcon />
-					</Button>
+					<div className="search-btn">
+						<div className="search-icon">
+							<SearchIcon/>
+						</div>
+						<InputBase
+							placeholder="Search…"
+							value={searchValue}
+							onChange={(e) => handleChange(e)}
+							onKeyDown={(e) => searchClicked(e)}
+							inputProps={{ 'aria-label': 'search' }}
+						/>
+					</div>
 					<Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button>
