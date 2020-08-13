@@ -7,9 +7,9 @@ const INITIAL_STATE = {
 	listUsersError: '',
 	addUsersSuccess: false,
 	addUsersPending: false,
-	addUsersError: false,
+	addUsersError: {},
 	addUsersStatus: '',
-	editUsersError: false,
+	editUsersError: {},
 	editUsersPending: false,
 	editUsersSuccess: false,
 	editUsersStatus: '',
@@ -62,7 +62,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ADD_USERS_PENDING:
 			return {
 				...state,
-				addUsersError: false,
+				addUsersError: {},
 				addUsersPending: true,
 				addUsersSuccess: false,
 				addUsersStatus: 'pending',
@@ -70,7 +70,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ADD_USERS_SUCCESS:
 			return {
 				...state,
-				addUsersError: false,
+				addUsersError: {},
 				addUsersPending: false,
 				addUsersSuccess: true,
 				addUsersStatus: 'success',
@@ -78,7 +78,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ADD_USERS_FAILED:
 			return {
 				...state,
-				addUsersError: true,
+				addUsersError: action.error.messageList ? action.error.messageList : {},
 				addUsersPending: false,
 				addUsersSuccess: false,
 				addUsersStatus: 'error',
@@ -87,7 +87,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 		case actionTypes.EDIT_USERS_PENDING:
 			return {
 				...state,
-				editUsersError: false,
+				editUsersError: {},
 				editUsersPending: true,
 				editUsersSuccess: false,
 				editUsersStatus: 'pending',
@@ -95,7 +95,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 		case actionTypes.EDIT_USERS_SUCCESS:
 			return {
 				...state,
-				editUsersError: false,
+				editUsersError: {},
 				editUsersPending: false,
 				editUsersSuccess: true,
 				editUsersStatus: 'success',
@@ -103,7 +103,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 		case actionTypes.EDIT_USERS_FAILED:
 			return {
 				...state,
-				editUsersError: true,
+				editUsersError: action.error.messageList ? action.error.messageList : {},
 				editUsersPending: false,
 				editUsersSuccess: false,
 				editUsersStatus: 'error',
@@ -118,9 +118,9 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				listUsersError: '',
 				addUsersSuccess: false,
 				addUsersPending: false,
-				addUsersError: false,
+				addUsersError: {},
 				addUsersStatus: '',
-				editUsersError: false,
+				editUsersError: {},
 				editUsersPending: false,
 				editUsersSuccess: false,
 				editUsersStatus: '',
