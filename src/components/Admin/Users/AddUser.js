@@ -34,7 +34,7 @@ export const AddUser = (props) => {
 		designation: "",
 		roleId: 3,
 		organizationId: 0,
-		reportingTo: "",
+		reportingTo: 0,
 		selectedUser: []
 	};
 
