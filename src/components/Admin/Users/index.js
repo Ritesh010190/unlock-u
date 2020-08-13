@@ -24,13 +24,12 @@ export default function Users(props) {
 	useEffect(() => {
 		props.getMasterData();
 		fetchOrganization();
-		fetchUsers();
+		fetchUsers(searchTextArray, pageIndex, pageSize);
 	}, [props.history.location]);
 
-	const fetchUsers = (users = []) => {
-		props.getUsersList(users, `pageIndex=${page}&pageSize=${pageSize}`);
+	const fetchUsers = (users = [], pi, ps) => {
+		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
 	}
-
 
 	const [userDetail, setUserDetail] = useState({});
 	const anchorRef = useRef(null);
@@ -42,10 +41,6 @@ export default function Users(props) {
 
 	const open = Boolean(anchorEl);
 	const id = open ? 'transitions-popper' : undefined;
-
-	const handleToggle = (event) => {
-		setAnchorEl(anchorEl ? null : event.currentTarget);
-	};
 
 	const [userList, setUserList] = useState([]);
 	useEffect(() => {
@@ -66,7 +61,7 @@ export default function Users(props) {
 			} else if (drawer.createUser) {
 				enqueueSnackbar('User Created successfully', { variant: 'success', autoHideDuration: 3000 });
 			}
-			fetchUsers();
+			fetchUsers([], pageIndex, pageSize);
 			props.updateStatus();
 		}
 
@@ -114,18 +109,18 @@ export default function Users(props) {
 	}
 
 	/***** ==========  Pagination =========== *****/
-	const [page, setPage] = useState(1);
+	const [pageIndex, setPage] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
 	const handleChangePage = (event, newPage) => {
 		setPage(newPage);
-		fetchUsers();
+		fetchUsers(searchTextArray, newPage, pageSize);
 	};
 
-	const handleChangeRowsPerPage = (event) => {
-		let pageSize = event.target.value;
-		setPageSize(pageSize);
+	const handleChangeRowsPerPage = async (event) => {
+		let pSize = event.target.value;
+		setPageSize(pSize);
 		setPage(0);
-		fetchUsers();
+		fetchUsers(searchTextArray, pageIndex, pSize);
 	};
 	/***** ==========  Pagination end =========== *****/
 
@@ -135,16 +130,16 @@ export default function Users(props) {
 		const updatedValue = [...searchTextArray, value];
 		setPage(1);
 		setSearchTextArray(updatedValue)
-		fetchUsers(updatedValue);
+		fetchUsers(updatedValue, pageIndex, pageSize);
 	};
 	const clearSearch = (searchText) => {
 		if (searchText === 'all') {
 			setSearchTextArray([]);
-			fetchUsers([]);
+			fetchUsers([], pageIndex, pageSize);
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
 			setSearchTextArray(newArray);
-			fetchUsers(newArray);
+			fetchUsers(newArray, pageIndex, pageSize);
 		}
 	}
 	/***** ==========  Searching end =========== *****/
@@ -187,7 +182,7 @@ export default function Users(props) {
 				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
 				setCheckedUserId([]);
-				fetchUsers();
+				fetchUsers(searchTextArray, pageIndex, pageSize);
 			}
 		} else {
 			alert ('select User')
@@ -316,7 +311,7 @@ export default function Users(props) {
 							component="div"
 							className="user-list-pagination"
 							count={props.listUsersResult.totalPages}
-							page={page}
+							page={pageIndex}
 							onChangePage={handleChangePage}
 							rowsPerPage={pageSize}
 							onChangeRowsPerPage={handleChangeRowsPerPage}
