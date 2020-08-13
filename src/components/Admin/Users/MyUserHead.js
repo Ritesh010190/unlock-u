@@ -68,8 +68,8 @@ export default function MyUserHead(props) {
 					{ searchTextArray && searchTextArray.length > 0 &&
 						<div className='contributors-chip'>
 							<List>
-								{ searchTextArray.map((user) => (
-									<ListItem>
+								{ searchTextArray.map((user, idx) => (
+									<ListItem key={`filter${idx}`}>
 										<Typography>{user}</Typography>
 										<Button className='cancel-btn' onClick={() => clearSearch(user)}><CancelIcon /></Button>
 									</ListItem>
