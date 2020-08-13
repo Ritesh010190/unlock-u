@@ -758,7 +758,7 @@ export default function MyGoal(props) {
 							<NoDataFound />
 						)}
 					</div>
-				) : props.listOkrSuccess ? (
+				) : props.listOkrSuccess === 'success' ? (
 					<div className='welcome-content'>
 						<div align='center'>
 							<WelcomeImage />
