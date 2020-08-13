@@ -5,7 +5,6 @@ import {
 	InputBase,
 	List,
 	ListItem,
-	Avatar,
 	Link
 } from '@material-ui/core';
 import {
