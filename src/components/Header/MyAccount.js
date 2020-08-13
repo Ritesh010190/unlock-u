@@ -12,7 +12,7 @@ import {
 	Typography,
 } from '@material-ui/core';
 import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName } from '../../config/utils';
 
 export default function MyAccount(props) {
