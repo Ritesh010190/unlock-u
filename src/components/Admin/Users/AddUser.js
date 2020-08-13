@@ -34,7 +34,7 @@ export const AddUser = (props) => {
 		designation: "",
 		roleId: 3,
 		organizationId: 0,
-		reportingTo: "",
+		reportingTo: 0,
 		selectedUser: []
 	};
 
@@ -157,6 +157,8 @@ export const AddUser = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
+
+						{/* <Typography variant='h4'>{'Bulk User Upload'}</Typography> */}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
