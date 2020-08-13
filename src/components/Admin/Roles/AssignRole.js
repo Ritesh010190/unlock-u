@@ -25,6 +25,7 @@ export const AssignRole = (props) => {
 	const { assignRolesStatus, handleDrawerClose, roleDetail } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
+	const [checkSaveType, setCheckSaveType] = useState(1);
 	const [modalOpen, setModalOpen] = useState(false);
 	const staticData = {
 		roleId: roleDetail.roleId,
@@ -40,6 +41,33 @@ export const AssignRole = (props) => {
 			handleDrawerClose('', assignRolesStatus);
 		}
 	};
+
+	useEffect(() => {
+		if (assignRolesStatus === 'success' || assignRolesStatus === 'error') {
+			setLoader(false);
+			if (checkSaveType === 2) {
+				handleDrawerClose('', assignRolesStatus);
+			} else if (checkSaveType === 1) {
+				//this for to show success message imediately
+				handleDrawerClose('', assignRolesStatus, 1);
+			}
+
+			if (assignRolesStatus === 'success') {
+				resetData();
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [assignRolesStatus]);
+
+	const resetData = () => {
+		setIsFormSubmit(false);
+		setFormData({
+			roleId: roleDetail.roleId,
+			assignUsers: [], 
+			selectedUser: [],
+		});
+	};
+	
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -78,6 +106,9 @@ export const AssignRole = (props) => {
 	};
 
 	const checkValidation = () => {
+		if (formData.assignUsers.length == 0) {
+			return false;
+		}
 		return true;
 	};
 	
@@ -92,6 +123,7 @@ export const AssignRole = (props) => {
 		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
+			setCheckSaveType(type);
 			props.assignRoles(data);
 		}
 	};
@@ -115,8 +147,6 @@ export const AssignRole = (props) => {
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<Fragment>
-										
-
 										<FormControl className='assign-users' variant='outlined' style={{ width: '100%' }}>
 											<AssignUser
 												{...props}
@@ -124,6 +154,9 @@ export const AssignRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
+											{isFormSubmit && formData.assignUsers.length === 0 &&
+												<span style={{ color: '#f44336'}}>Select Users</span>
+											}
 										</FormControl>
 										
 										<div className='okr-form-action'>
