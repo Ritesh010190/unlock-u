@@ -233,7 +233,10 @@ export const EditRole = (props) => {
 											<List component="ul">
 												<ListItem>Active</ListItem>
 												<ListItem>
-													<Switch checked={formData.status} onChange={handleSwitch} />
+													<Switch 
+														disabled={formData.roleId === 3}
+														checked={formData.status} 
+														onChange={handleSwitch} />
 												</ListItem>
 												<ListItem>Inactive</ListItem>
 											</List>
