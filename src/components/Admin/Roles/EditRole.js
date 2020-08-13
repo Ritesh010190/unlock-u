@@ -134,7 +134,11 @@ export const EditRole = (props) => {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', editRolesStatus);
+			} else if (checkSaveType === 1) {
+				//this for to show success message imediately
+				handleDrawerClose('', editRolesStatus, 1);
 			}
+
 			if (editRolesStatus === 'success') {
 				resetData();
 			} else {
