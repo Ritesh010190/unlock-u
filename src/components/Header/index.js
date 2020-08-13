@@ -77,7 +77,7 @@ export default function Header(props) {
 						)}
 					</nav>
 					<div className='header-right'>
-						{getLocalStorageItem('LoginAs') === 'user' && <TenureNavigation {...props} />}
+						<TenureNavigation {...props} />
 						<Notification {...props} />
 						<MyAccount {...props} switchUser={props.switchUser} loginAs={props.loginAs} />
 					</div>
