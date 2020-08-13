@@ -13,16 +13,14 @@ import {
 } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getQuarterStartEnd } from '../../../config/utils';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignUser from './AssignUser';
-import { withStyles } from '@material-ui/core/styles'
 
 export const AddRole = (props) => {
-	const { addRolesStatus, handleDrawerClose, updateStatus } = props;
+	const { addRolesStatus, addRolesError, handleDrawerClose, updateStatus } = props;
+	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -124,6 +122,8 @@ export const AddRole = (props) => {
 
 	useEffect(() => {
 		if (addRolesStatus === 'success' || addRolesStatus === 'error') {
+
+			console.log('addRolesStatus', addRolesStatus)
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addRolesStatus);
@@ -136,6 +136,14 @@ export const AddRole = (props) => {
 				resetData();
 			} else {
 				updateStatus();
+			}
+
+			if (addRolesStatus === 'error') {
+				//==== show server message ====//
+				const responseAPI = addRolesError;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps

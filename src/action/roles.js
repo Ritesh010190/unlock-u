@@ -59,10 +59,10 @@ export const addRoles = (data) => {
 		dispatch(addRolesPending());
 		return addRolesAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.data.status === 200) {
 					dispatch(addRolesCompleted(response.data));
 				} else {
-					dispatch(addRolesFailed('failed'));
+					dispatch(addRolesFailed(response.data));
 				}
 			})
 			.catch(() => {
@@ -89,10 +89,10 @@ export const editRoles = (data) => {
 		dispatch(editRolesPending());
 		return editRolesAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.data.status === 200) {
 					dispatch(editRolesCompleted(response.data));
 				} else {
-					dispatch(editRolesFailed('failed'));
+					dispatch(editRolesFailed(response.data));
 				}
 			})
 			.catch(() => {
@@ -119,10 +119,10 @@ export const assignRoles = (data) => {
 		dispatch(assignRolesPending());
 		return assignRolesAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.data.status === 200) {
 					dispatch(assignRolesCompleted(response.data));
 				} else {
-					dispatch(assignRolesFailed('failed'));
+					dispatch(assignRolesFailed(response.data));
 				}
 			})
 			.catch(() => {

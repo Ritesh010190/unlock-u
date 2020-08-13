@@ -17,9 +17,12 @@ import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
+import { useSnackbar } from 'notistack';
 
 export const EditUser = (props) => {
-	const { editUsersStatus, handleDrawerClose, updateStatus, organizationList, roleList, userDetail } = props;
+	const { enqueueSnackbar } = useSnackbar();
+	const { editUsersStatus, editUsersError, handleDrawerClose, updateStatus, organizationList, 
+		roleList, userDetail } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -103,6 +106,7 @@ export const EditUser = (props) => {
 			designation: "",roleId: 0,organizationId: 0,reportingTo: "",
 		});
 	};
+
 	useEffect(() => {
 		if (editUsersStatus === 'success' || editUsersStatus === 'error') {
 			setLoader(false);
@@ -118,6 +122,14 @@ export const EditUser = (props) => {
 				resetData();
 			} else {
 				updateStatus();
+			}
+
+			if (editUsersStatus === 'error') {
+				//==== show server message ====//
+				const responseAPI = editUsersError;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps

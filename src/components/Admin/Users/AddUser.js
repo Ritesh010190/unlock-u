@@ -17,9 +17,11 @@ import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
+import { useSnackbar } from 'notistack';
 
 export const AddUser = (props) => {
-	const { addUsersStatus, handleDrawerClose, updateStatus, organizationList, roleList } = props;
+	const { enqueueSnackbar } = useSnackbar();
+	const { addUsersStatus, addUsersError, handleDrawerClose, updateStatus, organizationList, roleList } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -102,6 +104,7 @@ export const AddUser = (props) => {
 		setIsFormSubmit(false);
 		setFormData(staticData);
 	};
+
 	useEffect(() => {
 		if (addUsersStatus === 'success' || addUsersStatus === 'error') {
 			setLoader(false);
@@ -116,6 +119,14 @@ export const AddUser = (props) => {
 				resetData();
 			} else {
 				updateStatus();
+			}
+
+			if (addUsersStatus === 'error') {
+				//==== show server message ====//
+				const responseAPI = addUsersError;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
