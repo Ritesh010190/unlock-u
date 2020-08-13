@@ -11,9 +11,8 @@ import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { DASHBOARD_LIST } from '../../config/api-url';
-import { HOME } from '../../config/app-url';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { HOME, ORGANIZATIONS } from '../../config/app-url';
 
 export default function Header(props) {
 	const { loaderStatus, listOkrResult } = props;
@@ -40,13 +39,18 @@ export default function Header(props) {
 
 	const navigateToHomePage = () => {
 		props.resetOkr();
-		history.push(HOME);
-		props.updateRoute(HOME);
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			history.push(HOME);
+			props.updateRoute(HOME);
+		} else {
+			history.push(ORGANIZATIONS);
+			props.updateRoute(ORGANIZATIONS);
+		}
 	};
 
 	return (
 		<Fragment>
-			<AppBar className='app-header' position='relative'>
+			<AppBar className='app-header' position='fixed'>
 				<Toolbar>
 					<div className='header-left'>
 						<IconButton
@@ -63,13 +67,17 @@ export default function Header(props) {
 								<Logo />
 							</IconButton>
 						</div>
-						<PrimarySearch {...props} />
+						{getLocalStorageItem('LoginAs') === 'user' && <PrimarySearch {...props} />}
 					</div>
 					<nav className='main-nav' aria-label='Main'>
-						{props.loginAs === 'admin' ? <AdminNavigation {...props} /> : <MainNavigation {...props} />}
+						{getLocalStorageItem('LoginAs') === 'admin' ? (
+							<AdminNavigation {...props} />
+						) : (
+							<MainNavigation {...props} />
+						)}
 					</nav>
 					<div className='header-right'>
-						<TenureNavigation {...props} />
+						{getLocalStorageItem('LoginAs') === 'user' && <TenureNavigation {...props} />}
 						<Notification {...props} />
 						<MyAccount {...props} switchUser={props.switchUser} loginAs={props.loginAs} />
 					</div>

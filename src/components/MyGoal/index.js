@@ -504,7 +504,7 @@ export default function MyGoal(props) {
 	};
 	const filterMyGoalsHandler = (item) => {
 		const { id } = item;
-		const originList = [...props.listOkrResult.myGoalOkrResponses];
+		const originList = [...dashboardDetails.myGoalOkrResponses];
 		if (!id) {
 			setPreviousClicked(0);
 			setMyGoalList(originList);
