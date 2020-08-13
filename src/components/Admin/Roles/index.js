@@ -37,7 +37,7 @@ export default function Organization(props) {
 	};
 	
 	
-	const handleDrawerClose = (e, status) => {
+	const handleDrawerClose = (e, status, type=0) => {
 		if (status === 'success') {
 			if (drawer.editRole) {
 				enqueueSnackbar('Role Updated successfully', { variant: 'success', autoHideDuration: 3000 });
@@ -49,11 +49,14 @@ export default function Organization(props) {
 			fetchRoles();
 			props.updateStatus();
 		}
-		setDrawer({
-			createRole: false,
-			assignRole: false,
-			editRole: false,
-		});
+
+		if (type !== 1) {
+			setDrawer({
+				createRole: false,
+				assignRole: false,
+				editRole: false,
+			});
+		}
 	};
 
 	const updateRoleStatus = async (roleDetail) => {

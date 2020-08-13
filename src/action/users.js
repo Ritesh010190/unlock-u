@@ -116,7 +116,7 @@ export const editUsers = (data) => {
 		dispatch(editUsersPending());
 		return editUsersAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.data.status === 200) {
 					dispatch(editUsersCompleted(response.data));
 				} else {
 					dispatch(editUsersFailed('failed'));

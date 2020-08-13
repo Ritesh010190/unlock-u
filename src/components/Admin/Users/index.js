@@ -7,13 +7,14 @@ import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
-import Pagination from '@material-ui/lab/Pagination';
 import '../../../styles/users.scss';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
 import _ from 'lodash';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export default function Users(props) {
+	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
@@ -58,7 +59,7 @@ export default function Users(props) {
 	};
 
 
-	const handleDrawerClose = (e, status) => {
+	const handleDrawerClose = (e, status, type=0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
 				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
@@ -69,10 +70,12 @@ export default function Users(props) {
 			props.updateStatus();
 		}
 
-		setDrawer({
-			createUser: false,
-			editUser: false,
-		});
+		if (type !== 1) {
+			setDrawer({
+				createUser: false,
+				editUser: false,
+			});
+		}
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {
@@ -134,6 +137,16 @@ export default function Users(props) {
 		setSearchTextArray(updatedValue)
 		fetchUsers(updatedValue);
 	};
+	const clearSearch = (searchText) => {
+		if (searchText === 'all') {
+			setSearchTextArray([]);
+			fetchUsers([]);
+		} else {
+			const newArray = searchTextArray.filter((item) => item !== searchText);
+			setSearchTextArray(newArray);
+			fetchUsers(newArray);
+		}
+	}
 	/***** ==========  Searching end =========== *****/
 
 	/*========= Sorting ============*/
@@ -188,6 +201,9 @@ export default function Users(props) {
 				fetchUsers={fetchUsers}
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
+				handleSearch={handleSearch}
+				searchTextArray={searchTextArray}
+				clearSearch={clearSearch}
 				drawer={drawer}
 				userDetail={userDetail}
 				organizationList={organizationList}
@@ -220,9 +236,6 @@ export default function Users(props) {
 						<ListItem className='user-col4'>
 							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>Organisation <SortIcon /></Typography>
 						</ListItem>
-						<ListItem className='user-col5'>
-							<Typography>Team <SortIcon /></Typography>
-						</ListItem>
 						<ListItem className='user-col6'>
 							<Typography onClick={(e) => sortUserList(e, 'roleName')}>Role <SortIcon /></Typography>
 						</ListItem>
@@ -241,16 +254,18 @@ export default function Users(props) {
 							<div className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										<FormControlLabel
-											control={
-												<Checkbox
-													id={`userChk${user.userId}`}
-													checked={isChecked(user.userId)}
-													onChange={(e) => handleChecked(e, user.employeeId)}
-												/>
-											}
-											label=''
-										/>
+										{  loginUser && loginUser.employeeId !== user.employeeId &&
+											<FormControlLabel
+												control={
+													<Checkbox
+														id={`userChk${user.userId}`}
+														checked={isChecked(user.userId)}
+														onChange={(e) => handleChecked(e, user.employeeId)}
+													/>
+												}
+												label=''
+											/>
+										}
 										<div className="user-details">
 											{user && user.imagePath && user.imagePath.trim() !== '' ? (
 												<Avatar src={user.imagePath} />
@@ -284,9 +299,6 @@ export default function Users(props) {
 									</ListItem>
 									<ListItem className='user-col4'>
 										<Typography>{user.organisationName}</Typography>
-									</ListItem>
-									<ListItem className='user-col5'>
-										<Typography>Team Name</Typography>
 									</ListItem>
 									<ListItem className='user-col6'>
 										<Typography>{user.roleName}</Typography>
