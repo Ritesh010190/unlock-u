@@ -1,19 +1,20 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox } from '@material-ui/core';
+import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox, TablePagination } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
-import Pagination from '@material-ui/lab/Pagination';
 import '../../../styles/users.scss';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
 import _ from 'lodash';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export default function Users(props) {
+	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleCloseModal = async (e, type) => {
@@ -26,8 +27,8 @@ export default function Users(props) {
 		fetchUsers();
 	}, [props.history.location]);
 
-	const fetchUsers = () => {
-		props.getUsersList(searchTextArray, `pageIndex=${page}&pageSize=${pageSize}`);
+	const fetchUsers = (users = []) => {
+		props.getUsersList(users, `pageIndex=${page}&pageSize=${pageSize}`);
 	}
 
 
@@ -58,7 +59,7 @@ export default function Users(props) {
 	};
 
 
-	const handleDrawerClose = (e, status) => {
+	const handleDrawerClose = (e, status, type=0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
 				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
@@ -69,10 +70,12 @@ export default function Users(props) {
 			props.updateStatus();
 		}
 
-		setDrawer({
-			createUser: false,
-			editUser: false,
-		});
+		if (type !== 1) {
+			setDrawer({
+				createUser: false,
+				editUser: false,
+			});
+		}
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {
@@ -113,22 +116,41 @@ export default function Users(props) {
 	/***** ==========  Pagination =========== *****/
 	const [page, setPage] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
-	const handleChange = (event, value) => {
-		setPage(value);
+	const handleChangePage = (event, newPage) => {
+		setPage(newPage);
+		fetchUsers();
+	};
+
+	const handleChangeRowsPerPage = (event) => {
+		let pageSize = event.target.value;
+		setPageSize(pageSize);
+		setPage(0);
 		fetchUsers();
 	};
 	/***** ==========  Pagination end =========== *****/
 
 	/***** ==========  Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
-	const handleSearch = (event, value) => {
+	const handleSearch = (value) => {
+		const updatedValue = [...searchTextArray, value];
 		setPage(1);
-		fetchUsers();
+		setSearchTextArray(updatedValue)
+		fetchUsers(updatedValue);
 	};
+	const clearSearch = (searchText) => {
+		if (searchText === 'all') {
+			setSearchTextArray([]);
+			fetchUsers([]);
+		} else {
+			const newArray = searchTextArray.filter((item) => item !== searchText);
+			setSearchTextArray(newArray);
+			fetchUsers(newArray);
+		}
+	}
 	/***** ==========  Searching end =========== *****/
 
 	/*========= Sorting ============*/
-    const [sortOrder, setSortOrder] = useState('asc');
+	const [sortOrder, setSortOrder] = useState('asc');
 	const sortUserList = (e, column) => {
 		let list = _.orderBy(userList, column, sortOrder);
 		setUserList(list);
@@ -136,21 +158,57 @@ export default function Users(props) {
 	};
 	/*========= Sorting End ============*/
 	
-	const [checked, setChecked] = useState(false);
-
-	const handleChecked = (event) => {
-		setChecked(event.target.checked);
+	/*========== Select User with checkbox ========*/
+	const [checkedUserId, setCheckedUserId] = useState([]);
+	const [checkedAll, setCheckedAll] = useState(false);
+	const handleChecked = (e, userId) => {
+		if (e.target.checked) {
+			setCheckedUserId([...checkedUserId, userId]); 
+		} else {
+			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
+			setCheckedUserId(newCheckedUserId);
+		}
 	};
+	const handleAllChecked = (e) => {
+		if (e.target.checked) {
+			setCheckedAll(true);
+		} else {
+			setCheckedAll(false);
+			setCheckedUserId([]);
+		}
+	}
+	const isChecked = (userId) => {
+		return checkedUserId.find((item)=> item === userId );
+	}
+	const deleteSelectedUser = async () => {
+		if (checkedUserId.length > 0) {
+			const response = await props.deleteUsers(checkedUserId);
+			if (response.data.status === 200) {
+				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUserId([]);
+				fetchUsers();
+			}
+		} else {
+			alert ('select User')
+		}
+	}
+	/*========= Select User with checkbox End ========*/
+
 	return (
 		<Fragment>
 			<MyUserHead
 				fetchUsers={fetchUsers}
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
+				handleSearch={handleSearch}
+				searchTextArray={searchTextArray}
+				clearSearch={clearSearch}
 				drawer={drawer}
 				userDetail={userDetail}
 				organizationList={organizationList}
 				roleList={props.listMasterDataResult.roleMasterDetails}
+				deleteSelectedUser={deleteSelectedUser}
 				{...props}
 			/>
 
@@ -161,8 +219,8 @@ export default function Users(props) {
 							<FormControlLabel
 								control={
 									<Checkbox
-										checked={checked}
-										onChange={handleChecked}
+										checked={checkedAll}
+										onChange={(e) => handleAllChecked(e)}
 									/>
 								}
 								label=''
@@ -178,9 +236,6 @@ export default function Users(props) {
 						<ListItem className='user-col4'>
 							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>Organisation <SortIcon /></Typography>
 						</ListItem>
-						<ListItem className='user-col5'>
-							<Typography>Team <SortIcon /></Typography>
-						</ListItem>
 						<ListItem className='user-col6'>
 							<Typography onClick={(e) => sortUserList(e, 'roleName')}>Role <SortIcon /></Typography>
 						</ListItem>
@@ -191,23 +246,26 @@ export default function Users(props) {
 				</div>
 			)}
 
-			<div className='user-inner-wrapper'>
+			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='my-goal-content-area'>
-						
+
 						{userList && userList.map((user) => (
 							<div className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										<FormControlLabel
-											control={
-												<Checkbox
-													checked={checked}
-													onChange={handleChecked}
-												/>
-											}
-											label=''
-										/>
+										{  loginUser && loginUser.employeeId !== user.employeeId &&
+											<FormControlLabel
+												control={
+													<Checkbox
+														id={`userChk${user.userId}`}
+														checked={isChecked(user.userId)}
+														onChange={(e) => handleChecked(e, user.employeeId)}
+													/>
+												}
+												label=''
+											/>
+										}
 										<div className="user-details">
 											{user && user.imagePath && user.imagePath.trim() !== '' ? (
 												<Avatar src={user.imagePath} />
@@ -242,9 +300,6 @@ export default function Users(props) {
 									<ListItem className='user-col4'>
 										<Typography>{user.organisationName}</Typography>
 									</ListItem>
-									<ListItem className='user-col5'>
-										<Typography>Team Name</Typography>
-									</ListItem>
 									<ListItem className='user-col6'>
 										<Typography>{user.roleName}</Typography>
 									</ListItem>
@@ -257,7 +312,15 @@ export default function Users(props) {
 								</List>
 							</div>
 						))}
-						<Pagination count={props.listUsersResult.totalPages} page={page} onChange={handleChange} color="primary" />
+						<TablePagination
+							component="div"
+							className="user-list-pagination"
+							count={props.listUsersResult.totalPages}
+							page={page}
+							onChangePage={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+						/>
 					</div>
 				) : props.listUsersSuccess ? (
 					<div className='welcome-content'>

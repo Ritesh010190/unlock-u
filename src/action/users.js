@@ -1,6 +1,6 @@
 import * as actionTypes from './actionTypes';
 import { getUsersListAPI, addUsersAPI, editUsersAPI, 
-	getSearchUsersListAPI } from '../services/UsersService';
+	getSearchUsersListAPI, deleteUsersAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -116,7 +116,7 @@ export const editUsers = (data) => {
 		dispatch(editUsersPending());
 		return editUsersAPI(data)
 			.then((response) => {
-				if (response.status === 200) {
+				if (response.data.status === 200) {
 					dispatch(editUsersCompleted(response.data));
 				} else {
 					dispatch(editUsersFailed('failed'));
@@ -131,3 +131,9 @@ export const editUsers = (data) => {
 export const updateStatus = () => ({
 	type: actionTypes.UPDATE_STATUS,
 });
+
+export const deleteUsers = (data) => {
+	return () => {
+		return deleteUsersAPI(data);
+	};
+};

@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
 import { ActionPromptIcon, OneToOneIcon } from '../../config/svg/DialogSvg';
 
 export default function AlertDialog(props) {
-	const { message, handleCloseModal, modalOpen, module } = props;
+	const { message, handleCloseModal, modalOpen, module, isCancel } = props;
 
 	return (
 		<Dialog
@@ -19,12 +19,20 @@ export default function AlertDialog(props) {
 				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
 			</DialogContent>
 			<DialogActions>
-				<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
-					Yes
-				</Button>
-				<Button className='cancel-btn btn2' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-					No
-				</Button>
+				{!isCancel ? (
+					<Fragment>
+						<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+							Yes
+						</Button>
+						<Button className='cancel-btn btn2' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+							No
+						</Button>
+					</Fragment>
+				) : (
+					<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+						Ok
+					</Button>
+				)}
 			</DialogActions>
 		</Dialog>
 	);

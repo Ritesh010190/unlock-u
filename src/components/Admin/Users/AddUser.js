@@ -17,9 +17,11 @@ import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
+import { useSnackbar } from 'notistack';
 
 export const AddUser = (props) => {
-	const { addUsersStatus, handleDrawerClose, updateStatus, organizationList, roleList } = props;
+	const { enqueueSnackbar } = useSnackbar();
+	const { addUsersStatus, addUsersError, handleDrawerClose, updateStatus, organizationList, roleList } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -30,7 +32,7 @@ export const AddUser = (props) => {
 		employeeCode: "",
 		emailId: "",
 		designation: "",
-		roleId: 0,
+		roleId: 3,
 		organizationId: 0,
 		reportingTo: "",
 		selectedUser: []
@@ -68,12 +70,14 @@ export const AddUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		
+
 		if (formData.firstName === '') {
 			return false;
 		} else if (formData.lastName === '') {
 			return false;
 		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
+			return false;
+		} else if (formData.organizationId === 0) {
 			return false;
 		}
 
@@ -100,17 +104,29 @@ export const AddUser = (props) => {
 		setIsFormSubmit(false);
 		setFormData(staticData);
 	};
+
 	useEffect(() => {
 		if (addUsersStatus === 'success' || addUsersStatus === 'error') {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addUsersStatus);
+			} else if (checkSaveType === 1) {
+				//this for to show success message imediately
+				handleDrawerClose('', addUsersStatus, 1);
 			}
-			
+
 			if (addUsersStatus === 'success') {
 				resetData();
 			} else {
 				updateStatus();
+			}
+
+			if (addUsersStatus === 'error') {
+				//==== show server message ====//
+				const responseAPI = addUsersError;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -184,8 +200,8 @@ export const AddUser = (props) => {
 											<TextField
 												className='users-fields-col2 employee-code'
 												id='employee-code'
-												label='Employee Code'
-												placeholder='Type Employee Code...'
+												label='Employee Id'
+												placeholder='Type Employee Id...'
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
@@ -206,7 +222,7 @@ export const AddUser = (props) => {
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={isFormSubmit && formData.emailId === ''}
+												error={isFormSubmit && ( formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={(isFormSubmit && !isValidEmail(formData.emailId)) ? 'Email Id is not valid' : (isFormSubmit && formData.emailId === '') ? 'Please enter Email Id' : ''}
 											/>
 										</div>
@@ -227,10 +243,10 @@ export const AddUser = (props) => {
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
 											/>
 											<FormControl className="users-fields-col2 role-name">
-												<InputLabel id="demo-simple-select-label">Role</InputLabel>
+												<InputLabel id="role-select-label">Role</InputLabel>
 												<Select
-													labelId="demo-simple-select-label"
-													id="demo-simple-select"
+													labelId="role-select-label"
+													id="role-select"
 													value={formData.roleId}
 													onChange={(e) => handleChange(e, 'roleId')}
 													MenuProps={{
@@ -253,15 +269,17 @@ export const AddUser = (props) => {
 												</Select>
 											</FormControl>
 										</div>
-										
+
 										<div className='users-fields'>
 											<FormControl className="users-fields-col2 role-name">
-												<InputLabel id="demo-simple-select-label">Organization</InputLabel>
+												<InputLabel id="org-select-label">Organization</InputLabel>
 												<Select
-													labelId="demo-simple-select-label"
-													id="demo-simple-select"
+													labelId="org-select-label"
+													id="org-select"
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
+													error={isFormSubmit && formData.organizationId === ''}
+													helperText={(isFormSubmit && formData.organizationId === 0) ? 'Please enter organization' : ''}
 													MenuProps={{
 														anchorOrigin: {
 															vertical: "bottom",
@@ -285,8 +303,8 @@ export const AddUser = (props) => {
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
-												<GlobalSearch 
-													onSelectedUser={onSelectedUser} 
+												<GlobalSearch
+													onSelectedUser={onSelectedUser}
 													{...props}
 													module='feedback'
 													defaultValue={formData.reportingTo} />
