@@ -5,24 +5,19 @@ import {
 	IconButton,
 	Typography,
 	FormControl,
-	TextField,
 	Button,
-	List,
-	ListItem,
-	Switch
 } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
-import { getLocalStorageItem } from '../../../services/StorageService';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { formatDate, getQuarterStartEnd } from '../../../config/utils';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignUser from './AssignUser';
 import { withStyles } from '@material-ui/core/styles'
 
 export const AssignRole = (props) => {
-	const { assignRolesStatus, handleDrawerClose, roleDetail } = props;
+	const { assignRolesStatus, assignRolesError, handleDrawerClose, roleDetail } = props;
+	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [checkSaveType, setCheckSaveType] = useState(1);
@@ -54,6 +49,14 @@ export const AssignRole = (props) => {
 
 			if (assignRolesStatus === 'success') {
 				resetData();
+			}
+
+			if (assignRolesStatus === 'error') {
+				//==== show server message ====//
+				const responseAPI = assignRolesStatus;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
