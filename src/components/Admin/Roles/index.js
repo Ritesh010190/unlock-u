@@ -13,7 +13,6 @@ export default function Organization(props) {
 
 	const [roleDetail, setRoleDetail] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
-	const [searchText, setSearchText] = useState('');
 	const [filteredList, setFilteredList]  = useState([]);
 
 	useEffect(() => {
@@ -35,7 +34,6 @@ export default function Organization(props) {
 	const closePopup = () => {
 		setAnchorEl(null);
 	};
-	
 	
 	const handleDrawerClose = (e, status, type=0) => {
 		if (status === 'success') {
@@ -102,9 +100,9 @@ export default function Organization(props) {
 	};
 
 	/* ======== Search Role ========= */
-	const handleSearch = (event, value) => {
+	const handleSearch = (value) => {
 		let updatedList = props.listRolesResult.filter((role) => {
-			return role.roleName.toLowerCase().includes(searchText.toLowerCase());
+			return role.roleName.toLowerCase().includes(value.toLowerCase());
 		});
 		setFilteredList(updatedList);
 	};
@@ -127,6 +125,7 @@ export default function Organization(props) {
 	return (
 		<Fragment>
 			<MyRoleHead fetchRoles={fetchRoles} 
+				handleSearch={handleSearch}
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
