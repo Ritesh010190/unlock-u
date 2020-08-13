@@ -28,6 +28,7 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = (users = [], pi, ps) => {
+		pi = (pi > 1) ? (pi-1) : 0;
 		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
 	}
 
