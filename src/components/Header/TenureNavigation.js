@@ -16,6 +16,7 @@ import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
 import { MY_GOAL } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { Fragment } from 'react';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -158,51 +159,59 @@ export default function TenureNavigation(props) {
 	};
 
 	return (
-		<div className='tenure-navigation'>
-			{stepper.length > 0 && (
-				<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
-			)}
-			<Drawer
-				className='tenure-drawer'
-				anchor='top'
-				open={openTenureList}
-				onEscapeKeyDown={handleDrawerClose}
-				onBackdropClick={handleDrawerClose}
-			>
-				{stepper.length > 0 && (
-					<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
-				)}
-				<div className='tenure-list'>
-					{organizationCycle &&
-						organizationCycle.cycleDetails &&
-						organizationCycle.cycleDetails.map((keys, idx) => {
-							return (
-								<ExpansionPanel key={`navigation-${idx}`} expanded={expanded === keys} onChange={handleChange(keys)}>
-									<ExpansionPanelSummary
-										expandIcon={<RightArrowIcon />}
-										aria-controls='panel1a-content'
-										id='panel1a-header'
-									>
-										<Typography>Year {keys.year}</Typography>
-									</ExpansionPanelSummary>
-									<ExpansionPanelDetails>
-										<List component='nav' aria-label='tenure list'>
-											{keys.quarterDetails &&
-												keys.quarterDetails.map((quarter, idx) => (
-													<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
-														<ListItemText
-															primary={`${quarter.symbol} ${keys.year}`}
-															onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
-														/>
-													</ListItem>
-												))}
-										</List>
-									</ExpansionPanelDetails>
-								</ExpansionPanel>
-							);
-						})}
+		<Fragment>
+			{getLocalStorageItem('LoginAs') === 'user' && (
+				<div className='tenure-navigation'>
+					{stepper.length > 0 && (
+						<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+					)}
+					<Drawer
+						className='tenure-drawer'
+						anchor='top'
+						open={openTenureList}
+						onEscapeKeyDown={handleDrawerClose}
+						onBackdropClick={handleDrawerClose}
+					>
+						{stepper.length > 0 && (
+							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+						)}
+						<div className='tenure-list'>
+							{organizationCycle &&
+								organizationCycle.cycleDetails &&
+								organizationCycle.cycleDetails.map((keys, idx) => {
+									return (
+										<ExpansionPanel
+											key={`navigation-${idx}`}
+											expanded={expanded === keys}
+											onChange={handleChange(keys)}
+										>
+											<ExpansionPanelSummary
+												expandIcon={<RightArrowIcon />}
+												aria-controls='panel1a-content'
+												id='panel1a-header'
+											>
+												<Typography>Year {keys.year}</Typography>
+											</ExpansionPanelSummary>
+											<ExpansionPanelDetails>
+												<List component='nav' aria-label='tenure list'>
+													{keys.quarterDetails &&
+														keys.quarterDetails.map((quarter, idx) => (
+															<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+																<ListItemText
+																	primary={`${quarter.symbol} ${keys.year}`}
+																	onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
+																/>
+															</ListItem>
+														))}
+												</List>
+											</ExpansionPanelDetails>
+										</ExpansionPanel>
+									);
+								})}
+						</div>
+					</Drawer>
 				</div>
-			</Drawer>
-		</div>
+			)}
+		</Fragment>
 	);
 }
