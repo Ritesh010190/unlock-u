@@ -82,6 +82,7 @@ export default function Header(props) {
 						<MyAccount {...props} switchUser={props.switchUser} loginAs={props.loginAs} />
 					</div>
 				</Toolbar>
+				{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
 			</AppBar>
 			<Drawer
 				className='drawer-nav'
@@ -92,7 +93,6 @@ export default function Header(props) {
 			>
 				<DrawerList />
 			</Drawer>
-			{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
 		</Fragment>
 	);
 }
