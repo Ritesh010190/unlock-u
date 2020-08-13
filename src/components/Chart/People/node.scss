@@ -11,13 +11,11 @@
     transition: transform 0.3s, opacity 0.3s;
     justify-content: center;
     margin-top: 21px;
+    li {
+      display: inline-block;
+      position: relative;
+    }
   }
-
-  .orgchart ul li {
-    display: inline-block;
-    position: relative;
-  }
-
   /* excluding root node */
   .orgchart>ul>li>ul li::before {
     content: "";
@@ -46,23 +44,6 @@
     width: 2px;
   }
 
-  .orgchart ul li .oc-node {
-    box-sizing: border-box;
-    display: inline-block;
-    position: relative;
-    padding: 3px;
-    border: 2px dashed transparent;
-    margin-top: 30px;
-  }
-
-  .orgchart ul li .oc-node.allowedDrop {
-    border-color: rgba(68, 157, 68, 0.9);
-  }
-
-  .orgchart ul li .oc-node.currentDropTarget {
-    background-color: rgba(68, 157, 68, 0.9);
-  }
-
   /* excluding root node */
   .orgchart>ul>li>ul li>.oc-node::before {
     content: "";
@@ -83,67 +64,90 @@
     content: none;
   }
 
+  .orgchart {
+    ul {
+      li{
+        .oc-node {
+          box-sizing: border-box;
+          display: inline-block;
+          position: relative;          
+          margin: 30px;
+          &.allowedDrop {
+            border-color: rgba(68, 157, 68, 0.9);
+          }
+          &.currentDropTarget {
+            background-color: rgba(68, 157, 68, 0.9);
+          }
+          .oc-heading {
+            box-sizing: border-box;
+            padding: 2px;
+            margin: 0;
+            width: 130px;
+            height: 20px;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            background-color: rgba(217, 83, 79, 0.8);
+            color: #fff;
+            border-radius: 4px 4px 0 0;
+            .oc-symbol {
+              float: left;
+              margin-top: 12px;
+              margin-left: 2px;
+              &::before {
+                background-color: #fff;
+                border-color: rgba(217, 83, 79, 0.8);
+              }
+              &::after {
+                background-color: #fff;
+              }
+            }
+          }
+          .oc-content {
+            box-sizing: border-box;
+            padding: 2px;
+            width: 130px;
+            height: 20px;
+            font-size: 0.625rem;
+            border: 1px solid rgba(217, 83, 79, 0.8);
+            border-radius: 0 0 4px 4px;
+            text-align: center;
+            background-color: #fff;
+            color: #333;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+          .people-node-card{
+            border: 1px solid rgba(161, 171, 185, 0.3);
+            box-shadow: none;
+            border-radius: 6px;
+            .MuiCardHeader-action{
+              .more-action-btn{
+                padding: 0.25em;
+              }
+            }
+          }
+        }
+      }
+    }
+    .oc-node:not(:only-child)::after {
+      content: "";
+      position: absolute;
+      bottom: -30px;
+      left: calc(50% - 1px);
+      width: 2px;
+      height: 30px;
+      background-color: #3fa9fff2;
+    }
+    .oc-node.isChildrenCollapsed:not(:only-child)::after {
+      content: none;
+    }
+   }
+
   /* excluding leaf node */
-  .orgchart ul li .oc-node:not(:only-child)::after {
-    content: "";
-    position: absolute;
-    bottom: -30px;
-    left: calc(50% - 1px);
-    width: 2px;
-    height: 30px;
-    background-color: #3fa9fff2;
-  }
-
-  .orgchart ul li .oc-node.isChildrenCollapsed:not(:only-child)::after {
-    content: none;
-  }
-
-  .orgchart ul li .oc-node .oc-heading {
-    box-sizing: border-box;
-    padding: 2px;
-    margin: 0;
-    width: 130px;
-    height: 20px;
-    text-align: center;
-    font-size: 0.75rem;
-    font-weight: bold;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    background-color: rgba(217, 83, 79, 0.8);
-    color: #fff;
-    border-radius: 4px 4px 0 0;
-  }
-
-  .orgchart ul li .oc-node .oc-heading .oc-symbol {
-    float: left;
-    margin-top: 12px;
-    margin-left: 2px;
-  }
-
-  .orgchart ul li .oc-node .oc-heading .oc-symbol::before {
-    background-color: #fff;
-    border-color: rgba(217, 83, 79, 0.8);
-  }
-
-  .orgchart ul li .oc-node .oc-heading .oc-symbol::after {
-    background-color: #fff;
-  }
-
-  .orgchart ul li .oc-node .oc-content {
-    box-sizing: border-box;
-    padding: 2px;
-    width: 130px;
-    height: 20px;
-    font-size: 0.625rem;
-    border: 1px solid rgba(217, 83, 79, 0.8);
-    border-radius: 0 0 4px 4px;
-    text-align: center;
-    background-color: #fff;
-    color: #333;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 
   /* styles for edges */
   .orgchart .oc-node .oc-edge {
