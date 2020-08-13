@@ -4,13 +4,17 @@ import Chart from '../Chart/Alignment/ChartContainer';
 import MyNode from './Node';
 import '../../styles/mygoal.scss';
 import '../../styles/alignment.scss';
+import { useSnackbar } from 'notistack';
 import { ListItemText, ListItem, List, Link, Typography, Button } from '@material-ui/core';
 import { AddIconWhite, DownloadIcon } from '../../config/svg/MyGoalSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
+import AlertDialog from '../Common/Dialog';
+import { AddObjective } from '../MyGoal/AddObjective';
 
 export default function AlignmentMap(props) {
+	const { enqueueSnackbar } = useSnackbar();
 	const { alignResult, getAlignmentList, getAlignmentObjectivesList, resetAlignment } = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -77,7 +81,7 @@ export default function AlignmentMap(props) {
 			const response = await getAlignmentObjectivesList(param);
 			if (response.data && response.data.entity) {
 				const list = response.data.entity.map((ele) => {
-					if (ele.isAssigned && ele.contributors.length > 0) {
+					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
 						ele.isParent = false;
 					} else if (!ele.isAssigned && ele.importedId !== 0 && ele.employeeId === userDetail.employeeId) {
@@ -100,6 +104,90 @@ export default function AlignmentMap(props) {
 	};
 
 	console.log(data);
+
+	const [openKeyResult, setOpenKeyResult] = useState({
+		open: false,
+		objective: '',
+		type: '',
+	});
+
+	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
+		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
+	};
+
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const handleDeleteObjective = (id, type) => {
+		setModalProps({
+			open: true,
+			message: `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`,
+			id,
+			type,
+			isDeleteApiCalled: true,
+		});
+	};
+
+	const handleCloseModal = async (e, type) => {
+		if (type === 1) {
+			if (modalProps.isDeleteApiCalled) {
+				try {
+					let data = '';
+					let message = 'okr';
+					if (modalProps.type === 'okr') {
+						message = 'Objective';
+						data = `goalKeyId=0&goalObjectiveId=${modalProps.id}`;
+					} else {
+						message = 'Key Result';
+						data = `goalKeyId=${modalProps.id}&goalObjectiveId=0`;
+					}
+					setModalProps({ open: false, message: '' });
+					const response = await props.deleteObjective(data);
+					if (response.data.status === 200) {
+						enqueueSnackbar(`${message} deleted successfully`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`Problem while deleting ${message}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+				} catch (e) {
+					enqueueSnackbar(`Some error occurred`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			} else if (modalProps.unlockRequest) {
+				const data = `employeeId=${userDetail.employeeId}`;
+				try {
+					setModalProps({ open: false });
+					const response = await props.unlockRequest(data);
+					if (response.data.status === 200) {
+						enqueueSnackbar(`Unlock request raised successfully`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`Problem while raising Unlock request`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+				} catch (e) {
+					enqueueSnackbar(`Problem while raising Unlock request`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			}
+		}
+		setModalProps({ open: false, message: '' });
+	};
+
+	const handleDrawerClose = (e, status) => {
+		openAddKeyResult(e, false, '', '');
+	};
 
 	return (
 		<div className='alignemnt-bg'>
@@ -155,6 +243,25 @@ export default function AlignmentMap(props) {
 					getChildOrParent={getChildOrParent}
 					alignResult={alignResult}
 					resetFeedback={props.resetFeedback}
+					handleDeleteObjective={handleDeleteObjective}
+					openAddKeyResult={openAddKeyResult}
+				/>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module='myGoal'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+			{openKeyResult.open && (
+				<AddObjective
+					handleDrawerClose={handleDrawerClose}
+					addKey={openKeyResult}
+					openDrawer={true}
+					objective={openKeyResult.objective}
+					{...props}
 				/>
 			)}
 		</div>

@@ -56,6 +56,8 @@ const ChartContainer = forwardRef(
 			updateRoute,
 			alignResult,
 			resetFeedback,
+			handleDeleteObjective,
+			openAddKeyResult,
 		},
 		ref
 	) => {
@@ -267,6 +269,8 @@ const ChartContainer = forwardRef(
 															handleToggle={handleToggle}
 															alignResult={alignResult}
 															resetFeedback={resetFeedback}
+															handleDeleteObjective={handleDeleteObjective}
+															openAddKeyResult={openAddKeyResult}
 														/>
 														{
 															<LineTo
@@ -305,6 +309,8 @@ const ChartContainer = forwardRef(
 										handleToggle={handleToggle}
 										alignResult={alignResult}
 										resetFeedback={resetFeedback}
+										handleDeleteObjective={handleDeleteObjective}
+										openAddKeyResult={openAddKeyResult}
 									/>
 								</ul>
 							</div>

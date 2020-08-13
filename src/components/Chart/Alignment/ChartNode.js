@@ -33,6 +33,8 @@ const ChartNode = ({
 	handleToggle,
 	alignResult,
 	resetFeedback,
+	handleDeleteObjective,
+	openAddKeyResult,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -187,6 +189,8 @@ const ChartNode = ({
 						handleToggle={handleToggle}
 						alignResult={alignResult}
 						resetFeedback={resetFeedback}
+						handleDeleteObjective={handleDeleteObjective}
+						openAddKeyResult={openAddKeyResult}
 					/>
 				)}
 				{collapsible && datasource.isParent && (
@@ -224,6 +228,8 @@ const ChartNode = ({
 							handleToggle={handleToggle}
 							alignResult={alignResult}
 							resetFeedback={resetFeedback}
+							handleDeleteObjective={handleDeleteObjective}
+							openAddKeyResult={openAddKeyResult}
 						/>
 					))}
 				</ul>

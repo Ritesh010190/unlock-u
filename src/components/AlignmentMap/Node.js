@@ -58,7 +58,7 @@ const useStyles = makeStyles((theme) => ({
 	},
 }));
 
-const MyNode = ({ nodeData, alignResult, resetFeedback }) => {
+const MyNode = ({ nodeData, alignResult, resetFeedback, handleDeleteObjective, openAddKeyResult }) => {
 	const classes = useStyles();
 	const [checked, setChecked] = useState(false);
 
@@ -82,6 +82,8 @@ const MyNode = ({ nodeData, alignResult, resetFeedback }) => {
 									userDetail={userDetail}
 									isLocked={alignResult.isLocked}
 									resetFeedback={resetFeedback}
+									handleDeleteObjective={handleDeleteObjective}
+									openAddKeyResult={openAddKeyResult}
 								/>
 							</div>
 						}
