@@ -107,6 +107,9 @@ export const AddUser = (props) => {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addUsersStatus);
+			} else if (checkSaveType === 1) {
+				//this for to show success message imediately
+				handleDrawerClose('', addUsersStatus, 1);
 			}
 
 			if (addUsersStatus === 'success') {
@@ -208,7 +211,7 @@ export const AddUser = (props) => {
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={isFormSubmit && formData.emailId === ''}
+												error={isFormSubmit && ( formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={(isFormSubmit && !isValidEmail(formData.emailId)) ? 'Email Id is not valid' : (isFormSubmit && formData.emailId === '') ? 'Please enter Email Id' : ''}
 											/>
 										</div>

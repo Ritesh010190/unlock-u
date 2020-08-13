@@ -108,7 +108,12 @@ export const EditUser = (props) => {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', editUsersStatus);
+			} else if (checkSaveType === 1) {
+				//this for to show success message imediately
+				handleDrawerClose('', editUsersStatus, 1);
 			}
+
+
 			if (editUsersStatus === 'success') {
 				resetData();
 			} else {

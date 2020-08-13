@@ -59,7 +59,7 @@ export default function Users(props) {
 	};
 
 
-	const handleDrawerClose = (e, status) => {
+	const handleDrawerClose = (e, status, type=0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
 				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
@@ -70,10 +70,12 @@ export default function Users(props) {
 			props.updateStatus();
 		}
 
-		setDrawer({
-			createUser: false,
-			editUser: false,
-		});
+		if (type !== 1) {
+			setDrawer({
+				createUser: false,
+				editUser: false,
+			});
+		}
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {
