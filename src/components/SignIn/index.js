@@ -3,6 +3,7 @@ import { Button, FormControl, TextField, Paper, InputLabel, CircularProgress } f
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import './style.scss';
 import CustomDomainLogin from './CustomDomainLogin';
+import Login from './login';
 
 class SignIn extends Component {
 	constructor(props) {
