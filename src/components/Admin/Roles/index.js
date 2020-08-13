@@ -7,12 +7,12 @@ import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import RoleList from './RoleList';
+import _ from 'lodash';
 
 export default function Organization(props) {
 
 	const [roleDetail, setRoleDetail] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
-	const [searchText, setSearchText] = useState('');
 	const [filteredList, setFilteredList]  = useState([]);
 
 	useEffect(() => {
@@ -35,8 +35,7 @@ export default function Organization(props) {
 		setAnchorEl(null);
 	};
 	
-	
-	const handleDrawerClose = (e, status) => {
+	const handleDrawerClose = (e, status, type=0) => {
 		if (status === 'success') {
 			if (drawer.editRole) {
 				enqueueSnackbar('Role Updated successfully', { variant: 'success', autoHideDuration: 3000 });
@@ -48,11 +47,14 @@ export default function Organization(props) {
 			fetchRoles();
 			props.updateStatus();
 		}
-		setDrawer({
-			createRole: false,
-			assignRole: false,
-			editRole: false,
-		});
+
+		if (type !== 1) {
+			setDrawer({
+				createRole: false,
+				assignRole: false,
+				editRole: false,
+			});
+		}
 	};
 
 	const updateRoleStatus = async (roleDetail) => {
@@ -98,23 +100,32 @@ export default function Organization(props) {
 	};
 
 	/* ======== Search Role ========= */
-	const handleSearch = (event, value) => {
+	const handleSearch = (value) => {
 		let updatedList = props.listRolesResult.filter((role) => {
-			return role.roleName.toLowerCase().includes(searchText.toLowerCase());
+			return role.roleName.toLowerCase().includes(value.toLowerCase());
 		});
 		setFilteredList(updatedList);
 	};
 	useEffect(() =>{
 		if (props.listRolesSuccess) {
 			setFilteredList(props.listRolesResult);
-			handleSearch();
 		}
 	}, [props.listRolesSuccess])
 	/* ======== Search Role End ========= */
 
+	/*========= Sorting ============*/
+	const [sortOrder, setSortOrder] = useState('asc');
+	const sortRoleList = (e, column) => {
+		let list = _.orderBy(filteredList, column, sortOrder);
+		setFilteredList(list);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+	};
+    /*========= Sorting End ============*/
+
 	return (
 		<Fragment>
 			<MyRoleHead fetchRoles={fetchRoles} 
+				handleSearch={handleSearch}
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
@@ -131,6 +142,7 @@ export default function Organization(props) {
 					drawer={drawer}
 					updateRoleStatus={updateRoleStatus}
 					updateRolePermission={updateRolePermission}
+					sortRoleList={sortRoleList}
 					{...props} />
             ) : props.listMasterDataSuccess && props.listRolesSuccess ? (
                 <div className='welcome-content'>

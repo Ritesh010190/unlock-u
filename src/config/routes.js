@@ -18,7 +18,9 @@ import store from '../store/configureStore';
 export default function AppRoutes(props) {
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const [loginAs, setLoginAs] = useState(userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user');
+	const [loginAs, setLoginAs] = useState(
+		userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' ? 'admin' : 'user'
+	);
 	const switchUser = (e, type) => {
 		e.preventDefault();
 		if (type === 'admin') {
@@ -41,7 +43,13 @@ export default function AppRoutes(props) {
 		url = url.replace('/', '');
 		return (
 			<Fragment>
-				<div className={loginAs === 'admin' ? `${url}-wrapper admin-wrapper wrapper` : `${url}-wrapper user-wrapper wrapper`}>
+				<div
+					className={
+						getLocalStorageItem('LoginAs') === 'admin'
+							? `${url}-wrapper admin-wrapper wrapper`
+							: `${url}-wrapper user-wrapper wrapper`
+					}
+				>
 					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
 					<main role='main' className='main-wrapper'>
 						{props.children}

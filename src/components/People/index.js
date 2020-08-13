@@ -62,11 +62,11 @@ export default function People(props) {
 			<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
 			<div className='people-inner-wrapper'>
 				<div className='people-map-area' ref={ref}>
-					<div className='people-top-text'>
+					{/* <div className='people-top-text'>
 						<Typography>
 							The people you are contributing to and all the people who are contributing to your Objectives
 						</Typography>
-					</div>
+					</div> */}
 					{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
 						<div className='people-map'>
 							<Chart

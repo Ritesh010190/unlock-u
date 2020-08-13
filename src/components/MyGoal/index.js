@@ -504,7 +504,7 @@ export default function MyGoal(props) {
 	};
 	const filterMyGoalsHandler = (item) => {
 		const { id } = item;
-		const originList = [...props.listOkrResult.myGoalOkrResponses];
+		const originList = [...dashboardDetails.myGoalOkrResponses];
 		if (!id) {
 			setPreviousClicked(0);
 			setMyGoalList(originList);
@@ -758,7 +758,7 @@ export default function MyGoal(props) {
 							<NoDataFound />
 						)}
 					</div>
-				) : props.listOkrSuccess ? (
+				) : props.listOkrSuccess === 'success' ? (
 					<div className='welcome-content'>
 						<div align='center'>
 							<WelcomeImage />

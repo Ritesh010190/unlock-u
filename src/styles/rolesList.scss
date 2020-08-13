@@ -1,28 +1,34 @@
 @import './base.scss';
 
 .role-listing-head {
-    padding: 0.5em 3%;
+    padding: 0.8em 3%;
+    height: 30.2em;
+    overflow-y: scroll;
 }
 
 .list-main-wrapper {
     @include flex;
     .list-inner-wrapper {
-        max-width: 18em;
-        margin-top: 1em;
+        max-width: 19.7em;
+        margin-top: 0.8em;
         width: 100%;
         &:last-child {
             max-width: 100%;
         }
-    }
 
-    h4 {
-        padding-left: 1.5em;
-        font-size: $textSize2;
-        font-weight: 300;
-        text-transform: uppercase;
+        h4 {
+            padding-left: 1.5em;
+            font-size: $textSize2;
+            font-weight: 300;
+            text-transform: uppercase;
+
+            svg {
+                margin-left: 0.5em;
+            }
+        }
     }
     .list-wrapper {
-        margin-top: 0.3em;
+        margin-top: 0.5em;
         
         ul {
             display: block;
@@ -37,6 +43,7 @@
                 box-shadow: -5px 4px 12px rgba(174, 174, 174, 0.2);
                 border-bottom: 1px solid rgba(0,0,0,0.1);
                 height: 9.04em;
+                position: relative;
 
                 &.role-col1 {
                     @include border-radius(5px 0 0 0);
@@ -47,14 +54,18 @@
                 &.role-col3 {
                     @include border-radius( 0 0 0 5px);
                 }
+                .MuiListItemText-root {
+                    margin-top: 0;
+                    margin-bottom: 1em;
+                }
                 h3 {
                     font-size: $textSize1;
                     line-height: 1.5;
                     font-weight: $fontWeight;
                 }
-                p{
-                    margin-bottom: .7em;
-                }
+                // p{
+                //     margin-bottom: .7em;
+                // }
                 button {
                     @include border-radius(5px);
                     padding: 0.2em 0.7em;
@@ -87,7 +98,7 @@
     }
     .more-option {
         position: absolute;
-        right: 0.4em;
+        right: 0.6em;
         top: 1.5em;
         padding: 0;
         line-height: unset;
@@ -121,6 +132,7 @@
                             text-align: center;
                             padding: 0.3em 0.8em;
                             border-bottom: 0;
+                            color: $color3;
                         }
                     }
                 }
@@ -140,24 +152,27 @@
     }
 }
 
-// .MuiPopover-paper {
-//     max-width: 12em !important;
-//     width: 100%;
-//     top: 22.5em !important;
-//     left: 9em !important;
-//     box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
-
-//     ul{
-//         li {
-//             border-bottom: 1px solid rgba(161, 171, 185, 0.2);
-//             padding: 0.625em 1.250em;
-
-//             &:last-child {
-//                 border-bottom: 0;
-//             }
-//         }
-//     }
-// }
+.roles-menu{
+    .MuiPopover-paper {
+        position: absolute;
+        max-width: 12em !important;
+        width: 100%;
+        top: 18em !important;
+        left: 10.5em !important;
+        box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
+    
+        ul{
+            li {
+                border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+                padding: 0.625em 1.250em;
+    
+                &:last-child {
+                    border-bottom: 0;
+                }
+            }
+        }
+    }
+}
 
 
 .scrollbar {
@@ -191,12 +206,5 @@
                 }
             }
         }
-        .users-fields{
-            @include flex;
-            justify-content: space-between;
-            .users-fields-col2{
-                width:47.5%;
-            }
-        } 
     }
 }

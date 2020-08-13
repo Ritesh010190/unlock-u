@@ -7,15 +7,15 @@ const INITIAL_STATE = {
 	listRolesError: '',
 	addRolesSuccess: false,
 	addRolesPending: false,
-	addRolesError: false,
+	addRolesError: {},
 	addRolesStatus: '',
 	editRolesSuccess: false,
 	editRolesPending: false,
-	editRolesError: false,
+	editRolesError: {},
 	editRolesStatus: '',
 	assignRolesSuccess: false,
 	assignRolesPending: false,
-	assignRolesError: false,
+	assignRolesError: {},
 	assignRolesStatus: '',
 };
 
@@ -45,7 +45,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ADD_ROLES_PENDING:
 			return {
 				...state,
-				addRolesError: false,
+				addRolesError: {},
 				addRolesPending: true,
 				addRolesSuccess: false,
 				addRolesStatus: 'pending',
@@ -53,7 +53,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ADD_ROLES_SUCCESS:
 			return {
 				...state,
-				addRolesError: false,
+				addRolesError: {},
 				addRolesPending: false,
 				addRolesSuccess: true,
 				addRolesStatus: 'success',
@@ -61,7 +61,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ADD_ROLES_FAILED:
 			return {
 				...state,
-				addRolesError: true,
+				addRolesError: action.error.messageList ? action.error.messageList : {},
 				addRolesPending: false,
 				addRolesSuccess: false,
 				addRolesStatus: 'error',
@@ -70,7 +70,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.EDIT_ROLES_PENDING:
 			return {
 				...state,
-				editRolesError: false,
+				editRolesError: {},
 				editRolesPending: true,
 				editRolesSuccess: false,
 				editRolesStatus: 'pending',
@@ -78,7 +78,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.EDIT_ROLES_SUCCESS:
 			return {
 				...state,
-				editRolesError: false,
+				editRolesError: {},
 				editRolesPending: false,
 				editRolesSuccess: true,
 				editRolesStatus: 'success',
@@ -86,7 +86,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.EDIT_ROLES_FAILED:
 			return {
 				...state,
-				editRolesError: true,
+				editRolesError: action.error.messageList ? action.error.messageList : {},
 				editRolesPending: false,
 				editRolesSuccess: false,
 				editRolesStatus: 'error',
@@ -94,7 +94,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ASSIGN_ROLES_PENDING:
 			return {
 				...state,
-				assignRolesError: false,
+				assignRolesError: {},
 				assignRolesPending: true,
 				assignRolesSuccess: false,
 				assignRolesStatus: 'pending',
@@ -102,7 +102,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ASSIGN_ROLES_SUCCESS:
 			return {
 				...state,
-				assignRolesError: false,
+				assignRolesError: {},
 				assignRolesPending: false,
 				assignRolesSuccess: true,
 				assignRolesStatus: 'success',
@@ -110,7 +110,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 		case actionTypes.ASSIGN_ROLES_FAILED:
 			return {
 				...state,
-				assignRolesError: true,
+				assignRolesError: action.error.messageList ? action.error.messageList : {},
 				assignRolesPending: false,
 				assignRolesSuccess: false,
 				assignRolesStatus: 'error',
@@ -125,15 +125,15 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				listRolesError: '',
 				addRolesSuccess: false,
 				addRolesPending: false,
-				addRolesError: false,
+				addRolesError: [],
 				addRolesStatus: '',
 				editRolesSuccess: false,
 				editRolesPending: false,
-				editRolesError: false,
+				editRolesError: {},
 				editRolesStatus: '',
 				assignRolesSuccess: false,
 				assignRolesPending: false,
-				assignRolesError: false,
+				assignRolesError: {},
 				assignRolesStatus: '',
 			}
 		};

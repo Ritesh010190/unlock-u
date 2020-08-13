@@ -20,7 +20,7 @@ import AssignUser from './AssignUser';
 import { withStyles } from '@material-ui/core/styles'
 
 export const EditRole = (props) => {
-	const { editRolesStatus, handleDrawerClose, roleDetail, updateStatus } = props;
+	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus } = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
@@ -103,8 +103,6 @@ export const EditRole = (props) => {
 	const checkValidation = () => {
 		if (formData.roleName === '') {
 			return false;
-		} else if (formData.roleDescription === '') {
-			return false;
 		}
 
 		return true;
@@ -136,11 +134,23 @@ export const EditRole = (props) => {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', editRolesStatus);
+			} else if (checkSaveType === 1) {
+				//this for to show success message imediately
+				handleDrawerClose('', editRolesStatus, 1);
 			}
+
 			if (editRolesStatus === 'success') {
 				resetData();
 			} else {
 				updateStatus();
+			}
+
+			if (editRolesStatus === 'error') {
+				//==== show server message ====//
+				const responseAPI = editRolesStatus;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -200,8 +210,8 @@ export const EditRole = (props) => {
 											placeholder='Type your description here...'
 											value={formData.roleDescription}
 											onChange={(e) => handleChange(e, 'roleDescription')}
-											error={isFormSubmit && formData.roleDescription === ''}
-											helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
+											// error={isFormSubmit && formData.roleDescription === ''}
+											// helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
 											multiline
 											rows={3}
 											fullWidth

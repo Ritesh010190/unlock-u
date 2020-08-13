@@ -1,5 +1,11 @@
 @import "../styles/base.scss";
-
+.people-wrapper{
+    .global-header{
+        position: relative;
+        z-index: 99;
+        background: #eef5ff;
+    }
+}
 .people-inner-wrapper{
     padding:0 3% 3em;
     .people-map-area{

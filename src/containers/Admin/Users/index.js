@@ -6,6 +6,7 @@ import {
 	addUsers,
 	editUsers,
 	updateStatus,
+	deleteUsers,
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -53,6 +54,7 @@ const mapDispatchToProps = (dispatch) =>
 			getMasterData,
 			updateStatus,
 			getUserById,
+			deleteUsers,
 		},
 		dispatch
 	);

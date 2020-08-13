@@ -544,6 +544,7 @@
 .view-people-info{
     @include flex;
     align-items: center;
+    flex:1;
     .MuiAvatar-root,
     .view-people-img{
         width: 4em;

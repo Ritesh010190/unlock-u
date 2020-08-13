@@ -12,7 +12,7 @@ import {
 	Typography,
 } from '@material-ui/core';
 import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName } from '../../config/utils';
 
 export default function MyAccount(props) {
@@ -50,8 +50,8 @@ export default function MyAccount(props) {
 				) : userDetail && userDetail.firstName ? (
 					<Avatar>{getUserName(userDetail)}</Avatar>
 				) : (
-							<Avatar></Avatar>
-						)}
+					<Avatar></Avatar>
+				)}
 			</IconButton>
 			<Popper className='my-account' open={open} anchorEl={anchorRef.current} transition>
 				{({ TransitionProps, placement }) => (
@@ -68,8 +68,9 @@ export default function MyAccount(props) {
 											<Typography>Profile</Typography>
 										</Link>
 									</MenuItem>
-									{ userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && (
-										props.loginAs === 'admin' ? (
+									{userDetail.loggedInAs &&
+										userDetail.loggedInAs === 'Admin' &&
+										(getLocalStorageItem('LoginAs') === 'admin' ? (
 											<MenuItem className='user-btn' onClick={handleClose}>
 												<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
 													<SwitchToAdmin />
@@ -83,8 +84,7 @@ export default function MyAccount(props) {
 													<Typography>Switch to Admin</Typography>
 												</Link>
 											</MenuItem>
-										)
-									)}
+										))}
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogOutIcon />
 										<Typography>Logout</Typography>
