@@ -1,28 +1,30 @@
-import React, {useState, Fragment, useEffect}from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import '../../../styles/rolesList.scss'
-import { Typography, ListItem, List, ListItemText, Button, Checkbox, 
+import {
+    Typography, ListItem, List, ListItemText, Button, Checkbox,
     Fade, Menu, MenuItem, Table, TableRow,
-    TableBody, TableHead, TableContainer, TableCell } from '@material-ui/core';
+    TableBody, TableHead, TableContainer, TableCell
+} from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import MoreMenu from '../../../images/kebab-icon.svg'
 import AlertDialog from '../../Common/Dialog';
 
 export default function RoleList(props) {
-    const { listMasterData, rolePermissionData, openDrawer, updateRoleStatus, 
+    const { listMasterData, rolePermissionData, openDrawer, updateRoleStatus,
         sortRoleList, updateRolePermission } = props;
 
     const [anchorEl, setAnchorEl] = useState(null);
     const [openMenu, setOpenMenu] = useState(0);
     const [modalProps, setModalProps] = useState({ open: false, message: '', roleDetail: {} });
-    
+
     const handleClick = (roleId) => {
         setOpenMenu(roleId);
     };
     const handleCloseModal = (e, type) => {
-		e.preventDefault();
-		if (type === 1) {
-			updateRoleStatus(modalProps.roleDetail)
-		}
+        e.preventDefault();
+        if (type === 1) {
+            updateRoleStatus(modalProps.roleDetail)
+        }
         setModalProps({ open: false, message: '', roleDetail: {} });
     }
 
@@ -49,7 +51,7 @@ export default function RoleList(props) {
     }
 
     const getPermissionStatus = (permissions, perId) => {
-        return permissions.find((item)=> (item.permissionId === perId  && item.status) );
+        return permissions.find((item) => (item.permissionId === perId && item.status));
     }
 
     return (
@@ -57,91 +59,19 @@ export default function RoleList(props) {
             <div className="role-listing-head scrollbar">
                 <div className="list-main-wrapper">
                     <div className="list-inner-wrapper">
-                        <Typography variant="h4" onClick={(e) => sortRoleList(e, 'roleName')}>
-                            Role Name <SortIcon />
-                        </Typography>
-                        <div className="list-wrapper">
-                            <List className="">
-                                {rolePermissionData.map((role, idx) => (
-                                    <ListItem className={role.status ? `role-col${idx+1}` : `role-col${idx+1} disabled`}>
-                                        <ListItemText>
-                                            <img src={MoreMenu} className="more-option" onClick={() => handleClick(role.roleId)} />
-                                            <Menu
-                                                id={`fade-menu${role.roleId}`}
-                                                anchorEl={anchorEl}
-                                                keepMounted
-                                                open={openMenu === role.roleId}
-                                                onClose={handleClose}
-                                                TransitionComponent={Fade} className="roles-menu"
-                                            >
-                                                <MenuItem onClick={(e) => handleMenuClick(e, 'editRole', role)}>Edit</MenuItem>
-                                                <MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', role)}>Assign User(s)</MenuItem>
-                                                { role.roleId !== 3 &&
-                                                    <MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>{role.status ? `Inactive` : `Active`}</MenuItem>
-                                                }
-                                            </Menu>
-                                            <Typography variant="h3">{role.roleName}</Typography>
-                                            <Typography variant="body2">{role.roleDescription}</Typography>
-                                            <Button className="active">{role.status ? 'Active' : 'Inactive'}</Button>
-                                            <Button className="users"><span className="bold">{role.totalAssignedUsers}</span> users</Button>
-                                        </ListItemText>
-                                    </ListItem>
-                                ))
-                                }
-                            </List>
-                        </div>
-                    </div>
-                    <div className="checklist-inner-wrapper scrollbar">
-                        <div className="inner-view-wrapper">
-                            <div className="listing-table">
-                                <Table aria-label="simple table">
-                                    <TableHead>
-                                        <TableRow>
-                                            {
-                                                listMasterData.permissionMasters.map((per, idx) => (
-                                                    <TableCell>{per.permission}</TableCell>
-                                                ))
-                                            }
-                                        </TableRow>
-                                    </TableHead>
 
-                                    <TableBody>
-                                        {
-                                            rolePermissionData.map((role, idx) => (
-                                                <TableRow>
-                                                    {
-                                                        listMasterData.permissionMasters.map((per, idx) => (
-                                                            <TableCell align="right">
-                                                                <Checkbox
-                                                                    checked={getPermissionStatus(role.permission, per.permissionId)}
-                                                                    color="primary"
-                                                                    inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                                                    onChange={(e) => handleMenuClick(e, 'updatePermission', {roleId: role.roleId, permissionId: per.permissionId})}
-                                                                />
-                                                            </TableCell>
-                                                        ))
-                                                    }
-                                                </TableRow>
-                                            ))
-                                        }
-                                    
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
 
             {modalProps.open && (
-				<AlertDialog
-					module='myGoal'
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
+                <AlertDialog
+                    module='myGoal'
+                    message={modalProps.message}
+                    handleCloseModal={handleCloseModal}
+                    modalOpen={modalProps.open}
+                />
+            )}
         </Fragment>
     )
 }
-
