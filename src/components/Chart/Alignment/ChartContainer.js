@@ -89,9 +89,9 @@ const ChartContainer = forwardRef(
 		const clickChartHandler = (event) => {
 			if (!event.target.closest('.oc-node')) {
 				if (onClickChart) {
-					onClickChart();
+					// 	onClickChart();
 				}
-				selectNodeService.clearSelectedNodeInfo();
+				// selectNodeService.clearSelectedNodeInfo();
 			}
 		};
 
@@ -131,6 +131,10 @@ const ChartContainer = forwardRef(
 				}
 				setTransform(matrix.join(','));
 			}
+		};
+
+		const removePanning = (e) => {
+			setPanning(false);
 		};
 
 		const panStartHandler = (e) => {
@@ -234,6 +238,7 @@ const ChartContainer = forwardRef(
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 				onMouseDown={pan ? panStartHandler : undefined}
 				onMouseMove={pan && panning ? panHandler : undefined}
+				onClick={removePanning}
 			>
 				{' '}
 				<div

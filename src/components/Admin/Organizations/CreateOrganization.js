@@ -40,6 +40,7 @@ export default function CreateOrganization(props) {
 		leaderId: 0,
 		leaderName: '',
 		logoName: '',
+		organisationLogo: '',
 	};
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState(defaultValue);
@@ -62,6 +63,7 @@ export default function CreateOrganization(props) {
 							cycleDurationId,
 							isPrivate,
 							leaderName,
+							logoName,
 						} = response.data.entity;
 						setOrgData({
 							organisationName,
@@ -71,6 +73,7 @@ export default function CreateOrganization(props) {
 							cycleDuration: cycleDurationId,
 							isPrivate,
 							leaderName,
+							logoName,
 						});
 					}
 				})
@@ -232,7 +235,7 @@ export default function CreateOrganization(props) {
 			setFormError({ fileType: true });
 		} else {
 			setFormError({});
-			setOrgData({ ...orgData, imagePath: file, logoName: file.name });
+			setOrgData({ ...orgData, imagePath: file, logoName: file.name, organisationLogo: file });
 		}
 	};
 
@@ -245,12 +248,12 @@ export default function CreateOrganization(props) {
 	const removeLogo = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setOrgData({ ...orgData, imagePath: null, logoName: '' });
+		setOrgData({ ...orgData, imagePath: null, logoName: '', organisationLogo: '' });
 	};
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer className='okr-drawer edit-org-drawer' anchor='right' open={true}>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -288,7 +291,7 @@ export default function CreateOrganization(props) {
 											defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 										/>
 									</FormControl>
-									{currentItem.parentId === 0 && (
+									{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (
 										<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
 											<FormLabel>Upload Logo</FormLabel>
 											<div className='upload-logo'>
@@ -306,8 +309,8 @@ export default function CreateOrganization(props) {
 														)}
 													</List>
 												) : (
-													''
-												)}
+														''
+													)}
 											</div>
 											<Typography variant='body2'>Note: File size should below 1mb and .png/.jpg/.svg</Typography>
 											{formError.fileSize && (
@@ -338,7 +341,7 @@ export default function CreateOrganization(props) {
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
 												inputProps={{ readOnly: true }}
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 											/>
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (
@@ -357,25 +360,25 @@ export default function CreateOrganization(props) {
 											onChange={(e) => handleChange(e, 'cycleDuration')}
 										>
 											<FormControlLabel
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'1'}
 												control={<Radio />}
 												label='Quarterly'
 											/>
 											<FormControlLabel
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'2'}
 												control={<Radio />}
 												label='Half Yearly'
 											/>
 											<FormControlLabel
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'3'}
 												control={<Radio />}
 												label='Yearly'
 											/>
 											<FormControlLabel
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'4'}
 												control={<Radio />}
 												label='3 Yearly'
@@ -404,18 +407,24 @@ export default function CreateOrganization(props) {
 									</FormControl>
 									<div class='okr-form-action'>
 										{createType !== 'editOrg' && (
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-												{'Save & Add Another'}
-											</Button>
+											<Fragment>
+												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+													{'Save & Add Another'}
+												</Button>
+												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+													{'Save & Exit'}
+												</Button>
+											</Fragment>
 										)}
-										<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-											{'Save & Exit'}
-										</Button>
-
 										{createType === 'editOrg' && (
-											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
-												{'Cancel'}
-											</Button>
+											<Fragment>
+												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+													{'Save & Exit'}
+												</Button>
+												<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+													{'Cancel'}
+												</Button>
+											</Fragment>
 										)}
 									</div>
 								</form>

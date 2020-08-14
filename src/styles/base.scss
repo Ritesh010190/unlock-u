@@ -429,29 +429,16 @@ body {
         color: $color6;
         font-size: $textSize1;
     }
-    /**.makeStyles-root-3{
-    z-index: 9992;
-    min-width:35%!important;
-    .custom-snackbar{
-      .MuiSnackbarContent-root{
-        width: 100%;
-        padding: 1.5em 2em 1.5em 5.5em;
-        background-color: #DDFFEB;
-        background-image: url(../images/success-icon.svg);
-        background-position: 1.5em center;
-        background-repeat: no-repeat;
-        box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
-        @include border-radius(6px);
-        font-size: $textSize3;
-        color:#3DD37A;
-        &.SnackbarItem-variantError-23{
-          background-color: #FFE5DF;
-          background-image: url(../images/error-icon.svg);
-          color:#F56160;
+    .MuiSwitch-colorSecondary
+    {
+        &.Mui-checked{
+            color:$backgroundColor1;
         }
-      }
+        &.Mui-checked + .MuiSwitch-track{
+            background-color: #23A57A;
+            opacity:1;
+        }
     }
-  }*/
     .custom-snackbar {
         z-index: 9992;
         min-width: 35%!important;
@@ -473,6 +460,26 @@ body {
             }
         }
     }
+    .okr-drawer-dropdown{
+        box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+        @include border-radius(6px);
+        max-height: 20em;
+        overflow-y: auto;
+        .MuiMenu-list{
+            padding:0;
+            .MuiListItem-root{
+                height:2.875em;
+                border-bottom: 1px solid $color2Light3;
+                &:hover{
+                    background-color: $color1Light1;
+                }
+                &.Mui-selected{
+                    background-color: $color1Light1;
+                    color:$color1;
+                }
+            }            
+        }        
+    }
 }
 
 .wrapper {
@@ -488,13 +495,13 @@ body {
 
 .main-wrapper {
     max-width: 98%;
-    margin: 6.5em auto 3em;
+    margin:4.5em auto 3em;
 }
 
 .top-heading-area {
     padding-bottom: 1.5em;
 }
-
+.okr-drawer-dropdown,
 #async-pagination,
 #custom-scroll {
     &::-webkit-scrollbar-track {
@@ -595,7 +602,7 @@ z-index: 9999 !important;
 @mixin global-header {    
   justify-content: flex-end;
   align-items: flex-start;
-  padding: 0 3%;
+  padding: 2em 3% 0;
 }
 .no-data-header{
   @include flex;
@@ -990,3 +997,4 @@ z-index: 9999 !important;
       }
     }
 }
+

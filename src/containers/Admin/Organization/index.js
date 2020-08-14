@@ -13,6 +13,7 @@ import {
 	updateOrganization,
 	deleteOrganization,
 	uploadLogo,
+	getAllUsers,
 } from '../../../action/organization';
 import { getUsersList, addUsers } from '../../../action/users';
 import { bindActionCreators } from 'redux';
@@ -64,7 +65,8 @@ const mapDispatchToProps = (dispatch) =>
 			getUsersList,
 			getUserById,
 			getMasterData,
-			addUsers
+			addUsers,
+			getAllUsers,
 		},
 		dispatch
 	);

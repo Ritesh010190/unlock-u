@@ -5,7 +5,6 @@ import {
 	InputBase,
 	List,
 	ListItem,
-	Avatar,
 	Link
 } from '@material-ui/core';
 import {
@@ -21,6 +20,12 @@ export default function MyUserHead(props) {
 	const { openDrawer, handleDrawerClose, drawer, userDetail, deleteSelectedUser,
 		organizationList, roleList, searchTextArray, handleSearch, clearSearch } = props;
 
+	const [activeInput, setActiveInput] = useState(false);
+	const handleSearchIcon = () => {
+		let newState = activeInput ? false : true;
+		console.log('newState', newState);
+		setActiveInput(newState);
+	}
 	const [searchValue, setSearchValue] = useState('');
 	const handleChange = (e) => {
 		setSearchValue(e.target.value);
@@ -48,10 +53,11 @@ export default function MyUserHead(props) {
 				<div className="user-head-action">
 					<div className='global-head-action'>
 						<div className="search-btn">
-							<div className="search-icon">
+							<div className="search-icon" onClick={handleSearchIcon}>
 								<SearchIcon/>
 							</div>
 							<InputBase
+								className={activeInput ? 'activeInput' : ''}
 								placeholder="Search…"
 								value={searchValue}
 								onChange={(e) => handleChange(e)}
@@ -69,8 +75,8 @@ export default function MyUserHead(props) {
 					{ searchTextArray && searchTextArray.length > 0 &&
 						<div className='contributors-chip'>
 							<List>
-								{ searchTextArray.map((user) => (
-									<ListItem>
+								{ searchTextArray.map((user, idx) => (
+									<ListItem key={`filter${idx}`}>
 										<Typography>{user}</Typography>
 										<Button className='cancel-btn' onClick={() => clearSearch(user)}><CancelIcon /></Button>
 									</ListItem>

@@ -41,6 +41,7 @@ export default function CommonAlign(props) {
 							item.importedId = item.goalKeyId;
 							item.importedType = 2;
 							item.goalKeyId = 0;
+							item.score = 0;
 							item.contributors = [];
 							if (type === 2) {
 								item.dueDate = formatDate(cycleEndDate);

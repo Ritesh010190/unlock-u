@@ -78,7 +78,7 @@ export default function Header(props) {
 						)}
 					</nav>
 					<div className='header-right'>
-						{getLocalStorageItem('LoginAs') === 'user' && <TenureNavigation {...props} />}
+						<TenureNavigation {...props} />
 						<Notification {...props} />
 						<MyAccount
 							{...props}
@@ -89,6 +89,7 @@ export default function Header(props) {
 						/>
 					</div>
 				</Toolbar>
+				{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
 			</AppBar>
 			<Drawer
 				className='drawer-nav'
@@ -99,7 +100,6 @@ export default function Header(props) {
 			>
 				<DrawerList />
 			</Drawer>
-			{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
 		</Fragment>
 	);
 }

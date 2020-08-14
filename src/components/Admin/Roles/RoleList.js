@@ -1,28 +1,30 @@
-import React, {useState, Fragment, useEffect}from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import '../../../styles/rolesList.scss'
-import { Typography, ListItem, List, ListItemText, Button, Checkbox, 
+import {
+    Typography, ListItem, List, ListItemText, Button, Checkbox,
     Fade, Menu, MenuItem, Table, TableRow,
-    TableBody, TableHead, TableContainer, TableCell } from '@material-ui/core';
+    TableBody, TableHead, TableContainer, TableCell
+} from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import MoreMenu from '../../../images/kebab-icon.svg'
 import AlertDialog from '../../Common/Dialog';
 
 export default function RoleList(props) {
-    const { listMasterData, rolePermissionData, openDrawer, updateRoleStatus, 
+    const { listMasterData, rolePermissionData, openDrawer, updateRoleStatus,
         sortRoleList, updateRolePermission } = props;
 
     const [anchorEl, setAnchorEl] = useState(null);
     const [openMenu, setOpenMenu] = useState(0);
     const [modalProps, setModalProps] = useState({ open: false, message: '', roleDetail: {} });
-    
+
     const handleClick = (roleId) => {
         setOpenMenu(roleId);
     };
     const handleCloseModal = (e, type) => {
-		e.preventDefault();
-		if (type === 1) {
-			updateRoleStatus(modalProps.roleDetail)
-		}
+        e.preventDefault();
+        if (type === 1) {
+            updateRoleStatus(modalProps.roleDetail)
+        }
         setModalProps({ open: false, message: '', roleDetail: {} });
     }
 
@@ -49,7 +51,7 @@ export default function RoleList(props) {
     }
 
     const getPermissionStatus = (permissions, perId) => {
-        return permissions.find((item)=> (item.permissionId === perId  && item.status) );
+        return permissions.find((item) => (item.permissionId === perId && item.status));
     }
 
     return (
@@ -63,7 +65,7 @@ export default function RoleList(props) {
                         <div className="list-wrapper">
                             <List className="">
                                 {rolePermissionData.map((role, idx) => (
-                                    <ListItem className={role.status ? `role-col${idx+1}` : `role-col${idx+1} disabled`}>
+                                    <ListItem className={role.status ? `role-col${idx + 1}` : `role-col${idx + 1} disabled`}>
                                         <ListItemText>
                                             <img src={MoreMenu} className="more-option" onClick={() => handleClick(role.roleId)} />
                                             <Menu
@@ -76,7 +78,7 @@ export default function RoleList(props) {
                                             >
                                                 <MenuItem onClick={(e) => handleMenuClick(e, 'editRole', role)}>Edit</MenuItem>
                                                 <MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', role)}>Assign User(s)</MenuItem>
-                                                { role.roleId !== 3 &&
+                                                {role.roleId !== 3 &&
                                                     <MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>{role.status ? `Inactive` : `Active`}</MenuItem>
                                                 }
                                             </Menu>
@@ -116,7 +118,7 @@ export default function RoleList(props) {
                                                                     checked={getPermissionStatus(role.permission, per.permissionId)}
                                                                     color="primary"
                                                                     inputProps={{ 'aria-label': 'secondary checkbox' }}
-                                                                    onChange={(e) => handleMenuClick(e, 'updatePermission', {roleId: role.roleId, permissionId: per.permissionId})}
+                                                                    onChange={(e) => handleMenuClick(e, 'updatePermission', { roleId: role.roleId, permissionId: per.permissionId })}
                                                                 />
                                                             </TableCell>
                                                         ))
@@ -124,7 +126,7 @@ export default function RoleList(props) {
                                                 </TableRow>
                                             ))
                                         }
-                                    
+
                                     </TableBody>
                                 </Table>
                             </div>
@@ -134,13 +136,13 @@ export default function RoleList(props) {
             </div>
 
             {modalProps.open && (
-				<AlertDialog
-					module='myGoal'
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-				/>
-			)}
+                <AlertDialog
+                    module='myGoal'
+                    message={modalProps.message}
+                    handleCloseModal={handleCloseModal}
+                    modalOpen={modalProps.open}
+                />
+            )}
         </Fragment>
     )
 }

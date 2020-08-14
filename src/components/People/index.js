@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, Fragment, useRef, useState } from 'react';
-import { Typography } from '@material-ui/core';
 import { getLocalStorageItem } from '../../services/StorageService';
 import MainHead from './MainHead';
 import PeopleView from './PeopleView';
@@ -59,11 +58,11 @@ export default function People(props) {
 			<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
 			<div className='people-inner-wrapper'>
 				<div className='people-map-area' ref={ref}>
-					<div className='people-top-text'>
+					{/* <div className='people-top-text'>
 						<Typography>
 							The people you are contributing to and all the people who are contributing to your Objectives
 						</Typography>
-					</div>
+					</div> */}
 					{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
 						<div className='people-map'>
 							<Chart

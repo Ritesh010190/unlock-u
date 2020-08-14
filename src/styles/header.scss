@@ -391,6 +391,7 @@ body{
     }
   }
   .my-account{
+    z-index:999!important;
     .MuiPaper-elevation1 {
       width: 170px;
       box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
