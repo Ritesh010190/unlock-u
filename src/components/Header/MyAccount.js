@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getUserName } from '../../config/utils';
+import { getUserName, isPermission } from '../../config/utils';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -62,12 +62,14 @@ export default function MyAccount(props) {
 						<Paper className=''>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									<MenuItem className='profile-btn' onClick={handleClose}>
-										<Link to={'#'} onClick={(e) => e.preventDefault()}>
-											<ProfileIcon />
-											<Typography>Profile</Typography>
-										</Link>
-									</MenuItem>
+									{isPermission(3, 'People') && (
+										<MenuItem className='profile-btn' onClick={handleClose}>
+											<Link to={'#'} onClick={(e) => e.preventDefault()}>
+												<ProfileIcon />
+												<Typography>Profile</Typography>
+											</Link>
+										</MenuItem>
+									)}
 									{userDetail.loggedInAs &&
 										userDetail.loggedInAs === 'Admin' &&
 										(getLocalStorageItem('LoginAs') === 'admin' ? (
