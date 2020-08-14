@@ -37,6 +37,8 @@ export const AddObjective = (props) => {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
+	const cycleDuration = getLocalStorageItem('cycleDuration') || '';
+	const isPrivateObjective = getLocalStorageItem('isPrivate') || false;
 	const staticData = {
 		year: selectedYear,
 		objectiveId: 0,
@@ -434,22 +436,24 @@ export const AddObjective = (props) => {
 													error={isFormSubmit && goal.objectiveName === ''}
 													helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
 												/>
-												<div className='objective-label'>
-													<FormControlLabel
-														control={
-															<Checkbox
-																id='private'
-																checked={goal.isPrivate ? true : false}
-																onChange={handleCheckChange}
-																color='primary'
-															/>
-														}
-														label='Private'
-													/>
-													<Typography variant='body2'>
-														Select if you don't want this obj. to be visible to all.
-													</Typography>
-												</div>
+												{isPrivateObjective && isPrivateObjective === true && (
+													<div className='objective-label'>
+														<FormControlLabel
+															control={
+																<Checkbox
+																	id='private'
+																	checked={goal.isPrivate ? true : false}
+																	onChange={handleCheckChange}
+																	color='primary'
+																/>
+															}
+															label='Private'
+														/>
+														<Typography variant='body2'>
+															Select if you don't want this obj. to be visible to all.
+														</Typography>
+													</div>
+												)}
 											</div>
 											<TextField
 												className='objective-description'
@@ -472,7 +476,7 @@ export const AddObjective = (props) => {
 												</InputLabel>
 												<ButtonGroup color='primary' aria-label='outlined primary button group'>
 													<Button className='active-cycle' disabled>
-														Quarterly
+														{cycleDuration}
 													</Button>
 												</ButtonGroup>
 											</FormControl>
