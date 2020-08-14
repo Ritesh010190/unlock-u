@@ -62,7 +62,7 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails } = props;
+	const { getCycleDetails, getOrganization } = props;
 
 	const history = useHistory();
 	const [organizationCycle, setOrganizationCycle] = useState([]);
@@ -80,6 +80,13 @@ export default function TenureNavigation(props) {
 			if (!getLocalStorageItem('cycleDetail')) {
 				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 					if (resp.status === 200) {
+						try {
+							getOrganization(`organisationId=${userDetail.organisationId}`).then((response) => {
+								if (resp.data.entity) {
+									setLocalStorageItem('isPrivate', JSON.stringify(response.data.entity.isPrivate));
+								}
+							});
+						} catch (e) {}
 						setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 						setOrganizationCycle(resp.data.entity);
 						setStepperDetail(resp.data.entity);
@@ -101,6 +108,7 @@ export default function TenureNavigation(props) {
 			localStorage.setItem('year', year);
 			localStorage.setItem('cycleId', organisationCycleId);
 			localStorage.setItem('cycleEndDate', endDate);
+			localStorage.setItem('cycleDuration', data.cycleDuration);
 		}
 	};
 

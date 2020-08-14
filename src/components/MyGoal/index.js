@@ -138,7 +138,7 @@ export default function MyGoal(props) {
 			props.resetOkr();
 			setMyGoalList([]);
 		};
-	}, [props.history.location]);
+	}, [props.history.location, cycleId]);
 
 	const [myGoalList, setMyGoalList] = useState([]);
 	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter

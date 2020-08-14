@@ -6,7 +6,7 @@ import { isModulePermission } from '../../config/utils';
 
 export default function MainHead(props) {
 	const { peopleViewResult, chartRef } = props;
-	const { objectiveCount, isLock } = peopleViewResult;
+	const { objectiveCount, isLock } = peopleViewResult || { objectiveCount: 0, isLock: true };
 
 	const options = {
 		orientation: 'landscape',
