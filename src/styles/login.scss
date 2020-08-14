@@ -55,7 +55,7 @@
                         }
 
                         &.error{
-                            border-bottom:1px solid #FF0000;
+                            border-bottom:2px solid #FF0000;
 
                             &::after {
                                 border-bottom: 0;
@@ -173,6 +173,24 @@
                         text-decoration: underline;
                     }
                 }
+
+                &.reset-inner-form {
+                    p {
+                        margin-bottom: 1.65em;
+                    }
+                    .reset-form {
+                        .MuiInput-root {
+                            margin-bottom: 1.2em;
+
+                            &.reset-pass {
+                                margin-bottom: 2em;
+                            }
+                        }
+                        .login-btn {
+                            box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
+                        }
+                    }
+                }
             }
             
         }
@@ -239,6 +257,14 @@
                 p {
                     max-width: 19em;
                 }
+            }
+        }
+        &.resetPass-msg {
+            .inner-box {
+                margin-bottom: 1.250em;
+            }
+            p {
+                max-width: 20em;
             }
         }
 

@@ -5,6 +5,7 @@ import './style.scss';
 import CustomDomainLogin from './CustomDomainLogin';
 import Login from './login';
 import RecoverPassword from './RecoverPassword';
+import CreatePassword from './CreatePassword';
 
 class SignIn extends Component {
 	constructor(props) {
@@ -114,7 +115,8 @@ class SignIn extends Component {
 			<section className='sign-in-area'>
 				{/* Jhumur Code Start Here */}
 				{/* <Login /> */}
-				<RecoverPassword />
+				{/* <RecoverPassword /> */}
+				<CreatePassword />
 				<Paper className='login-form'>
 					<form onSubmit={this.submitForm}>
 						<FormControl variant='outlined' style={{ width: '100%' }}>
