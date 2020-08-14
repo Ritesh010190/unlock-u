@@ -151,6 +151,7 @@ export const EditRole = (props) => {
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+			updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [editRolesStatus]);
