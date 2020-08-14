@@ -40,6 +40,7 @@ export default function CreateOrganization(props) {
 		leaderId: 0,
 		leaderName: '',
 		logoName: '',
+		organisationLogo: '',
 	};
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState(defaultValue);
@@ -234,7 +235,7 @@ export default function CreateOrganization(props) {
 			setFormError({ fileType: true });
 		} else {
 			setFormError({});
-			setOrgData({ ...orgData, imagePath: file, logoName: file.name });
+			setOrgData({ ...orgData, imagePath: file, logoName: file.name, organisationLogo: file });
 		}
 	};
 
@@ -247,12 +248,12 @@ export default function CreateOrganization(props) {
 	const removeLogo = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setOrgData({ ...orgData, imagePath: null, logoName: '' });
+		setOrgData({ ...orgData, imagePath: null, logoName: '', organisationLogo: '' });
 	};
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer className='okr-drawer edit-org-drawer' anchor='right' open={true}>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -308,8 +309,8 @@ export default function CreateOrganization(props) {
 														)}
 													</List>
 												) : (
-													''
-												)}
+														''
+													)}
 											</div>
 											<Typography variant='body2'>Note: File size should below 1mb and .png/.jpg/.svg</Typography>
 											{formError.fileSize && (
@@ -406,18 +407,24 @@ export default function CreateOrganization(props) {
 									</FormControl>
 									<div class='okr-form-action'>
 										{createType !== 'editOrg' && (
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-												{'Save & Add Another'}
-											</Button>
+											<Fragment>
+												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+													{'Save & Add Another'}
+												</Button>
+												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+													{'Save & Exit'}
+												</Button>
+											</Fragment>
 										)}
-										<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-											{'Save & Exit'}
-										</Button>
-
 										{createType === 'editOrg' && (
-											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
-												{'Cancel'}
-											</Button>
+											<Fragment>
+												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+													{'Save & Exit'}
+												</Button>
+												<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+													{'Cancel'}
+												</Button>
+											</Fragment>
 										)}
 									</div>
 								</form>
