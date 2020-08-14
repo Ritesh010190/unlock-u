@@ -231,14 +231,13 @@ export const EditRole = (props) => {
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
 											<Typography>Status</Typography>
 											<List component="ul">
-												<ListItem>Active</ListItem>
+												<ListItem>Inactive</ListItem>
 												<ListItem>
-													<Switch 
-														disabled={formData.roleId === 3}
+													<Switch disabled={formData.roleId === 3}
 														checked={formData.status} 
 														onChange={handleSwitch} />
 												</ListItem>
-												<ListItem>Inactive</ListItem>
+												<ListItem>Active</ListItem>
 											</List>
 										</FormControl>
 										<div className='okr-form-action'>
