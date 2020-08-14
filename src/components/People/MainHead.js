@@ -2,6 +2,7 @@ import React from 'react';
 import { Typography, List, ListItem, ListItemText, ButtonGroup, Button } from '@material-ui/core';
 import Pdf from 'react-to-pdf';
 import { DownloadIcon, LockIcon } from '../../config/svg/MyGoalSvg';
+import { isModulePermission } from '../../config/utils';
 
 export default function MainHead(props) {
 	const { peopleViewResult, chartRef } = props;
@@ -35,9 +36,11 @@ export default function MainHead(props) {
 					</List>
 				</div>
 				<ButtonGroup aria-label='split button'>
-					<Button className='connections-btn' disabled>
-						My Connections
-					</Button>
+					{isModulePermission(3, 'People', 'My Connection view') && (
+						<Button className='connections-btn' disabled>
+							My Connections
+						</Button>
+					)}
 				</ButtonGroup>
 			</div>
 			<div className='global-head-action'>

@@ -165,3 +165,52 @@ export const toTree = (flat, pid = 0) => {
 export const isValidEmail = (email) => {
 	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
 };
+
+const getUserDetails = () => {
+	if (localStorage.getItem('userDetail')) {
+		const userDetail = localStorage.getItem('userDetail');
+		const userDetails = JSON.parse(userDetail);
+		return userDetails;
+	} else {
+		localStorage.clear();
+		window.location.reload();
+	}
+};
+export const isPermission = (moduleId, moduleName) => {
+	const userDetails = getUserDetails();
+	if (Boolean(userDetails)) {
+		const rolePermissions = userDetails.rolePermissions;
+		console.log('isPermission---->', rolePermissions);
+		if (Boolean(rolePermissions) && rolePermissions.length) {
+			const havePermission = rolePermissions.find(
+				(item) => item.moduleName === moduleName && item.moduleId === moduleId
+			);
+			return havePermission ? true : false;
+		} else {
+			return false;
+		}
+	} else {
+		return false;
+	}
+};
+
+export const isModulePermission = (moduleId, moduleName, permissionName) => {
+	const userDetails = getUserDetails();
+	if (Boolean(userDetails)) {
+		const rolePermissions = userDetails.rolePermissions;
+		if (Boolean(rolePermissions) && rolePermissions.length) {
+			const havePermission = rolePermissions.find(
+				(item) => item.moduleName === moduleName && item.moduleId === moduleId
+			);
+			console.log('isModulePermission--->', havePermission);
+			const menuPermission = havePermission.permissions.find(
+				(item) => item.permissionName === permissionName && havePermission.moduleId === moduleId
+			);
+			return menuPermission ? true : false;
+		} else {
+			return false;
+		}
+	} else {
+		return false;
+	}
+};

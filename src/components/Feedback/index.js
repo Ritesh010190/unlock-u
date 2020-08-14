@@ -9,6 +9,7 @@ import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { createUUID } from '../../config/utils';
 import { ALIGNMENT_MAP } from '../../config/app-url';
+import { isModulePermission, isPermission } from '../../config/utils';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
@@ -47,24 +48,25 @@ const FeedbackMenu = (props) => {
 					<Grow {...TransitionProps}>
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
-								<MenuList autoFocusItem={open} id='menu-list-grow' key={createUUID()}>
-									{!currentUser &&
+								<MenuList autoFocusItem={open} id='menu-list-grow'>
+									{isModulePermission(1, 'MyGoal', 'Edit Objective') &&
+										!currentUser &&
 										type === 'okr' &&
 										!isLocked && [
 											<MenuItem
-												key={`menu_${createUUID()}`}
+												key={`menu_1}`}
 												onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, id)}
 											>
 												Edit Objective
 											</MenuItem>,
 											<MenuItem
-												key={`menu_${createUUID()}`}
+												key={`menu_2}`}
 												onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, id)}
 											>
 												Add Key Result
 											</MenuItem>,
 										]}
-									{!currentUser && type === 'kr' && !isLocked && (
+									{isModulePermission(1, 'MyGoal', 'Edit KR') && !currentUser && type === 'kr' && !isLocked && (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, id)}>
 											Edit Key Result
 										</MenuItem>
@@ -72,34 +74,46 @@ const FeedbackMenu = (props) => {
 									{!currentUser && !isLocked && (
 										<MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>
 									)}
-									{!currentUser && !isLocked && type === 'kr' ? (
+									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+									!currentUser &&
+									!isLocked &&
+									type === 'kr' ? (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, id)}>
 											Assign to
 										</MenuItem>
 									) : (
-											!currentUser &&
-											!isLocked && (
-												<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
-													Assign to
-												</MenuItem>
-											)
-										)}
-
-									{!currentUser && <MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>}
-									{currentUser && userDetail.employeeId !== currentUser.employeeId && (
-										<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
+										!currentUser &&
+										!isLocked && (
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
+												Assign to
+											</MenuItem>
+										)
 									)}
-									{!currentUser && <MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>}
-									{!currentUser ? (
+
+									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
+										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>
+									)}
+									{isModulePermission(2, 'Feedback', 'Give Feedback') &&
+										currentUser &&
+										userDetail.employeeId !== currentUser.employeeId && (
+											<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
+										)}
+									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && (
+										<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>
+									)}
+									{isModulePermission(2, 'Feedback', 'Request 1:1') && !currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
-											userDetail.employeeId !== currentUser.employeeId && (
-												<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
-													Request 1:1
-												</MenuItem>
-											)
-										)}
-									<MenuItem onClick={(e) => props.handleAlignmentMap(e)}>View Alignment map</MenuItem>
+										isModulePermission(1, 'MyGoal', 'Request 1:1') &&
+										userDetail.employeeId !== currentUser.employeeId && (
+											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+												Request 1:1
+											</MenuItem>
+										)
+									)}
+									{isPermission(4, 'AlignmentMap') && (
+										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Alignment map</MenuItem>
+									)}
 								</MenuList>
 							</ClickAwayListener>
 						</Paper>
@@ -214,7 +228,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (e) { }
+			} catch (e) {}
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -275,7 +289,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (e) { }
+			} catch (e) {}
 		}
 		setWarningModalOpen(false);
 	};
