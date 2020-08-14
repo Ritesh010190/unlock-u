@@ -35,13 +35,24 @@ export default function CreateChild(props) {
 	const [orgData, setOrgData] = useState(defaultValue);
 	const [formError, setFormError] = useState({});
 	const [modalOpen, setModalOpen] = useState(false);
+	const [userList, setUserList] = useState([]);
 
 	useEffect(() => {
 		fetchUsers();
 	}, []);
 
 	const fetchUsers = () => {
-		props.getUsersList('');
+		const data = `pageIndex=0&pageSize=999`;
+		props
+			.getAllUsers(data)
+			.then((response) => {
+				if (response && response.data && response.data.entity && response.data.entity.records) {
+					setUserList(response.data.entity.records);
+				}
+			})
+			.catch((error) => {
+				console.log(error);
+			});
 	};
 
 	const submitRequest = async (e, type) => {
@@ -133,7 +144,8 @@ export default function CreateChild(props) {
 	};
 
 	const renderUserList = () => {
-		const { records } = listUsersResult;
+		const records = userList;
+
 		const activeUser = records ? records.filter((user) => user.isActive) : [];
 		return (
 			activeUser &&

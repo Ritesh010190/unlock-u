@@ -18,13 +18,14 @@ export default function MyRoleHead(props) {
 
 	const [searchValue, setSearchValue] = useState('');
 	const handleChange = (e) => {
+		handleSearch(e.target.value);
 		setSearchValue(e.target.value);
-	}
+	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
-			handleSearch(e.target.value);
+			setSearchValue('');
 		}
-	}
+	};
 	return (
 		<Fragment>
 			<div className="global-header">

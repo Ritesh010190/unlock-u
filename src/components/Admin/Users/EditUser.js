@@ -297,19 +297,14 @@ export const EditUser = (props) => {
 										<div className='okr-form-action'>
 											<Button
 												disabled={props.editUsersStatus === 'pending'}
-												className='submitBtn btn1'
-												color='primary'
-												onClick={(e) => submitRequest(e, 1)}
-											>
-												{'Save & Add Another'}
-											</Button>
-											<Button
-												disabled={props.editUsersStatus === 'pending'}
 												className='btn5'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{'Save & Exit'}
+											</Button>
+											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
+												{'Cancel'}
 											</Button>
 										</div>
 									</Fragment>
