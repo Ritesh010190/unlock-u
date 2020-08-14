@@ -288,7 +288,7 @@ export default function CreateOrganization(props) {
 											defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 										/>
 									</FormControl>
-									{currentItem.parentId === 0 && (
+									{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (
 										<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
 											<FormLabel>Upload Logo</FormLabel>
 											<div className='upload-logo'>
@@ -338,7 +338,7 @@ export default function CreateOrganization(props) {
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
 												inputProps={{ readOnly: true }}
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 											/>
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (
@@ -357,25 +357,25 @@ export default function CreateOrganization(props) {
 											onChange={(e) => handleChange(e, 'cycleDuration')}
 										>
 											<FormControlLabel
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'1'}
 												control={<Radio />}
 												label='Quarterly'
 											/>
 											<FormControlLabel
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'2'}
 												control={<Radio />}
 												label='Half Yearly'
 											/>
 											<FormControlLabel
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'3'}
 												control={<Radio />}
 												label='Yearly'
 											/>
 											<FormControlLabel
-												disabled={currentItem.parentId !== 0}
+												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'4'}
 												control={<Radio />}
 												label='3 Yearly'
