@@ -1,26 +1,20 @@
 import React from 'react';
-import { Drawer, Paper, Tab, Tabs } from '@material-ui/core';
-import '../../styles/profile.scss';
+import Drawer from '../Drawer';
+import { PROFILE_TABS_LABELS } from '../../config/constant';
+import './styles.scss';
 
 const Profile = ({ open, setProfileOpen }) => {
 	const [value, setValue] = React.useState(0);
 
 	return (
-		<Drawer open={open} anchor='right' onClose={() => setProfileOpen(false)}>
-			<Paper>
-				<Tabs
-					value={value}
-					onChange={(e, value) => setValue(value)}
-					TabIndicatorProps={{ style: { background: '#39A3FA' } }}
-					textColor='primary'
-					className='profile-tabs'
-					centered
-				>
-					<Tab label='Update Profile' />
-					<Tab label='Change Password' />
-				</Tabs>
-				<div>{value === 0 ? <p>Update profile tab</p> : <p>Change password tab</p>}</div>
-			</Paper>
+		<Drawer
+			value={value}
+			setValue={setValue}
+			open={open}
+			setProfileOpen={setProfileOpen}
+			tabLabels={PROFILE_TABS_LABELS}
+		>
+			{value === 0 ? <p>Update profile tab</p> : <p>Change password tab</p>}
 		</Drawer>
 	);
 };

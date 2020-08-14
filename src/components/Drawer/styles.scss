@@ -1,10 +1,10 @@
 $tabs-font-color: #39A3FA;
 
-.profile-tabs {
+.popup-tabs {
     .MuiTab-textColorPrimary.Mui-selected {
         color: $tabs-font-color;
         text-transform: none;
-}
+    }
     .MuiTab-root {
         text-transform: none;
     }
@@ -14,8 +14,7 @@ $tabs-font-color: #39A3FA;
     width: 50%;
 }
 
-.MuiPaper-root {
-    .MuiPaper-elevation1 {
-        height: 100%;
-    }
+.popup-content.MuiPaper-root {
+    height: 100%;
+    padding: 20px 60px;
 }
