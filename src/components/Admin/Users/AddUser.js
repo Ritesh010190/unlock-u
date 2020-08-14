@@ -260,6 +260,7 @@ export const AddUser = (props) => {
 															vertical: "top",
 															horizontal: "left"
 														},
+														PopoverClasses: { paper: 'okr-drawer-dropdown' },
 														getContentAnchorEl: null
 													}}
 												>
@@ -291,6 +292,7 @@ export const AddUser = (props) => {
 															vertical: "top",
 															horizontal: "left"
 														},
+														PopoverClasses: { paper: 'okr-drawer-dropdown' },
 														getContentAnchorEl: null,
 													}}
 												>
