@@ -62,6 +62,7 @@ export default function CreateOrganization(props) {
 							cycleDurationId,
 							isPrivate,
 							leaderName,
+							logoName,
 						} = response.data.entity;
 						setOrgData({
 							organisationName,
@@ -71,6 +72,7 @@ export default function CreateOrganization(props) {
 							cycleDuration: cycleDurationId,
 							isPrivate,
 							leaderName,
+							logoName,
 						});
 					}
 				})

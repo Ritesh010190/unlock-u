@@ -8,7 +8,6 @@ const OrganizationChart = (props) => {
 	const { dataSource, handleDeleteOrganization } = props;
 
 	const MyNode = ({ nodeData, handleToggle }) => {
-		console.log(nodeData);
 		return (
 			<div>
 				<Card className='org-node-card'>
