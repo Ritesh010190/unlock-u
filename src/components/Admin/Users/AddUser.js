@@ -276,7 +276,6 @@ export const AddUser = (props) => {
 											<FormControl className="org-select" style={{ width: '100%' }}>
 												<InputLabel id="org-select-label">Organization</InputLabel>
 												<Select
-													className="organization-lists"
 													labelId="org-select-label"
 													id="org-select"
 													value={formData.organizationId}
@@ -293,7 +292,6 @@ export const AddUser = (props) => {
 															horizontal: "left"
 														},
 														getContentAnchorEl: null,
-														className: 'organization-lists'
 													}}
 												>
 													{
@@ -340,14 +338,16 @@ export const AddUser = (props) => {
 					</div>
 				</div>
 			</Drawer>
-			{modalOpen && (
-				<AlertDialog
-					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalOpen}
-				/>
-			)}
-		</Fragment>
+			{
+				modalOpen && (
+					<AlertDialog
+						module='myGoal'
+						message={'You have unsaved items. Are you sure you want cancel it?'}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalOpen}
+					/>
+				)
+			}
+		</Fragment >
 	);
 };
