@@ -24,57 +24,63 @@ import { setLocalStorageItem, getLocalStorageItem } from '../../services/Storage
 import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
-import { getFullName } from '../../config/utils';
+import { getFullName, isModulePermission } from '../../config/utils';
 
 const OkrItemLists = (props) => {
 	return (
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
-				<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
-					<ListItemAvatar>
-						<AlignObjectives />
-					</ListItemAvatar>
-					<ListItemText
-						primary='Align to Objectives'
-						secondary={
-							<Fragment>
-								<Typography component='span' variant='body2' color='textPrimary'>
-									Align to Objectives
-								</Typography>
-							</Fragment>
-						}
-					/>
-				</ListItem>
-				<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
-					<ListItemAvatar>
-						<CreateObjective />
-					</ListItemAvatar>
-					<ListItemText
-						primary='Create New Objective'
-						secondary={
-							<Fragment>
-								<Typography component='span' variant='body2' color='textPrimary'>
-									Create New Objective
-								</Typography>
-							</Fragment>
-						}
-					/>
-				</ListItem>
-				<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
-					<ListItemAvatar>
-						<ImportPreviousObjective />
-					</ListItemAvatar>
-					<ListItemText
-						primary='Import Previous Objectives'
-						secondary={
-							<Fragment>
-								<Typography component='span' variant='body2' color='textPrimary'>
-									Import Previous Objectives
-								</Typography>
-							</Fragment>
-						}
-					/>
-				</ListItem>
+				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
+					<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
+						<ListItemAvatar>
+							<AlignObjectives />
+						</ListItemAvatar>
+						<ListItemText
+							primary='Align to Objectives'
+							secondary={
+								<Fragment>
+									<Typography component='span' variant='body2' color='textPrimary'>
+										Align to Objectives
+									</Typography>
+								</Fragment>
+							}
+						/>
+					</ListItem>
+				)}
+				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
+					<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
+						<ListItemAvatar>
+							<CreateObjective />
+						</ListItemAvatar>
+						<ListItemText
+							primary='Create New Objective'
+							secondary={
+								<Fragment>
+									<Typography component='span' variant='body2' color='textPrimary'>
+										Create New Objective
+									</Typography>
+								</Fragment>
+							}
+						/>
+					</ListItem>
+				)}
+				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && (
+					<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
+						<ListItemAvatar>
+							<ImportPreviousObjective />
+						</ListItemAvatar>
+						<ListItemText
+							primary='Import Previous Objectives'
+							secondary={
+								<Fragment>
+									<Typography component='span' variant='body2' color='textPrimary'>
+										Import Previous Objectives
+									</Typography>
+								</Fragment>
+							}
+						/>
+					</ListItem>
+				)}
 			</List>
 		</ClickAwayListener>
 	);
@@ -118,9 +124,11 @@ export default function MyGoalHead(props) {
 	};
 
 	const openDrawer = (e, type) => {
-		const maxGoalObjectiveId = listOkrResult
-			? Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0)
-			: 0;
+		let maxGoalObjectiveId = 0;
+		if (listOkrResult.myGoalOkrResponses) {
+			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0);
+		}
+
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		closePopup();
 		props.updateStatus();

@@ -11,6 +11,8 @@ import { searchEmployee, searchCompleted, searchFailed } from '../../action/sear
 import { logoutAction } from '../../action/signin';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../action/common';
 import { getObjectiveList, resetOkr } from '../../action/myGoal';
+import { getOrganization } from '../../action/organization';
+
 import {
 	redirectToFeedback,
 	resetFeedback,
@@ -82,6 +84,7 @@ const mapDispatchToProps = (dispatch) =>
 			commentFeedback,
 			fetchFeedback,
 			resetOkr,
+			getOrganization,
 		},
 		dispatch
 	);

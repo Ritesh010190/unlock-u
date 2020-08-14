@@ -11,7 +11,7 @@ import {
 	DialogContent,
 	DialogContentText,
 } from '@material-ui/core';
-import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
+import { getQuarterStartEnd, getMonthDate, isModulePermission } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
@@ -138,7 +138,7 @@ export default function MyGoal(props) {
 			props.resetOkr();
 			setMyGoalList([]);
 		};
-	}, [props.history.location]);
+	}, [props.history.location, cycleId]);
 
 	const [myGoalList, setMyGoalList] = useState([]);
 	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
@@ -654,7 +654,7 @@ export default function MyGoal(props) {
 													okr={okr}
 													contributors={okr.contributors}
 												/>
-												{!currentUser && (
+												{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
 													<Button
 														className='add-btn2'
 														onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
@@ -702,7 +702,7 @@ export default function MyGoal(props) {
 												<ListItem className='okr-col2'>
 													<div className='contributors'>
 														<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
-														{!currentUser && (
+														{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
 															<Button
 																className='add-btn2'
 																onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}

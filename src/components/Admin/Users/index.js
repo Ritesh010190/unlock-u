@@ -71,6 +71,7 @@ export default function Users(props) {
 				createUser: false,
 				editUser: false,
 			});
+			setSearchTextArray([]);
 		}
 	};
 
@@ -113,6 +114,7 @@ export default function Users(props) {
 	const [pageIndex, setPage] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
 	const handleChangePage = (event, newPage) => {
+		newPage = newPage+1;
 		setPage(newPage);
 		fetchUsers(searchTextArray, newPage, pageSize);
 	};
@@ -311,8 +313,8 @@ export default function Users(props) {
 						<TablePagination
 							component="div"
 							className="user-list-pagination"
-							count={props.listUsersResult.totalPages}
-							page={pageIndex}
+							count={props.listUsersResult.totalRecords}
+							page={pageIndex > 1 ? (pageIndex -1) : 0}
 							onChangePage={handleChangePage}
 							rowsPerPage={pageSize}
 							onChangeRowsPerPage={handleChangeRowsPerPage}
