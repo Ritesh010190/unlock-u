@@ -11,13 +11,15 @@ const Profile = ({ open, setProfileOpen }) => {
 				<Tabs
 					value={value}
 					onChange={(e, value) => setValue(value)}
-					indicatorColor='secondary'
+					TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 					textColor='primary'
+					className='profile-tabs'
 					centered
 				>
-					<Tab label='UpdateProfile' />
+					<Tab label='Update Profile' />
 					<Tab label='Change Password' />
 				</Tabs>
+				<div>{value === 0 ? <p>Update profile tab</p> : <p>Change password tab</p>}</div>
 			</Paper>
 		</Drawer>
 	);

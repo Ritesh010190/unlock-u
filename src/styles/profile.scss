@@ -1,2 +1,21 @@
-.profile-drawer {
+$tabs-font-color: #39A3FA;
+
+.profile-tabs {
+    .MuiTab-textColorPrimary.Mui-selected {
+        color: $tabs-font-color;
+        text-transform: none;
+}
+    .MuiTab-root {
+        text-transform: none;
+    }
+}
+
+.MuiDrawer-paper {
+    width: 50%;
+}
+
+.MuiPaper-root {
+    .MuiPaper-elevation1 {
+        height: 100%;
+    }
 }
