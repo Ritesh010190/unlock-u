@@ -40,6 +40,7 @@ export default function CreateOrganization(props) {
 		leaderId: 0,
 		leaderName: '',
 		logoName: '',
+		organisationLogo: '',
 	};
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState(defaultValue);
@@ -62,6 +63,7 @@ export default function CreateOrganization(props) {
 							cycleDurationId,
 							isPrivate,
 							leaderName,
+							logoName,
 						} = response.data.entity;
 						setOrgData({
 							organisationName,
@@ -71,6 +73,7 @@ export default function CreateOrganization(props) {
 							cycleDuration: cycleDurationId,
 							isPrivate,
 							leaderName,
+							logoName,
 						});
 					}
 				})
@@ -232,7 +235,7 @@ export default function CreateOrganization(props) {
 			setFormError({ fileType: true });
 		} else {
 			setFormError({});
-			setOrgData({ ...orgData, imagePath: file, logoName: file.name });
+			setOrgData({ ...orgData, imagePath: file, logoName: file.name, organisationLogo: file });
 		}
 	};
 
@@ -245,7 +248,7 @@ export default function CreateOrganization(props) {
 	const removeLogo = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setOrgData({ ...orgData, imagePath: null, logoName: '' });
+		setOrgData({ ...orgData, imagePath: null, logoName: '', organisationLogo: '' });
 	};
 
 	return (

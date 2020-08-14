@@ -28,7 +28,7 @@ export const AddRole = (props) => {
 	const staticData = {
 		roleName: "",
 		roleDescription: "",
-		status: false,
+		status: true,
 		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
 		selectedUser: []
 	};
@@ -222,11 +222,11 @@ export const AddRole = (props) => {
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
 											<Typography>Status</Typography>
 											<List component="ul">
-												<ListItem>Active</ListItem>
+												<ListItem>Inactive</ListItem>
 												<ListItem>
 													<Switch checked={formData.status} onChange={handleSwitch} />
 												</ListItem>
-												<ListItem>Inactive</ListItem>
+												<ListItem>Active</ListItem>
 											</List>
 										</FormControl>
 										<div className='okr-form-action'>
