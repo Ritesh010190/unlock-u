@@ -274,6 +274,7 @@ export const AddUser = (props) => {
 															vertical: 'top',
 															horizontal: 'left',
 														},
+														PopoverClasses: { paper: 'okr-drawer-dropdown' },
 														getContentAnchorEl: null,
 													}}
 												>
@@ -285,7 +286,7 @@ export const AddUser = (props) => {
 										</div>
 
 										<div className='users-fields'>
-											<FormControl className='users-fields-col2 role-name'>
+											<FormControl className='org-select' style={{ width: '100%' }}>
 												<InputLabel id='org-select-label'>Organization</InputLabel>
 												<Select
 													labelId='org-select-label'
@@ -304,6 +305,7 @@ export const AddUser = (props) => {
 															vertical: 'top',
 															horizontal: 'left',
 														},
+														PopoverClasses: { paper: 'okr-drawer-dropdown' },
 														getContentAnchorEl: null,
 													}}
 												>
