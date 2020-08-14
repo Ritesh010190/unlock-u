@@ -97,7 +97,7 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
-			{profileOpen && <Profile open={profileOpen} />}
+			{profileOpen && <Profile setProfileOpen={setProfileOpen} open={profileOpen} />}
 		</div>
 	);
 }
