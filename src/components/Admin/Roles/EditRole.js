@@ -244,19 +244,14 @@ export const EditRole = (props) => {
 										<div className='okr-form-action'>
 											<Button
 												disabled={props.editRolesStatus === 'pending'}
-												className='submitBtn btn1'
-												color='primary'
-												onClick={(e) => submitRequest(e, 1)}
-											>
-												{'Save & Add Another'}
-											</Button>
-											<Button
-												disabled={props.editRolesStatus === 'pending'}
 												className='btn5'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{'Save & Exit'}
+											</Button>
+											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
+												{'Cancel'}
 											</Button>
 										</div>
 										<div className="okr-form-notes">
