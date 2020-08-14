@@ -54,7 +54,7 @@ export default function Organizations(props) {
 				<AddUser
 					handleDrawerClose={closeDrawer}
 					openDrawer={openDrawer}
-					{...props}
+					{...drawerProps}
 					organizationList={organizationList}
 					roleList={props.listMasterDataResult.roleMasterDetails}
 					{...props}
