@@ -124,9 +124,11 @@ export default function MyGoalHead(props) {
 	};
 
 	const openDrawer = (e, type) => {
-		const maxGoalObjectiveId = listOkrResult
-			? Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0)
-			: 0;
+		let maxGoalObjectiveId = 0;
+		if (listOkrResult.myGoalOkrResponses) {
+			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0);
+		}
+
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		closePopup();
 		props.updateStatus();
