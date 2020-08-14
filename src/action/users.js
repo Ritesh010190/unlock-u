@@ -119,7 +119,7 @@ export const editUsers = (data) => {
 				if (response.data.status === 200) {
 					dispatch(editUsersCompleted(response.data));
 				} else {
-					dispatch(editUsersFailed('failed'));
+					dispatch(editUsersFailed(response.data));
 				}
 			})
 			.catch(() => {
