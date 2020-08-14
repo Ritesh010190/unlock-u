@@ -71,6 +71,7 @@ export default function Users(props) {
 				createUser: false,
 				editUser: false,
 			});
+			setSearchTextArray([]);
 		}
 	};
 
