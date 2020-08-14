@@ -102,19 +102,20 @@ export default function OrganizationList(props) {
 
 	return (
 		<Fragment>
-			<OrgHeader
-				{...props}
-				drawerProps={props.drawerProps}
-				openDrawer={props.openDrawer}
-				filterSearchValue={filterSearchValue}
-			/>
+			{orgData && orgData.length > 0 && (
+				<OrgHeader
+					{...props}
+					drawerProps={props.drawerProps}
+					openDrawer={props.openDrawer}
+					filterSearchValue={filterSearchValue}
+				/>
+			)}
 			<OrganizationChart
 				handleDeleteOrganization={handleDeleteOrganization}
 				dataSource={orgData}
 				closeSlider={props.closeDrawer}
 				openDrawer={props.openDrawer}
 			/>
-			;
 			{modalProps.open && (
 				<AlertDialog
 					module='organization'
