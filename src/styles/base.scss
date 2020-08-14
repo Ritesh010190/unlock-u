@@ -473,6 +473,26 @@ body {
             }
         }
     }
+    .okr-drawer-dropdown{
+        box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+        @include border-radius(6px);
+        max-height: 20em;
+        overflow-y: auto;
+        .MuiMenu-list{
+            padding:0;
+            .MuiListItem-root{
+                height:2.875em;
+                border-bottom: 1px solid $color2Light3;
+                &:hover{
+                    background-color: $color1Light1;
+                }
+                &.Mui-selected{
+                    background-color: $color1Light1;
+                    color:$color1;
+                }
+            }            
+        }        
+    }
 }
 
 .wrapper {
@@ -494,7 +514,7 @@ body {
 .top-heading-area {
     padding-bottom: 1.5em;
 }
-
+.okr-drawer-dropdown,
 #async-pagination,
 #custom-scroll {
     &::-webkit-scrollbar-track {
@@ -990,3 +1010,4 @@ z-index: 9999 !important;
       }
     }
 }
+

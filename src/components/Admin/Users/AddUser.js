@@ -224,7 +224,7 @@ export const AddUser = (props) => {
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={isFormSubmit && ( formData.emailId === '' || !isValidEmail(formData.emailId))}
+												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={(isFormSubmit && !isValidEmail(formData.emailId)) ? 'Email Id is not valid' : (isFormSubmit && formData.emailId === '') ? 'Please enter Email Id' : ''}
 											/>
 										</div>
@@ -260,6 +260,7 @@ export const AddUser = (props) => {
 															vertical: "top",
 															horizontal: "left"
 														},
+														PopoverClasses: { paper: 'okr-drawer-dropdown' },
 														getContentAnchorEl: null
 													}}
 												>
@@ -273,7 +274,7 @@ export const AddUser = (props) => {
 										</div>
 
 										<div className='users-fields'>
-											<FormControl className="users-fields-col2 role-name">
+											<FormControl className="org-select" style={{ width: '100%' }}>
 												<InputLabel id="org-select-label">Organization</InputLabel>
 												<Select
 													labelId="org-select-label"
@@ -291,7 +292,8 @@ export const AddUser = (props) => {
 															vertical: "top",
 															horizontal: "left"
 														},
-														getContentAnchorEl: null
+														PopoverClasses: { paper: 'okr-drawer-dropdown' },
+														getContentAnchorEl: null,
 													}}
 												>
 													{
@@ -338,14 +340,16 @@ export const AddUser = (props) => {
 					</div>
 				</div>
 			</Drawer>
-			{modalOpen && (
-				<AlertDialog
-					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalOpen}
-				/>
-			)}
-		</Fragment>
+			{
+				modalOpen && (
+					<AlertDialog
+						module='myGoal'
+						message={'You have unsaved items. Are you sure you want cancel it?'}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalOpen}
+					/>
+				)
+			}
+		</Fragment >
 	);
 };
