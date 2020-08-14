@@ -224,7 +224,7 @@ export const AddUser = (props) => {
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={isFormSubmit && ( formData.emailId === '' || !isValidEmail(formData.emailId))}
+												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={(isFormSubmit && !isValidEmail(formData.emailId)) ? 'Email Id is not valid' : (isFormSubmit && formData.emailId === '') ? 'Please enter Email Id' : ''}
 											/>
 										</div>
@@ -273,9 +273,10 @@ export const AddUser = (props) => {
 										</div>
 
 										<div className='users-fields'>
-											<FormControl className="users-fields-col2 role-name">
+											<FormControl className="org-select" style={{ width: '100%' }}>
 												<InputLabel id="org-select-label">Organization</InputLabel>
 												<Select
+													className="organization-lists"
 													labelId="org-select-label"
 													id="org-select"
 													value={formData.organizationId}
@@ -291,7 +292,8 @@ export const AddUser = (props) => {
 															vertical: "top",
 															horizontal: "left"
 														},
-														getContentAnchorEl: null
+														getContentAnchorEl: null,
+														className: 'organization-lists'
 													}}
 												>
 													{
