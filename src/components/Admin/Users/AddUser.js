@@ -106,7 +106,7 @@ export const AddUser = (props) => {
 	};
 
 	useEffect(() => {
-		if (addUsersStatus === 'success' || addUsersStatus === 'error') {
+		if (addUsersStatus === 'success') {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addUsersStatus);
@@ -120,14 +120,14 @@ export const AddUser = (props) => {
 			} else {
 				updateStatus();
 			}
-
-			if (addUsersStatus === 'error') {
-				//==== show server message ====//
-				const responseAPI = addUsersError;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-			}
+		} else if (addUsersStatus === 'error') {
+			setLoader(false);
+			//==== show server message ====//
+			const responseAPI = addUsersError;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+			updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addUsersStatus]);

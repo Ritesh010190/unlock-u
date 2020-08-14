@@ -121,9 +121,7 @@ export const AddRole = (props) => {
 	};
 
 	useEffect(() => {
-		if (addRolesStatus === 'success' || addRolesStatus === 'error') {
-
-			console.log('addRolesStatus', addRolesStatus)
+		if (addRolesStatus === 'success') {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addRolesStatus);
@@ -137,14 +135,14 @@ export const AddRole = (props) => {
 			} else {
 				updateStatus();
 			}
-
-			if (addRolesStatus === 'error') {
-				//==== show server message ====//
-				const responseAPI = addRolesError;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-			}
+		} else if (addRolesStatus === 'error') {
+			setLoader(false);
+			//==== show server message ====//
+			const responseAPI = addRolesError;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+			updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addRolesStatus]);
