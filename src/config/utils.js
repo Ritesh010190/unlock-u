@@ -206,7 +206,7 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 			const menuPermission = havePermission.permissions.find(
 				(item) => item.permissionName === permissionName && havePermission.moduleId === moduleId
 			);
-			return menuPermission ? true : false;
+			return menuPermission ? menuPermission.status : false;
 		} else {
 			return false;
 		}
