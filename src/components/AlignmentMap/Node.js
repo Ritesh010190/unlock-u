@@ -21,7 +21,7 @@ import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 import Feedback from '../Feedback';
 import { getLocalStorageItem } from '../../services/StorageService';
-
+import KeyCards from './KeyCards';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -58,13 +58,16 @@ const useStyles = makeStyles((theme) => ({
 	},
 }));
 
-const MyNode = ({ nodeData, alignResult, resetFeedback, handleDeleteObjective, openAddKeyResult }) => {
+const MyNode = ({
+	nodeData,
+	alignResult,
+	resetFeedback,
+	handleDeleteObjective,
+	openAddKeyResult,
+	handleChange,
+	checked,
+}) => {
 	const classes = useStyles();
-	const [checked, setChecked] = useState(false);
-
-	const handleChange = () => {
-		setChecked((prev) => !prev);
-	};
 
 	return (
 		<div>
@@ -113,7 +116,11 @@ const MyNode = ({ nodeData, alignResult, resetFeedback, handleDeleteObjective, o
 					</CardContent>
 					<CardActions>
 						<div className={'card_main' + nodeData.goalObjectiveId}>
-							<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
+							<Button
+								variant='contained'
+								className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+								onClick={() => handleChange(nodeData, classes)}
+							>
 								{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
 							</Button>
 						</div>

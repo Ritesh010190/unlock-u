@@ -5,7 +5,8 @@ import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
 import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
-import LineTo from 'react-lineto';
+import LineTo, { SteppedLineTo } from 'react-lineto';
+import KeyCards from '../../AlignmentMap/KeyCards';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -58,6 +59,8 @@ const ChartContainer = forwardRef(
 			resetFeedback,
 			handleDeleteObjective,
 			openAddKeyResult,
+			handleChange,
+			checked,
 		},
 		ref
 	) => {
@@ -271,9 +274,11 @@ const ChartContainer = forwardRef(
 															resetFeedback={resetFeedback}
 															handleDeleteObjective={handleDeleteObjective}
 															openAddKeyResult={openAddKeyResult}
+															handleChange={handleChange}
+															checked={checked}
 														/>
 														{
-															<LineTo
+															<SteppedLineTo
 																from={'child_2' + item.goalObjectiveId}
 																to={'parent_1' + node.goalObjectiveId}
 																delay={true}
@@ -311,11 +316,14 @@ const ChartContainer = forwardRef(
 										resetFeedback={resetFeedback}
 										handleDeleteObjective={handleDeleteObjective}
 										openAddKeyResult={openAddKeyResult}
+										handleChange={handleChange}
+										checked={checked}
 									/>
 								</ul>
 							</div>
 						))}
 					</div>
+					{checked.isOpen && <KeyCards nodeData={checked.nodeData} classes={checked.classes} />}
 					{open && (
 						<AlignmentMenu
 							open={open}

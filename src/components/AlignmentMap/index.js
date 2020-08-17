@@ -1,17 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from 'react';
-import Chart from '../Chart/Alignment/ChartContainer';
-import MyNode from './Node';
-import '../../styles/mygoal.scss';
-import '../../styles/alignment.scss';
 import { useSnackbar } from 'notistack';
-import { ListItemText, ListItem, List, Link, Typography, Button } from '@material-ui/core';
+import { ListItemText, ListItem, List, Typography, Button } from '@material-ui/core';
 import { AddIconWhite, DownloadIcon } from '../../config/svg/MyGoalSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
 import { AddObjective } from '../MyGoal/AddObjective';
+import Chart from '../Chart/Alignment/';
+import MyNode from './Node';
+import '../../styles/mygoal.scss';
+import '../../styles/alignment.scss';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -55,12 +55,11 @@ export default function AlignmentMap(props) {
 		//	console.log(arr, current, child);
 
 		const list = arr.map((item) => {
+			console.log(item);
 			if (item.isAssigned && item.contributors.length > 0) {
 				item.isChild = true;
-				item.isParent = false;
 			}
-			if (!item.isAssigned && item.importedId !== 0) {
-				item.isChild = false;
+			if (item.importedId !== 0) {
 				item.isParent = true;
 			}
 
@@ -72,10 +71,11 @@ export default function AlignmentMap(props) {
 	const getChildOrParent = async (item, type, isExpand) => {
 		console.log(item, type, isExpand);
 		if (!isExpand) {
-			const isAligned = !item.isAssigned;
+			let isAligned = false;
 			let objId = item.goalObjectiveId;
-			if (isAligned) {
+			if (item.importedId !== 0 && type === 'parent') {
 				objId = item.importedId;
+				isAligned = true;
 			}
 			const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
 			const response = await getAlignmentObjectivesList(param);
@@ -84,15 +84,16 @@ export default function AlignmentMap(props) {
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
 						ele.isParent = false;
-					} else if (!ele.isAssigned && ele.importedId !== 0 && ele.employeeId === userDetail.employeeId) {
+					} else if (isAligned && ele.importedId !== 0 && type === 'parent') {
 						ele.isChild = false;
 						ele.isParent = true;
 					}
 					return ele;
 				});
-				if (item.isAssigned) {
+				if (item.isAssigned && type === 'children') {
 					item.children = list;
-				} else if (!item.isAssigned && item.importedId !== 0) {
+				}
+				if (item.importedId !== 0 && type === 'parent') {
 					item.parent = list;
 				}
 				updateAlignmentList(data, item, list);
@@ -188,6 +189,10 @@ export default function AlignmentMap(props) {
 	const handleDrawerClose = (e, status) => {
 		openAddKeyResult(e, false, '', '');
 	};
+	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
+	const handleChange = (nodeData, classes) => {
+		setChecked({ isOpen: !checked.isOpen, nodeData, classes });
+	};
 
 	return (
 		<div className='alignemnt-bg'>
@@ -245,6 +250,8 @@ export default function AlignmentMap(props) {
 					resetFeedback={props.resetFeedback}
 					handleDeleteObjective={handleDeleteObjective}
 					openAddKeyResult={openAddKeyResult}
+					handleChange={handleChange}
+					checked={checked}
 				/>
 			)}
 			{modalProps.open && (

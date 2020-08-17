@@ -6,6 +6,7 @@ import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 
 export default function KeyCards({ nodeData, classes }) {
+	console.log(nodeData);
 	return (
 		<div style={{ marginTop: '70px', display: 'flex' }}>
 			<div style={{ display: 'flex', marginTop: '10px' }}>

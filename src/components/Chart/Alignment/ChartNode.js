@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { dragNodeService, selectNodeService } from './service';
 import './ChartNode.scss';
+import KeyCards from '../../AlignmentMap/KeyCards';
 
 const propTypes = {
 	datasource: PropTypes.object,
@@ -35,6 +36,8 @@ const ChartNode = ({
 	resetFeedback,
 	handleDeleteObjective,
 	openAddKeyResult,
+	handleChange,
+	checked,
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -191,6 +194,8 @@ const ChartNode = ({
 						resetFeedback={resetFeedback}
 						handleDeleteObjective={handleDeleteObjective}
 						openAddKeyResult={openAddKeyResult}
+						handleChange={handleChange}
+						checked={checked}
 					/>
 				)}
 				{collapsible && datasource.isParent && (
@@ -230,6 +235,8 @@ const ChartNode = ({
 							resetFeedback={resetFeedback}
 							handleDeleteObjective={handleDeleteObjective}
 							openAddKeyResult={openAddKeyResult}
+							handleChange={handleChange}
+							checked={checked}
 						/>
 					))}
 				</ul>
