@@ -100,6 +100,8 @@ export const AddRole = (props) => {
 	const checkValidation = () => {
 		if (formData.roleName === '') {
 			return false;
+		} else if (formData.assignUsers.length == 0) {
+			return false;
 		}
 
 		return true;
@@ -179,6 +181,7 @@ export const AddRole = (props) => {
 									<Fragment>
 										<div className='roles-field'>
 											<TextField
+												required
 												className='roles-name'
 												id='obj-name'
 												label='Roles Name'
@@ -201,8 +204,6 @@ export const AddRole = (props) => {
 											placeholder='Type your description here...'
 											value={formData.roleDescription}
 											onChange={(e) => handleChange(e, 'roleDescription')}
-											// error={isFormSubmit && formData.roleDescription === ''}
-											// helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
 											multiline
 											rows={3}
 											fullWidth
@@ -218,9 +219,12 @@ export const AddRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
+											{isFormSubmit && formData.assignUsers.length === 0 &&
+												<span style={{ color: '#f44336'}}>Select Users</span>
+											}
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
-											<Typography>Status</Typography>
+											<Typography>Status <em>*</em></Typography>
 											<List component="ul">
 												<ListItem>Inactive</ListItem>
 												<ListItem>
