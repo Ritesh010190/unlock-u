@@ -174,62 +174,49 @@ const ChartNode = ({
 	};
 
 	return (
-		<li className='oc-hierarchy'>
-			<div
-				ref={node}
-				id={datasource.id}
-				className={nodeClass}
-				draggable={draggable ? 'true' : undefined}
-				onClick={clickNodeHandler}
-				onDragStart={dragstartHandler}
-				onDragOver={dragoverHandler}
-				onDragEnd={dragendHandler}
-				onDrop={dropHandler}
-			>
-				{NodeTemplate && (
-					<NodeTemplate
-						nodeData={datasource}
-						handleToggle={handleToggle}
-						alignResult={alignResult}
-						resetFeedback={resetFeedback}
-						handleDeleteObjective={handleDeleteObjective}
-						openAddKeyResult={openAddKeyResult}
-						handleChange={handleChange}
-						checked={checked}
-					/>
+		<Fragment>
+			<li className='oc-hierarchy'>
+				{datasource.parent && datasource.parent.length > 0 && (
+					<div style={{ display: 'flex', flexDirection: 'column-reverse' }}>
+						{datasource.parent.map((node) => (
+							<ul>
+								<ChartNode
+									datasource={node}
+									NodeTemplate={NodeTemplate}
+									id={node.employeeId}
+									key={node.id}
+									className={'parent_1' + node.goalObjectiveId}
+									draggable={draggable}
+									collapsible={collapsible}
+									multipleSelect={multipleSelect}
+									changeHierarchy={changeHierarchy}
+									onClickNode={onClickNode}
+									handleToggle={handleToggle}
+									alignResult={alignResult}
+									resetFeedback={resetFeedback}
+									handleDeleteObjective={handleDeleteObjective}
+									openAddKeyResult={openAddKeyResult}
+									handleChange={handleChange}
+									checked={checked}
+								/>
+							</ul>
+						))}
+					</div>
 				)}
-				{collapsible && datasource.isParent && (
-					<i
-						className={`oc-edge verticalEdge topEdge oci ${
-							topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-up'
-						}`}
-						onClick={(e) => topEdgeClickHandler(e, datasource)}
-					/>
-				)}
-				{collapsible && datasource.isChild && (
-					<i
-						className={`oc-edge verticalEdge bottomEdge oci ${
-							bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-down'
-						}`}
-						onClick={(e) => bottomEdgeClickHandler(e, datasource)}
-					/>
-				)}
-			</div>
-			{datasource.children && datasource.children.length > 0 && (
-				<ul className={isChildrenCollapsed ? 'hidden' : ''}>
-					{datasource.children.map((node) => (
-						<ChartNode
-							datasource={node}
-							NodeTemplate={NodeTemplate}
-							id={node.id}
-							key={node.id}
-							draggable={draggable}
-							collapsible={collapsible}
-							multipleSelect={multipleSelect}
-							changeHierarchy={changeHierarchy}
-							onClickNode={onClickNode}
-							childrenCollapsed={childrenCollapsed}
-							getChildOrParent={getChildOrParent}
+				<div
+					ref={node}
+					id={datasource.id}
+					className={nodeClass}
+					draggable={draggable ? 'true' : undefined}
+					onClick={clickNodeHandler}
+					onDragStart={dragstartHandler}
+					onDragOver={dragoverHandler}
+					onDragEnd={dragendHandler}
+					onDrop={dropHandler}
+				>
+					{NodeTemplate && (
+						<NodeTemplate
+							nodeData={datasource}
 							handleToggle={handleToggle}
 							alignResult={alignResult}
 							resetFeedback={resetFeedback}
@@ -238,10 +225,52 @@ const ChartNode = ({
 							handleChange={handleChange}
 							checked={checked}
 						/>
-					))}
-				</ul>
-			)}
-		</li>
+					)}
+					{collapsible && datasource.isParent && (
+						<i
+							className={`oc-edge verticalEdge topEdge oci ${
+								topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-up'
+							}`}
+							onClick={(e) => topEdgeClickHandler(e, datasource)}
+						/>
+					)}
+					{collapsible && datasource.isChild && (
+						<i
+							className={`oc-edge verticalEdge bottomEdge oci ${
+								bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-down'
+							}`}
+							onClick={(e) => bottomEdgeClickHandler(e, datasource)}
+						/>
+					)}
+				</div>
+				{datasource.children && datasource.children.length > 0 && (
+					<ul className={isChildrenCollapsed ? 'hidden' : ''}>
+						{datasource.children.map((node) => (
+							<ChartNode
+								datasource={node}
+								NodeTemplate={NodeTemplate}
+								id={node.id}
+								key={node.id}
+								draggable={draggable}
+								collapsible={collapsible}
+								multipleSelect={multipleSelect}
+								changeHierarchy={changeHierarchy}
+								onClickNode={onClickNode}
+								childrenCollapsed={childrenCollapsed}
+								getChildOrParent={getChildOrParent}
+								handleToggle={handleToggle}
+								alignResult={alignResult}
+								resetFeedback={resetFeedback}
+								handleDeleteObjective={handleDeleteObjective}
+								openAddKeyResult={openAddKeyResult}
+								handleChange={handleChange}
+								checked={checked}
+							/>
+						))}
+					</ul>
+				)}
+			</li>
+		</Fragment>
 	);
 };
 
