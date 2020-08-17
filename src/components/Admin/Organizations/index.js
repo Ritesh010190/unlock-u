@@ -1,10 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
+import { Typography } from '@material-ui/core';
 import OrganizationList from './OrganizationList';
 import CreateOrganization from './CreateOrganization';
 import CreateChild from './CreateChild';
 import { AddUser } from '../Users/AddUser';
 import '../../../styles/organization.scss';
+import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
 
 export default function Organizations(props) {
 	const [drawerProps, setDrawerProps] = useState({ type: '', header: '' });
@@ -36,7 +38,14 @@ export default function Organizations(props) {
 	/* ==== Add Users ==== */
 
 	return (
-		<div className='admin-area'>
+		<Fragment>
+			<div className='welcome-content'>
+				<div align='center'>
+					<OrgnizationImage />
+					<Typography variant='h2'>Itaque earum rerum hic tenetur a sapiente delectus, <br />ut aut reiciendis voluptatibus maiores alias.</Typography>
+					<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
+				</div>
+			</div>
 			<OrganizationList
 				{...props}
 				setDrawerProps={setDrawerProps}
@@ -47,8 +56,8 @@ export default function Organizations(props) {
 			{(drawerProps.createType === 'addOrg' ||
 				drawerProps.createType === 'addParent' ||
 				drawerProps.createType === 'editOrg') && (
-				<CreateOrganization {...props} {...drawerProps} closeSlider={closeDrawer} />
-			)}
+					<CreateOrganization {...props} {...drawerProps} closeSlider={closeDrawer} />
+				)}
 			{drawerProps.createType === 'addChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
 			{drawerProps.createType === 'addUser' && (
 				<AddUser
@@ -60,6 +69,6 @@ export default function Organizations(props) {
 					{...props}
 				/>
 			)}
-		</div>
+		</Fragment>
 	);
 }
