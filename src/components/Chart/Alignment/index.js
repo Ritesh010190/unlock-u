@@ -254,53 +254,6 @@ const ChartContainer = forwardRef(
 					style={{ transform: transform, cursor: cursor }}
 					onClick={clickChartHandler}
 				>
-					<div style={{ display: 'flex' }} className='parent'>
-						{ds.map((item) => (
-							<Fragment>
-								{/** item.parent && item.parent.length > 0 && (
-									<div style={{ display: 'flex' }}>
-										<ul>
-											<Fragment>
-												{item.parent.map((node) => (
-													<Fragment>
-														<ChartNode
-															datasource={node}
-															NodeTemplate={NodeTemplate}
-															id={node.employeeId}
-															key={node.id}
-															className={'parent_1' + node.goalObjectiveId}
-															draggable={draggable}
-															collapsible={collapsible}
-															multipleSelect={multipleSelect}
-															changeHierarchy={changeHierarchy}
-															onClickNode={onClickNode}
-															handleToggle={handleToggle}
-															alignResult={alignResult}
-															resetFeedback={resetFeedback}
-															handleDeleteObjective={handleDeleteObjective}
-															openAddKeyResult={openAddKeyResult}
-															handleChange={handleChange}
-															checked={checked}
-														/>
-														{
-															<LineTo
-																from={'child_2' + item.goalObjectiveId}
-																to={'parent_1' + node.goalObjectiveId}
-																delay={true}
-																zIndex={1}
-																borderWidth={2}
-																borderColor={'#3fa9fff2'}
-															/>
-														}
-													</Fragment>
-												))}
-											</Fragment>
-										</ul>
-									</div>
-								)**/}
-							</Fragment>
-						))}
-					</div>
 					<div style={{ display: 'flex' }}>
 						{ds.map((item) => (
 							<div>

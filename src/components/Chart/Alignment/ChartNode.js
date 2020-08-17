@@ -1,8 +1,6 @@
-import React, { useState, useRef, useEffect, Fragment } from 'react';
+import React, { useState, useRef, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { dragNodeService, selectNodeService } from './service';
 import './ChartNode.scss';
-import KeyCards from '../../AlignmentMap/KeyCards';
 
 const propTypes = {
 	datasource: PropTypes.object,
@@ -48,24 +46,6 @@ const ChartNode = ({
 		.filter((item) => item)
 		.join(' ');
 
-	const addArrows = (e) => {
-		const node = e.target.closest('li');
-		try {
-			const parent = node.parentNode.closest('li');
-			const isAncestorsCollapsed = node && parent ? parent.firstChild.classList.contains('hidden') : undefined;
-
-			setTopEdgeExpanded(!isAncestorsCollapsed);
-			setBottomEdgeExpanded(!isChildrenCollapsed);
-		} catch (e) {
-			console.error(e);
-		}
-	};
-
-	const removeArrows = () => {
-		setTopEdgeExpanded(undefined);
-		setBottomEdgeExpanded(undefined);
-	};
-
 	const toggleAncestors = (actionNode) => {
 		let node = actionNode.parentNode.closest('li');
 		if (!node) return;
@@ -95,7 +75,6 @@ const ChartNode = ({
 		console.log(item, e.target);
 		getChildOrParent(item, 'parent', topEdgeExpanded);
 		setTopEdgeExpanded(!topEdgeExpanded);
-		// toggleAncestors(e.target.closest('.parent'));
 	};
 
 	const bottomEdgeClickHandler = (e, item) => {
@@ -135,44 +114,6 @@ const ChartNode = ({
 		}
 	};
 
-	const filterAllowedDropNodes = (id) => {
-		dragNodeService.sendDragInfo(id);
-	};
-
-	const clickNodeHandler = (event) => {
-		if (onClickNode) {
-			onClickNode(datasource);
-		}
-
-		//	selectNodeService.sendSelectedNodeInfo(datasource.id);
-	};
-
-	const dragstartHandler = (event) => {
-		const copyDS = { ...datasource };
-		delete copyDS.relationship;
-		event.dataTransfer.setData('text/plain', JSON.stringify(copyDS));
-		// highlight all potential drop targets
-		filterAllowedDropNodes(node.current.id);
-	};
-
-	const dragoverHandler = (event) => {
-		// prevent default to allow drop
-		event.preventDefault();
-	};
-
-	const dragendHandler = () => {
-		// reset background of all potential drop targets
-		dragNodeService.clearDragInfo();
-	};
-
-	const dropHandler = (event) => {
-		if (!event.currentTarget.classList.contains('allowedDrop')) {
-			return;
-		}
-		dragNodeService.clearDragInfo();
-		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
-	};
-
 	return (
 		<Fragment>
 			<li className='oc-hierarchy'>
@@ -203,17 +144,7 @@ const ChartNode = ({
 						))}
 					</div>
 				)}
-				<div
-					ref={node}
-					id={datasource.id}
-					className={nodeClass}
-					draggable={draggable ? 'true' : undefined}
-					onClick={clickNodeHandler}
-					onDragStart={dragstartHandler}
-					onDragOver={dragoverHandler}
-					onDragEnd={dragendHandler}
-					onDrop={dropHandler}
-				>
+				<div ref={node} id={datasource.id} className={nodeClass} draggable={draggable ? 'true' : undefined}>
 					{NodeTemplate && (
 						<NodeTemplate
 							nodeData={datasource}
