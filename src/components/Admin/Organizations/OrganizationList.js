@@ -1,14 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useEffect, useState } from 'react';
+import { Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import OrganizationChart from './OrganizationChart';
 import { toTree } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
+import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
 
 export default function OrganizationList(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { getOrgList, history, fetchOrgCompleted, fetchOrgFailed, setDrawerProps, callApi } = props;
+	const { getOrgList, history, fetchOrgCompleted, fetchOrgFailed, setDrawerProps, callApi, showLoader } = props;
 	const [orgData, setOrgData] = useState([]);
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 
@@ -40,6 +42,7 @@ export default function OrganizationList(props) {
 	};
 
 	useEffect(() => {
+		showLoader(true);
 		fetchOrganization();
 	}, [history.location]);
 
@@ -80,10 +83,11 @@ export default function OrganizationList(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const fetchOrganization = () => {
+	const fetchOrganization = (isLoader) => {
 		getOrgList()
 			.then((response) => {
 				if (response.status === 200) {
+					showLoader(false);
 					if (response.data && response.data.entityList) {
 						fetchOrgCompleted(response.data.entityList);
 						const data = [...response.data.entityList];
@@ -93,12 +97,15 @@ export default function OrganizationList(props) {
 						fetchOrgFailed('error');
 					}
 				} else {
+					showLoader(false);
 				}
 			})
 			.catch((error) => {
+				showLoader(false);
 				fetchOrgFailed(error);
 			});
 	};
+	console.log(orgData);
 
 	return (
 		<Fragment>
@@ -108,12 +115,25 @@ export default function OrganizationList(props) {
 				openDrawer={props.openDrawer}
 				filterSearchValue={filterSearchValue}
 			/>
-			<OrganizationChart
-				handleDeleteOrganization={handleDeleteOrganization}
-				dataSource={orgData}
-				closeSlider={props.closeDrawer}
-				openDrawer={props.openDrawer}
-			/>
+			{orgData && orgData.length > 0 ? (
+				<OrganizationChart
+					handleDeleteOrganization={handleDeleteOrganization}
+					dataSource={orgData}
+					closeSlider={props.closeDrawer}
+					openDrawer={props.openDrawer}
+				/>
+			) : (
+				<div className='welcome-content'>
+					<div align='center'>
+						<OrgnizationImage />
+						<Typography variant='h2'>
+							Itaque earum rerum hic tenetur a sapiente delectus, <br />
+							ut aut reiciendis voluptatibus maiores alias.
+						</Typography>
+						<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
+					</div>
+				</div>
+			)}
 			{modalProps.open && (
 				<AlertDialog
 					module='organization'
