@@ -2,7 +2,8 @@
 
 .role-listing-head {
     padding: 0.8em 3%;
-    height: 33.5em;
+    max-height: 33.5em;
+    overflow-y: auto;
 }
 
 .list-main-wrapper {
