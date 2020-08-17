@@ -177,6 +177,7 @@ export const AddUser = (props) => {
 									<Fragment>
 										<div className='users-fields'>
 											<TextField
+												required
 												className='users-fields-col2 first-name'
 												id='first-name'
 												label='First Name'
@@ -191,6 +192,7 @@ export const AddUser = (props) => {
 												helperText={isFormSubmit && formData.firstName === '' ? 'Please enter First Name' : ''}
 											/>
 											<TextField
+												required
 												className='users-fields-col2 last-name'
 												id='last-name'
 												label='Last Name'
@@ -208,6 +210,7 @@ export const AddUser = (props) => {
 
 										<div className='users-fields'>
 											<TextField
+												required
 												className='users-fields-col2 employee-code'
 												id='employee-code'
 												label='Employee Id'
@@ -222,6 +225,7 @@ export const AddUser = (props) => {
 												helperText={isFormSubmit && formData.employeeCode === '' ? 'Please enter Employee Code' : ''}
 											/>
 											<TextField
+												required
 												className='users-fields-col2 email-id'
 												id='email-id'
 												label='Email Id'
@@ -245,6 +249,7 @@ export const AddUser = (props) => {
 
 										<div className='users-fields'>
 											<TextField
+												required
 												className='users-fields-col2 designation'
 												id='designation'
 												label='Designation'
@@ -289,6 +294,7 @@ export const AddUser = (props) => {
 											<FormControl className='org-select' style={{ width: '100%' }}>
 												<InputLabel id='org-select-label'>Organization</InputLabel>
 												<Select
+													required
 													labelId='org-select-label'
 													id='org-select'
 													disabled={currentItem && currentItem.organisationId}

@@ -109,7 +109,7 @@ export default function CreateOrganization(props) {
 			try {
 				setLoader(true);
 				let data = orgData;
-				if (orgData.logoName) {
+				if (orgData.logoName && orgData.logoUploaded) {
 					try {
 						const logoDetails = await uploadLogoHandler();
 						data.imagePath = logoDetails;
@@ -235,7 +235,7 @@ export default function CreateOrganization(props) {
 			setFormError({ fileType: true });
 		} else {
 			setFormError({});
-			setOrgData({ ...orgData, imagePath: file, logoName: file.name, organisationLogo: file });
+			setOrgData({ ...orgData, imagePath: file, logoName: file.name, organisationLogo: file, logoUploaded: true });
 		}
 	};
 
@@ -248,7 +248,7 @@ export default function CreateOrganization(props) {
 	const removeLogo = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
-		setOrgData({ ...orgData, imagePath: null, logoName: '', organisationLogo: '' });
+		setOrgData({ ...orgData, imagePath: null, logoName: '', organisationLogo: '', logoUploaded: false });
 	};
 
 	return (
@@ -309,8 +309,8 @@ export default function CreateOrganization(props) {
 														)}
 													</List>
 												) : (
-														''
-													)}
+													''
+												)}
 											</div>
 											<Typography variant='body2'>Note: File size should below 1mb and .png/.jpg/.svg</Typography>
 											{formError.fileSize && (

@@ -102,14 +102,12 @@ export default function OrganizationList(props) {
 
 	return (
 		<Fragment>
-			{orgData && orgData.length > 0 && (
-				<OrgHeader
-					{...props}
-					drawerProps={props.drawerProps}
-					openDrawer={props.openDrawer}
-					filterSearchValue={filterSearchValue}
-				/>
-			)}
+			<OrgHeader
+				{...props}
+				drawerProps={props.drawerProps}
+				openDrawer={props.openDrawer}
+				filterSearchValue={filterSearchValue}
+			/>
 			<OrganizationChart
 				handleDeleteOrganization={handleDeleteOrganization}
 				dataSource={orgData}
