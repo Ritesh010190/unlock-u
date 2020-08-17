@@ -16,16 +16,6 @@ export default function OrgHeader(props) {
 		}
 	};
 
-	/** get class based on organization data length */
-	const getClass = () => {
-		if (props.listOrgResult && props.listOrgResult.length > 0) {
-			return 'global-header';
-		} else if (props.listOrgSuccess) {
-			return 'no-data-header';
-		}
-		return '';
-	};
-
 	return (
 		<Fragment>
 			<div className='global-header'>

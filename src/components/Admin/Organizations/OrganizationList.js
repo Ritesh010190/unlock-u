@@ -42,6 +42,7 @@ export default function OrganizationList(props) {
 	};
 
 	useEffect(() => {
+		showLoader(true);
 		fetchOrganization();
 	}, [history.location]);
 
@@ -82,8 +83,7 @@ export default function OrganizationList(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const fetchOrganization = () => {
-		showLoader(true);
+	const fetchOrganization = (isLoader) => {
 		getOrgList()
 			.then((response) => {
 				if (response.status === 200) {
