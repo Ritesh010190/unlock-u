@@ -11,6 +11,7 @@ import {
 	DialogContent,
 	DialogContentText,
 } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 import { getQuarterStartEnd, getMonthDate, isModulePermission } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
@@ -45,7 +46,7 @@ export default function MyGoal(props) {
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
+	const history = useHistory();
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -138,7 +139,7 @@ export default function MyGoal(props) {
 			props.resetOkr();
 			setMyGoalList([]);
 		};
-	}, [props.history.location, cycleId]);
+	}, [history.location]);
 
 	const [myGoalList, setMyGoalList] = useState([]);
 	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter

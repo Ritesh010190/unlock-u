@@ -1,64 +1,60 @@
 import React, { Fragment, useRef, useEffect, useState } from 'react';
-import {
-	Button,
-	Typography,
-	InputBase,
-	List,
-	ListItem,
-	Link
-} from '@material-ui/core';
-import {
-	DownloadIcon,
-	SearchIcon,
-	AddIconWhite
-} from '../../../config/svg/MyGoalSvg';
+import { Button, Typography, InputBase, List, ListItem, Link } from '@material-ui/core';
+import { DownloadIcon, SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
 import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 
 export default function MyUserHead(props) {
-	const { openDrawer, handleDrawerClose, drawer, userDetail, deleteSelectedUser,
-		organizationList, roleList, searchTextArray, handleSearch, clearSearch } = props;
+	const {
+		openDrawer,
+		handleDrawerClose,
+		drawer,
+		userDetail,
+		deleteSelectedUser,
+		organizationList,
+		roleList,
+		searchTextArray,
+		handleSearch,
+		clearSearch,
+	} = props;
 
 	const [activeInput, setActiveInput] = useState(false);
 	const handleSearchIcon = () => {
 		let newState = activeInput ? false : true;
-		console.log('newState', newState);
 		setActiveInput(newState);
-	}
+	};
 	const [searchValue, setSearchValue] = useState('');
 	const handleChange = (e) => {
 		setSearchValue(e.target.value);
-	}
+	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
-			handleSearch(e.target.value)
+			handleSearch(e.target.value);
 			setSearchValue('');
 		}
-	}
+	};
 
 	return (
 		<Fragment>
-			<div className="global-header">
+			<div className='global-header'>
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
 							<Typography variant='h2'>Users</Typography>
 						</div>
-						<div className='global-head-link'>
-
-						</div>
+						<div className='global-head-link'></div>
 					</Fragment>
 				</div>
-				<div className="user-head-action">
+				<div className='user-head-action'>
 					<div className='global-head-action'>
-						<div className="search-btn">
-							<div className="search-icon" onClick={handleSearchIcon}>
-								<SearchIcon/>
+						<div className='search-btn'>
+							<div className='search-icon' onClick={handleSearchIcon}>
+								<SearchIcon />
 							</div>
 							<InputBase
 								className={activeInput ? 'activeInput' : ''}
-								placeholder="Search…"
+								placeholder='Search…'
 								value={searchValue}
 								onChange={(e) => handleChange(e)}
 								onKeyDown={(e) => searchClicked(e)}
@@ -72,13 +68,15 @@ export default function MyUserHead(props) {
 							<AddIconWhite />
 						</Button>
 					</div>
-					{ searchTextArray && searchTextArray.length > 0 &&
+					{searchTextArray && searchTextArray.length > 0 && (
 						<div className='contributors-chip'>
 							<List>
-								{ searchTextArray.map((user, idx) => (
+								{searchTextArray.map((user, idx) => (
 									<ListItem key={`filter${idx}`}>
 										<Typography>{user}</Typography>
-										<Button className='cancel-btn' onClick={() => clearSearch(user)}><CancelIcon /></Button>
+										<Button className='cancel-btn' onClick={() => clearSearch(user)}>
+											<CancelIcon />
+										</Button>
 									</ListItem>
 								))}
 								<ListItem className='clear-all'>
@@ -86,7 +84,7 @@ export default function MyUserHead(props) {
 								</ListItem>
 							</List>
 						</div>
-					}
+					)}
 				</div>
 			</div>
 			{drawer.createUser && (

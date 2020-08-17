@@ -52,8 +52,6 @@ export default function AlignmentMap(props) {
 	}, [alignResult]);
 
 	const updateAlignmentList = (arr, current, child) => {
-		//	console.log(arr, current, child);
-
 		const list = arr.map((item) => {
 			console.log(item);
 			if (item.isAssigned && item.contributors.length > 0) {

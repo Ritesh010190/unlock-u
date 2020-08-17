@@ -225,6 +225,17 @@ body {
             }
         }
     }
+    .MuiCheckbox-colorSecondary{
+        &.Mui-checked{
+            color: #39a3fa;
+            &:hover {
+                background-color: rgba(57,163,250,0.04);
+            }
+        }
+        &:hover {
+            background-color: rgba(57,163,250,0.04);
+        }
+    }
     .MuiPaper-root{
         color: $color3;
     }
@@ -973,7 +984,7 @@ z-index: 9999 !important;
             display:none;
         }
         li{
-            padding:0;
+            padding:0.15em 0.25em 0.15em 2px;
             background: #F1F2F4;
             width: auto;
             border-radius: 40px;
@@ -984,14 +995,32 @@ z-index: 9999 !important;
                 display:none;
             }
             .MuiAvatar-root{
-                margin:2px 0.5em 2px 2px;
+                margin:2px 0;
                 width: 30px;
                 height: 30px;
             }
+            .MuiTypography-body1{
+                padding-left:0.5em;
+            }
             button{
                 min-width:auto;
+                padding:0.25em;
+                border-radius:100%;
                 &:hover{
                     background: none;
+                }
+            }
+            &.clear-all{
+                padding: 0.25em 0.75em;
+                background: #ffffff;
+                width: auto;
+                @include border-radius(40px);
+                overflow: hidden;
+                margin: 0 0 0.5em 0.5em;
+                @include flex;
+                a{
+                    color: #39a3fa;
+                    text-decoration: none;
                 }
             }
         }
