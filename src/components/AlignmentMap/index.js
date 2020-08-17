@@ -29,7 +29,7 @@ export default function AlignmentMap(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
-		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}`;
 		getAlignmentList(data);
 		return () => {
 			removeLocalStorageItem('currentUser');

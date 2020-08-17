@@ -257,7 +257,7 @@ const ChartContainer = forwardRef(
 					<div style={{ display: 'flex' }} className='parent'>
 						{ds.map((item) => (
 							<Fragment>
-								{item.parent && item.parent.length > 0 && (
+								{/** item.parent && item.parent.length > 0 && (
 									<div style={{ display: 'flex' }}>
 										<ul>
 											<Fragment>
@@ -297,7 +297,7 @@ const ChartContainer = forwardRef(
 											</Fragment>
 										</ul>
 									</div>
-								)}
+								)**/}
 							</Fragment>
 						))}
 					</div>
