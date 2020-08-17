@@ -2,13 +2,25 @@ $tabs-font-color: #39A3FA;
 $closeButtonBackgroundColor: #ffffff;
 
 .drawer-tabs {
+    float: left;
+    padding-left: 15%;
+
     .MuiTab-textColorPrimary.Mui-selected {
         color: $tabs-font-color;
         text-transform: none;
     }
+
+    .MuiTab-textColorPrimary {
+        color: #292929;
+    }
+
     .MuiTab-root {
         text-transform: none;
     }
+}
+
+.okr-drawer {
+    z-index: 10000!important;
 }
 
 .drawer-content.MuiPaper-root {
@@ -22,7 +34,6 @@ $closeButtonBackgroundColor: #ffffff;
     left: -20px;
     top: 30px;
     background-color: $closeButtonBackgroundColor;
-
     position: absolute;
     box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
     &:hover {

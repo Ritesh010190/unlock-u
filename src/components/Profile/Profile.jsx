@@ -1,9 +1,11 @@
 import React from 'react';
 import Drawer from '../Drawer';
 import { PROFILE_TABS_LABELS } from '../../config/constant';
+import ChangePassword from './ChangePassword';
+import UpdateProfile from './UpdateProfile';
 import './styles.scss';
 
-const Profile = ({ open, setProfileOpen }) => {
+const Profile = ({ open, setProfileOpen, userData }) => {
 	const [value, setValue] = React.useState(0);
 
 	return (
@@ -14,7 +16,7 @@ const Profile = ({ open, setProfileOpen }) => {
 			setDrawerOpen={setProfileOpen}
 			tabLabels={PROFILE_TABS_LABELS}
 		>
-			{value === 0 ? <p>Update profile tab</p> : <p>Change password tab</p>}
+			{value === 0 ? <UpdateProfile userData={userData} /> : <ChangePassword />}
 		</Drawer>
 	);
 };
