@@ -21,6 +21,7 @@ import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 import Feedback from '../Feedback';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { isModulePermission } from '../../config/utils';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -65,7 +66,9 @@ const MyNode = ({
 	openAddKeyResult,
 	handleChange,
 	checked,
+	...props
 }) => {
+	console.log(props);
 	const classes = useStyles();
 
 	return (
@@ -86,6 +89,8 @@ const MyNode = ({
 									resetFeedback={resetFeedback}
 									handleDeleteObjective={handleDeleteObjective}
 									openAddKeyResult={openAddKeyResult}
+									alignment={true}
+									{...props}
 								/>
 							</div>
 						}
@@ -99,9 +104,15 @@ const MyNode = ({
 						</Typography>
 						<Box display='flex' alignItems='center' className='contributors'>
 							<Contributors type='list' contributors={nodeData.contributors} />
-							<IconButton size='small' className={classes.addIcon}>
-								<AddIcon />
-							</IconButton>
+							{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
+								<IconButton
+									size='small'
+									className='add-btn2'
+									onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)}
+								>
+									<AddIcon />
+								</IconButton>
+							)}
 						</Box>
 						<div className='okr-progress'>
 							<OkrProgress

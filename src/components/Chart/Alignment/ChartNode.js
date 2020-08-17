@@ -36,6 +36,7 @@ const ChartNode = ({
 	openAddKeyResult,
 	handleChange,
 	checked,
+	...props
 }) => {
 	const node = useRef();
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
@@ -139,6 +140,7 @@ const ChartNode = ({
 									openAddKeyResult={openAddKeyResult}
 									handleChange={handleChange}
 									checked={checked}
+									{...props}
 								/>
 							</ul>
 						))}
@@ -155,6 +157,7 @@ const ChartNode = ({
 							openAddKeyResult={openAddKeyResult}
 							handleChange={handleChange}
 							checked={checked}
+							{...props}
 						/>
 					)}
 					{collapsible && datasource.isParent && (
@@ -196,6 +199,7 @@ const ChartNode = ({
 								openAddKeyResult={openAddKeyResult}
 								handleChange={handleChange}
 								checked={checked}
+								{...props}
 							/>
 						))}
 					</ul>

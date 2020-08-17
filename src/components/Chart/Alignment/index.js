@@ -60,6 +60,7 @@ const ChartContainer = forwardRef(
 			openAddKeyResult,
 			handleChange,
 			checked,
+			...props
 		},
 		ref
 	) => {
@@ -276,6 +277,7 @@ const ChartContainer = forwardRef(
 										openAddKeyResult={openAddKeyResult}
 										handleChange={handleChange}
 										checked={checked}
+										{...props}
 									/>
 								</ul>
 							</div>

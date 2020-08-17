@@ -3,7 +3,13 @@ import { bindActionCreators } from 'redux';
 import AlignmentMap from '../../components/AlignmentMap';
 import { updatePage, updateRoute, getPreviousCycleDetails } from '../../action/common';
 import { getAlignmentList, getAlignmentObjectivesList, resetAlignment } from '../../action/alignment';
-import { resetFeedback, giveFeedback, askFeedback, commentFeedback } from '../../action/feedback';
+import {
+	resetFeedback,
+	giveFeedback,
+	askFeedback,
+	commentFeedback,
+	requestOneToOneFeedback,
+} from '../../action/feedback';
 import {
 	resetOkr,
 	addMyGoals,
@@ -83,6 +89,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOkrStatusList,
 			getEmployeeViewGoals,
 			getAlignObjective,
+			requestOneToOneFeedback,
 		},
 		dispatch
 	);

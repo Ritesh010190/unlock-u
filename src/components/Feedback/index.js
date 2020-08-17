@@ -30,7 +30,7 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, id, objective, isLocked } = props;
+	const { currentUser, userDetail, type, id, objective, isLocked, alignment } = props;
 
 	return (
 		<Fragment>
@@ -100,17 +100,18 @@ const FeedbackMenu = (props) => {
 									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && (
 										<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>
 									)}
-									{isModulePermission(2, 'Feedback', 'Request 1:1') && !currentUser ? (
+									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
-										isModulePermission(1, 'MyGoal', 'Request 1:1') &&
+										isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') &&
+										currentUser &&
 										userDetail.employeeId !== currentUser.employeeId && (
 											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
 												Request 1:1
 											</MenuItem>
 										)
 									)}
-									{isPermission(4, 'AlignmentMap') && (
+									{isPermission(4, 'AlignmentMap') && !alignment && (
 										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Alignment map</MenuItem>
 									)}
 								</MenuList>
@@ -145,6 +146,7 @@ export default function Feedback(props) {
 		showGiveFeedback,
 		notificationBy,
 		resetNotificationData,
+		alignment,
 	} = props;
 
 	useEffect(() => {
@@ -310,6 +312,7 @@ export default function Feedback(props) {
 					handleAlignmentMap={handleAlignmentMap}
 					objective={objective}
 					isLocked={isLocked}
+					alignment={alignment}
 					{...props}
 				/>
 			)}

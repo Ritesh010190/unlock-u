@@ -14,7 +14,18 @@ import MyGoalHead from '../MyGoal/MyGoalsHead';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { alignResult, getAlignmentList, getAlignmentObjectivesList, resetAlignment } = props;
+	const {
+		alignResult,
+		getAlignmentList,
+		getAlignmentObjectivesList,
+		resetAlignment,
+		addGoalsStatus,
+		resetFeedback,
+		askFeedbackStatus,
+		giveFeedbackStatus,
+		commentFeedbackStatus,
+		feedbackOneOnOneStatus,
+	} = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
 	console.log(history);
@@ -26,6 +37,84 @@ export default function AlignmentMap(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+
+	useEffect(() => {
+		if (giveFeedbackStatus === 'success') {
+			enqueueSnackbar('Feedback has been given successfully', {
+				variant: 'success',
+			});
+		} else if (giveFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (e) {}
+		};
+	}, [giveFeedbackStatus]);
+
+	useEffect(() => {
+		if (askFeedbackStatus === 'success') {
+			enqueueSnackbar('Feedback has been requested successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+		} else if (askFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while requesting feedback', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (e) {}
+		};
+	}, [askFeedbackStatus]);
+
+	useEffect(() => {
+		if (feedbackOneOnOneStatus === 'success') {
+			enqueueSnackbar('Request 1:1 has raised successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+		} else if (feedbackOneOnOneStatus === 'error') {
+			enqueueSnackbar('Error while raising Request 1:1', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	}, [feedbackOneOnOneStatus]);
+
+	useEffect(() => {
+		if (commentFeedbackStatus === 'success') {
+			enqueueSnackbar('Comment added successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+		} else if (commentFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while adding comment', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	}, [commentFeedbackStatus]);
+
+	useEffect(() => {
+		if (addGoalsStatus === 'success') {
+			enqueueSnackbar('Goal added successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+		} else if (addGoalsStatus === 'error') {
+			enqueueSnackbar('Error while adding Goal', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+	}, [addGoalsStatus]);
 
 	useEffect(() => {
 		getAlignmentData();
@@ -57,7 +146,11 @@ export default function AlignmentMap(props) {
 		//	console.log(arr, current, child);
 
 		const list = arr.map((item) => {
-			console.log(item);
+			if (item.employeeId === userDetail.employeeId) {
+				item.isCurrent = true;
+			} else {
+				item.isCurrent = false;
+			}
 			if (item.isAssigned && item.contributors.length > 0) {
 				item.isChild = true;
 			}
@@ -258,6 +351,7 @@ export default function AlignmentMap(props) {
 			/>
 			{data && data.length > 0 && (
 				<Chart
+					{...props}
 					isChildrenCollapsed={true}
 					datasource={data}
 					chartClass='myChart'
