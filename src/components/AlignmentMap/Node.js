@@ -21,7 +21,6 @@ import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 import Feedback from '../Feedback';
 import { getLocalStorageItem } from '../../services/StorageService';
-import KeyCards from './KeyCards';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
