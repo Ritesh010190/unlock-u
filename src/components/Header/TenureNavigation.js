@@ -84,7 +84,9 @@ export default function TenureNavigation(props) {
 							getOrganization(`organisationId=${userDetail.organisationId}`).then((response) => {
 								if (resp.data.entity) {
 									setLocalStorageItem('isPrivate', JSON.stringify(response.data.entity.isPrivate));
-									history.push(HOME);
+									if (getLocalStorageItem('LoginAs') === 'user') {
+										history.push(HOME);
+									}
 								}
 							});
 						} catch (e) {}
