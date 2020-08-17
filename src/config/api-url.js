@@ -16,7 +16,7 @@ export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
 export const ADD_USER = `${UserManagement}/User/AddUser`;
 export const EDIT_USER = `${UserManagement}/User/EditUser`;
-export const SEARCH_USER = `${UserManagement}/User/Search`
+export const SEARCH_USER = `${UserManagement}/User/Search`;
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 export const DELETE_USER = `${UserManagement}/User/DeleteUser`;
 
@@ -53,6 +53,8 @@ export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentMapView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
+export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
+
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
 

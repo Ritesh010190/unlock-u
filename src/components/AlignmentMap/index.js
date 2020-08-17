@@ -78,7 +78,7 @@ export default function AlignmentMap(props) {
 				isAligned = true;
 			}
 			const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
-			const response = await getAlignmentObjectivesList(param);
+			const response = await getAlignmentObjectivesList(param, type);
 			if (response.data && response.data.entity) {
 				const list = response.data.entity.map((ele) => {
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
