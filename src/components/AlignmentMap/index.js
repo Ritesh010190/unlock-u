@@ -11,6 +11,7 @@ import MyNode from './Node';
 import '../../styles/mygoal.scss';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
+import { Typography } from '@material-ui/core';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -37,6 +38,8 @@ export default function AlignmentMap(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -126,7 +129,6 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		const { state } = history?.location;
-		//	console.log(alignResult);
 		if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
 			if (state && state.objective) {
 				updateAlignmentList(
@@ -142,6 +144,7 @@ export default function AlignmentMap(props) {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}`;
 		getAlignmentList(data);
 	};
+
 	const updateAlignmentList = (arr, current, child) => {
 		//	console.log(arr, current, child);
 
@@ -199,8 +202,6 @@ export default function AlignmentMap(props) {
 		}
 	};
 
-	console.log(data);
-
 	const [openKeyResult, setOpenKeyResult] = useState({
 		open: false,
 		objective: '',
@@ -218,7 +219,6 @@ export default function AlignmentMap(props) {
 		});
 	};
 
-	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleDeleteObjective = (id, type) => {
 		setModalProps({
 			open: true,
@@ -249,6 +249,7 @@ export default function AlignmentMap(props) {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
+						getAlignmentData();
 					} else {
 						enqueueSnackbar(`Problem while deleting ${message}`, {
 							variant: 'error',
@@ -288,10 +289,6 @@ export default function AlignmentMap(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const handleDrawerClose = (e, status) => {
-		openAddKeyResult(e, false, '', '');
-	};
-	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
 	const handleChange = (nodeData, classes) => {
 		setChecked({ isOpen: !checked.isOpen, nodeData, classes });
 	};
@@ -330,13 +327,8 @@ export default function AlignmentMap(props) {
 					</Button>
 				</div>
 			</div>
+		**/}
 
-			<div className='align-center'>
-				<Typography variant='body1'>
-					See how you aligned to your Organization’s Objectives.
-					<br />2 of these Objectives are aligned with others.
-				</Typography>
-			</div>**/}
 			<MyGoalHead
 				{...props}
 				isDeleteApiCalled={modalProps.isDeleteApiCalled}
@@ -349,6 +341,14 @@ export default function AlignmentMap(props) {
 				listOkrResult={alignResult}
 				alignmentMap={true}
 			/>
+
+			<div className='align-center'>
+				<Typography variant='body1'>
+					See how you aligned to your Organization’s Objectives.
+					<br />2 of these Objectives are aligned with others.
+				</Typography>
+			</div>
+
 			{data && data.length > 0 && (
 				<Chart
 					{...props}
@@ -368,21 +368,13 @@ export default function AlignmentMap(props) {
 					checked={checked}
 				/>
 			)}
+
 			{modalProps.open && (
 				<AlertDialog
 					module='myGoal'
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
-				/>
-			)}
-			{openKeyResult.open && (
-				<AddObjective
-					handleDrawerClose={handleDrawerClose}
-					addKey={openKeyResult}
-					openDrawer={true}
-					objective={openKeyResult.objective}
-					{...props}
 				/>
 			)}
 		</div>

@@ -68,9 +68,15 @@ const MyNode = ({
 	checked,
 	...props
 }) => {
-	console.log(props);
 	const classes = useStyles();
-
+	let currentUserObjective = currentUser;
+	if (!nodeData.isCurrent) {
+		currentUserObjective = {
+			employeeId: nodeData.employeeId,
+			firstName: nodeData.firstName,
+			lastName: nodeData.lastName,
+		};
+	}
 	return (
 		<div>
 			<div className='okr-drawer-area'>
@@ -83,7 +89,7 @@ const MyNode = ({
 									type='okr'
 									id={nodeData.goalObjectiveId}
 									objective={nodeData}
-									currentUser={currentUser}
+									currentUser={currentUserObjective}
 									userDetail={userDetail}
 									isLocked={alignResult.isLocked}
 									resetFeedback={resetFeedback}
