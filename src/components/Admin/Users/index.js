@@ -28,7 +28,7 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = (users = [], pi, ps) => {
-		pi = (pi > 1) ? (pi-1) : 0;
+		pi = (pi > 1) ? (pi - 1) : 0;
 		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
 	}
 
@@ -55,7 +55,7 @@ export default function Users(props) {
 	};
 
 
-	const handleDrawerClose = (e, status, type=0) => {
+	const handleDrawerClose = (e, status, type = 0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
 				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
@@ -114,7 +114,7 @@ export default function Users(props) {
 	const [pageIndex, setPage] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
 	const handleChangePage = (event, newPage) => {
-		newPage = newPage+1;
+		newPage = newPage + 1;
 		setPage(newPage);
 		fetchUsers(searchTextArray, newPage, pageSize);
 	};
@@ -155,13 +155,13 @@ export default function Users(props) {
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 	};
 	/*========= Sorting End ============*/
-	
+
 	/*========== Select User with checkbox ========*/
 	const [checkedUserId, setCheckedUserId] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, userId) => {
 		if (e.target.checked) {
-			setCheckedUserId([...checkedUserId, userId]); 
+			setCheckedUserId([...checkedUserId, userId]);
 		} else {
 			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
 			setCheckedUserId(newCheckedUserId);
@@ -176,7 +176,7 @@ export default function Users(props) {
 		}
 	}
 	const isChecked = (userId) => {
-		return checkedUserId.find((item)=> item === userId );
+		return checkedUserId.find((item) => item === userId);
 	}
 	const deleteSelectedUser = async () => {
 		if (checkedUserId.length > 0) {
@@ -188,7 +188,7 @@ export default function Users(props) {
 				fetchUsers(searchTextArray, pageIndex, pageSize);
 			}
 		} else {
-			alert ('select User')
+			alert('select User')
 		}
 	}
 	/*========= Select User with checkbox End ========*/
@@ -252,7 +252,7 @@ export default function Users(props) {
 							<div className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										{  loginUser && loginUser.employeeId !== user.employeeId &&
+										{loginUser && loginUser.employeeId !== user.employeeId &&
 											<FormControlLabel
 												control={
 													<Checkbox
@@ -305,7 +305,7 @@ export default function Users(props) {
 										{/* <Button className="lock-icon"></Button>
 										<Button className="lock-icon"><LockIcon /></Button> */}
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
--										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
+										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
 									</ListItem>
 								</List>
 							</div>
@@ -314,7 +314,7 @@ export default function Users(props) {
 							component="div"
 							className="user-list-pagination"
 							count={props.listUsersResult.totalRecords}
-							page={pageIndex > 1 ? (pageIndex -1) : 0}
+							page={pageIndex > 1 ? (pageIndex - 1) : 0}
 							onChangePage={handleChangePage}
 							rowsPerPage={pageSize}
 							onChangeRowsPerPage={handleChangeRowsPerPage}
