@@ -114,7 +114,6 @@ export default function OrganizationList(props) {
 				closeSlider={props.closeDrawer}
 				openDrawer={props.openDrawer}
 			/>
-			;
 			{modalProps.open && (
 				<AlertDialog
 					module='organization'

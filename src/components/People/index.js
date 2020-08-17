@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, Fragment, useRef, useState } from 'react';
-import { Typography } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import MainHead from './MainHead';
 import PeopleView from './PeopleView';

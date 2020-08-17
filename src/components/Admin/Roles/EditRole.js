@@ -130,7 +130,7 @@ export const EditRole = (props) => {
 	};
 
 	useEffect(() => {
-		if (editRolesStatus === 'success' || editRolesStatus === 'error') {
+		if (editRolesStatus === 'success') {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', editRolesStatus);
@@ -144,14 +144,14 @@ export const EditRole = (props) => {
 			} else {
 				updateStatus();
 			}
-
-			if (editRolesStatus === 'error') {
-				//==== show server message ====//
-				const responseAPI = editRolesStatus;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-			}
+		} else if (editRolesStatus === 'error') {
+			setLoader(false);
+			//==== show server message ====//
+			const responseAPI = editRolesError;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+			updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [editRolesStatus]);
@@ -188,6 +188,7 @@ export const EditRole = (props) => {
 									<Fragment>
 										<div className='roles-field'>
 											<TextField
+												required
 												className='roles-name'
 												id='obj-name'
 												label='Roles Name'
@@ -210,8 +211,6 @@ export const EditRole = (props) => {
 											placeholder='Type your description here...'
 											value={formData.roleDescription}
 											onChange={(e) => handleChange(e, 'roleDescription')}
-											// error={isFormSubmit && formData.roleDescription === ''}
-											// helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
 											multiline
 											rows={3}
 											fullWidth
@@ -229,24 +228,18 @@ export const EditRole = (props) => {
 											/>
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
-											<Typography>Status</Typography>
+											<Typography>Status <em>*</em></Typography>
 											<List component="ul">
-												<ListItem>Active</ListItem>
-												<ListItem>
-													<Switch checked={formData.status} onChange={handleSwitch} />
-												</ListItem>
 												<ListItem>Inactive</ListItem>
+												<ListItem>
+													<Switch disabled={formData.roleId === 3}
+														checked={formData.status} 
+														onChange={handleSwitch} />
+												</ListItem>
+												<ListItem>Active</ListItem>
 											</List>
 										</FormControl>
 										<div className='okr-form-action'>
-											<Button
-												disabled={props.editRolesStatus === 'pending'}
-												className='submitBtn btn1'
-												color='primary'
-												onClick={(e) => submitRequest(e, 1)}
-											>
-												{'Save & Add Another'}
-											</Button>
 											<Button
 												disabled={props.editRolesStatus === 'pending'}
 												className='btn5'
@@ -254,6 +247,9 @@ export const EditRole = (props) => {
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{'Save & Exit'}
+											</Button>
+											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
+												{'Cancel'}
 											</Button>
 										</div>
 										<div className="okr-form-notes">

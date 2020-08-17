@@ -20,29 +20,38 @@ import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
 export const AddUser = (props) => {
+	console.log(props);
 	const { enqueueSnackbar } = useSnackbar();
-	const { addUsersStatus, addUsersError, handleDrawerClose, updateStatus, organizationList, roleList } = props;
+	const {
+		addUsersStatus,
+		addUsersError,
+		handleDrawerClose,
+		updateStatus,
+		organizationList,
+		roleList,
+		currentItem,
+	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const staticData = {
-		firstName: "",
-		lastName: "",
-		employeeCode: "",
-		emailId: "",
-		designation: "",
+		firstName: '',
+		lastName: '',
+		employeeCode: '',
+		emailId: '',
+		designation: '',
 		roleId: 3,
-		organizationId: 0,
-		reportingTo: "",
-		selectedUser: []
+		organizationId: currentItem ? currentItem.organisationId : 0,
+		reportingTo: 0,
+		selectedUser: [],
 	};
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
 			setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
 		} else {
-			setFormData({ ...formData, reportingTo: "" });
+			setFormData({ ...formData, reportingTo: '' });
 		}
 	};
 
@@ -70,7 +79,6 @@ export const AddUser = (props) => {
 	};
 
 	const checkValidation = () => {
-
 		if (formData.firstName === '') {
 			return false;
 		} else if (formData.lastName === '') {
@@ -106,7 +114,7 @@ export const AddUser = (props) => {
 	};
 
 	useEffect(() => {
-		if (addUsersStatus === 'success' || addUsersStatus === 'error') {
+		if (addUsersStatus === 'success') {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addUsersStatus);
@@ -120,14 +128,14 @@ export const AddUser = (props) => {
 			} else {
 				updateStatus();
 			}
-
-			if (addUsersStatus === 'error') {
-				//==== show server message ====//
-				const responseAPI = addUsersError;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-			}
+		} else if (addUsersStatus === 'error') {
+			setLoader(false);
+			//==== show server message ====//
+			const responseAPI = addUsersError;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+			updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addUsersStatus]);
@@ -157,6 +165,8 @@ export const AddUser = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
+
+						{/* <Typography variant='h4'>{'Bulk User Upload'}</Typography> */}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
@@ -167,6 +177,7 @@ export const AddUser = (props) => {
 									<Fragment>
 										<div className='users-fields'>
 											<TextField
+												required
 												className='users-fields-col2 first-name'
 												id='first-name'
 												label='First Name'
@@ -181,6 +192,7 @@ export const AddUser = (props) => {
 												helperText={isFormSubmit && formData.firstName === '' ? 'Please enter First Name' : ''}
 											/>
 											<TextField
+												required
 												className='users-fields-col2 last-name'
 												id='last-name'
 												label='Last Name'
@@ -198,6 +210,7 @@ export const AddUser = (props) => {
 
 										<div className='users-fields'>
 											<TextField
+												required
 												className='users-fields-col2 employee-code'
 												id='employee-code'
 												label='Employee Id'
@@ -212,6 +225,7 @@ export const AddUser = (props) => {
 												helperText={isFormSubmit && formData.employeeCode === '' ? 'Please enter Employee Code' : ''}
 											/>
 											<TextField
+												required
 												className='users-fields-col2 email-id'
 												id='email-id'
 												label='Email Id'
@@ -222,13 +236,20 @@ export const AddUser = (props) => {
 												}}
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
-												error={isFormSubmit && ( formData.emailId === '' || !isValidEmail(formData.emailId))}
-												helperText={(isFormSubmit && !isValidEmail(formData.emailId)) ? 'Email Id is not valid' : (isFormSubmit && formData.emailId === '') ? 'Please enter Email Id' : ''}
+												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
+												helperText={
+													isFormSubmit && !isValidEmail(formData.emailId)
+														? 'Email Id is not valid'
+														: isFormSubmit && formData.emailId === ''
+														? 'Please enter Email Id'
+														: ''
+												}
 											/>
 										</div>
 
 										<div className='users-fields'>
 											<TextField
+												required
 												className='users-fields-col2 designation'
 												id='designation'
 												label='Designation'
@@ -242,72 +263,75 @@ export const AddUser = (props) => {
 												error={isFormSubmit && formData.designation === ''}
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
 											/>
-											<FormControl className="users-fields-col2 role-name">
-												<InputLabel id="role-select-label">Role</InputLabel>
+											<FormControl className='users-fields-col2 role-name'>
+												<InputLabel id='role-select-label'>Role</InputLabel>
 												<Select
-													labelId="role-select-label"
-													id="role-select"
+													labelId='role-select-label'
+													id='role-select'
 													value={formData.roleId}
 													onChange={(e) => handleChange(e, 'roleId')}
 													MenuProps={{
 														anchorOrigin: {
-															vertical: "bottom",
-															horizontal: "left"
+															vertical: 'bottom',
+															horizontal: 'left',
 														},
 														transformOrigin: {
-															vertical: "top",
-															horizontal: "left"
+															vertical: 'top',
+															horizontal: 'left',
 														},
-														getContentAnchorEl: null
+														PopoverClasses: { paper: 'okr-drawer-dropdown' },
+														getContentAnchorEl: null,
 													}}
 												>
-													{
-														roleList.map((role) => (
-															<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
-														))
-													}
+													{roleList.map((role) => (
+														<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
+													))}
 												</Select>
 											</FormControl>
 										</div>
 
 										<div className='users-fields'>
-											<FormControl className="users-fields-col2 role-name">
-												<InputLabel id="org-select-label">Organization</InputLabel>
+											<FormControl className='org-select' style={{ width: '100%' }}>
+												<InputLabel id='org-select-label'>Organization</InputLabel>
 												<Select
-													labelId="org-select-label"
-													id="org-select"
+													required
+													labelId='org-select-label'
+													id='org-select'
+													disabled={currentItem && currentItem.organisationId}
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
 													error={isFormSubmit && formData.organizationId === ''}
-													helperText={(isFormSubmit && formData.organizationId === 0) ? 'Please enter organization' : ''}
+													helperText={isFormSubmit && formData.organizationId === 0 ? 'Please enter organization' : ''}
 													MenuProps={{
 														anchorOrigin: {
-															vertical: "bottom",
-															horizontal: "left"
+															vertical: 'bottom',
+															horizontal: 'left',
 														},
 														transformOrigin: {
-															vertical: "top",
-															horizontal: "left"
+															vertical: 'top',
+															horizontal: 'left',
 														},
-														getContentAnchorEl: null
+														PopoverClasses: { paper: 'okr-drawer-dropdown' },
+														getContentAnchorEl: null,
 													}}
 												>
-													{
-														organizationList.map((org) => (
-															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
-														))
-													}
+													{organizationList.map((org) => (
+														<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+													))}
 												</Select>
 											</FormControl>
 										</div>
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
-												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
+												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+													Reporting To
+												</InputLabel>
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}
 													{...props}
 													module='feedback'
-													defaultValue={formData.reportingTo} />
+													defaultValue={formData.reportingTo}
+												/>
 											</FormControl>
 										</div>
 

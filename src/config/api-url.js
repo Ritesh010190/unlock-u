@@ -19,6 +19,7 @@ export const EDIT_USER = `${UserManagement}/User/EditUser`;
 export const SEARCH_USER = `${UserManagement}/User/Search`;
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 export const DELETE_USER = `${UserManagement}/User/DeleteUser`;
+export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
 
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
 export const ADD_ROLES = `${UserManagement}/Role/AddRole`;

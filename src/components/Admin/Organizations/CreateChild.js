@@ -35,13 +35,24 @@ export default function CreateChild(props) {
 	const [orgData, setOrgData] = useState(defaultValue);
 	const [formError, setFormError] = useState({});
 	const [modalOpen, setModalOpen] = useState(false);
+	const [userList, setUserList] = useState([]);
 
 	useEffect(() => {
 		fetchUsers();
 	}, []);
 
 	const fetchUsers = () => {
-		props.getUsersList('');
+		const data = `pageIndex=0&pageSize=999`;
+		props
+			.getAllUsers(data)
+			.then((response) => {
+				if (response && response.data && response.data.entity && response.data.entity.records) {
+					setUserList(response.data.entity.records);
+				}
+			})
+			.catch((error) => {
+				console.log(error);
+			});
 	};
 
 	const submitRequest = async (e, type) => {
@@ -133,7 +144,8 @@ export default function CreateChild(props) {
 	};
 
 	const renderUserList = () => {
-		const { records } = listUsersResult;
+		const records = userList;
+
 		const activeUser = records ? records.filter((user) => user.isActive) : [];
 		return (
 			activeUser &&
@@ -179,8 +191,8 @@ export default function CreateChild(props) {
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<TextField
-										className='objective-name'
-										id='obj-name'
+										className='add-child-name'
+										id='add-child-name'
 										label='Name'
 										placeholder='Type Name...'
 										fullWidth
@@ -192,8 +204,8 @@ export default function CreateChild(props) {
 										onChange={(e) => handleChange(e, 'organisationName')}
 									/>
 									<TextField
-										className='objective-name'
-										id='obj-child'
+										className='child-name'
+										id='child-name'
 										label='Child Name'
 										placeholder='Type Child Name...'
 										fullWidth
@@ -206,8 +218,8 @@ export default function CreateChild(props) {
 										onChange={(e) => handleChange(e, 'childOrganisationName')}
 									/>
 									<TextField
-										className='objective-name'
-										id='obj-desc'
+										className='child-desc'
+										id='child-desc'
 										label='Description'
 										placeholder=''
 										fullWidth
@@ -217,31 +229,36 @@ export default function CreateChild(props) {
 										value={orgData.description}
 										onChange={(e) => handleChange(e, 'description')}
 									/>
-									<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+									<FormControl variant='outlined' style={{ width: '100%' }}>
 										<InputLabel shrink htmlFor='obj-cycle'>
 											Leader
 										</InputLabel>
 										<GlobalSearch onSelectedUser={onSelectedUser} {...props} module='feedback' />
 									</FormControl>
-									<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-										<InputLabel id='demo-mutiple-checkbox-label'>Add User(s)</InputLabel>
-										<Select
-											labelId='demo-mutiple-checkbox-label'
-											id='demo-mutiple-checkbox'
-											multiple
-											value={orgData.employeeList}
-											onChange={(e) => handleChange(e, 'employeeList')}
-											input={<Input />}
-											placeholder={'Select from list'}
-											renderValue={(selected) =>
-												selected &&
-												selected.length &&
-												selected.map((item) => `${item.firstName} ${item.lastName}`).join(', ')
-											}
-										>
-											{renderUserList()}
-										</Select>
-									</FormControl>
+									<div class="users-fields">
+										<FormControl variant='outlined' style={{ width: '100%' }}>
+											<InputLabel id='add-user-label'>Add User(s)</InputLabel>
+											<Select
+												labelId='add-user-label'
+												id='add-user-checkbox'
+												multiple
+												value={orgData.employeeList}
+												onChange={(e) => handleChange(e, 'employeeList')}
+												input={<Input />}
+												placeholder={'Select from list'}
+												renderValue={(selected) =>
+													selected &&
+													selected.length &&
+													selected.map((item) => `${item.firstName} ${item.lastName}`).join(', ')
+												}
+												MenuProps={{
+													PopoverClasses: { paper: 'okr-drawer-dropdown' },
+												}}
+											>
+												{renderUserList()}
+											</Select>
+										</FormControl>
+									</div>
 									<div class='okr-form-action'>
 										<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
 											{'Save & Add Another'}

@@ -108,7 +108,7 @@ export const EditUser = (props) => {
 	};
 
 	useEffect(() => {
-		if (editUsersStatus === 'success' || editUsersStatus === 'error') {
+		if (editUsersStatus === 'success') {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', editUsersStatus);
@@ -117,20 +117,19 @@ export const EditUser = (props) => {
 				handleDrawerClose('', editUsersStatus, 1);
 			}
 
-
 			if (editUsersStatus === 'success') {
 				resetData();
 			} else {
 				updateStatus();
 			}
-
-			if (editUsersStatus === 'error') {
-				//==== show server message ====//
-				const responseAPI = editUsersError;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-			}
+		} else if (editUsersStatus === 'error') {
+			setLoader(false);
+			//==== show server message ====//
+			const responseAPI = editUsersError;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+			updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [editUsersStatus]);
@@ -170,6 +169,7 @@ export const EditUser = (props) => {
 									<Fragment>
 										<div className='users-fields'>
 											<TextField
+												required	
 												className='users-fields-col2 first-name'
 												id='first-name'
 												label='First Name'
@@ -184,6 +184,7 @@ export const EditUser = (props) => {
 												helperText={isFormSubmit && formData.firstName === '' ? 'Please enter First Name' : ''}
 											/>
 											<TextField
+												required
 												className='users-fields-col2 last-name'
 												id='last-name'
 												label='Last Name'
@@ -201,6 +202,7 @@ export const EditUser = (props) => {
 
 										<div className='users-fields'>
 											<TextField
+												required
 												className='users-fields-col2 employee-code'
 												id='employee-code'
 												label='Employee Code'
@@ -215,6 +217,7 @@ export const EditUser = (props) => {
 												helperText={isFormSubmit && formData.employeeCode === '' ? 'Please enter Employee Code' : ''}
 											/>
 											<TextField
+												required
 												className='users-fields-col2 email-id'
 												id='email-id'
 												label='Email Id'
@@ -232,6 +235,7 @@ export const EditUser = (props) => {
 
 										<div className='users-fields'>
 											<TextField
+												required
 												className='users-fields-col2 designation'
 												id='designation'
 												label='Designation'
@@ -248,6 +252,7 @@ export const EditUser = (props) => {
 											<FormControl className="users-fields-col2 role-name">
 												<InputLabel>Role</InputLabel>
 												<Select
+													required
 													value={formData.roleId}
 													onChange={(e) => handleChange(e, 'roleId')}
 													inputProps={{
@@ -268,8 +273,11 @@ export const EditUser = (props) => {
 											<FormControl className="users-fields-col2 role-name">
 												<InputLabel>Organization</InputLabel>
 												<Select
+													required
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
+													error={isFormSubmit && formData.organizationId === ''}
+													helperText={isFormSubmit && formData.organizationId === 0 ? 'Please enter organization' : ''}
 													inputProps={{
 														name: 'organization',
 														id: 'organization-name',
@@ -297,19 +305,14 @@ export const EditUser = (props) => {
 										<div className='okr-form-action'>
 											<Button
 												disabled={props.editUsersStatus === 'pending'}
-												className='submitBtn btn1'
-												color='primary'
-												onClick={(e) => submitRequest(e, 1)}
-											>
-												{'Save & Add Another'}
-											</Button>
-											<Button
-												disabled={props.editUsersStatus === 'pending'}
 												className='btn5'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{'Save & Exit'}
+											</Button>
+											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
+												{'Cancel'}
 											</Button>
 										</div>
 									</Fragment>

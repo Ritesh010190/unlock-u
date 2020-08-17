@@ -28,7 +28,7 @@ export const AddRole = (props) => {
 	const staticData = {
 		roleName: "",
 		roleDescription: "",
-		status: false,
+		status: true,
 		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
 		selectedUser: []
 	};
@@ -100,6 +100,8 @@ export const AddRole = (props) => {
 	const checkValidation = () => {
 		if (formData.roleName === '') {
 			return false;
+		} else if (formData.assignUsers.length == 0) {
+			return false;
 		}
 
 		return true;
@@ -121,9 +123,7 @@ export const AddRole = (props) => {
 	};
 
 	useEffect(() => {
-		if (addRolesStatus === 'success' || addRolesStatus === 'error') {
-
-			console.log('addRolesStatus', addRolesStatus)
+		if (addRolesStatus === 'success') {
 			setLoader(false);
 			if (checkSaveType === 2) {
 				handleDrawerClose('', addRolesStatus);
@@ -137,14 +137,14 @@ export const AddRole = (props) => {
 			} else {
 				updateStatus();
 			}
-
-			if (addRolesStatus === 'error') {
-				//==== show server message ====//
-				const responseAPI = addRolesError;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-			}
+		} else if (addRolesStatus === 'error') {
+			setLoader(false);
+			//==== show server message ====//
+			const responseAPI = addRolesError;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+			updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addRolesStatus]);
@@ -181,6 +181,7 @@ export const AddRole = (props) => {
 									<Fragment>
 										<div className='roles-field'>
 											<TextField
+												required
 												className='roles-name'
 												id='obj-name'
 												label='Roles Name'
@@ -203,8 +204,6 @@ export const AddRole = (props) => {
 											placeholder='Type your description here...'
 											value={formData.roleDescription}
 											onChange={(e) => handleChange(e, 'roleDescription')}
-											// error={isFormSubmit && formData.roleDescription === ''}
-											// helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
 											multiline
 											rows={3}
 											fullWidth
@@ -220,15 +219,18 @@ export const AddRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
+											{isFormSubmit && formData.assignUsers.length === 0 &&
+												<span style={{ color: '#f44336'}}>Select Users</span>
+											}
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
-											<Typography>Status</Typography>
+											<Typography>Status <em>*</em></Typography>
 											<List component="ul">
-												<ListItem>Active</ListItem>
+												<ListItem>Inactive</ListItem>
 												<ListItem>
 													<Switch checked={formData.status} onChange={handleSwitch} />
 												</ListItem>
-												<ListItem>Inactive</ListItem>
+												<ListItem>Active</ListItem>
 											</List>
 										</FormControl>
 										<div className='okr-form-action'>
