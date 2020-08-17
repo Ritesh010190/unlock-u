@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
 import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
-import LineTo, { SteppedLineTo } from 'react-lineto';
+import LineTo from 'react-lineto';
 import KeyCards from '../../AlignmentMap/KeyCards';
 
 const propTypes = {
@@ -283,7 +282,7 @@ const ChartContainer = forwardRef(
 															checked={checked}
 														/>
 														{
-															<SteppedLineTo
+															<LineTo
 																from={'child_2' + item.goalObjectiveId}
 																to={'parent_1' + node.goalObjectiveId}
 																delay={true}
