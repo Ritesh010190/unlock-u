@@ -1,5 +1,11 @@
 @import "../styles/base.scss";
-
+.organization-wrapper{
+    .welcome-content{
+        svg{
+          margin-bottom: 2em;  
+        }
+    }
+}
 .create-org-area{
     .okr-drawer-content{
         .okr-form-fields{

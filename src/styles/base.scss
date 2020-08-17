@@ -225,6 +225,17 @@ body {
             }
         }
     }
+    .MuiCheckbox-colorSecondary{
+        &.Mui-checked{
+            color: #39a3fa;
+            &:hover {
+                background-color: rgba(57,163,250,0.04);
+            }
+        }
+        &:hover {
+            background-color: rgba(57,163,250,0.04);
+        }
+    }
     .MuiPaper-root{
         color: $color3;
     }
@@ -973,7 +984,7 @@ z-index: 9999 !important;
             display:none;
         }
         li{
-            padding:0.15em 0.5em 0.15em 2px;
+            padding:0.15em 0.25em 0.15em 2px;
             background: #F1F2F4;
             width: auto;
             border-radius: 40px;
@@ -994,6 +1005,7 @@ z-index: 9999 !important;
             button{
                 min-width:auto;
                 padding:0.25em;
+                border-radius:100%;
                 &:hover{
                     background: none;
                 }
@@ -1004,7 +1016,7 @@ z-index: 9999 !important;
                 width: auto;
                 @include border-radius(40px);
                 overflow: hidden;
-                margin: 0 0 0 0.5em;
+                margin: 0 0 0.5em 0.5em;
                 @include flex;
                 a{
                     color: #39a3fa;
