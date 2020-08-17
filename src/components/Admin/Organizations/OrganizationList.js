@@ -124,7 +124,6 @@ export default function OrganizationList(props) {
 				fetchOrgFailed(error);
 			});
 	};
-	console.log(orgData);
 
 	return (
 		<Fragment>
