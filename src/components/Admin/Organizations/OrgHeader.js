@@ -9,11 +9,13 @@ export default function OrgHeader(props) {
 		filterSearchValue(e.target.value);
 		setSearchValue(e.target.value);
 	};
+
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
 			setSearchValue('');
 		}
 	};
+
 	/** get class based on organization data length */
 	const getClass = () => {
 		if (props.listOrgResult && props.listOrgResult.length > 0) {
