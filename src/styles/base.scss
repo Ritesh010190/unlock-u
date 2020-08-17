@@ -613,7 +613,7 @@ z-index: 9999 !important;
 @mixin global-header {    
   justify-content: flex-end;
   align-items: flex-start;
-  padding: 2em 3% 0;
+  padding: 2.5em 3% 0;
 }
 .no-data-header{
   @include flex;
@@ -641,6 +641,7 @@ z-index: 9999 !important;
   @include flex;
   @include global-header;
   justify-content: space-between;
+  min-height:7em;
 }
 .global-head-info{
     flex: 1;

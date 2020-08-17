@@ -1,14 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
-import { ListItemText, ListItem, List, Typography, Button } from '@material-ui/core';
-import { AddIconWhite, DownloadIcon } from '../../config/svg/MyGoalSvg';
+import { Typography, Button } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
 import { AddObjective } from '../MyGoal/AddObjective';
 import Chart from '../Chart/Alignment/';
+import AlignmentHead from './AlignmentHead';
 import MyNode from './Node';
 import '../../styles/mygoal.scss';
 import '../../styles/alignment.scss';
@@ -193,40 +193,8 @@ export default function AlignmentMap(props) {
 	};
 
 	return (
-		<div className='alignemnt-bg'>
-			<div className='global-header'>
-				<div className='global-head-info'>
-					<div className='global-head-title'>
-						<Typography variant='h2'>Alignment Map</Typography>
-						<List className=''>
-							<ListItem>
-								<ListItemText>
-									<Typography>
-										Objectives <span>{alignResult && alignResult.okrCount}</span>
-									</Typography>
-								</ListItemText>
-							</ListItem>
-							<ListItem>
-								<ListItemText>
-									<Typography>
-										Key Results <span>{alignResult && alignResult.keyCount}</span>
-									</Typography>
-								</ListItemText>
-							</ListItem>
-						</List>
-					</div>
-				</div>
-
-				<div className='global-head-action'>
-					<Button className='download-btn' color='primary'>
-						<DownloadIcon />
-					</Button>
-					<Button color='primary' className='add-btn'>
-						<AddIconWhite />
-					</Button>
-				</div>
-			</div>
-
+		<Fragment>
+			<AlignmentHead />
 			<div className='align-center'>
 				<Typography variant='body1'>
 					See how you aligned to your Organization’s Objectives.
@@ -269,6 +237,6 @@ export default function AlignmentMap(props) {
 					{...props}
 				/>
 			)}
-		</div>
+		</Fragment>
 	);
 }

@@ -35,7 +35,7 @@ const useStyles = makeStyles((theme) => ({
 	},
 	cardHeader: {
 		padding: theme.spacing(0),
-		textAlign: 'left',
+		textalign: 'left',
 	},
 	paper: {
 		padding: theme.spacing(0.75, 2), //'6px 16px',
