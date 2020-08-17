@@ -172,7 +172,7 @@ export default function Feedback(props) {
 
 	const handleAlignmentMap = (e) => {
 		props.updateRoute(ALIGNMENT_MAP);
-		props.history.push(ALIGNMENT_MAP);
+		props.history.push(ALIGNMENT_MAP, { objective });
 	};
 
 	const handleAskFeedback = (e) => {

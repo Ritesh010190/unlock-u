@@ -1,8 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState } from 'react';
 import { useSnackbar } from 'notistack';
-import { ListItemText, ListItem, List, Typography, Button } from '@material-ui/core';
-import { AddIconWhite, DownloadIcon } from '../../config/svg/MyGoalSvg';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
@@ -12,6 +10,7 @@ import Chart from '../Chart/Alignment/';
 import MyNode from './Node';
 import '../../styles/mygoal.scss';
 import '../../styles/alignment.scss';
+import MyGoalHead from '../MyGoal/MyGoalsHead';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -29,8 +28,7 @@ export default function AlignmentMap(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
-		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}`;
-		getAlignmentList(data);
+		getAlignmentData();
 		return () => {
 			removeLocalStorageItem('currentUser');
 			resetAlignment();
@@ -51,6 +49,10 @@ export default function AlignmentMap(props) {
 		}
 	}, [alignResult]);
 
+	const getAlignmentData = () => {
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}`;
+		getAlignmentList(data);
+	};
 	const updateAlignmentList = (arr, current, child) => {
 		//	console.log(arr, current, child);
 
@@ -114,6 +116,13 @@ export default function AlignmentMap(props) {
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
+	};
+	const sendUnlockRequest = () => {
+		setModalProps({
+			open: true,
+			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
+			unlockRequest: true,
+		});
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -196,7 +205,7 @@ export default function AlignmentMap(props) {
 
 	return (
 		<div className='alignemnt-bg'>
-			<div className='global-header'>
+			{/**<div className='global-header'>
 				<div className='global-head-info'>
 					<div className='global-head-title'>
 						<Typography variant='h2'>Alignment Map</Typography>
@@ -234,8 +243,19 @@ export default function AlignmentMap(props) {
 					See how you aligned to your Organization’s Objectives.
 					<br />2 of these Objectives are aligned with others.
 				</Typography>
-			</div>
-
+			</div>**/}
+			<MyGoalHead
+				{...props}
+				isDeleteApiCalled={modalProps.isDeleteApiCalled}
+				openKeyResult={openKeyResult}
+				openAddKeyResult={openAddKeyResult}
+				fetchOkr={getAlignmentData}
+				sendUnlockRequest={sendUnlockRequest}
+				isDashboard={false}
+				userDetail={userDetail}
+				listOkrResult={alignResult}
+				alignmentMap={true}
+			/>
 			{data && data.length > 0 && (
 				<Chart
 					isChildrenCollapsed={true}
