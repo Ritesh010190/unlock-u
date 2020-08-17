@@ -1,17 +1,18 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Drawer as PopUp, Paper, Tab, Tabs } from '@material-ui/core';
+import { IconButton, Drawer as PopUp, Paper, Tab, Tabs } from '@material-ui/core';
+import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import './styles.scss';
 
-const Drawer = ({ anchor, open, setProfileOpen, tabLabels, children, value, setValue }) => (
-	<PopUp open={open} anchor={anchor} onClose={() => setProfileOpen(false)}>
+const Drawer = ({ anchor, open, setDrawerOpen, tabLabels, children, value, setValue }) => (
+	<PopUp open={open} className='okr-drawer' anchor={anchor} onClose={() => setDrawerOpen(false)}>
 		<Paper>
 			<Tabs
 				value={value}
 				onChange={(e, value) => setValue(value)}
 				TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 				textColor='primary'
-				className='popup-tabs'
+				className='drawer-tabs'
 				centered
 			>
 				{tabLabels.map((label) => (
@@ -19,7 +20,10 @@ const Drawer = ({ anchor, open, setProfileOpen, tabLabels, children, value, setV
 				))}
 			</Tabs>
 		</Paper>
-		<Paper className='popup-content'>{children}</Paper>
+		<IconButton className='drawer-close-button' onClick={() => setDrawerOpen(false)}>
+			<RightArrowIcon />
+		</IconButton>
+		<Paper className='drawer-content'>{children}</Paper>
 	</PopUp>
 );
 

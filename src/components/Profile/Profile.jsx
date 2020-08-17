@@ -11,7 +11,7 @@ const Profile = ({ open, setProfileOpen }) => {
 			value={value}
 			setValue={setValue}
 			open={open}
-			setProfileOpen={setProfileOpen}
+			setDrawerOpen={setProfileOpen}
 			tabLabels={PROFILE_TABS_LABELS}
 		>
 			{value === 0 ? <p>Update profile tab</p> : <p>Change password tab</p>}

@@ -1,6 +1,7 @@
 $tabs-font-color: #39A3FA;
+$closeButtonBackgroundColor: #ffffff;
 
-.popup-tabs {
+.drawer-tabs {
     .MuiTab-textColorPrimary.Mui-selected {
         color: $tabs-font-color;
         text-transform: none;
@@ -10,11 +11,21 @@ $tabs-font-color: #39A3FA;
     }
 }
 
-.MuiDrawer-paper {
-    width: 50%;
-}
-
-.popup-content.MuiPaper-root {
+.drawer-content.MuiPaper-root {
     height: 100%;
     padding: 20px 60px;
+}
+
+.MuiButtonBase-root.drawer-close-button {
+    width: 35px;
+    height: 35px;
+    left: -20px;
+    top: 30px;
+    background-color: $closeButtonBackgroundColor;
+
+    position: absolute;
+    box-shadow: 0px 4px 30px rgba(0, 0, 0, 0.15);
+    &:hover {
+        background-color: $closeButtonBackgroundColor;
+    }
 }

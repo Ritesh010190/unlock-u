@@ -66,7 +66,7 @@ export default function MyAccount(props) {
 								<MenuList id='menu-list-grow'>
 									{isPermission(3, 'People') && (
 										<MenuItem className='profile-btn' onClick={handleClose}>
-											<Link to={'#'} onClick={(e) => e.preventDefault()}>
+											<Link to={'#'} onClick={() => setProfileOpen(true)}>
 												<ProfileIcon />
 												<Typography>Profile</Typography>
 											</Link>
