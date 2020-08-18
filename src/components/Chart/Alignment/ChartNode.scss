@@ -69,6 +69,16 @@
     background-color: #3fa9fff2;
   }
 
+  // .orgchart > ul > li > .parent-div > ul li > .oc-node::after {
+  //   content: '';
+  //   position: absolute;
+  //   top: -11px;
+  //   left: calc(50% - 1px);
+  //   width: 2px;
+  //   height: 9px;
+  //   background-color: #3fa9fff2;
+  // }
+
   .orgchart > ul > li > ul li.isSiblingsCollapsed > .oc-node::before {
     top: -13px;
     height: 11px;
