@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
-import { Typography, Button } from '@material-ui/core';
+import { Typography } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
@@ -145,7 +145,7 @@ export default function AlignmentMap(props) {
 		getAlignmentList(data);
 	};
 
-	const updateAlignmentList = (arr, current, child) => {
+	const updateAlignmentList = (arr, current, child, type) => {
 		const list = arr.map((item) => {
 			if (item.employeeId === userDetail.employeeId) {
 				item.isCurrent = true;
@@ -157,6 +157,12 @@ export default function AlignmentMap(props) {
 			}
 			if (item.importedId !== 0) {
 				item.isParent = true;
+			}
+
+			if (type === 'parent' && item.goalObjectiveId !== current.goalObjectiveId) {
+				item.hideItem = true;
+			} else {
+				item.hideItem = false;
 			}
 
 			return item;
@@ -192,7 +198,7 @@ export default function AlignmentMap(props) {
 				if (item.importedId !== 0 && type === 'parent') {
 					item.parent = list;
 				}
-				updateAlignmentList(data, item, list);
+				updateAlignmentList(data, item, list, type);
 			}
 		} else {
 			item[type] = [];

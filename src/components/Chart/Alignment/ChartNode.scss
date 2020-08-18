@@ -7,6 +7,10 @@
     transition: transform 0.3s, opacity 0.3s;
   }
 
+  .hidden {
+    display: none !important;
+  }
+
   .orgchart ul li {
     display: inline-block;
     position: relative;
