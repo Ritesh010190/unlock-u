@@ -9,6 +9,7 @@ import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { ALIGNMENT_MAP } from '../../config/app-url';
 import { isModulePermission, isPermission } from '../../config/utils';
+import '../../styles/feedback.scss';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
