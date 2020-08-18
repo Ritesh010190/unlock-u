@@ -20,7 +20,7 @@ import {
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
+import { RightToggleArrow } from '../../config/svg/globalSvg';
 import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
@@ -224,7 +224,7 @@ export const AlignObjective = (props) => {
 																			className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																			onClick={(e) => handleChange(e, okr)}
 																		>
-																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
+																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 																		</Button>
 																		<Typography variant='body2'>Cycle: {okr.dueCycle}</Typography>
 																	</div>
@@ -327,8 +327,8 @@ export const AlignObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-										<Typography></Typography>
-									)}
+												<Typography></Typography>
+											)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>

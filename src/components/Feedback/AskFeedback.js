@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
+import { RightToggleArrow } from '../../config/svg/globalSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 import { createUUID } from '../../config/utils';
@@ -183,8 +183,8 @@ export default function AskFeedback(props) {
 					{!requestOneOnOne ? (
 						<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 					) : (
-						<Typography variant='h4'>{'Request 1 to 1'}</Typography>
-					)}
+							<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+						)}
 				</div>
 				{loader && (
 					<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
@@ -206,7 +206,7 @@ export default function AskFeedback(props) {
 										onClick={(e) => handleChange(e)}
 									>
 										{`${keysDetail ? keysDetail.length : 0} Keys Result(s)`}
-										<FeedbackRightArrow />
+										<RightToggleArrow />
 									</Button>
 									<Collapse in={checked}>
 										<List>
@@ -220,15 +220,15 @@ export default function AskFeedback(props) {
 									</Collapse>
 								</Fragment>
 							) : (
-								<List>
-									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
-										/>
-									</ListItem>
-								</List>
-							)}
+									<List>
+										<ListItem>
+											<ListItemText
+												className='active-key'
+												primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
+											/>
+										</ListItem>
+									</List>
+								)}
 						</div>
 						<div className='okr-drawer-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
@@ -243,8 +243,8 @@ export default function AskFeedback(props) {
 												{'Please select employee'}
 											</Typography>
 										) : (
-											''
-										)}
+												''
+											)}
 									</FormControl>
 								)}
 								<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>

@@ -25,6 +25,7 @@ import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
 import { getFullName, isModulePermission } from '../../config/utils';
+import AlignmentHead from '../AlignmentMap/AlignmentHead';
 
 const OkrItemLists = (props) => {
 	return (
@@ -88,7 +89,15 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult, listOkrSuccess, openKeyResult, sendUnlockRequest, isDashboard, userDetail } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const {
+		alignmentMap,
+		listOkrResult,
+		listOkrSuccess,
+		openKeyResult,
+		sendUnlockRequest,
+		isDashboard,
+		userDetail,
+	} = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,
@@ -174,22 +183,25 @@ export default function MyGoalHead(props) {
 			{listOkrSuccess === 'success' && (
 				<div className={getClass()}>
 					{listOkrResult &&
-						listOkrResult.myGoalOkrResponses &&
-						listOkrResult.myGoalOkrResponses.length > 0 &&
-						!currentUser &&
-						!isDashboard ? (
-							<MainHeaderView
-								{...props}
-								currentUser={currentUser}
-								listOkrResult={listOkrResult}
-								clearAllFilter={props.clearAllFilter}
-								uncheckFilterCondition={props.uncheckFilterCondition}
-								filterCondition={props.filterCondition}
-								filterList={props.filterList}
-							/>
-						) : (
-							listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-						)}
+					listOkrResult.myGoalOkrResponses &&
+					listOkrResult.myGoalOkrResponses.length > 0 &&
+					!currentUser &&
+					!isDashboard &&
+					!alignmentMap ? (
+						<MainHeaderView
+							{...props}
+							currentUser={currentUser}
+							listOkrResult={listOkrResult}
+							clearAllFilter={props.clearAllFilter}
+							uncheckFilterCondition={props.uncheckFilterCondition}
+							filterCondition={props.filterCondition}
+							filterList={props.filterList}
+						/>
+					) : alignmentMap ? (
+						<AlignmentHead alignResult={listOkrResult} />
+					) : (
+						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+					)}
 
 					{isDashboard && (
 						<div className='global-head-info'>

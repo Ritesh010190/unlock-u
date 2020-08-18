@@ -22,6 +22,7 @@ import {
 	commentFeedback,
 	fetchFeedback,
 } from '../../action/feedback';
+import { resetAlignment } from '../../action/alignment';
 
 import Header from '../../components/Header';
 
@@ -84,6 +85,7 @@ const mapDispatchToProps = (dispatch) =>
 			commentFeedback,
 			fetchFeedback,
 			resetOkr,
+			resetAlignment,
 			getOrganization,
 		},
 		dispatch
