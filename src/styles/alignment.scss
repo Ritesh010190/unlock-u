@@ -7,28 +7,12 @@
     }
     .align-chart-container{
         .orgchart{
-            ul{
-                li{
-                    &.oc-hierarchy{
-                        margin:1em;
-                    }                    
-                }
-            }
-            .oc-node{
-                .topEdge.oci-chevron-up{
-                    &::before{
-                        top: -7px;
-                    }
-                }
-                .bottomEdge{
-                    bottom: -7px;
-                }
-            }
             .alignment-node-card{
                 width:21em;
                 height: 16.5em;
                 padding:1em 1.25em;
                 overflow: inherit;
+                margin: 1.7em;
                 .MuiCardHeader-root{
                     padding:0;
                     .MuiCardHeader-action{
@@ -77,7 +61,7 @@
         ul {
             li {
                 .oc-node {
-                    margin-bottom: 8px;
+                    margin-bottom: 15px;
 
                     >div {
                         box-shadow: none;
@@ -146,7 +130,7 @@
                     }
 
                     &:not(:only-child):after {
-                        bottom: -6px;
+                        bottom: -15px;
                     }
 
                     .rightEdge {
