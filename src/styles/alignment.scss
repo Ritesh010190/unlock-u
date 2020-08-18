@@ -12,6 +12,16 @@
                     margin:1em;
                 }
             }
+            .oc-node{
+                .topEdge.oci-chevron-up{
+                    &::before{
+                        top: -7px;
+                    }
+                }
+                .bottomEdge{
+                    bottom: -7px;
+                }
+            }
             .alignment-node-card{
                 width:20em;
                 height: 16em;
