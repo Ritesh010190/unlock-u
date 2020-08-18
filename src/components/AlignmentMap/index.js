@@ -159,7 +159,7 @@ export default function AlignmentMap(props) {
 				item.isParent = true;
 			}
 
-			if (type === 'parent' && item.goalObjectiveId !== current.goalObjectiveId) {
+			if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== current.goalObjectiveId) {
 				item.hideItem = true;
 			} else {
 				item.hideItem = false;
