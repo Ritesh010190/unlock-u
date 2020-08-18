@@ -20,7 +20,7 @@
   .orgchart > ul > li > ul li::before {
     content: '';
     position: absolute;
-    top: -11px;
+    top: -4px;
     left: 0;
     width: 100%;
     border-top: 2px solid #3fa9fff2;
@@ -66,10 +66,10 @@
   .orgchart > ul > li > ul li > .oc-node::before {
     content: '';
     position: absolute;
-    top: -11px;
+    top: -4px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 9px;
+    height: 30px;
     background-color: #3fa9fff2;
   }
 
@@ -99,8 +99,8 @@
     bottom: -11px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 9px;
-    background-color: #3fa9fff2;
+    height: 30px;
+    background-color: #39a3fa;
   }
 
   .orgchart ul li .oc-node.isChildrenCollapsed:not(:only-child)::after {
@@ -191,7 +191,7 @@
   }
 
   .orgchart .oc-node .topEdge {
-    top: -2px;
+    top: 15px;
   }
 
   .orgchart .oc-node .topEdge.oci-chevron-up::before {
@@ -203,7 +203,7 @@
   }
 
   .orgchart .oc-node .bottomEdge {
-    bottom: -2px;
+    bottom: 15px;
   }
 
   .orgchart .oc-node .bottomEdge.oci-chevron-up::before {
