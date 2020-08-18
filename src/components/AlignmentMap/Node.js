@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import { RightToggleArrow } from '../../config/svg/globalSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
-import { lightBlue, orange } from '@material-ui/core/colors';
+import { lightBlue } from '@material-ui/core/colors';
 import {
 	makeStyles,
-	withStyles,
 	Typography,
 	Card,
 	CardContent,
@@ -14,14 +13,14 @@ import {
 	CardHeader,
 	IconButton,
 	Box,
-	Avatar,
+	Tooltip,
 } from '@material-ui/core';
-import './my-node.css';
 import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 import Feedback from '../Feedback';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { isModulePermission, getMonthDate } from '../../config/utils';
+import { Styles, MaxLength } from '../../config/constant';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -82,16 +81,22 @@ const MyNode = ({
 				titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
 			/>
 			<CardContent>
+				{/** 
+					<Typography variant='body2'>{nodeData.objectiveName} </Typography>
+					Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''
+				**/}
+
 				<div className='alignment-okr-obj'>
-					<Typography variant='body2'>
-						{nodeData.objectiveName}{' '}
-						{Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''}
-					</Typography>
+					<Box style={Styles.twoLine}>
+						<Tooltip title={nodeData.objectiveName.length > MaxLength ? nodeData.objectiveName : ''} arrow>
+							<Typography>{nodeData.objectiveName}</Typography>
+						</Tooltip>
+					</Box>
 				</div>
 				<div className='alignment-details'>
 					<div className='contributors'>
 						<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
-						{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
+						{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUserObjective && (
 							<IconButton
 								size='small'
 								className='add-btn2'

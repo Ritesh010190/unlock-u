@@ -1,5 +1,6 @@
 import React, { useState, useRef, Fragment } from 'react';
 import PropTypes from 'prop-types';
+import LineTo from 'react-lineto';
 import './ChartNode.scss';
 
 const propTypes = {
@@ -119,7 +120,7 @@ const ChartNode = ({
 		<Fragment>
 			<li className='oc-hierarchy'>
 				{datasource.parent && datasource.parent.length > 0 && (
-					<div style={{ display: 'flex', flexDirection: 'column-reverse' }}>
+					<div className='parent-div' style={{ display: 'flex', flexDirection: 'column-reverse' }}>
 						{datasource.parent.map((node) => (
 							<ul key={'main-div' + node.goalObjectiveId}>
 								<ChartNode
@@ -146,7 +147,12 @@ const ChartNode = ({
 						))}
 					</div>
 				)}
-				<div ref={node} id={datasource.id} className={nodeClass} draggable={draggable ? 'true' : undefined}>
+				<div
+					ref={node}
+					id={datasource.id}
+					className={datasource.hideItem ? `${nodeClass} hidden` : `${nodeClass}`}
+					draggable={draggable ? 'true' : undefined}
+				>
 					{NodeTemplate && (
 						<NodeTemplate
 							nodeData={datasource}
@@ -178,7 +184,7 @@ const ChartNode = ({
 					)}
 				</div>
 				{datasource.children && datasource.children.length > 0 && (
-					<ul className={isChildrenCollapsed ? 'hidden' : ''}>
+					<ul className={isChildrenCollapsed || datasource.hideItem ? 'hidden' : ''}>
 						{datasource.children.map((node) => (
 							<ChartNode
 								datasource={node}
