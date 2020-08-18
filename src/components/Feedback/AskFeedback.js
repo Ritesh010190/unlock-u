@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
+import { RightToggleArrow } from '../../config/svg/globalSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 import { createUUID } from '../../config/utils';
@@ -40,7 +40,7 @@ export default function AskFeedback(props) {
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
-	const typeOnId = keyDetails ? objective.feedbackOnId : id;
+	const typeOnId = keyDetails ? objective.feedbackOnId : id ? id : objective.goalObjectiveId;
 
 	const [formData, setFormData] = useState({
 		message:
@@ -133,8 +133,8 @@ export default function AskFeedback(props) {
 						2
 					);
 				}
-			} else if (getLocalStorageItem('currentUser') || keyDetails) {
-				const currentUser = JSON.parse(getLocalStorageItem('currentUser'));
+			} else if (getLocalStorageItem('currentUser') || props.currentUser || keyDetails) {
+				const currentUser = JSON.parse(getLocalStorageItem('currentUser')) || props.currentUser;
 				let feedTypeId = feedbackOnTypeId;
 				let feedbackOnId =
 					type === 'okr' || objective.feedbackOnTypeId === 1 ? objective.goalObjectiveId : getSelectedKR();
@@ -206,7 +206,7 @@ export default function AskFeedback(props) {
 										onClick={(e) => handleChange(e)}
 									>
 										{`${keysDetail ? keysDetail.length : 0} Keys Result(s)`}
-										<FeedbackRightArrow />
+										<RightToggleArrow />
 									</Button>
 									<Collapse in={checked}>
 										<List>

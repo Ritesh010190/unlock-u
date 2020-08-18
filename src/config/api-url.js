@@ -54,6 +54,8 @@ export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentMapView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
+export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
+
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
 

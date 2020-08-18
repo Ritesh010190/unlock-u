@@ -7,7 +7,6 @@ import ViewFeedback from '../Feedback/ViewFeedback';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { createUUID } from '../../config/utils';
 import { ALIGNMENT_MAP } from '../../config/app-url';
 import { isModulePermission, isPermission } from '../../config/utils';
 
@@ -31,7 +30,7 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, id, objective, isLocked } = props;
+	const { currentUser, userDetail, type, id, objective, isLocked, alignment } = props;
 
 	return (
 		<Fragment>
@@ -101,17 +100,18 @@ const FeedbackMenu = (props) => {
 									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && (
 										<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>
 									)}
-									{isModulePermission(2, 'Feedback', 'Request 1:1') && !currentUser ? (
+									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
-										isModulePermission(1, 'MyGoal', 'Request 1:1') &&
+										isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') &&
+										currentUser &&
 										userDetail.employeeId !== currentUser.employeeId && (
 											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
 												Request 1:1
 											</MenuItem>
 										)
 									)}
-									{isPermission(4, 'AlignmentMap') && (
+									{isPermission(4, 'AlignmentMap') && !alignment && (
 										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Alignment map</MenuItem>
 									)}
 								</MenuList>
@@ -146,6 +146,7 @@ export default function Feedback(props) {
 		showGiveFeedback,
 		notificationBy,
 		resetNotificationData,
+		alignment,
 	} = props;
 
 	useEffect(() => {
@@ -173,7 +174,7 @@ export default function Feedback(props) {
 
 	const handleAlignmentMap = (e) => {
 		props.updateRoute(ALIGNMENT_MAP);
-		props.history.push(ALIGNMENT_MAP);
+		props.history.push(ALIGNMENT_MAP, { objective });
 	};
 
 	const handleAskFeedback = (e) => {
@@ -239,6 +240,10 @@ export default function Feedback(props) {
 		e.stopPropagation();
 		const typeId = type === 'okr' ? 1 : 2;
 		const { employeeId } = currentUser;
+		if (!id) {
+			id = objective.goalObjectiveId;
+		}
+		console.log(type, id, objective, currentUser);
 
 		setFeedbackDetail({ typeId, id, employeeId, type: 1 });
 		setOpenAskFeedback(false);
@@ -311,6 +316,7 @@ export default function Feedback(props) {
 					handleAlignmentMap={handleAlignmentMap}
 					objective={objective}
 					isLocked={isLocked}
+					alignment={alignment}
 					{...props}
 				/>
 			)}
@@ -338,6 +344,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					notificationBy={notificationBy}
+					currentUser={props.currentUser}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>

@@ -22,7 +22,7 @@ export default function Dashboard(props) {
 					const okrCount = listOkrResult.okrCount;
 					const dataValue = Math.round((details.objectiveCount / okrCount) * 100);
 					return {
-						value: dataValue,
+						value: dataValue ? dataValue : 0,
 						color: `#${item.color}`,
 					};
 				});
@@ -76,7 +76,6 @@ export default function Dashboard(props) {
 			})
 		);
 	};
-
 	return (
 		<Fragment>
 			<div className='my-progress'>

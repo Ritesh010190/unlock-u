@@ -5,6 +5,15 @@
     display: none !important;
   }
 
+.orgchart {
+    box-sizing: border-box;
+    display: flex;
+    background-size: 10px 10px;
+    border: 1px dashed rgba(0, 0, 0, 0);
+    padding: 20px 20px 0 20px;
+    height: inherit;
+    justify-content: center;
+}
   .orgchart ul {
     padding-left: 0;
     text-align: center;

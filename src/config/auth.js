@@ -7,7 +7,7 @@ axios.interceptors.response.use(null, (error) => {
 });
 
 const showErrorDialog = (error) => {
-	if (error && (error.status === 401 || error.status === 500)) {
+	if (error && error.status === 401) {
 		localStorage.clear();
 		window.location.reload();
 	}

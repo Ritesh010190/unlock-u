@@ -25,6 +25,7 @@ import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
 import { getFullName, isModulePermission } from '../../config/utils';
+import AlignmentHead from '../AlignmentMap/AlignmentHead';
 
 const OkrItemLists = (props) => {
 	return (
@@ -88,7 +89,15 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult, listOkrSuccess, openKeyResult, sendUnlockRequest, isDashboard, userDetail } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const {
+		alignmentMap,
+		listOkrResult,
+		listOkrSuccess,
+		openKeyResult,
+		sendUnlockRequest,
+		isDashboard,
+		userDetail,
+	} = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,
@@ -177,7 +186,8 @@ export default function MyGoalHead(props) {
 					listOkrResult.myGoalOkrResponses &&
 					listOkrResult.myGoalOkrResponses.length > 0 &&
 					!currentUser &&
-					!isDashboard ? (
+					!isDashboard &&
+					!alignmentMap ? (
 						<MainHeaderView
 							{...props}
 							currentUser={currentUser}
@@ -187,6 +197,8 @@ export default function MyGoalHead(props) {
 							filterCondition={props.filterCondition}
 							filterList={props.filterList}
 						/>
+					) : alignmentMap ? (
+						<AlignmentHead alignResult={listOkrResult} />
 					) : (
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}
@@ -197,8 +209,8 @@ export default function MyGoalHead(props) {
 								{getFullName(userDetail)}
 							</Typography>
 							<Typography variant='subtitle1'>
-								Have a nice day at work! Quam posuere orci etiam nisi
-								<br /> elementum laoreet vehicula massanunc.
+								Have a nice day at work. All your defined goals are organized here.
+								<br /> Time to achieve them!
 							</Typography>
 						</div>
 					)}

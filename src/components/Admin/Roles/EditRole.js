@@ -188,6 +188,7 @@ export const EditRole = (props) => {
 									<Fragment>
 										<div className='roles-field'>
 											<TextField
+												required
 												className='roles-name'
 												id='obj-name'
 												label='Roles Name'
@@ -210,8 +211,6 @@ export const EditRole = (props) => {
 											placeholder='Type your description here...'
 											value={formData.roleDescription}
 											onChange={(e) => handleChange(e, 'roleDescription')}
-											// error={isFormSubmit && formData.roleDescription === ''}
-											// helperText={isFormSubmit && formData.roleDescription === '' ? 'Please enter Role description' : ''}
 											multiline
 											rows={3}
 											fullWidth
@@ -229,7 +228,7 @@ export const EditRole = (props) => {
 											/>
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
-											<Typography>Status</Typography>
+											<Typography>Status <em>*</em></Typography>
 											<List component="ul">
 												<ListItem>Inactive</ListItem>
 												<ListItem>

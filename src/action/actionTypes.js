@@ -151,4 +151,6 @@ export const FETCH_PEOPLE_FAILED = 'FETCH_PEOPLE_FAILED';
 export const FETCH_ALIGN_PENDING = 'FETCH_ALIGN_PENDING';
 export const FETCH_ALIGN_SUCCESS = 'FETCH_ALIGN_SUCCESS';
 export const FETCH_ALIGN_FAILED = 'FETCH_ALIGN_FAILED';
+export const RESET_ALIGNMENT = 'RESET_ALIGNMENT';
+
 /** ==================== ALIGN End ================================== */

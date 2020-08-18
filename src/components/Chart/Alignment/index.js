@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
 import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
+import LineTo from 'react-lineto';
+import KeyCards from '../../AlignmentMap/KeyCards';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -53,6 +54,13 @@ const ChartContainer = forwardRef(
 			isChildrenCollapsed,
 			getChildOrParent,
 			updateRoute,
+			alignResult,
+			resetFeedback,
+			handleDeleteObjective,
+			openAddKeyResult,
+			handleChange,
+			checked,
+			...props
 		},
 		ref
 	) => {
@@ -68,7 +76,6 @@ const ChartContainer = forwardRef(
 		const [open, setOpen] = useState(false);
 		const [anchorEl, setAnchorEl] = useState(null);
 		const [currentOrg, setCurrentOrg] = useState({});
-
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
 			if (data.children) {
@@ -87,6 +94,8 @@ const ChartContainer = forwardRef(
 		const dsDigger = new JSONDigger(datasource, 'id', 'children');
 
 		const clickChartHandler = (event) => {
+			event.preventDefault();
+			setPanning(false);
 			if (!event.target.closest('.oc-node')) {
 				if (onClickChart) {
 					// 	onClickChart();
@@ -240,7 +249,6 @@ const ChartContainer = forwardRef(
 				onMouseMove={pan && panning ? panHandler : undefined}
 				onClick={removePanning}
 			>
-				{' '}
 				<div
 					ref={chart}
 					className={'orgchart ' + chartClass}
@@ -248,68 +256,41 @@ const ChartContainer = forwardRef(
 					onClick={clickChartHandler}
 				>
 					{ds.map((item) => (
-						<Fragment>
-							<ul>
-								<li>
-									<ul>
-										{item.parent && item.parent.length > 0 ? (
-											<Fragment>
-												{item.parent.map((node) => (
-													<Fragment>
-														<ChartNode
-															datasource={node}
-															NodeTemplate={NodeTemplate}
-															id={node.employeeId}
-															key={node.id}
-															className={'parent_1' + node.goalObjectiveId}
-															draggable={draggable}
-															collapsible={collapsible}
-															multipleSelect={multipleSelect}
-															changeHierarchy={changeHierarchy}
-															onClickNode={onClickNode}
-															handleToggle={handleToggle}
-														/>
-														{/** <LineTo
-															from={'child_2' + item.goalObjectiveId}
-															to={'parent_1' + node.goalObjectiveId}
-															delay={true}
-															zIndex={1}
-															borderWidth={2}
-															borderColor={'#3fa9fff2'}
-														/> **/}
-													</Fragment>
-												))}
-											</Fragment>
-										) : (
-											<li></li>
-										)}
-									</ul>
-								</li>
-								<ChartNode
-									datasource={attachRel(item, '00')}
-									NodeTemplate={NodeTemplate}
-									draggable={draggable}
-									collapsible={collapsible}
-									multipleSelect={multipleSelect}
-									changeHierarchy={changeHierarchy}
-									onClickNode={onClickNode}
-									className={'child_2' + item.goalObjectiveId}
-									childrenCollapsed={isChildrenCollapsed}
-									getChildOrParent={getChildOrParent}
-									handleToggle={handleToggle}
-								/>
-							</ul>
-							{open && (
-								<AlignmentMenu
-									open={open}
-									handleClose={handleClose}
-									updateRoute={updateRoute}
-									anchorEl={anchorEl}
-									okr={currentOrg}
-								/>
-							)}
-						</Fragment>
+						<ul>
+							<ChartNode
+								datasource={attachRel(item, '00')}
+								NodeTemplate={NodeTemplate}
+								draggable={draggable}
+								collapsible={collapsible}
+								multipleSelect={multipleSelect}
+								changeHierarchy={changeHierarchy}
+								onClickNode={onClickNode}
+								className={'child_2' + item.goalObjectiveId}
+								childrenCollapsed={isChildrenCollapsed}
+								getChildOrParent={getChildOrParent}
+								handleToggle={handleToggle}
+								alignResult={alignResult}
+								resetFeedback={resetFeedback}
+								handleDeleteObjective={handleDeleteObjective}
+								openAddKeyResult={openAddKeyResult}
+								handleChange={handleChange}
+								checked={checked}
+								{...props}
+							/>
+						</ul>
 					))}
+					{checked.isOpen && <KeyCards nodeData={checked.nodeData} classes={checked.classes} />}
+					{open && (
+						<AlignmentMenu
+							open={open}
+							handleClose={handleClose}
+							updateRoute={updateRoute}
+							anchorEl={anchorEl}
+							okr={currentOrg}
+							alignResult={alignResult}
+							resetFeedback={resetFeedback}
+						/>
+					)}
 				</div>
 			</div>
 		);

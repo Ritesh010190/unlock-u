@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import OrganizationList from './OrganizationList';
 import CreateOrganization from './CreateOrganization';
 import CreateChild from './CreateChild';
@@ -36,7 +36,7 @@ export default function Organizations(props) {
 	/* ==== Add Users ==== */
 
 	return (
-		<div className='admin-area'>
+		<Fragment>
 			<OrganizationList
 				{...props}
 				setDrawerProps={setDrawerProps}
@@ -60,6 +60,6 @@ export default function Organizations(props) {
 					{...props}
 				/>
 			)}
-		</div>
+		</Fragment>
 	);
 }

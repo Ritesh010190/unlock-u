@@ -13,7 +13,7 @@ import {
 	ListItemText,
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
-import { MY_GOAL } from '../../config/app-url';
+import { MY_GOAL, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
@@ -84,6 +84,9 @@ export default function TenureNavigation(props) {
 							getOrganization(`organisationId=${userDetail.organisationId}`).then((response) => {
 								if (resp.data.entity) {
 									setLocalStorageItem('isPrivate', JSON.stringify(response.data.entity.isPrivate));
+									if (getLocalStorageItem('LoginAs') === 'user') {
+										history.push(HOME);
+									}
 								}
 							});
 						} catch (e) {}

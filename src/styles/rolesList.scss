@@ -2,7 +2,8 @@
 
 .role-listing-head {
     padding: 0.8em 3%;
-    height: 33.5em;
+    max-height: 33.5em;
+    overflow-y: auto;
 }
 
 .list-main-wrapper {
@@ -157,11 +158,12 @@
         position: absolute;
         max-width: 12em !important;
         width: 100%;
-        top: 18em !important;
-        left: 10.5em !important;
+        top: 18.5em !important;
+        left: 10em !important;
         box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
     
         ul{
+            padding:0;
             li {
                 border-bottom: 1px solid rgba(161, 171, 185, 0.2);
                 padding: 0.625em 1.250em;
