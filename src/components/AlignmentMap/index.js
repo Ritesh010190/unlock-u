@@ -1,17 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
+import { Typography, Button } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
 import { AddObjective } from '../MyGoal/AddObjective';
 import Chart from '../Chart/Alignment/';
+import AlignmentHead from './AlignmentHead';
 import MyNode from './Node';
-import '../../styles/mygoal.scss';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
-import { Typography } from '@material-ui/core';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -146,8 +146,6 @@ export default function AlignmentMap(props) {
 	};
 
 	const updateAlignmentList = (arr, current, child) => {
-		//	console.log(arr, current, child);
-
 		const list = arr.map((item) => {
 			if (item.employeeId === userDetail.employeeId) {
 				item.isCurrent = true;
@@ -294,41 +292,7 @@ export default function AlignmentMap(props) {
 	};
 
 	return (
-		<div className='alignemnt-bg'>
-			{/**<div className='global-header'>
-				<div className='global-head-info'>
-					<div className='global-head-title'>
-						<Typography variant='h2'>Alignment Map</Typography>
-						<List className=''>
-							<ListItem>
-								<ListItemText>
-									<Typography>
-										Objectives <span>{alignResult && alignResult.okrCount}</span>
-									</Typography>
-								</ListItemText>
-							</ListItem>
-							<ListItem>
-								<ListItemText>
-									<Typography>
-										Key Results <span>{alignResult && alignResult.keyCount}</span>
-									</Typography>
-								</ListItemText>
-							</ListItem>
-						</List>
-					</div>
-				</div>
-
-				<div className='global-head-action'>
-					<Button className='download-btn' color='primary'>
-						<DownloadIcon />
-					</Button>
-					<Button color='primary' className='add-btn'>
-						<AddIconWhite />
-					</Button>
-				</div>
-			</div>
-		**/}
-
+		<Fragment>
 			<MyGoalHead
 				{...props}
 				isDeleteApiCalled={modalProps.isDeleteApiCalled}
@@ -341,34 +305,33 @@ export default function AlignmentMap(props) {
 				listOkrResult={alignResult}
 				alignmentMap={true}
 			/>
-
-			<div className='align-center'>
-				<Typography variant='body1'>
-					See how you aligned to your Organization’s Objectives.
-					<br />2 of these Objectives are aligned with others.
-				</Typography>
+			<div className='alignment-map-area'>
+				<div className='alignment-top-text'>
+					<Typography variant='body1'>
+						See how you aligned to your Organization’s Objectives.
+						<br />2 of these Objectives are aligned with others.
+					</Typography>
+				</div>
+				{data && data.length > 0 && (
+					<Chart
+						{...props}
+						isChildrenCollapsed={true}
+						datasource={data}
+						chartClass='myChart'
+						draggable={false}
+						NodeTemplate={MyNode}
+						pan={true}
+						zoom={true}
+						getChildOrParent={getChildOrParent}
+						alignResult={alignResult}
+						resetFeedback={props.resetFeedback}
+						handleDeleteObjective={handleDeleteObjective}
+						openAddKeyResult={openAddKeyResult}
+						handleChange={handleChange}
+						checked={checked}
+					/>
+				)}
 			</div>
-
-			{data && data.length > 0 && (
-				<Chart
-					{...props}
-					isChildrenCollapsed={true}
-					datasource={data}
-					chartClass='myChart'
-					draggable={false}
-					NodeTemplate={MyNode}
-					pan={true}
-					zoom={true}
-					getChildOrParent={getChildOrParent}
-					alignResult={alignResult}
-					resetFeedback={props.resetFeedback}
-					handleDeleteObjective={handleDeleteObjective}
-					openAddKeyResult={openAddKeyResult}
-					handleChange={handleChange}
-					checked={checked}
-				/>
-			)}
-
 			{modalProps.open && (
 				<AlertDialog
 					module='myGoal'
@@ -377,6 +340,6 @@ export default function AlignmentMap(props) {
 					modalOpen={modalProps.open}
 				/>
 			)}
-		</div>
+		</Fragment>
 	);
 }

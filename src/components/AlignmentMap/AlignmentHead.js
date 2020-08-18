@@ -1,5 +1,5 @@
 import React from 'react';
-import { ListItemText, ListItem, List, Typography, Button } from '@material-ui/core';
+import { ListItemText, ListItem, List, Typography } from '@material-ui/core';
 
 export default function AlignmentHead({ alignResult }) {
 	return (
