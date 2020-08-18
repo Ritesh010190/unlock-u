@@ -6,6 +6,7 @@ import Logo from '../../images/okr-logo.svg';
 import UserIcon from '../../images/user-icon2.svg';
 import GreenDelete from '../../images/green-delete.svg';
 import GreenThumbsUp from '../../images/green-thumbs-up.svg';
+import RecoverImg from '../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
 
 function RecoverPassword() {
@@ -32,7 +33,7 @@ function RecoverPassword() {
         <div className='login-screen'>
             <div className='inner'>
                 <div className='img-inner-wrapper'>
-                    <img src={LoginImage} className='img1' />
+                    <img src={RecoverImg} className='img1' />
                 </div>
             </div>
             <div className='inner login-screen'>

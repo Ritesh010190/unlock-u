@@ -8,6 +8,8 @@ import Visibility from '../../images/visible-password.svg';
 import { Link } from 'react-router-dom';
 import AlertIcon from '../../images/alert-icon.svg';
 import DeleteIcon from '../../images/delete-red.png';
+import CatWalkImage from '../../images/login5_catwalk.svg';
+
 
 function CreatePassword() {
     const [values, setValues] = React.useState({
@@ -32,8 +34,8 @@ function CreatePassword() {
     return (
         <div className='login-screen'>
             <div className='inner'>
-                <div className='img-inner-wrapper'>
-                    <img src={LoginImage} className='img1' />
+                <div className='img-inner-wrapper create-pass'>
+                    <img src={CatWalkImage} className='cat-walk-img' />
                 </div>
             </div>
             <div className='inner login-screen'>

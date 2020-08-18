@@ -115,8 +115,8 @@ class SignIn extends Component {
 			<section className='sign-in-area'>
 				{/* Jhumur Code Start Here */}
 				{/* <Login /> */}
-				{/* <RecoverPassword /> */}
-				<CreatePassword />
+				<RecoverPassword />
+				{/* <CreatePassword /> */}
 				<Paper className='login-form'>
 					<form onSubmit={this.submitForm}>
 						<FormControl variant='outlined' style={{ width: '100%' }}>
