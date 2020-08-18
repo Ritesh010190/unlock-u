@@ -240,6 +240,10 @@ export default function Feedback(props) {
 		e.stopPropagation();
 		const typeId = type === 'okr' ? 1 : 2;
 		const { employeeId } = currentUser;
+		if (!id) {
+			id = objective.goalObjectiveId;
+		}
+		console.log(type, id, objective, currentUser);
 
 		setFeedbackDetail({ typeId, id, employeeId, type: 1 });
 		setOpenAskFeedback(false);
@@ -340,6 +344,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					notificationBy={notificationBy}
+					currentUser={props.currentUser}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>

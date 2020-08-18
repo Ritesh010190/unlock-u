@@ -6,9 +6,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
-import { AddObjective } from '../MyGoal/AddObjective';
 import Chart from '../Chart/Alignment/';
-import AlignmentHead from './AlignmentHead';
 import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
@@ -26,6 +24,7 @@ export default function AlignmentMap(props) {
 		giveFeedbackStatus,
 		commentFeedbackStatus,
 		feedbackOneOnOneStatus,
+		resetOkr,
 	} = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -53,6 +52,7 @@ export default function AlignmentMap(props) {
 		return () => {
 			try {
 				resetFeedback();
+				resetOkr();
 			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
