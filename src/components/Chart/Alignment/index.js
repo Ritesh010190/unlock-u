@@ -59,6 +59,7 @@ const ChartContainer = forwardRef(
 			openAddKeyResult,
 			handleChange,
 			checked,
+			anchorKeyEl,
 			...props
 		},
 		ref
@@ -278,7 +279,17 @@ const ChartContainer = forwardRef(
 							/>
 						</ul>
 					))}
-					{checked.isOpen && <KeyCards nodeData={checked.nodeData} classes={checked.classes} />}
+					{checked.isOpen && (
+						<KeyCards
+							okr={currentOrg}
+							alignResult={alignResult}
+							resetFeedback={resetFeedback}
+							nodeData={checked.nodeData}
+							handleDeleteObjective={handleDeleteObjective}
+							openAddKeyResult={openAddKeyResult}
+							anchorKeyEl={anchorKeyEl}
+						/>
+					)}
 					{open && (
 						<AlignmentMenu
 							open={open}

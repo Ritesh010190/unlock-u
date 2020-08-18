@@ -123,7 +123,11 @@ const MyNode = ({
 			</CardContent>
 			<CardActions>
 				<div className={'card_main' + nodeData.goalObjectiveId}>
-					<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'}>
+					<Button
+						variant='contained'
+						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+						onClick={(e) => handleChange(e, nodeData)}
+					>
 						{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
 						<RightToggleArrow />
 					</Button>

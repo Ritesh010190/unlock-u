@@ -160,7 +160,11 @@ export default function AlignmentMap(props) {
 			}
 
 			if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== current.goalObjectiveId) {
-				item.hideItem = true;
+				if (item.employeeId !== userDetail.employeeId) {
+					item.hideItem = true;
+				} else {
+					item.hideItem = false;
+				}
 			} else {
 				item.hideItem = false;
 			}
@@ -292,8 +296,11 @@ export default function AlignmentMap(props) {
 		}
 		setModalProps({ open: false, message: '' });
 	};
+	const [anchorKeyEl, setAnchorKeyEl] = useState(null);
 
-	const handleChange = (nodeData, classes) => {
+	const handleChange = (e, nodeData, classes) => {
+		setAnchorKeyEl(e.currentTarget);
+
 		setChecked({ isOpen: !checked.isOpen, nodeData, classes });
 	};
 
@@ -335,6 +342,7 @@ export default function AlignmentMap(props) {
 						openAddKeyResult={openAddKeyResult}
 						handleChange={handleChange}
 						checked={checked}
+						anchorKeyEl={anchorKeyEl}
 					/>
 				)}
 			</div>
