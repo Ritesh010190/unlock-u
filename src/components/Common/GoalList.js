@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography, Button, ListItem, Tooltip, Box } from '@material-ui/core';
 import { Styles, MaxLength } from '../../config/constant';
-import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
+import { RightToggleArrow } from '../../config/svg/globalSvg';
 
 export default function GoalList(props) {
 	const { okr, handleChange } = props;
@@ -24,7 +24,7 @@ export default function GoalList(props) {
 					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 					onClick={(e) => handleChange(e, okr)}
 				>
-					{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
+					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 				</Button>
 			</div>
 		</ListItem>

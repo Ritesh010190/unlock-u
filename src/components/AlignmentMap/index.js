@@ -201,25 +201,25 @@ export default function AlignmentMap(props) {
 					<br />2 of these Objectives are aligned with others.
 					</Typography>
 				</div>
+				{data && data.length > 0 && (
+					<Chart
+						isChildrenCollapsed={true}
+						datasource={data}
+						chartClass='myChart'
+						draggable={false}
+						NodeTemplate={MyNode}
+						pan={true}
+						zoom={true}
+						getChildOrParent={getChildOrParent}
+						alignResult={alignResult}
+						resetFeedback={props.resetFeedback}
+						handleDeleteObjective={handleDeleteObjective}
+						openAddKeyResult={openAddKeyResult}
+						handleChange={handleChange}
+						checked={checked}
+					/>
+				)}
 			</div>
-			{data && data.length > 0 && (
-				<Chart
-					isChildrenCollapsed={true}
-					datasource={data}
-					chartClass='myChart'
-					draggable={false}
-					NodeTemplate={MyNode}
-					pan={true}
-					zoom={true}
-					getChildOrParent={getChildOrParent}
-					alignResult={alignResult}
-					resetFeedback={props.resetFeedback}
-					handleDeleteObjective={handleDeleteObjective}
-					openAddKeyResult={openAddKeyResult}
-					handleChange={handleChange}
-					checked={checked}
-				/>
-			)}
 			{modalProps.open && (
 				<AlertDialog
 					module='myGoal'

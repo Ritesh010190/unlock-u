@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import { KebabIcon } from '../../config/svg/globalSvg';
+import { RightToggleArrow } from '../../config/svg/globalSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
 import { lightBlue, orange } from '@material-ui/core/colors';
 import {
@@ -47,7 +47,7 @@ const MyNode = ({
 	const classes = useStyles();
 
 	return (
-		<Card className="people-node-card">
+		<Card className="alignment-node-card">
 			<CardHeader
 				action={
 					<div className='feedback-menu'>
@@ -65,19 +65,27 @@ const MyNode = ({
 					</div>
 				}
 				title={!nodeData.isPrivate ? 'Organizational' : ''}
-				titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
+				titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
 			/>
-			<CardContent className={classes.cardHeader}>
-				<Typography color='textSecondary' variant='body2' gutterBottom>
-					{nodeData.objectiveName}{' '}
-					{Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''}
-				</Typography>
-				<Box display='flex' alignItems='center' className='contributors'>
-					<Contributors type='list' contributors={nodeData.contributors} />
-					<IconButton size='small' className={classes.addIcon}>
-						<AddIcon />
-					</IconButton>
-				</Box>
+			<CardContent>
+				<div className="alignment-okr-obj">
+					<Typography variant='body2'>
+						{nodeData.objectiveName}{' '}
+						{Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''}
+					</Typography>
+				</div>
+				<div className='alignment-details'>
+					<div className='contributors'>
+						<Contributors type='list' contributors={nodeData.contributors} />
+						<IconButton size='small' className={classes.addIcon}>
+							<AddIcon />
+						</IconButton>
+					</div>
+					<div className="cycle-info">
+						<Typography>June 2020</Typography>
+						<Typography className="cycle-text">Cycle: Q2, 2020</Typography>
+					</div>
+				</div>
 				<div className='okr-progress'>
 					<OkrProgress
 						type='okr'
@@ -95,7 +103,7 @@ const MyNode = ({
 						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 						onClick={() => handleChange(nodeData, classes)}
 					>
-						{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
+						{`${nodeData.myGoalsDetails.length} Keys Result(s)`}<RightToggleArrow />
 					</Button>
 				</div>
 			</CardActions>

@@ -5,6 +5,47 @@
         padding:0 3%;
         text-align:center;
     }
+    .align-chart-container{
+        .orgchart{
+            ul{
+                li{
+                    margin:1em;
+                }
+            }
+            .alignment-node-card{
+                width:20em;
+                height: 16em;
+                padding:1em 1.5em;
+                .MuiCardHeader-root{
+                    padding:0;
+                    .MuiCardHeader-action{
+                        margin-top: -0.5em;
+                        margin-right: -1.25em;
+                        button{
+                            padding: 0;
+                        }
+                    }
+                }
+                .MuiCardContent-root{
+                    padding:0;
+                    .alignment-okr-obj{
+                        min-height:4em;
+                    }
+                    .MuiTypography-body2{
+                        font-weight: 400;
+                    }
+                    .alignment-details{
+                        @include flex;
+                        justify-content: space-between;
+                        .cycle-text{
+                            font-size: 0.875em;
+                            font-weight: 300;
+                        }
+                    }
+                }
+            }
+        }        
+    }
 }
 
 .orgchart {
@@ -136,9 +177,6 @@
             padding-bottom: 0px;
 
             .MuiButton-label {
-                font-size: 10px;
-                font-weight: 500;
-
                 svg {
                     margin-left: 8px;
                 }
