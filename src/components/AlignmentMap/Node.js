@@ -21,7 +21,7 @@ import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 import Feedback from '../Feedback';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { isModulePermission } from '../../config/utils';
+import { isModulePermission, getMonthDate } from '../../config/utils';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -87,7 +87,7 @@ const MyNode = ({
 				</div>
 				<div className='alignment-details'>
 					<div className='contributors'>
-						<Contributors type='list' contributors={nodeData.contributors} />
+						<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
 						{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
 							<IconButton
 								size='small'
@@ -99,8 +99,8 @@ const MyNode = ({
 						)}
 					</div>
 					<div className='cycle-info'>
-						<Typography>June 2020</Typography>
-						<Typography className='cycle-text'>Cycle: Q2, 2020</Typography>
+						<Typography>{getMonthDate(nodeData.dueDate)}</Typography>
+						<Typography className='cycle-text'>Cycle: ${nodeData.dueCycle}</Typography>
 					</div>
 				</div>
 				<div className='okr-progress'>
