@@ -121,7 +121,7 @@ const ChartNode = ({
 				{datasource.parent && datasource.parent.length > 0 && (
 					<div style={{ display: 'flex', flexDirection: 'column-reverse' }}>
 						{datasource.parent.map((node) => (
-							<ul>
+							<ul key={'main-div' + node.goalObjectiveId}>
 								<ChartNode
 									datasource={node}
 									NodeTemplate={NodeTemplate}
