@@ -160,7 +160,11 @@ export default function AlignmentMap(props) {
 			}
 
 			if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== current.goalObjectiveId) {
-				item.hideItem = true;
+				if (item.employeeId !== userDetail.employeeId) {
+					item.hideItem = true;
+				} else {
+					item.hideItem = false;
+				}
 			} else {
 				item.hideItem = false;
 			}
