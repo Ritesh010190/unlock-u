@@ -55,6 +55,9 @@ const MyNode = ({
 			lastName: nodeData.lastName,
 		};
 	}
+
+	/** () => handleChange(nodeData, classes)**/
+
 	return (
 		<Card className='alignment-node-card'>
 			<CardHeader
@@ -100,7 +103,7 @@ const MyNode = ({
 					</div>
 					<div className='cycle-info'>
 						<Typography>{getMonthDate(nodeData.dueDate)}</Typography>
-						<Typography className='cycle-text'>Cycle: ${nodeData.dueCycle}</Typography>
+						<Typography className='cycle-text'>{`Cycle: ${nodeData.dueCycle}`}</Typography>
 					</div>
 				</div>
 				<div className='okr-progress'>
@@ -115,11 +118,7 @@ const MyNode = ({
 			</CardContent>
 			<CardActions>
 				<div className={'card_main' + nodeData.goalObjectiveId}>
-					<Button
-						variant='contained'
-						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
-						onClick={() => handleChange(nodeData, classes)}
-					>
+					<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'}>
 						{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
 						<RightToggleArrow />
 					</Button>

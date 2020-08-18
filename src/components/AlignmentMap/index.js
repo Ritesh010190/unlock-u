@@ -309,7 +309,7 @@ export default function AlignmentMap(props) {
 				<div className='alignment-top-text'>
 					<Typography variant='body1'>
 						See how you aligned to your Organization’s Objectives.
-						<br />2 of these Objectives are aligned with others.
+						<br />
 					</Typography>
 				</div>
 				{data && data.length > 0 && (
