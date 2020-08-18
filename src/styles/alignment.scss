@@ -9,7 +9,9 @@
         .orgchart{
             ul{
                 li{
-                    margin:1em;
+                    &.oc-hierarchy{
+                        margin:1em;
+                    }                    
                 }
             }
             .oc-node{
@@ -26,6 +28,7 @@
                 width:20em;
                 height: 16em;
                 padding:1em 1.5em;
+                overflow: inherit;
                 .MuiCardHeader-root{
                     padding:0;
                     .MuiCardHeader-action{
@@ -50,6 +53,14 @@
                         .cycle-text{
                             font-size: 0.875em;
                             font-weight: 300;
+                        }
+                    }
+                    .contributors{
+                        .contributor-details{
+                            .MuiTypography-body2{
+                                font-size:$textSize2;
+                                font-weight: 300;
+                            }
                         }
                     }
                 }
