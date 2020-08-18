@@ -1,14 +1,10 @@
 @import '../styles/base.scss';
 
-.alignemnt-bg {
-    background: url('../images/alignment-bg.png') center 0;
-    // .align-chart-container {
-    //     overflow: hidden;
-    // }
-}
-
-.align-center {
-    text-align: center;
+.alignment-map-area{
+    .alignment-top-text{
+        padding:0 3%;
+        text-align:center;
+    }
 }
 
 .orgchart {
@@ -133,17 +129,6 @@
                 line-height: 20px;
                 color: #626262;
             }
-
-            .MuiAvatar-colorDefault {
-                width: 18px;
-                height: 18px;
-                background: #39a3fa;
-                color: white;
-                z-index: 9999;
-                //top: 6px;
-                border: none;
-                font-size: 10px;
-            }
         }
 
         .MuiCardActions-root {
@@ -161,5 +146,3 @@
         }
     }
 }
-
-// .wrapper {overflow: auto !important;}

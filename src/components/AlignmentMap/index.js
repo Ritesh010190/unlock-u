@@ -10,7 +10,6 @@ import { AddObjective } from '../MyGoal/AddObjective';
 import Chart from '../Chart/Alignment/';
 import AlignmentHead from './AlignmentHead';
 import MyNode from './Node';
-import '../../styles/mygoal.scss';
 import '../../styles/alignment.scss';
 
 export default function AlignmentMap(props) {
@@ -195,13 +194,14 @@ export default function AlignmentMap(props) {
 	return (
 		<Fragment>
 			<AlignmentHead />
-			<div className='align-center'>
-				<Typography variant='body1'>
-					See how you aligned to your Organization’s Objectives.
+			<div className="alignment-map-area">
+				<div className="alignment-top-text">
+					<Typography variant='body1'>
+						See how you aligned to your Organization’s Objectives.
 					<br />2 of these Objectives are aligned with others.
-				</Typography>
+					</Typography>
+				</div>
 			</div>
-
 			{data && data.length > 0 && (
 				<Chart
 					isChildrenCollapsed={true}

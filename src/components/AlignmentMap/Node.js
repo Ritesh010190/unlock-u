@@ -29,28 +29,6 @@ const propTypes = {
 };
 
 const useStyles = makeStyles((theme) => ({
-	root: {
-		//padding: theme.spacing(2),
-		width: 280,
-	},
-	cardHeader: {
-		padding: theme.spacing(0),
-		textalign: 'left',
-	},
-	paper: {
-		padding: theme.spacing(0.75, 2), //'6px 16px',
-	},
-	secondaryTail: {
-		backgroundColor: theme.palette.secondary.main,
-	},
-	avatarSize: {
-		height: theme.spacing(5),
-		width: theme.spacing(5),
-	},
-	avatarSizeIcon: {
-		height: theme.spacing(4),
-		width: theme.spacing(4),
-	},
 	addIcon: {
 		marginLeft: theme.spacing(0.5),
 		backgroundColor: lightBlue['100'],
@@ -69,64 +47,59 @@ const MyNode = ({
 	const classes = useStyles();
 
 	return (
-		<div>
-			<div className='okr-drawer-area'>
-				<Card className={classes.root}>
-					<CardHeader
-						className={classes.cardHeader}
-						action={
-							<div className='feedback-menu'>
-								<Feedback
-									type='okr'
-									id={nodeData.goalObjectiveId}
-									objective={nodeData}
-									currentUser={currentUser}
-									userDetail={userDetail}
-									isLocked={alignResult.isLocked}
-									resetFeedback={resetFeedback}
-									handleDeleteObjective={handleDeleteObjective}
-									openAddKeyResult={openAddKeyResult}
-								/>
-							</div>
-						}
-						title={!nodeData.isPrivate ? 'Organizational' : ''}
-						titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
+		<Card className="people-node-card">
+			<CardHeader
+				action={
+					<div className='feedback-menu'>
+						<Feedback
+							type='okr'
+							id={nodeData.goalObjectiveId}
+							objective={nodeData}
+							currentUser={currentUser}
+							userDetail={userDetail}
+							isLocked={alignResult.isLocked}
+							resetFeedback={resetFeedback}
+							handleDeleteObjective={handleDeleteObjective}
+							openAddKeyResult={openAddKeyResult}
+						/>
+					</div>
+				}
+				title={!nodeData.isPrivate ? 'Organizational' : ''}
+				titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
+			/>
+			<CardContent className={classes.cardHeader}>
+				<Typography color='textSecondary' variant='body2' gutterBottom>
+					{nodeData.objectiveName}{' '}
+					{Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''}
+				</Typography>
+				<Box display='flex' alignItems='center' className='contributors'>
+					<Contributors type='list' contributors={nodeData.contributors} />
+					<IconButton size='small' className={classes.addIcon}>
+						<AddIcon />
+					</IconButton>
+				</Box>
+				<div className='okr-progress'>
+					<OkrProgress
+						type='okr'
+						id={nodeData.goalObjectiveId}
+						okr={nodeData}
+						value={nodeData.score}
+						dueDate={nodeData.dueDate}
 					/>
-					<CardContent className={classes.cardHeader}>
-						<Typography color='textSecondary' variant='body2' gutterBottom>
-							{nodeData.objectiveName}{' '}
-							{Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''}
-						</Typography>
-						<Box display='flex' alignItems='center' className='contributors'>
-							<Contributors type='list' contributors={nodeData.contributors} />
-							<IconButton size='small' className={classes.addIcon}>
-								<AddIcon />
-							</IconButton>
-						</Box>
-						<div className='okr-progress'>
-							<OkrProgress
-								type='okr'
-								id={nodeData.goalObjectiveId}
-								okr={nodeData}
-								value={nodeData.score}
-								dueDate={nodeData.dueDate}
-							/>
-						</div>
-					</CardContent>
-					<CardActions>
-						<div className={'card_main' + nodeData.goalObjectiveId}>
-							<Button
-								variant='contained'
-								className={checked ? 'btn3 btn-collapsed' : 'btn3'}
-								onClick={() => handleChange(nodeData, classes)}
-							>
-								{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
-							</Button>
-						</div>
-					</CardActions>
-				</Card>
-			</div>
-		</div>
+				</div>
+			</CardContent>
+			<CardActions>
+				<div className={'card_main' + nodeData.goalObjectiveId}>
+					<Button
+						variant='contained'
+						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+						onClick={() => handleChange(nodeData, classes)}
+					>
+						{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
+					</Button>
+				</div>
+			</CardActions>
+		</Card>
 	);
 };
 
