@@ -25,9 +25,9 @@
                 }
             }
             .alignment-node-card{
-                width:20em;
-                height: 16em;
-                padding:1em 1.5em;
+                width:21em;
+                height: 16.5em;
+                padding:1em 1.25em;
                 overflow: inherit;
                 .MuiCardHeader-root{
                     padding:0;
@@ -50,6 +50,7 @@
                     .alignment-details{
                         @include flex;
                         justify-content: space-between;
+                        margin-bottom:0.5em;
                         .cycle-text{
                             font-size: 0.875em;
                             font-weight: 300;
