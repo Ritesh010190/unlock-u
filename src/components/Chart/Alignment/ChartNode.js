@@ -160,7 +160,7 @@ const ChartNode = ({
 							{...props}
 						/>
 					)}
-					{collapsible && datasource.isParent && (
+					{collapsible && datasource.isParent && datasource.isCurrent && (
 						<i
 							className={`oc-edge verticalEdge topEdge oci ${
 								topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-up'

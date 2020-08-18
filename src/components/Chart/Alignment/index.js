@@ -255,34 +255,30 @@ const ChartContainer = forwardRef(
 					style={{ transform: transform, cursor: cursor }}
 					onClick={clickChartHandler}
 				>
-					<div style={{ display: 'flex' }}>
-						{ds.map((item) => (
-							<div>
-								<ul>
-									<ChartNode
-										datasource={attachRel(item, '00')}
-										NodeTemplate={NodeTemplate}
-										draggable={draggable}
-										collapsible={collapsible}
-										multipleSelect={multipleSelect}
-										changeHierarchy={changeHierarchy}
-										onClickNode={onClickNode}
-										className={'child_2' + item.goalObjectiveId}
-										childrenCollapsed={isChildrenCollapsed}
-										getChildOrParent={getChildOrParent}
-										handleToggle={handleToggle}
-										alignResult={alignResult}
-										resetFeedback={resetFeedback}
-										handleDeleteObjective={handleDeleteObjective}
-										openAddKeyResult={openAddKeyResult}
-										handleChange={handleChange}
-										checked={checked}
-										{...props}
-									/>
-								</ul>
-							</div>
-						))}
-					</div>
+					{ds.map((item) => (
+						<ul>
+							<ChartNode
+								datasource={attachRel(item, '00')}
+								NodeTemplate={NodeTemplate}
+								draggable={draggable}
+								collapsible={collapsible}
+								multipleSelect={multipleSelect}
+								changeHierarchy={changeHierarchy}
+								onClickNode={onClickNode}
+								className={'child_2' + item.goalObjectiveId}
+								childrenCollapsed={isChildrenCollapsed}
+								getChildOrParent={getChildOrParent}
+								handleToggle={handleToggle}
+								alignResult={alignResult}
+								resetFeedback={resetFeedback}
+								handleDeleteObjective={handleDeleteObjective}
+								openAddKeyResult={openAddKeyResult}
+								handleChange={handleChange}
+								checked={checked}
+								{...props}
+							/>
+						</ul>
+					))}
 					{checked.isOpen && <KeyCards nodeData={checked.nodeData} classes={checked.classes} />}
 					{open && (
 						<AlignmentMenu
