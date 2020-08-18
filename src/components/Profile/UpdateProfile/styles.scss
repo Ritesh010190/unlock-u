@@ -1,9 +1,25 @@
-.update-profile-general-details {
+.update-profile-wrapper {
+    height: 100%;
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    align-items: center;
+    flex-direction: column;
+    
+    .update-profile-general-details {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        height: 100%;
 
-    .MuiTextField-root {
-        margin: 10px;
+        .MuiTextField-root {
+            margin: 10px;
+        }
+    }
+
+    .title {
+        font-weight: 400;
+    }
+    .subtitle {
+        font-weight: normal;
+        font-style: italic;
     }
 }

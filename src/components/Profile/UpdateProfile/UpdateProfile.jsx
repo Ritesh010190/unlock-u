@@ -1,18 +1,33 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import TextField from '@material-ui/core/TextField';
+import { TextField, Typography } from '@material-ui/core';
 import './styles.scss';
 
 const UpdateProfile = ({ firstName, lastName, id, email, designation, role }) => {
 	return (
 		<div className='update-profile-wrapper'>
+			<div>
+				<Typography className='title' variant='h3'>General Details</Typography>
+				<Typography className='subtitle' variant='subtitle2'>
+					This is a prefeiled section and cannot be modified. See an error here, click here!
+				</Typography>
+			</div>
 			<div className='update-profile-general-details'>
-				<TextField required label='First Name' defaultValue={firstName} />
-				<TextField required label='Last Name' defaultValue={lastName} />
-				<TextField required label='Employee ID' defaultValue={id} />
-				<TextField required label='Email' defaultValue={email} />
-				<TextField required label='Designation' defaultValue={designation} />
-				<TextField required label='Role' defaultValue={role} />
+				<div>
+					<TextField required label='First Name' defaultValue={firstName} />
+					<TextField required label='Last Name' defaultValue={lastName} />
+				</div>
+				<div>
+					<TextField required label='Employee ID' defaultValue={id} />
+					<TextField required label='Email' defaultValue={email} />
+				</div>
+				<div>
+					<TextField required label='Designation' defaultValue={designation} />
+					<TextField required label='Role' defaultValue={role} />
+				</div>
+			</div>
+			<div>
+				<Typography className='title' variant='h3'>Contact Details</Typography>
 			</div>
 		</div>
 	);
