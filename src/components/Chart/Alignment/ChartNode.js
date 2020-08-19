@@ -81,7 +81,18 @@ const ChartNode = ({
 
 	const bottomEdgeClickHandler = (e, item) => {
 		e.stopPropagation();
+		if (!bottomEdgeExpanded) {
+			if (!item.root) {
+				item.root = item.goalObjectiveId;
+			}
+		} else {
+			console.log(item, '--------------->');
+			if (item.root === item.goalObjectiveId && item.isCurrent) {
+				item.root = 0;
+			}
+		}
 		getChildOrParent(item, 'children', bottomEdgeExpanded);
+
 		setIsChildrenCollapsed(!isChildrenCollapsed);
 		setBottomEdgeExpanded(!bottomEdgeExpanded);
 	};

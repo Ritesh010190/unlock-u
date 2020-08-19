@@ -1,6 +1,6 @@
 /** -------- Notification URL ------------ */
-const NOTIFICATION_BASE_URL = 'https://okrnotifications-qa.compunnel.com/api/OkrNotifications';
-const NOTIFICATION_BASE_V2_URL = 'https://okrnotifications-qa.compunnel.com/api/v2/OkrNotifications';
+const NOTIFICATION_BASE_URL = 'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
+const NOTIFICATION_BASE_V2_URL = 'https://okrnotifications-dev.compunnel.com/api/v2/OkrNotifications';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
 export const NOTIFICATION_V2 = `${NOTIFICATION_BASE_V2_URL}/Notifications`;
@@ -38,7 +38,7 @@ export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganis
 export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
 
 /** ------OkrManagement------- */
-export const OkrManagement = 'https://okrservice-qa.compunnel.com/api';
+export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
 export const EMPLOYEE_VIEW = `${OkrManagement}/People/EmployeeView`;
 export const PEOPLE_ALIGNMENT_VIEW = `${OkrManagement}/People/PeopleAlignmentView`;
@@ -57,7 +57,7 @@ export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObject
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
 
 /** ------S3FileUpload------- */
-export const S3FileUpload = 'https://management-qa.compunnel.com/api/UserManagement/UploadImage';
+export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
 
 /** ------Reports------- */
 export const Reports = 'https://okr-qa-reporting.compunnel.com/api/';
@@ -66,7 +66,7 @@ export const Reports = 'https://okr-qa-reporting.compunnel.com/api/';
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 
 /** Feedback */
-export const FEEDBACK_BASE_URL = 'https://feedback-api-qa.compunnel.com/api/Feedback/';
+export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api/Feedback/';
 export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}Provide`;
 export const ASK_FEEDBACK = `${FEEDBACK_BASE_URL}Ask`;
 export const FETCH_FEEDBACK = `${FEEDBACK_BASE_URL}Feedback`;
@@ -77,3 +77,4 @@ export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}MyGoalFeedbackResponse`;
 /** common */
 export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
+export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;

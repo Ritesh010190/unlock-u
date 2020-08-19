@@ -17,7 +17,7 @@ export default function PeopleMenu(props) {
 
 	return (
 		<Popper
-			className='global-menu-list'
+			className='popper-menu-list'
 			open={open}
 			anchorOrigin={{
 				vertical: 'bottom',
