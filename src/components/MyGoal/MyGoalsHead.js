@@ -133,14 +133,16 @@ export default function MyGoalHead(props) {
 	};
 
 	const openDrawer = (e, type) => {
+		closePopup();
+		props.updateStatus();
+
 		let maxGoalObjectiveId = 0;
 		if (listOkrResult.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0);
 		}
 
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
-		closePopup();
-		props.updateStatus();
+
 		if (type === 'alignObjective') {
 			setDrawer({
 				alignObjective: true,

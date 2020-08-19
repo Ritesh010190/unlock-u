@@ -312,30 +312,32 @@ export default function AlignmentMap(props) {
 				alignmentMap={true}
 			/>
 			<div className='alignment-map-area'>
-				<div className='alignment-top-text'>
-					<Typography variant='body1'>
-						See how you aligned to your Organization’s Objectives.
-						<br />
-					</Typography>
-				</div>
 				{data && data.length > 0 && (
-					<Chart
-						{...props}
-						isChildrenCollapsed={true}
-						datasource={data}
-						chartClass='myChart'
-						draggable={false}
-						NodeTemplate={MyNode}
-						pan={true}
-						zoom={true}
-						getChildOrParent={getChildOrParent}
-						alignResult={alignResult}
-						resetFeedback={props.resetFeedback}
-						handleDeleteObjective={handleDeleteObjective}
-						openAddKeyResult={openAddKeyResult}
-						handleChange={handleChange}
-						checked={checked}
-					/>
+					<Fragment>
+						<div className='alignment-top-text'>
+							<Typography variant='body1'>
+								See how you aligned to your Organization’s Objectives.
+								<br />
+							</Typography>
+						</div>
+						<Chart
+							{...props}
+							isChildrenCollapsed={true}
+							datasource={data}
+							chartClass='myChart'
+							draggable={false}
+							NodeTemplate={MyNode}
+							pan={true}
+							zoom={true}
+							getChildOrParent={getChildOrParent}
+							alignResult={alignResult}
+							resetFeedback={props.resetFeedback}
+							handleDeleteObjective={handleDeleteObjective}
+							openAddKeyResult={openAddKeyResult}
+							handleChange={handleChange}
+							checked={checked}
+						/>
+					</Fragment>
 				)}
 			</div>
 			{modalProps.open && (
