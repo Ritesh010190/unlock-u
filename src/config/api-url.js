@@ -7,8 +7,8 @@ export const NOTIFICATION_V2 = `${NOTIFICATION_BASE_V2_URL}/Notifications`;
 export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
-export const UserManagement = 'https://management-qa.compunnel.com/api';
-export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
+export const UserManagement = 'https://management-dev.compunnel.com/api';
+export const SIGN_IN = `${UserManagement}/User/Login`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
@@ -57,7 +57,7 @@ export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObject
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
 
 /** ------S3FileUpload------- */
-export const S3FileUpload = 'https://management-qa.compunnel.com/api/UserManagement/UploadImage';
+export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
 
 /** ------Reports------- */
 export const Reports = 'https://okr-qa-reporting.compunnel.com/api/';
