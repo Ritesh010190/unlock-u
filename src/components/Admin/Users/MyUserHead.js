@@ -43,7 +43,11 @@ export default function MyUserHead(props) {
 						<div className='global-head-title'>
 							<Typography variant='h2'>Users</Typography>
 						</div>
-						<div className='global-head-link'></div>
+						<div className='user-head-actions'>
+							<div className="user-action-dropdown"></div>
+							<div className="user-lock"></div>
+							<div className="user-delete"></div>
+						</div>
 					</Fragment>
 				</div>
 				<div className='user-head-action'>
