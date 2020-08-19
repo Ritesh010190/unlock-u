@@ -9,6 +9,7 @@ import {
 	askFeedback,
 	commentFeedback,
 	requestOneToOneFeedback,
+	fetchFeedback,
 } from '../../action/feedback';
 import {
 	resetOkr,
@@ -90,6 +91,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeeViewGoals,
 			getAlignObjective,
 			requestOneToOneFeedback,
+			fetchFeedback,
 		},
 		dispatch
 	);

@@ -1145,4 +1145,23 @@ z-index: 9999 !important;
         }
     }
 }
-
+/*Global Popper Menu CSS*/
+.popper-menu-list{
+    margin-right:1.65em;
+    z-index:9990;
+    .MuiPaper-elevation1{
+      box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+      border-radius: 6px;
+      ul{
+        padding:0;
+        li{
+          border-bottom: 1px solid $color2Light3;
+          padding:0.75em 1.5em;
+          min-width: 170px;
+          &:last-child{
+          border-bottom: none;
+          }
+        }
+      }
+    }
+  }

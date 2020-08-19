@@ -11,7 +11,11 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+<<<<<<< HEAD
 import { ORGANIZATIONS, HOME, INSIGHT } from './app-url';
+=======
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES } from './app-url';
+>>>>>>> 6fd385087eac11c341bb5ac9d8559829bbdf3ee2
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -42,6 +46,7 @@ export default function AppRoutes(props) {
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
 		url = url.replace('/', '');
+		checkForAuthorization(url);
 		return (
 			<Fragment>
 				<div
@@ -58,6 +63,20 @@ export default function AppRoutes(props) {
 				</div>
 			</Fragment>
 		);
+	};
+
+	const checkForAuthorization = (url) => {
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			if (USER_ROUTES.findIndex((item) => item === url) === -1) {
+				localStorage.clear();
+				history.push('/');
+			}
+		} else if (getLocalStorageItem('LoginAs') === 'admin') {
+			if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
+				localStorage.clear();
+				history.push('/');
+			}
+		}
 	};
 
 	/** render router only when user is loggedIn */
