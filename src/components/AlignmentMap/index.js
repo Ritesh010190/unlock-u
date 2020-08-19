@@ -10,6 +10,7 @@ import Chart from '../Chart/Alignment/';
 import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
+import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -53,7 +54,7 @@ export default function AlignmentMap(props) {
 			try {
 				resetFeedback();
 				resetOkr();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -73,7 +74,7 @@ export default function AlignmentMap(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -311,6 +312,15 @@ export default function AlignmentMap(props) {
 				listOkrResult={alignResult}
 				alignmentMap={true}
 			/>
+			<div className='inner-wrapper' id='custom-scroll'>
+				<div className='welcome-content'>
+					<div align='center'>
+						<AlignmentImage />
+						<Typography variant='h2'>Lorem ipsum dolor sit amet, consectetur <br />adipiscing elit sed do eiusmod</Typography>
+						<Typography>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</Typography>
+					</div>
+				</div>
+			</div>
 			<div className='alignment-map-area'>
 				<div className='alignment-top-text'>
 					<Typography variant='body1'>
