@@ -16,7 +16,7 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 			setDrawerOpen={setProfileOpen}
 			tabLabels={PROFILE_TABS_LABELS}
 		>
-			{value === 0 ? <UpdateProfile userData={userData} /> : <ChangePassword />}
+			{value === 0 ? <UpdateProfile setProfileOpen={setProfileOpen} userData={userData} /> : <ChangePassword />}
 		</Drawer>
 	);
 };
