@@ -7,15 +7,15 @@ const UpdateProfile = ({
 	setProfileOpen,
 	firstName,
 	lastName,
-	id,
-	email,
+	employeeId: id,
+	emailId: email,
 	designation,
-	role,
 	phoneNumber,
 	deskPhone,
 	skype,
 	twitter,
 	linkedIn,
+	roleName: role,
 }) => {
 	return (
 		<div className='update-profile-wrapper'>
@@ -30,16 +30,66 @@ const UpdateProfile = ({
 				</div>
 				<div className='update-profile-details'>
 					<div>
-						<TextField required label='First Name' defaultValue={firstName} />
-						<TextField required label='Last Name' defaultValue={lastName} />
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							required
+							label='First Name'
+							defaultValue={firstName}
+						/>
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							required
+							label='Last Name'
+							defaultValue={lastName}
+						/>
 					</div>
 					<div>
-						<TextField label='Employee ID' defaultValue={id} />
-						<TextField label='Email' defaultValue={email} />
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{
+								readOnly: true,
+							}}
+							label='Employee ID'
+							defaultValue={id}
+						/>
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{
+								readOnly: true,
+							}}
+							label='Email'
+							defaultValue={email}
+						/>
 					</div>
 					<div>
-						<TextField label='Designation' defaultValue={designation} />
-						<TextField label='Role' defaultValue={role} />
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{
+								readOnly: true,
+							}}
+							label='Designation'
+							defaultValue={designation}
+						/>
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							InputProps={{
+								readOnly: true,
+							}}
+							label='Role'
+							defaultValue={role}
+						/>
 					</div>
 				</div>
 				<div className='title-wrapper'>
@@ -49,15 +99,49 @@ const UpdateProfile = ({
 				</div>
 				<div className='update-profile-details'>
 					<div>
-						<TextField required label='Phone Number' defaultValue={phoneNumber} />
-						<TextField label='Desk Phone' defaultValue={deskPhone} />
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							label='Phone Number'
+							defaultValue={phoneNumber}
+						/>
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							placeholder='Add your number'
+							label='Desk Phone'
+							defaultValue={deskPhone}
+						/>
 					</div>
 					<div>
-						<TextField label='Skype' defaultValue={skype} />
-						<TextField label='Twitter' defaultValue={twitter} />
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							placeholder='Paste your Skype login here'
+							label='Skype'
+							defaultValue={skype}
+						/>
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							placeholder='Paste your URL here'
+							label='Twitter'
+							defaultValue={twitter}
+						/>
 					</div>
 					<div>
-						<TextField label='LinkedIn' defaultValue={linkedIn} />
+						<TextField
+							InputLabelProps={{
+								shrink: true,
+							}}
+							placeholder='Paste your URL here'
+							label='LinkedIn'
+							defaultValue={linkedIn}
+						/>
 					</div>
 				</div>
 				<div>
