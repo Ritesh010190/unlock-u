@@ -152,12 +152,15 @@ export default function MyGoal(props) {
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
-				setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
-				setTimeout(() => {
-					setMaxObjectiveId(0);
-					removeLocalStorageItem('maxGoalObjectiveId');
-				}, 10000);
-
+				if (getLocalStorageItem('maxGoalObjectiveId')) {
+					setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
+					setTimeout(() => {
+						if (maxObjectiveId === getLocalStorageItem('maxGoalObjectiveId')) {
+							removeLocalStorageItem('maxGoalObjectiveId');
+						}
+						setMaxObjectiveId(0);
+					}, 5000);
+				}
 				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
 
