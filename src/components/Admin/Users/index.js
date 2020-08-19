@@ -206,6 +206,7 @@ export default function Users(props) {
 				userDetail={userDetail}
 				organizationList={organizationList}
 				roleList={props.listMasterDataResult.roleMasterDetails}
+				userList={props.listUsersResult.records}
 				deleteSelectedUser={deleteSelectedUser}
 				{...props}
 			/>

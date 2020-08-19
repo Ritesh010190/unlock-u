@@ -4,6 +4,7 @@ import { DownloadIcon, SearchIcon, AddIconWhite } from '../../../config/svg/MyGo
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
 import { CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { JsonToExcel } from 'react-json-excel';
 
 export default function MyUserHead(props) {
 	const {
@@ -17,7 +18,10 @@ export default function MyUserHead(props) {
 		searchTextArray,
 		handleSearch,
 		clearSearch,
+		userList
 	} = props;
+
+	console.log(userList);
 
 	const [activeInput, setActiveInput] = useState(false);
 	const handleSearchIcon = () => {
@@ -34,6 +38,15 @@ export default function MyUserHead(props) {
 			setSearchValue('');
 		}
 	};
+
+	/*============ Download User List ================*/
+	const className = 'insight-btn progress-report-btn',
+        filename = 'UserList',
+        fields = {
+            firstName: "Employee Name",
+			emailId: "Email Id",
+        };
+	/*============ Download User List End ============*/
 
 	return (
 		<Fragment>
@@ -61,8 +74,14 @@ export default function MyUserHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						<Button className='download-btn' color='primary' onClick={(e) => deleteSelectedUser()}>
-							<DownloadIcon />
+						<Button className='download-btn' color='primary'>
+							{/* <DownloadIcon />   onClick={(e) => deleteSelectedUser()} */}
+							<JsonToExcel
+								data={userList}
+								className={className}
+								filename={filename}
+								fields={fields}
+							/>
 						</Button>
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 							<AddIconWhite />
