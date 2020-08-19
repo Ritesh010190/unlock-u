@@ -3,7 +3,19 @@ import PropTypes from 'prop-types';
 import { TextField, Typography, Button } from '@material-ui/core';
 import './styles.scss';
 
-const UpdateProfile = ({ firstName, lastName, id, email, designation, role }) => {
+const UpdateProfile = ({
+	firstName,
+	lastName,
+	id,
+	email,
+	designation,
+	role,
+	phoneNumber,
+	deskPhone,
+	skype,
+	twitter,
+	linkedIn,
+}) => {
 	return (
 		<div className='update-profile-wrapper'>
 			<div className='title-wrapper'>
@@ -35,15 +47,15 @@ const UpdateProfile = ({ firstName, lastName, id, email, designation, role }) =>
 			</div>
 			<div className='update-profile-details'>
 				<div>
-					<TextField required label='Phone Number' defaultValue={firstName} />
-					<TextField label='Desk Phone' defaultValue={lastName} />
+					<TextField required label='Phone Number' defaultValue={phoneNumber} />
+					<TextField label='Desk Phone' defaultValue={deskPhone} />
 				</div>
 				<div>
-					<TextField label='Skype' defaultValue={id} />
-					<TextField label='Twitter' defaultValue={email} />
+					<TextField label='Skype' defaultValue={skype} />
+					<TextField label='Twitter' defaultValue={twitter} />
 				</div>
 				<div>
-					<TextField label='LinkedIn' defaultValue={designation} />
+					<TextField label='LinkedIn' defaultValue={linkedIn} />
 				</div>
 			</div>
 			<div>
@@ -70,6 +82,11 @@ UpdateProfile.propTypes = {
 	email: PropTypes.string,
 	designation: PropTypes.string,
 	role: PropTypes.string,
+	phoneNumber: PropTypes.string.isRequired,
+	deskPhone: PropTypes.string.isRequired,
+	skype: PropTypes.string.isRequired,
+	twitter: PropTypes.string.isRequired,
+	linkedIn: PropTypes.string.isRequired,
 };
 
 export default UpdateProfile;

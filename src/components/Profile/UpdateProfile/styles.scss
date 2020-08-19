@@ -12,7 +12,7 @@ $inputUnderlineColor: #d0d5dc;
         flex-direction: column;
 
         div .MuiTextField-root:first-child {
-            margin-right: 20px;
+            margin-right: 50px;
         }
 
         .MuiTextField-root { // text input
@@ -35,6 +35,7 @@ $inputUnderlineColor: #d0d5dc;
 
     .title-wrapper {
         width: 100%;
+        margin: 20px 0;
     }
 
     .title {
