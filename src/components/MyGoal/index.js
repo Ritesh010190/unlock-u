@@ -188,13 +188,13 @@ export default function MyGoal(props) {
 
 	/** fetch Okr */
 	const fetchOkr = (isLoader) => {
-		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard) {
+		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
-		} else if (currentUser && currentUser.employeeId) {
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
-		} else if (isDashboard) {
+		} else if (isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
 		}
