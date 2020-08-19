@@ -56,9 +56,6 @@ export default function RoleList(props) {
 
     return (
         <Fragment>
-            <div className="role-listing-area">
-
-            </div>
             <div className="role-listing-head scrollbar">
                 <div className="list-main-wrapper">
                     <div className="list-inner-wrapper">
