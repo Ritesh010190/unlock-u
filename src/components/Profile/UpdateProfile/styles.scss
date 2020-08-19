@@ -1,20 +1,36 @@
+$selectedInputUnderlineColor: #39A3FA;
+$inputUnderlineColor: #d0d5dc;
+
 .update-profile-wrapper {
     height: 100%;
     display: flex;
-    align-items: center;
     flex-direction: column;
     
-    .update-profile-general-details {
+    .update-profile-details {
         display: flex;
         flex-wrap: wrap;
         flex-direction: column;
-        height: 100%;
 
-        .MuiTextField-root {
+        .MuiTextField-root { // text input
             margin: 10px;
+            width: 300px;
+        
+            .MuiInput-underline:before {
+                border-bottom: 2px solid $inputUnderlineColor;
+            }
+
+            .MuiInput-underline:after { // input underline when it focused
+                border-bottom: 2px solid $selectedInputUnderlineColor;
+            }
+        }
+
+        .MuiInputLabel-root.Mui-focused { // input label
+            color: $selectedInputUnderlineColor;
         }
     }
-
+    .title-wrapper {
+        width: 100%;
+    }
     .title {
         font-weight: 400;
     }
