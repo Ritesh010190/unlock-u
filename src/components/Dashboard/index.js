@@ -1,12 +1,132 @@
-import React from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { Fragment } from 'react';
+import { Typography, Grid, Button } from '@material-ui/core';
+import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
-import { Typography } from '@material-ui/core';
 
-export default function Dashboard() {
+export default function Dashboard(props) {
+	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler } = props;
+	const { okrStatusDetails } = listOkrStatusResult;
+	const [selected, setSelected] = React.useState(-1);
+	const [chartData, setChartData] = React.useState([]);
+	const [isClicked, setIsClicked] = React.useState(0);
+
+	React.useEffect(() => {
+		if (listOkrResult) {
+			const details =
+				Boolean(okrStatusDetails) &&
+				okrStatusDetails.length &&
+				okrStatusDetails.map((item) => {
+					const data = listOkrResult[item.code];
+					const details = Boolean(data) && data.length && data[0];
+					const okrCount = listOkrResult.okrCount;
+					const dataValue = Math.round((details.objectiveCount / okrCount) * 100);
+					return {
+						value: dataValue ? dataValue : 0,
+						color: `#${item.color}`,
+					};
+				});
+			setChartData(details);
+		}
+	}, [listOkrResult, listOkrStatusResult]);
+
+	const clearFilter = () => {
+		setIsClicked(0);
+		setSelected(-1);
+		filterMyGoalsHandler({});
+	};
+	const progressListItemClick = (item) => {
+		setIsClicked(item.id);
+		setSelected(item.id - 1);
+		filterMyGoalsHandler(item);
+	};
+
+	const renderProgressPoint = () => {
+		return (
+			Boolean(okrStatusDetails) &&
+			okrStatusDetails.length &&
+			okrStatusDetails.map((item) => {
+				const data = listOkrResult[item.code];
+				const details = Boolean(data) && data.length && data[0];
+				const okrCount = listOkrResult.okrCount;
+				const dataValue = Math.round((details.objectiveCount / okrCount) * 100);
+				return (
+					<div
+						className={isClicked === item.id ? 'progress-card clicked' : 'progress-card'}
+						onClick={() => progressListItemClick(item)}
+					>
+						<div className={`pie-wrapper ${item.code}`}>
+							<div className='csspie' data-value={dataValue}></div>
+						</div>
+						<div className='progress-card-content'>
+							<Typography variant='h4' className=''>
+								{item.statusName}
+							</Typography>
+							<div className='okr-details'>
+								<Typography variant='body2'>
+									Objective(s)<span className='point'>{details.objectiveCount}</span>
+								</Typography>
+								<Typography variant='body2' className=''>
+									Key Result(s)<span className='point'>{details.keyResultCount}</span>
+								</Typography>
+							</div>
+						</div>
+					</div>
+				);
+			})
+		);
+	};
 	return (
-		<div className="top-heading-area">
-			<Typography variant="h2">Dashboard</Typography>
-			<Typography>Coming soon...</Typography>
-		</div>
+		<Fragment>
+			<div className='my-progress'>
+				{listOkrResult && (
+					<Fragment>
+						{chartData && (
+							<Typography variant='h4' className='home-title'>
+								My Progress
+							</Typography>
+						)}
+						<div className='okr-progress-area'>
+							<div className='donut-chart-dashboard'>
+								<PieChart
+									lineWidth={22}
+									data={chartData}
+									style={{ position: 'relative', overflow: 'visible' }}
+									paddingAngle={1}
+									animate
+									segmentsStyle={(index) => (index === selected ? { strokeWidth: 16 } : 0)}
+									segmentsShift={(index) => (index === selected ? 3 : 0)}
+								>
+									{listOkrResult.avgScore && (
+										<g>
+											<circle cx='50' cy='50' r='33%' fill='white' />
+											<text x='40' y='50' style={{ fontSize: '12px', fontWeight: 700 }}>
+												{listOkrResult.avgScore ? listOkrResult.avgScore : 0}%
+											</text>
+											<text x='33' y='60' style={{ fontSize: '6px' }}>
+												{'OKRs Attained'}
+											</text>
+										</g>
+									)}
+								</PieChart>
+							</div>
+							<div className='okr-progress-filter'>{renderProgressPoint()}</div>
+						</div>
+					</Fragment>
+				)}
+			</div>
+			<div className='dashboard-my-goals'>
+				<div className='my-gaol-title'>
+					<Typography variant='h4' className='home-title'>
+						My Goals
+					</Typography>
+					{isClicked > 0 && (
+						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
+							Clear Filter
+						</Button>
+					)}
+				</div>
+			</div>
+		</Fragment>
 	);
 }

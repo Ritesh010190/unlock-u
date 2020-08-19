@@ -11,14 +11,51 @@ export const UserManagement = 'https://management-qa.compunnel.com/api';
 export const SIGN_IN = `${UserManagement}/UserManagement/Login`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 
+export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
+
+export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
+export const ADD_USER = `${UserManagement}/User/AddUser`;
+export const EDIT_USER = `${UserManagement}/User/EditUser`;
+export const SEARCH_USER = `${UserManagement}/User/Search`;
+export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
+export const DELETE_USER = `${UserManagement}/User/DeleteUser`;
+export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
+
+export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
+export const ADD_ROLES = `${UserManagement}/Role/AddRole`;
+export const EDIT_ROLES = `${UserManagement}/Role/EditRole`;
+export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
+export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
+export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermission`;
+
+export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
+export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
+export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
+export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationById`;
+export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
+export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
+export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
+export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
+
 /** ------OkrManagement------- */
 export const OkrManagement = 'https://okrservice-qa.compunnel.com/api';
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
+export const EMPLOYEE_VIEW = `${OkrManagement}/People/EmployeeView`;
+export const PEOPLE_ALIGNMENT_VIEW = `${OkrManagement}/People/PeopleAlignmentView`;
 export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
 export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
+
+/** ---------- dashboard --------------- */
+export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
+
+/** ---------- alignment --------------- */
+export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentMapView`;
+export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
+export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
+
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-qa.compunnel.com/api/UserManagement/UploadImage';
 
@@ -26,7 +63,7 @@ export const S3FileUpload = 'https://management-qa.compunnel.com/api/UserManagem
 export const Reports = 'https://okr-qa-reporting.compunnel.com/api/';
 
 /** Global Search */
-export const GLOBAL_SEARCH = `${UserManagement}/UserManagement/Search`;
+export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 
 /** Feedback */
 export const FEEDBACK_BASE_URL = 'https://feedback-api-qa.compunnel.com/api/Feedback/';

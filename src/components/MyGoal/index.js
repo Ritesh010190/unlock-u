@@ -1,7 +1,18 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, Button, Link, List, ListItem, ListItemText, Collapse, Tooltip } from '@material-ui/core';
-import { getQuarterStartEnd, getMonthDate } from '../../config/utils';
+import {
+	Typography,
+	Button,
+	Link,
+	List,
+	ListItem,
+	Collapse,
+	Dialog,
+	DialogContent,
+	DialogContentText,
+} from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
+import { getQuarterStartEnd, getMonthDate, isModulePermission } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
@@ -11,12 +22,14 @@ import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
-import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { AddIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';
 import { getOkrProgressDetails } from '../../config/utils';
 import NoDataFound from '../Common/NoDataFound';
+import GoalList from '../Common/GoalList';
+import GoalKeys from '../Common/GoalKeys';
+import Dashboard from '../Dashboard';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -28,19 +41,23 @@ export default function MyGoal(props) {
 		giveFeedbackStatus,
 		commentFeedbackStatus,
 		feedbackOneOnOneStatus,
+		isDashboard,
 	} = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
+	const history = useHistory();
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const [maxObjectiveId, setMaxObjectiveId] = useState();
+	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
+	const [previousClicked, setPreviousClicked] = useState(0);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been given successfully', { variant: 'success' });
+			enqueueSnackbar('Feedback has been given successfully', {
+				variant: 'success',
+			});
 		} else if (giveFeedbackStatus === 'error') {
 			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
 		}
@@ -48,65 +65,96 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
 		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been requested successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar('Feedback has been requested successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while requesting feedback', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar('Error while requesting feedback', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
 	useEffect(() => {
 		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar('Request 1:1 has raised successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 		} else if (feedbackOneOnOneStatus === 'error') {
-			enqueueSnackbar('Error while raising Request 1:1', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar('Error while raising Request 1:1', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar('Comment added successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar('Error while adding comment', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 	}, [commentFeedbackStatus]);
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
-			enqueueSnackbar('Goal added successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar('Goal added successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
 		} else if (addGoalsStatus === 'error') {
-			enqueueSnackbar('Error while adding Goal', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar('Error while adding Goal', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 	}, [addGoalsStatus]);
+
 	/** call fetch notification at initial loading */
 	useEffect(() => {
-		getOkrStatusList('organisationId=24');
+		getOkrStatusList(`organisationId=${userDetail.organisationId}`);
 		fetchOkr();
 		return () => {
 			props.resetOkr();
 			setMyGoalList([]);
 		};
-	}, [props.history.location]);
+	}, [history.location]);
 
 	const [myGoalList, setMyGoalList] = useState([]);
 	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
+	const [openDialog, setOpenDialog] = useState(false);
+
+	const handleDialogClose = () => {
+		setOpenDialog(false);
+	};
+
 	useEffect(() => {
-		if (props.listOkrSuccess) {
+		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
 				setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
 				setTimeout(() => {
-					setMaxObjectiveId(null);
+					setMaxObjectiveId(0);
 					removeLocalStorageItem('maxGoalObjectiveId');
 				}, 10000);
 
@@ -114,12 +162,24 @@ export default function MyGoal(props) {
 				setMyGoalList(goalListUpdated);
 
 				updateCheckedOption(false);
+				if (currentUser) {
+					setOpenDialog(true);
+					setTimeout(() => {
+						setOpenDialog(false);
+					}, 3000);
+				}
 			}
+		} else if (props.listOkrSuccess === 'error') {
+			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
+		return () => clearTimeout();
 	}, [props.listOkrSuccess]);
 
 	useEffect(() => {
-		if (props.listOkrStatusSuccess) {
+		if (props.listOkrStatusSuccess === 'success') {
 			if (props.listOkrStatusResult) {
 				updateCheckedOption(false);
 			}
@@ -127,14 +187,34 @@ export default function MyGoal(props) {
 	}, [props.listOkrStatusSuccess]);
 
 	/** fetch Okr */
-	const fetchOkr = () => {
-		if (!currentUser && userDetail && userDetail.employeeId) {
+	const fetchOkr = (isLoader) => {
+		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-			props.getObjectiveList(data);
+			props.getEmployeeViewGoals(data);
+		} else if (isDashboard) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardDetail(data, isLoader);
 		}
+	};
+	const [dashboardDetails, setDashboardDetails] = useState();
+	useEffect(() => {
+		setDashboardDetails(props.listOkrResult);
+	}, [props.listOkrResult]);
+	const fetchDashboardUpdatedDetails = () => {
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		props
+			.getDashboardUpdatedDetails(data)
+			.then((response) => {
+				if (response && response.data && response.data.entity) {
+					setDashboardDetails(response.data.entity);
+				}
+			})
+			.catch((error) => {
+				console.log(error);
+			});
 	};
 
 	const updateExpandOption = (isExpand) => {
@@ -143,17 +223,15 @@ export default function MyGoal(props) {
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
 				item.expand = isExpand;
 				item.noOfContributor = item.contributors.length + 1;
-				let { okrProgress } = getOkrProgressDetails({ value: item.score, dueDate: item.dueDate });
+				let { okrProgress } = getOkrProgressDetails({
+					value: item.score,
+					dueDate: item.dueDate,
+				});
 				item.okrProgress = okrProgress;
 				return item;
 			});
 		setOriginalGoalList(goalList);
 		return goalList;
-	};
-
-	const goBack = () => {
-		removeLocalStorageItem('currentUser');
-		props.history.push('/my-goal');
 	};
 
 	const [expandAll, setExpandAll] = useState(true);
@@ -179,7 +257,11 @@ export default function MyGoal(props) {
 		updateExpandOption(expandAll);
 	};
 
-	const [openKeyResult, setOpenKeyResult] = useState({ open: false, objective: '', type: '' });
+	const [openKeyResult, setOpenKeyResult] = useState({
+		open: false,
+		objective: '',
+		type: '',
+	});
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
@@ -212,12 +294,21 @@ export default function MyGoal(props) {
 					const response = await props.deleteObjective(data);
 					if (response.data.status === 200) {
 						fetchOkr();
-						enqueueSnackbar(`${message} deleted successfully`, { variant: 'success', autoHideDuration: 5000 });
+						enqueueSnackbar(`${message} deleted successfully`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
 					} else {
-						enqueueSnackbar(`Problem while deleting ${message}`, { variant: 'error', autoHideDuration: 5000 });
+						enqueueSnackbar(`Problem while deleting ${message}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
 					}
 				} catch (e) {
-					enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(`Some error occurred`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				}
 			} else if (modalProps.unlockRequest) {
 				const data = `employeeId=${userDetail.employeeId}`;
@@ -225,12 +316,21 @@ export default function MyGoal(props) {
 					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
-						enqueueSnackbar(`Unlock request raised successfully`, { variant: 'success', autoHideDuration: 5000 });
+						enqueueSnackbar(`Unlock request raised successfully`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
 					} else {
-						enqueueSnackbar(`Problem while raising Unlock request`, { variant: 'error', autoHideDuration: 5000 });
+						enqueueSnackbar(`Problem while raising Unlock request`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
 					}
 				} catch (e) {
-					enqueueSnackbar(`Problem while raising Unlock request`, { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(`Problem while raising Unlock request`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				}
 			}
 		}
@@ -261,6 +361,9 @@ export default function MyGoal(props) {
 		});
 		setMyGoalList(updatedList);
 		updateOriginalGoalList(newOkr, id, value);
+		setTimeout(() => {
+			fetchDashboardUpdatedDetails();
+		}, 1000);
 	};
 	const updateOriginalGoalList = (newOkr, id, value) => {
 		const updatedList = originalGoalList.map((okr) => {
@@ -274,7 +377,10 @@ export default function MyGoal(props) {
 					return kr;
 				});
 				okr.score = progressKeys / okr.myGoalsDetails.length;
-				let { okrProgress } = getOkrProgressDetails({ value: okr.score, dueDate: okr.dueDate });
+				let { okrProgress } = getOkrProgressDetails({
+					value: okr.score,
+					dueDate: okr.dueDate,
+				});
 				okr.okrProgress = okrProgress;
 			}
 			return okr;
@@ -383,7 +489,11 @@ export default function MyGoal(props) {
 				item.checked = checked;
 				return item;
 			});
-		setFilterCondition({ ...filterCondition, score: okrStatusDetails, type: objectiveDetails });
+		setFilterCondition({
+			...filterCondition,
+			score: okrStatusDetails,
+			type: objectiveDetails,
+		});
 	};
 
 	const sendUnlockRequest = () => {
@@ -393,9 +503,37 @@ export default function MyGoal(props) {
 			unlockRequest: true,
 		});
 	};
+	const filterMyGoalsHandler = (item) => {
+		const { id } = item;
+		const originList = [...dashboardDetails.myGoalOkrResponses];
+		if (!id) {
+			setPreviousClicked(0);
+			setMyGoalList(originList);
+		} else {
+			setPreviousClicked(id);
+			setMyGoalList(originList.filter((list) => list.progress === id));
+		}
+	};
 
 	return (
 		<Fragment>
+			{currentUser && (
+				<Dialog
+					className='search-dialog'
+					open={openDialog}
+					onClose={handleDialogClose}
+					aria-labelledby='responsive-dialog-title'
+				>
+					<DialogContent>
+						<DialogContentText>
+							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Objectives ` : ''}
+							<Button autoFocus onClick={handleDialogClose} color='primary'>
+								<CancelIcon />
+							</Button>
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
+			)}
 			<MyGoalHead
 				{...props}
 				isDeleteApiCalled={modalProps.isDeleteApiCalled}
@@ -409,50 +547,94 @@ export default function MyGoal(props) {
 				filterCondition={filterCondition}
 				uncheckFilterCondition={uncheckFilterCondition}
 				clearAllFilter={clearAllFilter}
+				isDashboard={isDashboard}
+				userDetail={userDetail}
 			/>
 			{currentUser && (
 				<div className='top-heading-area'>
-					<Typography variant='h2'>
+					{/* <SearchView /> <Typography variant='h2'>
 						{
 							<Fragment>
 								{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
 								{currentUser && <Link onClick={goBack}>Go Back</Link>}
 							</Fragment>
 						}
-					</Typography>
+					</Typography> */}
 				</div>
 			)}
-			{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 && (
-				<div className='okr-listing-head'>
-					<List component='ul'>
-						<ListItem className='okr-col1'>
-							<Typography>Objective(s)</Typography>
-						</ListItem>
-						<ListItem className='okr-col2'>
-							<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-								Contributor(s)
-								<SortIcon />
-							</Typography>
-						</ListItem>
-						<ListItem className='okr-col3'>
-							<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
-								Due date
-								<SortIcon />
-							</Typography>
-						</ListItem>
-						<ListItem className='okr-col4'>
-							<Typography onClick={(e) => sortGoalList(e, 'score')}>
-								Progress
-								<SortIcon />
-							</Typography>
-						</ListItem>
-					</List>
-				</div>
-			)}
+			{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+				!isDashboard && (
+					<div className='okr-listing-head'>
+						<List component='ul'>
+							<ListItem className='okr-col1'>
+								<Typography>Objective(s)</Typography>
+							</ListItem>
+							<ListItem className='okr-col2'>
+								<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+									Contributor(s)
+									<SortIcon />
+								</Typography>
+							</ListItem>
+							<ListItem className='okr-col3'>
+								<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
+									Due date
+									<SortIcon />
+								</Typography>
+							</ListItem>
+							<ListItem className='okr-col4'>
+								<Typography onClick={(e) => sortGoalList(e, 'score')}>
+									Progress
+									<SortIcon />
+								</Typography>
+							</ListItem>
+						</List>
+					</div>
+				)}
 			<div className='inner-wrapper' id='custom-scroll'>
-				{props.listOkrResult.myGoalOkrResponses && props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+				{isDashboard &&
+					props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 && (
+						<Fragment>
+							<Dashboard
+								listOkrResult={dashboardDetails}
+								listOkrStatusResult={props.listOkrStatusResult}
+								filterMyGoalsHandler={filterMyGoalsHandler}
+							/>
+							<div className='okr-listing-head'>
+								<List component='ul'>
+									<ListItem className='okr-col1'>
+										<Typography>Objective(s)</Typography>
+									</ListItem>
+									<ListItem className='okr-col2'>
+										<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+											Contributor(s)
+											<SortIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='okr-col3'>
+										<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
+											Due date
+											<SortIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='okr-col4'>
+										<Typography onClick={(e) => sortGoalList(e, 'score')}>
+											Progress
+											<SortIcon />
+										</Typography>
+									</ListItem>
+								</List>
+							</div>
+						</Fragment>
+					)}
+				{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 					<div className='my-goal-content-area'>
-						{myGoalList.length > 0 ? (
+						{myGoalList && myGoalList.length > 0 ? (
 							myGoalList.map((okr) => (
 								<div
 									className={
@@ -463,30 +645,7 @@ export default function MyGoal(props) {
 									key={`okr${okr.goalObjectiveId}`}
 								>
 									<List component='ul'>
-										<ListItem className='okr-col1'>
-											<div className='okr-objective'>
-												<Typography variant='body2' component='span'>
-													{props.type === 2 ? '' : ''}
-												</Typography>
-												<Tooltip title={okr.objectiveName.length > 120 ? okr.objectiveName : ''} arrow>
-													<Typography>
-														{okr.objectiveName.length > 120
-															? `${okr.objectiveName.slice(0, 120)}...`
-															: okr.objectiveName}
-													</Typography>
-												</Tooltip>
-											</div>
-											<div className='okr-keys'>
-												<Button
-													variant='contained'
-													className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
-													onClick={(e) => handleChange(e, okr)}
-												>
-													{`${okr.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
-												</Button>
-											</div>
-											{/* <OkrDetails okr={okr} /> */}
-										</ListItem>
+										<GoalList okr={okr} handleChange={handleChange} {...props} />
 										<ListItem className='okr-col2'>
 											<div className='contributors'>
 												<Contributors
@@ -496,12 +655,14 @@ export default function MyGoal(props) {
 													okr={okr}
 													contributors={okr.contributors}
 												/>
-												<Button
-													className='add-btn2'
-													onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
-												>
-													<ContributorAddIcon />
-												</Button>
+												{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
+													<Button
+														className='add-btn2'
+														onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
+													>
+														<AddIcon />
+													</Button>
+												)}
 											</div>
 										</ListItem>
 										<ListItem className='okr-col3'>
@@ -538,28 +699,18 @@ export default function MyGoal(props) {
 									<Collapse className='okr-keys-listing' in={okr.expand}>
 										{okr.myGoalsDetails.map((item) => (
 											<List key={`krDesc${item.goalKeyId}`}>
-												<ListItem className='okr-col1'>
-													<ListItemText
-														primary={
-															<Tooltip title={item.keyDescription.length > 130 ? item.keyDescription : ''} arrow>
-																<Typography>
-																	{item.keyDescription.length > 130
-																		? `${item.keyDescription.slice(0, 130)}...`
-																		: item.keyDescription}
-																</Typography>
-															</Tooltip>
-														}
-													/>
-												</ListItem>
+												<GoalKeys item={item} {...props} />
 												<ListItem className='okr-col2'>
 													<div className='contributors'>
 														<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
-														<Button
-															className='add-btn2'
-															onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
-														>
-															<ContributorAddIcon />
-														</Button>
+														{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
+															<Button
+																className='add-btn2'
+																onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
+															>
+																<AddIcon />
+															</Button>
+														)}
 													</div>
 												</ListItem>
 												<ListItem className='okr-col3'>
@@ -593,10 +744,10 @@ export default function MyGoal(props) {
 												</ListItem>
 											</List>
 										))}
-										{!props.listOkrResult.isLocked && (
+										{!props.listOkrResult.isLocked && !currentUser && (
 											<div className='add-kr-btn'>
 												<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
-													<ContributorAddIcon />
+													<AddIcon />
 												</Button>
 												<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
 											</div>
@@ -605,10 +756,10 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-								<NoDataFound />
-							)}
+							<NoDataFound />
+						)}
 					</div>
-				) : props.listOkrSuccess ? (
+				) : props.listOkrSuccess === 'success' ? (
 					<div className='welcome-content'>
 						<div align='center'>
 							<WelcomeImage />
@@ -617,8 +768,8 @@ export default function MyGoal(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

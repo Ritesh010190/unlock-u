@@ -1,0 +1,64 @@
+import React from 'react';
+import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
+import { KebabIcon } from '../../../config/svg/globalSvg';
+import { DeleteIcon } from '../../../config/svg/AdminSvg';
+import Chart from '../../Chart/Organization';
+
+const OrganizationChart = (props) => {
+	const { dataSource, handleDeleteOrganization } = props;
+
+	const MyNode = ({ nodeData, handleToggle }) => {
+		return (
+			<div>
+				<Card className='org-node-card'>
+					<div className='card-head-action'>
+						<IconButton
+							aria-label='settings'
+							aria-controls='simple-menu'
+							aria-haspopup='true'
+							onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
+						>
+							<KebabIcon />
+						</IconButton>
+					</div>
+					{nodeData.parentId === 0 ? (
+						<CardHeader
+							avatar={<Avatar alt={nodeData.organisationName} className='' src={nodeData.orgLogo} />}
+							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
+						/>
+					) : (
+						<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
+					)}
+					<CardContent>
+						<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
+						<Typography variant='body2'>{'Leader'}</Typography>
+						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
+					</CardContent>
+					<CardActions>
+						<IconButton aria-label='delete' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
+							<DeleteIcon />
+						</IconButton>
+					</CardActions>
+				</Card>
+			</div>
+		);
+	};
+
+	return (
+		<div className='edit-chart-wrapper'>
+			<Chart
+				datasource={dataSource}
+				multipleSelect={false}
+				NodeTemplate={MyNode}
+				isChildrenCollapsed={true}
+				pan={true}
+				zoom={true}
+				closeSlider={props.closeDrawer}
+				openDrawer={props.openDrawer}
+			/>
+		</div>
+	);
+};
+
+export default OrganizationChart;

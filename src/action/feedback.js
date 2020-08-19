@@ -81,7 +81,11 @@ export const askFeedback = (data) => {
 		dispatch(askFeedbackPending());
 		return askFeedbackAPI(data)
 			.then((response) => {
-				dispatch(askFeedbackCompleted(response.data));
+				if (response.status === 200) {
+					dispatch(askFeedbackCompleted(response.data));
+				} else {
+					dispatch(askFeedbackFailed('error'));
+				}
 			})
 			.catch((error) => {
 				dispatch(askFeedbackFailed(error));
@@ -108,7 +112,11 @@ export const requestOneToOneFeedback = (data) => {
 		dispatch(request1To1Pending());
 		return feedback1To1API(data)
 			.then((response) => {
-				dispatch(request1To1Success(response.data));
+				if (response.status === 200) {
+					dispatch(request1To1Success(response.data));
+				} else {
+					dispatch(request1To1Failed('error'));
+				}
 			})
 			.catch((error) => {
 				dispatch(request1To1Failed(error));
@@ -135,7 +143,11 @@ export const commentFeedback = (data) => {
 		dispatch(commentFeedbackPending());
 		return commentFeedbackAPI(data)
 			.then((response) => {
-				dispatch(commentFeedbackSuccess(response.data));
+				if (response.status === 200) {
+					dispatch(commentFeedbackSuccess(response.data));
+				} else {
+					dispatch(commentFeedbackFailed('error'));
+				}
 			})
 			.catch((error) => {
 				dispatch(commentFeedbackFailed(error));

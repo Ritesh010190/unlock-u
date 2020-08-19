@@ -1,0 +1,345 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { Fragment, useState, useEffect, useRef } from 'react';
+import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox, TablePagination } from '@material-ui/core';
+import MyUserHead from './MyUserHead';
+import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
+import AlertDialog from '../../Common/Dialog';
+import { useSnackbar } from 'notistack';
+import '../../../styles/admin.scss';
+import { getUserName } from '../../../config/utils';
+import '../../../styles/users.scss';
+import { SortIcon } from '../../../config/svg/MyGoalSvg';
+import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
+import _ from 'lodash';
+import { getLocalStorageItem } from '../../../services/StorageService';
+
+export default function Users(props) {
+	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
+	const { enqueueSnackbar } = useSnackbar();
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const handleCloseModal = async (e, type) => {
+		setModalProps({ open: false, message: '' });
+	};
+
+	useEffect(() => {
+		props.getMasterData();
+		fetchOrganization();
+		fetchUsers(searchTextArray, pageIndex, pageSize);
+	}, [props.history.location]);
+
+	const fetchUsers = (users = [], pi, ps) => {
+		pi = (pi > 1) ? (pi - 1) : 0;
+		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
+	}
+
+	const [userDetail, setUserDetail] = useState({});
+	const anchorRef = useRef(null);
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [drawer, setDrawer] = useState({
+		createUser: false,
+		editUser: false,
+	});
+
+	const open = Boolean(anchorEl);
+	const id = open ? 'transitions-popper' : undefined;
+
+	const [userList, setUserList] = useState([]);
+	useEffect(() => {
+		if (props.listUsersSuccess) {
+			setUserList(props.listUsersResult.records);
+		}
+	}, [props.listUsersSuccess]);
+
+	const closePopup = () => {
+		setAnchorEl(null);
+	};
+
+
+	const handleDrawerClose = (e, status, type = 0) => {
+		if (status === 'success') {
+			if (drawer.editUser) {
+				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.createUser) {
+				enqueueSnackbar('User Created successfully', { variant: 'success', autoHideDuration: 3000 });
+			}
+			fetchUsers([], pageIndex, pageSize);
+			props.updateStatus();
+		}
+
+		if (type !== 1) {
+			setDrawer({
+				createUser: false,
+				editUser: false,
+			});
+			setSearchTextArray([]);
+		}
+	};
+
+	const handleMenuClick = (e, type, userDetail) => {
+		if (type === 'editUser') {
+			openDrawer(e, type, userDetail);
+		} else if (type === 'lockOkr') {
+
+		}
+	}
+	const openDrawer = (e, type, userDetail = {}) => {
+		closePopup();
+		if (type === 'createUser') {
+			setDrawer({
+				createUser: true,
+				editUser: false,
+			});
+		} else if (type === 'editUser') {
+			setUserDetail(userDetail);
+			setDrawer({
+				createUser: false,
+				editUser: true,
+			});
+		}
+	};
+
+	const [organizationList, setOrganizationList] = useState({});
+	const fetchOrganization = () => {
+		props.getOrgList()
+			.then((response) => {
+				if (response.status === 200) {
+					if (response.data && response.data.entityList) {
+						setOrganizationList(response.data.entityList);
+					}
+				}
+			});
+	}
+
+	/***** ==========  Pagination =========== *****/
+	const [pageIndex, setPage] = useState(1);
+	const [pageSize, setPageSize] = useState(10);
+	const handleChangePage = (event, newPage) => {
+		newPage = newPage + 1;
+		setPage(newPage);
+		fetchUsers(searchTextArray, newPage, pageSize);
+	};
+
+	const handleChangeRowsPerPage = async (event) => {
+		let pSize = event.target.value;
+		setPageSize(pSize);
+		setPage(0);
+		fetchUsers(searchTextArray, pageIndex, pSize);
+	};
+	/***** ==========  Pagination end =========== *****/
+
+	/***** ==========  Searching =========== *****/
+	const [searchTextArray, setSearchTextArray] = useState([]);
+	const handleSearch = (value) => {
+		const updatedValue = [...searchTextArray, value];
+		setPage(1);
+		setSearchTextArray(updatedValue)
+		fetchUsers(updatedValue, pageIndex, pageSize);
+	};
+	const clearSearch = (searchText) => {
+		if (searchText === 'all') {
+			setSearchTextArray([]);
+			fetchUsers([], pageIndex, pageSize);
+		} else {
+			const newArray = searchTextArray.filter((item) => item !== searchText);
+			setSearchTextArray(newArray);
+			fetchUsers(newArray, pageIndex, pageSize);
+		}
+	}
+	/***** ==========  Searching end =========== *****/
+
+	/*========= Sorting ============*/
+	const [sortOrder, setSortOrder] = useState('asc');
+	const sortUserList = (e, column) => {
+		let list = _.orderBy(userList, column, sortOrder);
+		setUserList(list);
+		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+	};
+	/*========= Sorting End ============*/
+
+	/*========== Select User with checkbox ========*/
+	const [checkedUserId, setCheckedUserId] = useState([]);
+	const [checkedAll, setCheckedAll] = useState(false);
+	const handleChecked = (e, userId) => {
+		if (e.target.checked) {
+			setCheckedUserId([...checkedUserId, userId]);
+		} else {
+			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
+			setCheckedUserId(newCheckedUserId);
+		}
+	};
+	const handleAllChecked = (e) => {
+		if (e.target.checked) {
+			setCheckedAll(true);
+		} else {
+			setCheckedAll(false);
+			setCheckedUserId([]);
+		}
+	}
+	const isChecked = (userId) => {
+		return checkedUserId.find((item) => item === userId);
+	}
+	const deleteSelectedUser = async () => {
+		if (checkedUserId.length > 0) {
+			const response = await props.deleteUsers(checkedUserId);
+			if (response.data.status === 200) {
+				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUserId([]);
+				fetchUsers(searchTextArray, pageIndex, pageSize);
+			}
+		} else {
+			alert('select User')
+		}
+	}
+	/*========= Select User with checkbox End ========*/
+
+	return (
+		<Fragment>
+			<MyUserHead
+				fetchUsers={fetchUsers}
+				openDrawer={openDrawer}
+				handleDrawerClose={handleDrawerClose}
+				handleSearch={handleSearch}
+				searchTextArray={searchTextArray}
+				clearSearch={clearSearch}
+				drawer={drawer}
+				userDetail={userDetail}
+				organizationList={organizationList}
+				roleList={props.listMasterDataResult.roleMasterDetails}
+				deleteSelectedUser={deleteSelectedUser}
+				{...props}
+			/>
+
+			{props.listUsersResult.records && props.listUsersResult.records.length > 0 && (
+				<div className='user-listing-head'>
+					<List component='ul'>
+						<ListItem className='user-col1'>
+							<FormControlLabel
+								control={
+									<Checkbox
+										checked={checkedAll}
+										onChange={(e) => handleAllChecked(e)}
+									/>
+								}
+								label=''
+							/>
+							<Typography onClick={(e) => sortUserList(e, 'firstName')}>Name <SortIcon /></Typography>
+						</ListItem>
+						<ListItem className='user-col2'>
+							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>EMP ID <SortIcon /></Typography>
+						</ListItem>
+						<ListItem className='user-col3'>
+							<Typography onClick={(e) => sortUserList(e, 'reportingToFirstName')}>Reporting <SortIcon /></Typography>
+						</ListItem>
+						<ListItem className='user-col4'>
+							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>Organisation <SortIcon /></Typography>
+						</ListItem>
+						<ListItem className='user-col6'>
+							<Typography onClick={(e) => sortUserList(e, 'roleName')}>Role <SortIcon /></Typography>
+						</ListItem>
+						<ListItem className='user-col7'>
+							<Typography>Actions </Typography>
+						</ListItem>
+					</List>
+				</div>
+			)}
+
+			<div className='inner-wrapper' id='custom-scroll'>
+				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
+					<div className='my-goal-content-area'>
+
+						{userList && userList.map((user) => (
+							<div className='user-listing-content'>
+								<List component='ul'>
+									<ListItem className='user-col1'>
+										{loginUser && loginUser.employeeId !== user.employeeId &&
+											<FormControlLabel
+												control={
+													<Checkbox
+														id={`userChk${user.userId}`}
+														checked={isChecked(user.userId)}
+														onChange={(e) => handleChecked(e, user.employeeId)}
+													/>
+												}
+												label=''
+											/>
+										}
+										<div className="user-details">
+											{user && user.imagePath && user.imagePath.trim() !== '' ? (
+												<Avatar src={user.imagePath} />
+											) : user && user.firstName ? (
+												<Avatar>{getUserName(user)}</Avatar>
+											) : (
+														<Avatar></Avatar>
+													)}
+											<div>
+												<Typography>{user.firstName} {user.lastName}</Typography>
+												<Typography variant="body2">{user.designation}</Typography>
+												<Typography variant="span">{user.emailId}</Typography>
+											</div>
+										</div>
+									</ListItem>
+									<ListItem className='user-col2'>
+										<Typography>{user.employeeCode}</Typography>
+									</ListItem>
+									<ListItem className='user-col3'>
+										{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
+											<Avatar src={user.reportingToImagePath} />
+										) : user && user.reportingToFirstName ? (
+											<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
+										) : (
+													<Avatar></Avatar>
+												)}
+										<div>
+											<Typography>{user.reportingToFirstName} {user.reportingToLastName}</Typography>
+											<Typography variant="body2">{user.reportingToDesignation}</Typography>
+										</div>
+									</ListItem>
+									<ListItem className='user-col4'>
+										<Typography>{user.organisationName}</Typography>
+									</ListItem>
+									<ListItem className='user-col6'>
+										<Typography>{user.roleName}</Typography>
+									</ListItem>
+									<ListItem className='user-col7'>
+										{/* <Button className="lock-icon"></Button>
+										<Button className="lock-icon"><LockIcon /></Button> */}
+										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
+										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
+									</ListItem>
+								</List>
+							</div>
+						))}
+						<TablePagination
+							component="div"
+							className="user-list-pagination"
+							count={props.listUsersResult.totalRecords}
+							page={pageIndex > 1 ? (pageIndex - 1) : 0}
+							onChangePage={handleChangePage}
+							rowsPerPage={pageSize}
+							onChangeRowsPerPage={handleChangeRowsPerPage}
+						/>
+					</div>
+				) : props.listUsersSuccess ? (
+					<div className='welcome-content'>
+						<div align='center'>
+							<UserImage />
+							<Typography variant='h2'>No Users Found</Typography>
+						</div>
+					</div>
+				) : (
+							<Typography></Typography>
+						)}
+			</div>
+
+			{modalProps.open && (
+				<AlertDialog
+					module='myGoal'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</Fragment>
+	);
+}

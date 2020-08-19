@@ -10,7 +10,9 @@ import {
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../action/common';
-import { getObjectiveList } from '../../action/myGoal';
+import { getObjectiveList, resetOkr } from '../../action/myGoal';
+import { getOrganization } from '../../action/organization';
+
 import {
 	redirectToFeedback,
 	resetFeedback,
@@ -20,6 +22,7 @@ import {
 	commentFeedback,
 	fetchFeedback,
 } from '../../action/feedback';
+import { resetAlignment } from '../../action/alignment';
 
 import Header from '../../components/Header';
 
@@ -81,6 +84,9 @@ const mapDispatchToProps = (dispatch) =>
 			requestOneToOneFeedback,
 			commentFeedback,
 			fetchFeedback,
+			resetOkr,
+			resetAlignment,
+			getOrganization,
 		},
 		dispatch
 	);

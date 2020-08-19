@@ -1,0 +1,192 @@
+@import '../styles/base.scss';
+
+.alignment-map-area{
+    .alignment-top-text{
+        padding:0 3%;
+        text-align:center;
+    }
+    .align-chart-container{
+        .orgchart{
+            .alignment-node-card{
+                width:21em;
+                height: 16.5em;
+                padding:1em 1.25em;
+                overflow: inherit;
+                margin: 1.7em;
+                .MuiCardHeader-root{
+                    padding:0;
+                    .MuiCardHeader-action{
+                        margin-top: -0.5em;
+                        margin-right: -1.25em;
+                        button{
+                            padding: 0;
+                        }
+                    }
+                }
+                .MuiCardContent-root{
+                    padding:0;
+                    .alignment-okr-obj{
+                        min-height:4em;
+                    }
+                    .MuiTypography-body2{
+                        font-weight: 400;
+                    }
+                    .alignment-details{
+                        @include flex;
+                        justify-content: space-between;
+                        margin-bottom:0.5em;
+                        .cycle-text{
+                            font-size: 0.875em;
+                            font-weight: 300;
+                        }
+                    }
+                    .contributors{
+                        .contributor-details{
+                            .MuiTypography-body2{
+                                font-size:$textSize2;
+                                font-weight: 300;
+                            }
+                        }
+                    }
+                }
+            }
+        }        
+    }
+}
+
+.orgchart {
+    &.myChart {
+        padding: 20px 10px 0 10px;
+
+        ul {
+            li {
+                .oc-node {
+                    margin-bottom: 15px;
+
+                    >div {
+                        box-shadow: none;
+                    }
+
+                    &:hover {
+                        background-color: transparent;
+                    }
+
+                    &.selected {
+                        background-color: transparent;
+                    }
+
+                    .oci-chevron-down {
+                        &:before {
+                            background: url('../images/slide-icon.png') no-repeat 0 0;
+                            width: 29px;
+                            height: 26px;
+                            content: '';
+                            border: none;
+                            transform: rotate(180deg);
+                            left: calc(50% - 14px);
+                            border-radius: 50%;
+                        }
+                    }
+
+                    .oci-chevron-up {
+                        &:before {
+                            background: url('../images/slide-icon.png') no-repeat 0 0;
+                            width: 29px;
+                            height: 26px;
+                            content: '';
+                            border: none;
+                            transform: rotate(0deg);
+                            left: calc(50% - 14px);
+                            border-radius: 50%;
+                        }
+                    }
+
+                    .oci-chevron-expand {
+                        &:before {
+                            background: url('../images/slide-icon-minus.svg') no-repeat 0 0;
+                            width: 40px;
+                            height: 40px;
+                            content: '';
+                            border: none;
+                            transform: rotate(0deg);
+                            bottom: -7px !important;
+                            left: calc(50% - 25px);
+                            z-index: 12;
+                        }
+                    }
+
+                    .oci-chevron-left {
+                        &:before {
+                            background: url('../images/slide-icon.png') no-repeat 0 0;
+                            width: 28px;
+                            height: 28px;
+                            content: '';
+                            border: none;
+                            transform: rotate(85deg);
+                            bottom: -9px !important;
+                            left: calc(50% - 14px);
+                            z-index: 1;
+                        }
+                    }
+
+                    &:not(:only-child):after {
+                        bottom: -15px;
+                    }
+
+                    .rightEdge {
+                        right: 13px;
+                    }
+
+                    .leftEdge {
+                        left: 10px;
+                    }
+                }
+            }
+        }
+
+        .MuiCard-root {
+            padding: 10px 20px;
+            box-shadow: none;
+            border: 1px solid rgba(161, 171, 185, 0.3);
+            border-radius: 6px;
+        }
+
+        .MuiSvgIcon-root {
+            font-size: 1rem;
+        }
+
+        .MuiCardHeader-root {
+            .MuiCardHeader-action {
+                margin-top: 0;
+                margin-right: -13px;
+                cursor: pointer;
+            }
+
+            .MuiCardHeader-title {
+                font-weight: 300;
+                font-size: 12px;
+                color: #626262;
+                padding-bottom: 10px;
+            }
+        }
+
+        .MuiCardContent-root {
+            .MuiTypography-body2 {
+                font-size: 14px;
+                line-height: 20px;
+                color: #626262;
+            }
+        }
+
+        .MuiCardActions-root {
+            padding-left: 0px;
+            padding-bottom: 0px;
+
+            .MuiButton-label {
+                svg {
+                    margin-left: 8px;
+                }
+            }
+        }
+    }
+}

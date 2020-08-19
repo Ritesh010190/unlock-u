@@ -1,0 +1,135 @@
+@import "../styles/base.scss";
+.users-wrapper{
+    .global-head-action{
+        justify-content: flex-end;
+    }
+}
+
+.user-inner-wrapper{
+    padding:0 3%;
+}
+.user-listing-head{
+    padding: 0.5em 3%;
+    ul{
+        padding: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        li{
+            text-transform: uppercase;
+            display: block;
+            padding: 0;
+            flex:0 0 auto;
+        }
+    }
+}
+.user-listing-content{
+    background-color: #ffffff;
+    padding: 1em 0;
+    border-radius: 6px;
+    margin-bottom: 0.25em;
+    @include transition;
+    .user-details{
+        @include flex;
+        span{
+            font-size: 0.75em;
+            font-weight: 300;
+        }
+    }
+    ul{
+        @include flex;
+        padding: 0;
+        li{
+            padding:0;
+            flex:0 0 auto;
+            &.user-col3{
+                @include flex;
+            }
+            .MuiAvatar-root{
+                margin-right: 0.5em;
+            }
+            &.user-col7{
+                button{
+                    min-width: auto;
+                    width: 2.25em;
+                    height: 2.25em;
+                    @include border-radius(100%);
+                }
+            }
+        }
+    }
+    &:hover{
+        filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
+    }
+}
+.user-listing-head,
+.user-listing-content{
+    ul{
+        li{
+            &.user-col1{
+                @include flex;
+                width: 25%;
+                padding:0 0.5em 0 1.5em;
+                .MuiFormControlLabel-root{
+                    margin-right:0;
+                }
+            }
+            &.user-col2{
+                width: 8%;
+            }
+            &.user-col3{
+                width: 23%;
+                padding:0 0.5em 0 0;
+            }
+            &.user-col4{
+                width: 15%;
+            }
+            &.user-col5{
+                width: 13%;
+            }
+            &.user-col6{
+                width: 10%;
+            }
+            &.user-col7{
+                width: 6%;
+            }
+        }
+    }
+}
+.okr-drawer-area {
+    .okr-drawer-content {
+        .okr-form-fields{
+            .users-fields{
+                @include flex;
+                justify-content: space-between;
+                .users-fields-col2{
+                    width:47.5%;
+                }
+                .MuiSelect-selectMenu{
+                    padding-left: 1.5em;
+                    border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+                    &:focus{
+                        background-color: transparent;
+                    }
+                }
+            }
+        } 
+    }
+}
+.user-list-pagination{
+    .MuiTypography-body2{
+        font-size: $textSize1;
+        line-height: 2.125em;
+        color:#979797;
+    }
+    .MuiSelect-select{
+        min-height: auto;
+        color:#979797;
+        &:focus{
+            background-color: transparent;
+        }        
+    }
+    .MuiSelect-icon{
+        color:#979797;
+    }
+}

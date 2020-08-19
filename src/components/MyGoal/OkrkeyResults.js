@@ -12,8 +12,8 @@ import {
 	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { FeedbackRightArrow } from '../../config/svg/FeedbackSvg';
-import { ContributorAddIcon } from '../../config/svg/MyGoalSvg';
+import { RightToggleArrow } from '../../config/svg/globalSvg';
+import { AddIcon } from '../../config/svg/MyGoalSvg';
 import { getMonthDate, formatDate, createUUID } from '../../config/utils';
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
@@ -198,7 +198,7 @@ export default function AddKeyResult(props) {
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
 						>
-							{`${goal.myGoalsDetails.length} Keys Result(s)`} <FeedbackRightArrow />
+							{`${goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 						</Button>
 						{addKey.type !== 'assignOkr' && (
 							<Typography variant='body2'>
@@ -257,7 +257,7 @@ export default function AddKeyResult(props) {
 								<ListItem>
 									<div className='add-kr-btn'>
 										<Button className='add-btn2' onClick={addKeysForm}>
-											<ContributorAddIcon />
+											<AddIcon />
 										</Button>
 										<Link onClick={addKeysForm}>Add Key Result</Link>
 									</div>

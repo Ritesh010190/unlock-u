@@ -4,7 +4,7 @@ import GlobalSearch from '../Common/GlobalSearch';
 export default function PrimarySearch(props) {
 	return (
 		<div className='primary-search-field'>
-			<GlobalSearch {...props} />
+			<GlobalSearch {...props} module={'global'} />
 		</div>
 	);
 }

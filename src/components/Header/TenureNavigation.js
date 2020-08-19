@@ -13,10 +13,10 @@ import {
 	ListItemText,
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
-import { MY_GOAL } from '../../config/app-url';
+import { MY_GOAL, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { ORGANIZATION_ID } from '../../config/constant';
+import { Fragment } from 'react';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -62,29 +62,44 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails } = props;
+	const { getCycleDetails, getOrganization } = props;
 
 	const history = useHistory();
 	const [organizationCycle, setOrganizationCycle] = useState([]);
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState([]);
-	// const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	if (!userDetail) {
+		history.push('/');
+	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	useEffect(() => {
-		if (!getLocalStorageItem('cycleDetail')) {
-			getCycleDetails(`organisationId=${ORGANIZATION_ID}`).then((resp) => {
-				if (resp.status === 200) {
-					setLocalStorageItem('cycleDetail', JSON.stringify(resp.data));
-					setOrganizationCycle(resp.data);
-					setStepperDetail(resp.data);
-				}
-			});
-		} else {
-			const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
-			setOrganizationCycle(cycleDetails);
-			setStepperDetail(cycleDetails);
+		if (userDetail) {
+			if (!getLocalStorageItem('cycleDetail')) {
+				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
+					if (resp.status === 200) {
+						try {
+							getOrganization(`organisationId=${userDetail.organisationId}`).then((response) => {
+								if (resp.data.entity) {
+									setLocalStorageItem('isPrivate', JSON.stringify(response.data.entity.isPrivate));
+									if (getLocalStorageItem('LoginAs') === 'user') {
+										history.push(HOME);
+									}
+								}
+							});
+						} catch (e) {}
+						setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+						setOrganizationCycle(resp.data.entity);
+						setStepperDetail(resp.data.entity);
+					}
+				});
+			} else {
+				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+				setOrganizationCycle(cycleDetails);
+				setStepperDetail(cycleDetails);
+			}
 		}
 	}, []);
 
@@ -96,6 +111,7 @@ export default function TenureNavigation(props) {
 			localStorage.setItem('year', year);
 			localStorage.setItem('cycleId', organisationCycleId);
 			localStorage.setItem('cycleEndDate', endDate);
+			localStorage.setItem('cycleDuration', data.cycleDuration);
 		}
 	};
 
@@ -154,51 +170,59 @@ export default function TenureNavigation(props) {
 	};
 
 	return (
-		<div className='tenure-navigation'>
-			{stepper.length > 0 && (
-				<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
-			)}
-			<Drawer
-				className='tenure-drawer'
-				anchor='top'
-				open={openTenureList}
-				onEscapeKeyDown={handleDrawerClose}
-				onBackdropClick={handleDrawerClose}
-			>
-				{stepper.length > 0 && (
-					<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
-				)}
-				<div className='tenure-list'>
-					{organizationCycle &&
-						organizationCycle.cycleDetails &&
-						organizationCycle.cycleDetails.map((keys, idx) => {
-							return (
-								<ExpansionPanel key={`navigation-${idx}`} expanded={expanded === keys} onChange={handleChange(keys)}>
-									<ExpansionPanelSummary
-										expandIcon={<RightArrowIcon />}
-										aria-controls='panel1a-content'
-										id='panel1a-header'
-									>
-										<Typography>Year {keys.year}</Typography>
-									</ExpansionPanelSummary>
-									<ExpansionPanelDetails>
-										<List component='nav' aria-label='tenure list'>
-											{keys.quarterDetails &&
-												keys.quarterDetails.map((quarter, idx) => (
-													<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
-														<ListItemText
-															primary={`${quarter.symbol} ${keys.year}`}
-															onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
-														/>
-													</ListItem>
-												))}
-										</List>
-									</ExpansionPanelDetails>
-								</ExpansionPanel>
-							);
-						})}
+		<Fragment>
+			{getLocalStorageItem('LoginAs') === 'user' && (
+				<div className='tenure-navigation'>
+					{stepper.length > 0 && (
+						<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+					)}
+					<Drawer
+						className='tenure-drawer'
+						anchor='top'
+						open={openTenureList}
+						onEscapeKeyDown={handleDrawerClose}
+						onBackdropClick={handleDrawerClose}
+					>
+						{stepper.length > 0 && (
+							<TenureStepper handleTenureList={handleTenureList} stepper={stepper} updateStepper={updateStepper} />
+						)}
+						<div className='tenure-list'>
+							{organizationCycle &&
+								organizationCycle.cycleDetails &&
+								organizationCycle.cycleDetails.map((keys, idx) => {
+									return (
+										<ExpansionPanel
+											key={`navigation-${idx}`}
+											expanded={expanded === keys}
+											onChange={handleChange(keys)}
+										>
+											<ExpansionPanelSummary
+												expandIcon={<RightArrowIcon />}
+												aria-controls='panel1a-content'
+												id='panel1a-header'
+											>
+												<Typography>Year {keys.year}</Typography>
+											</ExpansionPanelSummary>
+											<ExpansionPanelDetails>
+												<List component='nav' aria-label='tenure list'>
+													{keys.quarterDetails &&
+														keys.quarterDetails.map((quarter, idx) => (
+															<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+																<ListItemText
+																	primary={`${quarter.symbol} ${keys.year}`}
+																	onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
+																/>
+															</ListItem>
+														))}
+												</List>
+											</ExpansionPanelDetails>
+										</ExpansionPanel>
+									);
+								})}
+						</div>
+					</Drawer>
 				</div>
-			</Drawer>
-		</div>
+			)}
+		</Fragment>
 	);
 }

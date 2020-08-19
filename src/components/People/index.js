@@ -1,11 +1,87 @@
-import React from 'react';
-import { Typography } from '@material-ui/core';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useEffect, Fragment, useRef, useState } from 'react';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import MainHead from './MainHead';
+import PeopleView from './PeopleView';
+import Chart from '../Chart/People';
+import '../../styles/people.scss';
 
-export default function People() {
+export default function People(props) {
+	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const [createData, setCreateData] = useState([]);
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const orgchart = useRef();
+	const ref = React.createRef();
+
+	useEffect(() => {
+		//
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}`;
+		getPeopleViewList(data);
+		return () => {
+			removeLocalStorageItem('currentUser');
+		};
+	}, []);
+
+	useEffect(() => {
+		if (peopleViewResult && peopleViewResult.employeeId) {
+			const currentUser = drawRelationShip(peopleViewResult);
+			setCreateData({ ...currentUser });
+		}
+	}, [peopleViewResult]);
+
+	const drawRelationShip = (peopleResult) => {
+		const peopleData = { ...peopleResult };
+		const noParentLevel = peopleData.peopleAlignmentResponse.filter((item) => item.alignLevel !== 0);
+		const result = [];
+		noParentLevel.forEach((node) => {
+			if (node.alignFromId === peopleResult.employeeId) return result.push(node);
+			const parentIndex = noParentLevel.findIndex(
+				(el) => el.employeeId === node.alignFromId && node.alignLevel === el.alignLevel + 1
+			);
+			if (noParentLevel[parentIndex] && !noParentLevel[parentIndex].children) {
+				return (noParentLevel[parentIndex].children = [node]);
+			}
+
+			noParentLevel[parentIndex] && noParentLevel[parentIndex].children.push(node);
+		});
+
+		const currentUser = {
+			...peopleData,
+			currentUser: true,
+			parent: peopleData.peopleAlignmentResponse.filter((item) => item.alignLevel === 0),
+			children: [...result],
+		};
+
+		return currentUser;
+	};
+
 	return (
-		<div className="top-heading-area">
-			<Typography variant="h2">People</Typography>
-			<Typography>Coming soon...</Typography>
-		</div>
+		<Fragment>
+			<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
+			<div className='people-inner-wrapper'>
+				<div className='people-map-area' ref={ref}>
+					{/* <div className='people-top-text'>
+						<Typography>
+							The people you are contributing to and all the people who are contributing to your Objectives
+						</Typography>
+					</div> */}
+					{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
+						<div className='people-map'>
+							<Chart
+								ref={orgchart}
+								datasource={createData}
+								multipleSelect={false}
+								NodeTemplate={PeopleView}
+								isChildrenCollapsed={false}
+								pan={true}
+								zoom={true}
+								{...props}
+							/>
+						</div>
+					)}
+				</div>
+			</div>
+		</Fragment>
 	);
 }

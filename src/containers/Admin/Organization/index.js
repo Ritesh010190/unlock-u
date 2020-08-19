@@ -1,0 +1,76 @@
+import { connect } from 'react-redux';
+import Organization from '../../../components/Admin/Organizations';
+import {
+	getOrgList,
+	addOrg,
+	fetchOrgCompleted,
+	fetchOrgFailed,
+	addOrgCompleted,
+	addOrgFailed,
+	addParent,
+	addChild,
+	getOrganization,
+	updateOrganization,
+	deleteOrganization,
+	uploadLogo,
+	getAllUsers,
+} from '../../../action/organization';
+import { getUsersList, addUsers } from '../../../action/users';
+import { bindActionCreators } from 'redux';
+import { withRouter } from 'react-router-dom';
+import { searchEmployee } from '../../../action/search';
+import { updatePage, updateRoute, getUserById, getMasterData, showLoader } from '../../../action/common';
+
+const mapStateToProps = (state) => {
+	return {
+		listOrgPending: state.organizationReducer.listOrgPending,
+		listOrgResult: state.organizationReducer.listOrgResult,
+		listOrgSuccess: state.organizationReducer.listOrgSuccess,
+		listOrgError: state.organizationReducer.listOrgError,
+		addUpdateOrgStatus: state.organizationReducer.listOrgError,
+		addOrgSuccess: state.organizationReducer.addUpdateOrgStatus,
+		addOrgPending: state.organizationReducer.addOrgPending,
+		addOrgError: state.organizationReducer.addOrgError,
+		searchResult: state.searchReducer.searchResult,
+		listUsersResult: state.usersReducer.listUsersResult,
+		listMasterDataPending: state.commonReducer.listMasterDataPending,
+		listMasterDataSuccess: state.commonReducer.listMasterDataSuccess,
+		listMasterDataError: state.commonReducer.listMasterDataError,
+		listMasterDataResult: state.commonReducer.listMasterDataResult,
+		loaderStatus: state.commonReducer.loaderStatus,
+		addUsersSuccess: state.usersReducer.addUsersSuccess,
+		addUsersPending: state.usersReducer.addUsersPending,
+		addUsersError: state.usersReducer.addUsersError,
+		addUsersStatus: state.usersReducer.addUsersStatus,
+	};
+};
+
+const mapDispatchToProps = (dispatch) =>
+	bindActionCreators(
+		{
+			getOrgList,
+			addOrg,
+			fetchOrgCompleted,
+			fetchOrgFailed,
+			searchEmployee,
+			updatePage,
+			updateRoute,
+			addOrgCompleted,
+			addOrgFailed,
+			addParent,
+			addChild,
+			getOrganization,
+			updateOrganization,
+			deleteOrganization,
+			uploadLogo,
+			getUsersList,
+			getUserById,
+			getMasterData,
+			addUsers,
+			getAllUsers,
+			showLoader,
+		},
+		dispatch
+	);
+
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Organization));

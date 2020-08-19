@@ -1,6 +1,10 @@
 # build environment
 FROM node:12.2.0-alpine as build
 
+RUN set -x \
+    && apk add --no-cache bash git openssh \
+    && git --version && bash --version && ssh -V && npm -v && node -v && yarn -v
+
 WORKDIR /app
 
 #ENV PATH /app/node_modules/.bin:$PATH
@@ -8,7 +12,7 @@ WORKDIR /app
 COPY package.json .
 #/app/package.json
 
-RUN npm install --silent
+RUN npm install
 
 COPY . /app
 

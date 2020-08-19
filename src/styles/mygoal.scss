@@ -1,97 +1,5 @@
 @import "../styles/base.scss";
 
-@mixin my-goal-head {    
-    justify-content: flex-end;
-    align-items: flex-start;
-    min-height:9em;
-    padding: 0 3%;
-}
-.no-goal-head{
-    @include flex;
-    @include my-goal-head;
-    .add-btn{
-        &::after{
-            content: 'Create Objectives';
-            position: absolute;
-            right: 15px;
-            top: 100%;
-            width: 130px;
-            background-image: url(../images/arrow.svg);
-            background-position: right top;
-            background-repeat: no-repeat;
-            font-size: 1em;
-            color: $color3;
-            text-transform: none;
-            padding: 52px 20px 0 0;
-            margin-top: 6px;
-        }
-    }  
-}
-.my-goal-head{
-    @include flex;
-    @include my-goal-head;
-    min-height:8.5em;
-    justify-content: space-between;
-}
-.goal-head-info{
-    .goal-head-title{
-        @include flex;
-        align-items: baseline;
-        ul{
-            padding:0;
-            @include flex;
-            li{
-                min-width: 8.5em;
-                width:100%;
-                padding: 0 0 0 1.5em;
-                .MuiListItemText-root{
-                    margin:0;
-                }
-                .MuiTypography-body1{
-                    @include flex;
-                    align-items: center;
-                    justify-content: space-around;
-                    color: $color2;
-                    font-weight: 500;
-                    span{
-                        width:1.75em;
-                        height: 1.75em;
-                        line-height: 1.75em;
-                        border-radius: 100%;
-                        background: #FFDFF8;
-                        color:#FF00C7;
-                        font-size: $textSize2;
-                        text-align: center;
-                    } 
-                }
-            }
-        }
-    }
-    .goal-head-link{
-        padding-top: 2em;
-        @include flex;
-        align-items: center;
-        a{
-            color:$color3;
-            text-decoration:none;
-            &.expand-active{
-                svg{
-                    transform: rotate(180deg);
-                }
-            }
-        }
-        .filter-btn{
-            margin-left: 1em;
-        }
-    }
-}
-.goal-head-action{
-    @include flex;
-    align-items:center;
-    button{
-        margin-left: 0.75em;
-    }
-}
 .okr-listing-head{
     padding: 0.5em 3%;
     .MuiTypography-body1{
@@ -247,82 +155,6 @@
             
         }
     }
-    .contributors{
-        @include flex;
-        align-items:center;
-        position:relative;
-        .contributor-list{
-            @include flex;
-            align-items:center;
-            margin: 0 0.5em;
-            .MuiAvatarGroup-avatar{
-                border:none;
-                width: 30px;
-                height: 30px;
-                box-shadow: -1px 0px 2px rgba(0,0,0,0.1);
-                &:first-child{
-                    z-index: 0!important;
-                }
-                &:nth-child(2){
-                    z-index: 1!important;
-                }
-                &.MuiAvatar-colorDefault:nth-child(3){
-                    width: 24px;
-                    height: 24px;
-                    background-color: $color1;
-                    color: $backgroundColor1;
-                    z-index: 2!important;
-                }
-            }
-        }
-        .contributor-details{
-            position: absolute;
-            left:0;
-            top:100%;
-            width: 260px;
-            max-height: 296px;
-            background: $backgroundColor1;
-            z-index:3;
-            box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
-            border-radius: 0.5em;
-            overflow: hidden;
-            opacity: 0;
-            visibility: hidden;
-            -webkit-transform: translateY(1em);
-            transform: translateY(1em);
-            transition: .5s all cubic-bezier(.785,.135,.15,.86);
-            ul{
-                display:block;
-                li{
-                   display:flex;
-                   padding: 0.5em 0.5em 0.5em 1em; 
-                }
-            }
-            .contributor-parent{
-                box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
-            }
-            .contributor-child{
-                margin:1em 0.5em 1em 1em;
-                max-height: 210px;
-                overflow-y: auto;
-                ul{
-                    li{
-                        padding: 0.5em 0;
-                    }
-                }
-            }
-        }
-        .contributors-avatar-group{
-            @include flex;
-            &:hover{
-                .contributor-details{
-                    opacity: 1;
-                    visibility: visible;
-                    transform: translateY(0);
-                }
-            }
-        }
-    }
     .okr-progress{
         width:80%;        
     }
@@ -371,7 +203,7 @@
         padding:0;
         li{
             cursor:pointer;
-            border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+            border-bottom: 1px solid $color2Light3;
             .MuiListItemAvatar-root{
                 min-width: 3.25em;
             }
@@ -420,281 +252,6 @@
             right:0.25em;
         }
     }
-}
-.okr-drawer-area{
-    background-image: url(../images/feedback-bg1.svg);
-    background-repeat: repeat-x;
-    background-position: center bottom;    
-    .okr-drawer-content{
-      overflow-y: auto;
-      min-height: calc(100vh - 64px);
-      max-height: calc(100vh - 64px);
-      margin: 1.5em 3%;
-      padding-bottom: 5em;
-      .okr-drawer-content-inner{
-        padding:0 7%;
-      }
-      .okr-objective{
-        padding-bottom: 1em;
-        .MuiTypography-body1{
-            font-size: $textSize3;
-        }
-        .MuiTypography-body2{
-          padding-bottom: 0.5em;
-          display: block;
-        }
-        .active-obj{
-          color: $color5;
-        }      
-      }
-      .okr-keys{
-        padding-bottom: 3em;
-        .okr-keys-cycle{
-            @include flex;
-            .MuiTypography-body2{
-                margin-left:1em;
-            }
-        }
-        .btn3{
-          svg{
-            margin-left: 0.5em;
-            transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-          }
-          &.btn-collapsed{
-            svg{
-              transform: rotate(90deg);
-            }
-          }
-        }
-        ul{
-          position: relative;
-          padding:1em 0 0;         
-          &::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 1em;
-            height: 100%;
-            width: 1px;
-            background: $backgroundColor3;
-            border-radius: .25em;
-          }
-          li{
-            position: relative;
-            display:block;
-            padding: 0.5em 2em 0;
-            &::before{
-              content: '';
-              position:absolute;
-              left:0.65em;
-              top:1em;
-              width: 0.75em;
-              height:0.75em;
-              @include border-radius(1em);
-              background: $backgroundColor3;
-            }
-            .add-kr-btn{
-                position: absolute;
-                left:0;
-            }
-            .active-key{
-              .MuiTypography-body1{
-                color: $color5;
-              }
-            }
-          }
-        }
-      }
-      .okr-drawer-form-area{
-          padding: 1em 0;
-      }
-      .okr-form-fields{
-        .feedback-employee-search{
-          width:100%;
-          padding-bottom: 3em;
-        }
-        .MuiFormControl-root{
-            padding-bottom:3em;
-            &.assign-contributor{
-                padding-bottom:1em;
-            }
-        }
-        .objective-field{
-            padding-bottom:2em;
-            .MuiFormControl-root{
-                padding-bottom:0;
-            }
-            .objective-label{
-                display: flex;
-                align-items: center;
-                .MuiTypography-body2{
-                    font-style: italic;
-                }
-            }
-        }
-        .MuiFormLabel-root{
-          position: static;
-          font-size: $textSize1;
-          transform: unset;
-          color:$color3;
-          padding-bottom: 0.5em;
-        }
-        .objective-name{
-            .MuiFormLabel-root{
-                font-size: $textSize3;
-            }
-        }
-        .rbt-input-main{
-          width:100%;
-          border: none;
-          border-bottom: 1px solid $color2Light1;
-          line-height: 2.25em;
-          padding: 0 1.75em 0 1.25em;
-          background-color: transparent;
-          background-image: url(../images/user-icon1.svg);
-          background-repeat: no-repeat;
-          background-position: right 0.5em center;
-        }
-        .rbt-menu {
-          box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
-          max-height: 330px!important;
-          max-width: 311px;
-          border-top: none;
-          z-index: 9;
-          .search-result{
-            padding: 1em 1.25em;
-            border-bottom: 1px solid $color2Light3;
-            &:hover{
-              border-radius: unset;
-            }
-          }
-        }
-        .MuiInput-root{
-          padding:0;
-          line-height: 1.45; 
-          margin:0;
-          font-size: 1em;
-          &::before,
-          &::after{
-            display:none;
-          }
-          input,textarea{
-            border-bottom: 1px solid $color2Light1;
-            padding: 0.5em 1.25em;
-          }
-        }
-        .okr-form-action{
-          padding-top: 2em;
-          .btn5{
-              margin-left:1.5em;
-          }
-        }
-        .objective-cycle{
-            button{
-                text-transform: none;
-                border: 1px solid $color2Light1;
-                min-width: 8em;
-                padding: 0.5em 2em;
-                &:hover{
-                  background: $color1Light1;
-                }
-                &.active-cycle{
-                    background: $color1Light1;
-                }
-            }
-        }
-        .due-date{
-            .MuiFormControl-root{
-                margin-right:4em;
-                &.end-date{
-                    margin-right: 0;
-                }
-                input{
-                    padding: 0.5em 0;
-                }
-            }
-        }
-        .objective-attribute{
-            @include flex;
-            justify-content: flex-end;
-            svg{
-                margin-right: 0.5em;
-            }
-            .objective-attribute-btn{
-                font-size:0.875em;
-                text-transform: inherit;
-                padding:0;
-                &:hover{
-                    background: none;
-                }
-            }
-        }
-        .assign-contributor{
-            .rbt-input-main{
-                width:100%!important;
-                border:none!important;
-                border-bottom: 1px solid rgba(161, 171, 185, 0.5)!important;
-                padding: 0 1.75em 0 1.25em!important;
-                background-color: transparent!important;
-            }
-            .rbt-input-multi.focus{
-                box-shadow:none;
-                border:none;
-            }
-            .contributors-chip{
-                ul{
-                    @include flex;
-                    flex-wrap:wrap;
-                    &:before{
-                        display:none;
-                    }
-                    li{
-                        padding:0;
-                        background: #F1F2F4;
-                        width: auto;
-                        border-radius: 40px;
-                        overflow: hidden;
-                        margin:0 0.5em 0.5em 0;
-                        @include flex;
-                        &:before{
-                            display:none;
-                        }
-                        .MuiAvatar-root{
-                            margin:2px 0.5em 2px 2px;
-                            width: 30px;
-                            height: 30px;
-                        }
-                        button{
-                            min-width:auto;
-                            &:hover{
-                                background: none;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-      }
-      .okr-form-action{
-        padding-top: 1.5em;
-        @include flex;
-        .request-btn{
-          padding-left:3em;
-          margin-left: 2.125em;
-          background-color: $backgroundColor1;
-          border-radius: 2em;
-          border: 1px solid $color2Light1;
-          background-image: url(../images/request-one-2-one.svg);
-          background-position: 1em center;
-          background-repeat: no-repeat;
-        }
-      }
-      .add-kr-btn{
-        button{
-            margin-right:0.5em;
-        }
-      }
-   }
 }
 .import-okr-list{
     background: $backgroundColor1;
@@ -816,7 +373,7 @@
         padding:0;
         li{
             padding: 0 1.5em;
-            border-bottom:1px solid rgba(161, 171, 185, 0.2);
+            border-bottom:1px solid $color2Light3;
             &:hover{
                 background: $color1Light1;
             }
@@ -838,22 +395,22 @@
                 }
                 &.notStarted {
                     &:before{
-                        background-color: rgba(161, 171, 185, 0.5);
+                        background-color: $backgroundColor5;
                     }
                 }
                 &.atRisk {
                     &:before{
-                        background-color:#FA0000;
+                        background-color: $backgroundColor6;
                     }
                 }
                 &.lagging {
                     &:before{
-                        background-color: #FF9C07;
+                        background-color: $backgroundColor7;
                     }
                 }
                 &.onTrack {
                     &:before{
-                        background-color: #09CC8C;
+                        background-color: $backgroundColor8;
                     }
                 }
             }
@@ -907,4 +464,153 @@
     background: rgba(0,0,0,0.02);
     padding: 2em 1em;
     border-radius: 0.25em;
+}
+.view-people-info{
+    @include flex;
+    align-items: center;
+    flex:1;
+    .MuiAvatar-root,
+    .view-people-img{
+        width: 4em;
+        height: 4em;
+        @include border-radius(100%);
+        margin-right:0.5em;
+        font-size: 2em;
+    }
+    .back-to-main{
+        padding-bottom: 0.25em;
+        a{
+            color: $color1;
+            font-style: normal;
+        }
+        p{
+            font-size: $textSize2;
+            color: $color2;
+            font-style: italic;
+        }
+    }
+    ul{
+        padding:0;
+        @include flex;
+        li{
+            padding:0;
+            width: auto;
+        }
+        &.view-profiles-okrs{
+            margin:0.75em 0;
+            li{
+                margin-right:0.5em;
+                background-color: rgba(255, 255, 255, 0.6);
+                padding:0.5em 1em;
+                @include border-radius(2em);
+            }
+        }
+        &.view-profile-progress{
+            li{
+                margin-right: 1em;
+                span{
+                    width: 1.5em;
+                    height:1.5em;
+                    @include flex;
+                    align-items: center;
+                    justify-content: center;
+                    @include border-radius(1.5em);
+                    font-weight:500;
+                    margin-right:0.5em;
+                    font-size: 0.875em;
+                }
+                p{
+                    font-weight:500;
+                    font-size: 0.875em
+                }
+                &.notStarted{
+                    span{
+                        background:$color2Light2;
+                        color:$color3;
+                    }
+                }
+                &.atRisk{
+                    span{
+                        background:#FFBBBB;
+                        color:$backgroundColor6;
+                    }
+                }
+                &.lagging{
+                    span{
+                        background:#FFCA99;
+                        color:$backgroundColor7;
+                    }
+                }
+                &.onTrack{
+                    span{
+                        background:rgba(9, 204, 140, 0.3);
+                        color:#01A871;
+                    }
+                }
+            }
+        }
+    }
+    .view-profile-user{
+        ul{
+            padding-top:0.25em;
+            li{
+                font-size: $textSize2;
+                font-weight:300;
+                padding-right:0.25em;
+                margin-right:0.25em;
+                border-right:1px solid $color3;
+                line-height: 1;
+                &:last-child{
+                    border:none;
+                    padding:0;
+                    margin:0;
+                }
+            }
+        }
+    }
+
+}
+.search-dialog{
+    .MuiDialog-scrollPaper{
+        align-items:flex-start;
+        .MuiDialog-paper{
+            margin-top: 6em;
+            box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
+            border-radius: 4em;
+            .MuiDialogContent-root,
+            .MuiDialogContent-root:first-child{
+                padding: 0.625em 1em;
+                p{
+                    margin:0;
+                    font-size: $textSize3;
+                    button{
+                        min-width: 1.5em;
+                        padding: 0;
+                        height: 1.5em;
+                        border-radius: 1.5em;
+                        background: $color2;
+                        margin-left:0.5em;
+                        svg{
+                            path{
+                                fill: #fff;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .MuiBackdrop-root{
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 42.02%);
+    }
+}
+.avatar-modal{
+    @include flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999!important;
+    .view-people-img{
+        width: 20em;
+        height: 20em;
+    }
 }

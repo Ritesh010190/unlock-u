@@ -9,75 +9,79 @@ import {
 	Popper,
 	Paper,
 	Grow,
-	Link,
 	ClickAwayListener,
 } from '@material-ui/core';
 import {
 	DownloadIcon,
-	AddIcon,
+	AddIconWhite,
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
-	FilterIcon,
-	ArrowIcon,
-	DownArrowIcon,
 	LockIcon,
 } from '../../config/svg/MyGoalSvg';
-import { AlignObjective } from './AlignObjective';
 import { AddObjective } from './AddObjective';
-import { ImportObjective } from './ImportObjective';
-import OkrFilter from './OkrFilter';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
+import CommonAlign from './CommonAlign';
+import SearchView from './SearchView';
+import MainHeaderView from './MainHeaderView';
+import { getFullName, isModulePermission } from '../../config/utils';
+import AlignmentHead from '../AlignmentMap/AlignmentHead';
 
 const OkrItemLists = (props) => {
 	return (
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
-				<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
-					<ListItemAvatar>
-						<AlignObjectives />
-					</ListItemAvatar>
-					<ListItemText
-						primary='Align to Objectives'
-						secondary={
-							<Fragment>
-								<Typography component='span' variant='body2' color='textPrimary'>
-									Align to Objectives
-								</Typography>
-							</Fragment>
-						}
-					/>
-				</ListItem>
-				<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
-					<ListItemAvatar>
-						<CreateObjective />
-					</ListItemAvatar>
-					<ListItemText
-						primary='Create New Objective'
-						secondary={
-							<Fragment>
-								<Typography component='span' variant='body2' color='textPrimary'>
-									Create New Objective
-								</Typography>
-							</Fragment>
-						}
-					/>
-				</ListItem>
-				<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
-					<ListItemAvatar>
-						<ImportPreviousObjective />
-					</ListItemAvatar>
-					<ListItemText
-						primary='Import Previous Objectives'
-						secondary={
-							<Fragment>
-								<Typography component='span' variant='body2' color='textPrimary'>
-									Import Previous Objectives
-								</Typography>
-							</Fragment>
-						}
-					/>
-				</ListItem>
+				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
+					<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
+						<ListItemAvatar>
+							<AlignObjectives />
+						</ListItemAvatar>
+						<ListItemText
+							primary='Align to Objectives'
+							secondary={
+								<Fragment>
+									<Typography component='span' variant='body2' color='textPrimary'>
+										Align to Objectives
+									</Typography>
+								</Fragment>
+							}
+						/>
+					</ListItem>
+				)}
+				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
+					<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
+						<ListItemAvatar>
+							<CreateObjective />
+						</ListItemAvatar>
+						<ListItemText
+							primary='Create New Objective'
+							secondary={
+								<Fragment>
+									<Typography component='span' variant='body2' color='textPrimary'>
+										Create New Objective
+									</Typography>
+								</Fragment>
+							}
+						/>
+					</ListItem>
+				)}
+				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && (
+					<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
+						<ListItemAvatar>
+							<ImportPreviousObjective />
+						</ListItemAvatar>
+						<ListItemText
+							primary='Import Previous Objectives'
+							secondary={
+								<Fragment>
+									<Typography component='span' variant='body2' color='textPrimary'>
+										Import Previous Objectives
+									</Typography>
+								</Fragment>
+							}
+						/>
+					</ListItem>
+				)}
 			</List>
 		</ClickAwayListener>
 	);
@@ -85,7 +89,15 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { listOkrResult, listOkrSuccess, openKeyResult, sendUnlockRequest } = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
+	const {
+		alignmentMap,
+		listOkrResult,
+		listOkrSuccess,
+		openKeyResult,
+		sendUnlockRequest,
+		isDashboard,
+		userDetail,
+	} = props; //.listOkrResult.okrRequests && props.listOkrResult.okrRequests.length > 0
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		alignObjective: false,
@@ -112,16 +124,20 @@ export default function MyGoalHead(props) {
 	};
 
 	const getClass = () => {
-		if (listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0) {
-			return 'my-goal-head';
-		} else if (listOkrSuccess) {
-			return 'no-goal-head';
+		if (listOkrResult && listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0) {
+			return 'global-header';
+		} else if (listOkrSuccess === 'success') {
+			return 'no-data-header';
 		}
 		return '';
 	};
 
 	const openDrawer = (e, type) => {
-		const maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0);
+		let maxGoalObjectiveId = 0;
+		if (listOkrResult.myGoalOkrResponses) {
+			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o) => o.goalObjectiveId), 0);
+		}
+
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		closePopup();
 		props.updateStatus();
@@ -160,61 +176,55 @@ export default function MyGoalHead(props) {
 			importObjective: false,
 		});
 	};
+	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	return (
 		<Fragment>
-			{listOkrSuccess && (
+			{listOkrSuccess === 'success' && (
 				<div className={getClass()}>
-					{listOkrResult.myGoalOkrResponses && listOkrResult.myGoalOkrResponses.length > 0 && (
-						<div className='goal-head-info'>
-							<Fragment>
-								<div className='goal-head-title'>
-									<Typography variant='h2'>My Goals</Typography>
-									<List className=''>
-										<ListItem>
-											<ListItemText>
-												<Typography>
-													Objectives <span>{listOkrResult.okrCount}</span>
-												</Typography>
-											</ListItemText>
-										</ListItem>
-										<ListItem>
-											<ListItemText>
-												<Typography>
-													Key Results <span>{listOkrResult.keyCount}</span>
-												</Typography>
-											</ListItemText>
-										</ListItem>
-									</List>
-								</div>
-								<div className='goal-head-link'>
-									<Link onClick={props.expandAllObjective}>
-										{props.expandAll ? <ArrowIcon /> : <DownArrowIcon />} Expand All
-									</Link>
-									{/* <Button className='filter-btn' color='primary' onClick={props.filterList}>
-										<FilterIcon />
-									</Button> */}
-									<OkrFilter
-										{...props}
-										clearAllFilter={props.clearAllFilter}
-										uncheckFilterCondition={props.uncheckFilterCondition}
-										filterCondition={props.filterCondition}
-										filterList={props.filterList}
-									/>
-								</div>
-							</Fragment>
+					{listOkrResult &&
+					listOkrResult.myGoalOkrResponses &&
+					listOkrResult.myGoalOkrResponses.length > 0 &&
+					!currentUser &&
+					!isDashboard &&
+					!alignmentMap ? (
+						<MainHeaderView
+							{...props}
+							currentUser={currentUser}
+							listOkrResult={listOkrResult}
+							clearAllFilter={props.clearAllFilter}
+							uncheckFilterCondition={props.uncheckFilterCondition}
+							filterCondition={props.filterCondition}
+							filterList={props.filterList}
+						/>
+					) : alignmentMap ? (
+						<AlignmentHead alignResult={listOkrResult} />
+					) : (
+						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+					)}
+
+					{isDashboard && (
+						<div className='global-head-info'>
+							<Typography variant='h2' className=''>
+								{getFullName(userDetail)}
+							</Typography>
+							<Typography variant='subtitle1'>
+								Have a nice day at work. All your defined goals are organized here.
+								<br /> Time to achieve them!
+							</Typography>
 						</div>
 					)}
-					<div className='goal-head-action'>
-						{listOkrResult.isLocked && (
-							<Button className='download-btn' onClick={sendUnlockRequest}>
-								<LockIcon />
-							</Button>
-						)}
+
+					<div className='global-head-action'>
 						<Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button>
-						{!listOkrResult.isLocked && (
+						{listOkrResult && listOkrResult.isLocked && (
+							<Button disabled={currentUser ? true : false} className='download-btn' onClick={sendUnlockRequest}>
+								<LockIcon />
+							</Button>
+						)}
+						{listOkrResult && !listOkrResult.isLocked && !currentUser && (
 							<Button
 								aria-describedby={id}
 								className={open ? 'add-btn active' : 'add-btn'}
@@ -222,9 +232,10 @@ export default function MyGoalHead(props) {
 								ref={anchorRef}
 								onClick={handleToggle}
 							>
-								<AddIcon />
+								<AddIconWhite />
 							</Button>
 						)}
+
 						<Popper
 							className='my-goal-actions'
 							id={id}
@@ -246,11 +257,12 @@ export default function MyGoalHead(props) {
 			)}
 
 			{drawer.alignObjective && (
-				<AlignObjective
+				<CommonAlign
 					fetchOkr={props.fetchOkr}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
 					{...props}
+					isAlign={true}
 				/>
 			)}
 			{drawer.createObjective && (
@@ -264,11 +276,12 @@ export default function MyGoalHead(props) {
 				/>
 			)}
 			{drawer.importObjective && (
-				<ImportObjective
+				<CommonAlign
 					fetchOkr={props.fetchOkr}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
 					{...props}
+					isAlign={false}
 				/>
 			)}
 		</Fragment>

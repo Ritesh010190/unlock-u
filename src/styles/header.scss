@@ -46,7 +46,7 @@ body{
               }
             }
             &>*{
-              transition: all ease-in-out 0.25s;
+              @include transition
             }
           }
           &:nth-child(2){
@@ -235,7 +235,7 @@ body{
             max-height: calc(100vh - 80px);            
             li{
               padding:1em 3.5em 0.875em 1.75em;
-              transition: all ease-in-out 0.25s;
+              @include transition;
               align-items: flex-start;
               &:hover{
                 box-shadow: 5px 1px 26px rgba(107, 107, 107, 0.25);
@@ -390,8 +390,9 @@ body{
     }
   }
   .my-account{
+    z-index:999!important;
     .MuiPaper-elevation1 {
-      width: 158px;
+      width: 170px;
       box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
       position: relative;
       margin-top: 1.65em;
@@ -415,7 +416,7 @@ body{
           align-items: center;
           font-size: $textSize3;          
           &>*{
-            transition: all ease-in-out 0.25s;
+            @include transition
           }        
           a{
             width:$fullWidth;
@@ -426,7 +427,7 @@ body{
               margin-right: 0.5em;
             }
             &>*{
-              transition: all ease-in-out 0.25s;
+              @include transition
             }  
           }
           svg{
@@ -445,14 +446,25 @@ body{
                   fill: $color1;
                 }
               }
-              .MuiTypography-subtitle1{
+              .MuiTypography-body1{
                 -webkit-transform: translateX(5px);
                 transform: translateX(5px);
                 color: $color1;
               }
           }
+          &.admin-btn,
+          &.user-btn{
+            &:hover{
+              svg{
+                path{
+                  fill: $color1;
+                  stroke: $color1;
+                }
+              }
+            }
+          }
 
-          .MuiTypography-subtitle1{
+          .MuiTypography-body1{
             padding:0;
           }
         }

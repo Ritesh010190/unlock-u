@@ -15,11 +15,13 @@ import {
 	unlockRequest,
 	alignMyGoals,
 	getOkrStatusList,
+	getEmployeeViewGoals,
+	getDashboardUpdatedDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
-import { updatePage, getPreviousCycleDetails } from '../../action/common';
+import { updatePage, getPreviousCycleDetails, updateRoute } from '../../action/common';
 
 import {
 	giveFeedback,
@@ -88,6 +90,9 @@ const mapDispatchToProps = (dispatch) =>
 			unlockRequest,
 			alignMyGoals,
 			getOkrStatusList,
+			getEmployeeViewGoals,
+			updateRoute,
+			getDashboardUpdatedDetails,
 		},
 		dispatch
 	);

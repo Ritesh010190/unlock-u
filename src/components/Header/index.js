@@ -4,6 +4,7 @@ import { useHistory } from 'react-router-dom';
 import { Logo, MenuIcon, LeftArrowIcon } from '../../config/svg/HeaderSvg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
+import AdminNavigation from './AdminNavigation';
 import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 import Notification from './Notification';
@@ -11,8 +12,10 @@ import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { HOME, ORGANIZATIONS } from '../../config/app-url';
 
 export default function Header(props) {
+	const { loaderStatus, listOkrResult } = props;
 	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const token = localStorage.getItem('tokenId');
@@ -34,11 +37,20 @@ export default function Header(props) {
 		setOpen(false);
 	};
 
-	const { loaderStatus, listOkrResult } = props;
+	const navigateToHomePage = () => {
+		props.resetOkr();
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			history.push(HOME);
+			props.updateRoute(HOME);
+		} else {
+			history.push(ORGANIZATIONS);
+			props.updateRoute(ORGANIZATIONS);
+		}
+	};
 
 	return (
 		<Fragment>
-			<AppBar className='app-header' position='relative'>
+			<AppBar className='app-header' position='fixed'>
 				<Toolbar>
 					<div className='header-left'>
 						<IconButton
@@ -51,21 +63,26 @@ export default function Header(props) {
 							{open ? <LeftArrowIcon /> : <MenuIcon />}
 						</IconButton>
 						<div className='app-logo'>
-							<Typography component='h1'>
+							<IconButton color='inherit' onClick={() => navigateToHomePage()}>
 								<Logo />
-							</Typography>
+							</IconButton>
 						</div>
-						<PrimarySearch {...props} />
+						{getLocalStorageItem('LoginAs') === 'user' && <PrimarySearch {...props} />}
 					</div>
 					<nav className='main-nav' aria-label='Main'>
-						<MainNavigation {...props} />
+						{getLocalStorageItem('LoginAs') === 'admin' ? (
+							<AdminNavigation {...props} />
+						) : (
+							<MainNavigation {...props} />
+						)}
 					</nav>
 					<div className='header-right'>
 						<TenureNavigation {...props} />
 						<Notification {...props} />
-						<MyAccount {...props} />
+						<MyAccount {...props} switchUser={props.switchUser} loginAs={props.loginAs} />
 					</div>
 				</Toolbar>
+				{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
 			</AppBar>
 			<Drawer
 				className='drawer-nav'
@@ -76,7 +93,6 @@ export default function Header(props) {
 			>
 				<DrawerList />
 			</Drawer>
-			{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
 		</Fragment>
 	);
 }

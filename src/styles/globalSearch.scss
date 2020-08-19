@@ -15,7 +15,7 @@
         background-image: url(../images/search-icon.svg);
         background-repeat: no-repeat;
         background-position: 0.75em center;
-        transition: all ease-in-out 0.25s;
+        @include transition
 
         &.focus {
             box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
@@ -61,7 +61,7 @@
         .search-result {
             @include flex;
             padding: 1em;
-            border-bottom: 1px solid rgba(161, 171, 185, 0.2);
+            border-bottom: 1px solid $color2Light3;
 
             &:hover {
                 box-shadow: 1px 1px 10px rgba(107, 107, 107, 0.25);
@@ -75,6 +75,13 @@
                 .MuiTypography-body1 {
                     color: $color3;
                     font-weight: 400;
+                }
+                .btn1{
+                    min-width:6.5em;
+                    font-size: 0.875em;
+                    height: 2em;
+                    line-height: 2em;
+                    padding:0 1em;
                 }
             }
         }

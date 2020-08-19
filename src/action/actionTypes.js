@@ -3,6 +3,9 @@ export const SHOW_LOADER = 'SHOW_LOADER';
 export const UPDATE_ROUTE = 'UPDATE_ROUTE';
 export const UPDATE_PAGE = 'UPDATE_PAGE';
 
+export const FETCH_MASTER_DATA_PENDING = 'FETCH_MASTER_DATA_PENDING';
+export const FETCH_MASTER_DATA_SUCCESS = 'FETCH_MASTER_DATA_SUCCESS';
+export const FETCH_MASTER_DATA_FAILED = 'FETCH_MASTER_DATA_FAILED';
 /* =========Common End======= */
 
 /*===================== Noification =====================*/
@@ -91,3 +94,63 @@ export const COMMENT_FEEDBACK_FAILED = 'COMMENT_FEEDBACK_FAILED';
 
 export const RESET_FEEDBACK = 'RESET_FEEDBACK';
 /**========================= Feedback End =============================**/
+
+/**========================== Organization ====================================**/
+export const FETCH_ORG_PENDING = 'FETCH_ORG_PENDING';
+export const FETCH_ORG_SUCCESS = 'FETCH_ORG_SUCCESS';
+export const FETCH_ORG_FAILED = 'FETCH_ORG_FAILED';
+
+export const ADD_ORG_PENDING = 'ADD_ORG_PENDING';
+export const ADD_ORG_SUCCESS = 'ADD_ORG_SUCCESS';
+export const ADD_ORG_FAILED = 'ADD_ORG_FAILED';
+/**========================== Organization END ================================**/
+
+/**========================== Roles ====================================**/
+export const FETCH_ROLES_PENDING = 'FETCH_ROLES_PENDING';
+export const FETCH_ROLES_SUCCESS = 'FETCH_ROLES_SUCCESS';
+export const FETCH_ROLES_FAILED = 'FETCH_ROLES_FAILED';
+
+export const ADD_ROLES_PENDING = 'ADD_ROLES_PENDING';
+export const ADD_ROLES_SUCCESS = 'ADD_ROLES_SUCCESS';
+export const ADD_ROLES_FAILED = 'ADD_ROLES_FAILED';
+
+export const EDIT_ROLES_PENDING = 'EDIT_ROLES_PENDING';
+export const EDIT_ROLES_SUCCESS = 'EDIT_ROLES_SUCCESS';
+export const EDIT_ROLES_FAILED = 'EDIT_ROLES_FAILED';
+
+export const ASSIGN_ROLES_PENDING = 'ASSIGN_ROLES_PENDING';
+export const ASSIGN_ROLES_SUCCESS = 'ASSIGN_ROLES_SUCCESS';
+export const ASSIGN_ROLES_FAILED = 'ASSIGN_ROLES_FAILED';
+/**========================== Roles END ================================**/
+
+/**========================== Users ====================================**/
+export const FETCH_USERS_PENDING = 'FETCH_USERS_PENDING';
+export const FETCH_USERS_SUCCESS = 'FETCH_USERS_SUCCESS';
+export const FETCH_USERS_FAILED = 'FETCH_USERS_FAILED';
+
+export const SEARCH_USERS_PENDING = 'SEARCH_USERS_PENDING';
+export const SEARCH_USERS_SUCCESS = 'SEARCH_USERS_SUCCESS';
+export const SEARCH_USERS_FAILED = 'SEARCH_USERS_FAILED';
+
+export const ADD_USERS_PENDING = 'ADD_USERS_PENDING';
+export const ADD_USERS_SUCCESS = 'ADD_USERS_SUCCESS';
+export const ADD_USERS_FAILED = 'ADD_USERS_FAILED';
+
+export const EDIT_USERS_PENDING = 'EDIT_USERS_PENDING';
+export const EDIT_USERS_SUCCESS = 'EDIT_USERS_SUCCESS';
+export const EDIT_USERS_FAILED = 'EDIT_USERS_FAILED';
+/**========================== Users END ================================**/
+
+/**======================= PEOPLE ======================================= */
+export const FETCH_PEOPLE_PENDING = 'FETCH_PEOPLE_PENDING';
+export const FETCH_PEOPLE_SUCCESS = 'FETCH_PEOPLE_SUCCESS';
+export const FETCH_PEOPLE_FAILED = 'FETCH_PEOPLE_FAILED';
+/** ====================================================================== */
+
+/** ==================== ALIGN ================================== */
+export const FETCH_ALIGN_PENDING = 'FETCH_ALIGN_PENDING';
+export const FETCH_ALIGN_SUCCESS = 'FETCH_ALIGN_SUCCESS';
+export const FETCH_ALIGN_FAILED = 'FETCH_ALIGN_FAILED';
+export const RESET_ALIGNMENT = 'RESET_ALIGNMENT';
+
+/** ==================== ALIGN End ================================== */

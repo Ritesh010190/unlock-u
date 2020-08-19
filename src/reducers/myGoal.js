@@ -2,7 +2,7 @@ import * as actionTypes from './../action/actionTypes';
 
 const INITIAL_STATE = {
 	listOkrPending: false,
-	listOkrSuccess: false,
+	listOkrSuccess: '',
 	listOkrResult: [],
 	listOkrError: '',
 	listAlignOkrPending: false,
@@ -19,7 +19,7 @@ const INITIAL_STATE = {
 	updateKrProgressPending: false,
 	updateKrProgressError: false,
 	alignGoalsStatus: '',
-	listOkrStatusSuccess: false,
+	listOkrStatusSuccess: '',
 	listOkrStatusResult: [],
 };
 
@@ -29,20 +29,20 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 			return {
 				...state,
 				listOkrPending: true,
-				listOkrSuccess: false,
+				listOkrSuccess: 'pending',
 			};
 		case actionTypes.FETCH_OKR_SUCCESS:
 			return {
 				...state,
 				listOkrPending: false,
-				listOkrSuccess: true,
+				listOkrSuccess: 'success',
 				listOkrResult: action.payload.entity,
 			};
 		case actionTypes.FETCH_OKR_FAILED:
 			return {
 				...state,
 				listOkrPending: false,
-				listOkrSuccess: false,
+				listOkrSuccess: 'error',
 				listOkrError: action.error,
 			};
 		case actionTypes.FETCH_ALIGN_OKR_PENDING:
@@ -132,19 +132,19 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 		case actionTypes.FETCH_OKR_STATUS_PENDING:
 			return {
 				...state,
-				listOkrStatusSuccess: false,
+				listOkrStatusSuccess: 'pending',
 				listOkrStatusResult: [],
 			};
 		case actionTypes.FETCH_OKR_STATUS_SUCCESS:
 			return {
 				...state,
-				listOkrStatusSuccess: true,
-				listOkrStatusResult: action.payload,
+				listOkrStatusSuccess: 'success',
+				listOkrStatusResult: action.payload.entity,
 			};
 		case actionTypes.FETCH_OKR_STATUS_FAILED:
 			return {
 				...state,
-				listOkrStatusSuccess: false,
+				listOkrStatusSuccess: 'error',
 				listOkrStatusResult: [],
 			};
 		case actionTypes.ALIGN_GOALS_PENDING:

@@ -1,6 +1,5 @@
 import React, { Fragment, useState, useRef } from 'react';
 import {
-	Badge,
 	Popper,
 	Grow,
 	Typography,
@@ -39,33 +38,37 @@ export default function OkrFilter(props) {
 			</Button>
 			<div className='filter-chip'>
 				<List>
-					{props.filterCondition.type
-						.filter((item) => item.checked)
-						.map((item) => (
-							<ListItem key={`typeC${item.id}`}>
-								<Typography>{item.objectiveName}</Typography>
-								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition('type', item)}>
-									<CancelIcon />
-								</Button>
-							</ListItem>
-						))}
-					{props.filterCondition.score
-						.filter((item) => item.checked)
-						.map((item) => (
-							<ListItem key={`progressC${item.id}`}>
-								<Typography>{item.statusName}</Typography>
-								<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition('score', item)}>
-									<CancelIcon />
-								</Button>
-							</ListItem>
-						))}
+					{props.filterCondition &&
+						props.filterCondition.type &&
+						props.filterCondition.type
+							.filter((item) => item.checked)
+							.map((item) => (
+								<ListItem key={`typeC${item.id}`}>
+									<Typography>{item.objectiveName}</Typography>
+									<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition('type', item)}>
+										<CancelIcon />
+									</Button>
+								</ListItem>
+							))}
+					{props.filterCondition &&
+						props.filterCondition.score &&
+						props.filterCondition.score
+							.filter((item) => item.checked)
+							.map((item) => (
+								<ListItem key={`progressC${item.id}`}>
+									<Typography>{item.statusName}</Typography>
+									<Button className='cancel-btn' onClick={(e) => props.uncheckFilterCondition('score', item)}>
+										<CancelIcon />
+									</Button>
+								</ListItem>
+							))}
 
-					{(props.filterCondition.score.filter((item) => item.checked).length > 0 ||
-						props.filterCondition.type.filter((item) => item.checked).length > 0) && (
-							<ListItem className='clear-all'>
-								<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
-							</ListItem>
-						)}
+					{((props.filterCondition.score && props.filterCondition.score.filter((item) => item.checked).length > 0) ||
+						(props.filterCondition.type && props.filterCondition.type.filter((item) => item.checked).length > 0)) && (
+						<ListItem className='clear-all'>
+							<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
+						</ListItem>
+					)}
 				</List>
 			</div>
 			<Popper

@@ -15,10 +15,11 @@ import {
 	FormControlLabel,
 	Checkbox,
 } from '@material-ui/core';
+import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { ContributorAddIcon, ArrowIcon, DownArrowIcon } from '../../config/svg/MyGoalSvg';
+import { AddIcon, ArrowIcon, DownArrowIcon } from '../../config/svg/MyGoalSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
@@ -36,6 +37,8 @@ export const AddObjective = (props) => {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
+	const cycleDuration = getLocalStorageItem('cycleDuration') || '';
+	const isPrivateObjective = getLocalStorageItem('isPrivate') || false;
 	const staticData = {
 		year: selectedYear,
 		objectiveId: 0,
@@ -208,10 +211,22 @@ export const AddObjective = (props) => {
 		return true;
 	};
 
+	const checkWordCounter = (value) => {
+		if (_.size(_.words(value.trim())) >= 35) {
+			return false;
+		}
+		return true;
+	};
+
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-		setGoal({ ...goal, [name]: target.value });
+
+		if (name === 'objectiveName' && !checkWordCounter(target.value)) {
+			return false;
+		} else {
+			setGoal({ ...goal, [name]: target.value });
+		}
 	};
 
 	const handleCheckChange = (event) => {
@@ -303,6 +318,7 @@ export const AddObjective = (props) => {
 				}),
 			}));
 		}
+		setIsUpdate(true);
 	};
 
 	const removeUser = async ({ employeeId }) => {
@@ -367,7 +383,6 @@ export const AddObjective = (props) => {
 
 		return true;
 	};
-
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -421,22 +436,24 @@ export const AddObjective = (props) => {
 													error={isFormSubmit && goal.objectiveName === ''}
 													helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
 												/>
-												<div className='objective-label'>
-													<FormControlLabel
-														control={
-															<Checkbox
-																id='private'
-																checked={goal.isPrivate ? true : false}
-																onChange={handleCheckChange}
-																color='primary'
-															/>
-														}
-														label='Private'
-													/>
-													<Typography variant='body2'>
-														Select if you don't want this obj. to be visible to all.
-													</Typography>
-												</div>
+												{isPrivateObjective && isPrivateObjective === true && (
+													<div className='objective-label'>
+														<FormControlLabel
+															control={
+																<Checkbox
+																	id='private'
+																	checked={goal.isPrivate ? true : false}
+																	onChange={handleCheckChange}
+																	color='primary'
+																/>
+															}
+															label='Private'
+														/>
+														<Typography variant='body2'>
+															Select if you don't want this obj. to be visible to all.
+														</Typography>
+													</div>
+												)}
 											</div>
 											<TextField
 												className='objective-description'
@@ -458,7 +475,9 @@ export const AddObjective = (props) => {
 													Objective Cycle
 												</InputLabel>
 												<ButtonGroup color='primary' aria-label='outlined primary button group'>
-													<Button className='active-cycle' disabled>Quarterly</Button>
+													<Button className='active-cycle' disabled>
+														{cycleDuration}
+													</Button>
 												</ButtonGroup>
 											</FormControl>
 											<div className='due-date'>
@@ -514,26 +533,26 @@ export const AddObjective = (props) => {
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>
-														<ContributorAddIcon />
+														<AddIcon />
 													</Button>
 													<Link>Add Key Result</Link>
 												</div>
 											)}
 										</Fragment>
 									) : (
-											<Fragment>
-												<AddKeyResult
-													handleDateChange={handleDateChange}
-													onSelectedUserOkr={onSelectedUser}
-													goal={goal}
-													addKeyDetail={addKeyDetail}
-													updateKeyDetail={updateKeyDetail}
-													{...props}
-													addKey={addKey}
-													removeUser={removeUser}
-												/>
-											</Fragment>
-										)}
+										<Fragment>
+											<AddKeyResult
+												handleDateChange={handleDateChange}
+												onSelectedUserOkr={onSelectedUser}
+												goal={goal}
+												addKeyDetail={addKeyDetail}
+												updateKeyDetail={updateKeyDetail}
+												{...props}
+												addKey={addKey}
+												removeUser={removeUser}
+											/>
+										</Fragment>
+									)}
 
 									<div className='okr-form-action'>
 										{addKey.type !== 'addObjective' ? (
@@ -556,25 +575,25 @@ export const AddObjective = (props) => {
 												</Button>
 											</Fragment>
 										) : (
-												<Fragment>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='submitBtn btn1'
-														color='primary'
-														onClick={(e) => submitRequest(e, 1)}
-													>
-														{'Save & Add Another'}
-													</Button>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='btn5'
-														color='primary'
-														onClick={(e) => submitRequest(e, 2)}
-													>
-														{'Save & Exit'}
-													</Button>
-												</Fragment>
-											)}
+											<Fragment>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 1)}
+												>
+													{'Save & Add Another'}
+												</Button>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='btn5'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
+													{'Save & Exit'}
+												</Button>
+											</Fragment>
+										)}
 									</div>
 								</form>
 							</div>
@@ -584,7 +603,7 @@ export const AddObjective = (props) => {
 			</Drawer>
 			{modalOpen && (
 				<AlertDialog
-					module='mygoal'
+					module='myGoal'
 					message={'You have unsaved items. Are you sure you want cancel it?'}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}

@@ -61,11 +61,17 @@ const groupBy = (array) => {
 
 export const getUserName = ({ firstName, lastName }) => {
 	if (firstName && lastName) {
-		return `${firstName.charAt(0)}${lastName.charAt(0)}`;
+		return `${firstName.charAt(0).toUpperCase()}${lastName.charAt(0).toUpperCase()}`;
 	}
-	return firstName ? firstName.slice(2) : null;
+	return firstName ? firstName.slice(2).toUpperCase() : null;
 };
 
+export const getFullName = ({ firstName, lastName }) => {
+	if (firstName && lastName) {
+		return `${firstName} ${lastName}`;
+	}
+	return firstName ? firstName : '';
+};
 /**
  * quarter start & end date
  */
@@ -108,14 +114,14 @@ export const getOkrProgressDetails = (props) => {
 	let okrProgress = 'notStarted';
 	if (getPercent > 0) {
 		if (deviation >= 20 && deviation <= 30) {
-			color = '#ffc200';//yellow
-			okrProgress = 'inProgress';
+			color = '#ffc200'; //yellow
+			okrProgress = 'lagging';
 		} else if (deviation > 30) {
-			color = '#ff2200';//red
+			color = '#ff2200'; //red
 			okrProgress = 'atRisk';
 		} else if (deviation < 20) {
 			color = '#008000'; //green
-			okrProgress = 'completed';
+			okrProgress = 'onTrack';
 		}
 	}
 
@@ -126,3 +132,85 @@ export const createUUID = () =>
 	([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) =>
 		(c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)
 	);
+
+export const toTree = (flat, pid = 0) => {
+	const result = [];
+	flat.forEach((node) => {
+		// No parentId means top level
+		if (!node.parentId) return result.push(node);
+
+		// Insert node as child of parent in flat array
+		const parentIndex = flat.findIndex((el) => el.organisationId === node.parentId);
+		if (!flat[parentIndex].children) {
+			return (flat[parentIndex].children = [node]);
+		}
+
+		flat[parentIndex].children.push(node);
+	});
+
+	return result;
+	// return data.reduce((r, e) => {
+	// 	if (e.parentId === pid) {
+	// 		const obj = { ...e };
+	// 		console.log(obj);
+	// 		const children = toTree(data, e.parentId);
+	// 		if (children.length) obj.children = children;
+	// 		r.push(obj);
+	// 	}
+	// 	console.log(r);
+	// 	return r;
+	// }, []);
+};
+
+export const isValidEmail = (email) => {
+	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
+};
+
+const getUserDetails = () => {
+	if (localStorage.getItem('userDetail')) {
+		const userDetail = localStorage.getItem('userDetail');
+		const userDetails = JSON.parse(userDetail);
+		return userDetails;
+	} else {
+		localStorage.clear();
+		window.location.reload();
+	}
+};
+export const isPermission = (moduleId, moduleName) => {
+	const userDetails = getUserDetails();
+	if (Boolean(userDetails)) {
+		const rolePermissions = userDetails.rolePermissions;
+		// console.log('isPermission---->', rolePermissions);
+		if (Boolean(rolePermissions) && rolePermissions.length) {
+			const havePermission = rolePermissions.find(
+				(item) => item.moduleName === moduleName && item.moduleId === moduleId
+			);
+			return havePermission ? true : false;
+		} else {
+			return false;
+		}
+	} else {
+		return false;
+	}
+};
+
+export const isModulePermission = (moduleId, moduleName, permissionName) => {
+	const userDetails = getUserDetails();
+	if (Boolean(userDetails)) {
+		const rolePermissions = userDetails.rolePermissions;
+		if (Boolean(rolePermissions) && rolePermissions.length) {
+			const havePermission = rolePermissions.find(
+				(item) => item.moduleName === moduleName && item.moduleId === moduleId
+			);
+			// console.log('isModulePermission--->', havePermission);
+			const menuPermission = havePermission.permissions.find(
+				(item) => item.permissionName === permissionName && havePermission.moduleId === moduleId
+			);
+			return menuPermission ? menuPermission.status : false;
+		} else {
+			return false;
+		}
+	} else {
+		return false;
+	}
+};
