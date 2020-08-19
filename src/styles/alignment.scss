@@ -1,14 +1,57 @@
 @import '../styles/base.scss';
 
-.alignemnt-bg {
-    background: url('../images/alignment-bg.png') center 0;
-    // .align-chart-container {
-    //     overflow: hidden;
-    // }
-}
-
-.align-center {
-    text-align: center;
+.alignment-map-area{
+    .alignment-top-text{
+        padding:0 3%;
+        text-align:center;
+    }
+    .align-chart-container{
+        .orgchart{
+            .alignment-node-card{
+                width:21em;
+                height: 16.5em;
+                padding:1em 1.25em;
+                overflow: inherit;
+                margin: 1.7em;
+                .MuiCardHeader-root{
+                    padding:0;
+                    .MuiCardHeader-action{
+                        margin-top: -0.5em;
+                        margin-right: -1.25em;
+                        button{
+                            padding: 0;
+                        }
+                    }
+                }
+                .MuiCardContent-root{
+                    padding:0;
+                    .alignment-okr-obj{
+                        min-height:4em;
+                    }
+                    .MuiTypography-body2{
+                        font-weight: 400;
+                    }
+                    .alignment-details{
+                        @include flex;
+                        justify-content: space-between;
+                        margin-bottom:0.5em;
+                        .cycle-text{
+                            font-size: 0.875em;
+                            font-weight: 300;
+                        }
+                    }
+                    .contributors{
+                        .contributor-details{
+                            .MuiTypography-body2{
+                                font-size:$textSize2;
+                                font-weight: 300;
+                            }
+                        }
+                    }
+                }
+            }
+        }        
+    }
 }
 
 .orgchart {
@@ -18,7 +61,7 @@
         ul {
             li {
                 .oc-node {
-                    margin-bottom: 8px;
+                    margin-bottom: 15px;
 
                     >div {
                         box-shadow: none;
@@ -87,7 +130,7 @@
                     }
 
                     &:not(:only-child):after {
-                        bottom: -6px;
+                        bottom: -15px;
                     }
 
                     .rightEdge {
@@ -133,17 +176,6 @@
                 line-height: 20px;
                 color: #626262;
             }
-
-            .MuiAvatar-colorDefault {
-                width: 18px;
-                height: 18px;
-                background: #39a3fa;
-                color: white;
-                z-index: 9999;
-                //top: 6px;
-                border: none;
-                font-size: 10px;
-            }
         }
 
         .MuiCardActions-root {
@@ -151,9 +183,6 @@
             padding-bottom: 0px;
 
             .MuiButton-label {
-                font-size: 10px;
-                font-weight: 500;
-
                 svg {
                     margin-left: 8px;
                 }
@@ -161,5 +190,3 @@
         }
     }
 }
-
-// .wrapper {overflow: auto !important;}

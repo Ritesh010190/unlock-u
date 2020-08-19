@@ -20,7 +20,6 @@ import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
 export const AddUser = (props) => {
-	console.log(props);
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		addUsersStatus,

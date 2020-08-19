@@ -13,7 +13,7 @@ import {
 	ListItemText,
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
-import { MY_GOAL } from '../../config/app-url';
+import { MY_GOAL, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
@@ -62,7 +62,7 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails, getOrganization } = props;
+	const { getCycleDetails, getOrganizationObjective } = props;
 
 	const history = useHistory();
 	const [organizationCycle, setOrganizationCycle] = useState([]);
@@ -81,15 +81,25 @@ export default function TenureNavigation(props) {
 				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 					if (resp.status === 200) {
 						try {
-							getOrganization(`organisationId=${userDetail.organisationId}`).then((response) => {
+							setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+							setOrganizationCycle(resp.data.entity);
+							setStepperDetail(resp.data.entity);
+							if (getLocalStorageItem('LoginAs') === 'user') {
+								history.push(HOME);
+							}
+							getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
 								if (resp.data.entity) {
-									setLocalStorageItem('isPrivate', JSON.stringify(response.data.entity.isPrivate));
+									let isPrivate = false;
+									const privateObj = response.data.entity.objectiveDetails.find(
+										(item) => item.objectiveName === 'Private'
+									);
+									if (privateObj) {
+										isPrivate = privateObj.isActive;
+									}
+									setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
 								}
 							});
 						} catch (e) {}
-						setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-						setOrganizationCycle(resp.data.entity);
-						setStepperDetail(resp.data.entity);
 					}
 				});
 			} else {

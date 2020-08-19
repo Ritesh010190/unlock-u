@@ -6,6 +6,7 @@ import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 
 export default function KeyCards({ nodeData, classes }) {
+	console.log(nodeData);
 	return (
 		<div style={{ marginTop: '70px', display: 'flex' }}>
 			<div style={{ display: 'flex', marginTop: '10px' }}>
@@ -16,15 +17,15 @@ export default function KeyCards({ nodeData, classes }) {
 								<CardHeader
 									className={classes.cardHeader}
 									action={<KebabIcon />}
-									titleTypographyProps={{ variant: 'caption', textAlign: 'left' }}
+									titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
 								/>
 								<CardContent className={classes.cardHeader}>
 									<Typography color='textSecondary' variant='body2' gutterBottom>
 										{keys.keyDescription}{' '}
 									</Typography>
-									<Box display='flex' alignItems='center' className='contributors'>
+									<div className='contributors'>
 										<Contributors type='kr' contributors={nodeData.contributors} />
-									</Box>
+									</div>
 									<div className='okr-progress'>
 										<OkrProgress
 											type='kr'

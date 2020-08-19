@@ -18,6 +18,9 @@ export default function People(props) {
 		//
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}`;
 		getPeopleViewList(data);
+		return () => {
+			// removeLocalStorageItem('currentUser');
+		};
 	}, []);
 
 	useEffect(() => {

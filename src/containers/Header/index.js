@@ -9,7 +9,7 @@ import {
 } from '../../action/notification';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
-import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../action/common';
+import { updateRoute, showLoader, updatePage, getCycleDetails, getOrganizationObjective } from '../../action/common';
 import { getObjectiveList, resetOkr } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
 
@@ -22,6 +22,7 @@ import {
 	commentFeedback,
 	fetchFeedback,
 } from '../../action/feedback';
+import { resetAlignment } from '../../action/alignment';
 
 import Header from '../../components/Header';
 
@@ -84,7 +85,9 @@ const mapDispatchToProps = (dispatch) =>
 			commentFeedback,
 			fetchFeedback,
 			resetOkr,
+			resetAlignment,
 			getOrganization,
+			getOrganizationObjective,
 		},
 		dispatch
 	);

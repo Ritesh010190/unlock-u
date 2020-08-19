@@ -1,10 +1,14 @@
 .align-chart {
   .orgchart ul {
     padding-left: 0;
-    text-align: center;
+    justify-content: center;
     display: flex;
     margin: 0;
     transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .hidden {
+    display: none !important;
   }
 
   .orgchart ul li {
@@ -13,40 +17,41 @@
   }
 
   /* excluding root node */
-  .orgchart>ul>li>ul li::before {
-    content: "";
+  .orgchart > ul > li > ul li::before {
+    content: '';
     position: absolute;
-    top: -11px;
+    top: -4px;
     left: 0;
     width: 100%;
     border-top: 2px solid #3fa9fff2;
     box-sizing: border-box;
   }
 
-  .orgchart>ul>li>ul li.isSiblingsCollapsed::before {
+  .orgchart > ul > li > ul li.isSiblingsCollapsed::before {
     content: none;
   }
 
-  .orgchart>ul>li>ul li:first-child::before {
+  .orgchart > ul > li > ul li:first-child::before {
     left: calc(50% - 1px);
     width: calc(50% + 1px);
   }
 
-  .orgchart>ul>li>ul li:last-child::before {
+  .orgchart > ul > li > ul li:last-child::before {
     width: calc(50% + 1px);
   }
 
-  .orgchart>ul>li>ul li:only-child::before {
+  .orgchart > ul > li > ul li:only-child::before {
     width: 2px;
   }
 
   .orgchart ul li .oc-node {
     box-sizing: border-box;
-    display: inline-block;
+    display: flex;
     position: relative;
     padding: 3px;
     border: 2px dashed transparent;
     margin-bottom: 20px;
+    justify-content: center;
   }
 
   .orgchart ul li .oc-node.allowedDrop {
@@ -58,34 +63,44 @@
   }
 
   /* excluding root node */
-  .orgchart>ul>li>ul li>.oc-node::before {
-    content: "";
+  .orgchart > ul > li > ul li > .oc-node::before {
+    content: '';
     position: absolute;
-    top: -11px;
+    top: -4px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 9px;
+    height: 30px;
     background-color: #3fa9fff2;
   }
 
-  .orgchart>ul>li>ul li.isSiblingsCollapsed>.oc-node::before {
+  // .orgchart > ul > li > .parent-div > ul li > .oc-node::after {
+  //   content: '';
+  //   position: absolute;
+  //   top: -11px;
+  //   left: calc(50% - 1px);
+  //   width: 2px;
+  //   height: 9px;
+  //   background-color: #3fa9fff2;
+  // }
+
+  .orgchart > ul > li > ul li.isSiblingsCollapsed > .oc-node::before {
     top: -13px;
     height: 11px;
   }
 
-  .orgchart>ul>li>ul li.isAncestorsCollapsed>.oc-node::before {
+  .orgchart > ul > li > ul li.isAncestorsCollapsed > .oc-node::before {
     content: none;
   }
 
   /* excluding leaf node */
   .orgchart ul li .oc-node:not(:only-child)::after {
-    content: "";
+    content: '';
     position: absolute;
     bottom: -11px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 9px;
-    background-color: #3fa9fff2;
+    height: 30px;
+    background-color: #39a3fa;
   }
 
   .orgchart ul li .oc-node.isChildrenCollapsed:not(:only-child)::after {
@@ -143,7 +158,7 @@
   .orgchart .oc-node .oc-edge {
     position: absolute;
     cursor: default;
-    transition: .2s;
+    transition: 0.2s;
   }
 
   .orgchart .oc-node .oc-edge::before {
@@ -176,7 +191,7 @@
   }
 
   .orgchart .oc-node .topEdge {
-    top: -2px;
+    top: 15px;
   }
 
   .orgchart .oc-node .topEdge.oci-chevron-up::before {
@@ -188,7 +203,7 @@
   }
 
   .orgchart .oc-node .bottomEdge {
-    bottom: -2px;
+    bottom: 15px;
   }
 
   .orgchart .oc-node .bottomEdge.oci-chevron-up::before {
@@ -266,7 +281,7 @@
   }
 
   .oci-chevron-up::before {
-    content: "";
+    content: '';
     display: inline-block;
     box-sizing: border-box;
     vertical-align: text-bottom;
@@ -280,7 +295,7 @@
   }
 
   .oci-chevron-right::before {
-    content: "";
+    content: '';
     display: inline-block;
     box-sizing: border-box;
     width: 0.625rem;
@@ -293,7 +308,7 @@
   }
 
   .oci-chevron-down::before {
-    content: "";
+    content: '';
     display: inline-block;
     box-sizing: border-box;
     width: 0.625rem;
@@ -306,7 +321,7 @@
   }
 
   .oci-chevron-left::before {
-    content: "";
+    content: '';
     display: inline-block;
     box-sizing: border-box;
     width: 0.625rem;
@@ -320,7 +335,7 @@
 
   .oci-leader::before {
     position: absolute;
-    content: "";
+    content: '';
     display: inline-block;
     width: 0.4rem;
     height: 0.4rem;
@@ -332,7 +347,7 @@
 
   .oci-leader::after {
     position: absolute;
-    content: "";
+    content: '';
     display: inline-block;
     width: 0.875rem;
     height: 0.375rem;
@@ -343,7 +358,7 @@
   }
 
   .oci-plus-square::before {
-    content: "+";
+    content: '+';
     display: inline-block;
     vertical-align: text-bottom;
     text-align: center;
@@ -354,7 +369,7 @@
   }
 
   .oci-plus-circle::before {
-    content: "+";
+    content: '+';
     display: inline-block;
     vertical-align: text-bottom;
     text-align: center;
@@ -366,7 +381,7 @@
   }
 
   .oci-minus-square::before {
-    content: "−";
+    content: '−';
     display: inline-block;
     vertical-align: text-bottom;
     text-align: center;
@@ -377,7 +392,7 @@
   }
 
   .oci-minus-circle::before {
-    content: "−";
+    content: '−';
     display: inline-block;
     vertical-align: text-bottom;
     text-align: center;
@@ -389,7 +404,7 @@
   }
 
   .oci-arrow-circle-up::before {
-    content: "▲";
+    content: '▲';
     display: inline-block;
     text-align: center;
     vertical-align: text-bottom;
@@ -402,7 +417,7 @@
   }
 
   .oci-arrow-circle-down::before {
-    content: "▼";
+    content: '▼';
     text-align: center;
     display: inline-block;
     vertical-align: text-bottom;
@@ -415,7 +430,7 @@
   }
 
   .oci-info-circle::before {
-    content: "i";
+    content: 'i';
     display: inline-block;
     vertical-align: text-bottom;
     width: 1rem;
@@ -428,7 +443,7 @@
   }
 
   .oci-spinner::before {
-    content: "";
+    content: '';
     vertical-align: text-bottom;
     display: inline-block;
     box-sizing: border-box;
@@ -437,7 +452,7 @@
     border: 0.1rem solid #000;
     border-right-color: transparent;
     border-radius: 0.625rem;
-    animation: oci-infinite-spinning .75s linear infinite;
+    animation: oci-infinite-spinning 0.75s linear infinite;
   }
 
   @keyframes oci-infinite-spinning {

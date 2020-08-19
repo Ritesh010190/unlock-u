@@ -4,6 +4,7 @@ import {
 	getPreviousCycleDetailsApi,
 	getMasterDataApi,
 	getUsersByIdAPI,
+	getOrganizationObjectiveApi,
 } from '../services/CommonService';
 
 /**
@@ -42,6 +43,12 @@ export const updatePage = (page) => {
 export const getCycleDetails = (id) => {
 	return () => {
 		return getCycleDetailsApi(id);
+	};
+};
+
+export const getOrganizationObjective = (id) => {
+	return () => {
+		return getOrganizationObjectiveApi(id);
 	};
 };
 

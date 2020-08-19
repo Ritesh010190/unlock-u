@@ -180,7 +180,7 @@ export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
 	if (Boolean(userDetails)) {
 		const rolePermissions = userDetails.rolePermissions;
-		console.log('isPermission---->', rolePermissions);
+		// console.log('isPermission---->', rolePermissions);
 		if (Boolean(rolePermissions) && rolePermissions.length) {
 			const havePermission = rolePermissions.find(
 				(item) => item.moduleName === moduleName && item.moduleId === moduleId
@@ -202,7 +202,7 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 			const havePermission = rolePermissions.find(
 				(item) => item.moduleName === moduleName && item.moduleId === moduleId
 			);
-			console.log('isModulePermission--->', havePermission);
+			// console.log('isModulePermission--->', havePermission);
 			const menuPermission = havePermission.permissions.find(
 				(item) => item.permissionName === permissionName && havePermission.moduleId === moduleId
 			);

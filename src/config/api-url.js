@@ -54,11 +54,13 @@ export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentMapView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
+export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
+
 /** ------S3FileUpload------- */
 export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
 
 /** ------Reports------- */
-export const Reports = 'https://okr-dev-reporting.compunnel.com/api/';
+export const Reports = 'https://okr-qa-reporting.compunnel.com/api/';
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
@@ -75,3 +77,4 @@ export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}MyGoalFeedbackResponse`;
 /** common */
 export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
+export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;

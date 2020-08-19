@@ -11,6 +11,7 @@ import {
 	DialogContent,
 	DialogContentText,
 } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 import { getQuarterStartEnd, getMonthDate, isModulePermission } from '../../config/utils';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
@@ -45,7 +46,7 @@ export default function MyGoal(props) {
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
+	const history = useHistory();
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -138,7 +139,7 @@ export default function MyGoal(props) {
 			props.resetOkr();
 			setMyGoalList([]);
 		};
-	}, [props.history.location, cycleId]);
+	}, [history.location]);
 
 	const [myGoalList, setMyGoalList] = useState([]);
 	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
@@ -151,12 +152,15 @@ export default function MyGoal(props) {
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
-				setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
-				setTimeout(() => {
-					setMaxObjectiveId(0);
-					removeLocalStorageItem('maxGoalObjectiveId');
-				}, 10000);
-
+				if (getLocalStorageItem('maxGoalObjectiveId')) {
+					setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
+					setTimeout(() => {
+						if (maxObjectiveId === getLocalStorageItem('maxGoalObjectiveId')) {
+							removeLocalStorageItem('maxGoalObjectiveId');
+						}
+						setMaxObjectiveId(0);
+					}, 5000);
+				}
 				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
 
@@ -187,13 +191,13 @@ export default function MyGoal(props) {
 
 	/** fetch Okr */
 	const fetchOkr = (isLoader) => {
-		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard) {
+		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
-		} else if (currentUser && currentUser.employeeId) {
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
-		} else if (isDashboard) {
+		} else if (isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
 		}

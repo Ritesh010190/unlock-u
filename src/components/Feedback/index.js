@@ -7,9 +7,9 @@ import ViewFeedback from '../Feedback/ViewFeedback';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { createUUID } from '../../config/utils';
 import { ALIGNMENT_MAP } from '../../config/app-url';
 import { isModulePermission, isPermission } from '../../config/utils';
+import '../../styles/feedback.scss';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
@@ -31,7 +31,7 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, id, objective, isLocked } = props;
+	const { currentUser, userDetail, type, id, objective, isLocked, alignment } = props;
 
 	return (
 		<Fragment>
@@ -43,7 +43,7 @@ const FeedbackMenu = (props) => {
 			>
 				<KebabIcon />
 			</IconButton>
-			<Popper className='feedback-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
+			<Popper className='popper-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
@@ -75,20 +75,20 @@ const FeedbackMenu = (props) => {
 										<MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
-									!currentUser &&
-									!isLocked &&
-									type === 'kr' ? (
-										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, id)}>
-											Assign to
-										</MenuItem>
-									) : (
 										!currentUser &&
-										!isLocked && (
-											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
+										!isLocked &&
+										type === 'kr' ? (
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, id)}>
 												Assign to
 											</MenuItem>
-										)
-									)}
+										) : (
+											!currentUser &&
+											!isLocked && (
+												<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
+													Assign to
+												</MenuItem>
+											)
+										)}
 
 									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
 										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>
@@ -101,17 +101,18 @@ const FeedbackMenu = (props) => {
 									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && (
 										<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>
 									)}
-									{isModulePermission(2, 'Feedback', 'Request 1:1') && !currentUser ? (
+									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
-										isModulePermission(1, 'MyGoal', 'Request 1:1') &&
-										userDetail.employeeId !== currentUser.employeeId && (
-											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
-												Request 1:1
-											</MenuItem>
-										)
-									)}
-									{isPermission(4, 'AlignmentMap') && (
+											isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') &&
+											currentUser &&
+											userDetail.employeeId !== currentUser.employeeId && (
+												<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+													Request 1:1
+												</MenuItem>
+											)
+										)}
+									{isPermission(4, 'AlignmentMap') && !alignment && (
 										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Alignment map</MenuItem>
 									)}
 								</MenuList>
@@ -146,6 +147,7 @@ export default function Feedback(props) {
 		showGiveFeedback,
 		notificationBy,
 		resetNotificationData,
+		alignment,
 	} = props;
 
 	useEffect(() => {
@@ -173,7 +175,7 @@ export default function Feedback(props) {
 
 	const handleAlignmentMap = (e) => {
 		props.updateRoute(ALIGNMENT_MAP);
-		props.history.push(ALIGNMENT_MAP);
+		props.history.push(ALIGNMENT_MAP, { objective });
 	};
 
 	const handleAskFeedback = (e) => {
@@ -228,7 +230,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (e) { }
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -239,6 +241,10 @@ export default function Feedback(props) {
 		e.stopPropagation();
 		const typeId = type === 'okr' ? 1 : 2;
 		const { employeeId } = currentUser;
+		if (!id) {
+			id = objective.goalObjectiveId;
+		}
+		console.log(type, id, objective, currentUser);
 
 		setFeedbackDetail({ typeId, id, employeeId, type: 1 });
 		setOpenAskFeedback(false);
@@ -289,7 +295,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (e) { }
 		}
 		setWarningModalOpen(false);
 	};
@@ -311,6 +317,7 @@ export default function Feedback(props) {
 					handleAlignmentMap={handleAlignmentMap}
 					objective={objective}
 					isLocked={isLocked}
+					alignment={alignment}
 					{...props}
 				/>
 			)}
@@ -338,6 +345,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					notificationBy={notificationBy}
+					currentUser={props.currentUser}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>
