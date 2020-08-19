@@ -165,6 +165,8 @@ export default function AlignmentMap(props) {
 				item.hideItem = false;
 			}
 
+			item.type = 'okr';
+
 			return item;
 		});
 		setData(list);
@@ -183,6 +185,7 @@ export default function AlignmentMap(props) {
 			const response = await getAlignmentObjectivesList(param, type);
 			if (response.data && response.data.entity) {
 				const list = response.data.entity.map((ele) => {
+					ele.type = 'okr';
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
 						ele.isParent = false;
@@ -296,9 +299,22 @@ export default function AlignmentMap(props) {
 
 	const handleChange = (e, nodeData, classes) => {
 		setAnchorKeyEl(e.currentTarget);
+		console.log(nodeData);
+		const dataForKeyResult = [
+			{
+				...nodeData,
+				children: nodeData.myGoalsDetails.map((item) => {
+					item.type = 'kr';
+					item.dueCycle = nodeData.dueCycle;
+					return item;
+				}),
+			},
+		];
 
+		setData(dataForKeyResult);
 		setChecked({ isOpen: !checked.isOpen, nodeData, classes });
 	};
+	console.log(data, '========');
 
 	return (
 		<Fragment>

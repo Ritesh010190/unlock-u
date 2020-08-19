@@ -33,84 +33,64 @@ export default function KeyCards({
 
 	return (
 		<div>
-			<Popper
-				anchorOrigin={{
-					vertical: 'bottom',
-					horizontal: 'center',
-				}}
-				anchorEl={anchorKeyEl}
-				transition
-				placement='bottom-end'
-				open={true}
-				style={{ display: 'flex', width: '290px' }}
-			>
-				{nodeData.myGoalsDetails &&
-					nodeData.myGoalsDetails.map((keys) => (
-						<div style={{ padding: '10px' }} className={'child_card' + keys.goalKeyId}>
-							<Card className='alignment-node-card'>
-								<CardHeader
-									action={
-										<div className='feedback-menu'>
-											<Feedback
-												type='kr'
-												id={keys.goalKeyId}
-												objective={nodeData}
-												currentUser={currentUserObjective}
-												userDetail={userDetail}
-												isLocked={alignResult.isLocked}
-												resetFeedback={resetFeedback}
-												handleDeleteObjective={handleDeleteObjective}
-												openAddKeyResult={openAddKeyResult}
-												alignment={true}
-												{...props}
-											/>
-										</div>
-									}
-									title={!nodeData.isPrivate ? 'Organizational' : ''}
-									titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
-								/>
-								<CardContent>
-									<div className='alignment-okr-obj'>
-										<Box style={Styles.twoLine}>
-											<Tooltip title={keys.keyDescription.length > MaxLength ? keys.keyDescription : ''} arrow>
-												<Typography>{keys.keyDescription}</Typography>
-											</Tooltip>
-										</Box>
-									</div>
-									<div className='alignment-details'>
-										<div className='contributors'>
-											<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
-											{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUserObjective && (
-												<IconButton
-													size='small'
-													className='add-btn2'
-													onClick={(e) =>
-														openAddKeyResult(e, true, nodeData, 'assignkr', 'kr', nodeData.goalObjectiveId)
-													}
-												>
-													<AddIcon />
-												</IconButton>
-											)}
-										</div>
-										<div className='cycle-info'>
-											<Typography>{getMonthDate(keys.dueDate)}</Typography>
-											<Typography className='cycle-text'>{`Cycle: ${nodeData.dueCycle}`}</Typography>
-										</div>
-									</div>
-									<div className='okr-progress'>
-										<OkrProgress
+			{nodeData.myGoalsDetails &&
+				nodeData.myGoalsDetails.map((keys) => (
+					<div style={{ padding: '10px' }} className={'child_card' + keys.goalKeyId}>
+						<Card className='alignment-node-card'>
+							<CardHeader
+								action={
+									<div className='feedback-menu'>
+										<Feedback
 											type='kr'
 											id={keys.goalKeyId}
-											okr={nodeData}
-											value={keys.score}
-											dueDate={keys.dueDate}
+											objective={nodeData}
+											currentUser={currentUserObjective}
+											userDetail={userDetail}
+											isLocked={alignResult.isLocked}
+											resetFeedback={resetFeedback}
+											handleDeleteObjective={handleDeleteObjective}
+											openAddKeyResult={openAddKeyResult}
+											alignment={true}
+											{...props}
 										/>
 									</div>
-								</CardContent>
-							</Card>
-						</div>
-					))}
-			</Popper>
+								}
+								title={!nodeData.isPrivate ? 'Organizational' : ''}
+								titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
+							/>
+							<CardContent>
+								<div className='alignment-okr-obj'>
+									<Box style={Styles.twoLine}>
+										<Tooltip title={keys.keyDescription.length > MaxLength ? keys.keyDescription : ''} arrow>
+											<Typography>{keys.keyDescription}</Typography>
+										</Tooltip>
+									</Box>
+								</div>
+								<div className='alignment-details'>
+									<div className='contributors'>
+										<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
+										{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUserObjective && (
+											<IconButton
+												size='small'
+												className='add-btn2'
+												onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignkr', 'kr', nodeData.goalObjectiveId)}
+											>
+												<AddIcon />
+											</IconButton>
+										)}
+									</div>
+									<div className='cycle-info'>
+										<Typography>{getMonthDate(keys.dueDate)}</Typography>
+										<Typography className='cycle-text'>{`Cycle: ${nodeData.dueCycle}`}</Typography>
+									</div>
+								</div>
+								<div className='okr-progress'>
+									<OkrProgress type='kr' id={keys.goalKeyId} okr={nodeData} value={keys.score} dueDate={keys.dueDate} />
+								</div>
+							</CardContent>
+						</Card>
+					</div>
+				))}
 		</div>
 	);
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { RightToggleArrow } from '../../config/svg/globalSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
@@ -55,16 +55,18 @@ const MyNode = ({
 		};
 	}
 
-	/** () => handleChange(nodeData, classes)**/
+	const { type } = nodeData;
 
+	/** () => handleChange(nodeData, classes)**/
+	console.log('nodeData', nodeData);
 	return (
 		<Card className='alignment-node-card'>
 			<CardHeader
 				action={
 					<div className='feedback-menu'>
 						<Feedback
-							type='okr'
-							id={nodeData.goalObjectiveId}
+							type={type}
+							id={type === 'kr' ? nodeData.goalKeyId : nodeData.goalObjectiveId}
 							objective={nodeData}
 							currentUser={currentUserObjective}
 							userDetail={userDetail}
@@ -77,7 +79,7 @@ const MyNode = ({
 						/>
 					</div>
 				}
-				title={!nodeData.isPrivate ? 'Organizational' : ''}
+				title={!nodeData.isPrivate && type === 'okr' ? 'Organizational' : ''}
 				titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
 			/>
 			<CardContent>
@@ -88,23 +90,48 @@ const MyNode = ({
 
 				<div className='alignment-okr-obj'>
 					<Box style={Styles.twoLine}>
-						<Tooltip title={nodeData.objectiveName.length > MaxLength ? nodeData.objectiveName : ''} arrow>
-							<Typography>{nodeData.objectiveName}</Typography>
-						</Tooltip>
+						{type === 'okr' ? (
+							<Tooltip title={nodeData.objectiveName.length > 50 ? nodeData.objectiveName : ''} arrow>
+								<Typography>{nodeData.objectiveName}</Typography>
+							</Tooltip>
+						) : (
+							<Tooltip title={nodeData.keyDescription.length > 50 ? nodeData.keyDescription : ''} arrow>
+								<Typography>{nodeData.keyDescription}</Typography>
+							</Tooltip>
+						)}
 					</Box>
 				</div>
 				<div className='alignment-details'>
 					<div className='contributors'>
-						<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
-						{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUserObjective && (
-							<IconButton
-								size='small'
-								className='add-btn2'
-								onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)}
-							>
-								<AddIcon />
-							</IconButton>
+						{type === 'okr' ? (
+							<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
+						) : (
+							<Contributors type='key' contributors={nodeData.contributors} okr={nodeData} />
 						)}
+
+						{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+							!currentUserObjective &&
+							(type === 'okr' ? (
+								<Fragment>
+									<IconButton
+										size='small'
+										className='add-btn2'
+										onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)}
+									>
+										<AddIcon />
+									</IconButton>
+								</Fragment>
+							) : (
+								<Fragment>
+									<IconButton
+										size='small'
+										className='add-btn2'
+										onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignkr', 'kr', nodeData.goalObjectiveId)}
+									>
+										<AddIcon />
+									</IconButton>
+								</Fragment>
+							))}
 					</div>
 					<div className='cycle-info'>
 						<Typography>{getMonthDate(nodeData.dueDate)}</Typography>
@@ -113,26 +140,28 @@ const MyNode = ({
 				</div>
 				<div className='okr-progress'>
 					<OkrProgress
-						type='okr'
-						id={nodeData.goalObjectiveId}
+						type={type}
+						id={type === 'kr' ? nodeData.goalKeyId : nodeData.goalObjectiveId}
 						okr={nodeData}
 						value={nodeData.score}
 						dueDate={nodeData.dueDate}
 					/>
 				</div>
 			</CardContent>
-			<CardActions>
-				<div className={'card_main' + nodeData.goalObjectiveId}>
-					<Button
-						variant='contained'
-						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
-						onClick={(e) => handleChange(e, nodeData)}
-					>
-						{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
-						<RightToggleArrow />
-					</Button>
-				</div>
-			</CardActions>
+			{type !== 'kr' && (
+				<CardActions>
+					<div className={'card_main' + nodeData.goalObjectiveId}>
+						<Button
+							variant='contained'
+							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+							onClick={(e) => handleChange(e, nodeData)}
+						>
+							{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
+							<RightToggleArrow />
+						</Button>
+					</div>
+				</CardActions>
+			)}
 		</Card>
 	);
 };

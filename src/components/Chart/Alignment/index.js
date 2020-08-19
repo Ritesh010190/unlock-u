@@ -279,7 +279,7 @@ const ChartContainer = forwardRef(
 							/>
 						</ul>
 					))}
-					{checked.isOpen && (
+					{/** checked.isOpen && (
 						<KeyCards
 							okr={currentOrg}
 							alignResult={alignResult}
@@ -289,18 +289,7 @@ const ChartContainer = forwardRef(
 							openAddKeyResult={openAddKeyResult}
 							anchorKeyEl={anchorKeyEl}
 						/>
-					)}
-					{open && (
-						<AlignmentMenu
-							open={open}
-							handleClose={handleClose}
-							updateRoute={updateRoute}
-							anchorEl={anchorEl}
-							okr={currentOrg}
-							alignResult={alignResult}
-							resetFeedback={resetFeedback}
-						/>
-					)}
+					)**/}
 				</div>
 			</div>
 		);

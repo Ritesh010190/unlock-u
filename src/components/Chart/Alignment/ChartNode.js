@@ -184,7 +184,7 @@ const ChartNode = ({
 					)}
 				</div>
 				{datasource.children && datasource.children.length > 0 && (
-					<ul className={isChildrenCollapsed || datasource.hideItem ? 'hidden' : ''}>
+					<ul className={(isChildrenCollapsed || datasource.hideItem) && !checked.isOpen ? 'hidden' : ''}>
 						{datasource.children.map((node) => (
 							<ChartNode
 								datasource={node}
