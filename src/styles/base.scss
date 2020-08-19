@@ -1161,6 +1161,9 @@ z-index: 9999 !important;
           &:last-child{
           border-bottom: none;
           }
+          &:hover{
+              background: $color1Light1;
+          }
         }
       }
     }
