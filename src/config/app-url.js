@@ -6,3 +6,4 @@ export const USER_VIEW = 'people-view';
 export const ORGANIZATIONS = '/organization';
 export const ROLES = 'roles';
 export const USERS = 'users';
+export const INSIGHT = '/insight';

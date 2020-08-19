@@ -11,9 +11,10 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-import { ORGANIZATIONS, HOME } from './app-url';
+import { ORGANIZATIONS, HOME, INSIGHT } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
+import Reports from '../containers/Reports';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -93,6 +94,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/roles' exact component={Roles} />
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
+				<PrivateRoute path={INSIGHT} exact component={Reports} />
 			</RenderRoute>
 		</Switch>
 	);
