@@ -10,6 +10,7 @@ import Chart from '../Chart/Alignment/';
 import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
+import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -39,6 +40,7 @@ export default function AlignmentMap(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const [dataFound, setDataFound] = useState(false);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -120,6 +122,7 @@ export default function AlignmentMap(props) {
 	}, [addGoalsStatus]);
 
 	useEffect(() => {
+		setData([]);
 		getAlignmentData();
 		return () => {
 			removeLocalStorageItem('currentUser');
@@ -137,6 +140,11 @@ export default function AlignmentMap(props) {
 			} else {
 				updateAlignmentList(alignResult.myGoalOkrResponses);
 			}
+		}
+
+		if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length === 0) {
+			setData([]);
+			setDataFound(true);
 		}
 	}, [alignResult]);
 
@@ -159,7 +167,7 @@ export default function AlignmentMap(props) {
 				item.isParent = true;
 			}
 
-			if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== current.goalObjectiveId) {
+			if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== item.root) {
 				item.hideItem = true;
 			} else {
 				item.hideItem = false;
@@ -173,7 +181,6 @@ export default function AlignmentMap(props) {
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
-		console.log(item, type, isExpand);
 		if (!isExpand) {
 			let isAligned = false;
 			let objId = item.goalObjectiveId;
@@ -295,24 +302,46 @@ export default function AlignmentMap(props) {
 		}
 		setModalProps({ open: false, message: '' });
 	};
-	const [anchorKeyEl, setAnchorKeyEl] = useState(null);
-
+	const [original, setOriginal] = useState([]);
 	const handleChange = (e, nodeData, classes) => {
-		setAnchorKeyEl(e.currentTarget);
 		console.log(nodeData);
-		const dataForKeyResult = [
-			{
-				...nodeData,
-				children: nodeData.myGoalsDetails.map((item) => {
-					item.type = 'kr';
-					item.dueCycle = nodeData.dueCycle;
-					return item;
-				}),
-			},
-		];
-
-		setData(dataForKeyResult);
+		const isOpen = checked.isOpen;
+		if (!isOpen) {
+			const dataForKeyResult = [
+				{
+					...nodeData,
+					children: nodeData.myGoalsDetails.map((item) => {
+						item.type = 'kr';
+						item.dueCycle = nodeData.dueCycle;
+						item.hideItem = false;
+						return item;
+					}),
+				},
+			];
+			setOriginal(data);
+			setData(dataForKeyResult);
+		} else {
+			setData(original);
+		}
 		setChecked({ isOpen: !checked.isOpen, nodeData, classes });
+	};
+
+	const updateObjectiveSlider = (newOkr, id, value) => {
+		const updatedList = data.map((okr) => {
+			if (okr.goalObjectiveId === newOkr.goalObjectiveId) {
+				let progressKeys = 0;
+				okr.myGoalsDetails.map((kr) => {
+					if (kr.goalKeyId === id) {
+						kr.score = value;
+					}
+					progressKeys = progressKeys + parseInt(kr.score);
+					return kr;
+				});
+				okr.score = progressKeys / okr.myGoalsDetails.length;
+			}
+			return okr;
+		});
+		setData(updatedList);
 	};
 	console.log(data, '========');
 
@@ -330,32 +359,53 @@ export default function AlignmentMap(props) {
 				listOkrResult={alignResult}
 				alignmentMap={true}
 			/>
+
 			<div className='alignment-map-area'>
-				<div className='alignment-top-text'>
-					<Typography variant='body1'>
-						See how you aligned to your Organization’s Objectives.
-						<br />
-					</Typography>
-				</div>
-				{data && data.length > 0 && (
-					<Chart
-						{...props}
-						isChildrenCollapsed={true}
-						datasource={data}
-						chartClass='myChart'
-						draggable={false}
-						NodeTemplate={MyNode}
-						pan={true}
-						zoom={true}
-						getChildOrParent={getChildOrParent}
-						alignResult={alignResult}
-						resetFeedback={props.resetFeedback}
-						handleDeleteObjective={handleDeleteObjective}
-						openAddKeyResult={openAddKeyResult}
-						handleChange={handleChange}
-						checked={checked}
-						anchorKeyEl={anchorKeyEl}
-					/>
+				{data && data.length > 0 ? (
+					<Fragment>
+						<div className='alignment-top-text'>
+							<Typography variant='body1'>
+								See how you aligned to your Organization’s Objectives.
+								<br />
+							</Typography>
+						</div>
+						<Chart
+							{...props}
+							isChildrenCollapsed={true}
+							datasource={data}
+							chartClass='myChart'
+							draggable={false}
+							NodeTemplate={MyNode}
+							pan={true}
+							zoom={true}
+							getChildOrParent={getChildOrParent}
+							alignResult={alignResult}
+							resetFeedback={props.resetFeedback}
+							handleDeleteObjective={handleDeleteObjective}
+							openAddKeyResult={openAddKeyResult}
+							handleChange={handleChange}
+							checked={checked}
+							updateObjectiveSlider={updateObjectiveSlider}
+						/>
+					</Fragment>
+				) : (
+					dataFound && (
+						<div className='inner-wrapper' id='custom-scroll'>
+							<div className='welcome-content'>
+								<div align='center'>
+									<AlignmentImage />
+									<Typography variant='h2'>
+										Lorem ipsum dolor sit amet, consectetur <br />
+										adipiscing elit sed do eiusmod
+									</Typography>
+									<Typography>
+										Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+										pariatur.
+									</Typography>
+								</div>
+							</div>
+						</div>
+					)
 				)}
 			</div>
 			{modalProps.open && (

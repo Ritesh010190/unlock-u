@@ -152,12 +152,15 @@ export default function MyGoal(props) {
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
-				setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
-				setTimeout(() => {
-					setMaxObjectiveId(0);
-					removeLocalStorageItem('maxGoalObjectiveId');
-				}, 10000);
-
+				if (getLocalStorageItem('maxGoalObjectiveId')) {
+					setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
+					setTimeout(() => {
+						if (maxObjectiveId === getLocalStorageItem('maxGoalObjectiveId')) {
+							removeLocalStorageItem('maxGoalObjectiveId');
+						}
+						setMaxObjectiveId(0);
+					}, 5000);
+				}
 				const goalListUpdated = updateExpandOption(false);
 				setMyGoalList(goalListUpdated);
 
@@ -188,13 +191,13 @@ export default function MyGoal(props) {
 
 	/** fetch Okr */
 	const fetchOkr = (isLoader) => {
-		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard) {
+		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
-		} else if (currentUser && currentUser.employeeId) {
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
-		} else if (isDashboard) {
+		} else if (isDashboard && cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
 		}
@@ -678,6 +681,7 @@ export default function MyGoal(props) {
 													value={okr.score}
 													updateObjectiveSlider={updateObjectiveSlider}
 													dueDate={okr.dueDate}
+													currentUser={currentUser}
 													{...props}
 												/>
 											</div>
@@ -726,6 +730,7 @@ export default function MyGoal(props) {
 															updateObjectiveSlider={updateObjectiveSlider}
 															{...props}
 															dueDate={item.dueDate}
+															currentUser={currentUser}
 														/>
 													</div>
 													<div className='feedback-menu'>

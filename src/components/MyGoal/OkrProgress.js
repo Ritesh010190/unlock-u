@@ -4,7 +4,7 @@ import { getOkrProgressDetails } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function OkrProgress(props) {
-	const { listOkrStatusResult, id, okr, updateObjectiveSlider } = props;
+	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser } = props;
 	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
 
 	const handleSliderChange = (event, newValue, okr, id) => {
@@ -30,8 +30,6 @@ export default function OkrProgress(props) {
 			}
 		}
 	};
-
-	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	return (
 		<Fragment>

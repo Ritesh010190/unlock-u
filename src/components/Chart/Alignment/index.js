@@ -60,6 +60,7 @@ const ChartContainer = forwardRef(
 			handleChange,
 			checked,
 			anchorKeyEl,
+			updateObjectiveSlider,
 			...props
 		},
 		ref
@@ -275,6 +276,7 @@ const ChartContainer = forwardRef(
 								openAddKeyResult={openAddKeyResult}
 								handleChange={handleChange}
 								checked={checked}
+								updateObjectiveSlider={updateObjectiveSlider}
 								{...props}
 							/>
 						</ul>

@@ -37,6 +37,7 @@ const ChartNode = ({
 	openAddKeyResult,
 	handleChange,
 	checked,
+	updateObjectiveSlider,
 	...props
 }) => {
 	const node = useRef();
@@ -74,14 +75,32 @@ const ChartNode = ({
 
 	const topEdgeClickHandler = (e, item) => {
 		e.stopPropagation();
-		console.log(item, e.target);
+		if (!topEdgeExpanded) {
+			if (!item.root) {
+				item.root = item.goalObjectiveId;
+			}
+		} else {
+			if (item.root === item.goalObjectiveId && item.isCurrent) {
+				item.root = 0;
+			}
+		}
 		getChildOrParent(item, 'parent', topEdgeExpanded);
 		setTopEdgeExpanded(!topEdgeExpanded);
 	};
 
 	const bottomEdgeClickHandler = (e, item) => {
 		e.stopPropagation();
+		if (!bottomEdgeExpanded) {
+			if (!item.root) {
+				item.root = item.goalObjectiveId;
+			}
+		} else {
+			if (item.root === item.goalObjectiveId && item.isCurrent) {
+				item.root = 0;
+			}
+		}
 		getChildOrParent(item, 'children', bottomEdgeExpanded);
+
 		setIsChildrenCollapsed(!isChildrenCollapsed);
 		setBottomEdgeExpanded(!bottomEdgeExpanded);
 	};
@@ -141,6 +160,7 @@ const ChartNode = ({
 									openAddKeyResult={openAddKeyResult}
 									handleChange={handleChange}
 									checked={checked}
+									updateObjectiveSlider={updateObjectiveSlider}
 									{...props}
 								/>
 							</ul>
@@ -163,6 +183,7 @@ const ChartNode = ({
 							openAddKeyResult={openAddKeyResult}
 							handleChange={handleChange}
 							checked={checked}
+							updateObjectiveSlider={updateObjectiveSlider}
 							{...props}
 						/>
 					)}
@@ -205,6 +226,7 @@ const ChartNode = ({
 								openAddKeyResult={openAddKeyResult}
 								handleChange={handleChange}
 								checked={checked}
+								updateObjectiveSlider={updateObjectiveSlider}
 								{...props}
 							/>
 						))}

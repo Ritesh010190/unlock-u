@@ -1,5 +1,11 @@
 @import '../styles/base.scss';
-
+.alignment-map-wrapper{
+    .welcome-content{
+        svg{
+            margin-bottom:2em;
+        }
+    }
+}
 .alignment-map-area{
     .alignment-top-text{
         padding:0 3%;
@@ -19,7 +25,7 @@
                         margin-top: -0.5em;
                         margin-right: -1.25em;
                         button{
-                            padding: 0;
+                            padding: 0.25em;
                         }
                     }
                 }

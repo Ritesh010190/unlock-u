@@ -43,9 +43,10 @@ const MyNode = ({
 	openAddKeyResult,
 	handleChange,
 	checked,
+	updateObjectiveSlider,
 	...props
 }) => {
-	const classes = useStyles();
+	console.log(nodeData, '----------->');
 	let currentUserObjective = currentUser;
 	if (!nodeData.isCurrent) {
 		currentUserObjective = {
@@ -138,6 +139,7 @@ const MyNode = ({
 						<Typography className='cycle-text'>{`Cycle: ${nodeData.dueCycle}`}</Typography>
 					</div>
 				</div>
+
 				<div className='okr-progress'>
 					<OkrProgress
 						type={type}
@@ -145,6 +147,9 @@ const MyNode = ({
 						okr={nodeData}
 						value={nodeData.score}
 						dueDate={nodeData.dueDate}
+						updateObjectiveSlider={updateObjectiveSlider}
+						listOkrStatusResult={props.listOkrStatusResult}
+						currentUser={currentUserObjective}
 					/>
 				</div>
 			</CardContent>
