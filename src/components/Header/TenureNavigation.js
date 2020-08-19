@@ -80,23 +80,26 @@ export default function TenureNavigation(props) {
 			if (!getLocalStorageItem('cycleDetail')) {
 				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 					if (resp.status === 200) {
-						// try {
-						// 	getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
-						// 		if (resp.data.entity) {
-						// 			setLocalStorageItem('isPrivate', JSON.stringify(response.data.entity.isPrivate));
-						// 			if (getLocalStorageItem('LoginAs') === 'user') {
-						// 				history.push(HOME);
-						// 			}
-						// 		}
-						// 	});
-						// } catch (e) {}
-
-						setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-						setOrganizationCycle(resp.data.entity);
-						setStepperDetail(resp.data.entity);
-						if (getLocalStorageItem('LoginAs') === 'user') {
-							history.push(HOME);
-						}
+						try {
+							setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+							setOrganizationCycle(resp.data.entity);
+							setStepperDetail(resp.data.entity);
+							if (getLocalStorageItem('LoginAs') === 'user') {
+								history.push(HOME);
+							}
+							getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
+								if (resp.data.entity) {
+									let isPrivate = false;
+									const privateObj = response.data.entity.objectiveDetails.find(
+										(item) => item.objectiveName === 'Private'
+									);
+									if (privateObj) {
+										isPrivate = privateObj.isActive;
+									}
+									setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
+								}
+							});
+						} catch (e) {}
 					}
 				});
 			} else {
