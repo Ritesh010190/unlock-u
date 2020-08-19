@@ -177,7 +177,6 @@ export default function MyGoalHead(props) {
 		});
 	};
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
 	return (
 		<Fragment>
 			{listOkrSuccess === 'success' && (

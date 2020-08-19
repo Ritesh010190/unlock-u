@@ -62,7 +62,7 @@ const TenureStepper = (props) => {
 };
 
 export default function TenureNavigation(props) {
-	const { getCycleDetails, getOrganization } = props;
+	const { getCycleDetails, getOrganizationObjective } = props;
 
 	const history = useHistory();
 	const [organizationCycle, setOrganizationCycle] = useState([]);
@@ -81,18 +81,25 @@ export default function TenureNavigation(props) {
 				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 					if (resp.status === 200) {
 						try {
-							getOrganization(`organisationId=${userDetail.organisationId}`).then((response) => {
+							setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+							setOrganizationCycle(resp.data.entity);
+							setStepperDetail(resp.data.entity);
+							if (getLocalStorageItem('LoginAs') === 'user') {
+								history.push(HOME);
+							}
+							getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
 								if (resp.data.entity) {
-									setLocalStorageItem('isPrivate', JSON.stringify(response.data.entity.isPrivate));
-									if (getLocalStorageItem('LoginAs') === 'user') {
-										history.push(HOME);
+									let isPrivate = false;
+									const privateObj = response.data.entity.objectiveDetails.find(
+										(item) => item.objectiveName === 'Private'
+									);
+									if (privateObj) {
+										isPrivate = privateObj.isActive;
 									}
+									setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
 								}
 							});
 						} catch (e) {}
-						setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-						setOrganizationCycle(resp.data.entity);
-						setStepperDetail(resp.data.entity);
 					}
 				});
 			} else {

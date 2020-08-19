@@ -86,7 +86,10 @@ const ChartNode = ({
 				item.root = item.goalObjectiveId;
 			}
 		} else {
-			item.root = 0;
+			console.log(item, '--------------->');
+			if (item.root === item.goalObjectiveId && item.isCurrent) {
+				item.root = 0;
+			}
 		}
 		getChildOrParent(item, 'children', bottomEdgeExpanded);
 
