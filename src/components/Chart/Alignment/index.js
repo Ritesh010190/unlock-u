@@ -4,7 +4,6 @@ import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
 import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
-import LineTo from 'react-lineto';
 import KeyCards from '../../AlignmentMap/KeyCards';
 
 const propTypes = {

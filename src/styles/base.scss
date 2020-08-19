@@ -967,6 +967,43 @@ z-index: 9999 !important;
             margin-right:0.5em;
         }
       }
+      .contributors-chip{
+        ul{
+            @include flex;
+            flex-wrap:wrap;
+            &:before{
+                display:none;
+            }
+            li{
+                padding:0.15em 0.25em 0.15em 2px;
+                background: #F1F2F4;
+                width: auto;
+                border-radius: 40px;
+                overflow: hidden;
+                margin:0 0.5em 0.5em 0;
+                @include flex;
+                &:before{
+                    display:none;
+                }
+                .MuiAvatar-root{
+                    margin:2px 0;
+                    width: 30px;
+                    height: 30px;
+                }
+                .MuiTypography-body1{
+                    padding-left:0.5em;
+                }
+                button{
+                    min-width:auto;
+                    padding:0.25em;
+                    border-radius:100%;
+                    &:hover{
+                        background: none;
+                    }
+                }
+            }
+        }
+    }
    }
    .okr-form-notes{
      padding: 1em 0;
@@ -1026,16 +1063,17 @@ z-index: 9999 !important;
         transition: .5s all cubic-bezier(.785,.135,.15,.86);
         ul{
             display:block;
+            padding:0;
             li{
                display:flex;
-               padding: 0.5em 0.5em 0.5em 1em; 
+               padding: 0.75em 0.5em 0.75em 1em; 
             }
         }
         .contributor-parent{
             box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
         }
         .contributor-child{
-            margin:1em 0.5em 1em 1em;
+            margin:1em 0.5em 0 1em;
             max-height: 210px;
             overflow-y: auto;
             ul{

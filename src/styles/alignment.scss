@@ -7,25 +7,12 @@
     }
     .align-chart-container{
         .orgchart{
-            ul{
-                li{
-                    margin:1em;
-                }
-            }
-            .oc-node{
-                .topEdge.oci-chevron-up{
-                    &::before{
-                        top: -7px;
-                    }
-                }
-                .bottomEdge{
-                    bottom: -7px;
-                }
-            }
             .alignment-node-card{
-                width:20em;
-                height: 16em;
-                padding:1em 1.5em;
+                width:21em;
+                height: 16.5em;
+                padding:1em 1.25em;
+                overflow: inherit;
+                margin: 1.7em;
                 .MuiCardHeader-root{
                     padding:0;
                     .MuiCardHeader-action{
@@ -47,9 +34,18 @@
                     .alignment-details{
                         @include flex;
                         justify-content: space-between;
+                        margin-bottom:0.5em;
                         .cycle-text{
                             font-size: 0.875em;
                             font-weight: 300;
+                        }
+                    }
+                    .contributors{
+                        .contributor-details{
+                            .MuiTypography-body2{
+                                font-size:$textSize2;
+                                font-weight: 300;
+                            }
                         }
                     }
                 }
@@ -65,7 +61,7 @@
         ul {
             li {
                 .oc-node {
-                    margin-bottom: 8px;
+                    margin-bottom: 15px;
 
                     >div {
                         box-shadow: none;
@@ -134,7 +130,7 @@
                     }
 
                     &:not(:only-child):after {
-                        bottom: -6px;
+                        bottom: -15px;
                     }
 
                     .rightEdge {
