@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { TextField, Typography } from '@material-ui/core';
+import { TextField, Typography, Button } from '@material-ui/core';
 import './styles.scss';
 
 const UpdateProfile = ({ firstName, lastName, id, email, designation, role }) => {
@@ -45,6 +45,12 @@ const UpdateProfile = ({ firstName, lastName, id, email, designation, role }) =>
 				<div>
 					<TextField label='LinkedIn' defaultValue={designation} />
 				</div>
+			</div>
+			<div>
+				<Button className='submitBtn btn1' color='primary'>
+					{'Save & Exit'}
+				</Button>
+				<button className='underlined-button'>{'Cancel'}</button>
 			</div>
 		</div>
 	);
