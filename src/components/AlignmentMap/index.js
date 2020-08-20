@@ -26,10 +26,10 @@ export default function AlignmentMap(props) {
 		commentFeedbackStatus,
 		feedbackOneOnOneStatus,
 		resetOkr,
+		getOkrStatusList,
 	} = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
-	console.log(history);
 	if (getLocalStorageItem('currentUser')) {
 		userDetail = JSON.parse(getLocalStorageItem('currentUser'));
 	}
@@ -123,6 +123,7 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		setData([]);
+		getOkrStatusList(`organisationId=${userDetail.organisationId}`);
 		getAlignmentData();
 		return () => {
 			removeLocalStorageItem('currentUser');
@@ -167,11 +168,11 @@ export default function AlignmentMap(props) {
 				item.isParent = true;
 			}
 
-			if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== item.root) {
-				item.hideItem = true;
-			} else {
-				item.hideItem = false;
-			}
+			// if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== item.root) {
+			// 	item.hideItem = true;
+			// } else {
+			// 	item.hideItem = false;
+			// }
 
 			item.type = 'okr';
 
@@ -307,19 +308,34 @@ export default function AlignmentMap(props) {
 		console.log(nodeData);
 		const isOpen = checked.isOpen;
 		if (!isOpen) {
-			const dataForKeyResult = [
-				{
-					...nodeData,
-					children: nodeData.myGoalsDetails.map((item) => {
-						item.type = 'kr';
-						item.dueCycle = nodeData.dueCycle;
-						item.hideItem = false;
-						return item;
-					}),
-				},
-			];
 			setOriginal(data);
-			setData(dataForKeyResult);
+
+			// const dataForKeyResult = [
+			// 	{
+			// 		...nodeData,
+			// 		children: nodeData.myGoalsDetails.map((item) => {
+			// 			item.type = 'kr';
+			// 			item.dueCycle = nodeData.dueCycle;
+			// 			item.hideItem = false;
+			// 			return item;
+			// 		}),
+			// 	},
+			// ];
+			const dataForKeyResult = [...data];
+			const updatedList = dataForKeyResult.map((item) => {
+				if (item.goalObjectiveId === nodeData.goalObjectiveId) {
+					item.children = item.myGoalsDetails.map((keys) => {
+						keys.type = 'kr';
+						keys.dueCycle = nodeData.dueCycle;
+						keys.isCurrent = nodeData.isCurrent;
+						keys.okr = item;
+						return keys;
+					});
+				}
+				return item;
+			});
+			setData(updatedList);
+			console.log(updatedList);
 		} else {
 			setData(original);
 		}
@@ -343,7 +359,6 @@ export default function AlignmentMap(props) {
 		});
 		setData(updatedList);
 	};
-	console.log(data, '========');
 
 	return (
 		<Fragment>

@@ -46,7 +46,6 @@ const MyNode = ({
 	updateObjectiveSlider,
 	...props
 }) => {
-	console.log(nodeData, '----------->');
 	let currentUserObjective = currentUser;
 	if (!nodeData.isCurrent) {
 		currentUserObjective = {
@@ -57,9 +56,9 @@ const MyNode = ({
 	}
 
 	const { type } = nodeData;
-
+	//console.log(type, '------------>', nodeData);
 	/** () => handleChange(nodeData, classes)**/
-	console.log('nodeData', nodeData);
+	// console.log('nodeData', nodeData);
 	return (
 		<Card className='alignment-node-card'>
 			<CardHeader
@@ -68,7 +67,7 @@ const MyNode = ({
 						<Feedback
 							type={type}
 							id={type === 'kr' ? nodeData.goalKeyId : nodeData.goalObjectiveId}
-							objective={nodeData}
+							objective={type === 'kr' ? nodeData.okr : nodeData}
 							currentUser={currentUserObjective}
 							userDetail={userDetail}
 							isLocked={alignResult.isLocked}
@@ -107,7 +106,7 @@ const MyNode = ({
 						{type === 'okr' ? (
 							<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
 						) : (
-							<Contributors type='key' contributors={nodeData.contributors} okr={nodeData} />
+							<Contributors type='key' contributors={nodeData.contributors} okr={nodeData.okr} />
 						)}
 
 						{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
@@ -127,7 +126,7 @@ const MyNode = ({
 									<IconButton
 										size='small'
 										className='add-btn2'
-										onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignkr', 'kr', nodeData.goalObjectiveId)}
+										onClick={(e) => openAddKeyResult(e, true, nodeData.okr, 'assignkr', 'kr', nodeData.goalObjectiveId)}
 									>
 										<AddIcon />
 									</IconButton>
@@ -141,16 +140,32 @@ const MyNode = ({
 				</div>
 
 				<div className='okr-progress'>
-					<OkrProgress
-						type={type}
-						id={type === 'kr' ? nodeData.goalKeyId : nodeData.goalObjectiveId}
-						okr={nodeData}
-						value={nodeData.score}
-						dueDate={nodeData.dueDate}
-						updateObjectiveSlider={updateObjectiveSlider}
-						listOkrStatusResult={props.listOkrStatusResult}
-						currentUser={currentUserObjective}
-					/>
+					{type === 'okr' ? (
+						<OkrProgress
+							type={type}
+							id={nodeData.goalObjectiveId}
+							okr={nodeData}
+							value={nodeData.score}
+							dueDate={nodeData.dueDate}
+							updateObjectiveSlider={updateObjectiveSlider}
+							listOkrStatusResult={props.listOkrStatusResult}
+							currentUser={currentUserObjective}
+							{...props}
+						/>
+					) : (
+						<OkrProgress
+							type={type}
+							id={nodeData.goalKeyId}
+							goalKeyId={nodeData.goalKeyId}
+							okr={nodeData.okr}
+							value={nodeData.score}
+							dueDate={nodeData.dueDate}
+							updateObjectiveSlider={updateObjectiveSlider}
+							listOkrStatusResult={props.listOkrStatusResult}
+							currentUser={currentUserObjective}
+							{...props}
+						/>
+					)}
 				</div>
 			</CardContent>
 			{type !== 'kr' && (

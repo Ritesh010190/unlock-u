@@ -148,13 +148,13 @@ const ChartContainer = forwardRef(
 		};
 
 		const panStartHandler = (e) => {
-			if (e.target.closest('.oc-node')) {
-				setPanning(false);
-				return;
-			} else {
-				setPanning(true);
-				setCursor('move');
-			}
+			// if (e.target.closest('.oc-node')) {
+			// 	setPanning(false);
+			// 	return;
+			// } else {
+			setPanning(true);
+			setCursor('move');
+			//}
 			let lastX = 0;
 			let lastY = 0;
 			if (transform !== '') {

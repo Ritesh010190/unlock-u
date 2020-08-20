@@ -205,7 +205,10 @@ const ChartNode = ({
 					)}
 				</div>
 				{datasource.children && datasource.children.length > 0 && (
-					<ul className={(isChildrenCollapsed || datasource.hideItem) && !checked.isOpen ? 'hidden' : ''}>
+					<ul
+						key={'child_ul' + datasource.goalObjectiveId}
+						className={(isChildrenCollapsed || datasource.hideItem) && !checked.isOpen ? 'hidden' : ''}
+					>
 						{datasource.children.map((node) => (
 							<ChartNode
 								datasource={node}
