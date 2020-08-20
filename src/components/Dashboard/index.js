@@ -76,6 +76,7 @@ export default function Dashboard(props) {
 			})
 		);
 	};
+
 	return (
 		<Fragment>
 			<div className='my-progress'>
@@ -97,7 +98,7 @@ export default function Dashboard(props) {
 									segmentsStyle={(index) => (index === selected ? { strokeWidth: 16 } : 0)}
 									segmentsShift={(index) => (index === selected ? 3 : 0)}
 								>
-									{listOkrResult.avgScore && (
+									{chartData && (
 										<g>
 											<circle cx='50' cy='50' r='33%' fill='white' />
 											<text x='40' y='50' style={{ fontSize: '12px', fontWeight: 700 }}>
