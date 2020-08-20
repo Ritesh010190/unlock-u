@@ -24,6 +24,9 @@ export default function DrawerList() {
 					<Typography>Marketplace</Typography>
 				</Link>
 			</MenuItem>
+			<MenuItem className='feedback-btn'>
+				<Typography component="a" onClick={()=>window.showCollectorDialog()}  >Provide Feedback</Typography>
+			</MenuItem>
 		</MenuList>
 	);
 }
