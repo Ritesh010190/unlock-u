@@ -28,7 +28,7 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = (users = [], pi, ps) => {
-		pi = (pi > 1) ? (pi - 1) : 0;
+		pi = (pi > 0) ? pi : 1;
 		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
 	}
 
@@ -111,19 +111,19 @@ export default function Users(props) {
 	}
 
 	/***** ==========  Pagination =========== *****/
-	const [pageIndex, setPage] = useState(1);
+	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
 	const handleChangePage = (event, newPage) => {
 		newPage = newPage + 1;
-		setPage(newPage);
+		setPageIndex(newPage);
 		fetchUsers(searchTextArray, newPage, pageSize);
 	};
 
 	const handleChangeRowsPerPage = async (event) => {
 		let pSize = event.target.value;
 		setPageSize(pSize);
-		setPage(0);
-		fetchUsers(searchTextArray, pageIndex, pSize);
+		setPageIndex(1);
+		fetchUsers(searchTextArray, 1, pSize);
 	};
 	/***** ==========  Pagination end =========== *****/
 
@@ -131,18 +131,20 @@ export default function Users(props) {
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value) => {
 		const updatedValue = [...searchTextArray, value];
-		setPage(1);
+		setPageIndex(1);
 		setSearchTextArray(updatedValue)
-		fetchUsers(updatedValue, pageIndex, pageSize);
+		fetchUsers(updatedValue, 1, pageSize);
 	};
 	const clearSearch = (searchText) => {
 		if (searchText === 'all') {
+			setPageIndex(1);
 			setSearchTextArray([]);
-			fetchUsers([], pageIndex, pageSize);
+			fetchUsers([], 1, pageSize);
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
+			setPageIndex(1);
 			setSearchTextArray(newArray);
-			fetchUsers(newArray, pageIndex, pageSize);
+			fetchUsers(newArray, 1, pageSize);
 		}
 	}
 	/***** ==========  Searching end =========== *****/
@@ -206,6 +208,7 @@ export default function Users(props) {
 				userDetail={userDetail}
 				organizationList={organizationList}
 				roleList={props.listMasterDataResult.roleMasterDetails}
+				userList={props.listUsersResult.records}
 				deleteSelectedUser={deleteSelectedUser}
 				{...props}
 			/>

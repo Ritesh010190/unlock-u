@@ -88,6 +88,7 @@ const ChartNode = ({
 	};
 
 	const bottomEdgeClickHandler = (e, item) => {
+		e.preventDefault();
 		e.stopPropagation();
 		if (!bottomEdgeExpanded) {
 			if (!item.root) {
@@ -138,7 +139,18 @@ const ChartNode = ({
 		<Fragment>
 			<li className='oc-hierarchy'>
 				{datasource.parent && datasource.parent.length > 0 && (
-					<div className='parent-div' style={{ display: 'flex', flexDirection: 'column-reverse' }}>
+					<div
+						className='parent-div'
+						style={{
+							display: 'flex',
+							flexDirection: 'column-reverse',
+							position: 'absolute',
+							top: -300 * datasource.parent.length + 'px',
+							left: !isChildrenCollapsed
+								? (350 * (datasource.children && datasource.children.length - 1)) / 2 + 'px'
+								: 0,
+						}}
+					>
 						{datasource.parent.map((node) => (
 							<ul key={'main-div' + node.goalObjectiveId}>
 								<ChartNode

@@ -21,7 +21,7 @@ import { useSnackbar } from 'notistack';
 
 export const EditUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { editUsersStatus, editUsersError, handleDrawerClose, updateStatus, organizationList, 
+	const { editUsersStatus, editUsersError, handleDrawerClose, updateStatus, organizationList,
 		roleList, userDetail } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -101,9 +101,9 @@ export const EditUser = (props) => {
 
 	const resetData = () => {
 		setIsFormSubmit(false);
-		setFormData( {
-			employeeId: 0,firstName: "",lastName: "",employeeCode: "",emailId: "",
-			designation: "",roleId: 0,organizationId: 0,reportingTo: "",
+		setFormData({
+			employeeId: 0, firstName: "", lastName: "", employeeCode: "", emailId: "",
+			designation: "", roleId: 0, organizationId: 0, reportingTo: "",
 		});
 	};
 
@@ -169,7 +169,7 @@ export const EditUser = (props) => {
 									<Fragment>
 										<div className='users-fields'>
 											<TextField
-												required	
+												required
 												className='users-fields-col2 first-name'
 												id='first-name'
 												label='First Name'
@@ -258,7 +258,7 @@ export const EditUser = (props) => {
 													inputProps={{
 														name: 'role',
 														id: 'role-name',
-													}}		
+													}}
 												>
 													{
 														roleList.map((role) => (
@@ -268,7 +268,7 @@ export const EditUser = (props) => {
 												</Select>
 											</FormControl>
 										</div>
-										
+
 										<div className='users-fields'>
 											<FormControl className="users-fields-col2 role-name">
 												<InputLabel>Organization</InputLabel>
@@ -294,8 +294,8 @@ export const EditUser = (props) => {
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
-												<GlobalSearch 
-													onSelectedUser={onSelectedUser} 
+												<GlobalSearch
+													onSelectedUser={onSelectedUser}
 													{...props}
 													module='feedback'
 													defaultValue={formData.reportingTo} />
@@ -305,13 +305,13 @@ export const EditUser = (props) => {
 										<div className='okr-form-action'>
 											<Button
 												disabled={props.editUsersStatus === 'pending'}
-												className='btn5'
+												className='submitBtn btn1'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{'Save & Exit'}
 											</Button>
-											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
+											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
 												{'Cancel'}
 											</Button>
 										</div>
