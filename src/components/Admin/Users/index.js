@@ -131,18 +131,20 @@ export default function Users(props) {
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value) => {
 		const updatedValue = [...searchTextArray, value];
-		setPageIndex(1);
+		setPageIndex(0);
 		setSearchTextArray(updatedValue)
-		fetchUsers(updatedValue, pageIndex, pageSize);
+		fetchUsers(updatedValue, 0, pageSize);
 	};
 	const clearSearch = (searchText) => {
 		if (searchText === 'all') {
+			setPageIndex(0);
 			setSearchTextArray([]);
-			fetchUsers([], pageIndex, pageSize);
+			fetchUsers([], 0, pageSize);
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
+			setPageIndex(0);
 			setSearchTextArray(newArray);
-			fetchUsers(newArray, pageIndex, pageSize);
+			fetchUsers(newArray, 0, pageSize);
 		}
 	}
 	/***** ==========  Searching end =========== *****/
