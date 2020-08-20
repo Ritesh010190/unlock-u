@@ -65,12 +65,14 @@ const ChangePassword = ({ setProfileOpen }) => {
 						</InputAdornment>
 					}
 				/>
-				<Button onClick={() => setProfileOpen(false)} className='submitBtn btn1' color='primary'>
-					{'Save & Exit'}
-				</Button>
-				<button type='reset' className='underlined-button'>
-					{'Cancel'}
-				</button>
+				<div>
+					<Button onClick={() => setProfileOpen(false)} className='submitBtn btn1' color='primary'>
+						{'Save & Exit'}
+					</Button>
+					<button type='reset' className='underlined-button'>
+						{'Cancel'}
+					</button>
+				</div>
 			</form>
 		</div>
 	);
