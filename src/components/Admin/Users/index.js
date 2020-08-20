@@ -187,8 +187,21 @@ export default function Users(props) {
 				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
 				setCheckedUserId([]);
-				fetchUsers(searchTextArray, pageIndex, pageSize);
+				fetchUsers(searchTextArray, 1, pageSize);
 			}
+		} else {
+			alert('select User')
+		}
+	}
+	const lockSelectedUser = async () => {
+		if (checkedUserId.length > 0) {
+			// const response = await props.lockUsers(checkedUserId);
+			// if (response.data.status === 200) {
+				enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUserId([]);
+				fetchUsers(searchTextArray, 1, pageSize);
+			// }
 		} else {
 			alert('select User')
 		}
@@ -210,6 +223,7 @@ export default function Users(props) {
 				roleList={props.listMasterDataResult.roleMasterDetails}
 				userList={props.listUsersResult.records}
 				deleteSelectedUser={deleteSelectedUser}
+				lockSelectedUser={lockSelectedUser}
 				{...props}
 			/>
 
@@ -259,8 +273,8 @@ export default function Users(props) {
 											<FormControlLabel
 												control={
 													<Checkbox
-														id={`userChk${user.userId}`}
-														checked={isChecked(user.userId)}
+														id={`userChk${user.employeeId}`}
+														checked={isChecked(user.employeeId)}
 														onChange={(e) => handleChecked(e, user.employeeId)}
 													/>
 												}
