@@ -40,12 +40,25 @@ export default function MyUserHead(props) {
 	};
 
 	/*============ Download User List ================*/
-	const className = 'insight-btn progress-report-btn',
-        filename = 'UserList',
-        fields = {
-            firstName: "Employee Name",
-			emailId: "Email Id",
-        };
+	const className = 'download-icon',
+		filename = 'UserList',
+		fields = {
+			"firstName": "First Name",
+			"LastName": "Last Name",
+			"emailId": "Email Id",
+			"roleName": "Role Name",
+			"organisationName": "Organisation Name",
+			"employeeCode": "Employee Code",
+			"designation": "Designation",
+			"reportingToFirstName": "Reporting To FirstName",
+			"reportingToLastName": "Reporting To LastName",
+			"reportingToDesignation": "Reporting To Designation",
+		},
+		style = {
+			padding: "5px"
+		},
+		data = userList,
+		text = "Download Users";
 	/*============ Download User List End ============*/
 
 	return (
@@ -76,12 +89,16 @@ export default function MyUserHead(props) {
 						</div>
 						<Button className='download-btn' color='primary'>
 							{/* <DownloadIcon />   onClick={(e) => deleteSelectedUser()} */}
-							<JsonToExcel
-								data={userList}
-								className={className}
-								filename={filename}
-								fields={fields}
-							/>
+							{ userList && userList.length > 0 &&
+								<JsonToExcel
+									data={userList}
+									className={className}
+									filename={filename}
+									fields={fields}
+									style={style}
+									text={text}
+								/>
+							}
 						</Button>
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 							<AddIconWhite />

@@ -111,19 +111,19 @@ export default function Users(props) {
 	}
 
 	/***** ==========  Pagination =========== *****/
-	const [pageIndex, setPage] = useState(1);
+	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
 	const handleChangePage = (event, newPage) => {
 		newPage = newPage + 1;
-		setPage(newPage);
+		setPageIndex(newPage);
 		fetchUsers(searchTextArray, newPage, pageSize);
 	};
 
 	const handleChangeRowsPerPage = async (event) => {
 		let pSize = event.target.value;
 		setPageSize(pSize);
-		setPage(0);
-		fetchUsers(searchTextArray, pageIndex, pSize);
+		setPageIndex(0);
+		fetchUsers(searchTextArray, 0, pSize);
 	};
 	/***** ==========  Pagination end =========== *****/
 
@@ -131,7 +131,7 @@ export default function Users(props) {
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value) => {
 		const updatedValue = [...searchTextArray, value];
-		setPage(1);
+		setPageIndex(1);
 		setSearchTextArray(updatedValue)
 		fetchUsers(updatedValue, pageIndex, pageSize);
 	};
