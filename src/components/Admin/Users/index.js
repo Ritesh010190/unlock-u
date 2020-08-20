@@ -28,7 +28,7 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = (users = [], pi, ps) => {
-		pi = (pi > 1) ? (pi - 1) : 0;
+		pi = (pi > 0) ? pi : 1;
 		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
 	}
 
@@ -122,8 +122,8 @@ export default function Users(props) {
 	const handleChangeRowsPerPage = async (event) => {
 		let pSize = event.target.value;
 		setPageSize(pSize);
-		setPageIndex(0);
-		fetchUsers(searchTextArray, 0, pSize);
+		setPageIndex(1);
+		fetchUsers(searchTextArray, 1, pSize);
 	};
 	/***** ==========  Pagination end =========== *****/
 
@@ -131,20 +131,20 @@ export default function Users(props) {
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value) => {
 		const updatedValue = [...searchTextArray, value];
-		setPageIndex(0);
+		setPageIndex(1);
 		setSearchTextArray(updatedValue)
-		fetchUsers(updatedValue, 0, pageSize);
+		fetchUsers(updatedValue, 1, pageSize);
 	};
 	const clearSearch = (searchText) => {
 		if (searchText === 'all') {
-			setPageIndex(0);
+			setPageIndex(1);
 			setSearchTextArray([]);
-			fetchUsers([], 0, pageSize);
+			fetchUsers([], 1, pageSize);
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
-			setPageIndex(0);
+			setPageIndex(1);
 			setSearchTextArray(newArray);
-			fetchUsers(newArray, 0, pageSize);
+			fetchUsers(newArray, 1, pageSize);
 		}
 	}
 	/***** ==========  Searching end =========== *****/
