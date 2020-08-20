@@ -1,18 +1,19 @@
-/** -------- Notification URL ------------ */
-const NOTIFICATION_BASE_URL = 'https://okrnotifications-dev.compunnel.com/api/OkrNotifications';
-const NOTIFICATION_BASE_V2_URL = 'https://okrnotifications-dev.compunnel.com/api/v2/OkrNotifications';
+import {
+	NOTIFICATION_BASE_URL,
+	NOTIFICATION_BASE_V2_URL,
+	UserManagement,
+	OkrManagement,
+	FEEDBACK_BASE_URL,
+} from './url';
 
 export const NOTIFICATION = `${NOTIFICATION_BASE_URL}/Notifications`;
 export const NOTIFICATION_V2 = `${NOTIFICATION_BASE_V2_URL}/Notifications`;
 export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
-export const UserManagement = 'https://management-dev.compunnel.com/api';
 export const SIGN_IN = `${UserManagement}/User/Login`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
-
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
-
 export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
 export const ADD_USER = `${UserManagement}/User/AddUser`;
 export const EDIT_USER = `${UserManagement}/User/EditUser`;
@@ -20,7 +21,6 @@ export const SEARCH_USER = `${UserManagement}/User/Search`;
 export const GET_USER_BY_ID = `${UserManagement}/User/GetUsersById`;
 export const DELETE_USER = `${UserManagement}/User/DeleteUser`;
 export const GET_ALL_USERS = `${UserManagement}/User/GetAllusers`;
-
 export const LIST_ROLES = `${UserManagement}/Permission/GetAllRolePermission`;
 export const ADD_ROLES = `${UserManagement}/Role/AddRole`;
 export const EDIT_ROLES = `${UserManagement}/Role/EditRole`;
@@ -38,7 +38,6 @@ export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganis
 export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
 
 /** ------OkrManagement------- */
-export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;
 export const EMPLOYEE_VIEW = `${OkrManagement}/People/EmployeeView`;
 export const PEOPLE_ALIGNMENT_VIEW = `${OkrManagement}/People/PeopleAlignmentView`;
@@ -56,17 +55,12 @@ export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentMapView`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
 
-/** ------S3FileUpload------- */
-export const S3FileUpload = 'https://management-dev.compunnel.com/api/User/UploadImage';
-
 /** ------Reports------- */
-export const Reports = 'https://okr-qa-reporting.compunnel.com/api/';
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 
 /** Feedback */
-export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api/Feedback/';
 export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}Provide`;
 export const ASK_FEEDBACK = `${FEEDBACK_BASE_URL}Ask`;
 export const FETCH_FEEDBACK = `${FEEDBACK_BASE_URL}Feedback`;

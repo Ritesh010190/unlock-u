@@ -50,6 +50,7 @@
     "react-dom": "^16.13.1",
     "react-donut-chart": "^1.1.8",
     "react-i18next": "^11.5.0",
+    "react-json-excel": "^1.1.0",
     "react-lineto": "^3.2.0",
     "react-minimal-pie-chart": "^8.0.1",
     "react-redux": "^7.0.2",
