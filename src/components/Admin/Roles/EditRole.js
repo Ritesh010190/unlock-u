@@ -32,10 +32,10 @@ export const EditRole = (props) => {
 		roleName: roleDetail.roleName,
 		roleDescription: roleDetail.roleDescription,
 		status: roleDetail.status,
-		assignUsers: [], 
+		assignUsers: [],
 		selectedUser: [],
-	  }
-	
+	}
+
 	const [formData, setFormData] = useState(roleData);
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(formData) !== JSON.stringify(roleData)) {
@@ -233,7 +233,7 @@ export const EditRole = (props) => {
 												<ListItem>Inactive</ListItem>
 												<ListItem>
 													<Switch disabled={formData.roleId === 3}
-														checked={formData.status} 
+														checked={formData.status}
 														onChange={handleSwitch} />
 												</ListItem>
 												<ListItem>Active</ListItem>
@@ -242,13 +242,13 @@ export const EditRole = (props) => {
 										<div className='okr-form-action'>
 											<Button
 												disabled={props.editRolesStatus === 'pending'}
-												className='btn5'
+												className='submitBtn btn1'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
 												{'Save & Exit'}
 											</Button>
-											<Button className='submitBtn btn1' color='primary' onClick={handleDrawerConfirmation}>
+											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
 												{'Cancel'}
 											</Button>
 										</div>
