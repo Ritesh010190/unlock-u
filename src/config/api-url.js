@@ -34,6 +34,8 @@ export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
 export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationById`;
 export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
 export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
+export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
+
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
 

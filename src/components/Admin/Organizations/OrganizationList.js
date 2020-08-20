@@ -141,22 +141,22 @@ export default function OrganizationList(props) {
 					openDrawer={props.openDrawer}
 				/>
 			) : (
-					!loaderStatus &&
-					dataFound && (
-						<div className='inner-wrapper' id='custom-scroll'>
-							<div className='welcome-content'>
-								<div align='center'>
-									<OrgnizationImage />
-									<Typography variant='h2'>
-										Itaque earum rerum hic tenetur a sapiente delectus, <br />
-								ut aut reiciendis voluptatibus maiores alias.
-							</Typography>
-									<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
-								</div>
+				!loaderStatus &&
+				dataFound && (
+					<div className='inner-wrapper' id='custom-scroll'>
+						<div className='welcome-content'>
+							<div align='center'>
+								<OrgnizationImage />
+								<Typography variant='h2'>
+									Itaque earum rerum hic tenetur a sapiente delectus, <br />
+									ut aut reiciendis voluptatibus maiores alias.
+								</Typography>
+								<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
 							</div>
 						</div>
-					)
-				)}
+					</div>
+				)
+			)}
 			{modalProps.open && (
 				<AlertDialog
 					module='organization'
