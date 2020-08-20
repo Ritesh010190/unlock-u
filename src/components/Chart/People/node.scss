@@ -130,6 +130,24 @@
               }
             }
           }
+          .verticalEdge{
+              width: 24px;
+              height: 24px;
+              background-color: #fff;
+              left: 50%;
+              transform: translate(-50%);
+              border-radius: 100%;
+              box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+              background-image: url(../../../images/arrow-2.svg);
+              background-position: center;
+              background-repeat: no-repeat;
+              &:before{
+                display:none;
+              }
+              &.oci-chevron-up{
+                background-image: url(../../../images/up-arrow.svg);
+              }
+          }          
         }
       }
     }
@@ -198,7 +216,7 @@
   }
 
   .orgchart .oc-node .bottomEdge {
-    bottom: -2px;
+    bottom: -12px;
   }
 
   .orgchart .oc-node .bottomEdge.oci-chevron-up::before {
