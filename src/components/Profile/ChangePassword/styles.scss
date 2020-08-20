@@ -3,19 +3,19 @@
 .password-wrapper {
     height: 100%;
 
-    .MuiInput-input { // text input
+    .MuiInput-input {
         width: 300px;
     }
 
     .MuiInput-underline:after {
-        border-bottom: 2px solid $color1;
+            border-bottom: 2px solid $color1;
     }
 
-    .MuiInput-input:not(.Mui-disabled) {
-        &:hover {
-            &::before {
-                border-bottom: 1px solid red;
-            }
-        }
+    .input-group-wrapper .MuiInput-underline {
+        margin-bottom: 30px;
+    }
+
+    .MuiInputLabel-root {
+        margin-top: 20px;
     }
 }
