@@ -11,11 +11,7 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-<<<<<<< HEAD
-import { ORGANIZATIONS, HOME, INSIGHT } from './app-url';
-=======
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES } from './app-url';
->>>>>>> 6fd385087eac11c341bb5ac9d8559829bbdf3ee2
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
