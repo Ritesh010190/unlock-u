@@ -1,9 +1,9 @@
 import React, { Fragment, useRef, useEffect, useState } from 'react';
 import { Button, Typography, InputBase, List, ListItem, Link } from '@material-ui/core';
-import { DownloadIcon, SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
+import { DownloadIcon, SearchIcon, AddIconWhite, CancelIcon } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
-import { CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { DeleteIconWhite, LockIcon, EditIcon } from '../../../config/svg/UserSvg';
 
 export default function MyUserHead(props) {
 	const {
@@ -43,7 +43,17 @@ export default function MyUserHead(props) {
 						<div className='global-head-title'>
 							<Typography variant='h2'>Users</Typography>
 						</div>
-						<div className='global-head-link'></div>
+						<div className='user-head-actions'>
+							<div className="user-action-dropdown">
+								<Button className="edit-icon"><EditIcon /></Button>
+							</div>
+							<div className="user-lock">
+								<Button className="user-lock-btn"><LockIcon /></Button>
+							</div>
+							<div className="user-delete">
+								<Button className="delete-btn"><DeleteIconWhite /></Button>
+							</div>
+						</div>
 					</Fragment>
 				</div>
 				<div className='user-head-action'>
