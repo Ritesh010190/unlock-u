@@ -10,6 +10,7 @@ import Chart from '../Chart/Alignment/';
 import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
+import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -39,6 +40,7 @@ export default function AlignmentMap(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const [dataFound, setDataFound] = useState(false);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -138,6 +140,11 @@ export default function AlignmentMap(props) {
 				updateAlignmentList(alignResult.myGoalOkrResponses);
 			}
 		}
+
+		if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length === 0) {
+			setData([]);
+			setDataFound(true);
+		}
 	}, [alignResult]);
 
 	const getAlignmentData = () => {
@@ -171,7 +178,6 @@ export default function AlignmentMap(props) {
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
-		console.log(item, type, isExpand);
 		if (!isExpand) {
 			let isAligned = false;
 			let objId = item.goalObjectiveId;
@@ -311,8 +317,9 @@ export default function AlignmentMap(props) {
 				listOkrResult={alignResult}
 				alignmentMap={true}
 			/>
+
 			<div className='alignment-map-area'>
-				{data && data.length > 0 && (
+				{data && data.length > 0 ? (
 					<Fragment>
 						<div className='alignment-top-text'>
 							<Typography variant='body1'>
@@ -338,6 +345,24 @@ export default function AlignmentMap(props) {
 							checked={checked}
 						/>
 					</Fragment>
+				) : (
+					dataFound && (
+						<div className='inner-wrapper' id='custom-scroll'>
+							<div className='welcome-content'>
+								<div align='center'>
+									<AlignmentImage />
+									<Typography variant='h2'>
+										Lorem ipsum dolor sit amet, consectetur <br />
+										adipiscing elit sed do eiusmod
+									</Typography>
+									<Typography>
+										Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+										pariatur.
+									</Typography>
+								</div>
+							</div>
+						</div>
+					)
 				)}
 			</div>
 			{modalProps.open && (

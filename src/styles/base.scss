@@ -760,6 +760,11 @@ z-index: 9999 !important;
                 margin-left:1em;
             }
         }
+        .okr-key-content{
+            .contributors-avatar-group{
+                margin-right: 0.35em;
+            }
+        }
         .btn3{
           svg{
             margin-left: 0.5em;
@@ -1160,6 +1165,9 @@ z-index: 9999 !important;
           min-width: 170px;
           &:last-child{
           border-bottom: none;
+          }
+          &:hover{
+              background: $color1Light1;
           }
         }
       }

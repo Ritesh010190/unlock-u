@@ -4,9 +4,9 @@ import { ListItemText, ListItem, List, Typography } from '@material-ui/core';
 export default function AlignmentHead({ alignResult }) {
 	return (
 		<div className='global-head-info'>
-			<div className='global-head-title'>
-				<Typography variant='h2'>Alignment Map</Typography>
-				{alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 && (
+			{alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 && (
+				<div className='global-head-title'>
+					<Typography variant='h2'>Alignment Map</Typography>
 					<List className=''>
 						<ListItem>
 							<ListItemText>
@@ -23,8 +23,8 @@ export default function AlignmentHead({ alignResult }) {
 							</ListItemText>
 						</ListItem>
 					</List>
-				)}
-			</div>
+				</div>
+			)}
 		</div>
 	);
 }

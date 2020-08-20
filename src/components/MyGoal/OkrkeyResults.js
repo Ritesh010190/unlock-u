@@ -206,7 +206,7 @@ export default function AddKeyResult(props) {
 							</Typography>
 						)}
 					</div>
-					<Collapse in={checked}>
+					<Collapse className="okr-key-content" in={checked}>
 						<List>
 							{addKey.type !== 'editKey' &&
 								addKey.type !== 'assignKr' &&
