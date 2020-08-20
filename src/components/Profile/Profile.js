@@ -36,7 +36,7 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 				{value === 0 ? (
 					<UpdateProfile {...userDetail} setProfileOpen={setProfileOpen} userData={userData} />
 				) : (
-					<ChangePassword />
+					<ChangePassword setProfileOpen={setProfileOpen} userData={userData} />
 				)}
 			</Paper>
 		</Drawer>

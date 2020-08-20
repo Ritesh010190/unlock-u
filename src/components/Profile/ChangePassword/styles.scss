@@ -1,0 +1,18 @@
+@import '../styles.scss';
+
+.password-wrapper {
+    height: 100%;
+   
+    .MuiInputLabel-root { // text input
+        margin-top: 20px;
+    }
+
+    .MuiInput-input { // text input
+        width: 300px;
+        margin-bottom: 20px;
+    }
+
+    .MuiInput-underline:after {
+        border-bottom: 2px solid $color1;
+    }
+}

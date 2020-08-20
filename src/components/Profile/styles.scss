@@ -26,3 +26,19 @@
     height: 100%;
     padding: 20px 15%;
 }
+
+.title {
+    font-weight: 400;
+}
+
+.subtitle {
+    font-weight: normal;
+    font-style: italic;
+}
+
+.underlined-button {
+    background-color: transparent;
+    border: none;
+    text-decoration: underline $color1;
+    color: $color1;
+}

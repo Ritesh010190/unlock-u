@@ -1,4 +1,5 @@
 @import '../../../styles/base.scss';
+@import '../styles.scss';
 
 .update-profile-wrapper {
     height: 100%;
@@ -35,21 +36,5 @@
     .title-wrapper {
         width: 100%;
         margin: 20px 0;
-    }
-
-    .title {
-        font-weight: 400;
-    }
-
-    .subtitle {
-        font-weight: normal;
-        font-style: italic;
-    }
-
-    .underlined-button {
-        background-color: transparent;
-        border: none;
-        text-decoration: underline $color1;
-        color: $color1;
     }
 }
