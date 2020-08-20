@@ -10,6 +10,7 @@ import {
 	IconButton,
 	Paper,
 	Typography,
+	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
 import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
@@ -66,10 +67,10 @@ export default function MyAccount(props) {
 								<MenuList id='menu-list-grow'>
 									{isPermission(3, 'People') && (
 										<MenuItem className='profile-btn' onClick={handleClose}>
-											<Link to={'#'} onClick={() => setProfileOpen(true)}>
+											<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
 												<ProfileIcon />
 												<Typography>Profile</Typography>
-											</Link>
+											</MaterialLink>
 										</MenuItem>
 									)}
 									{userDetail.loggedInAs &&

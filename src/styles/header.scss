@@ -258,7 +258,7 @@ body{
               }
               .notification-delete{
                 position: absolute;
-                background: #39A3FA;
+                background: $color1;
                 right: -3.25em;
                 top: 0;
                 @include flex;

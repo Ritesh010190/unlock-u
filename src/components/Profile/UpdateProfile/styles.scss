@@ -1,5 +1,4 @@
-$underlineColor: #39A3FA;
-$inputUnderlineColor: #d0d5dc;
+@import '../../../styles/base.scss';
 
 .update-profile-wrapper {
     height: 100%;
@@ -20,16 +19,16 @@ $inputUnderlineColor: #d0d5dc;
             margin-bottom: 20px;
         
             .MuiInput-underline:before {
-                border-bottom: 1px solid $inputUnderlineColor;
+                border-bottom: 1px solid $color8;
             }
 
             .MuiInput-underline:after { // input underline when it focused
-                border-bottom: 1px solid $underlineColor;
+                border-bottom: 1px solid $color1;
             }
         }
 
         .MuiInputLabel-root.Mui-focused { // input label
-            color: $underlineColor;
+            color: $color1;
         }
     }
 
@@ -50,7 +49,7 @@ $inputUnderlineColor: #d0d5dc;
     .underlined-button {
         background-color: transparent;
         border: none;
-        text-decoration: underline $underlineColor;
-        color: $underlineColor;
+        text-decoration: underline $color1;
+        color: $color1;
     }
 }

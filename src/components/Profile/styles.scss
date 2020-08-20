@@ -1,0 +1,28 @@
+@import '../../styles/base.scss';
+
+.drawer-tabs {
+    float: left;
+    padding-left: 15%;
+
+    .MuiTab-textColorPrimary.Mui-selected {
+        color: $color1;
+        text-transform: none;
+    }
+
+    .MuiTab-textColorPrimary {
+        color: #292929;
+    }
+
+    .MuiTab-root {
+        text-transform: none;
+    }
+}
+
+.okr-drawer {
+    z-index: 10000!important;
+}
+
+.drawer-content.MuiPaper-root {
+    height: 100%;
+    padding: 20px 15%;
+}
