@@ -4,6 +4,7 @@ import { DownloadIcon, SearchIcon, AddIconWhite, CancelIcon } from '../../../con
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
 import { DeleteIconWhite, LockIcon, EditIcon } from '../../../config/svg/UserSvg';
+import { JsonToExcel } from 'react-json-excel';
 
 export default function MyUserHead(props) {
 	const {
@@ -17,7 +18,10 @@ export default function MyUserHead(props) {
 		searchTextArray,
 		handleSearch,
 		clearSearch,
+		userList
 	} = props;
+
+	console.log(userList);
 
 	const [activeInput, setActiveInput] = useState(false);
 	const handleSearchIcon = () => {
@@ -34,6 +38,28 @@ export default function MyUserHead(props) {
 			setSearchValue('');
 		}
 	};
+
+	/*============ Download User List ================*/
+	const className = 'download-icon',
+		filename = 'UserList',
+		fields = {
+			"firstName": "First Name",
+			"LastName": "Last Name",
+			"emailId": "Email Id",
+			"roleName": "Role Name",
+			"organisationName": "Organisation Name",
+			"employeeCode": "Employee Code",
+			"designation": "Designation",
+			"reportingToFirstName": "Reporting To FirstName",
+			"reportingToLastName": "Reporting To LastName",
+			"reportingToDesignation": "Reporting To Designation",
+		},
+		style = {
+			padding: "5px"
+		},
+		data = userList,
+		text = "Download Users";
+	/*============ Download User List End ============*/
 
 	return (
 		<Fragment>
@@ -71,8 +97,18 @@ export default function MyUserHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						<Button className='download-btn' color='primary' onClick={(e) => deleteSelectedUser()}>
-							<DownloadIcon />
+						<Button className='download-btn' color='primary'>
+							{/* <DownloadIcon />   onClick={(e) => deleteSelectedUser()} */}
+							{ userList && userList.length > 0 &&
+								<JsonToExcel
+									data={userList}
+									className={className}
+									filename={filename}
+									fields={fields}
+									style={style}
+									text={text}
+								/>
+							}
 						</Button>
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 							<AddIconWhite />
