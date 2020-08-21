@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { ListItemText, ListItem, List, Link, Typography } from '@material-ui/core';
-import { DownArrowIcon, ArrowIcon } from '../../config/svg/MyGoalSvg';
+import { DownArrowIcon, ArrowIcon } from '../../config/svg/globalSvg';
 import OkrFilter from './OkrFilter';
 
 export default function MainHeaderView(props) {

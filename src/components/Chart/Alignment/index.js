@@ -146,13 +146,8 @@ const ChartContainer = forwardRef(
 		};
 
 		const panStartHandler = (e) => {
-			if (e.target.closest('.oc-node')) {
-				setPanning(false);
-				return;
-			} else {
-				setPanning(true);
-				setCursor('move');
-			}
+			setPanning(true);
+			setCursor('move');
 			let lastX = 0;
 			let lastY = 0;
 			if (transform !== '') {
@@ -264,7 +259,7 @@ const ChartContainer = forwardRef(
 								multipleSelect={multipleSelect}
 								changeHierarchy={changeHierarchy}
 								onClickNode={onClickNode}
-								className={'child_2' + item.goalObjectiveId}
+								className={'root_' + item.goalObjectiveId}
 								childrenCollapsed={isChildrenCollapsed}
 								getChildOrParent={getChildOrParent}
 								handleToggle={handleToggle}

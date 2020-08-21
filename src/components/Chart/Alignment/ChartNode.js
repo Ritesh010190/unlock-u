@@ -88,16 +88,9 @@ const ChartNode = ({
 	};
 
 	const bottomEdgeClickHandler = (e, item) => {
+		e.preventDefault();
 		e.stopPropagation();
-		if (!bottomEdgeExpanded) {
-			if (!item.root) {
-				item.root = item.goalObjectiveId;
-			}
-		} else {
-			if (item.root === item.goalObjectiveId && item.isCurrent) {
-				item.root = 0;
-			}
-		}
+
 		getChildOrParent(item, 'children', bottomEdgeExpanded);
 
 		setIsChildrenCollapsed(!isChildrenCollapsed);
@@ -138,7 +131,15 @@ const ChartNode = ({
 		<Fragment>
 			<li className='oc-hierarchy'>
 				{datasource.parent && datasource.parent.length > 0 && (
-					<div className='parent-div' style={{ display: 'flex', flexDirection: 'column-reverse' }}>
+					<div
+						className={'parent-div parent_' + datasource.rootNode}
+						style={{
+							display: 'flex',
+							flexDirection: 'column-reverse',
+							position: 'absolute',
+							top: -300 * datasource.parent.length + 'px',
+						}}
+					>
 						{datasource.parent.map((node) => (
 							<ul key={'main-div' + node.goalObjectiveId}>
 								<ChartNode
@@ -202,7 +203,7 @@ const ChartNode = ({
 					)}
 				</div>
 				{datasource.children && datasource.children.length > 0 && (
-					<ul className={isChildrenCollapsed || datasource.hideItem ? 'hidden' : ''}>
+					<ul className={isChildrenCollapsed ? 'hidden' : ''}>
 						{datasource.children.map((node) => (
 							<ChartNode
 								datasource={node}

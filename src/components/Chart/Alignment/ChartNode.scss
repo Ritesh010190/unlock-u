@@ -16,6 +16,21 @@
     position: relative;
   }
 
+  .parent-div ul li::after {
+    display: flex;
+    content: '';
+    position: absolute;
+    top: 260px;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 72px;
+    background-color: #3fa9fff2;
+  }
+
+  .parent-div {
+    left: calc(50% - 175px);
+  }
+
   /* excluding root node */
   .orgchart > ul > li > ul li::before {
     content: '';

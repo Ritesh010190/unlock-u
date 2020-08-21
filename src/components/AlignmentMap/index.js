@@ -122,7 +122,9 @@ export default function AlignmentMap(props) {
 	}, [addGoalsStatus]);
 
 	useEffect(() => {
-		getAlignmentData();
+		if (cycleId !== 0) {
+			getAlignmentData();
+		}
 		return () => {
 			removeLocalStorageItem('currentUser');
 			resetAlignment();
@@ -166,14 +168,15 @@ export default function AlignmentMap(props) {
 				item.isParent = true;
 			}
 
-			if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== item.root) {
-				item.hideItem = true;
-			} else {
-				item.hideItem = false;
-			}
+			// if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== item.root) {
+			// 	item.hideItem = true;
+			// } else {
+			// 	item.hideItem = false;
+			// }
 
 			return item;
 		});
+		console.log(list);
 		setData(list);
 	};
 
@@ -181,14 +184,20 @@ export default function AlignmentMap(props) {
 		if (!isExpand) {
 			let isAligned = false;
 			let objId = item.goalObjectiveId;
+
 			if (item.importedId !== 0 && type === 'parent') {
 				objId = item.importedId;
 				isAligned = true;
 			}
 			const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
 			const response = await getAlignmentObjectivesList(param, type);
+			if (item.relationship === '000') {
+				item.rootNode = objId;
+			}
 			if (response.data && response.data.entity) {
+				console.log('------->', response.data.entity, item);
 				const list = response.data.entity.map((ele) => {
+					ele.rootNode = item.rootNode;
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
 						ele.isParent = false;
@@ -202,6 +211,7 @@ export default function AlignmentMap(props) {
 					item.children = list;
 				}
 				if (item.importedId !== 0 && type === 'parent') {
+					// const lastChildren = item.filter((item) => item.children);
 					item.parent = list;
 				}
 				updateAlignmentList(data, item, list, type);
@@ -305,18 +315,20 @@ export default function AlignmentMap(props) {
 
 	return (
 		<Fragment>
-			<MyGoalHead
-				{...props}
-				isDeleteApiCalled={modalProps.isDeleteApiCalled}
-				openKeyResult={openKeyResult}
-				openAddKeyResult={openAddKeyResult}
-				fetchOkr={getAlignmentData}
-				sendUnlockRequest={sendUnlockRequest}
-				isDashboard={false}
-				userDetail={userDetail}
-				listOkrResult={alignResult}
-				alignmentMap={true}
-			/>
+			{data && data.length > 0 && (
+				<MyGoalHead
+					{...props}
+					isDeleteApiCalled={modalProps.isDeleteApiCalled}
+					openKeyResult={openKeyResult}
+					openAddKeyResult={openAddKeyResult}
+					fetchOkr={getAlignmentData}
+					sendUnlockRequest={sendUnlockRequest}
+					isDashboard={false}
+					userDetail={userDetail}
+					listOkrResult={alignResult}
+					alignmentMap={true}
+				/>
+			)}
 
 			<div className='alignment-map-area'>
 				{data && data.length > 0 ? (
