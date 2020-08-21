@@ -29,7 +29,9 @@
 .drawer-content.MuiPaper-root {
     height: 100%;
     padding: 20px 15%;
-    overflow: scroll;
+    background-image: url(/static/media/feedback-bg1.69a72384.svg);
+    background-repeat: no-repeat;
+    background-position: bottom;
 }
 
 .title-wrapper {

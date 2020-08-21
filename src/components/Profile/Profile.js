@@ -32,6 +32,7 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 					))}
 				</Tabs>
 			</Paper>
+			<div className='asd'></div>
 			<Paper className='drawer-content'>
 				{value === 0 ? (
 					<UpdateProfile {...userDetail} setProfileOpen={setProfileOpen} userData={userData} />
