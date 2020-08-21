@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { TextField, Typography, Button } from '@material-ui/core';
+import { TextField, Typography, Button, Avatar } from '@material-ui/core';
 import './styles.scss';
+
+const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
 
 const UpdateProfile = ({
 	setProfileOpen,
@@ -20,6 +22,11 @@ const UpdateProfile = ({
 	return (
 		<div className='update-profile-wrapper'>
 			<form>
+				<div>
+					<Avatar className='profile-avatar' alt={`${lastName} ${firstName}`} src=''>
+						{getUserInitials(lastName, firstName)}
+					</Avatar>
+				</div>
 				<div className='title-wrapper'>
 					<Typography className='title' variant='h3'>
 						General Details
