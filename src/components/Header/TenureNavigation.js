@@ -17,6 +17,7 @@ import { MY_GOAL, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
+import AlertDialog from '../Common/Dialog';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -69,11 +70,28 @@ export default function TenureNavigation(props) {
 	const [openTenureList, setOpenTenureList] = useState(false);
 	const [expanded, setExpanded] = useState(false);
 	const [stepper, setStepper] = useState([]);
+	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
 		history.push('/');
 	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+
+	const showErrorPopup = () => {
+		if (getLocalStorageItem('LoginAs') === 'user') {
+			setModalProps({
+				open: true,
+				message: `Your organization cycle duration hasn't started.`,
+			});
+		}
+	};
+
+	const handleCloseModal = () => {
+		setModalProps({
+			open: false,
+			message: ``,
+		});
+	};
 
 	useEffect(() => {
 		if (userDetail) {
@@ -81,24 +99,28 @@ export default function TenureNavigation(props) {
 				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 					if (resp.status === 200) {
 						try {
-							setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-							setOrganizationCycle(resp.data.entity);
-							setStepperDetail(resp.data.entity);
-							if (getLocalStorageItem('LoginAs') === 'user') {
-								history.push(HOME);
-							}
-							getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
-								if (resp.data.entity) {
-									let isPrivate = false;
-									const privateObj = response.data.entity.objectiveDetails.find(
-										(item) => item.objectiveName === 'Private'
-									);
-									if (privateObj) {
-										isPrivate = privateObj.isActive;
-									}
-									setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
+							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+								setOrganizationCycle(resp.data.entity);
+								setStepperDetail(resp.data.entity);
+								if (getLocalStorageItem('LoginAs') === 'user') {
+									history.push(HOME);
 								}
-							});
+								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
+									if (resp.data.entity) {
+										let isPrivate = false;
+										const privateObj = response.data.entity.objectiveDetails.find(
+											(item) => item.objectiveName === 'Private'
+										);
+										if (privateObj) {
+											isPrivate = privateObj.isActive;
+										}
+										setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
+									}
+								});
+							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+								showErrorPopup();
+							}
 						} catch (e) {}
 					}
 				});
@@ -114,11 +136,14 @@ export default function TenureNavigation(props) {
 		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
 		if (cycleDetails) {
 			const { year } = cycleDetails;
-			const { organisationCycleId, endDate } = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
-			localStorage.setItem('year', year);
-			localStorage.setItem('cycleId', organisationCycleId);
-			localStorage.setItem('cycleEndDate', endDate);
-			localStorage.setItem('cycleDuration', data.cycleDuration);
+			const currentDetail = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
+			if (currentDetail) {
+				const { organisationCycleId, endDate } = currentDetail;
+				localStorage.setItem('year', year);
+				localStorage.setItem('cycleId', organisationCycleId);
+				localStorage.setItem('cycleEndDate', endDate);
+				localStorage.setItem('cycleDuration', data.cycleDuration);
+			}
 		}
 	};
 
@@ -229,6 +254,15 @@ export default function TenureNavigation(props) {
 						</div>
 					</Drawer>
 				</div>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module='header'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+					isCancel={true}
+				/>
 			)}
 		</Fragment>
 	);
