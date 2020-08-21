@@ -1,6 +1,7 @@
 import * as actionTypes from './actionTypes';
 import { getUsersListAPI, addUsersAPI, editUsersAPI, 
-	getSearchUsersListAPI, deleteUsersAPI } from '../services/UsersService';
+	getSearchUsersListAPI, deleteUsersAPI, lockUsersAPI, changeUsersRoleAPI, 
+	changeUsersReportingToAPI, changeUsersOrganizationAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -135,5 +136,29 @@ export const updateStatus = () => ({
 export const deleteUsers = (data) => {
 	return () => {
 		return deleteUsersAPI(data);
+	};
+};
+
+export const lockUsers = (data) => {
+	return () => {
+		return lockUsersAPI(data);
+	};
+};
+
+export const changeUsersRole = (data) => {
+	return () => {
+		return changeUsersRoleAPI(data);
+	};
+};
+
+export const changeUsersReportingTo = (data) => {
+	return () => {
+		return changeUsersReportingToAPI(data);
+	};
+};
+
+export const changeUsersOrganization = (data) => {
+	return () => {
+		return changeUsersOrganizationAPI(data);
 	};
 };

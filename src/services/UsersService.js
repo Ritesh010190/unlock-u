@@ -1,10 +1,8 @@
 import { getRequest, postRequest, putRequest, deleteRequest } from '../config/auth';
 import {
-	LIST_USER,
-	SEARCH_USER,
-	ADD_USER,
-	EDIT_USER,
-	DELETE_USER,
+	LIST_USER, SEARCH_USER, ADD_USER, EDIT_USER,
+	DELETE_USER, LOCK_USER,
+	CHANGE_ROLE, CHANGE_REPORTING, CHANGE_ORGANIZATION,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
@@ -12,4 +10,7 @@ export const getSearchUsersListAPI = (data) => getRequest(`${SEARCH_USER}?${data
 export const addUsersAPI = (data) => postRequest(`${ADD_USER}`, data);
 export const editUsersAPI = (data) => putRequest(`${EDIT_USER}`, data);
 export const deleteUsersAPI = (data) => deleteRequest(`${DELETE_USER}`, data);
-
+export const lockUsersAPI  = (data) => putRequest(`${LOCK_USER}`, data);
+export const changeUsersRoleAPI = (data) => putRequest(`${CHANGE_ROLE}`, data);
+export const changeUsersReportingToAPI = (data) => putRequest(`${CHANGE_REPORTING}`, data);
+export const changeUsersOrganizationAPI = (data) => putRequest(`${CHANGE_ORGANIZATION}`, data);
