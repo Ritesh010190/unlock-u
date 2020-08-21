@@ -114,12 +114,14 @@ export default function Users(props) {
 	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
 	const handleChangePage = (event, newPage) => {
+		setCheckedAll(false);
 		newPage = newPage + 1;
 		setPageIndex(newPage);
 		fetchUsers(searchTextArray, newPage, pageSize);
 	};
 
 	const handleChangeRowsPerPage = async (event) => {
+		setCheckedAll(false);
 		let pSize = event.target.value;
 		setPageSize(pSize);
 		setPageIndex(1);
@@ -130,12 +132,14 @@ export default function Users(props) {
 	/***** ==========  Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value) => {
+		setCheckedAll(false);
 		const updatedValue = [...searchTextArray, value];
 		setPageIndex(1);
 		setSearchTextArray(updatedValue)
 		fetchUsers(updatedValue, 1, pageSize);
 	};
 	const clearSearch = (searchText) => {
+		setCheckedAll(false);
 		if (searchText === 'all') {
 			setPageIndex(1);
 			setSearchTextArray([]);
@@ -162,6 +166,7 @@ export default function Users(props) {
 	const [checkedUserId, setCheckedUserId] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, userId) => {
+		console.log('checked ', e.target.checked)
 		if (e.target.checked) {
 			setCheckedUserId([...checkedUserId, userId]);
 		} else {
@@ -172,28 +177,51 @@ export default function Users(props) {
 	const handleAllChecked = (e) => {
 		if (e.target.checked) {
 			setCheckedAll(true);
+			//======= filter Already selected userId
+			const newUserList = userList.filter((user) => {
+				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+					return true;
+				} else {
+					return false;
+				}
+			})
+			//====== get all userId in the page
+			let newList = newUserList.map((user) => {
+				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+					return user.employeeId;
+				}
+			})
+			console.log('checkedUserId', checkedUserId)
+			console.log('newList before', newList)
+			newList = newList.concat(checkedUserId);
+			console.log('newList after', newList)
+			
+			setCheckedUserId(newList);
 		} else {
 			setCheckedAll(false);
 			setCheckedUserId([]);
 		}
 	}
-	const isChecked = (userId) => {
-		return checkedUserId.find((item) => item === userId);
-	}
+	/*const isChecked = (userId) => {
+		let chk = checkedUserId.find((item) => item === userId)
+		chk = (typeof(a) === 'undefined') ? false : true;
+		return chk;
+	}*/
 	const deleteSelectedUser = async () => {
 		if (checkedUserId.length > 0) {
-			const response = await props.deleteUsers(checkedUserId);
-			if (response.data.status === 200) {
+			// const response = await props.deleteUsers(checkedUserId);
+			// if (response.data.status === 200) {
 				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
 				setCheckedUserId([]);
 				fetchUsers(searchTextArray, 1, pageSize);
-			}
+			//}
 		} else {
 			alert('select User')
 		}
 	}
 	const lockSelectedUser = async () => {
+		console.log(checkedUserId)
 		if (checkedUserId.length > 0) {
 			// const response = await props.lockUsers(checkedUserId);
 			// if (response.data.status === 200) {
@@ -274,8 +302,9 @@ export default function Users(props) {
 												control={
 													<Checkbox
 														id={`userChk${user.employeeId}`}
-														checked={isChecked(user.employeeId)}
+														checked={typeof(checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
 														onChange={(e) => handleChecked(e, user.employeeId)}
+														value={user.employeeId}
 													/>
 												}
 												label=''
