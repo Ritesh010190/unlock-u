@@ -137,7 +137,7 @@ const ChartNode = ({
 							display: 'flex',
 							flexDirection: 'column-reverse',
 							position: 'absolute',
-							top: -300 * datasource.parent.length + 'px',
+							top: - 286 * datasource.parent.length + 'px',
 						}}
 					>
 						{datasource.parent.map((node) => (
@@ -189,7 +189,7 @@ const ChartNode = ({
 						<i
 							className={`oc-edge verticalEdge topEdge oci ${
 								topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-up'
-							}`}
+								}`}
 							onClick={(e) => topEdgeClickHandler(e, datasource)}
 						/>
 					)}
@@ -197,7 +197,7 @@ const ChartNode = ({
 						<i
 							className={`oc-edge verticalEdge bottomEdge oci ${
 								bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-down'
-							}`}
+								}`}
 							onClick={(e) => bottomEdgeClickHandler(e, datasource)}
 						/>
 					)}
