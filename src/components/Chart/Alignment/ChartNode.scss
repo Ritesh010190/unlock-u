@@ -27,6 +27,9 @@
     background-color: #3fa9fff2;
   }
 
+  .parent-div {
+    left: calc(50% - 175px);
+  }
 
   /* excluding root node */
   .orgchart > ul > li > ul li::before {

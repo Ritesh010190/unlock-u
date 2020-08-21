@@ -126,7 +126,7 @@ export default function AlignmentMap(props) {
 			getAlignmentData();
 		}
 		return () => {
-			removeLocalStorageItem('currentUser');
+			// removeLocalStorageItem('currentUser');
 			resetAlignment();
 		};
 	}, [history.location]);
@@ -209,28 +209,10 @@ export default function AlignmentMap(props) {
 				});
 				if (item.isAssigned && type === 'children') {
 					item.children = list;
-					setTimeout(() => {
-						const ele = document.querySelector('.root_' + item.rootNode);
-						const parent = document.querySelector('.parent_' + item.rootNode);
-						if (ele && parent) {
-							const width = (ele.offsetWidth - 350) / list.length;
-							parent.style.left = width + 'px';
-							console.log(parent, width, list.length);
-						}
-					}, 100);
 				}
 				if (item.importedId !== 0 && type === 'parent') {
 					// const lastChildren = item.filter((item) => item.children);
 					item.parent = list;
-					setTimeout(() => {
-						const ele = document.querySelector('.root_' + item.rootNode);
-						const parent = document.querySelector('.parent_' + item.rootNode);
-						if (ele && parent) {
-							const width = (ele.offsetWidth - 350) / list.length;
-							//	parent.style.left = width + 'px';
-							console.log(parent, width, list.length);
-						}
-					}, 100);
 				}
 				updateAlignmentList(data, item, list, type);
 			}
