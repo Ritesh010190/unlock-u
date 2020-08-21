@@ -41,7 +41,9 @@
                     }
                     .MuiFormControl-root {
                         margin-bottom: 0;
+                        width: 100%;
                     }
+                    
                     .MuiInput-root {
                         border: 0;
                         border-bottom:1px solid rgba(161, 171, 185, 0.5);
@@ -138,6 +140,9 @@
                     .social-btn {
                         margin-bottom: 7.125em;
                         @include flex;
+                        button {
+                            background-color: transparent;
+                        }
                         .google-btn {
                             margin-right: 1.3em;
                         }

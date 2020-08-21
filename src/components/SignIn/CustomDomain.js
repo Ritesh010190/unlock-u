@@ -33,41 +33,45 @@ function CustomDomain() {
       };
 
     return (
-        <div className='login-screen'>
-            <div className='inner'>
-                <div className='img-inner-wrapper'>
-                    <img src={LoginImage} className='img1' />
+        <section className='sign-in-area'>
+            <div className='login-screen'>
+                <div className='inner'>
+                    <div className='img-inner-wrapper'>
+                        <img src={LoginImage} className='img1' />
+                    </div>
                 </div>
-            </div>
-            <div className='inner login-screen'>
-                <div className='login-inner-wrapper custom-domain-content'>
-                    <img src={Logo} className='logo' />
-                    <Typography variant='h5'>Use Custom Domain</Typography>
-                    <Typography>To go to your company's login page, enter the custom domain name.</Typography>
-                    <form className='login-inner-form domain-form'>
-                        <FormControl >
-                            <Input
-                            id="input-with-icon-adornment" 
-                            placeholder="Custom Domain"
-                            endAdornment={
-                                <InputAdornment position="end">
-                                <img src={UserIcon} />
-                                </InputAdornment>
-                            }
-                            />
-                        </FormControl>
-                        <Typography className='info-domain'>https://domain.unlockokr.com</Typography>
+                <div className='inner login-screen'>
+                    <div className='login-inner-wrapper custom-domain-content'>
+                        <img src={Logo} className='logo' />
+                        <Typography variant='h5'>Use Custom Domain</Typography>
+                        <Typography>To go to your company's login page, enter the custom domain name.</Typography>
+                        <form className='login-inner-form domain-form'>
+                            <FormControl >
+                                <Input
+                                id="input-with-icon-adornment" 
+                                placeholder="Custom Domain"
+                                endAdornment={
+                                    <InputAdornment position="end">
+                                    <img src={UserIcon} />
+                                    </InputAdornment>
+                                }
+                                />
+                            </FormControl>
+                            <Typography className='info-domain'>https://domain.unlockokr.com</Typography>
+                            
+                            <Link to='/custom-domain-login'>
+                                <Button className='btn1 login-btn'>Continue</Button>
+                            </Link>
+                            <Link to='/login'>Back</Link>
+                        </form>
                         
-                        <Button className='btn1 login-btn'>Continue</Button>
-                        <Link>Back</Link>
-                    </form>
-                    
-                    <div className='footer-content'>
-                        &copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link> 
+                        <div className='footer-content'>
+                            &copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link> 
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }
 
