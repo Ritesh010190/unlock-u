@@ -11,6 +11,25 @@ const ChangePassword = ({ setProfileOpen }) => {
 		repeatedPassword: '',
 	});
 	const [showNewPassword, setShowNewPassword] = useState(false);
+	const [isValid, setValid] = useState(false);
+
+	const updateAndValidatePassword = ({ value, type }) => {
+		changeNewPassword({ ...newPassword, [type]: value });
+
+		const firstValue = type === 'firstPassword' ? value : newPassword.firstPassword;
+		const secondValue = type === 'repeatedPassword' ? value : newPassword.repeatedPassword;
+		console.log(firstValue, secondValue);
+
+		if (firstValue === secondValue && firstValue !== '' && secondValue !== '') {
+			setValid(true);
+
+			console.log('Valid');
+		} else {
+			setValid(false);
+
+			console.log('Not valid');
+		}
+	};
 
 	return (
 		<div className='password-wrapper'>
@@ -46,7 +65,7 @@ const ChangePassword = ({ setProfileOpen }) => {
 						id='standard-adornment-password'
 						type={showNewPassword ? 'text' : 'password'}
 						value={newPassword.firstPassword}
-						onChange={(e) => changeNewPassword({ ...newPassword, firstPassword: e.target.value })}
+						onChange={(e) => updateAndValidatePassword({ value: e.target.value, type: 'firstPassword' })}
 						endAdornment={
 							<InputAdornment position='end'>
 								<IconButton
@@ -63,7 +82,7 @@ const ChangePassword = ({ setProfileOpen }) => {
 						id='standard-adornment-password'
 						type={showNewPassword ? 'text' : 'password'}
 						value={newPassword.repeatedPassword}
-						onChange={(e) => changeNewPassword({ ...newPassword, repeatedPassword: e.target.value })}
+						onChange={(e) => updateAndValidatePassword({ value: e.target.value, type: 'repeatedPassword' })}
 						endAdornment={
 							<InputAdornment position='end'>
 								<IconButton
@@ -76,7 +95,15 @@ const ChangePassword = ({ setProfileOpen }) => {
 						}
 					/>
 					<div>
-						<Button onClick={() => setProfileOpen(false)} className='submitBtn btn1' color='primary'>
+						<Button
+							onClick={() => {
+								if (isValid) {
+									setProfileOpen(false);
+								}
+							}}
+							className='submitBtn btn1'
+							color='primary'
+						>
 							{'Save & Exit'}
 						</Button>
 						<button type='reset' className='underlined-button'>
