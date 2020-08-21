@@ -62,7 +62,7 @@
     position: relative;
     padding: 3px;
     border: 2px dashed transparent;
-    margin-bottom: 20px;
+    margin:0 15px 20px;
   }
 
   .orgchart ul li .oc-node.allowedDrop {
@@ -80,7 +80,7 @@
     top: -11px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 9px;
+    height: 14px;
     background-color: #3fa9fff2;
   }
 

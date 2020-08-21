@@ -7,61 +7,60 @@
         background: #eef5ff;
     }
 }
-.people-inner-wrapper{
-    padding:0 3% 3em;
-    .people-map-area{
-        .people-top-text{
-            @include flex;
-            justify-content: center;
-            .MuiTypography-body1{
-                max-width: 25em;
-                text-align: center;
-            }
+
+.people-map-area{
+    .people-top-text{
+        @include flex;
+        justify-content: center;
+        .MuiTypography-body1{
+            max-width: 25em;
+            text-align: center;
         }
-        .people-node-card{
-            width:20em;
-            .MuiCardHeader-root{
-                align-items: flex-start;
-                .MuiCardHeader-content{
-                    text-align: left;
-                }
-                .MuiCardHeader-action{
-                    margin:-1em -1em 0 0;
-                }
-                .MuiCardHeader-avatar{
-                    margin-right: 0.75em;
-                }
-            }            
-            .MuiCardContent-root{
+    }
+    .people-node-card{
+        width:20em;
+        .MuiCardHeader-root{
+            align-items: flex-start;
+            .MuiCardHeader-content{
                 text-align: left;
-                &:last-child{
-                    padding-bottom: 1em;
-                }
             }
-            .people-okrs{
-                min-width: 7.5em;
-                text-transform: inherit;
-                height: 2em;
-                line-height: 2em;
-                padding: 0 0.75em 0 1em;
-                color: #39a3fa;
-                background: rgba(57, 163, 250, 0.15);
-                font-size: 12px;
-                font-weight: 500;
-                box-shadow: none;
-                border-radius: 0.5em;
-                display:inline-block;
-            }          
+            .MuiCardHeader-action{
+                margin:-1em -1em 0 0;
+            }
+            .MuiCardHeader-avatar{
+                margin-right: 0.75em;
+            }
+        }            
+        .MuiCardContent-root{
+            text-align: left;
+            &:last-child{
+                padding-bottom: 1em;
+            }
         }
-        .people-map{
-            .view-people-info{
-                .view-people-img{
-                    margin:0;
-                }
+        .people-okrs{
+            min-width: 7.5em;
+            text-transform: inherit;
+            height: 2em;
+            line-height: 2em;
+            padding: 0 0.75em 0 1em;
+            color: #39a3fa;
+            background: rgba(57, 163, 250, 0.15);
+            font-size: 12px;
+            font-weight: 500;
+            box-shadow: none;
+            border-radius: 0.5em;
+            display:inline-block;
+        }          
+    }
+    .people-map{
+        .view-people-info{
+            .view-people-img{
+                margin:0;
             }
         }
     }
 }
+
 
 .orgchart ul li .oc-node:hover{
     background-color: transparent;

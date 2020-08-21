@@ -5,6 +5,7 @@ import MainHead from './MainHead';
 import PeopleView from './PeopleView';
 import Chart from '../Chart/People';
 import '../../styles/people.scss';
+import { Typography } from '@material-ui/core';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
@@ -65,27 +66,29 @@ export default function People(props) {
 			{!isLoading && (
 				<Fragment>
 					<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
-					<div className='people-inner-wrapper'>
-						<div className='people-map-area' ref={ref}>
-							{/* <div className='people-top-text'>
+					<div className='people-map-area' ref={ref}>
+						{/* <div className='people-top-text'>
 						<Typography>
 							The people you are contributing to and all the people who are contributing to your Objectives
 						</Typography>
 					</div> */}
-							{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
-								<div className='people-map'>
-									<Chart
-										ref={orgchart}
-										datasource={createData}
-										multipleSelect={false}
-										NodeTemplate={PeopleView}
-										isChildrenCollapsed={false}
-										pan={true}
-										zoom={true}
-										{...props}
-									/>
-								</div>
-							)}
+						{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
+							<div className='people-map'>
+								<Chart
+									ref={orgchart}
+									datasource={createData}
+									multipleSelect={false}
+									NodeTemplate={PeopleView}
+									isChildrenCollapsed={false}
+									pan={true}
+									zoom={true}
+									{...props}
+								/>
+							</div>
+						)}
+						<div className="scroll-drag-info">
+							<Typography variant="body2">Scroll to zoom In/Out</Typography>
+							<Typography variant="body2">Drag to move view Left/Right</Typography>
 						</div>
 					</div>
 				</Fragment>
