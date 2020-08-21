@@ -59,7 +59,7 @@ export default function MyUserHead(props) {
 			padding: "5px"
 		},
 		data = userList,
-		text = "Download Users";
+		text = "";
 	/*============ Download User List End ============*/
 
 	return (
