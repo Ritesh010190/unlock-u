@@ -90,7 +90,7 @@ export default function OrganizationList(props) {
 					enqueueSnackbar(`Problem while deleting Organization`, { variant: 'error', autoHideDuration: 5000 });
 				}
 			} catch (e) {
-				enqueueSnackbar(`Some error ocurred`, { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		setModalProps({ open: false, message: '' });

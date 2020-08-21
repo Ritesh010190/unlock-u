@@ -49,21 +49,21 @@ export default function CreateChild(props) {
 	useEffect(() => {
 		if (createType === 'editChild') {
 			setLoader(true);
-			const data = `organisationId=${currentItem.parentId}`;
+			const data = `organisationId=${currentItem.organisationId}`;
 			getOrganization(data)
 				.then((response) => {
 					setLoader(false);
 					if (response && response.data && response.data.entity) {
-						console.log(getOrganization);
+						console.log(response.data.entity);
 						const resp = response.data.entity;
 						setOrgData({
-							childOrganisationId: currentItem.organisationId,
-							parentOrganisationId: resp.organisationId,
-							organisationName: resp.organisationName,
-							childOrganisationName: currentItem.organisationName,
-							description: currentItem.description,
-							leaderId: parseInt(currentItem.headCode),
-							organisationHead: currentItem.organisationHead,
+							childOrganisationId: resp.organisationId,
+							parentOrganisationId: resp.parentOrganisationId,
+							organisationName: resp.parentName,
+							childOrganisationName: resp.organisationName,
+							description: resp.description ? resp.description : '',
+							leaderId: resp.organisationLeader,
+							organisationHead: resp.leaderName,
 							logoImage: '',
 							employeeList: resp.employeeList ? resp.employeeList : [],
 						});
@@ -71,7 +71,10 @@ export default function CreateChild(props) {
 				})
 				.catch((error) => {
 					setLoader(false);
-					enqueueSnackbar(`Error while getting organization `, { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(`Some Error occurred while getting organization `, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 					console.log(error);
 				});
 		}
@@ -138,21 +141,21 @@ export default function CreateChild(props) {
 					}
 				} else {
 					setLoader(false);
-					enqueueSnackbar('Error ocurred while saving Child ', {
+					enqueueSnackbar('Some error occurred while saving Child ', {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
 				}
 			} catch (e) {
 				setLoader(false);
-				enqueueSnackbar('Error ocurred while saving Child ', {
+				enqueueSnackbar('Some error occurred while saving Child ', {
 					variant: 'error',
 					autoHideDuration: 5000,
 				});
 			}
 		} else {
 			setLoader(false);
-			enqueueSnackbar('Please fill mandatory details ', {
+			enqueueSnackbar('Please fill all mandatory details ', {
 				variant: 'error',
 				autoHideDuration: 5000,
 			});
