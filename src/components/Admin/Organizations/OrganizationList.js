@@ -90,7 +90,7 @@ export default function OrganizationList(props) {
 					enqueueSnackbar(`Problem while deleting Organization`, { variant: 'error', autoHideDuration: 5000 });
 				}
 			} catch (e) {
-				enqueueSnackbar(`Some error ocurred`, { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		setModalProps({ open: false, message: '' });
@@ -141,22 +141,22 @@ export default function OrganizationList(props) {
 					openDrawer={props.openDrawer}
 				/>
 			) : (
-					!loaderStatus &&
-					dataFound && (
-						<div className='inner-wrapper' id='custom-scroll'>
-							<div className='welcome-content'>
-								<div align='center'>
-									<OrgnizationImage />
-									<Typography variant='h2'>
-										Itaque earum rerum hic tenetur a sapiente delectus, <br />
-								ut aut reiciendis voluptatibus maiores alias.
-							</Typography>
-									<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
-								</div>
+				!loaderStatus &&
+				dataFound && (
+					<div className='inner-wrapper' id='custom-scroll'>
+						<div className='welcome-content'>
+							<div align='center'>
+								<OrgnizationImage />
+								<Typography variant='h2'>
+									Itaque earum rerum hic tenetur a sapiente delectus, <br />
+									ut aut reiciendis voluptatibus maiores alias.
+								</Typography>
+								<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
 							</div>
 						</div>
-					)
-				)}
+					</div>
+				)
+			)}
 			{modalProps.open && (
 				<AlertDialog
 					module='organization'

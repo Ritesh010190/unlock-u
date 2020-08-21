@@ -9,6 +9,7 @@ import {
 	DELETE_ORGANIZATION,
 	UPLOAD_LOGO,
 	GET_ALL_USERS,
+	EDIT_CHILD,
 } from '../config/api-url';
 
 export const getOrgListApi = (data) => getRequest(`${LIST_ORG}`, data);
@@ -16,6 +17,7 @@ export const addOrgAPI = (data) => postRequest(`${ADD_ORG}`, data);
 export const addParentAPI = (data) => postRequest(`${ADD_PARENT}`, data);
 export const getOrganizationAPI = (data) => getRequest(`${GET_ORGANIZATION}?${data}`, data);
 export const addChildAPI = (data) => postRequest(`${ADD_CHILD}`, data);
+export const updateChildAPI = (data) => putRequest(`${EDIT_CHILD}`, data);
 export const updateOrganizationAPI = (data) => putRequest(`${UPDATE_ORGANIZATION}`, data);
 export const deleteOrganizationAPI = (data) => deleteRequest(`${DELETE_ORGANIZATION}?${data}`, data);
 export const uploadLogoAPI = (data) => postRequest(`${UPLOAD_LOGO}`, data);

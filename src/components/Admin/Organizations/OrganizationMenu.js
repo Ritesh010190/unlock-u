@@ -26,7 +26,11 @@ export default function OrganizationMenu(props) {
 					<ClickAwayListener onClickAway={handleClose}>
 						<Paper>
 							<MenuList autoFocusItem={open} id='menu-list-grow'>
-								<MenuItem onClick={() => openOrgDrawer('editOrg', 'Edit Organization', currentOrg)}>Edit</MenuItem>
+								{currentOrg.parentId === 0 ? (
+									<MenuItem onClick={() => openOrgDrawer('editOrg', 'Edit Organization', currentOrg)}>Edit</MenuItem>
+								) : (
+									<MenuItem onClick={() => openOrgDrawer('editChild', 'Edit Child', currentOrg)}>Edit</MenuItem>
+								)}
 								{/** <MenuItem onClick={() => openOrgDrawer('addParent', 'Add Parent', currentOrg)}>Add Parent</MenuItem> **/}
 								<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>Add Child</MenuItem>
 								<MenuItem onClick={() => openOrgDrawer('addUser', 'Add User', currentOrg)}>Add User(s)</MenuItem>

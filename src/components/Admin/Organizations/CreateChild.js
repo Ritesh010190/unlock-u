@@ -1,33 +1,40 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import Select, { components } from 'react-select';
-import {
-	Button,
-	FormControl,
-	Drawer,
-	IconButton,
-	Typography,
-	TextField,
-	InputLabel,
-	Checkbox,
-	Input,
-	MenuItem,
-	ListItemText,
-} from '@material-ui/core';
+import Select from 'react-select';
+import { Button, FormControl, Drawer, IconButton, Typography, TextField, InputLabel } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 
+const customStyles = {
+	option: (provided, state) => ({
+		...provided,
+		borderBottom: '1px dotted pink',
+		color: state.isSelected ? 'red' : 'blue',
+		padding: 10,
+	}),
+	singleValue: (provided, state) => {
+		const opacity = state.isDisabled ? 0.5 : 1;
+		const transition = 'opacity 300ms';
+
+		return { ...provided, opacity, transition };
+	},
+};
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { currentItem, closeSlider, header, addChild, listUsersResult } = props;
+	const { currentItem, closeSlider, header, addChild, createType, getOrganization } = props;
+	console.log(currentItem);
 	const defaultValue = {
+		childOrganisationId: 0,
 		parentOrganisationId: currentItem.organisationId,
 		organisationName: currentItem.organisationName,
 		childOrganisationName: '',
 		description: '',
+		organisationHead: currentItem.organisationHead,
 		leaderId: 0,
+		logoImage: '',
+		logoName: '',
 		employeeList: [],
 		employeeCodes: [],
 	};
@@ -40,6 +47,47 @@ export default function CreateChild(props) {
 	useEffect(() => {
 		fetchUsers();
 	}, []);
+
+	useEffect(() => {
+		if (createType === 'editChild') {
+			setLoader(true);
+			const data = `organisationId=${currentItem.organisationId}`;
+			getOrganization(data)
+				.then((response) => {
+					setLoader(false);
+					if (response && response.data && response.data.entity) {
+						console.log(response.data.entity);
+						const resp = response.data.entity;
+						setOrgData({
+							childOrganisationId: resp.organisationId,
+							parentOrganisationId: resp.parentOrganisationId,
+							organisationName: resp.parentName,
+							childOrganisationName: resp.organisationName,
+							description: resp.description ? resp.description : '',
+							leaderId: resp.organisationLeader,
+							organisationHead: resp.leaderName,
+							logoImage: '',
+							employeeList: resp.employeeList
+								? resp.employeeList.map((item) => {
+										return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+								  })
+								: [],
+						});
+					}
+				})
+				.catch((error) => {
+					setLoader(false);
+					enqueueSnackbar(`Some Error occurred while getting organization `, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+					console.log(error);
+				});
+		}
+		return () => {
+			setOrgData({});
+		};
+	}, [createType]);
 
 	const fetchUsers = () => {
 		const data = `pageIndex=0&pageSize=999`;
@@ -78,10 +126,14 @@ export default function CreateChild(props) {
 					logoImage: '',
 					employeeList:
 						orgData.employeeList && orgData.employeeList.length > 0
-							? orgData.employeeList.map((item) => item.employeeId)
-							: [0],
+							? orgData.employeeList.map((item) => item.value)
+							: [],
 				};
-				const resp = await addChild(requestData);
+
+				if (createType === 'editChild') {
+					requestData.childOrganisationId = currentItem.organisationId;
+				}
+				const resp = await addChild(requestData, createType);
 				if (type === 1) {
 					setOrgData(defaultValue);
 				} else if (type === 2) {
@@ -99,28 +151,28 @@ export default function CreateChild(props) {
 							autoHideDuration: 5000,
 						});
 					} else {
-						enqueueSnackbar('Child added successfully', {
+						enqueueSnackbar(createType === 'editChild' ? 'Child updated successfully' : 'Child added successfully', {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
 					}
 				} else {
 					setLoader(false);
-					enqueueSnackbar('Error ocurred while adding Child ', {
+					enqueueSnackbar('Some error occurred while saving Child ', {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
 				}
 			} catch (e) {
 				setLoader(false);
-				enqueueSnackbar('Error ocurred while adding Child ', {
+				enqueueSnackbar('Some error occurred while saving Child ', {
 					variant: 'error',
 					autoHideDuration: 5000,
 				});
 			}
 		} else {
 			setLoader(false);
-			enqueueSnackbar('Please fill mandatory details ', {
+			enqueueSnackbar('Please fill all mandatory details ', {
 				variant: 'error',
 				autoHideDuration: 5000,
 			});
@@ -169,6 +221,8 @@ export default function CreateChild(props) {
 		}
 		setModalOpen(false);
 	};
+
+	const onChange = (selectedOptions) => setOrgData({ ...orgData, employeeList: selectedOptions });
 
 	return (
 		<Fragment>
@@ -228,7 +282,12 @@ export default function CreateChild(props) {
 										<InputLabel shrink htmlFor='obj-cycle'>
 											Leader
 										</InputLabel>
-										<GlobalSearch onSelectedUser={onSelectedUser} {...props} module='feedback' />
+										<GlobalSearch
+											onSelectedUser={onSelectedUser}
+											{...props}
+											module='feedback'
+											defaultValue={createType === 'editChild' ? orgData.leaderId : ''}
+										/>
 									</FormControl>
 									<div className='users-fields'>
 										<FormControl variant='outlined' style={{ width: '100%' }}>
@@ -237,18 +296,32 @@ export default function CreateChild(props) {
 												isMulti
 												closeMenuOnSelect={false}
 												options={userList}
+												value={orgData.employeeList}
 												placeholder={'Select from the list'}
+												onChange={onChange}
+												styles={customStyles}
 											/>
 										</FormControl>
 									</div>
-									<div className='okr-form-action'>
-										<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-											{'Save & Add Another'}
-										</Button>
-										<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-											{'Save & Exit'}
-										</Button>
-									</div>
+									{createType === 'editChild' ? (
+										<div class='okr-form-action'>
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+												{'Save & Exit'}
+											</Button>
+											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+												{'Cancel'}
+											</Button>
+										</div>
+									) : (
+										<div class='okr-form-action'>
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+												{'Save & Add Another'}
+											</Button>
+											<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+												{'Save & Exit'}
+											</Button>
+										</div>
+									)}
 								</form>
 							</div>
 						</div>
