@@ -15,7 +15,7 @@ export default function Contributors(props) {
 					okr && [
 						okr.imagePath ? (
 							<Avatar
-								alt={`${okr.firstName} okr.lastName`}
+								alt={`${okr.firstName} ${okr.lastName}`}
 								src={okr.imagePath ? okr.imagePath : ''}
 								className='contributor-owner'
 								key={`${createUUID()}`}

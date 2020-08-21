@@ -18,12 +18,13 @@ const UpdateProfile = ({
 	twitter,
 	linkedIn,
 	roleName: role,
+	imagePath,
 }) => {
 	return (
 		<div className='update-profile-wrapper'>
 			<form>
 				<div>
-					<Avatar className='profile-avatar' alt={`${lastName} ${firstName}`} src=''>
+					<Avatar src={imagePath ? imagePath : ''} className='profile-avatar' alt={`${lastName} ${firstName}`} src=''>
 						{getUserInitials(lastName, firstName)}
 					</Avatar>
 				</div>
@@ -169,6 +170,7 @@ UpdateProfile.defaultProps = {
 	email: '',
 	designation: '',
 	role: '',
+	imagePath: '',
 };
 
 UpdateProfile.propTypes = {
@@ -184,6 +186,7 @@ UpdateProfile.propTypes = {
 	skype: PropTypes.string.isRequired,
 	twitter: PropTypes.string.isRequired,
 	linkedIn: PropTypes.string.isRequired,
+	imagePath: PropTypes.string,
 };
 
 export default UpdateProfile;
