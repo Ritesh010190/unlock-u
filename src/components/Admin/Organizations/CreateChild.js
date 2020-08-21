@@ -1,4 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
+import Select, { components } from 'react-select';
 import {
 	Button,
 	FormControl,
@@ -8,7 +9,6 @@ import {
 	TextField,
 	InputLabel,
 	Checkbox,
-	Select,
 	Input,
 	MenuItem,
 	ListItemText,
@@ -46,8 +46,19 @@ export default function CreateChild(props) {
 		props
 			.getAllUsers(data)
 			.then((response) => {
-				if (response && response.data && response.data.entity && response.data.entity.records) {
-					setUserList(response.data.entity.records);
+				if (
+					response &&
+					response.data &&
+					response.data.entity &&
+					response.data.entity.records &&
+					response.data.entity.records.length > 0
+				) {
+					const { records } = response.data.entity;
+					const activeUser = records.filter((user) => user.isActive);
+					const updatedList = activeUser.map((item) => {
+						return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+					});
+					setUserList(updatedList);
 				}
 			})
 			.catch((error) => {
@@ -143,19 +154,15 @@ export default function CreateChild(props) {
 		}
 	};
 
-	const renderUserList = () => {
-		const records = userList;
-
-		const activeUser = records ? records.filter((user) => user.isActive) : [];
+	const RenderUserList = (props) => {
+		console.log(props, '------------------>');
 		return (
-			activeUser &&
-			activeUser.length > 0 &&
-			activeUser.map((item) => (
-				<MenuItem key={item.employeeId} value={item}>
-					<Checkbox checked={orgData.employeeList.indexOf(item) > -1} />
-					<ListItemText primary={`${item.firstName} ${item.lastName}`} />
-				</MenuItem>
-			))
+			<components.Option {...props}>
+				<Checkbox />
+				<ListItemText primary={props.data.label} />
+				{props.data.label}
+				<Checkbox />
+			</components.Option>
 		);
 	};
 
@@ -235,31 +242,18 @@ export default function CreateChild(props) {
 										</InputLabel>
 										<GlobalSearch onSelectedUser={onSelectedUser} {...props} module='feedback' />
 									</FormControl>
-									<div class="users-fields">
+									<div className='users-fields'>
 										<FormControl variant='outlined' style={{ width: '100%' }}>
 											<InputLabel id='add-user-label'>Add User(s)</InputLabel>
 											<Select
-												labelId='add-user-label'
-												id='add-user-checkbox'
-												multiple
-												value={orgData.employeeList}
-												onChange={(e) => handleChange(e, 'employeeList')}
-												input={<Input />}
-												placeholder={'Select from list'}
-												renderValue={(selected) =>
-													selected &&
-													selected.length &&
-													selected.map((item) => `${item.firstName} ${item.lastName}`).join(', ')
-												}
-												MenuProps={{
-													PopoverClasses: { paper: 'okr-drawer-dropdown' },
-												}}
-											>
-												{renderUserList()}
-											</Select>
+												isMulti
+												options={userList}
+												components={{ RenderUserList }}
+												placeholder={'Select from the list'}
+											/>
 										</FormControl>
 									</div>
-									<div class='okr-form-action'>
+									<div className='okr-form-action'>
 										<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
 											{'Save & Add Another'}
 										</Button>
