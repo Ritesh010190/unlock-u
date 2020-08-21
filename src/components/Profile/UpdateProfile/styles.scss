@@ -84,3 +84,21 @@
         justify-content: space-evenly;
     }
 }
+
+.underlined-text {
+    cursor: pointer;
+    text-decoration: underline $color1;
+    color: $color1;
+}
+
+.details-wrapper {
+    display: flex;
+    align-items: center;
+    // justify-content: space-between;
+}
+
+.edit-details-wrapper {
+    display: flex;
+    align-items: center;
+    margin-left: 50px;
+}

@@ -5,6 +5,7 @@ import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import { SkypeIcon } from '../../../config/svg/SkypeIcon';
 import { LinkedInIcon } from '../../../config/svg/LinkedInIcon';
+import { Pencil } from '../../../config/svg/Pencil';
 import './styles.scss';
 
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
@@ -121,10 +122,14 @@ const UpdateProfile = ({
 						/>
 					</div>
 				</div>
-				<div className='title-wrapper'>
+				<div className='details-wrapper'>
 					<Typography className='title' variant='h3'>
 						Contact Details
 					</Typography>
+					<div className='edit-details-wrapper'>
+						<Pencil />
+						<span className='underlined-text'>Edit Deatils</span>
+					</div>
 				</div>
 				<div className='update-profile-details'>
 					<div>
