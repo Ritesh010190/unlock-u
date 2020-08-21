@@ -3,7 +3,13 @@
     .global-head-action{
         justify-content: flex-end;
     }
-    .user-head-actions{
+    .user-head-action{
+        .download-btn{
+            text-indent: -9999px;
+            background: #fff url(../images/download-icon.svg) center no-repeat;
+        }
+    }
+    .user-list-actions{
         display:flex;
         margin:1.5em 0 0.75em;
         button{
