@@ -49,14 +49,16 @@
                     @include flex;
                     justify-content: flex-end;
                     button{
-                        padding:0.5em;
+                        padding:0.25em;
                     }
                 }
                 .MuiCardActions-root{
                     justify-content: flex-end;
                     padding: 0;
                     .MuiIconButton-root{
-                        padding: 0.5em;
+                        padding: 0.25em;
+                        width: 1.5em;
+                        height: 1.5em;
                     }
                 }
             }
