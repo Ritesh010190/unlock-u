@@ -1,6 +1,7 @@
 import React, { Fragment, useRef, useEffect, useState } from 'react';
 import { Button, Typography, InputBase, List, ListItem, Link } from '@material-ui/core';
 import { DownloadIcon, SearchIcon, AddIconWhite, CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { ArrowIcon, DownArrowIcon } from '../../../config/svg/globalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
 import { DeleteIconWhite, LockIcon, EditIcon } from '../../../config/svg/UserSvg';
@@ -40,7 +41,7 @@ export default function MyUserHead(props) {
 	};
 
 	/*============ Download User List ================*/
-	const className = 'download-icon',
+	const className = 'download-btn',
 		filename = 'UserList',
 		fields = {
 			"firstName": "First Name",
@@ -69,9 +70,9 @@ export default function MyUserHead(props) {
 						<div className='global-head-title'>
 							<Typography variant='h2'>Users</Typography>
 						</div>
-						<div className='user-head-actions'>
+						<div className='user-list-actions'>
 							<div className="user-action-dropdown">
-								<Button className="edit-icon"><EditIcon /></Button>
+								<Button className="edit-icon"><EditIcon /><ArrowIcon /></Button>
 							</div>
 							<div className="user-lock">
 								<Button className="user-lock-btn"><LockIcon /></Button>
@@ -97,19 +98,17 @@ export default function MyUserHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						<Button className='download-btn' color='primary'>
-							{/* <DownloadIcon />   onClick={(e) => deleteSelectedUser()} */}
-							{ userList && userList.length > 0 &&
-								<JsonToExcel
-									data={userList}
-									className={className}
-									filename={filename}
-									fields={fields}
-									style={style}
-									text={text}
-								/>
-							}
-						</Button>
+						{/* <DownloadIcon />   onClick={(e) => deleteSelectedUser()} */}
+						{userList && userList.length > 0 &&
+							<JsonToExcel
+								data={userList}
+								className={className}
+								filename={filename}
+								fields={fields}
+								style={style}
+								text={text}
+							/>
+						}
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 							<AddIconWhite />
 						</Button>
