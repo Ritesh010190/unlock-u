@@ -64,6 +64,7 @@ function LoginError() {
                                     id="standard-adornment-password"
                                     type={values.showPassword ? 'text' : 'password'}
                                     value={values.password}
+                                    className='error'
                                     onChange={handleChange('password')}
                                     endAdornment={
                                     <InputAdornment position="end">

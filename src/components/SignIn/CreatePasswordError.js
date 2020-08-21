@@ -70,7 +70,7 @@ function CreatePasswordError() {
                                     id="standard-adornment-retype-password"
                                     type={values.rePassword ? 'text' : 'password'}
                                     value={values.repassword}
-                                    onChange={handleChange('password')}
+                                    onChange={handleChange('repassword')}
                                     placeholder='Retype Password'
                                     className='reset-pass error'
                                     endAdornment={

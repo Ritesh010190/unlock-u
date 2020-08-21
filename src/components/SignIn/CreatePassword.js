@@ -27,8 +27,14 @@ function CreatePassword() {
       const handleClickShowPassword = () => {
         setValues({ ...values, showPassword: !values.showPassword });
       };
+      const handleClickShowRePassword = () => {
+        setValues({ ...values, showPassword: !values.showPassword });
+      };
     
       const handleMouseDownPassword = (event) => {
+        event.preventDefault();
+      };
+      const handleMouseDownRePassword = (event) => {
         event.preventDefault();
       };
 
@@ -72,15 +78,15 @@ function CreatePassword() {
                                     id="standard-adornment-retype-password"
                                     type={values.rePassword ? 'text' : 'password'}
                                     value={values.repassword}
-                                    onChange={handleChange('password')}
+                                    onChange={handleChange('repassword')}
                                     placeholder='Retype Password'
                                     className='reset-pass'
                                     endAdornment={
                                     <InputAdornment position="end">
                                         <IconButton
                                         aria-label="toggle password visibility"
-                                        onClick={handleClickShowPassword}
-                                        onMouseDown={handleMouseDownPassword}
+                                        onClick={handleClickShowRePassword}
+                                        onMouseDown={handleMouseDownRePassword}
                                         >
                                         {values.rePassword ? <img src={Visibility} /> : <img src={VisibilityOff} />}
                                         </IconButton>
