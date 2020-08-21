@@ -59,7 +59,7 @@
         .MuiChip-root {
             background: rgba(243, 243, 243, 0.6);
         }
-        
+
         :first-child { 
             margin-right: 5px;
         }
@@ -67,5 +67,12 @@
         :last-child {
             margin-left: 5px;
         }
+    }
+
+    .update-profile-form {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
     }
 }

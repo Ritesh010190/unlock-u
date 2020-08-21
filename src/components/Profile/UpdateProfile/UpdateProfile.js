@@ -23,7 +23,7 @@ const UpdateProfile = ({
 }) => {
 	return (
 		<div className='update-profile-wrapper'>
-			<form>
+			<form className='update-profile-form'>
 				<div className='user-info'>
 					<div>
 						<Avatar src={imagePath ? imagePath : ''} className='profile-avatar' alt={`${firstName} ${lastName}`}>
