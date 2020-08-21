@@ -13,6 +13,7 @@ export default function MyUserHead(props) {
 		drawer,
 		userDetail,
 		deleteSelectedUser,
+		lockSelectedUser,
 		organizationList,
 		roleList,
 		searchTextArray,
@@ -21,8 +22,7 @@ export default function MyUserHead(props) {
 		userList
 	} = props;
 
-	console.log(userList);
-
+	/*=========== Search User ==============*/
 	const [activeInput, setActiveInput] = useState(false);
 	const handleSearchIcon = () => {
 		let newState = activeInput ? false : true;
@@ -38,6 +38,7 @@ export default function MyUserHead(props) {
 			setSearchValue('');
 		}
 	};
+	/*=========== Search User end ==============*/
 
 	/*============ Download User List ================*/
 	const className = 'download-icon',
@@ -74,10 +75,10 @@ export default function MyUserHead(props) {
 								<Button className="edit-icon"><EditIcon /></Button>
 							</div>
 							<div className="user-lock">
-								<Button className="user-lock-btn"><LockIcon /></Button>
+								<Button className="user-lock-btn" onClick={(e) => lockSelectedUser()}><LockIcon /></Button>
 							</div>
 							<div className="user-delete">
-								<Button className="delete-btn"><DeleteIconWhite /></Button>
+								<Button className="delete-btn" onClick={(e) => deleteSelectedUser()}><DeleteIconWhite /></Button>
 							</div>
 						</div>
 					</Fragment>
@@ -98,7 +99,7 @@ export default function MyUserHead(props) {
 							/>
 						</div>
 						<Button className='download-btn' color='primary'>
-							{/* <DownloadIcon />   onClick={(e) => deleteSelectedUser()} */}
+							{/* <DownloadIcon />  */}
 							{ userList && userList.length > 0 &&
 								<JsonToExcel
 									data={userList}

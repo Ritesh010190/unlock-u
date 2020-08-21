@@ -7,6 +7,10 @@ import {
 	editUsers,
 	updateStatus,
 	deleteUsers,
+	lockUsers,
+	changeUsersRole,
+	changeUsersReportingTo,
+	changeUsersOrganization,
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -55,6 +59,10 @@ const mapDispatchToProps = (dispatch) =>
 			updateStatus,
 			getUserById,
 			deleteUsers,
+			lockUsers,
+			changeUsersRole,
+			changeUsersReportingTo,
+			changeUsersOrganization,
 		},
 		dispatch
 	);
