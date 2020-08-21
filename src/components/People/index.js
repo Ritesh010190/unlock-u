@@ -23,6 +23,7 @@ export default function People(props) {
 			getPeopleViewList(data);
 		}
 		return () => {
+			setCreateData({});
 			// removeLocalStorageItem('currentUser');
 		};
 	}, []);
@@ -57,7 +58,6 @@ export default function People(props) {
 			parent: peopleData.peopleAlignmentResponse.filter((item) => item.alignLevel === 0),
 			children: [...result],
 		};
-
 		return currentUser;
 	};
 
