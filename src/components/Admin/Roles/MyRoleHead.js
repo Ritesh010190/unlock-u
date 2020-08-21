@@ -40,7 +40,7 @@ export default function MyRoleHead(props) {
 			padding: "5px"
 		},
 		data = roleList,
-		text = "DownloadIcon";
+		text = "";
 	/*============ Download User List End ============*/
 	return (
 		<Fragment>
