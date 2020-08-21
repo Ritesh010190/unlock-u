@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
+import { SkypeIcon } from '../../../config/svg/SkypeIcon';
+import { LinkedInIcon } from '../../../config/svg/LinkedInIcon';
 import './styles.scss';
 
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
@@ -154,6 +156,13 @@ const UpdateProfile = ({
 							InputLabelProps={{
 								shrink: true,
 							}}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<SkypeIcon />
+									</InputAdornment>
+								),
+							}}
 							placeholder='Paste your Skype login here'
 							label='Skype'
 							defaultValue={skype}
@@ -178,6 +187,13 @@ const UpdateProfile = ({
 						<TextField
 							InputLabelProps={{
 								shrink: true,
+							}}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<LinkedInIcon />
+									</InputAdornment>
+								),
 							}}
 							placeholder='Paste your URL here'
 							label='LinkedIn'
