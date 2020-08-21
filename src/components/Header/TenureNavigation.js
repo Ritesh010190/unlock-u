@@ -99,7 +99,7 @@ export default function TenureNavigation(props) {
 				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
 					if (resp.status === 200) {
 						try {
-							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+							if (resp.data.entity && resp.data.entity) {
 								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
