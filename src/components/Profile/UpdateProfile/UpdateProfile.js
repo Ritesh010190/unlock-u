@@ -1,6 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { TextField, Typography, Button, Avatar, Chip } from '@material-ui/core';
+import { TextField, Typography, Button, Avatar, Chip, InputAdornment } from '@material-ui/core';
+import { DeskPhone } from '../../../config/svg/DeskPhone';
+import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import './styles.scss';
 
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
@@ -135,6 +137,13 @@ const UpdateProfile = ({
 							InputLabelProps={{
 								shrink: true,
 							}}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<DeskPhone />
+									</InputAdornment>
+								),
+							}}
 							placeholder='Add your number'
 							label='Desk Phone'
 							defaultValue={deskPhone}
@@ -152,6 +161,13 @@ const UpdateProfile = ({
 						<TextField
 							InputLabelProps={{
 								shrink: true,
+							}}
+							InputProps={{
+								startAdornment: (
+									<InputAdornment position='start'>
+										<TwitterIcon />
+									</InputAdornment>
+								),
 							}}
 							placeholder='Paste your URL here'
 							label='Twitter'

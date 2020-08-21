@@ -16,6 +16,10 @@
     .MuiTab-root {
         text-transform: none;
     }
+
+    .reset-button {
+        margin-left: 20px;
+    }
 }
 
 .okr-drawer {
@@ -25,6 +29,7 @@
 .drawer-content.MuiPaper-root {
     height: 100%;
     padding: 20px 15%;
+    overflow: scroll;
 }
 
 .title-wrapper {
@@ -46,4 +51,5 @@
     border: none;
     text-decoration: underline $color1;
     color: $color1;
+    margin-left: 20px;
 }
