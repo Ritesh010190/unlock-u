@@ -126,7 +126,7 @@ export default function AlignmentMap(props) {
 			getAlignmentData();
 		}
 		return () => {
-			removeLocalStorageItem('currentUser');
+			// removeLocalStorageItem('currentUser');
 			resetAlignment();
 		};
 	}, [history.location]);
