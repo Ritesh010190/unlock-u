@@ -10,9 +10,24 @@ import AlertDialog from '../../Common/Dialog';
 const customStyles = {
 	option: (provided, state) => ({
 		...provided,
-		borderBottom: '1px dotted pink',
-		color: state.isSelected ? 'red' : 'blue',
+		borderBottom: '1px solid rgba(161, 171, 185, 0.2)',
 		padding: 10,
+	}),
+	control: () => ({
+		// none of react-select's styles are passed to <Control />
+		display: 'flex',
+		flex: 1,
+		width: '100%',
+		borderTop: 'none',
+		borderLeft: 'none',
+		borderRight: 'none',
+		borderBottom: '1px solid rgba(161, 171, 185, 0.2)',
+	}),
+	menu: () => ({
+		margin: 0,
+		background: '#FFFFFF',
+		borderRadius: '6px',
+		boxShadow: '0px 4px 12px rgba(174, 174, 174, 0.2)',
 	}),
 	singleValue: (provided, state) => {
 		const opacity = state.isDisabled ? 0.5 : 1;
@@ -20,6 +35,9 @@ const customStyles = {
 
 		return { ...provided, opacity, transition };
 	},
+	indicatorSeparator: () => ({
+		display: 'none',
+	}),
 };
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
