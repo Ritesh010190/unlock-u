@@ -56,6 +56,10 @@
     }
 
     .chip-wrapper {
+        .MuiChip-root {
+            background: rgba(243, 243, 243, 0.6);
+        }
+        
         :first-child { 
             margin-right: 5px;
         }
