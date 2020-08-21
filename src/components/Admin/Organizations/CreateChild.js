@@ -154,18 +154,6 @@ export default function CreateChild(props) {
 		}
 	};
 
-	const RenderUserList = (props) => {
-		console.log(props, '------------------>');
-		return (
-			<components.MenuList {...props}>
-				<components.Menu {...props}>
-					<Checkbox />
-					<ListItemText primary={props.children} />
-				</components.Menu>
-			</components.MenuList>
-		);
-	};
-
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(orgData) !== JSON.stringify(defaultValue)) {
 			setModalOpen(true);
@@ -180,19 +168,6 @@ export default function CreateChild(props) {
 			closeSlider();
 		}
 		setModalOpen(false);
-	};
-
-	const Option = (props) => {
-		console.log(props);
-		return (
-			<div>
-				{' '}
-				<components.Option {...props}>
-					{' '}
-					<Checkbox type='checkbox' checked={props.isSelected} onChange={() => null} /> <label>{props.label}</label>{' '}
-				</components.Option>{' '}
-			</div>
-		);
 	};
 
 	return (
@@ -262,7 +237,6 @@ export default function CreateChild(props) {
 												isMulti
 												closeMenuOnSelect={false}
 												options={userList}
-												components={{ Option }}
 												placeholder={'Select from the list'}
 											/>
 										</FormControl>
