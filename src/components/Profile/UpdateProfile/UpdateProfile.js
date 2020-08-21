@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { TextField, Typography, Button, Avatar } from '@material-ui/core';
+import { TextField, Typography, Button, Avatar, Chip } from '@material-ui/core';
 import './styles.scss';
 
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
@@ -19,14 +19,31 @@ const UpdateProfile = ({
 	linkedIn,
 	roleName: role,
 	imagePath,
+	organisationName,
 }) => {
 	return (
 		<div className='update-profile-wrapper'>
 			<form>
-				<div>
-					<Avatar src={imagePath ? imagePath : ''} className='profile-avatar' alt={`${lastName} ${firstName}`} src=''>
-						{getUserInitials(lastName, firstName)}
-					</Avatar>
+				<div className='user-info'>
+					<div>
+						<Avatar src={imagePath ? imagePath : ''} className='profile-avatar' alt={`${firstName} ${lastName}`}>
+							{imagePath ? '' : getUserInitials(lastName, firstName)}
+						</Avatar>
+					</div>
+					<div className='user-description'>
+						<Typography className='title' variant='h3'>
+							{`${firstName} ${lastName}`}
+						</Typography>
+						<Typography
+							className='user-role-subtitle'
+							variant='subtitle1'
+						>{`${designation} | ${organisationName}`}</Typography>
+						<div className='chip-wrapper'>
+							<Chip label='72% Score' />
+							<Chip label='5 Objectives' />
+							<Chip label='14 Key Results' />
+						</div>
+					</div>
 				</div>
 				<div className='title-wrapper'>
 					<Typography className='title' variant='h3'>
@@ -171,6 +188,7 @@ UpdateProfile.defaultProps = {
 	designation: '',
 	role: '',
 	imagePath: '',
+	organisationName: '',
 };
 
 UpdateProfile.propTypes = {
@@ -187,6 +205,7 @@ UpdateProfile.propTypes = {
 	twitter: PropTypes.string.isRequired,
 	linkedIn: PropTypes.string.isRequired,
 	imagePath: PropTypes.string,
+	organisationName: PropTypes.string,
 };
 
 export default UpdateProfile;
