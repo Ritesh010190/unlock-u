@@ -28,7 +28,7 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = (users = [], pi, ps) => {
-		pi = (pi > 1) ? (pi - 1) : 0;
+		pi = (pi > 0) ? pi : 1;
 		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
 	}
 
@@ -36,8 +36,7 @@ export default function Users(props) {
 	const anchorRef = useRef(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
-		createUser: false,
-		editUser: false,
+		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
 	});
 
 	const open = Boolean(anchorEl);
@@ -58,21 +57,29 @@ export default function Users(props) {
 	const handleDrawerClose = (e, status, type = 0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
-				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.createUser) {
-				enqueueSnackbar('User Created successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User created successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeRole) {
+				enqueueSnackbar('User(s) role upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeOrg) {
+				enqueueSnackbar('User(s) organization upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeReportingTo) {
+				enqueueSnackbar('User(s) Reporting To upadated successfully', { variant: 'success', autoHideDuration: 3000 });
 			}
+
 			fetchUsers([], pageIndex, pageSize);
 			props.updateStatus();
 		}
 
 		if (type !== 1) {
 			setDrawer({
-				createUser: false,
-				editUser: false,
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
 			});
-			setSearchTextArray([]);
 		}
+		setSearchTextArray([]);
+		setCheckedUserId([]);
+		setCheckedAll(false);
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {
@@ -86,16 +93,26 @@ export default function Users(props) {
 		closePopup();
 		if (type === 'createUser') {
 			setDrawer({
-				createUser: true,
-				editUser: false,
+				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
 			});
 		} else if (type === 'editUser') {
 			setUserDetail(userDetail);
 			setDrawer({
-				createUser: false,
-				editUser: true,
+				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false
 			});
-		}
+		} else if (type === 'changeRole') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false,
+			});
+		}  else if (type === 'changeOrg') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false,
+			});
+		}  else if (type === 'changeReportingTo') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true,
+			});
+		} 
 	};
 
 	const [organizationList, setOrganizationList] = useState({});
@@ -111,38 +128,44 @@ export default function Users(props) {
 	}
 
 	/***** ==========  Pagination =========== *****/
-	const [pageIndex, setPage] = useState(1);
+	const [pageIndex, setPageIndex] = useState(1);
 	const [pageSize, setPageSize] = useState(10);
 	const handleChangePage = (event, newPage) => {
+		setCheckedAll(false);
 		newPage = newPage + 1;
-		setPage(newPage);
+		setPageIndex(newPage);
 		fetchUsers(searchTextArray, newPage, pageSize);
 	};
 
 	const handleChangeRowsPerPage = async (event) => {
+		setCheckedAll(false);
 		let pSize = event.target.value;
 		setPageSize(pSize);
-		setPage(0);
-		fetchUsers(searchTextArray, pageIndex, pSize);
+		setPageIndex(1);
+		fetchUsers(searchTextArray, 1, pSize);
 	};
 	/***** ==========  Pagination end =========== *****/
 
 	/***** ==========  Searching =========== *****/
 	const [searchTextArray, setSearchTextArray] = useState([]);
 	const handleSearch = (value) => {
+		setCheckedAll(false);
 		const updatedValue = [...searchTextArray, value];
-		setPage(1);
+		setPageIndex(1);
 		setSearchTextArray(updatedValue)
-		fetchUsers(updatedValue, pageIndex, pageSize);
+		fetchUsers(updatedValue, 1, pageSize);
 	};
 	const clearSearch = (searchText) => {
+		setCheckedAll(false);
 		if (searchText === 'all') {
+			setPageIndex(1);
 			setSearchTextArray([]);
-			fetchUsers([], pageIndex, pageSize);
+			fetchUsers([], 1, pageSize);
 		} else {
 			const newArray = searchTextArray.filter((item) => item !== searchText);
+			setPageIndex(1);
 			setSearchTextArray(newArray);
-			fetchUsers(newArray, pageIndex, pageSize);
+			fetchUsers(newArray, 1, pageSize);
 		}
 	}
 	/***** ==========  Searching end =========== *****/
@@ -160,7 +183,9 @@ export default function Users(props) {
 	const [checkedUserId, setCheckedUserId] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, userId) => {
-		if (e.target.checked) {
+		if (loginUser && loginUser.employeeId === userId) {
+			setModalProps({ open: true, message: 'As a user cannot make changes to your profile, please visit Edit option to make the changes' });
+		} else if (e.target.checked) {
 			setCheckedUserId([...checkedUserId, userId]);
 		} else {
 			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
@@ -170,13 +195,40 @@ export default function Users(props) {
 	const handleAllChecked = (e) => {
 		if (e.target.checked) {
 			setCheckedAll(true);
+			//======= filter Already selected userId
+			const newUserList = userList.filter((user) => {
+				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+					return true;
+				} else {
+					return false;
+				}
+			})
+			//====== get all userId in the page
+			let newList = newUserList.map((user) => {
+				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+					return user.employeeId;
+				}
+			})
+			newList = newList.concat(checkedUserId);
+			setCheckedUserId(newList);
 		} else {
 			setCheckedAll(false);
 			setCheckedUserId([]);
 		}
 	}
-	const isChecked = (userId) => {
-		return checkedUserId.find((item) => item === userId);
+
+	const checkUserSelected  = async (e, type) => {
+		if (checkedUserId.length > 0) {
+			if (type === 'lockMultipleUser') {
+				lockSelectedUser();
+			} else if (type === 'deleteUser') {
+				deleteSelectedUser();
+			} else {
+				openDrawer(e, type);
+			}
+		} else {
+			setModalProps({ open: true, message: 'Select Users' });
+		}
 	}
 	const deleteSelectedUser = async () => {
 		if (checkedUserId.length > 0) {
@@ -185,10 +237,23 @@ export default function Users(props) {
 				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
 				setCheckedUserId([]);
-				fetchUsers(searchTextArray, pageIndex, pageSize);
+				fetchUsers(searchTextArray, 1, pageSize);
 			}
 		} else {
-			alert('select User')
+			setModalProps({ open: true, message: 'Select Users' });
+		}
+	}
+	const lockSelectedUser = async () => {
+		if (checkedUserId.length > 0) {
+			// const response = await props.lockUsers(checkedUserId);
+			// if (response.data.status === 200) {
+				enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUserId([]);
+				fetchUsers(searchTextArray, 1, pageSize);
+			// }
+		} else {
+			setModalProps({ open: true, message: 'Select Users' });
 		}
 	}
 	/*========= Select User with checkbox End ========*/
@@ -206,7 +271,9 @@ export default function Users(props) {
 				userDetail={userDetail}
 				organizationList={organizationList}
 				roleList={props.listMasterDataResult.roleMasterDetails}
-				deleteSelectedUser={deleteSelectedUser}
+				userList={props.listUsersResult.records}
+				checkUserSelected={checkUserSelected}
+				checkedUserId={checkedUserId}
 				{...props}
 			/>
 
@@ -249,21 +316,22 @@ export default function Users(props) {
 					<div className='my-goal-content-area'>
 
 						{userList && userList.map((user) => (
-							<div className='user-listing-content'>
+							<div key={`userList${user.employeeId}`} className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										{loginUser && loginUser.employeeId !== user.employeeId &&
-											<FormControlLabel
-												control={
-													<Checkbox
-														id={`userChk${user.userId}`}
-														checked={isChecked(user.userId)}
-														onChange={(e) => handleChecked(e, user.employeeId)}
-													/>
-												}
-												label=''
-											/>
-										}
+
+										<FormControlLabel
+											control={
+												<Checkbox
+													// disabled={loginUser && loginUser.employeeId === user.employeeId}
+													id={`userChk${user.employeeId}`}
+													checked={typeof(checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
+													onChange={(e) => handleChecked(e, user.employeeId)}
+													value={user.employeeId}
+												/>
+											}
+											label=''
+										/>
 										<div className="user-details">
 											{user && user.imagePath && user.imagePath.trim() !== '' ? (
 												<Avatar src={user.imagePath} />
@@ -275,7 +343,7 @@ export default function Users(props) {
 											<div>
 												<Typography>{user.firstName} {user.lastName}</Typography>
 												<Typography variant="body2">{user.designation}</Typography>
-												<Typography variant="span">{user.emailId}</Typography>
+												<Typography variant="body2">{user.emailId}</Typography>
 											</div>
 										</div>
 									</ListItem>
@@ -334,7 +402,8 @@ export default function Users(props) {
 
 			{modalProps.open && (
 				<AlertDialog
-					module='myGoal'
+					module='user'
+					isCancel={true}
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}

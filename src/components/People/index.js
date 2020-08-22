@@ -5,26 +5,32 @@ import MainHead from './MainHead';
 import PeopleView from './PeopleView';
 import Chart from '../Chart/People';
 import '../../styles/people.scss';
+import { Typography } from '@material-ui/core';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [createData, setCreateData] = useState([]);
+	const [isLoading, setIsLoading] = useState(true);
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const orgchart = useRef();
 	const ref = React.createRef();
 
 	useEffect(() => {
 		//
-		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}`;
-		getPeopleViewList(data);
+		if (cycleId !== 0) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}`;
+			getPeopleViewList(data);
+		}
 		return () => {
+			setCreateData({});
 			// removeLocalStorageItem('currentUser');
 		};
 	}, []);
 
 	useEffect(() => {
 		if (peopleViewResult && peopleViewResult.employeeId) {
+			setIsLoading(false);
 			const currentUser = drawRelationShip(peopleViewResult);
 			setCreateData({ ...currentUser });
 		}
@@ -52,36 +58,41 @@ export default function People(props) {
 			parent: peopleData.peopleAlignmentResponse.filter((item) => item.alignLevel === 0),
 			children: [...result],
 		};
-
 		return currentUser;
 	};
 
 	return (
 		<Fragment>
-			<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
-			<div className='people-inner-wrapper'>
-				<div className='people-map-area' ref={ref}>
-					{/* <div className='people-top-text'>
+			{!isLoading && (
+				<Fragment>
+					<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
+					<div className='people-map-area' ref={ref}>
+						{/* <div className='people-top-text'>
 						<Typography>
 							The people you are contributing to and all the people who are contributing to your Objectives
 						</Typography>
 					</div> */}
-					{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
-						<div className='people-map'>
-							<Chart
-								ref={orgchart}
-								datasource={createData}
-								multipleSelect={false}
-								NodeTemplate={PeopleView}
-								isChildrenCollapsed={false}
-								pan={true}
-								zoom={true}
-								{...props}
-							/>
+						{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
+							<div className='people-map'>
+								<Chart
+									ref={orgchart}
+									datasource={createData}
+									multipleSelect={false}
+									NodeTemplate={PeopleView}
+									isChildrenCollapsed={false}
+									pan={true}
+									zoom={true}
+									{...props}
+								/>
+							</div>
+						)}
+						<div className="scroll-drag-info">
+							<Typography variant="body2">Scroll to zoom In/Out</Typography>
+							<Typography variant="body2">Drag to move view Left/Right</Typography>
 						</div>
-					)}
-				</div>
-			</div>
+					</div>
+				</Fragment>
+			)}
 		</Fragment>
 	);
 }

@@ -12,9 +12,10 @@ import {
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
+import { JsonToExcel } from 'react-json-excel';
 
 export default function MyRoleHead(props) {
-	const { openDrawer, handleDrawerClose, drawer, handleSearch } = props;
+	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;
 
 	const [searchValue, setSearchValue] = useState('');
 	const handleChange = (e) => {
@@ -26,6 +27,21 @@ export default function MyRoleHead(props) {
 			setSearchValue('');
 		}
 	};
+	/*============ Download User List ================*/
+	const className = 'download-btn',
+		filename = 'RoleList',
+		fields = {
+			"roleName": "Role Name",
+			"roleDescription": "Role Description",
+			"status": "Status",
+			"totalAssignedUsers": "Total Assigned Users",
+		},
+		style = {
+			padding: "5px"
+		},
+		data = roleList,
+		text = "";
+	/*============ Download User List End ============*/
 	return (
 		<Fragment>
 			<div className="global-header">
@@ -43,7 +59,7 @@ export default function MyRoleHead(props) {
 				<div className='global-head-action'>
 					<div className="search-btn">
 						<div className="search-icon">
-							<SearchIcon/>
+							<SearchIcon />
 						</div>
 						<InputBase
 							placeholder="Search…"
@@ -53,9 +69,16 @@ export default function MyRoleHead(props) {
 							inputProps={{ 'aria-label': 'search' }}
 						/>
 					</div>
-					<Button className='download-btn' color='primary'>
-						<DownloadIcon />
-					</Button>
+					{roleList && roleList.length > 0 &&
+						<JsonToExcel
+							data={roleList}
+							className={className}
+							filename={filename}
+							fields={fields}
+							style={style}
+							text={text}
+						/>
+					}
 					<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
 						<AddIconWhite />
 					</Button>

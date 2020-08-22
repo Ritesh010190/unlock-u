@@ -27,6 +27,10 @@ export const EDIT_ROLES = `${UserManagement}/Role/EditRole`;
 export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
 export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
 export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermission`;
+export const LOCK_USER = `${UserManagement}/User/DeleteUser`;
+export const CHANGE_ROLE = `${UserManagement}/User/ChangeRole`;
+export const CHANGE_REPORTING = `${UserManagement}/User/ChangeUserReporting`;
+export const CHANGE_ORGANIZATION = `${UserManagement}/User/ChangeUserOrganisation`;
 
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
@@ -34,6 +38,8 @@ export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
 export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationById`;
 export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
 export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
+export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
+
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
 

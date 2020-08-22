@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MenuList, MenuItem, Typography } from '@material-ui/core';
-import { ReportsIcon, AdminIcon, MarketPlaceIcon } from '../../config/svg/DrawerSvg';
+import { ReportsIcon, AdminIcon, MarketPlaceIcon, HelpIcon } from '../../config/svg/DrawerSvg';
 
 export default function DrawerList() {
 	return (
@@ -22,6 +22,12 @@ export default function DrawerList() {
 				<Link to={'/#'}>
 					<MarketPlaceIcon />
 					<Typography>Marketplace</Typography>
+				</Link>
+			</MenuItem>
+			<MenuItem className='feedback-link'>
+				<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
+					<HelpIcon />
+					<Typography>Provide Feedback</Typography>
 				</Link>
 			</MenuItem>
 		</MenuList>

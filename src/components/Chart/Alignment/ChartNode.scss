@@ -16,6 +16,21 @@
     position: relative;
   }
 
+  .parent-div ul li::after {
+    display: flex;
+    content: '';
+    position: absolute;
+    top: 253px;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 56px;
+    background-color: #3fa9fff2;
+  }
+
+  .parent-div {
+    left: calc(50% - 170px);
+  }
+
   /* excluding root node */
   .orgchart > ul > li > ul li::before {
     content: '';
@@ -69,7 +84,7 @@
     top: -4px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 30px;
+    height: 26px;
     background-color: #3fa9fff2;
   }
 
@@ -99,7 +114,7 @@
     bottom: -11px;
     left: calc(50% - 1px);
     width: 2px;
-    height: 30px;
+    height: 24px;
     background-color: #39a3fa;
   }
 
@@ -191,28 +206,28 @@
   }
 
   .orgchart .oc-node .topEdge {
-    top: 15px;
+    top: 12px;
   }
 
-  .orgchart .oc-node .topEdge.oci-chevron-up::before {
-    top: 2px;
-  }
+  // .orgchart .oc-node .topEdge.oci-chevron-up::before {
+  //   top: 2px;
+  // }
 
   .orgchart .oc-node .topEdge.oci-chevron-down::before {
     bottom: 3px;
   }
 
   .orgchart .oc-node .bottomEdge {
-    bottom: 15px;
+    bottom: 9px;
   }
 
   .orgchart .oc-node .bottomEdge.oci-chevron-up::before {
     bottom: -3px;
   }
 
-  .orgchart .oc-node .bottomEdge.oci-chevron-down::before {
-    bottom: 1px;
-  }
+  // .orgchart .oc-node .bottomEdge.oci-chevron-down::before {
+  //   bottom: 1px;
+  // }
 
   .orgchart .oc-node .horizontalEdge {
     width: 10px;

@@ -760,6 +760,11 @@ z-index: 9999 !important;
                 margin-left:1em;
             }
         }
+        .okr-key-content{
+            .contributors-avatar-group{
+                margin-right: 0.35em;
+            }
+        }
         .btn3{
           svg{
             margin-left: 0.5em;
@@ -1167,4 +1172,17 @@ z-index: 9999 !important;
         }
       }
     }
+  }
+
+  .scroll-drag-info{
+      position:fixed;
+      bottom:2em;
+      right:2em;
+      z-index:9;
+      text-align:right;
+      padding-right:2.5em;
+      background: url(../images/scroll-drag-icon.svg) right center no-repeat;
+      .MuiTypography-body2{
+          color: $color2;
+      }
   }

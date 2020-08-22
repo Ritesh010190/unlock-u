@@ -130,6 +130,7 @@ export default function Organization(props) {
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
 				roleDetail={roleDetail}
+				roleList={props.listRolesResult}
 				{...props} />
 
 			{props.listMasterDataResult.roleMasterDetails && props.listMasterDataResult.roleMasterDetails.length > 0 

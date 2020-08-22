@@ -3,6 +3,38 @@
     .global-head-action{
         justify-content: flex-end;
     }
+    .user-head-action{
+        .download-btn{
+            text-indent: -9999px;
+            background: #fff url(../images/download-icon.svg) center no-repeat;
+        }
+    }
+    .user-list-actions{
+        display:flex;
+        margin:1.5em 0 0.75em;
+        button{
+            min-width:2.75em;
+            background: $color1;
+            height: 2.15em;
+            margin-right:0.25em;
+            &.delete-btn,
+            &.edit-icon{
+                svg{                    
+                    &:first-child{
+                        margin-right:0.5em;
+                        path{
+                            stroke: $backgroundColor1;
+                        }
+                    }
+                }    
+            }
+            svg{
+                path{
+                    fill: $backgroundColor1;
+                }
+            }
+        }
+    }
 }
 
 .user-inner-wrapper{

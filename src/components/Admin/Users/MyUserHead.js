@@ -1,24 +1,25 @@
 import React, { Fragment, useRef, useEffect, useState } from 'react';
 import { Button, Typography, InputBase, List, ListItem, Link } from '@material-ui/core';
-import { DownloadIcon, SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
+import { DownloadIcon, SearchIcon, AddIconWhite, CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { ArrowIcon, DownArrowIcon } from '../../../config/svg/globalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
-import { CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { ChangeRole } from './ChangeRole';
+import { ChangeOrganization } from './ChangeOrganization';
+import { ChangeReportingTo } from './ChangeReportingTo';
+import { DeleteIconWhite, LockIcon, EditIcon } from '../../../config/svg/UserSvg';
+import { JsonToExcel } from 'react-json-excel';
 
 export default function MyUserHead(props) {
 	const {
-		openDrawer,
-		handleDrawerClose,
-		drawer,
-		userDetail,
-		deleteSelectedUser,
-		organizationList,
-		roleList,
-		searchTextArray,
-		handleSearch,
-		clearSearch,
+		openDrawer, handleDrawerClose, drawer,
+		checkUserSelected,
+		organizationList, roleList, userList, checkedUserId, userDetail,
+		searchTextArray, handleSearch, clearSearch,
+		
 	} = props;
 
+	/*=========== Search User ==============*/
 	const [activeInput, setActiveInput] = useState(false);
 	const handleSearchIcon = () => {
 		let newState = activeInput ? false : true;
@@ -34,6 +35,29 @@ export default function MyUserHead(props) {
 			setSearchValue('');
 		}
 	};
+	/*=========== Search User end ==============*/
+
+	/*============ Download User List ================*/
+	const className = 'download-btn',
+		filename = 'UserList',
+		fields = {
+			"firstName": "First Name",
+			"LastName": "Last Name",
+			"emailId": "Email Id",
+			"roleName": "Role Name",
+			"organisationName": "Organisation Name",
+			"employeeCode": "Employee Code",
+			"designation": "Designation",
+			"reportingToFirstName": "Reporting To FirstName",
+			"reportingToLastName": "Reporting To LastName",
+			"reportingToDesignation": "Reporting To Designation",
+		},
+		style = {
+			padding: "5px"
+		},
+		data = userList,
+		text = "";
+	/*============ Download User List End ============*/
 
 	return (
 		<Fragment>
@@ -43,7 +67,26 @@ export default function MyUserHead(props) {
 						<div className='global-head-title'>
 							<Typography variant='h2'>Users</Typography>
 						</div>
-						<div className='global-head-link'></div>
+						<div className='user-list-actions'>
+							{/* <div className="user-action-dropdown">
+								<Button className="edit-icon"><EditIcon /><ArrowIcon /></Button>
+							</div> */}
+							<div className="user-action-dropdown">
+								<Button onClick={(e) => checkUserSelected(e, 'changeRole')}>Change Role</Button>
+							</div>
+							<div className="user-action-dropdown">
+								<Button onClick={(e) => checkUserSelected(e, 'changeOrg')}>Change Organization</Button>
+							</div>
+							<div className="user-action-dropdown">
+								<Button onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>Change Reporting</Button>
+							</div>
+							{/* <div className="user-lock">
+								<Button className="user-lock-btn" onClick={(e) => checkUserSelected(e, 'lockMultipleUser')}><LockIcon /></Button>
+							</div> */}
+							<div className="user-delete">
+								<Button className="delete-btn" onClick={(e) => checkUserSelected(e, 'deleteUser')}><DeleteIconWhite /></Button>
+							</div>
+						</div>
 					</Fragment>
 				</div>
 				<div className='user-head-action'>
@@ -61,9 +104,16 @@ export default function MyUserHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						<Button className='download-btn' color='primary' onClick={(e) => deleteSelectedUser()}>
-							<DownloadIcon />
-						</Button>
+						{userList && userList.length > 0 &&
+							<JsonToExcel
+								data={userList}
+								className={className}
+								filename={filename}
+								fields={fields}
+								style={style}
+								text={text}
+							/>
+						}
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 							<AddIconWhite />
 						</Button>
@@ -105,6 +155,32 @@ export default function MyUserHead(props) {
 					userDetail={userDetail}
 					organizationList={organizationList}
 					roleList={roleList}
+					{...props}
+				/>
+			)}
+			{drawer.changeRole && (
+				<ChangeRole
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					checkedUserId={checkedUserId}
+					roleList={roleList}
+					{...props}
+				/>
+			)}
+			{drawer.changeOrg && (
+				<ChangeOrganization
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					checkedUserId={checkedUserId}
+					organizationList={organizationList}
+					{...props}
+				/>
+			)}
+			{drawer.changeReportingTo && (
+				<ChangeReportingTo
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					checkedUserId={checkedUserId}
 					{...props}
 				/>
 			)}

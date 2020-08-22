@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
-import { Typography } from '@material-ui/core';
+import { Typography, Button } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
@@ -11,6 +11,7 @@ import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
+import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/globalSvg';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -124,9 +125,11 @@ export default function AlignmentMap(props) {
 	useEffect(() => {
 		setData([]);
 		getOkrStatusList(`organisationId=${userDetail.organisationId}`);
-		getAlignmentData();
+		if (cycleId !== 0) {
+			getAlignmentData();
+		}
 		return () => {
-			removeLocalStorageItem('currentUser');
+			// removeLocalStorageItem('currentUser');
 			resetAlignment();
 		};
 	}, [history.location]);
@@ -178,6 +181,7 @@ export default function AlignmentMap(props) {
 
 			return item;
 		});
+		console.log(list);
 		setData(list);
 	};
 
@@ -185,15 +189,21 @@ export default function AlignmentMap(props) {
 		if (!isExpand) {
 			let isAligned = false;
 			let objId = item.goalObjectiveId;
+
 			if (item.importedId !== 0 && type === 'parent') {
 				objId = item.importedId;
 				isAligned = true;
 			}
 			const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
 			const response = await getAlignmentObjectivesList(param, type);
+			if (item.relationship === '000') {
+				item.rootNode = objId;
+			}
 			if (response.data && response.data.entity) {
+				console.log('------->', response.data.entity, item);
 				const list = response.data.entity.map((ele) => {
 					ele.type = 'okr';
+					ele.rootNode = item.rootNode;
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
 						ele.isParent = false;
@@ -207,6 +217,7 @@ export default function AlignmentMap(props) {
 					item.children = list;
 				}
 				if (item.importedId !== 0 && type === 'parent') {
+					// const lastChildren = item.filter((item) => item.children);
 					item.parent = list;
 				}
 				updateAlignmentList(data, item, list, type);
@@ -362,20 +373,30 @@ export default function AlignmentMap(props) {
 
 	return (
 		<Fragment>
-			<MyGoalHead
-				{...props}
-				isDeleteApiCalled={modalProps.isDeleteApiCalled}
-				openKeyResult={openKeyResult}
-				openAddKeyResult={openAddKeyResult}
-				fetchOkr={getAlignmentData}
-				sendUnlockRequest={sendUnlockRequest}
-				isDashboard={false}
-				userDetail={userDetail}
-				listOkrResult={alignResult}
-				alignmentMap={true}
-			/>
+			{data && data.length > 0 && (
+				<MyGoalHead
+					{...props}
+					isDeleteApiCalled={modalProps.isDeleteApiCalled}
+					openKeyResult={openKeyResult}
+					openAddKeyResult={openAddKeyResult}
+					fetchOkr={getAlignmentData}
+					sendUnlockRequest={sendUnlockRequest}
+					isDashboard={false}
+					userDetail={userDetail}
+					listOkrResult={alignResult}
+					alignmentMap={true}
+				/>
+			)}
 
 			<div className='alignment-map-area'>
+				<div className='fit-screen-action'>
+					<Button className='recenter-icon'>
+						<ReCenterIcon />
+					</Button>
+					<Button className='fit-to-screen-icon'>
+						<FitToScreenIcon />
+					</Button>
+				</div>
 				{data && data.length > 0 ? (
 					<Fragment>
 						<div className='alignment-top-text'>
@@ -422,6 +443,10 @@ export default function AlignmentMap(props) {
 						</div>
 					)
 				)}
+				<div className='scroll-drag-info'>
+					<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+					<Typography variant='body2'>Drag to move view Left/Right</Typography>
+				</div>
 			</div>
 			{modalProps.open && (
 				<AlertDialog

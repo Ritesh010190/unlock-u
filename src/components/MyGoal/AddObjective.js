@@ -19,7 +19,8 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { AddIcon, ArrowIcon, DownArrowIcon } from '../../config/svg/MyGoalSvg';
+import { AddIcon } from '../../config/svg/MyGoalSvg';
+import { ArrowIcon, DownArrowIcon } from '../../config/svg/globalSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
@@ -540,19 +541,19 @@ export const AddObjective = (props) => {
 											)}
 										</Fragment>
 									) : (
-										<Fragment>
-											<AddKeyResult
-												handleDateChange={handleDateChange}
-												onSelectedUserOkr={onSelectedUser}
-												goal={goal}
-												addKeyDetail={addKeyDetail}
-												updateKeyDetail={updateKeyDetail}
-												{...props}
-												addKey={addKey}
-												removeUser={removeUser}
-											/>
-										</Fragment>
-									)}
+											<Fragment>
+												<AddKeyResult
+													handleDateChange={handleDateChange}
+													onSelectedUserOkr={onSelectedUser}
+													goal={goal}
+													addKeyDetail={addKeyDetail}
+													updateKeyDetail={updateKeyDetail}
+													{...props}
+													addKey={addKey}
+													removeUser={removeUser}
+												/>
+											</Fragment>
+										)}
 
 									<div className='okr-form-action'>
 										{addKey.type !== 'addObjective' ? (
@@ -575,25 +576,25 @@ export const AddObjective = (props) => {
 												</Button>
 											</Fragment>
 										) : (
-											<Fragment>
-												<Button
-													disabled={addGoalsStatus === 'pending'}
-													className='submitBtn btn1'
-													color='primary'
-													onClick={(e) => submitRequest(e, 1)}
-												>
-													{'Save & Add Another'}
-												</Button>
-												<Button
-													disabled={addGoalsStatus === 'pending'}
-													className='btn5'
-													color='primary'
-													onClick={(e) => submitRequest(e, 2)}
-												>
-													{'Save & Exit'}
-												</Button>
-											</Fragment>
-										)}
+												<Fragment>
+													<Button
+														disabled={addGoalsStatus === 'pending'}
+														className='submitBtn btn1'
+														color='primary'
+														onClick={(e) => submitRequest(e, 1)}
+													>
+														{'Save & Add Another'}
+													</Button>
+													<Button
+														disabled={addGoalsStatus === 'pending'}
+														className='btn5'
+														color='primary'
+														onClick={(e) => submitRequest(e, 2)}
+													>
+														{'Save & Exit'}
+													</Button>
+												</Fragment>
+											)}
 									</div>
 								</form>
 							</div>
