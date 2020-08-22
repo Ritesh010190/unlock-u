@@ -69,8 +69,6 @@ export default function MyRoleHead(props) {
 							inputProps={{ 'aria-label': 'search' }}
 						/>
 					</div>
-
-					{/* <DownloadIcon /> */}
 					{roleList && roleList.length > 0 &&
 						<JsonToExcel
 							data={roleList}

@@ -4,23 +4,19 @@ import { DownloadIcon, SearchIcon, AddIconWhite, CancelIcon } from '../../../con
 import { ArrowIcon, DownArrowIcon } from '../../../config/svg/globalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
+import { ChangeRole } from './ChangeRole';
+import { ChangeOrganization } from './ChangeOrganization';
+import { ChangeReportingTo } from './ChangeReportingTo';
 import { DeleteIconWhite, LockIcon, EditIcon } from '../../../config/svg/UserSvg';
 import { JsonToExcel } from 'react-json-excel';
 
 export default function MyUserHead(props) {
 	const {
-		openDrawer,
-		handleDrawerClose,
-		drawer,
-		userDetail,
-		deleteSelectedUser,
-		lockSelectedUser,
-		organizationList,
-		roleList,
-		searchTextArray,
-		handleSearch,
-		clearSearch,
-		userList
+		openDrawer, handleDrawerClose, drawer,
+		checkUserSelected,
+		organizationList, roleList, userList, checkedUserId, userDetail,
+		searchTextArray, handleSearch, clearSearch,
+		
 	} = props;
 
 	/*=========== Search User ==============*/
@@ -72,14 +68,23 @@ export default function MyUserHead(props) {
 							<Typography variant='h2'>Users</Typography>
 						</div>
 						<div className='user-list-actions'>
-							<div className="user-action-dropdown">
+							{/* <div className="user-action-dropdown">
 								<Button className="edit-icon"><EditIcon /><ArrowIcon /></Button>
+							</div> */}
+							<div className="user-action-dropdown">
+								<Button onClick={(e) => checkUserSelected(e, 'changeRole')}>Change Role</Button>
 							</div>
-							<div className="user-lock">
-								<Button className="user-lock-btn" onClick={(e) => lockSelectedUser()}><LockIcon /></Button>
+							<div className="user-action-dropdown">
+								<Button onClick={(e) => checkUserSelected(e, 'changeOrg')}>Change Organization</Button>
 							</div>
+							<div className="user-action-dropdown">
+								<Button onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>Change Reporting</Button>
+							</div>
+							{/* <div className="user-lock">
+								<Button className="user-lock-btn" onClick={(e) => checkUserSelected(e, 'lockMultipleUser')}><LockIcon /></Button>
+							</div> */}
 							<div className="user-delete">
-								<Button className="delete-btn" onClick={(e) => deleteSelectedUser()}><DeleteIconWhite /></Button>
+								<Button className="delete-btn" onClick={(e) => checkUserSelected(e, 'deleteUser')}><DeleteIconWhite /></Button>
 							</div>
 						</div>
 					</Fragment>
@@ -99,7 +104,6 @@ export default function MyUserHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						{/* <DownloadIcon />   onClick={(e) => deleteSelectedUser()} */}
 						{userList && userList.length > 0 &&
 							<JsonToExcel
 								data={userList}
@@ -151,6 +155,32 @@ export default function MyUserHead(props) {
 					userDetail={userDetail}
 					organizationList={organizationList}
 					roleList={roleList}
+					{...props}
+				/>
+			)}
+			{drawer.changeRole && (
+				<ChangeRole
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					checkedUserId={checkedUserId}
+					roleList={roleList}
+					{...props}
+				/>
+			)}
+			{drawer.changeOrg && (
+				<ChangeOrganization
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					checkedUserId={checkedUserId}
+					organizationList={organizationList}
+					{...props}
+				/>
+			)}
+			{drawer.changeReportingTo && (
+				<ChangeReportingTo
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					checkedUserId={checkedUserId}
 					{...props}
 				/>
 			)}
