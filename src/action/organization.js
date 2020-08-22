@@ -9,6 +9,7 @@ import {
 	addChildAPI,
 	uploadLogoAPI,
 	getAllUsersAPI,
+	updateChildAPI,
 } from '../services/OrgService';
 
 const fetchOrgPending = () => ({
@@ -56,9 +57,9 @@ export const addParent = (data) => {
 	};
 };
 
-export const addChild = (data) => {
+export const addChild = (data, type) => {
 	return () => {
-		return addChildAPI(data);
+		return type === 'editChild' ? updateChildAPI(data) : addChildAPI(data);
 	};
 };
 

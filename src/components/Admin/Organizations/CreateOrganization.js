@@ -160,12 +160,15 @@ export default function CreateOrganization(props) {
 					}
 				} else {
 					setLoader(false);
-					enqueueSnackbar('Error ocurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar('Some error occurred while saving organization ', {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				}
 			} catch (e) {
 				setLoader(false);
 
-				enqueueSnackbar('Error ocurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar('Some error occurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
 			}
 		} else {
 			setLoader(false);
