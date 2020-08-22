@@ -36,8 +36,7 @@ export default function Users(props) {
 	const anchorRef = useRef(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
-		createUser: false,
-		editUser: false,
+		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
 	});
 
 	const open = Boolean(anchorEl);
@@ -58,18 +57,24 @@ export default function Users(props) {
 	const handleDrawerClose = (e, status, type = 0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
-				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.createUser) {
-				enqueueSnackbar('User Created successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User created successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeRole) {
+				enqueueSnackbar('User(s) role upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeOrg) {
+				enqueueSnackbar('User(s) organization upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeReportingTo) {
+				enqueueSnackbar('User(s) Reporting To upadated successfully', { variant: 'success', autoHideDuration: 3000 });
 			}
+
 			fetchUsers([], pageIndex, pageSize);
 			props.updateStatus();
 		}
 
 		if (type !== 1) {
 			setDrawer({
-				createUser: false,
-				editUser: false,
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
 			});
 			setSearchTextArray([]);
 		}
@@ -86,16 +91,26 @@ export default function Users(props) {
 		closePopup();
 		if (type === 'createUser') {
 			setDrawer({
-				createUser: true,
-				editUser: false,
+				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
 			});
 		} else if (type === 'editUser') {
 			setUserDetail(userDetail);
 			setDrawer({
-				createUser: false,
-				editUser: true,
+				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false
 			});
-		}
+		} else if (type === 'changeRole') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false,
+			});
+		}  else if (type === 'changeOrg') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false,
+			});
+		}  else if (type === 'changeReportingTo') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true,
+			});
+		} 
 	};
 
 	const [organizationList, setOrganizationList] = useState({});
@@ -166,7 +181,6 @@ export default function Users(props) {
 	const [checkedUserId, setCheckedUserId] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, userId) => {
-		console.log('checked ', e.target.checked)
 		if (e.target.checked) {
 			setCheckedUserId([...checkedUserId, userId]);
 		} else {
@@ -191,22 +205,13 @@ export default function Users(props) {
 					return user.employeeId;
 				}
 			})
-			console.log('checkedUserId', checkedUserId)
-			console.log('newList before', newList)
 			newList = newList.concat(checkedUserId);
-			console.log('newList after', newList)
-			
 			setCheckedUserId(newList);
 		} else {
 			setCheckedAll(false);
 			setCheckedUserId([]);
 		}
 	}
-	/*const isChecked = (userId) => {
-		let chk = checkedUserId.find((item) => item === userId)
-		chk = (typeof(a) === 'undefined') ? false : true;
-		return chk;
-	}*/
 	const deleteSelectedUser = async () => {
 		if (checkedUserId.length > 0) {
 			// const response = await props.deleteUsers(checkedUserId);
@@ -252,6 +257,7 @@ export default function Users(props) {
 				userList={props.listUsersResult.records}
 				deleteSelectedUser={deleteSelectedUser}
 				lockSelectedUser={lockSelectedUser}
+				checkedUserId={checkedUserId}
 				{...props}
 			/>
 

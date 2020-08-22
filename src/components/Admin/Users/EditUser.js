@@ -315,6 +315,9 @@ export const EditUser = (props) => {
 												{'Cancel'}
 											</Button>
 										</div>
+										<div className="okr-form-notes">
+											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										</div>
 									</Fragment>
 								</form>
 							</div>

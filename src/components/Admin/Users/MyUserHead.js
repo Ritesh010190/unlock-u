@@ -4,23 +4,17 @@ import { DownloadIcon, SearchIcon, AddIconWhite, CancelIcon } from '../../../con
 import { ArrowIcon, DownArrowIcon } from '../../../config/svg/globalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
+import { ChangeRole } from './ChangeRole';
 import { DeleteIconWhite, LockIcon, EditIcon } from '../../../config/svg/UserSvg';
 import { JsonToExcel } from 'react-json-excel';
 
 export default function MyUserHead(props) {
 	const {
-		openDrawer,
-		handleDrawerClose,
-		drawer,
-		userDetail,
-		deleteSelectedUser,
-		lockSelectedUser,
-		organizationList,
-		roleList,
-		searchTextArray,
-		handleSearch,
-		clearSearch,
-		userList
+		openDrawer, handleDrawerClose, drawer,
+		deleteSelectedUser, lockSelectedUser,
+		organizationList, roleList, userList, checkedUserId, userDetail,
+		searchTextArray, handleSearch, clearSearch,
+		
 	} = props;
 
 	/*=========== Search User ==============*/
@@ -73,11 +67,11 @@ export default function MyUserHead(props) {
 						</div>
 						<div className='user-list-actions'>
 							<div className="user-action-dropdown">
-								<Button className="edit-icon"><EditIcon /><ArrowIcon /></Button>
+								<Button className="edit-icon" onClick={(e) => openDrawer(e, 'changeRole')}><EditIcon /><ArrowIcon /></Button>
 							</div>
-							<div className="user-lock">
+							{/* <div className="user-lock">
 								<Button className="user-lock-btn" onClick={(e) => lockSelectedUser()}><LockIcon /></Button>
-							</div>
+							</div> */}
 							<div className="user-delete">
 								<Button className="delete-btn" onClick={(e) => deleteSelectedUser()}><DeleteIconWhite /></Button>
 							</div>
@@ -99,7 +93,6 @@ export default function MyUserHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						{/* <DownloadIcon />   onClick={(e) => deleteSelectedUser()} */}
 						{userList && userList.length > 0 &&
 							<JsonToExcel
 								data={userList}
@@ -150,6 +143,16 @@ export default function MyUserHead(props) {
 					openDrawer={openDrawer}
 					userDetail={userDetail}
 					organizationList={organizationList}
+					roleList={roleList}
+					{...props}
+				/>
+			)}
+			{drawer.changeRole && (
+				<ChangeRole
+					fetchUsers={props.fetchUsers}
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
+					checkedUserId={checkedUserId}
 					roleList={roleList}
 					{...props}
 				/>

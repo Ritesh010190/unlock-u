@@ -299,7 +299,7 @@ export const AddUser = (props) => {
 													disabled={currentItem && currentItem.organisationId}
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
-													error={isFormSubmit && formData.organizationId === ''}
+													error={isFormSubmit && formData.organizationId === 0}
 													helperText={isFormSubmit && formData.organizationId === 0 ? 'Please enter organization' : ''}
 													MenuProps={{
 														anchorOrigin: {
@@ -351,6 +351,9 @@ export const AddUser = (props) => {
 											>
 												{'Save & Exit'}
 											</Button>
+										</div>
+										<div className="okr-form-notes">
+											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
 										</div>
 									</Fragment>
 								</form>
