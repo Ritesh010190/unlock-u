@@ -76,8 +76,10 @@ export default function Users(props) {
 			setDrawer({
 				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
 			});
-			setSearchTextArray([]);
 		}
+		setSearchTextArray([]);
+		setCheckedUserId([]);
+		setCheckedAll(false);
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {
@@ -212,21 +214,34 @@ export default function Users(props) {
 			setCheckedUserId([]);
 		}
 	}
+
+	const checkUserSelected  = async (e, type) => {
+		if (checkedUserId.length > 0) {
+			if (type === 'lockMultipleUser') {
+				lockSelectedUser();
+			} else if (type === 'deleteUser') {
+				deleteSelectedUser();
+			} else {
+				openDrawer(e, type);
+			}
+		} else {
+			setModalProps({ open: true, message: 'Select Users' });
+		}
+	}
 	const deleteSelectedUser = async () => {
 		if (checkedUserId.length > 0) {
-			// const response = await props.deleteUsers(checkedUserId);
-			// if (response.data.status === 200) {
+			const response = await props.deleteUsers(checkedUserId);
+			if (response.data.status === 200) {
 				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
 				setCheckedUserId([]);
 				fetchUsers(searchTextArray, 1, pageSize);
-			//}
+			}
 		} else {
-			alert('select User')
+			setModalProps({ open: true, message: 'Select Users' });
 		}
 	}
 	const lockSelectedUser = async () => {
-		console.log(checkedUserId)
 		if (checkedUserId.length > 0) {
 			// const response = await props.lockUsers(checkedUserId);
 			// if (response.data.status === 200) {
@@ -236,7 +251,7 @@ export default function Users(props) {
 				fetchUsers(searchTextArray, 1, pageSize);
 			// }
 		} else {
-			alert('select User')
+			setModalProps({ open: true, message: 'Select Users' });
 		}
 	}
 	/*========= Select User with checkbox End ========*/
@@ -255,8 +270,7 @@ export default function Users(props) {
 				organizationList={organizationList}
 				roleList={props.listMasterDataResult.roleMasterDetails}
 				userList={props.listUsersResult.records}
-				deleteSelectedUser={deleteSelectedUser}
-				lockSelectedUser={lockSelectedUser}
+				checkUserSelected={checkUserSelected}
 				checkedUserId={checkedUserId}
 				{...props}
 			/>
@@ -300,7 +314,7 @@ export default function Users(props) {
 					<div className='my-goal-content-area'>
 
 						{userList && userList.map((user) => (
-							<div className='user-listing-content'>
+							<div key={`userList${user.employeeId}`} className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
 										{loginUser && loginUser.employeeId !== user.employeeId &&
@@ -327,7 +341,7 @@ export default function Users(props) {
 											<div>
 												<Typography>{user.firstName} {user.lastName}</Typography>
 												<Typography variant="body2">{user.designation}</Typography>
-												<Typography variant="span">{user.emailId}</Typography>
+												<Typography variant="body2">{user.emailId}</Typography>
 											</div>
 										</div>
 									</ListItem>
@@ -386,7 +400,8 @@ export default function Users(props) {
 
 			{modalProps.open && (
 				<AlertDialog
-					module='myGoal'
+					module='user'
+					isCancel={true}
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}

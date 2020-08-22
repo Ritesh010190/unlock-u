@@ -14,8 +14,7 @@ import { useSnackbar } from 'notistack';
 export const ChangeRole = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { 
-		changeUsersRole,
-		handleDrawerClose, updateStatus, roleList, checkedUserId
+		changeUsersRole, handleDrawerClose, roleList, checkedUserId
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -52,7 +51,7 @@ export const ChangeRole = (props) => {
 		setIsFormSubmit(true);
 		if (checkValidation()) {
 			setLoader(true);
-			let resp = await props.changeUsersRole(formData);
+			let resp = await changeUsersRole(formData);
 			if (resp.data.status === 400) {
 				setLoader(false);
 				const responseAPI = resp.data.messageList;
@@ -84,7 +83,7 @@ export const ChangeRole = (props) => {
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Change Role'}</Typography>
 					</div>
-					{loader && <LinearLoader data={props.changeRoleStatus === 'success'} />}
+					{loader && <LinearLoader />}
 
 					<div className='okr-drawer-content'>
 						<div className='okr-drawer-content-inner'>
@@ -115,11 +114,11 @@ export const ChangeRole = (props) => {
 												>
 													<MenuItem disabled value="0"><em>Select from the list</em></MenuItem>
 													{roleList.map((role) => (
-														<MenuItem key={`role${role.roleId}`} value={role.roleId}>{role.roleName}</MenuItem>
+														<MenuItem key={`roleOption${role.roleId}`} value={role.roleId}>{role.roleName}</MenuItem>
 													))}
 												</Select>
 												{ isFormSubmit && formData.newRoleId === 0 &&
-													<FormHelperText>Please enter role</FormHelperText>
+													<FormHelperText>Please select role</FormHelperText>
 												}
 											</FormControl>
 										</div>

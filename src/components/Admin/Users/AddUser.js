@@ -41,7 +41,7 @@ export const AddUser = (props) => {
 		emailId: '',
 		designation: '',
 		roleId: 3,
-		organizationId: currentItem ? currentItem.organisationId : 0,
+		organizationId: 0,
 		reportingTo: 0,
 		selectedUser: [],
 	};
