@@ -33,8 +33,8 @@ const ChartNode = ({
 	handleToggle,
 }) => {
 	const node = useRef();
-	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
-	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState();
+	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(1);
+	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState(false);
 
 	const nodeClass = ['oc-node', isChildrenCollapsed ? 'isChildrenCollapsed' : '', className]
 		.filter((item) => item)
@@ -64,10 +64,14 @@ const ChartNode = ({
 		}
 	};
 
-	const bottomEdgeClickHandler = (e) => {
+	const bottomEdgeClickHandler = (e, datasource) => {
 		updateChart();
 		e.stopPropagation();
-		setIsChildrenCollapsed(!isChildrenCollapsed);
+		if (!bottomEdgeExpanded) {
+			setIsChildrenCollapsed(datasource.alignLevel + 1);
+		} else {
+			setIsChildrenCollapsed(datasource.alignLevel);
+		}
 		setBottomEdgeExpanded(!bottomEdgeExpanded);
 	};
 
@@ -139,6 +143,7 @@ const ChartNode = ({
 		//	dragNodeService.clearDragInfo();
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
+
 	return (
 		<li className='oc-hierarchy'>
 			<div
@@ -173,12 +178,16 @@ const ChartNode = ({
 							className={`oc-edge verticalEdge bottomEdge oci ${
 								bottomEdgeExpanded ? 'oci-chevron-up' : 'oci-chevron-down'
 							}`}
-							onClick={bottomEdgeClickHandler}
+							onClick={(e) => bottomEdgeClickHandler(e, datasource)}
 						/>
 					)}
 			</div>
 			{datasource.children && datasource.children.length > 0 && (
-				<ul className={isChildrenCollapsed ? 'hidden' : ''}>
+				<ul
+					className={
+						datasource.children.findIndex((item) => item.alignLevel > isChildrenCollapsed) > -1 ? 'hidden' : ''
+					}
+				>
 					{datasource.children.map((node) => (
 						<ChartNode
 							datasource={node}

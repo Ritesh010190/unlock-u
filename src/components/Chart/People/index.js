@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import LineTo from 'react-lineto';
-import { selectNodeService } from './service';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
 

@@ -7,6 +7,23 @@
     }
 }
 .alignment-map-area{
+    .fit-screen-action{
+        @include flex;
+        justify-content: flex-end;
+        padding:0 3%;
+        button{
+            min-width: auto;
+            max-width: 32px;
+            width: 32px;
+            height: 32px;
+            background: $backgroundColor1;
+            border-radius: 100%;
+            border: 1px solid $color2Light4;
+            display: flex;
+            align-items: center;
+            margin-left:0.75em;
+        }
+    }
     .alignment-top-text{
         padding:0 3%;
         text-align:center;
@@ -18,7 +35,7 @@
                 height: 16.5em;
                 padding:1em 1.25em;
                 overflow: inherit;
-                margin: 1.7em;
+                margin: 18px;
                 .MuiCardHeader-root{
                     padding:0;
                     .MuiCardHeader-action{
@@ -67,7 +84,7 @@
         ul {
             li {
                 .oc-node {
-                    margin-bottom: 15px;
+                    margin-bottom: 9px;
 
                     >div {
                         box-shadow: none;
@@ -80,63 +97,58 @@
                     &.selected {
                         background-color: transparent;
                     }
-
+                    .oc-edge{
+                        &:before{
+                            width:24px;
+                            height: 24px;
+                            content:'';
+                            border:none;
+                            left: 50%;
+                            transform:translateX(-50%);
+                            background-color: $backgroundColor1;
+                            background-position: center;
+                            background-repeat: no-repeat;
+                            background-image: url('../images/up-arrow.svg');
+                            box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+                            border-radius: 50%;
+                        }
+                    }
                     .oci-chevron-down {
                         &:before {
-                            background: url('../images/slide-icon.png') no-repeat 0 0;
-                            width: 29px;
-                            height: 26px;
-                            content: '';
-                            border: none;
-                            transform: rotate(180deg);
-                            left: calc(50% - 14px);
-                            border-radius: 50%;
+                            background-image:url('../images/arrow-2.svg');
+                            bottom: 0;
                         }
                     }
 
                     .oci-chevron-up {
                         &:before {
-                            background: url('../images/slide-icon.png') no-repeat 0 0;
-                            width: 29px;
-                            height: 26px;
-                            content: '';
-                            border: none;
-                            transform: rotate(0deg);
-                            left: calc(50% - 14px);
-                            border-radius: 50%;
+                            background-image: url('../images/up-arrow.svg');
                         }
                     }
 
                     .oci-chevron-expand {
                         &:before {
-                            background: url('../images/slide-icon-minus.svg') no-repeat 0 0;
-                            width: 40px;
-                            height: 40px;
-                            content: '';
-                            border: none;
-                            transform: rotate(0deg);
-                            bottom: -7px !important;
-                            left: calc(50% - 25px);
+                            background-image: url('../images/slide-icon-minus.svg');
                             z-index: 12;
+                            bottom: 0;
                         }
+                    &.topEdge{
+                        &:before{
+                            bottom: -12px;
+                        }
+                    }
                     }
 
                     .oci-chevron-left {
                         &:before {
-                            background: url('../images/slide-icon.png') no-repeat 0 0;
-                            width: 28px;
-                            height: 28px;
-                            content: '';
-                            border: none;
-                            transform: rotate(85deg);
+                            background-image: url('../images/up-arrow.svg');
                             bottom: -9px !important;
-                            left: calc(50% - 14px);
                             z-index: 1;
                         }
                     }
 
                     &:not(:only-child):after {
-                        bottom: -15px;
+                        bottom: -9px;
                     }
 
                     .rightEdge {
