@@ -183,7 +183,9 @@ export default function Users(props) {
 	const [checkedUserId, setCheckedUserId] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, userId) => {
-		if (e.target.checked) {
+		if (loginUser && loginUser.employeeId === userId) {
+			setModalProps({ open: true, message: 'As a user cannot make changes to your profile, please visit Edit option to make the changes' });
+		} else if (e.target.checked) {
 			setCheckedUserId([...checkedUserId, userId]);
 		} else {
 			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
@@ -317,19 +319,19 @@ export default function Users(props) {
 							<div key={`userList${user.employeeId}`} className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										{loginUser && loginUser.employeeId !== user.employeeId &&
-											<FormControlLabel
-												control={
-													<Checkbox
-														id={`userChk${user.employeeId}`}
-														checked={typeof(checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
-														onChange={(e) => handleChecked(e, user.employeeId)}
-														value={user.employeeId}
-													/>
-												}
-												label=''
-											/>
-										}
+
+										<FormControlLabel
+											control={
+												<Checkbox
+													// disabled={loginUser && loginUser.employeeId === user.employeeId}
+													id={`userChk${user.employeeId}`}
+													checked={typeof(checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
+													onChange={(e) => handleChecked(e, user.employeeId)}
+													value={user.employeeId}
+												/>
+											}
+											label=''
+										/>
 										<div className="user-details">
 											{user && user.imagePath && user.imagePath.trim() !== '' ? (
 												<Avatar src={user.imagePath} />
