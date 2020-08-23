@@ -1,13 +1,13 @@
 import React, { Fragment, useRef, useEffect, useState } from 'react';
 import { Button, Typography, InputBase, List, ListItem, Link } from '@material-ui/core';
-import { DownloadIcon, SearchIcon, AddIconWhite, CancelIcon } from '../../../config/svg/MyGoalSvg';
-import { ArrowIcon, DownArrowIcon } from '../../../config/svg/globalSvg';
+import { SearchIcon, AddIconWhite, CancelIcon } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
 import { ChangeRole } from './ChangeRole';
 import { ChangeOrganization } from './ChangeOrganization';
 import { ChangeReportingTo } from './ChangeReportingTo';
-import { DeleteIconWhite, LockIcon, EditIcon } from '../../../config/svg/UserSvg';
+import { BulkUserUpload } from './BulkUserUpload';
+import { DeleteIconWhite } from '../../../config/svg/UserSvg';
 import { JsonToExcel } from 'react-json-excel';
 
 export default function MyUserHead(props) {
@@ -181,6 +181,13 @@ export default function MyUserHead(props) {
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
 					checkedUserId={checkedUserId}
+					{...props}
+				/>
+			)}
+			{drawer.bulkUpload && (
+				<BulkUserUpload
+					handleDrawerClose={handleDrawerClose}
+					openDrawer={openDrawer}
 					{...props}
 				/>
 			)}

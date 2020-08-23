@@ -22,13 +22,8 @@ import { useSnackbar } from 'notistack';
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
-		addUsersStatus,
-		addUsersError,
-		handleDrawerClose,
-		updateStatus,
-		organizationList,
-		roleList,
-		currentItem,
+		addUsersStatus, addUsersError, handleDrawerClose, updateStatus, 
+		organizationList, roleList, openDrawer
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -165,7 +160,7 @@ export const AddUser = (props) => {
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
 
-						{/* <Typography variant='h4'>{'Bulk User Upload'}</Typography> */}
+						<Typography onClick={(e) => openDrawer(e, 'bulkUpload')} variant='h4'>{'Bulk User Upload'}</Typography>
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
@@ -296,7 +291,6 @@ export const AddUser = (props) => {
 													required
 													labelId='org-select-label'
 													id='org-select'
-													disabled={currentItem && currentItem.organisationId}
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
 													error={isFormSubmit && formData.organizationId === 0}

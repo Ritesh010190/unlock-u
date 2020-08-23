@@ -11,6 +11,7 @@ import {
 	changeUsersRole,
 	changeUsersReportingTo,
 	changeUsersOrganization,
+	uploadUser, downloadUserSample
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
@@ -63,6 +64,8 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersRole,
 			changeUsersReportingTo,
 			changeUsersOrganization,
+			uploadUser,
+			downloadUserSample,
 		},
 		dispatch
 	);
