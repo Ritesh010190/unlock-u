@@ -36,7 +36,7 @@ export default function Users(props) {
 	const anchorRef = useRef(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
-		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
+		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 	});
 
 	const open = Boolean(anchorEl);
@@ -61,12 +61,14 @@ export default function Users(props) {
 			} else if (drawer.createUser) {
 				enqueueSnackbar('User created successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeRole) {
-				enqueueSnackbar('User(s) role upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User(s) role updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeOrg) {
-				enqueueSnackbar('User(s) organization upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User(s) organization updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeReportingTo) {
-				enqueueSnackbar('User(s) Reporting To upadated successfully', { variant: 'success', autoHideDuration: 3000 });
-			}
+				enqueueSnackbar('User(s) Reporting To updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.bulkUpload) {
+				enqueueSnackbar('Bulk users are uploaded successfully', { variant: 'success', autoHideDuration: 3000 });
+			} 
 
 			fetchUsers([], pageIndex, pageSize);
 			props.updateStatus();
@@ -74,7 +76,7 @@ export default function Users(props) {
 
 		if (type !== 1) {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		}
 		setSearchTextArray([]);
@@ -93,24 +95,28 @@ export default function Users(props) {
 		closePopup();
 		if (type === 'createUser') {
 			setDrawer({
-				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
+				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		} else if (type === 'editUser') {
 			setUserDetail(userDetail);
 			setDrawer({
-				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false
+				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		} else if (type === 'changeRole') {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false,
+				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
-		}  else if (type === 'changeOrg') {
+		} else if (type === 'changeOrg') {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false,
+				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false, bulkUpload: false,
 			});
-		}  else if (type === 'changeReportingTo') {
+		} else if (type === 'changeReportingTo') {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true,
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true, bulkUpload: false,
+			});
+		} else if (type === 'bulkUpload') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: true,
 			});
 		} 
 	};
