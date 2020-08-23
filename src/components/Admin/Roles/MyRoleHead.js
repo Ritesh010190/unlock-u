@@ -55,33 +55,34 @@ export default function MyRoleHead(props) {
 						</div>
 					</Fragment>
 				</div>
-
-				<div className='global-head-action'>
-					<div className="search-btn">
-						<div className="search-icon">
-							<SearchIcon />
+				<div className='role-head-action'>
+					<div className='global-head-action'>
+						<div className="search-btn">
+							<div className="search-icon">
+								<SearchIcon />
+							</div>
+							<InputBase
+								placeholder="Search…"
+								value={searchValue}
+								onChange={(e) => handleChange(e)}
+								onKeyDown={(e) => searchClicked(e)}
+								inputProps={{ 'aria-label': 'search' }}
+							/>
 						</div>
-						<InputBase
-							placeholder="Search…"
-							value={searchValue}
-							onChange={(e) => handleChange(e)}
-							onKeyDown={(e) => searchClicked(e)}
-							inputProps={{ 'aria-label': 'search' }}
-						/>
+						{roleList && roleList.length > 0 &&
+							<JsonToExcel
+								data={roleList}
+								className={className}
+								filename={filename}
+								fields={fields}
+								style={style}
+								text={text}
+							/>
+						}
+						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
+							<AddIconWhite />
+						</Button>
 					</div>
-					{roleList && roleList.length > 0 &&
-						<JsonToExcel
-							data={roleList}
-							className={className}
-							filename={filename}
-							fields={fields}
-							style={style}
-							text={text}
-						/>
-					}
-					<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
-						<AddIconWhite />
-					</Button>
 				</div>
 			</div>
 			{drawer.createRole && (
