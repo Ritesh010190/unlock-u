@@ -1,5 +1,5 @@
 import * as actionTypes from './actionTypes';
-import { getUsersListAPI, addUsersAPI, editUsersAPI, 
+import { getUsersListAPI, addUsersAPI, editUsersAPI, uploadUserAPI, downloadUserSampleAPI,
 	getSearchUsersListAPI, deleteUsersAPI, lockUsersAPI, changeUsersRoleAPI, 
 	changeUsersReportingToAPI, changeUsersOrganizationAPI } from '../services/UsersService';
 import { showLoader } from './common';
@@ -160,5 +160,17 @@ export const changeUsersReportingTo = (data) => {
 export const changeUsersOrganization = (data) => {
 	return () => {
 		return changeUsersOrganizationAPI(data);
+	};
+};
+
+export const downloadUserSample = (data) => {
+	return () => {
+		return downloadUserSampleAPI(data);
+	};
+};
+
+export const uploadUser = (data) => {
+	return () => {
+		return uploadUserAPI(data);
 	};
 };
