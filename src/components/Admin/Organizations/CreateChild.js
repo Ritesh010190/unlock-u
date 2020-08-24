@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
 import Select from 'react-select';
 import { Button, FormControl, Drawer, IconButton, Typography, TextField, InputLabel } from '@material-ui/core';
@@ -41,7 +42,7 @@ const customStyles = {
 };
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { currentItem, closeSlider, header, addChild, createType, getOrganization } = props;
+	const { currentItem, closeSlider, header, addChild, createType, getOrganization, changeUsersOrganization } = props;
 	console.log(currentItem);
 	const defaultValue = {
 		childOrganisationId: 0,
@@ -61,7 +62,7 @@ export default function CreateChild(props) {
 	const [formError, setFormError] = useState({});
 	const [modalOpen, setModalOpen] = useState(false);
 	const [userList, setUserList] = useState([]);
-
+	const [allUserList, setAllUserList] = useState([]);
 	useEffect(() => {
 		fetchUsers();
 	}, []);
@@ -76,6 +77,11 @@ export default function CreateChild(props) {
 					if (response && response.data && response.data.entity) {
 						console.log(response.data.entity);
 						const resp = response.data.entity;
+						const updatedList = resp.employeeList
+							? resp.employeeList.map((item) => {
+									return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+							  })
+							: [];
 						setOrgData({
 							childOrganisationId: resp.organisationId,
 							parentOrganisationId: resp.parentOrganisationId,
@@ -85,12 +91,10 @@ export default function CreateChild(props) {
 							leaderId: resp.organisationLeader,
 							organisationHead: resp.leaderName,
 							logoImage: '',
-							employeeList: resp.employeeList
-								? resp.employeeList.map((item) => {
-										return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
-								  })
-								: [],
+							employeeList: updatedList,
 						});
+						const userIds = [...updatedList].map((ids) => ids.value);
+						setAllUserList([...userIds]);
 					}
 				})
 				.catch((error) => {
@@ -150,6 +154,19 @@ export default function CreateChild(props) {
 
 				if (createType === 'editChild') {
 					requestData.childOrganisationId = currentItem.organisationId;
+					try {
+						const removeList = allUserList.filter((el) => !requestData.employeeList.includes(el));
+						if (removeList && removeList.length > 0) {
+							const dataToSave = {
+								newOrganisationId: orgData.parentOrganisationId,
+								employeeIds: [...removeList],
+							};
+							await changeUsersOrganization(dataToSave);
+						}
+						console.log(removeList);
+					} catch (e) {
+						console.log(e);
+					}
 				}
 				const resp = await addChild(requestData, createType);
 				if (type === 1) {
@@ -240,7 +257,9 @@ export default function CreateChild(props) {
 		setModalOpen(false);
 	};
 
-	const onChange = (selectedOptions) => setOrgData({ ...orgData, employeeList: selectedOptions });
+	const onChange = (selectedOptions) => {
+		setOrgData({ ...orgData, employeeList: selectedOptions });
+	};
 
 	return (
 		<Fragment>
