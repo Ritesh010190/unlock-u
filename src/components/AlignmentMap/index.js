@@ -340,8 +340,7 @@ export default function AlignmentMap(props) {
 					<Fragment>
 						<div className='alignment-top-text'>
 							<Typography variant='body1'>
-								See how you aligned to your Organization’s Objectives.
-								<br />
+								See how you are aligned to your organization's objectives
 							</Typography>
 						</div>
 						<Chart
