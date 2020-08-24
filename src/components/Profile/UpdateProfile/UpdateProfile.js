@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
@@ -6,6 +6,7 @@ import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import { SkypeIcon } from '../../../config/svg/SkypeIcon';
 import { LinkedInIcon } from '../../../config/svg/LinkedInIcon';
 import { Pencil } from '../../../config/svg/Pencil';
+import { Camera } from '../../../config/svg/Camera';
 import './styles.scss';
 
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
@@ -26,14 +27,19 @@ const UpdateProfile = ({
 	imagePath,
 	organisationName,
 }) => {
+	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
+
 	return (
 		<div className='update-profile-wrapper'>
 			<form className='update-profile-form'>
 				<div className='user-info'>
-					<div>
+					<div className='profile-image-wrapper'>
 						<Avatar src={imagePath ? imagePath : ''} className='profile-avatar' alt={`${firstName} ${lastName}`}>
 							{imagePath ? '' : getUserInitials(lastName, firstName)}
 						</Avatar>
+						<div className='camera-icon'>
+							<Camera />
+						</div>
 					</div>
 					<div className='user-description'>
 						<Typography className='title' variant='h3'>
@@ -126,7 +132,7 @@ const UpdateProfile = ({
 					<Typography className='title' variant='h3'>
 						Contact Details
 					</Typography>
-					<div className='edit-details-wrapper'>
+					<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
 						<Pencil />
 						<span className='underlined-text'>Edit Deatils</span>
 					</div>
@@ -137,6 +143,9 @@ const UpdateProfile = ({
 							InputLabelProps={{
 								shrink: true,
 							}}
+							InputProps={{
+								readOnly: isReadOnlyMode,
+							}}
 							label='Phone Number'
 							defaultValue={phoneNumber}
 						/>
@@ -145,6 +154,7 @@ const UpdateProfile = ({
 								shrink: true,
 							}}
 							InputProps={{
+								readOnly: isReadOnlyMode,
 								startAdornment: (
 									<InputAdornment position='start'>
 										<DeskPhone />
@@ -162,6 +172,7 @@ const UpdateProfile = ({
 								shrink: true,
 							}}
 							InputProps={{
+								readOnly: isReadOnlyMode,
 								startAdornment: (
 									<InputAdornment position='start'>
 										<SkypeIcon />
@@ -177,6 +188,7 @@ const UpdateProfile = ({
 								shrink: true,
 							}}
 							InputProps={{
+								readOnly: isReadOnlyMode,
 								startAdornment: (
 									<InputAdornment position='start'>
 										<TwitterIcon />
@@ -194,6 +206,7 @@ const UpdateProfile = ({
 								shrink: true,
 							}}
 							InputProps={{
+								readOnly: isReadOnlyMode,
 								startAdornment: (
 									<InputAdornment position='start'>
 										<LinkedInIcon />
@@ -207,7 +220,14 @@ const UpdateProfile = ({
 					</div>
 				</div>
 				<div>
-					<Button onClick={() => setProfileOpen(false)} className='submitBtn btn1' color='primary'>
+					<Button
+						onClick={() => {
+							changeReadOnlyMode(true);
+							setProfileOpen(false);
+						}}
+						className='submitBtn btn1'
+						color='primary'
+					>
 						{'Save & Exit'}
 					</Button>
 					<button type='reset' className='underlined-button'>
@@ -226,6 +246,7 @@ UpdateProfile.defaultProps = {
 	role: '',
 	imagePath: '',
 	organisationName: '',
+	phoneNumber: '',
 };
 
 UpdateProfile.propTypes = {
@@ -236,11 +257,11 @@ UpdateProfile.propTypes = {
 	email: PropTypes.string,
 	designation: PropTypes.string,
 	role: PropTypes.string,
-	phoneNumber: PropTypes.string.isRequired,
-	deskPhone: PropTypes.string.isRequired,
-	skype: PropTypes.string.isRequired,
-	twitter: PropTypes.string.isRequired,
-	linkedIn: PropTypes.string.isRequired,
+	phoneNumber: PropTypes.string,
+	deskPhone: PropTypes.string,
+	skype: PropTypes.string,
+	twitter: PropTypes.string,
+	linkedIn: PropTypes.string,
 	imagePath: PropTypes.string,
 	organisationName: PropTypes.string,
 };

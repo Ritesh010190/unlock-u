@@ -102,3 +102,13 @@
     align-items: center;
     margin-left: 50px;
 }
+
+.profile-image-wrapper {
+    position: relative;
+}
+
+.camera-icon {
+    position: absolute;
+    left: 60px;
+    top: 60px;
+}

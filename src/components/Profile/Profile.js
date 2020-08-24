@@ -44,18 +44,9 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 	);
 };
 
-Profile.defaultProps = {
-	anchor: 'right',
-};
-
 Profile.propTypes = {
-	anchor: PropTypes.string,
 	open: PropTypes.bool.isRequired,
 	setProfileOpen: PropTypes.func.isRequired,
-	tabLabels: PropTypes.arrayOf(PropTypes.string).isRequired,
-	children: PropTypes.node.isRequired,
-	value: PropTypes.number.isRequired,
-	setValue: PropTypes.func.isRequired,
 };
 
 export default Profile;
