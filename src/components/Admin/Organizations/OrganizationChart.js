@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
-import { KebabIcon } from '../../../config/svg/globalSvg';
+import { KebabIcon } from '../../../config/svg/GlobalSvg';
 import { DeleteIcon } from '../../../config/svg/AdminSvg';
 import Chart from '../../Chart/Organization';
 
@@ -27,8 +27,8 @@ const OrganizationChart = (props) => {
 							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
 						/>
 					) : (
-						<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
-					)}
+							<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
+						)}
 					<CardContent>
 						<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
 						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
