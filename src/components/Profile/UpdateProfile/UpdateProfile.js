@@ -6,7 +6,7 @@ import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import { SkypeIcon } from '../../../config/svg/SkypeIcon';
 import { LinkedInIcon } from '../../../config/svg/LinkedInIcon';
 import { Pencil } from '../../../config/svg/Pencil';
-import { Camera } from '../../../config/svg/Camera';
+import Camera from '../../../images/camera.svg';
 import './styles.scss';
 
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
@@ -38,7 +38,7 @@ const UpdateProfile = ({
 							{imagePath ? '' : getUserInitials(lastName, firstName)}
 						</Avatar>
 						<div className='camera-icon'>
-							<Camera />
+							<img alt='camera-icon' src={Camera} />
 						</div>
 					</div>
 					<div className='user-description'>

@@ -1,6 +1,3 @@
-import React from 'react';
-
-export const Camera = () => (
 	<svg width='54' height='54' viewBox='0 0 54 54' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<g filter='url(#filter0_d)'>
 			<circle cx='27' cy='25' r='17.5' fill='#39A3FA' stroke='white' stroke-width='3' />
@@ -50,4 +47,3 @@ export const Camera = () => (
 			</clipPath>
 		</defs>
 	</svg>
-);
