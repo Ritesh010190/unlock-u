@@ -89,7 +89,7 @@ export default function MyUserHead(props) {
 							<div className="user-action-dropdown">
 								<Button className="edit-icon" onClick={handleActionListToggle}><EditIcon /><ArrowIcon /></Button>
 								<Popper
-									className='user-action-list'
+									className='popper-menu-list'
 									open={openUserAction}
 									anchorEl={anchorEl}
 									transition
