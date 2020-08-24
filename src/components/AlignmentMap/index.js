@@ -11,7 +11,7 @@ import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
-import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/globalSvg';
+import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();

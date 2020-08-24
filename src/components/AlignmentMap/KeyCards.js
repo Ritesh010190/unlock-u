@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography, Card, CardContent, CardHeader, Box } from '@material-ui/core';
 import { SteppedLineTo } from 'react-lineto';
-import { KebabIcon } from '../../config/svg/globalSvg';
+import { KebabIcon } from '../../config/svg/GlobalSvg';
 import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 

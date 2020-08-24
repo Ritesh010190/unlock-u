@@ -20,7 +20,7 @@ import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
-import { ArrowIcon, DownArrowIcon } from '../../config/svg/globalSvg';
+import { ArrowIcon, DownArrowIcon } from '../../config/svg/GlobalSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
