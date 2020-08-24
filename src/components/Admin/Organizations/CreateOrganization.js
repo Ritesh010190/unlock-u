@@ -24,6 +24,7 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import DateFnsUtils from '@date-io/date-fns';
 import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../Common/Dialog';
+import { getMonthFirstDate } from '../../../config/utils';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -160,12 +161,15 @@ export default function CreateOrganization(props) {
 					}
 				} else {
 					setLoader(false);
-					enqueueSnackbar('Error ocurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar('Some error occurred while saving organization ', {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				}
 			} catch (e) {
 				setLoader(false);
 
-				enqueueSnackbar('Error ocurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar('Some error occurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
 			}
 		} else {
 			setLoader(false);
@@ -338,6 +342,7 @@ export default function CreateOrganization(props) {
 												KeyboardButtonProps={{
 													'aria-label': 'change date',
 												}}
+												minDate={getMonthFirstDate()}
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
 												inputProps={{ readOnly: true }}

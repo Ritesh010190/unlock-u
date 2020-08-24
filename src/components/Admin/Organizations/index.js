@@ -50,6 +50,8 @@ export default function Organizations(props) {
 				<CreateOrganization {...props} {...drawerProps} closeSlider={closeDrawer} />
 			)}
 			{drawerProps.createType === 'addChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
+			{drawerProps.createType === 'editChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
+
 			{drawerProps.createType === 'addUser' && (
 				<AddUser
 					handleDrawerClose={closeDrawer}

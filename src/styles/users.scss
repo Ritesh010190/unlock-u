@@ -19,9 +19,12 @@
             margin-right:0.25em;
             &.delete-btn,
             &.edit-icon{
-                svg{
-                    path{
-                        stroke: $backgroundColor1;
+                svg{                    
+                    &:first-child{
+                        margin-right:0.5em;
+                        path{
+                            stroke: $backgroundColor1;
+                        }
                     }
                 }    
             }

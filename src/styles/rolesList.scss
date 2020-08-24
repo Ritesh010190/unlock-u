@@ -1,5 +1,12 @@
 @import './base.scss';
-
+.roles-wrapper{
+    .role-head-action{
+        .download-btn{
+            text-indent: -9999px;
+            background: #fff url(../images/download-icon.svg) center no-repeat;
+        }
+    }
+}
 .role-listing-head {
     padding: 0.8em 3%;
     max-height: 33.5em;
@@ -204,6 +211,25 @@
                     li{
                         width:auto;
                         padding: 0;
+                    }
+                }
+                .MuiSwitch-root{
+                    width: 38px;
+                    height: 24px;
+                    padding: 5px;
+                    .MuiSwitch-switchBase{
+                        padding: 7px;
+                        &.Mui-checked{
+                            transform: translateX(15px);
+                        }
+                        .MuiSwitch-input {
+                            left: -100%;
+                            width: 200%;
+                        }
+                        .MuiSwitch-thumb{
+                            width: 10px;
+                            height: 10px;
+                        }
                     }
                 }
             }

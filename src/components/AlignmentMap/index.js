@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
-import { Typography } from '@material-ui/core';
+import { Typography, Button } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
@@ -11,6 +11,7 @@ import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
+import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/globalSvg';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -55,7 +56,7 @@ export default function AlignmentMap(props) {
 			try {
 				resetFeedback();
 				resetOkr();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [giveFeedbackStatus]);
 
@@ -75,7 +76,7 @@ export default function AlignmentMap(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (e) { }
 		};
 	}, [askFeedbackStatus]);
 
@@ -126,7 +127,7 @@ export default function AlignmentMap(props) {
 			getAlignmentData();
 		}
 		return () => {
-			removeLocalStorageItem('currentUser');
+			// removeLocalStorageItem('currentUser');
 			resetAlignment();
 		};
 	}, [history.location]);
@@ -331,6 +332,10 @@ export default function AlignmentMap(props) {
 			)}
 
 			<div className='alignment-map-area'>
+				<div className="fit-screen-action">
+					<Button className="recenter-icon"><ReCenterIcon /></Button>
+					<Button className="fit-to-screen-icon"><FitToScreenIcon /></Button>
+				</div>
 				{data && data.length > 0 ? (
 					<Fragment>
 						<div className='alignment-top-text'>
@@ -358,24 +363,28 @@ export default function AlignmentMap(props) {
 						/>
 					</Fragment>
 				) : (
-					dataFound && (
-						<div className='inner-wrapper' id='custom-scroll'>
-							<div className='welcome-content'>
-								<div align='center'>
-									<AlignmentImage />
-									<Typography variant='h2'>
-										Lorem ipsum dolor sit amet, consectetur <br />
+						dataFound && (
+							<div className='inner-wrapper' id='custom-scroll'>
+								<div className='welcome-content'>
+									<div align='center'>
+										<AlignmentImage />
+										<Typography variant='h2'>
+											Lorem ipsum dolor sit amet, consectetur <br />
 										adipiscing elit sed do eiusmod
 									</Typography>
-									<Typography>
-										Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-										pariatur.
+										<Typography>
+											Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+											pariatur.
 									</Typography>
+									</div>
 								</div>
 							</div>
-						</div>
-					)
-				)}
+						)
+					)}
+				<div className="scroll-drag-info">
+					<Typography variant="body2">Scroll to zoom In/Out</Typography>
+					<Typography variant="body2">Drag to move view Left/Right</Typography>
+				</div>
 			</div>
 			{modalProps.open && (
 				<AlertDialog
