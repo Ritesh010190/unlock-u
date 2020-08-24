@@ -56,6 +56,7 @@ export default function CreateChild(props) {
 		logoName: '',
 		employeeList: [],
 		employeeCodes: [],
+		headParentId: 0,
 	};
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState(defaultValue);
@@ -92,6 +93,7 @@ export default function CreateChild(props) {
 							organisationHead: resp.leaderName,
 							logoImage: '',
 							employeeList: updatedList,
+							headParentId: resp.headParentId,
 						});
 						const userIds = [...updatedList].map((ids) => ids.value);
 						setAllUserList([...userIds]);
@@ -158,7 +160,7 @@ export default function CreateChild(props) {
 						const removeList = allUserList.filter((el) => !requestData.employeeList.includes(el));
 						if (removeList && removeList.length > 0) {
 							const dataToSave = {
-								newOrganisationId: orgData.parentOrganisationId,
+								newOrganisationId: orgData.headParentId,
 								employeeIds: [...removeList],
 							};
 							await changeUsersOrganization(dataToSave);
