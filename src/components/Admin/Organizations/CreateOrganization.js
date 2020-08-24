@@ -24,6 +24,7 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import DateFnsUtils from '@date-io/date-fns';
 import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../Common/Dialog';
+import { getMonthFirstDate } from '../../../config/utils';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -341,6 +342,7 @@ export default function CreateOrganization(props) {
 												KeyboardButtonProps={{
 													'aria-label': 'change date',
 												}}
+												minDate={getMonthFirstDate()}
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
 												inputProps={{ readOnly: true }}
