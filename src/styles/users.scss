@@ -4,9 +4,15 @@
         justify-content: flex-end;
     }
     .user-head-action{
+        position:relative;
+        width: 50%;
         .download-btn{
             text-indent: -9999px;
             background: #fff url(../images/download-icon.svg) center no-repeat;
+        }
+        .contributors-chip{
+            position: absolute;
+            right: 8em;
         }
     }
     .user-list-actions{
