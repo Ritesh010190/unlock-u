@@ -44,7 +44,7 @@ export const EditUser = (props) => {
 		if (selected.length > 0) {
 			setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
 		} else {
-			setFormData({ ...formData, reportingTo: "" });
+			setFormData({ ...formData, reportingTo: 0 });
 		}
 	};
 
@@ -103,7 +103,7 @@ export const EditUser = (props) => {
 		setIsFormSubmit(false);
 		setFormData({
 			employeeId: 0, firstName: "", lastName: "", employeeCode: "", emailId: "",
-			designation: "", roleId: 0, organizationId: 0, reportingTo: "",
+			designation: "", roleId: 0, organizationId: 0, reportingTo: 0,
 		});
 	};
 
