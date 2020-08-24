@@ -12,7 +12,7 @@ import {
 	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { RightToggleArrow } from '../../config/svg/globalSvg';
+import { RightToggleArrow } from '../../config/svg/GlobalSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
 import { getMonthDate, formatDate, createUUID } from '../../config/utils';
 import Contributors from './Contributors';

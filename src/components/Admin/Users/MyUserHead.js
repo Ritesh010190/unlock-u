@@ -1,5 +1,5 @@
-import React, { Fragment, useRef, useEffect, useState } from 'react';
-import { Button, Typography, InputBase, List, ListItem, Link } from '@material-ui/core';
+import React, { Fragment, useRef, useState } from 'react';
+import { Button, Typography, InputBase, List, ListItem, Link, Popper, Grow, ClickAwayListener, Paper, MenuList, MenuItem } from '@material-ui/core';
 import { SearchIcon, AddIconWhite, CancelIcon } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
@@ -7,8 +7,9 @@ import { ChangeRole } from './ChangeRole';
 import { ChangeOrganization } from './ChangeOrganization';
 import { ChangeReportingTo } from './ChangeReportingTo';
 import { BulkUserUpload } from './BulkUserUpload';
-import { DeleteIconWhite } from '../../../config/svg/UserSvg';
+import { EditIcon, DeleteIconWhite } from '../../../config/svg/UserSvg';
 import { JsonToExcel } from 'react-json-excel';
+import { ArrowIcon } from '../../../config/svg/GlobalSvg';
 
 export default function MyUserHead(props) {
 	const {
@@ -16,7 +17,7 @@ export default function MyUserHead(props) {
 		checkUserSelected,
 		organizationList, roleList, userList, checkedUserId, userDetail,
 		searchTextArray, handleSearch, clearSearch,
-		
+
 	} = props;
 
 	/*=========== Search User ==============*/
@@ -36,6 +37,23 @@ export default function MyUserHead(props) {
 		}
 	};
 	/*=========== Search User end ==============*/
+
+	const [openUserAction, setOpenUserAction] = useState(false);
+	const [anchorEl, setAnchorEl] = useState(null);
+	const anchorRef = useRef(null);
+	const handleActionListClose = (event) => {
+		setAnchorEl(null);
+		if (anchorRef.current && anchorRef.current.contains(event.target)) {
+			return;
+		}
+		setOpenUserAction(false);
+	};
+	const handleActionListToggle = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(e.currentTarget);
+		setOpenUserAction((prev) => !prev);
+	};
 
 	/*============ Download User List ================*/
 	const className = 'download-btn',
@@ -68,10 +86,31 @@ export default function MyUserHead(props) {
 							<Typography variant='h2'>Users</Typography>
 						</div>
 						<div className='user-list-actions'>
-							{/* <div className="user-action-dropdown">
-								<Button className="edit-icon"><EditIcon /><ArrowIcon /></Button>
-							</div> */}
 							<div className="user-action-dropdown">
+								<Button className="edit-icon" onClick={handleActionListToggle}><EditIcon /><ArrowIcon /></Button>
+								<Popper
+									className='user-action-list'
+									open={openUserAction}
+									anchorEl={anchorEl}
+									transition
+									placement='bottom-start'
+								>
+									{({ TransitionProps }) => (
+										<Grow {...TransitionProps}>
+											<ClickAwayListener onClickAway={handleActionListClose}>
+												<Paper>
+													<MenuList autoFocusItem={openUserAction} id='user-action-list-grow'>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeRole')}>Change Role</MenuItem>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeOrg')}>Change Organization</MenuItem>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>Change Reporting</MenuItem>
+													</MenuList>
+												</Paper>
+											</ClickAwayListener>
+										</Grow>
+									)}
+								</Popper>
+							</div>
+							{/* <div className="user-action-dropdown">
 								<Button onClick={(e) => checkUserSelected(e, 'changeRole')}>Change Role</Button>
 							</div>
 							<div className="user-action-dropdown">
@@ -79,7 +118,7 @@ export default function MyUserHead(props) {
 							</div>
 							<div className="user-action-dropdown">
 								<Button onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>Change Reporting</Button>
-							</div>
+							</div> */}
 							{/* <div className="user-lock">
 								<Button className="user-lock-btn" onClick={(e) => checkUserSelected(e, 'lockMultipleUser')}><LockIcon /></Button>
 							</div> */}

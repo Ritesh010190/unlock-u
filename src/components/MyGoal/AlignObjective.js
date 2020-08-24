@@ -20,7 +20,7 @@ import {
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { RightToggleArrow } from '../../config/svg/globalSvg';
+import { RightToggleArrow } from '../../config/svg/GlobalSvg';
 import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';

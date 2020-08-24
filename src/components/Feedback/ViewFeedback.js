@@ -13,7 +13,7 @@ import {
 	Avatar,
 	Box,
 } from '@material-ui/core';
-import { RightToggleArrow } from '../../config/svg/globalSvg';
+import { RightToggleArrow } from '../../config/svg/GlobalSvg';
 import LinearLoader from '../Common/Loader';
 import { getTime, getUserName } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
