@@ -38,7 +38,15 @@ const UpdateProfile = ({
 							{imagePath ? '' : getUserInitials(lastName, firstName)}
 						</Avatar>
 						<div className='camera-icon'>
-							<img alt='camera-icon' src={Camera} />
+							<label for='file-input' className='upload-image-label'>
+								<img alt='camera' src={Camera} />
+							</label>
+							<input
+								className='upload-image-file-input'
+								accept='image/x-png,image/gif,image/jpeg'
+								type='file'
+								id='file-input'
+							></input>
 						</div>
 					</div>
 					<div className='user-description'>
