@@ -45,7 +45,7 @@ export const AddUser = (props) => {
 		if (selected.length > 0) {
 			setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
 		} else {
-			setFormData({ ...formData, reportingTo: '' });
+			setFormData({ ...formData, reportingTo: 0 });
 		}
 	};
 
