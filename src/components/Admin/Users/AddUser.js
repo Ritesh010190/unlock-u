@@ -7,7 +7,7 @@ import {
 	FormControl,
 	TextField,
 	InputLabel,
-	Button,
+	Button, Link,
 	Select,
 	MenuItem,
 } from '@material-ui/core';
@@ -159,8 +159,7 @@ export const AddUser = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
-
-						<Typography onClick={(e) => openDrawer(e, 'bulkUpload')} variant='h4'>{'Bulk User Upload'}</Typography>
+						<Link onClick={(e) => openDrawer(e, 'bulkUpload')}>{'Bulk User Upload'}</Link>
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
