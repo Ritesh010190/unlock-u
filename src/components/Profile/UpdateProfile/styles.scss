@@ -92,15 +92,16 @@
 }
 
 .details-wrapper {
+    width: 100%;
     display: flex;
     align-items: center;
-    // justify-content: space-between;
+    justify-content: space-between;
 }
 
 .edit-details-wrapper {
     display: flex;
     align-items: center;
-    margin-left: 50px;
+    margin-right: 20%;
 }
 
 .profile-image-wrapper {
