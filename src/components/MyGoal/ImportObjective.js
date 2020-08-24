@@ -18,7 +18,7 @@ import {
 	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { RightToggleArrow } from '../../config/svg/globalSvg';
+import { RightToggleArrow } from '../../config/svg/GlobalSvg';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';

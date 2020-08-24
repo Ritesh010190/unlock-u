@@ -68,10 +68,7 @@ export default function Users(props) {
 				enqueueSnackbar('User(s) Reporting To updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.bulkUpload) {
 				enqueueSnackbar('Bulk users are uploaded successfully', { variant: 'success', autoHideDuration: 3000 });
-			} 
-
-			fetchUsers([], pageIndex, pageSize);
-			props.updateStatus();
+			}
 		}
 
 		if (type !== 1) {
@@ -79,6 +76,8 @@ export default function Users(props) {
 				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		}
+		fetchUsers([], pageIndex, pageSize);
+		props.updateStatus();
 		setSearchTextArray([]);
 		setCheckedUserId([]);
 		setCheckedAll(false);
@@ -190,7 +189,7 @@ export default function Users(props) {
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, userId) => {
 		if (loginUser && loginUser.employeeId === userId) {
-			setModalProps({ open: true, message: 'As a user cannot make changes to your profile, please visit Edit option to make the changes' });
+			setModalProps({ open: true, message: 'Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.' });
 		} else if (e.target.checked) {
 			setCheckedUserId([...checkedUserId, userId]);
 		} else {
