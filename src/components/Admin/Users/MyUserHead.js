@@ -38,6 +38,17 @@ export default function MyUserHead(props) {
 	};
 	/*=========== Search User end ==============*/
 
+	/*===== fetch Designation =========*/
+	const [designationList, setDesignationList] = useState(["sdsdsd","Senior Analyst – Presales","Senior Cloud Engineer","Senior Consultant - Strategy  Business Developmen","Senior Creative Designer","Senior Data Scientist","Senior DevOps Engineer","Senior Engineer – Audio","Senior Engineer – IT Tech Support","Senior Executive - Accounts","Senior Executive – Business Development","Senior Executive – Digital Marketing","Senior Executive – Front Desk","Senior Executive – Marketing","Senior Executive – Resourcing","Senior Executive – Sales Operations","Senior Executive – Talent Development","Senior Graphic Designer","Senior HTML Developer","Senior iOS Developer","Senior Lead QA","Senior Learning Experience Architect","Senior Learning Solution Architect","Senior Manager - Accounts","Senior Manager – Business Development","Senior Manager – Human Resources","Senior Manager - IT Systems and Networks","Senior Manager - Marketing","Senior Manager - Marketing Operations","Senior Manager – Strategy  Client Partnerships","Senior Manager- Operations","Senior Media Developer","Senior Media Programmer","Senior Program Manager - Learning Talent and Training Delivery.","Senior Project Manager","Senior Project Manager-Learning","Senior QA Engineer","Senior Resource Manager","Senior Software Engineer","Senior System Support Engineer","Senior Technical Lead","Senior Technical Manager","Senior UI Designer","Senior UI Developer","Senior UX/ UI Designer","Senior Vice President","Senior Vice President-Sales  Recruiting","Senior Web Developer","Senior\u00A0Media Programmer","Senior\u00A0Training Coordinator","Software Developer","Software Engineer","Solution Architect","Sr. VP – Cloud Services","Storyline Developer","string","System Administrator"]);
+	const fetchDesignation = async (e) => {
+		const { target } = e;
+		let resp = await props.getDesignation(`designation=${target.value}`);
+		if (resp.data.status === 200) {
+			//setDesignationList(resp.data.entityList);
+		}
+	}
+	/*===== fetch Designation End ======*/
+
 	const [openUserAction, setOpenUserAction] = useState(false);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const anchorRef = useRef(null);
@@ -182,6 +193,8 @@ export default function MyUserHead(props) {
 					openDrawer={openDrawer}
 					organizationList={organizationList}
 					roleList={roleList}
+					designationList={designationList}
+					fetchDesignation={fetchDesignation}
 					{...props}
 				/>
 			)}
@@ -193,6 +206,8 @@ export default function MyUserHead(props) {
 					userDetail={userDetail}
 					organizationList={organizationList}
 					roleList={roleList}
+					designationList={designationList}
+					fetchDesignation={fetchDesignation}
 					{...props}
 				/>
 			)}
