@@ -9,7 +9,7 @@
         display: flex;
         flex-wrap: wrap;
         flex-direction: column;
-        margin: 20px 50px 20px 0;
+        margin: 20px 0 20px 0;
 
         .one-description-input {
             width: 47%;
@@ -105,7 +105,6 @@
 .edit-details-wrapper {
     display: flex;
     align-items: center;
-    margin-right: 20%;
 }
 
 .profile-image-wrapper {

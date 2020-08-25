@@ -175,7 +175,10 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 				<Alert
 					className='password-alert'
 					onClose={() => {
-						setError(false);
+						setError({
+							isError: false,
+							errorMessage: '',
+						});
 					}}
 					severity='error'
 				>
