@@ -73,8 +73,9 @@ const UpdateProfile = ({
 					</Typography>
 				</div>
 				<div className='update-profile-details'>
-					<div>
+					<div className='input-wrapper'>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -83,6 +84,7 @@ const UpdateProfile = ({
 							defaultValue={firstName}
 						/>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -91,8 +93,9 @@ const UpdateProfile = ({
 							defaultValue={lastName}
 						/>
 					</div>
-					<div>
+					<div className='input-wrapper'>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -103,6 +106,7 @@ const UpdateProfile = ({
 							defaultValue={id}
 						/>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -113,8 +117,9 @@ const UpdateProfile = ({
 							defaultValue={email}
 						/>
 					</div>
-					<div>
+					<div className='input-wrapper'>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -125,6 +130,7 @@ const UpdateProfile = ({
 							defaultValue={designation}
 						/>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -146,8 +152,9 @@ const UpdateProfile = ({
 					</div>
 				</div>
 				<div className='update-profile-details'>
-					<div>
+					<div className='input-wrapper'>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -158,6 +165,7 @@ const UpdateProfile = ({
 							defaultValue={phoneNumber}
 						/>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -174,8 +182,9 @@ const UpdateProfile = ({
 							defaultValue={deskPhone}
 						/>
 					</div>
-					<div>
+					<div className='input-wrapper'>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -192,6 +201,7 @@ const UpdateProfile = ({
 							defaultValue={skype}
 						/>
 						<TextField
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}
@@ -208,8 +218,10 @@ const UpdateProfile = ({
 							defaultValue={twitter}
 						/>
 					</div>
-					<div>
+					<div className='input-wrapper'>
 						<TextField
+							className='one-description-input'
+							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
 							}}

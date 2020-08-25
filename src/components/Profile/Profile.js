@@ -15,7 +15,7 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 
 	return (
 		<Drawer open={open} anchor='right' className='okr-drawer' onClose={() => setProfileOpen(false)}>
-			<IconButton className='drawer-close-btn' onClick={() => setProfileOpen(false)}>
+			<IconButton className='profile-close-button drawer-close-btn' onClick={() => setProfileOpen(false)}>
 				<RightArrowIcon />
 			</IconButton>
 			<Paper>

@@ -2,7 +2,6 @@
 @import '../styles.scss';
 
 .update-profile-wrapper {
-    height: 100%;
     display: flex;
     flex-direction: column;
 
@@ -10,22 +9,27 @@
         display: flex;
         flex-wrap: wrap;
         flex-direction: column;
+        margin: 20px 50px 20px 0;
+
+        .one-description-input {
+            width: 47%;
+        }
+
+        .input-wrapper {
+            display: flex;
+            flex-direction: row;
+        }
 
         .MuiInputBase-root {
             padding: 2px 10px;
         }
 
-        .MuiInput-underline:before:focus {
-            border-bottom: 1px solid red;
-        }
-
         div .MuiTextField-root:first-child {
-            margin-right: 50px;
+            margin: 20px 50px 20px 0;
         }
 
         .MuiTextField-root { // text input
-            width: 300px;
-            margin-bottom: 20px;
+            margin: 20px 0 20px 0;
         
             .MuiInput-underline:before {
                 border-bottom: 1px solid $color8;
@@ -118,4 +122,62 @@
   
 .upload-image-file-input {
     display: none;
-  }
+}
+
+// mobile version of the design
+@media only screen and (max-width: 600px) {
+    .update-profile-wrapper {
+        display: flex;
+        flex-direction: column;
+
+        .one-description-input {
+            width: 100%;
+        }
+
+        .update-profile-details {
+            .input-wrapper {
+                margin-bottom: 20px;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .one-description-input {
+                width: 100%;
+            }
+        }
+
+        .edit-details-wrapper {
+            margin-right: 0;
+        }
+    
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+        }
+        
+        .title {
+            font-weight: 400;
+        }
+
+        .subtitle {
+            display: none;
+        }
+
+        .camera-icon {
+            left: 60px;
+            top: 60px;
+            width: 40px;
+            height: 40px;
+        }
+
+        .MuiInputBase-root {
+            padding: 2px 10px;
+        }
+
+        div .MuiTextField-root:first-child {
+            margin: 20px 0;
+        }
+        
+        
+    }
+}
