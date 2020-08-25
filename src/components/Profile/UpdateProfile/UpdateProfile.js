@@ -172,6 +172,7 @@ const UpdateProfile = ({
 				<div className='update-profile-details'>
 					<div className='input-wrapper'>
 						<TextField
+							type='number'
 							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
@@ -183,6 +184,7 @@ const UpdateProfile = ({
 							defaultValue={phoneNumber}
 						/>
 						<TextField
+							type='number'
 							fullWidth={true}
 							InputLabelProps={{
 								shrink: true,
