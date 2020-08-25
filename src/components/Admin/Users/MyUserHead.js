@@ -157,10 +157,12 @@ export default function MyUserHead(props) {
 									text={text}
 								/>
 							}
-							
+							{organizationList && organizationList.length > 0 &&
+							roleList && roleList.length > 0 &&
 							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 								<AddIconWhite />
 							</Button>
+							}
 						</div>
 					
 						{searchTextArray && searchTextArray.length > 0 && (
