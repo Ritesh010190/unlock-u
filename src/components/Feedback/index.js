@@ -72,23 +72,23 @@ const FeedbackMenu = (props) => {
 										</MenuItem>
 									)}
 									{!currentUser && !isLocked && (
-										<MenuItem onClick={() => props.handleDeleteObjective(id, type)}>Delete</MenuItem>
+										<MenuItem onClick={() => props.handleDeleteObjective(id, type, objective)}>Delete</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+									!currentUser &&
+									!isLocked &&
+									type === 'kr' ? (
+										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, id)}>
+											Assign to
+										</MenuItem>
+									) : (
 										!currentUser &&
-										!isLocked &&
-										type === 'kr' ? (
-											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, id)}>
+										!isLocked && (
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
 												Assign to
 											</MenuItem>
-										) : (
-											!currentUser &&
-											!isLocked && (
-												<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
-													Assign to
-												</MenuItem>
-											)
-										)}
+										)
+									)}
 
 									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
 										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>
@@ -104,14 +104,14 @@ const FeedbackMenu = (props) => {
 									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
-											isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') &&
-											currentUser &&
-											userDetail.employeeId !== currentUser.employeeId && (
-												<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
-													Request 1:1
-												</MenuItem>
-											)
-										)}
+										isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') &&
+										currentUser &&
+										userDetail.employeeId !== currentUser.employeeId && (
+											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+												Request 1:1
+											</MenuItem>
+										)
+									)}
 									{isPermission(4, 'AlignmentMap') && !alignment && (
 										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Alignment map</MenuItem>
 									)}
@@ -230,7 +230,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (e) { }
+			} catch (e) {}
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -295,7 +295,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (e) { }
+			} catch (e) {}
 		}
 		setWarningModalOpen(false);
 	};

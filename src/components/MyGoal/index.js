@@ -272,11 +272,22 @@ export default function MyGoal(props) {
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
-	const handleDeleteObjective = (id, type) => {
+	const handleDeleteObjective = (id, type, objective) => {
+		let idToDelete = id;
+		let message = `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`;
+		if (type === 'kr') {
+			const findKrLength = objective.myGoalsDetails.length;
+			if (findKrLength === 1) {
+				message =
+					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
+				idToDelete = objective.goalObjectiveId;
+				type = 'okr';
+			}
+		}
 		setModalProps({
 			open: true,
-			message: `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`,
-			id,
+			message,
+			id: idToDelete,
 			type,
 			isDeleteApiCalled: true,
 		});
