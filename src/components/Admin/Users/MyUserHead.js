@@ -39,12 +39,13 @@ export default function MyUserHead(props) {
 	/*=========== Search User end ==============*/
 
 	/*===== fetch Designation =========*/
-	const [designationList, setDesignationList] = useState(["sdsdsd","Senior Analyst – Presales","Senior Cloud Engineer","Senior Consultant - Strategy  Business Developmen","Senior Creative Designer","Senior Data Scientist","Senior DevOps Engineer","Senior Engineer – Audio","Senior Engineer – IT Tech Support","Senior Executive - Accounts","Senior Executive – Business Development","Senior Executive – Digital Marketing","Senior Executive – Front Desk","Senior Executive – Marketing","Senior Executive – Resourcing","Senior Executive – Sales Operations","Senior Executive – Talent Development","Senior Graphic Designer","Senior HTML Developer","Senior iOS Developer","Senior Lead QA","Senior Learning Experience Architect","Senior Learning Solution Architect","Senior Manager - Accounts","Senior Manager – Business Development","Senior Manager – Human Resources","Senior Manager - IT Systems and Networks","Senior Manager - Marketing","Senior Manager - Marketing Operations","Senior Manager – Strategy  Client Partnerships","Senior Manager- Operations","Senior Media Developer","Senior Media Programmer","Senior Program Manager - Learning Talent and Training Delivery.","Senior Project Manager","Senior Project Manager-Learning","Senior QA Engineer","Senior Resource Manager","Senior Software Engineer","Senior System Support Engineer","Senior Technical Lead","Senior Technical Manager","Senior UI Designer","Senior UI Developer","Senior UX/ UI Designer","Senior Vice President","Senior Vice President-Sales  Recruiting","Senior Web Developer","Senior\u00A0Media Programmer","Senior\u00A0Training Coordinator","Software Developer","Software Engineer","Solution Architect","Sr. VP – Cloud Services","Storyline Developer","string","System Administrator"]);
+	const des = userDetail && userDetail.designation ? userDetail.designation : '';
+	const [designationList, setDesignationList] = useState([des]);
 	const fetchDesignation = async (e) => {
 		const { target } = e;
 		let resp = await props.getDesignation(`designation=${target.value}`);
 		if (resp.data.status === 200) {
-			//setDesignationList(resp.data.entityList);
+			setDesignationList(resp.data.entityList);
 		}
 	}
 	/*===== fetch Designation End ======*/
@@ -120,15 +121,6 @@ export default function MyUserHead(props) {
 									)}
 								</Popper>
 							</div>
-							{/* <div className="user-action-dropdown">
-								<Button onClick={(e) => checkUserSelected(e, 'changeRole')}>Change Role</Button>
-							</div>
-							<div className="user-action-dropdown">
-								<Button onClick={(e) => checkUserSelected(e, 'changeOrg')}>Change Organization</Button>
-							</div>
-							<div className="user-action-dropdown">
-								<Button onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>Change Reporting</Button>
-							</div> */}
 							{/* <div className="user-lock">
 								<Button className="user-lock-btn" onClick={(e) => checkUserSelected(e, 'lockMultipleUser')}><LockIcon /></Button>
 							</div> */}
@@ -138,22 +130,23 @@ export default function MyUserHead(props) {
 						</div>
 					</Fragment>
 				</div>
-				<div className='user-head-action'>
-					<div className='global-head-action'>
-						<div className='search-btn'>
-							<div className='search-icon' onClick={handleSearchIcon}>
-								<SearchIcon />
+				{userList && userList.length > 0 &&
+					<div className='user-head-action'>
+						<div className='global-head-action'>
+							<div className='search-btn'>
+								<div className='search-icon' onClick={handleSearchIcon}>
+									<SearchIcon />
+								</div>
+								<InputBase
+									className={activeInput ? 'activeInput' : ''}
+									placeholder='Search…'
+									value={searchValue}
+									onChange={(e) => handleChange(e)}
+									onKeyDown={(e) => searchClicked(e)}
+									inputProps={{ 'aria-label': 'search' }}
+								/>
 							</div>
-							<InputBase
-								className={activeInput ? 'activeInput' : ''}
-								placeholder='Search…'
-								value={searchValue}
-								onChange={(e) => handleChange(e)}
-								onKeyDown={(e) => searchClicked(e)}
-								inputProps={{ 'aria-label': 'search' }}
-							/>
-						</div>
-						{userList && userList.length > 0 &&
+							
 							<JsonToExcel
 								data={userList}
 								className={className}
@@ -162,30 +155,33 @@ export default function MyUserHead(props) {
 								style={style}
 								text={text}
 							/>
-						}
-						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
-							<AddIconWhite />
-						</Button>
-					</div>
-					{searchTextArray && searchTextArray.length > 0 && (
-						<div className='contributors-chip'>
-							<List>
-								{searchTextArray.map((user, idx) => (
-									<ListItem key={`filter${idx}`}>
-										<Typography>{user}</Typography>
-										<Button className='cancel-btn' onClick={() => clearSearch(user)}>
-											<CancelIcon />
-										</Button>
-									</ListItem>
-								))}
-								<ListItem className='clear-all'>
-									<Link onClick={() => clearSearch('all')}>Clear All</Link>
-								</ListItem>
-							</List>
+							
+							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
+								<AddIconWhite />
+							</Button>
 						</div>
-					)}
-				</div>
+					
+						{searchTextArray && searchTextArray.length > 0 && (
+							<div className='contributors-chip'>
+								<List>
+									{searchTextArray.map((user, idx) => (
+										<ListItem key={`filter${idx}`}>
+											<Typography>{user}</Typography>
+											<Button className='cancel-btn' onClick={() => clearSearch(user)}>
+												<CancelIcon />
+											</Button>
+										</ListItem>
+									))}
+									<ListItem className='clear-all'>
+										<Link onClick={() => clearSearch('all')}>Clear All</Link>
+									</ListItem>
+								</List>
+							</div>
+						)}
+					</div>
+				}
 			</div>
+			
 			{drawer.createUser && (
 				<AddUser
 					fetchUsers={props.fetchUsers}

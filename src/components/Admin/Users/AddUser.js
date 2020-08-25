@@ -20,72 +20,12 @@ import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import Autocomplete from "@material-ui/lab/Autocomplete";
 
-
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		addUsersStatus, addUsersError, handleDrawerClose, updateStatus, 
 		organizationList, roleList, openDrawer,
 	} = props;
-	const designationList = [
-		"sdsdsd",
-		"Senior Analyst – Presales",
-		"Senior Cloud Engineer",
-		"Senior Consultant - Strategy  Business Developmen",
-		"Senior Creative Designer",
-		"Senior Data Scientist",
-		"Senior DevOps Engineer",
-		"Senior Engineer – Audio",
-		"Senior Engineer – IT Tech Support",
-		"Senior Executive - Accounts",
-		"Senior Executive – Business Development",
-		"Senior Executive – Digital Marketing",
-		"Senior Executive – Front Desk",
-		"Senior Executive – Marketing",
-		"Senior Executive – Resourcing",
-		"Senior Executive – Sales Operations",
-		"Senior Executive – Talent Development",
-		"Senior Graphic Designer",
-		"Senior HTML Developer",
-		"Senior iOS Developer",
-		"Senior Lead QA",
-		"Senior Learning Experience Architect",
-		"Senior Learning Solution Architect",
-		"Senior Manager - Accounts",
-		"Senior Manager – Business Development",
-		"Senior Manager – Human Resources",
-		"Senior Manager - IT Systems and Networks",
-		"Senior Manager - Marketing",
-		"Senior Manager - Marketing Operations",
-		"Senior Manager – Strategy  Client Partnerships",
-		"Senior Manager- Operations",
-		"Senior Media Developer",
-		"Senior Media Programmer",
-		"Senior Program Manager - Learning Talent and Training Delivery.",
-		"Senior Project Manager",
-		"Senior Project Manager-Learning",
-		"Senior QA Engineer",
-		"Senior Resource Manager",
-		"Senior Software Engineer",
-		"Senior System Support Engineer",
-		"Senior Technical Lead",
-		"Senior Technical Manager",
-		"Senior UI Designer",
-		"Senior UI Developer",
-		"Senior UX/ UI Designer",
-		"Senior Vice President",
-		"Senior Vice President-Sales  Recruiting",
-		"Senior Web Developer",
-		"Senior\u00A0Media Programmer",
-		"Senior\u00A0Training Coordinator",
-		"Software Developer",
-		"Software Engineer",
-		"Solution Architect",
-		"Sr. VP – Cloud Services",
-		"Storyline Developer",
-		"string",
-		"System Administrator"
-	  ];
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -208,6 +148,10 @@ export const AddUser = (props) => {
 		} else {
 			setFormData({ ...formData, [name]: target.value });
 		}
+
+		if (name === 'designation') {
+			props.fetchDesignation(e);
+		}
 	};
 
 	return (
@@ -319,17 +263,22 @@ export const AddUser = (props) => {
 											/> */}
 											<Autocomplete
 												freeSolo
-												disableClearable={true}
-												options={designationList.map((options) => options)}
+												className='users-fields-col2 designation'
+												disableClearable
+												options={props.designationList.map((option) => option)}
+												onChange={(event, newValue) => {
+													setFormData({ ...formData, ['designation']: newValue });
+												}}
 												renderInput={(params) => (
-												<TextField
-													{...params}
-													label="Search input"
-													margin="normal"
-													variant="outlined"
+												<TextField 
+													{...params} label="Designation" 
+													margin="normal" onChange={(e) => handleChange(e, 'designation')}
+													value={formData.designation}
 												/>
 												)}
 											/>
+
+											
 											<FormControl className='users-fields-col2 role-name'>
 												<InputLabel id='role-select-label'>Role</InputLabel>
 												<Select
