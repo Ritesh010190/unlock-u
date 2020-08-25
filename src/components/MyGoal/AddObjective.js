@@ -186,15 +186,25 @@ export const AddObjective = (props) => {
 
 	const checkValidation = () => {
 		if (goal.objectiveName === '') {
+			enqueueSnackbar('Please enter Objective Name', { variant: 'error', autoHideDuration: 3000 });
 			return false;
 		} else if (!goal.startDate) {
+			enqueueSnackbar('Please enter Start Date', { variant: 'error', autoHideDuration: 3000 });
+
 			return false;
 		} else if (!goal.endDate) {
+			enqueueSnackbar('Please enter End Date', { variant: 'error', autoHideDuration: 3000 });
+
 			return false;
 		} else if (
 			goal.myGoalsDetails.length === 0 ||
 			goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)
 		) {
+			enqueueSnackbar('You need to add at least 1 key results to a goal.', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+
 			return false;
 		}
 
@@ -242,11 +252,8 @@ export const AddObjective = (props) => {
 			goal.endDate &&
 			goal.endDate !== 'Invalid date'
 		) {
-			setShowKeyResult(showKey);
+			setShowKeyResult(true);
 		}
-		//  else {
-		// 			setIsFormSubmit(true);
-		// 		}
 	};
 
 	const addKeyDetail = (detail) => {
@@ -541,19 +548,19 @@ export const AddObjective = (props) => {
 											)}
 										</Fragment>
 									) : (
-											<Fragment>
-												<AddKeyResult
-													handleDateChange={handleDateChange}
-													onSelectedUserOkr={onSelectedUser}
-													goal={goal}
-													addKeyDetail={addKeyDetail}
-													updateKeyDetail={updateKeyDetail}
-													{...props}
-													addKey={addKey}
-													removeUser={removeUser}
-												/>
-											</Fragment>
-										)}
+										<Fragment>
+											<AddKeyResult
+												handleDateChange={handleDateChange}
+												onSelectedUserOkr={onSelectedUser}
+												goal={goal}
+												addKeyDetail={addKeyDetail}
+												updateKeyDetail={updateKeyDetail}
+												{...props}
+												addKey={addKey}
+												removeUser={removeUser}
+											/>
+										</Fragment>
+									)}
 
 									<div className='okr-form-action'>
 										{addKey.type !== 'addObjective' ? (
@@ -576,25 +583,25 @@ export const AddObjective = (props) => {
 												</Button>
 											</Fragment>
 										) : (
-												<Fragment>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='submitBtn btn1'
-														color='primary'
-														onClick={(e) => submitRequest(e, 1)}
-													>
-														{'Save & Add Another'}
-													</Button>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='btn5'
-														color='primary'
-														onClick={(e) => submitRequest(e, 2)}
-													>
-														{'Save & Exit'}
-													</Button>
-												</Fragment>
-											)}
+											<Fragment>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 1)}
+												>
+													{'Save & Add Another'}
+												</Button>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='btn5'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
+													{'Save & Exit'}
+												</Button>
+											</Fragment>
+										)}
 									</div>
 								</form>
 							</div>
