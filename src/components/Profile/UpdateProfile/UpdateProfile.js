@@ -55,11 +55,11 @@ const UpdateProfile = ({
 								id='file-input'
 								onChange={(evt) => {
 									setImageUploaded(true);
-									var file = document.getElementById('file-input').files[0];
-									var reader = new FileReader();
+									let file = document.getElementById('file-input').files[0];
+									let reader = new FileReader();
 									// it's onload event and you forgot (parameters)
 									reader.onload = function (e) {
-										var image = document.getElementById('outImage').getElementsByTagName('img')[0];
+										let image = document.getElementById('outImage').getElementsByTagName('img')[0];
 										// the result image data
 										image.src = e.target.result;
 										document.getElementById('outImage').appendChild(image);
