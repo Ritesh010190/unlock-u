@@ -2,7 +2,7 @@
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button } from '@material-ui/core';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
@@ -168,13 +168,6 @@ export default function AlignmentMap(props) {
 			if (item.importedId !== 0) {
 				item.isParent = true;
 			}
-
-			// if ((type === 'parent' || type === 'children') && item.goalObjectiveId !== item.root) {
-			// 	item.hideItem = true;
-			// } else {
-			// 	item.hideItem = false;
-			// }
-
 			return item;
 		});
 		console.log(list);

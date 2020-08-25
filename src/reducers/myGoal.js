@@ -162,7 +162,7 @@ export default function okrReducer(state = INITIAL_STATE, action) {
 				...state,
 				alignGoalsStatus: 'error',
 			};
-		case actionTypes.UPDATE_STATUS: {
+		case actionTypes.UPDATE_GOAL_STATUS: {
 			return {
 				...state,
 				alignGoalsStatus: '',
