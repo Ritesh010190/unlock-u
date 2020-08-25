@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import PropTypes from 'prop-types';
 import { InputLabel, Input, InputAdornment, IconButton, Typography, Button } from '@material-ui/core';
 import { Visibility, VisibilityOff } from '@material-ui/icons';
 import './styles.scss';
 
-const ChangePassword = ({ setProfileOpen }) => {
+const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 	const [oldPassword, changeOldPassword] = useState('');
 	const [showOldPassword, setShowOldPassword] = useState(false);
 	const [newPassword, changeNewPassword] = useState({
@@ -20,7 +21,7 @@ const ChangePassword = ({ setProfileOpen }) => {
 		const secondValue = type === 'repeatedPassword' ? value : newPassword.repeatedPassword;
 		console.log(firstValue, secondValue);
 
-		if (firstValue === secondValue && firstValue !== '' && secondValue !== '') {
+		if (firstValue === secondValue && firstValue && secondValue) {
 			setValid(true);
 
 			console.log('Valid');
@@ -45,6 +46,8 @@ const ChangePassword = ({ setProfileOpen }) => {
 				<div className='input-group-wrapper'>
 					<InputLabel htmlFor='standard-adornment-password'>Old Password</InputLabel>
 					<Input
+						className={currentPassword === oldPassword && oldPassword ? 'valid' : oldPassword ? 'invalid' : ''}
+						fullWidth={true}
 						id='standard-adornment-password'
 						type={showOldPassword ? 'text' : 'password'}
 						value={oldPassword}
@@ -62,6 +65,7 @@ const ChangePassword = ({ setProfileOpen }) => {
 					/>
 					<InputLabel htmlFor='standard-adornment-password'>New Password</InputLabel>
 					<Input
+						fullWidth={true}
 						id='standard-adornment-password'
 						type={showNewPassword ? 'text' : 'password'}
 						value={newPassword.firstPassword}
@@ -79,6 +83,18 @@ const ChangePassword = ({ setProfileOpen }) => {
 					/>
 					<InputLabel htmlFor='standard-adornment-password'>Confirm Password</InputLabel>
 					<Input
+						className={
+							newPassword.firstPassword === newPassword.repeatedPassword &&
+							newPassword.firstPassword &&
+							newPassword.repeatedPassword
+								? 'valid'
+								: newPassword.repeatedPassword &&
+								  newPassword.firstPassword &&
+								  newPassword.firstPassword !== newPassword.repeatedPassword
+								? 'invalid'
+								: ''
+						}
+						fullWidth={true}
 						id='standard-adornment-password'
 						type={showNewPassword ? 'text' : 'password'}
 						value={newPassword.repeatedPassword}
@@ -97,7 +113,7 @@ const ChangePassword = ({ setProfileOpen }) => {
 					<div>
 						<Button
 							onClick={() => {
-								if (isValid) {
+								if (isValid || !newPassword.firstPassword || !newPassword.repeatedPassword) {
 									setProfileOpen(false);
 								}
 							}}
@@ -106,7 +122,17 @@ const ChangePassword = ({ setProfileOpen }) => {
 						>
 							{'Save & Exit'}
 						</Button>
-						<button type='reset' className='underlined-button'>
+						<button
+							onClick={() => {
+								changeNewPassword({
+									firstPassword: '',
+									repeatedPassword: '',
+								});
+								changeOldPassword('');
+							}}
+							type='reset'
+							className='underlined-button'
+						>
 							{'Cancel'}
 						</button>
 					</div>
@@ -114,6 +140,15 @@ const ChangePassword = ({ setProfileOpen }) => {
 			</form>
 		</div>
 	);
+};
+
+ChangePassword.defaultProps = {
+	currentPassword: 'abcd@1234',
+};
+
+ChangePassword.propTypes = {
+	setProfileOpen: PropTypes.func.isRequired,
+	currentPassword: PropTypes.string,
 };
 
 export default ChangePassword;
