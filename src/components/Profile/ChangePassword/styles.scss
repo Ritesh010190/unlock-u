@@ -23,6 +23,12 @@
     .MuiInputLabel-root {
         margin-top: 20px;
     }
+    
+    .password-alert {
+        position: absolute;
+        left: -50%;
+        bottom: 30px;
+    }
 }
 
 @media only screen and (max-width: 600px) {
@@ -35,6 +41,11 @@
         .subtitle {
             margin-top: 5px;
             font-weight: 400;
+        }
+
+        .password-alert {
+            left: 10%;
+            bottom: 5%;
         }
     }
 }

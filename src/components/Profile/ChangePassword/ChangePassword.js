@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { InputLabel, Input, InputAdornment, IconButton, Typography, Button } from '@material-ui/core';
+import { Alert } from '@material-ui/lab';
 import { Visibility, VisibilityOff } from '@material-ui/icons';
 import './styles.scss';
 
@@ -13,6 +14,10 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 	});
 	const [showNewPassword, setShowNewPassword] = useState(false);
 	const [isValid, setValid] = useState(false);
+	const [passwordError, setError] = useState({
+		isError: false,
+		errorMessage: '',
+	});
 
 	const updateAndValidatePassword = ({ value, type }) => {
 		changeNewPassword({ ...newPassword, [type]: value });
@@ -23,12 +28,8 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 
 		if (firstValue === secondValue && firstValue && secondValue) {
 			setValid(true);
-
-			console.log('Valid');
 		} else {
 			setValid(false);
-
-			console.log('Not valid');
 		}
 	};
 
@@ -46,6 +47,14 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 				<div className='input-group-wrapper'>
 					<InputLabel htmlFor='standard-adornment-password'>Old Password</InputLabel>
 					<Input
+						onBlur={() => {
+							if (currentPassword !== oldPassword && oldPassword) {
+								setError({
+									isError: true,
+									errorMessage: 'Old password does not match!',
+								});
+							}
+						}}
 						className={currentPassword === oldPassword && oldPassword ? 'valid' : oldPassword ? 'invalid' : ''}
 						fullWidth={true}
 						id='standard-adornment-password'
@@ -65,6 +74,14 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 					/>
 					<InputLabel htmlFor='standard-adornment-password'>New Password</InputLabel>
 					<Input
+						onBlur={() => {
+							if (!isValid && newPassword.firstPassword && newPassword.repeatedPassword) {
+								setError({
+									isError: true,
+									errorMessage: 'Repeated password does not match new password!',
+								});
+							}
+						}}
 						fullWidth={true}
 						id='standard-adornment-password'
 						type={showNewPassword ? 'text' : 'password'}
@@ -83,6 +100,14 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 					/>
 					<InputLabel htmlFor='standard-adornment-password'>Confirm Password</InputLabel>
 					<Input
+						onBlur={() => {
+							if (!isValid && newPassword.firstPassword && newPassword.repeatedPassword) {
+								setError({
+									isError: true,
+									errorMessage: 'Repeated password does not match new password!',
+								});
+							}
+						}}
 						className={
 							newPassword.firstPassword === newPassword.repeatedPassword &&
 							newPassword.firstPassword &&
@@ -113,9 +138,13 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 					<div>
 						<Button
 							onClick={() => {
-								if (isValid || !newPassword.firstPassword || !newPassword.repeatedPassword) {
+								if (isValid || (!newPassword.firstPassword && !newPassword.repeatedPassword)) {
 									setProfileOpen(false);
 								}
+								setError({
+									isError: false,
+									errorMessage: '',
+								});
 							}}
 							className='submitBtn btn1'
 							color='primary'
@@ -129,6 +158,10 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 									repeatedPassword: '',
 								});
 								changeOldPassword('');
+								setError({
+									isError: false,
+									errorMessage: '',
+								});
 							}}
 							type='reset'
 							className='underlined-button'
@@ -138,6 +171,17 @@ const ChangePassword = ({ setProfileOpen, currentPassword }) => {
 					</div>
 				</div>
 			</form>
+			{passwordError.isError && (
+				<Alert
+					className='password-alert'
+					onClose={() => {
+						setError(false);
+					}}
+					severity='error'
+				>
+					{passwordError.errorMessage}
+				</Alert>
+			)}
 		</div>
 	);
 };
