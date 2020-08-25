@@ -200,7 +200,7 @@ export const AddObjective = (props) => {
 			goal.myGoalsDetails.length === 0 ||
 			goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)
 		) {
-			enqueueSnackbar('You need to add at least 1 key results to a goal.', {
+			enqueueSnackbar('You need to add at least 1 key result.', {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
