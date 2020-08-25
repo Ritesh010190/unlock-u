@@ -4,19 +4,20 @@ import {
 	IconButton,
 	Typography,
     Button,
-    Link
+    Link, List, ListItem,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import '../../../styles/bulkUser.scss';
-import { AddIcon } from '../../../config/svg/MyGoalSvg';
 import UploadIcon from '../../../images/upload-icon.svg';
 import { useSnackbar } from 'notistack';
+import Bin from '../../../images/bin.svg';
+import LinearLoader from '../../Common/Loader';
 
 export const BulkUserUpload = (props) => {
-    const { downloadUserSample, uploadUser } = props;
+    const { downloadUserSample, uploadUser, handleDrawerClose } = props;
     const preventDefault = (event) => event.preventDefault();
     const { enqueueSnackbar } = useSnackbar();
-
+    const [loader, setLoader] = useState(false);
 
     useEffect( () => {
         getDowloadSampleUrl();
@@ -24,14 +25,12 @@ export const BulkUserUpload = (props) => {
 
     const getDowloadSampleUrl = async () => {
         let resp = await downloadUserSample('');
-        console.log('downloadUserSample', resp);
         if (resp.data.status === 200) {
         }
     }
 
     /*========= Logo upload ==========*/
     const inputFileRef = useRef(null);
-    const [formError, setFormError] = useState({});
     const [uploadFileData, setUploadFileData] = useState({
         filePath: '', fileName: '', fileUploaded: false
     });
@@ -45,27 +44,24 @@ export const BulkUserUpload = (props) => {
             const formData = new FormData();
             formData.append('formFile', uploadFileData.filePath);
             const response = await uploadUser(formData);
-            if (Boolean(response) && response.data && response.data.entity) {
-                setUploadFileData({ ...uploadFileData, filePath: response.data.entity });
-                return response.data.entity;
+            if (Boolean(response) && response.data && response.data) {
+                setUploadFileData({ ...uploadFileData,  filePath: '', fileName: '', fileUploaded: false });
+                return response.data;
             }
         }
     };
 
     const handleFileChange = async (e) => {
-        setFormError({});
         const file = e.target.files[0];
-        console.log('file', file)
         const fSize = file.size;
         const size = Math.round(fSize / 1024);
         const fileType = file.type;
         const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
         if (size >= 1024) {
-            setFormError({ fileSize: true });
+            enqueueSnackbar(`File size should below 1MB.`, { variant: 'error', autoHideDuration: 5000 });
         } else if (!format.includes(fileType.toLowerCase())) {
-            setFormError({ fileType: true });
+            enqueueSnackbar(`File type should be .xlsx or .csv`, { variant: 'error', autoHideDuration: 5000 });
         } else {
-            setFormError({});
             setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
         }
     };
@@ -77,21 +73,33 @@ export const BulkUserUpload = (props) => {
     };
 
     const submitRequest = async (e, type) => {
-        //setLoader(true);
-        console.log('uploadFileData',uploadFileData)
+        setLoader(true);
         if (uploadFileData.fileName && uploadFileData.fileUploaded) {
             try {
-                //setLoader(false);
+                setLoader(false);
                 const fileUploadDetails = await uploadFileHandler();
+                console.log('fileUploadDetails', fileUploadDetails)
+                if (fileUploadDetails.status === 200) {
+                    enqueueSnackbar(`File uploaded successfully`, { variant: 'success', autoHideDuration: 5000 });
+                } else {
+                    const responseAPI = fileUploadDetails.messageList;
+                    const keys = Object.keys(responseAPI);
+                    const messages = keys.map((item) => responseAPI[item]);
+                    enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+                }
             } catch (e) {
+                setLoader(false);
                 enqueueSnackbar(`Error while uploading file `, { variant: 'error', autoHideDuration: 5000 });
             }
+        } else {
+            setLoader(false);
+            enqueueSnackbar(`Select File`, { variant: 'error', autoHideDuration: 5000 });
         }
     }
     /*======= Logo upload End ========*/
 	return (
 		<Drawer className='okr-drawer' anchor='right' open={true}>
-            <IconButton className='drawer-close-btn' >
+            <IconButton className='drawer-close-btn' onClick={() => handleDrawerClose('', '')}>
                 <RightArrowIcon />
             </IconButton>
 
@@ -104,7 +112,7 @@ export const BulkUserUpload = (props) => {
 					    </Button> Add a User
                     </Typography> */}
                 </div>
-
+                {loader && <LinearLoader />}
                 
                 <form className='okr-form-fields' noValidate autoComplete='off'>
                     <input ref={inputFileRef} type="file" style={{display:'none'}} onChange={handleFileChange} /> 
@@ -127,15 +135,44 @@ export const BulkUserUpload = (props) => {
                                 </div>
                                 <Typography className="download-link">
                                     <em>Need help!</em> Download the 
-                                    <Link href="#" onClick={preventDefault}>
+                                    <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
                                         template
-                                    </Link>
+                                    </a>
                                 </Typography>
+                                {uploadFileData.filePath ? (
+                                    uploadFileData.fileName && (
+                                    <div className='uploading-content'>
+                                        <div className="uploading-bar">
+                                            <div className="bar">
+                                                <div className="success"></div>
+                                                <div className='inner-bar'>
+                                                    <Typography>
+                                                        File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
+                                                    </Typography>
+                                                    <Button className='delete-icon'>
+                                                        <img src={Bin} onClick={(e) => removeFile(e)} />
+                                                    </Button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    )
+                                )  : (
+                                    ''
+                                )}
                                 <div className='bulkUser-action-btn'>
-                                    <Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+                                    <Button
+                                        className='submitBtn btn1'
+                                        color='primary'
+                                        onClick={(e) => submitRequest(e, 1)}
+                                    >
                                         {'Save & Add Another'}
                                     </Button>
-                                    <Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+                                    <Button
+                                        className='btn5'
+                                        color='primary'
+                                        onClick={(e) => submitRequest(e, 2)}
+                                    >
                                         {'Save & Exit'}
                                     </Button>
                                 </div>
