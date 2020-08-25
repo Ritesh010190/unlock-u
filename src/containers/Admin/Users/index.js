@@ -7,7 +7,7 @@ import {
 	editUsers,
 	updateStatus,
 	deleteUsers,
-	lockUsers,
+	lockUsers, getDesignation,
 	changeUsersRole,
 	changeUsersReportingTo,
 	changeUsersOrganization,
@@ -64,7 +64,7 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersRole,
 			changeUsersReportingTo,
 			changeUsersOrganization,
-			uploadUser,
+			uploadUser, getDesignation,
 			downloadUserSample,
 		},
 		dispatch

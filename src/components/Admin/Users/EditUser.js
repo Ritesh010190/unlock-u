@@ -18,6 +18,7 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import Autocomplete from "@material-ui/lab/Autocomplete";
 
 export const EditUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -147,6 +148,10 @@ export const EditUser = (props) => {
 		} else {
 			setFormData({ ...formData, [name]: target.value });
 		}
+
+		if (name === 'designation') {
+			props.fetchDesignation(e);
+		}
 	};
 
 	return (
@@ -234,7 +239,7 @@ export const EditUser = (props) => {
 										</div>
 
 										<div className='users-fields'>
-											<TextField
+											{/* <TextField
 												required
 												className='users-fields-col2 designation'
 												id='designation'
@@ -248,6 +253,23 @@ export const EditUser = (props) => {
 												onChange={(e) => handleChange(e, 'designation')}
 												error={isFormSubmit && formData.designation === ''}
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
+											/> */}
+											<Autocomplete
+												value={formData.designation}
+												className='users-fields-col2 designation'
+												freeSolo
+												disableClearable
+												onChange={(event, newValue) => {
+													setFormData({ ...formData, ['designation']: newValue });
+												}}
+												options={props.designationList.map((option) => option)}
+												renderInput={(params) => (
+												<TextField 
+													{...params} label="Designation" 
+													margin="normal"
+													onChange={(e) => handleChange(e, 'designation')}
+												/>
+												)}
 											/>
 											<FormControl className="users-fields-col2 role-name">
 												<InputLabel>Role</InputLabel>

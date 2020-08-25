@@ -4,7 +4,7 @@ import {
 	IconButton,
 	Typography,
     Button,
-    Link, List, ListItem,
+    Link,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import '../../../styles/bulkUser.scss';
@@ -12,6 +12,7 @@ import UploadIcon from '../../../images/upload-icon.svg';
 import { useSnackbar } from 'notistack';
 import Bin from '../../../images/bin.svg';
 import LinearLoader from '../../Common/Loader';
+import AlertDialog from '../../Common/Dialog';
 
 export const BulkUserUpload = (props) => {
     const { downloadUserSample, uploadUser, handleDrawerClose } = props;
@@ -53,6 +54,7 @@ export const BulkUserUpload = (props) => {
 
     const handleFileChange = async (e) => {
         const file = e.target.files[0];
+        e.target.value = ''
         const fSize = file.size;
         const size = Math.round(fSize / 1024);
         const fileType = file.type;
@@ -66,11 +68,21 @@ export const BulkUserUpload = (props) => {
         }
     };
 
-    const removeFile = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
+    
+
+    /*==== Delete Popup ======*/
+    const [modalOpen, setModalOpen] = useState(false);
+    const removeFile = () => {
         setUploadFileData({ ...uploadFileData, filePath: null, fileName: '', fileUploaded: false });
     };
+    const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			removeFile();
+		}
+		setModalOpen(false);
+	};
+    /*=== Delete Popup End ===*/
 
     const submitRequest = async (e, type) => {
         setLoader(true);
@@ -150,7 +162,7 @@ export const BulkUserUpload = (props) => {
                                                         File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
                                                     </Typography>
                                                     <Button className='delete-icon'>
-                                                        <img src={Bin} onClick={(e) => removeFile(e)} />
+                                                        <img src={Bin} onClick={() => setModalOpen(true)} />
                                                     </Button>
                                                 </div>
                                             </div>
@@ -160,7 +172,7 @@ export const BulkUserUpload = (props) => {
                                 )  : (
                                     ''
                                 )}
-                                <div className='bulkUser-action-btn'>
+                                <div className='okr-form-action'>
                                     <Button
                                         className='submitBtn btn1'
                                         color='primary'
@@ -184,6 +196,14 @@ export const BulkUserUpload = (props) => {
                     </div>
                 </form>
             </div>
+            {modalOpen && (
+				<AlertDialog
+					module='myGoal'
+					message={'Are you sure you want to delete it?'}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
+			)}
         </Drawer>
 	);
 };
