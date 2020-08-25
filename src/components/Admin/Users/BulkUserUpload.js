@@ -10,7 +10,7 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import '../../../styles/bulkUser.scss';
 import UploadIcon from '../../../images/upload-icon.svg';
 import { useSnackbar } from 'notistack';
-import { CancelIcon } from '../../../config/svg/MyGoalSvg';
+import Bin from '../../../images/bin.svg';
 import LinearLoader from '../../Common/Loader';
 
 export const BulkUserUpload = (props) => {
@@ -131,20 +131,6 @@ export const BulkUserUpload = (props) => {
                                                 browse
                                             </Link>
                                         </Typography>
-                                        {uploadFileData.filePath ? (
-                                            <List className='file-path-wrapper'>
-                                                {uploadFileData.fileName && (
-                                                    <ListItem>
-                                                        <Typography variant='body2'>{uploadFileData.fileName ? uploadFileData.fileName : ''}</Typography>
-                                                        <Button className='cancel-btn' onClick={(e) => removeFile(e)}>
-                                                            <CancelIcon />
-                                                        </Button>
-                                                    </ListItem>
-                                                )}
-                                            </List>
-                                        ) : (
-                                            ''
-                                        )}
                                     </div>
                                 </div>
                                 <Typography className="download-link">
@@ -153,6 +139,27 @@ export const BulkUserUpload = (props) => {
                                         template
                                     </a>
                                 </Typography>
+                                {uploadFileData.filePath ? (
+                                    uploadFileData.fileName && (
+                                    <div className='uploading-content'>
+                                        <div className="uploading-bar">
+                                            <div className="bar">
+                                                <div className="success"></div>
+                                                <div className='inner-bar'>
+                                                    <Typography>
+                                                        File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
+                                                    </Typography>
+                                                    <Button className='delete-icon'>
+                                                        <img src={Bin} onClick={(e) => removeFile(e)} />
+                                                    </Button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    )
+                                )  : (
+                                    ''
+                                )}
                                 <div className='bulkUser-action-btn'>
                                     <Button
                                         className='submitBtn btn1'
