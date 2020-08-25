@@ -34,7 +34,12 @@ const UpdateProfile = ({
 			<form className='update-profile-form'>
 				<div className='user-info'>
 					<div className='profile-image-wrapper'>
-						<Avatar src={imagePath ? imagePath : ''} className='profile-avatar' alt={`${firstName} ${lastName}`}>
+						<Avatar
+							id='outImage'
+							src={'https://i.pinimg.com/736x/b0/78/7b/b0787bc86aef7e0b862c5211d1d69e84.jpg'}
+							className='profile-avatar'
+							alt={`${firstName} ${lastName}`}
+						>
 							{imagePath ? '' : getUserInitials(lastName, firstName)}
 						</Avatar>
 						<div className='camera-icon'>
@@ -46,6 +51,19 @@ const UpdateProfile = ({
 								accept='image/x-png,image/gif,image/jpeg'
 								type='file'
 								id='file-input'
+								onChange={(evt) => {
+									var file = document.getElementById('file-input').files[0];
+									var reader = new FileReader();
+									// it's onload event and you forgot (parameters)
+									reader.onload = function (e) {
+										var image = document.getElementById('outImage').getElementsByTagName('img')[0];
+										// the result image data
+										image.src = e.target.result;
+										document.getElementById('outImage').appendChild(image);
+									};
+									// you have to declare the file loading
+									reader.readAsDataURL(file);
+								}}
 							></input>
 						</div>
 					</div>
