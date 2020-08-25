@@ -33,6 +33,7 @@ export const CHANGE_REPORTING = `${UserManagement}/User/ChangeUserReporting`;
 export const CHANGE_ORGANIZATION = `${UserManagement}/User/ChangeUserOrganisation`;
 export const DOWNLOAD_USER_SAMPLE = `${UserManagement}/User/DownloadCSV`;
 export const UPLOAD_BULK_USER = `${UserManagement}/User/UploadBulkUser`;
+export const GET_DESIGNATION = `${UserManagement}/User/Designation`;
 
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;

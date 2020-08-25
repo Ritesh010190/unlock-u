@@ -56,7 +56,7 @@ export default function AlignmentMap(props) {
 			try {
 				resetFeedback();
 				resetOkr();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -76,7 +76,7 @@ export default function AlignmentMap(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -240,11 +240,21 @@ export default function AlignmentMap(props) {
 		});
 	};
 
-	const handleDeleteObjective = (id, type) => {
+	const handleDeleteObjective = (id, type, objective) => {
+		let idToDelete = id;
+		let message = `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`;
+		if (type === 'kr') {
+			const findKrLength = objective.myGoalsDetails.length;
+			if (findKrLength === 1) {
+				message =
+					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
+				idToDelete = objective.goalObjectiveId;
+			}
+		}
 		setModalProps({
 			open: true,
-			message: `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`,
-			id,
+			message,
+			id: idToDelete,
 			type,
 			isDeleteApiCalled: true,
 		});
@@ -332,16 +342,18 @@ export default function AlignmentMap(props) {
 			)}
 
 			<div className='alignment-map-area'>
-				<div className="fit-screen-action">
-					<Button className="recenter-icon"><ReCenterIcon /></Button>
-					<Button className="fit-to-screen-icon"><FitToScreenIcon /></Button>
+				<div className='fit-screen-action'>
+					<Button className='recenter-icon'>
+						<ReCenterIcon />
+					</Button>
+					<Button className='fit-to-screen-icon'>
+						<FitToScreenIcon />
+					</Button>
 				</div>
 				{data && data.length > 0 ? (
 					<Fragment>
 						<div className='alignment-top-text'>
-							<Typography variant='body1'>
-								See how you are aligned to your organization's objectives
-							</Typography>
+							<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
 						</div>
 						<Chart
 							{...props}
@@ -362,27 +374,27 @@ export default function AlignmentMap(props) {
 						/>
 					</Fragment>
 				) : (
-						dataFound && (
-							<div className='inner-wrapper' id='custom-scroll'>
-								<div className='welcome-content'>
-									<div align='center'>
-										<AlignmentImage />
-										<Typography variant='h2'>
-											Lorem ipsum dolor sit amet, consectetur <br />
+					dataFound && (
+						<div className='inner-wrapper' id='custom-scroll'>
+							<div className='welcome-content'>
+								<div align='center'>
+									<AlignmentImage />
+									<Typography variant='h2'>
+										Lorem ipsum dolor sit amet, consectetur <br />
 										adipiscing elit sed do eiusmod
 									</Typography>
-										<Typography>
-											Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-											pariatur.
+									<Typography>
+										Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+										pariatur.
 									</Typography>
-									</div>
 								</div>
 							</div>
-						)
-					)}
-				<div className="scroll-drag-info">
-					<Typography variant="body2">Scroll to zoom In/Out</Typography>
-					<Typography variant="body2">Drag to move view Left/Right</Typography>
+						</div>
+					)
+				)}
+				<div className='scroll-drag-info'>
+					<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+					<Typography variant='body2'>Drag to move view Left/Right</Typography>
 				</div>
 			</div>
 			{modalProps.open && (

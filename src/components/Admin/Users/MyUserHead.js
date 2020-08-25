@@ -38,6 +38,18 @@ export default function MyUserHead(props) {
 	};
 	/*=========== Search User end ==============*/
 
+	/*===== fetch Designation =========*/
+	const des = userDetail && userDetail.designation ? userDetail.designation : '';
+	const [designationList, setDesignationList] = useState([des]);
+	const fetchDesignation = async (e) => {
+		const { target } = e;
+		let resp = await props.getDesignation(`designation=${target.value}`);
+		if (resp.data.status === 200) {
+			setDesignationList(resp.data.entityList);
+		}
+	}
+	/*===== fetch Designation End ======*/
+
 	const [openUserAction, setOpenUserAction] = useState(false);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const anchorRef = useRef(null);
@@ -109,15 +121,6 @@ export default function MyUserHead(props) {
 									)}
 								</Popper>
 							</div>
-							{/* <div className="user-action-dropdown">
-								<Button onClick={(e) => checkUserSelected(e, 'changeRole')}>Change Role</Button>
-							</div>
-							<div className="user-action-dropdown">
-								<Button onClick={(e) => checkUserSelected(e, 'changeOrg')}>Change Organization</Button>
-							</div>
-							<div className="user-action-dropdown">
-								<Button onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>Change Reporting</Button>
-							</div> */}
 							{/* <div className="user-lock">
 								<Button className="user-lock-btn" onClick={(e) => checkUserSelected(e, 'lockMultipleUser')}><LockIcon /></Button>
 							</div> */}
@@ -127,22 +130,23 @@ export default function MyUserHead(props) {
 						</div>
 					</Fragment>
 				</div>
-				<div className='user-head-action'>
-					<div className='global-head-action'>
-						<div className='search-btn'>
-							<div className='search-icon' onClick={handleSearchIcon}>
-								<SearchIcon />
+				{userList && userList.length > 0 &&
+					<div className='user-head-action'>
+						<div className='global-head-action'>
+							<div className='search-btn'>
+								<div className='search-icon' onClick={handleSearchIcon}>
+									<SearchIcon />
+								</div>
+								<InputBase
+									className={activeInput ? 'activeInput' : ''}
+									placeholder='Search…'
+									value={searchValue}
+									onChange={(e) => handleChange(e)}
+									onKeyDown={(e) => searchClicked(e)}
+									inputProps={{ 'aria-label': 'search' }}
+								/>
 							</div>
-							<InputBase
-								className={activeInput ? 'activeInput' : ''}
-								placeholder='Search…'
-								value={searchValue}
-								onChange={(e) => handleChange(e)}
-								onKeyDown={(e) => searchClicked(e)}
-								inputProps={{ 'aria-label': 'search' }}
-							/>
-						</div>
-						{userList && userList.length > 0 &&
+							
 							<JsonToExcel
 								data={userList}
 								className={className}
@@ -151,30 +155,33 @@ export default function MyUserHead(props) {
 								style={style}
 								text={text}
 							/>
-						}
-						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
-							<AddIconWhite />
-						</Button>
-					</div>
-					{searchTextArray && searchTextArray.length > 0 && (
-						<div className='contributors-chip'>
-							<List>
-								{searchTextArray.map((user, idx) => (
-									<ListItem key={`filter${idx}`}>
-										<Typography>{user}</Typography>
-										<Button className='cancel-btn' onClick={() => clearSearch(user)}>
-											<CancelIcon />
-										</Button>
-									</ListItem>
-								))}
-								<ListItem className='clear-all'>
-									<Link onClick={() => clearSearch('all')}>Clear All</Link>
-								</ListItem>
-							</List>
+							
+							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
+								<AddIconWhite />
+							</Button>
 						</div>
-					)}
-				</div>
+					
+						{searchTextArray && searchTextArray.length > 0 && (
+							<div className='contributors-chip'>
+								<List>
+									{searchTextArray.map((user, idx) => (
+										<ListItem key={`filter${idx}`}>
+											<Typography>{user}</Typography>
+											<Button className='cancel-btn' onClick={() => clearSearch(user)}>
+												<CancelIcon />
+											</Button>
+										</ListItem>
+									))}
+									<ListItem className='clear-all'>
+										<Link onClick={() => clearSearch('all')}>Clear All</Link>
+									</ListItem>
+								</List>
+							</div>
+						)}
+					</div>
+				}
 			</div>
+			
 			{drawer.createUser && (
 				<AddUser
 					fetchUsers={props.fetchUsers}
@@ -182,6 +189,8 @@ export default function MyUserHead(props) {
 					openDrawer={openDrawer}
 					organizationList={organizationList}
 					roleList={roleList}
+					designationList={designationList}
+					fetchDesignation={fetchDesignation}
 					{...props}
 				/>
 			)}
@@ -193,6 +202,8 @@ export default function MyUserHead(props) {
 					userDetail={userDetail}
 					organizationList={organizationList}
 					roleList={roleList}
+					designationList={designationList}
+					fetchDesignation={fetchDesignation}
 					{...props}
 				/>
 			)}

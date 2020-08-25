@@ -18,12 +18,13 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import Autocomplete from "@material-ui/lab/Autocomplete";
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		addUsersStatus, addUsersError, handleDrawerClose, updateStatus, 
-		organizationList, roleList, openDrawer
+		organizationList, roleList, openDrawer,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -147,6 +148,10 @@ export const AddUser = (props) => {
 		} else {
 			setFormData({ ...formData, [name]: target.value });
 		}
+
+		if (name === 'designation') {
+			props.fetchDesignation(e);
+		}
 	};
 
 	return (
@@ -241,7 +246,7 @@ export const AddUser = (props) => {
 										</div>
 
 										<div className='users-fields'>
-											<TextField
+											{/* <TextField
 												required
 												className='users-fields-col2 designation'
 												id='designation'
@@ -255,7 +260,25 @@ export const AddUser = (props) => {
 												onChange={(e) => handleChange(e, 'designation')}
 												error={isFormSubmit && formData.designation === ''}
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
+											/> */}
+											<Autocomplete
+												freeSolo
+												className='users-fields-col2 designation'
+												disableClearable
+												options={props.designationList.map((option) => option)}
+												onChange={(event, newValue) => {
+													setFormData({ ...formData, ['designation']: newValue });
+												}}
+												renderInput={(params) => (
+												<TextField 
+													{...params} label="Designation" 
+													margin="normal" onChange={(e) => handleChange(e, 'designation')}
+													value={formData.designation}
+												/>
+												)}
 											/>
+
+											
 											<FormControl className='users-fields-col2 role-name'>
 												<InputLabel id='role-select-label'>Role</InputLabel>
 												<Select
@@ -277,7 +300,7 @@ export const AddUser = (props) => {
 													}}
 												>
 													{roleList.map((role) => (
-														<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
+														<MenuItem key={`role${role.roleId}`} value={role.roleId}>{role.roleName}</MenuItem>
 													))}
 												</Select>
 											</FormControl>
