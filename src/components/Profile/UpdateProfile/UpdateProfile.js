@@ -28,6 +28,7 @@ const UpdateProfile = ({
 	organisationName,
 }) => {
 	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
+	const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
 
 	return (
 		<div className='update-profile-wrapper'>
@@ -36,11 +37,12 @@ const UpdateProfile = ({
 					<div className='profile-image-wrapper'>
 						<Avatar
 							id='outImage'
-							src={'https://i.pinimg.com/736x/b0/78/7b/b0787bc86aef7e0b862c5211d1d69e84.jpg'}
+							src={imagePath ? imagePath : ''}
 							className='profile-avatar'
 							alt={`${firstName} ${lastName}`}
 						>
-							{imagePath ? '' : getUserInitials(lastName, firstName)}
+							{imagePath ? '' : isImageUploaded ? '' : getUserInitials(lastName, firstName)}
+							{isImageUploaded && <img src='' className='MuiAvatar-img' />}
 						</Avatar>
 						<div className='camera-icon'>
 							<label for='file-input' className='upload-image-label'>
@@ -52,6 +54,7 @@ const UpdateProfile = ({
 								type='file'
 								id='file-input'
 								onChange={(evt) => {
+									setImageUploaded(true);
 									var file = document.getElementById('file-input').files[0];
 									var reader = new FileReader();
 									// it's onload event and you forgot (parameters)
