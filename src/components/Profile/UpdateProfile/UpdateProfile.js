@@ -57,14 +57,11 @@ const UpdateProfile = ({
 									setImageUploaded(true);
 									let file = document.getElementById('file-input').files[0];
 									let reader = new FileReader();
-									// it's onload event and you forgot (parameters)
 									reader.onload = function (e) {
 										let image = document.getElementById('outImage').getElementsByTagName('img')[0];
-										// the result image data
 										image.src = e.target.result;
 										document.getElementById('outImage').appendChild(image);
 									};
-									// you have to declare the file loading
 									reader.readAsDataURL(file);
 								}}
 							></input>
