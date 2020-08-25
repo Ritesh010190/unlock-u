@@ -1,7 +1,7 @@
 import * as actionTypes from './actionTypes';
 import { getUsersListAPI, addUsersAPI, editUsersAPI, uploadUserAPI, downloadUserSampleAPI,
 	getSearchUsersListAPI, deleteUsersAPI, lockUsersAPI, changeUsersRoleAPI, 
-	changeUsersReportingToAPI, changeUsersOrganizationAPI } from '../services/UsersService';
+	changeUsersReportingToAPI, changeUsersOrganizationAPI, getDesignationAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -172,5 +172,11 @@ export const downloadUserSample = (data) => {
 export const uploadUser = (data) => {
 	return () => {
 		return uploadUserAPI(data);
+	};
+};
+
+export const getDesignation = (data) => {
+	return () => {
+		return getDesignationAPI(data);
 	};
 };
