@@ -194,6 +194,7 @@ export default function MyUserHead(props) {
 					organizationList={organizationList}
 					roleList={roleList}
 					designationList={designationList}
+					showBulkUpload={true}
 					fetchDesignation={fetchDesignation}
 					{...props}
 				/>
