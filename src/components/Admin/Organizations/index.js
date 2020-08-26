@@ -71,6 +71,7 @@ export default function Organizations(props) {
 					roleList={props.listMasterDataResult.roleMasterDetails}
 					designationList={designationList}
 					fetchDesignation={fetchDesignation}
+					showBulkUpload={false}
 					{...props}
 				/>
 			)}
