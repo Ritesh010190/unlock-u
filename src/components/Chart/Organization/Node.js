@@ -39,6 +39,10 @@ const ChartNode = ({
 	const [allowedDrop, setAllowedDrop] = useState(false);
 	const [selected, setSelected] = useState(false);
 
+	useEffect(() => {
+		setIsChildrenCollapsed(childrenCollapsed);
+	}, [childrenCollapsed]);
+
 	const nodeClass = [
 		'oc-node',
 		isChildrenCollapsed ? 'isChildrenCollapsed' : '',

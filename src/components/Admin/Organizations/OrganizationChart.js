@@ -5,7 +5,7 @@ import { DeleteIcon } from '../../../config/svg/AdminSvg';
 import Chart from '../../Chart/Organization';
 
 const OrganizationChart = (props) => {
-	const { dataSource, handleDeleteOrganization } = props;
+	const { dataSource, handleDeleteOrganization, isSearch } = props;
 
 	const MyNode = ({ nodeData, handleToggle }) => {
 		return (
@@ -27,8 +27,8 @@ const OrganizationChart = (props) => {
 							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
 						/>
 					) : (
-							<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
-						)}
+						<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
+					)}
 					<CardContent>
 						<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
 						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
@@ -51,7 +51,7 @@ const OrganizationChart = (props) => {
 				datasource={dataSource}
 				multipleSelect={false}
 				NodeTemplate={MyNode}
-				isChildrenCollapsed={true}
+				isChildrenCollapsed={!isSearch}
 				pan={true}
 				zoom={true}
 				closeSlider={props.closeDrawer}

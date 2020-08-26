@@ -218,3 +218,34 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 		return false;
 	}
 };
+
+export function searchTree(element, matchingTitle) {
+	if (element.organisationName.toLowerCase().includes(matchingTitle.toLowerCase())) {
+		return element;
+	} else if (element.children != null) {
+		var i;
+		var result = null;
+		for (i = 0; result == null && i < element.children.length; i++) {
+			element.children[i].highlight = true;
+			result = searchTree(element.children[i], matchingTitle);
+		}
+		return result;
+	}
+	return null;
+}
+
+export function searchInTree(nodes, value) {
+	let result;
+
+	nodes.some((o) => {
+		let children;
+		if (o.organisationName.toLowerCase().includes(value.toLowerCase())) {
+			return (result = o);
+		}
+		if (o.children && (children = searchInTree(o.children, value))) {
+			return (result = Object.assign({}, o, [children]));
+		}
+	});
+
+	return result;
+}
