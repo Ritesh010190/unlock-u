@@ -10,6 +10,7 @@ import { BulkUserUpload } from './BulkUserUpload';
 import { EditIcon, DeleteIconWhite } from '../../../config/svg/UserSvg';
 import { JsonToExcel } from 'react-json-excel';
 import { ArrowIcon } from '../../../config/svg/GlobalSvg';
+import AlertDialog from '../../Common/Dialog';
 
 export default function MyUserHead(props) {
 	const {
@@ -88,6 +89,17 @@ export default function MyUserHead(props) {
 		text = "";
 	/*============ Download User List End ============*/
 
+	/*==== Delete User Popup ======*/
+    const [modalOpen, setModalOpen] = useState(false);
+    const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			checkUserSelected(e, 'deleteUser')
+		}
+		setModalOpen(false);
+	};
+    /*=== Delete User Popup End ===*/
+
 	return (
 		<Fragment>
 			<div className='global-header'>
@@ -125,7 +137,7 @@ export default function MyUserHead(props) {
 								<Button className="user-lock-btn" onClick={(e) => checkUserSelected(e, 'lockMultipleUser')}><LockIcon /></Button>
 							</div> */}
 							<div className="user-delete">
-								<Button className="delete-btn" onClick={(e) => checkUserSelected(e, 'deleteUser')}><DeleteIconWhite /></Button>
+								<Button disabled={(checkedUserId.length > 0) ? false : true} className="delete-btn" onClick={() => setModalOpen(true)}><DeleteIconWhite /></Button>
 							</div>
 						</div>
 					</Fragment>
@@ -243,6 +255,15 @@ export default function MyUserHead(props) {
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
 					{...props}
+				/>
+			)}
+
+			{modalOpen && (
+				<AlertDialog
+					module='myGoal'
+					message={'Are you sure you want to delete user(s)?'}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
 				/>
 			)}
 		</Fragment>
