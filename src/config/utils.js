@@ -63,9 +63,12 @@ const groupBy = (array) => {
 	return sortData(groupData);
 };
 
-export const getUserName = ({ firstName, lastName }) => {
+export const getUserName = ({ firstName, lastName, fullName }) => {
 	if (firstName && lastName) {
 		return `${firstName.charAt(0).toUpperCase()}${lastName.charAt(0).toUpperCase()}`;
+	} else if (fullName) {
+		const name = fullName.split(' ');
+		return `${name[0].charAt(0).toUpperCase()}${name[1] ? name[1].charAt(0).toUpperCase() : ''}`;
 	}
 	return firstName ? firstName.slice(2).toUpperCase() : null;
 };
@@ -239,13 +242,25 @@ export function searchInTree(nodes, value) {
 
 	nodes.some((o) => {
 		let children;
-		if (o.organisationName.toLowerCase().includes(value.toLowerCase())) {
+		if (o.organisationName.toLowerCase().startsWith(value.toLowerCase())) {
 			return (result = o);
 		}
 		if (o.children && (children = searchInTree(o.children, value))) {
-			return (result = Object.assign({}, o, [children]));
+			return (result = Object.assign({}, o, { children: [children] }));
 		}
 	});
 
 	return result;
 }
+
+export function find({ tree = [], ...object }, name) {
+	console.log(tree, object, name);
+	let result;
+	if (object.organisationName.toLowerCase().includes(name.toLowerCase())) return object;
+	return tree.some((o) => (result = find(o, name))) && Object.assign({}, object, { children: [result] });
+}
+
+export const scaleBasedOnWindow = (elm, scale = 0.5, fit = false) => {
+	console.log(elm);
+	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, 0)';
+};
