@@ -168,6 +168,7 @@ export default function MyGoalHead(props) {
 
 	const handleDrawerClose = (e, status) => {
 		props.openAddKeyResult(e, false, '', '');
+
 		if (status === 'success') {
 			props.fetchOkr();
 			props.updateStatus();

@@ -130,7 +130,7 @@ export default function MyUserHead(props) {
 						</div>
 					</Fragment>
 				</div>
-				{userList && userList.length > 0 &&
+				
 					<div className='user-head-action'>
 						<div className='global-head-action'>
 							<div className='search-btn'>
@@ -146,19 +146,23 @@ export default function MyUserHead(props) {
 									inputProps={{ 'aria-label': 'search' }}
 								/>
 							</div>
-							
-							<JsonToExcel
-								data={userList}
-								className={className}
-								filename={filename}
-								fields={fields}
-								style={style}
-								text={text}
-							/>
-							
+
+							{userList && userList.length > 0 &&
+								<JsonToExcel
+									data={userList}
+									className={className}
+									filename={filename}
+									fields={fields}
+									style={style}
+									text={text}
+								/>
+							}
+							{organizationList && organizationList.length > 0 &&
+							roleList && roleList.length > 0 &&
 							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 								<AddIconWhite />
 							</Button>
+							}
 						</div>
 					
 						{searchTextArray && searchTextArray.length > 0 && (
@@ -179,7 +183,7 @@ export default function MyUserHead(props) {
 							</div>
 						)}
 					</div>
-				}
+				
 			</div>
 			
 			{drawer.createUser && (
