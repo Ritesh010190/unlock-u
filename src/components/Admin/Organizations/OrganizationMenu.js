@@ -34,6 +34,7 @@ export default function OrganizationMenu(props) {
 								{/** <MenuItem onClick={() => openOrgDrawer('addParent', 'Add Parent', currentOrg)}>Add Parent</MenuItem> **/}
 								<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>Add Child</MenuItem>
 								<MenuItem onClick={() => openOrgDrawer('addUser', 'Add User', currentOrg)}>Add User(s)</MenuItem>
+								
 							</MenuList>
 						</Paper>
 					</ClickAwayListener>
