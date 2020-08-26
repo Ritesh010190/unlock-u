@@ -90,15 +90,15 @@ export default function MyUserHead(props) {
 	/*============ Download User List End ============*/
 
 	/*==== Delete User Popup ======*/
-    const [modalOpen, setModalOpen] = useState(false);
-    const handleCloseModal = (e, type) => {
+	const [modalOpen, setModalOpen] = useState(false);
+	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
 			checkUserSelected(e, 'deleteUser')
 		}
 		setModalOpen(false);
 	};
-    /*=== Delete User Popup End ===*/
+	/*=== Delete User Popup End ===*/
 
 	return (
 		<Fragment>
@@ -142,62 +142,62 @@ export default function MyUserHead(props) {
 						</div>
 					</Fragment>
 				</div>
-				
-					<div className='user-head-action'>
-						<div className='global-head-action'>
-							<div className='search-btn'>
-								<div className='search-icon' onClick={handleSearchIcon}>
-									<SearchIcon />
-								</div>
-								<InputBase
-									className={activeInput ? 'activeInput' : ''}
-									placeholder='Search…'
-									value={searchValue}
-									onChange={(e) => handleChange(e)}
-									onKeyDown={(e) => searchClicked(e)}
-									inputProps={{ 'aria-label': 'search' }}
-								/>
-							</div>
 
-							{userList && userList.length > 0 &&
-								<JsonToExcel
-									data={userList}
-									className={className}
-									filename={filename}
-									fields={fields}
-									style={style}
-									text={text}
-								/>
-							}
-							{organizationList && organizationList.length > 0 &&
+				<div className='user-head-action'>
+					<div className='global-head-action'>
+						<div className='search-btn'>
+							<div className='search-icon' onClick={handleSearchIcon}>
+								<SearchIcon />
+							</div>
+							<InputBase
+								className={activeInput ? 'activeInput' : ''}
+								placeholder='Search…'
+								value={searchValue}
+								onChange={(e) => handleChange(e)}
+								onKeyDown={(e) => searchClicked(e)}
+								inputProps={{ 'aria-label': 'search' }}
+							/>
+						</div>
+
+						{userList && userList.length > 0 &&
+							<JsonToExcel
+								data={userList}
+								className={className}
+								filename={filename}
+								fields={fields}
+								style={style}
+								text={text}
+							/>
+						}
+						{organizationList && organizationList.length > 0 &&
 							roleList && roleList.length > 0 &&
 							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 								<AddIconWhite />
 							</Button>
-							}
-						</div>
-					
-						{searchTextArray && searchTextArray.length > 0 && (
-							<div className='contributors-chip'>
-								<List>
-									{searchTextArray.map((user, idx) => (
-										<ListItem key={`filter${idx}`}>
-											<Typography>{user}</Typography>
-											<Button className='cancel-btn' onClick={() => clearSearch(user)}>
-												<CancelIcon />
-											</Button>
-										</ListItem>
-									))}
-									<ListItem className='clear-all'>
-										<Link onClick={() => clearSearch('all')}>Clear All</Link>
-									</ListItem>
-								</List>
-							</div>
-						)}
+						}
 					</div>
-				
+
+					{searchTextArray && searchTextArray.length > 0 && (
+						<div className='contributors-chip'>
+							<List>
+								{searchTextArray.map((user, idx) => (
+									<ListItem key={`filter${idx}`}>
+										<Typography>{user}</Typography>
+										<Button className='cancel-btn' onClick={() => clearSearch(user)}>
+											<CancelIcon />
+										</Button>
+									</ListItem>
+								))}
+								<ListItem className='clear-all'>
+									<Link onClick={() => clearSearch('all')}>Clear All</Link>
+								</ListItem>
+							</List>
+						</div>
+					)}
+				</div>
+
 			</div>
-			
+
 			{drawer.createUser && (
 				<AddUser
 					fetchUsers={props.fetchUsers}

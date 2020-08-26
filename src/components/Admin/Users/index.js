@@ -117,7 +117,7 @@ export default function Users(props) {
 			setDrawer({
 				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: true,
 			});
-		} 
+		}
 	};
 
 	const [organizationList, setOrganizationList] = useState({});
@@ -202,7 +202,7 @@ export default function Users(props) {
 			setCheckedAll(true);
 			//======= filter Already selected userId
 			const newUserList = userList.filter((user) => {
-				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+				if (typeof (checkedUserId.find((item) => item === user.employeeId)) === 'undefined') {
 					return true;
 				} else {
 					return false;
@@ -210,7 +210,7 @@ export default function Users(props) {
 			})
 			//====== get all userId in the page
 			let newList = newUserList.map((user) => {
-				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+				if (typeof (checkedUserId.find((item) => item === user.employeeId)) === 'undefined') {
 					return user.employeeId;
 				}
 			})
@@ -222,7 +222,7 @@ export default function Users(props) {
 		}
 	}
 
-	const checkUserSelected  = async (e, type) => {
+	const checkUserSelected = async (e, type) => {
 		if (checkedUserId.length > 0) {
 			if (type === 'lockMultipleUser') {
 				lockSelectedUser();
@@ -252,10 +252,10 @@ export default function Users(props) {
 		if (checkedUserId.length > 0) {
 			// const response = await props.lockUsers(checkedUserId);
 			// if (response.data.status === 200) {
-				enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
-				setCheckedAll(false);
-				setCheckedUserId([]);
-				fetchUsers(searchTextArray, 1, pageSize);
+			enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
+			setCheckedAll(false);
+			setCheckedUserId([]);
+			fetchUsers(searchTextArray, 1, pageSize);
 			// }
 		} else {
 			setModalProps({ open: true, message: 'Select Users' });
@@ -306,7 +306,7 @@ export default function Users(props) {
 						<ListItem className='user-col4'>
 							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>Organisation <SortIcon /></Typography>
 						</ListItem>
-						<ListItem className='user-col4'>
+						<ListItem className='user-col5'>
 							<Typography onClick={(e) => sortUserList(e, 'headOrganisationName')}>Parent Organisation <SortIcon /></Typography>
 						</ListItem>
 						<ListItem className='user-col6'>
@@ -321,7 +321,7 @@ export default function Users(props) {
 
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
-					<div className='my-goal-content-area'>
+					<div className='user-listing-area'>
 
 						{userList && userList.map((user) => (
 							<div key={`userList${user.employeeId}`} className='user-listing-content'>
@@ -333,7 +333,7 @@ export default function Users(props) {
 												<Checkbox
 													// disabled={loginUser && loginUser.employeeId === user.employeeId}
 													id={`userChk${user.employeeId}`}
-													checked={typeof(checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
+													checked={typeof (checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
 													onChange={(e) => handleChecked(e, user.employeeId)}
 													value={user.employeeId}
 												/>
@@ -348,7 +348,7 @@ export default function Users(props) {
 											) : (
 														<Avatar></Avatar>
 													)}
-											<div>
+											<div className="user-details-content">
 												<Typography>{user.firstName} {user.lastName}</Typography>
 												<Typography variant="body2">{user.designation}</Typography>
 												<Typography variant="body2">{user.emailId}</Typography>
@@ -374,7 +374,7 @@ export default function Users(props) {
 									<ListItem className='user-col4'>
 										<Typography>{user.organisationName}</Typography>
 									</ListItem>
-									<ListItem className='user-col4'>
+									<ListItem className='user-col5'>
 										<Typography>{user.headOrganisationName}</Typography>
 									</ListItem>
 									<ListItem className='user-col6'>
