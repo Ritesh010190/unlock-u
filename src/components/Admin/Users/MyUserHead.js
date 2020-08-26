@@ -11,6 +11,7 @@ import { EditIcon, DeleteIconWhite } from '../../../config/svg/UserSvg';
 import { JsonToExcel } from 'react-json-excel';
 import { ArrowIcon } from '../../../config/svg/GlobalSvg';
 import AlertDialog from '../../Common/Dialog';
+import { UnLockIcon } from '../../../config/svg/UserSvg';
 
 export default function MyUserHead(props) {
 	const {
@@ -90,13 +91,17 @@ export default function MyUserHead(props) {
 	/*============ Download User List End ============*/
 
 	/*==== Delete User Popup ======*/
-    const [modalOpen, setModalOpen] = useState(false);
+    const [modalProps, setModalProps] = useState({ open: false, type:'', message: '' });
     const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
-			checkUserSelected(e, 'deleteUser')
+			if(modalProps.type === 'deleteUser') {
+				checkUserSelected(e, 'deleteUser')
+			} else if (modalProps.type === 'lockMultipleUser') {
+				checkUserSelected(e, 'lockMultipleUser');
+			}
 		}
-		setModalOpen(false);
+		setModalProps({ open: false, type:'', message: '' })
 	};
     /*=== Delete User Popup End ===*/
 
@@ -134,10 +139,10 @@ export default function MyUserHead(props) {
 								</Popper>
 							</div>
 							{/* <div className="user-lock">
-								<Button className="user-lock-btn" onClick={(e) => checkUserSelected(e, 'lockMultipleUser')}><LockIcon /></Button>
+								<Button disabled={(checkedUserId.length > 0) ? false : true} className="user-lock-btn" onClick={() => setModalProps({ open: true, type:"lockMultipleUser", message: 'Are you sure you want to unlock user(s)?' })}><UnLockIcon /></Button>
 							</div> */}
 							<div className="user-delete">
-								<Button disabled={(checkedUserId.length > 0) ? false : true} className="delete-btn" onClick={() => setModalOpen(true)}><DeleteIconWhite /></Button>
+								<Button disabled={(checkedUserId.length > 0) ? false : true} className="delete-btn" onClick={() => setModalProps({ open: true, type:"deleteUser", message: 'Are you sure you want to delete user(s)?' })}><DeleteIconWhite /></Button>
 							</div>
 						</div>
 					</Fragment>
@@ -258,12 +263,12 @@ export default function MyUserHead(props) {
 				/>
 			)}
 
-			{modalOpen && (
+			{modalProps.open && (
 				<AlertDialog
-					module='myGoal'
-					message={'Are you sure you want to delete user(s)?'}
+					module='user'
+					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
-					modalOpen={modalOpen}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>
