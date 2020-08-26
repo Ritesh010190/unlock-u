@@ -164,7 +164,9 @@ export const AddUser = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
-						<Link onClick={(e) => openDrawer(e, 'bulkUpload')}>{'Bulk User Upload'}</Link>
+						{props.showBulkUpload &&
+							<Link onClick={(e) => openDrawer(e, 'bulkUpload')}>{'Bulk User Upload'}</Link>
+						}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
