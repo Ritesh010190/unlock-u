@@ -23,7 +23,7 @@ import Autocomplete from "@material-ui/lab/Autocomplete";
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
-		addUsersStatus, addUsersError, handleDrawerClose, updateStatus, 
+		addUsersStatus, addUsersError, handleDrawerClose, updateStatus,
 		organizationList, roleList, openDrawer,
 	} = props;
 	const [loader, setLoader] = useState(false);
@@ -165,7 +165,7 @@ export const AddUser = (props) => {
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
 						{props.showBulkUpload &&
-							<Link onClick={(e) => openDrawer(e, 'bulkUpload')}>{'Bulk User Upload'}</Link>
+							<Link className="bulk-upload-btn" onClick={(e) => openDrawer(e, 'bulkUpload')}>{'Bulk User Upload'}</Link>
 						}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
@@ -241,8 +241,8 @@ export const AddUser = (props) => {
 													isFormSubmit && !isValidEmail(formData.emailId)
 														? 'Email Id is not valid'
 														: isFormSubmit && formData.emailId === ''
-														? 'Please enter Email Id'
-														: ''
+															? 'Please enter Email Id'
+															: ''
 												}
 											/>
 										</div>
@@ -272,15 +272,15 @@ export const AddUser = (props) => {
 													setFormData({ ...formData, ['designation']: newValue });
 												}}
 												renderInput={(params) => (
-												<TextField 
-													{...params} label="Designation" 
-													margin="normal" onChange={(e) => handleChange(e, 'designation')}
-													value={formData.designation}
-												/>
+													<TextField
+														{...params} label="Designation"
+														onChange={(e) => handleChange(e, 'designation')}
+														value={formData.designation}
+													/>
 												)}
 											/>
 
-											
+
 											<FormControl className='users-fields-col2 role-name'>
 												<InputLabel id='role-select-label'>Role</InputLabel>
 												<Select
