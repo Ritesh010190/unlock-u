@@ -87,7 +87,6 @@ export const AddObjective = (props) => {
 	}, [addGoalsStatus]);
 
 	useEffect(() => {
-		console.log(editGoalsStatus);
 		if (editGoalsStatus === 'success') {
 			enqueueSnackbar('Goal updated successfully', { variant: 'success', autoHideDuration: 5000 });
 			props.updateStatus();
@@ -171,15 +170,12 @@ export const AddObjective = (props) => {
 	};
 
 	useEffect(() => {
-		console.log(isKeyResultAdded, showKeyResult);
 		if (isKeyResultAdded && showKeyResult) {
 			if (checkValidation()) {
 				setIsFormSubmit(true);
 				let data = [{ ...goal }];
 				data = deleteJsonKey(data);
-				console.log(data, '====>');
 				setLoader(true);
-				console.log(addKey, '====>');
 				if (addKey.type !== 'addObjective') {
 					props.editMyGoals(data);
 					resetData();
@@ -215,7 +211,6 @@ export const AddObjective = (props) => {
 		}
 		setIsFormSubmit(true);
 		setCheckSaveType(0);
-		console.log(isApiCall, checkValidation(), isUpdate);
 		if (checkValidation() && isUpdate && isApiCall === 0) {
 			setLoader(true);
 			let data = [{ ...goal }];

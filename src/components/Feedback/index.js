@@ -244,7 +244,6 @@ export default function Feedback(props) {
 		if (!id) {
 			id = objective.goalObjectiveId;
 		}
-		console.log(type, id, objective, currentUser);
 
 		setFeedbackDetail({ typeId, id, employeeId, type: 1 });
 		setOpenAskFeedback(false);
