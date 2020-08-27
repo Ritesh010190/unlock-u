@@ -60,7 +60,7 @@ export const BulkUserUpload = (props) => {
     };
 
     /*==== Delete Popup ======*/
-    const [modalProps, setModalProps] = useState({ open: false, type: '', message: '' });
+    const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: ''  });
     const removeFile = () => {
         setUploadFileData({ ...uploadFileData, filePath: null, fileName: '', fileUploaded: false });
     };
@@ -73,7 +73,7 @@ export const BulkUserUpload = (props) => {
 				handleDrawerClose('', '');
 			}
 		}
-		setModalProps({ open: false, type: '', message: '' })
+		setModalProps({ open: false, type: '', message: '', module: '' })
 	};
     /*=== Delete Popup End ===*/
 
@@ -120,7 +120,7 @@ export const BulkUserUpload = (props) => {
     /*======= Logo upload End ========*/
     return (
         <Drawer className='okr-drawer' anchor='right' open={true}>
-            <IconButton className='drawer-close-btn' onClick={() => setModalProps({ open: true, type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?' })}>
+            <IconButton className='drawer-close-btn' onClick={() => setModalProps({ open: true, moddule: 'user', type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?' })}>
                 <RightArrowIcon />
             </IconButton>
 
@@ -181,7 +181,7 @@ export const BulkUserUpload = (props) => {
                                                             File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
                                                         </Typography>
                                                         <Button className='delete-icon'>
-                                                            <img src={Bin} onClick={() => setModalProps({ open: true, type: 'deleteFile', message: 'Are you sure you want to delete it?' })} />
+                                                            <img src={Bin} onClick={() => setModalProps({ open: true, module: 'delete', type: 'deleteFile', message: 'Are you sure you want to delete it?' })} />
                                                         </Button>
                                                     </div>
                                                 </div>
@@ -218,7 +218,7 @@ export const BulkUserUpload = (props) => {
             </div>
             {modalProps.open && (
 				<AlertDialog
-					module='user'
+					module={modalProps.module ? modalProps.module : 'user'}
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
