@@ -3,9 +3,10 @@ import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActi
 import { KebabIcon } from '../../../config/svg/GlobalSvg';
 import { DeleteIcon } from '../../../config/svg/AdminSvg';
 import Chart from '../../Chart/Organization';
+import { getUserName } from '../../../config/utils';
 
 const OrganizationChart = (props) => {
-	const { dataSource, handleDeleteOrganization } = props;
+	const { dataSource, handleDeleteOrganization, isSearch } = props;
 
 	const MyNode = ({ nodeData, handleToggle }) => {
 		return (
@@ -27,10 +28,14 @@ const OrganizationChart = (props) => {
 							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
 						/>
 					) : (
-							<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
-						)}
+						<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
+					)}
 					<CardContent>
-						<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+						{nodeData.headImage ? (
+							<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+						) : (
+							<Avatar>{getUserName({ fullName: nodeData.organisationHead })}</Avatar>
+						)}
 						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
@@ -51,7 +56,7 @@ const OrganizationChart = (props) => {
 				datasource={dataSource}
 				multipleSelect={false}
 				NodeTemplate={MyNode}
-				isChildrenCollapsed={true}
+				isChildrenCollapsed={!isSearch}
 				pan={true}
 				zoom={true}
 				closeSlider={props.closeDrawer}
