@@ -63,9 +63,12 @@ const groupBy = (array) => {
 	return sortData(groupData);
 };
 
-export const getUserName = ({ firstName, lastName }) => {
+export const getUserName = ({ firstName, lastName, fullName }) => {
 	if (firstName && lastName) {
 		return `${firstName.charAt(0).toUpperCase()}${lastName.charAt(0).toUpperCase()}`;
+	} else if (fullName) {
+		const name = fullName.split(' ');
+		return `${name[0].charAt(0).toUpperCase()}${name[1] ? name[1].charAt(0).toUpperCase() : ''}`;
 	}
 	return firstName ? firstName.slice(2).toUpperCase() : null;
 };
@@ -206,7 +209,6 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 			const havePermission = rolePermissions.find(
 				(item) => item.moduleName === moduleName && item.moduleId === moduleId
 			);
-			// console.log('isModulePermission--->', havePermission);
 			const menuPermission = havePermission.permissions.find(
 				(item) => item.permissionName === permissionName && havePermission.moduleId === moduleId
 			);
@@ -217,4 +219,28 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 	} else {
 		return false;
 	}
+};
+
+export function find(array, name) {
+	const result = array.filter(function search(a) {
+		var children;
+		if (a.organisationName.toLowerCase().startsWith(name.toLowerCase())) {
+			a.highlight = true;
+			return true;
+		}
+		if (!Array.isArray(a.children)) {
+			return false;
+		}
+		children = a.children.filter(search);
+		if (children.length) {
+			a.children = children;
+			return true;
+		}
+	});
+	return result;
+}
+
+export const scaleBasedOnWindow = (elm, scale = 0.5, fit = false) => {
+	console.log(elm);
+	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, 0)';
 };

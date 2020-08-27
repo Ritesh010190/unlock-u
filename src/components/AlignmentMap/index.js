@@ -3,7 +3,7 @@ import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button } from '@material-ui/core';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd } from '../../config/utils';
+import { getQuarterStartEnd, scaleBasedOnWindow } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
 import Chart from '../Chart/Alignment/';
@@ -339,7 +339,7 @@ export default function AlignmentMap(props) {
 					<Button className='recenter-icon'>
 						<ReCenterIcon />
 					</Button>
-					<Button className='fit-to-screen-icon'>
+					<Button className='fit-to-screen-icon' onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}>
 						<FitToScreenIcon />
 					</Button>
 				</div>
