@@ -20,20 +20,13 @@ import OkrProgress from '../MyGoal/OkrProgress';
 import Feedback from '../Feedback';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { isModulePermission, getMonthDate } from '../../config/utils';
-import { Styles, MaxLength } from '../../config/constant';
+import { Styles } from '../../config/constant';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 const propTypes = {
 	nodeData: PropTypes.object.isRequired,
 };
-
-const useStyles = makeStyles((theme) => ({
-	addIcon: {
-		marginLeft: theme.spacing(0.5),
-		backgroundColor: lightBlue['100'],
-	},
-}));
 
 const MyNode = ({
 	nodeData,

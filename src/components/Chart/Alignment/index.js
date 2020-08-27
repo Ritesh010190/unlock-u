@@ -97,6 +97,7 @@ const ChartContainer = forwardRef(
 		const clickChartHandler = (event) => {
 			event.preventDefault();
 			setPanning(false);
+			// console.log(event.target.closest('.oc-node'));
 			if (!event.target.closest('.oc-node')) {
 				if (onClickChart) {
 					// 	onClickChart();

@@ -127,6 +127,17 @@ const ChartNode = ({
 		}
 	};
 
+	const clickHandler = (e) => {
+		const actionNode = e.target.closest('li');
+		actionNode.firstChild.classList.add('highlight-node');
+		let node = actionNode.parentNode;
+		while (node.closest('li')) {
+			node.closest('li').firstChild.classList.add('highlight-node');
+			node = node.parentNode;
+		}
+		console.log(node, actionNode.parentNode.closest('li').firstChild);
+	};
+
 	return (
 		<Fragment>
 			<li className='oc-hierarchy'>
@@ -172,6 +183,7 @@ const ChartNode = ({
 					id={datasource.id}
 					className={datasource.hideItem ? `${nodeClass} hidden` : `${nodeClass}`}
 					draggable={draggable ? 'true' : undefined}
+					onClick={clickHandler}
 				>
 					{NodeTemplate && (
 						<NodeTemplate
