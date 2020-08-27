@@ -179,7 +179,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				<Typography className=''>{goal.objectiveName}</Typography>
 				{addKey.type === 'assignOkr' && (
 					<Typography variant='body2'>
-						{getMonthDate(goal.endDate)} Cycle: {goal.dueCycle}
+						{getMonthDate(goal.endDate)} {goal.dueCycle ? `Cycle: ${goal.dueCycle}` : ''}
 					</Typography>
 				)}
 			</div>
@@ -216,7 +216,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 						</Button>
 						{addKey.type !== 'assignOkr' && (
 							<Typography variant='body2'>
-								{getMonthDate(goal.endDate)} Cycle: {goal.dueCycle}
+								{getMonthDate(goal.endDate)} {goal.dueCycle ? `Cycle: ${goal.dueCycle}` : ''}
 							</Typography>
 						)}
 					</div>
