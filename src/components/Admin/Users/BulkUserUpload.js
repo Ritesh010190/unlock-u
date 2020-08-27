@@ -7,13 +7,13 @@ import {
     Link,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
-import '../../../styles/bulkUser.scss';
 import UploadIcon from '../../../images/upload-icon.svg';
 import { useSnackbar } from 'notistack';
 import Bin from '../../../images/bin.svg';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
+import '../../../styles/users.scss';
 
 export const BulkUserUpload = (props) => {
     const { uploadUser, handleDrawerClose } = props;
