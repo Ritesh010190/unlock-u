@@ -12,13 +12,32 @@ import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import {LockIconPurple} from '../../../config/svg/MyGoalSvg';
 
 export default function Users(props) {
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
-	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const [modalProps, setModalProps] = useState({ open: false, message: '', type: '' });
 	const handleCloseModal = async (e, type) => {
-		setModalProps({ open: false, message: '' });
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'unlockOkr'){
+				let data = [{
+					employeeId: userDetail.employeeId, 
+					year: userDetail.currentCycleYear, 
+					cycle: userDetail.currentCycleId
+				}];
+				const response = await props.unlockUsers(data);
+				if (response.data.status === 200) {
+					enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
+					setCheckedAll(false);
+					setCheckedUser([]);
+					fetchUsers(searchTextArray, 1, pageSize);
+				}
+			}
+		}
+		setUserDetail({});
+		setModalProps({ open: false, message: '', type: '' });
 	};
 
 	useEffect(() => {
@@ -86,8 +105,9 @@ export default function Users(props) {
 	const handleMenuClick = (e, type, userDetail) => {
 		if (type === 'editUser') {
 			openDrawer(e, type, userDetail);
-		} else if (type === 'lockOkr') {
-
+		} else if (type === 'unlockOkr') {
+			setUserDetail(userDetail);
+			setModalProps({ open: true, message: 'Are you sure you want to unlock user?', type: 'unlockOkr' });
 		}
 	}
 	const openDrawer = (e, type, userDetail = {}) => {
@@ -189,7 +209,7 @@ export default function Users(props) {
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, user) => {
 		if (loginUser && loginUser.employeeId === user.employeeId) {
-			setModalProps({ open: true, message: 'Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.' });
+			setModalProps({ open: true, message: 'Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.', type: 'general' });
 		} else if (e.target.checked) {
 			setCheckedUser([...checkedUser, {
 				employeeId: user.employeeId, 
@@ -241,7 +261,7 @@ export default function Users(props) {
 				openDrawer(e, type);
 			}
 		} else {
-			setModalProps({ open: true, message: 'Select Users' });
+			setModalProps({ open: true, message: 'Select Users', type: 'general' });
 		}
 	}
 	const deleteSelectedUser = async () => {
@@ -258,7 +278,7 @@ export default function Users(props) {
 				fetchUsers(searchTextArray, 1, pageSize);
 			}
 		} else {
-			setModalProps({ open: true, message: 'Select Users' });
+			setModalProps({ open: true, message: 'Select Users', type: 'general' });
 		}
 	}
 	const lockSelectedUser = async () => {
@@ -271,7 +291,7 @@ export default function Users(props) {
 				fetchUsers(searchTextArray, 1, pageSize);
 			}
 		} else {
-			setModalProps({ open: true, message: 'Select Users' });
+			setModalProps({ open: true, message: 'Select Users', type: 'general' });
 		}
 	}
 	/*========= Select User with checkbox End ========*/
@@ -395,16 +415,18 @@ export default function Users(props) {
 									</ListItem>
 									<ListItem className='user-col7'>
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
-										{user && (user.lockStatus === 0) ? (
+										{user && (user.lockStatus === 0) &&
 											//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-											<Button><LockIcon onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}/></Button>
-										) : user && (user.lockStatus === 1) ? (
+											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}><LockIcon /></Button>
+										}
+										{user && (user.lockStatus === 1) &&
 											//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-											<Button><LockIcon onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}/></Button>
-										) : (
+											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}><LockIconPurple /></Button>
+ 										}
+										{user && (user.lockStatus === 2) &&
 											//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
 											<Button><UnLockIcon /></Button>
-										)}
+										} 
 									</ListItem>
 								</List>
 							</div>
@@ -434,7 +456,7 @@ export default function Users(props) {
 			{modalProps.open && (
 				<AlertDialog
 					module='user'
-					isCancel={true}
+					isCancel={modalProps.type === 'unlockOkr' ? false : true}
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
