@@ -16,20 +16,10 @@ import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 
 export const BulkUserUpload = (props) => {
-    const { downloadUserSample, uploadUser, handleDrawerClose } = props;
+    const { uploadUser, handleDrawerClose } = props;
     const preventDefault = (event) => event.preventDefault();
     const { enqueueSnackbar } = useSnackbar();
     const [loader, setLoader] = useState(false);
-
-    useEffect( () => {
-        getDowloadSampleUrl();
-    }, []);
-
-    const getDowloadSampleUrl = async () => {
-        let resp = await downloadUserSample('');
-        if (resp.data.status === 200) {
-        }
-    }
 
     /*========= Logo upload ==========*/
     const inputFileRef = useRef(null);
@@ -141,6 +131,16 @@ export const BulkUserUpload = (props) => {
                 </div>
                 {loader && <LinearLoader />}
                 
+                {errorLogMessage && errorLogMessage.length > 0 &&
+                    <JsonToExcel
+                        data={errorLogMessage}
+                        className={className}
+                        filename={filename}
+                        fields={fields}
+                        style={style}
+                        text={text}
+                    />
+                }
                 <form className='okr-form-fields' noValidate autoComplete='off'>
                     <input ref={inputFileRef} type="file" style={{display:'none'}} onChange={handleFileChange} /> 
                     <div className='okr-drawer-content' id='custom-scroll'>
@@ -160,16 +160,7 @@ export const BulkUserUpload = (props) => {
                                         </Typography>
                                     </div>
                                 </div>
-                                {errorLogMessage && errorLogMessage.length > 0 &&
-                                    <JsonToExcel
-                                        data={errorLogMessage}
-                                        className={className}
-                                        filename={filename}
-                                        fields={fields}
-                                        style={style}
-                                        text={text}
-                                    />
-                                }
+                                
                                 <Typography className="download-link">
                                     <em>Need help!</em> Download the 
                                     <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
@@ -220,6 +211,7 @@ export const BulkUserUpload = (props) => {
                         </div>
                     </div>
                 </form>
+                
             </div>
             {modalOpen && (
 				<AlertDialog
