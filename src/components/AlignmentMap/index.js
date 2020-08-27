@@ -27,10 +27,10 @@ export default function AlignmentMap(props) {
 		commentFeedbackStatus,
 		feedbackOneOnOneStatus,
 		resetOkr,
+		alignStatus,
 	} = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
-	console.log(history);
 	if (getLocalStorageItem('currentUser')) {
 		userDetail = JSON.parse(getLocalStorageItem('currentUser'));
 	}
@@ -127,7 +127,6 @@ export default function AlignmentMap(props) {
 			getAlignmentData();
 		}
 		return () => {
-			// removeLocalStorageItem('currentUser');
 			resetAlignment();
 		};
 	}, [history.location]);
@@ -170,7 +169,6 @@ export default function AlignmentMap(props) {
 			}
 			return item;
 		});
-		console.log(list);
 		setData(list);
 	};
 
@@ -189,7 +187,6 @@ export default function AlignmentMap(props) {
 				item.rootNode = objId;
 			}
 			if (response.data && response.data.entity) {
-				console.log('------->', response.data.entity, item);
 				const list = response.data.entity.map((ele) => {
 					ele.rootNode = item.rootNode;
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
@@ -319,7 +316,7 @@ export default function AlignmentMap(props) {
 
 	return (
 		<Fragment>
-			{data && data.length > 0 && (
+			{alignStatus === 'success' && (
 				<MyGoalHead
 					{...props}
 					isDeleteApiCalled={modalProps.isDeleteApiCalled}
@@ -335,16 +332,19 @@ export default function AlignmentMap(props) {
 			)}
 
 			<div className='alignment-map-area'>
-				<div className='fit-screen-action'>
-					<Button className='recenter-icon'>
-						<ReCenterIcon />
-					</Button>
-					<Button className='fit-to-screen-icon' onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}>
-						<FitToScreenIcon />
-					</Button>
-				</div>
 				{data && data.length > 0 ? (
 					<Fragment>
+						<div className='fit-screen-action'>
+							<Button className='recenter-icon'>
+								<ReCenterIcon />
+							</Button>
+							<Button
+								className='fit-to-screen-icon'
+								onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}
+							>
+								<FitToScreenIcon />
+							</Button>
+						</div>
 						<div className='alignment-top-text'>
 							<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
 						</div>
