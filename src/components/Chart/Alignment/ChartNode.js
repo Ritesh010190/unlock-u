@@ -99,7 +99,6 @@ const ChartNode = ({
 	};
 
 	const toggleSiblings = (actionNode) => {
-		console.log(actionNode);
 		let node = actionNode.previousSibling;
 		const isSiblingsCollapsed = Array.from(actionNode.parentNode.children).some((item) =>
 			item.classList.contains('hidden')

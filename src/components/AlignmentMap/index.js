@@ -2,8 +2,8 @@
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button } from '@material-ui/core';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd } from '../../config/utils';
+import { getLocalStorageItem } from '../../services/StorageService';
+import { getQuarterStartEnd, scaleBasedOnWindow } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
 import Chart from '../Chart/Alignment/';
@@ -11,7 +11,7 @@ import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
-import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/globalSvg';
+import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -28,6 +28,7 @@ export default function AlignmentMap(props) {
 		feedbackOneOnOneStatus,
 		resetOkr,
 		getOkrStatusList,
+		alignStatus,
 	} = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -129,7 +130,6 @@ export default function AlignmentMap(props) {
 			getAlignmentData();
 		}
 		return () => {
-			// removeLocalStorageItem('currentUser');
 			resetAlignment();
 		};
 	}, [history.location]);
@@ -175,7 +175,6 @@ export default function AlignmentMap(props) {
 
 			return item;
 		});
-		console.log(list);
 		setData(list);
 	};
 
@@ -194,7 +193,6 @@ export default function AlignmentMap(props) {
 				item.rootNode = objId;
 			}
 			if (response.data && response.data.entity) {
-				console.log('------->', response.data.entity, item);
 				const list = response.data.entity.map((ele) => {
 					ele.type = 'okr';
 					ele.rootNode = item.rootNode;
@@ -239,11 +237,21 @@ export default function AlignmentMap(props) {
 		});
 	};
 
-	const handleDeleteObjective = (id, type) => {
+	const handleDeleteObjective = (id, type, objective) => {
+		let idToDelete = id;
+		let message = `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`;
+		if (type === 'kr') {
+			const findKrLength = objective.myGoalsDetails.length;
+			if (findKrLength === 1) {
+				message =
+					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
+				idToDelete = objective.goalObjectiveId;
+			}
+		}
 		setModalProps({
 			open: true,
-			message: `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`,
-			id,
+			message,
+			id: idToDelete,
 			type,
 			isDeleteApiCalled: true,
 		});
@@ -357,7 +365,7 @@ export default function AlignmentMap(props) {
 
 	return (
 		<Fragment>
-			{data && data.length > 0 && (
+			{alignStatus === 'success' && (
 				<MyGoalHead
 					{...props}
 					isDeleteApiCalled={modalProps.isDeleteApiCalled}
@@ -373,21 +381,21 @@ export default function AlignmentMap(props) {
 			)}
 
 			<div className='alignment-map-area'>
-				<div className='fit-screen-action'>
-					<Button className='recenter-icon'>
-						<ReCenterIcon />
-					</Button>
-					<Button className='fit-to-screen-icon'>
-						<FitToScreenIcon />
-					</Button>
-				</div>
 				{data && data.length > 0 ? (
 					<Fragment>
+						<div className='fit-screen-action'>
+							<Button className='recenter-icon'>
+								<ReCenterIcon />
+							</Button>
+							<Button
+								className='fit-to-screen-icon'
+								onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}
+							>
+								<FitToScreenIcon />
+							</Button>
+						</div>
 						<div className='alignment-top-text'>
-							<Typography variant='body1'>
-								See how you aligned to your Organization’s Objectives.
-								<br />
-							</Typography>
+							<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
 						</div>
 						<Chart
 							{...props}

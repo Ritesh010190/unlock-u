@@ -602,13 +602,12 @@ body {
         opacity: 0
     }
 }
-
 .MuiPopover-root {
     z-index: 9999 !important;
 }
-
+.MuiAutocomplete-popper,
 .MuiTooltip-popper {
-z-index: 9999 !important;
+    z-index: 9999 !important;
 }
 /*Global Header CSS*/
 @mixin global-header {    

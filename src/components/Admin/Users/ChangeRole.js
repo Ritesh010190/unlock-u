@@ -22,7 +22,7 @@ export const ChangeRole = (props) => {
 	
 	const staticData = {
 		newRoleId: 0,
-		employeeId: checkedUserId
+		employeeIds: checkedUserId
 	};
 
 	const [formData, setFormData] = useState(staticData);

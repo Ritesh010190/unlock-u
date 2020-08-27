@@ -15,7 +15,7 @@ import {
 	uploadLogo,
 	getAllUsers,
 } from '../../../action/organization';
-import { getUsersList, addUsers } from '../../../action/users';
+import { getUsersList, addUsers, changeUsersOrganization, getDesignation } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../../action/search';
@@ -68,7 +68,8 @@ const mapDispatchToProps = (dispatch) =>
 			getMasterData,
 			addUsers,
 			getAllUsers,
-			showLoader,
+			showLoader, getDesignation,
+			changeUsersOrganization,
 		},
 		dispatch
 	);

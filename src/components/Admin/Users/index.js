@@ -36,7 +36,7 @@ export default function Users(props) {
 	const anchorRef = useRef(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
-		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
+		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 	});
 
 	const open = Boolean(anchorEl);
@@ -61,22 +61,23 @@ export default function Users(props) {
 			} else if (drawer.createUser) {
 				enqueueSnackbar('User created successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeRole) {
-				enqueueSnackbar('User(s) role upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User(s) role updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeOrg) {
-				enqueueSnackbar('User(s) organization upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User(s) organization updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeReportingTo) {
-				enqueueSnackbar('User(s) Reporting To upadated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User(s) Reporting To updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.bulkUpload) {
+				enqueueSnackbar('Bulk users are uploaded successfully', { variant: 'success', autoHideDuration: 3000 });
 			}
-
-			fetchUsers([], pageIndex, pageSize);
-			props.updateStatus();
 		}
 
 		if (type !== 1) {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		}
+		fetchUsers([], pageIndex, pageSize);
+		props.updateStatus();
 		setSearchTextArray([]);
 		setCheckedUserId([]);
 		setCheckedAll(false);
@@ -93,26 +94,30 @@ export default function Users(props) {
 		closePopup();
 		if (type === 'createUser') {
 			setDrawer({
-				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false,
+				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		} else if (type === 'editUser') {
 			setUserDetail(userDetail);
 			setDrawer({
-				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false
+				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		} else if (type === 'changeRole') {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false,
+				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
-		}  else if (type === 'changeOrg') {
+		} else if (type === 'changeOrg') {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false,
+				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false, bulkUpload: false,
 			});
-		}  else if (type === 'changeReportingTo') {
+		} else if (type === 'changeReportingTo') {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true,
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true, bulkUpload: false,
 			});
-		} 
+		} else if (type === 'bulkUpload') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: true,
+			});
+		}
 	};
 
 	const [organizationList, setOrganizationList] = useState({});
@@ -184,7 +189,7 @@ export default function Users(props) {
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, userId) => {
 		if (loginUser && loginUser.employeeId === userId) {
-			setModalProps({ open: true, message: 'As a user cannot make changes to your profile, please visit Edit option to make the changes' });
+			setModalProps({ open: true, message: 'Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.' });
 		} else if (e.target.checked) {
 			setCheckedUserId([...checkedUserId, userId]);
 		} else {
@@ -197,7 +202,7 @@ export default function Users(props) {
 			setCheckedAll(true);
 			//======= filter Already selected userId
 			const newUserList = userList.filter((user) => {
-				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+				if (typeof (checkedUserId.find((item) => item === user.employeeId)) === 'undefined') {
 					return true;
 				} else {
 					return false;
@@ -205,7 +210,7 @@ export default function Users(props) {
 			})
 			//====== get all userId in the page
 			let newList = newUserList.map((user) => {
-				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+				if (typeof (checkedUserId.find((item) => item === user.employeeId)) === 'undefined') {
 					return user.employeeId;
 				}
 			})
@@ -217,7 +222,7 @@ export default function Users(props) {
 		}
 	}
 
-	const checkUserSelected  = async (e, type) => {
+	const checkUserSelected = async (e, type) => {
 		if (checkedUserId.length > 0) {
 			if (type === 'lockMultipleUser') {
 				lockSelectedUser();
@@ -247,10 +252,10 @@ export default function Users(props) {
 		if (checkedUserId.length > 0) {
 			// const response = await props.lockUsers(checkedUserId);
 			// if (response.data.status === 200) {
-				enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
-				setCheckedAll(false);
-				setCheckedUserId([]);
-				fetchUsers(searchTextArray, 1, pageSize);
+			enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
+			setCheckedAll(false);
+			setCheckedUserId([]);
+			fetchUsers(searchTextArray, 1, pageSize);
 			// }
 		} else {
 			setModalProps({ open: true, message: 'Select Users' });
@@ -301,6 +306,9 @@ export default function Users(props) {
 						<ListItem className='user-col4'>
 							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>Organisation <SortIcon /></Typography>
 						</ListItem>
+						<ListItem className='user-col5'>
+							<Typography onClick={(e) => sortUserList(e, 'headOrganisationName')}>Parent Organisation <SortIcon /></Typography>
+						</ListItem>
 						<ListItem className='user-col6'>
 							<Typography onClick={(e) => sortUserList(e, 'roleName')}>Role <SortIcon /></Typography>
 						</ListItem>
@@ -313,7 +321,7 @@ export default function Users(props) {
 
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
-					<div className='my-goal-content-area'>
+					<div className='user-listing-area'>
 
 						{userList && userList.map((user) => (
 							<div key={`userList${user.employeeId}`} className='user-listing-content'>
@@ -325,7 +333,7 @@ export default function Users(props) {
 												<Checkbox
 													// disabled={loginUser && loginUser.employeeId === user.employeeId}
 													id={`userChk${user.employeeId}`}
-													checked={typeof(checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
+													checked={typeof (checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
 													onChange={(e) => handleChecked(e, user.employeeId)}
 													value={user.employeeId}
 												/>
@@ -340,7 +348,7 @@ export default function Users(props) {
 											) : (
 														<Avatar></Avatar>
 													)}
-											<div>
+											<div className="user-details-content">
 												<Typography>{user.firstName} {user.lastName}</Typography>
 												<Typography variant="body2">{user.designation}</Typography>
 												<Typography variant="body2">{user.emailId}</Typography>
@@ -365,6 +373,9 @@ export default function Users(props) {
 									</ListItem>
 									<ListItem className='user-col4'>
 										<Typography>{user.organisationName}</Typography>
+									</ListItem>
+									<ListItem className='user-col5'>
+										<Typography>{user.headOrganisationName}</Typography>
 									</ListItem>
 									<ListItem className='user-col6'>
 										<Typography>{user.roleName}</Typography>

@@ -126,7 +126,7 @@ const ChartContainer = forwardRef(
 			}
 			if (transform === '') {
 				if (transform.indexOf('3d') === -1) {
-					setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+					setTransform('matrix(0.5,0,0,0.5,' + newX + ',' + newY + ')');
 				} else {
 					setTransform('matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
 				}
@@ -202,6 +202,7 @@ const ChartContainer = forwardRef(
 
 		const zoomHandler = (e) => {
 			let newScale = 1 + (e.deltaY > 0 ? -0.2 : 0.2);
+
 			updateChartScale(newScale);
 		};
 

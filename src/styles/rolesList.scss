@@ -1,5 +1,12 @@
 @import './base.scss';
-
+.roles-wrapper{
+    .role-head-action{
+        .download-btn{
+            text-indent: -9999px;
+            background: #fff url(../images/download-icon.svg) center no-repeat;
+        }
+    }
+}
 .role-listing-head {
     padding: 0.8em 3%;
     max-height: 33.5em;

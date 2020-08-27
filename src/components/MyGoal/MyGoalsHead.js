@@ -24,7 +24,7 @@ import { setLocalStorageItem, getLocalStorageItem } from '../../services/Storage
 import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
-import { getFullName, isModulePermission } from '../../config/utils';
+import { getFullName, isModulePermission, isCurrentCycle } from '../../config/utils';
 import AlignmentHead from '../AlignmentMap/AlignmentHead';
 
 const OkrItemLists = (props) => {
@@ -168,6 +168,7 @@ export default function MyGoalHead(props) {
 
 	const handleDrawerClose = (e, status) => {
 		props.openAddKeyResult(e, false, '', '');
+
 		if (status === 'success') {
 			props.fetchOkr();
 			props.updateStatus();
@@ -227,7 +228,7 @@ export default function MyGoalHead(props) {
 								<LockIcon />
 							</Button>
 						)}
-						{listOkrResult && !listOkrResult.isLocked && !currentUser && (
+						{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
 							<Button
 								aria-describedby={id}
 								className={open ? 'add-btn active' : 'add-btn'}

@@ -39,6 +39,10 @@ const ChartNode = ({
 	const [allowedDrop, setAllowedDrop] = useState(false);
 	const [selected, setSelected] = useState(false);
 
+	useEffect(() => {
+		setIsChildrenCollapsed(childrenCollapsed);
+	}, [childrenCollapsed]);
+
 	const nodeClass = [
 		'oc-node',
 		isChildrenCollapsed ? 'isChildrenCollapsed' : '',
@@ -84,31 +88,6 @@ const ChartNode = ({
 	// 	};
 	// }, [multipleSelect, datasource]);
 
-	const addArrows = (e) => {
-		const node = e.target.closest('li');
-		try {
-			const parent = node.parentNode.closest('li');
-			const isAncestorsCollapsed = node && parent ? parent.firstChild.classList.contains('hidden') : undefined;
-			const isSiblingsCollapsed = Array.from(node.parentNode.children).some((item) =>
-				item.classList.contains('hidden')
-			);
-
-			setTopEdgeExpanded(!isAncestorsCollapsed);
-			setRightEdgeExpanded(!isSiblingsCollapsed);
-			setLeftEdgeExpanded(!isSiblingsCollapsed);
-			setBottomEdgeExpanded(!isChildrenCollapsed);
-		} catch (e) {
-			console.error(e);
-		}
-	};
-
-	const removeArrows = () => {
-		setTopEdgeExpanded(undefined);
-		setRightEdgeExpanded(undefined);
-		setBottomEdgeExpanded(undefined);
-		setLeftEdgeExpanded(undefined);
-	};
-
 	const toggleAncestors = (actionNode) => {
 		let node = actionNode.parentNode.closest('li');
 		if (!node) return;
@@ -131,12 +110,6 @@ const ChartNode = ({
 				toggleAncestors(node);
 			}
 		}
-	};
-
-	const topEdgeClickHandler = (e) => {
-		e.stopPropagation();
-		setTopEdgeExpanded(!topEdgeExpanded);
-		toggleAncestors(e.target.closest('li'));
 	};
 
 	const bottomEdgeClickHandler = (e) => {
@@ -172,13 +145,6 @@ const ChartNode = ({
 		if (isAncestorsCollapsed) {
 			toggleAncestors(actionNode);
 		}
-	};
-
-	const hEdgeClickHandler = (e) => {
-		e.stopPropagation();
-		setLeftEdgeExpanded(!leftEdgeExpanded);
-		setRightEdgeExpanded(!rightEdgeExpanded);
-		toggleSiblings(e.target.closest('li'));
 	};
 
 	const filterAllowedDropNodes = (id) => {
@@ -223,7 +189,7 @@ const ChartNode = ({
 			<div
 				ref={node}
 				id={datasource.organisationId}
-				className={nodeClass}
+				className={datasource.highlight === true ? 'highlight-node ' + nodeClass : nodeClass}
 				draggable={draggable ? 'true' : undefined}
 				onClick={clickNodeHandler}
 				onDragStart={dragstartHandler}
@@ -253,7 +219,7 @@ const ChartNode = ({
 					/>
 				)}
 			</div>
-			{datasource.children && datasource.children.length > 0 && (
+			{datasource.children && datasource.children.length > 0 && datasource.children.find((item) => item.highlight) && (
 				<ul className={isChildrenCollapsed ? 'hidden' : ''}>
 					{datasource.children.map((node) => (
 						<ChartNode
