@@ -23,7 +23,6 @@
             background: $color1;
             height: 2.15em;
             margin-right:0.25em;
-            &.delete-btn,
             &.edit-icon{
                 svg{                    
                     &:first-child{
@@ -33,6 +32,13 @@
                         }
                     }
                 }    
+            }
+            &.delete-btn{
+                svg{
+                    path{
+                        stroke: $backgroundColor1;
+                    }
+                }
             }
             svg{
                 path{
@@ -57,7 +63,7 @@
             text-transform: uppercase;
             display: block;
             padding: 0;
-            flex:0 0 auto;
+            flex:auto;
         }
     }
 }
@@ -69,6 +75,14 @@
     @include transition;
     .user-details{
         @include flex;
+        overflow: hidden;
+        .user-details-content{
+            overflow:hidden;
+            p{
+                overflow: hidden;
+                text-overflow:ellipsis;
+            }
+        }
         span{
             font-size: 0.75em;
             font-weight: 300;
@@ -79,7 +93,7 @@
         padding: 0;
         li{
             padding:0;
-            flex:0 0 auto;
+            flex:auto;
             &.user-col3{
                 @include flex;
             }
@@ -116,14 +130,14 @@
                 width: 8%;
             }
             &.user-col3{
-                width: 23%;
+                width: 21%;
                 padding:0 0.5em 0 0;
             }
             &.user-col4{
                 width: 15%;
             }
             &.user-col5{
-                width: 13%;
+                width: 15%;
             }
             &.user-col6{
                 width: 10%;

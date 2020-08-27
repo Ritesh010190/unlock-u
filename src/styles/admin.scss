@@ -24,7 +24,7 @@
           flex-direction: column;
           margin-top: -1.75em;
           .MuiCardHeader-avatar {
-            margin-bottom: 2em;
+            margin: 0;
             .MuiAvatar-root {
               width: 2.75em;
               height: 2.75em;
@@ -32,7 +32,7 @@
             }
           }
           .MuiCardHeader-content {
-            margin-bottom: 1em;
+            margin: 2em 0 1em 0;
             .MuiTypography-h4 {
               color: $color5;
             }
@@ -40,8 +40,13 @@
         }
         .MuiCardContent-root {
           padding: 0;
+          @include flex;
+          flex-direction: column;
+          align-items: center;
           .MuiAvatar-root {
-            display: inline-flex;
+            @include flex;
+            align-items: center;
+            justify-content: center;
           }
           .org-people-count {
             padding-left: 1.5em;

@@ -13,6 +13,7 @@ import { useSnackbar } from 'notistack';
 import Bin from '../../../images/bin.svg';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
+import { JsonToExcel } from 'react-json-excel';
 
 export const BulkUserUpload = (props) => {
     const { downloadUserSample, uploadUser, handleDrawerClose } = props;
@@ -68,21 +69,33 @@ export const BulkUserUpload = (props) => {
         }
     };
 
-    
+        /*==== Delete Popup ======*/
+        const [modalOpen, setModalOpen] = useState(false);
+        const removeFile = () => {
+            setUploadFileData({ ...uploadFileData, filePath: null, fileName: '', fileUploaded: false });
+        };
+        const handleCloseModal = (e, type) => {
+            e.preventDefault();
+            if (type === 1) {
+                removeFile();
+            }
+            setModalOpen(false);
+        };
+        /*=== Delete Popup End ===*/
 
-    /*==== Delete Popup ======*/
-    const [modalOpen, setModalOpen] = useState(false);
-    const removeFile = () => {
-        setUploadFileData({ ...uploadFileData, filePath: null, fileName: '', fileUploaded: false });
-    };
-    const handleCloseModal = (e, type) => {
-		e.preventDefault();
-		if (type === 1) {
-			removeFile();
-		}
-		setModalOpen(false);
-	};
-    /*=== Delete Popup End ===*/
+        /*============ Download User List Upload Error Log ================*/
+        const [errorLogMessage, setErrorLogMessage] = useState([])
+        const className = 'download-btn',
+        filename = 'BultUploadErrors',
+        fields = {
+            "Key": "S. No.",
+            "Value": "Errors",
+        },
+        style = {
+            padding: "5px"
+        },
+        text = "";
+        /*============ Download User List Upload Error Log END ============*/
 
     const submitRequest = async (e, type) => {
         setLoader(true);
@@ -90,10 +103,12 @@ export const BulkUserUpload = (props) => {
             try {
                 setLoader(false);
                 const fileUploadDetails = await uploadFileHandler();
-                console.log('fileUploadDetails', fileUploadDetails)
                 if (fileUploadDetails.status === 200) {
                     enqueueSnackbar(`File uploaded successfully`, { variant: 'success', autoHideDuration: 5000 });
                 } else {
+                    const errorDetail = fileUploadDetails.entity.bulkErrors;
+                    setErrorLogMessage(errorDetail);
+
                     const responseAPI = fileUploadDetails.messageList;
                     const keys = Object.keys(responseAPI);
                     const messages = keys.map((item) => responseAPI[item]);
@@ -145,6 +160,16 @@ export const BulkUserUpload = (props) => {
                                         </Typography>
                                     </div>
                                 </div>
+                                {errorLogMessage && errorLogMessage.length > 0 &&
+                                    <JsonToExcel
+                                        data={errorLogMessage}
+                                        className={className}
+                                        filename={filename}
+                                        fields={fields}
+                                        style={style}
+                                        text={text}
+                                    />
+                                }
                                 <Typography className="download-link">
                                     <em>Need help!</em> Download the 
                                     <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
