@@ -226,7 +226,9 @@ export const AlignObjective = (props) => {
 																		>
 																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 																		</Button>
-																		<Typography variant='body2'>Cycle: {okr.dueCycle}</Typography>
+																		<Typography variant='body2'>
+																			{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}
+																		</Typography>
 																	</div>
 																</Fragment>
 															</div>
@@ -327,8 +329,8 @@ export const AlignObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-												<Typography></Typography>
-											)}
+										<Typography></Typography>
+									)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>
