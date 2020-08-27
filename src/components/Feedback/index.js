@@ -49,23 +49,22 @@ const FeedbackMenu = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
-									{isModulePermission(1, 'MyGoal', 'Edit Objective') &&
-										!currentUser &&
-										type === 'okr' &&
-										!isLocked && [
-											<MenuItem
-												key={`menu_1}`}
-												onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, id)}
-											>
-												Edit Objective
-											</MenuItem>,
-											<MenuItem
-												key={`menu_2}`}
-												onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, id)}
-											>
-												Add Key Result
-											</MenuItem>,
-										]}
+									{isModulePermission(1, 'MyGoal', 'Edit Objective') && !currentUser && type === 'okr' && !isLocked && (
+										<MenuItem
+											key={`menu_1}`}
+											onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, id)}
+										>
+											Edit Objective
+										</MenuItem>
+									)}
+									{isModulePermission(1, 'MyGoal', 'Create KR') && !currentUser && type === 'okr' && !isLocked && (
+										<MenuItem
+											key={`menu_2}`}
+											onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, id)}
+										>
+											Add Key Result
+										</MenuItem>
+									)}
 									{isModulePermission(1, 'MyGoal', 'Edit KR') && !currentUser && type === 'kr' && !isLocked && (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, id)}>
 											Edit Key Result
