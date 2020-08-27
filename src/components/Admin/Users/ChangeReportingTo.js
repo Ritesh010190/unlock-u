@@ -15,7 +15,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 export const ChangeReportingTo = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { 
-		changeUsersReportingTo, handleDrawerClose, checkedUserId
+		changeUsersReportingTo, handleDrawerClose, checkedUser
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -23,7 +23,9 @@ export const ChangeReportingTo = (props) => {
 	
 	const staticData = {
 		newReportingToId: 0,
-		employeeIds: checkedUserId,
+		employeeIds: checkedUser.map((item) => {
+			return item.employeeId;
+		}),
 		selectedUser: []
 	};
 

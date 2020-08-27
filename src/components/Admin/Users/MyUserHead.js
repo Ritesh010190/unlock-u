@@ -17,7 +17,7 @@ export default function MyUserHead(props) {
 	const {
 		openDrawer, handleDrawerClose, drawer,
 		checkUserSelected,
-		organizationList, roleList, userList, checkedUserId, userDetail,
+		organizationList, roleList, userList, checkedUser, userDetail,
 		searchTextArray, handleSearch, clearSearch,
 
 	} = props;
@@ -138,11 +138,11 @@ export default function MyUserHead(props) {
 									)}
 								</Popper>
 							</div>
-							{/* <div className="user-lock">
-								<Button disabled={(checkedUserId.length > 0) ? false : true} className="user-lock-btn" onClick={() => setModalProps({ open: true, type:"lockMultipleUser", message: 'Are you sure you want to unlock user(s)?' })}><UnLockIcon /></Button>
-							</div> */}
+							<div className="user-lock">
+								<Button disabled={(checkedUser.length > 0) ? false : true} className="user-lock-btn" onClick={() => setModalProps({ open: true, type:"lockMultipleUser", message: 'Are you sure you want to unlock user(s)?' })}><UnLockIcon /></Button>
+							</div>
 							<div className="user-delete">
-								<Button disabled={(checkedUserId.length > 0) ? false : true} className="delete-btn" onClick={() => setModalProps({ open: true, type: "deleteUser", message: 'Are you sure you want to delete user(s)?' })}><DeleteIconWhite /></Button>
+								<Button disabled={(checkedUser.length > 0) ? false : true} className="delete-btn" onClick={() => setModalProps({ open: true, type: "deleteUser", message: 'Are you sure you want to delete user(s)?' })}><DeleteIconWhite /></Button>
 							</div>
 						</div>
 					</Fragment>
@@ -233,7 +233,7 @@ export default function MyUserHead(props) {
 				<ChangeRole
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
-					checkedUserId={checkedUserId}
+					checkedUser={checkedUser}
 					roleList={roleList}
 					{...props}
 				/>
@@ -242,7 +242,7 @@ export default function MyUserHead(props) {
 				<ChangeOrganization
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
-					checkedUserId={checkedUserId}
+					checkedUser={checkedUser}
 					organizationList={organizationList}
 					{...props}
 				/>
@@ -251,7 +251,7 @@ export default function MyUserHead(props) {
 				<ChangeReportingTo
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
-					checkedUserId={checkedUserId}
+					checkedUser={checkedUser}
 					{...props}
 				/>
 			)}

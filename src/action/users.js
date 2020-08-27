@@ -1,6 +1,6 @@
 import * as actionTypes from './actionTypes';
 import { getUsersListAPI, addUsersAPI, editUsersAPI, uploadUserAPI, downloadUserSampleAPI,
-	getSearchUsersListAPI, deleteUsersAPI, lockUsersAPI, changeUsersRoleAPI, 
+	getSearchUsersListAPI, deleteUsersAPI, unlockUsersAPI, changeUsersRoleAPI, 
 	changeUsersReportingToAPI, changeUsersOrganizationAPI, getDesignationAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
@@ -139,9 +139,9 @@ export const deleteUsers = (data) => {
 	};
 };
 
-export const lockUsers = (data) => {
+export const unlockUsers = (data) => {
 	return () => {
-		return lockUsersAPI(data);
+		return unlockUsersAPI(data);
 	};
 };
 
