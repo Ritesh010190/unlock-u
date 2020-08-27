@@ -45,6 +45,14 @@
                     fill: $backgroundColor1;
                 }
             }
+            &.Mui-disabled{
+                background: $color2Light1;
+                svg{
+                    path{
+                        fill: $backgroundColor1;
+                    }
+                }
+            }
         }
     }
 }
