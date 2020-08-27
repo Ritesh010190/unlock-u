@@ -234,7 +234,7 @@
         @include flex;
 
         &-inner {
-
+            text-align:center;
             .upload-img {
                 @include flex;
                 margin: auto;
@@ -246,7 +246,6 @@
                 padding-bottom: 2.938em;
 
                 a {
-                    padding-left: 0.3em;
                     color: $color1;
                     text-decoration: none;
                 }
@@ -332,4 +331,8 @@
         }
     }
 }
-
+.okr-form-action{
+    .btn5{
+        margin-left:1.5em;
+    }
+  }
