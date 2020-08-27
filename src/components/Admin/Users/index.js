@@ -250,12 +250,12 @@ export default function Users(props) {
 	}
 	const lockSelectedUser = async () => {
 		if (checkedUserId.length > 0) {
-			// const response = await props.lockUsers(checkedUserId);
+			// const response = await props.unlockUsers(checkedUserId);
 			// if (response.data.status === 200) {
-			enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
-			setCheckedAll(false);
-			setCheckedUserId([]);
-			fetchUsers(searchTextArray, 1, pageSize);
+				enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
+				setCheckedAll(false);
+				setCheckedUserId([]);
+				fetchUsers(searchTextArray, 1, pageSize);
 			// }
 		} else {
 			setModalProps({ open: true, message: 'Select Users' });
@@ -381,10 +381,17 @@ export default function Users(props) {
 										<Typography>{user.roleName}</Typography>
 									</ListItem>
 									<ListItem className='user-col7'>
-										{/* <Button className="lock-icon"></Button>
-										<Button className="lock-icon"><LockIcon /></Button> */}
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
-										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
+										{user && (user.lockStatus === 0) ? (
+											//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+											<Button><LockIcon onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}/></Button>
+										) : user && (user.lockStatus === 1) ? (
+											//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+											<Button><LockIcon onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}/></Button>
+										) : (
+											//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
+											<Button><UnLockIcon /></Button>
+										)}
 									</ListItem>
 								</List>
 							</div>
