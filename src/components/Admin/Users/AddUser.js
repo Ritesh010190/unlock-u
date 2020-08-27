@@ -15,6 +15,7 @@ import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { UploadIcon } from '../../../config/svg/UserSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
@@ -165,7 +166,7 @@ export const AddUser = (props) => {
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
 						{props.showBulkUpload &&
-							<Link className="bulk-upload-btn" onClick={(e) => openDrawer(e, 'bulkUpload')}>{'Bulk User Upload'}</Link>
+							<Link className="bulk-upload-btn" onClick={(e) => openDrawer(e, 'bulkUpload')}><UploadIcon />{'Bulk User Upload'}</Link>
 						}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
