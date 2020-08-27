@@ -1,4 +1,5 @@
 import moment from 'moment';
+import { getLocalStorageItem } from '../services/StorageService';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -20,6 +21,17 @@ export const formatDate = (date) => {
 
 export const getMonthFirstDate = () => {
 	return moment().startOf('month').format('MM/DD/YYYY');
+};
+
+export const diffBetweenDates = () => {
+	const cycleEndDate = getLocalStorageItem('cycleEndDate');
+	const cycleStartDate = getLocalStorageItem('cycleStartDate');
+	if (cycleStartDate && cycleEndDate) {
+		let a = moment(new Date(cycleStartDate));
+		let b = moment(new Date(cycleEndDate));
+		return b.diff(a, 'days');
+	}
+	return 0;
 };
 
 export const getTenure = () => {
@@ -107,13 +119,14 @@ export const getQuarterStartEnd = () => {
 
 /** color coding */
 export const getOkrProgressDetails = (props) => {
+	const diffInCycleDays = diffBetweenDates();
 	const getPercent = Math.round(props.value);
 	const targetNotAchieved = 100 - getPercent;
 	const currentDate = new Date();
 	const dueDate = new Date(props.dueDate);
 	const Difference_In_Time = dueDate.getTime() - currentDate.getTime();
 	const Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
-	let timeLeft = Math.round((Difference_In_Days / 90) * 100);
+	let timeLeft = Math.round((Difference_In_Days / diffInCycleDays) * 100);
 	timeLeft = Math.sign(timeLeft) === -1 ? 0 : timeLeft;
 	const deviation = targetNotAchieved - timeLeft;
 
@@ -156,17 +169,6 @@ export const toTree = (flat, pid = 0) => {
 	});
 
 	return result;
-	// return data.reduce((r, e) => {
-	// 	if (e.parentId === pid) {
-	// 		const obj = { ...e };
-	// 		console.log(obj);
-	// 		const children = toTree(data, e.parentId);
-	// 		if (children.length) obj.children = children;
-	// 		r.push(obj);
-	// 	}
-	// 	console.log(r);
-	// 	return r;
-	// }, []);
 };
 
 export const isValidEmail = (email) => {
@@ -187,7 +189,6 @@ export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
 	if (Boolean(userDetails)) {
 		const rolePermissions = userDetails.rolePermissions;
-		// console.log('isPermission---->', rolePermissions);
 		if (Boolean(rolePermissions) && rolePermissions.length) {
 			const havePermission = rolePermissions.find(
 				(item) => item.moduleName === moduleName && item.moduleId === moduleId
@@ -241,6 +242,16 @@ export function find(array, name) {
 }
 
 export const scaleBasedOnWindow = (elm, scale = 0.5, fit = false) => {
-	console.log(elm);
 	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, 0)';
+};
+
+export const isCurrentCycle = () => {
+	const cycleId = getLocalStorageItem('cycleId');
+	const currentCycleId = getLocalStorageItem('currentCycleId');
+	if (cycleId && currentCycleId) {
+		if (currentCycleId === cycleId) {
+			return true;
+		}
+	}
+	return false;
 };
