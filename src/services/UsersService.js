@@ -10,7 +10,7 @@ export const getSearchUsersListAPI = (data) => getRequest(`${SEARCH_USER}?${data
 export const addUsersAPI = (data) => postRequest(`${ADD_USER}`, data);
 export const editUsersAPI = (data) => putRequest(`${EDIT_USER}`, data);
 export const deleteUsersAPI = (data) => deleteRequest(`${DELETE_USER}`, data);
-export const unlockUsersAPI  = (data) => putRequest(`${UNLOCK_USER}`, data);
+export const unlockUsersAPI  = (data) => postRequest(`${UNLOCK_USER}`, data);
 export const changeUsersRoleAPI = (data) => putRequest(`${CHANGE_ROLE}`, data);
 export const changeUsersReportingToAPI = (data) => putRequest(`${CHANGE_REPORTING}`, data);
 export const changeUsersOrganizationAPI = (data) => putRequest(`${CHANGE_ORGANIZATION}`, data);

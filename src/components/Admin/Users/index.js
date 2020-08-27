@@ -79,7 +79,7 @@ export default function Users(props) {
 		fetchUsers([], pageIndex, pageSize);
 		props.updateStatus();
 		setSearchTextArray([]);
-		setCheckedUserId([]);
+		setCheckedUser([]);
 		setCheckedAll(false);
 	};
 
@@ -185,16 +185,20 @@ export default function Users(props) {
 	/*========= Sorting End ============*/
 
 	/*========== Select User with checkbox ========*/
-	const [checkedUserId, setCheckedUserId] = useState([]);
+	const [checkedUser, setCheckedUser] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
-	const handleChecked = (e, userId) => {
-		if (loginUser && loginUser.employeeId === userId) {
+	const handleChecked = (e, user) => {
+		if (loginUser && loginUser.employeeId === user.employeeId) {
 			setModalProps({ open: true, message: 'Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.' });
 		} else if (e.target.checked) {
-			setCheckedUserId([...checkedUserId, userId]);
+			setCheckedUser([...checkedUser, {
+				employeeId: user.employeeId, 
+				year: user.currentCycleYear, 
+				cycle: user.currentCycleId
+			}]);
 		} else {
-			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
-			setCheckedUserId(newCheckedUserId);
+			const newCheckedUser = checkedUser.filter((item) => item.employeeId !== user.employeeId);
+			setCheckedUser(newCheckedUser);
 		}
 	};
 	const handleAllChecked = (e) => {
@@ -202,7 +206,7 @@ export default function Users(props) {
 			setCheckedAll(true);
 			//======= filter Already selected userId
 			const newUserList = userList.filter((user) => {
-				if (typeof (checkedUserId.find((item) => item === user.employeeId)) === 'undefined') {
+				if (typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) === 'undefined') {
 					return true;
 				} else {
 					return false;
@@ -210,20 +214,25 @@ export default function Users(props) {
 			})
 			//====== get all userId in the page
 			let newList = newUserList.map((user) => {
-				if (typeof (checkedUserId.find((item) => item === user.employeeId)) === 'undefined') {
-					return user.employeeId;
+				if (typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) === 'undefined') {
+					return {
+						employeeId: user.employeeId, 
+						year: user.currentCycleYear, 
+						cycle: user.currentCycleId
+					};
 				}
 			})
-			newList = newList.concat(checkedUserId);
-			setCheckedUserId(newList);
+			newList = newList.concat(checkedUser);
+			console.log('=====> newList <==========', newList)
+			setCheckedUser(newList);
 		} else {
 			setCheckedAll(false);
-			setCheckedUserId([]);
+			setCheckedUser([]);
 		}
 	}
 
 	const checkUserSelected = async (e, type) => {
-		if (checkedUserId.length > 0) {
+		if (checkedUser.length > 0) {
 			if (type === 'lockMultipleUser') {
 				lockSelectedUser();
 			} else if (type === 'deleteUser') {
@@ -236,12 +245,16 @@ export default function Users(props) {
 		}
 	}
 	const deleteSelectedUser = async () => {
-		if (checkedUserId.length > 0) {
-			const response = await props.deleteUsers(checkedUserId);
+		if (checkedUser.length > 0) {
+			const deleteData = checkedUser.map((item) => {
+				return item.employeeId;
+			});
+			console.log('deleteData', deleteData);
+			const response = await props.deleteUsers(deleteData);
 			if (response.data.status === 200) {
 				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
-				setCheckedUserId([]);
+				setCheckedUser([]);
 				fetchUsers(searchTextArray, 1, pageSize);
 			}
 		} else {
@@ -249,14 +262,14 @@ export default function Users(props) {
 		}
 	}
 	const lockSelectedUser = async () => {
-		if (checkedUserId.length > 0) {
-			// const response = await props.unlockUsers(checkedUserId);
-			// if (response.data.status === 200) {
-				enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
+		if (checkedUser.length > 0) {
+			const response = await props.unlockUsers(checkedUser);
+			if (response.data.status === 200) {
+				enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
-				setCheckedUserId([]);
+				setCheckedUser([]);
 				fetchUsers(searchTextArray, 1, pageSize);
-			// }
+			}
 		} else {
 			setModalProps({ open: true, message: 'Select Users' });
 		}
@@ -278,7 +291,7 @@ export default function Users(props) {
 				roleList={props.listMasterDataResult.roleMasterDetails}
 				userList={props.listUsersResult.records}
 				checkUserSelected={checkUserSelected}
-				checkedUserId={checkedUserId}
+				checkedUser={checkedUser}
 				{...props}
 			/>
 
@@ -333,8 +346,8 @@ export default function Users(props) {
 												<Checkbox
 													// disabled={loginUser && loginUser.employeeId === user.employeeId}
 													id={`userChk${user.employeeId}`}
-													checked={typeof (checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
-													onChange={(e) => handleChecked(e, user.employeeId)}
+													checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
+													onChange={(e) => handleChecked(e, user)}
 													value={user.employeeId}
 												/>
 											}
