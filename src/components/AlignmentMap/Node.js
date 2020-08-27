@@ -102,37 +102,41 @@ const MyNode = ({
 					</Box>
 				</div>
 				<div className='alignment-details'>
-					<div className='contributors'>
-						{type === 'okr' ? (
-							<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
-						) : (
-							<Contributors type='key' contributors={nodeData.contributors} okr={nodeData.okr} />
-						)}
-
-						{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
-							!currentUserObjective &&
-							(type === 'okr' ? (
-								<Fragment>
-									<IconButton
-										size='small'
-										className='add-btn2'
-										onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)}
-									>
-										<AddIcon />
-									</IconButton>
-								</Fragment>
+					{nodeData.contributors && nodeData.contributors.length > 0 && (
+						<div className='contributors'>
+							{type === 'okr' ? (
+								<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
 							) : (
-								<Fragment>
-									<IconButton
-										size='small'
-										className='add-btn2'
-										onClick={(e) => openAddKeyResult(e, true, nodeData.okr, 'assignkr', 'kr', nodeData.goalObjectiveId)}
-									>
-										<AddIcon />
-									</IconButton>
-								</Fragment>
-							))}
-					</div>
+								<Contributors type='key' contributors={nodeData.contributors} okr={nodeData.okr} />
+							)}
+
+							{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+								!currentUserObjective &&
+								(type === 'okr' ? (
+									<Fragment>
+										<IconButton
+											size='small'
+											className='add-btn2'
+											onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)}
+										>
+											<AddIcon />
+										</IconButton>
+									</Fragment>
+								) : (
+									<Fragment>
+										<IconButton
+											size='small'
+											className='add-btn2'
+											onClick={(e) =>
+												openAddKeyResult(e, true, nodeData.okr, 'assignkr', 'kr', nodeData.goalObjectiveId)
+											}
+										>
+											<AddIcon />
+										</IconButton>
+									</Fragment>
+								))}
+						</div>
+					)}
 					<div className='cycle-info'>
 						<Typography>{getMonthDate(nodeData.dueDate)}</Typography>
 						<Typography className='cycle-text'>{`Cycle: ${nodeData.dueCycle}`}</Typography>
