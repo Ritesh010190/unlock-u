@@ -16,7 +16,7 @@
     position: relative;
   }
 
-  .parent-div ul li::after {
+  .parent-div ul li:only-child::after {
     display: flex;
     content: '';
     position: absolute;
@@ -24,6 +24,17 @@
     left: calc(50% - 1px);
     width: 2px;
     height: 56px;
+    background-color: #3fa9fff2;
+  }
+
+  .parent-div > ul > li > ul > li::after {
+    display: flex;
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 25px;
     background-color: #3fa9fff2;
   }
 

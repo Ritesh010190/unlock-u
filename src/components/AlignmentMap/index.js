@@ -2,7 +2,7 @@
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button } from '@material-ui/core';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd, scaleBasedOnWindow } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
@@ -43,6 +43,7 @@ export default function AlignmentMap(props) {
 	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
+	const [original, setOriginal] = useState([]);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -179,7 +180,10 @@ export default function AlignmentMap(props) {
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
+		setChecked({ isOpen: false, nodeData: {} });
+
 		if (!isExpand) {
+			// item.children = [];
 			let isAligned = false;
 			let objId = item.goalObjectiveId;
 
@@ -316,33 +320,53 @@ export default function AlignmentMap(props) {
 		}
 		setModalProps({ open: false, message: '' });
 	};
-	const [original, setOriginal] = useState([]);
-	const handleChange = (e, nodeData, classes) => {
-		console.log(nodeData);
-		const isOpen = checked.isOpen;
-		if (!isOpen) {
-			setOriginal(data);
+
+	const handleChange = (e, obj) => {
+		e.preventDefault();
+		console.log(checked.id, obj.goalObjectiveId);
+		if (!getLocalStorageItem('originalData')) {
+			setLocalStorageItem('originalData', JSON.stringify(data));
+		}
+		if (checked.id !== obj.goalObjectiveId) {
+			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
+
 			let dataForKeyResult = [];
 			dataForKeyResult = [...data];
-			dataForKeyResult.forEach(function iter(item) {
-				if (item.goalObjectiveId === nodeData.goalObjectiveId) {
+			const updated = dataForKeyResult.map(function iter(item) {
+				if (item.goalObjectiveId === obj.goalObjectiveId) {
+					item.showKr = true;
 					item.children = item.myGoalsDetails.map((keys) => {
 						keys.type = 'kr';
-						keys.dueCycle = nodeData.dueCycle;
-						keys.isCurrent = nodeData.isCurrent;
+						keys.dueCycle = obj.dueCycle;
+						keys.isCurrent = obj.isCurrent;
 						keys.okr = item;
 						return keys;
 					});
+				} else {
+					if (item.showKr) {
+						item.children = [];
+					}
 				}
-				Array.isArray(item.children) && item.children.forEach(iter);
-				Array.isArray(item.parent) && item.parent.forEach(iter);
+				Array.isArray(item.children) && item.children.map(iter);
+				Array.isArray(item.parent) && item.parent.map(iter);
+				return item;
 			});
-			setData(dataForKeyResult);
-			console.log(dataForKeyResult);
+
+			const elements = updated.find((item) => item.importedId === obj.rootNode);
+			if (elements && elements.parent) {
+				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
+				elements.parent = elements.parent.slice(index);
+				elements.hideItem = true;
+				setData([elements]);
+			} else {
+				setData(updated);
+			}
 		} else {
+			setChecked({ isOpen: false, nodeData: {}, id: obj.goalObjectiveId });
+			const original = JSON.parse(getLocalStorageItem('originalData'));
 			setData(original);
+			removeLocalStorageItem('originalData');
 		}
-		setChecked({ isOpen: !checked.isOpen, nodeData, classes });
 	};
 
 	const updateObjectiveSlider = (newOkr, id, value) => {
