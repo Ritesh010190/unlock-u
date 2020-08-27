@@ -17,7 +17,7 @@ import {
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
-	LockIconPurple,
+	LockIconPurple
 } from '../../config/svg/MyGoalSvg';
 import { AddObjective } from './AddObjective';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
