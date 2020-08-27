@@ -176,6 +176,9 @@ export default function AlignmentMap(props) {
 
 			return item;
 		});
+		// removeLocalStorageItem('originalData');
+		// setLocalStorageItem('originalData', JSON.stringify(list));
+
 		setData(list);
 	};
 
@@ -211,15 +214,18 @@ export default function AlignmentMap(props) {
 				});
 				if (item.isAssigned && type === 'children') {
 					item.children = list;
+					item.showKr = false;
 				}
 				if (item.importedId !== 0 && type === 'parent') {
 					// const lastChildren = item.filter((item) => item.children);
 					item.parent = list;
+					item.showKr = false;
 				}
 				updateAlignmentList(data, item, list, type);
 			}
 		} else {
 			item[type] = [];
+			item.showKr = false;
 			updateAlignmentList(data, item, []);
 		}
 	};
@@ -344,6 +350,7 @@ export default function AlignmentMap(props) {
 					});
 				} else {
 					if (item.showKr) {
+						item.showKr = false;
 						item.children = [];
 					}
 				}
@@ -352,7 +359,10 @@ export default function AlignmentMap(props) {
 				return item;
 			});
 
-			const elements = updated.find((item) => item.importedId === obj.rootNode);
+			const elements = updated.find(
+				(item) => item.importedId === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
+			);
+			console.log(elements, obj);
 			if (elements && elements.parent) {
 				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
 				elements.parent = elements.parent.slice(index);
@@ -361,6 +371,8 @@ export default function AlignmentMap(props) {
 			} else {
 				setData(updated);
 			}
+
+			console.log(updated);
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: obj.goalObjectiveId });
 			const original = JSON.parse(getLocalStorageItem('originalData'));
