@@ -5,7 +5,7 @@
     display: none !important;
   }
 
-.orgchart {
+  .orgchart {
     box-sizing: border-box;
     display: flex;
     background-size: 10px 10px;
@@ -13,7 +13,7 @@
     padding: 20px 20px 0 20px;
     height: inherit;
     justify-content: center;
-}
+  }
   .orgchart ul {
     padding-left: 0;
     text-align: center;
@@ -21,6 +21,11 @@
     margin: 0;
     transition: transform 0.3s, opacity 0.3s;
     justify-content: center;
+  }
+
+  .highlight-node {
+    background: #ffffff;
+    box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
   }
 
   .orgchart ul li {
@@ -62,7 +67,7 @@
     position: relative;
     padding: 3px;
     border: 2px dashed transparent;
-    margin:0 15px 20px;
+    margin: 0 15px 20px;
   }
 
   .orgchart ul li .oc-node.allowedDrop {
@@ -467,9 +472,9 @@
   }
 }
 .organization-chart {
-  .orgchart{
+  .orgchart {
     .oc-node {
-      .verticalEdge{
+      .verticalEdge {
         width: 24px;
         height: 24px;
         background-color: #fff;
@@ -480,13 +485,13 @@
         background-image: url(../../../images/arrow-2.svg);
         background-position: center;
         background-repeat: no-repeat;
-        &:before{
-          display:none;
+        &:before {
+          display: none;
         }
-        &.oci-chevron-up{
+        &.oci-chevron-up {
           background-image: url(../../../images/up-arrow.svg);
         }
       }
     }
-  }  
+  }
 }

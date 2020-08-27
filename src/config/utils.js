@@ -209,7 +209,6 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 			const havePermission = rolePermissions.find(
 				(item) => item.moduleName === moduleName && item.moduleId === moduleId
 			);
-			// console.log('isModulePermission--->', havePermission);
 			const menuPermission = havePermission.permissions.find(
 				(item) => item.permissionName === permissionName && havePermission.moduleId === moduleId
 			);
@@ -222,42 +221,23 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 	}
 };
 
-export function searchTree(element, matchingTitle) {
-	if (element.organisationName.toLowerCase().includes(matchingTitle.toLowerCase())) {
-		return element;
-	} else if (element.children != null) {
-		var i;
-		var result = null;
-		for (i = 0; result == null && i < element.children.length; i++) {
-			element.children[i].highlight = true;
-			result = searchTree(element.children[i], matchingTitle);
+export function find(array, name) {
+	const result = array.filter(function search(a) {
+		var children;
+		if (a.organisationName.toLowerCase().startsWith(name.toLowerCase())) {
+			a.highlight = true;
+			return true;
 		}
-		return result;
-	}
-	return null;
-}
-
-export function searchInTree(nodes, value) {
-	let result;
-
-	nodes.some((o) => {
-		let children;
-		if (o.organisationName.toLowerCase().startsWith(value.toLowerCase())) {
-			return (result = o);
+		if (!Array.isArray(a.children)) {
+			return false;
 		}
-		if (o.children && (children = searchInTree(o.children, value))) {
-			return (result = Object.assign({}, o, { children: [children] }));
+		children = a.children.filter(search);
+		if (children.length) {
+			a.children = children;
+			return true;
 		}
 	});
-
 	return result;
-}
-
-export function find({ tree = [], ...object }, name) {
-	console.log(tree, object, name);
-	let result;
-	if (object.organisationName.toLowerCase().includes(name.toLowerCase())) return object;
-	return tree.some((o) => (result = find(o, name))) && Object.assign({}, object, { children: [result] });
 }
 
 export const scaleBasedOnWindow = (elm, scale = 0.5, fit = false) => {

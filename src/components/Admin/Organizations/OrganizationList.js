@@ -3,7 +3,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import OrganizationChart from './OrganizationChart';
-import { toTree, searchInTree } from '../../../config/utils';
+import { toTree, find } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
 import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
@@ -69,11 +69,18 @@ export default function OrganizationList(props) {
 			setIsSearch(false);
 			fetchOrganization();
 		} else {
-			const result = searchInTree(orgData, text) ? [{ ...searchInTree(orgData, text) }] : [];
+			const result = find(orgData, text);
+			setIsSearch(true);
+			// console.log(result);
+			// if (result.find((item) => item.highlight)) {
+			// 	setIsSearch(false);
+			// } else {
+			// 	setIsSearch(true);
+			// }
 			if (result.length === 0) {
 				setDataFound(true);
 			}
-			setIsSearch(true);
+
 			setOrgData(result);
 		}
 	};
