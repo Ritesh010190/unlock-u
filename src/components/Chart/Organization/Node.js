@@ -219,7 +219,7 @@ const ChartNode = ({
 					/>
 				)}
 			</div>
-			{datasource.children && datasource.children.length > 0 && datasource.children.find((item) => item.highlight) && (
+			{datasource.children && datasource.children.length > 0 && (
 				<ul className={isChildrenCollapsed ? 'hidden' : ''}>
 					{datasource.children.map((node) => (
 						<ChartNode

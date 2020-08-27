@@ -1,4 +1,5 @@
 @import "../styles/base.scss";
+
 .users-wrapper{
     .global-head-action{
         justify-content: flex-end;
@@ -175,6 +176,19 @@
             }
         } 
     }
+    .drawer-head{
+        .bulk-upload-btn{
+            @include flex;
+            align-items: center;
+            color: $color3;
+            svg{
+                margin-right:0.5em;
+            }
+            &:hover{
+                text-decoration: none;
+            }
+        }
+    }
 }
 .user-list-pagination{
     .MuiTypography-body2{
@@ -193,3 +207,132 @@
         color:#979797;
     }
 }
+
+
+/* Bulk user Upload  CSS*/
+.bulk-user-content {
+    margin-top: 3.125em;
+
+    .info-content {
+        font-size: $textSize3;
+        .red {
+            color: $backgroundColor6;
+            margin-left: -0.2em;
+            opacity: 0.7;
+        }
+    }
+
+    .upload-file {
+        margin-top: 0.5em;
+        background-image: url('../images/mask-group-upload.svg'), url('../images/base-rectangle-upload-img.svg');
+        background-repeat: no-repeat;
+        justify-content: center;
+        align-items: center;
+        background-size: cover;
+        border: 1px solid #E3E6EA;
+        @include border-radius(10px);
+        @include flex;
+
+        &-inner {
+            text-align:center;
+            .upload-img {
+                @include flex;
+                margin: auto;
+                padding-top: 7em;
+                padding-bottom: 0.875em;
+            }
+            
+            h4 {
+                padding-bottom: 2.938em;
+
+                a {
+                    color: $color1;
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+    .download-link {
+        margin-top: 0.625em;
+        text-align: right;
+
+        em {
+            font-style: italic;
+        }
+
+        a {
+            margin-left: 0.3em;
+            color: $color1;
+            text-decoration: underline;
+        }
+    }
+    .note-content {
+        margin-top: 1em;
+        font-size: $textSize2;
+        font-style: italic;
+        color: rgba(98, 98, 98, 0.8);
+
+        .bold {
+            font-weight: 500;
+        }
+    }
+}
+.uploading-bar {
+    .bar {
+        background-color: #ECEEF1;
+        width: 100%;
+        height: 4.5em;
+        position: relative;
+        margin-bottom: 0.625em;
+        @include border-radius(5px);
+        
+        .inner-bar {
+            padding: 1.3em;
+            position: absolute;
+            height: 4.5em;
+            width: 100%;
+            justify-content: space-between;
+            border: 1px solid #CB00FF;
+            @include border-radius(5px);
+            @include flex;
+            p {
+                color: $backgroundColor1;
+                padding: 0.2em;
+                z-index: 99;
+            }
+            .delete-icon {
+                padding: 0;
+                min-width: auto;
+                z-index: 99;
+            }
+        }
+        .success {
+            background-color: #3DD37A;
+            position: absolute;
+            width: 100%;
+            height: 4.5em;
+            z-index: 99;
+            @include border-radius(5px);
+        }
+        .uploading {
+            background-color: #3EA2E5;
+            position: absolute;
+            width: 89%;
+            height: 4.5em;
+            z-index: 99;
+            @include border-radius(5px 0 0 5px);
+
+            p {
+                color: $backgroundColor1;
+                position: absolute;
+                right: 0.5em;
+                bottom: 0.3em;
+            }
+        }
+    }
+}
+.okr-form-action{
+    .btn5{
+        margin-left:1.5em;
+    }
+  }
