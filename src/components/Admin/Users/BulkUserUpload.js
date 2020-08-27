@@ -16,20 +16,10 @@ import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 
 export const BulkUserUpload = (props) => {
-    const { downloadUserSample, uploadUser, handleDrawerClose } = props;
+    const { uploadUser, handleDrawerClose } = props;
     const preventDefault = (event) => event.preventDefault();
     const { enqueueSnackbar } = useSnackbar();
     const [loader, setLoader] = useState(false);
-
-    useEffect( () => {
-        getDowloadSampleUrl();
-    }, []);
-
-    const getDowloadSampleUrl = async () => {
-        let resp = await downloadUserSample('');
-        if (resp.data.status === 200) {
-        }
-    }
 
     /*========= Logo upload ==========*/
     const inputFileRef = useRef(null);
