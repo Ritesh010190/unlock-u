@@ -582,30 +582,32 @@ export default function MyGoal(props) {
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
 				!isDashboard && (
-					<div className='okr-listing-head'>
-						<List component='ul'>
-							<ListItem className='okr-col1'>
-								<Typography>Objective(s)</Typography>
-							</ListItem>
-							<ListItem className='okr-col2'>
-								<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-									Contributor(s)
-									<SortIcon />
-								</Typography>
-							</ListItem>
-							<ListItem className='okr-col3'>
-								<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
-									Due date
-									<SortIcon />
-								</Typography>
-							</ListItem>
-							<ListItem className='okr-col4'>
-								<Typography onClick={(e) => sortGoalList(e, 'score')}>
-									Progress
-									<SortIcon />
-								</Typography>
-							</ListItem>
-						</List>
+					<div className='okr-listing-top'>
+						<div className='okr-listing-head'>
+							<List component='ul'>
+								<ListItem className='okr-col1'>
+									<Typography>Objective(s)</Typography>
+								</ListItem>
+								<ListItem className='okr-col2'>
+									<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+										Contributor(s)
+										<SortIcon />
+									</Typography>
+								</ListItem>
+								<ListItem className='okr-col3'>
+									<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
+										Due date
+										<SortIcon />
+									</Typography>
+								</ListItem>
+								<ListItem className='okr-col4'>
+									<Typography onClick={(e) => sortGoalList(e, 'score')}>
+										Progress
+										<SortIcon />
+									</Typography>
+								</ListItem>
+							</List>
+						</div>
 					</div>
 				)}
 			<div className='inner-wrapper' id='custom-scroll'>
@@ -671,19 +673,21 @@ export default function MyGoal(props) {
 													okr={okr}
 													contributors={okr.contributors}
 												/>
-												{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
-													<Button
-														className='add-btn2'
-														onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
-													>
-														<AddIcon />
-													</Button>
-												)}
+												{!props.listOkrResult.isLocked &&
+													isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+													!currentUser && (
+														<Button
+															className='add-btn2'
+															onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
+														>
+															<AddIcon />
+														</Button>
+													)}
 											</div>
 										</ListItem>
 										<ListItem className='okr-col3'>
 											<Typography>{getMonthDate(okr.dueDate)}</Typography>
-											<Typography variant='body2'>{`Cycle: ${okr.dueCycle}`}</Typography>
+											<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<div className='okr-progress'>
@@ -719,14 +723,16 @@ export default function MyGoal(props) {
 												<ListItem className='okr-col2'>
 													<div className='contributors'>
 														<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
-														{isModulePermission(1, 'MyGoal', 'Assign a contributor') && !currentUser && (
-															<Button
-																className='add-btn2'
-																onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
-															>
-																<AddIcon />
-															</Button>
-														)}
+														{!props.listOkrResult.isLocked &&
+															isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+															!currentUser && (
+																<Button
+																	className='add-btn2'
+																	onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
+																>
+																	<AddIcon />
+																</Button>
+															)}
 													</div>
 												</ListItem>
 												<ListItem className='okr-col3'>
@@ -760,7 +766,7 @@ export default function MyGoal(props) {
 												</ListItem>
 											</List>
 										))}
-										{!props.listOkrResult.isLocked && !currentUser && (
+										{!props.listOkrResult.isLocked && !currentUser && isModulePermission(1, 'MyGoal', 'Create KR') && (
 											<div className='add-kr-btn'>
 												<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
 													<AddIcon />

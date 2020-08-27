@@ -10,6 +10,8 @@ import { BulkUserUpload } from './BulkUserUpload';
 import { EditIcon, DeleteIconWhite } from '../../../config/svg/UserSvg';
 import { JsonToExcel } from 'react-json-excel';
 import { ArrowIcon } from '../../../config/svg/GlobalSvg';
+import AlertDialog from '../../Common/Dialog';
+import { UnLockIcon } from '../../../config/svg/UserSvg';
 
 export default function MyUserHead(props) {
 	const {
@@ -88,6 +90,21 @@ export default function MyUserHead(props) {
 		text = "";
 	/*============ Download User List End ============*/
 
+	/*==== Delete User Popup ======*/
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '' });
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'deleteUser') {
+				checkUserSelected(e, 'deleteUser')
+			} else if (modalProps.type === 'lockMultipleUser') {
+				checkUserSelected(e, 'lockMultipleUser');
+			}
+		}
+		setModalProps({ open: false, type: '', message: '' })
+	};
+	/*=== Delete User Popup End ===*/
+
 	return (
 		<Fragment>
 			<div className='global-header'>
@@ -122,70 +139,70 @@ export default function MyUserHead(props) {
 								</Popper>
 							</div>
 							{/* <div className="user-lock">
-								<Button className="user-lock-btn" onClick={(e) => checkUserSelected(e, 'lockMultipleUser')}><LockIcon /></Button>
+								<Button disabled={(checkedUserId.length > 0) ? false : true} className="user-lock-btn" onClick={() => setModalProps({ open: true, type:"lockMultipleUser", message: 'Are you sure you want to unlock user(s)?' })}><UnLockIcon /></Button>
 							</div> */}
 							<div className="user-delete">
-								<Button className="delete-btn" onClick={(e) => checkUserSelected(e, 'deleteUser')}><DeleteIconWhite /></Button>
+								<Button disabled={(checkedUserId.length > 0) ? false : true} className="delete-btn" onClick={() => setModalProps({ open: true, type: "deleteUser", message: 'Are you sure you want to delete user(s)?' })}><DeleteIconWhite /></Button>
 							</div>
 						</div>
 					</Fragment>
 				</div>
-				
-					<div className='user-head-action'>
-						<div className='global-head-action'>
-							<div className='search-btn'>
-								<div className='search-icon' onClick={handleSearchIcon}>
-									<SearchIcon />
-								</div>
-								<InputBase
-									className={activeInput ? 'activeInput' : ''}
-									placeholder='Search…'
-									value={searchValue}
-									onChange={(e) => handleChange(e)}
-									onKeyDown={(e) => searchClicked(e)}
-									inputProps={{ 'aria-label': 'search' }}
-								/>
-							</div>
 
-							{userList && userList.length > 0 &&
-								<JsonToExcel
-									data={userList}
-									className={className}
-									filename={filename}
-									fields={fields}
-									style={style}
-									text={text}
-								/>
-							}
-							{organizationList && organizationList.length > 0 &&
+				<div className='user-head-action'>
+					<div className='global-head-action'>
+						<div className='search-btn'>
+							<div className='search-icon' onClick={handleSearchIcon}>
+								<SearchIcon />
+							</div>
+							<InputBase
+								className={activeInput ? 'activeInput' : ''}
+								placeholder='Search…'
+								value={searchValue}
+								onChange={(e) => handleChange(e)}
+								onKeyDown={(e) => searchClicked(e)}
+								inputProps={{ 'aria-label': 'search' }}
+							/>
+						</div>
+
+						{userList && userList.length > 0 &&
+							<JsonToExcel
+								data={userList}
+								className={className}
+								filename={filename}
+								fields={fields}
+								style={style}
+								text={text}
+							/>
+						}
+						{organizationList && organizationList.length > 0 &&
 							roleList && roleList.length > 0 &&
 							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 								<AddIconWhite />
 							</Button>
-							}
-						</div>
-					
-						{searchTextArray && searchTextArray.length > 0 && (
-							<div className='contributors-chip'>
-								<List>
-									{searchTextArray.map((user, idx) => (
-										<ListItem key={`filter${idx}`}>
-											<Typography>{user}</Typography>
-											<Button className='cancel-btn' onClick={() => clearSearch(user)}>
-												<CancelIcon />
-											</Button>
-										</ListItem>
-									))}
-									<ListItem className='clear-all'>
-										<Link onClick={() => clearSearch('all')}>Clear All</Link>
-									</ListItem>
-								</List>
-							</div>
-						)}
+						}
 					</div>
-				
+
+					{searchTextArray && searchTextArray.length > 0 && (
+						<div className='contributors-chip'>
+							<List>
+								{searchTextArray.map((user, idx) => (
+									<ListItem key={`filter${idx}`}>
+										<Typography>{user}</Typography>
+										<Button className='cancel-btn' onClick={() => clearSearch(user)}>
+											<CancelIcon />
+										</Button>
+									</ListItem>
+								))}
+								<ListItem className='clear-all'>
+									<Link onClick={() => clearSearch('all')}>Clear All</Link>
+								</ListItem>
+							</List>
+						</div>
+					)}
+				</div>
+
 			</div>
-			
+
 			{drawer.createUser && (
 				<AddUser
 					fetchUsers={props.fetchUsers}
@@ -243,6 +260,15 @@ export default function MyUserHead(props) {
 					handleDrawerClose={handleDrawerClose}
 					openDrawer={openDrawer}
 					{...props}
+				/>
+			)}
+
+			{modalProps.open && (
+				<AlertDialog
+					module='user'
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>
