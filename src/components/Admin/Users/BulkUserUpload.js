@@ -14,9 +14,10 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 import '../../../styles/users.scss';
+import { AddIcon } from '../../../config/svg/MyGoalSvg';
 
 export const BulkUserUpload = (props) => {
-    const { uploadUser, handleDrawerClose } = props;
+    const { uploadUser, handleDrawerClose, openDrawer } = props;
     const preventDefault = (event) => event.preventDefault();
     const { enqueueSnackbar } = useSnackbar();
     const [loader, setLoader] = useState(false);
@@ -71,7 +72,9 @@ export const BulkUserUpload = (props) => {
 				removeFile();
 			} else if (modalProps.type === 'closeDrawer') {
 				handleDrawerClose('', '');
-			}
+			} else if (modalProps.type === 'saveAndAdd') {
+                submitRequest(e, 2);
+            }
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' })
 	};
@@ -120,18 +123,18 @@ export const BulkUserUpload = (props) => {
     /*======= Logo upload End ========*/
     return (
         <Drawer className='okr-drawer' anchor='right' open={true}>
-            <IconButton className='drawer-close-btn' onClick={() => setModalProps({ open: true, moddule: 'user', type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?' })}>
+            <IconButton className='drawer-close-btn' onClick={() => setModalProps({ open: true, module: 'user', type: 'closeDrawer', message: 'You have unsaved items! Are you sure you want cancel it?' })}>
                 <RightArrowIcon />
             </IconButton>
 
             <div className='okr-drawer-area'>
                 <div className='drawer-head bulk-content'>
                     <Typography variant='h4'>Bulk Upload</Typography>
-                    {/* <Typography>
-                        <Button className='add-user-btn' color='primary'>
+                    <Typography onClick={(e) => openDrawer(e, 'createUser')}>
+                        <Button className='add-user-btn' color='primary' >
 						    <AddIcon /> 
 					    </Button> Add a User
-                    </Typography> */}
+                    </Typography>
                 </div>
                 {loader && <LinearLoader />}
 
@@ -181,7 +184,7 @@ export const BulkUserUpload = (props) => {
                                                             File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
                                                         </Typography>
                                                         <Button className='delete-icon'>
-                                                            <img src={Bin} onClick={() => setModalProps({ open: true, module: 'delete', type: 'deleteFile', message: 'Are you sure you want to delete it?' })} />
+                                                            <img src={Bin} onClick={() => setModalProps({ open: true, module: 'delete', type: 'deleteFile', message: 'Are you sure you want to delete the file?' })} />
                                                         </Button>
                                                     </div>
                                                 </div>
@@ -195,7 +198,7 @@ export const BulkUserUpload = (props) => {
                                     <Button
                                         className='submitBtn btn1'
                                         color='primary'
-                                        onClick={(e) => submitRequest(e, 1)}
+                                        onClick={(e) => setModalProps({ open: true, module: 'saveAndAdd', type: 'saveAndAdd', message: 'Hurray!! You are about to add Users. Clicking on yes will add it to the system.' })}
                                     >
                                         {'Save & Add Another'}
                                     </Button>
