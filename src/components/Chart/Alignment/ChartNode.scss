@@ -1,12 +1,9 @@
 .align-chart {
   .highlight-node {
     .alignment-node-card {
-      border: 2px dashed red !important;
-      box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
-      background: #ffffff;
-    }
-    .parent-div > .oc-node {
-      border: 2px dashed red !important;
+      border: 2px solid purple !important;
+      box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5) !important;
+      background: #ffffff !important;
     }
   }
 

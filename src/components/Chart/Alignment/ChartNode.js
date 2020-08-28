@@ -129,19 +129,35 @@ const ChartNode = ({
 
 	const clickHandler = (e) => {
 		const actionNode = e.target.closest('li');
-		actionNode.firstChild.classList.add('highlight-node');
+
 		let node = actionNode.parentNode;
-		while (node.closest('li')) {
-			node.closest('li').firstChild.classList.add('highlight-node');
-			node = node.parentNode;
+		console.log(node);
+		if (node) {
+			actionNode.firstChild.classList.add('highlight-node');
+			while (node.closest('li')) {
+				console.log(node.closest('li').firstChild, node.closest('li').secondChild);
+				if (node.closest('li').firstChild) {
+					node.closest('li').firstChild.classList.add('highlight-node');
+				}
+				// if (node.closest('li').firstChild.nextSibling) {
+				// 	node.closest('li').firstChild.nextSibling.classList.add('highlight-node');
+				// }
+				node = node.parentNode;
+			}
 		}
 		// console.log(node, actionNode.parentNode.closest('li').firstChild);
 	};
 
 	const removeHandler = () => {
 		const element = document.querySelectorAll('.oc-node.highlight-node');
+
+		const element1 = document.querySelectorAll('.parent-div.highlight-node');
 		if (element) {
+			// element1.classList.remove('highlight-node');
 			element.forEach((el) => {
+				el.classList.remove('highlight-node');
+			});
+			element1.forEach((el) => {
 				el.classList.remove('highlight-node');
 			});
 		}
