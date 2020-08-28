@@ -135,7 +135,16 @@ const ChartNode = ({
 			node.closest('li').firstChild.classList.add('highlight-node');
 			node = node.parentNode;
 		}
-		console.log(node, actionNode.parentNode.closest('li').firstChild);
+		// console.log(node, actionNode.parentNode.closest('li').firstChild);
+	};
+
+	const removeHandler = () => {
+		const element = document.querySelectorAll('.oc-node.highlight-node');
+		if (element) {
+			element.forEach((el) => {
+				el.classList.remove('highlight-node');
+			});
+		}
 	};
 
 	return (
@@ -184,6 +193,8 @@ const ChartNode = ({
 					className={datasource.hideItem ? `${nodeClass} hidden` : `${nodeClass}`}
 					draggable={draggable ? 'true' : undefined}
 					onClick={clickHandler}
+					onMouseEnter={clickHandler}
+					onMouseLeave={removeHandler}
 				>
 					{NodeTemplate && (
 						<NodeTemplate
