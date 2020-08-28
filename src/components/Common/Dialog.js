@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
 import { ActionPromptIcon, OneToOneIcon } from '../../config/svg/DialogSvg';
 import { DeleteIcon } from '../../config/svg/NotificationSvg';
+import { AddIconWhite } from '../../config/svg/MyGoalSvg';
 
 export default function AlertDialog(props) {
 	const { message, handleCloseModal, modalOpen, module, isCancel } = props;
@@ -18,10 +19,14 @@ export default function AlertDialog(props) {
 			<DialogContent>
 				{module === 'oneToOne' ? <OneToOneIcon /> 
 				: 
-				(module === 'delete' ? <DeleteIcon /> 
-				: 
-					<ActionPromptIcon />
-				)}
+					(module === 'delete' ? <DeleteIcon /> 
+					: 
+						(module === 'saveAndAdd' ? <AddIconWhite /> 
+						: 
+							<ActionPromptIcon />
+						)
+					)
+				}
 				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
 			</DialogContent>
 			<DialogActions>
