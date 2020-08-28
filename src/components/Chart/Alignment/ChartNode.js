@@ -127,25 +127,25 @@ const ChartNode = ({
 		}
 	};
 
-	const clickHandler = (e) => {
-		const actionNode = e.target.closest('li');
-
-		let node = actionNode.parentNode;
-		console.log(node);
-		if (node) {
-			actionNode.firstChild.classList.add('highlight-node');
-			while (node.closest('li')) {
-				console.log(node.closest('li').firstChild, node.closest('li').secondChild);
-				if (node.closest('li').firstChild) {
-					node.closest('li').firstChild.classList.add('highlight-node');
+	const clickHandler = (e, item) => {
+		if (item.type !== 'kr') {
+			const actionNode = e.target.closest('li');
+			let node = actionNode.parentNode;
+			if (node) {
+				actionNode.firstChild.classList.add('highlight-node');
+				while (node.closest('li')) {
+					if (node.closest('li').firstChild) {
+						if (node.closest('li').firstChild.className.includes('parent-div')) {
+							node.closest('li').firstChild.classList.add('highlight-node');
+							node.closest('li').firstChild.nextSibling.classList.add('highlight-node');
+						} else {
+							node.closest('li').firstChild.classList.add('highlight-node');
+						}
+						node = node.parentNode;
+					}
 				}
-				// if (node.closest('li').firstChild.nextSibling) {
-				// 	node.closest('li').firstChild.nextSibling.classList.add('highlight-node');
-				// }
-				node = node.parentNode;
 			}
 		}
-		// console.log(node, actionNode.parentNode.closest('li').firstChild);
 	};
 
 	const removeHandler = () => {
@@ -208,8 +208,8 @@ const ChartNode = ({
 					id={datasource.id}
 					className={datasource.hideItem ? `${nodeClass} hidden` : `${nodeClass}`}
 					draggable={draggable ? 'true' : undefined}
-					onClick={clickHandler}
-					onMouseEnter={clickHandler}
+					onClick={(e) => clickHandler(e, datasource)}
+					onMouseEnter={(e) => clickHandler(e, datasource)}
 					onMouseLeave={removeHandler}
 				>
 					{NodeTemplate && (
