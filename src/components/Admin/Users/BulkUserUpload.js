@@ -196,6 +196,7 @@ export const BulkUserUpload = (props) => {
                                     )}
                                 <div className='okr-form-action'>
                                     <Button
+                                        disabled={uploadFileData.fileName ? false : true}
                                         className='submitBtn btn1'
                                         color='primary'
                                         onClick={(e) => setModalProps({ open: true, module: 'saveAndAdd', type: 'saveAndAdd', message: 'Hurray!! You are about to add Users. Clicking on yes will add it to the system.' })}
@@ -203,6 +204,7 @@ export const BulkUserUpload = (props) => {
                                         {'Save & Add Another'}
                                     </Button>
                                     <Button
+                                        disabled={uploadFileData.fileName ? false : true}
                                         className='btn5'
                                         color='primary'
                                         onClick={(e) => submitRequest(e, 2)}
