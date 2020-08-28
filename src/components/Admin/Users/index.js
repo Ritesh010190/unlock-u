@@ -415,6 +415,10 @@ export default function Users(props) {
 									</ListItem>
 									<ListItem className='user-col7'>
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
+										{user && (user.lockStatus === -1) &&
+											//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+											<Button onClick={(e) => setModalProps({ open: true, message: 'You cannot unlock user right now.', type: 'general' })}><LockIcon /></Button>
+										}
 										{user && (user.lockStatus === 0) &&
 											//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
 											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}><LockIcon /></Button>
