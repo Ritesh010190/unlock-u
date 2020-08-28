@@ -82,7 +82,7 @@ export const BulkUserUpload = (props) => {
 
     /*============ Download User List Upload Error Log ================*/
     const [errorLogMessage, setErrorLogMessage] = useState([])
-    const className = 'download-btn',
+    const className = 'error-log-btn',
         filename = 'BultUploadErrors',
         fields = {
             "Key": "S. No.",
@@ -134,17 +134,8 @@ export const BulkUserUpload = (props) => {
                 </div>
                 {loader && <LinearLoader />}
 
-                {errorLogMessage && errorLogMessage.length > 0 &&
-                    <JsonToExcel
-                        data={errorLogMessage}
-                        className={className}
-                        filename={filename}
-                        fields={fields}
-                        style={style}
-                        text={text}
-                    />
-                }
-                <form className='okr-form-fields' noValidate autoComplete='off'>
+                
+                {/* <form className='okr-form-fields' noValidate autoComplete='off'> */}
                     <input ref={inputFileRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
                     <div className='okr-drawer-content' id='custom-scroll'>
                         <div className='okr-drawer-content-inner'>
@@ -153,11 +144,24 @@ export const BulkUserUpload = (props) => {
                                     <Typography className="info-content">
                                         Upload .xlsx or .csv format <span className="red">*</span>
                                     </Typography>
+
+                                    <Typography className="download-link">
+                                        {errorLogMessage && errorLogMessage.length > 0 &&
+                                            <JsonToExcel
+                                                data={errorLogMessage}
+                                                className={className}
+                                                filename={filename}
+                                                fields={fields}
+                                                style={style}
+                                                text={text}
+                                            />
+                                        }
+                                    </Typography>
                                     <Typography className="download-link">
                                         <em>Need help!</em> Download the
-                                    <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
-                                            template
-                                    </a>
+                                        <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
+                                                template
+                                        </a>
                                     </Typography>
                                 </div>
                                 <div className="upload-file" onClick={handleBtnClick}>
@@ -215,7 +219,7 @@ export const BulkUserUpload = (props) => {
                             </div>
                         </div>
                     </div>
-                </form>
+                {/* </form> */}
 
             </div>
             {modalProps.open && (
