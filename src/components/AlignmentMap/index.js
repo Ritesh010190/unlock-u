@@ -133,21 +133,28 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		const { state } = history?.location;
-		if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
-			if (state && state.objective) {
-				updateAlignmentList(
-					alignResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === state.objective?.goalObjectiveId)
-				);
-			} else {
-				updateAlignmentList(alignResult.myGoalOkrResponses);
+		if (alignStatus === 'success') {
+			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
+				if (state && state.objective) {
+					updateAlignmentList(
+						alignResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === state.objective?.goalObjectiveId)
+					);
+				} else {
+					updateAlignmentList(alignResult.myGoalOkrResponses);
+				}
 			}
-		}
 
-		if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length === 0) {
-			setData([]);
-			setDataFound(true);
+			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length === 0) {
+				setData([]);
+				setDataFound(true);
+			}
+		} else if (alignStatus === 'error') {
+			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
-	}, [alignResult]);
+	}, [alignStatus]);
 
 	const getAlignmentData = () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}`;
