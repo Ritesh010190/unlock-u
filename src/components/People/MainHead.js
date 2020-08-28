@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Typography, List, ListItem, ListItemText, ButtonGroup, Button } from '@material-ui/core';
-import { DownloadIcon, LockIcon } from '../../config/svg/MyGoalSvg';
+import { DownloadIcon, LockIconPurple } from '../../config/svg/MyGoalSvg';
 import { isModulePermission } from '../../config/utils';
 
 export default function MainHead(props) {
@@ -46,7 +46,7 @@ export default function MainHead(props) {
 
 						{isLock && (
 							<Button className='lock-btn' disabled>
-								<LockIcon />
+								<LockIconPurple />
 							</Button>
 						)}
 					</div>
