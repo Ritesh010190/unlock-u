@@ -110,6 +110,7 @@
                 margin-right: 0.5em;
                 width: 2.15em;
                 height: 2.15em;
+                font-size: 1em;
             }
             &.user-col7{
                 button{
@@ -179,6 +180,7 @@
         } 
     }
     .drawer-head{
+        .add-user-btn,
         .bulk-upload-btn{
             @include flex;
             align-items: center;
@@ -213,8 +215,12 @@
 
 /* Bulk user Upload  CSS*/
 .bulk-user-content {
-    margin-top: 3.125em;
-
+    margin-top: 1em;
+    .upload-head{
+        @include flex;
+        justify-content: space-between;
+        align-items: center;
+    }
     .info-content {
         font-size: $textSize3;
         .red {
@@ -255,7 +261,6 @@
         }
     }
     .download-link {
-        margin-top: 0.625em;
         text-align: right;
 
         em {
