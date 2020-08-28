@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
-import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE } from '../../config/app-url';
+import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, REPORTS } from '../../config/app-url';
 import { HomeIcon } from '../../config/svg/HeaderSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { isPermission } from '../../config/utils';
@@ -54,6 +54,9 @@ export default function MainNavigation(props) {
 					<Link>People</Link>
 				</MenuItem>
 			)}
+			<MenuItem className={currentRoute === REPORTS ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, REPORTS)}>
+				<Link>Reports</Link>
+			</MenuItem>
 		</MenuList>
 	);
 }
