@@ -206,7 +206,13 @@ const ChartNode = ({
 				<div
 					ref={node}
 					id={datasource.id}
-					className={datasource.hideItem ? `${nodeClass} hidden` : `${nodeClass}`}
+					className={
+						datasource.hideItem
+							? `${nodeClass} hidden`
+							: datasource.locateMe
+							? `locate-me ${nodeClass}`
+							: `${nodeClass}`
+					}
 					draggable={draggable ? 'true' : undefined}
 					onClick={(e) => clickHandler(e, datasource)}
 					onMouseEnter={(e) => clickHandler(e, datasource)}

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
-import { Typography, Button } from '@material-ui/core';
+import { Typography, Button, Tooltip } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd, scaleBasedOnWindow } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
@@ -399,6 +399,25 @@ export default function AlignmentMap(props) {
 		setData(updatedList);
 	};
 
+	const locateMe = () => {
+		let dataForKeyResult = [];
+		console.log(userDetail.employeeId);
+		const user = JSON.parse(getLocalStorageItem('userDetail'));
+		dataForKeyResult = [...data];
+		const updated = dataForKeyResult.map(function iter(item) {
+			if (user && item.employeeId === user.employeeId && !item.locateMe) {
+				item.locateMe = true;
+			} else {
+				item.locateMe = false;
+			}
+			Array.isArray(item.children) && item.children.map(iter);
+			Array.isArray(item.parent) && item.parent.map(iter);
+			return item;
+		});
+
+		setData(updated);
+	};
+
 	return (
 		<Fragment>
 			{alignStatus === 'success' && (
@@ -420,15 +439,19 @@ export default function AlignmentMap(props) {
 				{data && data.length > 0 ? (
 					<Fragment>
 						<div className='fit-screen-action'>
-							<Button className='recenter-icon'>
-								<ReCenterIcon />
-							</Button>
-							<Button
-								className='fit-to-screen-icon'
-								onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}
-							>
-								<FitToScreenIcon />
-							</Button>
+							<Tooltip title={'Locate Me'} arrow>
+								<Button className='recenter-icon' onClick={locateMe}>
+									<ReCenterIcon />
+								</Button>
+							</Tooltip>
+							<Tooltip title={'Zoom to Fit'} arrow>
+								<Button
+									className='fit-to-screen-icon'
+									onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}
+								>
+									<FitToScreenIcon />
+								</Button>
+							</Tooltip>
 						</div>
 						<div className='alignment-top-text'>
 							<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
