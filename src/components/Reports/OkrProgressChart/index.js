@@ -1,18 +1,22 @@
-import React, { Fragment, useState } from "react";
-import {
-  Grow,
-  Paper,
-  ClickAwayListener,
-  Popper,
-  CssBaseline,
-  Popover,
-} from "@material-ui/core";
+import React, { Fragment, useState, useEffect } from "react";
+import { CssBaseline, Popover } from "@material-ui/core";
 import * as Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import OkrProgressView from "./OkrProgressView";
 
-const OkrProgressChart = () => {
+const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
   const [anchorEl, setAnchorEl] = useState(null);
+  const [chartDetails, setChartDetails] = useState([]);
+
+  useEffect(() => {
+    // getReportDetails();
+  }, []);
+
+  const getReportDetails = async () => {
+    const avgOkrReportData = await getAvgOkrReport(getUserDetails());
+    debugger;
+    console.log(avgOkrReportData);
+  };
   const handleClose = () => {
     setAnchorEl(null);
   };
@@ -22,6 +26,9 @@ const OkrProgressChart = () => {
   const openOkrProgressView = (event, category, yAxis) => {
     console.log(category, yAxis);
     setAnchorEl(event.currentTarget);
+  };
+  window.showMoreDetails = () => {
+    console.log("showMoreDetails");
   };
 
   const scatterChartData = {
@@ -72,6 +79,32 @@ const OkrProgressChart = () => {
       backgroundColor: Highcharts.defaultOptions.chart.backgroundColor,
       borderWidth: 1,
     },
+    // tooltip: {
+    //   enabled: false,
+    // },
+    tooltip: {
+      enabled: false,
+      useHTML: true,
+      backgroundColor: "#000000",
+      borderRadius: 6,
+      borderColor: "#000000",
+      valueDecimals: 2,
+      animation: true,
+      style: {
+        color: "white",
+        opacity: 0.75,
+        shadow: "0px 3px 6px #000000",
+        pointerEvents: "auto",
+      },
+      hideDelay: 1000,
+      formatter() {
+        const { point } = this;
+        return `<span>
+        <span>Rating = ${point.y}</span>
+        <button type="button" onclick="showMoreDetails()">More Details</button>
+       </span>`;
+      },
+    },
     plotOptions: {
       series: {
         cursor: "pointer",
@@ -102,11 +135,6 @@ const OkrProgressChart = () => {
               enabled: false,
             },
           },
-        },
-        tooltip: {
-          // enabled: false,
-          headerFormat: "", //"<b>{series.name}</b><br>",
-          pointFormat: "", //"{point.x} cm, {point.y}",
         },
       },
     },
@@ -180,30 +208,6 @@ const OkrProgressChart = () => {
       >
         <OkrProgressView handleMenuClickHandler={handleMenuClickHandler} />
       </Popover>
-
-      {/* <Popper
-        className="popper-menu-list"
-        open={Boolean(anchorEl)}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "right",
-        }}
-        anchorEl={anchorEl}
-        transition
-        placement="bottom-end"
-      >
-        {({ TransitionProps }) => (
-          <Grow {...TransitionProps}>
-            <ClickAwayListener onClickAway={handleClose}>
-              <Paper>
-                <OkrProgressView
-                  handleMenuClickHandler={handleMenuClickHandler}
-                />
-              </Paper>
-            </ClickAwayListener>
-          </Grow>
-        )}
-      </Popper> */}
     </Fragment>
   );
 };

@@ -106,7 +106,7 @@ const KRContributor = (props) => {
                     }
                   />
                   <ListItemSecondaryAction>
-                    {item.keyResultCount}
+                    {item.krUpdates}
                   </ListItemSecondaryAction>
                 </ListItem>
               ))}

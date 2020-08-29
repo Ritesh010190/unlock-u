@@ -1,29 +1,69 @@
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useState, useEffect } from "react";
 import { CssBaseline } from "@material-ui/core";
 import * as Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import KRContributor from "../KRContributor";
 
-const WeeklyKRChart = () => {
-  const contributorList = [
-    {
-      id: "293672",
-      imagePath: "",
-      firstName: "Rashmi",
-      lastName: "Tiwari",
-      fullName: "Rashmi Tiwari",
-      designation: "Sr. Software Engineer",
-      department: "IT",
-      objectiveCount: 100,
-      keyResultCount: 100,
-    },
-  ];
+const WeeklyKRChart = ({ getMostWeeklyKrReport, getUserDetails }) => {
+  // const contributorList = [
+  //   {
+  //     id: "293672",
+  //     imagePath: "",
+  //     firstName: "Rashmi",
+  //     lastName: "Tiwari",
+  //     fullName: "Rashmi Tiwari",
+  //     designation: "Sr. Software Engineer",
+  //     department: "IT",
+  //     objectiveCount: 100,
+  //     keyResultCount: 100,
+  //   },
+  // ];
   const [anchorEl, setAnchorEl] = useState(null);
+  const [chartDetails, setChartDetails] = useState([]);
+  const [apiDetails, setAPIDetails] = useState([]);
+  const [contributorList, setContributorList] = useState([]);
+
+  useEffect(() => {
+    getReportDetails();
+  }, []);
+
+  const getReportDetails = async () => {
+    const mostWeeklyKrReportData = await getMostWeeklyKrReport(
+      getUserDetails()
+    );
+    if (
+      mostWeeklyKrReportData &&
+      mostWeeklyKrReportData.data &&
+      mostWeeklyKrReportData.data.entityList
+    ) {
+      const details = mostWeeklyKrReportData.data.entityList;
+      const ChartData =
+        details &&
+        details.length &&
+        details.map((item, index) => ({
+          x: index,
+          y: item.krUpdate,
+          name: item.goalKeyId,
+          id: item.goalKeyId,
+        }));
+      setAPIDetails(details);
+      setChartDetails(ChartData);
+    }
+  };
+
   const handleClose = () => {
     setAnchorEl(null);
   };
   const openOkrProgressView = (event, category, yAxis) => {
-    console.log(category, yAxis);
+    // console.log(category, yAxis, apiDetails);
+    // console.log(chartDetails);
+    const { point } = event;
+    const memberList =
+      apiDetails && apiDetails.length
+        ? apiDetails.find((item) => item.goalKeyId === point.id)
+        : [];
+    // console.log(memberList);
+    setContributorList(memberList.keyContributorsResponses || []);
     setAnchorEl(event.currentTarget);
   };
   const onContributorNameClick = (event, contributorDetails) => {
@@ -45,18 +85,11 @@ const WeeklyKRChart = () => {
       text: "",
     },
     xAxis: {
-      //   categories: [
-      //     "Jan",
-      //     "Feb",
-      //     "Mar",
-      //     "Apr",
-      //     "May",
-      //     "Jun",
-      //   ],
       crosshair: false,
       title: {
         text: "Top 6 KR with most updates in a week",
       },
+      visible: false,
     },
     yAxis: {
       min: 0,
@@ -68,13 +101,7 @@ const WeeklyKRChart = () => {
       enabled: false,
     },
     tooltip: {
-      headerFormat: "", //'<span style="font-size:10px">{point.key}</span><table>',
-      pointFormat: "",
-      // '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
-      // '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
-      footerFormat: "", //"</table>",
-      shared: true,
-      useHTML: true,
+      enabled: false,
     },
     plotOptions: {
       series: {
@@ -82,9 +109,6 @@ const WeeklyKRChart = () => {
         point: {
           events: {
             click: function (event) {
-              console.log(event, event.currentTarget);
-              console.log(event.point);
-              console.log("Category: " + this.category + ", value: " + this.y);
               openOkrProgressView(event, this.category, this.y);
             },
           },
@@ -98,7 +122,7 @@ const WeeklyKRChart = () => {
     series: [
       {
         name: "",
-        data: [49.9, 71.5, 106.4, 129.2, 144.0, 176.0],
+        data: chartDetails,
       },
     ],
   };
