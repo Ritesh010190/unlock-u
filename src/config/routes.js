@@ -1,7 +1,8 @@
 import React, { Fragment, useState } from 'react';
 import { Route, Redirect, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
-import SignIn from '../containers/SignIn';
+import SignIn from '../containers/Guest/SignIn';
+import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
 import Header from '../containers/Header';
 import Dashboard from '../containers/Dashboard';
@@ -94,10 +95,12 @@ export default function AppRoutes(props) {
 	);
 
 	const SignInComponent = () => <SignIn {...props} />;
+	const ForgotPasswordComponent = () => <ForgotPassword {...props} />;
 
 	return (
 		<Switch>
 			<Route path='/' exact component={SignInComponent} />
+			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/unauthorized' exact />
 			<RenderRoute>
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
