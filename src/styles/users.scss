@@ -108,6 +108,9 @@
             }
             .MuiAvatar-root{
                 margin-right: 0.5em;
+                width: 2.15em;
+                height: 2.15em;
+                font-size: 1em;
             }
             &.user-col7{
                 button{
@@ -177,6 +180,7 @@
         } 
     }
     .drawer-head{
+        .add-user-btn,
         .bulk-upload-btn{
             @include flex;
             align-items: center;
@@ -211,8 +215,12 @@
 
 /* Bulk user Upload  CSS*/
 .bulk-user-content {
-    margin-top: 3.125em;
-
+    margin-top: 1em;
+    .upload-head{
+        @include flex;
+        justify-content: space-between;
+        align-items: center;
+    }
     .info-content {
         font-size: $textSize3;
         .red {
@@ -234,7 +242,7 @@
         @include flex;
 
         &-inner {
-
+            text-align:center;
             .upload-img {
                 @include flex;
                 margin: auto;
@@ -246,7 +254,6 @@
                 padding-bottom: 2.938em;
 
                 a {
-                    padding-left: 0.3em;
                     color: $color1;
                     text-decoration: none;
                 }
@@ -254,7 +261,6 @@
         }
     }
     .download-link {
-        margin-top: 0.625em;
         text-align: right;
 
         em {
@@ -332,4 +338,8 @@
         }
     }
 }
-
+.okr-form-action{
+    .btn5{
+        margin-left:1.5em;
+    }
+  }

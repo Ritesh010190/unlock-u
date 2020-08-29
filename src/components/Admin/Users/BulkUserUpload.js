@@ -14,9 +14,10 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 import '../../../styles/users.scss';
+import { AddIconFilled } from '../../../config/svg/UserSvg';
 
 export const BulkUserUpload = (props) => {
-    const { uploadUser, handleDrawerClose } = props;
+    const { uploadUser, handleDrawerClose, openDrawer } = props;
     const preventDefault = (event) => event.preventDefault();
     const { enqueueSnackbar } = useSnackbar();
     const [loader, setLoader] = useState(false);
@@ -60,22 +61,28 @@ export const BulkUserUpload = (props) => {
     };
 
     /*==== Delete Popup ======*/
-    const [modalOpen, setModalOpen] = useState(false);
+    const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
     const removeFile = () => {
         setUploadFileData({ ...uploadFileData, filePath: null, fileName: '', fileUploaded: false });
     };
     const handleCloseModal = (e, type) => {
         e.preventDefault();
         if (type === 1) {
-            removeFile();
+            if (modalProps.type === 'deleteFile') {
+                removeFile();
+            } else if (modalProps.type === 'closeDrawer') {
+                handleDrawerClose('', '');
+            } else if (modalProps.type === 'saveAndAdd') {
+                submitRequest(e, 2);
+            }
         }
-        setModalOpen(false);
+        setModalProps({ open: false, type: '', message: '', module: '' })
     };
     /*=== Delete Popup End ===*/
 
     /*============ Download User List Upload Error Log ================*/
     const [errorLogMessage, setErrorLogMessage] = useState([])
-    const className = 'download-btn',
+    const className = 'error-log-btn',
         filename = 'BultUploadErrors',
         fields = {
             "Key": "S. No.",
@@ -116,39 +123,47 @@ export const BulkUserUpload = (props) => {
     /*======= Logo upload End ========*/
     return (
         <Drawer className='okr-drawer' anchor='right' open={true}>
-            <IconButton className='drawer-close-btn' onClick={() => handleDrawerClose('', '')}>
+            <IconButton className='drawer-close-btn' onClick={() => setModalProps({ open: true, module: 'user', type: 'closeDrawer', message: 'You have unsaved items! Are you sure you want cancel it?' })}>
                 <RightArrowIcon />
             </IconButton>
 
             <div className='okr-drawer-area'>
                 <div className='drawer-head bulk-content'>
                     <Typography variant='h4'>Bulk Upload</Typography>
-                    {/* <Typography>
-                        <Button className='add-user-btn' color='primary'>
-						    <AddIcon /> 
-					    </Button> Add a User
-                    </Typography> */}
+                    <Link className="add-user-btn" onClick={(e) => openDrawer(e, 'createUser')}><AddIconFilled />{'Add a User'}</Link>
                 </div>
                 {loader && <LinearLoader />}
 
-                {errorLogMessage && errorLogMessage.length > 0 &&
-                    <JsonToExcel
-                        data={errorLogMessage}
-                        className={className}
-                        filename={filename}
-                        fields={fields}
-                        style={style}
-                        text={text}
-                    />
-                }
-                <form className='okr-form-fields' noValidate autoComplete='off'>
+                
+                {/* <form className='okr-form-fields' noValidate autoComplete='off'> */}
                     <input ref={inputFileRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
                     <div className='okr-drawer-content' id='custom-scroll'>
                         <div className='okr-drawer-content-inner'>
                             <div className='bulk-user-content'>
-                                <Typography className="info-content">
-                                    Upload .xlsx or .csv format <span className="red">*</span>
-                                </Typography>
+                                <div className="upload-head">
+                                    <Typography className="info-content">
+                                        Upload .xlsx or .csv format <span className="red">*</span>
+                                    </Typography>
+
+                                    <Typography className="download-link">
+                                        {errorLogMessage && errorLogMessage.length > 0 &&
+                                            <JsonToExcel
+                                                data={errorLogMessage}
+                                                className={className}
+                                                filename={filename}
+                                                fields={fields}
+                                                style={style}
+                                                text={text}
+                                            />
+                                        }
+                                    </Typography>
+                                    <Typography className="download-link">
+                                        <em>Need help!</em> Download the
+                                        <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
+                                                template
+                                        </a>
+                                    </Typography>
+                                </div>
                                 <div className="upload-file" onClick={handleBtnClick}>
                                     <div className='upload-file-inner'>
                                         <img src={UploadIcon} className="upload-img" />
@@ -159,13 +174,6 @@ export const BulkUserUpload = (props) => {
                                         </Typography>
                                     </div>
                                 </div>
-
-                                <Typography className="download-link">
-                                    <em>Need help!</em> Download the
-                                    <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
-                                        template
-                                    </a>
-                                </Typography>
                                 {uploadFileData.filePath ? (
                                     uploadFileData.fileName && (
                                         <div className='uploading-content'>
@@ -177,7 +185,7 @@ export const BulkUserUpload = (props) => {
                                                             File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
                                                         </Typography>
                                                         <Button className='delete-icon'>
-                                                            <img src={Bin} onClick={() => setModalOpen(true)} />
+                                                            <img src={Bin} onClick={() => setModalProps({ open: true, module: 'delete', type: 'deleteFile', message: 'Are you sure you want to delete the file?' })} />
                                                         </Button>
                                                     </div>
                                                 </div>
@@ -189,13 +197,15 @@ export const BulkUserUpload = (props) => {
                                     )}
                                 <div className='okr-form-action'>
                                     <Button
+                                        disabled={uploadFileData.fileName ? false : true}
                                         className='submitBtn btn1'
                                         color='primary'
-                                        onClick={(e) => submitRequest(e, 1)}
+                                        onClick={(e) => setModalProps({ open: true, module: 'saveAndAdd', type: 'saveAndAdd', message: 'Hurray!! You are about to add Users. Clicking on yes will add it to the system.' })}
                                     >
                                         {'Save & Add Another'}
                                     </Button>
                                     <Button
+                                        disabled={uploadFileData.fileName ? false : true}
                                         className='btn5'
                                         color='primary'
                                         onClick={(e) => submitRequest(e, 2)}
@@ -209,15 +219,15 @@ export const BulkUserUpload = (props) => {
                             </div>
                         </div>
                     </div>
-                </form>
+                {/* </form> */}
 
             </div>
-            {modalOpen && (
+            {modalProps.open && (
                 <AlertDialog
-                    module='myGoal'
-                    message={'Are you sure you want to delete it?'}
+                    module={modalProps.module ? modalProps.module : 'user'}
+                    message={modalProps.message}
                     handleCloseModal={handleCloseModal}
-                    modalOpen={modalOpen}
+                    modalOpen={modalProps.open}
                 />
             )}
         </Drawer>
