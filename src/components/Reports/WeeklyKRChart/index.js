@@ -5,19 +5,6 @@ import HighchartsReact from "highcharts-react-official";
 import KRContributor from "../KRContributor";
 
 const WeeklyKRChart = ({ getMostWeeklyKrReport, getUserDetails }) => {
-  // const contributorList = [
-  //   {
-  //     id: "293672",
-  //     imagePath: "",
-  //     firstName: "Rashmi",
-  //     lastName: "Tiwari",
-  //     fullName: "Rashmi Tiwari",
-  //     designation: "Sr. Software Engineer",
-  //     department: "IT",
-  //     objectiveCount: 100,
-  //     keyResultCount: 100,
-  //   },
-  // ];
   const [anchorEl, setAnchorEl] = useState(null);
   const [chartDetails, setChartDetails] = useState([]);
   const [apiDetails, setAPIDetails] = useState([]);
@@ -55,14 +42,11 @@ const WeeklyKRChart = ({ getMostWeeklyKrReport, getUserDetails }) => {
     setAnchorEl(null);
   };
   const openOkrProgressView = (event, category, yAxis) => {
-    // console.log(category, yAxis, apiDetails);
-    // console.log(chartDetails);
     const { point } = event;
     const memberList =
       apiDetails && apiDetails.length
         ? apiDetails.find((item) => item.goalKeyId === point.id)
         : [];
-    // console.log(memberList);
     setContributorList(memberList.keyContributorsResponses || []);
     setAnchorEl(event.currentTarget);
   };

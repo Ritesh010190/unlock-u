@@ -1,5 +1,12 @@
 import React, { Fragment, useEffect } from "react";
-import { Box, Typography, Icon } from "@material-ui/core";
+import {
+  Box,
+  Typography,
+  Icon,
+  Button,
+  Menu,
+  MenuItem,
+} from "@material-ui/core";
 import WbIncandescentOutlinedIcon from "@material-ui/icons/WbIncandescentOutlined";
 import Header from "./Header";
 import OkrProgressChart from "./OkrProgressChart/index";
@@ -8,9 +15,19 @@ import WeeklyKRGrowthChart from "./WeeklyKRGrowthChart/index";
 import FeedbackChart from "./FeedbackChart/index";
 import { getLocalStorageItem } from "../../services/StorageService";
 import { getQuarterStartEnd } from "../../config/utils";
+import ExpandMoreOutlinedIcon from "@material-ui/icons/ExpandMoreOutlined";
 
 const Reports = (props) => {
   const { getAvgOkrReport, getMostWeeklyKrReport } = props;
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
   const getUserDetails = () => {
     const { currentYear } = getQuarterStartEnd();
@@ -98,17 +115,50 @@ const Reports = (props) => {
         <Box height={20}></Box>
         <Box display="flex">
           <Box width={"48%"} mr={2}>
-            <Typography variant="h3" gutterBottom>
-              Most weekly KR update Growth cycle/cycle{" "}
-            </Typography>
+            <Box
+              display="flex"
+              justifyContent="space-between"
+              alignItems="center"
+              mb={2}
+            >
+              <Typography variant="h3" gutterBottom>
+                Most weekly KR update Growth cycle/cycle{" "}
+              </Typography>
+              <Button
+                aria-controls="simple-menu"
+                aria-haspopup="true"
+                onClick={handleClick}
+                style={{ backgroundColor: "#fff" }}
+              >
+                Top 6 Key Results <ExpandMoreOutlinedIcon />
+              </Button>
+              <Menu
+                id="simple-menu"
+                anchorEl={anchorEl}
+                keepMounted
+                open={Boolean(anchorEl)}
+                onClose={handleClose}
+              >
+                <MenuItem onClick={handleClose}>Top 8 Key Results</MenuItem>
+                <MenuItem onClick={handleClose}>Top 10 Key Results</MenuItem>
+                <MenuItem onClick={handleClose}>Top 12 Key Results</MenuItem>
+              </Menu>
+            </Box>
             <Box p={4} style={{ background: "white" }}>
               <WeeklyKRGrowthChart />
             </Box>
           </Box>
           <Box width={"48%"} ml={2}>
-            <Typography variant="h3" gutterBottom>
-              Most Feedback
-            </Typography>
+            <Box
+              display="flex"
+              justifyContent="space-between"
+              alignItems="center"
+              mb={2}
+            >
+              <Typography variant="h3" gutterBottom>
+                Most Feedback
+              </Typography>
+            </Box>
             <Box p={4} style={{ background: "white" }}>
               <FeedbackChart />
             </Box>

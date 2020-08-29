@@ -4,18 +4,63 @@ import * as Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import OkrProgressView from "./OkrProgressView";
 
+const high = [
+  [161.2, 51.6],
+  [167.5, 59.0],
+  [159.5, 49.2],
+  [157.0, 63.0],
+  [155.8, 53.6],
+  [170.0, 59.0],
+  [159.1, 47.6],
+  [166.0, 69.8],
+  [176.2, 66.8],
+  [160.2, 75.2],
+];
+const low = [
+  [174.0, 39],
+  [175.3, 38],
+  [193.5, 37],
+  [186.5, 36],
+  [187.2, 35],
+  [181.5, 20],
+  [184.0, 19],
+  [184.5, 18],
+  [175.0, 25],
+  [184.0, 15],
+];
 const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
   const [anchorEl, setAnchorEl] = useState(null);
-  const [chartDetails, setChartDetails] = useState([]);
+  const [highestSeries, setHighestSeries] = useState(high);
+  const [lowestSeries, setLowestSeries] = useState(low);
+  const [apiDetails, setAPIDetails] = useState([]);
 
   useEffect(() => {
-    // getReportDetails();
+    getReportDetails();
   }, []);
 
   const getReportDetails = async () => {
     const avgOkrReportData = await getAvgOkrReport(getUserDetails());
-    debugger;
     console.log(avgOkrReportData);
+    if (
+      avgOkrReportData &&
+      avgOkrReportData.data &&
+      avgOkrReportData.data.entity
+    ) {
+      const details = avgOkrReportData.data.entity;
+      const ChartData =
+        details &&
+        details.length &&
+        details.map((item, index) => ({
+          x: index,
+          y: item.krUpdate,
+          name: item.goalKeyId,
+          id: item.goalKeyId,
+        }));
+      setAPIDetails(details);
+      console.log(ChartData);
+      setHighestSeries(high);
+      setLowestSeries(low);
+    }
   };
   const handleClose = () => {
     setAnchorEl(null);
@@ -24,7 +69,9 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
     setAnchorEl(null);
   };
   const openOkrProgressView = (event, category, yAxis) => {
-    console.log(category, yAxis);
+    const { point } = event;
+    console.log(category, yAxis, point);
+    console.log(apiDetails);
     setAnchorEl(event.currentTarget);
   };
   window.showMoreDetails = () => {
@@ -50,6 +97,7 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
         enabled: false,
         text: "",
       },
+      visible: false,
       enabled: false,
       startOnTick: true,
       endOnTick: true,
@@ -79,9 +127,6 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
       backgroundColor: Highcharts.defaultOptions.chart.backgroundColor,
       borderWidth: 1,
     },
-    // tooltip: {
-    //   enabled: false,
-    // },
     tooltip: {
       enabled: false,
       useHTML: true,
@@ -111,9 +156,6 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
         point: {
           events: {
             click: function (event) {
-              console.log(event, event.currentTarget);
-              console.log(event.point, event.point.id);
-              console.log("Category: " + this.category + ", value: " + this.y);
               openOkrProgressView(event, this.category, this.y);
             },
           },
@@ -145,27 +187,7 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
         marker: {
           symbol: "circle",
         },
-        data: [
-          // [
-          //   {
-          //     x: 161.2,
-          //     y: 51.6,
-          //     id: "sr-1-nav",
-          //     name: "Point1",
-          //     color: "#FF00FF",
-          //   },
-          // ],
-          [161.2, 51.6],
-          [167.5, 59.0],
-          [159.5, 49.2],
-          [157.0, 63.0],
-          [155.8, 53.6],
-          [170.0, 59.0],
-          [159.1, 47.6],
-          [166.0, 69.8],
-          [176.2, 66.8],
-          [160.2, 75.2],
-        ],
+        data: highestSeries,
       },
       {
         name: "Lowest",
@@ -173,18 +195,7 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
         marker: {
           symbol: "circle",
         },
-        data: [
-          [174.0, 39],
-          [175.3, 38],
-          [193.5, 37],
-          [186.5, 36],
-          [187.2, 35],
-          [181.5, 20],
-          [184.0, 19],
-          [184.5, 18],
-          [175.0, 25],
-          [184.0, 15],
-        ],
+        data: lowestSeries,
       },
     ],
   };
