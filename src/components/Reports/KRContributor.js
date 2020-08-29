@@ -1,0 +1,123 @@
+import React, { Fragment, useState } from "react";
+import {
+  Grow,
+  Paper,
+  ClickAwayListener,
+  Popper,
+  Typography,
+  makeStyles,
+  Divider,
+  Box,
+  Link,
+  List,
+  ListItem,
+  ListItemAvatar,
+  ListItemSecondaryAction,
+  ListItemText,
+  Avatar,
+} from "@material-ui/core";
+import { getUserName, getFullName } from "../../config/utils";
+import OkrProgress from "../MyGoal/OkrProgress";
+
+const useStyles = makeStyles((theme) => ({
+  paperMain: {
+    width: 350,
+  },
+  mainListItem: {
+    padding: theme.spacing(0.5),
+  },
+}));
+
+const KRContributor = (props) => {
+  const {
+    contributorList,
+    anchorEl,
+    onContributorNameClick,
+    handleClose,
+    dueDate,
+    score,
+    isProgress,
+  } = props;
+  const classes = useStyles();
+  console.log(contributorList);
+
+  return (
+    <Popper
+      className="popper-menu-list"
+      open={Boolean(anchorEl)}
+      anchorOrigin={{
+        vertical: "bottom",
+        horizontal: "right",
+      }}
+      anchorEl={anchorEl}
+      transition
+      placement="bottom-end"
+    >
+      {({ TransitionProps }) => (
+        <Grow {...TransitionProps}>
+          <ClickAwayListener onClickAway={handleClose}>
+            <Paper className={classes.paperMain}>
+              <Box p={1}>
+                <Typography color="secondary" variant="body2">
+                  Ensure brand promises are woven into as..
+                </Typography>
+                <Typography color="primary" variant="body1">
+                  Find-tune and roll out the customer service program with
+                  Marketing and Sales teams
+                </Typography>
+              </Box>
+              <Divider component="div" />
+              {isProgress ? (
+                <OkrProgress
+                  type="kr"
+                  id={"19293"}
+                  okr={{}}
+                  value={score}
+                  dueDate={dueDate}
+                />
+              ) : (
+                ""
+              )}
+              {isProgress ? <Divider component="div" /> : ""}
+              <List>
+                {contributorList &&
+                  contributorList.length > 0 &&
+                  contributorList.map((item) => (
+                    <ListItem key={item.id} className={classes.mainListItem}>
+                      <ListItemAvatar>
+                        <Avatar
+                          alignItems="flex-start"
+                          aria-label="user-image"
+                          src={item.imagePath || ""}
+                          className={item.imagePath ? "user-img" : ""}
+                        >
+                          {getUserName(item)}
+                        </Avatar>
+                      </ListItemAvatar>
+                      <ListItemText
+                        primary={
+                          <Link
+                            href="#"
+                            onClick={(event) =>
+                              onContributorNameClick(event, item)
+                            }
+                          >
+                            {getFullName(item)}
+                          </Link>
+                        }
+                      />
+                      <ListItemSecondaryAction>
+                        {item.keyResultCount}
+                      </ListItemSecondaryAction>
+                    </ListItem>
+                  ))}
+              </List>
+            </Paper>
+          </ClickAwayListener>
+        </Grow>
+      )}
+    </Popper>
+  );
+};
+
+export default KRContributor;
