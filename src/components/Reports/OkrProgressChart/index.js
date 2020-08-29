@@ -47,6 +47,12 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
       avgOkrReportData.data.entity
     ) {
       const details = avgOkrReportData.data.entity;
+      const { okrScoreReportResponses } = details;
+      const newArr = okrScoreReportResponses.map((item) => {
+        const nextArr = item.contributorsDotResponses.map((it) => it);
+        return nextArr;
+      });
+      console.log(newArr);
       const ChartData =
         details &&
         details.length &&
@@ -72,7 +78,7 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
     const { point } = event;
     console.log(category, yAxis, point);
     console.log(apiDetails);
-    setAnchorEl(event.currentTarget);
+    setAnchorEl(event);
   };
   window.showMoreDetails = () => {
     console.log("showMoreDetails");
@@ -104,6 +110,15 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
       showLastLabel: true,
     },
     yAxis: {
+      categories: ["", "20", "40", "60", "80", "100"],
+      minTickInterval: 20,
+      max: 100,
+      labels: {
+        formatter: function () {
+          return this.value + `${this.value ? "%" : ""}`;
+        },
+      },
+      // gridLineColor: "#CB00FF", // #e6e6e6 // High -- #BF3002
       title: {
         enabled: false,
         text: "",
@@ -111,10 +126,7 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
       startOnTick: true,
       endOnTick: true,
       showLastLabel: true,
-      labels: {
-        format: "{value} %",
-      },
-      lineColor: "#CB00FF", // High -- #BF3002
+      lineWidth: 1,
     },
     legend: {
       enabled: true,
@@ -216,8 +228,18 @@ const OkrProgressChart = ({ getAvgOkrReport, getUserDetails }) => {
           vertical: "top",
           horizontal: "left",
         }}
+        anchorReference="anchorPosition"
+        anchorPosition={{
+          top: anchorEl ? anchorEl.clientY : 0,
+          left: anchorEl ? anchorEl.clientX : 0,
+        }}
       >
-        <OkrProgressView handleMenuClickHandler={handleMenuClickHandler} />
+        <OkrProgressView
+          handleMenuClickHandler={handleMenuClickHandler}
+          dueDate={new Date("30/9/2020")}
+          score={60}
+          isProgress={true}
+        />
       </Popover>
     </Fragment>
   );

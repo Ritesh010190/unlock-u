@@ -1,9 +1,5 @@
 import React, { Fragment, useState } from "react";
 import {
-  // Grow,
-  // Paper,
-  // ClickAwayListener,
-  // Popper,
   Popover,
   Typography,
   makeStyles,
@@ -40,7 +36,6 @@ const KRContributor = (props) => {
     isProgress,
   } = props;
   const classes = useStyles();
-  console.log(contributorList);
 
   return (
     <Fragment>
@@ -55,6 +50,11 @@ const KRContributor = (props) => {
         transformOrigin={{
           vertical: "top",
           horizontal: "left",
+        }}
+        anchorReference="anchorPosition"
+        anchorPosition={{
+          top: anchorEl ? anchorEl.clientY : 0,
+          left: anchorEl ? anchorEl.clientX : 0,
         }}
       >
         <Box className={classes.paperMain}>

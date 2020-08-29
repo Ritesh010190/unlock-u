@@ -23,6 +23,7 @@ const FeedbackChart = () => {
       title: {
         text: "Number of Feedback",
       },
+      lineWidth: 1,
     },
     tooltip: {
       formatter: function () {
@@ -57,7 +58,12 @@ const FeedbackChart = () => {
     series: [
       {
         name: "Team",
-        data: [5, 3, 4, 7, 2, 5],
+        data: [5, 3, 4, 7, 2, 8],
+        stack: "male",
+      },
+      {
+        name: "Team",
+        data: [5, 3, 4, 7, 2, 8],
         stack: "male",
       },
       {

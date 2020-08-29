@@ -11,11 +11,10 @@ import {
 } from "@material-ui/core";
 import { KebabIcon } from "../../../config/svg/GlobalSvg";
 import { getUserName, getFullName } from "../../../config/utils";
-
-const ITEM_HEIGHT = 48;
+import OkrProgress from "../../MyGoal/OkrProgress";
 
 const OkrProgressView = (props) => {
-  const { handleMenuClickHandler } = props;
+  const { handleMenuClickHandler, dueDate, score, isProgress } = props;
   const item = {
     imagePath: "",
     firstName: "Rashmi",
@@ -100,6 +99,17 @@ const OkrProgressView = (props) => {
           }
         />
         <CardContent>
+          {isProgress ? (
+            <OkrProgress
+              type="kr"
+              id={"19293"}
+              okr={{}}
+              value={score}
+              dueDate={dueDate}
+            />
+          ) : (
+            ""
+          )}
           <div className="people-okrs">
             {" "}
             {item.objectiveCount} Objectives, {item.keyResultCount} Key Results{" "}

@@ -48,7 +48,7 @@ const WeeklyKRChart = ({ getMostWeeklyKrReport, getUserDetails }) => {
         ? apiDetails.find((item) => item.goalKeyId === point.id)
         : [];
     setContributorList(memberList.keyContributorsResponses || []);
-    setAnchorEl(event.currentTarget);
+    setAnchorEl(event);
   };
   const onContributorNameClick = (event, contributorDetails) => {
     event.preventDefault();
@@ -80,6 +80,8 @@ const WeeklyKRChart = ({ getMostWeeklyKrReport, getUserDetails }) => {
       title: {
         text: "",
       },
+      lineWidth: 1,
+      minTickInterval: 2,
     },
     legend: {
       enabled: false,
