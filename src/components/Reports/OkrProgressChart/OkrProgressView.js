@@ -75,7 +75,7 @@ const OkrProgressView = (props) => {
                 anchorEl={anchorEl}
                 keepMounted
                 open={open}
-                // onClose={handleClose}
+                onClose={handleClose}
               >
                 <MenuItem
                   onClick={(e) => handleMenuClick(e, "View Alignment Map")}

@@ -1,9 +1,10 @@
 import React, { Fragment, useState } from "react";
 import {
-  Grow,
-  Paper,
-  ClickAwayListener,
-  Popper,
+  // Grow,
+  // Paper,
+  // ClickAwayListener,
+  // Popper,
+  Popover,
   Typography,
   makeStyles,
   Divider,
@@ -42,81 +43,96 @@ const KRContributor = (props) => {
   console.log(contributorList);
 
   return (
-    <Popper
-      className="popper-menu-list"
-      open={Boolean(anchorEl)}
-      anchorOrigin={{
-        vertical: "bottom",
-        horizontal: "right",
-      }}
-      anchorEl={anchorEl}
-      transition
-      placement="bottom-end"
-    >
-      {({ TransitionProps }) => (
-        <Grow {...TransitionProps}>
-          <ClickAwayListener onClickAway={handleClose}>
-            <Paper className={classes.paperMain}>
-              <Box p={1}>
-                <Typography color="secondary" variant="body2">
-                  Ensure brand promises are woven into as..
-                </Typography>
-                <Typography color="primary" variant="body1">
-                  Find-tune and roll out the customer service program with
-                  Marketing and Sales teams
-                </Typography>
-              </Box>
-              <Divider component="div" />
-              {isProgress ? (
-                <OkrProgress
-                  type="kr"
-                  id={"19293"}
-                  okr={{}}
-                  value={score}
-                  dueDate={dueDate}
-                />
-              ) : (
-                ""
-              )}
-              {isProgress ? <Divider component="div" /> : ""}
-              <List>
-                {contributorList &&
-                  contributorList.length > 0 &&
-                  contributorList.map((item) => (
-                    <ListItem key={item.id} className={classes.mainListItem}>
-                      <ListItemAvatar>
-                        <Avatar
-                          alignItems="flex-start"
-                          aria-label="user-image"
-                          src={item.imagePath || ""}
-                          className={item.imagePath ? "user-img" : ""}
-                        >
-                          {getUserName(item)}
-                        </Avatar>
-                      </ListItemAvatar>
-                      <ListItemText
-                        primary={
-                          <Link
-                            href="#"
-                            onClick={(event) =>
-                              onContributorNameClick(event, item)
-                            }
-                          >
-                            {getFullName(item)}
-                          </Link>
-                        }
-                      />
-                      <ListItemSecondaryAction>
-                        {item.keyResultCount}
-                      </ListItemSecondaryAction>
-                    </ListItem>
-                  ))}
-              </List>
-            </Paper>
-          </ClickAwayListener>
-        </Grow>
-      )}
-    </Popper>
+    <Fragment>
+      <Popover
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "center",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "left",
+        }}
+      >
+        <Box className={classes.paperMain}>
+          <Box p={1}>
+            <Typography color="secondary" variant="body2">
+              Ensure brand promises are woven into as..
+            </Typography>
+            <Typography color="primary" variant="body1">
+              Find-tune and roll out the customer service program with Marketing
+              and Sales teams
+            </Typography>
+          </Box>
+          <Divider component="div" />
+          {isProgress ? (
+            <OkrProgress
+              type="kr"
+              id={"19293"}
+              okr={{}}
+              value={score}
+              dueDate={dueDate}
+            />
+          ) : (
+            ""
+          )}
+          {isProgress ? <Divider component="div" /> : ""}
+          <List>
+            {contributorList &&
+              contributorList.length > 0 &&
+              contributorList.map((item) => (
+                <ListItem key={item.id} className={classes.mainListItem}>
+                  <ListItemAvatar>
+                    <Avatar
+                      alignItems="flex-start"
+                      aria-label="user-image"
+                      src={item.imagePath || ""}
+                      className={item.imagePath ? "user-img" : ""}
+                    >
+                      {getUserName(item)}
+                    </Avatar>
+                  </ListItemAvatar>
+                  <ListItemText
+                    primary={
+                      <Link
+                        href="#"
+                        onClick={(event) => onContributorNameClick(event, item)}
+                      >
+                        {getFullName(item)}
+                      </Link>
+                    }
+                  />
+                  <ListItemSecondaryAction>
+                    {item.keyResultCount}
+                  </ListItemSecondaryAction>
+                </ListItem>
+              ))}
+          </List>
+        </Box>
+      </Popover>
+      {/* <Popper
+        className="popper-menu-list"
+        open={Boolean(anchorEl)}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "right",
+        }}
+        anchorEl={anchorEl}
+        transition
+        placement="bottom-end"
+      >
+        {({ TransitionProps }) => (
+          <Grow {...TransitionProps}>
+            <ClickAwayListener onClickAway={handleClose}>
+              <Paper className={classes.paperMain}></Paper>
+            </ClickAwayListener>
+          </Grow>
+        )}
+      </Popper> */}
+    </Fragment>
   );
 };
 

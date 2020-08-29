@@ -20,7 +20,7 @@ const WeeklyKRChart = () => {
   ];
   const [anchorEl, setAnchorEl] = useState(null);
   const handleClose = () => {
-    // setAnchorEl(null);
+    setAnchorEl(null);
   };
   const openOkrProgressView = (event, category, yAxis) => {
     console.log(category, yAxis);

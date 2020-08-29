@@ -5,6 +5,7 @@ import {
   ClickAwayListener,
   Popper,
   CssBaseline,
+  Popover,
 } from "@material-ui/core";
 import * as Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
@@ -13,7 +14,7 @@ import OkrProgressView from "./OkrProgressView";
 const OkrProgressChart = () => {
   const [anchorEl, setAnchorEl] = useState(null);
   const handleClose = () => {
-    // setAnchorEl(null);
+    setAnchorEl(null);
   };
   const handleMenuClickHandler = (event, actionName) => {
     setAnchorEl(null);
@@ -164,7 +165,23 @@ const OkrProgressChart = () => {
     <Fragment>
       <CssBaseline />
       <HighchartsReact highcharts={Highcharts} options={scatterChartData} />
-      <Popper
+      <Popover
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "center",
+        }}
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "left",
+        }}
+      >
+        <OkrProgressView handleMenuClickHandler={handleMenuClickHandler} />
+      </Popover>
+
+      {/* <Popper
         className="popper-menu-list"
         open={Boolean(anchorEl)}
         anchorOrigin={{
@@ -186,7 +203,7 @@ const OkrProgressChart = () => {
             </ClickAwayListener>
           </Grow>
         )}
-      </Popper>
+      </Popper> */}
     </Fragment>
   );
 };
