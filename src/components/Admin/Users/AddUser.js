@@ -7,7 +7,7 @@ import {
 	FormControl,
 	TextField,
 	InputLabel,
-	Button,
+	Button, Link,
 	Select,
 	MenuItem,
 } from '@material-ui/core';
@@ -15,15 +15,17 @@ import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { UploadIcon } from '../../../config/svg/UserSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import Autocomplete from "@material-ui/lab/Autocomplete";
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
-		addUsersStatus, addUsersError, handleDrawerClose, updateStatus, 
-		organizationList, roleList, openDrawer
+		addUsersStatus, addUsersError, handleDrawerClose, updateStatus,
+		organizationList, roleList, openDrawer,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -147,6 +149,10 @@ export const AddUser = (props) => {
 		} else {
 			setFormData({ ...formData, [name]: target.value });
 		}
+
+		if (name === 'designation') {
+			props.fetchDesignation(e);
+		}
 	};
 
 	return (
@@ -159,8 +165,9 @@ export const AddUser = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
-
-						<Typography onClick={(e) => openDrawer(e, 'bulkUpload')} variant='h4'>{'Bulk User Upload'}</Typography>
+						{props.showBulkUpload &&
+							<Link className="bulk-upload-btn" onClick={(e) => openDrawer(e, 'bulkUpload')}><UploadIcon />{'Bulk User Upload'}</Link>
+						}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
@@ -235,14 +242,14 @@ export const AddUser = (props) => {
 													isFormSubmit && !isValidEmail(formData.emailId)
 														? 'Email Id is not valid'
 														: isFormSubmit && formData.emailId === ''
-														? 'Please enter Email Id'
-														: ''
+															? 'Please enter Email Id'
+															: ''
 												}
 											/>
 										</div>
 
 										<div className='users-fields'>
-											<TextField
+											{/* <TextField
 												required
 												className='users-fields-col2 designation'
 												id='designation'
@@ -256,7 +263,25 @@ export const AddUser = (props) => {
 												onChange={(e) => handleChange(e, 'designation')}
 												error={isFormSubmit && formData.designation === ''}
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
+											/> */}
+											<Autocomplete
+												freeSolo
+												className='users-fields-col2 designation'
+												disableClearable
+												options={props.designationList.map((option) => option)}
+												onChange={(event, newValue) => {
+													setFormData({ ...formData, ['designation']: newValue });
+												}}
+												renderInput={(params) => (
+													<TextField
+														{...params} label="Designation"
+														onChange={(e) => handleChange(e, 'designation')}
+														value={formData.designation}
+													/>
+												)}
 											/>
+
+
 											<FormControl className='users-fields-col2 role-name'>
 												<InputLabel id='role-select-label'>Role</InputLabel>
 												<Select
@@ -278,7 +303,7 @@ export const AddUser = (props) => {
 													}}
 												>
 													{roleList.map((role) => (
-														<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
+														<MenuItem key={`role${role.roleId}`} value={role.roleId}>{role.roleName}</MenuItem>
 													))}
 												</Select>
 											</FormControl>
@@ -316,7 +341,7 @@ export const AddUser = (props) => {
 										</div>
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
-												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+												<InputLabel shrink htmlFor='ask-feedback-from'>
 													Reporting To
 												</InputLabel>
 												<GlobalSearch

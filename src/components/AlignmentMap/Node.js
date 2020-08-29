@@ -108,7 +108,7 @@ const MyNode = ({
 					</div>
 					<div className='cycle-info'>
 						<Typography>{getMonthDate(nodeData.dueDate)}</Typography>
-						<Typography className='cycle-text'>{`Cycle: ${nodeData.dueCycle}`}</Typography>
+						<Typography className='cycle-text'>{nodeData.dueCycle ? `Cycle: ${nodeData.dueCycle}` : ''}</Typography>
 					</div>
 				</div>
 				<div className='okr-progress'>

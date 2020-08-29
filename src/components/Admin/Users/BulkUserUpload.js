@@ -1,37 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-	Drawer,
-	IconButton,
-	Typography,
+    Drawer,
+    IconButton,
+    Typography,
     Button,
-    Link
+    Link,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
-import '../../../styles/bulkUser.scss';
-import { AddIcon } from '../../../config/svg/MyGoalSvg';
 import UploadIcon from '../../../images/upload-icon.svg';
 import { useSnackbar } from 'notistack';
+import Bin from '../../../images/bin.svg';
+import LinearLoader from '../../Common/Loader';
+import AlertDialog from '../../Common/Dialog';
+import { JsonToExcel } from 'react-json-excel';
+import '../../../styles/users.scss';
+import { AddIconFilled } from '../../../config/svg/UserSvg';
 
 export const BulkUserUpload = (props) => {
-    const { downloadUserSample, uploadUser } = props;
+    const { uploadUser, handleDrawerClose, openDrawer } = props;
     const preventDefault = (event) => event.preventDefault();
     const { enqueueSnackbar } = useSnackbar();
-
-
-    useEffect( () => {
-        getDowloadSampleUrl();
-    }, []);
-
-    const getDowloadSampleUrl = async () => {
-        let resp = await downloadUserSample('');
-        console.log('downloadUserSample', resp);
-        if (resp.data.status === 200) {
-        }
-    }
+    const [loader, setLoader] = useState(false);
 
     /*========= Logo upload ==========*/
     const inputFileRef = useRef(null);
-    const [formError, setFormError] = useState({});
     const [uploadFileData, setUploadFileData] = useState({
         filePath: '', fileName: '', fileUploaded: false
     });
@@ -45,97 +37,179 @@ export const BulkUserUpload = (props) => {
             const formData = new FormData();
             formData.append('formFile', uploadFileData.filePath);
             const response = await uploadUser(formData);
-            if (Boolean(response) && response.data && response.data.entity) {
-                setUploadFileData({ ...uploadFileData, filePath: response.data.entity });
-                return response.data.entity;
+            if (Boolean(response) && response.data && response.data) {
+                setUploadFileData({ ...uploadFileData, filePath: '', fileName: '', fileUploaded: false });
+                return response.data;
             }
         }
     };
 
     const handleFileChange = async (e) => {
-        setFormError({});
         const file = e.target.files[0];
-        console.log('file', file)
+        e.target.value = ''
         const fSize = file.size;
         const size = Math.round(fSize / 1024);
         const fileType = file.type;
         const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
         if (size >= 1024) {
-            setFormError({ fileSize: true });
+            enqueueSnackbar(`File size should below 1MB.`, { variant: 'error', autoHideDuration: 5000 });
         } else if (!format.includes(fileType.toLowerCase())) {
-            setFormError({ fileType: true });
+            enqueueSnackbar(`File type should be .xlsx or .csv`, { variant: 'error', autoHideDuration: 5000 });
         } else {
-            setFormError({});
             setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
         }
     };
 
-    const removeFile = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
+    /*==== Delete Popup ======*/
+    const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+    const removeFile = () => {
         setUploadFileData({ ...uploadFileData, filePath: null, fileName: '', fileUploaded: false });
     };
+    const handleCloseModal = (e, type) => {
+        e.preventDefault();
+        if (type === 1) {
+            if (modalProps.type === 'deleteFile') {
+                removeFile();
+            } else if (modalProps.type === 'closeDrawer') {
+                handleDrawerClose('', '');
+            } else if (modalProps.type === 'saveAndAdd') {
+                submitRequest(e, 2);
+            }
+        }
+        setModalProps({ open: false, type: '', message: '', module: '' })
+    };
+    /*=== Delete Popup End ===*/
+
+    /*============ Download User List Upload Error Log ================*/
+    const [errorLogMessage, setErrorLogMessage] = useState([])
+    const className = 'error-log-btn',
+        filename = 'BultUploadErrors',
+        fields = {
+            "Key": "S. No.",
+            "Value": "Errors",
+        },
+        style = {
+            padding: "5px"
+        },
+        text = "";
+    /*============ Download User List Upload Error Log END ============*/
 
     const submitRequest = async (e, type) => {
-        //setLoader(true);
-        console.log('uploadFileData',uploadFileData)
+        setLoader(true);
         if (uploadFileData.fileName && uploadFileData.fileUploaded) {
             try {
-                //setLoader(false);
+                setLoader(false);
                 const fileUploadDetails = await uploadFileHandler();
+                if (fileUploadDetails.status === 200) {
+                    enqueueSnackbar(`File uploaded successfully`, { variant: 'success', autoHideDuration: 5000 });
+                } else {
+                    const errorDetail = fileUploadDetails.entity.bulkErrors;
+                    setErrorLogMessage(errorDetail);
+
+                    const responseAPI = fileUploadDetails.messageList;
+                    const keys = Object.keys(responseAPI);
+                    const messages = keys.map((item) => responseAPI[item]);
+                    enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+                }
             } catch (e) {
+                setLoader(false);
                 enqueueSnackbar(`Error while uploading file `, { variant: 'error', autoHideDuration: 5000 });
             }
+        } else {
+            setLoader(false);
+            enqueueSnackbar(`Select File`, { variant: 'error', autoHideDuration: 5000 });
         }
     }
     /*======= Logo upload End ========*/
-	return (
-		<Drawer className='okr-drawer' anchor='right' open={true}>
-            <IconButton className='drawer-close-btn' >
+    return (
+        <Drawer className='okr-drawer' anchor='right' open={true}>
+            <IconButton className='drawer-close-btn' onClick={() => setModalProps({ open: true, module: 'user', type: 'closeDrawer', message: 'You have unsaved items! Are you sure you want cancel it?' })}>
                 <RightArrowIcon />
             </IconButton>
 
             <div className='okr-drawer-area'>
                 <div className='drawer-head bulk-content'>
                     <Typography variant='h4'>Bulk Upload</Typography>
-                    {/* <Typography>
-                        <Button className='add-user-btn' color='primary'>
-						    <AddIcon /> 
-					    </Button> Add a User
-                    </Typography> */}
+                    <Link className="add-user-btn" onClick={(e) => openDrawer(e, 'createUser')}><AddIconFilled />{'Add a User'}</Link>
                 </div>
+                {loader && <LinearLoader />}
 
                 
-                <form className='okr-form-fields' noValidate autoComplete='off'>
-                    <input ref={inputFileRef} type="file" style={{display:'none'}} onChange={handleFileChange} /> 
+                {/* <form className='okr-form-fields' noValidate autoComplete='off'> */}
+                    <input ref={inputFileRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
                     <div className='okr-drawer-content' id='custom-scroll'>
                         <div className='okr-drawer-content-inner'>
                             <div className='bulk-user-content'>
-                                <Typography className="info-content">
-                                    Upload .xlsx or .csv format <span className="red">*</span>
-                                </Typography>
+                                <div className="upload-head">
+                                    <Typography className="info-content">
+                                        Upload .xlsx or .csv format <span className="red">*</span>
+                                    </Typography>
+
+                                    <Typography className="download-link">
+                                        {errorLogMessage && errorLogMessage.length > 0 &&
+                                            <JsonToExcel
+                                                data={errorLogMessage}
+                                                className={className}
+                                                filename={filename}
+                                                fields={fields}
+                                                style={style}
+                                                text={text}
+                                            />
+                                        }
+                                    </Typography>
+                                    <Typography className="download-link">
+                                        <em>Need help!</em> Download the
+                                        <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
+                                                template
+                                        </a>
+                                    </Typography>
+                                </div>
                                 <div className="upload-file" onClick={handleBtnClick}>
                                     <div className='upload-file-inner'>
                                         <img src={UploadIcon} className="upload-img" />
                                         <Typography variant='h4'>
-                                            Drag files to upload, or 
                                             <Link href="#" onClick={preventDefault}>
-                                                browse
+                                                Browse files
                                             </Link>
                                         </Typography>
                                     </div>
                                 </div>
-                                <Typography className="download-link">
-                                    <em>Need help!</em> Download the 
-                                    <Link href="#" onClick={preventDefault}>
-                                        template
-                                    </Link>
-                                </Typography>
-                                <div className='bulkUser-action-btn'>
-                                    <Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+                                {uploadFileData.filePath ? (
+                                    uploadFileData.fileName && (
+                                        <div className='uploading-content'>
+                                            <div className="uploading-bar">
+                                                <div className="bar">
+                                                    <div className="success"></div>
+                                                    <div className='inner-bar'>
+                                                        <Typography>
+                                                            File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
+                                                        </Typography>
+                                                        <Button className='delete-icon'>
+                                                            <img src={Bin} onClick={() => setModalProps({ open: true, module: 'delete', type: 'deleteFile', message: 'Are you sure you want to delete the file?' })} />
+                                                        </Button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )
+                                ) : (
+                                        ''
+                                    )}
+                                <div className='okr-form-action'>
+                                    <Button
+                                        disabled={uploadFileData.fileName ? false : true}
+                                        className='submitBtn btn1'
+                                        color='primary'
+                                        onClick={(e) => setModalProps({ open: true, module: 'saveAndAdd', type: 'saveAndAdd', message: 'Hurray!! You are about to add Users. Clicking on yes will add it to the system.' })}
+                                    >
                                         {'Save & Add Another'}
                                     </Button>
-                                    <Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+                                    <Button
+                                        disabled={uploadFileData.fileName ? false : true}
+                                        className='btn5'
+                                        color='primary'
+                                        onClick={(e) => submitRequest(e, 2)}
+                                    >
                                         {'Save & Exit'}
                                     </Button>
                                 </div>
@@ -145,10 +219,19 @@ export const BulkUserUpload = (props) => {
                             </div>
                         </div>
                     </div>
-                </form>
+                {/* </form> */}
+
             </div>
+            {modalProps.open && (
+                <AlertDialog
+                    module={modalProps.module ? modalProps.module : 'user'}
+                    message={modalProps.message}
+                    handleCloseModal={handleCloseModal}
+                    modalOpen={modalProps.open}
+                />
+            )}
         </Drawer>
-	);
+    );
 };
 
 

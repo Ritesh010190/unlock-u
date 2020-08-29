@@ -1,4 +1,5 @@
-import React, { useState, Fragment, useEffect } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, Fragment, useEffect, forwardRef, useImperativeHandle } from 'react';
 import {
 	Typography,
 	List,
@@ -19,16 +20,16 @@ import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
 import AssignContributor from './AssignContributor';
 
-export default function AddKeyResult(props) {
+const AddKeyResult = forwardRef((props, ref) => {
 	const { enqueueSnackbar } = useSnackbar();
 
-	const { addKey } = props;
+	const { addKey, setIsKeyResultAdded, setCheckUpdate } = props;
 	const [checked, setChecked] = useState(true);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
-
 	const handleDateChange = (date) => {
 		setErrorObj(() => ({ validKey: true, validDueDate: true }));
 		setKeyDetail({ ...keyDetail, dueDate: formatDate(date) });
+		setCheckUpdate(true);
 		if (addKey.type === 'editKey') {
 			props.updateKeyDetail(formatDate(date), 'dueDate');
 		}
@@ -43,16 +44,27 @@ export default function AddKeyResult(props) {
 			const keyDetail = goal.myGoalsDetails.find((item) => item.goalKeyId === addKey.id);
 			setKeyDetail(keyDetail);
 		}
+
+		return () => {
+			setChecked(false);
+			setErrorObj({ validKey: true, validDueDate: true });
+		};
 	}, [addKey]);
 
-	const addKeysForm = async (e) => {
-		e.preventDefault();
+	useImperativeHandle(ref, () => ({
+		callAddKeyForm() {
+			addKeysForm(true);
+		},
+	}));
+
+	const addKeysForm = async (isKeyAdded) => {
 		if (keyDetail.keyDescription.trim() === '') {
 			setErrorObj({ validDueDate: true, validKey: false });
 		} else if (!keyDetail.dueDate || keyDetail.dueDate === 'Invalid date') {
 			setErrorObj({ validKey: true, validDueDate: false });
 		} else {
 			await props.addKeyDetail(keyDetail);
+			setIsKeyResultAdded(isKeyAdded);
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
 			setKeyDetail({
 				keyId: 0,
@@ -87,6 +99,7 @@ export default function AddKeyResult(props) {
 		const isExistInKey =
 			keyDetail.selectedUser && keyDetail.selectedUser.find((user) => user.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExistInKey) {
+			setCheckUpdate(true);
 			const allUser = [...keyDetail.selectedUser, selected[0]];
 			const allUserIds = allUser.map((item) => item.employeeId);
 			setKeyDetail(() => ({
@@ -103,6 +116,7 @@ export default function AddKeyResult(props) {
 	const handleKeyChange = (e) => {
 		const value = e.target.value;
 		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: value });
+		setCheckUpdate(true);
 		if (addKey.type === 'editKey') {
 			props.updateKeyDetail(value, 'keyDescription');
 		}
@@ -165,7 +179,7 @@ export default function AddKeyResult(props) {
 				<Typography className=''>{goal.objectiveName}</Typography>
 				{addKey.type === 'assignOkr' && (
 					<Typography variant='body2'>
-						{getMonthDate(goal.endDate)} Cycle: {goal.dueCycle}
+						{getMonthDate(goal.endDate)} {goal.dueCycle ? `Cycle: ${goal.dueCycle}` : ''}
 					</Typography>
 				)}
 			</div>
@@ -202,11 +216,11 @@ export default function AddKeyResult(props) {
 						</Button>
 						{addKey.type !== 'assignOkr' && (
 							<Typography variant='body2'>
-								{getMonthDate(goal.endDate)} Cycle: {goal.dueCycle}
+								{getMonthDate(goal.endDate)} {goal.dueCycle ? `Cycle: ${goal.dueCycle}` : ''}
 							</Typography>
 						)}
 					</div>
-					<Collapse className="okr-key-content" in={checked}>
+					<Collapse className='okr-key-content' in={checked}>
 						<List>
 							{addKey.type !== 'editKey' &&
 								addKey.type !== 'assignKr' &&
@@ -256,10 +270,10 @@ export default function AddKeyResult(props) {
 							{(addKey.type === 'addObjective' || addKey.type === 'editOkr' || addKey.type === 'addKey') && (
 								<ListItem>
 									<div className='add-kr-btn'>
-										<Button className='add-btn2' onClick={addKeysForm}>
+										<Button className='add-btn2' onClick={() => addKeysForm(false)}>
 											<AddIcon />
 										</Button>
-										<Link onClick={addKeysForm}>Add Key Result</Link>
+										<Link onClick={() => addKeysForm(false)}>Add Key Result</Link>
 									</div>
 								</ListItem>
 							)}
@@ -269,4 +283,6 @@ export default function AddKeyResult(props) {
 			</div>
 		</Fragment>
 	);
-}
+});
+
+export default AddKeyResult;

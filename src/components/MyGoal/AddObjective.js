@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, Fragment, useEffect } from 'react';
+import React, { useState, Fragment, useEffect, useRef } from 'react';
 import {
 	Drawer,
 	IconButton,
@@ -67,7 +67,10 @@ export const AddObjective = (props) => {
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const { enqueueSnackbar } = useSnackbar();
 	const [isUpdate, setIsUpdate] = useState(false);
+	const [isKeyResultAdded, setIsKeyResultAdded] = useState(false);
+	const [checkUpdate, setCheckUpdate] = useState(false);
 
+	const childRef = useRef();
 	useEffect(() => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
 			setLoader(false);
@@ -86,9 +89,10 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (editGoalsStatus === 'success') {
 			enqueueSnackbar('Goal updated successfully', { variant: 'success', autoHideDuration: 5000 });
-			resetData();
+			props.updateStatus();
 			props.handleDrawerClose('', editGoalsStatus);
 			setLoader(false);
+			resetData();
 		} else if (editGoalsStatus === 'error') {
 			setLoader(false);
 			enqueueSnackbar('Error while updating Goal', { variant: 'error', autoHideDuration: 5000 });
@@ -122,6 +126,7 @@ export const AddObjective = (props) => {
 				addKey.type === 'assignOkr' ||
 				addKey.type === 'assignKr'
 			) {
+				setIsKeyResultAdded(false);
 				setShowKeyResult(true);
 			} else {
 				setShowKeyResult(false);
@@ -146,9 +151,11 @@ export const AddObjective = (props) => {
 	};
 
 	const resetData = () => {
-		setIsFormSubmit(false);
-		setShowKeyResult(false);
-		setGoal(staticData);
+		setIsKeyResultAdded(() => false);
+		setCheckUpdate(() => false);
+		setIsFormSubmit(() => false);
+		setShowKeyResult(() => false);
+		setGoal(() => staticData);
 		setIsUpdate(false);
 	};
 
@@ -161,8 +168,30 @@ export const AddObjective = (props) => {
 
 		return data;
 	};
+
+	useEffect(() => {
+		if (isKeyResultAdded && showKeyResult) {
+			if (checkValidation()) {
+				setIsFormSubmit(true);
+				let data = [{ ...goal }];
+				data = deleteJsonKey(data);
+				setLoader(true);
+				if (addKey.type !== 'addObjective') {
+					props.editMyGoals(data);
+					resetData();
+				} else {
+					props.addMyGoals(data);
+				}
+			}
+		}
+	}, [isKeyResultAdded]);
+
 	const submitRequest = (e, type) => {
 		e.preventDefault();
+		if (showKeyResult && !isKeyResultAdded) {
+			childRef.current.callAddKeyForm();
+		}
+		setCheckSaveType(type);
 		setIsFormSubmit(true);
 		let data = [{ ...goal }];
 		data = deleteJsonKey(data);
@@ -173,28 +202,46 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const submitEditRequest = () => {
+	const submitEditRequest = (e) => {
+		e.preventDefault();
+		let isApiCall = 0;
+		if (showKeyResult && !isKeyResultAdded && !isUpdate) {
+			isApiCall = 1;
+			childRef.current.callAddKeyForm();
+		}
 		setIsFormSubmit(true);
-		let data = [{ ...goal }];
-		data = deleteJsonKey(data);
-		if (checkValidation()) {
+		setCheckSaveType(0);
+		if (checkValidation() && isUpdate && isApiCall === 0) {
 			setLoader(true);
-			setCheckSaveType(0);
+			let data = [{ ...goal }];
+			data = deleteJsonKey(data);
 			props.editMyGoals(data);
 		}
 	};
 
 	const checkValidation = () => {
 		if (goal.objectiveName === '') {
+			enqueueSnackbar('Please enter Objective Name', { variant: 'error', autoHideDuration: 3000 });
 			return false;
 		} else if (!goal.startDate) {
+			enqueueSnackbar('Please enter Start Date', { variant: 'error', autoHideDuration: 3000 });
+
 			return false;
 		} else if (!goal.endDate) {
+			enqueueSnackbar('Please enter End Date', { variant: 'error', autoHideDuration: 3000 });
+
 			return false;
 		} else if (
 			goal.myGoalsDetails.length === 0 ||
 			goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)
 		) {
+			if (!showKeyResult) {
+				enqueueSnackbar('You need to add at least 1 key result.', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			}
+
 			return false;
 		}
 
@@ -242,11 +289,8 @@ export const AddObjective = (props) => {
 			goal.endDate &&
 			goal.endDate !== 'Invalid date'
 		) {
-			setShowKeyResult(showKey);
+			setShowKeyResult(true);
 		}
-		//  else {
-		// 			setIsFormSubmit(true);
-		// 		}
 	};
 
 	const addKeyDetail = (detail) => {
@@ -345,6 +389,7 @@ export const AddObjective = (props) => {
 			}
 		}
 	};
+
 	const handleObjectiveAttribute = () => {
 		if (addKey.type === 'addObjective' || addKey.type === 'editOkr') {
 			setShowKeyResult(false);
@@ -380,10 +425,13 @@ export const AddObjective = (props) => {
 			return false;
 		} else if (isUpdate) {
 			return false;
+		} else if (checkUpdate) {
+			return false;
 		}
 
 		return true;
 	};
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -541,19 +589,22 @@ export const AddObjective = (props) => {
 											)}
 										</Fragment>
 									) : (
-											<Fragment>
-												<AddKeyResult
-													handleDateChange={handleDateChange}
-													onSelectedUserOkr={onSelectedUser}
-													goal={goal}
-													addKeyDetail={addKeyDetail}
-													updateKeyDetail={updateKeyDetail}
-													{...props}
-													addKey={addKey}
-													removeUser={removeUser}
-												/>
-											</Fragment>
-										)}
+										<Fragment>
+											<AddKeyResult
+												handleDateChange={handleDateChange}
+												onSelectedUserOkr={onSelectedUser}
+												goal={goal}
+												addKeyDetail={addKeyDetail}
+												updateKeyDetail={updateKeyDetail}
+												{...props}
+												addKey={addKey}
+												removeUser={removeUser}
+												ref={childRef}
+												setIsKeyResultAdded={setIsKeyResultAdded}
+												setCheckUpdate={setCheckUpdate}
+											/>
+										</Fragment>
+									)}
 
 									<div className='okr-form-action'>
 										{addKey.type !== 'addObjective' ? (
@@ -576,25 +627,25 @@ export const AddObjective = (props) => {
 												</Button>
 											</Fragment>
 										) : (
-												<Fragment>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='submitBtn btn1'
-														color='primary'
-														onClick={(e) => submitRequest(e, 1)}
-													>
-														{'Save & Add Another'}
-													</Button>
-													<Button
-														disabled={addGoalsStatus === 'pending'}
-														className='btn5'
-														color='primary'
-														onClick={(e) => submitRequest(e, 2)}
-													>
-														{'Save & Exit'}
-													</Button>
-												</Fragment>
-											)}
+											<Fragment>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 1)}
+												>
+													{'Save & Add Another'}
+												</Button>
+												<Button
+													disabled={addGoalsStatus === 'pending'}
+													className='btn5'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
+													{'Save & Exit'}
+												</Button>
+											</Fragment>
+										)}
 									</div>
 								</form>
 							</div>
