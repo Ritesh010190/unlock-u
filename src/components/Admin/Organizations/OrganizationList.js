@@ -70,16 +70,9 @@ export default function OrganizationList(props) {
 			setIsSearch(false);
 			fetchOrganization();
 		} else {
-			console.log(listOrgResult);
 			const dataToSearch = listOrgResult ? listOrgResult : [];
 			const result = find(dataToSearch, text);
 			setIsSearch(true);
-			// console.log(result);
-			// if (result.find((item) => item.highlight)) {
-			// 	setIsSearch(false);
-			// } else {
-			// 	setIsSearch(true);
-			// }
 			if (result.length === 0) {
 				setDataFound(true);
 			}
