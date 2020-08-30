@@ -51,7 +51,7 @@ const MyNode = ({
 
 	const { type } = nodeData;
 	return (
-		<Card className='alignment-node-card'>
+		<Card className={type === 'kr' ? 'kr-list alignment-node-card' : 'alignment-node-card'}>
 			<CardHeader
 				action={
 					<div className='feedback-menu'>
