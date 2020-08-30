@@ -329,7 +329,6 @@ export default function AlignmentMap(props) {
 
 	const handleChange = (e, obj) => {
 		e.preventDefault();
-		console.log(checked.id, obj.goalObjectiveId);
 		if (!getLocalStorageItem('originalData')) {
 			setLocalStorageItem('originalData', JSON.stringify(data));
 		}
@@ -362,7 +361,6 @@ export default function AlignmentMap(props) {
 			const elements = updated.find(
 				(item) => item.importedId === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
 			);
-			console.log(elements, obj);
 			if (elements && elements.parent) {
 				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
 				elements.parent = elements.parent.slice(index);
@@ -371,8 +369,6 @@ export default function AlignmentMap(props) {
 			} else {
 				setData(updated);
 			}
-
-			console.log(updated);
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			const original = JSON.parse(getLocalStorageItem('originalData'));
@@ -401,7 +397,6 @@ export default function AlignmentMap(props) {
 
 	const locateMe = () => {
 		let dataForKeyResult = [];
-		console.log(userDetail.employeeId);
 		const user = JSON.parse(getLocalStorageItem('userDetail'));
 		dataForKeyResult = [...data];
 		const updated = dataForKeyResult.map(function iter(item) {

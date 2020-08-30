@@ -165,7 +165,7 @@ const ChartNode = ({
 
 	return (
 		<Fragment>
-			<li className='oc-hierarchy'>
+			<li className={datasource.type === 'kr' ? 'kr-li oc-hierarchy' : 'oc-hierarchy'}>
 				{datasource.parent && datasource.parent.length > 0 && (
 					<div
 						className={'parent-div parent_' + datasource.rootNode}

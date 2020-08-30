@@ -39,7 +39,6 @@ const MyNode = ({
 	updateObjectiveSlider,
 	...props
 }) => {
-	console.log(checked.open, checked.id);
 	let currentUserObjective = currentUser;
 	if (!nodeData.isCurrent) {
 		currentUserObjective = {

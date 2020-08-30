@@ -53,6 +53,35 @@
     background-color: #3fa9fff2;
   }
 
+.parent-div > ul > li > ul li:first-child::before {
+    left: calc(50% - 1px);
+    width: calc(50% + 1px);
+}
+
+
+  .parent-div > ul > li > ul li:first-child::before {
+    left: calc(50% - 1px);
+    width: calc(50% + 1px);
+  }
+
+  .parent-div > ul > li > ul li:last-child::before {
+    width: calc(50% + 1px);
+  }
+
+  .parent-div > ul > li > ul li:only-child::before {
+    width: 2px;
+  }
+
+  .parent-div > ul > li > ul > li::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 100%;
+    border-top: 2px solid #3fa9fff2;
+    box-sizing: border-box;
+  }
+
   .parent-div {
     left: calc(50% - 170px);
   }
