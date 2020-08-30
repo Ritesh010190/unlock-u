@@ -9,12 +9,11 @@ import {
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import UploadIcon from '../../../images/upload-icon.svg';
 import { useSnackbar } from 'notistack';
-import Bin from '../../../images/bin.svg';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 import '../../../styles/users.scss';
-import { AddIconFilled } from '../../../config/svg/UserSvg';
+import { AddIconFilled, DeleteIconWhite } from '../../../config/svg/UserSvg';
 
 export const BulkUserUpload = (props) => {
     const { uploadUser, handleDrawerClose, openDrawer } = props;
@@ -82,16 +81,7 @@ export const BulkUserUpload = (props) => {
 
     /*============ Download User List Upload Error Log ================*/
     const [errorLogMessage, setErrorLogMessage] = useState([])
-    const className = 'error-log-btn',
-        filename = 'BultUploadErrors',
-        fields = {
-            "Key": "S. No.",
-            "Value": "Errors",
-        },
-        style = {
-            padding: "5px"
-        },
-        text = "";
+
     /*============ Download User List Upload Error Log END ============*/
 
     const submitRequest = async (e, type) => {
@@ -134,91 +124,95 @@ export const BulkUserUpload = (props) => {
                 </div>
                 {loader && <LinearLoader />}
 
-                
-                {/* <form className='okr-form-fields' noValidate autoComplete='off'> */}
-                    <input ref={inputFileRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
-                    <div className='okr-drawer-content' id='custom-scroll'>
-                        <div className='okr-drawer-content-inner'>
-                            <div className='bulk-user-content'>
-                                <div className="upload-head">
-                                    <Typography className="info-content">
-                                        Upload .xlsx or .csv format <span className="red">*</span>
-                                    </Typography>
 
-                                    <Typography className="download-link">
-                                        {errorLogMessage && errorLogMessage.length > 0 &&
-                                            <JsonToExcel
-                                                data={errorLogMessage}
-                                                className={className}
-                                                filename={filename}
-                                                fields={fields}
-                                                style={style}
-                                                text={text}
-                                            />
-                                        }
-                                    </Typography>
-                                    <Typography className="download-link">
-                                        <em>Need help!</em> Download the
+                {/* <form className='okr-form-fields' noValidate autoComplete='off'> */}
+                <input ref={inputFileRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
+                <div className='okr-drawer-content' id='custom-scroll'>
+                    <div className='okr-drawer-content-inner'>
+                        <div className='bulk-user-content'>
+                            <div className="upload-head">
+                                <Typography className="info-content">
+                                    Upload .xlsx or .csv format <span className="red">*</span>
+                                </Typography>
+                                <Typography className="download-link">
+                                    <em>Need help!</em> Download the
                                         <a target="_blank" href="https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv">
-                                                template
+                                        template
                                         </a>
+                                </Typography>
+                            </div>
+                            <div className="upload-file" onClick={handleBtnClick}>
+                                <div className='upload-file-inner'>
+                                    <img src={UploadIcon} className="upload-img" />
+                                    <Typography variant='h4'>
+                                        <Link href="#" onClick={preventDefault}>
+                                            Browse files
+                                            </Link>
                                     </Typography>
                                 </div>
-                                <div className="upload-file" onClick={handleBtnClick}>
-                                    <div className='upload-file-inner'>
-                                        <img src={UploadIcon} className="upload-img" />
-                                        <Typography variant='h4'>
-                                            <Link href="#" onClick={preventDefault}>
-                                                Browse files
-                                            </Link>
-                                        </Typography>
-                                    </div>
-                                </div>
-                                {uploadFileData.filePath ? (
-                                    uploadFileData.fileName && (
-                                        <div className='uploading-content'>
-                                            <div className="uploading-bar">
-                                                <div className="bar">
-                                                    <div className="success"></div>
-                                                    <div className='inner-bar'>
-                                                        <Typography>
-                                                            File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
-                                                        </Typography>
-                                                        <Button className='delete-icon'>
-                                                            <img src={Bin} onClick={() => setModalProps({ open: true, module: 'delete', type: 'deleteFile', message: 'Are you sure you want to delete the file?' })} />
-                                                        </Button>
-                                                    </div>
+                            </div>
+                            <div className="error-log-link">
+                                {errorLogMessage && errorLogMessage.length > 0 &&
+                                    <Typography>
+                                        {'Please find a complete '}
+                                        <JsonToExcel
+                                            data={errorLogMessage}
+                                            className='error-log-btn'
+                                            filename='BultUploadErrors'
+                                            fields={{
+                                                "Key": "S. No.",
+                                                "Value": "Errors",
+                                            }}
+                                            text={'Error Log file'}
+                                        />
+                                    </Typography>
+                                }
+                            </div>
+                            {uploadFileData.filePath ? (
+                                uploadFileData.fileName && (
+                                    <div className='uploading-content'>
+                                        <div className="uploading-bar">
+                                            <div className="bar">
+                                                <div className="success"></div>
+                                                <div className='inner-bar'>
+                                                    <Typography>
+                                                        File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}
+                                                    </Typography>
+                                                    <Button className='delete-icon' onClick={() => setModalProps({ open: true, module: 'delete', type: 'deleteFile', message: 'Are you sure you want to delete the file?' })}>
+                                                        <DeleteIconWhite />
+                                                    </Button>
                                                 </div>
                                             </div>
                                         </div>
-                                    )
-                                ) : (
-                                        ''
-                                    )}
-                                <div className='okr-form-action'>
-                                    <Button
-                                        disabled={uploadFileData.fileName ? false : true}
-                                        className='submitBtn btn1'
-                                        color='primary'
-                                        onClick={(e) => setModalProps({ open: true, module: 'saveAndAdd', type: 'saveAndAdd', message: 'Hurray!! You are about to add Users. Clicking on yes will add it to the system.' })}
-                                    >
-                                        {'Save & Add Another'}
-                                    </Button>
-                                    <Button
-                                        disabled={uploadFileData.fileName ? false : true}
-                                        className='btn5'
-                                        color='primary'
-                                        onClick={(e) => submitRequest(e, 2)}
-                                    >
-                                        {'Save & Exit'}
-                                    </Button>
-                                </div>
-                                <Typography className='note-content'>
-                                    <span className='bold'>Note:</span> Email notification will be sent to the user(s) once-created!
-                                </Typography>
+                                    </div>
+                                )
+                            ) : (
+                                    ''
+                                )}
+                            <div className='okr-form-action'>
+                                <Button
+                                    disabled={uploadFileData.fileName ? false : true}
+                                    className='submitBtn btn1'
+                                    color='primary'
+                                    onClick={(e) => setModalProps({ open: true, module: 'saveAndAdd', type: 'saveAndAdd', message: 'Hurray!! You are about to add Users. Clicking on yes will add it to the system.' })}
+                                >
+                                    {'Save & Add Another'}
+                                </Button>
+                                <Button
+                                    disabled={uploadFileData.fileName ? false : true}
+                                    className='btn5'
+                                    color='primary'
+                                    onClick={(e) => submitRequest(e, 2)}
+                                >
+                                    {'Save & Exit'}
+                                </Button>
                             </div>
+                            <Typography className='note-content'>
+                                <span className='bold'>Note:</span> Email notification will be sent to the user(s) once-created!
+                                </Typography>
                         </div>
                     </div>
+                </div>
                 {/* </form> */}
 
             </div>

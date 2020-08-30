@@ -8,11 +8,10 @@ import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import '../../../styles/users.scss';
-import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import {LockIconPurple} from '../../../config/svg/MyGoalSvg';
+import { SortIcon, LockIconPurple } from '../../../config/svg/MyGoalSvg';
 
 export default function Users(props) {
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
@@ -21,10 +20,10 @@ export default function Users(props) {
 	const handleCloseModal = async (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
-			if (modalProps.type === 'unlockOkr'){
+			if (modalProps.type === 'unlockOkr') {
 				let data = [{
-					employeeId: userDetail.employeeId, 
-					year: userDetail.currentCycleYear, 
+					employeeId: userDetail.employeeId,
+					year: userDetail.currentCycleYear,
 					cycle: userDetail.currentCycleId
 				}];
 				const response = await props.unlockUsers(data);
@@ -212,8 +211,8 @@ export default function Users(props) {
 			setModalProps({ open: true, message: 'Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.', type: 'general' });
 		} else if (e.target.checked) {
 			setCheckedUser([...checkedUser, {
-				employeeId: user.employeeId, 
-				year: user.currentCycleYear, 
+				employeeId: user.employeeId,
+				year: user.currentCycleYear,
 				cycle: user.currentCycleId
 			}]);
 		} else {
@@ -236,8 +235,8 @@ export default function Users(props) {
 			let newList = newUserList.map((user) => {
 				if (typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) === 'undefined') {
 					return {
-						employeeId: user.employeeId, 
-						year: user.currentCycleYear, 
+						employeeId: user.employeeId,
+						year: user.currentCycleYear,
 						cycle: user.currentCycleId
 					};
 				}
@@ -426,11 +425,11 @@ export default function Users(props) {
 										{user && (user.lockStatus === 1) &&
 											//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
 											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}><LockIconPurple /></Button>
- 										}
+										}
 										{user && (user.lockStatus === 2) &&
 											//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
 											<Button><UnLockIcon /></Button>
-										} 
+										}
 									</ListItem>
 								</List>
 							</div>
