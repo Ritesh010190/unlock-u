@@ -126,6 +126,7 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		setData([]);
+		removeLocalStorageItem('originalData');
 		getOkrStatusList(`organisationId=${userDetail.organisationId}`);
 		if (cycleId !== 0) {
 			getAlignmentData();
@@ -359,12 +360,14 @@ export default function AlignmentMap(props) {
 			});
 
 			const elements = updated.find(
-				(item) => item.importedId === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
+				(item) => item.importedId === obj.goalObjectiveId && obj.goalObjectiveId !== item.goalObjectiveId
 			);
+
 			if (elements && elements.parent) {
 				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
 				elements.parent = elements.parent.slice(index);
 				elements.hideItem = true;
+				elements.children = [];
 				setData([elements]);
 			} else {
 				setData(updated);
