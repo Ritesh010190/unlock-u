@@ -5,7 +5,7 @@ import ChartNode from './ChartNode';
 import './ChartContainer.scss';
 
 const propTypes = {
-	datasource: PropTypes.object.isRequired,
+	datasource: PropTypes.array.isRequired,
 	pan: PropTypes.bool,
 	zoom: PropTypes.bool,
 	zoomoutLimit: PropTypes.number,
@@ -236,7 +236,7 @@ const ChartContainer = forwardRef(
 					onClick={clickChartHandler}
 				>
 					{ds.map((item) => (
-						<ul>
+						<ul key={'card' + item.goalObjectiveId}>
 							<ChartNode
 								datasource={attachRel(item, '00')}
 								NodeTemplate={NodeTemplate}

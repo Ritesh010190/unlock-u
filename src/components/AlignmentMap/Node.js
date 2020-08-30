@@ -2,9 +2,7 @@ import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { RightToggleArrow } from '../../config/svg/GlobalSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
-import { lightBlue } from '@material-ui/core/colors';
 import {
-	makeStyles,
 	Typography,
 	Card,
 	CardContent,

@@ -131,7 +131,7 @@ const ChartNode = ({
 		if (item.type !== 'kr') {
 			const actionNode = e.target.closest('li');
 			let node = actionNode.parentNode;
-			if (node) {
+			if (node && actionNode.firstChild.classList) {
 				actionNode.firstChild.classList.add('highlight-node');
 				while (node.closest('li')) {
 					if (node.closest('li').firstChild) {
@@ -165,7 +165,10 @@ const ChartNode = ({
 
 	return (
 		<Fragment>
-			<li className={datasource.type === 'kr' ? 'kr-li oc-hierarchy' : 'oc-hierarchy'}>
+			<li
+				key={'li_' + node.goalObjectiveId}
+				className={datasource.type === 'kr' ? 'kr-li oc-hierarchy' : 'oc-hierarchy'}
+			>
 				{datasource.parent && datasource.parent.length > 0 && (
 					<div
 						className={'parent-div parent_' + datasource.rootNode}
@@ -259,7 +262,7 @@ const ChartNode = ({
 								datasource={node}
 								NodeTemplate={NodeTemplate}
 								id={node.id}
-								key={node.id}
+								key={node.goalObjectiveId}
 								draggable={draggable}
 								collapsible={collapsible}
 								multipleSelect={multipleSelect}

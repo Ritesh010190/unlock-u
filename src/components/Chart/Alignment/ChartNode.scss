@@ -31,7 +31,7 @@
     position: relative;
   }
 
-  .parent-div ul li:only-child::after {
+  .parent-div ul li::after {
     display: flex;
     content: '';
     position: absolute;

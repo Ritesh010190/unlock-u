@@ -43,7 +43,6 @@ export default function AlignmentMap(props) {
 	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
-	const [original, setOriginal] = useState([]);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -177,15 +176,13 @@ export default function AlignmentMap(props) {
 
 			return item;
 		});
-		// removeLocalStorageItem('originalData');
-		// setLocalStorageItem('originalData', JSON.stringify(list));
-
 		setData(list);
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
 		setChecked({ isOpen: false, nodeData: {} });
-
+		console.log(item);
+		removeLocalStorageItem('originalData');
 		if (!isExpand) {
 			// item.children = [];
 			let isAligned = false;
@@ -345,7 +342,7 @@ export default function AlignmentMap(props) {
 						keys.type = 'kr';
 						keys.dueCycle = obj.dueCycle;
 						keys.isCurrent = obj.isCurrent;
-						keys.okr = item;
+						keys.okr = { goalObjectiveId: obj.goalObjectiveId };
 						return keys;
 					});
 				} else {
@@ -359,9 +356,12 @@ export default function AlignmentMap(props) {
 				return item;
 			});
 
+			console.log(updated, '============', obj);
 			const elements = updated.find(
-				(item) => item.importedId === obj.goalObjectiveId && obj.goalObjectiveId !== item.goalObjectiveId
+				(item) => item.importedId === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
 			);
+
+			console.log(elements);
 
 			if (elements && elements.parent) {
 				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
