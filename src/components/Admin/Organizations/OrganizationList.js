@@ -19,6 +19,7 @@ export default function OrganizationList(props) {
 		callApi,
 		showLoader,
 		loaderStatus,
+		listOrgResult,
 	} = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
@@ -69,14 +70,9 @@ export default function OrganizationList(props) {
 			setIsSearch(false);
 			fetchOrganization();
 		} else {
-			const result = find(orgData, text);
+			const dataToSearch = listOrgResult ? listOrgResult : [];
+			const result = find(dataToSearch, text);
 			setIsSearch(true);
-			// console.log(result);
-			// if (result.find((item) => item.highlight)) {
-			// 	setIsSearch(false);
-			// } else {
-			// 	setIsSearch(true);
-			// }
 			if (result.length === 0) {
 				setDataFound(true);
 			}
@@ -112,12 +108,12 @@ export default function OrganizationList(props) {
 				if (response.status === 200) {
 					showLoader(false);
 					if (response.data && response.data.entityList) {
-						fetchOrgCompleted(response.data.entityList);
 						const data = [...response.data.entityList];
 						if (data.length === 0) {
 							setDataFound(true);
 						} else {
 							const result = toTree(data);
+							fetchOrgCompleted(result);
 							setOrgData(result);
 						}
 					} else {
