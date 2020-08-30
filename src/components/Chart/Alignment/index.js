@@ -1,10 +1,8 @@
-import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import PropTypes from 'prop-types';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
-import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
-import KeyCards from '../../AlignmentMap/KeyCards';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -67,16 +65,12 @@ const ChartContainer = forwardRef(
 	) => {
 		const container = useRef();
 		const chart = useRef();
-		const downloadButton = useRef();
 
 		const [startX, setStartX] = useState(0);
 		const [startY, setStartY] = useState(0);
 		const [transform, setTransform] = useState('');
 		const [panning, setPanning] = useState(false);
 		const [cursor, setCursor] = useState('default');
-		const [open, setOpen] = useState(false);
-		const [anchorEl, setAnchorEl] = useState(null);
-		const [currentOrg, setCurrentOrg] = useState({});
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
 			if (data.children) {
@@ -223,15 +217,6 @@ const ChartContainer = forwardRef(
 		const handleToggle = (event, currentItem) => {
 			event.preventDefault();
 			event.stopPropagation();
-			setAnchorEl(event.target);
-			setCurrentOrg(currentItem);
-			setOpen(true);
-		};
-
-		const handleClose = (event) => {
-			setAnchorEl(null);
-
-			setOpen(false);
 		};
 
 		return (
@@ -275,17 +260,6 @@ const ChartContainer = forwardRef(
 							/>
 						</ul>
 					))}
-					{/** checked.isOpen && (
-						<KeyCards
-							okr={currentOrg}
-							alignResult={alignResult}
-							resetFeedback={resetFeedback}
-							nodeData={checked.nodeData}
-							handleDeleteObjective={handleDeleteObjective}
-							openAddKeyResult={openAddKeyResult}
-							anchorKeyEl={anchorKeyEl}
-						/>
-					)**/}
 				</div>
 			</div>
 		);
