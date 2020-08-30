@@ -39,6 +39,7 @@ const MyNode = ({
 	updateObjectiveSlider,
 	...props
 }) => {
+	console.log(checked.open, checked.id);
 	let currentUserObjective = currentUser;
 	if (!nodeData.isCurrent) {
 		currentUserObjective = {
@@ -49,9 +50,6 @@ const MyNode = ({
 	}
 
 	const { type } = nodeData;
-	//console.log(type, '------------>', nodeData);
-	/** () => handleChange(nodeData, classes)**/
-	// console.log('nodeData', nodeData);
 	return (
 		<Card className='alignment-node-card'>
 			<CardHeader
@@ -170,7 +168,7 @@ const MyNode = ({
 					<div className={'card_main' + nodeData.goalObjectiveId}>
 						<Button
 							variant='contained'
-							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
+							className={checked.isOpen && checked.id === nodeData.goalObjectiveId ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={(e) => handleChange(e, nodeData)}
 						>
 							{`${nodeData.myGoalsDetails.length} Keys Result(s)`}

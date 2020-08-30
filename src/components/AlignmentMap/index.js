@@ -374,7 +374,7 @@ export default function AlignmentMap(props) {
 
 			console.log(updated);
 		} else {
-			setChecked({ isOpen: false, nodeData: {}, id: obj.goalObjectiveId });
+			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			const original = JSON.parse(getLocalStorageItem('originalData'));
 			setData(original);
 			removeLocalStorageItem('originalData');
