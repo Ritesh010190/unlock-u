@@ -1,8 +1,6 @@
 import React, { Fragment } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
-import { ActionPromptIcon, OneToOneIcon } from '../../config/svg/DialogSvg';
-import { DeleteIcon } from '../../config/svg/NotificationSvg';
-import { AddIconWhite } from '../../config/svg/MyGoalSvg';
+import { AlertUnsavedIcon, AlertDeleteIcon, OneToOneIcon, AlertSavedIcon } from '../../config/svg/GlobalSvg';
 
 export default function AlertDialog(props) {
 	const { message, handleCloseModal, modalOpen, module, isCancel } = props;
@@ -17,13 +15,13 @@ export default function AlertDialog(props) {
 			aria-describedby='alert-dialog-slide-description'
 		>
 			<DialogContent>
-				{module === 'oneToOne' ? <OneToOneIcon /> 
-				: 
-					(module === 'delete' ? <DeleteIcon /> 
-					: 
-						(module === 'saveAndAdd' ? <AddIconWhite /> 
-						: 
-							<ActionPromptIcon />
+				{module === 'oneToOne' ? <OneToOneIcon />
+					:
+					(module === 'delete' ? <AlertDeleteIcon />
+						:
+						(module === 'saveAndAdd' ? <AlertSavedIcon />
+							:
+							<AlertUnsavedIcon />
 						)
 					)
 				}
@@ -40,10 +38,10 @@ export default function AlertDialog(props) {
 						</Button>
 					</Fragment>
 				) : (
-					<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-						Ok
-					</Button>
-				)}
+						<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+							Ok
+						</Button>
+					)}
 			</DialogActions>
 		</Dialog>
 	);
