@@ -4,7 +4,7 @@ import * as Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import KRContributor from "../KRContributor";
 
-const WeeklyKRGrowthChart = () => {
+const WeeklyKRGrowthChart = (props) => {
   const contributorList = [
     {
       id: "293672",
@@ -161,6 +161,7 @@ const WeeklyKRGrowthChart = () => {
         dueDate={new Date("30/9/2020")}
         score={60}
         isProgress={true}
+        {...props}
       />
     </Fragment>
   );

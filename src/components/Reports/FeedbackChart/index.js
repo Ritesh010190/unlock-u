@@ -3,7 +3,7 @@ import { Box, CssBaseline } from "@material-ui/core";
 import * as Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 
-const FeedbackChart = () => {
+const FeedbackChart = (props) => {
   const columnWithGroupedChartData = {
     chart: {
       type: "column",

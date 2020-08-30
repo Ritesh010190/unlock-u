@@ -15,6 +15,9 @@ import {
 } from "@material-ui/core";
 import { getUserName, getFullName } from "../../config/utils";
 import OkrProgress from "../MyGoal/OkrProgress";
+import { USER_VIEW } from "../../config/app-url";
+import { setLocalStorageItem } from "../../services/StorageService";
+import { useHistory } from "react-router-dom";
 
 const useStyles = makeStyles((theme) => ({
   paperMain: {
@@ -36,6 +39,21 @@ const KRContributor = (props) => {
     isProgress,
   } = props;
   const classes = useStyles();
+  const history = useHistory();
+
+  const onContributorClick = (event, contributorDetails) => {
+    event.preventDefault();
+    onContributorNameClick && onContributorNameClick(event, contributorDetails);
+    changeRoute(event, contributorDetails);
+  };
+  const changeRoute = (e, option) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setLocalStorageItem("currentUser", JSON.stringify(option));
+    props.resetOkr();
+    history.push(USER_VIEW);
+    props.updateRoute(USER_VIEW);
+  };
 
   return (
     <Fragment>
@@ -99,7 +117,7 @@ const KRContributor = (props) => {
                     primary={
                       <Link
                         href="#"
-                        onClick={(event) => onContributorNameClick(event, item)}
+                        onClick={(event) => onContributorClick(event, item)}
                       >
                         {getFullName(item)}
                       </Link>
@@ -113,25 +131,6 @@ const KRContributor = (props) => {
           </List>
         </Box>
       </Popover>
-      {/* <Popper
-        className="popper-menu-list"
-        open={Boolean(anchorEl)}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "right",
-        }}
-        anchorEl={anchorEl}
-        transition
-        placement="bottom-end"
-      >
-        {({ TransitionProps }) => (
-          <Grow {...TransitionProps}>
-            <ClickAwayListener onClickAway={handleClose}>
-              <Paper className={classes.paperMain}></Paper>
-            </ClickAwayListener>
-          </Grow>
-        )}
-      </Popper> */}
     </Fragment>
   );
 };

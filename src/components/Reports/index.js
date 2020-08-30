@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect } from "react";
+import React, { Fragment, useState } from "react";
 import {
   Box,
   Typography,
@@ -6,6 +6,8 @@ import {
   Button,
   Menu,
   MenuItem,
+  IconButton,
+  makeStyles,
 } from "@material-ui/core";
 import WbIncandescentOutlinedIcon from "@material-ui/icons/WbIncandescentOutlined";
 import Header from "./Header";
@@ -16,10 +18,29 @@ import FeedbackChart from "./FeedbackChart/index";
 import { getLocalStorageItem } from "../../services/StorageService";
 import { getQuarterStartEnd } from "../../config/utils";
 import ExpandMoreOutlinedIcon from "@material-ui/icons/ExpandMoreOutlined";
+import { FullScreenIcon, ReCenterIcon } from "../../config/svg/GlobalSvg";
+
+const useStyle = makeStyles((theme) => ({
+  headerDisplay: {
+    display: "flex",
+  },
+  fullScreen: {
+    width: "100%",
+  },
+  chartSize: {
+    width: "48%",
+  },
+  hideDisplay: {
+    display: "none",
+  },
+}));
 
 const Reports = (props) => {
   const { getAvgOkrReport, getMostWeeklyKrReport } = props;
-  const [anchorEl, setAnchorEl] = React.useState(null);
+  const classes = useStyle();
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [isFullScreen, setIsFullScreen] = useState(false);
+  const [chartIndex, setChartIndex] = useState(0);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -37,16 +58,46 @@ const Reports = (props) => {
     const cycleId = getLocalStorageItem("cycleId") || 0;
     return `empId=${employeeId}&cycleId=${cycleId}&year=${selectedYear}`;
   };
+  const clickFullScreenHandle = (event, index, chartName) => {
+    console.log(event, index, chartName);
+    setIsFullScreen((prev) => !prev);
+    setChartIndex(index);
+  };
+  const clickExitFullScreenHandle = () => {
+    setIsFullScreen(false);
+    setChartIndex(0);
+  };
+  // const renderIcon = () => {
+  //   retun
+  // }
 
   return (
     <Fragment>
-      <Box style={{ display: "flex" }}>
+      <Box
+        className={
+          isFullScreen && chartIndex !== 0
+            ? classes.hideDisplay
+            : classes.headerDisplay
+        }
+      >
         <Header />
       </Box>
       <div className="wrapper" style={{ overflow: "auto", height: 300 }}>
-        <Box height={50}></Box>
+        <Box
+          height={50}
+          className={isFullScreen ? classes.hideDisplay : ""}
+        ></Box>
         <Box display="flex">
-          <Box width={"48%"} mr={2}>
+          <Box
+            className={
+              isFullScreen && chartIndex === 2
+                ? classes.fullScreen
+                : isFullScreen && chartIndex !== 2
+                ? classes.hideDisplay
+                : classes.chartSize
+            }
+            mr={2}
+          >
             <Box
               display="flex"
               alignItems="center"
@@ -60,8 +111,30 @@ const Reports = (props) => {
                 />
               </Icon>
             </Box>
-            <Box p={4} style={{ background: "white" }}>
+            <Box p={4} pt={1} style={{ background: "white" }}>
+              <Box display="flex" justifyContent="flex-end">
+                {isFullScreen && chartIndex === 2 ? (
+                  <IconButton
+                    className="fit-to-screen-icon"
+                    onClick={(event) =>
+                      clickExitFullScreenHandle(event, 2, "OKRScore")
+                    }
+                  >
+                    <ReCenterIcon />
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    className="fit-to-screen-icon"
+                    onClick={(event) =>
+                      clickFullScreenHandle(event, 2, "OKRScore")
+                    }
+                  >
+                    <FullScreenIcon />
+                  </IconButton>
+                )}
+              </Box>
               <OkrProgressChart
+                {...props}
                 getAvgOkrReport={getAvgOkrReport}
                 getUserDetails={getUserDetails}
               />
@@ -85,7 +158,16 @@ const Reports = (props) => {
               </Box>
             </Box>
           </Box>
-          <Box width={"48%"} ml={2}>
+          <Box
+            className={
+              isFullScreen && chartIndex === 3
+                ? classes.fullScreen
+                : isFullScreen && chartIndex !== 3
+                ? classes.hideDisplay
+                : classes.chartSize
+            }
+            ml={2}
+          >
             <Box
               display="flex"
               alignItems="center"
@@ -99,8 +181,30 @@ const Reports = (props) => {
                 />
               </Icon>
             </Box>
-            <Box p={4} style={{ background: "white" }}>
+            <Box p={4} pt={1} style={{ background: "white" }}>
+              <Box display="flex" justifyContent="flex-end">
+                {isFullScreen && chartIndex === 3 ? (
+                  <IconButton
+                    className="fit-to-screen-icon"
+                    onClick={(event) =>
+                      clickExitFullScreenHandle(event, 3, "KRUpdate")
+                    }
+                  >
+                    <ReCenterIcon />
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    className="fit-to-screen-icon"
+                    onClick={(event) =>
+                      clickFullScreenHandle(event, 3, "KRUpdate")
+                    }
+                  >
+                    <FullScreenIcon />
+                  </IconButton>
+                )}
+              </Box>
               <WeeklyKRChart
+                {...props}
                 getMostWeeklyKrReport={getMostWeeklyKrReport}
                 getUserDetails={getUserDetails}
               />
@@ -112,9 +216,21 @@ const Reports = (props) => {
             </Box>
           </Box>
         </Box>
-        <Box height={20}></Box>
+        <Box
+          height={20}
+          className={isFullScreen ? classes.hideDisplay : ""}
+        ></Box>
         <Box display="flex">
-          <Box width={"48%"} mr={2}>
+          <Box
+            className={
+              isFullScreen && chartIndex === 4
+                ? classes.fullScreen
+                : isFullScreen && chartIndex !== 4
+                ? classes.hideDisplay
+                : classes.chartSize
+            }
+            mr={2}
+          >
             <Box
               display="flex"
               justifyContent="space-between"
@@ -144,27 +260,85 @@ const Reports = (props) => {
                 <MenuItem onClick={handleClose}>Top 12 Key Results</MenuItem>
               </Menu>
             </Box>
-            <Box p={4} style={{ background: "white" }}>
-              <WeeklyKRGrowthChart />
+            <Box p={4} pt={1} style={{ background: "white" }}>
+              <Box display="flex" justifyContent="flex-end">
+                {isFullScreen && chartIndex === 4 ? (
+                  <IconButton
+                    className="fit-to-screen-icon"
+                    onClick={(event) =>
+                      clickExitFullScreenHandle(event, 4, "MostKRUpdate")
+                    }
+                  >
+                    <ReCenterIcon />
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    className="fit-to-screen-icon"
+                    onClick={(event) =>
+                      clickFullScreenHandle(event, 4, "MostKRUpdate")
+                    }
+                  >
+                    <FullScreenIcon />
+                  </IconButton>
+                )}
+              </Box>
+              <WeeklyKRGrowthChart {...props} />
             </Box>
           </Box>
-          <Box width={"48%"} ml={2}>
+          <Box
+            className={
+              isFullScreen && chartIndex === 5
+                ? classes.fullScreen
+                : isFullScreen && chartIndex !== 5
+                ? classes.hideDisplay
+                : classes.chartSize
+            }
+            ml={2}
+          >
             <Box
               display="flex"
               justifyContent="space-between"
               alignItems="center"
               mb={2}
             >
-              <Typography variant="h3" gutterBottom>
+              <Typography
+                variant="h3"
+                gutterBottom
+                style={{ paddingBottom: 8 }}
+              >
                 Most Feedback
               </Typography>
             </Box>
-            <Box p={4} style={{ background: "white" }}>
-              <FeedbackChart />
+            <Box p={4} pt={1} style={{ background: "white" }}>
+              <Box display="flex" justifyContent="flex-end">
+                {isFullScreen && chartIndex === 5 ? (
+                  <IconButton
+                    className="fit-to-screen-icon"
+                    onClick={(event) =>
+                      clickExitFullScreenHandle(event, 5, "Feedback")
+                    }
+                  >
+                    <ReCenterIcon />
+                  </IconButton>
+                ) : (
+                  <IconButton
+                    className="fit-to-screen-icon"
+                    onClick={(event) =>
+                      clickFullScreenHandle(event, 5, "Feedback")
+                    }
+                  >
+                    <FullScreenIcon />
+                  </IconButton>
+                )}
+              </Box>
+              <FeedbackChart {...props} />
             </Box>
           </Box>
         </Box>
-        <Box height={200}></Box>
+        <Box
+          height={200}
+          className={isFullScreen ? classes.hideDisplay : ""}
+        ></Box>
       </div>
     </Fragment>
   );

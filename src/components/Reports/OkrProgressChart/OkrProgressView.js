@@ -12,19 +12,13 @@ import {
 import { KebabIcon } from "../../../config/svg/GlobalSvg";
 import { getUserName, getFullName } from "../../../config/utils";
 import OkrProgress from "../../MyGoal/OkrProgress";
+import { ALIGNMENT_MAP, USER_VIEW } from "../../../config/app-url";
+import { setLocalStorageItem } from "../../../services/StorageService";
+import { useHistory } from "react-router-dom";
 
 const OkrProgressView = (props) => {
-  const { handleMenuClickHandler, dueDate, score, isProgress } = props;
-  const item = {
-    imagePath: "",
-    firstName: "Rashmi",
-    lastName: "Tiwari",
-    fullName: "Rashmi Tiwari",
-    designation: "Sr. Software Engineer",
-    department: "IT",
-    objectiveCount: 100,
-    keyResultCount: 100,
-  };
+  const { contributorDetails, handleMenuClickHandler, isProgress } = props;
+  const history = useHistory();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
 
@@ -38,10 +32,27 @@ const OkrProgressView = (props) => {
   const handleMenuClick = (e, actionName) => {
     handleClose();
     handleMenuClickHandler && handleMenuClickHandler();
+    if (actionName !== 3) {
+      changeRoute(e, contributorDetails, actionName);
+    }
   };
-  const handleToggle = (e, currentTarget, item) => {
-    console.log(e, currentTarget, item);
+  const handleToggle = (e, currentTarget) => {
+    console.log(e, currentTarget, contributorDetails);
     handleClick(e);
+  };
+  const changeRoute = (e, option, type) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setLocalStorageItem("currentUser", JSON.stringify(option));
+    if (type === 1) {
+      props.resetAlignment();
+      history.push(ALIGNMENT_MAP);
+      props.updateRoute(ALIGNMENT_MAP);
+    } else if (type === 2) {
+      props.resetOkr();
+      history.push(USER_VIEW);
+      props.updateRoute(USER_VIEW);
+    }
   };
 
   return (
@@ -49,15 +60,15 @@ const OkrProgressView = (props) => {
       <Card className="people-node-card">
         <CardHeader
           avatar={
-            item.imagePath ? (
+            contributorDetails.imagePath ? (
               <Avatar
                 alignItems="flex-start"
                 aria-label="user-image"
-                src={item.imagePath}
+                src={contributorDetails.imagePath}
                 className="user-img"
               />
             ) : (
-              <Avatar>{getUserName(item)}</Avatar>
+              <Avatar>{getUserName(contributorDetails)}</Avatar>
             )
           }
           action={
@@ -65,7 +76,7 @@ const OkrProgressView = (props) => {
               <IconButton
                 aria-label="settings"
                 className="more-action-btn"
-                onClick={(e) => handleToggle(e, e.currentTarget, item)}
+                onClick={(e) => handleToggle(e, e.currentTarget)}
               >
                 <KebabIcon />
               </IconButton>
@@ -76,43 +87,46 @@ const OkrProgressView = (props) => {
                 open={open}
                 onClose={handleClose}
               >
-                <MenuItem
-                  onClick={(e) => handleMenuClick(e, "View Alignment Map")}
-                >
+                <MenuItem onClick={(e) => handleMenuClick(e, 1)}>
                   View Alignment Map
                 </MenuItem>
-                <MenuItem onClick={(e) => handleMenuClick(e, "View Profile")}>
+                <MenuItem onClick={(e) => handleMenuClick(e, 2)}>
                   View Profile
                 </MenuItem>
-                <MenuItem onClick={(e) => handleMenuClick(e, "Request 1:1")}>
+                <MenuItem onClick={(e) => handleMenuClick(e, 3)}>
                   Request 1:1
                 </MenuItem>
               </Menu>
             </Fragment>
           }
-          title={<Typography>{getFullName(item)}</Typography>}
+          title={<Typography>{getFullName(contributorDetails)}</Typography>}
           subheader={
             <Fragment>
-              <Typography variant="body2">{item.designation}</Typography>
-              <Typography variant="body2">{item.department}</Typography>
+              <Typography variant="body2">
+                {contributorDetails.designation}
+              </Typography>
+              <Typography variant="body2">
+                {contributorDetails.department}
+              </Typography>
             </Fragment>
           }
         />
         <CardContent>
           {isProgress ? (
             <OkrProgress
-              type="kr"
-              id={"19293"}
-              okr={{}}
-              value={score}
-              dueDate={dueDate}
+              type="okr"
+              id={contributorDetails.goalObjectiveId}
+              okr={contributorDetails}
+              value={contributorDetails.score}
+              dueDate={new Date("30/9/2020")}
             />
           ) : (
             ""
           )}
           <div className="people-okrs">
             {" "}
-            {item.objectiveCount} Objectives, {item.keyResultCount} Key Results{" "}
+            {contributorDetails.objectiveCount || 0} Objectives,{" "}
+            {contributorDetails.krCount || 0} Key Results{" "}
           </div>
         </CardContent>
       </Card>

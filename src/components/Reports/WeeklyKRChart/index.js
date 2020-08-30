@@ -4,7 +4,8 @@ import * as Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import KRContributor from "../KRContributor";
 
-const WeeklyKRChart = ({ getMostWeeklyKrReport, getUserDetails }) => {
+const WeeklyKRChart = (props) => {
+  const { getMostWeeklyKrReport, getUserDetails } = props;
   const [anchorEl, setAnchorEl] = useState(null);
   const [chartDetails, setChartDetails] = useState([]);
   const [apiDetails, setAPIDetails] = useState([]);
@@ -123,6 +124,7 @@ const WeeklyKRChart = ({ getMostWeeklyKrReport, getUserDetails }) => {
         onContributorNameClick={onContributorNameClick}
         handleClose={handleClose}
         isProgress={false}
+        {...props}
       />
     </Fragment>
   );
