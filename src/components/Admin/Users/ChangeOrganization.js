@@ -14,7 +14,7 @@ import { useSnackbar } from 'notistack';
 export const ChangeOrganization = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { 
-		changeUsersOrganization, organizationList, handleDrawerClose, checkedUserId
+		changeUsersOrganization, organizationList, handleDrawerClose, checkedUser
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -22,7 +22,9 @@ export const ChangeOrganization = (props) => {
 	
 	const staticData = {
 		newOrganisationId: 0,
-		employeeIds: checkedUserId
+		employeeIds: checkedUser.map((item) => {
+			return item.employeeId;
+		}),
 	};
 
 	const [formData, setFormData] = useState(staticData);

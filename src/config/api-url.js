@@ -27,7 +27,7 @@ export const EDIT_ROLES = `${UserManagement}/Role/EditRole`;
 export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
 export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
 export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermission`;
-export const LOCK_USER = `${UserManagement}/User/DeleteUser`;
+export const UNLOCK_USER = `${OkrManagement}/MyGoals/BulkUnlockApprove`;
 export const CHANGE_ROLE = `${UserManagement}/User/ChangeRole`;
 export const CHANGE_REPORTING = `${UserManagement}/User/ChangeUserReporting`;
 export const CHANGE_ORGANIZATION = `${UserManagement}/User/ChangeUserOrganisation`;
@@ -54,7 +54,7 @@ export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
 export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
-export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
+export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;

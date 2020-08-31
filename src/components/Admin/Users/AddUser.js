@@ -341,7 +341,7 @@ export const AddUser = (props) => {
 										</div>
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
-												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+												<InputLabel shrink htmlFor='ask-feedback-from'>
 													Reporting To
 												</InputLabel>
 												<GlobalSearch

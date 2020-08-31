@@ -24,7 +24,7 @@ export const deleteGoalsAPI = (data) => deleteRequest(`${ADD_GOALS}?${data}`, da
 export const deleteContributorAPI = (data) => deleteRequest(`${CONTRIBUTORS}?${data}`, data);
 
 export const updateKrProgressAPI = (data) => putRequest(`${UPDATE_KR_PROGRESS}`, data);
-export const unlockRequestAPI = (data) => getRequest(`${UNLOCK_REQUEST}?${data}`, data);
+export const unlockRequestAPI = (data) => postRequest(`${UNLOCK_REQUEST}`, data);
 export const getOkrStatusListApi = (data) => getRequest(`${OKR_STATUS}?${data}`, data);
 
 export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data}`, data);

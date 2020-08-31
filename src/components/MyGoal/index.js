@@ -327,7 +327,11 @@ export default function MyGoal(props) {
 					});
 				}
 			} else if (modalProps.unlockRequest) {
-				const data = `employeeId=${userDetail.employeeId}`;
+				const data = {
+					year: selectedYear,
+					cycle: cycleId,
+					employeeId: userDetail.employeeId,
+				};
 				try {
 					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
