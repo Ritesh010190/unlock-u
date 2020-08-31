@@ -702,13 +702,14 @@ export default function MyGoal(props) {
 													value={okr.score}
 													updateObjectiveSlider={updateObjectiveSlider}
 													dueDate={okr.dueDate}
+													currentUser={currentUser}
 													{...props}
 												/>
 											</div>
 											<div className='feedback-menu'>
 												<Feedback
 													type='okr'
-													id={okr.goalObjectiveId}
+													objId={okr.goalObjectiveId}
 													objective={okr}
 													{...props}
 													currentUser={currentUser}
@@ -752,12 +753,13 @@ export default function MyGoal(props) {
 															updateObjectiveSlider={updateObjectiveSlider}
 															{...props}
 															dueDate={item.dueDate}
+															currentUser={currentUser}
 														/>
 													</div>
 													<div className='feedback-menu'>
 														<Feedback
 															type='kr'
-															id={item.goalKeyId}
+															objId={item.goalKeyId}
 															objective={okr}
 															{...props}
 															currentUser={currentUser}

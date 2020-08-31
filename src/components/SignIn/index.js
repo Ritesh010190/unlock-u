@@ -26,6 +26,7 @@ class SignIn extends Component {
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (userDetail) {
 			if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
+				setLocalStorageItem('scale', 1);
 				setLocalStorageItem('LoginAs', 'admin');
 				this.props.history.push('/organization');
 			} else {
@@ -38,6 +39,7 @@ class SignIn extends Component {
 	componentDidUpdate(prevProps) {
 		if (this.props.pending !== prevProps.pending) {
 			if (this.props.signInStatus === 200) {
+				setLocalStorageItem('scale', 1);
 				localStorage.setItem('signInStatus', this.props.signInStatus);
 				localStorage.setItem('userDetail', JSON.stringify(this.props.entity));
 				localStorage.setItem('tokenId', JSON.stringify(this.props.entity.tokenId));
