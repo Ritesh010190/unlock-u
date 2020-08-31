@@ -1,42 +1,60 @@
 import React, { Fragment, useState } from 'react';
 import '../../../styles/login.scss';
 import '../../SignIn/style.scss';
-import {
-	Typography,
-	FormControl,
-	Input,
-	InputAdornment,
-	IconButton,
-	FormGroup,
-	FormControlLabel,
-	Checkbox,
-	Button,
-	FormHelperText,
-} from '@material-ui/core';
+import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
-import UserIcon from '../../../images/user-icon2.svg';
-import GreenDelete from '../../../images/green-delete.svg';
-import GreenThumbsUp from '../../../images/green-thumbs-up.svg';
-import RecoverImg from '../../../images/recover-pass-img.svg';
+import VisibilityOff from '../../../images/hide-password-icon.svg';
+import Visibility from '../../../images/visible-password.svg';
 import { Link } from 'react-router-dom';
+import CatWalkImage from '../../../images/login5_catwalk.svg';
 
 export default function ResetPassword(props) {
+	// const handleChange = (prop) => (event) => {
+	// 	setformData({ ...formData, [prop]: event.target.value });
+	// };
+
+	const handleClickShowPassword = () => {
+		setFormData({ ...formData, showPassword: !formData.showPassword });
+	};
+	const handleClickShowRePassword = () => {
+		setFormData({ ...formData, showRePassword: !formData.showRePassword });
+	};
+
+	const handleMouseDownPassword = (event) => {
+		event.preventDefault();
+	};
+	const handleMouseDownRePassword = (event) => {
+		event.preventDefault();
+	};
 	const [loader, setLoader] = useState('false');
 	const [formData, setFormData] = React.useState({
-		userName: '',
+		password: '',
+		rePassword: '',
+		showPassword: false,
+		showRePassword: false,
 		formValid: false,
-		isEmailValid: false,
+		isPasswordValid: false,
+		isRePasswordValid: false,
 		messageList: {},
 	});
 	const handleChange = (prop) => (event) => {
+		console.log(prop, event);
 		const value = event.target.value;
-		if (prop === 'userName') {
-			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
+		if ((prop = 'password')) {
+			let psdValid = value.length > 3 ? true : false;
 			setFormData({
 				...formData,
-				userName: value.trim(),
-				isEmailValid: emlValid,
-				formValid: value.trim() && emlValid,
+				password: value.trim(),
+				isPasswordValid: psdValid,
+				formValid: value.trim() && psdValid,
+			});
+		} else if ((prop = 'repassword')) {
+			let psdValid = value.length > 3 ? true : false;
+			setFormData({
+				...formData,
+				repassword: value.trim(),
+				isPasswordValid: psdValid,
+				formValid: value.trim() && psdValid,
 			});
 		} else {
 			setFormData({ ...formData, [prop]: event.target.value });
@@ -61,46 +79,62 @@ export default function ResetPassword(props) {
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
-							<img src={RecoverImg} className='img1' alt='' />
+							<img src={CatWalkImage} className='img1' alt='' />
 						</div>
 					</div>
 					<div className='inner login-screen'>
-						<div className='login-inner-wrapper '>
+						<div className='login-inner-wrapper reset-inner-form'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>Reset your password</Typography>
-							<Typography>
-								Please enter your email address and we'll send you a reset link in your registerd email id
-							</Typography>
-							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl>
+							<Typography variant='h5'>Create password</Typography>
+							<Typography>Please enter a new password. </Typography>
+							<form className='login-inner-form reset-form'>
+								<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
 									<Input
-										id='input-with-icon-adornment'
-										placeholder='Email Id'
-										value={formData.userName}
-										onChange={handleChange('userName')}
+										id='standard-adornment-password'
+										type={formData.showPassword ? 'text' : 'password'}
+										value={formData.password}
+										onChange={handleChange('password')}
+										placeholder='Password'
+										className='password'
 										endAdornment={
 											<InputAdornment position='end'>
-												<img src={UserIcon} alt='' />
+												<IconButton
+													aria-label='toggle password visibility'
+													onClick={handleClickShowPassword}
+													onMouseDown={handleMouseDownPassword}
+												>
+													{formData.showPassword ? <img src={Visibility} alt='' /> : <img src={VisibilityOff} alt='' />}
+												</IconButton>
 											</InputAdornment>
 										}
 									/>
-									{formData.userName && !formData.isEmailValid && (
-										<FormHelperText>{`Email is not valid`}</FormHelperText>
-									)}
-									{formData.username && formData.isEmailValid && formData.messageList.userName && (
-										<FormHelperText>{formData.messageList.userName}</FormHelperText>
-									)}
+								</FormControl>
+								<FormControl variant='outlined' style={{ width: '100%' }} className='repass-txtbox'>
+									<Input
+										id='standard-adornment-retype-password'
+										type={formData.showRePassword ? 'text' : 'password'}
+										value={formData.repassword}
+										onChange={handleChange('repassword')}
+										placeholder='Retype Password'
+										className='reset-pass'
+										endAdornment={
+											<InputAdornment position='end'>
+												<IconButton
+													aria-label='toggle password visibility'
+													onClick={handleClickShowRePassword}
+													onMouseDown={handleMouseDownRePassword}
+												>
+													{formData.rePassword ? <img src={Visibility} alt='' /> : <img src={VisibilityOff} alt='' />}
+												</IconButton>
+											</InputAdornment>
+										}
+									/>
 								</FormControl>
 
 								<Button className='btn1 login-btn' disabled={!formData.formValid}>
-									Send
+									Create
 								</Button>
 							</form>
-							<div className='signup-content reset-link'>
-								<Typography>
-									Or Back to <Link to='/login'>Login</Link>{' '}
-								</Typography>
-							</div>
 
 							<div className='footer-content'>
 								&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
