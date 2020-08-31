@@ -60,7 +60,7 @@ const MyNode = ({
 				firstName: nodeData.firstName,
 				lastName: nodeData.lastName,
 			};
-		} else if (type === 'kr') {
+		} else if (type === 'kr' && okr) {
 			currentUserObjective = {
 				employeeId: okr.employeeId,
 				firstName: okr.firstName,

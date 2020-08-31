@@ -242,7 +242,10 @@ export function find(array, name) {
 }
 
 const nestedFind = (pred) => (xs) =>
-	xs.reduce((res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.children || [])), undefined);
+	xs.reduce(
+		(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x.children ? x.children : [])),
+		undefined
+	);
 
 export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
 

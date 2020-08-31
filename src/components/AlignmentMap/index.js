@@ -140,7 +140,7 @@ export default function AlignmentMap(props) {
 
 	/** find by id */
 	const getObjectiveByObjectiveId = (id) => {
-		const result = findById(id)(alignResult.myGoalOkrResponses);
+		const result = findById(id)(data);
 		return result;
 	};
 
@@ -190,7 +190,6 @@ export default function AlignmentMap(props) {
 
 	const getChildOrParent = async (item, type, isExpand) => {
 		setChecked({ isOpen: false, nodeData: {} });
-		console.log(item);
 		removeLocalStorageItem('originalData');
 		if (!isExpand) {
 			// item.children = [];
@@ -366,12 +365,9 @@ export default function AlignmentMap(props) {
 				return item;
 			});
 
-			console.log(updated, '============', obj);
 			const elements = updated.find(
 				(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
 			);
-
-			console.log(elements);
 
 			if (elements && elements.parent) {
 				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
