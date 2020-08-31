@@ -242,7 +242,7 @@ export function find(array, name) {
 }
 
 export const scaleBasedOnWindow = (elm, dScale = 1, fit = false) => {
-	let scale = getLocalStorageItem('scale') / 2;
+	let scale = getLocalStorageItem('scale');
 	setLocalStorageItem('scale', scale);
 
 	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, 0)';

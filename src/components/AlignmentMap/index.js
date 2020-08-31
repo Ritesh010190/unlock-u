@@ -194,8 +194,8 @@ export default function AlignmentMap(props) {
 			}
 			const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
 			const response = await getAlignmentObjectivesList(param, type);
-			if (item.relationship === '000') {
-				item.rootNode = objId;
+			if (item.relationship === '000' || item.employeeId === userDetail.employeeId) {
+				item.rootNode = item.goalObjectiveId;
 			}
 			if (response.data && response.data.entity) {
 				const list = response.data.entity.map((ele) => {
@@ -338,15 +338,20 @@ export default function AlignmentMap(props) {
 			const updated = dataForKeyResult.map(function iter(item) {
 				if (item.goalObjectiveId === obj.goalObjectiveId) {
 					item.showKr = true;
+					delete item['okr'];
 					item.children = item.myGoalsDetails.map((keys) => {
 						keys.type = 'kr';
 						keys.dueCycle = obj.dueCycle;
 						keys.isCurrent = obj.isCurrent;
-						keys.okr = { goalObjectiveId: obj.goalObjectiveId };
+						keys.okr = {
+							goalObjectiveId: obj.goalObjectiveId,
+							myGoalsDetails: item.myGoalsDetails,
+							contributors: item.contributors,
+						};
 						return keys;
 					});
 				} else {
-					if (item.showKr) {
+					if (item.showKr || (item.children && item.children.findIndex((el) => el.goalKeyId) > -1)) {
 						item.showKr = false;
 						item.children = [];
 					}
@@ -358,17 +363,19 @@ export default function AlignmentMap(props) {
 
 			console.log(updated, '============', obj);
 			const elements = updated.find(
-				(item) => item.importedId === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
+				(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
 			);
 
 			console.log(elements);
 
 			if (elements && elements.parent) {
 				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
-				elements.parent = elements.parent.slice(index);
-				elements.hideItem = true;
-				elements.children = [];
-				setData([elements]);
+				if (index > -1) {
+					elements.parent = elements.parent.slice(index);
+					elements.hideItem = true;
+					elements.children = [];
+					setData([elements]);
+				}
 			} else {
 				setData(updated);
 			}

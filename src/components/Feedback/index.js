@@ -31,7 +31,7 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, id, objective, isLocked, alignment } = props;
+	const { currentUser, userDetail, type, objId, objective, isLocked, alignment } = props;
 
 	return (
 		<Fragment>
@@ -52,7 +52,7 @@ const FeedbackMenu = (props) => {
 									{isModulePermission(1, 'MyGoal', 'Edit Objective') && !currentUser && type === 'okr' && !isLocked && (
 										<MenuItem
 											key={`menu_1}`}
-											onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, id)}
+											onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, objId)}
 										>
 											Edit Objective
 										</MenuItem>
@@ -60,30 +60,30 @@ const FeedbackMenu = (props) => {
 									{isModulePermission(1, 'MyGoal', 'Create KR') && !currentUser && type === 'okr' && !isLocked && (
 										<MenuItem
 											key={`menu_2}`}
-											onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, id)}
+											onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, objId)}
 										>
 											Add Key Result
 										</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'Edit KR') && !currentUser && type === 'kr' && !isLocked && (
-										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, id)}>
+										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, objId)}>
 											Edit Key Result
 										</MenuItem>
 									)}
 									{!currentUser && !isLocked && (
-										<MenuItem onClick={() => props.handleDeleteObjective(id, type, objective)}>Delete</MenuItem>
+										<MenuItem onClick={() => props.handleDeleteObjective(objId, type, objective)}>Delete</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 									!currentUser &&
 									!isLocked &&
 									type === 'kr' ? (
-										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, id)}>
+										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, objId)}>
 											Assign to
 										</MenuItem>
 									) : (
 										!currentUser &&
 										!isLocked && (
-											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, id)}>
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, objId)}>
 												Assign to
 											</MenuItem>
 										)
@@ -106,7 +106,9 @@ const FeedbackMenu = (props) => {
 										isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') &&
 										currentUser &&
 										userDetail.employeeId !== currentUser.employeeId && (
-											<MenuItem onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, id, objective, currentUser)}>
+											<MenuItem
+												onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, objId, objective, currentUser)}
+											>
 												Request 1:1
 											</MenuItem>
 										)

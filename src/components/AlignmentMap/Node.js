@@ -54,7 +54,7 @@ const MyNode = ({
 					<div className='feedback-menu'>
 						<Feedback
 							type={type}
-							id={type === 'kr' ? nodeData.goalKeyId : nodeData.goalObjectiveId}
+							objId={type === 'kr' ? nodeData.goalKeyId : nodeData.goalObjectiveId}
 							objective={type === 'kr' ? nodeData.okr : nodeData}
 							currentUser={currentUserObjective}
 							userDetail={userDetail}

@@ -40,7 +40,7 @@ export default function KeyCards({
 									<div className='feedback-menu'>
 										<Feedback
 											type='kr'
-											id={keys.goalKeyId}
+											objId={keys.goalKeyId}
 											objective={nodeData}
 											currentUser={currentUserObjective}
 											userDetail={userDetail}

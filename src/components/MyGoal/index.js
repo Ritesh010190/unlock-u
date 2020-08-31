@@ -705,7 +705,7 @@ export default function MyGoal(props) {
 											<div className='feedback-menu'>
 												<Feedback
 													type='okr'
-													id={okr.goalObjectiveId}
+													objId={okr.goalObjectiveId}
 													objective={okr}
 													{...props}
 													currentUser={currentUser}
@@ -755,7 +755,7 @@ export default function MyGoal(props) {
 													<div className='feedback-menu'>
 														<Feedback
 															type='kr'
-															id={item.goalKeyId}
+															objId={item.goalKeyId}
 															objective={okr}
 															{...props}
 															currentUser={currentUser}
