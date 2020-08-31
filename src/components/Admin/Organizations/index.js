@@ -33,16 +33,16 @@ export default function Organizations(props) {
 			}
 		});
 	};
-		/*===== fetch Designation =========*/
-		const [designationList, setDesignationList] = useState(['']);
-		const fetchDesignation = async (e) => {
-			const { target } = e;
-			let resp = await props.getDesignation(`designation=${target.value}`);
-			if (resp.data.status === 200) {
-				setDesignationList(resp.data.entityList);
-			}
+	/*===== fetch Designation =========*/
+	const [designationList, setDesignationList] = useState(['']);
+	const fetchDesignation = async (e) => {
+		const { target } = e;
+		let resp = await props.getDesignation(`designation=${target.value}`);
+		if (resp.data.status === 200) {
+			setDesignationList(resp.data.entityList);
 		}
-		/*===== fetch Designation End ======*/
+	};
+	/*===== fetch Designation End ======*/
 	/* ==== Add Users ==== */
 
 	return (

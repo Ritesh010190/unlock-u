@@ -54,7 +54,7 @@ export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
 export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
-export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
+export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;

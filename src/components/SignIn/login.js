@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import '../../styles/login.scss';
-import { Typography, FormControl, Input, InputAdornment, IconButton, FormGroup, FormControlLabel, Checkbox, Button } from '@material-ui/core';
+import { Typography, FormControl, Input, InputAdornment, IconButton, FormGroup, 
+    FormControlLabel, Checkbox, Button, FormHelperText } from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
 import UserIcon from '../../images/user-icon2.svg';
@@ -15,29 +16,104 @@ import BlueDelete from '../../images/blue-delete.svg';
 import BlueTick from '../../images/blue-tick-icon.svg';
 import GreenDelete from '../../images/green-delete.svg';
 import GreenThumbsUp from '../../images/green-thumbs-up.svg';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
-
-
-function Login() {
+export default function Login(props) {
     // const classes = useStyles();
-    const [values, setValues] = React.useState({
-        amount: '',
+    const [loader, setLoader] = useState('false');
+    const [formData, setFormData] = React.useState({
+        userName: '',
         password: '',
-        weight: '',
-        weightRange: '',
         showPassword: false,
-      });
-      const handleChange = (prop) => (event) => {
-        setValues({ ...values, [prop]: event.target.value });
-      };
-    
-      const handleClickShowPassword = () => {
-        setValues({ ...values, showPassword: !values.showPassword });
-      };
-    
-      const handleMouseDownPassword = (event) => {
+        formValid: false,
+        isEmailValid: false,
+        isPasswordValid: false,
+        messageList: {}
+    });
+
+    const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+    if (userDetail) {
+        if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
+            setLocalStorageItem('LoginAs', 'admin');
+            props.history.push('/organization');
+        } else {
+            setLocalStorageItem('LoginAs', 'user');
+            props.history.push('/unlock-me');
+        }
+    }
+        
+    const handleChange = (prop) => (event) => {
+        const value = event.target.value;
+        if (prop === "userName") {
+            let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
+            let psdValid = formData.password.length > 3 ? true : false;
+            setFormData({ ...formData,
+                userName: value.trim(),
+                isEmailValid: emlValid,
+                isPasswordValid: psdValid,
+                formValid: value.trim() && formData.password.trim() && emlValid && psdValid,
+            });
+        } else if (prop = 'password') {
+            let emlValid = formData.userName.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
+            let psdValid = value.length > 3 ? true : false;
+            setFormData({ ...formData,
+                password: value.trim(),
+                isEmailValid: emlValid,
+                isPasswordValid: psdValid,
+                formValid: formData.userName.trim() && value.trim() && emlValid && psdValid,
+            });
+        } else {
+            setFormData({ ...formData, [prop]: event.target.value });
+        }
+    };
+
+    const handleClickShowPassword = () => {
+        setFormData({ ...formData, showPassword: !formData.showPassword });
+    };
+
+    const handleMouseDownPassword = (event) => {
         event.preventDefault();
-      };
+    };
+
+    useEffect(() => {
+        if (props.signInStatus === 200) {
+            localStorage.setItem('signInStatus', props.signInStatus);
+            localStorage.setItem('userDetail', JSON.stringify(props.entity));
+            localStorage.setItem('tokenId', JSON.stringify(props.entity.tokenId));
+            localStorage.setItem('isAbleToDesign', false);
+
+            if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
+                setLocalStorageItem('LoginAs', 'admin');
+                props.history.push('/organization');
+            } else {
+                setLocalStorageItem('LoginAs', 'user');
+                props.history.push('/unlock-me');
+            }
+            window.location.reload();
+            setLoader(false);
+        } else if (props.signInStatus === 400) {
+            setFormData({ ...formData,
+                messageList: {
+                    userName: props.messageList.userName,
+                    password: props.messageList.password,
+                },
+            });
+            setLoader(false);
+        }
+        
+    }, [props.signInStatus])
+    const submitForm = (e) => {
+		e.preventDefault();
+		setLoader(true);
+        if (formData.formValid){
+            const data = {
+                userName: formData.userName,
+                password: formData.password,
+            };
+            props.sigInAction(data);
+        }
+    };
+    
 
     return (
         <div className='login-screen'>
@@ -51,22 +127,31 @@ function Login() {
                     <img src={Logo} className='logo' />
                     <Typography variant='h5'>Welcome</Typography>
                     <Typography>Praesent odio orci morbi massa</Typography>
-                    <form className='login-inner-form'>
+                    <form className='login-inner-form' onSubmit={submitForm}>
                         <FormControl >
                             <Input
-                            id="input-with-icon-adornment" className='error'
+                                id="input-with-icon-adornment" className='error'
+                                value={formData.userName}
+                                onChange={handleChange('userName')}
                             endAdornment={
                                 <InputAdornment position="end">
                                 <img src={UserIcon} />
                                 </InputAdornment>
                             }
                             />
+
+                            {formData.userName && !formData.isEmailValid && 
+                                <FormHelperText>{`Email is not valid`}</FormHelperText>
+                            }
+							{formData.username && formData.isEmailValid && formData.messageList.userName && (
+								<FormHelperText>{formData.messageList.userName}</FormHelperText>
+							)}
                         </FormControl>
                         <FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
                             <Input
                                 id="standard-adornment-password"
-                                type={values.showPassword ? 'text' : 'password'}
-                                value={values.password}
+                                type={formData.showPassword ? 'text' : 'password'}
+                                value={formData.password}
                                 onChange={handleChange('password')}
                                 endAdornment={
                                 <InputAdornment position="end">
@@ -75,11 +160,17 @@ function Login() {
                                     onClick={handleClickShowPassword}
                                     onMouseDown={handleMouseDownPassword}
                                     >
-                                    {values.showPassword ? <img src={Visibility} /> : <img src={VisibilityOff} />}
+                                    {formData.showPassword ? <img src={Visibility} /> : <img src={VisibilityOff} />}
                                     </IconButton>
                                 </InputAdornment>
                                 }
                             />
+                            {formData.password && !formData.isPasswordValid && (
+                                <FormHelperText>{`Password is not valid`}</FormHelperText>
+							)}
+							{formData.password && !formData.isPasswordValid && formData.messageList.password && (
+								<FormHelperText>{formData.messageList.password}</FormHelperText>
+							)}
 						</FormControl>
                         <FormControlLabel
                             value="remember_me"
@@ -89,7 +180,9 @@ function Login() {
                             className='rememberMe_box'
                             />
                         
-                        <Button className='btn1 login-btn'>Log In</Button>
+                        <Button type="submit" 
+                            disabled={!formData.formValid}
+                            className='btn1 login-btn'>Log In</Button>
                     </form>
                     <div className='forget-pass'>
                         <Link>Forget Password?</Link>
@@ -124,5 +217,3 @@ function Login() {
         </div>
     )
 }
-
-export default Login
