@@ -250,7 +250,11 @@ const nestedFind = (pred) => (xs) =>
 export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
 
 export const scaleBasedOnWindow = (elm) => {
-	let scale = getLocalStorageItem('scale');
+	const xFactor = elm.clientWidth / elm.scrollWidth;
+	const yFactor = elm.clientHeight / elm.scrollHeight;
+	const zoomFactor = xFactor < yFactor ? xFactor : yFactor;
+	console.log(zoomFactor, xFactor, yFactor);
+	let scale = 0.6 * zoomFactor;
 	setLocalStorageItem('scale', scale);
 
 	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, 0)';
