@@ -18,7 +18,10 @@ const mapStateToProps = (state) => {
 const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
-			sigInAction, updateRoute, showLoader, updatePage
+			sigInAction,
+			updateRoute,
+			showLoader,
+			updatePage,
 		},
 		dispatch
 	);
