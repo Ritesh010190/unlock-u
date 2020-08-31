@@ -38,15 +38,37 @@ const MyNode = ({
 	...props
 }) => {
 	let currentUserObjective = currentUser;
-	if (!nodeData.isCurrent) {
-		currentUserObjective = {
-			employeeId: nodeData.employeeId,
-			firstName: nodeData.firstName,
-			lastName: nodeData.lastName,
-		};
+	const { type } = nodeData;
+	const { getObjectiveByObjectiveId } = props;
+	let okr;
+
+	const getObjectives = (id) => {
+		const getData = getObjectiveByObjectiveId(id);
+		if (getData) {
+			return getData;
+		}
+	};
+
+	if (type === 'kr') {
+		okr = getObjectives(nodeData.objectiveId);
 	}
 
-	const { type } = nodeData;
+	if (!nodeData.isCurrent) {
+		if (type === 'okr') {
+			currentUserObjective = {
+				employeeId: nodeData.employeeId,
+				firstName: nodeData.firstName,
+				lastName: nodeData.lastName,
+			};
+		} else if (type === 'kr') {
+			currentUserObjective = {
+				employeeId: okr.employeeId,
+				firstName: okr.firstName,
+				lastName: okr.lastName,
+			};
+		}
+	}
+
 	return (
 		<Card className={type === 'kr' ? 'kr-list alignment-node-card' : 'alignment-node-card'}>
 			<CardHeader
@@ -55,7 +77,7 @@ const MyNode = ({
 						<Feedback
 							type={type}
 							objId={type === 'kr' ? nodeData.goalKeyId : nodeData.goalObjectiveId}
-							objective={type === 'kr' ? nodeData.okr : nodeData}
+							objective={type === 'kr' ? okr : nodeData}
 							currentUser={currentUserObjective}
 							userDetail={userDetail}
 							isLocked={alignResult.isLocked}
@@ -149,7 +171,7 @@ const MyNode = ({
 							type={type}
 							id={nodeData.goalKeyId}
 							goalKeyId={nodeData.goalKeyId}
-							okr={nodeData.okr}
+							okr={okr}
 							value={nodeData.score}
 							dueDate={nodeData.dueDate}
 							updateObjectiveSlider={updateObjectiveSlider}

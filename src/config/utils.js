@@ -241,7 +241,12 @@ export function find(array, name) {
 	return result;
 }
 
-export const scaleBasedOnWindow = (elm, dScale = 1, fit = false) => {
+const nestedFind = (pred) => (xs) =>
+	xs.reduce((res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.children || [])), undefined);
+
+export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
+
+export const scaleBasedOnWindow = (elm) => {
 	let scale = getLocalStorageItem('scale');
 	setLocalStorageItem('scale', scale);
 

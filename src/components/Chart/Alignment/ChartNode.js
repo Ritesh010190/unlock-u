@@ -130,7 +130,7 @@ const ChartNode = ({
 	const clickHandler = (e, item) => {
 		if (item.type !== 'kr') {
 			const actionNode = e.target.closest('li');
-			let node = actionNode.parentNode;
+			let node = actionNode?.parentNode;
 			if (node && actionNode.firstChild.classList) {
 				actionNode.firstChild.classList.add('highlight-node');
 				while (node.closest('li')) {

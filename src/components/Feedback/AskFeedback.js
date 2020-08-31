@@ -31,7 +31,6 @@ export default function AskFeedback(props) {
 		giveFeedbackStatus,
 		feedbackOneOnOneStatus,
 	} = props;
-	console.log(objId);
 	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId } = objective || {
 		feedbackOnTypeId: 0,
 		objectiveName: '',

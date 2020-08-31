@@ -3,7 +3,7 @@ import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button, Tooltip } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, scaleBasedOnWindow } from '../../config/utils';
+import { getQuarterStartEnd, scaleBasedOnWindow, findById } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
 import Chart from '../Chart/Alignment/';
@@ -29,6 +29,7 @@ export default function AlignmentMap(props) {
 		resetOkr,
 		getOkrStatusList,
 		alignStatus,
+		updateStatus,
 	} = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -57,6 +58,7 @@ export default function AlignmentMap(props) {
 			try {
 				resetFeedback();
 				resetOkr();
+				updateStatus();
 			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
@@ -132,8 +134,15 @@ export default function AlignmentMap(props) {
 		}
 		return () => {
 			resetAlignment();
+			updateStatus();
 		};
 	}, [history.location]);
+
+	/** find by id */
+	const getObjectiveByObjectiveId = (id) => {
+		const result = findById(id)(alignResult.myGoalOkrResponses);
+		return result;
+	};
 
 	useEffect(() => {
 		const { state } = history?.location;
@@ -338,16 +347,12 @@ export default function AlignmentMap(props) {
 			const updated = dataForKeyResult.map(function iter(item) {
 				if (item.goalObjectiveId === obj.goalObjectiveId) {
 					item.showKr = true;
-					delete item['okr'];
-					item.children = item.myGoalsDetails.map((keys) => {
+					item.children = [...item.myGoalsDetails].map((keys) => {
 						keys.type = 'kr';
 						keys.dueCycle = obj.dueCycle;
 						keys.isCurrent = obj.isCurrent;
-						keys.okr = {
-							goalObjectiveId: obj.goalObjectiveId,
-							myGoalsDetails: item.myGoalsDetails,
-							contributors: item.contributors,
-						};
+						keys.objectiveId = obj.goalObjectiveId;
+
 						return keys;
 					});
 				} else {
@@ -478,6 +483,7 @@ export default function AlignmentMap(props) {
 							handleChange={handleChange}
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
+							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
 						/>
 					</Fragment>
 				) : (
