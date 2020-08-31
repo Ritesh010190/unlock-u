@@ -12,9 +12,17 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
+import Reports from '../containers/Reports';
+import RecoverPassword from '../components/SignIn/RecoverPassword';
+import LoginError from '../components/SignIn/LoginError';
+import Login from '../components/SignIn/login';
+import CreatePassword from '../components/SignIn/CreatePassword';
+import CustomDomain from './../components/SignIn/CustomDomain';
+import CustomDomainLogin from '../components/SignIn/CustomDomainLogin';
+import CreatePasswordError from '../components/SignIn/CreatePasswordError';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -102,6 +110,14 @@ export default function AppRoutes(props) {
 			<Route path='/' exact component={SignInComponent} />
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/unauthorized' exact />
+			<Route path="/login" component={Login}/>
+			<Route path="/login-error" component={LoginError}/>
+			<Route path="/recover-password" component={RecoverPassword}/>
+			<Route path="/create-password" component={CreatePassword}/>
+			<Route path="/custom-domain" component={CustomDomain}/>
+			<Route path="/custom-domain-login" component={CustomDomainLogin}/>
+			<Route path="/create-password-error" component={CreatePasswordError}/>
+			
 			<RenderRoute>
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
@@ -111,6 +127,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/roles' exact component={Roles} />
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
+				<PrivateRoute path={INSIGHT} exact component={Reports} />
 			</RenderRoute>
 		</Switch>
 	);
