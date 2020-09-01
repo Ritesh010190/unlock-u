@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { getLocalStorageItem } from '../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -241,8 +241,23 @@ export function find(array, name) {
 	return result;
 }
 
-export const scaleBasedOnWindow = (elm, scale = 0.5, fit = false) => {
-	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, 0)';
+const nestedFind = (pred) => (xs) =>
+	xs.reduce(
+		(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x.children ? x.children : [])),
+		undefined
+	);
+
+export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
+
+export const scaleBasedOnWindow = (elm) => {
+	const xFactor = elm.clientWidth / elm.scrollWidth;
+	const yFactor = elm.clientHeight / elm.scrollHeight;
+	const zoomFactor = xFactor < yFactor ? xFactor : yFactor;
+	console.log(zoomFactor, xFactor, yFactor);
+	let scale = 0.6 * zoomFactor;
+	setLocalStorageItem('scale', scale);
+
+	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, -200)';
 };
 
 export const isCurrentCycle = () => {

@@ -57,6 +57,8 @@ export const BulkUserUpload = (props) => {
         } else {
             setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
         }
+
+        setErrorLogMessage([]);
     };
 
     /*==== Delete Popup ======*/
@@ -146,8 +148,8 @@ export const BulkUserUpload = (props) => {
                                     <img src={UploadIcon} className="upload-img" />
                                     <Typography variant='h4'>
                                         <Link href="#" onClick={preventDefault}>
-                                            Browse files
-                                            </Link>
+                                            Browse file
+                                        </Link>
                                     </Typography>
                                 </div>
                             </div>
@@ -158,7 +160,7 @@ export const BulkUserUpload = (props) => {
                                         <JsonToExcel
                                             data={errorLogMessage}
                                             className='error-log-btn'
-                                            filename='BultUploadErrors'
+                                            filename='BulkUploadErrors'
                                             fields={{
                                                 "Key": "S. No.",
                                                 "Value": "Errors",
