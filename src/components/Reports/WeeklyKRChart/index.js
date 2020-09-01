@@ -101,6 +101,18 @@ const WeeklyKRChart = (props) => {
 			{
 				name: '',
 				data: chartDetails,
+				color: {
+					linearGradient: {
+						x1: 0,
+						x2: 0,
+						y1: 0,
+						y2: 1,
+					},
+					stops: [
+						[0, '#1D6CB5'],
+						[1, '#39A3FA'],
+					],
+				},
 			},
 		],
 	};

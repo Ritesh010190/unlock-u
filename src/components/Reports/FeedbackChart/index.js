@@ -35,6 +35,7 @@ const FeedbackChart = (props) => {
 		plotOptions: {
 			column: {
 				stacking: 'normal',
+				pointPadding: 0.3,
 			},
 			series: {
 				cursor: 'pointer',
@@ -49,34 +50,19 @@ const FeedbackChart = (props) => {
 		},
 		series: [
 			{
-				name: 'Team',
-				data: [5, 3, 4, 7, 2, 8],
-				stack: 'male',
-			},
-			{
-				name: 'Team',
-				data: [5, 3, 4, 7, 2, 8],
-				stack: 'male',
-			},
-			{
-				name: 'Organization',
-				data: [3, 4, 4, 2, 5, 9],
-				stack: 'male',
-			},
-			{
-				name: 'Shared',
-				data: [2, 5, 6, 2, 1, 10],
-				stack: 'female',
+				name: '1 on 1 Requested',
+				data: [3, 0, 4, 4, 3, 14],
+				color: '#FF9401',
 			},
 			{
 				name: 'Requested',
 				data: [3, 0, 4, 4, 3, 11],
-				stack: 'female',
+				color: '#39A3FA',
 			},
 			{
-				name: '1 on 1 Requested',
-				data: [3, 0, 4, 4, 3, 14],
-				stack: 'female',
+				name: 'Shared',
+				data: [2, 5, 6, 2, 1, 10],
+				color: '#CB00FF',
 			},
 		],
 	};
