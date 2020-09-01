@@ -29,7 +29,7 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 const KRContributor = (props) => {
-	const { contributorList, anchorEl, onContributorNameClick, handleClose, dueDate, score, isProgress } = props;
+	const { contributorList, anchorEl, onContributorNameClick, handleClose, dueDate, score, isProgress, objectiveName, keyDescription } = props;
 	const classes = useStyles();
 	const history = useHistory();
 
@@ -70,10 +70,10 @@ const KRContributor = (props) => {
 				<Box className={classes.paperMain}>
 					<Box p={1}>
 						<Typography color='secondary' variant='body2'>
-							Ensure brand promises are woven into as..
+							{objectiveName || ''}
 						</Typography>
 						<Typography color='primary' variant='body1'>
-							Find-tune and roll out the customer service program with Marketing and Sales teams
+							{keyDescription || ''}
 						</Typography>
 					</Box>
 					<Divider component='div' />

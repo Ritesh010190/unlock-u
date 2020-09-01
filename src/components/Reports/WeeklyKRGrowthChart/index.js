@@ -5,53 +5,95 @@ import HighchartsReact from 'highcharts-react-official';
 import KRContributor from '../KRContributor';
 
 const WeeklyKRGrowthChart = (props) => {
-	const { getWeeklyKrGrowthReport, getUserDetails } = props;
+	const { getWeeklyKrGrowthReport, getUserDetails, KRWeek } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [chartDetails, setChartDetails] = useState([]);
-	const [apiDetails, setAPIDetails] = useState([]);
-
+	const [apiDetails, setAPIDetails] = useState(null);
+	const [chartCategories, setChartCategories] = useState();
+	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
+	const colors = ['rgba(255, 16, 202, 0.5)', 'rgba(105, 217, 180, 0.5)', 'rgba(255, 164, 80, 0.5)', '#39A3FA', 'rgba(255, 99, 127, 0.5)', 'rgba(149, 147, 255, 0.5)'];
 	useEffect(() => {
 		getWeeklyKrReportDetails();
 	}, []);
 
+	const getKrsData = (details) => {
+		let data = details;
+		if(KRWeek !== 0){
+			data = data.slice(0, KRWeek);
+		}
+		return data && data.length > 0 ? data.slice().map(kr => ({y: kr.progress, custom: kr})) : [];
+	}
 	const getWeeklyKrReportDetails = async () => {
 		const weeklyKrReportData = await getWeeklyKrGrowthReport(getUserDetails());
-		if (weeklyKrReportData && weeklyKrReportData.data && weeklyKrReportData.data.entityList) {
-			const details = weeklyKrReportData.data.entityList;
-			console.log(details);
-			// const ChartData =
-			// 	details &&
-			// 	details.length &&
-			// 	details.map((item, index) => ({
-			// 		x: index,
-			// 		y: item.krUpdate,
-			// 		name: item.goalKeyId,
-			// 		id: item.goalKeyId,
-			// 	}));
-			// setAPIDetails(details);
-			// setChartDetails(ChartData);
+		if (weeklyKrReportData && weeklyKrReportData.data && weeklyKrReportData.data.entity) {
+			const details = weeklyKrReportData.data.entity;
+			const keys = details && typeof details === 'object' ? Object.keys(details) : [];
+			let chartSeries = [];			
+			if(cycleDuration === 'Quarterly') {
+				const weekKeys = keys.filter(item => item.includes('weeK'));
+				setChartCategories(
+					weekKeys && weekKeys.length > 0
+					? weekKeys.map((item) => `Week${item.split("weeK").join(" ")}`)
+					: []
+				);
+				chartSeries = weekKeys && weekKeys.length > 0 ? weekKeys.map((item, index) => {
+					return {
+						name: `Week${item.split("weeK").join(" ")}`,
+						// color: colors[index],
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: getKrsData(details[item])
+					};
+				}) : [];
+			} else if(cycleDuration === 'Half Yearly') {
+				//
+			} else if(cycleDuration === 'Yearly') {
+				const weekKeys = keys.filter(item => item.includes('month'));
+				setChartCategories(
+					weekKeys && weekKeys.length > 0
+					? weekKeys.map((item) => `Month${item.split("month").join(" ")}`)
+					: []
+				);
+				chartSeries = weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => {
+					return {
+						name: `Month${item.split("month").join(" ")}`,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: getKrsData(details[item])
+					};
+				}) : [];
+			} else if(cycleDuration === '3 Yearly') {
+				const weekKeys = keys.filter(item => item.includes('year'));
+				setChartCategories(
+					weekKeys && weekKeys.length > 0
+					? weekKeys.map((item) => `Year${item.split("year").join(" ")}`)
+					: []
+				);
+				chartSeries = weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => {
+					return {
+						name: `Year${item.split("year").join(" ")}`,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: getKrsData(details[item])
+					};
+				}) : [];
+			}
+			setChartDetails(chartSeries);
 		}
 	};
-
-	const contributorList = [
-		{
-			id: '293672',
-			imagePath: '',
-			firstName: 'Rashmi',
-			lastName: 'Tiwari',
-			fullName: 'Rashmi Tiwari',
-			designation: 'Sr. Software Engineer',
-			department: 'IT',
-			objectiveCount: 100,
-			keyResultCount: 100,
-		},
-	];
 
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
 	const openOkrProgressView = (event, category, yAxis) => {
-		console.log(category, yAxis);
+		const { custom } = event.point;
+		setAPIDetails(custom);
 		setAnchorEl(event);
 	};
 	const onContributorNameClick = (event, contributorDetails) => {
@@ -73,7 +115,7 @@ const WeeklyKRGrowthChart = (props) => {
 			text: '',
 		},
 		xAxis: {
-			categories: ['Week 2', 'Week 4', 'Week 6', 'Week 8', 'Week 10', 'Week 12'],
+			categories: chartCategories,
 			min: 0,
 		},
 		yAxis: {
@@ -111,79 +153,25 @@ const WeeklyKRGrowthChart = (props) => {
 		legend: {
 			enabled: false,
 		},
-		series: [
-			{
-				name: 'Week 2',
-				color: 'rgba(255, 16, 202, 0.5)',
-				lineWidth: 5,
-				marker: {
-					enabledThreshold: 0,
-					symbol: 'circle',
-				},
-				data: [20, 85, 40, 90, 28, 90],
-			},
-			{
-				name: 'Week 4',
-				color: 'rgba(105, 217, 180, 0.5)',
-				marker: {
-					enabledThreshold: 0,
-					symbol: 'circle',
-				},
-				data: [30, 72, 25, 98, 35, 97],
-			},
-			{
-				name: 'Week 6',
-				color: 'rgba(255, 164, 80, 0.5)',
-				marker: {
-					enabledThreshold: 0,
-					symbol: 'circle',
-				},
-				data: [34, 76, 29, 89, 39, 92],
-			},
-			{
-				name: 'Week 8',
-				color: '#39A3FA',
-				marker: {
-					enabledThreshold: 0,
-					symbol: 'circle',
-				},
-				data: [0, 10, 27, 40, 60, 80],
-			},
-			{
-				name: 'Week 10',
-				color: 'rgba(255, 99, 127, 0.5)',
-				marker: {
-					enabledThreshold: 0,
-					symbol: 'circle',
-				},
-				data: [0, 15, 30, 45, 60, 81],
-			},
-			{
-				name: 'Week 12',
-				color: 'rgba(149, 147, 255, 0.5)',
-				marker: {
-					enabledThreshold: 0,
-					symbol: 'circle',
-				},
-				data: [0, 22, 32, 52, 72, 92],
-			},
-		],
+		series: chartDetails,
 	};
 
 	return (
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
-			<KRContributor
-				contributorList={contributorList}
+			{apiDetails && <KRContributor
+				contributorList={apiDetails.keyContributorsResponses}
 				anchorEl={anchorEl}
 				onContributorNameClick={onContributorNameClick}
 				handleClose={handleClose}
-				dueDate={new Date('30/9/2020')}
-				score={60}
+				dueDate={apiDetails.dueDate || new Date()}
+				score={apiDetails.progress || 0}
 				isProgress={true}
+				objectiveName={apiDetails.objectiveName || ''}
+				keyDescription={apiDetails.keyDescription || ''}
 				{...props}
-			/>
+			/>}
 		</Fragment>
 	);
 };

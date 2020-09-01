@@ -32,13 +32,15 @@ const Reports = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [isFullScreen, setIsFullScreen] = useState(false);
 	const [chartIndex, setChartIndex] = useState(0);
+	const [KRWeek, setKRWeek] = useState(6);
 
 	const handleClick = (event) => {
 		setAnchorEl(event.currentTarget);
 	};
 
-	const handleClose = () => {
+	const handleClose = (event, weekNumber) => {
 		setAnchorEl(null);
+		weekNumber !== '' && setKRWeek(weekNumber);
 	};
 
 	const getUserDetails = (type) => {
@@ -186,12 +188,13 @@ const Reports = (props) => {
 								onClick={handleClick}
 								style={{ backgroundColor: '#fff' }}
 							>
-								Top 6 Key Results <ExpandMoreOutlinedIcon />
+								{KRWeek === 0 ? 'All Key Results' : `Top ${KRWeek} Key Results`} <ExpandMoreOutlinedIcon />
 							</Button>
-							<Menu id='simple-menu' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose}>
-								<MenuItem onClick={handleClose}>Top 8 Key Results</MenuItem>
-								<MenuItem onClick={handleClose}>Top 10 Key Results</MenuItem>
-								<MenuItem onClick={handleClose}>Top 12 Key Results</MenuItem>
+							<Menu id='simple-menu' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={(e)=> handleClose(e, '')}>
+								<MenuItem onClick={(e)=>handleClose(e, 3)}>Top 3 Key Results</MenuItem>
+								<MenuItem onClick={(e)=>handleClose(e, 6)}>Top 6 Key Results</MenuItem>
+								<MenuItem onClick={(e)=>handleClose(e, 10)}>Top 10 Key Results</MenuItem>
+								<MenuItem onClick={(e)=>handleClose(e, 0)}>All Key Results</MenuItem>
 							</Menu>
 						</Box>
 						<Box p={4} pt={1} style={{ background: 'white' }}>
@@ -212,7 +215,7 @@ const Reports = (props) => {
 									</IconButton>
 								)}
 							</Box>
-							<WeeklyKRGrowthChart {...props} getUserDetails={getUserDetails} />
+							<WeeklyKRGrowthChart key={KRWeek} {...props} getUserDetails={getUserDetails} KRWeek={KRWeek} />
 						</Box>
 					</Box>
 					<Box
