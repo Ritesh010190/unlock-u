@@ -339,7 +339,7 @@ export default function Notification(props) {
 			</Drawer>
 			{feedbackRedirection && (
 				<Feedback
-					id={0}
+					objId={0}
 					objective={feedbackData ? feedbackData.entity : {}}
 					{...props}
 					userDetail={userDetail}
