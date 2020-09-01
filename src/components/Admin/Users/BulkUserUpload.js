@@ -57,6 +57,8 @@ export const BulkUserUpload = (props) => {
         } else {
             setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
         }
+
+        setErrorLogMessage([]);
     };
 
     /*==== Delete Popup ======*/
@@ -111,9 +113,17 @@ export const BulkUserUpload = (props) => {
         }
     }
     /*======= Logo upload End ========*/
+
+    const handleDrawerConfirmation = () => {
+		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
+			setModalProps({ open: true, module: 'user', type: 'closeDrawer', message: 'You have unsaved items! Are you sure you want cancel it?' })
+		} else {
+			handleDrawerClose('', '');
+		}
+	};
     return (
         <Drawer className='okr-drawer' anchor='right' open={true}>
-            <IconButton className='drawer-close-btn' onClick={() => setModalProps({ open: true, module: 'user', type: 'closeDrawer', message: 'You have unsaved items! Are you sure you want cancel it?' })}>
+            <IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
                 <RightArrowIcon />
             </IconButton>
 
@@ -146,8 +156,8 @@ export const BulkUserUpload = (props) => {
                                     <img src={UploadIcon} className="upload-img" />
                                     <Typography variant='h4'>
                                         <Link href="#" onClick={preventDefault}>
-                                            Browse files
-                                            </Link>
+                                            Browse file
+                                        </Link>
                                     </Typography>
                                 </div>
                             </div>
@@ -158,7 +168,7 @@ export const BulkUserUpload = (props) => {
                                         <JsonToExcel
                                             data={errorLogMessage}
                                             className='error-log-btn'
-                                            filename='BultUploadErrors'
+                                            filename='BulkUploadErrors'
                                             fields={{
                                                 "Key": "S. No.",
                                                 "Value": "Errors",

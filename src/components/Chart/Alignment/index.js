@@ -1,13 +1,12 @@
-import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
+import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } from 'react';
 import PropTypes from 'prop-types';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
-import AlignmentMenu from '../../AlignmentMap/AlignmentMenu';
 import './ChartContainer.scss';
-import KeyCards from '../../AlignmentMap/KeyCards';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 const propTypes = {
-	datasource: PropTypes.object.isRequired,
+	datasource: PropTypes.array.isRequired,
 	pan: PropTypes.bool,
 	zoom: PropTypes.bool,
 	zoomoutLimit: PropTypes.number,
@@ -59,22 +58,20 @@ const ChartContainer = forwardRef(
 			openAddKeyResult,
 			handleChange,
 			checked,
+			anchorKeyEl,
+			updateObjectiveSlider,
 			...props
 		},
 		ref
 	) => {
 		const container = useRef();
 		const chart = useRef();
-		const downloadButton = useRef();
 
 		const [startX, setStartX] = useState(0);
 		const [startY, setStartY] = useState(0);
 		const [transform, setTransform] = useState('');
 		const [panning, setPanning] = useState(false);
 		const [cursor, setCursor] = useState('default');
-		const [open, setOpen] = useState(false);
-		const [anchorEl, setAnchorEl] = useState(null);
-		const [currentOrg, setCurrentOrg] = useState({});
 		const attachRel = (data, flags) => {
 			data.relationship = flags + (data.children && data.children.length > 0 ? 1 : 0);
 			if (data.children) {
@@ -97,9 +94,7 @@ const ChartContainer = forwardRef(
 			setPanning(false);
 			if (!event.target.closest('.oc-node')) {
 				if (onClickChart) {
-					// 	onClickChart();
 				}
-				// selectNodeService.clearSelectedNodeInfo();
 			}
 		};
 
@@ -124,7 +119,7 @@ const ChartContainer = forwardRef(
 			}
 			if (transform === '') {
 				if (transform.indexOf('3d') === -1) {
-					setTransform('matrix(0.5,0,0,0.5,' + newX + ',' + newY + ')');
+					setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
 				} else {
 					setTransform('matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
 				}
@@ -200,6 +195,7 @@ const ChartContainer = forwardRef(
 
 		const zoomHandler = (e) => {
 			let newScale = 1 + (e.deltaY > 0 ? -0.2 : 0.2);
+			setLocalStorageItem('scale', newScale);
 
 			updateChartScale(newScale);
 		};
@@ -223,15 +219,6 @@ const ChartContainer = forwardRef(
 		const handleToggle = (event, currentItem) => {
 			event.preventDefault();
 			event.stopPropagation();
-			setAnchorEl(event.target);
-			setCurrentOrg(currentItem);
-			setOpen(true);
-		};
-
-		const handleClose = (event) => {
-			setAnchorEl(null);
-
-			setOpen(false);
 		};
 
 		return (
@@ -251,7 +238,7 @@ const ChartContainer = forwardRef(
 					onClick={clickChartHandler}
 				>
 					{ds.map((item) => (
-						<ul>
+						<ul key={'card' + item.goalObjectiveId}>
 							<ChartNode
 								datasource={attachRel(item, '00')}
 								NodeTemplate={NodeTemplate}
@@ -270,22 +257,11 @@ const ChartContainer = forwardRef(
 								openAddKeyResult={openAddKeyResult}
 								handleChange={handleChange}
 								checked={checked}
+								updateObjectiveSlider={updateObjectiveSlider}
 								{...props}
 							/>
 						</ul>
 					))}
-					{checked.isOpen && <KeyCards nodeData={checked.nodeData} classes={checked.classes} />}
-					{open && (
-						<AlignmentMenu
-							open={open}
-							handleClose={handleClose}
-							updateRoute={updateRoute}
-							anchorEl={anchorEl}
-							okr={currentOrg}
-							alignResult={alignResult}
-							resetFeedback={resetFeedback}
-						/>
-					)}
 				</div>
 			</div>
 		);

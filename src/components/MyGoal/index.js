@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import { getQuarterStartEnd, getMonthDate, isModulePermission } from '../../config/utils';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
@@ -223,10 +223,15 @@ export default function MyGoal(props) {
 	};
 
 	const updateExpandOption = (isExpand) => {
+		const objective = getLocalStorageItem('currentKey');
 		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
-				item.expand = isExpand;
+				if (objective && parseInt(objective) === item.goalObjectiveId) {
+					item.expand = true;
+				} else {
+					item.expand = isExpand;
+				}
 				item.noOfContributor = item.contributors.length + 1;
 				let { okrProgress } = getOkrProgressDetails({
 					value: item.score,
@@ -236,6 +241,9 @@ export default function MyGoal(props) {
 				return item;
 			});
 		setOriginalGoalList(goalList);
+		setTimeout(() => {
+			removeLocalStorageItem('currentKey');
+		}, 100);
 		return goalList;
 	};
 
@@ -702,13 +710,14 @@ export default function MyGoal(props) {
 													value={okr.score}
 													updateObjectiveSlider={updateObjectiveSlider}
 													dueDate={okr.dueDate}
+													currentUser={currentUser}
 													{...props}
 												/>
 											</div>
 											<div className='feedback-menu'>
 												<Feedback
 													type='okr'
-													id={okr.goalObjectiveId}
+													objId={okr.goalObjectiveId}
 													objective={okr}
 													{...props}
 													currentUser={currentUser}
@@ -752,12 +761,13 @@ export default function MyGoal(props) {
 															updateObjectiveSlider={updateObjectiveSlider}
 															{...props}
 															dueDate={item.dueDate}
+															currentUser={currentUser}
 														/>
 													</div>
 													<div className='feedback-menu'>
 														<Feedback
 															type='kr'
-															id={item.goalKeyId}
+															objId={item.goalKeyId}
 															objective={okr}
 															{...props}
 															currentUser={currentUser}

@@ -38,10 +38,10 @@ export default function ResetPassword(props) {
 		messageList: {},
 	});
 	const handleChange = (prop) => (event) => {
-		console.log(prop, event);
 		const value = event.target.value;
 		if ((prop = 'password')) {
 			let psdValid = value.length > 3 ? true : false;
+			console.log(value);
 			setFormData({
 				...formData,
 				password: value.trim(),
@@ -66,8 +66,8 @@ export default function ResetPassword(props) {
 		setLoader(true);
 		if (formData.formValid) {
 			const data = {
-				userName: formData.userName,
 				password: formData.password,
+				rePassword: formData.rePassword,
 			};
 			props.sigInAction(data);
 		}
@@ -87,7 +87,7 @@ export default function ResetPassword(props) {
 							<img src={Logo} className='logo' alt='' />
 							<Typography variant='h5'>Create password</Typography>
 							<Typography>Please enter a new password. </Typography>
-							<form className='login-inner-form reset-form'>
+							<form className='login-inner-form reset-form' onSubmit={submitForm}>
 								<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
 									<Input
 										id='standard-adornment-password'
@@ -124,7 +124,11 @@ export default function ResetPassword(props) {
 													onClick={handleClickShowRePassword}
 													onMouseDown={handleMouseDownRePassword}
 												>
-													{formData.rePassword ? <img src={Visibility} alt='' /> : <img src={VisibilityOff} alt='' />}
+													{formData.showRePassword ? (
+														<img src={Visibility} alt='' />
+													) : (
+														<img src={VisibilityOff} alt='' />
+													)}
 												</IconButton>
 											</InputAdornment>
 										}

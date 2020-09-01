@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox, TablePagination } from '@material-ui/core';
+import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox,
+	 TablePagination, Tooltip } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -207,9 +208,7 @@ export default function Users(props) {
 	const [checkedUser, setCheckedUser] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, user) => {
-		if (loginUser && loginUser.employeeId === user.employeeId) {
-			setModalProps({ open: true, message: 'Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.', type: 'general' });
-		} else if (e.target.checked) {
+		if (e.target.checked) {
 			setCheckedUser([...checkedUser, {
 				employeeId: user.employeeId,
 				year: user.currentCycleYear,
@@ -242,7 +241,6 @@ export default function Users(props) {
 				}
 			})
 			newList = newList.concat(checkedUser);
-			console.log('=====> newList <==========', newList)
 			setCheckedUser(newList);
 		} else {
 			setCheckedAll(false);
@@ -359,19 +357,32 @@ export default function Users(props) {
 							<div key={`userList${user.employeeId}`} className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-
-										<FormControlLabel
-											control={
-												<Checkbox
-													// disabled={loginUser && loginUser.employeeId === user.employeeId}
-													id={`userChk${user.employeeId}`}
-													checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
-													onChange={(e) => handleChecked(e, user)}
-													value={user.employeeId}
+										{loginUser && loginUser.employeeId === user.employeeId ? (
+											<Tooltip title={`Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.`} arrow>
+												<FormControlLabel
+													control={
+														<Checkbox
+															id={`userChk${user.employeeId}`}
+															checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
+															value={user.employeeId}
+														/>
+													}
+													label=''
 												/>
-											}
-											label=''
-										/>
+											</Tooltip>
+										) : (
+											<FormControlLabel
+												control={
+														<Checkbox
+															id={`userChk${user.employeeId}`}
+															checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
+															onChange={(e) => handleChecked(e, user)}
+															value={user.employeeId}
+														/>
+													}
+													label=''
+											/>
+										)}
 										<div className="user-details">
 											{user && user.imagePath && user.imagePath.trim() !== '' ? (
 												<Avatar src={user.imagePath} />
@@ -416,7 +427,9 @@ export default function Users(props) {
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
 										{user && (user.lockStatus === -1) &&
 											//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-											<Button onClick={(e) => setModalProps({ open: true, message: 'You cannot unlock user right now.', type: 'general' })}><LockIcon /></Button>
+											<Tooltip title={`You cannot unlock user right now.`} arrow>
+												<Button><LockIcon /></Button>
+											</Tooltip>
 										}
 										{user && (user.lockStatus === 0) &&
 											//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
@@ -428,7 +441,9 @@ export default function Users(props) {
 										}
 										{user && (user.lockStatus === 2) &&
 											//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-											<Button><UnLockIcon /></Button>
+											<Tooltip title={`User is already unlocked`} arrow>
+												<Button><UnLockIcon /></Button>
+											</Tooltip>
 										}
 									</ListItem>
 								</List>
