@@ -191,30 +191,37 @@ export const AddObjective = (props) => {
 
 	const submitRequest = (e, type) => {
 		e.preventDefault();
+		let isApiCall = 0;
 		if (showKeyResult && !isKeyResultAdded) {
+			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
 		setCheckSaveType(type);
 		setIsFormSubmit(true);
-		let data = [{ ...goal }];
-		data = deleteJsonKey(data);
-		if (checkValidation()) {
+		if (isApiCall === 0 && checkValidation()) {
 			setLoader(true);
-			setCheckSaveType(type);
+			let data = [{ ...goal }];
+			data = deleteJsonKey(data);
 			props.addMyGoals(data);
 		}
 	};
 
 	const submitEditRequest = (e) => {
 		e.preventDefault();
+		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
-		if (showKeyResult && !isKeyResultAdded && !isUpdate) {
+		if (showKeyResult && !isKeyResultAdded && !isUpdateCheck) {
 			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
 		setIsFormSubmit(true);
 		setCheckSaveType(0);
-		if (checkValidation() && isUpdate && isApiCall === 0) {
+
+		if (!checkForNewChanges()) {
+			isUpdateCheck = true;
+			isApiCall = 0;
+		}
+		if (checkValidation() && isUpdateCheck && isApiCall === 0) {
 			setLoader(true);
 			let data = [{ ...goal }];
 			data = deleteJsonKey(data);
@@ -391,7 +398,6 @@ export const AddObjective = (props) => {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
 			}
 		}
-		setIsUpdate(true);
 	};
 
 	const handleObjectiveAttribute = () => {
