@@ -41,13 +41,16 @@ const Reports = (props) => {
 		setAnchorEl(null);
 	};
 
-	const getUserDetails = () => {
+	const getUserDetails = (type) => {
 		const { currentYear } = getQuarterStartEnd();
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		const employeeId = userDetail ? userDetail.employeeId : 0;
 		const selectedYear = getLocalStorageItem('year') || currentYear;
 		const cycleId = getLocalStorageItem('cycleId') || 0;
-		return `empId=${employeeId}&cycleId=${cycleId}&year=${selectedYear}`;
+		if (type === 'feedback') {
+			return `empId=${employeeId}`;
+		}
+		return `empId=${employeeId}&cycleId=${cycleId}&year=${selectedYear} `;
 	};
 	const clickFullScreenHandle = (event, index, chartName) => {
 		console.log(event, index, chartName);
@@ -245,7 +248,7 @@ const Reports = (props) => {
 									</IconButton>
 								)}
 							</Box>
-							<FeedbackChart {...props} />
+							<FeedbackChart {...props} getUserDetails={getUserDetails} />
 						</Box>
 					</Box>
 				</Box>

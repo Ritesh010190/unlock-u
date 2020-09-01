@@ -1,9 +1,35 @@
-import React, { Fragment } from 'react';
-import { Box, CssBaseline } from '@material-ui/core';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { Fragment, useEffect, useState } from 'react';
+import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import { getFullName } from '../../../config/utils';
 
 const FeedbackChart = (props) => {
+	const { getMostFeedbackReport, getUserDetails } = props;
+	const [chartDetails, setChartDetails] = useState([]);
+
+	useEffect(() => {
+		getFeedbackReportDetails();
+	}, []);
+
+	const getFeedbackReportDetails = async () => {
+		const mostFeedbackReportData = await getMostFeedbackReport(getUserDetails('feedback'));
+		console.log(mostFeedbackReportData);
+		if (mostFeedbackReportData && mostFeedbackReportData.data && mostFeedbackReportData.data.entityList) {
+			const details = mostFeedbackReportData.data.entityList;
+			const ChartData =
+				details &&
+				details.length &&
+				details.map((item) => {
+					item.name = getFullName(item);
+					return item;
+				});
+
+			setChartDetails(ChartData);
+		}
+	};
+
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'column',
@@ -15,7 +41,7 @@ const FeedbackChart = (props) => {
 			enabled: false,
 		},
 		xAxis: {
-			categories: ['User 1', 'User 2', 'User 3', 'User 4', 'User 5', 'User 6'],
+			categories: [...chartDetails.map((item) => item.name)],
 		},
 		yAxis: {
 			allowDecimals: false,
@@ -51,17 +77,17 @@ const FeedbackChart = (props) => {
 		series: [
 			{
 				name: '1 on 1 Requested',
-				data: [3, 0, 4, 4, 3, 14],
+				data: [...chartDetails.map((item) => item.oneOnOneRequested)],
 				color: '#FF9401',
 			},
 			{
 				name: 'Requested',
-				data: [3, 0, 4, 4, 3, 11],
+				data: [...chartDetails.map((item) => item.requested)],
 				color: '#39A3FA',
 			},
 			{
 				name: 'Shared',
-				data: [2, 5, 6, 2, 1, 10],
+				data: [...chartDetails.map((item) => item.shared)],
 				color: '#CB00FF',
 			},
 		],
