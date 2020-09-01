@@ -1,6 +1,5 @@
 import React, { Fragment, useState } from 'react';
 import { Box, Typography, Icon, Button, Menu, MenuItem, IconButton, makeStyles } from '@material-ui/core';
-import WbIncandescentOutlinedIcon from '@material-ui/icons/WbIncandescentOutlined';
 import Header from './Header';
 import OkrProgressChart from './OkrProgressChart/index';
 import WeeklyKRChart from './WeeklyKRChart/index';
@@ -9,7 +8,8 @@ import FeedbackChart from './FeedbackChart/index';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
-import { FullScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
+import { FullScreenIcon, ReCenterIcon, TipsIcon } from '../../config/svg/GlobalSvg';
+import '../../styles/reports.scss';
 
 const useStyle = makeStyles((theme) => ({
 	headerDisplay: {
@@ -65,104 +65,96 @@ const Reports = (props) => {
 	return (
 		<Fragment>
 			{!isFullScreen && chartIndex === 0 ? <Header /> : ''}
-			<div className='wrapper' style={{ overflow: 'auto', height: 300 }}>
-				<Box height={50} className={isFullScreen ? classes.hideDisplay : ''}></Box>
-				<Box display='flex'>
-					<Box
-						className={
-							isFullScreen && chartIndex === 2
-								? classes.fullScreen
-								: isFullScreen && chartIndex !== 2
-								? classes.hideDisplay
-								: classes.chartSize
-						}
-						mr={2}
-					>
-						<Box display='flex' alignItems='center' justifyContent='left' mb={2}>
-							<Typography variant='h3'>Average OKR Score</Typography>
-							<Icon style={{ marginLeft: 8 }}>
-								<WbIncandescentOutlinedIcon style={{ transform: 'rotate(180deg)' }} />
-							</Icon>
-						</Box>
-						<Box p={4} pt={1} style={{ background: 'white' }}>
-							<Box display='flex' justifyContent='flex-end'>
-								{isFullScreen && chartIndex === 2 ? (
-									<IconButton
-										className='fit-to-screen-icon'
-										onClick={(event) => clickExitFullScreenHandle(event, 2, 'OKRScore')}
-									>
-										<ReCenterIcon />
-									</IconButton>
-								) : (
-									<IconButton
-										className='fit-to-screen-icon'
-										onClick={(event) => clickFullScreenHandle(event, 2, 'OKRScore')}
-									>
-										<FullScreenIcon />
-									</IconButton>
-								)}
+			<div class="inner-wrapper" id="custom-scroll">
+				<div className="reports-graph-container">
+					<Box display='flex' justifyContent='space-between'>
+						<Box
+							className={
+								isFullScreen && chartIndex === 2
+									? classes.fullScreen
+									: isFullScreen && chartIndex !== 2
+										? classes.hideDisplay
+										: "graph-container"
+							}>
+							<Box className="graph-title">
+								<Typography variant="h4">Average OKR Score <TipsIcon /></Typography>
 							</Box>
-							<OkrProgressChart {...props} getAvgOkrReport={getAvgOkrReport} getUserDetails={getUserDetails} />
-							<Box display='flex' justifyContent='center'>
-								<Typography
-									variant='subtitle2'
-									style={{
-										paddingBottom: 0,
-										paddingRight: 16,
-										color: '#CB00FF',
-									}}
-								>
-									Minimum Organizational Thrashold
-								</Typography>
-								<Typography variant='subtitle2' style={{ paddingBottom: 0, color: '#BF3002 ' }}>
-									Average Organizational Score
-								</Typography>
+							<Box className="graph-chart">
+								<Box className="graph-actions">
+									{isFullScreen && chartIndex === 2 ? (
+										<IconButton
+											className='fit-to-screen-icon'
+											onClick={(event) => clickExitFullScreenHandle(event, 2, 'OKRScore')}
+										>
+											<ReCenterIcon />
+										</IconButton>
+									) : (
+											<IconButton
+												className='fit-to-screen-icon'
+												onClick={(event) => clickFullScreenHandle(event, 2, 'OKRScore')}
+											>
+												<FullScreenIcon />
+											</IconButton>
+										)}
+								</Box>
+								<OkrProgressChart {...props} getAvgOkrReport={getAvgOkrReport} getUserDetails={getUserDetails} />
+								<Box display='flex' justifyContent='center'>
+									<Typography
+										variant='subtitle2'
+										style={{
+											paddingBottom: 0,
+											paddingRight: 16,
+											color: '#CB00FF',
+										}}
+									>
+										Minimum Organizational Thrashold
+									</Typography>
+									<Typography variant='subtitle2' style={{ paddingBottom: 0, color: '#BF3002 ' }}>
+										Average Organizational Score
+									</Typography>
+								</Box>
 							</Box>
 						</Box>
-					</Box>
-					<Box
-						className={
-							isFullScreen && chartIndex === 3
-								? classes.fullScreen
-								: isFullScreen && chartIndex !== 3
-								? classes.hideDisplay
-								: classes.chartSize
-						}
-						ml={2}
-					>
-						<Box display='flex' alignItems='center' justifyContent='left' mb={2}>
-							<Typography variant='h3'>Most Weekly KR updates</Typography>
-							<Icon style={{ marginLeft: 8 }}>
-								<WbIncandescentOutlinedIcon style={{ transform: 'rotate(180deg)' }} />
-							</Icon>
-						</Box>
-						<Box p={4} pt={1} style={{ background: 'white' }}>
-							<Box display='flex' justifyContent='flex-end'>
-								{isFullScreen && chartIndex === 3 ? (
-									<IconButton
-										className='fit-to-screen-icon'
-										onClick={(event) => clickExitFullScreenHandle(event, 3, 'KRUpdate')}
-									>
-										<ReCenterIcon />
-									</IconButton>
-								) : (
-									<IconButton
-										className='fit-to-screen-icon'
-										onClick={(event) => clickFullScreenHandle(event, 3, 'KRUpdate')}
-									>
-										<FullScreenIcon />
-									</IconButton>
-								)}
+						<Box
+							className={
+								isFullScreen && chartIndex === 3
+									? classes.fullScreen
+									: isFullScreen && chartIndex !== 3
+										? classes.hideDisplay
+										: "graph-container"
+							}
+						>
+							<Box className="graph-title">
+								<Typography variant="h4">Most Weekly KR updates <TipsIcon /></Typography>
 							</Box>
-							<WeeklyKRChart {...props} getMostWeeklyKrReport={getMostWeeklyKrReport} getUserDetails={getUserDetails} />
-							<Box display='flex' justifyContent='center'>
-								<Typography variant='subtitle2' style={{ paddingBottom: 0 }}>
-									Top 6 KR with most updates in a week
-								</Typography>
+							<Box className="graph-chart">
+								<Box className="graph-actions">
+									{isFullScreen && chartIndex === 3 ? (
+										<IconButton
+											className='fit-to-screen-icon'
+											onClick={(event) => clickExitFullScreenHandle(event, 3, 'KRUpdate')}
+										>
+											<ReCenterIcon />
+										</IconButton>
+									) : (
+											<IconButton
+												className='fit-to-screen-icon'
+												onClick={(event) => clickFullScreenHandle(event, 3, 'KRUpdate')}
+											>
+												<FullScreenIcon />
+											</IconButton>
+										)}
+								</Box>
+								<WeeklyKRChart {...props} getMostWeeklyKrReport={getMostWeeklyKrReport} getUserDetails={getUserDetails} />
+								<Box display='flex' justifyContent='center'>
+									<Typography variant='subtitle2' style={{ paddingBottom: 0 }}>
+										Top 6 KR with most updates in a week
+									</Typography>
+								</Box>
 							</Box>
 						</Box>
 					</Box>
-				</Box>
+				</div>
 				<Box height={20} className={isFullScreen ? classes.hideDisplay : ''}></Box>
 				<Box display='flex'>
 					<Box
@@ -170,8 +162,8 @@ const Reports = (props) => {
 							isFullScreen && chartIndex === 4
 								? classes.fullScreen
 								: isFullScreen && chartIndex !== 4
-								? classes.hideDisplay
-								: classes.chartSize
+									? classes.hideDisplay
+									: classes.chartSize
 						}
 						mr={2}
 					>
@@ -203,13 +195,13 @@ const Reports = (props) => {
 										<ReCenterIcon />
 									</IconButton>
 								) : (
-									<IconButton
-										className='fit-to-screen-icon'
-										onClick={(event) => clickFullScreenHandle(event, 4, 'MostKRUpdate')}
-									>
-										<FullScreenIcon />
-									</IconButton>
-								)}
+										<IconButton
+											className='fit-to-screen-icon'
+											onClick={(event) => clickFullScreenHandle(event, 4, 'MostKRUpdate')}
+										>
+											<FullScreenIcon />
+										</IconButton>
+									)}
 							</Box>
 							<WeeklyKRGrowthChart {...props} />
 						</Box>
@@ -219,8 +211,8 @@ const Reports = (props) => {
 							isFullScreen && chartIndex === 5
 								? classes.fullScreen
 								: isFullScreen && chartIndex !== 5
-								? classes.hideDisplay
-								: classes.chartSize
+									? classes.hideDisplay
+									: classes.chartSize
 						}
 						ml={2}
 					>
@@ -239,13 +231,13 @@ const Reports = (props) => {
 										<ReCenterIcon />
 									</IconButton>
 								) : (
-									<IconButton
-										className='fit-to-screen-icon'
-										onClick={(event) => clickFullScreenHandle(event, 5, 'Feedback')}
-									>
-										<FullScreenIcon />
-									</IconButton>
-								)}
+										<IconButton
+											className='fit-to-screen-icon'
+											onClick={(event) => clickFullScreenHandle(event, 5, 'Feedback')}
+										>
+											<FullScreenIcon />
+										</IconButton>
+									)}
 							</Box>
 							<FeedbackChart {...props} />
 						</Box>

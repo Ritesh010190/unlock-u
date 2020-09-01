@@ -1,0 +1,25 @@
+@import "../styles/globalVariable.scss";
+
+.reports-graph-container{
+    .graph-container{
+        width: 48%;
+        .graph-title{
+            padding-bottom:1.25em;
+            .MuiTypography-h4{
+                font-weight:300;
+                svg{
+                    margin-left:0.25em;
+                }
+            }
+        }
+        .graph-chart{
+            background: $backgroundColor1;
+            padding:1em 2em;
+            @include border-radius(0.5em);
+            .graph-actions{
+                @include flex;
+                justify-content: flex-end;
+            }
+        }
+    }
+}
