@@ -202,7 +202,7 @@ export default function Login(props) {
 						</form>
 						<div className='forget-pass'>
 							<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forget Password?</Link>
-							<Link>Use Custom Domain</Link>
+							<Link onClick={(e) => updateCurrentRoute(e, '/custom-login')}>Use Custom Domain</Link>
 						</div>
 						{/* <div className='signup-content'>
                         <Typography>Or Sign-Up with</Typography>
