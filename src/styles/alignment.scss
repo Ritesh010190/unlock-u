@@ -1,210 +1,240 @@
 @import '../styles/base.scss';
-.alignment-map-wrapper{
-    .welcome-content{
-        svg{
-            margin-bottom:2em;
-        }
+
+.alignment-map-wrapper {
+  .welcome-content {
+    svg {
+      margin-bottom: 2em;
     }
-}
-.alignment-map-area{
-    .fit-screen-action{
-        @include flex;
-        justify-content: flex-end;
-        padding:0 3%;
-        button{
-            min-width: auto;
-            max-width: 32px;
-            width: 32px;
-            height: 32px;
-            background: $backgroundColor1;
-            border-radius: 100%;
-            border: 1px solid $color2Light4;
-            display: flex;
-            align-items: center;
-            margin-left:0.75em;
-        }
-    }
-    .alignment-top-text{
-        padding:0 3%;
-        text-align:center;
-    }
-    .align-chart-container{
-        .orgchart{
-            .alignment-node-card{
-                width:21em;
-                height: 16.5em;
-                padding:1em 1.25em;
-                overflow: inherit;
-                margin: 18px;
-                .MuiCardHeader-root{
-                    padding:0;
-                    .MuiCardHeader-action{
-                        margin-top: -0.5em;
-                        margin-right: -1.25em;
-                        button{
-                            padding: 0.25em;
-                        }
-                    }
-                }
-                .MuiCardContent-root{
-                    padding:0;
-                    .alignment-okr-obj{
-                        min-height:4em;
-                    }
-                    .MuiTypography-body2{
-                        font-weight: 400;
-                    }
-                    .alignment-details{
-                        @include flex;
-                        justify-content: space-between;
-                        margin-bottom:0.5em;
-                        .cycle-text{
-                            font-size: 0.875em;
-                            font-weight: 300;
-                        }
-                    }
-                    .contributors{
-                        .contributor-details{
-                            .MuiTypography-body2{
-                                font-size:$textSize2;
-                                font-weight: 300;
-                            }
-                        }
-                    }
-                }
-            }
-        }        
-    }
+  }
 }
 
-.orgchart {
-    &.myChart {
-        padding: 20px 10px 0 10px;
+.alignment-map-area {
+  .fit-screen-action {
+    @include flex;
+    justify-content: flex-end;
+    padding: 0 3%;
 
-        ul {
-            li {
-                .oc-node {
-                    margin-bottom: 9px;
+    button {
+      min-width: auto;
+      max-width: 32px;
+      width: 32px;
+      height: 32px;
+      background: $backgroundColor1;
+      border-radius: 100%;
+      border: 1px solid $color2Light4;
+      display: flex;
+      align-items: center;
+      margin-left: 0.75em;
+    }
+  }
 
-                    >div {
-                        box-shadow: none;
-                    }
+  .alignment-top-text {
+    padding: 0 3%;
+    text-align: center;
+  }
 
-                    &:hover {
-                        background-color: transparent;
-                    }
-
-                    &.selected {
-                        background-color: transparent;
-                    }
-                    .oc-edge{
-                        &:before{
-                            width:24px;
-                            height: 24px;
-                            content:'';
-                            border:none;
-                            left: 50%;
-                            transform:translateX(-50%);
-                            background-color: $backgroundColor1;
-                            background-position: center;
-                            background-repeat: no-repeat;
-                            background-image: url('../images/up-arrow.svg');
-                            box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-                            border-radius: 50%;
-                        }
-                    }
-                    .oci-chevron-down {
-                        &:before {
-                            background-image:url('../images/arrow-2.svg');
-                            bottom: 0;
-                        }
-                    }
-
-                    .oci-chevron-up {
-                        &:before {
-                            background-image: url('../images/up-arrow.svg');
-                        }
-                    }
-
-                    .oci-chevron-expand {
-                        &:before {
-                            background-image: url('../images/slide-icon-minus.svg');
-                            z-index: 12;
-                            bottom: 0;
-                        }
-                    &.topEdge{
-                        &:before{
-                            bottom: -12px;
-                        }
-                    }
-                    }
-
-                    .oci-chevron-left {
-                        &:before {
-                            background-image: url('../images/up-arrow.svg');
-                            bottom: -9px !important;
-                            z-index: 1;
-                        }
-                    }
-
-                    &:not(:only-child):after {
-                        bottom: -9px;
-                    }
-
-                    .rightEdge {
-                        right: 13px;
-                    }
-
-                    .leftEdge {
-                        left: 10px;
-                    }
-                }
-            }
-        }
-
-        .MuiCard-root {
-            padding: 10px 20px;
-            box-shadow: none;
-            border: 1px solid rgba(161, 171, 185, 0.3);
-            border-radius: 6px;
-        }
-
-        .MuiSvgIcon-root {
-            font-size: 1rem;
-        }
+  .align-chart-container {
+    .orgchart {
+      .alignment-node-card {
+        width: 21em;
+        height: 16.5em;
+        padding: 1em 1.25em;
+        overflow: inherit;
+        margin: 18px;
 
         .MuiCardHeader-root {
-            .MuiCardHeader-action {
-                margin-top: 0;
-                margin-right: -13px;
-                cursor: pointer;
-            }
+          padding: 0;
 
-            .MuiCardHeader-title {
-                font-weight: 300;
-                font-size: 12px;
-                color: #626262;
-                padding-bottom: 10px;
+          .MuiCardHeader-action {
+            margin-top: -0.5em;
+            margin-right: -1.25em;
+
+            button {
+              padding: 0.25em;
             }
+          }
         }
 
         .MuiCardContent-root {
-            .MuiTypography-body2 {
-                font-size: 14px;
-                line-height: 20px;
-                color: #626262;
-            }
-        }
+          padding: 0;
 
-        .MuiCardActions-root {
-            padding-left: 0px;
-            padding-bottom: 0px;
+          .alignment-okr-obj {
+            min-height: 4em;
+          }
 
-            .MuiButton-label {
-                svg {
-                    margin-left: 8px;
-                }
+          .MuiTypography-body2 {
+            font-weight: 400;
+          }
+
+          .alignment-details {
+            @include flex;
+            justify-content: space-between;
+            margin-bottom: 0.5em;
+
+            .cycle-text {
+              font-size: 0.875em;
+              font-weight: 300;
             }
+          }
+
+          .contributors {
+            .contributor-details {
+              .MuiTypography-body2 {
+                font-size: $textSize2;
+                font-weight: 300;
+              }
+            }
+          }
         }
+      }
     }
+  }
+}
+
+.orgchart {
+  &.myChart {
+    padding: 20px 10px 0 10px;
+
+    ul {
+      li {
+        .oc-node {
+          margin-bottom: 9px;
+
+          > div {
+            box-shadow: none;
+          }
+
+          &:hover {
+            background-color: transparent;
+          }
+
+          &.selected {
+            background-color: transparent;
+          }
+
+          .oc-edge {
+            &:before {
+              width: 24px;
+              height: 24px;
+              content: '';
+              border: none;
+              left: 50%;
+              transform: translateX(-50%);
+              background-color: $backgroundColor1;
+              background-position: center;
+              background-repeat: no-repeat;
+              background-image: url('../images/up-arrow.svg');
+              box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+              border-radius: 50%;
+            }
+          }
+
+          .oci-chevron-down {
+            &:before {
+              background-image: url('../images/arrow-2.svg');
+              bottom: 0;
+            }
+          }
+
+          .oci-chevron-up {
+            &:before {
+              background-image: url('../images/up-arrow.svg');
+            }
+          }
+
+          .oci-chevron-expand {
+            &:before {
+              background-image: url('../images/slide-icon-minus.svg');
+              z-index: 12;
+              bottom: 0;
+            }
+
+            &.topEdge {
+              &:before {
+                bottom: -12px;
+              }
+            }
+          }
+
+          .oci-chevron-left {
+            &:before {
+              background-image: url('../images/up-arrow.svg');
+              bottom: -9px !important;
+              z-index: 1;
+            }
+          }
+
+          &:not(:only-child):after {
+            bottom: -9px;
+          }
+
+          .rightEdge {
+            right: 13px;
+          }
+
+          .leftEdge {
+            left: 10px;
+          }
+        }
+      }
+    }
+
+    .MuiCard-root {
+      padding: 10px 20px;
+      box-shadow: none;
+      border: 1px solid rgba(161, 171, 185, 0.3);
+      border-radius: 6px;
+    }
+
+    .MuiSvgIcon-root {
+      font-size: 1rem;
+    }
+
+    .MuiCardHeader-root {
+      .MuiCardHeader-action {
+        margin-top: 0;
+        margin-right: -13px;
+        cursor: pointer;
+      }
+
+      .MuiCardHeader-title {
+        font-weight: 300;
+        font-size: 12px;
+        color: #626262;
+        padding-bottom: 10px;
+      }
+    }
+
+    .MuiCardContent-root {
+      .MuiTypography-body2 {
+        font-size: 14px;
+        line-height: 20px;
+        color: #626262;
+      }
+    }
+
+    .MuiCardActions-root {
+      padding-left: 0px;
+      padding-bottom: 0px;
+
+      .MuiButton-label {
+        svg {
+          margin-left: 8px;
+        }
+      }
+
+      .btn3 {
+        svg {
+          margin-left: 0.5em;
+          transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+        }
+
+        &.btn-collapsed {
+          svg {
+            transform: rotate(90deg);
+          }
+        }
+      }
+    }
+  }
 }

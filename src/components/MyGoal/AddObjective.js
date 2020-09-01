@@ -22,7 +22,7 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import { AddIcon } from '../../config/svg/MyGoalSvg';
 import { ArrowIcon, DownArrowIcon } from '../../config/svg/GlobalSvg';
 import AddKeyResult from './OkrkeyResults';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate, getQuarterStartEnd } from '../../config/utils';
@@ -104,7 +104,7 @@ export const AddObjective = (props) => {
 		if (addKey.open) {
 			const { objective } = props;
 			const clone = { ...objective };
-			const { myGoalsDetails } = clone;
+			const { myGoalsDetails, goalObjectiveId } = clone;
 			const updated = myGoalsDetails.map((item) => {
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
@@ -126,12 +126,15 @@ export const AddObjective = (props) => {
 				addKey.type === 'assignOkr' ||
 				addKey.type === 'assignKr'
 			) {
+				setLocalStorageItem('currentKey', goalObjectiveId);
 				setIsKeyResultAdded(false);
 				setShowKeyResult(true);
 			} else {
+				removeLocalStorageItem('currentKey');
 				setShowKeyResult(false);
 			}
 		} else {
+			removeLocalStorageItem('currentKey');
 			setShowKeyResult(false);
 			setGoal(staticData);
 		}
@@ -388,6 +391,7 @@ export const AddObjective = (props) => {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
 			}
 		}
+		setIsUpdate(true);
 	};
 
 	const handleObjectiveAttribute = () => {

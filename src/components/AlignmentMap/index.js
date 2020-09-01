@@ -1,9 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
-import { Typography, Button } from '@material-ui/core';
-import { getLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, scaleBasedOnWindow } from '../../config/utils';
+import { Typography, Button, Tooltip } from '@material-ui/core';
+import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getQuarterStartEnd, scaleBasedOnWindow, findById } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
 import Chart from '../Chart/Alignment/';
@@ -27,7 +27,9 @@ export default function AlignmentMap(props) {
 		commentFeedbackStatus,
 		feedbackOneOnOneStatus,
 		resetOkr,
+		getOkrStatusList,
 		alignStatus,
+		updateStatus,
 	} = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -56,6 +58,7 @@ export default function AlignmentMap(props) {
 			try {
 				resetFeedback();
 				resetOkr();
+				updateStatus();
 			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
@@ -123,13 +126,23 @@ export default function AlignmentMap(props) {
 	}, [addGoalsStatus]);
 
 	useEffect(() => {
+		setData([]);
+		removeLocalStorageItem('originalData');
+		getOkrStatusList(`organisationId=${userDetail.organisationId}`);
 		if (cycleId !== 0) {
 			getAlignmentData();
 		}
 		return () => {
 			resetAlignment();
+			updateStatus();
 		};
 	}, [history.location]);
+
+	/** find by id */
+	const getObjectiveByObjectiveId = (id) => {
+		const result = findById(id)(data);
+		return result;
+	};
 
 	useEffect(() => {
 		const { state } = history?.location;
@@ -174,13 +187,19 @@ export default function AlignmentMap(props) {
 			if (item.importedId !== 0) {
 				item.isParent = true;
 			}
+
+			item.type = 'okr';
+
 			return item;
 		});
 		setData(list);
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
+		setChecked({ isOpen: false, nodeData: {} });
+		removeLocalStorageItem('originalData');
 		if (!isExpand) {
+			// item.children = [];
 			let isAligned = false;
 			let objId = item.goalObjectiveId;
 
@@ -190,11 +209,12 @@ export default function AlignmentMap(props) {
 			}
 			const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
 			const response = await getAlignmentObjectivesList(param, type);
-			if (item.relationship === '000') {
-				item.rootNode = objId;
+			if (item.relationship === '000' || item.employeeId === userDetail.employeeId) {
+				item.rootNode = item.goalObjectiveId;
 			}
 			if (response.data && response.data.entity) {
 				const list = response.data.entity.map((ele) => {
+					ele.type = 'okr';
 					ele.rootNode = item.rootNode;
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
@@ -207,15 +227,18 @@ export default function AlignmentMap(props) {
 				});
 				if (item.isAssigned && type === 'children') {
 					item.children = list;
+					item.showKr = false;
 				}
 				if (item.importedId !== 0 && type === 'parent') {
 					// const lastChildren = item.filter((item) => item.children);
 					item.parent = list;
+					item.showKr = false;
 				}
 				updateAlignmentList(data, item, list, type);
 			}
 		} else {
 			item[type] = [];
+			item.showKr = false;
 			updateAlignmentList(data, item, []);
 		}
 	};
@@ -321,8 +344,95 @@ export default function AlignmentMap(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const handleChange = (nodeData, classes) => {
-		setChecked({ isOpen: !checked.isOpen, nodeData, classes });
+	const handleChange = (e, obj) => {
+		e.preventDefault();
+		if (!getLocalStorageItem('originalData')) {
+			setLocalStorageItem('originalData', JSON.stringify(data));
+		}
+		if (checked.id !== obj.goalObjectiveId) {
+			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
+
+			let dataForKeyResult = [];
+			dataForKeyResult = [...data];
+			const updated = dataForKeyResult.map(function iter(item) {
+				if (item.goalObjectiveId === obj.goalObjectiveId) {
+					item.showKr = true;
+					item.children = [...item.myGoalsDetails].map((keys) => {
+						keys.type = 'kr';
+						keys.dueCycle = obj.dueCycle;
+						keys.isCurrent = obj.isCurrent;
+						keys.objectiveId = obj.goalObjectiveId;
+
+						return keys;
+					});
+				} else {
+					if (item.showKr || (item.children && item.children.findIndex((el) => el.goalKeyId) > -1)) {
+						item.showKr = false;
+						item.children = [];
+					}
+				}
+				Array.isArray(item.children) && item.children.map(iter);
+				Array.isArray(item.parent) && item.parent.map(iter);
+				return item;
+			});
+
+			const elements = updated.find(
+				(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
+			);
+
+			if (elements && elements.parent) {
+				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
+				if (index > -1) {
+					elements.parent = elements.parent.slice(index);
+					elements.hideItem = true;
+					elements.children = [];
+					setData([elements]);
+				}
+			} else {
+				setData(updated);
+			}
+		} else {
+			setChecked({ isOpen: false, nodeData: {}, id: 0 });
+			const original = JSON.parse(getLocalStorageItem('originalData'));
+			setData(original);
+			removeLocalStorageItem('originalData');
+		}
+	};
+
+	const updateObjectiveSlider = (newOkr, id, value) => {
+		const updatedList = data.map((okr) => {
+			if (okr.goalObjectiveId === newOkr.goalObjectiveId) {
+				let progressKeys = 0;
+				okr.myGoalsDetails.map((kr) => {
+					if (kr.goalKeyId === id) {
+						kr.score = value;
+					}
+					progressKeys = progressKeys + parseInt(kr.score);
+					return kr;
+				});
+				okr.score = progressKeys / okr.myGoalsDetails.length;
+			}
+			return okr;
+		});
+		setData(updatedList);
+	};
+
+	const locateMe = () => {
+		let dataForKeyResult = [];
+		const user = JSON.parse(getLocalStorageItem('userDetail'));
+		dataForKeyResult = [...data];
+		const updated = dataForKeyResult.map(function iter(item) {
+			if (user && item.employeeId === user.employeeId && !item.locateMe) {
+				item.locateMe = true;
+			} else {
+				item.locateMe = false;
+			}
+			Array.isArray(item.children) && item.children.map(iter);
+			Array.isArray(item.parent) && item.parent.map(iter);
+			return item;
+		});
+
+		setData(updated);
 	};
 
 	return (
@@ -346,15 +456,19 @@ export default function AlignmentMap(props) {
 				{data && data.length > 0 ? (
 					<Fragment>
 						<div className='fit-screen-action'>
-							<Button className='recenter-icon'>
-								<ReCenterIcon />
-							</Button>
-							<Button
-								className='fit-to-screen-icon'
-								onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}
-							>
-								<FitToScreenIcon />
-							</Button>
+							<Tooltip title={'Locate Me'} arrow>
+								<Button className='recenter-icon' onClick={locateMe}>
+									<ReCenterIcon />
+								</Button>
+							</Tooltip>
+							<Tooltip title={'Zoom to Fit'} arrow>
+								<Button
+									className='fit-to-screen-icon'
+									onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}
+								>
+									<FitToScreenIcon />
+								</Button>
+							</Tooltip>
 						</div>
 						<div className='alignment-top-text'>
 							<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
@@ -375,6 +489,8 @@ export default function AlignmentMap(props) {
 							openAddKeyResult={openAddKeyResult}
 							handleChange={handleChange}
 							checked={checked}
+							updateObjectiveSlider={updateObjectiveSlider}
+							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
 						/>
 					</Fragment>
 				) : (

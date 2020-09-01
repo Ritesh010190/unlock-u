@@ -7,7 +7,7 @@ import { getMonthDate } from '../../config/utils';
 
 export default function KeyList(props) {
 	const { goal, setShowKeyResult } = props;
-	const [checked, setChecked] = useState(false);
+	const [checked, setChecked] = useState(true);
 	const handleChange = (e) => {
 		e.stopPropagation();
 		setChecked((prev) => !prev);
