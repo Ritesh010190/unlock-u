@@ -391,6 +391,7 @@ export const AddObjective = (props) => {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
 			}
 		}
+		setIsUpdate(true);
 	};
 
 	const handleObjectiveAttribute = () => {
