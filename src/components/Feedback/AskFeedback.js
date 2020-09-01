@@ -30,6 +30,7 @@ export default function AskFeedback(props) {
 		askFeedbackStatus,
 		giveFeedbackStatus,
 		feedbackOneOnOneStatus,
+		feedbackRequestId,
 	} = props;
 	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId } = objective || {
 		feedbackOnTypeId: 0,
@@ -148,11 +149,11 @@ export default function AskFeedback(props) {
 					feedbackDetailId: 0,
 					raisedTypeId: 1,
 					raisedForId,
-					feedbackRequestId: 0,
+					feedbackRequestId: feedbackRequestId ? feedbackRequestId : 0,
 					feedbackOnTypeId: feedTypeId,
 					feedbackOnId,
 					sharedRemark: formData.message,
-					status: 1,
+					status: 3,
 				};
 				props.giveFeedback(giveFeedback);
 			}
