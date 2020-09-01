@@ -212,7 +212,7 @@ const Reports = (props) => {
 									</IconButton>
 								)}
 							</Box>
-							<WeeklyKRGrowthChart {...props} />
+							<WeeklyKRGrowthChart {...props} getUserDetails={getUserDetails} />
 						</Box>
 					</Box>
 					<Box

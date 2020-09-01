@@ -1,7 +1,12 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { getAvgOkrReport, getMostWeeklyKrReport, getMostFeedbackReport } from '../../action/report';
+import {
+	getAvgOkrReport,
+	getMostWeeklyKrReport,
+	getMostFeedbackReport,
+	getWeeklyKrGrowthReport,
+} from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
@@ -18,6 +23,7 @@ const mapDispatchToProps = (dispatch) =>
 			getAvgOkrReport,
 			getMostWeeklyKrReport,
 			getMostFeedbackReport,
+			getWeeklyKrGrowthReport,
 			resetOkr,
 			resetAlignment,
 			resetFeedback,

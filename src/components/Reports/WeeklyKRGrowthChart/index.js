@@ -1,10 +1,38 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import KRContributor from '../KRContributor';
 
 const WeeklyKRGrowthChart = (props) => {
+	const { getWeeklyKrGrowthReport, getUserDetails } = props;
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [chartDetails, setChartDetails] = useState([]);
+	const [apiDetails, setAPIDetails] = useState([]);
+
+	useEffect(() => {
+		getWeeklyKrReportDetails();
+	}, []);
+
+	const getWeeklyKrReportDetails = async () => {
+		const weeklyKrReportData = await getWeeklyKrGrowthReport(getUserDetails());
+		if (weeklyKrReportData && weeklyKrReportData.data && weeklyKrReportData.data.entityList) {
+			const details = weeklyKrReportData.data.entityList;
+			console.log(details);
+			// const ChartData =
+			// 	details &&
+			// 	details.length &&
+			// 	details.map((item, index) => ({
+			// 		x: index,
+			// 		y: item.krUpdate,
+			// 		name: item.goalKeyId,
+			// 		id: item.goalKeyId,
+			// 	}));
+			// setAPIDetails(details);
+			// setChartDetails(ChartData);
+		}
+	};
+
 	const contributorList = [
 		{
 			id: '293672',
@@ -18,7 +46,7 @@ const WeeklyKRGrowthChart = (props) => {
 			keyResultCount: 100,
 		},
 	];
-	const [anchorEl, setAnchorEl] = useState(null);
+
 	const handleClose = () => {
 		setAnchorEl(null);
 	};

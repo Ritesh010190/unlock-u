@@ -1,4 +1,9 @@
-import { getAvgOkrReportApi, getMostWeeklyKrReportApi, getMostFeedbackReportApi } from '../services/ReportService';
+import {
+	getAvgOkrReportApi,
+	getMostWeeklyKrReportApi,
+	getMostFeedbackReportApi,
+	getWeeklyKrGrowthReportApi,
+} from '../services/ReportService';
 
 export const getAvgOkrReport = (data) => {
 	return () => {
@@ -15,5 +20,11 @@ export const getMostWeeklyKrReport = (data) => {
 export const getMostFeedbackReport = (data) => {
 	return () => {
 		return getMostFeedbackReportApi(data);
+	};
+};
+
+export const getWeeklyKrGrowthReport = (data) => {
+	return () => {
+		return getWeeklyKrGrowthReportApi(data);
 	};
 };
