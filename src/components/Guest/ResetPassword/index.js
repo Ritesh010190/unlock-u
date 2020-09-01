@@ -38,10 +38,10 @@ export default function ResetPassword(props) {
 		messageList: {},
 	});
 	const handleChange = (prop) => (event) => {
-		console.log(prop, event);
 		const value = event.target.value;
 		if ((prop = 'password')) {
 			let psdValid = value.length > 3 ? true : false;
+			console.log(value);
 			setFormData({
 				...formData,
 				password: value.trim(),
@@ -66,8 +66,8 @@ export default function ResetPassword(props) {
 		setLoader(true);
 		if (formData.formValid) {
 			const data = {
-				userName: formData.userName,
 				password: formData.password,
+				rePassword: formData.rePassword,
 			};
 			props.sigInAction(data);
 		}
