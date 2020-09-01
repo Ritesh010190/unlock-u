@@ -120,12 +120,7 @@ export const AddObjective = (props) => {
 				contributors: [...clone.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: [...updated],
 			});
-			if (
-				addKey.type === 'addKey' ||
-				addKey.type === 'editKey' ||
-				addKey.type === 'assignOkr' ||
-				addKey.type === 'assignKr'
-			) {
+			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignKr') {
 				setLocalStorageItem('currentKey', goalObjectiveId);
 				setIsKeyResultAdded(false);
 				setShowKeyResult(true);
@@ -210,14 +205,13 @@ export const AddObjective = (props) => {
 		e.preventDefault();
 		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
-		if (showKeyResult && !isKeyResultAdded && !isUpdateCheck) {
+		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false) {
 			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
 		setIsFormSubmit(true);
 		setCheckSaveType(0);
-
-		if (!checkForNewChanges()) {
+		if (checkForNewChanges() === false && showKeyResult === false) {
 			isUpdateCheck = true;
 			isApiCall = 0;
 		}
