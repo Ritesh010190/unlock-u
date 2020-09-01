@@ -16,18 +16,20 @@ const OkrProgressChart = (props) => {
 		getReportDetails();
 	}, []);
 
+	const [score, setScore] = useState({});
+
 	const getReportDetails = async () => {
 		const avgOkrReportData = await getAvgOkrReport(getUserDetails());
 		if (avgOkrReportData && avgOkrReportData.data && avgOkrReportData.data.entity) {
 			const details = avgOkrReportData.data.entity;
-			const { contributorsDotResponses } = details;
+			const { contributorsDotResponses, avgOrganisationalScore, minimumOrganisationThreshold } = details;
 			const scoreReportData = contributorsDotResponses;
 			const chartDetails = scoreReportData;
 			const scoreRangeLowest =
 				chartDetails && chartDetails.length && chartDetails.filter((item) => item.scoreRange === 'Lowest');
 			const scoreRangeHighest =
 				chartDetails && chartDetails.length && chartDetails.filter((item) => item.scoreRange === 'Highest');
-
+			setScore({ avgOrganisationalScore, minimumOrganisationThreshold });
 			const lowRangeData =
 				scoreRangeLowest &&
 				scoreRangeLowest.length &&
@@ -108,6 +110,18 @@ const OkrProgressChart = (props) => {
 			endOnTick: true,
 			showLastLabel: true,
 			lineWidth: 1,
+			plotLines: [
+				{
+					color: '#BF3002',
+					width: 1,
+					value: score.avgOrganisationalScore ? score.avgOrganisationalScore : 0,
+				},
+				{
+					color: '#CB00FF',
+					width: 2,
+					value: score.minimumOrganisationThreshold ? score.minimumOrganisationThreshold : 40,
+				},
+			],
 		},
 		legend: {
 			enabled: true,

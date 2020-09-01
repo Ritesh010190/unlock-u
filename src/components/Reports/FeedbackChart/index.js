@@ -41,7 +41,7 @@ const FeedbackChart = (props) => {
 			enabled: false,
 		},
 		xAxis: {
-			categories: [...chartDetails.map((item) => item.name)],
+			categories: [chartDetails ? [...chartDetails.map((item) => item.name)] : ''],
 		},
 		yAxis: {
 			allowDecimals: false,
@@ -77,17 +77,17 @@ const FeedbackChart = (props) => {
 		series: [
 			{
 				name: '1 on 1 Requested',
-				data: [...chartDetails.map((item) => item.oneOnOneRequested)],
+				data: [chartDetails ? [...chartDetails.map((item) => item.oneOnOneRequested)] : 0],
 				color: '#FF9401',
 			},
 			{
 				name: 'Requested',
-				data: [...chartDetails.map((item) => item.requested)],
+				data: [chartDetails ? [...chartDetails.map((item) => item.requested)] : 0],
 				color: '#39A3FA',
 			},
 			{
 				name: 'Shared',
-				data: [...chartDetails.map((item) => item.shared)],
+				data: [chartDetails ? [...chartDetails.map((item) => item.shared)] : 0],
 				color: '#CB00FF',
 			},
 		],
