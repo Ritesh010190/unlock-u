@@ -1,6 +1,6 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import '../../../styles/login.scss';
-import '../../SignIn/style.scss';
+import '../SignIn/style.scss';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import VisibilityOff from '../../../images/hide-password-icon.svg';

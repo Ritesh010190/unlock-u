@@ -1,6 +1,6 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import '../../../styles/login.scss';
-import '../../SignIn/style.scss';
+import '../SignIn/style.scss';
 import { Typography, FormControl, Input, InputAdornment, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import UserIcon from '../../../images/user-icon2.svg';
@@ -60,11 +60,10 @@ export default function ForgotPassword(props) {
 		props.updateStatus();
 	}, [props.forgotPasswordStatus]);
 
-
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-				{loader && <LinearLoader  />}
+				{loader && <LinearLoader />}
 
 				<div className='login-screen'>
 					<div className='inner'>

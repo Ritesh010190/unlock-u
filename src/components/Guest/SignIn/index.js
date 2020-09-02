@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import '../../../styles/login.scss';
-import '../../SignIn/style.scss';
+import './style.scss';
 import {
 	Typography,
 	FormControl,
@@ -101,12 +101,8 @@ export default function Login(props) {
 			window.location.reload();
 			setLoader(false);
 		} else if (props.signInStatus === 400) {
-			const loginFailCount = props.entity.loginFailCount;
-			if (loginFailCount === 2) {
-				enqueueSnackbar(
-					`Invalid user ID or password. For security, you’ll have one more attempt before your account is locked `,
-					{ variant: 'error', autoHideDuration: 5000 }
-				);
+			if (props.entity && props.entity.loginFailCount === 2) {
+				enqueueSnackbar(`Invalid user ID or password. For security, you’ll have one more attempt before your account is locked `, { variant: 'error', autoHideDuration: 5000 });
 			} else {
 				const responseAPI = props.messageList;
 				const keys = Object.keys(responseAPI);
