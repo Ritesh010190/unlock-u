@@ -67,7 +67,7 @@ const Reports = (props) => {
 	return (
 		<Fragment>
 			{!isFullScreen && chartIndex === 0 ? <Header /> : ''}
-			<div class='inner-wrapper' id='custom-scroll'>
+			<div className='inner-wrapper' id='custom-scroll'>
 				<div className='reports-graph-container'>
 					<Box display='flex' justifyContent='space-between'>
 						<Box
@@ -103,18 +103,9 @@ const Reports = (props) => {
 									)}
 								</Box>
 								<OkrProgressChart {...props} getAvgOkrReport={getAvgOkrReport} getUserDetails={getUserDetails} />
-								<Box display='flex' justifyContent='center'>
-									<Typography
-										variant='subtitle2'
-										style={{
-											paddingBottom: 0,
-											paddingRight: 16,
-											color: '#CB00FF',
-										}}
-									>
-										Minimum Organizational Thrashold
-									</Typography>
-									<Typography variant='subtitle2' style={{ paddingBottom: 0, color: '#BF3002 ' }}>
+								<Box className='min-thrashold-content' display='flex' justifyContent='center'>
+									<Typography variant='body2'>Minimum Organizational Thrashold</Typography>
+									<Typography variant='body2' className='avg-org-txt' style={{ color: '#BF3002 ' }}>
 										Average Organizational Score
 									</Typography>
 								</Box>
@@ -158,16 +149,46 @@ const Reports = (props) => {
 									getUserDetails={getUserDetails}
 								/>
 								<Box display='flex' justifyContent='center'>
-									<Typography variant='subtitle2' style={{ paddingBottom: 0 }}>
+									<Typography variant='body2' style={{ color: '#292929' }}>
 										Top 6 KR with most updates in a week
 									</Typography>
 								</Box>
 							</Box>
 						</Box>
 					</Box>
+					<Box display='flex' justifyContent='space-between'>
+						<Box
+							className={
+								isFullScreen && chartIndex === 4
+									? classes.fullScreen
+									: isFullScreen && chartIndex !== 4
+									? classes.hideDisplay
+									: 'graph-container'
+							}
+						>
+							<Box className='graph-title' display='flex' justifyContent='space-between'>
+								<Typography variant='h4'>
+									Most weekly KR update Growth cycle/cycle <TipsIcon />
+								</Typography>
+								<Button
+									aria-controls='simple-menu'
+									aria-haspopup='true'
+									onClick={handleClick}
+									style={{ backgroundColor: '#fff' }}
+								>
+									Top 6 Key Results <ExpandMoreOutlinedIcon />
+								</Button>
+								<Menu id='simple-menu' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={handleClose}>
+									<MenuItem onClick={handleClose}>Top 8 Key Results</MenuItem>
+									<MenuItem onClick={handleClose}>Top 10 Key Results</MenuItem>
+									<MenuItem onClick={handleClose}>Top 12 Key Results</MenuItem>
+								</Menu>
+							</Box>
+						</Box>
+					</Box>
 				</div>
 				<Box height={20} className={isFullScreen ? classes.hideDisplay : ''}></Box>
-				<Box display='flex'>
+				<Box display='flex' justifyContent='space-between'>
 					<Box
 						className={
 							isFullScreen && chartIndex === 4
@@ -190,11 +211,17 @@ const Reports = (props) => {
 							>
 								{KRWeek === 0 ? 'All Key Results' : `Top ${KRWeek} Key Results`} <ExpandMoreOutlinedIcon />
 							</Button>
-							<Menu id='simple-menu' anchorEl={anchorEl} keepMounted open={Boolean(anchorEl)} onClose={(e)=> handleClose(e, '')}>
-								<MenuItem onClick={(e)=>handleClose(e, 3)}>Top 3 Key Results</MenuItem>
-								<MenuItem onClick={(e)=>handleClose(e, 6)}>Top 6 Key Results</MenuItem>
-								<MenuItem onClick={(e)=>handleClose(e, 10)}>Top 10 Key Results</MenuItem>
-								<MenuItem onClick={(e)=>handleClose(e, 0)}>All Key Results</MenuItem>
+							<Menu
+								id='simple-menu'
+								anchorEl={anchorEl}
+								keepMounted
+								open={Boolean(anchorEl)}
+								onClose={(e) => handleClose(e, '')}
+							>
+								<MenuItem onClick={(e) => handleClose(e, 3)}>Top 3 Key Results</MenuItem>
+								<MenuItem onClick={(e) => handleClose(e, 6)}>Top 6 Key Results</MenuItem>
+								<MenuItem onClick={(e) => handleClose(e, 10)}>Top 10 Key Results</MenuItem>
+								<MenuItem onClick={(e) => handleClose(e, 0)}>All Key Results</MenuItem>
 							</Menu>
 						</Box>
 						<Box p={4} pt={1} style={{ background: 'white' }}>

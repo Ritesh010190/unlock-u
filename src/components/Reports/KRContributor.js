@@ -19,17 +19,20 @@ import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 
-const useStyles = makeStyles((theme) => ({
-	paperMain: {
-		width: 350,
-	},
-	mainListItem: {
-		padding: theme.spacing(0.5),
-	},
-}));
+const useStyles = makeStyles((theme) => ({}));
 
 const KRContributor = (props) => {
-	const { contributorList, anchorEl, onContributorNameClick, handleClose, dueDate, score, isProgress, objectiveName, keyDescription } = props;
+	const {
+		contributorList,
+		anchorEl,
+		onContributorNameClick,
+		handleClose,
+		dueDate,
+		score,
+		isProgress,
+		objectiveName,
+		keyDescription,
+	} = props;
 	const classes = useStyles();
 	const history = useHistory();
 
@@ -50,6 +53,7 @@ const KRContributor = (props) => {
 	return (
 		<Fragment>
 			<Popover
+				className='chart-contributors-list'
 				open={Boolean(anchorEl)}
 				anchorEl={anchorEl}
 				onClose={handleClose}
@@ -67,8 +71,8 @@ const KRContributor = (props) => {
 					left: anchorEl ? anchorEl.clientX : 0,
 				}}
 			>
-				<Box className={classes.paperMain}>
-					<Box p={1}>
+				<Box>
+					<Box>
 						<Typography color='secondary' variant='body2'>
 							{objectiveName || ''}
 						</Typography>
@@ -76,14 +80,13 @@ const KRContributor = (props) => {
 							{keyDescription || ''}
 						</Typography>
 					</Box>
-					<Divider component='div' />
 					{isProgress ? <OkrProgress type='kr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 					{isProgress ? <Divider component='div' /> : ''}
 					<List>
 						{contributorList &&
 							contributorList.length > 0 &&
 							contributorList.map((item) => (
-								<ListItem key={item.id} className={classes.mainListItem}>
+								<ListItem key={item.id}>
 									<ListItemAvatar>
 										<Avatar
 											alignItems='flex-start'

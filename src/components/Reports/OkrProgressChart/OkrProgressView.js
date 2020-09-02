@@ -48,7 +48,7 @@ const OkrProgressView = (props) => {
 
 	return (
 		<Fragment>
-			<Card className='people-node-card'>
+			<Card className='custom-node-card'>
 				<CardHeader
 					avatar={
 						contributorDetails.imagePath ? (
@@ -59,8 +59,8 @@ const OkrProgressView = (props) => {
 								className='user-img'
 							/>
 						) : (
-							<Avatar>{getUserName(contributorDetails)}</Avatar>
-						)
+								<Avatar>{getUserName(contributorDetails)}</Avatar>
+							)
 					}
 					action={
 						<Fragment>
@@ -88,16 +88,18 @@ const OkrProgressView = (props) => {
 				/>
 				<CardContent>
 					{isProgress ? (
-						<OkrProgress
-							type='okr'
-							id={contributorDetails.goalObjectiveId}
-							okr={contributorDetails}
-							value={contributorDetails.score}
-							dueDate={new Date('30/9/2020')}
-						/>
+						<div className='okr-progress'>
+							<OkrProgress
+								type='okr'
+								id={contributorDetails.goalObjectiveId}
+								okr={contributorDetails}
+								value={contributorDetails.score}
+								dueDate={new Date('30/9/2020')}
+							/>
+						</div>
 					) : (
-						''
-					)}
+							''
+						)}
 					<div className='people-okrs'>
 						{' '}
 						{contributorDetails.objectiveCount || 0} Objectives, {contributorDetails.krCount || 0} Key Results{' '}
