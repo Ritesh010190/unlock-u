@@ -24,7 +24,6 @@ export default function ForgotPassword(props) {
 		const value = event.target.value;
 		if (prop === 'emailId') {
 			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
-
 			setFormData({
 				...formData,
 				emailId: value.trim(),
@@ -53,6 +52,7 @@ export default function ForgotPassword(props) {
 		const messages = keys.map((item) => responseAPI[item]);
 		if (props.forgotPasswordStatus === 200) {
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+			props.history.push('/');
 		} else if (props.forgotPasswordStatus === 400) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
@@ -80,7 +80,7 @@ export default function ForgotPassword(props) {
 								Please enter your email address and we'll send you a reset link in your registerd email id
 							</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl>
+								<FormControl error={formData.emailId === '' || !formData.isEmailValid}>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder='Email Id'

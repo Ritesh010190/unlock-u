@@ -155,10 +155,9 @@ export default function Login(props) {
 						<Typography variant='h5'>Welcome</Typography>
 						<Typography>Praesent odio orci morbi massa</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl>
+							<FormControl error={formData.userName === '' || !formData.isEmailValid}>
 								<Input
 									id='input-with-icon-adornment'
-									className='error'
 									value={formData.userName}
 									onChange={handleChange('userName')}
 									endAdornment={
@@ -169,9 +168,9 @@ export default function Login(props) {
 								/>
 								{formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
 							</FormControl>
-							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
+							<FormControl variant='outlined' style={{ width: '100%' }} 
+								className='pass-txtbox' error={formData.password === '' || !formData.isPasswordValid}>
 								<Input
-									id='standard-adornment-password'
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
 									onChange={handleChange('password')}
