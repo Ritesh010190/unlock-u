@@ -1,10 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography, List, ListItem } from '@material-ui/core';
+import { Typography } from '@material-ui/core';
 import '../../../styles/admin.scss';
 import MyRoleHead from './MyRoleHead';
 import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
-import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
 import RoleList from './RoleList';
 import _ from 'lodash';
