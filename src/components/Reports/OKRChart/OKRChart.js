@@ -7,7 +7,6 @@ import { getOkrProgressDetails } from '../../../config/utils';
 import { objectivesMockData, keyResultsMockData } from './mockData';
 import './styles.scss';
 
-const objectivesIncrease = 10;
 const keyResultsIncrease = 1;
 
 const getColor = (colorCode) => {
@@ -73,7 +72,7 @@ const OKRGraph = () => {
 		bubblePersentage: 0,
 	});
 
-	const chartData = getStatusAxis(
+	const objectivesData = getStatusAxis(
 		objectivesMockData.map((data) => {
 			return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
 		})
@@ -83,19 +82,15 @@ const OKRGraph = () => {
 		contributorsCount: objectivesMockData[index].contributors.length,
 	}));
 
-	const keyResultsSeries = [
-		{
-			data: getStatusAxis(
-				keyResultsMockData.map((data) => {
-					return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
-				})
-			).map((axis, index) => [
-				axis,
-				keyResultsMockData[index].score,
-				keyResultsMockData[index].contributors.length + keyResultsIncrease,
-			]),
-		},
-	];
+	const keyResultsData = getStatusAxis(
+		keyResultsMockData.map((data) => {
+			return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
+		})
+	).map((axis, index) => ({
+		axis,
+		score: keyResultsMockData[index].score,
+		contributorsCount: keyResultsMockData[index].contributors.length,
+	}));
 
 	return (
 		<div className='okr-graph-wrapper'>
@@ -163,7 +158,7 @@ const OKRGraph = () => {
 						</div>
 						<div>
 							<Typography variant='subtitle1' className='graph-persentage'>
-								{`${data.bubblePersentage || 0}%`}
+								{`${data.bubblePersentage}%`}
 							</Typography>
 							<LinearProgress
 								id='graph-progress'
@@ -176,7 +171,12 @@ const OKRGraph = () => {
 							</Typography>
 						</div>
 					</div>
-					<BubbleChart data={chartData} />
+					<BubbleChart
+						data={selectedButton === 0 ? objectivesData : keyResultsData}
+						setData={setData}
+						setCurrentObjectIndex={setCurrentObjectIndex}
+						setLinerColor={setLinerColor}
+					/>
 				</div>
 			</div>
 		</div>
