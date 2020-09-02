@@ -1,0 +1,32 @@
+import { connect } from "react-redux";
+import { bindActionCreators } from "redux";
+import { withRouter } from "react-router-dom";
+import { getAvgOkrReport, getMostWeeklyKrReport } from "../../action/report";
+import Reports from "../../components/Reports";
+import { updatePage, updateRoute } from "../../action/common";
+import { resetAlignment } from "../../action/alignment";
+import { resetFeedback } from "../../action/feedback";
+import { resetOkr } from "../../action/myGoal";
+
+
+const mapStateToProps = (state) => {
+  return {};
+};
+
+const mapDispatchToProps = (dispatch) =>
+  bindActionCreators(
+    {
+      getAvgOkrReport,
+      getMostWeeklyKrReport,
+      resetOkr,
+      resetAlignment,
+      resetFeedback,
+      updatePage,
+      updateRoute,
+    },
+    dispatch
+  );
+
+export default withRouter(
+  connect(mapStateToProps, mapDispatchToProps)(Reports)
+);

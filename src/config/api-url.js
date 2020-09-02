@@ -65,6 +65,8 @@ export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObject
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
 
 /** ------Reports------- */
+export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
+export const WEEKLY_KR_REPORT = `${OkrManagement}/Report/WeeklyKrReports`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
