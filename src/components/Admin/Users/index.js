@@ -33,6 +33,11 @@ export default function Users(props) {
 					setCheckedAll(false);
 					setCheckedUser([]);
 					fetchUsers(searchTextArray, 1, pageSize);
+				} else if (response.data.status === 400) {
+					const responseAPI = response.data.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 				}
 			}
 		}
@@ -266,13 +271,17 @@ export default function Users(props) {
 			const deleteData = checkedUser.map((item) => {
 				return item.employeeId;
 			});
-			console.log('deleteData', deleteData);
 			const response = await props.deleteUsers(deleteData);
 			if (response.data.status === 200) {
 				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
 				setCheckedUser([]);
 				fetchUsers(searchTextArray, 1, pageSize);
+			} else if (response.data.status === 400) {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			}
 		} else {
 			setModalProps({ open: true, message: 'Select Users', type: 'general' });
@@ -286,6 +295,11 @@ export default function Users(props) {
 				setCheckedAll(false);
 				setCheckedUser([]);
 				fetchUsers(searchTextArray, 1, pageSize);
+			} else if (response.data.status === 400) {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			}
 		} else {
 			setModalProps({ open: true, message: 'Select Users', type: 'general' });

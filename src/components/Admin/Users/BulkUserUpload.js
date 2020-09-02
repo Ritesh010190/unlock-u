@@ -113,9 +113,17 @@ export const BulkUserUpload = (props) => {
         }
     }
     /*======= Logo upload End ========*/
+
+    const handleDrawerConfirmation = () => {
+		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
+			setModalProps({ open: true, module: 'user', type: 'closeDrawer', message: 'You have unsaved items! Are you sure you want cancel it?' })
+		} else {
+			handleDrawerClose('', '');
+		}
+	};
     return (
         <Drawer className='okr-drawer' anchor='right' open={true}>
-            <IconButton className='drawer-close-btn' onClick={() => setModalProps({ open: true, module: 'user', type: 'closeDrawer', message: 'You have unsaved items! Are you sure you want cancel it?' })}>
+            <IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
                 <RightArrowIcon />
             </IconButton>
 

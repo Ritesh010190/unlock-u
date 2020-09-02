@@ -121,16 +121,18 @@ const WeeklyKRChart = (props) => {
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={basicColumnChartData} />
-			{memberDetails && <KRContributor
-				contributorList={memberDetails.keyContributorsResponses}
-				anchorEl={anchorEl}
-				onContributorNameClick={onContributorNameClick}
-				handleClose={handleClose}
-				isProgress={false}
-				{...props}
-				objectiveName={memberDetails.objectiveName || ''}
-				keyDescription={memberDetails.keyDescription || ''}
-			/>}
+			{memberDetails && (
+				<KRContributor
+					contributorList={memberDetails.keyContributorsResponses}
+					anchorEl={anchorEl}
+					onContributorNameClick={onContributorNameClick}
+					handleClose={handleClose}
+					isProgress={false}
+					{...props}
+					objectiveName={memberDetails.objectiveName || ''}
+					keyDescription={memberDetails.keyDescription || ''}
+				/>
+			)}
 		</Fragment>
 	);
 };

@@ -1,7 +1,8 @@
 import React, { Fragment, useState } from 'react';
 import { Route, Redirect, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
-import SignIn from '../containers/SignIn';
+import SignIn from '../containers/Guest/SignIn';
+import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
 import Header from '../containers/Header';
 import Dashboard from '../containers/Dashboard';
@@ -11,10 +12,18 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
+import RecoverPassword from '../components/SignIn/RecoverPassword';
+import LoginError from '../components/SignIn/LoginError';
+import Login from '../components/SignIn/login';
+import CreatePassword from '../components/SignIn/CreatePassword';
+import CustomDomain from './../components/SignIn/CustomDomain';
+import CustomDomainLogin from '../components/SignIn/CustomDomainLogin';
+import CreatePasswordError from '../components/SignIn/CreatePasswordError';
+import ResetPassword from '../containers/Guest/ResetPassword';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -95,11 +104,22 @@ export default function AppRoutes(props) {
 	);
 
 	const SignInComponent = () => <SignIn {...props} />;
+	const ForgotPasswordComponent = () => <ForgotPassword {...props} />;
+	const ResetPasswordComponent = () => <ResetPassword {...props} />;
 
 	return (
 		<Switch>
 			<Route path='/' exact component={SignInComponent} />
+			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
+			<Route path='/reset-password' exact component={ResetPasswordComponent} />
 			<Route path='/unauthorized' exact />
+			<Route path='/login-error' component={LoginError} />
+			<Route path='/recover-password' component={RecoverPassword} />
+			<Route path='/create-password' component={CreatePassword} />
+			<Route path='/custom-domain' component={CustomDomain} />
+			<Route path='/custom-domain-login' component={CustomDomainLogin} />
+			<Route path='/create-password-error' component={CreatePasswordError} />
+
 			<RenderRoute>
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
@@ -109,7 +129,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/roles' exact component={Roles} />
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
-				<PrivateRoute path='/reports' exact component={Reports} />
+				<PrivateRoute path={INSIGHT} exact component={Reports} />
 			</RenderRoute>
 		</Switch>
 	);
