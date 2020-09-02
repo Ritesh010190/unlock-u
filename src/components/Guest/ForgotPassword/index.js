@@ -1,6 +1,6 @@
 import React, { Fragment, useState, useEffect} from 'react';
 import '../../../styles/login.scss';
-import '../../SignIn/style.scss';
+import '../SignIn/style.scss';
 import {
 	Typography,
 	FormControl,
