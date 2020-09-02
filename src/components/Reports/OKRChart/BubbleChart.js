@@ -5,7 +5,7 @@ import HC_more from 'highcharts/highcharts-more';
 
 HC_more(Highcharts);
 
-const bubbleChartOptions = {
+const baseChartOptions = {
 	chart: {
 		type: 'bubble',
 		plotBorderWidth: 1,
@@ -17,11 +17,7 @@ const bubbleChartOptions = {
 	},
 
 	title: {
-		text: 'Sugar and fat intake per country',
-	},
-
-	subtitle: {
-		text: 'Source: <a href="http://www.euromonitor.com/">Euromonitor</a> and <a href="https://data.oecd.org/">OECD</a>',
+		enabled: false,
 	},
 
 	accessibility: {
@@ -31,65 +27,29 @@ const bubbleChartOptions = {
 	},
 
 	xAxis: {
+		categories: ['On Track', 'Lagging', 'At Risk'],
+		tickmarkPlacement: 'between',
+		min: 0,
+		max: 2,
 		gridLineWidth: 1,
 		title: {
-			text: 'Daily fat intake',
+			enabled: false,
 		},
-		labels: {
-			format: '{value} gr',
-		},
-		plotLines: [
-			{
-				color: 'black',
-				dashStyle: 'dot',
-				width: 2,
-				value: 65,
-				label: {
-					rotation: 0,
-					y: 15,
-					style: {
-						fontStyle: 'italic',
-					},
-					text: 'Safe fat intake 65g/day',
-				},
-				zIndex: 3,
-			},
-		],
-		accessibility: {
-			rangeDescription: 'Range: 60 to 100 grams.',
-		},
+	},
+	credits: {
+		enabled: false,
 	},
 
 	yAxis: {
-		startOnTick: false,
-		endOnTick: false,
+		max: 100,
+		min: 0,
 		title: {
-			text: 'Daily sugar intake',
+			enabled: false,
 		},
 		labels: {
-			format: '{value} gr',
+			format: '{value}%',
 		},
-		maxPadding: 0.2,
-		plotLines: [
-			{
-				color: 'black',
-				dashStyle: 'dot',
-				width: 2,
-				value: 50,
-				label: {
-					align: 'right',
-					style: {
-						fontStyle: 'italic',
-					},
-					text: 'Safe sugar intake 50g/day',
-					x: -10,
-				},
-				zIndex: 3,
-			},
-		],
-		accessibility: {
-			rangeDescription: 'Range: 0 to 160 grams.',
-		},
+		tickInterval: 10,
 	},
 
 	tooltip: {
@@ -105,6 +65,12 @@ const bubbleChartOptions = {
 	},
 
 	plotOptions: {
+		bubble: {
+			color: '#39a3fa',
+			marker: {
+				fillColor: 'white',
+			},
+		},
 		series: {
 			dataLabels: {
 				enabled: true,
@@ -112,31 +78,34 @@ const bubbleChartOptions = {
 			},
 		},
 	},
-
-	series: [
-		{
-			data: [
-				{ x: 95, y: 95, z: 13.8, name: 'BE', country: 'Belgium' },
-				{ x: 86.5, y: 102.9, z: 14.7, name: 'DE', country: 'Germany' },
-				{ x: 80.8, y: 91.5, z: 15.8, name: 'FI', country: 'Finland' },
-				{ x: 80.4, y: 102.5, z: 12, name: 'NL', country: 'Netherlands' },
-				{ x: 80.3, y: 86.1, z: 11.8, name: 'SE', country: 'Sweden' },
-				{ x: 78.4, y: 70.1, z: 16.6, name: 'ES', country: 'Spain' },
-				{ x: 74.2, y: 68.5, z: 14.5, name: 'FR', country: 'France' },
-				{ x: 73.5, y: 83.1, z: 10, name: 'NO', country: 'Norway' },
-				{ x: 71, y: 93.2, z: 24.7, name: 'UK', country: 'United Kingdom' },
-				{ x: 69.2, y: 57.6, z: 10.4, name: 'IT', country: 'Italy' },
-				{ x: 68.6, y: 20, z: 16, name: 'RU', country: 'Russia' },
-				{ x: 65.5, y: 126.4, z: 35.3, name: 'US', country: 'United States' },
-				{ x: 65.4, y: 50.8, z: 28.5, name: 'HU', country: 'Hungary' },
-				{ x: 63.4, y: 51.8, z: 15.4, name: 'PT', country: 'Portugal' },
-				{ x: 64, y: 82.9, z: 31.3, name: 'NZ', country: 'New Zealand' },
-			],
-		},
-	],
 };
 
-const BubbleChart = () => {
+const BubbleChart = ({ data }) => {
+	const bubbleChartOptions = Object.assign(
+		{
+			series: [
+				{
+					data: data.map((bubble) => ({
+						x: bubble.axis,
+						y: bubble.score,
+						z: bubble.contributorsCount,
+						name: `${bubble.score}% Contributors ${bubble.contributorsCount}`,
+					})),
+
+					// [
+					// 	{ x: -0.5, y: 95, z: 100, name: 'BE', country: 'Belgium' },
+					// 	{ x: -0, y: 50.9, z: 15, name: 'DE', country: 'Germany' },
+					// 	{ x: 0.5, y: 91.5, z: 85, name: 'FI', country: 'Finland' },
+					// 	{ x: 1, y: 91.5, z: 55, name: 'FI', country: 'Finland' },
+					// 	{ x: 1.5, y: 91.5, z: 70, name: 'FI', country: 'Finland' },
+					// 	{ x: 2, y: 91.5, z: 60, name: 'FI', country: 'Finland' },
+					// 	{ x: 2.5, y: 91.5, z: 8, name: 'FI', country: 'Finland' },
+					// ],
+				},
+			],
+		},
+		baseChartOptions
+	);
 	return (
 		<div>
 			<HighchartsReact highcharts={Highcharts} options={bubbleChartOptions} />

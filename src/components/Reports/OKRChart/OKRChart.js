@@ -39,15 +39,15 @@ const getStatusAxis = (statusData) => {
 	return statusData.map((status) => {
 		let value = 0;
 		if (status === statusName.onTrack) {
-			value = (33 / (repeated[status] + 1)) * counted[status];
+			value = (1 / (repeated[status] + 1)) * counted[status] - 0.5;
 			counted[status] = repeated[status] - 1;
 		}
 		if (status === statusName.lagging) {
-			value = 33 + (33 / (repeated[status] + 1)) * counted[status];
+			value = 1 + (1 / (repeated[status] + 1)) * counted[status] - 0.5;
 			counted[status] = repeated[status] - 1;
 		}
 		if (status === statusName.atRisk) {
-			value = 66 + (33 / (repeated[status] + 1)) * counted[status];
+			value = 2 + (1 / (repeated[status] + 1)) * counted[status] - 0.5;
 			counted[status] = repeated[status] - 1;
 		}
 		return value;
@@ -73,19 +73,15 @@ const OKRGraph = () => {
 		bubblePersentage: 0,
 	});
 
-	const objectivesSeries = [
-		{
-			data: getStatusAxis(
-				objectivesMockData.map((data) => {
-					return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
-				})
-			).map((axis, index) => [
-				axis,
-				objectivesMockData[index].score,
-				objectivesMockData[index].contributors.length + objectivesIncrease,
-			]),
-		},
-	];
+	const chartData = getStatusAxis(
+		objectivesMockData.map((data) => {
+			return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
+		})
+	).map((axis, index) => ({
+		axis,
+		score: objectivesMockData[index].score,
+		contributorsCount: objectivesMockData[index].contributors.length,
+	}));
 
 	const keyResultsSeries = [
 		{
@@ -101,125 +97,6 @@ const OKRGraph = () => {
 		},
 	];
 
-	const baseOptions = {
-		xaxis: {
-			axisBorder: {
-				height: '3px',
-			},
-			tickAmount: 3,
-			tickPlacement: 'between',
-			type: 'category',
-			max: 100,
-			min: 0,
-			labels: {
-				formatter: (value, timestamp, index) => {
-					return index === 0 ? 'On Track' : index === 1 ? 'Lagging' : index === 2 ? 'At Risk' : '';
-				},
-			},
-		},
-		yaxis: {
-			max: 100,
-			min: 0,
-			labels: {
-				formatter: (value) => `${value}%`,
-			},
-		},
-		hover: {
-			size: 10,
-		},
-		markers: {
-			strokeColors: '#39a3fa',
-			strokeWidth: 2,
-		},
-	};
-
-	const objectivesOptions = Object.assign(
-		{
-			chart: {
-				type: 'bubble',
-				events: {
-					dataPointMouseEnter: (event, chartContext, config) => {
-						const bubbleIndex = config.dataPointIndex;
-						const bubbleData = config.w.config.series[0].data[bubbleIndex][1];
-
-						setData({
-							bubblePersentage: bubbleData,
-							dueCycle: objectivesMockData[bubbleIndex].dueCycle,
-							contributors: objectivesMockData[bubbleIndex].contributors,
-						});
-						setCurrentObjectIndex(bubbleIndex);
-						setLinerColor(getOkrProgressDetails({ dueDate: new Date(), value: bubbleData }).color);
-					},
-					click: (event, chartContext, config) => {
-						setShowDetails(true);
-					},
-				},
-			},
-			dataLabels: {
-				style: {
-					fontSize: '14px',
-					fontFamily: 'Helvetica, Arial, sans-serif',
-					fontWeight: 'lighter',
-					colors: ['#39a3fa'],
-				},
-				formatter: (val, opt) => {
-					const { twoDSeries, threeDSeries } = opt.ctx.data;
-					const donePersentage = twoDSeries[opt.dataPointIndex];
-					const contributorsCount = threeDSeries[opt.dataPointIndex];
-
-					return [[`${donePersentage}%`], [`${contributorsCount - objectivesIncrease} Contributors`]];
-				},
-			},
-			title: {
-				text: 'Objectives',
-			},
-		},
-		baseOptions
-	);
-
-	const keyResultsOptions = Object.assign(
-		{
-			chart: {
-				type: 'bubble',
-				events: {
-					dataPointMouseEnter: (event, chartContext, config) => {
-						const bubbleIndex = config.dataPointIndex;
-						const bubbleData = config.w.config.series[0].data[bubbleIndex][1];
-						setData({
-							bubblePersentage: bubbleData,
-							dueCycle: keyResultsMockData[bubbleIndex].dueCycle,
-							contributors: keyResultsMockData[bubbleIndex].contributors,
-						});
-						setCurrentObjectIndex(bubbleIndex);
-					},
-					click: (event, chartContext, config) => {
-						setShowDetails({
-							showDetails: true,
-						});
-					},
-				},
-			},
-			dataLabels: {
-				style: {
-					fontSize: '14px',
-					fontFamily: 'Helvetica, Arial, sans-serif',
-					fontWeight: 'lighter',
-					colors: ['#39a3fa'],
-				},
-				formatter: (val, opt) => {
-					const { twoDSeries, threeDSeries } = opt.ctx.data;
-					const donePersentage = twoDSeries[opt.dataPointIndex];
-					const contributorsCount = threeDSeries[opt.dataPointIndex];
-
-					return [[`${donePersentage}%`], [`${contributorsCount - keyResultsIncrease} Contributors`]];
-				},
-			},
-			title: {
-				text: 'Key Results',
-			},
-		},
-		baseOptions
-	);
 	return (
 		<div className='okr-graph-wrapper'>
 			<div className='okr-graph-background' />
@@ -299,7 +176,7 @@ const OKRGraph = () => {
 							</Typography>
 						</div>
 					</div>
-					<BubbleChart />
+					<BubbleChart data={chartData} />
 				</div>
 			</div>
 		</div>
