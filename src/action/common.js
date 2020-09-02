@@ -30,7 +30,7 @@ export const updateRoute = (route) => {
 };
 
 /**
- * Update Route
+ * Update Page
  * @param {*} route
  */
 export const updatePage = (page) => {
