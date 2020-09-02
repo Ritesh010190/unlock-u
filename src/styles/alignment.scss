@@ -41,7 +41,7 @@
         padding: 1em 1.25em;
         overflow: inherit;
         margin: 18px;
-
+        z-index: 1;
         .MuiCardHeader-root {
           padding: 0;
 
@@ -126,6 +126,7 @@
               background-image: url('../images/up-arrow.svg');
               box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
               border-radius: 50%;
+              z-index: 2;
             }
           }
 
@@ -133,6 +134,15 @@
             &:before {
               background-image: url('../images/arrow-2.svg');
               bottom: 0;
+            }
+            &:after {
+                width: 100%;
+                height: 19px;
+                content: '';
+                background: url(../images/cards.svg) left bottom  / 100% no-repeat;
+                position: absolute;
+                left: 0;
+                top: 0;
             }
           }
 
