@@ -76,15 +76,14 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor }) =>
 				},
 				events: {
 					click: (options) => {
-						console.log('Click?');
+						const contributorsCount = options.point.z;
+						const score = options.point.y;
+						setData({
+							bubblePersentage: score,
+						});
 					},
-					mouseOver: (options, c) => {
+					mouseOver: (options) => {
 						console.log(options);
-						// setData({
-						// 	bubblePersentage: 80,
-						// 	dueCycle: 'sdgg',
-						// 	contributors: [{}, {}],
-						// });
 						// setCurrentObjectIndex(0);
 						// setLinerColor(getOkrProgressDetails({ dueDate: new Date(), value: 20 }).color);
 					},
