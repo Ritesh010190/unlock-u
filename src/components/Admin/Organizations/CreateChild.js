@@ -103,7 +103,6 @@ export default function CreateChild(props) {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
-					console.log(error);
 				});
 		}
 		return () => {
@@ -132,7 +131,6 @@ export default function CreateChild(props) {
 				}
 			})
 			.catch((error) => {
-				console.log(error);
 			});
 	};
 
@@ -164,7 +162,6 @@ export default function CreateChild(props) {
 							await changeUsersOrganization(dataToSave);
 						}
 					} catch (e) {
-						console.log(e);
 					}
 				}
 				const resp = await addChild(requestData, createType);
