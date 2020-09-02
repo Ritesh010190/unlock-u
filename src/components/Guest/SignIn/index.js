@@ -168,8 +168,12 @@ export default function Login(props) {
 								/>
 								{formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
 							</FormControl>
-							<FormControl variant='outlined' style={{ width: '100%' }} 
-								className='pass-txtbox' error={formData.password === '' || !formData.isPasswordValid}>
+							<FormControl
+								variant='outlined'
+								style={{ width: '100%' }}
+								className='pass-txtbox'
+								error={formData.password === '' || !formData.isPasswordValid}
+							>
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
