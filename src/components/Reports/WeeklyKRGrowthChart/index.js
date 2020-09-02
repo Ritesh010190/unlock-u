@@ -11,78 +11,88 @@ const WeeklyKRGrowthChart = (props) => {
 	const [apiDetails, setAPIDetails] = useState(null);
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
-	const colors = ['rgba(255, 16, 202, 0.5)', 'rgba(105, 217, 180, 0.5)', 'rgba(255, 164, 80, 0.5)', '#39A3FA', 'rgba(255, 99, 127, 0.5)', 'rgba(149, 147, 255, 0.5)'];
+	const colors = [
+		'rgba(255, 16, 202, 0.5)',
+		'rgba(105, 217, 180, 0.5)',
+		'rgba(255, 164, 80, 0.5)',
+		'#39A3FA',
+		'rgba(255, 99, 127, 0.5)',
+		'rgba(149, 147, 255, 0.5)',
+	];
 	useEffect(() => {
 		getWeeklyKrReportDetails();
 	}, []);
 
 	const getKrsData = (details) => {
 		let data = details;
-		if(KRWeek !== 0){
+		if (KRWeek !== 0) {
 			data = data.slice(0, KRWeek);
 		}
-		return data && data.length > 0 ? data.slice().map(kr => ({y: kr.progress, custom: kr})) : [];
-	}
+		return data && data.length > 0 ? data.slice().map((kr) => ({ y: kr.progress, custom: kr })) : [];
+	};
 	const getWeeklyKrReportDetails = async () => {
 		const weeklyKrReportData = await getWeeklyKrGrowthReport(getUserDetails());
 		if (weeklyKrReportData && weeklyKrReportData.data && weeklyKrReportData.data.entity) {
 			const details = weeklyKrReportData.data.entity;
 			const keys = details && typeof details === 'object' ? Object.keys(details) : [];
-			let chartSeries = [];			
-			if(cycleDuration === 'Quarterly') {
-				const weekKeys = keys.filter(item => item.includes('weeK'));
+			let chartSeries = [];
+			if (cycleDuration === 'Quarterly') {
+				const weekKeys = keys.filter((item) => item.includes('weeK'));
 				setChartCategories(
-					weekKeys && weekKeys.length > 0
-					? weekKeys.map((item) => `Week${item.split("weeK").join(" ")}`)
-					: []
+					weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Week${item.split('weeK').join(' ')}`) : []
 				);
-				chartSeries = weekKeys && weekKeys.length > 0 ? weekKeys.map((item, index) => {
-					return {
-						name: `Week${item.split("weeK").join(" ")}`,
-						// color: colors[index],
-						marker: {
-							enabledThreshold: 0,
-							symbol: 'circle',
-						},
-						data: getKrsData(details[item])
-					};
-				}) : [];
-			} else if(cycleDuration === 'Half Yearly') {
+				chartSeries =
+					weekKeys && weekKeys.length > 0
+						? weekKeys.map((item, index) => {
+								return {
+									name: `Week${item.split('weeK').join(' ')}`,
+									// color: colors[index],
+									marker: {
+										enabledThreshold: 0,
+										symbol: 'circle',
+									},
+									data: getKrsData(details[item]),
+								};
+						  })
+						: [];
+			} else if (cycleDuration === 'Half Yearly') {
 				//
-			} else if(cycleDuration === 'Yearly') {
-				const weekKeys = keys.filter(item => item.includes('month'));
+			} else if (cycleDuration === 'Yearly') {
+				const weekKeys = keys.filter((item) => item.includes('month'));
 				setChartCategories(
-					weekKeys && weekKeys.length > 0
-					? weekKeys.map((item) => `Month${item.split("month").join(" ")}`)
-					: []
+					weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Month${item.split('month').join(' ')}`) : []
 				);
-				chartSeries = weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => {
-					return {
-						name: `Month${item.split("month").join(" ")}`,
-						marker: {
-							enabledThreshold: 0,
-							symbol: 'circle',
-						},
-						data: getKrsData(details[item])
-					};
-				}) : [];
-			} else if(cycleDuration === '3 Yearly') {
-				const weekKeys = keys.filter(item => item.includes('year'));
+				chartSeries =
+					weekKeys && weekKeys.length > 0
+						? weekKeys.map((item) => {
+								return {
+									name: `Month${item.split('month').join(' ')}`,
+									marker: {
+										enabledThreshold: 0,
+										symbol: 'circle',
+									},
+									data: getKrsData(details[item]),
+								};
+						  })
+						: [];
+			} else if (cycleDuration === '3 Yearly') {
+				const weekKeys = keys.filter((item) => item.includes('year'));
 				setChartCategories(
-					weekKeys && weekKeys.length > 0
-					? weekKeys.map((item) => `Year${item.split("year").join(" ")}`)
-					: []
+					weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Year${item.split('year').join(' ')}`) : []
 				);
-				chartSeries = weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => {
-					return {
-						name: `Year${item.split("year").join(" ")}`,
-						marker: {
-							enabledThreshold: 0,
-							symbol: 'circle',
-						},
-						data: getKrsData(details[item])
-					};
-				}) : [];
+				chartSeries =
+					weekKeys && weekKeys.length > 0
+						? weekKeys.map((item) => {
+								return {
+									name: `Year${item.split('year').join(' ')}`,
+									marker: {
+										enabledThreshold: 0,
+										symbol: 'circle',
+									},
+									data: getKrsData(details[item]),
+								};
+						  })
+						: [];
 			}
 			setChartDetails(chartSeries);
 		}
@@ -160,18 +170,20 @@ const WeeklyKRGrowthChart = (props) => {
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
-			{apiDetails && <KRContributor
-				contributorList={apiDetails.keyContributorsResponses}
-				anchorEl={anchorEl}
-				onContributorNameClick={onContributorNameClick}
-				handleClose={handleClose}
-				dueDate={apiDetails.dueDate || new Date()}
-				score={apiDetails.progress || 0}
-				isProgress={true}
-				objectiveName={apiDetails.objectiveName || ''}
-				keyDescription={apiDetails.keyDescription || ''}
-				{...props}
-			/>}
+			{apiDetails && (
+				<KRContributor
+					contributorList={apiDetails.keyContributorsResponses}
+					anchorEl={anchorEl}
+					onContributorNameClick={onContributorNameClick}
+					handleClose={handleClose}
+					dueDate={apiDetails.dueDate || new Date()}
+					score={apiDetails.progress || 0}
+					isProgress={true}
+					objectiveName={apiDetails.objectiveName || ''}
+					keyDescription={apiDetails.keyDescription || ''}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 };
