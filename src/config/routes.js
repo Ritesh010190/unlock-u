@@ -116,7 +116,6 @@ export default function AppRoutes(props) {
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
 			<Route path='/custom-login' exact component={CustomDomainComponent} />
 			<Route path='/unauthorized' exact />
-			<Route path='/login' component={Login} />
 			<Route path='/login-error' component={LoginError} />
 			<Route path='/recover-password' component={RecoverPassword} />
 			<Route path='/create-password' component={CreatePassword} />

@@ -36,3 +36,8 @@ export const sigInAction = (data) => {
 			});
 	};
 };
+
+
+export const updateStatus = () => ({
+	type: actionTypes.UPDATE_STATUS,
+});

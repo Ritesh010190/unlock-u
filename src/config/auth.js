@@ -7,7 +7,8 @@ axios.interceptors.response.use(null, (error) => {
 });
 
 const showErrorDialog = (error) => {
-	if (error && error.status === 401) {
+	const loginRequired = getLocalStorageItem('signInStatus');
+	if (error && error.status === 401 && loginRequired) {
 		localStorage.clear();
 		window.location.reload();
 	}
@@ -27,6 +28,7 @@ export const request = async (path, data, method) => {
 	} else {
 		headers = {
 			'Content-Type': 'application/json',
+			authorization: `Bearer ${tokenId}`,
 		};
 	}
 

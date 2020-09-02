@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import '../../../styles/login.scss';
 import '../../SignIn/style.scss';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
@@ -7,12 +7,19 @@ import VisibilityOff from '../../../images/hide-password-icon.svg';
 import Visibility from '../../../images/visible-password.svg';
 import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
+import LinearLoader from '../../Common/Loader';
+import { useSnackbar } from 'notistack';
+import { getQuarterStartEnd } from '../../../config/utils';
 
 export default function ResetPassword(props) {
-	// const handleChange = (prop) => (event) => {
-	// 	setformData({ ...formData, [prop]: event.target.value });
-	// };
+	useEffect(() => {
+		let queryString = props.location.search.split('?id=');
+		let id = queryString[1] ? queryString[1] : '';
+		localStorage.setItem('tokenId', JSON.stringify(id));
+	}, [props.location.search]);
 
+	const { enqueueSnackbar } = useSnackbar();
+	let { currentYear } = getQuarterStartEnd();
 	const handleClickShowPassword = () => {
 		setFormData({ ...formData, showPassword: !formData.showPassword });
 	};
@@ -20,13 +27,7 @@ export default function ResetPassword(props) {
 		setFormData({ ...formData, showRePassword: !formData.showRePassword });
 	};
 
-	const handleMouseDownPassword = (event) => {
-		event.preventDefault();
-	};
-	const handleMouseDownRePassword = (event) => {
-		event.preventDefault();
-	};
-	const [loader, setLoader] = useState('false');
+	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = React.useState({
 		password: '',
 		rePassword: '',
@@ -39,22 +40,21 @@ export default function ResetPassword(props) {
 	});
 	const handleChange = (prop) => (event) => {
 		const value = event.target.value;
-		if ((prop = 'password')) {
-			let psdValid = value.length > 3 ? true : false;
-			console.log(value);
+		if (prop === 'password') {
+			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) ? true : false;
 			setFormData({
 				...formData,
 				password: value.trim(),
 				isPasswordValid: psdValid,
-				formValid: value.trim() && psdValid,
+				formValid: value.trim() && formData.rePassword.trim() && psdValid && formData.isRePasswordValid,
 			});
-		} else if ((prop = 'repassword')) {
-			let psdValid = value.length > 3 ? true : false;
+		} else if (prop === 'rePassword') {
 			setFormData({
 				...formData,
-				repassword: value.trim(),
-				isPasswordValid: psdValid,
-				formValid: value.trim() && psdValid,
+				rePassword: value.trim(),
+				isRePasswordValid: formData.password === value.trim(),
+				formValid:
+					value.trim() && formData.password.trim() && formData.isPasswordValid && formData.password === value.trim(),
 			});
 		} else {
 			setFormData({ ...formData, [prop]: event.target.value });
@@ -65,17 +65,33 @@ export default function ResetPassword(props) {
 		e.preventDefault();
 		setLoader(true);
 		if (formData.formValid) {
-			const data = {
-				password: formData.password,
-				rePassword: formData.rePassword,
+			let data = {
+				newPassword: formData.password,
 			};
-			props.sigInAction(data);
+			props.resetPasswordAction(data);
 		}
 	};
+
+	useEffect(() => {
+		const responseAPI = props.messageList;
+		const keys = Object.keys(responseAPI);
+		const messages = keys.map((item) => responseAPI[item]);
+		if (props.resetPasswordStatus === 200) {
+			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+		} else if (props.resetPasswordStatus === 400) {
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+		} else if (props.resetPasswordStatus === 401) {
+			enqueueSnackbar(`Request token is not valid`, { variant: 'error', autoHideDuration: 5000 });
+		}
+		setLoader(false);
+		props.updateStatus();
+	}, [props.resetPasswordStatus]);
 
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
+				{loader && <LinearLoader />}
+
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
@@ -98,32 +114,27 @@ export default function ResetPassword(props) {
 										className='password'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton
-													aria-label='toggle password visibility'
-													onClick={handleClickShowPassword}
-													onMouseDown={handleMouseDownPassword}
-												>
+												<IconButton aria-label='toggle password visibility' onClick={handleClickShowPassword}>
 													{formData.showPassword ? <img src={Visibility} alt='' /> : <img src={VisibilityOff} alt='' />}
 												</IconButton>
 											</InputAdornment>
 										}
 									/>
+									{formData.password && !formData.isPasswordValid && (
+										<FormHelperText>{`Password is not valid`}</FormHelperText>
+									)}
 								</FormControl>
 								<FormControl variant='outlined' style={{ width: '100%' }} className='repass-txtbox'>
 									<Input
 										id='standard-adornment-retype-password'
 										type={formData.showRePassword ? 'text' : 'password'}
-										value={formData.repassword}
-										onChange={handleChange('repassword')}
+										value={formData.rePassword}
+										onChange={handleChange('rePassword')}
 										placeholder='Retype Password'
 										className='reset-pass'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton
-													aria-label='toggle password visibility'
-													onClick={handleClickShowRePassword}
-													onMouseDown={handleMouseDownRePassword}
-												>
+												<IconButton aria-label='toggle password visibility' onClick={handleClickShowRePassword}>
 													{formData.showRePassword ? (
 														<img src={Visibility} alt='' />
 													) : (
@@ -133,15 +144,18 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
+									{formData.rePassword && !formData.isRePasswordValid && (
+										<FormHelperText>{`Retype Password should be same as password`}</FormHelperText>
+									)}
 								</FormControl>
 
-								<Button className='btn1 login-btn' disabled={!formData.formValid}>
+								<Button type='submit' className='btn1 login-btn' disabled={!formData.formValid}>
 									Create
 								</Button>
 							</form>
 
 							<div className='footer-content'>
-								&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
 							</div>
 						</div>
 					</div>

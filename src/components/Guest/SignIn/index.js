@@ -7,7 +7,6 @@ import {
 	Input,
 	InputAdornment,
 	IconButton,
-	FormGroup,
 	FormControlLabel,
 	Checkbox,
 	Button,
@@ -22,11 +21,13 @@ import { Link } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
+import { useSnackbar } from 'notistack';
+import LinearLoader from '../../Common/Loader';
 
 export default function Login(props) {
 	let { currentYear } = getQuarterStartEnd();
-	// const classes = useStyles();
-	const [loader, setLoader] = useState('false');
+	const { enqueueSnackbar } = useSnackbar();
+	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = React.useState({
 		userName: '',
 		password: '',
@@ -100,15 +101,21 @@ export default function Login(props) {
 			window.location.reload();
 			setLoader(false);
 		} else if (props.signInStatus === 400) {
-			setFormData({
-				...formData,
-				messageList: {
-					userName: props.messageList.userName,
-					password: props.messageList.password,
-				},
-			});
+			const loginFailCount = props.entity.loginFailCount;
+			if (loginFailCount === 2) {
+				enqueueSnackbar(
+					`Invalid user ID or password. For security, you’ll have one more attempt before your account is locked `,
+					{ variant: 'error', autoHideDuration: 5000 }
+				);
+			} else {
+				const responseAPI = props.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+			}
 			setLoader(false);
 		}
+		props.updateStatus();
 	}, [props.signInStatus]);
 
 	const submitForm = (e) => {
@@ -134,6 +141,8 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
+			{loader && <LinearLoader />}
+
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
@@ -159,9 +168,6 @@ export default function Login(props) {
 									}
 								/>
 								{formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
-								{formData.username && formData.isEmailValid && formData.messageList.userName && (
-									<FormHelperText>{formData.messageList.userName}</FormHelperText>
-								)}
 							</FormControl>
 							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
 								<Input
@@ -184,9 +190,6 @@ export default function Login(props) {
 								{formData.password && !formData.isPasswordValid && (
 									<FormHelperText>{`Password is not valid`}</FormHelperText>
 								)}
-								{formData.password && !formData.isPasswordValid && formData.messageList.password && (
-									<FormHelperText>{formData.messageList.password}</FormHelperText>
-								)}
 							</FormControl>
 							<FormControlLabel
 								value='remember_me'
@@ -201,8 +204,8 @@ export default function Login(props) {
 							</Button>
 						</form>
 						<div className='forget-pass'>
-							<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forget Password?</Link>
-							<Link onClick={(e) => updateCurrentRoute(e, '/custom-login')}>Use Custom Domain</Link>
+							<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
+							{/* <Link>Use Custom Domain</Link> */}
 						</div>
 						{/* <div className='signup-content'>
                         <Typography>Or Sign-Up with</Typography>

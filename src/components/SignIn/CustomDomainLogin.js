@@ -1,102 +1,112 @@
 import React from 'react';
 import '../../styles/login.scss';
-import { Typography, FormControl, Input, InputAdornment, IconButton, FormGroup, FormControlLabel, Checkbox, Button } from '@material-ui/core';
+import {
+	Typography,
+	FormControl,
+	Input,
+	InputAdornment,
+	IconButton,
+	FormGroup,
+	FormControlLabel,
+	Checkbox,
+	Button,
+} from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
 import UserIcon from '../../images/user-icon2.svg';
 import VisibilityOff from '../../images/hide-password-icon.svg';
-import Google from '../../images/Google.svg';
-import Microsoft from '../../images/Microsoft.svg';
 import Visibility from '../../images/visible-password.svg';
 import { Link } from 'react-router-dom';
 import AlertIcon from '../../images/alert-icon.svg';
 import DeleteIcon from '../../images/delete-red.png';
 
 function CustomDomainLogin() {
-    const [values, setValues] = React.useState({
-        amount: '',
-        password: '',
-        weight: '',
-        weightRange: '',
-        showPassword: false,
-      });
-      const handleChange = (prop) => (event) => {
-        setValues({ ...values, [prop]: event.target.value });
-      };
-    
-      const handleClickShowPassword = () => {
-        setValues({ ...values, showPassword: !values.showPassword });
-      };
-    
-      const handleMouseDownPassword = (event) => {
-        event.preventDefault();
-      };
+	const [values, setValues] = React.useState({
+		amount: '',
+		password: '',
+		weight: '',
+		weightRange: '',
+		showPassword: false,
+	});
+	const handleChange = (prop) => (event) => {
+		setValues({ ...values, [prop]: event.target.value });
+	};
 
-    return (
-        <section className='sign-in-area'>
-            <div className='login-screen'>
-                <div className='inner'>
-                    <div className='img-inner-wrapper'>
-                        <img src={LoginImage} className='img1' />
-                    </div>
-                </div>
-                <div className='inner login-screen'>
-                    <div className='login-inner-wrapper custom-login'>
-                        <img src={Logo} className='logo' />
-                        <Typography variant='h5'>Welcome</Typography>
-                        <Typography>Praesent odio orci morbi massa</Typography>
-                        <form className='login-inner-form custom-login-form'>
-                        <FormControl >
-                                <Input
-                                id="input-with-icon-adornment"
-                                endAdornment={
-                                    <InputAdornment position="end">
-                                    <img src={UserIcon} />
-                                    </InputAdornment>
-                                }
-                                />
-                            </FormControl>
-                            <FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
-                                <Input
-                                    id="standard-adornment-password"
-                                    type={values.showPassword ? 'text' : 'password'}
-                                    value={values.password}
-                                    onChange={handleChange('password')}
-                                    endAdornment={
-                                    <InputAdornment position="end">
-                                        <IconButton
-                                        aria-label="toggle password visibility"
-                                        onClick={handleClickShowPassword}
-                                        onMouseDown={handleMouseDownPassword}
-                                        >
-                                        {values.showPassword ? <img src={Visibility} /> : <img src={VisibilityOff} />}
-                                        </IconButton>
-                                    </InputAdornment>
-                                    }
-                                />
-                            </FormControl>
-                            <FormControlLabel
-                                value="remember_me"
-                                control={<Checkbox color="primary" />}
-                                label="Remember Me"
-                                labelPlacement="end"
-                                className='rememberMe_box'
-                                />
-                            
-                            <Link to='/login'><Button className='btn1 login-btn'>Log In</Button></Link>
-                        </form>
-                        <div className='forget-pass'>
-                            <Link to='/recover-password'>Forget Password?</Link>
-                        </div>
-                        
-                        <div className='footer-content'>
-                            &copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link> 
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    )
+	const handleClickShowPassword = () => {
+		setValues({ ...values, showPassword: !values.showPassword });
+	};
+
+	const handleMouseDownPassword = (event) => {
+		event.preventDefault();
+	};
+
+	return (
+		<section className='sign-in-area'>
+			<div className='login-screen'>
+				<div className='inner'>
+					<div className='img-inner-wrapper'>
+						<img src={LoginImage} className='img1' />
+					</div>
+				</div>
+				<div className='inner login-screen'>
+					<div className='login-inner-wrapper custom-login'>
+						<img src={Logo} className='logo' />
+						<Typography variant='h5'>Welcome</Typography>
+						<Typography>Praesent odio orci morbi massa</Typography>
+						<form className='login-inner-form custom-login-form'>
+							<FormControl>
+								<Input
+									id='input-with-icon-adornment'
+									endAdornment={
+										<InputAdornment position='end'>
+											<img src={UserIcon} />
+										</InputAdornment>
+									}
+								/>
+							</FormControl>
+							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
+								<Input
+									id='standard-adornment-password'
+									type={values.showPassword ? 'text' : 'password'}
+									value={values.password}
+									onChange={handleChange('password')}
+									endAdornment={
+										<InputAdornment position='end'>
+											<IconButton
+												aria-label='toggle password visibility'
+												onClick={handleClickShowPassword}
+												onMouseDown={handleMouseDownPassword}
+											>
+												{values.showPassword ? <img src={Visibility} /> : <img src={VisibilityOff} />}
+											</IconButton>
+										</InputAdornment>
+									}
+								/>
+							</FormControl>
+							<FormControlLabel
+								value='remember_me'
+								control={<Checkbox color='primary' />}
+								label='Remember Me'
+								labelPlacement='end'
+								className='rememberMe_box'
+							/>
+
+							<Link to='/login'>
+								<Button className='btn1 login-btn'>Log In</Button>
+							</Link>
+						</form>
+						<div className='forget-pass'>
+							<Link to='/recover-password'>Forget Password?</Link>
+						</div>
+
+						<div className='footer-content'>
+							&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	);
 }
 
-export default CustomDomainLogin
+export default CustomDomainLogin;

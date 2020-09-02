@@ -178,7 +178,7 @@ export default function Notification(props) {
 					const feedbackDetail = await props.redirectToFeedback(`feedbckRequestId=${id}`);
 					if (feedbackDetail.status === 200) {
 						setFeedbackRedirection(true);
-						setFeedbackData(feedbackDetail.data);
+						setFeedbackData({ ...feedbackDetail.data, feedbackRequestId: id });
 						handleNotificationClose();
 					}
 				}
@@ -341,6 +341,7 @@ export default function Notification(props) {
 				<Feedback
 					objId={0}
 					objective={feedbackData ? feedbackData.entity : {}}
+					feedbackRequestId={feedbackData ? feedbackData.feedbackRequestId : 0}
 					{...props}
 					userDetail={userDetail}
 					feedbackRedirection={feedbackRedirection}

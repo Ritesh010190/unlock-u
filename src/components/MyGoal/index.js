@@ -218,12 +218,12 @@ export default function MyGoal(props) {
 				}
 			})
 			.catch((error) => {
-				console.log(error);
 			});
 	};
 
 	const updateExpandOption = (isExpand) => {
 		const objective = getLocalStorageItem('currentKey');
+		removeLocalStorageItem('currentKey');
 		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
@@ -241,9 +241,7 @@ export default function MyGoal(props) {
 				return item;
 			});
 		setOriginalGoalList(goalList);
-		setTimeout(() => {
-			removeLocalStorageItem('currentKey');
-		}, 100);
+
 		return goalList;
 	};
 
@@ -309,10 +307,10 @@ export default function MyGoal(props) {
 					let message = 'okr';
 					if (modalProps.type === 'okr') {
 						message = 'Objective';
-						data = `goalKeyId=0&goalObjectiveId=${modalProps.id}`;
+						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
 					} else {
 						message = 'Key Result';
-						data = `goalKeyId=${modalProps.id}&goalObjectiveId=0`;
+						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
 					}
 					setModalProps({ open: false, message: '' });
 					const response = await props.deleteObjective(data);
