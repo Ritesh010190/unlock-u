@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect} from 'react';
 import '../../../styles/login.scss';
 import '../../SignIn/style.scss';
 import {
@@ -6,35 +6,35 @@ import {
 	FormControl,
 	Input,
 	InputAdornment,
-	IconButton,
-	FormGroup,
-	FormControlLabel,
-	Checkbox,
 	Button,
 	FormHelperText,
 } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import UserIcon from '../../../images/user-icon2.svg';
-import GreenDelete from '../../../images/green-delete.svg';
-import GreenThumbsUp from '../../../images/green-thumbs-up.svg';
 import RecoverImg from '../../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
+import { getQuarterStartEnd } from '../../../config/utils';
+import LinearLoader from '../../Common/Loader';
+import { useSnackbar } from 'notistack';
 
 export default function ForgotPassword(props) {
-	const [loader, setLoader] = useState('false');
+	let { currentYear } = getQuarterStartEnd();
+	const { enqueueSnackbar } = useSnackbar();
+	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = React.useState({
-		userName: '',
+		emailId: '',
 		formValid: false,
 		isEmailValid: false,
 		messageList: {},
 	});
 	const handleChange = (prop) => (event) => {
 		const value = event.target.value;
-		if (prop === 'userName') {
+		if (prop === 'emailId') {
 			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
+			
 			setFormData({
 				...formData,
-				userName: value.trim(),
+				emailId: value.trim(),
 				isEmailValid: emlValid,
 				formValid: value.trim() && emlValid,
 			});
@@ -47,17 +47,29 @@ export default function ForgotPassword(props) {
 		e.preventDefault();
 		setLoader(true);
 		if (formData.formValid) {
-			const data = {
-				userName: formData.userName,
-				password: formData.password,
-			};
-			props.sigInAction(data);
+			props.forgotPasswordAction(`emailId=${formData.emailId}`);
 		}
 	};
+
+	useEffect(() => {
+		const responseAPI = props.messageList;
+		const keys = Object.keys(responseAPI);
+		const messages = keys.map((item) => responseAPI[item]);
+		if (props.forgotPasswordStatus === 200) {
+			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+		} else if (props.forgotPasswordStatus === 400) {
+			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+		}
+		setLoader(false);
+		props.updateStatus();
+	}, [props.forgotPasswordStatus]);
+
 
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
+				{loader && <LinearLoader  />}
+
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
@@ -76,34 +88,34 @@ export default function ForgotPassword(props) {
 									<Input
 										id='input-with-icon-adornment'
 										placeholder='Email Id'
-										value={formData.userName}
-										onChange={handleChange('userName')}
+										value={formData.emailId}
+										onChange={handleChange('emailId')}
 										endAdornment={
 											<InputAdornment position='end'>
 												<img src={UserIcon} alt='' />
 											</InputAdornment>
 										}
 									/>
-									{formData.userName && !formData.isEmailValid && (
+									{formData.emailId && !formData.isEmailValid && (
 										<FormHelperText>{`Email is not valid`}</FormHelperText>
 									)}
-									{formData.username && formData.isEmailValid && formData.messageList.userName && (
-										<FormHelperText>{formData.messageList.userName}</FormHelperText>
+									{formData.emailId && formData.isEmailValid && formData.messageList.emailId && (
+										<FormHelperText>{formData.messageList.emailId}</FormHelperText>
 									)}
 								</FormControl>
 
-								<Button className='btn1 login-btn' disabled={!formData.formValid}>
+								<Button type='submit' className='btn1 login-btn' disabled={!formData.formValid}>
 									Send
 								</Button>
 							</form>
 							<div className='signup-content reset-link'>
 								<Typography>
-									Or Back to <Link to='/login'>Login</Link>{' '}
+									Or Back to <Link to='/'>Login</Link>{' '}
 								</Typography>
 							</div>
 
 							<div className='footer-content'>
-								&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
 							</div>
 						</div>
 					</div>

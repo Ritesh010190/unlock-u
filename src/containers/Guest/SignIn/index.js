@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { sigInAction } from '../../../action/signin';
+import { sigInAction, updateStatus } from '../../../action/signin';
 import SignIn from '../../../components/Guest/SignIn';
 import { updateRoute, showLoader, updatePage } from '../../../action/common';
 
@@ -22,6 +22,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			showLoader,
 			updatePage,
+			updateStatus,
 		},
 		dispatch
 	);
