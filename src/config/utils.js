@@ -253,7 +253,6 @@ export const scaleBasedOnWindow = (elm) => {
 	const xFactor = elm.clientWidth / elm.scrollWidth;
 	const yFactor = elm.clientHeight / elm.scrollHeight;
 	const zoomFactor = xFactor < yFactor ? xFactor : yFactor;
-	console.log(zoomFactor, xFactor, yFactor);
 	let scale = 0.6 * zoomFactor;
 	setLocalStorageItem('scale', scale);
 

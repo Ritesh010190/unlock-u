@@ -31,6 +31,17 @@ export default function signReducer(state = INITIAL_STATE, action) {
 				pending: false,
 				error: action.error,
 			};
+		case actionTypes.UPDATE_STATUS: {
+			return {
+				...state,
+				entity: {},
+				entityList: [],
+				signInStatus: '',
+				pending: false,
+				messageList: [],
+				error: {},
+			}
+		};
 		case actionTypes.LOGOUT:
 			return {
 				...INITIAL_STATE,

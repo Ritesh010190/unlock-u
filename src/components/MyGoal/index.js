@@ -218,7 +218,6 @@ export default function MyGoal(props) {
 				}
 			})
 			.catch((error) => {
-				console.log(error);
 			});
 	};
 

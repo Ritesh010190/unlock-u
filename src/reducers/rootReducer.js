@@ -10,12 +10,14 @@ import rolesReducer from '../reducers/roles';
 import usersReducer from '../reducers/users';
 import peopleReducer from '../reducers/people';
 import alignReducer from '../reducers/alignment';
+import forgotPasswordReducer  from '../reducers/forgotPassword';
+import resetPasswordReducer  from '../reducers/resetPassword';
 
 const mainReducer = combineReducers({
 	commonReducer,
 	searchReducer,
 	notificationReducer,
-	signReducer,
+	signReducer, forgotPasswordReducer, resetPasswordReducer,
 	okrReducer,
 	feedbackReducer,
 	organizationReducer,
