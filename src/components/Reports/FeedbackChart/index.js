@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useEffect, useState } from 'react';
 import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
@@ -25,7 +24,6 @@ const FeedbackChart = (props) => {
 					item.name = getFullName(item);
 					return item;
 				});
-			console.log(ChartData);
 			setChartDetails(ChartData);
 		}
 	};
