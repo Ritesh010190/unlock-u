@@ -106,7 +106,7 @@ export default function ResetPassword(props) {
 							<Typography>Please enter a new password. </Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
 								<FormControl variant='outlined'
-									error={formData.password === '' || !formData.isPasswordValid}
+									error={formData.password !== '' && !formData.isPasswordValid}
 									style={{ width: '100%' }} className='pass-txtbox'>
 									<Input
 										id='standard-adornment-password'
@@ -128,7 +128,7 @@ export default function ResetPassword(props) {
 									)}
 								</FormControl>
 								<FormControl variant='outlined' style={{ width: '100%' }} 
-									className='repass-txtbox' error={formData.rePassword === '' || !formData.isRePasswordValid}>
+									className='repass-txtbox' error={formData.rePassword !== '' && !formData.isRePasswordValid}>
 									<Input
 										id='standard-adornment-retype-password'
 										type={formData.showRePassword ? 'text' : 'password'}

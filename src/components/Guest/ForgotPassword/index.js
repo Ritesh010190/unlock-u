@@ -80,7 +80,7 @@ export default function ForgotPassword(props) {
 								Please enter your email address and we'll send you a reset link in your registerd email id
 							</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl error={formData.emailId === '' || !formData.isEmailValid}>
+								<FormControl error={formData.emailId !== '' && !formData.isEmailValid}>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder='Email Id'
