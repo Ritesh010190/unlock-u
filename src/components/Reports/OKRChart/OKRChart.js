@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ButtonGroup, Button, Typography, Avatar, LinearProgress } from '@material-ui/core';
 import ArrowBackIcon from '@material-ui/icons/ArrowBack';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
+import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import { objectivesMockData, keyResultsMockData } from './mockData';
 import './styles.scss';
@@ -298,9 +299,7 @@ const OKRGraph = () => {
 							</Typography>
 						</div>
 					</div>
-					{
-						// here will be graph
-					}
+					<BubbleChart />
 				</div>
 			</div>
 		</div>
