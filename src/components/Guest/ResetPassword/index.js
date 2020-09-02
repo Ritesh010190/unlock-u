@@ -78,6 +78,7 @@ export default function ResetPassword(props) {
 		const messages = keys.map((item) => responseAPI[item]);
 		if (props.resetPasswordStatus === 200) {
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+			props.history.push('/');
 		} else if (props.resetPasswordStatus === 400) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		} else if (props.resetPasswordStatus === 401) {
