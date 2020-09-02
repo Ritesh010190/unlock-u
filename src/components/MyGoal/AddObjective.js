@@ -22,7 +22,7 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import { AddIcon } from '../../config/svg/MyGoalSvg';
 import { ArrowIcon, DownArrowIcon } from '../../config/svg/GlobalSvg';
 import AddKeyResult from './OkrkeyResults';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate, getQuarterStartEnd } from '../../config/utils';
@@ -104,7 +104,7 @@ export const AddObjective = (props) => {
 		if (addKey.open) {
 			const { objective } = props;
 			const clone = { ...objective };
-			const { myGoalsDetails } = clone;
+			const { myGoalsDetails, goalObjectiveId } = clone;
 			const updated = myGoalsDetails.map((item) => {
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
@@ -120,18 +120,16 @@ export const AddObjective = (props) => {
 				contributors: [...clone.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: [...updated],
 			});
-			if (
-				addKey.type === 'addKey' ||
-				addKey.type === 'editKey' ||
-				addKey.type === 'assignOkr' ||
-				addKey.type === 'assignKr'
-			) {
+			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignKr') {
+				setLocalStorageItem('currentKey', goalObjectiveId);
 				setIsKeyResultAdded(false);
 				setShowKeyResult(true);
 			} else {
+				removeLocalStorageItem('currentKey');
 				setShowKeyResult(false);
 			}
 		} else {
+			removeLocalStorageItem('currentKey');
 			setShowKeyResult(false);
 			setGoal(staticData);
 		}
@@ -188,30 +186,36 @@ export const AddObjective = (props) => {
 
 	const submitRequest = (e, type) => {
 		e.preventDefault();
+		let isApiCall = 0;
 		if (showKeyResult && !isKeyResultAdded) {
+			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
 		setCheckSaveType(type);
 		setIsFormSubmit(true);
-		let data = [{ ...goal }];
-		data = deleteJsonKey(data);
-		if (checkValidation()) {
+		if (isApiCall === 0 && checkValidation()) {
 			setLoader(true);
-			setCheckSaveType(type);
+			let data = [{ ...goal }];
+			data = deleteJsonKey(data);
 			props.addMyGoals(data);
 		}
 	};
 
 	const submitEditRequest = (e) => {
 		e.preventDefault();
+		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
-		if (showKeyResult && !isKeyResultAdded && !isUpdate) {
+		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false) {
 			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
 		setIsFormSubmit(true);
 		setCheckSaveType(0);
-		if (checkValidation() && isUpdate && isApiCall === 0) {
+		if (checkForNewChanges() === false && showKeyResult === false) {
+			isUpdateCheck = true;
+			isApiCall = 0;
+		}
+		if (checkValidation() && isUpdateCheck && isApiCall === 0) {
 			setLoader(true);
 			let data = [{ ...goal }];
 			data = deleteJsonKey(data);

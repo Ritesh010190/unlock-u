@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import { getQuarterStartEnd, getMonthDate, isModulePermission } from '../../config/utils';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
@@ -218,15 +218,20 @@ export default function MyGoal(props) {
 				}
 			})
 			.catch((error) => {
-				console.log(error);
 			});
 	};
 
 	const updateExpandOption = (isExpand) => {
+		const objective = getLocalStorageItem('currentKey');
+		removeLocalStorageItem('currentKey');
 		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
-				item.expand = isExpand;
+				if (objective && parseInt(objective) === item.goalObjectiveId) {
+					item.expand = true;
+				} else {
+					item.expand = isExpand;
+				}
 				item.noOfContributor = item.contributors.length + 1;
 				let { okrProgress } = getOkrProgressDetails({
 					value: item.score,
@@ -236,6 +241,7 @@ export default function MyGoal(props) {
 				return item;
 			});
 		setOriginalGoalList(goalList);
+
 		return goalList;
 	};
 
@@ -301,10 +307,10 @@ export default function MyGoal(props) {
 					let message = 'okr';
 					if (modalProps.type === 'okr') {
 						message = 'Objective';
-						data = `goalKeyId=0&goalObjectiveId=${modalProps.id}`;
+						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
 					} else {
 						message = 'Key Result';
-						data = `goalKeyId=${modalProps.id}&goalObjectiveId=0`;
+						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
 					}
 					setModalProps({ open: false, message: '' });
 					const response = await props.deleteObjective(data);

@@ -332,6 +332,7 @@ export default function Feedback(props) {
 					{...props}
 					handleFeedbackClose={handleFeedbackClose}
 					handleDrawerConfirmation={handleDrawerConfirmation}
+					feedbackRequestId={props.feedbackRequestId}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openGiveFeedback}>
