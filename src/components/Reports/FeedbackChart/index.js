@@ -15,7 +15,7 @@ const FeedbackChart = (props) => {
 
 	const getFeedbackReportDetails = async () => {
 		const mostFeedbackReportData = await getMostFeedbackReport(getUserDetails('feedback'));
-		console.log(mostFeedbackReportData);
+
 		if (mostFeedbackReportData && mostFeedbackReportData.data && mostFeedbackReportData.data.entityList) {
 			const details = mostFeedbackReportData.data.entityList;
 			const ChartData =
@@ -25,11 +25,15 @@ const FeedbackChart = (props) => {
 					item.name = getFullName(item);
 					return item;
 				});
-
+			console.log(ChartData);
 			setChartDetails(ChartData);
 		}
 	};
 
+	const categories = chartDetails ? chartDetails.map((item) => item.name) : [];
+	const oneOnOneRequested = chartDetails ? chartDetails.map((item) => item.oneOnOneRequested) : [];
+	const requested = chartDetails ? chartDetails.map((item) => item.requested) : [];
+	const shared = chartDetails ? chartDetails.map((item) => item.shared) : [];
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'column',
@@ -41,7 +45,7 @@ const FeedbackChart = (props) => {
 			enabled: false,
 		},
 		xAxis: {
-			categories: [[...chartDetails.map((item) => item.name)]],
+			categories: [...categories],
 		},
 		yAxis: {
 			allowDecimals: false,
@@ -61,7 +65,7 @@ const FeedbackChart = (props) => {
 		plotOptions: {
 			column: {
 				stacking: 'normal',
-				pointPadding: 0.3,
+				pointPadding: 0.4,
 			},
 			series: {
 				cursor: 'pointer',
@@ -77,17 +81,17 @@ const FeedbackChart = (props) => {
 		series: [
 			{
 				name: '1 on 1 Requested',
-				data: [[...chartDetails.map((item) => item.oneOnOneRequested)]],
+				data: [...oneOnOneRequested],
 				color: '#FF9401',
 			},
 			{
 				name: 'Requested',
-				data: [[...chartDetails.map((item) => item.requested)]],
+				data: [...requested],
 				color: '#39A3FA',
 			},
 			{
 				name: 'Shared',
-				data: [[...chartDetails.map((item) => item.shared)]],
+				data: [...shared],
 				color: '#CB00FF',
 			},
 		],
