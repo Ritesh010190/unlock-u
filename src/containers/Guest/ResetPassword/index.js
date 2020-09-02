@@ -12,6 +12,7 @@ const mapStateToProps = (state) => {
 		pending: state.resetPasswordReducer.pending,
 		messageList: state.resetPasswordReducer.messageList,
 		entity: state.resetPasswordReducer.entity,
+		error: state.resetPasswordReducer.error,
 	};
 };
 

@@ -11,13 +11,13 @@ const INITIAL_STATE = {
 
 export default function resetPasswordReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
-		case actionTypes.SIGIN_PENDING:
+		case actionTypes.RESET_PASSWORD_PENDING:
 			return {
 				...state,
 				pending: true,
 				messageList: [],
 			};
-		case actionTypes.SIGIN_SUCCESS:
+		case actionTypes.RESET_PASSWORD_SUCCESS:
 			return {
 				...state,
 				pending: false,
@@ -25,10 +25,11 @@ export default function resetPasswordReducer(state = INITIAL_STATE, action) {
 				resetPasswordStatus: action.payload.status,
 				messageList: action.payload.messageList,
 			};
-		case actionTypes.SIGIN_FAILED:
+		case actionTypes.RESET_PASSWORD_FAILED:
 			return {
 				...state,
 				pending: false,
+				resetPasswordStatus: 401,
 				error: action.error,
 			};
 		case actionTypes.UPDATE_STATUS: {

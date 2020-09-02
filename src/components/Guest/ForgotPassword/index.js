@@ -47,7 +47,10 @@ export default function ForgotPassword(props) {
 		e.preventDefault();
 		setLoader(true);
 		if (formData.formValid) {
-			props.forgotPasswordAction(`emailId=${formData.emailId}`);
+			let data = {
+				emailId: formData.emailId
+			}
+			props.forgotPasswordAction(data);
 		}
 	};
 

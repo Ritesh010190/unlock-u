@@ -13,13 +13,19 @@ import { getQuarterStartEnd } from '../../../config/utils';
 
 export default function ResetPassword(props) {
 
+	useEffect(() => {
+        let queryString = props.location.search.split('?id=');
+		let id = queryString[1] ? queryString[1] : '';
+		localStorage.setItem('tokenId', JSON.stringify(id));
+	}, [props.location.search]);
+	
 	const { enqueueSnackbar } = useSnackbar();
 	let { currentYear } = getQuarterStartEnd();
 	const handleClickShowPassword = () => {
 		setFormData({ ...formData, showPassword: !formData.showPassword });
 	};
-	const handleClickShowrePassword = () => {
-		setFormData({ ...formData, showrePassword: !formData.showrePassword });
+	const handleClickShowRePassword = () => {
+		setFormData({ ...formData, showRePassword: !formData.showRePassword });
 	};
 
 	const [loader, setLoader] = useState(false);
@@ -44,12 +50,11 @@ export default function ResetPassword(props) {
 				formValid: value.trim() && formData.rePassword.trim() && psdValid && formData.isRePasswordValid,
 			});
 		} else if ((prop === 'rePassword')) {
-			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) ? true : false;
 			setFormData({
 				...formData,
 				rePassword: value.trim(),
-				isRePasswordValid: psdValid,
-				formValid: value.trim() && formData.password.trim() && formData.isPasswordValid && psdValid,
+				isRePasswordValid: (formData.password === value.trim()),
+				formValid: value.trim() && formData.password.trim() && formData.isPasswordValid && (formData.password === value.trim()),
 			});
 		} else {
 			setFormData({ ...formData, [prop]: event.target.value });
@@ -60,7 +65,10 @@ export default function ResetPassword(props) {
 		e.preventDefault();
 		setLoader(true);
 		if (formData.formValid) {
-			props.resetPasswordAction(`newPassword=${formData.password}`);
+			let data = {
+				newPassword: formData.password
+			}
+			props.resetPasswordAction(data);
 		}
 	};
 
@@ -72,6 +80,8 @@ export default function ResetPassword(props) {
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 		} else if (props.resetPasswordStatus === 400) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+		} else if (props.resetPasswordStatus === 401) {
+			enqueueSnackbar(`Request token is not valid`, { variant: 'error', autoHideDuration: 5000 });
 		}
 		setLoader(false);
 		props.updateStatus();
@@ -127,7 +137,7 @@ export default function ResetPassword(props) {
 											<InputAdornment position='end'>
 												<IconButton
 													aria-label='toggle password visibility'
-													onClick={handleClickShowrePassword}
+													onClick={handleClickShowRePassword}
 												>
 													{formData.showRePassword ? (
 														<img src={Visibility} alt='' />
@@ -138,7 +148,7 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.rePassword && !formData.isRePasswordValid && ( <FormHelperText>{`Retype Password is not valid`}</FormHelperText> )}
+									{formData.rePassword && !formData.isRePasswordValid && ( <FormHelperText>{`Retype Password should be same as password`}</FormHelperText> )}
 								</FormControl>
 
 								<Button type='submit' className='btn1 login-btn' disabled={!formData.formValid}>

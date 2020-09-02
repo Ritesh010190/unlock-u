@@ -81,7 +81,6 @@ export default function CreateOrganization(props) {
 				.catch((error) => {
 					setLoader(false);
 					enqueueSnackbar(`Error while getting organization `, { variant: 'error', autoHideDuration: 5000 });
-					console.log(error);
 				});
 		}
 		return () => {
