@@ -20,12 +20,7 @@ import { setLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 
 const useStyles = makeStyles((theme) => ({
-	paperMain: {
-		width: 350,
-	},
-	mainListItem: {
-		padding: theme.spacing(0.5),
-	},
+
 }));
 
 const KRContributor = (props) => {
@@ -50,6 +45,7 @@ const KRContributor = (props) => {
 	return (
 		<Fragment>
 			<Popover
+				className="chart-contributors-list"
 				open={Boolean(anchorEl)}
 				anchorEl={anchorEl}
 				onClose={handleClose}
@@ -67,8 +63,8 @@ const KRContributor = (props) => {
 					left: anchorEl ? anchorEl.clientX : 0,
 				}}
 			>
-				<Box className={classes.paperMain}>
-					<Box p={1}>
+				<Box>
+					<Box>
 						<Typography color='secondary' variant='body2'>
 							Ensure brand promises are woven into as..
 						</Typography>
@@ -76,14 +72,13 @@ const KRContributor = (props) => {
 							Find-tune and roll out the customer service program with Marketing and Sales teams
 						</Typography>
 					</Box>
-					<Divider component='div' />
 					{isProgress ? <OkrProgress type='kr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 					{isProgress ? <Divider component='div' /> : ''}
 					<List>
 						{contributorList &&
 							contributorList.length > 0 &&
 							contributorList.map((item) => (
-								<ListItem key={item.id} className={classes.mainListItem}>
+								<ListItem key={item.id}>
 									<ListItemAvatar>
 										<Avatar
 											alignItems='flex-start'
