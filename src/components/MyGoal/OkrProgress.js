@@ -36,7 +36,7 @@ export default function OkrProgress(props) {
 	};
 
 	return (
-		<Fragment>
+		<div className="okr-progress">
 			<Typography>{getPercent}%</Typography>
 			{props.type === 'okr' ? (
 				<Slider
@@ -49,18 +49,18 @@ export default function OkrProgress(props) {
 					style={{ color }}
 				/>
 			) : (
-				<Slider
-					value={typeof getPercent === 'number' ? getPercent : 0}
-					onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, goalKey)}
-					valueLabelDisplay='off'
-					aria-label='Progress Slider'
-					marks={false}
-					step={10}
-					style={{ color }}
-					disabled={currentUser ? true : false}
-				/>
-			)}
+					<Slider
+						value={typeof getPercent === 'number' ? getPercent : 0}
+						onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, goalKey)}
+						valueLabelDisplay='off'
+						aria-label='Progress Slider'
+						marks={false}
+						step={10}
+						style={{ color }}
+						disabled={currentUser ? true : false}
+					/>
+				)}
 			{/* <Typography variant="body2">{okrProgress}</Typography> */}
-		</Fragment>
+		</div>
 	);
 }

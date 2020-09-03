@@ -80,34 +80,37 @@ const KRContributor = (props) => {
 							{keyDescription || ''}
 						</Typography>
 					</Box>
-					{isProgress ? <OkrProgress type='kr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
-					{isProgress ? <Divider component='div' /> : ''}
-					<List>
-						{contributorList &&
-							contributorList.length > 0 &&
-							contributorList.map((item) => (
-								<ListItem key={item.id}>
-									<ListItemAvatar>
-										<Avatar
-											alignItems='flex-start'
-											aria-label='user-image'
-											src={item.imagePath || ''}
-											className={item.imagePath ? 'user-img' : ''}
-										>
-											{getUserName(item)}
-										</Avatar>
-									</ListItemAvatar>
-									<ListItemText
-										primary={
-											<Link href='#' onClick={(event) => onContributorClick(event, item)}>
-												{getFullName(item)}
-											</Link>
-										}
-									/>
-									<ListItemSecondaryAction>{item.krUpdates}</ListItemSecondaryAction>
-								</ListItem>
-							))}
-					</List>
+					{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
+					{isProgress ? '' : ''}
+
+					{contributorList && contributorList.length > 0 &&
+						<List>
+							{
+								contributorList.map((item) => (
+									<ListItem key={item.id}>
+										<ListItemAvatar>
+											<Avatar
+												alignItems='flex-start'
+												aria-label='user-image'
+												src={item.imagePath || ''}
+												className={item.imagePath ? 'user-img' : ''}
+											>
+												{getUserName(item)}
+											</Avatar>
+										</ListItemAvatar>
+										<ListItemText
+											primary={
+												<Link href='#' onClick={(event) => onContributorClick(event, item)}>
+													{getFullName(item)}
+												</Link>
+											}
+										/>
+										<ListItemSecondaryAction>{item.krUpdates}</ListItemSecondaryAction>
+									</ListItem>
+								))}
+						</List>
+					}
+
 				</Box>
 			</Popover>
 		</Fragment>
