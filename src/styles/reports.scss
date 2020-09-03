@@ -1,6 +1,7 @@
 @import "../styles/globalVariable.scss";
 
-.reports-graph-container{
+.reports-graph-container{    
+    .graph-full-container,
     .graph-container{
         width: 48%;
         margin-bottom: 3em;
@@ -66,6 +67,9 @@
                 }                
             }                        
         }
+    }
+    .graph-full-container{
+        width:100%;
     }
 }
 
