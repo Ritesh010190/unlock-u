@@ -154,15 +154,6 @@ $linerColor: #ff942b;
 }
 }
 
-.apexcharts-toolbar {
-    display: none;
-}
-
-.apexcharts-marker {
-    fill: white;
-
-    &:hover {
-        stroke-width: 12px;
-        stroke: $strokeColor;
-    }
+.bubble-label {
+    color: red;
 }

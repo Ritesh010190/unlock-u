@@ -75,7 +75,7 @@ const BubbleChart = ({
 							x: bubble.axis,
 							y: bubble.score,
 							z: bubble.contributorsCount,
-							name: `${bubble.score}% <br/> Contributors ${bubble.contributorsCount}`,
+							// name: `${bubble.score}% <br/> Contributors ${bubble.contributorsCount}`,
 							objectiveDetails: bubble.objectiveDetails,
 						})),
 					],
@@ -107,14 +107,20 @@ const BubbleChart = ({
 						lineWidth: 2,
 					},
 				},
+
 				series: {
 					bubble: { borderWidth: 10 },
 					dataLabels: {
 						style: {
+							borderColor: 'white',
+							textOutline: 0,
+							fontSize: '13px',
+							fontWeight: 400,
 							// 'text-anchor': 'middle',
 						},
 						enabled: true,
-						format: '{point.name}',
+						// format: '<div class="bubble-wrapper"><div class="bubble-label-1">{point.y}%<div/><div class="bubble-label-2">Contributors {point.z}<div/><div/>',
+						useHTML: true,
 					},
 				},
 			},
@@ -131,7 +137,7 @@ const BubbleChart = ({
 							x: bubble.axis,
 							y: bubble.score,
 							z: bubble.contributorsCount,
-							name: `${bubble.score}% <br/> Contributors ${bubble.contributorsCount}`,
+							// name: `${bubble.score}% <br/> Contributors ${bubble.contributorsCount}`,
 							objectiveDetails: bubble.secondLevelContributors,
 						})),
 					],
@@ -146,7 +152,7 @@ const BubbleChart = ({
 					},
 					events: {
 						click: (options) => {
-							console.log('Click!')
+							console.log('Click!');
 						},
 						mouseOver: (options) => {},
 					},
@@ -159,9 +165,6 @@ const BubbleChart = ({
 				series: {
 					bubble: { borderWidth: 10 },
 					dataLabels: {
-						style: {
-							// 'text-anchor': 'middle',
-						},
 						enabled: true,
 						format: '{point.name}',
 					},
