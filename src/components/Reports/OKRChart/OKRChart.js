@@ -122,6 +122,7 @@ const OKRGraph = () => {
 							onClick={() => {
 								setSelectedButton(0);
 								setBubblePersentage(0);
+								setShowDetails(false);
 							}}
 						>
 							Objectives
@@ -131,6 +132,7 @@ const OKRGraph = () => {
 							onClick={() => {
 								setSelectedButton(1);
 								setBubblePersentage(0);
+								setShowDetails(false);
 							}}
 						>
 							Key Results

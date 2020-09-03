@@ -40,6 +40,7 @@ const BubbleChart = ({
 			title: {
 				enabled: false,
 			},
+			lineColor: 'lightgray',
 		},
 		credits: {
 			enabled: false,
