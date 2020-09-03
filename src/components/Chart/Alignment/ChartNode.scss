@@ -246,11 +246,11 @@
   }
 
   .orgchart .oc-node .verticalEdge {
-    width: calc(100% - 6px);
-    width: -webkit-calc(100% - 6px);
-    width: -moz-calc(100% - 6px);
-    height: 10px;
-    left: 3px;
+    width: calc(100% - 48px);
+    width: -webkit-calc(100% - 48px);
+    width: -moz-calc(100% - 48px);
+    height: 15px;
+    left: 24px;
   }
 
   .orgchart .oc-node .verticalEdge::before {
@@ -271,7 +271,7 @@
   }
 
   .orgchart .oc-node .bottomEdge {
-    bottom: 9px;
+    bottom: 12px;
   }
 
   .orgchart .oc-node .bottomEdge.oci-chevron-up::before {

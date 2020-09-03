@@ -17,6 +17,7 @@ import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
 import ResetPassword from '../containers/Guest/ResetPassword';
+import CustomLogin from '../containers/Guest/CustomDomain';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -99,12 +100,14 @@ export default function AppRoutes(props) {
 	const SignInComponent = () => <SignIn {...props} />;
 	const ForgotPasswordComponent = () => <ForgotPassword {...props} />;
 	const ResetPasswordComponent = () => <ResetPassword {...props} />;
+	const CustomDomainComponent = () => <CustomLogin {...props} />;
 
 	return (
 		<Switch>
 			<Route path='/' exact component={SignInComponent} />
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
+			<Route path='/custom-login' exact component={CustomDomainComponent} />
 			<Route path='/unauthorized' exact />
 
 			<RenderRoute>
