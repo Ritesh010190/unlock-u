@@ -119,7 +119,7 @@ const OkrProgressChart = (props) => {
 			setModalOpen(false);
 			props.requestOneToOneFeedback(data);
 		}
-		// setModalOpen(false);
+		setModalOpen(false);
 	};
 
 	const scatterChartData = {

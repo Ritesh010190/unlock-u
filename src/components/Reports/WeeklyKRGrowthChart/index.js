@@ -11,14 +11,6 @@ const WeeklyKRGrowthChart = (props) => {
 	const [apiDetails, setAPIDetails] = useState(null);
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
-	const colors = [
-		'rgba(255, 16, 202, 0.5)',
-		'rgba(105, 217, 180, 0.5)',
-		'rgba(255, 164, 80, 0.5)',
-		'#39A3FA',
-		'rgba(255, 99, 127, 0.5)',
-		'rgba(149, 147, 255, 0.5)',
-	];
 	useEffect(() => {
 		getWeeklyKrReportDetails();
 	}, []);
@@ -28,7 +20,10 @@ const WeeklyKRGrowthChart = (props) => {
 			weekKeys && weekKeys.length > 0
 				? weekKeys.map((item) => {
 						const ids = details[item] && details[item].length > 0 && details[item].find((key) => key.goalKeyId === id);
-						return { y: ids ? (ids.score ? parseInt(ids.score) : 0) : 0, custom: ids ? ids : '' };
+						return {
+							y: ids ? (ids.cycleStatus !== 2 ? (ids.score ? parseInt(ids.score) : 0) : null) : 0,
+							custom: ids ? ids : '',
+						};
 				  })
 				: [];
 		return data;
