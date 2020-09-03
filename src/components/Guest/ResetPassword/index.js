@@ -15,7 +15,7 @@ export default function ResetPassword(props) {
 	useEffect(() => {
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
-		if (id !== ''){
+		if (id !== '') {
 			localStorage.clear();
 			localStorage.setItem('tokenId', JSON.stringify(id));
 		}
@@ -109,9 +109,12 @@ export default function ResetPassword(props) {
 							<Typography variant='h5'>Create password</Typography>
 							<Typography>Please enter a new password. </Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
-								<FormControl variant='outlined'
+								<FormControl
+									variant='outlined'
 									error={formData.password !== '' && !formData.isPasswordValid}
-									style={{ width: '100%' }} className='pass-txtbox'>
+									style={{ width: '100%' }}
+									className='pass-txtbox'
+								>
 									<Input
 										id='standard-adornment-password'
 										type={formData.showPassword ? 'text' : 'password'}
@@ -131,8 +134,12 @@ export default function ResetPassword(props) {
 										<FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
 									)}
 								</FormControl>
-								<FormControl variant='outlined' style={{ width: '100%' }} 
-									className='repass-txtbox' error={formData.rePassword !== '' && !formData.isRePasswordValid}>
+								<FormControl
+									variant='outlined'
+									style={{ width: '100%' }}
+									className='repass-txtbox'
+									error={formData.rePassword !== '' && !formData.isRePasswordValid}
+								>
 									<Input
 										id='standard-adornment-retype-password'
 										type={formData.showRePassword ? 'text' : 'password'}

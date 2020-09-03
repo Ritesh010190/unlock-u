@@ -102,7 +102,10 @@ export default function Login(props) {
 			setLoader(false);
 		} else if (props.signInStatus === 400) {
 			if (props.entity && props.entity.loginFailCount === 2) {
-				enqueueSnackbar(`Invalid user ID or password. For security, you’ll have one more attempt before your account is locked `, { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(
+					`Invalid user ID or password. For security, you’ll have one more attempt before your account is locked `,
+					{ variant: 'error', autoHideDuration: 5000 }
+				);
 			} else {
 				const responseAPI = props.messageList;
 				const keys = Object.keys(responseAPI);

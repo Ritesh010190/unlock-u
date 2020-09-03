@@ -187,18 +187,19 @@
 
                 &.reset-inner-form {
                     p {
-                        margin-bottom: 1.65em;
+                        margin-bottom: 0.65em;
                     }
                     .reset-form {
                         .MuiInput-root {
-                            margin-bottom: 1.2em;
+                            margin-top: 1.2em;
 
-                            &.reset-pass {
-                                margin-bottom: 2em;
-                            }
+                            // &.reset-pass {
+                            //     margin-bottom: 2em;
+                            // }
                         }
                         .login-btn {
                             box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
+                            margin-top: 2em;
                         }
                     }
                 }
