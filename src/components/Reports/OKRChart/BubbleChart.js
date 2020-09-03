@@ -14,6 +14,7 @@ const BubbleChart = ({
 	showDetails,
 	setShowDetails,
 	getOKRDetails,
+	getDetailOnMouseHover,
 }) => {
 	const baseChartOptions = {
 		chart: {
@@ -99,7 +100,6 @@ const BubbleChart = ({
 							setShowDetails(true);
 							getOKRDetails(contributors);
 						},
-						mouseOver: (options) => {},
 					},
 					color: '#39a3fa',
 					marker: {
@@ -117,6 +117,13 @@ const BubbleChart = ({
 				},
 
 				series: {
+					point: {
+						events: {
+							mouseOver: function () {
+								getDetailOnMouseHover(this);
+							},
+						},
+					},
 					bubble: { borderWidth: 10 },
 					dataLabels: {
 						style: {

@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { ButtonGroup, Button, Typography, Avatar, LinearProgress } from '@material-ui/core';
-import ArrowBackIcon from '@material-ui/icons/ArrowBack';
-import AvatarGroup from '@material-ui/lab/AvatarGroup';
+import { ButtonGroup, Button, Typography } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import { objectivesMockData, keyResultsMockData } from './mockData';
 import './styles.scss';
+import ChartHeader from './ChartHeader';
 
 const getColor = (colorCode) => {
 	let color = 'gray';
@@ -20,8 +19,6 @@ const getColor = (colorCode) => {
 
 	return color;
 };
-
-const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
 
 const getStatusAxis = (statusData) => {
 	const statusName = { lagging: 'lagging', atRisk: 'atRisk', onTrack: 'onTrack' };
@@ -51,13 +48,6 @@ const getStatusAxis = (statusData) => {
 	});
 };
 
-const getCurrentDate = () => {
-	const date = new Date();
-	const month = date.toLocaleString('default', { month: 'long' });
-	const day = date.getDay();
-	return `${month} ${day}`;
-};
-
 const OKRGraph = () => {
 	const [selectedButton, setSelectedButton] = useState(0);
 	const [linerColor, setLinerColor] = useState('');
@@ -67,6 +57,13 @@ const OKRGraph = () => {
 	const [contributors, setContributors] = useState([]);
 	const [dueCycle, setDueCycle] = useState(objectivesMockData[0].dueCycle);
 	const [bubblePersentage, setBubblePersentage] = useState(0);
+	const [hoverDetail, setHoverDetail] = useState();
+
+	/** set details on hovering on bubble */
+	const getDetailOnMouseHover = (detail) => {
+		setHoverDetail(detail);
+		console.log(detail);
+	};
 
 	const objectivesData = getStatusAxis(
 		objectivesMockData.map((data) => {
@@ -140,53 +137,7 @@ const OKRGraph = () => {
 					</ButtonGroup>
 				</div>
 				<div className='graph-wrapper'>
-					<div className='graph-header'>
-						{showDetails && (
-							<>
-								<ArrowBackIcon
-									onClick={() => setShowDetails(false)}
-									color='disabled'
-									style={{ fontSize: 16 }}
-									className='arrow-back'
-								/>
-								<Typography onClick={() => setShowDetails(false)} variant='subtitle1' className='back-subtitle'>
-									Back
-								</Typography>
-							</>
-						)}
-						<Typography variant='subtitle2' className='graph-description'>
-							Pellentesque scelerisque donec laoreet purus dapibus. Dolor habitant enim lectus sollicitudin morbi nunc,
-							tempus senectus . Amet, sagittis pharetra fames nisi, penatibus arcu sit. Lacinia consectetur hac.
-						</Typography>
-						<AvatarGroup className='avatar-group' max={5}>
-							{contributors &&
-								contributors.map((contributor) => (
-									<Avatar alt='' src={contributor.imagePath}>
-										{contributor.imagePath ? '' : getUserInitials(contributor.lastName, contributor.firstName)}
-									</Avatar>
-								))}
-						</AvatarGroup>
-						<div className='graph-date-info'>
-							<Typography variant='subtitle1'>{getCurrentDate()}</Typography>
-							<Typography variant='subtitle2' className='light-subtitle'>
-								{`Cycle: ${dueCycle}`}
-							</Typography>
-						</div>
-						<div>
-							<Typography variant='subtitle1' className='graph-persentage'>
-								{`${bubblePersentage}%`}
-							</Typography>
-							<LinearProgress
-								id='graph-progress'
-								className={`${getColor(linerColor)} graph-progress`}
-								variant='determinate'
-								value={bubblePersentage}
-							/>
-							<Typography variant='subtitle2' className='light-subtitle graph-update'>
-								{`Updated on ${getCurrentDate()}`}
-							</Typography>
-						</div>
-					</div>
+					<ChartHeader setShowDetails={setShowDetails} showDetails={showDetails} hoverDetail={hoverDetail} />
 					<BubbleChart
 						data={showDetails ? details : selectedButton === 0 ? objectivesData : keyResultsData}
 						setBubblePersentage={setBubblePersentage}
@@ -195,6 +146,7 @@ const OKRGraph = () => {
 						showDetails={showDetails}
 						setShowDetails={setShowDetails}
 						getOKRDetails={getOKRDetails}
+						getDetailOnMouseHover={getDetailOnMouseHover}
 					/>
 				</div>
 			</div>

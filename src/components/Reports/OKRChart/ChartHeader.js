@@ -1,0 +1,57 @@
+import React, { Fragment } from 'react';
+import { Typography } from '@material-ui/core';
+import ArrowBackIcon from '@material-ui/icons/ArrowBack';
+import Contributors from '../../MyGoal/Contributors';
+import { getMonthDate } from '../../../config/utils';
+import OkrProgress from '../../MyGoal/OkrProgress';
+
+export default function ChartHeader({ showDetails, setShowDetails, hoverDetail }) {
+	const { objectiveDetails } = hoverDetail || {};
+	return (
+		<div className='graph-header'>
+			{showDetails && (
+				<Fragment>
+					<ArrowBackIcon
+						onClick={() => setShowDetails(false)}
+						color='disabled'
+						style={{ fontSize: 16 }}
+						className='arrow-back'
+					/>
+					<Typography onClick={() => setShowDetails(false)} variant='subtitle1' className='back-subtitle'>
+						Back
+					</Typography>
+				</Fragment>
+			)}
+			{objectiveDetails && (
+				<Fragment>
+					<Typography variant='subtitle2' className='graph-description'>
+						{objectiveDetails.objectiveName}
+					</Typography>
+					<div className='contributors'>
+						<Contributors type='key' contributors={objectiveDetails.contributors} />
+					</div>
+					<div className='graph-date-info'>
+						<Typography variant='subtitle1'>{getMonthDate(objectiveDetails.endDate)}</Typography>
+						<Typography variant='subtitle2' className='light-subtitle'>
+							{objectiveDetails.dueCycle ? `Cycle: ${objectiveDetails.dueCycle}` : ''}
+						</Typography>
+					</div>
+					<div>
+						<div className='okr-progress'>
+							<OkrProgress
+								type='okr'
+								id={objectiveDetails.goalKeyId}
+								okr={objectiveDetails}
+								value={objectiveDetails.score}
+								dueDate={objectiveDetails.endDate}
+							/>
+						</div>
+						<Typography variant='subtitle2' className='light-subtitle graph-update'>
+							{'Updated on '}
+						</Typography>
+					</div>
+				</Fragment>
+			)}
+		</div>
+	);
+}
