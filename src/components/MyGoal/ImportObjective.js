@@ -132,7 +132,7 @@ export const ImportObjective = (props) => {
 			importCycle.forEach((item) => {
 				removeLocalStorageItem(item.organizationCycleId);
 			});
-		} catch (e) { }
+		} catch (e) {}
 		// getPreviousCycle();
 	};
 
@@ -207,14 +207,14 @@ export const ImportObjective = (props) => {
 										<ButtonGroup className='active-cycle' color='primary' aria-label='outlined primary button group'>
 											{importCycle && importCycle.length > 0
 												? importCycle.map((item, idx) => (
-													<Button
-														className={idx === active ? 'active-cycle' : ''}
-														onClick={(e) => handleClick(e, item, idx)}
-														key={`${idx}`}
-													>
-														{item.symbol}, {item.cycleYear}
-													</Button>
-												))
+														<Button
+															className={idx === active ? 'active-cycle' : ''}
+															onClick={(e) => handleClick(e, item, idx)}
+															key={`${idx}`}
+														>
+															{item.symbol}, {item.cycleYear}
+														</Button>
+												  ))
 												: 'No Cycle found'}
 										</ButtonGroup>
 									</FormControl>
@@ -343,8 +343,8 @@ export const ImportObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-												<LoadSkeleton />
-											)}
+										<LoadSkeleton />
+									)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>

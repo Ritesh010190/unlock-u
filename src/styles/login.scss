@@ -30,7 +30,7 @@
                 }
                 p {
                     font-size: $textSize3;
-                    margin-bottom: 2.250em;
+                    margin-bottom: 0.75em;
                     max-width: 17em;
                     line-height: 1.31em;
                     margin-top: 0.2em;
@@ -42,12 +42,18 @@
                     .MuiFormControl-root {
                         margin-bottom: 0;
                         width: 100%;
+                        .MuiFormHelperText-root {
+                            font-size: $textSize2;
+                            margin-left: 1em;
+                            margin-top: 0.5em;
+                            max-width: 100%;
+                        }
                     }
                     
                     .MuiInput-root {
                         border: 0;
                         border-bottom:1px solid rgba(161, 171, 185, 0.5);
-                        margin-bottom: 1.5em;
+                        margin-top: 1.5em;
                         padding-bottom: 0.3em;
                         color: $color3;
                         @include border-radius(0);
@@ -64,6 +70,7 @@
                             }
                         }
                     }
+                    
                     .pass-txtbox {
                         .MuiInput-root {
                             margin-bottom: 0;
@@ -110,12 +117,11 @@
                         }
                     }
                     &.recover-form {
-                        .MuiInput-root {
-                            margin-bottom: 1.5em;
-                        }
+                        
                         button {
                             box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
                             margin-bottom: 1.875em;
+                            margin-top: 1.5em;
                         }
                     }
                 }

@@ -12,13 +12,15 @@ import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 
 export default function ResetPassword(props) {
-
 	useEffect(() => {
-        let queryString = props.location.search.split('?id=');
+		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
-		localStorage.setItem('tokenId', JSON.stringify(id));
+		if (id !== ''){
+			localStorage.clear();
+			localStorage.setItem('tokenId', JSON.stringify(id));
+		}
 	}, [props.location.search]);
-	
+
 	const { enqueueSnackbar } = useSnackbar();
 	let { currentYear } = getQuarterStartEnd();
 	const handleClickShowPassword = () => {
@@ -49,12 +51,13 @@ export default function ResetPassword(props) {
 				isPasswordValid: psdValid,
 				formValid: value.trim() && formData.rePassword.trim() && psdValid && formData.isRePasswordValid,
 			});
-		} else if ((prop === 'rePassword')) {
+		} else if (prop === 'rePassword') {
 			setFormData({
 				...formData,
 				rePassword: value.trim(),
-				isRePasswordValid: (formData.password === value.trim()),
-				formValid: value.trim() && formData.password.trim() && formData.isPasswordValid && (formData.password === value.trim()),
+				isRePasswordValid: formData.password === value.trim(),
+				formValid:
+					value.trim() && formData.password.trim() && formData.isPasswordValid && formData.password === value.trim(),
 			});
 		} else {
 			setFormData({ ...formData, [prop]: event.target.value });
@@ -66,8 +69,8 @@ export default function ResetPassword(props) {
 		setLoader(true);
 		if (formData.formValid) {
 			let data = {
-				newPassword: formData.password
-			}
+				newPassword: formData.password,
+			};
 			props.resetPasswordAction(data);
 		}
 	};
@@ -77,6 +80,7 @@ export default function ResetPassword(props) {
 		const keys = Object.keys(responseAPI);
 		const messages = keys.map((item) => responseAPI[item]);
 		if (props.resetPasswordStatus === 200) {
+			localStorage.clear();
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 			props.history.push('/');
 		} else if (props.resetPasswordStatus === 400) {
@@ -91,7 +95,7 @@ export default function ResetPassword(props) {
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-				{loader && <LinearLoader  />}
+				{loader && <LinearLoader />}
 
 				<div className='login-screen'>
 					<div className='inner'>
@@ -106,7 +110,7 @@ export default function ResetPassword(props) {
 							<Typography>Please enter a new password. </Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
 								<FormControl variant='outlined'
-									error={formData.password === '' || !formData.isPasswordValid}
+									error={formData.password !== '' && !formData.isPasswordValid}
 									style={{ width: '100%' }} className='pass-txtbox'>
 									<Input
 										id='standard-adornment-password'
@@ -117,19 +121,18 @@ export default function ResetPassword(props) {
 										className='password'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton
-													aria-label='toggle password visibility'
-													onClick={handleClickShowPassword}
-												>
+												<IconButton aria-label='toggle password visibility' onClick={handleClickShowPassword}>
 													{formData.showPassword ? <img src={Visibility} alt='' /> : <img src={VisibilityOff} alt='' />}
 												</IconButton>
 											</InputAdornment>
 										}
 									/>
-									{formData.password && !formData.isPasswordValid && ( <FormHelperText>{`Password is not valid`}</FormHelperText> )}
+									{formData.password && !formData.isPasswordValid && (
+										<FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
+									)}
 								</FormControl>
 								<FormControl variant='outlined' style={{ width: '100%' }} 
-									className='repass-txtbox' error={formData.rePassword === '' || !formData.isRePasswordValid}>
+									className='repass-txtbox' error={formData.rePassword !== '' && !formData.isRePasswordValid}>
 									<Input
 										id='standard-adornment-retype-password'
 										type={formData.showRePassword ? 'text' : 'password'}
@@ -139,10 +142,7 @@ export default function ResetPassword(props) {
 										className='reset-pass'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton
-													aria-label='toggle password visibility'
-													onClick={handleClickShowRePassword}
-												>
+												<IconButton aria-label='toggle password visibility' onClick={handleClickShowRePassword}>
 													{formData.showRePassword ? (
 														<img src={Visibility} alt='' />
 													) : (
@@ -152,7 +152,9 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.rePassword && !formData.isRePasswordValid && ( <FormHelperText>{`Retype Password should be same as password`}</FormHelperText> )}
+									{formData.rePassword && !formData.isRePasswordValid && (
+										<FormHelperText>{`Password and confirm password does not match`}</FormHelperText>
+									)}
 								</FormControl>
 
 								<Button type='submit' className='btn1 login-btn' disabled={!formData.formValid}>
