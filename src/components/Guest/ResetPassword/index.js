@@ -16,7 +16,10 @@ export default function ResetPassword(props) {
 	useEffect(() => {
         let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
-		localStorage.setItem('tokenId', JSON.stringify(id));
+		if (id !== ''){
+			localStorage.clear();
+			localStorage.setItem('tokenId', JSON.stringify(id));
+		}
 	}, [props.location.search]);
 	
 	const { enqueueSnackbar } = useSnackbar();
@@ -77,6 +80,7 @@ export default function ResetPassword(props) {
 		const keys = Object.keys(responseAPI);
 		const messages = keys.map((item) => responseAPI[item]);
 		if (props.resetPasswordStatus === 200) {
+			localStorage.clear();
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 			props.history.push('/');
 		} else if (props.resetPasswordStatus === 400) {
@@ -126,7 +130,7 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.password && !formData.isPasswordValid && ( <FormHelperText>{`Password is not valid`}</FormHelperText> )}
+									{formData.password && !formData.isPasswordValid && ( <FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText> )}
 								</FormControl>
 								<FormControl variant='outlined' style={{ width: '100%' }} 
 									className='repass-txtbox' error={formData.rePassword === '' || !formData.isRePasswordValid}>
@@ -152,7 +156,7 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.rePassword && !formData.isRePasswordValid && ( <FormHelperText>{`Retype Password should be same as password`}</FormHelperText> )}
+									{formData.rePassword && !formData.isRePasswordValid && ( <FormHelperText>{`Password and confirm password does not match`}</FormHelperText> )}
 								</FormControl>
 
 								<Button type='submit' className='btn1 login-btn' disabled={!formData.formValid}>
