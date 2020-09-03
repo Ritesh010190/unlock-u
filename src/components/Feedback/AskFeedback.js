@@ -44,7 +44,7 @@ export default function AskFeedback(props) {
 
 	const [formData, setFormData] = useState({
 		message:
-			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+			'Thanks for reaching out for a feedback. I really appreciate the effort you have been continuously putting to make your goals successful. There are minor areas of improvement which can further improve your overall goal success...',
 		submit: false,
 	});
 
@@ -183,8 +183,8 @@ export default function AskFeedback(props) {
 					{!requestOneOnOne ? (
 						<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
 					) : (
-						<Typography variant='h4'>{'Request 1 to 1'}</Typography>
-					)}
+							<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+						)}
 				</div>
 				{loader && (
 					<LinearLoader data={props.giveFeedbackStatus === 'success' || props.askFeedbackStatus === 'success'} />
@@ -220,15 +220,15 @@ export default function AskFeedback(props) {
 									</Collapse>
 								</Fragment>
 							) : (
-								<List>
-									<ListItem>
-										<ListItemText
-											className='active-key'
-											primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
-										/>
-									</ListItem>
-								</List>
-							)}
+									<List>
+										<ListItem>
+											<ListItemText
+												className='active-key'
+												primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
+											/>
+										</ListItem>
+									</List>
+								)}
 						</div>
 						<div className='okr-drawer-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
@@ -243,8 +243,8 @@ export default function AskFeedback(props) {
 												{'Please select employee'}
 											</Typography>
 										) : (
-											''
-										)}
+												''
+											)}
 									</FormControl>
 								)}
 								<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
