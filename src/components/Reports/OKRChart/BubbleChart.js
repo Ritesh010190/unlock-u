@@ -58,7 +58,7 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor }) =>
 		tooltip: {
 			useHTML: true,
 			headerFormat: '<table>',
-			pointFormat: `<tr><th>Contributors:</th><td>{point.z}</td></tr><tr><th>Progress:</th><td>{point.y}%</td></tr> {point.objectiveDetails}`,
+			pointFormat: `<tr><th>Contributors:</th><td>{point.z}</td></tr><tr><th>Progress:</th><td>{point.y}%</td></tr>`,
 			footerFormat: '</table>',
 			followPointer: true,
 		},
