@@ -32,6 +32,7 @@ const KRContributor = (props) => {
 		isProgress,
 		objectiveName,
 		keyDescription,
+		isWeekly,
 	} = props;
 	const classes = useStyles();
 	const history = useHistory();
@@ -49,6 +50,7 @@ const KRContributor = (props) => {
 		history.push(USER_VIEW);
 		props.updateRoute(USER_VIEW);
 	};
+
 
 	return (
 		<Fragment>
@@ -83,34 +85,32 @@ const KRContributor = (props) => {
 					{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 					{isProgress ? '' : ''}
 
-					{contributorList && contributorList.length > 0 &&
+					{contributorList && contributorList.length > 0 && (
 						<List>
-							{
-								contributorList.map((item) => (
-									<ListItem key={item.id}>
-										<ListItemAvatar>
-											<Avatar
-												alignItems='flex-start'
-												aria-label='user-image'
-												src={item.imagePath || ''}
-												className={item.imagePath ? 'user-img' : ''}
-											>
-												{getUserName(item)}
-											</Avatar>
-										</ListItemAvatar>
-										<ListItemText
-											primary={
-												<Link href='#' onClick={(event) => onContributorClick(event, item)}>
-													{getFullName(item)}
-												</Link>
-											}
-										/>
-										<ListItemSecondaryAction>{item.krUpdates}</ListItemSecondaryAction>
-									</ListItem>
-								))}
+							{contributorList.map((item) => (
+								<ListItem key={item.id}>
+									<ListItemAvatar>
+										<Avatar
+											alignItems='flex-start'
+											aria-label='user-image'
+											src={item.imagePath || ''}
+											className={item.imagePath ? 'user-img' : ''}
+										>
+											{getUserName(item)}
+										</Avatar>
+									</ListItemAvatar>
+									<ListItemText
+										primary={
+											<Link href='#' onClick={(event) => onContributorClick(event, item)}>
+												{getFullName(item)}
+											</Link>
+										}
+									/>
+									<ListItemSecondaryAction>{isWeekly ? `${item.score}%` : item.krUpdates}</ListItemSecondaryAction>
+								</ListItem>
+							))}
 						</List>
-					}
-
+					)}
 				</Box>
 			</Popover>
 		</Fragment>

@@ -269,6 +269,7 @@ const WeeklyKRGrowthChart = (props) => {
 					isProgress={true}
 					objectiveName={apiDetails.objectiveName || ''}
 					keyDescription={apiDetails.keyDescription || ''}
+					isWeekly={true}
 					{...props}
 				/>
 			)}
