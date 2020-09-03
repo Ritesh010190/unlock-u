@@ -53,7 +53,7 @@ export default function Login(props) {
 		const value = event.target.value;
 		if (prop === 'userName') {
 			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
-			let psdValid = formData.password.length > 3 ? true : false;
+			let psdValid = formData.password.length > 0 ? true : false;
 			setFormData({
 				...formData,
 				userName: value.trim(),
@@ -64,7 +64,7 @@ export default function Login(props) {
 		} 
 		else if ((prop = 'password')) {
 			let emlValid = formData.userName.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
-			let psdValid = value.length > 3 ? true : false;
+			let psdValid = value.length > 0 ? true : false;
 			setFormData({
 				...formData,
 				password: value.trim(),
@@ -190,9 +190,6 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{formData.password && !formData.isPasswordValid && (
-									<FormHelperText>{`Password is not valid`}</FormHelperText>
-								)}
 							</FormControl>
 							{/* <FormControlLabel
 								value='remember_me'
