@@ -226,7 +226,7 @@ $csspieheight: 64px;
   .my-gaol-title {
     @include flex;
     align-items: center;
-
+    padding-bottom:1em;
     .home-title {
       margin-right: 0.5em;
     }

@@ -74,7 +74,7 @@ export const BulkUserUpload = (props) => {
             } else if (modalProps.type === 'closeDrawer') {
                 handleDrawerClose('', '');
             } else if (modalProps.type === 'saveAndAdd') {
-                submitRequest(e, 2);
+                submitRequest(e, 1);
             }
         }
         setModalProps({ open: false, type: '', message: '', module: '' })
@@ -85,23 +85,29 @@ export const BulkUserUpload = (props) => {
     const [errorLogMessage, setErrorLogMessage] = useState([])
 
     /*============ Download User List Upload Error Log END ============*/
-
+    const [checkSaveType, setCheckSaveType] = useState(1);
     const submitRequest = async (e, type) => {
         setLoader(true);
         if (uploadFileData.fileName && uploadFileData.fileUploaded) {
             try {
                 setLoader(false);
                 const fileUploadDetails = await uploadFileHandler();
+
                 if (fileUploadDetails.status === 200) {
                     enqueueSnackbar(`File uploaded successfully`, { variant: 'success', autoHideDuration: 5000 });
+                    if (type === 2) {
+                        handleDrawerClose('', '');
+                    }
                 } else {
-                    const errorDetail = fileUploadDetails.entity.bulkErrors;
-                    setErrorLogMessage(errorDetail);
-
                     const responseAPI = fileUploadDetails.messageList;
                     const keys = Object.keys(responseAPI);
                     const messages = keys.map((item) => responseAPI[item]);
                     enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+                }
+
+                if (fileUploadDetails.entity && fileUploadDetails.entity.bulkErrors.length > 0){
+                    const errorDetail = fileUploadDetails.entity.bulkErrors;
+                    setErrorLogMessage(errorDetail);
                 }
             } catch (e) {
                 setLoader(false);

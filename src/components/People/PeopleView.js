@@ -19,7 +19,7 @@ export default function PeopleView({ nodeData, handleToggle }) {
 						)}
 				</div>
 			) : (
-					<Card className='people-node-card'>
+					<Card className='custom-node-card'>
 						<CardHeader
 							avatar={
 								item.imagePath ? (
