@@ -60,11 +60,7 @@ const BubbleChart = ({
 		},
 
 		tooltip: {
-			useHTML: true,
-			headerFormat: '<table>',
-			pointFormat: `<tr><th>Contributors:</th><td>{point.z}</td></tr><tr><th>Progress:</th><td>{point.y}%</td></tr>`,
-			footerFormat: '</table>',
-			followPointer: true,
+			enabled: false,
 		},
 	};
 
@@ -84,7 +80,7 @@ const BubbleChart = ({
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '30%',
+					minSize: '10%',
 					maxSize: '60%',
 					dataLabels: {
 						color: '#39a3fa',

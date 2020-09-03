@@ -6,6 +6,8 @@ import {
 	getMostWeeklyKrReport,
 	getMostFeedbackReport,
 	getWeeklyKrGrowthReport,
+	getLeastRiskOkrReport,
+	getLeastRiskKrReport,
 } from '../../action/report';
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute, showLoader } from '../../action/common';
@@ -24,6 +26,8 @@ const mapDispatchToProps = (dispatch) =>
 			getMostWeeklyKrReport,
 			getMostFeedbackReport,
 			getWeeklyKrGrowthReport,
+			getLeastRiskOkrReport,
+			getLeastRiskKrReport,
 			resetOkr,
 			resetAlignment,
 			resetFeedback,

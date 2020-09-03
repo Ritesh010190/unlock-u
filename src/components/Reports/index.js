@@ -44,11 +44,15 @@ const Reports = (props) => {
 		const employeeId = userDetail ? userDetail.employeeId : 0;
 		const selectedYear = getLocalStorageItem('year') || currentYear;
 		const cycleId = getLocalStorageItem('cycleId') || 0;
+		const orgId = userDetail.organisationId;
 		if (type === 'feedback') {
 			return `empId=${employeeId}`;
+		} else if (type === 'bubble') {
+			return `empId=${employeeId}&cycle=${cycleId}&orgId=${orgId}&year=${selectedYear} `;
 		}
 		return `empId=${employeeId}&cycleId=${cycleId}&year=${selectedYear} `;
 	};
+
 	const clickFullScreenHandle = (event, index, chartName) => {
 		console.log(event, index, chartName);
 		setIsFullScreen((prev) => !prev);
@@ -70,7 +74,7 @@ const Reports = (props) => {
 								Most/Lease OKRs at Risk
 							</Typography>
 						</Box>
-						<OKRChart />
+						<OKRChart getUserDetails={getUserDetails} {...props} />
 					</div>
 					<Box display='flex' justifyContent='space-between'>
 						<Box

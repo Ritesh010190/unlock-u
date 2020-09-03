@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useEffect } from 'react';
 import { ButtonGroup, Button, Typography } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
@@ -48,7 +49,8 @@ const getStatusAxis = (statusData) => {
 	});
 };
 
-const OKRGraph = () => {
+const OKRGraph = (props) => {
+	const { getLeastRiskOkrReport, getLeastRiskKrReport, getUserDetails } = props;
 	const [selectedButton, setSelectedButton] = useState(0);
 	const [linerColor, setLinerColor] = useState('');
 	const [currentObjectIndex, setCurrentObjectIndex] = useState(0);
@@ -58,46 +60,69 @@ const OKRGraph = () => {
 	const [dueCycle, setDueCycle] = useState(objectivesMockData[0].dueCycle);
 	const [bubblePersentage, setBubblePersentage] = useState(0);
 	const [hoverDetail, setHoverDetail] = useState();
+	const [responseDetail, setResponseDetail] = useState([]);
+	useEffect(() => {
+		getReportDetail('okr');
+	}, []);
+
+	const getReportDetail = async (type) => {
+		const data = getUserDetails('bubble');
+
+		setBubblePersentage(0);
+		setShowDetails(false);
+		if (type === 'okr') {
+			setSelectedButton(0);
+			const response = await getLeastRiskOkrReport(data);
+			if (response.data && response.data.entity) {
+				setResponseData(response.data.entity);
+			}
+		} else if (type === 'kr') {
+			setSelectedButton(1);
+			const response = await getLeastRiskKrReport(data);
+			if (response.data && response.data.entity) {
+				setResponseData(response.data.entity);
+			}
+			console.log(response);
+		}
+	};
+
+	/** api response data */
+	const setResponseData = (data) => {
+		if (data && data.length > 0) {
+			setResponseDetail(data);
+			getDetailOnMouseHover({ objectiveDetails: data[0] });
+		}
+	};
 
 	/** set details on hovering on bubble */
 	const getDetailOnMouseHover = (detail) => {
 		setHoverDetail(detail);
-		console.log(detail);
 	};
 
-	const objectivesData = getStatusAxis(
-		objectivesMockData.map((data) => {
-			return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
+	/** chart data */
+	const chartData = getStatusAxis(
+		responseDetail.map((data) => {
+			return getOkrProgressDetails({ dueDate: data.endDate, value: data.score }).okrProgress;
 		})
 	).map((axis, index) => ({
 		axis,
-		score: objectivesMockData[index].score,
-		contributorsCount: objectivesMockData[index].contributors.length,
-		objectiveDetails: objectivesMockData[index],
+		score: responseDetail[index].score,
+		contributorsCount: responseDetail[index].contributors.length,
+		objectiveDetails: responseDetail[index],
 	}));
 
-	const keyResultsData = getStatusAxis(
-		keyResultsMockData.map((data) => {
-			return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
-		})
-	).map((axis, index) => ({
-		axis,
-		score: keyResultsMockData[index].score,
-		contributorsCount: keyResultsMockData[index].contributors.length,
-		objectiveDetails: objectivesMockData[index],
-	}));
-
-	const getOKRDetails = (OKRcontributors) => {
+	/** detail */
+	const getOKRDetails = (OKRContributors) => {
 		const axis = getStatusAxis(
-			OKRcontributors.map((data) => {
+			OKRContributors.map((data) => {
 				return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
 			})
 		);
 		const detailsData = axis.map((axis, index) => ({
 			axis,
-			score: OKRcontributors[index].score,
-			contributorsCount: OKRcontributors[index].secondLevelContributors.length,
-			objectiveDetails: OKRcontributors[index],
+			score: OKRContributors[index].score,
+			contributorsCount: OKRContributors[index].secondLevelContributors.length,
+			objectiveDetails: OKRContributors[index],
 		}));
 
 		setDetails(detailsData);
@@ -108,38 +133,31 @@ const OKRGraph = () => {
 			<div className='okr-graph-background' />
 			<div className='okr-graph-content'>
 				<div className='okr-graph-header'>
-					{selectedButton === 0 ? (
-						<Typography variant='subtitle2'>Objectives</Typography>
-					) : (
-						<Typography variant='subtitle2'>Key Result</Typography>
-					)}
+					<Typography variant='subtitle2'>{selectedButton === 0 ? 'Objectives' : 'Key Result'}</Typography>
 					<ButtonGroup size='large' color='primary' aria-label='large outlined primary button group'>
 						<Button
 							className={selectedButton === 0 ? 'contained-button okr-graph-button' : 'okr-graph-button'}
-							onClick={() => {
-								setSelectedButton(0);
-								setBubblePersentage(0);
-								setShowDetails(false);
-							}}
+							onClick={() => getReportDetail('okr')}
 						>
 							Objectives
 						</Button>
 						<Button
 							className={selectedButton === 1 ? 'contained-button okr-graph-button' : 'okr-graph-button'}
-							onClick={() => {
-								setSelectedButton(1);
-								setBubblePersentage(0);
-								setShowDetails(false);
-							}}
+							onClick={() => getReportDetail('kr')}
 						>
 							Key Results
 						</Button>
 					</ButtonGroup>
 				</div>
 				<div className='graph-wrapper'>
-					<ChartHeader setShowDetails={setShowDetails} showDetails={showDetails} hoverDetail={hoverDetail} />
+					<ChartHeader
+						selectedButton={selectedButton}
+						setShowDetails={setShowDetails}
+						showDetails={showDetails}
+						hoverDetail={hoverDetail}
+					/>
 					<BubbleChart
-						data={showDetails ? details : selectedButton === 0 ? objectivesData : keyResultsData}
+						data={showDetails ? details : chartData}
 						setBubblePersentage={setBubblePersentage}
 						setCurrentObjectIndex={setCurrentObjectIndex}
 						setLinerColor={setLinerColor}

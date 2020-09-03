@@ -5,7 +5,7 @@ import Contributors from '../../MyGoal/Contributors';
 import { getMonthDate } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
 
-export default function ChartHeader({ showDetails, setShowDetails, hoverDetail }) {
+export default function ChartHeader({ showDetails, setShowDetails, hoverDetail, selectedButton }) {
 	const { objectiveDetails } = hoverDetail || {};
 	return (
 		<div className='graph-header'>
@@ -25,7 +25,7 @@ export default function ChartHeader({ showDetails, setShowDetails, hoverDetail }
 			{objectiveDetails && (
 				<Fragment>
 					<Typography variant='subtitle2' className='graph-description'>
-						{objectiveDetails.objectiveName}
+						{selectedButton === 0 ? objectiveDetails.objectiveName : objectiveDetails.keyDescription}
 					</Typography>
 					<div className='contributors'>
 						<Contributors type='key' contributors={objectiveDetails.contributors} />
@@ -40,14 +40,14 @@ export default function ChartHeader({ showDetails, setShowDetails, hoverDetail }
 						<div className='okr-progress'>
 							<OkrProgress
 								type='okr'
-								id={objectiveDetails.goalKeyId}
+								id={selectedButton === 0 ? objectiveDetails.goalObjectiveId : objectiveDetails.goalKeyId}
 								okr={objectiveDetails}
 								value={objectiveDetails.score}
 								dueDate={objectiveDetails.endDate}
 							/>
 						</div>
 						<Typography variant='subtitle2' className='light-subtitle graph-update'>
-							{'Updated on '}
+							{objectiveDetails.updatedOn ? `Updated on ${getMonthDate(objectiveDetails.updatedOn)}` : ''}
 						</Typography>
 					</div>
 				</Fragment>
