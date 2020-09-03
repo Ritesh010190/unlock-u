@@ -12,14 +12,8 @@ import { FullScreenIcon, ReCenterIcon, TipsIcon } from '../../config/svg/GlobalS
 import '../../styles/reports.scss';
 
 const useStyle = makeStyles((theme) => ({
-	headerDisplay: {
-		display: 'flex',
-	},
 	fullScreen: {
 		width: '100%',
-	},
-	chartSize: {
-		width: '48%',
 	},
 	hideDisplay: {
 		display: 'none',
@@ -66,14 +60,15 @@ const Reports = (props) => {
 
 	return (
 		<Fragment>
-			{!isFullScreen && chartIndex === 0 ? <Header /> : ''}
+			<Header />
+			{/* {!isFullScreen && chartIndex === 0 ? <Header /> : ''} */}
 			<div className='inner-wrapper' id='custom-scroll'>
 				<div className='reports-graph-container'>
 					<Box display='flex' justifyContent='space-between'>
 						<Box
 							className={
 								isFullScreen && chartIndex === 2
-									? classes.fullScreen
+									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 2
 										? classes.hideDisplay
 										: 'graph-container'
@@ -114,7 +109,7 @@ const Reports = (props) => {
 						<Box
 							className={
 								isFullScreen && chartIndex === 3
-									? classes.fullScreen
+									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 3
 										? classes.hideDisplay
 										: 'graph-container'
@@ -160,7 +155,7 @@ const Reports = (props) => {
 						<Box
 							className={
 								isFullScreen && chartIndex === 4
-									? classes.fullScreen
+									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 4
 										? classes.hideDisplay
 										: 'graph-container'
@@ -215,7 +210,7 @@ const Reports = (props) => {
 						<Box
 							className={
 								isFullScreen && chartIndex === 5
-									? classes.fullScreen
+									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 5
 										? classes.hideDisplay
 										: 'graph-container'
