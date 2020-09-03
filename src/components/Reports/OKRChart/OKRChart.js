@@ -7,8 +7,6 @@ import { getOkrProgressDetails } from '../../../config/utils';
 import { objectivesMockData, keyResultsMockData } from './mockData';
 import './styles.scss';
 
-const keyResultsIncrease = 1;
-
 const getColor = (colorCode) => {
 	let color = 'gray';
 
@@ -178,6 +176,8 @@ const OKRGraph = () => {
 						setData={setData}
 						setCurrentObjectIndex={setCurrentObjectIndex}
 						setLinerColor={setLinerColor}
+						setShowDetails={setShowDetails}
+						setDetails={setDetails}
 					/>
 				</div>
 			</div>

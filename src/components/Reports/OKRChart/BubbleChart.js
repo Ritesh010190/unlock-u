@@ -6,7 +6,7 @@ import { getOkrProgressDetails } from '../../../config/utils';
 
 HC_more(Highcharts);
 
-const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor }) => {
+const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor, setShowDetails, setDetails }) => {
 	const baseChartOptions = {
 		chart: {
 			type: 'bubble',
@@ -74,15 +74,16 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor }) =>
 					click: (options) => {
 						const contributorsCount = options.point.z;
 						const score = options.point.y;
+						const contributors = options.point.objectiveDetails.contributors;
+
 						setData({
 							bubblePersentage: score,
 						});
+						setLinerColor(getOkrProgressDetails({ dueDate: new Date(), value: score }).color);
+						setShowDetails(true);
+						setDetails(contributors);
 					},
-					mouseOver: (options) => {
-						console.log(options);
-						// setCurrentObjectIndex(0);
-						// setLinerColor(getOkrProgressDetails({ dueDate: new Date(), value: 20 }).color);
-					},
+					mouseOver: (options) => {},
 				},
 				color: '#39a3fa',
 				marker: {
