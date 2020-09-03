@@ -12,6 +12,7 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor }) =>
 			type: 'bubble',
 			plotBorderWidth: 1,
 			zoomType: 'xy',
+			height: 420,
 		},
 
 		legend: {
@@ -57,18 +58,13 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor }) =>
 		tooltip: {
 			useHTML: true,
 			headerFormat: '<table>',
-			pointFormat:
-				'<tr><th colspan="2"><h3>{point.country}</h3></th></tr>' +
-				'<tr><th>Fat intake:</th><td>{point.x}g</td></tr>' +
-				'<tr><th>Sugar intake:</th><td>{point.y}g</td></tr>' +
-				'<tr><th>Obesity (adults):</th><td>{point.z}%</td></tr>',
+			pointFormat: `<tr><th>Contributors:</th><td>{point.z}</td></tr><tr><th>Progress:</th><td>{point.y}%</td></tr> {point.objectiveDetails}`,
 			footerFormat: '</table>',
 			followPointer: true,
 		},
 
 		plotOptions: {
 			bubble: {
-
 				minSize: '30%',
 				maxSize: '60%',
 				dataLabels: {
@@ -117,6 +113,7 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor }) =>
 							y: bubble.score,
 							z: bubble.contributorsCount,
 							name: `${bubble.score}% <br/> Contributors ${bubble.contributorsCount}`,
+							objectiveDetails: bubble.objectiveDetails,
 						})),
 					],
 				},

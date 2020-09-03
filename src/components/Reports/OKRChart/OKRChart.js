@@ -80,6 +80,7 @@ const OKRGraph = () => {
 		axis,
 		score: objectivesMockData[index].score,
 		contributorsCount: objectivesMockData[index].contributors.length,
+		objectiveDetails: objectivesMockData[index],
 	}));
 
 	const keyResultsData = getStatusAxis(
@@ -90,6 +91,7 @@ const OKRGraph = () => {
 		axis,
 		score: keyResultsMockData[index].score,
 		contributorsCount: keyResultsMockData[index].contributors.length,
+		objectiveDetails: objectivesMockData[index],
 	}));
 
 	return (
