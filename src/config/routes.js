@@ -16,14 +16,8 @@ import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-u
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
-import RecoverPassword from '../components/SignIn/RecoverPassword';
-import LoginError from '../components/SignIn/LoginError';
-import Login from '../components/SignIn/login';
-import CreatePassword from '../components/SignIn/CreatePassword';
-import CustomDomain from './../components/SignIn/CustomDomain';
-import CustomDomainLogin from '../components/SignIn/CustomDomainLogin';
-import CreatePasswordError from '../components/SignIn/CreatePasswordError';
 import ResetPassword from '../containers/Guest/ResetPassword';
+import CustomLogin from '../containers/Guest/CustomDomain';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -106,19 +100,15 @@ export default function AppRoutes(props) {
 	const SignInComponent = () => <SignIn {...props} />;
 	const ForgotPasswordComponent = () => <ForgotPassword {...props} />;
 	const ResetPasswordComponent = () => <ResetPassword {...props} />;
+	const CustomDomainComponent = () => <CustomLogin {...props} />;
 
 	return (
 		<Switch>
 			<Route path='/' exact component={SignInComponent} />
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
+			<Route path='/custom-login' exact component={CustomDomainComponent} />
 			<Route path='/unauthorized' exact />
-			<Route path='/login-error' component={LoginError} />
-			<Route path='/recover-password' component={RecoverPassword} />
-			<Route path='/create-password' component={CreatePassword} />
-			<Route path='/custom-domain' component={CustomDomain} />
-			<Route path='/custom-domain-login' component={CustomDomainLogin} />
-			<Route path='/create-password-error' component={CreatePasswordError} />
 
 			<RenderRoute>
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />

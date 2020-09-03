@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import '../../../styles/login.scss';
-import '../../SignIn/style.scss';
+import './style.scss';
 import {
 	Typography,
 	FormControl,
@@ -53,7 +53,7 @@ export default function Login(props) {
 		const value = event.target.value;
 		if (prop === 'userName') {
 			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
-			let psdValid = formData.password.length > 3 ? true : false;
+			let psdValid = formData.password.length > 0 ? true : false;
 			setFormData({
 				...formData,
 				userName: value.trim(),
@@ -61,9 +61,10 @@ export default function Login(props) {
 				isPasswordValid: psdValid,
 				formValid: value.trim() && formData.password.trim() && emlValid && psdValid,
 			});
-		} else if ((prop = 'password')) {
+		} 
+		else if ((prop = 'password')) {
 			let emlValid = formData.userName.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
-			let psdValid = value.length > 3 ? true : false;
+			let psdValid = value.length > 0 ? true : false;
 			setFormData({
 				...formData,
 				password: value.trim(),
@@ -101,9 +102,11 @@ export default function Login(props) {
 			window.location.reload();
 			setLoader(false);
 		} else if (props.signInStatus === 400) {
-			const loginFailCount = props.entity.loginFailCount;
-			if (loginFailCount === 2) {
-				enqueueSnackbar(`Invalid user ID or password. For security, you’ll have one more attempt before your account is locked `, { variant: 'error', autoHideDuration: 5000 });
+			if (props.entity && props.entity.loginFailCount === 2) {
+				enqueueSnackbar(
+					`Invalid user ID or password. For security, you’ll have one more attempt before your account is locked `,
+					{ variant: 'error', autoHideDuration: 5000 }
+				);
 			} else {
 				const responseAPI = props.messageList;
 				const keys = Object.keys(responseAPI);
@@ -138,7 +141,7 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
-			{loader && <LinearLoader  />}
+			{loader && <LinearLoader />}
 
 			<div className='login-screen'>
 				<div className='inner'>
@@ -152,7 +155,7 @@ export default function Login(props) {
 						<Typography variant='h5'>Welcome</Typography>
 						<Typography>Praesent odio orci morbi massa</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl error={formData.userName === '' || !formData.isEmailValid}>
+							<FormControl error={formData.userName !== '' && !formData.isEmailValid}>
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
@@ -165,8 +168,12 @@ export default function Login(props) {
 								/>
 								{formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
 							</FormControl>
-							<FormControl variant='outlined' style={{ width: '100%' }} 
-								className='pass-txtbox' error={formData.password === '' || !formData.isPasswordValid}>
+							<FormControl
+								variant='outlined'
+								style={{ width: '100%' }}
+								className='pass-txtbox'
+								error={formData.password !== '' && !formData.isPasswordValid}
+							>
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
@@ -183,15 +190,14 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{formData.password && !formData.isPasswordValid && ( <FormHelperText>{`Password is not valid`}</FormHelperText> )}
 							</FormControl>
-							<FormControlLabel
+							{/* <FormControlLabel
 								value='remember_me'
 								control={<Checkbox color='primary' />}
 								label='Remember Me'
 								labelPlacement='end'
 								className='rememberMe_box'
-							/>
+							/> */}
 
 							<Button type='submit' disabled={!formData.formValid} className='btn1 login-btn'>
 								Log In
