@@ -137,7 +137,7 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
-			{loader && <LinearLoader  />}
+			{loader && <LinearLoader />}
 
 			<div className='login-screen'>
 				<div className='inner'>
@@ -164,8 +164,12 @@ export default function Login(props) {
 								/>
 								{formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
 							</FormControl>
-							<FormControl variant='outlined' style={{ width: '100%' }} 
-								className='pass-txtbox' error={formData.password !== '' && !formData.isPasswordValid}>
+							<FormControl
+								variant='outlined'
+								style={{ width: '100%' }}
+								className='pass-txtbox'
+								error={formData.password !== '' && !formData.isPasswordValid}
+							>
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
@@ -182,7 +186,9 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{formData.password && !formData.isPasswordValid && ( <FormHelperText>{`Password is not valid`}</FormHelperText> )}
+								{formData.password && !formData.isPasswordValid && (
+									<FormHelperText>{`Password is not valid`}</FormHelperText>
+								)}
 							</FormControl>
 							<FormControlLabel
 								value='remember_me'
