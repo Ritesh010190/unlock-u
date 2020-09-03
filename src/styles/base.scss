@@ -458,15 +458,23 @@ body {
         .MuiSnackbarContent-root {
             width: 100%;
             padding: 0.5em 2em 0.5em 5.5em;
-            background-color: #DDFFEB;
-            background-image: url(../images/success-icon.svg);
+            background-color: #E0F7FA;
+            background-image: url(../images/alert-info-icon.svg);
             background-position: 1.5em center;
             background-repeat: no-repeat;
             box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
             @include border-radius(6px);
             font-size: $textSize3;
-            color: #3DD37A;
+            color: $color1;
             min-height: 5.5em;
+            .cancel-btn{
+                background: #D3EBEE;
+                svg{
+                    path{
+                        fill: $color1;
+                    }
+                }
+            }
             &.custom-snackbar-success{
                 background-color: #DDFFEB;
                 background-image: url(../images/success-icon.svg);
@@ -480,7 +488,8 @@ body {
                     }
                 }
             }
-            &.custom-snackbar-error {
+            &.custom-snackbar-error,
+            &.custom-snackbar-warning {
                 background-color: #FFE5DF;
                 background-image: url(../images/error-icon.svg);
                 color: #F56160;
