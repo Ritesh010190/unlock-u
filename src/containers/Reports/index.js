@@ -8,7 +8,7 @@ import {
 	getWeeklyKrGrowthReport,
 } from '../../action/report';
 import Reports from '../../components/Reports';
-import { updatePage, updateRoute } from '../../action/common';
+import { updatePage, updateRoute, showLoader } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
 import { resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
 import { resetOkr } from '../../action/myGoal';
@@ -30,6 +30,7 @@ const mapDispatchToProps = (dispatch) =>
 			updatePage,
 			updateRoute,
 			requestOneToOneFeedback,
+			showLoader,
 		},
 		dispatch
 	);

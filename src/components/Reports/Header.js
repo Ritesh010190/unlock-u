@@ -17,7 +17,7 @@ const Header = (props) => {
 				<Button className='download-btn'>
 					<DownloadIcon />
 				</Button>
-				<Button
+				{/**<Button
 					aria-describedby={'Add Reports'}
 					className={'add-btn'}
 					color='primary'
@@ -25,7 +25,7 @@ const Header = (props) => {
 					onClick={() => {}}
 				>
 					<AddIconWhite />
-				</Button>
+				</Button> **/}
 			</div>
 		</div>
 	);

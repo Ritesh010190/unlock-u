@@ -97,7 +97,12 @@ const Reports = (props) => {
 										</IconButton>
 									)}
 								</Box>
-								<OkrProgressChart {...props} getAvgOkrReport={getAvgOkrReport} getUserDetails={getUserDetails} />
+								<OkrProgressChart
+									key={chartIndex}
+									{...props}
+									getAvgOkrReport={getAvgOkrReport}
+									getUserDetails={getUserDetails}
+								/>
 								<Box className='min-thrashold-content' display='flex' justifyContent='center'>
 									<Typography variant='body2'>Minimum Organizational Thrashold</Typography>
 									<Typography variant='body2' className='avg-org-txt' style={{ color: '#BF3002 ' }}>
@@ -139,6 +144,7 @@ const Reports = (props) => {
 									)}
 								</Box>
 								<WeeklyKRChart
+									key={chartIndex}
 									{...props}
 									getMostWeeklyKrReport={getMostWeeklyKrReport}
 									getUserDetails={getUserDetails}
@@ -204,7 +210,12 @@ const Reports = (props) => {
 										</IconButton>
 									)}
 								</Box>
-								<WeeklyKRGrowthChart key={KRWeek} {...props} getUserDetails={getUserDetails} KRWeek={KRWeek} />
+								<WeeklyKRGrowthChart
+									key={chartIndex || KRWeek}
+									{...props}
+									getUserDetails={getUserDetails}
+									KRWeek={KRWeek}
+								/>
 							</Box>
 						</Box>
 						<Box
@@ -239,7 +250,7 @@ const Reports = (props) => {
 										</IconButton>
 									)}
 								</Box>
-								<FeedbackChart {...props} getUserDetails={getUserDetails} />
+								<FeedbackChart key={chartIndex} {...props} getUserDetails={getUserDetails} />
 							</Box>
 						</Box>
 					</Box>

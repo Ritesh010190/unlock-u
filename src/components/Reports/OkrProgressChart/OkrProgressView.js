@@ -100,7 +100,7 @@ const OkrProgressView = (props) => {
 								id={contributorDetails.goalObjectiveId}
 								okr={contributorDetails}
 								value={contributorDetails.score}
-								dueDate={new Date('30/9/2020')}
+								dueDate={contributorDetails ? contributorDetails.dueDate : null}
 							/>
 						</div>
 					) : (
@@ -108,7 +108,7 @@ const OkrProgressView = (props) => {
 					)}
 					<div className='people-okrs'>
 						{' '}
-						{contributorDetails.objectiveCount || 0} Objectives, {contributorDetails.krCount || 0} Key Results{' '}
+						{contributorDetails.objCount || 0} Objectives, {contributorDetails.krCount || 0} Key Results{' '}
 					</div>
 				</CardContent>
 			</Card>

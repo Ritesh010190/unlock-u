@@ -12,7 +12,7 @@ const OkrProgressChart = (props) => {
 
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-	const { getAvgOkrReport, getUserDetails, feedbackOneOnOneStatus } = props;
+	const { getAvgOkrReport, getUserDetails, feedbackOneOnOneStatus, showLoader } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [highestSeries, setHighestSeries] = useState([]);
 	const [lowestSeries, setLowestSeries] = useState([]);
@@ -22,6 +22,7 @@ const OkrProgressChart = (props) => {
 	const [modalOpen, setModalOpen] = React.useState(false);
 	const [feedbackDetail, setFeedbackDetail] = React.useState({ id: 0, employeeId: 0 });
 	useEffect(() => {
+		showLoader(true);
 		getReportDetails();
 	}, []);
 
@@ -42,38 +43,43 @@ const OkrProgressChart = (props) => {
 	const [score, setScore] = useState({});
 
 	const getReportDetails = async () => {
-		const avgOkrReportData = await getAvgOkrReport(getUserDetails());
-		if (avgOkrReportData && avgOkrReportData.data && avgOkrReportData.data.entity) {
-			const details = avgOkrReportData.data.entity;
-			const { contributorsDotResponses, avgOrganisationalScore, minimumOrganisationThreshold } = details;
-			const scoreReportData = contributorsDotResponses;
-			const chartDetails = scoreReportData;
-			const scoreRangeLowest =
-				chartDetails && chartDetails.length && chartDetails.filter((item) => item.scoreRange === 'Lowest');
-			const scoreRangeHighest =
-				chartDetails && chartDetails.length && chartDetails.filter((item) => item.scoreRange === 'Highest');
-			setScore({ avgOrganisationalScore, minimumOrganisationThreshold });
-			const lowRangeData =
-				scoreRangeLowest &&
-				scoreRangeLowest.length &&
-				scoreRangeLowest.map((item, index) => ({
-					x: item.goalObjectiveId,
-					y: item.score,
-					name: item.goalObjectiveId,
-					id: item.goalObjectiveId,
-				}));
-			const hightRangeData =
-				scoreRangeHighest &&
-				scoreRangeHighest.length &&
-				scoreRangeHighest.map((item, index) => ({
-					x: item.goalObjectiveId,
-					y: item.score,
-					name: item.goalObjectiveId,
-					id: item.goalObjectiveId,
-				}));
-			setAPIDetails(scoreReportData);
-			setHighestSeries(hightRangeData);
-			setLowestSeries(lowRangeData);
+		try {
+			const avgOkrReportData = await getAvgOkrReport(getUserDetails());
+			showLoader(false);
+			if (avgOkrReportData && avgOkrReportData.data && avgOkrReportData.data.entity) {
+				const details = avgOkrReportData.data.entity;
+				const { contributorsDotResponses, avgOrganisationalScore, minimumOrganisationThreshold } = details;
+				const scoreReportData = contributorsDotResponses;
+				const chartDetails = scoreReportData;
+				const scoreRangeLowest =
+					chartDetails && chartDetails.length && chartDetails.filter((item) => item.scoreRange === 'Lowest');
+				const scoreRangeHighest =
+					chartDetails && chartDetails.length && chartDetails.filter((item) => item.scoreRange === 'Highest');
+				setScore({ avgOrganisationalScore, minimumOrganisationThreshold });
+				const lowRangeData =
+					scoreRangeLowest &&
+					scoreRangeLowest.length &&
+					scoreRangeLowest.map((item, index) => ({
+						x: item.goalObjectiveId,
+						y: item.score,
+						name: item.goalObjectiveId,
+						id: item.goalObjectiveId,
+					}));
+				const hightRangeData =
+					scoreRangeHighest &&
+					scoreRangeHighest.length &&
+					scoreRangeHighest.map((item, index) => ({
+						x: item.goalObjectiveId,
+						y: item.score,
+						name: item.goalObjectiveId,
+						id: item.goalObjectiveId,
+					}));
+				setAPIDetails(scoreReportData);
+				setHighestSeries(hightRangeData);
+				setLowestSeries(lowRangeData);
+			}
+		} catch (e) {
+			showLoader(false);
 		}
 	};
 	const handleClose = () => {
