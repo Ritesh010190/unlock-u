@@ -147,7 +147,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (e) {}
+				} catch (e) { }
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -168,7 +168,7 @@ const GlobalSearch = (props) => {
 					query: null,
 					page: 1,
 				});
-			} catch (e) {}
+			} catch (e) { }
 		}
 	};
 
@@ -187,7 +187,7 @@ const GlobalSearch = (props) => {
 				});
 			}
 			props.updatePage(1);
-		} catch (e) {}
+		} catch (e) { }
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -202,7 +202,7 @@ const GlobalSearch = (props) => {
 				query: null,
 				page: 1,
 			});
-		} catch (e) {}
+		} catch (e) { }
 		if (type === 1) {
 			props.resetAlignment();
 			history.push(ALIGNMENT_MAP);
@@ -259,7 +259,7 @@ const GlobalSearch = (props) => {
 												{'Alignment'}
 											</Button>{' '}
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
-												{'Profile'}
+												{'Goals'}
 											</Button>
 										</div>
 									)}
