@@ -2,8 +2,9 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { sigInAction } from '../../action/signin';
-import SignIn from '../../components/SignIn';
+import { sigInAction, updateStatus } from '../../../action/signin';
+import SignIn from '../../../components/Guest/SignIn';
+import { updateRoute, showLoader, updatePage } from '../../../action/common';
 
 const mapStateToProps = (state) => {
 	return {
@@ -18,6 +19,10 @@ const mapDispatchToProps = (dispatch) =>
 	bindActionCreators(
 		{
 			sigInAction,
+			updateRoute,
+			showLoader,
+			updatePage,
+			updateStatus,
 		},
 		dispatch
 	);

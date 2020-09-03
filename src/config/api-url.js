@@ -12,6 +12,8 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const SIGN_IN = `${UserManagement}/User/Login`;
+export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
+export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
@@ -67,6 +69,8 @@ export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentA
 /** ------Reports------- */
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
 export const WEEKLY_KR_REPORT = `${OkrManagement}/Report/WeeklyKrReports`;
+export const MOST_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}MostFeedbackReport`;
+export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCycle`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;

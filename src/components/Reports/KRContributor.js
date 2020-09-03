@@ -19,12 +19,21 @@ import { USER_VIEW } from '../../config/app-url';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 
-const useStyles = makeStyles((theme) => ({
-
-}));
+const useStyles = makeStyles((theme) => ({}));
 
 const KRContributor = (props) => {
-	const { contributorList, anchorEl, onContributorNameClick, handleClose, dueDate, score, isProgress } = props;
+	const {
+		contributorList,
+		anchorEl,
+		onContributorNameClick,
+		handleClose,
+		dueDate,
+		score,
+		isProgress,
+		objectiveName,
+		keyDescription,
+		isWeekly,
+	} = props;
 	const classes = useStyles();
 	const history = useHistory();
 
@@ -42,10 +51,11 @@ const KRContributor = (props) => {
 		props.updateRoute(USER_VIEW);
 	};
 
+
 	return (
 		<Fragment>
 			<Popover
-				className="chart-contributors-list"
+				className='chart-contributors-list'
 				open={Boolean(anchorEl)}
 				anchorEl={anchorEl}
 				onClose={handleClose}
@@ -66,18 +76,18 @@ const KRContributor = (props) => {
 				<Box>
 					<Box>
 						<Typography color='secondary' variant='body2'>
-							Ensure brand promises are woven into as..
+							{objectiveName || ''}
 						</Typography>
 						<Typography color='primary' variant='body1'>
-							Find-tune and roll out the customer service program with Marketing and Sales teams
+							{keyDescription || ''}
 						</Typography>
 					</Box>
-					{isProgress ? <OkrProgress type='kr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
-					{isProgress ? <Divider component='div' /> : ''}
-					<List>
-						{contributorList &&
-							contributorList.length > 0 &&
-							contributorList.map((item) => (
+					{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
+					{isProgress ? '' : ''}
+
+					{contributorList && contributorList.length > 0 && (
+						<List>
+							{contributorList.map((item) => (
 								<ListItem key={item.id}>
 									<ListItemAvatar>
 										<Avatar
@@ -96,10 +106,11 @@ const KRContributor = (props) => {
 											</Link>
 										}
 									/>
-									<ListItemSecondaryAction>{item.krUpdates}</ListItemSecondaryAction>
+									<ListItemSecondaryAction>{isWeekly ? `${item.score}%` : item.krUpdates}</ListItemSecondaryAction>
 								</ListItem>
 							))}
-					</List>
+						</List>
+					)}
 				</Box>
 			</Popover>
 		</Fragment>

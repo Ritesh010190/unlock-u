@@ -1,9 +1,37 @@
-import React, { Fragment } from 'react';
-import { Box, CssBaseline } from '@material-ui/core';
+import React, { Fragment, useEffect, useState } from 'react';
+import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
+import { getFullName } from '../../../config/utils';
 
 const FeedbackChart = (props) => {
+	const { getMostFeedbackReport, getUserDetails } = props;
+	const [chartDetails, setChartDetails] = useState([]);
+
+	useEffect(() => {
+		getFeedbackReportDetails();
+	}, []);
+
+	const getFeedbackReportDetails = async () => {
+		const mostFeedbackReportData = await getMostFeedbackReport(getUserDetails('feedback'));
+
+		if (mostFeedbackReportData && mostFeedbackReportData.data && mostFeedbackReportData.data.entityList) {
+			const details = mostFeedbackReportData.data.entityList;
+			const ChartData =
+				details &&
+				details.length &&
+				details.map((item) => {
+					item.name = getFullName(item);
+					return item;
+				});
+			setChartDetails(ChartData);
+		}
+	};
+
+	const categories = chartDetails ? chartDetails.map((item) => item.name) : [];
+	const oneOnOneRequested = chartDetails ? chartDetails.map((item) => item.oneOnOneRequested) : [];
+	const requested = chartDetails ? chartDetails.map((item) => item.requested) : [];
+	const shared = chartDetails ? chartDetails.map((item) => item.shared) : [];
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'column',
@@ -15,7 +43,7 @@ const FeedbackChart = (props) => {
 			enabled: false,
 		},
 		xAxis: {
-			categories: ['User 1', 'User 2', 'User 3', 'User 4', 'User 5', 'User 6'],
+			categories: [...categories],
 		},
 		yAxis: {
 			allowDecimals: false,
@@ -35,6 +63,7 @@ const FeedbackChart = (props) => {
 		plotOptions: {
 			column: {
 				stacking: 'normal',
+				pointPadding: 0.4,
 			},
 			series: {
 				cursor: 'pointer',
@@ -49,34 +78,19 @@ const FeedbackChart = (props) => {
 		},
 		series: [
 			{
-				name: 'Team',
-				data: [5, 3, 4, 7, 2, 8],
-				stack: 'male',
-			},
-			{
-				name: 'Team',
-				data: [5, 3, 4, 7, 2, 8],
-				stack: 'male',
-			},
-			{
-				name: 'Organization',
-				data: [3, 4, 4, 2, 5, 9],
-				stack: 'male',
-			},
-			{
-				name: 'Shared',
-				data: [2, 5, 6, 2, 1, 10],
-				stack: 'female',
+				name: '1 on 1 Requested',
+				data: [...oneOnOneRequested],
+				color: '#FF9401',
 			},
 			{
 				name: 'Requested',
-				data: [3, 0, 4, 4, 3, 11],
-				stack: 'female',
+				data: [...requested],
+				color: '#39A3FA',
 			},
 			{
-				name: '1 on 1 Requested',
-				data: [3, 0, 4, 4, 3, 14],
-				stack: 'female',
+				name: 'Shared',
+				data: [...shared],
+				color: '#CB00FF',
 			},
 		],
 	};

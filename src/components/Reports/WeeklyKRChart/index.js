@@ -9,7 +9,7 @@ const WeeklyKRChart = (props) => {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [chartDetails, setChartDetails] = useState([]);
 	const [apiDetails, setAPIDetails] = useState([]);
-	const [contributorList, setContributorList] = useState([]);
+	const [memberDetails, setMemberDetails] = useState(null);
 
 	useEffect(() => {
 		getReportDetails();
@@ -39,7 +39,7 @@ const WeeklyKRChart = (props) => {
 	const openOkrProgressView = (event, category, yAxis) => {
 		const { point } = event;
 		const memberList = apiDetails && apiDetails.length ? apiDetails.find((item) => item.goalKeyId === point.id) : [];
-		setContributorList(memberList.keyContributorsResponses || []);
+		setMemberDetails(memberList);
 		setAnchorEl(event);
 	};
 	const onContributorNameClick = (event, contributorDetails) => {
@@ -101,6 +101,18 @@ const WeeklyKRChart = (props) => {
 			{
 				name: '',
 				data: chartDetails,
+				color: {
+					linearGradient: {
+						x1: 0,
+						x2: 0,
+						y1: 0,
+						y2: 1,
+					},
+					stops: [
+						[0, '#1D6CB5'],
+						[1, '#39A3FA'],
+					],
+				},
 			},
 		],
 	};
@@ -109,14 +121,18 @@ const WeeklyKRChart = (props) => {
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={basicColumnChartData} />
-			<KRContributor
-				contributorList={contributorList}
-				anchorEl={anchorEl}
-				onContributorNameClick={onContributorNameClick}
-				handleClose={handleClose}
-				isProgress={false}
-				{...props}
-			/>
+			{memberDetails && (
+				<KRContributor
+					contributorList={memberDetails.keyContributorsResponses}
+					anchorEl={anchorEl}
+					onContributorNameClick={onContributorNameClick}
+					handleClose={handleClose}
+					isProgress={false}
+					{...props}
+					objectiveName={memberDetails.objectiveName || ''}
+					keyDescription={memberDetails.keyDescription || ''}
+				/>
+			)}
 		</Fragment>
 	);
 };
