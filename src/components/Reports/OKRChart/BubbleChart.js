@@ -6,7 +6,15 @@ import { getOkrProgressDetails } from '../../../config/utils';
 
 HC_more(Highcharts);
 
-const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor, setShowDetails, setDetails }) => {
+const BubbleChart = ({
+	data,
+	setBubblePersentage,
+	setCurrentObjectIndex,
+	setLinerColor,
+	showDetails,
+	setShowDetails,
+	getOKRDetails,
+}) => {
 	const baseChartOptions = {
 		chart: {
 			type: 'bubble',
@@ -20,13 +28,7 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor, setS
 		},
 
 		title: {
-			enabled: false,
-		},
-
-		accessibility: {
-			point: {
-				valueDescriptionFormat: '{index}. {point.name}, fat: {point.x}g, sugar: {point.y}g, obesity: {point.z}%.',
-			},
+			text: '',
 		},
 
 		xAxis: {
@@ -62,46 +64,6 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor, setS
 			footerFormat: '</table>',
 			followPointer: true,
 		},
-
-		plotOptions: {
-			bubble: {
-				minSize: '30%',
-				maxSize: '60%',
-				dataLabels: {
-					color: '#39a3fa',
-				},
-				events: {
-					click: (options) => {
-						const contributorsCount = options.point.z;
-						const score = options.point.y;
-						const contributors = options.point.objectiveDetails.contributors;
-
-						setData({
-							bubblePersentage: score,
-						});
-						setLinerColor(getOkrProgressDetails({ dueDate: new Date(), value: score }).color);
-						setShowDetails(true);
-						setDetails(contributors);
-					},
-					mouseOver: (options) => {},
-				},
-				color: '#39a3fa',
-				marker: {
-					fillColor: 'white',
-					lineWidth: 2,
-				},
-			},
-			series: {
-				bubble: { borderWidth: 10 },
-				dataLabels: {
-					style: {
-						// 'text-anchor': 'middle',
-					},
-					enabled: true,
-					format: '{point.name}',
-				},
-			},
-		},
 	};
 
 	const bubbleChartOptions = Object.assign(
@@ -119,12 +81,99 @@ const BubbleChart = ({ data, setData, setCurrentObjectIndex, setLinerColor, setS
 					],
 				},
 			],
+			plotOptions: {
+				bubble: {
+					minSize: '30%',
+					maxSize: '60%',
+					dataLabels: {
+						color: '#39a3fa',
+					},
+					events: {
+						click: (options) => {
+							const contributorsCount = options.point.z;
+							const score = options.point.y;
+							const contributors = options.point.objectiveDetails.contributors;
+
+							setBubblePersentage(score);
+							setLinerColor(getOkrProgressDetails({ dueDate: new Date(), value: score }).color);
+							setShowDetails(true);
+							getOKRDetails(contributors);
+						},
+						mouseOver: (options) => {},
+					},
+					color: '#39a3fa',
+					marker: {
+						fillColor: 'white',
+						lineWidth: 2,
+					},
+				},
+				series: {
+					bubble: { borderWidth: 10 },
+					dataLabels: {
+						style: {
+							// 'text-anchor': 'middle',
+						},
+						enabled: true,
+						format: '{point.name}',
+					},
+				},
+			},
 		},
 		baseChartOptions
 	);
+
+	const bubbleChartDetailsOptions = Object.assign(
+		{
+			series: [
+				{
+					data: [
+						...data.map((bubble) => ({
+							x: bubble.axis,
+							y: bubble.score,
+							z: bubble.contributorsCount,
+							name: `${bubble.score}% <br/> Contributors ${bubble.contributorsCount}`,
+							objectiveDetails: bubble.secondLevelContributors,
+						})),
+					],
+				},
+			],
+			plotOptions: {
+				bubble: {
+					minSize: '30%',
+					maxSize: '60%',
+					dataLabels: {
+						color: 'white',
+					},
+					events: {
+						click: (options) => {
+							console.log('Click!')
+						},
+						mouseOver: (options) => {},
+					},
+					color: 'white',
+					marker: {
+						fillColor: '#39a3fa',
+						lineWidth: 2,
+					},
+				},
+				series: {
+					bubble: { borderWidth: 10 },
+					dataLabels: {
+						style: {
+							// 'text-anchor': 'middle',
+						},
+						enabled: true,
+						format: '{point.name}',
+					},
+				},
+			},
+		},
+		baseChartOptions
+	);
+
 	return (
 		<div>
-			<HighchartsReact highcharts={Highcharts} options={bubbleChartOptions} />
+			<HighchartsReact highcharts={Highcharts} options={showDetails ? bubbleChartDetailsOptions : bubbleChartOptions} />
 		</div>
 	);
 };

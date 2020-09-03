@@ -63,12 +63,10 @@ const OKRGraph = () => {
 	const [linerColor, setLinerColor] = useState('');
 	const [currentObjectIndex, setCurrentObjectIndex] = useState(0);
 	const [showDetails, setShowDetails] = useState(false);
-	const [details, setDetails] = useState({});
-	const [data, setData] = useState({
-		contributors: [],
-		dueCycle: objectivesMockData[0].dueCycle,
-		bubblePersentage: 0,
-	});
+	const [details, setDetails] = useState([]);
+	const [contributors, setContributors] = useState([]);
+	const [dueCycle, setDueCycle] = useState(objectivesMockData[0].dueCycle);
+	const [bubblePersentage, setBubblePersentage] = useState(0);
 
 	const objectivesData = getStatusAxis(
 		objectivesMockData.map((data) => {
@@ -92,6 +90,22 @@ const OKRGraph = () => {
 		objectiveDetails: objectivesMockData[index],
 	}));
 
+	const getOKRDetails = (OKRcontributors) => {
+		const axis = getStatusAxis(
+			OKRcontributors.map((data) => {
+				return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
+			})
+		);
+		const detailsData = axis.map((axis, index) => ({
+			axis,
+			score: OKRcontributors[index].score,
+			contributorsCount: OKRcontributors[index].secondLevelContributors.length,
+			objectiveDetails: OKRcontributors[index],
+		}));
+
+		setDetails(detailsData);
+	};
+
 	return (
 		<div className='okr-graph-wrapper'>
 			<div className='okr-graph-background' />
@@ -107,7 +121,7 @@ const OKRGraph = () => {
 							className={selectedButton === 0 ? 'contained-button okr-graph-button' : 'okr-graph-button'}
 							onClick={() => {
 								setSelectedButton(0);
-								setData({ bubblePersentage: 0, dueCycle: data.dueCycle });
+								setBubblePersentage(0);
 							}}
 						>
 							Objectives
@@ -116,7 +130,7 @@ const OKRGraph = () => {
 							className={selectedButton === 1 ? 'contained-button okr-graph-button' : 'okr-graph-button'}
 							onClick={() => {
 								setSelectedButton(1);
-								setData({ bubblePersentage: 0, dueCycle: data.dueCycle });
+								setBubblePersentage(0);
 							}}
 						>
 							Key Results
@@ -143,8 +157,8 @@ const OKRGraph = () => {
 							tempus senectus . Amet, sagittis pharetra fames nisi, penatibus arcu sit. Lacinia consectetur hac.
 						</Typography>
 						<AvatarGroup className='avatar-group' max={5}>
-							{data.contributors &&
-								data.contributors.map((contributor) => (
+							{contributors &&
+								contributors.map((contributor) => (
 									<Avatar alt='' src={contributor.imagePath}>
 										{contributor.imagePath ? '' : getUserInitials(contributor.lastName, contributor.firstName)}
 									</Avatar>
@@ -153,18 +167,18 @@ const OKRGraph = () => {
 						<div className='graph-date-info'>
 							<Typography variant='subtitle1'>{getCurrentDate()}</Typography>
 							<Typography variant='subtitle2' className='light-subtitle'>
-								{`Cycle: ${data.dueCycle}`}
+								{`Cycle: ${dueCycle}`}
 							</Typography>
 						</div>
 						<div>
 							<Typography variant='subtitle1' className='graph-persentage'>
-								{`${data.bubblePersentage}%`}
+								{`${bubblePersentage}%`}
 							</Typography>
 							<LinearProgress
 								id='graph-progress'
 								className={`${getColor(linerColor)} graph-progress`}
 								variant='determinate'
-								value={data.bubblePersentage}
+								value={bubblePersentage}
 							/>
 							<Typography variant='subtitle2' className='light-subtitle graph-update'>
 								{`Updated on ${getCurrentDate()}`}
@@ -172,12 +186,13 @@ const OKRGraph = () => {
 						</div>
 					</div>
 					<BubbleChart
-						data={selectedButton === 0 ? objectivesData : keyResultsData}
-						setData={setData}
+						data={showDetails ? details : selectedButton === 0 ? objectivesData : keyResultsData}
+						setBubblePersentage={setBubblePersentage}
 						setCurrentObjectIndex={setCurrentObjectIndex}
 						setLinerColor={setLinerColor}
+						showDetails={showDetails}
 						setShowDetails={setShowDetails}
-						setDetails={setDetails}
+						getOKRDetails={getOKRDetails}
 					/>
 				</div>
 			</div>
