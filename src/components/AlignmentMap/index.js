@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
-import { Typography, Button, Tooltip } from '@material-ui/core';
+import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText, } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd, scaleBasedOnWindow, findById } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
@@ -12,6 +12,7 @@ import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
+import { CancelIcon } from '../../config/svg/MyGoalSvg';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -32,6 +33,7 @@ export default function AlignmentMap(props) {
 		updateStatus,
 	} = props;
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const history = useHistory();
 	if (getLocalStorageItem('currentUser')) {
 		userDetail = JSON.parse(getLocalStorageItem('currentUser'));
@@ -160,6 +162,12 @@ export default function AlignmentMap(props) {
 			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length === 0) {
 				setData([]);
 				setDataFound(true);
+			}
+			if (currentUser) {
+				setOpenDialog(true);
+				setTimeout(() => {
+					setOpenDialog(false);
+				}, 3000);
 			}
 		} else if (alignStatus === 'error') {
 			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
@@ -435,8 +443,31 @@ export default function AlignmentMap(props) {
 		setData(updated);
 	};
 
+	/*====== Dialog show ===== */
+	const [openDialog, setOpenDialog] = useState(false);
+	const handleDialogClose = () => {
+		setOpenDialog(false);
+	};
+	/*==========================*/
 	return (
 		<Fragment>
+			{currentUser && (
+				<Dialog
+					className='search-dialog'
+					open={openDialog}
+					onClose={handleDialogClose}
+					aria-labelledby='responsive-dialog-title'
+				>
+					<DialogContent>
+						<DialogContentText>
+							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Alignment Map ` : ''}
+							<Button autoFocus onClick={handleDialogClose} color='primary'>
+								<CancelIcon />
+							</Button>
+						</DialogContentText>
+					</DialogContent>
+				</Dialog>
+			)}
 			{alignStatus === 'success' && (
 				<MyGoalHead
 					{...props}

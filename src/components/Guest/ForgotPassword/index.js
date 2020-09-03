@@ -1,14 +1,7 @@
-import React, { Fragment, useState, useEffect} from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import '../../../styles/login.scss';
 import '../SignIn/style.scss';
-import {
-	Typography,
-	FormControl,
-	Input,
-	InputAdornment,
-	Button,
-	FormHelperText,
-} from '@material-ui/core';
+import { Typography, FormControl, Input, InputAdornment, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import UserIcon from '../../../images/user-icon2.svg';
 import RecoverImg from '../../../images/recover-pass-img.svg';
@@ -47,8 +40,8 @@ export default function ForgotPassword(props) {
 		setLoader(true);
 		if (formData.formValid) {
 			let data = {
-				emailId: formData.emailId
-			}
+				emailId: formData.emailId,
+			};
 			props.forgotPasswordAction(data);
 		}
 	};
@@ -67,11 +60,10 @@ export default function ForgotPassword(props) {
 		props.updateStatus();
 	}, [props.forgotPasswordStatus]);
 
-
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-				{loader && <LinearLoader  />}
+				{loader && <LinearLoader />}
 
 				<div className='login-screen'>
 					<div className='inner'>
@@ -87,7 +79,7 @@ export default function ForgotPassword(props) {
 								Please enter your email address and we'll send you a reset link in your registerd email id
 							</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl error={formData.emailId === '' || !formData.isEmailValid}>
+								<FormControl error={formData.emailId !== '' && !formData.isEmailValid}>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder='Email Id'
