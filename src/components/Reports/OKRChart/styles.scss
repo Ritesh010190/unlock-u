@@ -154,6 +154,18 @@ $linerColor: #ff942b;
 }
 }
 
-.bubble-label {
-    color: red;
+.bubble-wrapper {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+
+    .bubble-label-1 {
+        font-size: 17px;
+        font-weight: 300;
+    }
+
+    .bubble-label-2 {
+        font-size: 10px;
+        font-weight: 400;
+    }
 }

@@ -75,7 +75,6 @@ const BubbleChart = ({
 							x: bubble.axis,
 							y: bubble.score,
 							z: bubble.contributorsCount,
-							name: `${bubble.score}% <br/> Contributors ${bubble.contributorsCount}`,
 							objectiveDetails: bubble.objectiveDetails,
 						})),
 					],
@@ -103,8 +102,16 @@ const BubbleChart = ({
 					},
 					color: '#39a3fa',
 					marker: {
+						fillOpacity: 1,
 						fillColor: 'white',
 						lineWidth: 2,
+						states: {
+							hover: {
+								enabled: true,
+								lineWidth: 10,
+								lineColor: '#BBDEFA',
+							},
+						},
 					},
 				},
 
@@ -114,13 +121,12 @@ const BubbleChart = ({
 						style: {
 							borderColor: 'white',
 							textOutline: 0,
-							fontSize: '13px',
-							fontWeight: 400,
-							// 'text-anchor': 'middle',
 						},
 						enabled: true,
-						format: '{point.name}',
-						// format: '<div class="bubble-wrapper"><div class="bubble-label-1">{point.y}%<div/><div class="bubble-label-2">Contributors {point.z}<div/><div/>',
+						format: `<div class="bubble-wrapper">
+							<p class="bubble-label-1">{point.y}%</p>
+							<p class="bubble-label-2">{point.z} Contributors</p>
+							<div/>`,
 						useHTML: true,
 					},
 				},
@@ -138,7 +144,6 @@ const BubbleChart = ({
 							x: bubble.axis,
 							y: bubble.score,
 							z: bubble.contributorsCount,
-							name: `${bubble.score}% <br/> Contributors ${bubble.contributorsCount}`,
 							objectiveDetails: bubble.secondLevelContributors,
 						})),
 					],
@@ -167,7 +172,10 @@ const BubbleChart = ({
 					bubble: { borderWidth: 10 },
 					dataLabels: {
 						enabled: true,
-						format: '{point.name}',
+						format: `<div class="bubble-wrapper">
+							<p class="bubble-label-1">{point.y}%<p/>
+							<p class="bubble-label-2">{point.z} Contributors<p/>
+							<div/>`,
 					},
 				},
 			},
