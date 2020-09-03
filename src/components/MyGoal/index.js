@@ -73,7 +73,7 @@ export default function MyGoal(props) {
 		if (askFeedbackStatus === 'success') {
 			enqueueSnackbar('Feedback has been requested successfully', {
 				variant: 'success',
-				autoHideDuration: 216000,
+				autoHideDuration: 3000,
 			});
 		} else if (askFeedbackStatus === 'error') {
 			enqueueSnackbar('Error while requesting feedback', {
