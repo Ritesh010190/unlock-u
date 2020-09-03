@@ -4,13 +4,15 @@ import { KebabIcon } from '../../../config/svg/GlobalSvg';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../../config/app-url';
-import { setLocalStorageItem } from '../../../services/StorageService';
+import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
+import AlertDialog from '../../Common/Dialog';
 
 const OkrProgressView = (props) => {
-	const { contributorDetails, handleMenuClickHandler, isProgress } = props;
+	const { contributorDetails, handleMenuClickHandler, isProgress, handlePeopleRequestOneOnOne } = props;
 	const history = useHistory();
 	const [anchorEl, setAnchorEl] = React.useState(null);
+
 	const open = Boolean(anchorEl);
 
 	const handleClick = (event) => {
@@ -20,11 +22,14 @@ const OkrProgressView = (props) => {
 	const handleClose = () => {
 		setAnchorEl(null);
 	};
+
 	const handleMenuClick = (e, actionName) => {
 		handleClose();
 		handleMenuClickHandler && handleMenuClickHandler();
 		if (actionName !== 3) {
 			changeRoute(e, contributorDetails, actionName);
+		} else {
+			handlePeopleRequestOneOnOne(e, 'okr', contributorDetails, contributorDetails);
 		}
 	};
 	const handleToggle = (e, currentTarget) => {
@@ -32,6 +37,7 @@ const OkrProgressView = (props) => {
 		handleClick(e);
 	};
 	const changeRoute = (e, option, type) => {
+		console.log(e, option);
 		e.preventDefault();
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
@@ -59,8 +65,8 @@ const OkrProgressView = (props) => {
 								className='user-img'
 							/>
 						) : (
-								<Avatar>{getUserName(contributorDetails)}</Avatar>
-							)
+							<Avatar>{getUserName(contributorDetails)}</Avatar>
+						)
 					}
 					action={
 						<Fragment>
@@ -98,8 +104,8 @@ const OkrProgressView = (props) => {
 							/>
 						</div>
 					) : (
-							''
-						)}
+						''
+					)}
 					<div className='people-okrs'>
 						{' '}
 						{contributorDetails.objectiveCount || 0} Objectives, {contributorDetails.krCount || 0} Key Results{' '}

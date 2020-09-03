@@ -10,11 +10,11 @@ import {
 import Reports from '../../components/Reports';
 import { updatePage, updateRoute } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
-import { resetFeedback } from '../../action/feedback';
+import { resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
 import { resetOkr } from '../../action/myGoal';
 
 const mapStateToProps = (state) => {
-	return {};
+	return { feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status };
 };
 
 const mapDispatchToProps = (dispatch) =>
@@ -29,6 +29,7 @@ const mapDispatchToProps = (dispatch) =>
 			resetFeedback,
 			updatePage,
 			updateRoute,
+			requestOneToOneFeedback,
 		},
 		dispatch
 	);
