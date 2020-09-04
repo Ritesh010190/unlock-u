@@ -1,6 +1,10 @@
 @import "../styles/base.scss";
 
 .users-wrapper{
+    .inner-wrapper{
+        max-height: calc(100vh - 250px);
+        min-height: calc(100vh - 250px);
+    }
     .global-head-action{
         justify-content: flex-end;
     }
@@ -18,7 +22,7 @@
     }
     .user-list-actions{
         display:flex;
-        margin:1.5em 0 0.75em;
+        margin:1em 0 0.75em;
         button{
             min-width:2.75em;
             background: $color1;
