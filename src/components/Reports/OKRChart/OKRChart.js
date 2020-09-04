@@ -47,6 +47,7 @@ const OKRGraph = (props) => {
 	const [details, setDetails] = useState([]);
 	const [hoverDetail, setHoverDetail] = useState({});
 	const [responseDetail, setResponseDetail] = useState([]);
+
 	useEffect(() => {
 		getReportDetail('okr');
 	}, []);
@@ -81,7 +82,7 @@ const OKRGraph = (props) => {
 
 	/* set details on hovering on bubble */
 	const getDetailOnMouseHover = (detail) => {
-		setHoverDetail(detail);
+		setHoverDetail(detail.objectiveDetails);
 	};
 
 	/* chart data */
@@ -141,7 +142,7 @@ const OKRGraph = (props) => {
 						selectedButton={selectedButton}
 						setShowDetails={setShowDetails}
 						showDetails={showDetails}
-						hoverDetail={hoverDetail}
+						objectiveDetails={hoverDetail}
 					/>
 					<BubbleChart
 						data={showDetails ? details : chartData}
