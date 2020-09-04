@@ -33,7 +33,6 @@ const getStatusAxis = (statusData) => {
 			}
 			if (status === statusName.notStarted) {
 				value = (3 / (repeated[status] + 1)) * counted[status] - 0.5;
-				console.log('ddd', value);
 				counted[status] = counted[status] - 1;
 			}
 		}
@@ -46,7 +45,7 @@ const OKRGraph = (props) => {
 	const [selectedButton, setSelectedButton] = useState(0);
 	const [showDetails, setShowDetails] = useState(false);
 	const [details, setDetails] = useState([]);
-	const [hoverDetail, setHoverDetail] = useState();
+	const [hoverDetail, setHoverDetail] = useState({});
 	const [responseDetail, setResponseDetail] = useState([]);
 	useEffect(() => {
 		getReportDetail('okr');
@@ -104,11 +103,13 @@ const OKRGraph = (props) => {
 				return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
 			})
 		);
+
 		const detailsData = axis.map((axis, index) => ({
 			axis,
 			score: OKRContributors[index].score,
 			contributorsCount: OKRContributors[index].secondLevelContributors.length,
 			objectiveDetails: OKRContributors[index],
+			contributorsName: `${OKRContributors[index].firstName} ${OKRContributors[index].lastName}`,
 		}));
 
 		setDetails(detailsData);

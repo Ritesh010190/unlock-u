@@ -1,12 +1,15 @@
 import React, { Fragment } from 'react';
 import { Typography } from '@material-ui/core';
+import { Avatar } from '@material-ui/core';
+import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import ArrowBackIcon from '@material-ui/icons/ArrowBack';
-import Contributors from '../../MyGoal/Contributors';
 import { getMonthDate } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
 
+const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
+
 export default function ChartHeader({ showDetails, setShowDetails, hoverDetail, selectedButton }) {
-	const { objectiveDetails } = hoverDetail || {};
+	const { objectiveDetails } = hoverDetail;
 	return (
 		<div className='graph-header'>
 			{showDetails && (
@@ -28,7 +31,14 @@ export default function ChartHeader({ showDetails, setShowDetails, hoverDetail, 
 						{selectedButton === 0 ? objectiveDetails.objectiveName : objectiveDetails.keyDescription}
 					</Typography>
 					<div className='contributors'>
-						<Contributors type='key' contributors={objectiveDetails.contributors} />
+						<AvatarGroup className='avatar-group' max={5}>
+							{objectiveDetails &&
+								objectiveDetails.contributors.map((contributor) => (
+									<Avatar alt='' src={contributor.imagePath}>
+										{contributor.imagePath ? '' : getUserInitials(contributor.lastName, contributor.firstName)}
+									</Avatar>
+								))}
+						</AvatarGroup>
 					</div>
 					<div className='graph-date-info'>
 						<Typography variant='subtitle1'>{getMonthDate(objectiveDetails.endDate)}</Typography>
