@@ -122,11 +122,14 @@ const ChartContainer = forwardRef(
 					const ele = document.querySelector('.myChart');
 					if (ele) {
 						const elemTransform = ele.style.transform;
+						console.log(elemTransform, '========');
 						if (elemTransform) {
 							setTransform(elemTransform);
+						} else {
+							setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
 						}
 					}
-					// setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+					//
 				} else {
 					setTransform('matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
 				}
