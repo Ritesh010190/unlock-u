@@ -112,7 +112,7 @@ const MyNode = ({
 					</Box>
 				</div>
 				<div className='alignment-details'>
-					{nodeData.contributors && nodeData.contributors.length > 0 && (
+					{nodeData && (
 						<div className='contributors'>
 							{type === 'okr' ? (
 								<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />

@@ -47,10 +47,10 @@ const KRContributor = (props) => {
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
 		props.resetOkr();
+		props.updatePrevRoute(props.currentRoute);
 		history.push(USER_VIEW);
 		props.updateRoute(USER_VIEW);
 	};
-
 
 	return (
 		<Fragment>

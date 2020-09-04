@@ -30,6 +30,17 @@ export const updateRoute = (route) => {
 };
 
 /**
+ * Update Route
+ * @param {*} route
+ */
+export const updatePrevRoute = (route) => {
+	return {
+		type: actionTypes.UPDATE_PREV_ROUTE,
+		payload: route,
+	};
+};
+
+/**
  * Update Page
  * @param {*} route
  */

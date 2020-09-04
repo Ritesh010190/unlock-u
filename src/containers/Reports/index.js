@@ -8,13 +8,16 @@ import {
 	getWeeklyKrGrowthReport,
 } from '../../action/report';
 import Reports from '../../components/Reports';
-import { updatePage, updateRoute, showLoader } from '../../action/common';
+import { updatePage, updateRoute, showLoader, updatePrevRoute } from '../../action/common';
 import { resetAlignment } from '../../action/alignment';
 import { resetFeedback, requestOneToOneFeedback } from '../../action/feedback';
 import { resetOkr } from '../../action/myGoal';
 
 const mapStateToProps = (state) => {
-	return { feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status };
+	return {
+		feedbackOneOnOneStatus: state.feedbackReducer.feedback1To1Status,
+		currentRoute: state.commonReducer.currentRoute,
+	};
 };
 
 const mapDispatchToProps = (dispatch) =>
@@ -31,6 +34,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			requestOneToOneFeedback,
 			showLoader,
+			updatePrevRoute,
 		},
 		dispatch
 	);

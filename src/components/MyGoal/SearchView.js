@@ -3,7 +3,6 @@ import { Avatar, Typography, Link, List, ListItem, Modal, Backdrop, Fade } from 
 import { BackArrow } from '../../config/svg/MyGoalSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
-import { MY_GOAL } from '../../config/app-url';
 
 export default function SearchView(props) {
 	const { currentUser, listOkrResult, listOkrStatusResult } = props;
@@ -11,8 +10,8 @@ export default function SearchView(props) {
 
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
-		props.history.push(MY_GOAL);
-		props.updateRoute(MY_GOAL);
+		props.history.push(props.prevRoute);
+		props.updateRoute(props.prevRoute);
 	};
 
 	const [openAvatar, setOpenAvatar] = useState(false);
