@@ -63,7 +63,7 @@ export default function ForgotPassword(props) {
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-				{loader && <LinearLoader />}
+				{/* {loader && <LinearLoader />} */}
 
 				<div className='login-screen'>
 					<div className='inner'>
