@@ -3,6 +3,7 @@ import * as actionTypes from '../action/actionTypes';
 const INITIAL_STATE = {
 	loaderStatus: false,
 	currentRoute: '/unlock-me',
+	prevRoute: '',
 	globalSearchPage: 1,
 	listMasterDataPending: false,
 	listMasterDataSuccess: false,
@@ -16,6 +17,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 			return { ...state, loaderStatus: action.payload };
 		case actionTypes.UPDATE_ROUTE:
 			return { ...state, currentRoute: action.payload };
+		case actionTypes.UPDATE_PREV_ROUTE:
+			return { ...state, prevRoute: action.payload };
 		case actionTypes.UPDATE_PAGE:
 			return { ...state, globalSearchPage: action.payload };
 		case actionTypes.FETCH_MASTER_DATA_PENDING:
