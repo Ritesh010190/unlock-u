@@ -78,7 +78,6 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					events: {
 						click: (options) => {
 							const contributorsCount = options.point.z;
-							const score = options.point.y;
 							const contributors = options.point.objectiveDetails.contributors;
 
 							if (contributorsCount > 0) {
@@ -175,8 +174,8 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					dataLabels: {
 						enabled: true,
 						format: `<div class="bubble-wrapper">
-							<p class="bubble-label-1">{point.y}%<p/>
-							<p class="bubble-label-2">{point.contributorsName}<p/>
+							<p class="bubble-label-1">{point.y}%</p>
+							<p class="bubble-label-2">{point.contributorsName}</p>
 							<div/>`,
 					},
 				},
