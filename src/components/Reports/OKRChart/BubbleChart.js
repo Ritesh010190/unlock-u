@@ -140,6 +140,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 							z: bubble.contributorsCount,
 							objectiveDetails: bubble,
 							contributorsName: bubble.contributorsName,
+							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
 						})),
 					],
 				},
@@ -154,14 +155,8 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					},
 					events: {
 						click: (options) => {
-							// const contributorsCount = options.point.z;
-							// const score = options.point.y;
-							// const contributors = options.point.objectiveDetails.contributors;
-
-							// if (contributorsCount > 0) {
-							// 	setShowDetails(true);
-							// 	getOKRDetails(contributors);
-							// }
+							const { secondLevelContributors } = options.point;
+							console.log(secondLevelContributors);
 						},
 					},
 					color: 'white',
@@ -173,9 +168,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 				series: {
 					point: {
 						events: {
-							mouseOver: function () {
-								// getDetailOnMouseHover(this);
-							},
+							mouseOver: function () {},
 						},
 					},
 					bubble: { borderWidth: 10 },

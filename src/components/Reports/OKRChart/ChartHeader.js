@@ -10,6 +10,7 @@ const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstNa
 
 export default function ChartHeader({ showDetails, setShowDetails, hoverDetail, selectedButton }) {
 	const { objectiveDetails } = hoverDetail;
+
 	return (
 		<div className='graph-header'>
 			{showDetails && (
