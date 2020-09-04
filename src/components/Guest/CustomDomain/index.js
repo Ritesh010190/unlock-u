@@ -19,8 +19,10 @@ import UserIcon from '../../../images/user-icon2.svg';
 import VisibilityOff from '../../../images/hide-password-icon.svg';
 import Visibility from '../../../images/visible-password.svg';
 import { Link } from 'react-router-dom';
+import { getQuarterStartEnd } from '../../../config/utils';
 
 export default function CustomDomain(props) {
+	let { currentYear } = getQuarterStartEnd();
 	const [loader, setLoader] = useState('false');
 	const [formData, setFormData] = React.useState({
 		url: '',
@@ -153,7 +155,7 @@ export default function CustomDomain(props) {
 							</form>
 
 							<div className='footer-content'>
-								&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. <Link>Privacy Policy</Link>
 							</div>
 						</div>
 					</div>
