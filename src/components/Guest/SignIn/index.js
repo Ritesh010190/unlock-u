@@ -141,7 +141,7 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
-			{loader && <LinearLoader />}
+			{/* {loader && <LinearLoader />} */}
 
 			<div className='login-screen'>
 				<div className='inner'>
