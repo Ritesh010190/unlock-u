@@ -271,6 +271,7 @@ export default function CreateOrganization(props) {
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<TextField
+										required
 										className='org-name'
 										id='org-name'
 										label='Organization Name'
@@ -330,7 +331,7 @@ export default function CreateOrganization(props) {
 										</FormControl>
 									)}
 									<div className='due-date'>
-										<FormLabel>When does your cycle starts?</FormLabel>
+										<FormLabel required>When does your cycle starts?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar
@@ -356,7 +357,7 @@ export default function CreateOrganization(props) {
 										)}
 									</div>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel>Cycle Duration</FormLabel>
+										<FormLabel required>Cycle Duration</FormLabel>
 										<RadioGroup
 											row
 											aria-label='cycleDuration'
