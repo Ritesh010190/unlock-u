@@ -33,9 +33,9 @@ export default function ChartHeader({ showDetails, setShowDetails, hoverDetail, 
 					</Typography>
 					<div className='contributors'>
 						<AvatarGroup className='avatar-group' max={5}>
-							{objectiveDetails &&
+							{objectiveDetails.contributors &&
 								objectiveDetails.contributors.map((contributor) => (
-									<Avatar alt='' src={contributor.imagePath}>
+									<Avatar alt='' src={contributor.imagePath ? contributor.imagePath : ''}>
 										{contributor.imagePath ? '' : getUserInitials(contributor.lastName, contributor.firstName)}
 									</Avatar>
 								))}
