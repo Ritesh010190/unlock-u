@@ -180,22 +180,13 @@ export default function CreateOrganization(props) {
 	const validRequest = () => {
 		setFormError({});
 		if (orgData) {
-			if (!orgData.organisationName) {
-				setFormError({
-					organisationName: true,
-				});
-				return false;
-			}
-			if (!orgData.cycleStartDate) {
-				setFormError({
-					cycleStartDate: true,
-				});
-				return false;
-			}
-			if (!orgData.cycleDuration) {
-				setFormError({
-					cycleDuration: true,
-				});
+			setFormError({
+				...formError,
+				organisationName: !orgData.organisationName ? true : false,
+				cycleDuration: !orgData.cycleDuration ? true : false,
+				cycleStartDate: !orgData.cycleStartDate ? true : false,
+			});
+			if (!orgData.organisationName || !orgData.cycleStartDate || !orgData.cycleDuration) {
 				return false;
 			}
 		}
