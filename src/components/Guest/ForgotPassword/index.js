@@ -110,7 +110,7 @@ export default function ForgotPassword(props) {
 							</div>
 
 							<div className='footer-content'>
-								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. <Link>Privacy Policy</Link>
 							</div>
 						</div>
 					</div>

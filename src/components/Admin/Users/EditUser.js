@@ -272,7 +272,7 @@ export const EditUser = (props) => {
 												)}
 											/>
 											<FormControl className="users-fields-col2 role-name">
-												<InputLabel>Role</InputLabel>
+												<InputLabel required>Role</InputLabel>
 												<Select
 													required
 													value={formData.roleId}

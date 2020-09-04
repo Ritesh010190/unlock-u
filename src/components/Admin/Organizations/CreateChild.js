@@ -286,6 +286,7 @@ export default function CreateChild(props) {
 										onChange={(e) => handleChange(e, 'organisationName')}
 									/>
 									<TextField
+										required
 										className='child-name'
 										id='child-name'
 										label='Child Name'
