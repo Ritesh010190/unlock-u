@@ -3,27 +3,12 @@ import React, { useState, useEffect } from 'react';
 import { ButtonGroup, Button, Typography } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
-import { objectivesMockData, keyResultsMockData } from './mockData';
 import './styles.scss';
 import ChartHeader from './ChartHeader';
 
-const getColor = (colorCode) => {
-	let color = 'gray';
-
-	if (colorCode === '#ffc200') {
-		color = 'yellow';
-	} else if (colorCode === '#ff2200') {
-		color = 'red';
-	} else if (colorCode === '#008000') {
-		color = 'green';
-	}
-
-	return color;
-};
-
 const getStatusAxis = (statusData) => {
-	const statusName = { lagging: 'lagging', atRisk: 'atRisk', onTrack: 'onTrack' };
-	const repeated = { lagging: 0, atRisk: 0, onTrack: 0 };
+	const statusName = { lagging: 'lagging', atRisk: 'atRisk', onTrack: 'onTrack', notStarted: 'notStarted' };
+	const repeated = { lagging: 0, atRisk: 0, onTrack: 0, notStarted: 0 };
 
 	statusData.forEach((x) => {
 		repeated[x] = repeated[x] + 1;
@@ -33,17 +18,24 @@ const getStatusAxis = (statusData) => {
 
 	return statusData.map((status) => {
 		let value = 0;
-		if (status === statusName.onTrack) {
-			value = (1 / (repeated[status] + 1)) * counted[status] - 0.5;
-			counted[status] = repeated[status] - 1;
-		}
-		if (status === statusName.lagging) {
-			value = 1 + (1 / (repeated[status] + 1)) * counted[status] - 0.5;
-			counted[status] = repeated[status] - 1;
-		}
-		if (status === statusName.atRisk) {
-			value = 2 + (1 / (repeated[status] + 1)) * counted[status] - 0.5;
-			counted[status] = repeated[status] - 1;
+		if (repeated[status] > 0) {
+			if (status === statusName.onTrack) {
+				value = (1 / (repeated[status] + 1)) * counted[status] - 0.5;
+				counted[status] = counted[status] - 1;
+			}
+			if (status === statusName.lagging) {
+				value = 1 + (1 / (repeated[status] + 1)) * counted[status] - 0.5;
+				counted[status] = counted[status] - 1;
+			}
+			if (status === statusName.atRisk) {
+				value = 2 + (1 / (repeated[status] + 1)) * counted[status] - 0.5;
+				counted[status] = counted[status] - 1;
+			}
+			if (status === statusName.notStarted) {
+				value = (3 / (repeated[status] + 1)) * counted[status] - 0.5;
+				console.log('ddd', value);
+				counted[status] = counted[status] - 1;
+			}
 		}
 		return value;
 	});
@@ -52,13 +44,8 @@ const getStatusAxis = (statusData) => {
 const OKRGraph = (props) => {
 	const { getLeastRiskOkrReport, getLeastRiskKrReport, getUserDetails } = props;
 	const [selectedButton, setSelectedButton] = useState(0);
-	const [linerColor, setLinerColor] = useState('');
-	const [currentObjectIndex, setCurrentObjectIndex] = useState(0);
 	const [showDetails, setShowDetails] = useState(false);
 	const [details, setDetails] = useState([]);
-	const [contributors, setContributors] = useState([]);
-	const [dueCycle, setDueCycle] = useState(objectivesMockData[0].dueCycle);
-	const [bubblePersentage, setBubblePersentage] = useState(0);
 	const [hoverDetail, setHoverDetail] = useState();
 	const [responseDetail, setResponseDetail] = useState([]);
 	useEffect(() => {
@@ -68,7 +55,6 @@ const OKRGraph = (props) => {
 	const getReportDetail = async (type) => {
 		const data = getUserDetails('bubble');
 
-		setBubblePersentage(0);
 		setShowDetails(false);
 		if (type === 'okr') {
 			setSelectedButton(0);
@@ -86,7 +72,7 @@ const OKRGraph = (props) => {
 		}
 	};
 
-	/** api response data */
+	/* api response data */
 	const setResponseData = (data) => {
 		if (data && data.length > 0) {
 			setResponseDetail(data);
@@ -94,12 +80,12 @@ const OKRGraph = (props) => {
 		}
 	};
 
-	/** set details on hovering on bubble */
+	/* set details on hovering on bubble */
 	const getDetailOnMouseHover = (detail) => {
 		setHoverDetail(detail);
 	};
 
-	/** chart data */
+	/* chart data */
 	const chartData = getStatusAxis(
 		responseDetail.map((data) => {
 			return getOkrProgressDetails({ dueDate: data.endDate, value: data.score }).okrProgress;
@@ -111,7 +97,7 @@ const OKRGraph = (props) => {
 		objectiveDetails: responseDetail[index],
 	}));
 
-	/** detail */
+	/* detail */
 	const getOKRDetails = (OKRContributors) => {
 		const axis = getStatusAxis(
 			OKRContributors.map((data) => {
@@ -158,9 +144,6 @@ const OKRGraph = (props) => {
 					/>
 					<BubbleChart
 						data={showDetails ? details : chartData}
-						setBubblePersentage={setBubblePersentage}
-						setCurrentObjectIndex={setCurrentObjectIndex}
-						setLinerColor={setLinerColor}
 						showDetails={showDetails}
 						setShowDetails={setShowDetails}
 						getOKRDetails={getOKRDetails}

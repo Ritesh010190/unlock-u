@@ -42,7 +42,6 @@ $linerColor: #ff942b;
         padding: 25px 20px;
 
         .graph-date-info {
-
             .MuiTypography-subtitle1 {
                 width: 120px;
                 padding: 0;
@@ -53,6 +52,7 @@ $linerColor: #ff942b;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            height: 80px;
 
             .avatar-group {
                 width: 200px;
@@ -91,37 +91,19 @@ $linerColor: #ff942b;
                 font-size: 14px;
             }
 
-            .graph-progress.MuiLinearProgress-root {
-                width: 200px;
-                height: 6px;
-                border-radius: 6px;
-                background-color: $backgroundColor5;
-                &.yellow .MuiLinearProgress-barColorPrimary {
-                    background-color: #ffc200;
-                }
-
-                &.red .MuiLinearProgress-barColorPrimary {
-                    background-color: #ff2200;
-                }
-
-                &.green .MuiLinearProgress-barColorPrimary {
-                    background-color: #008000;
-                }
-
-                &.gray .MuiLinearProgress-barColorPrimary {
-                    background-color: #bdbdbd;
-                }
-                
-                .MuiLinearProgress-barColorPrimary {
-                    border-radius: 5px;
-                }
+            .graph-progress {
+                width: 220px;
+                margin-right: 10px;
             }
         }
 
         .MuiTypography-root.graph-description {
             z-index: 1;
             font-weight: 300;
-            width: 35%;
+            width: 450px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
         }
     }
 

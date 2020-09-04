@@ -2,20 +2,10 @@ import React from 'react';
 import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 import HC_more from 'highcharts/highcharts-more';
-import { getOkrProgressDetails } from '../../../config/utils';
 
 HC_more(Highcharts);
 
-const BubbleChart = ({
-	data,
-	setBubblePersentage,
-	setCurrentObjectIndex,
-	setLinerColor,
-	showDetails,
-	setShowDetails,
-	getOKRDetails,
-	getDetailOnMouseHover,
-}) => {
+const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDetailOnMouseHover }) => {
 	const baseChartOptions = {
 		chart: {
 			type: 'bubble',
@@ -80,7 +70,7 @@ const BubbleChart = ({
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '10%',
+					minSize: '20%',
 					maxSize: '60%',
 					dataLabels: {
 						color: '#39a3fa',
@@ -91,10 +81,10 @@ const BubbleChart = ({
 							const score = options.point.y;
 							const contributors = options.point.objectiveDetails.contributors;
 
-							setBubblePersentage(score);
-							setLinerColor(getOkrProgressDetails({ dueDate: new Date(), value: score }).color);
-							setShowDetails(true);
-							getOKRDetails(contributors);
+							if (contributorsCount > 0) {
+								setShowDetails(true);
+								getOKRDetails(contributors);
+							}
 						},
 					},
 					color: '#39a3fa',
@@ -155,8 +145,9 @@ const BubbleChart = ({
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '30%',
+					minSize: '10%',
 					maxSize: '60%',
+
 					dataLabels: {
 						color: 'white',
 					},

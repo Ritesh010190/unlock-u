@@ -37,7 +37,7 @@ export default function ChartHeader({ showDetails, setShowDetails, hoverDetail, 
 						</Typography>
 					</div>
 					<div>
-						<div className='okr-progress'>
+						<div className='okr-progress graph-progress'>
 							<OkrProgress
 								type='okr'
 								id={selectedButton === 0 ? objectiveDetails.goalObjectiveId : objectiveDetails.goalKeyId}
