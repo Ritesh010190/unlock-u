@@ -204,7 +204,6 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					point: {
 						events: {
 							mouseOver: function (e) {
-								console.log(showSecondLevelContributors);
 								if (!showSecondLevelContributors) {
 									setSecondLevelContributors(e.target.secondLevelContributors);
 									setShowSecondLevelContributors(true);
