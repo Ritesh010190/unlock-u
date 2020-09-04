@@ -452,24 +452,73 @@ body {
     }
     .custom-snackbar {
         z-index: 9992;
-        min-width: 35%!important;
+        width: 500px;
+        @include flex;
+        align-items: center;
         .MuiSnackbarContent-root {
             width: 100%;
-            padding: 1.5em 2em 1.5em 5.5em;
-            background-color: #DDFFEB;
-            background-image: url(../images/success-icon.svg);
+            padding: 0.5em 2em 0.5em 5.5em;
+            background-color: #E0F7FA;
+            background-image: url(../images/alert-info-icon.svg);
             background-position: 1.5em center;
             background-repeat: no-repeat;
             box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
             @include border-radius(6px);
             font-size: $textSize3;
-            color: #3DD37A;
-            &.custom-snackbar-error {
+            color: $color1;
+            min-height: 5.5em;
+            .cancel-btn{
+                background: #D3EBEE;
+                svg{
+                    path{
+                        fill: $color1;
+                    }
+                }
+            }
+            &.custom-snackbar-success{
+                background-color: #DDFFEB;
+                background-image: url(../images/success-icon.svg);
+                color: #3DD37A;
+                .cancel-btn{
+                    background: #C8F3DA;
+                    svg{
+                        path{
+                            fill: #3DD37A;
+                        }
+                    }
+                }
+            }
+            &.custom-snackbar-error,
+            &.custom-snackbar-warning {
                 background-color: #FFE5DF;
                 background-image: url(../images/error-icon.svg);
                 color: #F56160;
+                .cancel-btn{
+                    background: rgba(249,209,200,0.8);
+                    svg{
+                        path{
+                            fill: #F56160;
+                        }
+                    }
+                }                
             }
         }
+        .MuiSnackbarContent-action{
+            position:absolute;
+            right:0.5em;
+            top:0.5em;
+            margin:0;
+            padding: 0;
+            button{
+                min-width: auto;
+                width: 2em;
+                height: 2em;
+                padding: 0;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.25);
+            }
+        }
+
     }
     .okr-drawer-dropdown{
         box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
@@ -490,6 +539,9 @@ body {
                 }
             }            
         }        
+    }
+    .MuiFormHelperText-root{
+        color:#ff0000;
     }
 }
 

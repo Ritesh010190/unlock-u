@@ -95,8 +95,12 @@ export const BulkUserUpload = (props) => {
 
                 if (fileUploadDetails.status === 200) {
                     enqueueSnackbar(`File uploaded successfully`, { variant: 'success', autoHideDuration: 5000 });
-                    if (type === 2) {
-                        handleDrawerClose('', '');
+                    if (fileUploadDetails.entity && fileUploadDetails.entity.bulkErrors.length > 0){
+                        // do nothing
+                    } else {
+                        if (type === 2) {
+                            handleDrawerClose('', '');
+                        }
                     }
                 } else {
                     const responseAPI = fileUploadDetails.messageList;

@@ -21,7 +21,7 @@ import {
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
-import { updatePage, getPreviousCycleDetails, updateRoute } from '../../action/common';
+import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute } from '../../action/common';
 
 import {
 	giveFeedback,
@@ -63,6 +63,8 @@ const mapStateToProps = (state) => {
 
 		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
 		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
+		prevRoute: state.commonReducer.prevRoute,
+		currentRoute: state.commonReducer.currentRoute,
 	};
 };
 
@@ -93,6 +95,7 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeeViewGoals,
 			updateRoute,
 			getDashboardUpdatedDetails,
+			updatePrevRoute,
 		},
 		dispatch
 	);

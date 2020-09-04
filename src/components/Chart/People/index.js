@@ -56,6 +56,7 @@ const ChartContainer = forwardRef(
 			onClickChart,
 			isChildrenCollapsed,
 			updateRoute,
+			...props
 		},
 		ref
 	) => {
@@ -392,6 +393,7 @@ const ChartContainer = forwardRef(
 						updateRoute={updateRoute}
 						anchorEl={anchorEl}
 						currentData={currentOrg}
+						{...props}
 					/>
 				)}
 				<a className='oc-download-btn hidden' ref={downloadButton} href={dataURL} download={download}>

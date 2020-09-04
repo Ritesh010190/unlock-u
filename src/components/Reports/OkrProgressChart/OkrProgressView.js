@@ -47,6 +47,7 @@ const OkrProgressView = (props) => {
 			props.updateRoute(ALIGNMENT_MAP);
 		} else if (type === 2) {
 			props.resetOkr();
+			props.updatePrevRoute(props.currentRoute);
 			history.push(USER_VIEW);
 			props.updateRoute(USER_VIEW);
 		}

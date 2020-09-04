@@ -283,7 +283,7 @@ export const AddUser = (props) => {
 
 
 											<FormControl className='users-fields-col2 role-name'>
-												<InputLabel id='role-select-label'>Role</InputLabel>
+												<InputLabel id='role-select-label' required>Role</InputLabel>
 												<Select
 													labelId='role-select-label'
 													id='role-select'

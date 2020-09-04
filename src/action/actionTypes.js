@@ -1,6 +1,7 @@
 /*======= Common Start =========*/
 export const SHOW_LOADER = 'SHOW_LOADER';
 export const UPDATE_ROUTE = 'UPDATE_ROUTE';
+export const UPDATE_PREV_ROUTE = 'UPDATE_PREV_ROUTE';
 export const UPDATE_PAGE = 'UPDATE_PAGE';
 
 export const FETCH_MASTER_DATA_PENDING = 'FETCH_MASTER_DATA_PENDING';

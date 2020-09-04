@@ -119,7 +119,14 @@ const ChartContainer = forwardRef(
 			}
 			if (transform === '') {
 				if (transform.indexOf('3d') === -1) {
-					setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+					const ele = document.querySelector('.myChart');
+					if (ele) {
+						const elemTransform = ele.style.transform;
+						if (elemTransform) {
+							setTransform(elemTransform);
+						}
+					}
+					// setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
 				} else {
 					setTransform('matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
 				}

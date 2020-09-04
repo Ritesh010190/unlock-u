@@ -246,7 +246,11 @@ const ChartNode = ({
 					{collapsible && datasource.isChild && (
 						<i
 							className={`oc-edge verticalEdge bottomEdge oci ${
-								bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-down'
+								bottomEdgeExpanded === undefined || checked.isOpen
+									? ''
+									: bottomEdgeExpanded
+									? 'oci-chevron-expand'
+									: 'oci-chevron-down'
 							}`}
 							onClick={(e) => bottomEdgeClickHandler(e, datasource)}
 						/>

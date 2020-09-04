@@ -63,7 +63,7 @@ export default function ForgotPassword(props) {
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-				{loader && <LinearLoader />}
+				{/* {loader && <LinearLoader />} */}
 
 				<div className='login-screen'>
 					<div className='inner'>
@@ -79,7 +79,7 @@ export default function ForgotPassword(props) {
 								Please enter your email address and we'll send you a reset link in your registerd email id
 							</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl error={formData.emailId !== '' && !formData.isEmailValid}>
+								<FormControl>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder='Email Id'
@@ -110,7 +110,7 @@ export default function ForgotPassword(props) {
 							</div>
 
 							<div className='footer-content'>
-								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. <Link>Privacy Policy</Link>
 							</div>
 						</div>
 					</div>

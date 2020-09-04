@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
-import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText, } from '@material-ui/core';
+import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd, scaleBasedOnWindow, findById, getUserName, getFullName } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
@@ -502,11 +502,13 @@ export default function AlignmentMap(props) {
 							</Tooltip>
 						</div>
 						<div className='alignment-top-text'>
-						{currentUser ? (
-							<Typography variant='body1'>See how {`${getFullName(currentUser)}`} is aligned with organization's objectives</Typography>
-						) : (
-							<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
-						)}
+							{currentUser ? (
+								<Typography variant='body1'>
+									See how {`${getFullName(currentUser)}`} is aligned with organization's objectives
+								</Typography>
+							) : (
+								<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+							)}
 						</div>
 						<Chart
 							{...props}

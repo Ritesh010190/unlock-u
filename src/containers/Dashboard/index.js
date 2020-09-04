@@ -22,7 +22,7 @@ import {
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
 import { searchEmployee } from '../../action/search';
-import { updatePage, getPreviousCycleDetails, updateRoute } from '../../action/common';
+import { updatePage, getPreviousCycleDetails, updateRoute, updatePrevRoute } from '../../action/common';
 import {
 	giveFeedback,
 	askFeedback,
@@ -63,6 +63,7 @@ const mapStateToProps = (state) => {
 
 		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
 		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
+		currentRoute: state.commonReducer.currentRoute,
 		isDashboard: true,
 	};
 };
@@ -94,7 +95,8 @@ const mapDispatchToProps = (dispatch) =>
 			getEmployeeViewGoals,
 			updateRoute,
 			getDashboardDetail,
-			getDashboardUpdatedDetails
+			getDashboardUpdatedDetails,
+			updatePrevRoute,
 		},
 		dispatch
 	);
