@@ -1,5 +1,6 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { Button, Typography, InputBase, List, ListItem, Link, Popper, Grow, ClickAwayListener, Paper, MenuList, MenuItem } from '@material-ui/core';
+import { Button, Typography, InputBase, List, ListItem, Link, Popper, 
+	Grow, ClickAwayListener, Paper, MenuList, MenuItem, Tooltip } from '@material-ui/core';
 import { SearchIcon, AddIconWhite, CancelIcon } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
@@ -139,10 +140,22 @@ export default function MyUserHead(props) {
 								</Popper>
 							</div>
 							<div className="user-lock">
-								<Button disabled={(checkedUser.length > 0) ? false : true} className="user-lock-btn" onClick={() => setModalProps({ open: true, type:"lockMultipleUser", message: 'Are you sure you want to unlock user(s)?' })}><UnLockIcon /></Button>
+								{(checkedUser.length > 0) ? (
+									<Button className="user-lock-btn" onClick={() => setModalProps({ open: true, type:"lockMultipleUser", message: 'Are you sure you want to unlock user(s)?' })}><UnLockIcon /></Button>
+								) : (
+									<Tooltip title={`Select User`} arrow>
+										<Button className="user-lock-btn disabled"><UnLockIcon /></Button>
+									</Tooltip>
+								)}
 							</div>
 							<div className="user-delete">
-								<Button disabled={(checkedUser.length > 0) ? false : true} className="delete-btn" onClick={() => setModalProps({ open: true, type: "deleteUser", message: 'Are you sure you want to delete user(s)?' })}><DeleteIconWhite /></Button>
+								{(checkedUser.length > 0) ? (
+									<Button className="delete-btn" onClick={() => setModalProps({ open: true, type: "deleteUser", message: 'Are you sure you want to delete user(s)?' })}><DeleteIconWhite /></Button>
+								) : (
+									<Tooltip title={`Select User`} arrow>
+										<Button className="delete-btn disabled"><DeleteIconWhite /></Button>
+									</Tooltip>
+								)}
 							</div>
 						</div>
 					</Fragment>
