@@ -6,7 +6,7 @@ import { getOkrProgressDetails } from '../../../config/utils';
 import './styles.scss';
 import ChartHeader from './ChartHeader';
 
-const getStatusAxis = (statusData) => {
+export const getStatusAxis = (statusData) => {
 	const statusName = { lagging: 'lagging', atRisk: 'atRisk', onTrack: 'onTrack', notStarted: 'notStarted' };
 	const repeated = { lagging: 0, atRisk: 0, onTrack: 0, notStarted: 0 };
 
@@ -105,13 +105,16 @@ const OKRGraph = (props) => {
 			})
 		);
 
-		const detailsData = axis.map((axis, index) => ({
-			axis,
-			score: OKRContributors[index].score,
-			contributorsCount: OKRContributors[index].secondLevelContributors.length,
-			objectiveDetails: OKRContributors[index],
-			contributorsName: `${OKRContributors[index].firstName} ${OKRContributors[index].lastName}`,
-		}));
+		const detailsData = axis.map((axis, index) => {
+			const contributor = OKRContributors[index];
+			return {
+				axis,
+				score: contributor.score,
+				contributorsCount: contributor.secondLevelContributors ? contributor.secondLevelContributors.length : 0,
+				objectiveDetails: contributor,
+				contributorsName: `${contributor.firstName} ${contributor.lastName}`,
+			};
+		});
 
 		setDetails(detailsData);
 	};

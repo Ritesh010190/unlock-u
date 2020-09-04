@@ -1,11 +1,46 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 import HC_more from 'highcharts/highcharts-more';
+import { getStatusAxis } from './OKRChart';
+import { getOkrProgressDetails } from '../../../config/utils';
 
 HC_more(Highcharts);
 
 const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDetailOnMouseHover }) => {
+	const [secondLevelContributors, setSecondLevelContributors] = useState([]);
+	const [showSecondLevelContributors, setShowSecondLevelContributors] = useState(false);
+	const [detailsChartData, setDetailsChartData] = useState(data || []);
+
+	const getSecondLevelContributors = (contributors) => {
+		const axis = getStatusAxis(
+			contributors.map((data) => {
+				return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
+			})
+		);
+
+		const detailsData = axis.map((axis, index) => {
+			const contributor = contributors[index];
+			return {
+				axis,
+				score: contributor.score,
+				contributorsCount: contributor.secondLevelContributors ? contributor.secondLevelContributors.length : 0,
+				objectiveDetails: contributor,
+				contributorsName: `${contributor.firstName} ${contributor.lastName}`,
+			};
+		});
+		console.log('detailsData', detailsData, data);
+		setDetailsChartData([...detailsData, ...data]);
+	};
+
+	useEffect(() => {
+		getSecondLevelContributors(secondLevelContributors);
+	}, [showSecondLevelContributors]);
+
+	useEffect(() => {
+		console.log('changes: ', detailsChartData);
+	}, [detailsChartData]);
+
 	const baseChartOptions = {
 		chart: {
 			type: 'bubble',
@@ -116,10 +151,12 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 							textOutline: 0,
 						},
 						enabled: true,
-						format: `<div class="bubble-wrapper">
-							<p class="bubble-label-1">{point.y}%</p>
-							<p class="bubble-label-2">{point.z} Contributors</p>
-							<div/>`,
+						formatter: function () {
+							return `<div class="bubble-wrapper">
+							<p class="bubble-label-1">${this.point.y}%</p>
+							<p class="bubble-label-2">${this.point.z} Contributors</p>
+							<div/>`;
+						},
 						useHTML: true,
 					},
 				},
@@ -155,7 +192,6 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					events: {
 						click: (options) => {
 							const { secondLevelContributors } = options.point;
-							console.log(secondLevelContributors);
 						},
 					},
 					color: 'white',
@@ -167,16 +203,92 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 				series: {
 					point: {
 						events: {
-							mouseOver: function () {},
+							mouseOver: function (e) {
+								console.log(showSecondLevelContributors);
+								if (!showSecondLevelContributors) {
+									setSecondLevelContributors(e.target.secondLevelContributors);
+									setShowSecondLevelContributors(true);
+								}
+							},
+							mouseOut: () => {
+								setShowSecondLevelContributors(false);
+							},
 						},
 					},
 					bubble: { borderWidth: 10 },
 					dataLabels: {
 						enabled: true,
-						format: `<div class="bubble-wrapper">
-							<p class="bubble-label-1">{point.y}%</p>
-							<p class="bubble-label-2">{point.contributorsName}</p>
-							<div/>`,
+						formatter: function () {
+							return `<div class="bubble-wrapper">
+							<p class="bubble-label-1">${this.point.y}%</p>
+							<p class="bubble-label-2">${this.point.contributorsName}</p>
+							<div/>`;
+						},
+					},
+				},
+			},
+		},
+		baseChartOptions
+	);
+
+	const a = Object.assign(
+		{
+			series: [
+				{
+					data: [
+						...detailsChartData.map((bubble) => ({
+							x: bubble.axis,
+							y: bubble.score,
+							z: bubble.contributorsCount,
+							objectiveDetails: bubble,
+							contributorsName: bubble.contributorsName,
+							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
+						})),
+					],
+				},
+			],
+			plotOptions: {
+				bubble: {
+					minSize: '40%',
+					maxSize: '60%',
+
+					dataLabels: {
+						color: 'white',
+					},
+					events: {
+						click: (options) => {
+							const { secondLevelContributors } = options.point;
+						},
+					},
+					color: 'white',
+					marker: {
+						fillColor: '#39a3fa',
+						lineWidth: 2,
+					},
+				},
+				series: {
+					point: {
+						events: {
+							mouseOver: function (e) {
+								if (!showSecondLevelContributors) {
+									setSecondLevelContributors(e.target.secondLevelContributors);
+									setShowSecondLevelContributors(true);
+								}
+							},
+							mouseOut: () => {
+								setShowSecondLevelContributors(false);
+							},
+						},
+					},
+					bubble: { borderWidth: 10 },
+					dataLabels: {
+						enabled: true,
+						formatter: function () {
+							return `<div class="bubble-wrapper">
+						<p class="bubble-label-1">${this.point.y}%</p>
+						<p class="bubble-label-2">${this.point.contributorsName}</p>
+						<div/>`;
+						},
 					},
 				},
 			},
@@ -186,7 +298,10 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 
 	return (
 		<div>
-			<HighchartsReact highcharts={Highcharts} options={showDetails ? bubbleChartDetailsOptions : bubbleChartOptions} />
+			<HighchartsReact
+				highcharts={Highcharts}
+				options={showSecondLevelContributors ? a : showDetails ? bubbleChartDetailsOptions : bubbleChartOptions}
+			/>
 		</div>
 	);
 };
