@@ -5,7 +5,7 @@ import HighchartsReact from 'highcharts-react-official';
 import KRContributor from '../KRContributor';
 
 const WeeklyKRChart = (props) => {
-	const { getMostWeeklyKrReport, getUserDetails } = props;
+	const { chartData } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [chartDetails, setChartDetails] = useState([]);
 	const [apiDetails, setAPIDetails] = useState([]);
@@ -13,23 +13,25 @@ const WeeklyKRChart = (props) => {
 
 	useEffect(() => {
 		getReportDetails();
-	}, []);
+	}, [chartData]);
 
 	const getReportDetails = async () => {
-		const mostWeeklyKrReportData = await getMostWeeklyKrReport(getUserDetails());
-		if (mostWeeklyKrReportData && mostWeeklyKrReportData.data && mostWeeklyKrReportData.data.entityList) {
-			const details = mostWeeklyKrReportData.data.entityList;
-			const ChartData =
-				details &&
-				details.length &&
-				details.map((item, index) => ({
-					x: index,
-					y: item.krUpdate,
-					name: item.goalKeyId,
-					id: item.goalKeyId,
-				}));
-			setAPIDetails(details);
-			setChartDetails(ChartData);
+		if (chartData.status === 'fulfilled') {
+			const mostWeeklyKrReportData = chartData.value;
+			if (mostWeeklyKrReportData && mostWeeklyKrReportData.data && mostWeeklyKrReportData.data.entityList) {
+				const details = mostWeeklyKrReportData.data.entityList;
+				const ChartData =
+					details &&
+					details.length &&
+					details.map((item, index) => ({
+						x: index,
+						y: item.krUpdate,
+						name: item.goalKeyId,
+						id: item.goalKeyId,
+					}));
+				setAPIDetails(details);
+				setChartDetails(ChartData);
+			}
 		}
 	};
 
@@ -111,6 +113,7 @@ const WeeklyKRChart = (props) => {
 					stops: [
 						[0, '#1D6CB5'],
 						[1, '#39A3FA'],
+						[2, '#39A3FA'],
 					],
 				},
 			},
