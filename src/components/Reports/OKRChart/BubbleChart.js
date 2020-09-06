@@ -47,6 +47,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 			plotBorderWidth: 1,
 			zoomType: 'xy',
 			height: 420,
+			crisp: false,
 		},
 
 		legend: {
@@ -99,6 +100,28 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 				format: '{value}%',
 			},
 			tickInterval: 10,
+			plotBands: [
+				{
+					color: {
+						linearGradient: {
+							x1: '0%',
+							y1: '0%',
+							x2: '100%',
+							y2: '0%',
+						},
+						stops: [
+							['0%', '#60A917'],
+							['32.5%', '#60A917'],
+							['34%', '#FF9401'],
+							['67%', '#FF9401'],
+							['67%', '#FF0000'],
+							['100%', '#FF0000'],
+						],
+					},
+					from: 0,
+					to: 1.5,
+				},
+			],
 		},
 
 		tooltip: {
