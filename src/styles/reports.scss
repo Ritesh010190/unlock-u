@@ -70,18 +70,20 @@
                 margin-top:-2.25em;
                 border-radius: 0 0 6px 6px;
                 padding-top: 3em;
+                position:relative;
             }                        
         }
     }
     .graph-full-container{
-        width:100%;
+        width:100%;        
     }
     .okr-report-header{
         background: #E3E6EA;
         @include flex;
         justify-content: space-between;
-        padding: 1.5em 2em 6em;
+        padding: 2em 2em 6em;
         border-radius: 6px 6px 0 0;
+        position: relative;
         .MuiTypography-body1{
             color:$color5;
         }
@@ -103,9 +105,20 @@
                 }
             }
         }
+        .back-btn{
+            position: absolute;
+            top:0.5em;
+            @include flex;
+            cursor: pointer;
+            p{
+                color:$color1;
+            }
+        }
     }
     .graph-header{
         margin: -4em 2em 0;
+        position: relative;
+        z-index:1;
     }
     .okr-listing-content {
         background-color: #ffffff;
@@ -203,7 +216,6 @@
     .bubble-label-1,
     .bubble-label-2 {       
         font-family: $fontFamily;
-        color: $color1;
         font-weight: $fontWeight;
     }
     .bubble-label-1{

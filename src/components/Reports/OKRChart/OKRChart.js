@@ -126,17 +126,17 @@ const OKRGraph = (props) => {
 		<Fragment>
 			<Box className='okr-report-header'>
 				{showDetails && (
-					<Fragment>
+					<div className="back-btn">
 						<ArrowBackIcon
 							onClick={() => setShowDetails(false)}
 							color='disabled'
 							style={{ fontSize: 16 }}
 							className='arrow-back'
 						/>
-						<Typography onClick={() => setShowDetails(false)} variant='subtitle1' className='back-subtitle'>
+						<Typography onClick={() => setShowDetails(false)} variant='body2'>
 							Back
 						</Typography>
-					</Fragment>
+					</div>
 				)}
 				<Typography>{selectedButton === 0 ? 'Objectives' : 'Key Result'}</Typography>
 				<ButtonGroup size='large' color='primary' aria-label='button group' className='okr-filter-group'>
@@ -163,6 +163,7 @@ const OKRGraph = (props) => {
 					getOKRDetails={getOKRDetails}
 					getDetailOnMouseHover={getDetailOnMouseHover}
 				/>
+				<div className="okr-label-bg"></div>
 			</Box>
 		</Fragment>
 	);
