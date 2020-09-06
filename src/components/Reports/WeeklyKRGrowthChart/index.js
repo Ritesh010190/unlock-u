@@ -5,15 +5,23 @@ import HighchartsReact from 'highcharts-react-official';
 import KRContributor from '../KRContributor';
 
 const WeeklyKRGrowthChart = (props) => {
-	const { getWeeklyKrGrowthReport, getUserDetails, KRWeek } = props;
+	const { KRWeek, chartData } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [chartDetails, setChartDetails] = useState([]);
+	const [chartDetails, setChartDetails] = useState([
+		{
+			marker: {
+				enabledThreshold: 0,
+				symbol: 'circle',
+			},
+			data: [],
+		},
+	]);
 	const [apiDetails, setAPIDetails] = useState(null);
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
 	useEffect(() => {
 		getWeeklyKrReportDetails();
-	}, []);
+	}, [chartData]);
 
 	const getKRDetails = (id, details, weekKeys) => {
 		const data =
@@ -29,155 +37,157 @@ const WeeklyKRGrowthChart = (props) => {
 		return data;
 	};
 	const getWeeklyKrReportDetails = async () => {
-		const weeklyKrReportData = await getWeeklyKrGrowthReport(getUserDetails());
-		if (weeklyKrReportData && weeklyKrReportData.data && weeklyKrReportData.data.entity) {
-			const details = weeklyKrReportData.data.entity;
-			const keys = details && typeof details === 'object' ? Object.keys(details) : [];
-			let chartSeries = [];
-			let maxLen = 0;
-			let maxLenKey = '';
-			let finalSeries = [];
-			if (cycleDuration === 'Quarterly') {
-				const weekKeys = keys.filter((item) => item.includes('week'));
-				setChartCategories(
-					weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Week${item.split('week').join(' ')}`) : []
-				);
-				chartSeries =
-					weekKeys && weekKeys.length > 0
-						? weekKeys.map((item) => {
-								if (maxLen < details[item].length) {
-									maxLen = details[item].length;
-									maxLenKey = item;
-								}
-								return item;
-						  })
-						: [];
-				let iterations = KRWeek;
-				if (KRWeek === 0) {
-					iterations = maxLen;
-				} else {
-					iterations = KRWeek > maxLen ? maxLen : KRWeek;
-				}
-				const targetKey = details[maxLenKey];
-				finalSeries = [...Array(iterations).keys()].map((item) => ({
-					name: targetKey[item].goalKeyId,
-					marker: {
-						enabledThreshold: 0,
-						symbol: 'circle',
-					},
-					data: [],
-				}));
-				finalSeries =
-					finalSeries &&
-					finalSeries.length > 0 &&
-					finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
-			} else if (cycleDuration === 'Half Yearly') {
-				const weekKeys = keys.filter((item) => item.includes('month'));
-				setChartCategories(
-					weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Month${item.split('month').join(' ')}`) : []
-				);
-				chartSeries =
-					weekKeys && weekKeys.length > 0
-						? weekKeys.map((item) => {
-								if (maxLen < details[item].length) {
-									maxLen = details[item].length;
-									maxLenKey = item;
-								}
-								return item;
-						  })
-						: [];
-				let iterations = KRWeek;
-				if (KRWeek === 0) {
-					iterations = maxLen;
-				} else {
-					iterations = KRWeek > maxLen ? maxLen : KRWeek;
-				}
-				const targetKey = details[maxLenKey];
-				finalSeries = [...Array(iterations).keys()].map((item) => ({
-					name: targetKey[item].goalKeyId,
-					marker: {
-						enabledThreshold: 0,
-						symbol: 'circle',
-					},
-					data: [],
-				}));
+		if (chartData.status === 'fulfilled') {
+			const weeklyKrReportData = chartData.value;
+			if (weeklyKrReportData && weeklyKrReportData.data && weeklyKrReportData.data.entity) {
+				const details = weeklyKrReportData.data.entity;
+				const keys = details && typeof details === 'object' ? Object.keys(details) : [];
+				let chartSeries = [];
+				let maxLen = 0;
+				let maxLenKey = '';
+				let finalSeries = [];
+				if (cycleDuration === 'Quarterly') {
+					const weekKeys = keys.filter((item) => item.includes('week'));
+					setChartCategories(
+						weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Week${item.split('week').join(' ')}`) : []
+					);
+					chartSeries =
+						weekKeys && weekKeys.length > 0
+							? weekKeys.map((item) => {
+									if (maxLen < details[item].length) {
+										maxLen = details[item].length;
+										maxLenKey = item;
+									}
+									return item;
+							  })
+							: [];
+					let iterations = KRWeek;
+					if (KRWeek === 0) {
+						iterations = maxLen;
+					} else {
+						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+					}
+					const targetKey = details[maxLenKey];
+					finalSeries = [...Array(iterations).keys()].map((item) => ({
+						name: targetKey[item].goalKeyId,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: [],
+					}));
+					finalSeries =
+						finalSeries &&
+						finalSeries.length > 0 &&
+						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+				} else if (cycleDuration === 'Half Yearly') {
+					const weekKeys = keys.filter((item) => item.includes('month'));
+					setChartCategories(
+						weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Month${item.split('month').join(' ')}`) : []
+					);
+					chartSeries =
+						weekKeys && weekKeys.length > 0
+							? weekKeys.map((item) => {
+									if (maxLen < details[item].length) {
+										maxLen = details[item].length;
+										maxLenKey = item;
+									}
+									return item;
+							  })
+							: [];
+					let iterations = KRWeek;
+					if (KRWeek === 0) {
+						iterations = maxLen;
+					} else {
+						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+					}
+					const targetKey = details[maxLenKey];
+					finalSeries = [...Array(iterations).keys()].map((item) => ({
+						name: targetKey[item].goalKeyId,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: [],
+					}));
 
-				finalSeries =
-					finalSeries &&
-					finalSeries.length > 0 &&
-					finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
-			} else if (cycleDuration === 'Yearly') {
-				const weekKeys = keys.filter((item) => item.includes('months'));
-				setChartCategories(
-					weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Month${item.split('months').join(' ')}`) : []
-				);
-				chartSeries =
-					weekKeys && weekKeys.length > 0
-						? weekKeys.map((item) => {
-								if (maxLen < details[item].length) {
-									maxLen = details[item].length;
-									maxLenKey = item;
-								}
-								return item;
-						  })
-						: [];
-				let iterations = KRWeek;
-				if (KRWeek === 0) {
-					iterations = maxLen;
-				} else {
-					iterations = KRWeek > maxLen ? maxLen : KRWeek;
-				}
-				const targetKey = details[maxLenKey];
-				finalSeries = [...Array(iterations).keys()].map((item) => ({
-					name: targetKey[item].goalKeyId,
-					marker: {
-						enabledThreshold: 0,
-						symbol: 'circle',
-					},
-					data: [],
-				}));
+					finalSeries =
+						finalSeries &&
+						finalSeries.length > 0 &&
+						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+				} else if (cycleDuration === 'Yearly') {
+					const weekKeys = keys.filter((item) => item.includes('months'));
+					setChartCategories(
+						weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Month${item.split('months').join(' ')}`) : []
+					);
+					chartSeries =
+						weekKeys && weekKeys.length > 0
+							? weekKeys.map((item) => {
+									if (maxLen < details[item].length) {
+										maxLen = details[item].length;
+										maxLenKey = item;
+									}
+									return item;
+							  })
+							: [];
+					let iterations = KRWeek;
+					if (KRWeek === 0) {
+						iterations = maxLen;
+					} else {
+						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+					}
+					const targetKey = details[maxLenKey];
+					finalSeries = [...Array(iterations).keys()].map((item) => ({
+						name: targetKey[item].goalKeyId,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: [],
+					}));
 
-				finalSeries =
-					finalSeries &&
-					finalSeries.length > 0 &&
-					finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
-			} else if (cycleDuration === '3 Yearly') {
-				const weekKeys = keys.filter((item) => item.includes('year'));
-				setChartCategories(
-					weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Year${item.split('year').join(' ')}`) : []
-				);
-				chartSeries =
-					weekKeys && weekKeys.length > 0
-						? weekKeys.map((item) => {
-								if (maxLen < details[item].length) {
-									maxLen = details[item].length;
-									maxLenKey = item;
-								}
-								return item;
-						  })
-						: [];
-				let iterations = KRWeek;
-				if (KRWeek === 0) {
-					iterations = maxLen;
-				} else {
-					iterations = KRWeek > maxLen ? maxLen : KRWeek;
-				}
-				const targetKey = details[maxLenKey];
-				finalSeries = [...Array(iterations).keys()].map((item) => ({
-					name: targetKey[item].goalKeyId,
-					marker: {
-						enabledThreshold: 0,
-						symbol: 'circle',
-					},
-					data: [],
-				}));
+					finalSeries =
+						finalSeries &&
+						finalSeries.length > 0 &&
+						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+				} else if (cycleDuration === '3 Yearly') {
+					const weekKeys = keys.filter((item) => item.includes('year'));
+					setChartCategories(
+						weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Year${item.split('year').join(' ')}`) : []
+					);
+					chartSeries =
+						weekKeys && weekKeys.length > 0
+							? weekKeys.map((item) => {
+									if (maxLen < details[item].length) {
+										maxLen = details[item].length;
+										maxLenKey = item;
+									}
+									return item;
+							  })
+							: [];
+					let iterations = KRWeek;
+					if (KRWeek === 0) {
+						iterations = maxLen;
+					} else {
+						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+					}
+					const targetKey = details[maxLenKey];
+					finalSeries = [...Array(iterations).keys()].map((item) => ({
+						name: targetKey[item].goalKeyId,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: [],
+					}));
 
-				finalSeries =
-					finalSeries &&
-					finalSeries.length > 0 &&
-					finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+					finalSeries =
+						finalSeries &&
+						finalSeries.length > 0 &&
+						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+				}
+				setChartDetails(finalSeries);
 			}
-			setChartDetails(finalSeries);
 		}
 	};
 
