@@ -700,18 +700,16 @@ export default function MyGoal(props) {
 												<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 											</ListItem>
 											<ListItem className='okr-col4'>
-												<div className='okr-progress'>
-													<OkrProgress
-														type='okr'
-														id={okr.goalObjectiveId}
-														okr={okr}
-														value={okr.score}
-														updateObjectiveSlider={updateObjectiveSlider}
-														dueDate={okr.dueDate}
-														currentUser={currentUser}
-														{...props}
-													/>
-												</div>
+												<OkrProgress
+													type='okr'
+													id={okr.goalObjectiveId}
+													okr={okr}
+													value={okr.score}
+													updateObjectiveSlider={updateObjectiveSlider}
+													dueDate={okr.dueDate}
+													currentUser={currentUser}
+													{...props}
+												/>
 												<div className='feedback-menu'>
 													<Feedback
 														type='okr'

@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect } from 'react';
-import { ButtonGroup, Button, Typography } from '@material-ui/core';
+import React, { useState, useEffect, Fragment } from 'react';
+import { ButtonGroup, Button, Typography, Box } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import './styles.scss';
@@ -122,43 +122,40 @@ const OKRGraph = (props) => {
 	};
 
 	return (
-		<div className='okr-graph-wrapper'>
-			<div className='okr-graph-background' />
-			<div className='okr-graph-content'>
-				<div className='okr-graph-header'>
-					<Typography variant='subtitle2'>{selectedButton === 0 ? 'Objectives' : 'Key Result'}</Typography>
-					<ButtonGroup size='large' color='primary' aria-label='large outlined primary button group'>
-						<Button
-							className={selectedButton === 0 ? 'contained-button okr-graph-button' : 'okr-graph-button'}
-							onClick={() => getReportDetail('okr')}
-						>
-							Objectives
+		<Fragment>
+			<Box className='okr-report-header'>
+				<Typography>{selectedButton === 0 ? 'Objectives' : 'Key Result'}</Typography>
+				<ButtonGroup size='large' color='primary' aria-label='button group' className="okr-filter-group">
+					<Button
+						className={selectedButton === 0 ? 'contained-button' : ''}
+						onClick={() => getReportDetail('okr')}
+					>
+						Objectives
 						</Button>
-						<Button
-							className={selectedButton === 1 ? 'contained-button okr-graph-button' : 'okr-graph-button'}
-							onClick={() => getReportDetail('kr')}
-						>
-							Key Results
+					<Button
+						className={selectedButton === 1 ? 'contained-button' : ''}
+						onClick={() => getReportDetail('kr')}
+					>
+						Key Results
 						</Button>
-					</ButtonGroup>
-				</div>
-				<div className='graph-wrapper'>
-					<ChartHeader
-						selectedButton={selectedButton}
-						setShowDetails={setShowDetails}
-						showDetails={showDetails}
-						objectiveDetails={hoverDetail}
-					/>
-					<BubbleChart
-						data={showDetails ? details : chartData}
-						showDetails={showDetails}
-						setShowDetails={setShowDetails}
-						getOKRDetails={getOKRDetails}
-						getDetailOnMouseHover={getDetailOnMouseHover}
-					/>
-				</div>
-			</div>
-		</div>
+				</ButtonGroup>
+			</Box>
+			<ChartHeader
+				selectedButton={selectedButton}
+				setShowDetails={setShowDetails}
+				showDetails={showDetails}
+				objectiveDetails={hoverDetail}
+			/>
+			<Box className='graph-chart graph-okr-chart'>
+				<BubbleChart
+					data={showDetails ? details : chartData}
+					showDetails={showDetails}
+					setShowDetails={setShowDetails}
+					getOKRDetails={getOKRDetails}
+					getDetailOnMouseHover={getDetailOnMouseHover}
+				/>
+			</Box>
+		</Fragment>
 	);
 };
 

@@ -65,12 +65,78 @@
                         stroke:none;
                     }
                 }                
+            }
+            &.graph-okr-chart{
+                margin-top:-2.25em;
+                border-radius: 0 0 6px 6px;
+                padding-top: 3em;
             }                        
         }
     }
     .graph-full-container{
         width:100%;
     }
+    .okr-report-header{
+        background: #E3E6EA;
+        @include flex;
+        justify-content: space-between;
+        padding: 1.5em 2em 6em;
+        border-radius: 6px 6px 0 0;
+        .MuiTypography-body1{
+            color:$color5;
+        }
+        .okr-filter-group{
+            background: $backgroundColor1;
+            button {
+                margin: 0;
+                padding: .3em 1em;            
+                text-transform: unset;
+                border: 1px solid $color2;
+                color: $color2;            
+                &.contained-button {
+                    background: $color1;
+                    color: #fff;
+                    border: 1px solid $color1;
+                }
+                &:not(:last-child){
+                    border-right-color: transparent;
+                }
+            }
+        }
+    }
+    .graph-header{
+        margin: -4em 2em 0;
+    }
+    .okr-listing-content {
+        background-color: #ffffff;
+        padding: 1em 1.5em;
+        border-radius: 6px;
+        ul{
+            padding: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            li{
+                display: block;
+                padding: 0;
+                &.okr-col1{
+                    width: 44%;
+                }
+                &.okr-col2{
+                    width: 18%;
+                }
+                &.okr-col3{
+                    width: 15%;                
+                }
+                &.okr-col4{
+                    width: 23%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                }
+            }
+        }
+    }   
 }
 
 .custom-node-card{
@@ -125,4 +191,11 @@
             }
         }
     }
+}
+.inner-wrapper {
+    .reports-graph-container{
+        .okr-progress {
+            width: 100%;
+        }
+    }    
 }

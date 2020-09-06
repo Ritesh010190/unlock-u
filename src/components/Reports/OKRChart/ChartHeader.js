@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
-import { Typography } from '@material-ui/core';
-import { Avatar } from '@material-ui/core';
+import { Typography, List, ListItem } from '@material-ui/core';
+import { Avatar, Box } from '@material-ui/core';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import ArrowBackIcon from '@material-ui/icons/ArrowBack';
 import { getMonthDate } from '../../../config/utils';
@@ -24,41 +24,47 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 			</Fragment>
 		)}
 		{objectiveDetails && (
-			<Fragment>
-				<Typography variant='subtitle2' className='graph-description'>
-					{selectedButton === 0 ? objectiveDetails.objectiveName : objectiveDetails.keyDescription}
-				</Typography>
-				<div className='contributors'>
-					<AvatarGroup className='avatar-group' max={5}>
-						{objectiveDetails.contributors &&
-							objectiveDetails.contributors.map((contributor) => (
-								<Avatar alt='' src={contributor.imagePath ? contributor.imagePath : ''}>
-									{contributor.imagePath ? '' : getUserInitials(contributor.lastName, contributor.firstName)}
-								</Avatar>
-							))}
-					</AvatarGroup>
-				</div>
-				<div className='graph-date-info'>
-					<Typography variant='subtitle1'>{getMonthDate(objectiveDetails.endDate)}</Typography>
-					<Typography variant='subtitle2' className='light-subtitle'>
-						{objectiveDetails.dueCycle ? `Cycle: ${objectiveDetails.dueCycle}` : ''}
-					</Typography>
-				</div>
-				<div>
-					<div className='okr-progress graph-progress'>
-						<OkrProgress
-							type='okr'
-							id={selectedButton === 0 ? objectiveDetails.goalObjectiveId : objectiveDetails.goalKeyId}
-							okr={objectiveDetails}
-							value={objectiveDetails.score}
-							dueDate={objectiveDetails.endDate}
-						/>
-					</div>
-					<Typography variant='subtitle2' className='light-subtitle graph-update'>
-						{objectiveDetails.updatedOn ? `Updated on ${getMonthDate(objectiveDetails.updatedOn)}` : ''}
-					</Typography>
-				</div>
-			</Fragment>
+			<div className="okr-listing-content">
+				<List component='ul'>
+					<ListItem className="okr-col1">
+						<Typography className='graph-description'>
+							{selectedButton === 0 ? objectiveDetails.objectiveName : objectiveDetails.keyDescription}
+						</Typography>
+					</ListItem>
+					<ListItem className='okr-col2'>
+						<div className='contributors'>
+							<AvatarGroup className='avatar-group' max={5}>
+								{objectiveDetails.contributors &&
+									objectiveDetails.contributors.map((contributor) => (
+										<Avatar alt='' src={contributor.imagePath ? contributor.imagePath : ''}>
+											{contributor.imagePath ? '' : getUserInitials(contributor.lastName, contributor.firstName)}
+										</Avatar>
+									))}
+							</AvatarGroup>
+						</div>
+					</ListItem>
+					<ListItem className='okr-col3'>
+						<Typography>{getMonthDate(objectiveDetails.endDate)}</Typography>
+						<Typography variant="body2">
+							{objectiveDetails.dueCycle ? `Cycle: ${objectiveDetails.dueCycle}` : ''}
+						</Typography>
+					</ListItem>
+					<ListItem className="okr-col4">
+						<Box style={{ width: '100%' }}>
+							<OkrProgress
+								type='okr'
+								id={selectedButton === 0 ? objectiveDetails.goalObjectiveId : objectiveDetails.goalKeyId}
+								okr={objectiveDetails}
+								value={objectiveDetails.score}
+								dueDate={objectiveDetails.endDate}
+							/>
+							<Typography variant='body2'>
+								{objectiveDetails.updatedOn ? `Updated on ${getMonthDate(objectiveDetails.updatedOn)}` : ''}
+							</Typography>
+						</Box>
+					</ListItem>
+				</List>
+			</div>
 		)}
 	</div>
 );
