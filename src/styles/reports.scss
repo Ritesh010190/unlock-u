@@ -199,3 +199,17 @@
         }
     }    
 }
+.bubble-wrapper{    
+    .bubble-label-1,
+    .bubble-label-2 {       
+        font-family: $fontFamily;
+        color: $color1;
+        font-weight: $fontWeight;
+    }
+    .bubble-label-1{
+        font-size: $heading4textSize;
+    }
+    .bubble-label-2{
+        font-size: 10px;
+    }
+}
