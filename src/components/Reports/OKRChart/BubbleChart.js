@@ -67,6 +67,23 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 				enabled: false,
 			},
 			lineColor: 'lightgray',
+			plotBands: [
+				{
+					color: 'rgba(96,169,23,0.05)',
+					from: -1,
+					to: 0.5,
+				},
+				{
+					color: 'rgba(255,148,1,0.05)',
+					from: 0.5,
+					to: 1.5,
+				},
+				{
+					color: 'rgba(255,0,0,0.05)',
+					from: 1.5,
+					to: 3,
+				},
+			],
 		},
 		credits: {
 			enabled: false,
