@@ -2,7 +2,6 @@ import React, { Fragment } from 'react';
 import { Typography, List, ListItem } from '@material-ui/core';
 import { Avatar, Box } from '@material-ui/core';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
-import ArrowBackIcon from '@material-ui/icons/ArrowBack';
 import { getMonthDate } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
 
@@ -10,23 +9,10 @@ const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstNa
 
 const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedButton }) => (
 	<div className='graph-header'>
-		{showDetails && (
-			<Fragment>
-				<ArrowBackIcon
-					onClick={() => setShowDetails(false)}
-					color='disabled'
-					style={{ fontSize: 16 }}
-					className='arrow-back'
-				/>
-				<Typography onClick={() => setShowDetails(false)} variant='subtitle1' className='back-subtitle'>
-					Back
-				</Typography>
-			</Fragment>
-		)}
 		{objectiveDetails && (
-			<div className="okr-listing-content">
+			<div className='okr-listing-content'>
 				<List component='ul'>
-					<ListItem className="okr-col1">
+					<ListItem className='okr-col1'>
 						<Typography className='graph-description'>
 							{selectedButton === 0 ? objectiveDetails.objectiveName : objectiveDetails.keyDescription}
 						</Typography>
@@ -45,11 +31,11 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 					</ListItem>
 					<ListItem className='okr-col3'>
 						<Typography>{getMonthDate(objectiveDetails.endDate)}</Typography>
-						<Typography variant="body2">
+						<Typography variant='body2'>
 							{objectiveDetails.dueCycle ? `Cycle: ${objectiveDetails.dueCycle}` : ''}
 						</Typography>
 					</ListItem>
-					<ListItem className="okr-col4">
+					<ListItem className='okr-col4'>
 						<Box style={{ width: '100%' }}>
 							<OkrProgress
 								type='okr'
