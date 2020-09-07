@@ -784,8 +784,8 @@ body {
     background-position: center bottom;    
     .okr-drawer-content{
       overflow-y: auto;
-      min-height: calc(100vh - 64px);
-      max-height: calc(100vh - 64px);
+      min-height: calc(100vh - 90px);
+      max-height: calc(100vh - 90px);
       margin: 1.5em 3%;
       padding-bottom: 5em;
       .okr-drawer-content-inner{

@@ -73,10 +73,10 @@ const UpdateProfile = ({
 					</div>
 				</div>
 				<div className='title-wrapper'>
-					<Typography className='title' variant='h3'>
+					<Typography variant='h3'>
 						General Details
 					</Typography>
-					<Typography className='subtitle' variant='subtitle2'>
+					<Typography variant='body2'>
 						This is a prefeiled section and cannot be modified. See an error here, click here!
 					</Typography>
 				</div>

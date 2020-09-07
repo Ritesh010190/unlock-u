@@ -6,7 +6,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
 import { PROFILE_TABS_LABELS } from '../../config/constant';
-import './styles.scss';
+// import './styles.scss';
 
 const Profile = ({ open, setProfileOpen, userData }) => {
 	const [value, setValue] = React.useState(0);
@@ -37,8 +37,8 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 				{value === 0 ? (
 					<UpdateProfile {...userDetail} setProfileOpen={setProfileOpen} userData={userData} />
 				) : (
-					<ChangePassword setProfileOpen={setProfileOpen} />
-				)}
+						<ChangePassword setProfileOpen={setProfileOpen} />
+					)}
 			</Paper>
 		</Drawer>
 	);

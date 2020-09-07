@@ -1,0 +1,80 @@
+@import "../styles/globalVariable.scss";
+
+.okr-drawer-area{
+    .drawer-tabs{
+        min-height: 63px;
+        .MuiTab-root{
+            min-width: 100px;
+            min-height:63px;
+            text-transform: inherit;
+            color: $color3;
+            opacity: 1;
+            font-weight: $fontWeight;
+            margin-right: 1.75em;
+            &.Mui-selected{
+            color: $color1;
+            }
+        }
+        .MuiTabs-indicator{
+            height: 3px;
+            background-color: $color1;
+        }
+    }
+}
+
+.password-wrapper {
+    height: 100%;
+
+     
+    .valid.MuiInputBase-root:before {
+        border-bottom: 2px solid #04C000;
+    }
+
+    .invalid.MuiInputBase-root:before {
+        border-bottom: 2px solid rgba(255, 0, 0, 0.5);
+    }
+
+    .MuiInput-underline:after {
+            border-bottom: 2px solid $color1;
+    }
+
+    .input-group-wrapper .MuiInput-underline {
+        margin-bottom: 30px;
+    }
+
+    .MuiInputLabel-root {
+        margin-top: 20px;
+    }
+    
+    .password-alert {
+        position: absolute;
+        left: -50%;
+        bottom: 30px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .password-wrapper {
+        padding-top: 0;
+        padding-right: 0;
+        margin: 0 5%;
+        height: auto;
+
+        .subtitle {
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .password-alert {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin-left: auto;
+            margin-right: auto;
+            width: 75%;
+            bottom: 0;
+            margin-bottom: 5%;
+        }
+    }
+}
+
