@@ -76,6 +76,8 @@ const WeeklyKRChart = (props) => {
 			},
 			lineWidth: 1,
 			minTickInterval: 2,
+			minorTickInterval: 'auto',
+			minorGridLineDashStyle: 'dash',
 		},
 		legend: {
 			enabled: false,
