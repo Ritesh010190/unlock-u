@@ -22,6 +22,7 @@ export default function ForgotPassword(props) {
 		messageList: {},
 	});
 	const handleChange = (prop) => (event) => {
+		setIsFormSubmit(false);
 		const value = event.target.value;
 		if (prop === 'emailId') {
 			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
