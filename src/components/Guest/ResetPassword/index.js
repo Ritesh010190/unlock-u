@@ -43,6 +43,7 @@ export default function ResetPassword(props) {
 		messageList: {},
 	});
 	const handleChange = (prop) => (event) => {
+		setIsFormSubmit(false);
 		const value = event.target.value;
 		if (prop === 'password') {
 			let psdValid = value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/) ? true : false;
