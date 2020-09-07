@@ -25,13 +25,13 @@ export default function AskFeedback(props) {
 		isAskFeedback,
 		objective,
 		type,
-		id,
+		objId,
 		requestOneOnOne,
 		askFeedbackStatus,
 		giveFeedbackStatus,
 		feedbackOneOnOneStatus,
+		feedbackRequestId,
 	} = props;
-
 	const { objectiveName, myGoalsDetails, keyDetails, feedbackOnTypeId } = objective || {
 		feedbackOnTypeId: 0,
 		objectiveName: '',
@@ -40,11 +40,11 @@ export default function AskFeedback(props) {
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
-	const typeOnId = keyDetails ? objective.feedbackOnId : id ? id : objective.goalObjectiveId;
+	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
 	const [formData, setFormData] = useState({
 		message:
-			'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+			'Thanks for reaching out for a feedback. I really appreciate the effort you have been continuously putting to make your goals successful. There are minor areas of improvement which can further improve your overall goal success...',
 		submit: false,
 	});
 
@@ -149,11 +149,11 @@ export default function AskFeedback(props) {
 					feedbackDetailId: 0,
 					raisedTypeId: 1,
 					raisedForId,
-					feedbackRequestId: 0,
+					feedbackRequestId: feedbackRequestId ? feedbackRequestId : 0,
 					feedbackOnTypeId: feedTypeId,
 					feedbackOnId,
 					sharedRemark: formData.message,
-					status: 1,
+					status: 3,
 				};
 				props.giveFeedback(giveFeedback);
 			}

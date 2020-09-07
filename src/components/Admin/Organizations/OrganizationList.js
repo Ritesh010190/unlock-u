@@ -3,7 +3,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import OrganizationChart from './OrganizationChart';
-import { toTree } from '../../../config/utils';
+import { toTree, find } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
 import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
@@ -19,6 +19,7 @@ export default function OrganizationList(props) {
 		callApi,
 		showLoader,
 		loaderStatus,
+		listOrgResult,
 	} = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
@@ -63,15 +64,20 @@ export default function OrganizationList(props) {
 		}
 	}, [callApi]);
 
+	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
 		if (text === '') {
+			setIsSearch(false);
 			fetchOrganization();
 		} else {
-			const filterData = orgData.filter((item) => item.organisationName.toLowerCase().includes(text.toLowerCase()));
-			if (filterData.length === 0) {
+			const dataToSearch = listOrgResult ? listOrgResult : [];
+			const result = find(dataToSearch, text);
+			setIsSearch(true);
+			if (result.length === 0) {
 				setDataFound(true);
 			}
-			setOrgData(filterData);
+
+			setOrgData(result);
 		}
 	};
 
@@ -102,12 +108,12 @@ export default function OrganizationList(props) {
 				if (response.status === 200) {
 					showLoader(false);
 					if (response.data && response.data.entityList) {
-						fetchOrgCompleted(response.data.entityList);
 						const data = [...response.data.entityList];
 						if (data.length === 0) {
 							setDataFound(true);
 						} else {
 							const result = toTree(data);
+							fetchOrgCompleted(result);
 							setOrgData(result);
 						}
 					} else {
@@ -139,6 +145,7 @@ export default function OrganizationList(props) {
 					dataSource={orgData}
 					closeSlider={props.closeDrawer}
 					openDrawer={props.openDrawer}
+					isSearch={isSearch}
 				/>
 			) : (
 				!loaderStatus &&

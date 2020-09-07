@@ -1,0 +1,285 @@
+import React, { Fragment, useState, useEffect } from 'react';
+import { CssBaseline } from '@material-ui/core';
+import * as Highcharts from 'highcharts';
+import HighchartsReact from 'highcharts-react-official';
+import KRContributor from '../KRContributor';
+
+const WeeklyKRGrowthChart = (props) => {
+	const { KRWeek, chartData } = props;
+	const [anchorEl, setAnchorEl] = useState(null);
+	const [chartDetails, setChartDetails] = useState([
+		{
+			marker: {
+				enabledThreshold: 0,
+				symbol: 'circle',
+			},
+			data: [],
+		},
+	]);
+	const [apiDetails, setAPIDetails] = useState(null);
+	const [chartCategories, setChartCategories] = useState();
+	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
+	useEffect(() => {
+		getWeeklyKrReportDetails();
+	}, [chartData]);
+
+	const getKRDetails = (id, details, weekKeys) => {
+		const data =
+			weekKeys && weekKeys.length > 0
+				? weekKeys.map((item) => {
+						const ids = details[item] && details[item].length > 0 && details[item].find((key) => key.goalKeyId === id);
+						return {
+							y: ids ? (ids.cycleStatus !== 2 ? (ids.score ? parseInt(ids.score) : 0) : null) : 0,
+							custom: ids ? ids : '',
+						};
+				  })
+				: [];
+		return data;
+	};
+	const getWeeklyKrReportDetails = async () => {
+		if (chartData.status === 'fulfilled') {
+			const weeklyKrReportData = chartData.value;
+			if (weeklyKrReportData && weeklyKrReportData.data && weeklyKrReportData.data.entity) {
+				const details = weeklyKrReportData.data.entity;
+				const keys = details && typeof details === 'object' ? Object.keys(details) : [];
+				let chartSeries = [];
+				let maxLen = 0;
+				let maxLenKey = '';
+				let finalSeries = [];
+				if (cycleDuration === 'Quarterly') {
+					const weekKeys = keys.filter((item) => item.includes('week'));
+					setChartCategories(
+						weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Week${item.split('week').join(' ')}`) : []
+					);
+					chartSeries =
+						weekKeys && weekKeys.length > 0
+							? weekKeys.map((item) => {
+									if (maxLen < details[item].length) {
+										maxLen = details[item].length;
+										maxLenKey = item;
+									}
+									return item;
+							  })
+							: [];
+					let iterations = KRWeek;
+					if (KRWeek === 0) {
+						iterations = maxLen;
+					} else {
+						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+					}
+					const targetKey = details[maxLenKey];
+					finalSeries = [...Array(iterations).keys()].map((item) => ({
+						name: targetKey[item].goalKeyId,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: [],
+					}));
+					finalSeries =
+						finalSeries &&
+						finalSeries.length > 0 &&
+						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+				} else if (cycleDuration === 'Half Yearly') {
+					const weekKeys = keys.filter((item) => item.includes('month'));
+					setChartCategories(
+						weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Month${item.split('month').join(' ')}`) : []
+					);
+					chartSeries =
+						weekKeys && weekKeys.length > 0
+							? weekKeys.map((item) => {
+									if (maxLen < details[item].length) {
+										maxLen = details[item].length;
+										maxLenKey = item;
+									}
+									return item;
+							  })
+							: [];
+					let iterations = KRWeek;
+					if (KRWeek === 0) {
+						iterations = maxLen;
+					} else {
+						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+					}
+					const targetKey = details[maxLenKey];
+					finalSeries = [...Array(iterations).keys()].map((item) => ({
+						name: targetKey[item].goalKeyId,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: [],
+					}));
+
+					finalSeries =
+						finalSeries &&
+						finalSeries.length > 0 &&
+						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+				} else if (cycleDuration === 'Yearly') {
+					const weekKeys = keys.filter((item) => item.includes('months'));
+					setChartCategories(
+						weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Month${item.split('months').join(' ')}`) : []
+					);
+					chartSeries =
+						weekKeys && weekKeys.length > 0
+							? weekKeys.map((item) => {
+									if (maxLen < details[item].length) {
+										maxLen = details[item].length;
+										maxLenKey = item;
+									}
+									return item;
+							  })
+							: [];
+					let iterations = KRWeek;
+					if (KRWeek === 0) {
+						iterations = maxLen;
+					} else {
+						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+					}
+					const targetKey = details[maxLenKey];
+					finalSeries = [...Array(iterations).keys()].map((item) => ({
+						name: targetKey[item].goalKeyId,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: [],
+					}));
+
+					finalSeries =
+						finalSeries &&
+						finalSeries.length > 0 &&
+						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+				} else if (cycleDuration === '3 Yearly') {
+					const weekKeys = keys.filter((item) => item.includes('year'));
+					setChartCategories(
+						weekKeys && weekKeys.length > 0 ? weekKeys.map((item) => `Year${item.split('year').join(' ')}`) : []
+					);
+					chartSeries =
+						weekKeys && weekKeys.length > 0
+							? weekKeys.map((item) => {
+									if (maxLen < details[item].length) {
+										maxLen = details[item].length;
+										maxLenKey = item;
+									}
+									return item;
+							  })
+							: [];
+					let iterations = KRWeek;
+					if (KRWeek === 0) {
+						iterations = maxLen;
+					} else {
+						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+					}
+					const targetKey = details[maxLenKey];
+					finalSeries = [...Array(iterations).keys()].map((item) => ({
+						name: targetKey[item].goalKeyId,
+						marker: {
+							enabledThreshold: 0,
+							symbol: 'circle',
+						},
+						data: [],
+					}));
+
+					finalSeries =
+						finalSeries &&
+						finalSeries.length > 0 &&
+						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+				}
+				setChartDetails(finalSeries);
+			}
+		}
+	};
+
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
+	const openOkrProgressView = (event, category, yAxis) => {
+		const { custom } = event.point;
+		setAPIDetails(custom);
+		setAnchorEl(event);
+	};
+	const onContributorNameClick = (event, contributorDetails) => {
+		event.preventDefault();
+		setAnchorEl(null);
+	};
+
+	const splineChartData = {
+		chart: {
+			type: 'spline',
+		},
+		title: {
+			text: '',
+		},
+		credits: {
+			enabled: false,
+		},
+		subtitle: {
+			text: '',
+		},
+		xAxis: {
+			categories: chartCategories,
+			min: 0,
+		},
+		yAxis: {
+			categories: ['', '20', '40', '60', '80', '100', '120'],
+			minTickInterval: 20,
+			max: 120,
+			labels: {
+				formatter: function () {
+					return this.value + `${this.value ? '%' : ''}`;
+				},
+			},
+			lineWidth: 1,
+			min: 0,
+			showFirstLabel: false,
+			showLastLabel: false,
+			showEmpty: false,
+		},
+		tooltip: {
+			enabled: false,
+			crosshairs: false,
+			shared: true,
+		},
+		plotOptions: {
+			series: {
+				cursor: 'pointer',
+				point: {
+					events: {
+						click: function (event) {
+							openOkrProgressView(event, this.category, this.y);
+						},
+					},
+				},
+			},
+		},
+		legend: {
+			enabled: false,
+		},
+		series: chartDetails,
+	};
+
+	return (
+		<Fragment>
+			<CssBaseline />
+			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
+			{apiDetails && (
+				<KRContributor
+					contributorList={apiDetails.keyContributorsResponses}
+					anchorEl={anchorEl}
+					onContributorNameClick={onContributorNameClick}
+					handleClose={handleClose}
+					dueDate={apiDetails.dueDate || new Date()}
+					score={apiDetails.score ? parseInt(apiDetails.score) : 0}
+					isProgress={true}
+					objectiveName={apiDetails.objectiveName || ''}
+					keyDescription={apiDetails.keyDescription || ''}
+					isWeekly={true}
+					{...props}
+				/>
+			)}
+		</Fragment>
+	);
+};
+
+export default WeeklyKRGrowthChart;

@@ -43,7 +43,6 @@ const customStyles = {
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const { currentItem, closeSlider, header, addChild, createType, getOrganization, changeUsersOrganization } = props;
-	console.log(currentItem);
 	const defaultValue = {
 		childOrganisationId: 0,
 		parentOrganisationId: currentItem.organisationId,
@@ -76,7 +75,6 @@ export default function CreateChild(props) {
 				.then((response) => {
 					setLoader(false);
 					if (response && response.data && response.data.entity) {
-						console.log(response.data.entity);
 						const resp = response.data.entity;
 						const updatedList = resp.employeeList
 							? resp.employeeList.map((item) => {
@@ -105,7 +103,6 @@ export default function CreateChild(props) {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
-					console.log(error);
 				});
 		}
 		return () => {
@@ -134,7 +131,6 @@ export default function CreateChild(props) {
 				}
 			})
 			.catch((error) => {
-				console.log(error);
 			});
 	};
 
@@ -165,9 +161,7 @@ export default function CreateChild(props) {
 							};
 							await changeUsersOrganization(dataToSave);
 						}
-						console.log(removeList);
 					} catch (e) {
-						console.log(e);
 					}
 				}
 				const resp = await addChild(requestData, createType);
@@ -209,10 +203,10 @@ export default function CreateChild(props) {
 			}
 		} else {
 			setLoader(false);
-			enqueueSnackbar('Please fill all mandatory details ', {
-				variant: 'error',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar('Please fill all mandatory details ', {
+			// 	variant: 'error',
+			// 	autoHideDuration: 5000,
+			// });
 		}
 	};
 
@@ -292,6 +286,7 @@ export default function CreateChild(props) {
 										onChange={(e) => handleChange(e, 'organisationName')}
 									/>
 									<TextField
+										required
 										className='child-name'
 										id='child-name'
 										label='Child Name'

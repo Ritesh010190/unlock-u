@@ -81,7 +81,6 @@ export default function CreateOrganization(props) {
 				.catch((error) => {
 					setLoader(false);
 					enqueueSnackbar(`Error while getting organization `, { variant: 'error', autoHideDuration: 5000 });
-					console.log(error);
 				});
 		}
 		return () => {
@@ -174,29 +173,20 @@ export default function CreateOrganization(props) {
 			}
 		} else {
 			setLoader(false);
-			enqueueSnackbar('Please fill mandatory details ', { variant: 'error', autoHideDuration: 5000 });
+			//enqueueSnackbar('Please fill mandatory details ', { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
 
 	const validRequest = () => {
 		setFormError({});
 		if (orgData) {
-			if (!orgData.organisationName) {
-				setFormError({
-					organisationName: true,
-				});
-				return false;
-			}
-			if (!orgData.cycleStartDate) {
-				setFormError({
-					cycleStartDate: true,
-				});
-				return false;
-			}
-			if (!orgData.cycleDuration) {
-				setFormError({
-					cycleDuration: true,
-				});
+			setFormError({
+				...formError,
+				organisationName: !orgData.organisationName ? true : false,
+				cycleDuration: !orgData.cycleDuration ? true : false,
+				cycleStartDate: !orgData.cycleStartDate ? true : false,
+			});
+			if (!orgData.organisationName || !orgData.cycleStartDate || !orgData.cycleDuration) {
 				return false;
 			}
 		}
@@ -272,6 +262,7 @@ export default function CreateOrganization(props) {
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<TextField
+										required
 										className='org-name'
 										id='org-name'
 										label='Organization Name'
@@ -331,7 +322,7 @@ export default function CreateOrganization(props) {
 										</FormControl>
 									)}
 									<div className='due-date'>
-										<FormLabel>When does your cycle starts?</FormLabel>
+										<FormLabel required>When does your cycle starts?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar
@@ -357,7 +348,7 @@ export default function CreateOrganization(props) {
 										)}
 									</div>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel>Cycle Duration</FormLabel>
+										<FormLabel required>Cycle Duration</FormLabel>
 										<RadioGroup
 											row
 											aria-label='cycleDuration'

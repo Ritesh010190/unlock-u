@@ -288,7 +288,7 @@ export const resetOkr = () => ({
 });
 
 export const updateStatus = () => ({
-	type: actionTypes.UPDATE_STATUS,
+	type: actionTypes.UPDATE_GOAL_STATUS,
 });
 
 export const getDashboardUpdatedDetails = (data) => {

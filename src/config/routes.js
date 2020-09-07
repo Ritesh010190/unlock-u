@@ -1,7 +1,8 @@
 import React, { Fragment, useState } from 'react';
 import { Route, Redirect, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
-import SignIn from '../containers/SignIn';
+import SignIn from '../containers/Guest/SignIn';
+import ForgotPassword from '../containers/Guest/ForgotPassword';
 import MyGoal from '../containers/MyGoal';
 import Header from '../containers/Header';
 import Dashboard from '../containers/Dashboard';
@@ -11,9 +12,12 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
+import Reports from '../containers/Reports';
+import ResetPassword from '../containers/Guest/ResetPassword';
+import CustomLogin from '../containers/Guest/CustomDomain';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -94,11 +98,18 @@ export default function AppRoutes(props) {
 	);
 
 	const SignInComponent = () => <SignIn {...props} />;
+	const ForgotPasswordComponent = () => <ForgotPassword {...props} />;
+	const ResetPasswordComponent = () => <ResetPassword {...props} />;
+	const CustomDomainComponent = () => <CustomLogin {...props} />;
 
 	return (
 		<Switch>
 			<Route path='/' exact component={SignInComponent} />
+			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
+			<Route path='/reset-password' exact component={ResetPasswordComponent} />
+			<Route path='/custom-login' exact component={CustomDomainComponent} />
 			<Route path='/unauthorized' exact />
+
 			<RenderRoute>
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
@@ -108,6 +119,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/roles' exact component={Roles} />
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
+				<PrivateRoute path={INSIGHT} exact component={Reports} />
 			</RenderRoute>
 		</Switch>
 	);

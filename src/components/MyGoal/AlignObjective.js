@@ -20,13 +20,12 @@ import {
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
+import { RightToggleArrow, TipsIcon } from '../../config/svg/GlobalSvg';
 import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import AlertDialog from '../Common/Dialog';
-import { TipsIcon } from '../../config/svg/MyGoalSvg';
 import noFound from '../../images/no-found.svg';
 import LoadSkeleton from '../Common/LoadSkeleton';
 
@@ -226,7 +225,9 @@ export const AlignObjective = (props) => {
 																		>
 																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 																		</Button>
-																		<Typography variant='body2'>Cycle: {okr.dueCycle}</Typography>
+																		<Typography variant='body2'>
+																			{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}
+																		</Typography>
 																	</div>
 																</Fragment>
 															</div>

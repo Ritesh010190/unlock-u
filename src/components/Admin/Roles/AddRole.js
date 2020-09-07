@@ -41,7 +41,7 @@ export const AddRole = (props) => {
 			handleDrawerClose('', addRolesStatus);
 		}
 	};
-	
+
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -149,7 +149,7 @@ export const AddRole = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addRolesStatus]);
 
-	
+
 	const resetData = () => {
 		setIsFormSubmit(false);
 		setFormData(staticData);
@@ -219,9 +219,9 @@ export const AddRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
-											{isFormSubmit && formData.assignUsers.length === 0 &&
-												<span style={{ color: '#f44336'}}>Select Users</span>
-											}
+											{/* {isFormSubmit && formData.assignUsers.length === 0 &&
+												<Typography variant="body2" className="MuiFormHelperText-root">Select Users</Typography>
+											} */}
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
 											<Typography>Status <em>*</em></Typography>

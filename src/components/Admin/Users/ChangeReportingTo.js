@@ -1,11 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, Fragment, useEffect } from 'react';
+import React, { useState, Fragment } from 'react';
 import {
 	Drawer, IconButton, Typography,
 	FormControl, InputLabel, Button,
-	Select, MenuItem, FormHelperText,
+	FormHelperText,
 } from '@material-ui/core';
-import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
@@ -15,7 +14,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 export const ChangeReportingTo = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { 
-		changeUsersReportingTo, handleDrawerClose, checkedUserId
+		changeUsersReportingTo, handleDrawerClose, checkedUser
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -23,7 +22,9 @@ export const ChangeReportingTo = (props) => {
 	
 	const staticData = {
 		newReportingToId: 0,
-		employeeIds: checkedUserId,
+		employeeIds: checkedUser.map((item) => {
+			return item.employeeId;
+		}),
 		selectedUser: []
 	};
 
@@ -78,13 +79,6 @@ export const ChangeReportingTo = (props) => {
 				handleDrawerClose('', 'success');
 			}
 		}
-	};
-
-	const handleChange = (e, name) => {
-		e.preventDefault();
-		const { target } = e;
-		setFormData({ ...formData, [name]: target.value });
-		
 	};
 
 	return (
