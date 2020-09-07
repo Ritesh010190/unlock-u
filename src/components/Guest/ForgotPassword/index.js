@@ -99,7 +99,7 @@ export default function ForgotPassword(props) {
 									)}
 								</FormControl>
 
-								<Button type='submit' className='btn1 login-btn' disabled={!formData.formValid}>
+								<Button type='submit' className='btn1 login-btn'>
 									Send
 								</Button>
 							</form>
