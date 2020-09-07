@@ -86,7 +86,7 @@ body{
 .app-header{
     background: $backgroundColor1 !important;
     box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2)!important;
-    z-index: 9990!important;
+    z-index: 9999!important;
     .MuiToolbar-root{
       @include flex;
       justify-content: space-between;
@@ -170,6 +170,7 @@ body{
         }
       }
       .user-tab{
+        position: relative;
         @include flex;
         align-items:center;
         .profile-btn{
@@ -274,7 +275,7 @@ body{
               }
               .notification-delete{
                 position: absolute;
-                background: #39A3FA;
+                background: $color1;
                 right: -3.25em;
                 top: 0;
                 @include flex;

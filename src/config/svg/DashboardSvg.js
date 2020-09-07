@@ -11,5 +11,3 @@ export const GoalIcon = () => (
         <rect x="2.8918" y="7.15547" width="2.74211" height="1.32105" rx="0.660526" fill="#A1ABB9" stroke="#A1ABB9" strokeWidth="0.1" />
     </svg>
 );
-
-

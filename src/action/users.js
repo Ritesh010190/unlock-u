@@ -1,7 +1,8 @@
 import * as actionTypes from './actionTypes';
 import { getUsersListAPI, addUsersAPI, editUsersAPI, uploadUserAPI, downloadUserSampleAPI,
 	getSearchUsersListAPI, deleteUsersAPI, unlockUsersAPI, changeUsersRoleAPI, 
-	changeUsersReportingToAPI, changeUsersOrganizationAPI, getDesignationAPI } from '../services/UsersService';
+	changeUsersReportingToAPI, changeUsersOrganizationAPI, getDesignationAPI, getProfileAPI,
+	updateProfileAPI, updateProfilePicAPI, updateProfilePasswordAPI, deleteProfilePicAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -178,5 +179,35 @@ export const uploadUser = (data) => {
 export const getDesignation = (data) => {
 	return () => {
 		return getDesignationAPI(data);
+	};
+};
+
+export const getProfileAction = (data) => {
+	return () => {
+		return getProfileAPI(data);
+	};
+};
+
+export const updateProfileAction = (data) => {
+	return () => {
+		return updateProfileAPI(data);
+	};
+};
+
+export const updateProfilePicAction = (data) => {
+	return () => {
+		return updateProfilePicAPI(data);
+	};
+};
+
+export const updateProfilePasswordAction = (data) => {
+	return () => {
+		return updateProfilePasswordAPI(data);
+	};
+};
+
+export const deleteProfilePicAction = (data) => {
+	return () => {
+		return deleteProfilePicAPI(data);
 	};
 };
