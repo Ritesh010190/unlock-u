@@ -19,6 +19,8 @@ import {
 } from '../../action/common';
 import { getObjectiveList, resetOkr } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
+import { updateProfileAction, updateProfilePasswordAction, deleteProfilePicAction,
+getProfileAction, updateProfilePicAction} from '../../action/users';
 
 import {
 	redirectToFeedback,
@@ -96,6 +98,7 @@ const mapDispatchToProps = (dispatch) =>
 			getOrganization,
 			getOrganizationObjective,
 			updatePrevRoute,
+			updateProfileAction, updateProfilePasswordAction, deleteProfilePicAction, getProfileAction, updateProfilePicAction
 		},
 		dispatch
 	);

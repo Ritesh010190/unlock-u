@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
 	Avatar,
@@ -10,18 +10,31 @@ import {
 	IconButton,
 	Paper,
 	Typography,
+	Link as MaterialLink,
 } from '@material-ui/core';
+import Profile from '../Profile';
 import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isPermission } from '../../config/utils';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
+	const { profileOpen, setProfileOpen } = props;
 	const anchorRef = useRef(null);
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
 	};
+
+	useEffect(() =>{
+		let data = `employeeId=${userDetail.employeeId}`;
+		props.getProfileAction(data)
+			.then((response) => {
+				if (response && response.data && response.data.entity) {
+					setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
+				}
+			});
+	}, [])
 
 	const handleClose = (event) => {
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
@@ -64,10 +77,10 @@ export default function MyAccount(props) {
 								<MenuList id='menu-list-grow'>
 									{isPermission(3, 'People') && (
 										<MenuItem className='profile-btn' onClick={handleClose}>
-											<Link to={'#'} onClick={(e) => e.preventDefault()}>
+											<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
 												<ProfileIcon />
 												<Typography>Profile</Typography>
-											</Link>
+											</MaterialLink>
 										</MenuItem>
 									)}
 									{userDetail.loggedInAs &&
@@ -97,6 +110,8 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
+			
+			{profileOpen && <Profile setProfileOpen={setProfileOpen} open={profileOpen} />}
 		</div>
 	);
 }

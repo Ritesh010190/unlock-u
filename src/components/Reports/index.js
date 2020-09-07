@@ -148,7 +148,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title'>
 								<Typography variant='h4'>
-									Most Weekly KR updates <TipsIcon />
+									Most Weekly KR Updates <TipsIcon />
 								</Typography>
 							</Box>
 							<Box className='graph-chart'>
@@ -196,7 +196,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
 								<Typography variant='h4'>
-									Most weekly KR update growth cycle <TipsIcon />
+									Most Weekly KR Update Growth Cycle <TipsIcon />
 								</Typography>
 								<Button
 									aria-controls='simple-menu'
