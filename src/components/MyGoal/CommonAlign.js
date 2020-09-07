@@ -23,6 +23,7 @@ export default function CommonAlign(props) {
 				.filter((item) => item.checked === true)
 				.map((obj) => {
 					obj.importedId = obj.goalObjectiveId;
+					obj.source = obj.source && obj.source > 0 ? obj.source : obj.goalObjectiveId;
 					obj.importedType = 1;
 					obj.goalObjectiveId = 0;
 					obj.objectiveCycleId = cycleId;
@@ -39,6 +40,7 @@ export default function CommonAlign(props) {
 						.filter((goal) => goal.checked === true)
 						.map((item) => {
 							item.importedId = item.goalKeyId;
+							item.source = item.source && item.source > 0 ? item.source : item.goalKeyId;
 							item.importedType = 2;
 							item.goalKeyId = 0;
 							item.score = 0;

@@ -173,7 +173,7 @@ export default function CreateOrganization(props) {
 			}
 		} else {
 			setLoader(false);
-			enqueueSnackbar('Please fill mandatory details ', { variant: 'error', autoHideDuration: 5000 });
+			//enqueueSnackbar('Please fill mandatory details ', { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
 

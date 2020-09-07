@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Box, Typography, Icon, Button, Menu, MenuItem, IconButton, makeStyles } from '@material-ui/core';
 import Header from './Header';
 import OkrProgressChart from './OkrProgressChart/index';
@@ -21,12 +21,33 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 const Reports = (props) => {
-	const { getAvgOkrReport, getMostWeeklyKrReport } = props;
+	const { getAvgOkrReport, getMostWeeklyKrReport, getMostFeedbackReport, getWeeklyKrGrowthReport } = props;
 	const classes = useStyle();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [isFullScreen, setIsFullScreen] = useState(false);
 	const [chartIndex, setChartIndex] = useState(0);
 	const [KRWeek, setKRWeek] = useState(6);
+	const [chartData, setChartData] = useState([]);
+
+	useEffect(() => {
+		callApis();
+	}, []);
+
+	const callApis = () => {
+		try {
+			Promise.allSettled([
+				getAvgOkrReport(getUserDetails()),
+				getMostWeeklyKrReport(getUserDetails()),
+				getWeeklyKrGrowthReport(getUserDetails()),
+				getMostFeedbackReport(getUserDetails('feedback')),
+			]).then((response) => {
+				console.log(response);
+				if (response) {
+					setChartData(response);
+				}
+			});
+		} catch (e) {}
+	};
 
 	const handleClick = (event) => {
 		setAnchorEl(event.currentTarget);
@@ -102,6 +123,7 @@ const Reports = (props) => {
 									{...props}
 									getAvgOkrReport={getAvgOkrReport}
 									getUserDetails={getUserDetails}
+									chartData={chartData && chartData.length > 0 ? chartData[0] : []}
 								/>
 								<Box className='min-thrashold-content' display='flex' justifyContent='center'>
 									<Typography variant='body2'>Minimum Organizational Thrashold</Typography>
@@ -148,6 +170,7 @@ const Reports = (props) => {
 									{...props}
 									getMostWeeklyKrReport={getMostWeeklyKrReport}
 									getUserDetails={getUserDetails}
+									chartData={chartData && chartData.length > 0 ? chartData[1] : []}
 								/>
 								<Box display='flex' justifyContent='center'>
 									<Typography variant='body2' style={{ color: '#292929' }}>
@@ -215,6 +238,7 @@ const Reports = (props) => {
 									{...props}
 									getUserDetails={getUserDetails}
 									KRWeek={KRWeek}
+									chartData={chartData && chartData.length > 0 ? chartData[2] : []}
 								/>
 							</Box>
 						</Box>
@@ -250,7 +274,11 @@ const Reports = (props) => {
 											</IconButton>
 										)}
 								</Box>
-								<FeedbackChart key={chartIndex} {...props} getUserDetails={getUserDetails} />
+								<FeedbackChart
+									key={chartIndex}
+									{...props}
+									chartData={chartData && chartData.length > 0 ? chartData[3] : []}
+								/>
 							</Box>
 						</Box>
 					</Box>

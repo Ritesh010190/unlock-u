@@ -5,26 +5,29 @@ import HighchartsReact from 'highcharts-react-official';
 import { getFullName } from '../../../config/utils';
 
 const FeedbackChart = (props) => {
-	const { getMostFeedbackReport, getUserDetails } = props;
+	const { chartData } = props;
 	const [chartDetails, setChartDetails] = useState([]);
 
 	useEffect(() => {
 		getFeedbackReportDetails();
-	}, []);
+	}, [chartData]);
 
 	const getFeedbackReportDetails = async () => {
-		const mostFeedbackReportData = await getMostFeedbackReport(getUserDetails('feedback'));
+		console.log(chartData, '===============');
+		if (chartData.status === 'fulfilled') {
+			const mostFeedbackReportData = chartData.value;
 
-		if (mostFeedbackReportData && mostFeedbackReportData.data && mostFeedbackReportData.data.entityList) {
-			const details = mostFeedbackReportData.data.entityList;
-			const ChartData =
-				details &&
-				details.length &&
-				details.map((item) => {
-					item.name = getFullName(item);
-					return item;
-				});
-			setChartDetails(ChartData);
+			if (mostFeedbackReportData && mostFeedbackReportData.data && mostFeedbackReportData.data.entityList) {
+				const details = mostFeedbackReportData.data.entityList;
+				const ChartData =
+					details &&
+					details.length &&
+					details.map((item) => {
+						item.name = getFullName(item);
+						return item;
+					});
+				setChartDetails(ChartData);
+			}
 		}
 	};
 

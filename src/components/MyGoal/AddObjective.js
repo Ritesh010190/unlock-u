@@ -175,9 +175,11 @@ export const AddObjective = (props) => {
 				data = deleteJsonKey(data);
 				setLoader(true);
 				if (addKey.type !== 'addObjective') {
+					data[0].source = data[0].source && data[0].source > 0 ? data[0].source : data[0].goalObjectiveId;
 					props.editMyGoals(data);
 					resetData();
 				} else {
+					data[0].source = 0;
 					props.addMyGoals(data);
 				}
 			}
@@ -196,6 +198,7 @@ export const AddObjective = (props) => {
 		if (isApiCall === 0 && checkValidation()) {
 			setLoader(true);
 			let data = [{ ...goal }];
+			data[0].source = 0;
 			data = deleteJsonKey(data);
 			props.addMyGoals(data);
 		}
@@ -219,6 +222,7 @@ export const AddObjective = (props) => {
 			setLoader(true);
 			let data = [{ ...goal }];
 			data = deleteJsonKey(data);
+			data[0].source = data[0].source && data[0].source > 0 ? data[0].source : data[0].goalObjectiveId;
 			props.editMyGoals(data);
 		}
 	};
@@ -551,7 +555,9 @@ export const AddObjective = (props) => {
 														maxDate={cycleEndDate}
 														minDate={new Date()}
 														invalidDateMessage={'Please enter valid Start Date'}
-														minDateMessage={'Start Date should not be before current Date'}
+														minDateMessage={
+															addKey.type === 'addObjective' ? 'Start Date should not be before current Date' : ''
+														}
 													/>
 													<KeyboardDatePicker
 														disablePast

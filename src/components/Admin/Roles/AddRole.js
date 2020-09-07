@@ -219,9 +219,9 @@ export const AddRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
-											{isFormSubmit && formData.assignUsers.length === 0 &&
+											{/* {isFormSubmit && formData.assignUsers.length === 0 &&
 												<Typography variant="body2" className="MuiFormHelperText-root">Select Users</Typography>
-											}
+											} */}
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
 											<Typography>Status <em>*</em></Typography>
