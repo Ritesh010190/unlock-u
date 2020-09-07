@@ -165,7 +165,7 @@ export default function ResetPassword(props) {
 									)}
 								</FormControl>
 
-								<Button type='submit' className='btn1 login-btn' disabled={!formData.formValid}>
+								<Button type='submit' className='btn1 login-btn'>
 									Create
 								</Button>
 							</form>
