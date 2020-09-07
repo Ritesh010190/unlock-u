@@ -254,7 +254,7 @@ const ChartNode = ({
 									? 'key-result-expand'
 									: bottomEdgeExpanded
 									? ' oc-edge verticalEdge bottomEdge oci oci-chevron-expand'
-									: 'oc-edge verticalEdge bottomEdge oci oci-chevron-down'
+									: ' oc-edge verticalEdge bottomEdge oci oci-chevron-down'
 							}`}
 							onClick={(e) => bottomEdgeClickHandler(e, datasource)}
 						/>

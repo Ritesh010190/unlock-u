@@ -46,10 +46,10 @@
     display: flex;
     content: '';
     position: absolute;
-    top: 10px;
-    left: calc(50% + 50px);
+    top: 38px;
+    left: calc(50% + 64px);
     width: 2px;
-    height: 57px;
+    height: 29px;
     background-color: #3fa9fff2;
   }
 
@@ -189,7 +189,7 @@
     background-color: #39a3fa;
   }
   .orgchart ul li .oc-node.kr-opened:not(:only-child)::after {
-      content: none;
+    content: none;
   }
   .orgchart ul li .oc-node.isChildrenCollapsed:not(:only-child)::after {
     content: none;
