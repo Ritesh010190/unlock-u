@@ -8,7 +8,7 @@ export default function AssignUser(props) {
 	const { formData, onSelectedUser, removeUser } = props;
 	return (
 		<Fragment>
-			<InputLabel shrink htmlFor='employee-search' required>
+			<InputLabel shrink htmlFor='employee-search'>
 				{'Assign User'}
 			</InputLabel>
 			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
