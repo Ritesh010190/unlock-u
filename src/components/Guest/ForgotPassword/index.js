@@ -14,6 +14,7 @@ export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
+	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [formData, setFormData] = React.useState({
 		emailId: '',
 		formValid: false,
@@ -38,6 +39,7 @@ export default function ForgotPassword(props) {
 	const submitForm = (e) => {
 		e.preventDefault();
 		setLoader(true);
+		setIsFormSubmit(true);
 		if (formData.formValid) {
 			let data = {
 				emailId: formData.emailId,
@@ -91,11 +93,8 @@ export default function ForgotPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.emailId && !formData.isEmailValid && (
+									{isFormSubmit && !formData.isEmailValid && (
 										<FormHelperText>{`Email is not valid`}</FormHelperText>
-									)}
-									{formData.emailId && formData.isEmailValid && formData.messageList.emailId && (
-										<FormHelperText>{formData.messageList.emailId}</FormHelperText>
 									)}
 								</FormControl>
 

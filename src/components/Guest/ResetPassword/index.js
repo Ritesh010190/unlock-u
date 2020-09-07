@@ -12,6 +12,7 @@ import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 
 export default function ResetPassword(props) {
+	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	useEffect(() => {
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
@@ -67,6 +68,7 @@ export default function ResetPassword(props) {
 	const submitForm = (e) => {
 		e.preventDefault();
 		setLoader(true);
+		setIsFormSubmit(true);
 		if (formData.formValid) {
 			let data = {
 				newPassword: formData.password,
@@ -129,7 +131,7 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.password && !formData.isPasswordValid && (
+									{isFormSubmit && !formData.isPasswordValid && (
 										<FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
 									)}
 								</FormControl>
@@ -157,7 +159,7 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.rePassword && !formData.isRePasswordValid && (
+									{isFormSubmit && !formData.isRePasswordValid && (
 										<FormHelperText>{`Password and confirm password does not match`}</FormHelperText>
 									)}
 								</FormControl>
