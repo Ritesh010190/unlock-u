@@ -12,20 +12,10 @@ import './styles.scss';
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
 
 const UpdateProfile = ({
-	setProfileOpen,
-	firstName,
-	lastName,
-	employeeId: id,
-	emailId: email,
-	designation,
-	phoneNumber,
-	deskPhone,
-	skype,
-	twitter,
-	linkedIn,
-	roleName: role,
-	imagePath,
-	organisationName,
+	setProfileOpen, firstName, lastName, employeeId: id,
+	emailId: email, designation, phoneNumber, deskPhone,
+	skype, twitter, linkedIn, roleName: role, imagePath, organisationName,
+	objectives, keyResults, score,
 }) => {
 	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
 	const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
@@ -76,9 +66,9 @@ const UpdateProfile = ({
 							variant='subtitle1'
 						>{`${designation} | ${organisationName}`}</Typography>
 						<div className='chip-wrapper'>
-							<Chip label='72% Score' />
-							<Chip label='5 Objectives' />
-							<Chip label='14 Key Results' />
+							<Chip label={`${score}% Score`} />
+							<Chip label={`${objectives} Objectives`} />
+							<Chip label={`${keyResults} Key Results`} />
 						</div>
 					</div>
 				</div>
