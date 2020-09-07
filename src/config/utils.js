@@ -85,11 +85,15 @@ export const getUserName = ({ firstName, lastName, fullName }) => {
 	return firstName ? firstName.slice(2).toUpperCase() : null;
 };
 
+function capitalize(string) {
+	return [].map.call(string, (char, i) => (i ? char : char.toUpperCase())).join('');
+}
+
 export const getFullName = ({ firstName, lastName }) => {
 	if (firstName && lastName) {
-		return `${firstName} ${lastName}`;
+		return `${capitalize(firstName)} ${capitalize(lastName)}`;
 	}
-	return firstName ? firstName : '';
+	return firstName ? capitalize(firstName) : '';
 };
 /**
  * quarter start & end date

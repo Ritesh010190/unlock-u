@@ -126,7 +126,17 @@ const WeeklyKRChart = (props) => {
 			<HighchartsReact highcharts={Highcharts} options={basicColumnChartData} />
 			{memberDetails && (
 				<KRContributor
-					contributorList={memberDetails.keyContributorsResponses}
+					contributorList={[
+						{
+							firstName: memberDetails?.firstName,
+							lastName: memberDetails?.lastName,
+							krUpdates: memberDetails?.userKrUpdate,
+							imagePath: memberDetails?.imagePath,
+							score: memberDetails?.score,
+							owner: true,
+						},
+						...memberDetails.keyContributorsResponses,
+					]}
 					anchorEl={anchorEl}
 					onContributorNameClick={onContributorNameClick}
 					handleClose={handleClose}
