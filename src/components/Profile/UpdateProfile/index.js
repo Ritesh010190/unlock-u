@@ -13,19 +13,18 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 export default function UpdateProfile(props) {
 	const {
 		firstName, lastName, employeeCode, emailId, designation,
-		phoneNumber, deskPhone, skype, twitter, linkedIn, role,
+		phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
 		imagePath, department, objectives, keyResults, score,  team, employeeId,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
 	const initialData = {
-		employeeId: 398, //employeeId,
-		phoneNumber: phoneNumber,
-		deskPhone: deskPhone,
-		skype: skype,
-		twitter: twitter,
-		linkedIn: linkedIn,
+		phoneNumber: "string",
+		deskPhoneNumber: "string",
+		skypeUrl: "string",
+		twitterUrl: "string",
+		linkedInUrl: "string"
 	};
 	const [formData, setFormData] = useState(initialData);
 
@@ -48,8 +47,7 @@ export default function UpdateProfile(props) {
             props.setLoader(true);
             let resp = await props.updateProfileDetail(formData);
             if (resp.data.status === 200) {
-                let data = `employeeId=${formData.employeeId}`;
-                props.getProfile(data).then((response) => {
+                props.getProfile('').then((response) => {
                     if (response && response.data && response.data.entity) {
                         setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
                     }
@@ -61,8 +59,8 @@ export default function UpdateProfile(props) {
                 props.setLoader(false);
                 const responseAPI = resp.data.messageList;
                 const keys = Object.keys(responseAPI);
-                const messages = keys.map((item) => responseAPI[item]);
-                enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+				const messages = keys.map((item) => responseAPI[item]);
+                enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
             }
         }
     };
@@ -210,8 +208,8 @@ export default function UpdateProfile(props) {
 								disabled={isReadOnlyMode}
 								placeholder='Add your number'
 								label='Desk Phone'
-								defaultValue={deskPhone}
-								onChange={(e) => handleChange(e, 'deskPhone')}
+								defaultValue={deskPhoneNumber}
+								onChange={(e) => handleChange(e, 'deskPhoneNumber')}
 							/>
 						</div>
 						<div className='input-wrapper'>
@@ -227,8 +225,8 @@ export default function UpdateProfile(props) {
 								}}
 								placeholder='Paste your Skype login here'
 								label='Skype'
-								defaultValue={skype}
-								onChange={(e) => handleChange(e, 'skype')}
+								defaultValue={skypeUrl}
+								onChange={(e) => handleChange(e, 'skypeUrl')}
 							/>
 							<TextField
 								fullWidth={true}
@@ -242,8 +240,8 @@ export default function UpdateProfile(props) {
 								}}
 								placeholder='Paste your URL here'
 								label='Twitter'
-								defaultValue={twitter}
-								onChange={(e) => handleChange(e, 'twitter')}
+								defaultValue={twitterUrl}
+								onChange={(e) => handleChange(e, 'twitterUrl')}
 							/>
 						</div>
 						<div className='input-wrapper'>
@@ -260,8 +258,8 @@ export default function UpdateProfile(props) {
 								}}
 								placeholder='Paste your URL here'
 								label='LinkedIn'
-								defaultValue={linkedIn}
-								onChange={(e) => handleChange(e, 'linkedIn')}
+								defaultValue={linkedInUrl}
+								onChange={(e) => handleChange(e, 'linkedInUrl')}
 							/>
 						</div>
 					</div>
