@@ -36,6 +36,11 @@ export const CHANGE_ORGANIZATION = `${UserManagement}/User/ChangeUserOrganisatio
 export const DOWNLOAD_USER_SAMPLE = `${UserManagement}/User/DownloadCSV`;
 export const UPLOAD_BULK_USER = `${UserManagement}/User/UploadBulkUser`;
 export const GET_DESIGNATION = `${UserManagement}/User/Designation`;
+export const GET_PROFILE = `${UserManagement}/User/EmployeeProfile`;
+export const UPDATE_PROFILE = `${UserManagement}/User/UpdateContactDetail`;
+export const UPDATE_PROFILE_PIC = `${UserManagement}/User/UpdateProfileImage`;
+export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
+export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;

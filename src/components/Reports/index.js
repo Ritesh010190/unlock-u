@@ -29,6 +29,7 @@ const Reports = (props) => {
 	const [chartIndex, setChartIndex] = useState(0);
 	const [KRWeek, setKRWeek] = useState(6);
 	const [chartData, setChartData] = useState([]);
+	const [weeklyKrKey, setWeeklyKrKey] = useState(0);
 
 	useEffect(() => {
 		callApis();
@@ -57,6 +58,7 @@ const Reports = (props) => {
 	const handleClose = (event, weekNumber) => {
 		setAnchorEl(null);
 		weekNumber !== '' && setKRWeek(weekNumber);
+		setWeeklyKrKey(weekNumber);
 	};
 
 	const getUserDetails = (type) => {
@@ -78,10 +80,12 @@ const Reports = (props) => {
 		console.log(event, index, chartName);
 		setIsFullScreen((prev) => !prev);
 		setChartIndex(index);
+		setWeeklyKrKey(index);
 	};
 	const clickExitFullScreenHandle = () => {
 		setIsFullScreen(false);
 		setChartIndex(0);
+		setWeeklyKrKey(0);
 	};
 
 	return (
@@ -139,8 +143,8 @@ const Reports = (props) => {
 									getUserDetails={getUserDetails}
 									chartData={chartData && chartData.length > 0 ? chartData[0] : []}
 								/>
-								<Box className='min-thrashold-content' display='flex' justifyContent='center'>
-									<Typography variant='body2'>Minimum Organizational Thrashold</Typography>
+								<Box className='min-threshold-content' display='flex' justifyContent='center'>
+									<Typography variant='body2'>Minimum Organizational Threshold</Typography>
 									<Typography variant='body2' className='avg-org-txt' style={{ color: '#BF3002 ' }}>
 										Average Organizational Score
 									</Typography>
@@ -158,7 +162,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title'>
 								<Typography variant='h4'>
-									Most Weekly KR updates <TipsIcon />
+									Most Weekly KR Updates <TipsIcon />
 								</Typography>
 							</Box>
 							<Box className='graph-chart'>
@@ -206,7 +210,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
 								<Typography variant='h4'>
-									Most weekly KR update Growth cycle/cycle <TipsIcon />
+									Most Weekly KR Update Growth Cycle <TipsIcon />
 								</Typography>
 								<Button
 									aria-controls='simple-menu'
@@ -248,7 +252,7 @@ const Reports = (props) => {
 										)}
 								</Box>
 								<WeeklyKRGrowthChart
-									key={chartIndex || KRWeek}
+									key={weeklyKrKey}
 									{...props}
 									getUserDetails={getUserDetails}
 									KRWeek={KRWeek}

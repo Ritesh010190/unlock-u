@@ -7,8 +7,6 @@ import {
 	Input,
 	InputAdornment,
 	IconButton,
-	FormControlLabel,
-	Checkbox,
 	Button,
 	FormHelperText,
 } from '@material-ui/core';
@@ -28,6 +26,7 @@ export default function Login(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
+	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [formData, setFormData] = React.useState({
 		userName: '',
 		password: '',
@@ -50,6 +49,7 @@ export default function Login(props) {
 	}
 
 	const handleChange = (prop) => (event) => {
+		setIsFormSubmit(false);
 		const value = event.target.value;
 		if (prop === 'userName') {
 			let emlValid = value.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
@@ -87,10 +87,10 @@ export default function Login(props) {
 
 	useEffect(() => {
 		if (props.signInStatus === 200) {
-			localStorage.setItem('signInStatus', props.signInStatus);
-			localStorage.setItem('userDetail', JSON.stringify(props.entity));
-			localStorage.setItem('tokenId', JSON.stringify(props.entity.tokenId));
-			localStorage.setItem('isAbleToDesign', false);
+			setLocalStorageItem('signInStatus', props.signInStatus);
+			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
+			setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
+			setLocalStorageItem('isAbleToDesign', false);
 
 			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');
@@ -121,6 +121,7 @@ export default function Login(props) {
 	const submitForm = (e) => {
 		e.preventDefault();
 		setLoader(true);
+		setIsFormSubmit(true);
 		if (formData.formValid) {
 			const data = {
 				userName: formData.userName,
@@ -166,7 +167,7 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
+								{isFormSubmit && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
 							</FormControl>
 							<FormControl
 								variant='outlined'
@@ -189,6 +190,7 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
+								{isFormSubmit && !formData.isPasswordValid && <FormHelperText>{`Password is required`}</FormHelperText>}
 							</FormControl>
 							{/* <FormControlLabel
 								value='remember_me'
@@ -198,7 +200,7 @@ export default function Login(props) {
 								className='rememberMe_box'
 							/> */}
 
-							<Button type='submit' disabled={!formData.formValid} className='btn1 login-btn'>
+							<Button type='submit' className='btn1 login-btn'>
 								Log In
 							</Button>
 						</form>

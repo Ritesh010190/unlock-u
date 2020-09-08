@@ -3,6 +3,7 @@ import {
 	LIST_USER, SEARCH_USER, ADD_USER, EDIT_USER,
 	DELETE_USER, UNLOCK_USER, DOWNLOAD_USER_SAMPLE, UPLOAD_BULK_USER,
 	CHANGE_ROLE, CHANGE_REPORTING, CHANGE_ORGANIZATION, GET_DESIGNATION,
+	UPDATE_PROFILE,  GET_PROFILE, UPDATE_PROFILE_PIC, UPDATE_PROFILE_PASSWORD, DELETE_PROFILE_PIC,
 } from '../config/api-url';
 
 export const getUsersListAPI = (data, queryString) => postRequest(`${LIST_USER}?${queryString}`, data);
@@ -16,4 +17,10 @@ export const changeUsersReportingToAPI = (data) => putRequest(`${CHANGE_REPORTIN
 export const changeUsersOrganizationAPI = (data) => putRequest(`${CHANGE_ORGANIZATION}`, data);
 export const downloadUserSampleAPI = (data) => getRequest(`${DOWNLOAD_USER_SAMPLE}`, data);
 export const uploadUserAPI = (data) => postRequest(`${UPLOAD_BULK_USER}`, data);
-export const getDesignationAPI = (data) => getRequest(`${GET_DESIGNATION}?${data}`, data)
+export const getDesignationAPI = (data) => getRequest(`${GET_DESIGNATION}?${data}`, data);
+
+export const getProfileAPI = (data) => getRequest(`${GET_PROFILE}?${data}`, data);
+export const updateProfileAPI = (data) => putRequest(`${UPDATE_PROFILE}`, data);
+export const updateProfilePicAPI = (data) => putRequest(`${UPDATE_PROFILE_PIC}`, data);
+export const updateProfilePasswordAPI = (data) => putRequest(`${UPDATE_PROFILE_PASSWORD}`, data);
+export const deleteProfilePicAPI = (data) => deleteRequest(`${DELETE_PROFILE_PIC}`, data);

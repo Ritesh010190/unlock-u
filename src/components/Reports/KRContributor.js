@@ -37,6 +37,7 @@ const KRContributor = (props) => {
 	const classes = useStyles();
 	const history = useHistory();
 
+
 	const onContributorClick = (event, contributorDetails) => {
 		event.preventDefault();
 		onContributorNameClick && onContributorNameClick(event, contributorDetails);
@@ -101,9 +102,15 @@ const KRContributor = (props) => {
 									</ListItemAvatar>
 									<ListItemText
 										primary={
-											<Link href='#' onClick={(event) => onContributorClick(event, item)}>
-												{getFullName(item)}
-											</Link>
+											!item.owner ? (
+												<Link href='#' onClick={(event) => onContributorClick(event, item)}>
+													{getFullName(item)}
+												</Link>
+											) : (
+												<Typography color='primary' variant='body1'>
+													<Box fontWeight='fontWeightBold'>{getFullName(item)}</Box>
+												</Typography>
+											)
 										}
 									/>
 									<ListItemSecondaryAction>{isWeekly ? `${item.score}%` : item.krUpdates}</ListItemSecondaryAction>

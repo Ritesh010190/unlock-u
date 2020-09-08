@@ -438,7 +438,10 @@ export default function Users(props) {
 										<Typography>{user.roleName}</Typography>
 									</ListItem>
 									<ListItem className='user-col7'>
+									{organizationList && organizationList.length > 0 &&
+										props.listMasterDataResult.roleMasterDetails && props.listMasterDataResult.roleMasterDetails.length > 0 &&
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
+									}
 										{user && (user.lockStatus === -1) &&
 											//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
 											<Tooltip title={`You cannot unlock user right now.`} arrow>

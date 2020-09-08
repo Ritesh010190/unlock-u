@@ -203,10 +203,10 @@ export default function CreateChild(props) {
 			}
 		} else {
 			setLoader(false);
-			enqueueSnackbar('Please fill all mandatory details ', {
-				variant: 'error',
-				autoHideDuration: 5000,
-			});
+			// enqueueSnackbar('Please fill all mandatory details ', {
+			// 	variant: 'error',
+			// 	autoHideDuration: 5000,
+			// });
 		}
 	};
 
