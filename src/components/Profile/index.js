@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { IconButton, Drawer, Paper, Tab, Tabs } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
@@ -42,14 +42,20 @@ export default function Profile(props) {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
 							{value === 0 ? (
-								<UpdateProfile {...props} {...profileDetail} setProfileOpen={setProfileOpen} userData={userData} setLoader={setLoader} />
+								<UpdateProfile
+									{...props}
+									{...profileDetail}
+									setProfileOpen={setProfileOpen}
+									userData={userData}
+									setLoader={setLoader}
+								/>
 							) : (
-                                <ChangePassword {...props} setProfileOpen={setProfileOpen} setLoader={setLoader} />
-                            )}
+								<ChangePassword {...props} setProfileOpen={setProfileOpen} setLoader={setLoader} />
+							)}
 						</div>
 					</div>
 				</div>
 			</div>
 		</Drawer>
 	);
-};
+}
