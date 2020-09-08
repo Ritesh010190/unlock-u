@@ -122,16 +122,16 @@ export default function UpdateProfile(props) {
 									accept='image/x-png,image/gif,image/jpeg'
 									type='file'
 									id='file-input'
-									onChange={(evt) => {
-										let file = document.getElementById('file-input').files[0];
-										let reader = new FileReader();
-										reader.onload = function (e) {
-											let image = document.getElementById('outImage').getElementsByTagName('img')[0];
-											image.src = e.target.result;
-											document.getElementById('outImage').appendChild(image);
-										};
-										reader.readAsDataURL(file);
-									}}
+									// onChange={(evt) => {
+									// 	let file = document.getElementById('file-input').files[0];
+									// 	let reader = new FileReader();
+									// 	reader.onload = function (e) {
+									// 		let image = document.getElementById('outImage').getElementsByTagName('img')[0];
+									// 		image.src = e.target.result;
+									// 		document.getElementById('outImage').appendChild(image);
+									// 	};
+									// 	reader.readAsDataURL(file);
+									// }}
 								></input>
 							</div>
 						</div>
@@ -343,20 +343,6 @@ export default function UpdateProfile(props) {
 						<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
 							{'Cancel'}
 						</Button>
-
-						{/* <Button
-                            onClick={() => {
-                                changeReadOnlyMode(true);
-                                setProfileOpen(false);
-                            }}
-                            className='submitBtn btn1'
-                            color='primary'
-                        >
-                            {'Save & Exit'}
-                        </Button>
-                        <button type='reset' className='underlined-button'>
-                            {'Cancel'}
-                        </button> */}
 					</div>
 				</form>
 			</div>

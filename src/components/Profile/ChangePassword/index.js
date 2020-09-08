@@ -8,7 +8,7 @@ import AlertDialog from '../../Common/Dialog';
 export default function ChangePassword(props) {
     const [showOldPassword, setShowOldPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
-
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const { enqueueSnackbar } = useSnackbar();
     const [isFormSubmit, setIsFormSubmit] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
@@ -41,7 +41,7 @@ export default function ChangePassword(props) {
         setModalOpen(false);
     };
 
-    const handleChange = (prop) => (event) => {
+    const handleChange = (event, prop) => {
         const value = event.target.value;
         if (prop === 'oldPassword') {
             setFormData({
@@ -173,16 +173,16 @@ export default function ChangePassword(props) {
                             }
                             fullWidth={true}
                             id='profile-confirmpassword'
-                            type={showNewPassword ? 'text' : 'password'}
+                            type={showConfirmPassword ? 'text' : 'password'}
                             value={formData.confirmPassword}
                             onChange={(e) => handleChange(e, 'confirmPassword')}
                             endAdornment={
                                 <InputAdornment position='end'>
                                     <IconButton
                                         aria-label='toggle password visibility'
-                                        onClick={() => setShowNewPassword(!showNewPassword)}
+                                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                                     >
-                                        {showNewPassword ? <Visibility /> : <VisibilityOff />}
+                                        {showConfirmPassword ? <Visibility /> : <VisibilityOff />}
                                     </IconButton>
                                 </InputAdornment>
                             }
