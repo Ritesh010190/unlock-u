@@ -3,6 +3,7 @@ import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import KRContributor from '../KRContributor';
+import { map } from 'lodash';
 
 const WeeklyKRGrowthChart = (props) => {
 	const { KRWeek, chartData } = props;
@@ -16,11 +17,11 @@ const WeeklyKRGrowthChart = (props) => {
 			data: [],
 		},
 	]);
-	const [apiDetails, setAPIDetails] = useState(null);
+	const [apiDetails, setAPIDetails] = useState([]);
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
 
-	const getRadius = (data, item) => {
+	const getRadius = (data, item, week) => {
 		var lappedCount = {};
 		let radius = 5;
 		data.forEach(function (i) {
@@ -30,6 +31,10 @@ const WeeklyKRGrowthChart = (props) => {
 		lappedCount[item.goalScore] > 1 ? (radius = 6) : (radius = 4);
 
 		return radius;
+	};
+
+	const getRepeatedDetails = (data, score, week) => {
+		return data.value.data.entity[week].filter((item) => item.goalScore === score)
 	};
 
 	useEffect(() => {
@@ -81,19 +86,26 @@ const WeeklyKRGrowthChart = (props) => {
 						iterations = KRWeek > maxLen ? maxLen : KRWeek;
 					}
 					const targetKey = details[maxLenKey];
-					finalSeries = [...Array(iterations).keys()].map((item) => ({
-						name: targetKey[item].goalKeyId,
-						marker: {
-							enabledThreshold: 0,
-							symbol: 'circle',
-							radius: getRadius(details[chartSeries[item]], targetKey[item]),
-						},
-						data: [],
-					}));
+					finalSeries = [...Array(iterations).keys()].map((item) => {
+						return {
+							name: targetKey[item].goalKeyId,
+							marker: {
+								enabledThreshold: 0,
+								symbol: 'circle',
+								radius: getRadius(details[chartSeries[item]], targetKey[item], chartSeries[item]),
+							},
+							weekKey: chartSeries[item],
+						};
+					});
 					finalSeries =
 						finalSeries &&
 						finalSeries.length > 0 &&
-						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+						finalSeries.map((item) => ({
+							...item,
+							data: getKRDetails(item.name, details, weekKeys).map((detail) => {
+								return { ...detail, weekKey: item.weekKey };
+							}),
+						}));
 				} else if (cycleDuration === 'Half Yearly') {
 					const weekKeys = keys.filter((item) => item.includes('month'));
 					setChartCategories(
@@ -210,8 +222,9 @@ const WeeklyKRGrowthChart = (props) => {
 	};
 	const openOkrProgressView = (event, category, yAxis) => {
 		const { custom } = event.point;
-		setAPIDetails(custom);
 		setAnchorEl(event);
+		const details = getRepeatedDetails(chartData, custom.goalScore, event.point.weekKey);
+		setAPIDetails(details);
 	};
 	const onContributorNameClick = (event, contributorDetails) => {
 		event.preventDefault();
@@ -264,14 +277,6 @@ const WeeklyKRGrowthChart = (props) => {
 						},
 					},
 				},
-				// Change marker width on hover
-				// marker: {
-				// 	states: {
-				// 		hover: {
-				// 			radius: 10,
-				// 		},
-				// 	},
-				// },
 			},
 		},
 		legend: {
@@ -284,21 +289,22 @@ const WeeklyKRGrowthChart = (props) => {
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
-			{apiDetails && (
-				<KRContributor
-					contributorList={apiDetails.keyContributorsResponses}
-					anchorEl={anchorEl}
-					onContributorNameClick={onContributorNameClick}
-					handleClose={handleClose}
-					dueDate={apiDetails.dueDate || new Date()}
-					score={apiDetails.score ? parseInt(apiDetails.score) : 0}
-					isProgress={true}
-					objectiveName={apiDetails.objectiveName || ''}
-					keyDescription={apiDetails.keyDescription || ''}
-					isWeekly={true}
-					{...props}
-				/>
-			)}
+			{apiDetails &&
+				apiDetails.map((apiDetail) => (
+					<KRContributor
+						contributorList={apiDetail.keyContributorsResponses}
+						anchorEl={anchorEl}
+						onContributorNameClick={onContributorNameClick}
+						handleClose={handleClose}
+						dueDate={apiDetail.dueDate || new Date()}
+						score={apiDetail.score ? parseInt(apiDetail.score) : 0}
+						isProgress={true}
+						objectiveName={apiDetail.objectiveName || ''}
+						keyDescription={apiDetail.keyDescription || ''}
+						isWeekly={true}
+						{...props}
+					/>
+				))}
 		</Fragment>
 	);
 };
