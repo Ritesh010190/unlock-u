@@ -14,13 +14,13 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 
 export default function UpdateProfile(props) {
     const {
-        firstName, lastName, employeeCode, emailId, designation, phoneNumber, 
+        firstName, lastName, employeeCode, emailId, designation, phoneNumber,
         deskPhone, skype, twitter, linkedIn, role, imagePath, organisationName,
         objectives, keyResults, score, employeeId,
     } = props;
     const { enqueueSnackbar } = useSnackbar();
     const [isFormSubmit, setIsFormSubmit] = useState(false);
-	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
+    const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
     const [modalOpen, setModalOpen] = useState(false);
     const initialData = {
         employeeId: 398,//employeeId,
@@ -29,69 +29,69 @@ export default function UpdateProfile(props) {
         skype: skype,
         twitter: twitter,
         linkedIn: linkedIn,
-	};
+    };
     const [formData, setFormData] = useState(initialData);
-	
 
-	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
-			setModalOpen(true);
-		} else {
-			props.setProfileOpen(false);
-		}
-    }; 
+
+    const handleDrawerConfirmation = () => {
+        if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
+            setModalOpen(true);
+        } else {
+            props.setProfileOpen(false);
+        }
+    };
 
     const handleCloseModal = (e, type) => {
-		e.preventDefault();
-		if (type === 1) {
-			props.setProfileOpen(false);
-		}
-		setModalOpen(false);
+        e.preventDefault();
+        if (type === 1) {
+            props.setProfileOpen(false);
+        }
+        setModalOpen(false);
     };
-    
+
     const checkValidation = () => {
-		return true;
+        return true;
     };
-    
+
     const submitRequest = async (e, type) => {
-		e.preventDefault();
-		setIsFormSubmit(true);
-		if (checkValidation()) {
-			props.setLoader(true);
+        e.preventDefault();
+        setIsFormSubmit(true);
+        if (checkValidation()) {
+            props.setLoader(true);
             let resp = await props.updateProfileDetail(formData);
             if (resp.data.status === 200) {
                 let data = `employeeId=${formData.employeeId}`;
                 props.getProfile(data)
-                .then((response) => {
-                    if (response && response.data && response.data.entity) {
-                        setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
-                    }
-                });
+                    .then((response) => {
+                        if (response && response.data && response.data.entity) {
+                            setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
+                        }
+                    });
                 props.setLoader(false);
                 enqueueSnackbar(`Profile updated successfully`, { variant: 'success', autoHideDuration: 5000 });
                 props.setProfileOpen(false);
-            }  else {
+            } else {
                 props.setLoader(false);
                 const responseAPI = resp.data.messageList;
                 const keys = Object.keys(responseAPI);
                 const messages = keys.map((item) => responseAPI[item]);
                 enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
             }
-		}
+        }
     };
 
     const handleChange = (e, name) => {
-		e.preventDefault();
+        e.preventDefault();
         const { target } = e;
-        
+
         setFormData({ ...formData, [name]: target.value });
-	};
-    
-	return (
+    };
+
+    return (
         <Fragment>
             <div className='update-profile-wrapper'>
                 <form className='update-profile-form'>
-                    <div className='user-info'>
+                    <div className='profile-user-info'>
                         <div className='profile-image-wrapper'>
                             <Avatar
                                 id='outImage'
@@ -99,7 +99,7 @@ export default function UpdateProfile(props) {
                                 className='profile-avatar'
                                 alt={`${firstName} ${lastName}`}
                             >
-                                {imagePath ? <img src='' className='MuiAvatar-img' /> : getUserName({firstName, lastName})}
+                                {imagePath ? <img src='' className='MuiAvatar-img' /> : getUserName({ firstName, lastName })}
                             </Avatar>
                             <div className='camera-icon'>
                                 <label for='file-input' className='upload-image-label'>
@@ -337,7 +337,7 @@ export default function UpdateProfile(props) {
                         <Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
                             {'Cancel'}
                         </Button>
-                        
+
                         {/* <Button
                             onClick={() => {
                                 changeReadOnlyMode(true);
@@ -355,13 +355,13 @@ export default function UpdateProfile(props) {
                 </form>
             </div>
             {modalOpen && (
-				<AlertDialog
-					module='profile'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalOpen}
-				/>
-			)}
+                <AlertDialog
+                    module='profile'
+                    message={'You have unsaved items. Are you sure you want cancel it?'}
+                    handleCloseModal={handleCloseModal}
+                    modalOpen={modalOpen}
+                />
+            )}
         </Fragment>
     );
 }
