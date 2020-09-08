@@ -21,18 +21,22 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 
 		const detailsData = axis.map((axis, index) => {
 			const contributor = contributors[index];
+			console.log(contributor);
 			return {
 				axis,
 				score: contributor.score,
 				contributorsCount: contributor.secondLevelContributors ? contributor.secondLevelContributors.length : 0,
 				objectiveDetails: contributor,
 				contributorsName: `${contributor.firstName} ${contributor.lastName}`,
+				imagePath: contributor.secondLevelContributors
+					? contributor.secondLevelContributors.map((item) => item.imagePath)
+					: [],
 			};
 		});
 		console.log('detailsData', detailsData, data);
 		setDetailsChartData([...detailsData, ...data]);
 	};
-
+	console.log('detailsData', data);
 	useEffect(() => {
 		getSecondLevelContributors(secondLevelContributors);
 	}, [showSecondLevelContributors]);
@@ -153,9 +157,9 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					events: {
 						click: (options) => {
 							const contributorsCount = options.point.z;
-							const contributors = options.point.objectiveDetails.contributors;
-
-							if (contributorsCount > 0) {
+							const contributors = options.point.objectiveDetails.contributors.filter((item) => item.score > 0);
+							console.log(contributors, '---');
+							if (contributorsCount > 0 && contributors.length > 0) {
 								setShowDetails(true);
 								getOKRDetails(contributors);
 							}
@@ -261,6 +265,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
 							<p class="bubble-label-2">${this.point.contributorsName}</p>
+
 							<div/>`;
 						},
 					},
