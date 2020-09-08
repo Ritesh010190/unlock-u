@@ -19,6 +19,19 @@ const WeeklyKRGrowthChart = (props) => {
 	const [apiDetails, setAPIDetails] = useState(null);
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
+
+	const getRadius = (data, item) => {
+		var lappedCount = {};
+		let radius = 5;
+		data.forEach(function (i) {
+			lappedCount[i.goalScore] = (lappedCount[i.goalScore] || 0) + 1;
+		});
+
+		lappedCount[item.goalScore] > 1 ? (radius = 6) : (radius = 4);
+
+		return radius;
+	};
+
 	useEffect(() => {
 		getWeeklyKrReportDetails();
 	}, [chartData]);
@@ -73,6 +86,7 @@ const WeeklyKRGrowthChart = (props) => {
 						marker: {
 							enabledThreshold: 0,
 							symbol: 'circle',
+							radius: getRadius(details[chartSeries[item]], targetKey[item]),
 						},
 						data: [],
 					}));
@@ -250,6 +264,14 @@ const WeeklyKRGrowthChart = (props) => {
 						},
 					},
 				},
+				// Change marker width on hover
+				// marker: {
+				// 	states: {
+				// 		hover: {
+				// 			radius: 10,
+				// 		},
+				// 	},
+				// },
 			},
 		},
 		legend: {
