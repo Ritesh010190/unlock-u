@@ -13,11 +13,13 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 	const [detailsChartData, setDetailsChartData] = useState(data || []);
 
 	const getSecondLevelContributors = (contributors) => {
-		const axis = getStatusAxis(
-			contributors.map((data) => {
-				return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
-			})
-		);
+		const axis = contributors
+			? getStatusAxis(
+					contributors.map((data) => {
+						return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
+					})
+			  )
+			: [];
 
 		const detailsData = axis.map((axis, index) => {
 			const contributor = contributors[index];
@@ -133,6 +135,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 		},
 	};
 
+	// level 1
 	const bubbleChartOptions = Object.assign(
 		{
 			series: [
@@ -167,7 +170,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					},
 					color: '#39a3fa',
 					marker: {
-						fillOpacity: 1,
+						fillOpacity: 0.5,
 						fillColor: 'white',
 						lineWidth: 2,
 						states: {
@@ -209,6 +212,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 		baseChartOptions
 	);
 
+	// level 2
 	const bubbleChartDetailsOptions = Object.assign(
 		{
 			series: [
@@ -248,14 +252,15 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					point: {
 						events: {
 							mouseOver: function (e) {
-								if (!showSecondLevelContributors) {
-									setSecondLevelContributors(e.target.secondLevelContributors);
-									setShowSecondLevelContributors(true);
-								}
+								console.log('=====<<<<<<<', e);
+								// 	if (!showSecondLevelContributors) {
+								// 		setSecondLevelContributors(e.target.secondLevelContributors);
+								// 		setShowSecondLevelContributors(true);
+								// 	}
 							},
-							mouseOut: () => {
-								setShowSecondLevelContributors(false);
-							},
+							// mouseOut: () => {
+							// 	setShowSecondLevelContributors(false);
+							// },
 						},
 					},
 					bubble: { borderWidth: 10 },
@@ -275,6 +280,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 		baseChartOptions
 	);
 
+	//  level 2 contributor
 	const a = Object.assign(
 		{
 			series: [
@@ -293,7 +299,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '40%',
+					minSize: '10%',
 					maxSize: '60%',
 
 					dataLabels: {
@@ -314,14 +320,15 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					point: {
 						events: {
 							mouseOver: function (e) {
-								if (!showSecondLevelContributors) {
-									setSecondLevelContributors(e.target.secondLevelContributors);
-									setShowSecondLevelContributors(true);
-								}
+								console.log('=====>', e);
+								// 	if (!showSecondLevelContributors) {
+								// 		setSecondLevelContributors(e.target.secondLevelContributors);
+								// 		setShowSecondLevelContributors(true);
+								// 	}
 							},
-							mouseOut: () => {
-								setShowSecondLevelContributors(false);
-							},
+							// mouseOut: () => {
+							// 	setShowSecondLevelContributors(false);
+							// },
 						},
 					},
 					bubble: { borderWidth: 10 },
