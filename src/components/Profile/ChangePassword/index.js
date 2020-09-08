@@ -1,7 +1,6 @@
 import React, { useState, Fragment } from 'react';
 import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, FormControl, FormHelperText } from '@material-ui/core';
 import { Visibility, VisibilityOff } from '@material-ui/icons';
-import './styles.scss';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 
