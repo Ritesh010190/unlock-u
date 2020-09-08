@@ -15,7 +15,8 @@ export default function UpdateProfile(props) {
 		firstName, lastName, employeeCode, emailId, designation,
 		phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
 		imagePath, department, objectives, keyResults, score,  team, employeeId,
-	} = props;
+    } = props;
+    const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
@@ -85,7 +86,8 @@ export default function UpdateProfile(props) {
                                 className='profile-avatar'
                                 alt={`${firstName} ${lastName}`}
                             >
-                                {imagePath ? <img src='' className='MuiAvatar-img' /> : getUserName({ firstName, lastName })}
+                                {imagePath ? '' : isImageUploaded ? '' : getUserName({ firstName, lastName })}
+							    {isImageUploaded && <img src='' className='MuiAvatar-img' />}
                             </Avatar>
                             <div className='camera-icon'>
                                 <label htmlFor='file-input' className='upload-image-label'>
@@ -96,16 +98,17 @@ export default function UpdateProfile(props) {
                                     accept='image/x-png,image/gif,image/jpeg'
                                     type='file'
                                     id='file-input'
-                                // onChange={(evt) => {
-                                // 	let file = document.getElementById('file-input').files[0];
-                                // 	let reader = new FileReader();
-                                // 	reader.onload = function (e) {
-                                // 		let image = document.getElementById('outImage').getElementsByTagName('img')[0];
-                                // 		image.src = e.target.result;
-                                // 		document.getElementById('outImage').appendChild(image);
-                                // 	};
-                                // 	reader.readAsDataURL(file);
-                                // }}
+                                    onChange={(evt) => {
+                                        setImageUploaded(true);
+                                        let file = document.getElementById('file-input').files[0];
+                                        let reader = new FileReader();
+                                        reader.onload = function (e) {
+                                            let image = document.getElementById('outImage').getElementsByTagName('img')[0];
+                                            image.src = e.target.result;
+                                            document.getElementById('outImage').appendChild(image);
+                                        };
+                                        reader.readAsDataURL(file);
+                                    }}
                                 ></input>
                             </div>
                         </div>
