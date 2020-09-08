@@ -137,9 +137,7 @@ const MyNode = ({
 										<IconButton
 											size='small'
 											className='add-btn2'
-											onClick={(e) =>
-												openAddKeyResult(e, true, nodeData.okr, 'assignkr', 'kr', nodeData.goalObjectiveId)
-											}
+											onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', okr.goalObjectiveId)}
 										>
 											<AddIcon />
 										</IconButton>
