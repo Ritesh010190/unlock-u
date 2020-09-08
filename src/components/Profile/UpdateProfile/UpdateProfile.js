@@ -12,10 +12,20 @@ import './styles.scss';
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
 
 const UpdateProfile = ({
-	setProfileOpen, firstName, lastName, employeeId: id,
-	emailId: email, designation, phoneNumber, deskPhone,
-	skype, twitter, linkedIn, roleName: role, imagePath, organisationName,
-	objectives, keyResults, score,
+	setProfileOpen,
+	firstName,
+	lastName,
+	employeeId: id,
+	emailId: email,
+	designation,
+	phoneNumber,
+	deskPhone,
+	skype,
+	twitter,
+	linkedIn,
+	roleName: role,
+	imagePath,
+	organisationName,
 }) => {
 	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
 	const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
@@ -66,17 +76,17 @@ const UpdateProfile = ({
 							variant='subtitle1'
 						>{`${designation} | ${organisationName}`}</Typography>
 						<div className='chip-wrapper'>
-							<Chip label={`${score}% Score`} />
-							<Chip label={`${objectives} Objectives`} />
-							<Chip label={`${keyResults} Key Results`} />
+							<Chip label='72% Score' />
+							<Chip label='5 Objectives' />
+							<Chip label='14 Key Results' />
 						</div>
 					</div>
 				</div>
 				<div className='title-wrapper'>
-					<Typography variant='h3'>
+					<Typography className='title' variant='h3'>
 						General Details
 					</Typography>
-					<Typography variant='body2'>
+					<Typography className='subtitle' variant='subtitle2'>
 						This is a prefeiled section and cannot be modified. See an error here, click here!
 					</Typography>
 				</div>
