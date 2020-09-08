@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import PropTypes from 'prop-types';
 import { IconButton, Drawer, Paper, Tab, Tabs } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
@@ -7,9 +7,12 @@ import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
 import { PROFILE_TABS_LABELS } from '../../config/constant';
 import '../../styles/profile.scss';
+import LinearLoader from '../Common/Loader';
 
-const Profile = ({ open, setProfileOpen, userData }) => {
-	const [value, setValue] = React.useState(0);
+export default function Profile(props) {
+	const { open, setProfileOpen, userData } = props;
+	const [value, setValue] = useState(0);
+	const [loader, setLoader] = useState(false);
 
 	const profileDetail = JSON.parse(getLocalStorageItem('profileDetail'));
 	return (
@@ -17,6 +20,9 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 			<IconButton className='drawer-close-btn' onClick={() => setProfileOpen(false)}>
 				<RightArrowIcon />
 			</IconButton>
+
+			{loader && <LinearLoader />}
+
 			<div className='okr-drawer-area'>
 				<div className='drawer-head'>
 					<Tabs
@@ -36,10 +42,10 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
 							{value === 0 ? (
-								<UpdateProfile {...profileDetail} setProfileOpen={setProfileOpen} userData={userData} />
+								<UpdateProfile {...props} {...profileDetail} setProfileOpen={setProfileOpen} userData={userData} setLoader={setLoader} />
 							) : (
-									<ChangePassword setProfileOpen={setProfileOpen} />
-								)}
+                                <ChangePassword {...props} setProfileOpen={setProfileOpen} setLoader={setLoader} />
+                            )}
 						</div>
 					</div>
 				</div>
@@ -47,10 +53,3 @@ const Profile = ({ open, setProfileOpen, userData }) => {
 		</Drawer>
 	);
 };
-
-Profile.propTypes = {
-	open: PropTypes.bool.isRequired,
-	setProfileOpen: PropTypes.func.isRequired,
-};
-
-export default Profile;

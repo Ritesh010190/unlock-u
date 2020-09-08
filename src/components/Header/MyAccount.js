@@ -28,7 +28,7 @@ export default function MyAccount(props) {
 
 	useEffect(() =>{
 		let data = `employeeId=${userDetail.employeeId}`;
-		props.getProfileAction(data)
+		props.getProfile(data)
 			.then((response) => {
 				if (response && response.data && response.data.entity) {
 					setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
@@ -111,7 +111,7 @@ export default function MyAccount(props) {
 				)}
 			</Popper>
 			
-			{profileOpen && <Profile setProfileOpen={setProfileOpen} open={profileOpen} />}
+			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
 		</div>
 	);
 }
