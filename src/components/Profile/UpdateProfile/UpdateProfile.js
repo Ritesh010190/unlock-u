@@ -23,7 +23,7 @@ const UpdateProfile = ({
 	return (
 		<div className='update-profile-wrapper'>
 			<form className='update-profile-form'>
-				<div className='user-info'>
+				<div className='profile-user-info'>
 					<div className='profile-image-wrapper'>
 						<Avatar
 							id='outImage'
