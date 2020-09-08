@@ -1,5 +1,4 @@
 import React, { useState, Fragment } from 'react';
-import PropTypes from 'prop-types';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
@@ -20,7 +19,6 @@ export default function UpdateProfile(props) {
         objectives, keyResults, score, employeeId,
     } = props;
     const { enqueueSnackbar } = useSnackbar();
-	const [loader, setLoader] = useState(false);
     const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
     const [modalOpen, setModalOpen] = useState(false);
@@ -59,7 +57,7 @@ export default function UpdateProfile(props) {
 		e.preventDefault();
 		setIsFormSubmit(true);
 		if (checkValidation()) {
-			setLoader(true);
+			props.setLoader(true);
             let resp = await props.updateProfileDetail(formData);
             if (resp.data.status === 200) {
                 let data = `employeeId=${formData.employeeId}`;
@@ -69,11 +67,11 @@ export default function UpdateProfile(props) {
                         setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
                     }
                 });
-                setLoader(false);
+                props.setLoader(false);
                 enqueueSnackbar(`Profile updated successfully`, { variant: 'success', autoHideDuration: 5000 });
                 props.setProfileOpen(false);
             }  else {
-                setLoader(false);
+                props.setLoader(false);
                 const responseAPI = resp.data.messageList;
                 const keys = Object.keys(responseAPI);
                 const messages = keys.map((item) => responseAPI[item]);

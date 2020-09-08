@@ -42,9 +42,9 @@ export default function Profile(props) {
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-drawer-form-area'>
 							{value === 0 ? (
-								<UpdateProfile {...props} {...profileDetail} setProfileOpen={setProfileOpen} userData={userData} />
+								<UpdateProfile {...props} {...profileDetail} setProfileOpen={setProfileOpen} userData={userData} setLoader={setLoader} />
 							) : (
-                                <ChangePassword {...props} setProfileOpen={setProfileOpen} />
+                                <ChangePassword {...props} setProfileOpen={setProfileOpen} setLoader={setLoader} />
                             )}
 						</div>
 					</div>
