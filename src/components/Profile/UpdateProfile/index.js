@@ -6,7 +6,6 @@ import { SkypeIcon } from '../../../config/svg/SkypeIcon';
 import { LinkedInIcon } from '../../../config/svg/LinkedInIcon';
 import { Pencil } from '../../../config/svg/Pencil';
 import Camera from '../../../images/camera.svg';
-import './styles.scss';
 import { getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
@@ -26,10 +25,11 @@ export default function UpdateProfile(props) {
 		linkedIn,
 		role,
 		imagePath,
-		organisationName,
+		department,
 		objectives,
 		keyResults,
-		score,
+        score,
+        team,
 		employeeId,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
@@ -122,16 +122,16 @@ export default function UpdateProfile(props) {
 									accept='image/x-png,image/gif,image/jpeg'
 									type='file'
 									id='file-input'
-									onChange={(evt) => {
-										let file = document.getElementById('file-input').files[0];
-										let reader = new FileReader();
-										reader.onload = function (e) {
-											let image = document.getElementById('outImage').getElementsByTagName('img')[0];
-											image.src = e.target.result;
-											document.getElementById('outImage').appendChild(image);
-										};
-										reader.readAsDataURL(file);
-									}}
+									// onChange={(evt) => {
+									// 	let file = document.getElementById('file-input').files[0];
+									// 	let reader = new FileReader();
+									// 	reader.onload = function (e) {
+									// 		let image = document.getElementById('outImage').getElementsByTagName('img')[0];
+									// 		image.src = e.target.result;
+									// 		document.getElementById('outImage').appendChild(image);
+									// 	};
+									// 	reader.readAsDataURL(file);
+									// }}
 								></input>
 							</div>
 						</div>
@@ -142,7 +142,7 @@ export default function UpdateProfile(props) {
 							<Typography
 								className='user-role-subtitle'
 								variant='subtitle1'
-							>{`${designation} | ${organisationName}`}</Typography>
+							>{`${designation} | ${department} | ${team}`}</Typography>
 							<div className='chip-wrapper'>
 								<Chip label={`${score}% Score`} />
 								<Chip label={`${objectives} Objectives`} />
@@ -152,31 +152,21 @@ export default function UpdateProfile(props) {
 					</div>
 					<div className='title-wrapper'>
 						<Typography variant='h3'>General Details</Typography>
-						<Typography variant='body2'>
+						{/* <Typography variant='body2'>
 							This is a prefeiled section and cannot be modified. See an error here, click here!
-						</Typography>
+						</Typography> */}
 					</div>
 					<div className='update-profile-details'>
 						<div className='input-wrapper'>
 							<TextField
+                                disabled={true}
 								fullWidth={true}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									readOnly: true,
-								}}
 								label='First Name'
 								defaultValue={firstName}
 							/>
 							<TextField
 								fullWidth={true}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									readOnly: true,
-								}}
+								disabled={true}
 								label='Last Name'
 								defaultValue={lastName}
 							/>
@@ -184,23 +174,13 @@ export default function UpdateProfile(props) {
 						<div className='input-wrapper'>
 							<TextField
 								fullWidth={true}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									readOnly: true,
-								}}
+								disabled={true}
 								label='Employee ID'
 								defaultValue={employeeCode}
 							/>
 							<TextField
 								fullWidth={true}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									readOnly: true,
-								}}
+								disabled={true}
 								label='Email'
 								defaultValue={emailId}
 							/>
@@ -208,23 +188,13 @@ export default function UpdateProfile(props) {
 						<div className='input-wrapper'>
 							<TextField
 								fullWidth={true}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									readOnly: true,
-								}}
+								disabled={true}
 								label='Designation'
 								defaultValue={designation}
 							/>
 							<TextField
 								fullWidth={true}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								InputProps={{
-									readOnly: true,
-								}}
+								disabled={true}
 								label='Role'
 								defaultValue={role}
 							/>
@@ -234,17 +204,17 @@ export default function UpdateProfile(props) {
 						<Typography className='title' variant='h3'>
 							Contact Details
 						</Typography>
-						{isReadOnlyMode && (
+						{/* {isReadOnlyMode && ( */}
 							<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
 								<Pencil />
 								<span className='underlined-text'>Edit Deatils</span>
 							</div>
-						)}
+						{/* )} */}
 					</div>
 					<div className='update-profile-details'>
 						<div className='input-wrapper'>
 							<TextField
-								type='number'
+								type='text'
 								fullWidth={true}
 								InputLabelProps={{
 									shrink: true,
@@ -257,7 +227,7 @@ export default function UpdateProfile(props) {
 								onChange={(e) => handleChange(e, 'phoneNumber')}
 							/>
 							<TextField
-								type='number'
+								type='text'
 								fullWidth={true}
 								InputLabelProps={{
 									shrink: true,
@@ -343,20 +313,6 @@ export default function UpdateProfile(props) {
 						<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
 							{'Cancel'}
 						</Button>
-
-						{/* <Button
-                            onClick={() => {
-                                changeReadOnlyMode(true);
-                                setProfileOpen(false);
-                            }}
-                            className='submitBtn btn1'
-                            color='primary'
-                        >
-                            {'Save & Exit'}
-                        </Button>
-                        <button type='reset' className='underlined-button'>
-                            {'Cancel'}
-                        </button> */}
 					</div>
 				</form>
 			</div>
