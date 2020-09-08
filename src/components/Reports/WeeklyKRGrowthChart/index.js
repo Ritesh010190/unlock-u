@@ -234,7 +234,6 @@ const WeeklyKRGrowthChart = (props) => {
 			min: 0,
 			showFirstLabel: false,
 			showLastLabel: false,
-			showEmpty: false,
 		},
 		tooltip: {
 			enabled: false,
