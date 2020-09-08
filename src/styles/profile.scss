@@ -68,6 +68,9 @@
 .title-wrapper {
     width: 100%;
     margin-top: 30px;
+    h3{
+        font-weight: 400;
+    }
 }
     .update-profile-details {
         display: flex;
@@ -117,10 +120,13 @@
         .edit-details-wrapper {
             display: flex;
             align-items: center;
-            cursor: pointer;
-            color: $color1;
+            cursor: pointer;            
             svg{
                 margin-right: 0.25em;
+            }
+            span{
+                color: $color1;
+                text-decoration: underline;
             }            
         }
     }
