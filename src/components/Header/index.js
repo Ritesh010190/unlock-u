@@ -17,6 +17,7 @@ import { HOME, ORGANIZATIONS } from '../../config/app-url';
 export default function Header(props) {
 	const { loaderStatus, listOkrResult } = props;
 	const history = useHistory();
+	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const token = localStorage.getItem('tokenId');
 	const [open, setOpen] = useState(false);
@@ -79,7 +80,13 @@ export default function Header(props) {
 					<div className='header-right'>
 						<TenureNavigation {...props} />
 						<Notification {...props} />
-						<MyAccount {...props} switchUser={props.switchUser} loginAs={props.loginAs} />
+						<MyAccount
+							{...props}
+							profileOpen={profileOpen}
+							setProfileOpen={setProfileOpen}
+							switchUser={props.switchUser}
+							loginAs={props.loginAs}
+						/>
 					</div>
 				</Toolbar>
 				{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}

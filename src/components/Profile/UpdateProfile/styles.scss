@@ -1,0 +1,182 @@
+@import '../../../styles/base.scss';
+@import '../styles.scss';
+
+// .update-profile-wrapper {
+//     display: flex;
+//     flex-direction: column;
+
+//     .update-profile-details {
+//         display: flex;
+//         flex-wrap: wrap;
+//         flex-direction: column;
+//         margin: 20px 0 20px 0;
+
+//         .one-description-input {
+//             width: 47%;
+//         }
+
+//         .input-wrapper {
+//             display: flex;
+//             flex-direction: row;
+//         }
+
+//         .MuiInputBase-root {
+//             padding: 2px 10px;
+//         }
+
+//         div .MuiTextField-root:first-child {
+//             margin: 20px 50px 20px 0;
+//         }
+
+//         .MuiTextField-root { // text input
+//             margin: 20px 0 20px 0;
+        
+//             .MuiInput-underline:before {
+//                 border-bottom: 1px solid $color8;
+//             }
+
+//             .MuiInput-underline:after { // input underline when it focused
+//                 border-bottom: 1px solid $color1;
+//             }
+//         }
+
+//         .MuiInputLabel-root.Mui-focused { // input label
+//             color: $color1;
+//         }
+//     }
+
+//     .profile-avatar {
+//         width: 100px;
+//         height: 100px;
+//     }
+
+//     .user-info {
+//         display: flex;
+//         flex-direction: row;
+//     }
+
+//     .user-description {
+//         margin-left: 20px;
+//         display: flex;
+//         flex-direction: column;
+//         justify-content: space-around;    
+//     }
+
+//     .user-role-subtitle {
+//         font-weight: 300;
+//         font-size: 14px;
+//     }
+
+//     .chip-wrapper {
+//         .MuiChip-root {
+//             background: rgba(243, 243, 243, 0.6);
+//         }
+
+//         :first-child { 
+//             margin-right: 5px;
+//         }
+
+//         :last-child {
+//             margin-left: 5px;
+//         }
+//     }
+
+//     .update-profile-form {
+//         height: 100%;
+//         display: flex;
+//         flex-direction: column;
+//         justify-content: space-evenly;
+//     }
+// }
+
+// .underlined-text {
+//     cursor: pointer;
+//     text-decoration: underline $color1;
+//     color: $color1;
+// }
+
+// .details-wrapper {
+//     width: 100%;
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+// }
+
+// .edit-details-wrapper {
+//     display: flex;
+//     align-items: center;
+// }
+
+// .profile-image-wrapper {
+//     position: relative;
+// }
+
+// .camera-icon {
+//     position: absolute;
+//     left: 60px;
+//     width: 52px;
+//     top: 60px;
+//     height: 50px;
+// }
+  
+// .upload-image-file-input {
+//     display: none;
+// }
+
+// // mobile version of the design
+// @media only screen and (max-width: 600px) {
+//     .update-profile-wrapper {
+//         display: flex;
+//         flex-direction: column;
+
+//         .one-description-input {
+//             width: 100%;
+//         }
+
+//         .update-profile-details {
+//             .input-wrapper {
+//                 margin-bottom: 20px;
+//                 display: flex;
+//                 flex-direction: column;
+//             }
+
+//             .one-description-input {
+//                 width: 100%;
+//             }
+//         }
+
+//         .edit-details-wrapper {
+//             margin-right: 0;
+//         }
+    
+//         .profile-avatar {
+//             width: 90px;
+//             height: 90px;
+//         }
+        
+//         .title {
+//             font-weight: 400;
+//         }
+
+//         .subtitle {
+//             display: none;
+//         }
+
+//         .camera-icon {
+//             left: 60px;
+//             top: 60px;
+//             width: 40px;
+//             height: 40px;
+//         }
+
+//         .MuiInputBase-root {
+//             padding: 2px 10px;
+//         }
+
+//         div .MuiTextField-root:first-child {
+//             margin: 20px 0;
+//         }
+        
+        
+//     }
+// }

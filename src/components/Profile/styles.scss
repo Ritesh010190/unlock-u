@@ -1,0 +1,93 @@
+@import '../../styles/base.scss';
+
+// .drawer-tabs {
+//     float: left;
+//     padding-left: 15%;
+
+//     .MuiTab-textColorPrimary.Mui-selected {
+//         color: $color1;
+//         text-transform: none;
+//     }
+
+//     .MuiTab-textColorPrimary {
+//         color: #292929;
+//     }
+
+//     .MuiTab-root {
+//         text-transform: none;
+//     }
+
+//     .reset-button {
+//         margin-left: 20px;
+//     }
+// }
+
+// .okr-drawer {
+//     z-index: 10000!important;
+// }
+
+// .drawer-content.MuiPaper-root {
+//     height: 100%;
+//     padding: 20px 15%;
+//     background-image: url(/static/media/feedback-bg1.69a72384.svg);
+//     background-repeat: no-repeat;
+//     background-position: bottom;
+// }
+
+// .title {
+//     font-weight: 400;
+// }
+
+// .subtitle {
+//     font-weight: normal;
+//     font-style: italic;
+// }
+
+// .underlined-button {
+//     background-color: transparent;
+//     border: none;
+//     text-decoration: underline $color1;
+//     color: $color1;
+//     margin-left: 20px;
+// }
+
+// // mobile version of the design
+// @media only screen and (max-width: 600px) {
+//     .okr-drawer .MuiDrawer-paper {
+//         width: 100%;
+//     }
+
+//     .title {
+//         font-size: 15px;
+//     }
+
+//     .subtitle {
+//         font-size: 12px;
+//     }
+
+//     .MuiButtonBase-root.profile-close-button {
+//         top: 2.5%;
+//         left: 90%;
+//     }
+
+//     .drawer-content.MuiPaper-root {
+//         overflow: auto;
+//         padding: 20px 10%;
+//         position: relative;
+//     }
+    
+//     .MuiChip-label {
+//         font-size: 12px;
+//     }
+// }
+
+// input::-webkit-outer-spin-button,
+// input::-webkit-inner-spin-button {
+//   -webkit-appearance: none;
+//   margin: 0;
+// }
+
+// /* Firefox */
+// input[type=number] {
+//   -moz-appearance: textfield;
+// }

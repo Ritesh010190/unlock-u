@@ -87,10 +87,10 @@ export default function Login(props) {
 
 	useEffect(() => {
 		if (props.signInStatus === 200) {
-			localStorage.setItem('signInStatus', props.signInStatus);
-			localStorage.setItem('userDetail', JSON.stringify(props.entity));
-			localStorage.setItem('tokenId', JSON.stringify(props.entity.tokenId));
-			localStorage.setItem('isAbleToDesign', false);
+			setLocalStorageItem('signInStatus', props.signInStatus);
+			setLocalStorageItem('userDetail', JSON.stringify(props.entity));
+			setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
+			setLocalStorageItem('isAbleToDesign', false);
 
 			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');

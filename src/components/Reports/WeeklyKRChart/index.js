@@ -76,6 +76,8 @@ const WeeklyKRChart = (props) => {
 			},
 			lineWidth: 1,
 			minTickInterval: 2,
+			minorTickInterval: 'auto',
+			minorGridLineDashStyle: 'dash',
 		},
 		legend: {
 			enabled: false,
@@ -93,10 +95,18 @@ const WeeklyKRChart = (props) => {
 						},
 					},
 				},
+				states: {
+					hover: {
+						borderColor: 'rgba(57, 163, 250, 0.2)',
+						borderWidth: '8px',
+						borderRadius: '3px 3px 0px 0px',
+					},
+				},
 			},
 			column: {
 				pointPadding: 0.2,
 				borderWidth: 0,
+				borderRadius: '3px 3px 0px 0px',
 			},
 		},
 		series: [
@@ -108,13 +118,20 @@ const WeeklyKRChart = (props) => {
 						x1: 0,
 						x2: 0,
 						y1: 0,
-						y2: 1,
+						y2: '100%',
 					},
 					stops: [
-						[0, '#1D6CB5'],
-						[1, '#39A3FA'],
-						[2, '#39A3FA'],
+						['0%', '#1D6CB5'],
+						['63.54%', '#39A3FA'],
+						['100%', '#39A3FA'],
 					],
+				},
+				states: {
+					hover: {
+						borderColor: 'rgba(57, 163, 250, 0.2)',
+						borderWidth: '8px',
+						borderRadius: '3px 3px 0px 0px',
+					},
 				},
 			},
 		],
@@ -126,7 +143,17 @@ const WeeklyKRChart = (props) => {
 			<HighchartsReact highcharts={Highcharts} options={basicColumnChartData} />
 			{memberDetails && (
 				<KRContributor
-					contributorList={memberDetails.keyContributorsResponses}
+					contributorList={[
+						{
+							firstName: memberDetails?.firstName,
+							lastName: memberDetails?.lastName,
+							krUpdates: memberDetails?.userKrUpdate,
+							imagePath: memberDetails?.imagePath,
+							score: memberDetails?.score,
+							owner: true,
+						},
+						...memberDetails.keyContributorsResponses,
+					]}
 					anchorEl={anchorEl}
 					onContributorNameClick={onContributorNameClick}
 					handleClose={handleClose}

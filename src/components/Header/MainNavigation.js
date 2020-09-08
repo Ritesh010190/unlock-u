@@ -55,7 +55,7 @@ export default function MainNavigation(props) {
 				</MenuItem>
 			)}
 			<MenuItem className={currentRoute === INSIGHT ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, INSIGHT)}>
-				<Link>Insight</Link>
+				<Link>Insights</Link>
 			</MenuItem>
 		</MenuList>
 	);
