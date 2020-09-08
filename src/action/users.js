@@ -182,31 +182,31 @@ export const getDesignation = (data) => {
 	};
 };
 
-export const getProfileAction = (data) => {
+export const getProfile = (data) => {
 	return () => {
 		return getProfileAPI(data);
 	};
 };
 
-export const updateProfileAction = (data) => {
+export const updateProfileDetail = (data) => {
 	return () => {
 		return updateProfileAPI(data);
 	};
 };
 
-export const updateProfilePicAction = (data) => {
+export const updateProfilePic = (data) => {
 	return () => {
 		return updateProfilePicAPI(data);
 	};
 };
 
-export const updateProfilePasswordAction = (data) => {
+export const updateProfilePassword = (data) => {
 	return () => {
 		return updateProfilePasswordAPI(data);
 	};
 };
 
-export const deleteProfilePicAction = (data) => {
+export const deleteProfilePic = (data) => {
 	return () => {
 		return deleteProfilePicAPI(data);
 	};
