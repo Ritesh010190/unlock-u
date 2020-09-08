@@ -89,6 +89,10 @@ export default function ChangePassword(props) {
                 props.setLoader(false);
                 enqueueSnackbar(`Password updated successfully`, { variant: 'success', autoHideDuration: 5000 });
                 props.setProfileOpen(false);
+                /*=== Logout User =====*/
+                props.logoutAction();
+                localStorage.clear();
+                window.location.reload();
             } else {
                 props.setLoader(false);
                 const responseAPI = resp.data.messageList;
