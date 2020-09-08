@@ -26,7 +26,7 @@ export default function ChangePassword(props) {
 
     const handleDrawerConfirmation = () => {
         if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
-            setModalOpen(true);
+            props.setModalProps({ open: true, type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?', module: 'profile' });
         } else {
             props.setProfileOpen(false);
         }
@@ -35,13 +35,14 @@ export default function ChangePassword(props) {
     const handleCloseModal = (e, type) => {
         e.preventDefault();
         if (type === 1) {
-            props.setProfileOpen(false);
+            submitRequest(e, 2);
         }
         setModalOpen(false);
     };
 
     const handleChange = (event, prop) => {
         const value = event.target.value;
+        props.setFormDataUpdated(true);
         if (prop === 'oldPassword') {
             setFormData({
                 ...formData,
@@ -88,6 +89,10 @@ export default function ChangePassword(props) {
                 props.setLoader(false);
                 enqueueSnackbar(`Password updated successfully`, { variant: 'success', autoHideDuration: 5000 });
                 props.setProfileOpen(false);
+                /*=== Logout User =====*/
+                props.logoutAction();
+                localStorage.clear();
+                window.location.reload();
             } else {
                 props.setLoader(false);
                 const responseAPI = resp.data.messageList;
@@ -111,7 +116,6 @@ export default function ChangePassword(props) {
                         </Typography>
                     </div>
                     <div className='input-group-wrapper'>
-                        {/* <FormControl style={{ width: '100%' }}> */}
                         <InputLabel htmlFor='profile-oldpassword'>Old Password</InputLabel>
                         <Input
                             className={formData.newPassword === formData.oldPassword && formData.oldPassword ? 'valid' : formData.oldPassword ? 'invalid' : ''}
@@ -131,9 +135,7 @@ export default function ChangePassword(props) {
                                 </InputAdornment>
                             }
                         />
-                        {/* </FormControl> */}
 
-                        {/* <FormControl style={{ width: '100%' }}> */}
                         <InputLabel htmlFor='profile-newpassword'>New Password</InputLabel>
                         <Input
                             fullWidth={true}
@@ -155,9 +157,7 @@ export default function ChangePassword(props) {
                         {isFormSubmit && !formData.isNewPasswordValid && (
                             <FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
                         )}
-                        {/* </FormControl> */}
 
-                        {/* <FormControl style={{ width: '100%' }}> */}
                         <InputLabel htmlFor='profile-confirmpassword'>Confirm Password</InputLabel>
                         <Input
                             className={
@@ -195,7 +195,7 @@ export default function ChangePassword(props) {
                             <Button
                                 className='submitBtn btn1'
                                 color='primary'
-                                onClick={(e) => submitRequest(e, 2)}
+                                onClick={() => setModalOpen(true)}
                             >
                                 {'Save & Exit'}
                             </Button>
@@ -207,9 +207,9 @@ export default function ChangePassword(props) {
                 </form>
             </div>
             {modalOpen && (
-                <AlertDialog
-                    module='profile'
-                    message={'You have unsaved items. Are you sure you want cancel it?'}
+                <AlertDialog 
+                    module='changePassword'
+                    message={'Upon updating your current password, you will be logged out of the application and will be re-directed to the login page. Would you like to proceed?'}
                     handleCloseModal={handleCloseModal}
                     modalOpen={modalOpen}
                 />
