@@ -31,17 +31,17 @@ export default function AlertDialog(props) {
 				{!isCancel ? (
 					<Fragment>
 						<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
-							Yes
+							{module === 'changePassword' ? `Proceed` : `Yes`}
 						</Button>
 						<Button className='cancel-btn btn2' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-							No
+							{module === 'changePassword' ? `Cancel` : `No`}
 						</Button>
 					</Fragment>
 				) : (
-						<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-							Ok
-						</Button>
-					)}
+					<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+						Ok
+					</Button>
+				)}
 			</DialogActions>
 		</Dialog>
 	);

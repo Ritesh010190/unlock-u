@@ -8,34 +8,17 @@ import { Pencil } from '../../../config/svg/Pencil';
 import Camera from '../../../images/camera.svg';
 import { getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
-import AlertDialog from '../../Common/Dialog';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
 export default function UpdateProfile(props) {
 	const {
-		firstName,
-		lastName,
-		employeeCode,
-		emailId,
-		designation,
-		phoneNumber,
-		deskPhone,
-		skype,
-		twitter,
-		linkedIn,
-		role,
-		imagePath,
-		department,
-		objectives,
-		keyResults,
-        score,
-        team,
-		employeeId,
+		firstName, lastName, employeeCode, emailId, designation,
+		phoneNumber, deskPhone, skype, twitter, linkedIn, role,
+		imagePath, department, objectives, keyResults, score,  team, employeeId,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
-	const [modalOpen, setModalOpen] = useState(false);
 	const initialData = {
 		employeeId: 398, //employeeId,
 		phoneNumber: phoneNumber,
@@ -48,22 +31,14 @@ export default function UpdateProfile(props) {
 
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
-			setModalOpen(true);
+			props.setModalProps({ open: true, type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?', module: 'profile' });
 		} else {
 			props.setProfileOpen(false);
 		}
-	};
-
-	const handleCloseModal = (e, type) => {
-		e.preventDefault();
-		if (type === 1) {
-			props.setProfileOpen(false);
-		}
-		setModalOpen(false);
-	};
-
+    };
+    
 	const checkValidation = () => {
-		return true;
+        return true;
 	};
 
 	const submitRequest = async (e, type) => {
@@ -96,6 +71,7 @@ export default function UpdateProfile(props) {
 		e.preventDefault();
 		const { target } = e;
 
+        props.setFormDataUpdated(true);
 		setFormData({ ...formData, [name]: target.value });
 	};
 
@@ -316,14 +292,6 @@ export default function UpdateProfile(props) {
 					</div>
 				</form>
 			</div>
-			{modalOpen && (
-				<AlertDialog
-					module='profile'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalOpen}
-				/>
-			)}
 		</Fragment>
 	);
 }
