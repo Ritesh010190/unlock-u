@@ -20,11 +20,11 @@ export default function UpdateProfile(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
 	const initialData = {
-		phoneNumber: "string",
-		deskPhoneNumber: "string",
-		skypeUrl: "string",
-		twitterUrl: "string",
-		linkedInUrl: "string"
+		phoneNumber: phoneNumber,
+		deskPhoneNumber: deskPhoneNumber,
+		skypeUrl: skypeUrl,
+		twitterUrl: twitterUrl,
+		linkedInUrl: linkedInUrl
 	};
 	const [formData, setFormData] = useState(initialData);
 
