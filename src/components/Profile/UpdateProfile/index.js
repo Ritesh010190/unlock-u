@@ -149,72 +149,42 @@ export default function UpdateProfile(props) {
                     <div className='update-profile-details'>
                         <div className='input-wrapper'>
                             <TextField
+                                disabled={true}
                                 fullWidth={true}
-                                InputLabelProps={{
-                                    shrink: true,
-                                }}
-                                InputProps={{
-                                    readOnly: true,
-                                }}
                                 label='First Name'
                                 defaultValue={firstName}
                             />
                             <TextField
+                                disabled={true}
                                 fullWidth={true}
-                                InputLabelProps={{
-                                    shrink: true,
-                                }}
-                                InputProps={{
-                                    readOnly: true,
-                                }}
                                 label='Last Name'
                                 defaultValue={lastName}
                             />
                         </div>
                         <div className='input-wrapper'>
                             <TextField
+                                disabled={true}
                                 fullWidth={true}
-                                InputLabelProps={{
-                                    shrink: true,
-                                }}
-                                InputProps={{
-                                    readOnly: true,
-                                }}
                                 label='Employee ID'
                                 defaultValue={employeeCode}
                             />
                             <TextField
+                                disabled={true}
                                 fullWidth={true}
-                                InputLabelProps={{
-                                    shrink: true,
-                                }}
-                                InputProps={{
-                                    readOnly: true,
-                                }}
                                 label='Email'
                                 defaultValue={emailId}
                             />
                         </div>
                         <div className='input-wrapper'>
                             <TextField
+                                disabled={true}
                                 fullWidth={true}
-                                InputLabelProps={{
-                                    shrink: true,
-                                }}
-                                InputProps={{
-                                    readOnly: true,
-                                }}
                                 label='Designation'
                                 defaultValue={designation}
                             />
                             <TextField
+                                disabled={true}
                                 fullWidth={true}
-                                InputLabelProps={{
-                                    shrink: true,
-                                }}
-                                InputProps={{
-                                    readOnly: true,
-                                }}
                                 label='Role'
                                 defaultValue={role}
                             />
@@ -224,12 +194,12 @@ export default function UpdateProfile(props) {
                         <Typography className='title' variant='h3'>
                             Contact Details
                         </Typography>
-                        {isReadOnlyMode &&
+                        {/* {isReadOnlyMode && */}
                             <div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
                                 <Pencil />
                                 <span className='underlined-text'>Edit Deatils</span>
                             </div>
-                        }
+                        {/* } */}
                     </div>
                     <div className='update-profile-details'>
                         <div className='input-wrapper'>
