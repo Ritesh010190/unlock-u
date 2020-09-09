@@ -3,7 +3,7 @@ import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 import HC_more from 'highcharts/highcharts-more';
 import { getStatusAxis } from './OKRChart';
-import { getOkrProgressDetails } from '../../../config/utils';
+import { getOkrProgressDetails, getUserName } from '../../../config/utils';
 
 HC_more(Highcharts);
 
@@ -16,47 +16,14 @@ const BubbleChart = ({
 	storeDataBeforeHover,
 	contributorDetail,
 }) => {
-	const [secondLevelContributors, setSecondLevelContributors] = useState([]);
 	const [showSecondLevelContributors, setShowSecondLevelContributors] = useState(false);
-	const [detailsChartData, setDetailsChartData] = useState(data || []);
 
-	const getSecondLevelContributors = (contributors) => {
-		const axis = contributors
-			? getStatusAxis(
-					contributors.map((data) => {
-						return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
-					})
-			  )
-			: [];
-
-		const detailsData = axis.map((axis, index) => {
-			const contributor = contributors[index];
-			console.log(contributor);
-			return {
-				axis,
-				score: contributor.score,
-				contributorsCount: contributor.secondLevelContributors ? contributor.secondLevelContributors.length : 0,
-				objectiveDetails: contributor,
-				contributorsName: `${contributor.firstName} ${contributor.lastName}`,
-				imagePath: contributor.secondLevelContributors
-					? contributor.secondLevelContributors.map((item) => item.imagePath)
-					: [],
-			};
-		});
-		console.log('detailsData', detailsData, data);
-		setDetailsChartData([...detailsData, ...data]);
-	};
 	console.log('detailsData', data);
 	useEffect(() => {
 		if (showSecondLevelContributors === false) {
 			getOKRDetails(contributorDetail);
 		}
-		getSecondLevelContributors(secondLevelContributors);
 	}, [showSecondLevelContributors]);
-
-	useEffect(() => {
-		console.log('changes: ', detailsChartData);
-	}, [detailsChartData]);
 
 	const baseChartOptions = {
 		chart: {
@@ -108,7 +75,9 @@ const BubbleChart = ({
 		},
 
 		yAxis: {
-			max: 110,
+			startOnTick: false,
+			endOnTick: false,
+			max: 120,
 			min: 0,
 			title: {
 				enabled: false,
@@ -173,7 +142,6 @@ const BubbleChart = ({
 						click: (options) => {
 							const contributorsCount = options.point.z;
 							const contributors = options.point.objectiveDetails.contributors.filter((item) => item.score > 0);
-							console.log(contributors, '---');
 							if (contributorsCount > 0 && contributors.length > 0) {
 								setShowDetails(true);
 								storeDataBeforeHover(contributors);
@@ -236,7 +204,7 @@ const BubbleChart = ({
 						...data.map((bubble) => ({
 							x: bubble.axis,
 							y: bubble.score,
-							z: bubble.contributorsCount,
+							z: bubble.contributorsCount ? bubble.contributorsCount : bubble.score,
 							objectiveDetails: bubble.objectiveDetails,
 							contributorsName: bubble.contributorsName,
 							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
@@ -268,8 +236,11 @@ const BubbleChart = ({
 						events: {
 							mouseOver: function (e) {
 								e.preventDefault();
-								console.log('=====in', e.target.secondLevelContributors, e.target.objectiveDetails);
-								if (e.target.secondLevelContributors && e.target.objectiveDetails) {
+								if (
+									e.target.secondLevelContributors &&
+									e.target.secondLevelContributors.length > 0 &&
+									e.target.objectiveDetails
+								) {
 									const secondLevel = e.target.secondLevelContributors.filter((item) => item.score > 0);
 									const contributorData = [...secondLevel, e.target.objectiveDetails];
 									getOKRDetails([...contributorData]);
@@ -286,13 +257,22 @@ const BubbleChart = ({
 					dataLabels: {
 						enabled: true,
 						formatter: function () {
+							const secContributor = this.point.secondLevelContributors;
 							let img = '';
-							for (let i = 0; i <= 10; i++) {
-								img = img + `<img src="https://www.highcharts.com/samples/graphics/sun.png"></img>`;
+							if (secContributor && secContributor.length > 0) {
+								for (let i = 0; i <= secContributor.length; i++) {
+									if (secContributor[i]) {
+										if (secContributor[i].imagePath) {
+											img = img + `<img class='avatar-chart' src=${secContributor[i].imagePath}></img>`;
+										} else {
+											img = img + `<div class='avatar-chart'>${getUserName(secContributor[i])}</img>`;
+										}
+									}
+								}
 							}
-							return `<div class="bubble-wrapper">
+							return `<div>${img}</div><div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
-							<p class="bubble-label-2">${this.point.contributorsName}</p>${img}<div/>`;
+							<p class="bubble-label-2">${this.point.contributorsName}</p><div/>`;
 						},
 					},
 				},
@@ -301,59 +281,17 @@ const BubbleChart = ({
 		baseChartOptions
 	);
 
-	//  level 2 contributor
-	const a = Object.assign(
-		{
-			series: [
-				{
-					data: [
-						...detailsChartData.map((bubble) => ({
-							x: bubble.axis,
-							y: bubble.score,
-							z: bubble.contributorsCount,
-							objectiveDetails: bubble,
-							contributorsName: bubble.contributorsName,
-							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
-						})),
-					],
-				},
-			],
-			plotOptions: {
-				bubble: {
-					minSize: '20%',
-					maxSize: '60%',
-
-					dataLabels: {
-						color: 'white',
-					},
-					color: 'white',
-					marker: {
-						fillColor: '#39a3fa',
-						lineWidth: 2,
-					},
-				},
-				series: {
-					bubble: { borderWidth: 10 },
-					dataLabels: {
-						enabled: true,
-						formatter: function () {
-							return `<div class="bubble-wrapper">
-						<p class="bubble-label-1">${this.point.y}%</p>
-						<p class="bubble-label-2">${this.point.contributorsName}</p>
-						<div/>`;
-						},
-					},
-				},
-			},
-		},
-		baseChartOptions
-	);
-	console.log(showSecondLevelContributors);
 	return (
 		<div>
 			<HighchartsReact
 				highcharts={Highcharts}
-				options={showSecondLevelContributors ? a : showDetails ? bubbleChartDetailsOptions : bubbleChartOptions}
+				options={
+					showSecondLevelContributors
+						? bubbleChartDetailsOptions
+						: showDetails
+						? bubbleChartDetailsOptions
+						: bubbleChartOptions
+				}
 			/>
 		</div>
 	);
