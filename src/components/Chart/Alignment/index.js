@@ -128,6 +128,8 @@ const ChartContainer = forwardRef(
 						} else {
 							setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
 						}
+					} else {
+						setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
 					}
 					//
 				} else {

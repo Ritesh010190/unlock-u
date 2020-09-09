@@ -1,14 +1,13 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Box, Typography, Icon, Button, Menu, MenuItem, IconButton, makeStyles } from '@material-ui/core';
+import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles } from '@material-ui/core';
 import Header from './Header';
 import OkrProgressChart from './OkrProgressChart/index';
 import WeeklyKRChart from './WeeklyKRChart/index';
 import WeeklyKRGrowthChart from './WeeklyKRGrowthChart/index';
-import FeedbackChart from './FeedbackChart/index';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
-import { FullScreenIcon, ReCenterIcon, TipsIcon } from '../../config/svg/GlobalSvg';
+import { FullScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
 import '../../styles/reports.scss';
 
 const useStyle = makeStyles((theme) => ({
@@ -21,7 +20,7 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 const Reports = (props) => {
-	const { getAvgOkrReport, getMostWeeklyKrReport, getMostFeedbackReport, getWeeklyKrGrowthReport } = props;
+	const { getAvgOkrReport, getMostWeeklyKrReport, getWeeklyKrGrowthReport } = props;
 	const classes = useStyle();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [isFullScreen, setIsFullScreen] = useState(false);
@@ -40,7 +39,6 @@ const Reports = (props) => {
 				getAvgOkrReport(getUserDetails()),
 				getMostWeeklyKrReport(getUserDetails()),
 				getWeeklyKrGrowthReport(getUserDetails()),
-				getMostFeedbackReport(getUserDetails('feedback')),
 			]).then((response) => {
 				console.log(response);
 				if (response) {
@@ -100,9 +98,7 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>
-									Average OKR Score <TipsIcon />
-								</Typography>
+								<Typography variant='h4'>Average OKR Score</Typography>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -147,9 +143,7 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>
-									Most Weekly KR Updates <TipsIcon />
-								</Typography>
+								<Typography variant='h4'>Most Weekly KR Updates</Typography>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -191,13 +185,11 @@ const Reports = (props) => {
 									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 4
 									? classes.hideDisplay
-									: 'graph-container'
+									: 'graph-container graph-full-container'
 							}
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
-								<Typography variant='h4'>
-									Most Weekly KR Update Growth Cycle <TipsIcon />
-								</Typography>
+								<Typography variant='h4'>Most Weekly KR Update Growth Cycle</Typography>
 								<Button
 									aria-controls='simple-menu'
 									aria-haspopup='true'
@@ -246,7 +238,7 @@ const Reports = (props) => {
 								/>
 							</Box>
 						</Box>
-						<Box
+						{/** <Box
 							className={
 								isFullScreen && chartIndex === 5
 									? 'graph-full-container'
@@ -257,7 +249,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title'>
 								<Typography variant='h4'>
-									Most Feedback <TipsIcon />
+									Most Feedback
 								</Typography>
 							</Box>
 							<Box className='graph-chart'>
@@ -284,7 +276,7 @@ const Reports = (props) => {
 									chartData={chartData && chartData.length > 0 ? chartData[3] : []}
 								/>
 							</Box>
-						</Box>
+						</Box> **/}
 					</Box>
 				</div>
 			</div>
