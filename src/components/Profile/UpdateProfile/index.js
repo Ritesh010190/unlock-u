@@ -1,5 +1,5 @@
 import React, { useState, Fragment } from 'react';
-import { TextField, Typography, Button, Avatar, Chip, InputAdornment, FormHelperText } from '@material-ui/core';
+import { TextField, Typography, Button, Avatar, Chip, InputAdornment, FormHelperText, InputLabel } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import { SkypeIcon } from '../../../config/svg/SkypeIcon';
@@ -127,209 +127,195 @@ export default function UpdateProfile(props) {
 
     return (
         <Fragment>
-            <div className='update-profile-wrapper'>
-                <form className='update-profile-form'>
-                    <div className='profile-user-info'>
-                        <div className='profile-image-wrapper'>
-                            <Avatar
-                                id='outImage'
-                                src={imagePath ? imagePath : ''}
-                                className='profile-avatar'
-                                alt={`${firstName} ${lastName}`}
-                            >
-                                {imagePath ? '' : isImageUploaded ? '' : getUserName({ firstName, lastName })}
-                                {isImageUploaded && <img src='' className='MuiAvatar-img' />}
-                            </Avatar>
-                            <div className='camera-icon'>
-                                <label htmlFor='file-input' className='upload-image-label'>
-                                    <img alt='camera' src={Camera} />
-                                </label>
-                                <input
-                                    className='upload-image-file-input'
-                                    accept='image/x-png,image/gif,image/jpeg'
-                                    type='file'
-                                    id='file-input'
-                                    onChange={(e) => onImageLoad(e)}
-                                ></input>
-                            </div>
-                        </div>
-                        <div className='user-description'>
-                            <Typography className='title' variant='h3'>
-                                {`${firstName} ${lastName}`}
-                            </Typography>
-                            <Typography
-                                className='user-role-subtitle'
-                                variant='subtitle1'
-                            >{`${designation} | ${department} | ${team}`}</Typography>
-                            <div className='chip-wrapper'>
-                                <Chip label={`${score}% Score`} />
-                                <Chip label={`${objectives} Objectives`} />
-                                <Chip label={`${keyResults} Key Results`} />
-                            </div>
+            <form className='okr-form-fields'>
+                <div className='profile-user-info'>
+                    <div className='profile-image-wrapper'>
+                        <Avatar
+                            id='outImage'
+                            src={imagePath ? imagePath : ''}
+                            className='profile-avatar'
+                            alt={`${firstName} ${lastName}`}
+                        >
+                            {imagePath ? '' : isImageUploaded ? '' : getUserName({ firstName, lastName })}
+                            {isImageUploaded && <img src='' className='MuiAvatar-img' />}
+                        </Avatar>
+                        <div className='camera-icon'>
+                            <label htmlFor='file-input' className='upload-image-label'>
+                                <img alt='camera' src={Camera} />
+                            </label>
+                            <input
+                                className='upload-image-file-input'
+                                accept='image/x-png,image/gif,image/jpeg'
+                                type='file'
+                                id='file-input'
+                                onChange={(e) => onImageLoad(e)}
+                            ></input>
                         </div>
                     </div>
-                    <div className='title-wrapper'>
-                        <Typography variant='h3'>General Details</Typography>
-                        {/* <Typography variant='body2'>
+                    <div className='user-description'>
+                        <Typography className='title' variant='h3'>
+                            {`${firstName} ${lastName}`}
+                        </Typography>
+                        <Typography
+                            className='user-role-subtitle'
+                            variant='subtitle1'
+                        >{`${designation} | ${department} | ${team}`}</Typography>
+                        <div className='chip-wrapper'>
+                            <Chip label={`${score}% Score`} />
+                            <Chip label={`${objectives} Objectives`} />
+                            <Chip label={`${keyResults} Key Results`} />
+                        </div>
+                    </div>
+                </div>
+                <div className='title-wrapper'>
+                    <Typography variant='h3'>General Details</Typography>
+                    {/* <Typography variant='body2'>
 							This is a prefeiled section and cannot be modified. See an error here, click here!
 						</Typography> */}
-                    </div>
-                    <div className='update-profile-details'>
-                        <div className='input-wrapper'>
-                            <TextField
-                                disabled={true}
-                                fullWidth={true}
-                                label='First Name'
-                                defaultValue={firstName}
-                            />
-                            <TextField
-                                fullWidth={true}
-                                disabled={true}
-                                label='Last Name'
-                                defaultValue={lastName}
-                            />
-                        </div>
-                        <div className='input-wrapper'>
-                            <TextField
-                                fullWidth={true}
-                                disabled={true}
-                                label='Employee ID'
-                                defaultValue={employeeCode}
-                            />
-                            <TextField
-                                fullWidth={true}
-                                disabled={true}
-                                label='Email'
-                                defaultValue={emailId}
-                            />
-                        </div>
-                        <div className='input-wrapper'>
-                            <TextField
-                                fullWidth={true}
-                                disabled={true}
-                                label='Designation'
-                                defaultValue={designation}
-                            />
-                            <TextField
-                                fullWidth={true}
-                                disabled={true}
-                                label='Role'
-                                defaultValue={role}
-                            />
-                        </div>
-                    </div>
-                    <div className='details-wrapper'>
-                        <Typography className='title' variant='h3'>
-                            Contact Details
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='First Name'
+                        defaultValue={firstName}
+                    />
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Last Name'
+                        defaultValue={lastName}
+                    />
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Employee ID'
+                        defaultValue={employeeCode}
+                    />
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Email'
+                        defaultValue={emailId}
+                    />
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Designation'
+                        defaultValue={designation}
+                    />
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Role'
+                        defaultValue={role}
+                    />
+                </div>
+                <div className='details-wrapper'>
+                    <Typography className='title' variant='h3'>
+                        Contact Details
 						</Typography>
-                        {/* {isReadOnlyMode && ( */}
-                        <div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
-                            <Pencil />
-                            <span className='underlined-text'>Edit Details</span>
-                        </div>
-                        {/* )} */}
+                    {/* {isReadOnlyMode && ( */}
+                    <div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
+                        <Pencil />
+                        <span className='underlined-text'>Edit Details</span>
                     </div>
-                    <div className='update-profile-details'>
-                        <div className='input-wrapper'>
-
-                            <PhoneInput
-                                international
-                                placeholder="Phone Number"
-                                value={phoneNumber}
-                                onChange={setPhoneNumber}
-                                disabled={isReadOnlyMode}
-                            />
-                            {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
-                                <FormHelperText>Phone number is invalid</FormHelperText>
-                            }
-                            {/* <TextField
-								type='text'
-								fullWidth={true}
-								disabled={isReadOnlyMode}
-								label='Phone Number'
-								defaultValue={phoneNumber}
-								onChange={(e) => handleChange(e, 'phoneNumber')}
-							/> */}
-
-
-                            <TextField
-                                type='text'
-                                fullWidth={true}
-                                InputProps={{
-                                    startAdornment: (
-                                        <InputAdornment position='start'>
-                                            <DeskPhone />
-                                        </InputAdornment>
-                                    ),
-                                }}
-                                disabled={isReadOnlyMode}
-                                placeholder='Add your number'
-                                label='Desk Phone'
-                                defaultValue={deskPhoneNumber}
-                                onChange={(e) => handleChange(e, 'deskPhoneNumber')}
-                            />
-                        </div>
-                        <div className='input-wrapper'>
-                            <TextField
-                                fullWidth={true}
-                                disabled={isReadOnlyMode}
-                                InputProps={{
-                                    startAdornment: (
-                                        <InputAdornment position='start'>
-                                            <SkypeIcon />
-                                        </InputAdornment>
-                                    ),
-                                }}
-                                placeholder='Paste your Skype login here'
-                                label='Skype'
-                                defaultValue={skypeUrl}
-                                onChange={(e) => handleChange(e, 'skypeUrl')}
-                            />
-                            <TextField
-                                fullWidth={true}
-                                disabled={isReadOnlyMode}
-                                InputProps={{
-                                    startAdornment: (
-                                        <InputAdornment position='start'>
-                                            <TwitterIcon />
-                                        </InputAdornment>
-                                    ),
-                                }}
-                                placeholder='Paste your URL here'
-                                label='Twitter'
-                                defaultValue={twitterUrl}
-                                onChange={(e) => handleChange(e, 'twitterUrl')}
-                            />
-                        </div>
-                        <div className='input-wrapper'>
-                            <TextField
-                                className='one-description-input'
-                                fullWidth={true}
-                                disabled={isReadOnlyMode}
-                                InputProps={{
-                                    startAdornment: (
-                                        <InputAdornment position='start'>
-                                            <LinkedInIcon />
-                                        </InputAdornment>
-                                    ),
-                                }}
-                                placeholder='Paste your URL here'
-                                label='LinkedIn'
-                                defaultValue={linkedInUrl}
-                                onChange={(e) => handleChange(e, 'linkedInUrl')}
-                            />
-                        </div>
+                    {/* )} */}
+                </div>
+                <div className='users-fields'>
+                    <div className='users-fields-col2'>
+                        <InputLabel shrink>Phone Number</InputLabel>
+                        <PhoneInput
+                            international
+                            placeholder="Phone Number"
+                            value={phoneNumber}
+                            onChange={setPhoneNumber}
+                            disabled={isReadOnlyMode}
+                        />
+                        {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
+                            <FormHelperText>Phone number is invalid</FormHelperText>
+                        }
                     </div>
-                    <div className='okr-form-action'>
-                        <Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-                            {'Save & Exit'}
-                        </Button>
-                        <Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-                            {'Cancel'}
-                        </Button>
-                    </div>
-                </form>
-            </div>
-        </Fragment>
+                    <TextField
+                        className='users-fields-col2'
+                        type='text'
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position='start'>
+                                    <DeskPhone />
+                                </InputAdornment>
+                            ),
+                        }}
+                        disabled={isReadOnlyMode}
+                        placeholder='Add your number'
+                        label='Desk Phone'
+                        defaultValue={deskPhoneNumber}
+                        onChange={(e) => handleChange(e, 'deskPhoneNumber')}
+                    />
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className='users-fields-col2'
+                        disabled={isReadOnlyMode}
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position='start'>
+                                    <SkypeIcon />
+                                </InputAdornment>
+                            ),
+                        }}
+                        placeholder='Paste your Skype login here'
+                        label='Skype'
+                        defaultValue={skypeUrl}
+                        onChange={(e) => handleChange(e, 'skypeUrl')}
+                    />
+                    <TextField
+                        className='users-fields-col2'
+                        disabled={isReadOnlyMode}
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position='start'>
+                                    <TwitterIcon />
+                                </InputAdornment>
+                            ),
+                        }}
+                        placeholder='Paste your URL here'
+                        label='Twitter'
+                        defaultValue={twitterUrl}
+                        onChange={(e) => handleChange(e, 'twitterUrl')}
+                    />
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className='one-description-input'
+                        fullWidth={true}
+                        disabled={isReadOnlyMode}
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position='start'>
+                                    <LinkedInIcon />
+                                </InputAdornment>
+                            ),
+                        }}
+                        placeholder='Paste your URL here'
+                        label='LinkedIn'
+                        defaultValue={linkedInUrl}
+                        onChange={(e) => handleChange(e, 'linkedInUrl')}
+                    />
+                </div>
+                <div className='okr-form-action'>
+                    <Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+                        {'Save & Exit'}
+                    </Button>
+                    <Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+                        {'Cancel'}
+                    </Button>
+                </div>
+            </form>
+        </Fragment >
     );
 }
