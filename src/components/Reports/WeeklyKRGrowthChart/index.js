@@ -1,8 +1,9 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { CssBaseline } from '@material-ui/core';
+import { CssBaseline, Typography } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import KRContributors from '../KRContributors';
+import './styles.scss';
 
 const WeeklyKRGrowthChart = (props) => {
 	const { KRWeek, chartData } = props;
@@ -23,7 +24,7 @@ const WeeklyKRGrowthChart = (props) => {
 
 	const getRadius = (data, item) => {
 		var lappedCount = {};
-		let radius = 5;
+		let radius = 4;
 		data.forEach(function (i) {
 			lappedCount[i.goalScore] = (lappedCount[i.goalScore] || 0) + 1;
 		});
@@ -291,6 +292,20 @@ const WeeklyKRGrowthChart = (props) => {
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
+			<div className='chart-description-wrapper'>
+				<div className='chart-description'>
+					<span class='chart-description-dot big'></span>
+					<Typography className='chart-description-subtitle' variant='body2'>
+						{'>1 Objectives'}
+					</Typography>
+				</div>
+				<div className='chart-description'>
+					<span class='chart-description-dot small'></span>
+					<Typography className='chart-description-subtitle' variant='body2'>
+						{'1 Objective'}
+					</Typography>
+				</div>
+			</div>
 			{apiDetails && apiDetails.length > 0 && (
 				<KRContributors
 					contributorList={apiDetails[selectedObjective].keyContributorsResponses}

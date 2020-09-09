@@ -1,0 +1,35 @@
+@import '../../../styles/base.scss';
+
+.chart-description-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+
+    .chart-description {
+        display: flex;
+        align-items: center;
+        margin: 0 15px;
+    }
+
+    .chart-description-subtitle {
+        line-height: 0;
+        color: black;
+    }
+
+    .chart-description-dot {
+        background-color: #bbb;
+        border-radius: 50%;
+        display: inline-block;
+
+        &.big {
+            height: 12px;
+            width: 12px;
+            margin-right: 10px;
+        }
+        &.small {
+            height: 8px;
+            width: 8px;
+            margin-right: 10px;
+        }
+    }
+}
