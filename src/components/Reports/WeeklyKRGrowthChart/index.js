@@ -219,6 +219,7 @@ const WeeklyKRGrowthChart = (props) => {
 
 	const handleClose = () => {
 		setAnchorEl(null);
+		setSelectedObjective(0);
 	};
 	const openOkrProgressView = (event, category, yAxis) => {
 		const { custom } = event.point;
