@@ -4,7 +4,7 @@ import { KebabIcon } from '../../../config/svg/GlobalSvg';
 import { DeleteIcon } from '../../../config/svg/AdminSvg';
 import Chart from '../../Chart/Organization';
 import { getUserName } from '../../../config/utils';
-import defaultOrgIcon from '../../../images/organization-icon.svg';
+import { OrganizationIcon } from '../../../config/svg/OrganizationSvg';
 
 const OrganizationChart = (props) => {
 	const { dataSource, handleDeleteOrganization, isSearch } = props;
@@ -26,23 +26,28 @@ const OrganizationChart = (props) => {
 					{nodeData.parentId === 0 ? (
 						<CardHeader
 							avatar={
-								<Avatar
-									alt={nodeData.organisationName}
-									className=''
-									src={nodeData.orgLogo ? nodeData.orgLogo : defaultOrgIcon}
-								/>
+								nodeData.orgLogo ?
+									<Avatar
+										alt={nodeData.organisationName}
+										className=''
+										src={nodeData.orgLogo}
+									/>
+									:
+									<div className="no-org-image">
+										<OrganizationIcon />
+									</div>
 							}
 							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
 						/>
 					) : (
-						<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
-					)}
+							<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
+						)}
 					<CardContent>
 						{nodeData.headImage ? (
 							<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
 						) : (
-							<Avatar>{getUserName({ fullName: nodeData.organisationHead })}</Avatar>
-						)}
+								<Avatar>{getUserName({ fullName: nodeData.organisationHead })}</Avatar>
+							)}
 						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
