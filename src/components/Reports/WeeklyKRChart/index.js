@@ -71,6 +71,7 @@ const WeeklyKRChart = (props) => {
 		},
 		yAxis: {
 			min: 0,
+			max: chartDetails && chartDetails.length > 0 ? null : 25,
 			title: {
 				text: '',
 			},
