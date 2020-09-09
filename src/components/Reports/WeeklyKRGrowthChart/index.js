@@ -3,7 +3,6 @@ import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import KRContributor from '../KRContributor';
-import { map } from 'lodash';
 
 const WeeklyKRGrowthChart = (props) => {
 	const { KRWeek, chartData } = props;
@@ -21,7 +20,7 @@ const WeeklyKRGrowthChart = (props) => {
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
 
-	const getRadius = (data, item, week) => {
+	const getRadius = (data, item) => {
 		var lappedCount = {};
 		let radius = 5;
 		data.forEach(function (i) {
@@ -92,7 +91,7 @@ const WeeklyKRGrowthChart = (props) => {
 							marker: {
 								enabledThreshold: 0,
 								symbol: 'circle',
-								radius: getRadius(details[chartSeries[item]], targetKey[item], chartSeries[item]),
+								radius: getRadius(details[chartSeries[item]], targetKey[item]),
 							},
 							weekKey: chartSeries[item],
 						};
