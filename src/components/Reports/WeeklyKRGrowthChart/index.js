@@ -2,7 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
-import KRContributor from '../KRContributor';
+import KRContributors from '../KRContributors';
 
 const WeeklyKRGrowthChart = (props) => {
 	const { KRWeek, chartData } = props;
@@ -228,6 +228,7 @@ const WeeklyKRGrowthChart = (props) => {
 	};
 	const onContributorNameClick = (event, contributorDetails) => {
 		event.preventDefault();
+		setSelectedObjective(0);
 		setAnchorEl(null);
 	};
 
@@ -284,13 +285,13 @@ const WeeklyKRGrowthChart = (props) => {
 		},
 		series: chartDetails,
 	};
-	console.log(apiDetails, apiDetails.length > 0 && apiDetails[selectedObjective]);
+
 	return (
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
 			{apiDetails && apiDetails.length > 0 && (
-				<KRContributor
+				<KRContributors
 					contributorList={apiDetails[selectedObjective].keyContributorsResponses}
 					anchorEl={anchorEl}
 					onContributorNameClick={onContributorNameClick}
@@ -301,6 +302,9 @@ const WeeklyKRGrowthChart = (props) => {
 					objectiveName={apiDetails[selectedObjective].objectiveName || ''}
 					keyDescription={apiDetails[selectedObjective].keyDescription || ''}
 					isWeekly={true}
+					objectivesCount={apiDetails.length}
+					selectedObjective={selectedObjective}
+					setSelectedObjective={setSelectedObjective}
 					{...props}
 				/>
 			)}

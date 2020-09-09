@@ -13,15 +13,17 @@ import {
 	ListItemText,
 	Avatar,
 } from '@material-ui/core';
-import { getUserName, getFullName } from '../../config/utils';
-import OkrProgress from '../MyGoal/OkrProgress';
-import { USER_VIEW } from '../../config/app-url';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { getUserName, getFullName } from '../../../config/utils';
+import OkrProgress from '../../MyGoal/OkrProgress';
+import { LeftArrowIcon, RightArrowIcon } from '../../../config/svg/TenureSvg';
+import { USER_VIEW } from '../../../config/app-url';
+import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
+import './styles.scss';
 
 const useStyles = makeStyles((theme) => ({}));
 
-const KRContributor = (props) => {
+const KRContributors = (props) => {
 	const {
 		contributorList,
 		anchorEl,
@@ -33,10 +35,12 @@ const KRContributor = (props) => {
 		objectiveName,
 		keyDescription,
 		isWeekly,
+		objectivesCount,
+		selectedObjective,
+		setSelectedObjective,
 	} = props;
 	const classes = useStyles();
 	const history = useHistory();
-
 
 	const onContributorClick = (event, contributorDetails) => {
 		event.preventDefault();
@@ -75,8 +79,21 @@ const KRContributor = (props) => {
 				}}
 			>
 				<Box>
+					{objectivesCount > 1 && selectedObjective >= 0 ? (
+						<div className='contributor-pagination-wrapper'>
+							<div onClick={() => setSelectedObjective(selectedObjective - 1)} className='contributor-pagination-arrow'>
+								{selectedObjective > 0 && <LeftArrowIcon />}
+							</div>
+							<Typography variant='subtitle2'>{`${selectedObjective + 1}/${objectivesCount} objective`}</Typography>
+							<div onClick={() => setSelectedObjective(selectedObjective + 1)} className='contributor-pagination-arrow'>
+								{selectedObjective < objectivesCount - 1 && <RightArrowIcon />}
+							</div>
+						</div>
+					) : (
+						''
+					)}
 					<Box>
-						<Typography color='secondary' variant='body2'>
+						<Typography color='secondary' className='objective-name' variant='body2'>
 							{objectiveName || ''}
 						</Typography>
 						<Typography color='primary' variant='body1'>
@@ -84,7 +101,6 @@ const KRContributor = (props) => {
 						</Typography>
 					</Box>
 					{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
-					{isProgress ? '' : ''}
 
 					{contributorList && contributorList.length > 0 && (
 						<List>
@@ -124,4 +140,4 @@ const KRContributor = (props) => {
 	);
 };
 
-export default KRContributor;
+export default KRContributors;
