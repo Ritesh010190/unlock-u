@@ -47,6 +47,7 @@ const OKRGraph = (props) => {
 	const [showDetails, setShowDetails] = useState(false);
 	const [details, setDetails] = useState([]);
 	const [hoverDetail, setHoverDetail] = useState({});
+	const [contributorDetail, setContributorDetail] = useState([]);
 	const [responseDetail, setResponseDetail] = useState([]);
 
 	useEffect(() => {
@@ -88,6 +89,10 @@ const OKRGraph = (props) => {
 		setHoverDetail(detail.objectiveDetails);
 	};
 
+	const storeDataBeforeHover = (contributor) => {
+		setContributorDetail(contributor);
+	};
+
 	/* chart data */
 	const chartData = getStatusAxis(
 		responseDetail.map((data) => {
@@ -126,7 +131,7 @@ const OKRGraph = (props) => {
 		<Fragment>
 			<Box className='okr-report-header'>
 				{showDetails && (
-					<div className="back-btn">
+					<div className='back-btn'>
 						<ArrowBackIcon
 							onClick={() => setShowDetails(false)}
 							color='disabled'
@@ -162,8 +167,10 @@ const OKRGraph = (props) => {
 					setShowDetails={setShowDetails}
 					getOKRDetails={getOKRDetails}
 					getDetailOnMouseHover={getDetailOnMouseHover}
+					storeDataBeforeHover={storeDataBeforeHover}
+					contributorDetail={contributorDetail}
 				/>
-				<div className="okr-label-bg"></div>
+				<div className='okr-label-bg'></div>
 			</Box>
 		</Fragment>
 	);

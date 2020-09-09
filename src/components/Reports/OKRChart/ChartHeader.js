@@ -30,23 +30,27 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 						</div>
 					</ListItem>
 					<ListItem className='okr-col3'>
-						<Typography>{getMonthDate(objectiveDetails.endDate)}</Typography>
+						{objectiveDetails.endDate && <Typography>{getMonthDate(objectiveDetails.endDate)}</Typography>}
 						<Typography variant='body2'>
 							{objectiveDetails.dueCycle ? `Cycle: ${objectiveDetails.dueCycle}` : ''}
 						</Typography>
 					</ListItem>
 					<ListItem className='okr-col4'>
 						<Box style={{ width: '100%' }}>
-							<OkrProgress
-								type='okr'
-								id={selectedButton === 0 ? objectiveDetails.goalObjectiveId : objectiveDetails.goalKeyId}
-								okr={objectiveDetails}
-								value={objectiveDetails.score}
-								dueDate={objectiveDetails.endDate}
-							/>
-							<Typography variant='body2'>
-								{objectiveDetails.updatedOn ? `Updated on ${getMonthDate(objectiveDetails.updatedOn)}` : ''}
-							</Typography>
+							{objectiveDetails.endDate && (
+								<OkrProgress
+									type='okr'
+									id={selectedButton === 0 ? objectiveDetails.goalObjectiveId : objectiveDetails.goalKeyId}
+									okr={objectiveDetails}
+									value={objectiveDetails.score}
+									dueDate={objectiveDetails.endDate}
+								/>
+							)}
+							{objectiveDetails.updatedOn && (
+								<Typography variant='body2'>
+									{objectiveDetails.updatedOn ? `Updated on ${getMonthDate(objectiveDetails.updatedOn)}` : ''}
+								</Typography>
+							)}
 						</Box>
 					</ListItem>
 				</List>

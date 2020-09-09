@@ -7,7 +7,15 @@ import { getOkrProgressDetails } from '../../../config/utils';
 
 HC_more(Highcharts);
 
-const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDetailOnMouseHover }) => {
+const BubbleChart = ({
+	data,
+	showDetails,
+	setShowDetails,
+	getOKRDetails,
+	getDetailOnMouseHover,
+	storeDataBeforeHover,
+	contributorDetail,
+}) => {
 	const [secondLevelContributors, setSecondLevelContributors] = useState([]);
 	const [showSecondLevelContributors, setShowSecondLevelContributors] = useState(false);
 	const [detailsChartData, setDetailsChartData] = useState(data || []);
@@ -40,6 +48,9 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 	};
 	console.log('detailsData', data);
 	useEffect(() => {
+		if (showSecondLevelContributors === false) {
+			getOKRDetails(contributorDetail);
+		}
 		getSecondLevelContributors(secondLevelContributors);
 	}, [showSecondLevelContributors]);
 
@@ -97,7 +108,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 		},
 
 		yAxis: {
-			max: 100,
+			max: 110,
 			min: 0,
 			title: {
 				enabled: false,
@@ -106,6 +117,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 				format: '{value}%',
 			},
 			tickInterval: 10,
+			showLastLabel: false,
 			plotBands: [
 				{
 					color: {
@@ -164,6 +176,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 							console.log(contributors, '---');
 							if (contributorsCount > 0 && contributors.length > 0) {
 								setShowDetails(true);
+								storeDataBeforeHover(contributors);
 								getOKRDetails(contributors);
 							}
 						},
@@ -193,18 +206,20 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					},
 					bubble: { borderWidth: 10 },
 					dataLabels: {
+						enabled: true,
+						useHTML: true,
+						align: 'center',
+						varticalAlign: 'middle',
 						style: {
 							borderColor: 'white',
 							textOutline: 0,
 						},
-						enabled: true,
 						formatter: function () {
 							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
 							<p class="bubble-label-2">${this.point.z} Contributors</p>
 							<div/>`;
 						},
-						useHTML: true,
 					},
 				},
 			},
@@ -222,7 +237,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 							x: bubble.axis,
 							y: bubble.score,
 							z: bubble.contributorsCount,
-							objectiveDetails: bubble,
+							objectiveDetails: bubble.objectiveDetails,
 							contributorsName: bubble.contributorsName,
 							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
 						})),
@@ -231,7 +246,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '10%',
+					minSize: '20%',
 					maxSize: '60%',
 
 					dataLabels: {
@@ -252,26 +267,32 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					point: {
 						events: {
 							mouseOver: function (e) {
-								console.log('=====<<<<<<<', e);
-								// 	if (!showSecondLevelContributors) {
-								// 		setSecondLevelContributors(e.target.secondLevelContributors);
-								// 		setShowSecondLevelContributors(true);
-								// 	}
+								e.preventDefault();
+								console.log('=====in', e.target.secondLevelContributors, e.target.objectiveDetails);
+								if (e.target.secondLevelContributors && e.target.objectiveDetails) {
+									const secondLevel = e.target.secondLevelContributors.filter((item) => item.score > 0);
+									const contributorData = [...secondLevel, e.target.objectiveDetails];
+									getOKRDetails([...contributorData]);
+									setShowSecondLevelContributors(true);
+								}
 							},
-							// mouseOut: () => {
-							// 	setShowSecondLevelContributors(false);
-							// },
+							mouseOut: (e) => {
+								e.preventDefault();
+								setShowSecondLevelContributors(false);
+							},
 						},
 					},
 					bubble: { borderWidth: 10 },
 					dataLabels: {
 						enabled: true,
 						formatter: function () {
+							let img = '';
+							for (let i = 0; i <= 10; i++) {
+								img = img + `<img src="https://www.highcharts.com/samples/graphics/sun.png"></img>`;
+							}
 							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
-							<p class="bubble-label-2">${this.point.contributorsName}</p>
-
-							<div/>`;
+							<p class="bubble-label-2">${this.point.contributorsName}</p>${img}<div/>`;
 						},
 					},
 				},
@@ -299,16 +320,11 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '10%',
+					minSize: '20%',
 					maxSize: '60%',
 
 					dataLabels: {
 						color: 'white',
-					},
-					events: {
-						click: (options) => {
-							const { secondLevelContributors } = options.point;
-						},
 					},
 					color: 'white',
 					marker: {
@@ -317,20 +333,6 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 					},
 				},
 				series: {
-					point: {
-						events: {
-							mouseOver: function (e) {
-								console.log('=====>', e);
-								// 	if (!showSecondLevelContributors) {
-								// 		setSecondLevelContributors(e.target.secondLevelContributors);
-								// 		setShowSecondLevelContributors(true);
-								// 	}
-							},
-							// mouseOut: () => {
-							// 	setShowSecondLevelContributors(false);
-							// },
-						},
-					},
 					bubble: { borderWidth: 10 },
 					dataLabels: {
 						enabled: true,
@@ -346,7 +348,7 @@ const BubbleChart = ({ data, showDetails, setShowDetails, getOKRDetails, getDeta
 		},
 		baseChartOptions
 	);
-
+	console.log(showSecondLevelContributors);
 	return (
 		<div>
 			<HighchartsReact
