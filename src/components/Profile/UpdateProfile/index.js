@@ -231,6 +231,7 @@ export default function UpdateProfile(props) {
                 <div className='update-profile-details'>
                     <div className='input-wrapper'>
 
+<<<<<<< HEAD
                         <PhoneInput
                             international
                             placeholder="Phone Number"
@@ -242,6 +243,19 @@ export default function UpdateProfile(props) {
                             <FormHelperText>Phone number is invalid</FormHelperText>
                         }
                         {/* <TextField
+=======
+                            <PhoneInput
+                                international
+                                placeholder="Phone Number"
+                                value={phoneNumber}
+                                onChange={setPhoneNumber}
+                                disabled={isReadOnlyMode}
+                            />
+                            {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
+                                <FormHelperText>Phone number is invalid</FormHelperText>
+                            }
+                            {/* <TextField
+>>>>>>> df2f56c890242c39bfd3fcf5a38fa3e683af897a
 								type='text'
 								fullWidth={true}
 								disabled={isReadOnlyMode}
