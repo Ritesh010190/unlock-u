@@ -105,6 +105,7 @@ export const AddObjective = (props) => {
 			const { objective } = props;
 			const clone = { ...objective };
 			const { myGoalsDetails, goalObjectiveId } = clone;
+			console.log(myGoalsDetails);
 			const updated = myGoalsDetails.map((item) => {
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];

@@ -163,6 +163,8 @@ const ChartNode = ({
 		}
 	};
 
+	console.log(checked.objectiveId, datasource.goalObjectiveId);
+
 	return (
 		<Fragment>
 			<li
@@ -214,6 +216,8 @@ const ChartNode = ({
 							? `${nodeClass} hidden`
 							: datasource.locateMe
 							? `locate-me ${nodeClass}`
+							: checked.id === datasource.goalObjectiveId
+							? `kr-opened ${nodeClass}`
 							: `${nodeClass}`
 					}
 					draggable={draggable ? 'true' : undefined}
@@ -245,12 +249,12 @@ const ChartNode = ({
 					)}
 					{collapsible && datasource.isChild && (
 						<i
-							className={`oc-edge verticalEdge bottomEdge oci ${
-								bottomEdgeExpanded === undefined || checked.isOpen
-									? ''
+							className={`${
+								checked.id === datasource.goalObjectiveId
+									? 'key-result-expand'
 									: bottomEdgeExpanded
-									? 'oci-chevron-expand'
-									: 'oci-chevron-down'
+									? ' oc-edge verticalEdge bottomEdge oci oci-chevron-expand'
+									: ' oc-edge verticalEdge bottomEdge oci oci-chevron-down'
 							}`}
 							onClick={(e) => bottomEdgeClickHandler(e, datasource)}
 						/>
