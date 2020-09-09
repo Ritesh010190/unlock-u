@@ -53,6 +53,7 @@ const MyNode = ({
 		okr = getObjectives(nodeData.objectiveId);
 	}
 
+	console.log(okr);
 	if (!nodeData.isCurrent) {
 		if (type === 'okr') {
 			currentUserObjective = {
@@ -60,7 +61,7 @@ const MyNode = ({
 				firstName: nodeData.firstName,
 				lastName: nodeData.lastName,
 			};
-		} else if (type === 'kr' && okr) {
+		} else if (type === 'kr' && okr && okr.rootNode !== okr.goalObjectiveId) {
 			currentUserObjective = {
 				employeeId: okr.employeeId,
 				firstName: okr.firstName,
@@ -113,11 +114,15 @@ const MyNode = ({
 				</div>
 				<div className='alignment-details'>
 					{nodeData && (
-						<div className='contributors'>
+						<Fragment>
 							{type === 'okr' ? (
-								<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
+								<div className='contributors'>
+									<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
+								</div>
 							) : (
-								<Contributors type='key' contributors={nodeData.contributors} okr={nodeData.okr} />
+								<div className='contributors'>
+									<Contributors type='key' contributors={nodeData.contributors} okr={okr} />
+								</div>
 							)}
 
 							{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
@@ -137,15 +142,13 @@ const MyNode = ({
 										<IconButton
 											size='small'
 											className='add-btn2'
-											onClick={(e) =>
-												openAddKeyResult(e, true, nodeData.okr, 'assignkr', 'kr', nodeData.goalObjectiveId)
-											}
+											onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
 										>
 											<AddIcon />
 										</IconButton>
 									</Fragment>
 								))}
-						</div>
+						</Fragment>
 					)}
 					<div className='cycle-info'>
 						<Typography>{getMonthDate(nodeData.dueDate)}</Typography>

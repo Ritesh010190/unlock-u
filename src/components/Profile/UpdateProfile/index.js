@@ -10,6 +10,9 @@ import { getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
+import 'react-phone-number-input/style.css'
+import PhoneInput from 'react-phone-number-input'
+
 export default function UpdateProfile(props) {
     const userDetail = JSON.parse(localStorage.getItem('userDetail'));
 	const {
@@ -20,7 +23,7 @@ export default function UpdateProfile(props) {
     const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
-	const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
+    const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
 	const initialData = {
 		phoneNumber: phoneNumber,
 		deskPhoneNumber: deskPhoneNumber,
@@ -66,6 +69,10 @@ export default function UpdateProfile(props) {
             }
         }
     };
+
+    const setPhoneNumber = (value) => {
+        setFormData({ ...formData, [phoneNumber]: value });
+    }
 
     const handleChange = (e, name) => {
         e.preventDefault();
@@ -221,14 +228,19 @@ export default function UpdateProfile(props) {
 					</div>
 					<div className='update-profile-details'>
 						<div className='input-wrapper'>
-							<TextField
+
+                        <PhoneInput
+                            placeholder="Enter phone number"
+                            value={phoneNumber}
+                            onChange={setPhoneNumber} />
+							{/* <TextField
 								type='text'
 								fullWidth={true}
 								disabled={isReadOnlyMode}
 								label='Phone Number'
 								defaultValue={phoneNumber}
 								onChange={(e) => handleChange(e, 'phoneNumber')}
-							/>
+							/> */}
 							<TextField
 								type='text'
 								fullWidth={true}
