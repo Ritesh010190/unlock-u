@@ -1,5 +1,5 @@
 import React, { useState, Fragment } from 'react';
-import { TextField, Typography, Button, Avatar, Chip, InputAdornment, FormHelperText } from '@material-ui/core';
+import { TextField, Typography, Button, Avatar, Chip, InputAdornment, FormHelperText, InputLabel } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import { SkypeIcon } from '../../../config/svg/SkypeIcon';
@@ -173,49 +173,47 @@ export default function UpdateProfile(props) {
 							This is a prefeiled section and cannot be modified. See an error here, click here!
 						</Typography> */}
                 </div>
-                <div className='update-profile-details'>
-                    <div className='users-fields'>
-                        <TextField
-                            className="users-fields-col2"
-                            disabled={true}
-                            label='First Name'
-                            defaultValue={firstName}
-                        />
-                        <TextField
-                            className="users-fields-col2"
-                            disabled={true}
-                            label='Last Name'
-                            defaultValue={lastName}
-                        />
-                    </div>
-                    <div className='users-fields'>
-                        <TextField
-                            className="users-fields-col2"
-                            disabled={true}
-                            label='Employee ID'
-                            defaultValue={employeeCode}
-                        />
-                        <TextField
-                            className="users-fields-col2"
-                            disabled={true}
-                            label='Email'
-                            defaultValue={emailId}
-                        />
-                    </div>
-                    <div className='input-wrapper'>
-                        <TextField
-                            fullWidth={true}
-                            disabled={true}
-                            label='Designation'
-                            defaultValue={designation}
-                        />
-                        <TextField
-                            fullWidth={true}
-                            disabled={true}
-                            label='Role'
-                            defaultValue={role}
-                        />
-                    </div>
+                <div className='users-fields'>
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='First Name'
+                        defaultValue={firstName}
+                    />
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Last Name'
+                        defaultValue={lastName}
+                    />
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Employee ID'
+                        defaultValue={employeeCode}
+                    />
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Email'
+                        defaultValue={emailId}
+                    />
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Designation'
+                        defaultValue={designation}
+                    />
+                    <TextField
+                        className="users-fields-col2"
+                        disabled={true}
+                        label='Role'
+                        defaultValue={role}
+                    />
                 </div>
                 <div className='details-wrapper'>
                     <Typography className='title' variant='h3'>
@@ -228,10 +226,9 @@ export default function UpdateProfile(props) {
                     </div>
                     {/* )} */}
                 </div>
-                <div className='update-profile-details'>
-                    <div className='input-wrapper'>
-
-<<<<<<< HEAD
+                <div className='users-fields'>
+                    <div className='users-fields-col2'>
+                        <InputLabel shrink>Phone Number</InputLabel>
                         <PhoneInput
                             international
                             placeholder="Phone Number"
@@ -239,99 +236,76 @@ export default function UpdateProfile(props) {
                             onChange={setPhoneNumber}
                             disabled={isReadOnlyMode}
                         />
-                        {!isValidPhoneNumber(formData.phoneNumber) &&
+                        {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
                             <FormHelperText>Phone number is invalid</FormHelperText>
                         }
-                        {/* <TextField
-=======
-                            <PhoneInput
-                                international
-                                placeholder="Phone Number"
-                                value={phoneNumber}
-                                onChange={setPhoneNumber}
-                                disabled={isReadOnlyMode}
-                            />
-                            {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
-                                <FormHelperText>Phone number is invalid</FormHelperText>
-                            }
-                            {/* <TextField
->>>>>>> df2f56c890242c39bfd3fcf5a38fa3e683af897a
-								type='text'
-								fullWidth={true}
-								disabled={isReadOnlyMode}
-								label='Phone Number'
-								defaultValue={phoneNumber}
-								onChange={(e) => handleChange(e, 'phoneNumber')}
-							/> */}
-
-
-                        <TextField
-                            type='text'
-                            fullWidth={true}
-                            InputProps={{
-                                startAdornment: (
-                                    <InputAdornment position='start'>
-                                        <DeskPhone />
-                                    </InputAdornment>
-                                ),
-                            }}
-                            disabled={isReadOnlyMode}
-                            placeholder='Add your number'
-                            label='Desk Phone'
-                            defaultValue={deskPhoneNumber}
-                            onChange={(e) => handleChange(e, 'deskPhoneNumber')}
-                        />
                     </div>
-                    <div className='input-wrapper'>
-                        <TextField
-                            fullWidth={true}
-                            disabled={isReadOnlyMode}
-                            InputProps={{
-                                startAdornment: (
-                                    <InputAdornment position='start'>
-                                        <SkypeIcon />
-                                    </InputAdornment>
-                                ),
-                            }}
-                            placeholder='Paste your Skype login here'
-                            label='Skype'
-                            defaultValue={skypeUrl}
-                            onChange={(e) => handleChange(e, 'skypeUrl')}
-                        />
-                        <TextField
-                            fullWidth={true}
-                            disabled={isReadOnlyMode}
-                            InputProps={{
-                                startAdornment: (
-                                    <InputAdornment position='start'>
-                                        <TwitterIcon />
-                                    </InputAdornment>
-                                ),
-                            }}
-                            placeholder='Paste your URL here'
-                            label='Twitter'
-                            defaultValue={twitterUrl}
-                            onChange={(e) => handleChange(e, 'twitterUrl')}
-                        />
-                    </div>
-                    <div className='input-wrapper'>
-                        <TextField
-                            className='one-description-input'
-                            fullWidth={true}
-                            disabled={isReadOnlyMode}
-                            InputProps={{
-                                startAdornment: (
-                                    <InputAdornment position='start'>
-                                        <LinkedInIcon />
-                                    </InputAdornment>
-                                ),
-                            }}
-                            placeholder='Paste your URL here'
-                            label='LinkedIn'
-                            defaultValue={linkedInUrl}
-                            onChange={(e) => handleChange(e, 'linkedInUrl')}
-                        />
-                    </div>
+                    <TextField
+                        className='users-fields-col2'
+                        type='text'
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position='start'>
+                                    <DeskPhone />
+                                </InputAdornment>
+                            ),
+                        }}
+                        disabled={isReadOnlyMode}
+                        placeholder='Add your number'
+                        label='Desk Phone'
+                        defaultValue={deskPhoneNumber}
+                        onChange={(e) => handleChange(e, 'deskPhoneNumber')}
+                    />
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className='users-fields-col2'
+                        disabled={isReadOnlyMode}
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position='start'>
+                                    <SkypeIcon />
+                                </InputAdornment>
+                            ),
+                        }}
+                        placeholder='Paste your Skype login here'
+                        label='Skype'
+                        defaultValue={skypeUrl}
+                        onChange={(e) => handleChange(e, 'skypeUrl')}
+                    />
+                    <TextField
+                        className='users-fields-col2'
+                        disabled={isReadOnlyMode}
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position='start'>
+                                    <TwitterIcon />
+                                </InputAdornment>
+                            ),
+                        }}
+                        placeholder='Paste your URL here'
+                        label='Twitter'
+                        defaultValue={twitterUrl}
+                        onChange={(e) => handleChange(e, 'twitterUrl')}
+                    />
+                </div>
+                <div className='users-fields'>
+                    <TextField
+                        className='one-description-input'
+                        fullWidth={true}
+                        disabled={isReadOnlyMode}
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position='start'>
+                                    <LinkedInIcon />
+                                </InputAdornment>
+                            ),
+                        }}
+                        placeholder='Paste your URL here'
+                        label='LinkedIn'
+                        defaultValue={linkedInUrl}
+                        onChange={(e) => handleChange(e, 'linkedInUrl')}
+                    />
                 </div>
                 <div className='okr-form-action'>
                     <Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
@@ -342,6 +316,6 @@ export default function UpdateProfile(props) {
                     </Button>
                 </div>
             </form>
-        </Fragment>
+        </Fragment >
     );
 }
