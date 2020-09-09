@@ -334,7 +334,7 @@ export default function CreateOrganization(props) {
 												KeyboardButtonProps={{
 													'aria-label': 'change date',
 												}}
-												minDate={getMonthFirstDate()}
+												minDate={createType !== 'editOrg' ? getMonthFirstDate() : null}
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
 												inputProps={{ readOnly: true }}
