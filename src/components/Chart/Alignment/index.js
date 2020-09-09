@@ -124,9 +124,13 @@ const ChartContainer = forwardRef(
 						const elemTransform = ele.style.transform;
 						if (elemTransform) {
 							setTransform(elemTransform);
+						} else {
+							setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
 						}
+					} else {
+						setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
 					}
-					// setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+					//
 				} else {
 					setTransform('matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
 				}
