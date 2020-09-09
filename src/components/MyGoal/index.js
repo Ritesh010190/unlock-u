@@ -65,7 +65,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -85,7 +85,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) { }
+			} catch (e) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -217,8 +217,7 @@ export default function MyGoal(props) {
 					setDashboardDetails(response.data.entity);
 				}
 			})
-			.catch((error) => {
-			});
+			.catch((error) => {});
 	};
 
 	const updateExpandOption = (isExpand) => {
@@ -659,47 +658,48 @@ export default function MyGoal(props) {
 						</Fragment>
 					)}
 				{props.listOkrResult &&
-					props.listOkrResult.myGoalOkrResponses &&
-					props.listOkrResult.myGoalOkrResponses.length > 0 ? (
-						<div className='my-goal-content-area'>
-							{myGoalList && myGoalList.length > 0 ? (
-								myGoalList.map((okr) => (
-									<div
-										className={
-											maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
-												? 'newly-highlighted okr-listing-content'
-												: 'okr-listing-content'
-										}
-										key={`okr${okr.goalObjectiveId}`}
-									>
-										<List component='ul'>
-											<GoalList okr={okr} handleChange={handleChange} {...props} />
-											<ListItem className='okr-col2'>
-												<div className='contributors'>
-													<Contributors
-														type='list'
-														owner={true}
-														showList={true}
-														okr={okr}
-														contributors={okr.contributors}
-													/>
-													{!props.listOkrResult.isLocked &&
-														isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
-														!currentUser && (
-															<Button
-																className='add-btn2'
-																onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
-															>
-																<AddIcon />
-															</Button>
-														)}
-												</div>
-											</ListItem>
-											<ListItem className='okr-col3'>
-												<Typography>{getMonthDate(okr.dueDate)}</Typography>
-												<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
-											</ListItem>
-											<ListItem className='okr-col4'>
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 ? (
+					<div className='my-goal-content-area'>
+						{myGoalList && myGoalList.length > 0 ? (
+							myGoalList.map((okr) => (
+								<div
+									className={
+										maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+											? 'newly-highlighted okr-listing-content'
+											: 'okr-listing-content'
+									}
+									key={`okr${okr.goalObjectiveId}`}
+								>
+									<List component='ul'>
+										<GoalList okr={okr} handleChange={handleChange} {...props} />
+										<ListItem className='okr-col2'>
+											<div className='contributors'>
+												<Contributors
+													type='list'
+													owner={true}
+													showList={true}
+													okr={okr}
+													contributors={okr.contributors}
+												/>
+												{!props.listOkrResult.isLocked &&
+													isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+													!currentUser && (
+														<Button
+															className='add-btn2'
+															onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
+														>
+															<AddIcon />
+														</Button>
+													)}
+											</div>
+										</ListItem>
+										<ListItem className='okr-col3'>
+											<Typography>{getMonthDate(okr.dueDate)}</Typography>
+											<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
+										</ListItem>
+										<ListItem className='okr-col4'>
+											<div className='okr-progress'>
 												<OkrProgress
 													type='okr'
 													id={okr.goalObjectiveId}
@@ -710,98 +710,99 @@ export default function MyGoal(props) {
 													currentUser={currentUser}
 													{...props}
 												/>
-												<div className='feedback-menu'>
-													<Feedback
-														type='okr'
-														objId={okr.goalObjectiveId}
-														objective={okr}
-														{...props}
-														currentUser={currentUser}
-														userDetail={userDetail}
-														handleDeleteObjective={handleDeleteObjective}
-														openAddKeyResult={openAddKeyResult}
-														isLocked={props.listOkrResult.isLocked}
-													/>
-												</div>
-											</ListItem>
-										</List>
-										<Collapse className='okr-keys-listing' in={okr.expand}>
-											{okr.myGoalsDetails.map((item) => (
-												<List key={`krDesc${item.goalKeyId}`}>
-													<GoalKeys item={item} {...props} />
-													<ListItem className='okr-col2'>
-														<div className='contributors'>
-															<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
-															{!props.listOkrResult.isLocked &&
-																isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
-																!currentUser && (
-																	<Button
-																		className='add-btn2'
-																		onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
-																	>
-																		<AddIcon />
-																	</Button>
-																)}
-														</div>
-													</ListItem>
-													<ListItem className='okr-col3'>
-														<Typography>{getMonthDate(item.dueDate)}</Typography>
-													</ListItem>
-													<ListItem className='okr-col4'>
-														<div className='okr-progress'>
-															<OkrProgress
-																type='kr'
-																id={item.goalKeyId}
-																okr={okr}
-																value={item.score}
-																updateObjectiveSlider={updateObjectiveSlider}
-																{...props}
-																dueDate={item.dueDate}
-																currentUser={currentUser}
-															/>
-														</div>
-														<div className='feedback-menu'>
-															<Feedback
-																type='kr'
-																objId={item.goalKeyId}
-																objective={okr}
-																{...props}
-																currentUser={currentUser}
-																userDetail={userDetail}
-																handleDeleteObjective={handleDeleteObjective}
-																openAddKeyResult={openAddKeyResult}
-																isLocked={props.listOkrResult.isLocked}
-															/>
-														</div>
-													</ListItem>
-												</List>
-											))}
-											{!props.listOkrResult.isLocked && !currentUser && isModulePermission(1, 'MyGoal', 'Create KR') && (
-												<div className='add-kr-btn'>
-													<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
-														<AddIcon />
-													</Button>
-													<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
-												</div>
-											)}
-										</Collapse>
-									</div>
-								))
-							) : (
-									<NoDataFound />
-								)}
-						</div>
-					) : props.listOkrSuccess === 'success' ? (
-						<div className='welcome-content'>
-							<div align='center'>
-								<WelcomeImage />
-								<Typography variant='h2'>Setting goal is the first step towards success</Typography>
-								<Typography>Start Aligning to Organizational Objectives</Typography>
-							</div>
-						</div>
-					) : (
-							<Typography></Typography>
+											</div>
+											<div className='feedback-menu'>
+												<Feedback
+													type='okr'
+													objId={okr.goalObjectiveId}
+													objective={okr}
+													{...props}
+													currentUser={currentUser}
+													userDetail={userDetail}
+													handleDeleteObjective={handleDeleteObjective}
+													openAddKeyResult={openAddKeyResult}
+													isLocked={props.listOkrResult.isLocked}
+												/>
+											</div>
+										</ListItem>
+									</List>
+									<Collapse className='okr-keys-listing' in={okr.expand}>
+										{okr.myGoalsDetails.map((item) => (
+											<List key={`krDesc${item.goalKeyId}`}>
+												<GoalKeys item={item} {...props} />
+												<ListItem className='okr-col2'>
+													<div className='contributors'>
+														<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
+														{!props.listOkrResult.isLocked &&
+															isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+															!currentUser && (
+																<Button
+																	className='add-btn2'
+																	onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
+																>
+																	<AddIcon />
+																</Button>
+															)}
+													</div>
+												</ListItem>
+												<ListItem className='okr-col3'>
+													<Typography>{getMonthDate(item.dueDate)}</Typography>
+												</ListItem>
+												<ListItem className='okr-col4'>
+													<div className='okr-progress'>
+														<OkrProgress
+															type='kr'
+															id={item.goalKeyId}
+															okr={okr}
+															value={item.score}
+															updateObjectiveSlider={updateObjectiveSlider}
+															{...props}
+															dueDate={item.dueDate}
+															currentUser={currentUser}
+														/>
+													</div>
+													<div className='feedback-menu'>
+														<Feedback
+															type='kr'
+															objId={item.goalKeyId}
+															objective={okr}
+															{...props}
+															currentUser={currentUser}
+															userDetail={userDetail}
+															handleDeleteObjective={handleDeleteObjective}
+															openAddKeyResult={openAddKeyResult}
+															isLocked={props.listOkrResult.isLocked}
+														/>
+													</div>
+												</ListItem>
+											</List>
+										))}
+										{!props.listOkrResult.isLocked && !currentUser && isModulePermission(1, 'MyGoal', 'Create KR') && (
+											<div className='add-kr-btn'>
+												<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
+													<AddIcon />
+												</Button>
+												<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
+											</div>
+										)}
+									</Collapse>
+								</div>
+							))
+						) : (
+							<NoDataFound />
 						)}
+					</div>
+				) : props.listOkrSuccess === 'success' ? (
+					<div className='welcome-content'>
+						<div align='center'>
+							<WelcomeImage />
+							<Typography variant='h2'>Setting goal is the first step towards success</Typography>
+							<Typography>Start Aligning to Organizational Objectives</Typography>
+						</div>
+					</div>
+				) : (
+					<Typography></Typography>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

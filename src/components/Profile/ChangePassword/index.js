@@ -118,7 +118,7 @@ export default function ChangePassword(props) {
                     <div className='input-group-wrapper'>
                         <InputLabel htmlFor='profile-oldpassword'>Old Password</InputLabel>
                         <Input
-                            className={formData.newPassword === formData.oldPassword && formData.oldPassword ? 'valid' : formData.oldPassword ? 'invalid' : ''}
+                            className={formData.oldPassword ? 'valid' :  'invalid'}
                             fullWidth={true}
                             id='profile-oldpassword'
                             type={showOldPassword ? 'text' : 'password'}
@@ -138,6 +138,7 @@ export default function ChangePassword(props) {
 
                         <InputLabel htmlFor='profile-newpassword'>New Password</InputLabel>
                         <Input
+                            className={formData.newPassword ? 'valid' :  'invalid'}
                             fullWidth={true}
                             id='profile-newpassword'
                             type={showNewPassword ? 'text' : 'password'}
