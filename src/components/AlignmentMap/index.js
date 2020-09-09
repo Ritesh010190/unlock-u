@@ -129,10 +129,21 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		setData([]);
+		setOpenKeyResult({
+			open: false,
+			objective: '',
+			type: '',
+		});
+		setChecked({});
 		removeLocalStorageItem('originalData');
 		getOkrStatusList(`organisationId=${userDetail.organisationId}`);
 		if (cycleId !== 0) {
 			getAlignmentData();
+		} else {
+			enqueueSnackbar('Organizational cycle Id is incorrect', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
 		}
 		return () => {
 			resetAlignment();
@@ -178,6 +189,14 @@ export default function AlignmentMap(props) {
 	}, [alignStatus]);
 
 	const getAlignmentData = () => {
+		setData([]);
+		setOpenKeyResult({
+			open: false,
+			objective: '',
+			type: '',
+		});
+		setChecked({});
+		removeLocalStorageItem('originalData');
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}`;
 		getAlignmentList(data);
 	};
