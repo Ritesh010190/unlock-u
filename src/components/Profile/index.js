@@ -1,8 +1,8 @@
-import React, { useState, Fragment } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { IconButton, Drawer, Paper, Tab, Tabs } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
 import { PROFILE_TABS_LABELS } from '../../config/constant';
@@ -14,9 +14,10 @@ export default function Profile(props) {
 	const { open, setProfileOpen, userData } = props;
 	const [value, setValue] = useState(0);
 	const [loader, setLoader] = useState(false);
+	const [profileDetail, setProfileDetail] = useState({});
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
-	const profileDetail = JSON.parse(getLocalStorageItem('profileDetail'));
+	
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -24,6 +25,17 @@ export default function Profile(props) {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' })
 	};
+
+	useEffect(() =>{
+		setLoader(true);
+		props.getProfile('')
+			.then((response) => {
+				if (response && response.data && response.data.entity) {
+					setProfileDetail(response.data.entity);
+					setLoader(false);
+				}
+			});
+	}, [])
 
 	const handleDrawerConfirmation = () => {
 		if (formDataUpdated) {
@@ -53,7 +65,7 @@ export default function Profile(props) {
 							centered
 						>
 							{PROFILE_TABS_LABELS.map((label) => (
-								<Tab label={label} />
+								<Tab key={label} label={label} />
 							))}
 						</Tabs>
 					</div>
@@ -61,15 +73,18 @@ export default function Profile(props) {
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								{value === 0 ? (
-									<UpdateProfile
-										{...props}
-										{...profileDetail}
-										setProfileOpen={setProfileOpen}
-										userData={userData}
-										setLoader={setLoader}
-										setModalProps={setModalProps}
-										setFormDataUpdated={setFormDataUpdated}
-									/>
+									profileDetail && profileDetail.firstName && (
+										<UpdateProfile
+											{...props}
+											{...profileDetail}
+											setProfileOpen={setProfileOpen}
+											userData={userData}
+											setLoader={setLoader}
+											setModalProps={setModalProps}
+											setFormDataUpdated={setFormDataUpdated}
+											setProfileDetail={setProfileDetail}
+										/>
+									)
 								) : (
 									<ChangePassword {...props} 
 										setProfileOpen={setProfileOpen} 
