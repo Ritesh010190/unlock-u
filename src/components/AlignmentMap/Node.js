@@ -120,9 +120,12 @@ const MyNode = ({
 									<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
 								</div>
 							) : (
-								<div className='contributors'>
-									<Contributors type='key' contributors={nodeData.contributors} okr={okr} />
-								</div>
+								nodeData.contributors &&
+								nodeData.contributors.length > 0 && (
+									<div className='contributors'>
+										<Contributors type='key' contributors={nodeData.contributors} okr={okr} />
+									</div>
+								)
 							)}
 
 							{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
