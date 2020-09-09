@@ -239,7 +239,7 @@ export default function UpdateProfile(props) {
                                 onChange={setPhoneNumber}
                                 disabled={isReadOnlyMode}
                             />
-                            {!isValidPhoneNumber(formData.phoneNumber) &&
+                            {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
                                 <FormHelperText>Phone number is invalid</FormHelperText>
                             }
                             {/* <TextField
