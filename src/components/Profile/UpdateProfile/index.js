@@ -1,5 +1,5 @@
 import React, { useState, Fragment } from 'react';
-import { TextField, Typography, Button, Avatar, Chip, InputAdornment } from '@material-ui/core';
+import { TextField, Typography, Button, Avatar, Chip, InputAdornment, FormHelperText } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import { SkypeIcon } from '../../../config/svg/SkypeIcon';
@@ -11,7 +11,7 @@ import { useSnackbar } from 'notistack';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
 import 'react-phone-number-input/style.css'
-import PhoneInput from 'react-phone-number-input'
+import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input'
 
 export default function UpdateProfile(props) {
     const userDetail = JSON.parse(localStorage.getItem('userDetail'));
@@ -42,6 +42,9 @@ export default function UpdateProfile(props) {
     };
     
 	const checkValidation = () => {
+        if (formData.phoneNumber === '' || !isValidPhoneNumber(formData.phoneNumber)) {
+			return false;
+		}
         return true;
 	};
 
@@ -71,7 +74,7 @@ export default function UpdateProfile(props) {
     };
 
     const setPhoneNumber = (value) => {
-        setFormData({ ...formData, [phoneNumber]: value });
+        setFormData({ ...formData, ['phoneNumber']: value });
     }
 
     const handleChange = (e, name) => {
@@ -229,10 +232,16 @@ export default function UpdateProfile(props) {
 					<div className='update-profile-details'>
 						<div className='input-wrapper'>
 
-                        <PhoneInput
-                            placeholder="Enter phone number"
-                            value={phoneNumber}
-                            onChange={setPhoneNumber} />
+                            <PhoneInput
+                                international
+                                placeholder="Phone Number"
+                                value={phoneNumber}
+                                onChange={setPhoneNumber}
+                                disabled={isReadOnlyMode}
+                            />
+                            { !isValidPhoneNumber(formData.phoneNumber) &&
+                                <FormHelperText>Phone number is invalid</FormHelperText>
+                            }
 							{/* <TextField
 								type='text'
 								fullWidth={true}
@@ -241,6 +250,8 @@ export default function UpdateProfile(props) {
 								defaultValue={phoneNumber}
 								onChange={(e) => handleChange(e, 'phoneNumber')}
 							/> */}
+
+
 							<TextField
 								type='text'
 								fullWidth={true}

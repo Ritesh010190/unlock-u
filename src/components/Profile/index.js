@@ -73,7 +73,7 @@ export default function Profile(props) {
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								{value === 0 ? (
-									!loader && (
+									profileDetail && profileDetail.firstName && (
 										<UpdateProfile
 											{...props}
 											{...profileDetail}
