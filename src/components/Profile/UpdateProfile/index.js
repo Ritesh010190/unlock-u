@@ -15,38 +15,38 @@ import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input'
 
 export default function UpdateProfile(props) {
     const userDetail = JSON.parse(localStorage.getItem('userDetail'));
-	const {
-		firstName, lastName, employeeCode, emailId, designation,
-		phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
-		imagePath, department, objectives, keyResults, score,  team, setProfileDetail,
+    const {
+        firstName, lastName, employeeCode, emailId, designation,
+        phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
+        imagePath, department, objectives, keyResults, score, team, setProfileDetail,
     } = props;
     const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
-	const { enqueueSnackbar } = useSnackbar();
-	const [isFormSubmit, setIsFormSubmit] = useState(false);
+    const { enqueueSnackbar } = useSnackbar();
+    const [isFormSubmit, setIsFormSubmit] = useState(false);
     const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
-	const initialData = {
-		phoneNumber: phoneNumber,
-		deskPhoneNumber: deskPhoneNumber,
-		skypeUrl: skypeUrl,
-		twitterUrl: twitterUrl,
-		linkedInUrl: linkedInUrl
-	};
-	const [formData, setFormData] = useState(initialData);
-
-	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
-			props.setModalProps({ open: true, type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?', module: 'profile' });
-		} else {
-			props.setProfileOpen(false);
-		}
+    const initialData = {
+        phoneNumber: phoneNumber,
+        deskPhoneNumber: deskPhoneNumber,
+        skypeUrl: skypeUrl,
+        twitterUrl: twitterUrl,
+        linkedInUrl: linkedInUrl
     };
-    
-	const checkValidation = () => {
+    const [formData, setFormData] = useState(initialData);
+
+    const handleDrawerConfirmation = () => {
+        if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
+            props.setModalProps({ open: true, type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?', module: 'profile' });
+        } else {
+            props.setProfileOpen(false);
+        }
+    };
+
+    const checkValidation = () => {
         if (formData.phoneNumber === '' || !isValidPhoneNumber(formData.phoneNumber)) {
-			return false;
-		}
+            return false;
+        }
         return true;
-	};
+    };
 
     const submitRequest = async (e, type) => {
         e.preventDefault();
@@ -67,7 +67,7 @@ export default function UpdateProfile(props) {
                 props.setLoader(false);
                 const responseAPI = resp.data.messageList;
                 const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
+                const messages = keys.map((item) => responseAPI[item]);
                 enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
             }
         }
@@ -82,9 +82,9 @@ export default function UpdateProfile(props) {
         const { target } = e;
 
         props.setFormDataUpdated(true);
-		setFormData({ ...formData, [name]: target.value });
+        setFormData({ ...formData, [name]: target.value });
     };
-    
+
     const uploadImage = async (file) => {
         const formData = new FormData();
         formData.append('file', file);
@@ -120,7 +120,7 @@ export default function UpdateProfile(props) {
             console.log('e.target', e.target)
             document.getElementById('outImage').appendChild(image);
 
-            uploadImage(file) ;//, file.name
+            uploadImage(file);//, file.name
         };
         reader.readAsDataURL(file);
     }
@@ -138,7 +138,7 @@ export default function UpdateProfile(props) {
                                 alt={`${firstName} ${lastName}`}
                             >
                                 {imagePath ? '' : isImageUploaded ? '' : getUserName({ firstName, lastName })}
-							    {isImageUploaded && <img src='' className='MuiAvatar-img' />}
+                                {isImageUploaded && <img src='' className='MuiAvatar-img' />}
                             </Avatar>
                             <div className='camera-icon'>
                                 <label htmlFor='file-input' className='upload-image-label'>
@@ -222,15 +222,15 @@ export default function UpdateProfile(props) {
                         <Typography className='title' variant='h3'>
                             Contact Details
 						</Typography>
-						{/* {isReadOnlyMode && ( */}
-							<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
-								<Pencil />
-								<span className='underlined-text'>Edit Deatils</span>
-							</div>
-						{/* )} */}
-					</div>
-					<div className='update-profile-details'>
-						<div className='input-wrapper'>
+                        {/* {isReadOnlyMode && ( */}
+                        <div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
+                            <Pencil />
+                            <span className='underlined-text'>Edit Details</span>
+                        </div>
+                        {/* )} */}
+                    </div>
+                    <div className='update-profile-details'>
+                        <div className='input-wrapper'>
 
                             <PhoneInput
                                 international
@@ -239,10 +239,10 @@ export default function UpdateProfile(props) {
                                 onChange={setPhoneNumber}
                                 disabled={isReadOnlyMode}
                             />
-                            { !isValidPhoneNumber(formData.phoneNumber) &&
+                            {!isValidPhoneNumber(formData.phoneNumber) &&
                                 <FormHelperText>Phone number is invalid</FormHelperText>
                             }
-							{/* <TextField
+                            {/* <TextField
 								type='text'
 								fullWidth={true}
 								disabled={isReadOnlyMode}
@@ -252,84 +252,84 @@ export default function UpdateProfile(props) {
 							/> */}
 
 
-							<TextField
-								type='text'
-								fullWidth={true}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											<DeskPhone />
-										</InputAdornment>
-									),
-								}}
-								disabled={isReadOnlyMode}
-								placeholder='Add your number'
-								label='Desk Phone'
-								defaultValue={deskPhoneNumber}
-								onChange={(e) => handleChange(e, 'deskPhoneNumber')}
-							/>
-						</div>
-						<div className='input-wrapper'>
-							<TextField
-								fullWidth={true}
-								disabled={isReadOnlyMode}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											<SkypeIcon />
-										</InputAdornment>
-									),
-								}}
-								placeholder='Paste your Skype login here'
-								label='Skype'
-								defaultValue={skypeUrl}
-								onChange={(e) => handleChange(e, 'skypeUrl')}
-							/>
-							<TextField
-								fullWidth={true}
-								disabled={isReadOnlyMode}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											<TwitterIcon />
-										</InputAdornment>
-									),
-								}}
-								placeholder='Paste your URL here'
-								label='Twitter'
-								defaultValue={twitterUrl}
-								onChange={(e) => handleChange(e, 'twitterUrl')}
-							/>
-						</div>
-						<div className='input-wrapper'>
-							<TextField
-								className='one-description-input'
-								fullWidth={true}
-								disabled={isReadOnlyMode}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											<LinkedInIcon />
-										</InputAdornment>
-									),
-								}}
-								placeholder='Paste your URL here'
-								label='LinkedIn'
-								defaultValue={linkedInUrl}
-								onChange={(e) => handleChange(e, 'linkedInUrl')}
-							/>
-						</div>
-					</div>
-					<div className='okr-form-action'>
-						<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-							{'Save & Exit'}
-						</Button>
-						<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-							{'Cancel'}
-						</Button>
-					</div>
-				</form>
-			</div>
-		</Fragment>
-	);
+                            <TextField
+                                type='text'
+                                fullWidth={true}
+                                InputProps={{
+                                    startAdornment: (
+                                        <InputAdornment position='start'>
+                                            <DeskPhone />
+                                        </InputAdornment>
+                                    ),
+                                }}
+                                disabled={isReadOnlyMode}
+                                placeholder='Add your number'
+                                label='Desk Phone'
+                                defaultValue={deskPhoneNumber}
+                                onChange={(e) => handleChange(e, 'deskPhoneNumber')}
+                            />
+                        </div>
+                        <div className='input-wrapper'>
+                            <TextField
+                                fullWidth={true}
+                                disabled={isReadOnlyMode}
+                                InputProps={{
+                                    startAdornment: (
+                                        <InputAdornment position='start'>
+                                            <SkypeIcon />
+                                        </InputAdornment>
+                                    ),
+                                }}
+                                placeholder='Paste your Skype login here'
+                                label='Skype'
+                                defaultValue={skypeUrl}
+                                onChange={(e) => handleChange(e, 'skypeUrl')}
+                            />
+                            <TextField
+                                fullWidth={true}
+                                disabled={isReadOnlyMode}
+                                InputProps={{
+                                    startAdornment: (
+                                        <InputAdornment position='start'>
+                                            <TwitterIcon />
+                                        </InputAdornment>
+                                    ),
+                                }}
+                                placeholder='Paste your URL here'
+                                label='Twitter'
+                                defaultValue={twitterUrl}
+                                onChange={(e) => handleChange(e, 'twitterUrl')}
+                            />
+                        </div>
+                        <div className='input-wrapper'>
+                            <TextField
+                                className='one-description-input'
+                                fullWidth={true}
+                                disabled={isReadOnlyMode}
+                                InputProps={{
+                                    startAdornment: (
+                                        <InputAdornment position='start'>
+                                            <LinkedInIcon />
+                                        </InputAdornment>
+                                    ),
+                                }}
+                                placeholder='Paste your URL here'
+                                label='LinkedIn'
+                                defaultValue={linkedInUrl}
+                                onChange={(e) => handleChange(e, 'linkedInUrl')}
+                            />
+                        </div>
+                    </div>
+                    <div className='okr-form-action'>
+                        <Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+                            {'Save & Exit'}
+                        </Button>
+                        <Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+                            {'Cancel'}
+                        </Button>
+                    </div>
+                </form>
+            </div>
+        </Fragment>
+    );
 }
