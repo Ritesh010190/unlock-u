@@ -16,6 +16,7 @@ const WeeklyKRGrowthChart = (props) => {
 			data: [],
 		},
 	]);
+	const [selectedObjective, setSelectedObjective] = useState(0);
 	const [apiDetails, setAPIDetails] = useState([]);
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
@@ -33,7 +34,7 @@ const WeeklyKRGrowthChart = (props) => {
 	};
 
 	const getRepeatedDetails = (data, score, week) => {
-		return data.value.data.entity[week].filter((item) => item.goalScore === score)
+		return data.value.data.entity[week].filter((item) => item.goalScore === score);
 	};
 
 	useEffect(() => {
@@ -283,27 +284,26 @@ const WeeklyKRGrowthChart = (props) => {
 		},
 		series: chartDetails,
 	};
-
+	console.log(apiDetails, apiDetails.length > 0 && apiDetails[selectedObjective]);
 	return (
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
-			{apiDetails &&
-				apiDetails.map((apiDetail) => (
-					<KRContributor
-						contributorList={apiDetail.keyContributorsResponses}
-						anchorEl={anchorEl}
-						onContributorNameClick={onContributorNameClick}
-						handleClose={handleClose}
-						dueDate={apiDetail.dueDate || new Date()}
-						score={apiDetail.score ? parseInt(apiDetail.score) : 0}
-						isProgress={true}
-						objectiveName={apiDetail.objectiveName || ''}
-						keyDescription={apiDetail.keyDescription || ''}
-						isWeekly={true}
-						{...props}
-					/>
-				))}
+			{apiDetails && apiDetails.length > 0 && (
+				<KRContributor
+					contributorList={apiDetails[selectedObjective].keyContributorsResponses}
+					anchorEl={anchorEl}
+					onContributorNameClick={onContributorNameClick}
+					handleClose={handleClose}
+					dueDate={apiDetails[selectedObjective].dueDate || new Date()}
+					score={apiDetails[selectedObjective].score ? parseInt(apiDetails[selectedObjective].score) : 0}
+					isProgress={true}
+					objectiveName={apiDetails[selectedObjective].objectiveName || ''}
+					keyDescription={apiDetails[selectedObjective].keyDescription || ''}
+					isWeekly={true}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 };
