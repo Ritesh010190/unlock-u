@@ -27,8 +27,7 @@ export default function MyAccount(props) {
 	};
 
 	useEffect(() =>{
-		let data = `employeeId=${userDetail.employeeId}`;
-		props.getProfile(data)
+		props.getProfile('')
 			.then((response) => {
 				if (response && response.data && response.data.entity) {
 					setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));

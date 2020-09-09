@@ -4,6 +4,7 @@ import { KebabIcon } from '../../../config/svg/GlobalSvg';
 import { DeleteIcon } from '../../../config/svg/AdminSvg';
 import Chart from '../../Chart/Organization';
 import { getUserName } from '../../../config/utils';
+import defaultOrgIcon from '../../../images/organization-icon.svg';
 
 const OrganizationChart = (props) => {
 	const { dataSource, handleDeleteOrganization, isSearch } = props;
@@ -24,7 +25,13 @@ const OrganizationChart = (props) => {
 					</div>
 					{nodeData.parentId === 0 ? (
 						<CardHeader
-							avatar={<Avatar alt={nodeData.organisationName} className='' src={nodeData.orgLogo} />}
+							avatar={
+								<Avatar
+									alt={nodeData.organisationName}
+									className=''
+									src={nodeData.orgLogo ? nodeData.orgLogo : defaultOrgIcon}
+								/>
+							}
 							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
 						/>
 					) : (
