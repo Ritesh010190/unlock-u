@@ -24,6 +24,7 @@
 .profile-user-info {
     display: flex;
     flex-direction: row;
+    margin-bottom:2em;
     .profile-image-wrapper {
         position: relative;
         .profile-avatar {
@@ -71,7 +72,6 @@
 }
 .title-wrapper {
     width: 100%;
-    margin-top: 30px;
     h3{
         font-weight: 400;
     }
