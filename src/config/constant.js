@@ -27,3 +27,4 @@ export const Styles = {
 		WebkitBoxOrient: 'vertical',
 	},
 };
+export const PROFILE_TABS_LABELS = ['Update Profile', 'Change Password'];
