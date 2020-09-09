@@ -11,10 +11,11 @@ import { useSnackbar } from 'notistack';
 import { setLocalStorageItem } from '../../../services/StorageService';
 
 export default function UpdateProfile(props) {
+    const userDetail = JSON.parse(localStorage.getItem('userDetail'));
 	const {
 		firstName, lastName, employeeCode, emailId, designation,
 		phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
-		imagePath, department, objectives, keyResults, score,  team, employeeId,
+		imagePath, department, objectives, keyResults, score,  team, setProfileDetail,
     } = props;
     const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
 	const { enqueueSnackbar } = useSnackbar();
@@ -50,7 +51,7 @@ export default function UpdateProfile(props) {
             if (resp.data.status === 200) {
                 props.getProfile('').then((response) => {
                     if (response && response.data && response.data.entity) {
-                        setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
+                        setProfileDetail(response.data.entity);
                     }
                 });
                 props.setLoader(false);
@@ -82,7 +83,12 @@ export default function UpdateProfile(props) {
         if (resp.data.status === 200) {
             props.getProfile('').then((response) => {
                 if (response && response.data && response.data.entity) {
-                    setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
+                    setProfileDetail(response.data.entity);
+                    const UserDetailUpdate = {
+                        ...userDetail,
+                        imagePath: response.data.entity.imagePath
+                    }
+                    localStorage.setItem("userDetail", JSON.stringify(UserDetailUpdate));
                 }
             });
             enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
