@@ -1,4 +1,5 @@
 import moment from 'moment';
+import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -16,6 +17,21 @@ export const getMonthDate = (time) => {
 
 export const formatDate = (date) => {
 	return moment(new Date(date)).format('MM/DD/YYYY');
+};
+
+export const getMonthFirstDate = () => {
+	return moment().startOf('month').format('MM/DD/YYYY');
+};
+
+export const diffBetweenDates = () => {
+	const cycleEndDate = getLocalStorageItem('cycleEndDate');
+	const cycleStartDate = getLocalStorageItem('cycleStartDate');
+	if (cycleStartDate && cycleEndDate) {
+		let a = moment(new Date(cycleStartDate));
+		let b = moment(new Date(cycleEndDate));
+		return b.diff(a, 'days');
+	}
+	return 0;
 };
 
 export const getTenure = () => {
@@ -59,18 +75,25 @@ const groupBy = (array) => {
 	return sortData(groupData);
 };
 
-export const getUserName = ({ firstName, lastName }) => {
+export const getUserName = ({ firstName, lastName, fullName }) => {
 	if (firstName && lastName) {
 		return `${firstName.charAt(0).toUpperCase()}${lastName.charAt(0).toUpperCase()}`;
+	} else if (fullName) {
+		const name = fullName.split(' ');
+		return `${name[0].charAt(0).toUpperCase()}${name[1] ? name[1].charAt(0).toUpperCase() : ''}`;
 	}
 	return firstName ? firstName.slice(2).toUpperCase() : null;
 };
 
+function capitalize(string) {
+	return [].map.call(string, (char, i) => (i ? char : char.toUpperCase())).join('');
+}
+
 export const getFullName = ({ firstName, lastName }) => {
 	if (firstName && lastName) {
-		return `${firstName} ${lastName}`;
+		return `${capitalize(firstName)} ${capitalize(lastName)}`;
 	}
-	return firstName ? firstName : '';
+	return firstName ? capitalize(firstName) : '';
 };
 /**
  * quarter start & end date
@@ -100,13 +123,14 @@ export const getQuarterStartEnd = () => {
 
 /** color coding */
 export const getOkrProgressDetails = (props) => {
+	const diffInCycleDays = diffBetweenDates();
 	const getPercent = Math.round(props.value);
 	const targetNotAchieved = 100 - getPercent;
 	const currentDate = new Date();
 	const dueDate = new Date(props.dueDate);
 	const Difference_In_Time = dueDate.getTime() - currentDate.getTime();
 	const Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
-	let timeLeft = Math.round((Difference_In_Days / 90) * 100);
+	let timeLeft = Math.round((Difference_In_Days / diffInCycleDays) * 100);
 	timeLeft = Math.sign(timeLeft) === -1 ? 0 : timeLeft;
 	const deviation = targetNotAchieved - timeLeft;
 
@@ -149,17 +173,6 @@ export const toTree = (flat, pid = 0) => {
 	});
 
 	return result;
-	// return data.reduce((r, e) => {
-	// 	if (e.parentId === pid) {
-	// 		const obj = { ...e };
-	// 		console.log(obj);
-	// 		const children = toTree(data, e.parentId);
-	// 		if (children.length) obj.children = children;
-	// 		r.push(obj);
-	// 	}
-	// 	console.log(r);
-	// 	return r;
-	// }, []);
 };
 
 export const isValidEmail = (email) => {
@@ -180,7 +193,6 @@ export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
 	if (Boolean(userDetails)) {
 		const rolePermissions = userDetails.rolePermissions;
-		// console.log('isPermission---->', rolePermissions);
 		if (Boolean(rolePermissions) && rolePermissions.length) {
 			const havePermission = rolePermissions.find(
 				(item) => item.moduleName === moduleName && item.moduleId === moduleId
@@ -202,7 +214,6 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 			const havePermission = rolePermissions.find(
 				(item) => item.moduleName === moduleName && item.moduleId === moduleId
 			);
-			// console.log('isModulePermission--->', havePermission);
 			const menuPermission = havePermission.permissions.find(
 				(item) => item.permissionName === permissionName && havePermission.moduleId === moduleId
 			);
@@ -213,4 +224,52 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 	} else {
 		return false;
 	}
+};
+
+export function find(array, name) {
+	const result = array.filter(function search(a) {
+		var children;
+		if (a.organisationName.toLowerCase().startsWith(name.toLowerCase())) {
+			a.highlight = true;
+			return true;
+		}
+		if (!Array.isArray(a.children)) {
+			return false;
+		}
+		children = a.children.filter(search);
+		if (children.length) {
+			a.children = children;
+			return true;
+		}
+	});
+	return result;
+}
+
+const nestedFind = (pred) => (xs) =>
+	xs.reduce(
+		(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x.children ? x.children : [])),
+		undefined
+	);
+
+export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
+
+export const scaleBasedOnWindow = (elm) => {
+	const xFactor = elm.clientWidth / elm.scrollWidth;
+	const yFactor = elm.clientHeight / elm.scrollHeight;
+	const zoomFactor = xFactor < yFactor ? xFactor : yFactor;
+	let scale = 0.6 * zoomFactor;
+	setLocalStorageItem('scale', scale);
+
+	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, -200)';
+};
+
+export const isCurrentCycle = () => {
+	const cycleId = getLocalStorageItem('cycleId');
+	const currentCycleId = getLocalStorageItem('currentCycleId');
+	if (cycleId && currentCycleId) {
+		if (currentCycleId === cycleId) {
+			return true;
+		}
+	}
+	return false;
 };

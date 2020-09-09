@@ -12,6 +12,8 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const SIGN_IN = `${UserManagement}/User/Login`;
+export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
+export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
@@ -27,10 +29,18 @@ export const EDIT_ROLES = `${UserManagement}/Role/EditRole`;
 export const ASSIGN_ROLES = `${UserManagement}/Role/AssignUsers`;
 export const UPDATE_ROLES_STATUS = `${UserManagement}/Role/ActiveInactiveRole`;
 export const UPDATE_ROLES_PERMISSION = `${UserManagement}/Permission/EditRolePermission`;
-export const LOCK_USER = `${UserManagement}/User/DeleteUser`;
+export const UNLOCK_USER = `${OkrManagement}/MyGoals/BulkUnlockApprove`;
 export const CHANGE_ROLE = `${UserManagement}/User/ChangeRole`;
 export const CHANGE_REPORTING = `${UserManagement}/User/ChangeUserReporting`;
 export const CHANGE_ORGANIZATION = `${UserManagement}/User/ChangeUserOrganisation`;
+export const DOWNLOAD_USER_SAMPLE = `${UserManagement}/User/DownloadCSV`;
+export const UPLOAD_BULK_USER = `${UserManagement}/User/UploadBulkUser`;
+export const GET_DESIGNATION = `${UserManagement}/User/Designation`;
+export const GET_PROFILE = `${UserManagement}/User/EmployeeProfile`;
+export const UPDATE_PROFILE = `${UserManagement}/User/UpdateContactDetail`;
+export const UPDATE_PROFILE_PIC = `${UserManagement}/User/UpdateProfileImage`;
+export const DELETE_PROFILE_PIC = `${UserManagement}/User/DeleteImage`;
+export const UPDATE_PROFILE_PASSWORD = `${UserManagement}/User/ChangePassword`;
 
 export const LIST_ORG = `${UserManagement}/Organisation/GetAllActiveOrganisations`;
 export const ADD_ORG = `${UserManagement}/Organisation/AddOrganisation`;
@@ -38,6 +48,8 @@ export const ADD_PARENT = `${UserManagement}/Organisation/AddParentToParent`;
 export const GET_ORGANIZATION = `${UserManagement}/Organisation/GetOrganisationById`;
 export const UPDATE_ORGANIZATION = `${UserManagement}/Organisation/EditOrganisation`;
 export const ADD_CHILD = `${UserManagement}/Organisation/AddChildOrganisation`;
+export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`;
+
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
 
@@ -49,7 +61,7 @@ export const ADD_GOALS = `${OkrManagement}/MyGoals/Goals`;
 export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
-export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/Lock`;
+export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
@@ -60,6 +72,10 @@ export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObject
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
 
 /** ------Reports------- */
+export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
+export const WEEKLY_KR_REPORT = `${OkrManagement}/Report/WeeklyKrReports`;
+export const MOST_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}MostFeedbackReport`;
+export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCycle`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;

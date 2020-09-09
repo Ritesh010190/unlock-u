@@ -1,7 +1,7 @@
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import AlignmentMap from '../../components/AlignmentMap';
-import { updatePage, updateRoute, getPreviousCycleDetails } from '../../action/common';
+import { updatePage, updateRoute, getPreviousCycleDetails, updatePrevRoute } from '../../action/common';
 import { getAlignmentList, getAlignmentObjectivesList, resetAlignment } from '../../action/alignment';
 import {
 	resetFeedback,
@@ -92,6 +92,7 @@ const mapDispatchToProps = (dispatch) =>
 			getAlignObjective,
 			requestOneToOneFeedback,
 			fetchFeedback,
+			updatePrevRoute,
 		},
 		dispatch
 	);

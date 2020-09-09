@@ -33,6 +33,16 @@ export default function Organizations(props) {
 			}
 		});
 	};
+	/*===== fetch Designation =========*/
+	const [designationList, setDesignationList] = useState(['']);
+	const fetchDesignation = async (e) => {
+		const { target } = e;
+		let resp = await props.getDesignation(`designation=${target.value}`);
+		if (resp.data.status === 200) {
+			setDesignationList(resp.data.entityList);
+		}
+	};
+	/*===== fetch Designation End ======*/
 	/* ==== Add Users ==== */
 
 	return (
@@ -50,6 +60,8 @@ export default function Organizations(props) {
 				<CreateOrganization {...props} {...drawerProps} closeSlider={closeDrawer} />
 			)}
 			{drawerProps.createType === 'addChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
+			{drawerProps.createType === 'editChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
+
 			{drawerProps.createType === 'addUser' && (
 				<AddUser
 					handleDrawerClose={closeDrawer}
@@ -57,6 +69,9 @@ export default function Organizations(props) {
 					{...drawerProps}
 					organizationList={organizationList}
 					roleList={props.listMasterDataResult.roleMasterDetails}
+					designationList={designationList}
+					fetchDesignation={fetchDesignation}
+					showBulkUpload={false}
 					{...props}
 				/>
 			)}

@@ -1,7 +1,8 @@
 import * as actionTypes from './actionTypes';
-import { getUsersListAPI, addUsersAPI, editUsersAPI, 
-	getSearchUsersListAPI, deleteUsersAPI, lockUsersAPI, changeUsersRoleAPI, 
-	changeUsersReportingToAPI, changeUsersOrganizationAPI } from '../services/UsersService';
+import { getUsersListAPI, addUsersAPI, editUsersAPI, uploadUserAPI, downloadUserSampleAPI,
+	getSearchUsersListAPI, deleteUsersAPI, unlockUsersAPI, changeUsersRoleAPI, 
+	changeUsersReportingToAPI, changeUsersOrganizationAPI, getDesignationAPI, getProfileAPI,
+	updateProfileAPI, updateProfilePicAPI, updateProfilePasswordAPI, deleteProfilePicAPI } from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -139,9 +140,9 @@ export const deleteUsers = (data) => {
 	};
 };
 
-export const lockUsers = (data) => {
+export const unlockUsers = (data) => {
 	return () => {
-		return lockUsersAPI(data);
+		return unlockUsersAPI(data);
 	};
 };
 
@@ -160,5 +161,53 @@ export const changeUsersReportingTo = (data) => {
 export const changeUsersOrganization = (data) => {
 	return () => {
 		return changeUsersOrganizationAPI(data);
+	};
+};
+
+export const downloadUserSample = (data) => {
+	return () => {
+		return downloadUserSampleAPI(data);
+	};
+};
+
+export const uploadUser = (data) => {
+	return () => {
+		return uploadUserAPI(data);
+	};
+};
+
+export const getDesignation = (data) => {
+	return () => {
+		return getDesignationAPI(data);
+	};
+};
+
+export const getProfile = (data) => {
+	return () => {
+		return getProfileAPI(data);
+	};
+};
+
+export const updateProfileDetail = (data) => {
+	return () => {
+		return updateProfileAPI(data);
+	};
+};
+
+export const updateProfilePic = (data) => {
+	return () => {
+		return updateProfilePicAPI(data);
+	};
+};
+
+export const updateProfilePassword = (data) => {
+	return () => {
+		return updateProfilePasswordAPI(data);
+	};
+};
+
+export const deleteProfilePic = (data) => {
+	return () => {
+		return deleteProfilePicAPI(data);
 	};
 };

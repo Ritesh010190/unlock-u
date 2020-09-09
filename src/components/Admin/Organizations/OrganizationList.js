@@ -3,7 +3,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import OrganizationChart from './OrganizationChart';
-import { toTree } from '../../../config/utils';
+import { toTree, find } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
 import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
@@ -19,6 +19,7 @@ export default function OrganizationList(props) {
 		callApi,
 		showLoader,
 		loaderStatus,
+		listOrgResult,
 	} = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
@@ -63,15 +64,20 @@ export default function OrganizationList(props) {
 		}
 	}, [callApi]);
 
+	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
 		if (text === '') {
+			setIsSearch(false);
 			fetchOrganization();
 		} else {
-			const filterData = orgData.filter((item) => item.organisationName.toLowerCase().includes(text.toLowerCase()));
-			if (filterData.length === 0) {
+			const dataToSearch = listOrgResult ? listOrgResult : [];
+			const result = find(dataToSearch, text);
+			setIsSearch(true);
+			if (result.length === 0) {
 				setDataFound(true);
 			}
-			setOrgData(filterData);
+
+			setOrgData(result);
 		}
 	};
 
@@ -90,7 +96,7 @@ export default function OrganizationList(props) {
 					enqueueSnackbar(`Problem while deleting Organization`, { variant: 'error', autoHideDuration: 5000 });
 				}
 			} catch (e) {
-				enqueueSnackbar(`Some error ocurred`, { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		setModalProps({ open: false, message: '' });
@@ -102,12 +108,12 @@ export default function OrganizationList(props) {
 				if (response.status === 200) {
 					showLoader(false);
 					if (response.data && response.data.entityList) {
-						fetchOrgCompleted(response.data.entityList);
 						const data = [...response.data.entityList];
 						if (data.length === 0) {
 							setDataFound(true);
 						} else {
 							const result = toTree(data);
+							fetchOrgCompleted(result);
 							setOrgData(result);
 						}
 					} else {
@@ -139,24 +145,25 @@ export default function OrganizationList(props) {
 					dataSource={orgData}
 					closeSlider={props.closeDrawer}
 					openDrawer={props.openDrawer}
+					isSearch={isSearch}
 				/>
 			) : (
-					!loaderStatus &&
-					dataFound && (
-						<div className='inner-wrapper' id='custom-scroll'>
-							<div className='welcome-content'>
-								<div align='center'>
-									<OrgnizationImage />
-									<Typography variant='h2'>
-										Itaque earum rerum hic tenetur a sapiente delectus, <br />
-								ut aut reiciendis voluptatibus maiores alias.
-							</Typography>
-									<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
-								</div>
+				!loaderStatus &&
+				dataFound && (
+					<div className='inner-wrapper' id='custom-scroll'>
+						<div className='welcome-content'>
+							<div align='center'>
+								<OrgnizationImage />
+								<Typography variant='h2'>
+									Itaque earum rerum hic tenetur a sapiente delectus, <br />
+									ut aut reiciendis voluptatibus maiores alias.
+								</Typography>
+								<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
 							</div>
 						</div>
-					)
-				)}
+					</div>
+				)
+			)}
 			{modalProps.open && (
 				<AlertDialog
 					module='organization'

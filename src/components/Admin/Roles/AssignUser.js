@@ -12,12 +12,13 @@ export default function AssignUser(props) {
 				{'Assign User'}
 			</InputLabel>
 			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
-			<div className='contributors-chip'>
-				<List>
-					{formData &&
-						formData.selectedUser &&
-						formData.selectedUser.length > 0 &&
-						formData.selectedUser.map((item) => (
+
+			{formData &&
+				formData.selectedUser &&
+				formData.selectedUser.length > 0 &&
+				<div className='contributors-chip'>
+					<List>
+						{formData.selectedUser.map((item) => (
 							<ListItem key={`assign_contributor_${item.employeeCode}`}>
 								{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
 								<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
@@ -26,8 +27,9 @@ export default function AssignUser(props) {
 								</Button>
 							</ListItem>
 						))}
-				</List>
-			</div>
+					</List>
+				</div>
+			}
 		</Fragment>
 	);
 }

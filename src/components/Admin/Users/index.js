@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox, TablePagination } from '@material-ui/core';
+import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox,
+	 TablePagination, Tooltip } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -8,17 +9,40 @@ import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import '../../../styles/users.scss';
-import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
+import { SortIcon, LockIconPurple } from '../../../config/svg/MyGoalSvg';
 
 export default function Users(props) {
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
-	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const [modalProps, setModalProps] = useState({ open: false, message: '', type: '' });
 	const handleCloseModal = async (e, type) => {
-		setModalProps({ open: false, message: '' });
+		e.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'unlockOkr') {
+				let data = [{
+					employeeId: userDetail.employeeId,
+					year: userDetail.currentCycleYear,
+					cycle: userDetail.currentCycleId
+				}];
+				const response = await props.unlockUsers(data);
+				if (response.data.status === 200) {
+					enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
+					setCheckedAll(false);
+					setCheckedUser([]);
+					fetchUsers(searchTextArray, 1, pageSize);
+				} else if (response.data.status === 400) {
+					const responseAPI = response.data.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+				}
+			}
+		}
+		setUserDetail({});
+		setModalProps({ open: false, message: '', type: '' });
 	};
 
 	useEffect(() => {
@@ -36,8 +60,7 @@ export default function Users(props) {
 	const anchorRef = useRef(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
-		createUser: false,
-		editUser: false,
+		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 	});
 
 	const open = Boolean(anchorEl);
@@ -58,42 +81,66 @@ export default function Users(props) {
 	const handleDrawerClose = (e, status, type = 0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
-				enqueueSnackbar('User Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.createUser) {
-				enqueueSnackbar('User Created successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar('User created successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeRole) {
+				enqueueSnackbar('User(s) role updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeOrg) {
+				enqueueSnackbar('User(s) organization updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.changeReportingTo) {
+				enqueueSnackbar('User(s) Reporting To updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			} else if (drawer.bulkUpload) {
+				enqueueSnackbar('Bulk users are uploaded successfully', { variant: 'success', autoHideDuration: 3000 });
 			}
-			fetchUsers([], pageIndex, pageSize);
-			props.updateStatus();
 		}
 
 		if (type !== 1) {
 			setDrawer({
-				createUser: false,
-				editUser: false,
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
-			setSearchTextArray([]);
 		}
+		fetchUsers([], pageIndex, pageSize);
+		props.updateStatus();
+		setSearchTextArray([]);
+		setCheckedUser([]);
+		setCheckedAll(false);
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {
 		if (type === 'editUser') {
 			openDrawer(e, type, userDetail);
-		} else if (type === 'lockOkr') {
-
+		} else if (type === 'unlockOkr') {
+			setUserDetail(userDetail);
+			setModalProps({ open: true, message: 'Are you sure you want to unlock user?', type: 'unlockOkr' });
 		}
 	}
 	const openDrawer = (e, type, userDetail = {}) => {
 		closePopup();
 		if (type === 'createUser') {
 			setDrawer({
-				createUser: true,
-				editUser: false,
+				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		} else if (type === 'editUser') {
 			setUserDetail(userDetail);
 			setDrawer({
-				createUser: false,
-				editUser: true,
+				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
+			});
+		} else if (type === 'changeRole') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false, bulkUpload: false,
+			});
+		} else if (type === 'changeOrg') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false, bulkUpload: false,
+			});
+		} else if (type === 'changeReportingTo') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true, bulkUpload: false,
+			});
+		} else if (type === 'bulkUpload') {
+			setDrawer({
+				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: true,
 			});
 		}
 	};
@@ -163,15 +210,18 @@ export default function Users(props) {
 	/*========= Sorting End ============*/
 
 	/*========== Select User with checkbox ========*/
-	const [checkedUserId, setCheckedUserId] = useState([]);
+	const [checkedUser, setCheckedUser] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
-	const handleChecked = (e, userId) => {
-		console.log('checked ', e.target.checked)
+	const handleChecked = (e, user) => {
 		if (e.target.checked) {
-			setCheckedUserId([...checkedUserId, userId]);
+			setCheckedUser([...checkedUser, {
+				employeeId: user.employeeId,
+				year: user.currentCycleYear,
+				cycle: user.currentCycleId
+			}]);
 		} else {
-			const newCheckedUserId = checkedUserId.filter((item) => item !== userId);
-			setCheckedUserId(newCheckedUserId);
+			const newCheckedUser = checkedUser.filter((item) => item.employeeId !== user.employeeId);
+			setCheckedUser(newCheckedUser);
 		}
 	};
 	const handleAllChecked = (e) => {
@@ -179,7 +229,7 @@ export default function Users(props) {
 			setCheckedAll(true);
 			//======= filter Already selected userId
 			const newUserList = userList.filter((user) => {
-				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
+				if (typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) === 'undefined') {
 					return true;
 				} else {
 					return false;
@@ -187,51 +237,72 @@ export default function Users(props) {
 			})
 			//====== get all userId in the page
 			let newList = newUserList.map((user) => {
-				if( typeof(checkedUserId.find((item) => item === user.employeeId)) === 'undefined'){
-					return user.employeeId;
+				if (typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) === 'undefined') {
+					return {
+						employeeId: user.employeeId,
+						year: user.currentCycleYear,
+						cycle: user.currentCycleId
+					};
 				}
 			})
-			console.log('checkedUserId', checkedUserId)
-			console.log('newList before', newList)
-			newList = newList.concat(checkedUserId);
-			console.log('newList after', newList)
-			
-			setCheckedUserId(newList);
+			newList = newList.concat(checkedUser);
+			setCheckedUser(newList);
 		} else {
 			setCheckedAll(false);
-			setCheckedUserId([]);
+			setCheckedUser([]);
 		}
 	}
-	/*const isChecked = (userId) => {
-		let chk = checkedUserId.find((item) => item === userId)
-		chk = (typeof(a) === 'undefined') ? false : true;
-		return chk;
-	}*/
+
+	const checkUserSelected = async (e, type) => {
+		if (checkedUser.length > 0) {
+			if (type === 'lockMultipleUser') {
+				lockSelectedUser();
+			} else if (type === 'deleteUser') {
+				deleteSelectedUser();
+			} else {
+				openDrawer(e, type);
+			}
+		} else {
+			setModalProps({ open: true, message: 'Select Users', type: 'general' });
+		}
+	}
 	const deleteSelectedUser = async () => {
-		if (checkedUserId.length > 0) {
-			// const response = await props.deleteUsers(checkedUserId);
-			// if (response.data.status === 200) {
+		if (checkedUser.length > 0) {
+			const deleteData = checkedUser.map((item) => {
+				return item.employeeId;
+			});
+			const response = await props.deleteUsers(deleteData);
+			if (response.data.status === 200) {
 				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
-				setCheckedUserId([]);
+				setCheckedUser([]);
 				fetchUsers(searchTextArray, 1, pageSize);
-			//}
+			} else if (response.data.status === 400) {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			}
 		} else {
-			alert('select User')
+			setModalProps({ open: true, message: 'Select Users', type: 'general' });
 		}
 	}
 	const lockSelectedUser = async () => {
-		console.log(checkedUserId)
-		if (checkedUserId.length > 0) {
-			// const response = await props.lockUsers(checkedUserId);
-			// if (response.data.status === 200) {
-				enqueueSnackbar('User locked successfully', { variant: 'success', autoHideDuration: 3000 });
+		if (checkedUser.length > 0) {
+			const response = await props.unlockUsers(checkedUser);
+			if (response.data.status === 200) {
+				enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
-				setCheckedUserId([]);
+				setCheckedUser([]);
 				fetchUsers(searchTextArray, 1, pageSize);
-			// }
+			} else if (response.data.status === 400) {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
+			}
 		} else {
-			alert('select User')
+			setModalProps({ open: true, message: 'Select Users', type: 'general' });
 		}
 	}
 	/*========= Select User with checkbox End ========*/
@@ -250,8 +321,8 @@ export default function Users(props) {
 				organizationList={organizationList}
 				roleList={props.listMasterDataResult.roleMasterDetails}
 				userList={props.listUsersResult.records}
-				deleteSelectedUser={deleteSelectedUser}
-				lockSelectedUser={lockSelectedUser}
+				checkUserSelected={checkUserSelected}
+				checkedUser={checkedUser}
 				{...props}
 			/>
 
@@ -279,6 +350,9 @@ export default function Users(props) {
 						<ListItem className='user-col4'>
 							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>Organisation <SortIcon /></Typography>
 						</ListItem>
+						<ListItem className='user-col5'>
+							<Typography onClick={(e) => sortUserList(e, 'headOrganisationName')}>Parent Organisation <SortIcon /></Typography>
+						</ListItem>
 						<ListItem className='user-col6'>
 							<Typography onClick={(e) => sortUserList(e, 'roleName')}>Role <SortIcon /></Typography>
 						</ListItem>
@@ -291,25 +365,38 @@ export default function Users(props) {
 
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
-					<div className='my-goal-content-area'>
+					<div className='user-listing-area'>
 
 						{userList && userList.map((user) => (
-							<div className='user-listing-content'>
+							<div key={`userList${user.employeeId}`} className='user-listing-content'>
 								<List component='ul'>
 									<ListItem className='user-col1'>
-										{loginUser && loginUser.employeeId !== user.employeeId &&
+										{loginUser && loginUser.employeeId === user.employeeId ? (
+											<Tooltip title={`Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.`} arrow>
+												<FormControlLabel
+													control={
+														<Checkbox
+															id={`userChk${user.employeeId}`}
+															checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
+															value={user.employeeId}
+														/>
+													}
+													label=''
+												/>
+											</Tooltip>
+										) : (
 											<FormControlLabel
 												control={
-													<Checkbox
-														id={`userChk${user.employeeId}`}
-														checked={typeof(checkedUserId.find((item) => item === user.employeeId)) !== 'undefined'}
-														onChange={(e) => handleChecked(e, user.employeeId)}
-														value={user.employeeId}
-													/>
-												}
-												label=''
+														<Checkbox
+															id={`userChk${user.employeeId}`}
+															checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
+															onChange={(e) => handleChecked(e, user)}
+															value={user.employeeId}
+														/>
+													}
+													label=''
 											/>
-										}
+										)}
 										<div className="user-details">
 											{user && user.imagePath && user.imagePath.trim() !== '' ? (
 												<Avatar src={user.imagePath} />
@@ -318,10 +405,10 @@ export default function Users(props) {
 											) : (
 														<Avatar></Avatar>
 													)}
-											<div>
+											<div className="user-details-content">
 												<Typography>{user.firstName} {user.lastName}</Typography>
 												<Typography variant="body2">{user.designation}</Typography>
-												<Typography variant="span">{user.emailId}</Typography>
+												<Typography variant="body2">{user.emailId}</Typography>
 											</div>
 										</div>
 									</ListItem>
@@ -344,14 +431,37 @@ export default function Users(props) {
 									<ListItem className='user-col4'>
 										<Typography>{user.organisationName}</Typography>
 									</ListItem>
+									<ListItem className='user-col5'>
+										<Typography>{user.headOrganisationName}</Typography>
+									</ListItem>
 									<ListItem className='user-col6'>
 										<Typography>{user.roleName}</Typography>
 									</ListItem>
 									<ListItem className='user-col7'>
-										{/* <Button className="lock-icon"></Button>
-										<Button className="lock-icon"><LockIcon /></Button> */}
+									{organizationList && organizationList.length > 0 &&
+										props.listMasterDataResult.roleMasterDetails && props.listMasterDataResult.roleMasterDetails.length > 0 &&
 										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
-										{/* <Button  onClick={(e) => handleMenuClick(e, 'lockOkr', role)}>Status Update</Button> */}
+									}
+										{user && (user.lockStatus === -1) &&
+											//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+											<Tooltip title={`You cannot unlock user right now.`} arrow>
+												<Button><LockIcon /></Button>
+											</Tooltip>
+										}
+										{user && (user.lockStatus === 0) &&
+											//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}><LockIcon /></Button>
+										}
+										{user && (user.lockStatus === 1) &&
+											//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}><LockIconPurple /></Button>
+										}
+										{user && (user.lockStatus === 2) &&
+											//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
+											<Tooltip title={`User is already unlocked`} arrow>
+												<Button><UnLockIcon /></Button>
+											</Tooltip>
+										}
 									</ListItem>
 								</List>
 							</div>
@@ -380,7 +490,8 @@ export default function Users(props) {
 
 			{modalProps.open && (
 				<AlertDialog
-					module='myGoal'
+					module='user'
+					isCancel={modalProps.type === 'unlockOkr' ? false : true}
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}

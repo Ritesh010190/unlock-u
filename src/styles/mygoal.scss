@@ -1,7 +1,9 @@
 @import "../styles/base.scss";
 
-.okr-listing-head{
+.okr-listing-top{
     padding: 0.5em 3%;
+}
+.okr-listing-head{
     .MuiTypography-body1{
         font-size: $textSize1;
     }

@@ -24,6 +24,7 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import DateFnsUtils from '@date-io/date-fns';
 import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../Common/Dialog';
+import { getMonthFirstDate } from '../../../config/utils';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -80,7 +81,6 @@ export default function CreateOrganization(props) {
 				.catch((error) => {
 					setLoader(false);
 					enqueueSnackbar(`Error while getting organization `, { variant: 'error', autoHideDuration: 5000 });
-					console.log(error);
 				});
 		}
 		return () => {
@@ -134,7 +134,7 @@ export default function CreateOrganization(props) {
 
 				if (type === 1) {
 					setOrgData(defaultValue);
-				} else if (type === 2) {
+				} else if (type === 2 && resp.data.status !== 400) {
 					setOrgData(defaultValue);
 					closeSlider();
 				}
@@ -142,6 +142,7 @@ export default function CreateOrganization(props) {
 				if (resp.status === 200) {
 					setLoader(false);
 					let message = 'Organization added successfully';
+
 					if (resp.data.status === 400) {
 						const responseAPI = resp.data.messageList;
 						const keys = Object.keys(responseAPI);
@@ -160,38 +161,32 @@ export default function CreateOrganization(props) {
 					}
 				} else {
 					setLoader(false);
-					enqueueSnackbar('Error ocurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar('Some error occurred while saving organization ', {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				}
 			} catch (e) {
 				setLoader(false);
 
-				enqueueSnackbar('Error ocurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar('Some error occurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
 			}
 		} else {
 			setLoader(false);
-			enqueueSnackbar('Please fill mandatory details ', { variant: 'error', autoHideDuration: 5000 });
+			//enqueueSnackbar('Please fill mandatory details ', { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
 
 	const validRequest = () => {
 		setFormError({});
 		if (orgData) {
-			if (!orgData.organisationName) {
-				setFormError({
-					organisationName: true,
-				});
-				return false;
-			}
-			if (!orgData.cycleStartDate) {
-				setFormError({
-					cycleStartDate: true,
-				});
-				return false;
-			}
-			if (!orgData.cycleDuration) {
-				setFormError({
-					cycleDuration: true,
-				});
+			setFormError({
+				...formError,
+				organisationName: !orgData.organisationName ? true : false,
+				cycleDuration: !orgData.cycleDuration ? true : false,
+				cycleStartDate: !orgData.cycleStartDate ? true : false,
+			});
+			if (!orgData.organisationName || !orgData.cycleStartDate || !orgData.cycleDuration) {
 				return false;
 			}
 		}
@@ -267,6 +262,7 @@ export default function CreateOrganization(props) {
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<TextField
+										required
 										className='org-name'
 										id='org-name'
 										label='Organization Name'
@@ -326,7 +322,7 @@ export default function CreateOrganization(props) {
 										</FormControl>
 									)}
 									<div className='due-date'>
-										<FormLabel>When does your cycle starts?</FormLabel>
+										<FormLabel required>When does your cycle starts?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar
@@ -338,6 +334,7 @@ export default function CreateOrganization(props) {
 												KeyboardButtonProps={{
 													'aria-label': 'change date',
 												}}
+												minDate={getMonthFirstDate()}
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
 												inputProps={{ readOnly: true }}
@@ -351,7 +348,7 @@ export default function CreateOrganization(props) {
 										)}
 									</div>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel>Cycle Duration</FormLabel>
+										<FormLabel required>Cycle Duration</FormLabel>
 										<RadioGroup
 											row
 											aria-label='cycleDuration'

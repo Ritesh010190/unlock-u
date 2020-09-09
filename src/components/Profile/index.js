@@ -1,0 +1,97 @@
+import React, { useState, Fragment } from 'react';
+import PropTypes from 'prop-types';
+import { IconButton, Drawer, Paper, Tab, Tabs } from '@material-ui/core';
+import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+import { getLocalStorageItem } from '../../services/StorageService';
+import ChangePassword from './ChangePassword';
+import UpdateProfile from './UpdateProfile';
+import { PROFILE_TABS_LABELS } from '../../config/constant';
+import '../../styles/profile.scss';
+import LinearLoader from '../Common/Loader';
+import AlertDialog from '../Common/Dialog';
+
+export default function Profile(props) {
+	const { open, setProfileOpen, userData } = props;
+	const [value, setValue] = useState(0);
+	const [loader, setLoader] = useState(false);
+	const [formDataUpdated, setFormDataUpdated] = useState(false);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+	const profileDetail = JSON.parse(getLocalStorageItem('profileDetail'));
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			setProfileOpen(false);
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' })
+	};
+
+	const handleDrawerConfirmation = () => {
+		if (formDataUpdated) {
+			setModalProps({ open: true, type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?', module: 'profile' });
+		} else {
+			setProfileOpen(false);
+		}
+    };
+
+	return (
+		<Fragment>
+			<Drawer open={open} anchor='right' className='okr-drawer'>
+				<IconButton className='drawer-close-btn' onClick={() => handleDrawerConfirmation()}>
+					<RightArrowIcon />
+				</IconButton>
+
+				{loader && <LinearLoader />}
+
+				<div className='okr-drawer-area'>
+					<div className='drawer-head'>
+						<Tabs
+							value={value}
+							onChange={(e, value) => setValue(value)}
+							TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+							textColor='primary'
+							className='drawer-tabs'
+							centered
+						>
+							{PROFILE_TABS_LABELS.map((label) => (
+								<Tab label={label} />
+							))}
+						</Tabs>
+					</div>
+					<div className='okr-drawer-content' id='custom-scroll'>
+						<div className='okr-drawer-content-inner'>
+							<div className='okr-drawer-form-area'>
+								{value === 0 ? (
+									<UpdateProfile
+										{...props}
+										{...profileDetail}
+										setProfileOpen={setProfileOpen}
+										userData={userData}
+										setLoader={setLoader}
+										setModalProps={setModalProps}
+										setFormDataUpdated={setFormDataUpdated}
+									/>
+								) : (
+									<ChangePassword {...props} 
+										setProfileOpen={setProfileOpen} 
+										setLoader={setLoader}
+										setModalProps={setModalProps}
+										setFormDataUpdated={setFormDataUpdated}
+									/>
+								)}
+							</div>
+						</div>
+					</div>
+				</div>
+			</Drawer>
+
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</Fragment>
+	);
+}

@@ -15,6 +15,7 @@ $color4: #ffe55a;
 $color5: #292929;
 $color6: #FF9E9E;
 $color7: #D049FF;
+$color8: #d0d5dc;
 $backgroundColor1: #ffffff;
 $backgroundColor2: #eef5ff;
 $backgroundColor3: #E1F1FE;
@@ -452,24 +453,73 @@ body {
     }
     .custom-snackbar {
         z-index: 9992;
-        min-width: 35%!important;
+        width: 500px;
+        @include flex;
+        align-items: center;
         .MuiSnackbarContent-root {
             width: 100%;
-            padding: 1.5em 2em 1.5em 5.5em;
-            background-color: #DDFFEB;
-            background-image: url(../images/success-icon.svg);
+            padding: 0.5em 2em 0.5em 5.5em;
+            background-color: #E0F7FA;
+            background-image: url(../images/alert-info-icon.svg);
             background-position: 1.5em center;
             background-repeat: no-repeat;
             box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
             @include border-radius(6px);
             font-size: $textSize3;
-            color: #3DD37A;
-            &.custom-snackbar-error {
+            color: $color1;
+            min-height: 5.5em;
+            .cancel-btn{
+                background: #D3EBEE;
+                svg{
+                    path{
+                        fill: $color1;
+                    }
+                }
+            }
+            &.custom-snackbar-success{
+                background-color: #DDFFEB;
+                background-image: url(../images/success-icon.svg);
+                color: #3DD37A;
+                .cancel-btn{
+                    background: #C8F3DA;
+                    svg{
+                        path{
+                            fill: #3DD37A;
+                        }
+                    }
+                }
+            }
+            &.custom-snackbar-error,
+            &.custom-snackbar-warning {
                 background-color: #FFE5DF;
                 background-image: url(../images/error-icon.svg);
                 color: #F56160;
+                .cancel-btn{
+                    background: rgba(249,209,200,0.8);
+                    svg{
+                        path{
+                            fill: #F56160;
+                        }
+                    }
+                }                
             }
         }
+        .MuiSnackbarContent-action{
+            position:absolute;
+            right:0.5em;
+            top:0.5em;
+            margin:0;
+            padding: 0;
+            button{
+                min-width: auto;
+                width: 2em;
+                height: 2em;
+                padding: 0;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.25);
+            }
+        }
+
     }
     .okr-drawer-dropdown{
         box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
@@ -490,6 +540,9 @@ body {
                 }
             }            
         }        
+    }
+    .MuiFormHelperText-root{
+        color:#ff0000;
     }
 }
 
@@ -602,13 +655,12 @@ body {
         opacity: 0
     }
 }
-
 .MuiPopover-root {
     z-index: 9999 !important;
 }
-
+.MuiAutocomplete-popper,
 .MuiTooltip-popper {
-z-index: 9999 !important;
+    z-index: 9999 !important;
 }
 /*Global Header CSS*/
 @mixin global-header {    
@@ -732,8 +784,8 @@ z-index: 9999 !important;
     background-position: center bottom;    
     .okr-drawer-content{
       overflow-y: auto;
-      min-height: calc(100vh - 64px);
-      max-height: calc(100vh - 64px);
+      min-height: calc(100vh - 90px);
+      max-height: calc(100vh - 90px);
       margin: 1.5em 3%;
       padding-bottom: 5em;
       .okr-drawer-content-inner{
@@ -1173,3 +1225,52 @@ z-index: 9999 !important;
       }
     }
   }
+
+  .scroll-drag-info{
+      position:fixed;
+      bottom:2em;
+      right:2em;
+      z-index:9;
+      text-align:right;
+      padding-right:2.5em;
+      background: url(../images/scroll-drag-icon.svg) right center no-repeat;
+      .MuiTypography-body2{
+          color: $color2;
+      }
+  }
+
+  .custom-node-card{
+    width:20em;
+    .MuiCardHeader-root{
+        align-items: flex-start;
+        .MuiCardHeader-content{
+            text-align: left;
+        }
+        .MuiCardHeader-action{
+            margin:-1em -1em 0 0;
+        }
+        .MuiCardHeader-avatar{
+            margin-right: 0.75em;
+        }
+    }            
+    .MuiCardContent-root{
+        text-align: left;
+        &:last-child{
+            padding-bottom: 1em;
+        }
+    }
+    .people-okrs{
+        min-width: 7.5em;
+        text-transform: inherit;
+        height: 2em;
+        line-height: 2em;
+        padding: 0 0.75em 0 1em;
+        color: #39a3fa;
+        background: rgba(57, 163, 250, 0.15);
+        font-size: 12px;
+        font-weight: 500;
+        box-shadow: none;
+        border-radius: 0.5em;
+        display:inline-block;
+    }          
+}

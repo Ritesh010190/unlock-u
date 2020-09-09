@@ -1,13 +1,13 @@
 import React, { Fragment, useState } from 'react';
 import { List, ListItem, ListItemText, Button, Collapse, Link, Box, Typography } from '@material-ui/core';
-import { RightToggleArrow } from '../../config/svg/globalSvg';
+import { RightToggleArrow } from '../../config/svg/GlobalSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
 import Contributors from './Contributors';
 import { getMonthDate } from '../../config/utils';
 
 export default function KeyList(props) {
 	const { goal, setShowKeyResult } = props;
-	const [checked, setChecked] = useState(false);
+	const [checked, setChecked] = useState(true);
 	const handleChange = (e) => {
 		e.stopPropagation();
 		setChecked((prev) => !prev);

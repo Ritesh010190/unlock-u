@@ -18,6 +18,7 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import Autocomplete from "@material-ui/lab/Autocomplete";
 
 export const EditUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -44,7 +45,7 @@ export const EditUser = (props) => {
 		if (selected.length > 0) {
 			setFormData({ ...formData, reportingTo: selected[0].employeeId, selectedUser: selected });
 		} else {
-			setFormData({ ...formData, reportingTo: "" });
+			setFormData({ ...formData, reportingTo: 0 });
 		}
 	};
 
@@ -103,7 +104,7 @@ export const EditUser = (props) => {
 		setIsFormSubmit(false);
 		setFormData({
 			employeeId: 0, firstName: "", lastName: "", employeeCode: "", emailId: "",
-			designation: "", roleId: 0, organizationId: 0, reportingTo: "",
+			designation: "", roleId: 0, organizationId: 0, reportingTo: 0,
 		});
 	};
 
@@ -146,6 +147,10 @@ export const EditUser = (props) => {
 			return false;
 		} else {
 			setFormData({ ...formData, [name]: target.value });
+		}
+
+		if (name === 'designation') {
+			props.fetchDesignation(e);
 		}
 	};
 
@@ -234,7 +239,7 @@ export const EditUser = (props) => {
 										</div>
 
 										<div className='users-fields'>
-											<TextField
+											{/* <TextField
 												required
 												className='users-fields-col2 designation'
 												id='designation'
@@ -248,9 +253,26 @@ export const EditUser = (props) => {
 												onChange={(e) => handleChange(e, 'designation')}
 												error={isFormSubmit && formData.designation === ''}
 												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
+											/> */}
+											<Autocomplete
+												value={formData.designation}
+												className='users-fields-col2 designation'
+												freeSolo
+												disableClearable
+												onChange={(event, newValue) => {
+													setFormData({ ...formData, ['designation']: newValue });
+												}}
+												options={props.designationList.map((option) => option)}
+												renderInput={(params) => (
+												<TextField 
+													{...params} label="Designation" 
+													margin="normal"
+													onChange={(e) => handleChange(e, 'designation')}
+												/>
+												)}
 											/>
 											<FormControl className="users-fields-col2 role-name">
-												<InputLabel>Role</InputLabel>
+												<InputLabel required>Role</InputLabel>
 												<Select
 													required
 													value={formData.roleId}
@@ -314,6 +336,9 @@ export const EditUser = (props) => {
 											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
 												{'Cancel'}
 											</Button>
+										</div>
+										<div className="okr-form-notes">
+											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
 										</div>
 									</Fragment>
 								</form>

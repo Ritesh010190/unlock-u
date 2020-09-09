@@ -11,7 +11,7 @@ export default function AlignmentMenu(props) {
 		<div className='feedback-menu'>
 			<Feedback
 				type='okr'
-				id={okr.goalObjectiveId}
+				objId={okr.goalObjectiveId}
 				objective={okr}
 				{...props}
 				currentUser={currentUser}

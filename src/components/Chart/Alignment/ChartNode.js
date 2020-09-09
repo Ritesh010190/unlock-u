@@ -37,6 +37,7 @@ const ChartNode = ({
 	openAddKeyResult,
 	handleChange,
 	checked,
+	updateObjectiveSlider,
 	...props
 }) => {
 	const node = useRef();
@@ -98,7 +99,6 @@ const ChartNode = ({
 	};
 
 	const toggleSiblings = (actionNode) => {
-		console.log(actionNode);
 		let node = actionNode.previousSibling;
 		const isSiblingsCollapsed = Array.from(actionNode.parentNode.children).some((item) =>
 			item.classList.contains('hidden')
@@ -127,9 +127,48 @@ const ChartNode = ({
 		}
 	};
 
+	const clickHandler = (e, item) => {
+		if (item.type !== 'kr') {
+			const actionNode = e.target.closest('li');
+			let node = actionNode?.parentNode;
+			if (node && actionNode.firstChild.classList) {
+				actionNode.firstChild.classList.add('highlight-node');
+				while (node.closest('li')) {
+					if (node.closest('li').firstChild) {
+						if (node.closest('li').firstChild.className.includes('parent-div')) {
+							node.closest('li').firstChild.classList.add('highlight-node');
+							node.closest('li').firstChild.nextSibling.classList.add('highlight-node');
+						} else {
+							node.closest('li').firstChild.classList.add('highlight-node');
+						}
+						node = node.parentNode;
+					}
+				}
+			}
+		}
+	};
+
+	const removeHandler = () => {
+		const element = document.querySelectorAll('.oc-node.highlight-node');
+
+		const element1 = document.querySelectorAll('.parent-div.highlight-node');
+		if (element) {
+			// element1.classList.remove('highlight-node');
+			element.forEach((el) => {
+				el.classList.remove('highlight-node');
+			});
+			element1.forEach((el) => {
+				el.classList.remove('highlight-node');
+			});
+		}
+	};
+
 	return (
 		<Fragment>
-			<li className='oc-hierarchy'>
+			<li
+				key={'li_' + node.goalObjectiveId}
+				className={datasource.type === 'kr' ? 'kr-li oc-hierarchy' : 'oc-hierarchy'}
+			>
 				{datasource.parent && datasource.parent.length > 0 && (
 					<div
 						className={'parent-div parent_' + datasource.rootNode}
@@ -137,7 +176,7 @@ const ChartNode = ({
 							display: 'flex',
 							flexDirection: 'column-reverse',
 							position: 'absolute',
-							top: -300 * datasource.parent.length + 'px',
+							top: -286 * datasource.parent.length + 'px',
 						}}
 					>
 						{datasource.parent.map((node) => (
@@ -160,6 +199,7 @@ const ChartNode = ({
 									openAddKeyResult={openAddKeyResult}
 									handleChange={handleChange}
 									checked={checked}
+									updateObjectiveSlider={updateObjectiveSlider}
 									{...props}
 								/>
 							</ul>
@@ -169,8 +209,17 @@ const ChartNode = ({
 				<div
 					ref={node}
 					id={datasource.id}
-					className={datasource.hideItem ? `${nodeClass} hidden` : `${nodeClass}`}
+					className={
+						datasource.hideItem
+							? `${nodeClass} hidden`
+							: datasource.locateMe
+							? `locate-me ${nodeClass}`
+							: `${nodeClass}`
+					}
 					draggable={draggable ? 'true' : undefined}
+					onClick={(e) => clickHandler(e, datasource)}
+					onMouseEnter={(e) => clickHandler(e, datasource)}
+					onMouseLeave={removeHandler}
 				>
 					{NodeTemplate && (
 						<NodeTemplate
@@ -182,6 +231,7 @@ const ChartNode = ({
 							openAddKeyResult={openAddKeyResult}
 							handleChange={handleChange}
 							checked={checked}
+							updateObjectiveSlider={updateObjectiveSlider}
 							{...props}
 						/>
 					)}
@@ -196,20 +246,27 @@ const ChartNode = ({
 					{collapsible && datasource.isChild && (
 						<i
 							className={`oc-edge verticalEdge bottomEdge oci ${
-								bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-down'
+								bottomEdgeExpanded === undefined || checked.isOpen
+									? ''
+									: bottomEdgeExpanded
+									? 'oci-chevron-expand'
+									: 'oci-chevron-down'
 							}`}
 							onClick={(e) => bottomEdgeClickHandler(e, datasource)}
 						/>
 					)}
 				</div>
 				{datasource.children && datasource.children.length > 0 && (
-					<ul className={isChildrenCollapsed ? 'hidden' : ''}>
+					<ul
+						key={'child_ul' + datasource.goalObjectiveId}
+						className={(isChildrenCollapsed || datasource.hideItem) && !checked.isOpen ? 'hidden' : ''}
+					>
 						{datasource.children.map((node) => (
 							<ChartNode
 								datasource={node}
 								NodeTemplate={NodeTemplate}
 								id={node.id}
-								key={node.id}
+								key={node.goalObjectiveId}
 								draggable={draggable}
 								collapsible={collapsible}
 								multipleSelect={multipleSelect}
@@ -224,6 +281,7 @@ const ChartNode = ({
 								openAddKeyResult={openAddKeyResult}
 								handleChange={handleChange}
 								checked={checked}
+								updateObjectiveSlider={updateObjectiveSlider}
 								{...props}
 							/>
 						))}

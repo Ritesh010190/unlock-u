@@ -1,0 +1,128 @@
+@import "../styles/globalVariable.scss";
+
+.reports-graph-container{    
+    .graph-full-container,
+    .graph-container{
+        width: 48%;
+        margin-bottom: 3em;
+        .graph-title{
+            height: 4em;
+            @include flex;
+            align-items: center;            
+            button{
+                text-transform: inherit;
+            }
+            .MuiTypography-h4{
+                font-weight:300;
+                svg{
+                    margin-left:0.25em;
+                }
+            }
+        }
+        .graph-chart{
+            background: $backgroundColor1;
+            padding:2em;
+            @include border-radius(0.5em);
+            .graph-actions{
+                @include flex;
+                justify-content: flex-end;
+            }
+            .min-threshold-content{
+                p{
+                    position: relative;
+                    padding: 0 0 0 3em;
+                    margin-right:1em;
+                    &:before{
+                        position: absolute;
+                        left:0;
+                        top: 50%;
+                        content:'';
+                        width:2.5em;
+                        height:1px;
+                        background: #000;
+                    }
+                    &:first-child{
+                        color:#CB00FF;
+                        &:before{
+                            background: #CB00FF;
+                        }
+                    }
+                    &:last-child{
+                        color:#BF3002;
+                        &:before{
+                            background:#BF3002;
+                        }
+                    }
+                }
+            }
+            svg{
+                .highcharts-legend{
+                    text{
+                        fill:#292929!important;
+                        font-weight:300!important;
+                    }
+                    .highcharts-legend-box{
+                        stroke:none;
+                    }
+                }                
+            }                        
+        }
+    }
+    .graph-full-container{
+        width:100%;
+    }
+}
+
+.custom-node-card{
+    .MuiCardHeader-root{
+        padding-bottom:0;
+    }
+    .MuiCardHeader-action{
+        .more-action-btn {
+            padding: 0.25em;
+        }
+    }
+    .okr-progress{
+        padding-bottom: 0.5em;
+    }
+}
+
+.chart-contributors-list{
+    .MuiPaper-root{
+        position: relative;
+        width: 20em; 
+        padding:1.5em 1.5em 1em 1.5em;
+        box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+        @include border-radius(6px);
+        overflow: unset;
+        // &::before{
+        //     border-radius: 3px;
+        //     width: 1em;
+        //     height: 1em;
+        //     content: "";
+        //     position: absolute;
+        //     margin-right: -0.6em;
+        //     right: 100%;
+        //     top: 20%;
+        //     transform: translateX(-50%);
+        //     background: #fff;
+        //     transform: rotate(45deg); 
+        // }
+        .MuiTypography-body1{
+            color: $color5;
+        }
+        .MuiLink-root{
+            color: $color3;
+            text-decoration:underline;
+            &:hover{
+                color: $color1;
+            }
+        }
+        .MuiList-root{
+            padding-bottom:0;
+            .MuiListItem-root{
+                padding:0.35em 0;
+            }
+        }
+    }
+}

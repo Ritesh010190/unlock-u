@@ -1,11 +1,15 @@
 import React, { Fragment } from 'react';
 import { Slider, Typography } from '@material-ui/core';
 import { getOkrProgressDetails } from '../../config/utils';
-import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function OkrProgress(props) {
-	const { listOkrStatusResult, id, okr, updateObjectiveSlider } = props;
+	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser } = props;
 	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
+
+	let goalKey = id;
+	if (props.type === 'kr' && !id) {
+		goalKey = props.goalKeyId;
+	}
 
 	const handleSliderChange = (event, newValue, okr, id) => {
 		updateObjectiveSlider(okr, id, newValue, okrProgress);
@@ -31,10 +35,8 @@ export default function OkrProgress(props) {
 		}
 	};
 
-	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
 	return (
-		<Fragment>
+		<div className="okr-progress">
 			<Typography>{getPercent}%</Typography>
 			{props.type === 'okr' ? (
 				<Slider
@@ -47,18 +49,18 @@ export default function OkrProgress(props) {
 					style={{ color }}
 				/>
 			) : (
-				<Slider
-					value={typeof getPercent === 'number' ? getPercent : 0}
-					onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, id)}
-					valueLabelDisplay='off'
-					aria-label='Progress Slider'
-					marks={false}
-					step={10}
-					style={{ color }}
-					disabled={currentUser ? true : false}
-				/>
-			)}
+					<Slider
+						value={typeof getPercent === 'number' ? getPercent : 0}
+						onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, goalKey)}
+						valueLabelDisplay='off'
+						aria-label='Progress Slider'
+						marks={false}
+						step={10}
+						style={{ color }}
+						disabled={currentUser ? true : false}
+					/>
+				)}
 			{/* <Typography variant="body2">{okrProgress}</Typography> */}
-		</Fragment>
+		</div>
 	);
 }
