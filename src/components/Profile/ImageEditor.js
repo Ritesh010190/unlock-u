@@ -1,0 +1,210 @@
+import React, { Fragment, useRef, useState } from 'react';
+import { Button, Box, Slider, IconButton } from '@material-ui/core';
+import RefreshIcon from '@material-ui/icons/Refresh';
+import DeleteOutlineIcon from '@material-ui/icons/DeleteOutline';
+import AvatarEditor from 'react-avatar-editor';
+import { useSnackbar } from 'notistack';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+
+export const ImageEditor = (props) => {
+	const { showImageEditor, setProfileDetail } = props;
+	const userDetails = getLocalStorageItem('userDetail') && JSON.parse(getLocalStorageItem('userDetail'));
+	const { imagePath } = userDetails;
+	const [image, setImage] = useState(imagePath);
+	const [sliderValue, setSliderValue] = React.useState(1);
+	const [straightenValue, setStraightenValue] = useState(0);
+	const [imageName, setImageName] = useState('');
+	const [isImageUpload, setIsImageUpload] = useState(true);
+	const avatarEditorRef = useRef();
+	const { enqueueSnackbar } = useSnackbar();
+
+	const uploadImage = (event) => {
+		const file = event.target.files[0];
+		const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+		try {
+			if (file) {
+				const extension = file.name.split('.').slice(-1).pop();
+				const fSize = file.size;
+				const fileSize = Math.round(fSize / 1000);
+				if (fileSize > 5000) {
+					enqueueSnackbar('Image size exceeds 5MB', { variant: 'error', autoHideDuration: 5000 });
+					event.target.value = '';
+				} else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
+					enqueueSnackbar(`Invalid file type. It should be ${allowedExtensions.toString()}`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+					event.target.value = '';
+				} else {
+					setImageName(file.name);
+					setImage(file);
+					setIsImageUpload(false);
+					event.target.value = '';
+				}
+			} else {
+				event.target.value = '';
+			}
+		} catch (error) {
+			console.log(error);
+		}
+	};
+	const handleSliderChange = (event, newValue) => {
+		setSliderValue(newValue);
+	};
+	const handleStraightenSliderChange = (event, newValue) => {
+		setStraightenValue(newValue);
+	};
+	const onRefreshIconClick = () => {
+		setSliderValue(1);
+		setStraightenValue(0);
+	};
+	const DataURIToBlob = (dataURI) => {
+		const splitDataURI = dataURI.split(',');
+		const byteString = splitDataURI[0].indexOf('base64') >= 0 ? atob(splitDataURI[1]) : decodeURI(splitDataURI[1]);
+		const mimeString = splitDataURI[0].split(':')[1].split(';')[0];
+
+		const ia = new Uint8Array(byteString.length);
+		for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+
+		return new Blob([ia], { type: mimeString });
+	};
+	const onClickSave = () => {
+		try {
+			if (avatarEditorRef && avatarEditorRef.current) {
+				const imageBase64 = avatarEditorRef.current.getImage().toDataURL();
+				const file = DataURIToBlob(imageBase64);
+				updateImage(file);
+			}
+		} catch (error) {
+			console.log(error);
+		}
+	};
+	const updateImage = async (file) => {
+		const formData = new FormData();
+		const name = imageName ? imageName : `${userDetails.firstName}_${Math.random(0, 10)}.png`;
+		formData.append('file', file, name);
+
+		const resp = await props.updateProfilePic(formData);
+		if (resp.data.status === 200) {
+			props.getProfile('').then((response) => {
+				if (response && response.data && response.data.entity) {
+					setProfileDetail(response.data.entity);
+					const UserDetailUpdate = {
+						...userDetails,
+						imagePath: response.data.entity.imagePath,
+					};
+					setLocalStorageItem('userDetail', JSON.stringify(UserDetailUpdate));
+					setIsImageUpload(true);
+					showImageEditor({}, false);
+				}
+			});
+			enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
+		} else {
+			const responseAPI = resp.data.messageList;
+			const keys = Object.keys(responseAPI);
+			const messages = keys.map((item) => responseAPI[item]);
+			enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
+		}
+	};
+	const onDeleteIconClick = () => {
+		if (isImageUpload) {
+			props
+				.deleteProfilePic()
+				.then((response) => {
+					if (response && response.data && response.data.entity) {
+						// setProfileDetail(response.data.entity);
+						const UserDetailUpdate = {
+							...userDetails,
+							imagePath: '',
+						};
+						setLocalStorageItem('userDetail', JSON.stringify(UserDetailUpdate));
+						setIsImageUpload(true);
+						setImage(null);
+						showImageEditor({}, false);
+					}
+				})
+				.catch(() => {});
+		} else {
+			setImage(imagePath);
+			setIsImageUpload(true);
+		}
+	};
+
+	return (
+		<Fragment>
+			<Box style={{ backgroundColor: '#292929' }}>
+				<Box display='flex'>
+					<div className='camera-icon'>
+						<label htmlFor='file-input-for-editor' className='upload-image-label'>
+							Upload Photo
+						</label>
+						<input
+							className='upload-image-file-input'
+							accept='image/x-png,image/gif,image/jpeg'
+							type='file'
+							id='file-input-for-editor'
+							onChange={uploadImage}
+						/>
+					</div>
+					<Box>
+						<IconButton size='small' onClick={onDeleteIconClick}>
+							<DeleteOutlineIcon />
+						</IconButton>
+					</Box>
+				</Box>
+				<Box display='flex' alignItems='center' justifyContent='center'>
+					<AvatarEditor
+						ref={avatarEditorRef}
+						image={image}
+						width={400}
+						height={400}
+						border={0}
+						// color={[255, 255, 255, 0.6]} // RGBA
+						borderRadius={250}
+						scale={sliderValue}
+						rotate={straightenValue}
+						disableBoundaryChecks={true}
+						disableHiDPIScaling={true}
+						crossOrigin={''}
+					/>
+				</Box>
+				<Box display='flex' alignItems='center' justifyContent='space-between'>
+					<Box width={'100%'} p={2}>
+						Zoom
+						<Slider
+							min={1}
+							value={typeof sliderValue === 'number' ? sliderValue : 1}
+							onChange={handleSliderChange}
+							aria-labelledby='input-slider'
+						/>
+					</Box>
+					<Box width={'100%'} p={2}>
+						Straighten
+						<Slider
+							min={0}
+							max={360}
+							value={typeof straightenValue === 'number' ? straightenValue : 0}
+							onChange={handleStraightenSliderChange}
+							aria-labelledby='input-slider'
+						/>
+					</Box>
+					<Box>
+						<IconButton size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
+							<RefreshIcon />
+						</IconButton>
+					</Box>
+				</Box>
+			</Box>
+			<Box mt={2}>
+				<div className='okr-form-action'>
+					<Button className='submitBtn btn1' color='primary' onClick={onClickSave}>
+						{'Save & Exit'}
+					</Button>
+					<Button className='btn5' color='primary' onClick={(event) => showImageEditor(event, false)}>
+						{'Cancel'}
+					</Button>
+				</div>
+			</Box>
+		</Fragment>
+	);
+};
