@@ -255,6 +255,9 @@ const WeeklyKRGrowthChart = (props) => {
 			min: 0,
 		},
 		yAxis: {
+			title: {
+				text: 'KR score',
+			},
 			categories: ['', '20', '40', '60', '80', '100', '120'],
 			minTickInterval: 20,
 			max: 120,
