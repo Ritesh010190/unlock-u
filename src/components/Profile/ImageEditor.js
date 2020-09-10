@@ -19,6 +19,7 @@ export const ImageEditor = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const uploadImage = (event) => {
+		props.setFormDataUpdated(true);
 		const file = event.target.files[0];
 		const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
 		try {
@@ -200,7 +201,7 @@ export const ImageEditor = (props) => {
 					<Button className='submitBtn btn1' color='primary' onClick={onClickSave}>
 						{'Save & Exit'}
 					</Button>
-					<Button className='btn5' color='primary' onClick={(event) => showImageEditor(event, false)}>
+					<Button className='btn5' color='primary' onClick={props.handleDrawerConfirmation}>
 						{'Cancel'}
 					</Button>
 				</div>
