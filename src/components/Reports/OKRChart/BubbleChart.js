@@ -243,9 +243,9 @@ const BubbleChart = ({
 								for (let i = 0; i <= secContributor.length; i++) {
 									if (secContributor[i]) {
 										if (secContributor[i].imagePath) {
-											img = img + `<div class='avatar-chart'><img src=${secContributor[i].imagePath}/></div>`;
+											img = img + `<li><div class='avatar-chart'><img src=${secContributor[i].imagePath}/></div></li>`;
 										} else {
-											img = img + `<div class='avatar-chart'>${getUserName(secContributor[i])}</div>`;
+											img = img + `<li><div class='avatar-chart'>${getUserName(secContributor[i])}</div></li>`;
 										}
 									}
 								}
@@ -253,7 +253,7 @@ const BubbleChart = ({
 							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
 							<p class="bubble-label-2">${this.point.contributorsName}</p>
-							<div>${img}</div><div/>`;
+							<div class="contributor-details"><div class="contributor-child" id="custom-scroll"><ul>${img}</ul></div></div></div>`;
 						},
 					},
 				},
