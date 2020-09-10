@@ -1,13 +1,13 @@
 import React, { useState, Fragment } from 'react';
 import {
-	TextField,
-	Typography,
-	Button,
-	Avatar,
-	Chip,
-	InputAdornment,
-	FormHelperText,
-	InputLabel,
+    TextField,
+    Typography,
+    Button,
+    Avatar,
+    Chip,
+    InputAdornment,
+    FormHelperText,
+    InputLabel,
 } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
@@ -43,21 +43,21 @@ export default function UpdateProfile(props) {
     };
     const [formData, setFormData] = useState(initialData);
 
-	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
-			props.setModalProps({
-				open: true,
-				type: 'closeDrawer',
-				message: 'You have unsaved items. Are you sure you want cancel it?',
-				module: 'profile',
-			});
-		} else {
-			props.setProfileOpen(false);
-		}
-	};
+    const handleDrawerConfirmation = () => {
+        if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
+            props.setModalProps({
+                open: true,
+                type: 'closeDrawer',
+                message: 'You have unsaved items. Are you sure you want cancel it?',
+                module: 'profile',
+            });
+        } else {
+            props.setProfileOpen(false);
+        }
+    };
 
     const setCountryStdCode = (countryCode) => {
-        setFormData({ ...formData, ['countryStdCode']: getCountryCallingCode(countryCode)});
+        setFormData({ ...formData, ['countryStdCode']: getCountryCallingCode(countryCode) });
     }
 
     const checkValidation = () => {
@@ -67,30 +67,30 @@ export default function UpdateProfile(props) {
         return true;
     };
 
-	const submitRequest = async (e, type) => {
-		e.preventDefault();
-		setIsFormSubmit(true);
-		if (checkValidation()) {
-			props.setLoader(true);
-			let resp = await props.updateProfileDetail(formData);
-			if (resp.data.status === 200) {
-				props.getProfile('').then((response) => {
-					if (response && response.data && response.data.entity) {
-						setProfileDetail(response.data.entity);
-					}
-				});
-				props.setLoader(false);
-				enqueueSnackbar(`Profile updated successfully`, { variant: 'success', autoHideDuration: 5000 });
-				props.setProfileOpen(false);
-			} else {
-				props.setLoader(false);
-				const responseAPI = resp.data.messageList;
-				const keys = Object.keys(responseAPI);
-				const messages = keys.map((item) => responseAPI[item]);
-				enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
-			}
-		}
-	};
+    const submitRequest = async (e, type) => {
+        e.preventDefault();
+        setIsFormSubmit(true);
+        if (checkValidation()) {
+            props.setLoader(true);
+            let resp = await props.updateProfileDetail(formData);
+            if (resp.data.status === 200) {
+                props.getProfile('').then((response) => {
+                    if (response && response.data && response.data.entity) {
+                        setProfileDetail(response.data.entity);
+                    }
+                });
+                props.setLoader(false);
+                enqueueSnackbar(`Profile updated successfully`, { variant: 'success', autoHideDuration: 5000 });
+                props.setProfileOpen(false);
+            } else {
+                props.setLoader(false);
+                const responseAPI = resp.data.messageList;
+                const keys = Object.keys(responseAPI);
+                const messages = keys.map((item) => responseAPI[item]);
+                enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
+            }
+        }
+    };
 
     const changePhoneNumber = (value) => {
         if (value && value.length >= 15) {
@@ -111,93 +111,93 @@ export default function UpdateProfile(props) {
         props.setFormDataUpdated(true);
     };
 
-	// const uploadImage = async (file) => {
-	// 	const formData = new FormData();
-	// 	formData.append('file', file);
-	// 	let resp = await props.updateProfilePic(formData);
-	// 	if (resp.data.status === 200) {
-	// 		props.getProfile('').then((response) => {
-	// 			if (response && response.data && response.data.entity) {
-	// 				setProfileDetail(response.data.entity);
-	// 				const UserDetailUpdate = {
-	// 					...userDetail,
-	// 					imagePath: response.data.entity.imagePath,
-	// 				};
-	// 				localStorage.setItem('userDetail', JSON.stringify(UserDetailUpdate));
-	// 			}
-	// 		});
-	// 		enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
-	// 	} else {
-	// 		const responseAPI = resp.data.messageList;
-	// 		const keys = Object.keys(responseAPI);
-	// 		const messages = keys.map((item) => responseAPI[item]);
-	// 		enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
-	// 	}
-	// };
+    // const uploadImage = async (file) => {
+    // 	const formData = new FormData();
+    // 	formData.append('file', file);
+    // 	let resp = await props.updateProfilePic(formData);
+    // 	if (resp.data.status === 200) {
+    // 		props.getProfile('').then((response) => {
+    // 			if (response && response.data && response.data.entity) {
+    // 				setProfileDetail(response.data.entity);
+    // 				const UserDetailUpdate = {
+    // 					...userDetail,
+    // 					imagePath: response.data.entity.imagePath,
+    // 				};
+    // 				localStorage.setItem('userDetail', JSON.stringify(UserDetailUpdate));
+    // 			}
+    // 		});
+    // 		enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
+    // 	} else {
+    // 		const responseAPI = resp.data.messageList;
+    // 		const keys = Object.keys(responseAPI);
+    // 		const messages = keys.map((item) => responseAPI[item]);
+    // 		enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
+    // 	}
+    // };
 
-	// const onImageLoad = async (e) => {
-	// 	setImageUploaded(true);
-	// 	let file = document.getElementById('file-input').files[0];
-	// 	let reader = new FileReader();
-	// 	reader.onload = function (e) {
-	// 		let image = document.getElementById('outImage').getElementsByTagName('img')[0];
-	// 		image.src = e.target.result;
-	// 		console.log('e.target', e.target);
-	// 		document.getElementById('outImage').appendChild(image);
-	// 		uploadImage(file); //, file.name
-	// 	};
-	// 	reader.readAsDataURL(file);
-	// };
+    // const onImageLoad = async (e) => {
+    // 	setImageUploaded(true);
+    // 	let file = document.getElementById('file-input').files[0];
+    // 	let reader = new FileReader();
+    // 	reader.onload = function (e) {
+    // 		let image = document.getElementById('outImage').getElementsByTagName('img')[0];
+    // 		image.src = e.target.result;
+    // 		console.log('e.target', e.target);
+    // 		document.getElementById('outImage').appendChild(image);
+    // 		uploadImage(file); //, file.name
+    // 	};
+    // 	reader.readAsDataURL(file);
+    // };
 
-	return (
-		<Fragment>
-			<form className='okr-form-fields'>
-				<div className='profile-user-info'>
-					<div
-						className='profile-image-wrapper'
-						style={{ cursor: 'pointer' }}
-						onClick={(event) => showImageEditor(event, true)}
-					>
-						<Avatar
-							id='outImage'
-							src={imagePath ? imagePath : ''}
-							className='profile-avatar'
-							alt={`${firstName} ${lastName}`}
-						>
-							{imagePath ? '' : isImageUploaded ? '' : getUserName({ firstName, lastName })}
-							{isImageUploaded && <img src='' className='MuiAvatar-img' />}
-						</Avatar>
-						<div className='camera-icon'>
-							<label htmlFor='file-input' className='upload-image-label'>
-								<img alt='camera' src={Camera} />
-							</label>
-							<input
-								className='upload-image-file-input'
-								accept='image/x-png,image/gif,image/jpeg'
-								type='file'
-								id='file-input'
-								// onChange={(e) => onImageLoad(e)}
-							></input>
-						</div>
-					</div>
-					<div className='user-description'>
-						<Typography className='title' variant='h3'>
-							{`${firstName} ${lastName}`}
-						</Typography>
-						<Typography
-							className='user-role-subtitle'
-							variant='subtitle1'
-						>{`${designation} | ${department} | ${team}`}</Typography>
-						<div className='chip-wrapper'>
-							<Chip label={`${score}% Score`} />
-							<Chip label={`${objectives} Objectives`} />
-							<Chip label={`${keyResults} Key Results`} />
-						</div>
-					</div>
-				</div>
-				<div className='title-wrapper'>
-					<Typography variant='h3'>General Details</Typography>
-					{/* <Typography variant='body2'>
+    return (
+        <Fragment>
+            <form className='okr-form-fields'>
+                <div className='profile-user-info'>
+                    <div
+                        className='profile-image-wrapper'
+                        style={{ cursor: 'pointer' }}
+                        onClick={(event) => showImageEditor(event, true)}
+                    >
+                        <Avatar
+                            id='outImage'
+                            src={imagePath ? imagePath : ''}
+                            className='profile-avatar'
+                            alt={`${firstName} ${lastName}`}
+                        >
+                            {imagePath ? '' : isImageUploaded ? '' : getUserName({ firstName, lastName })}
+                            {isImageUploaded && <img src='' className='MuiAvatar-img' />}
+                        </Avatar>
+                        <div className='camera-icon'>
+                            <label htmlFor='file-input' className='upload-image-label'>
+                                <img alt='camera' src={Camera} />
+                            </label>
+                            <input
+                                className='upload-image-file-input'
+                                accept='image/x-png,image/gif,image/jpeg'
+                                type='file'
+                                id='file-input'
+                            // onChange={(e) => onImageLoad(e)}
+                            ></input>
+                        </div>
+                    </div>
+                    <div className='user-description'>
+                        <Typography className='title' variant='h3'>
+                            {`${firstName} ${lastName}`}
+                        </Typography>
+                        <Typography
+                            className='user-role-subtitle'
+                            variant='subtitle1'
+                        >{`${designation} | ${department} | ${team}`}</Typography>
+                        <div className='chip-wrapper'>
+                            <Chip label={`${score}% Score`} />
+                            <Chip label={`${objectives} Objectives`} />
+                            <Chip label={`${keyResults} Key Results`} />
+                        </div>
+                    </div>
+                </div>
+                <div className='title-wrapper'>
+                    <Typography variant='h3'>General Details</Typography>
+                    {/* <Typography variant='body2'>
 							This is a prefeiled section and cannot be modified. See an error here, click here!
 						</Typography> */}
                 </div>
@@ -262,9 +262,9 @@ export default function UpdateProfile(props) {
                             limitMaxLength={true}
                             placeholder="Phone Number"
                             value={formData.phoneNumber}
-                            onChange={(value) => changePhoneNumber(value) }
+                            onChange={(value) => changePhoneNumber(value)}
                             disabled={isReadOnlyMode}
-                            //onCountryChange={setCountryStdCode}
+                        //onCountryChange={setCountryStdCode}
                         />
                         {/* {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
                             <FormHelperText>Phone number is invalid</FormHelperText>
@@ -321,7 +321,7 @@ export default function UpdateProfile(props) {
                 </div>
                 <div className='users-fields'>
                     <TextField
-                        className='one-description-input'
+                        className='users-fields-col2'
                         fullWidth={true}
                         disabled={isReadOnlyMode}
                         InputProps={{
@@ -341,7 +341,7 @@ export default function UpdateProfile(props) {
                     <Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
                         {'Save & Exit'}
                     </Button>
-                    <Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+                    <Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
                         {'Cancel'}
                     </Button>
                 </div>

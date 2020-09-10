@@ -1,10 +1,10 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { Button, Box, Slider, IconButton } from '@material-ui/core';
+import { Button, Box, Slider, IconButton, Typography } from '@material-ui/core';
 import RefreshIcon from '@material-ui/icons/Refresh';
-import DeleteOutlineIcon from '@material-ui/icons/DeleteOutline';
 import AvatarEditor from 'react-avatar-editor';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { DeleteIconWhite } from '../../config/svg/UserSvg';
 
 export const ImageEditor = (props) => {
 	const { showImageEditor, setProfileDetail } = props;
@@ -124,7 +124,7 @@ export const ImageEditor = (props) => {
 						showImageEditor({}, false);
 					}
 				})
-				.catch(() => {});
+				.catch(() => { });
 		} else {
 			setImage(imagePath);
 			setIsImageUpload(true);
@@ -133,9 +133,9 @@ export const ImageEditor = (props) => {
 
 	return (
 		<Fragment>
-			<Box style={{ backgroundColor: '#292929' }}>
-				<Box display='flex'>
-					<div className='camera-icon'>
+			<Box className="image-edit-area" style={{ backgroundColor: '#292929' }}>
+				<Box className="upload-action">
+					<div className='upload-button'>
 						<label htmlFor='file-input-for-editor' className='upload-image-label'>
 							Upload Photo
 						</label>
@@ -149,7 +149,7 @@ export const ImageEditor = (props) => {
 					</div>
 					<Box>
 						<IconButton size='small' onClick={onDeleteIconClick}>
-							<DeleteOutlineIcon />
+							<DeleteIconWhite />
 						</IconButton>
 					</Box>
 				</Box>
@@ -171,7 +171,7 @@ export const ImageEditor = (props) => {
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='space-between'>
 					<Box width={'100%'} p={2}>
-						Zoom
+						<Typography>Zoom</Typography>
 						<Slider
 							min={1}
 							value={typeof sliderValue === 'number' ? sliderValue : 1}
@@ -180,7 +180,7 @@ export const ImageEditor = (props) => {
 						/>
 					</Box>
 					<Box width={'100%'} p={2}>
-						Straighten
+						<Typography>Straighten</Typography>
 						<Slider
 							min={0}
 							max={360}
@@ -190,13 +190,13 @@ export const ImageEditor = (props) => {
 						/>
 					</Box>
 					<Box>
-						<IconButton size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
+						<IconButton className="reset-btn" size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
 							<RefreshIcon />
 						</IconButton>
 					</Box>
 				</Box>
 			</Box>
-			<Box mt={2}>
+			<Box className="image-edit-action">
 				<div className='okr-form-action'>
 					<Button className='submitBtn btn1' color='primary' onClick={onClickSave}>
 						{'Save & Exit'}
