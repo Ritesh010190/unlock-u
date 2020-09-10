@@ -70,14 +70,12 @@ const OKRGraph = (props) => {
 			if (response.data && response.data.entity) {
 				setResponseData(response.data.entity);
 			}
-			console.log(response);
 		}
 	};
 
 	/* api response data */
 	const setResponseData = (data) => {
 		if (data && data.length > 0) {
-			console.log(data);
 			const filterScore = data.filter((i) => i.score && i.score > 0);
 			setResponseDetail(filterScore);
 			getDetailOnMouseHover({ objectiveDetails: filterScore[0] });
