@@ -233,27 +233,6 @@ const BubbleChart = ({
 					},
 				},
 				series: {
-					point: {
-						events: {
-							mouseOver: function (e) {
-								e.preventDefault();
-								if (
-									e.target.secondLevelContributors &&
-									e.target.secondLevelContributors.length > 0 &&
-									e.target.objectiveDetails
-								) {
-									const secondLevel = e.target.secondLevelContributors.filter((item) => item.score > 0);
-									const contributorData = [...secondLevel, e.target.objectiveDetails];
-									getOKRDetails([...contributorData]);
-									setShowSecondLevelContributors(true);
-								}
-							},
-							mouseOut: (e) => {
-								e.preventDefault();
-								setShowSecondLevelContributors(false);
-							},
-						},
-					},
 					bubble: { borderWidth: 10 },
 					dataLabels: {
 						enabled: true,
@@ -290,8 +269,8 @@ const BubbleChart = ({
 					showSecondLevelContributors
 						? bubbleChartDetailsOptions
 						: showDetails
-							? bubbleChartDetailsOptions
-							: bubbleChartOptions
+						? bubbleChartDetailsOptions
+						: bubbleChartOptions
 				}
 			/>
 		</div>
