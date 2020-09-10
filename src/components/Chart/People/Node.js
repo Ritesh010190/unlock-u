@@ -1,6 +1,5 @@
-import React, { useState, useRef, useEffect, Fragment } from 'react';
+import React, { useState, useRef, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { dragNodeService, selectNodeService } from './service';
 import './node.scss';
 
 const propTypes = {
