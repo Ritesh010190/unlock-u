@@ -5,6 +5,7 @@ import AvatarEditor from 'react-avatar-editor';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { DeleteIconWhite } from '../../config/svg/UserSvg';
+import AlertDialog from '../Common/Dialog';
 
 export const ImageEditor = (props) => {
 	const { showImageEditor, setProfileDetail } = props;
@@ -131,6 +132,15 @@ export const ImageEditor = (props) => {
 		}
 	};
 
+	const [modalOpen, setModalOpen] = useState(false);
+	const handleCloseModal = (e, type) => {
+        e.preventDefault();
+        if (type === 1) {
+            onDeleteIconClick();
+        }
+        setModalOpen(false);
+    };
+
 	return (
 		<Fragment>
 			<Box className="image-edit-area" style={{ backgroundColor: '#292929' }}>
@@ -148,7 +158,7 @@ export const ImageEditor = (props) => {
 						/>
 					</div>
 					<Box>
-						<IconButton size='small' onClick={onDeleteIconClick}>
+						<IconButton size='small' onClick={() => setModalOpen(true)}>
 							<DeleteIconWhite />
 						</IconButton>
 					</Box>
@@ -207,6 +217,15 @@ export const ImageEditor = (props) => {
 					</Button>
 				</div>
 			</Box>
+
+			{modalOpen && (
+				<AlertDialog
+					module='delete'
+					message={'Are you sure you want to delete the image?'}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
+			)}
 		</Fragment>
 	);
 };
