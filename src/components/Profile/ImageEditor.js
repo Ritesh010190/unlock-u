@@ -134,12 +134,12 @@ export const ImageEditor = (props) => {
 
 	const [modalOpen, setModalOpen] = useState(false);
 	const handleCloseModal = (e, type) => {
-        e.preventDefault();
-        if (type === 1) {
-            onDeleteIconClick();
-        }
-        setModalOpen(false);
-    };
+		e.preventDefault();
+		if (type === 1) {
+			onDeleteIconClick();
+		}
+		setModalOpen(false);
+	};
 
 	return (
 		<Fragment>
@@ -167,8 +167,8 @@ export const ImageEditor = (props) => {
 					<AvatarEditor
 						ref={avatarEditorRef}
 						image={image}
-						width={400}
-						height={400}
+						width={320}
+						height={320}
 						border={0}
 						// color={[255, 255, 255, 0.6]} // RGBA
 						borderRadius={250}
@@ -212,7 +212,7 @@ export const ImageEditor = (props) => {
 					<Button className='submitBtn btn1' color='primary' onClick={onClickSave}>
 						{'Save & Exit'}
 					</Button>
-					<Button className='btn5' color='primary' onClick={props.handleDrawerConfirmation}>
+					<Button className='cancel-btn btn2' color='primary' onClick={props.handleDrawerConfirmation}>
 						{'Cancel'}
 					</Button>
 				</div>

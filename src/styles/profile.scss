@@ -138,6 +138,7 @@ body{
     color:$color1;
 }
 .image-edit-area{
+    height: 480px;
     .upload-action{
         @include flex;
         justify-content: space-between;
