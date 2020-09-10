@@ -3,7 +3,7 @@ import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 import HC_more from 'highcharts/highcharts-more';
 import { getStatusAxis } from './OKRChart';
-import { getOkrProgressDetails, getUserName, getFullName } from '../../../config/utils';
+import { getOkrProgressDetails, getUserName } from '../../../config/utils';
 
 HC_more(Highcharts);
 
@@ -203,7 +203,7 @@ const BubbleChart = ({
 						...data.map((bubble) => ({
 							x: bubble.axis,
 							y: bubble.score,
-							z: bubble.contributorsCount,
+							z: bubble.contributorsCount ? bubble.contributorsCount : bubble.score,
 							objectiveDetails: bubble.objectiveDetails,
 							contributorsName: bubble.contributorsName,
 							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
@@ -217,7 +217,7 @@ const BubbleChart = ({
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '40%',
+					minSize: '20%',
 					maxSize: '60%',
 
 					dataLabels: {
@@ -251,7 +251,6 @@ const BubbleChart = ({
 					bubble: { borderWidth: 10 },
 					dataLabels: {
 						enabled: true,
-						shape: 'callout',
 						formatter: function () {
 							const secContributor = this.point.secondLevelContributors;
 							let img = '';
@@ -259,13 +258,7 @@ const BubbleChart = ({
 								for (let i = 0; i <= secContributor.length; i++) {
 									if (secContributor[i]) {
 										if (secContributor[i].imagePath) {
-											img =
-												img +
-												`<li>
-														<div class='avatar-chart'>
-																<img src=${secContributor[i].imagePath}/>
-															</div> 
-													</li>`;
+											img = img + `<li><div class='avatar-chart'><img src=${secContributor[i].imagePath}/></div></li>`;
 										} else {
 											img = img + `<li><div class='avatar-chart'>${getUserName(secContributor[i])}</div></li>`;
 										}
@@ -275,7 +268,7 @@ const BubbleChart = ({
 							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
 							<p class="bubble-label-2">${this.point.contributorsName}</p>
-							<div class="contributor-details"><div class="contributor-child" id="custom-scroll"><ul>${img}</ul></div></div></div>`;
+							<div class="contributor-details" id="custom-scroll"><div class="contributor-child"><ul>${img}</ul></div></div></div>`;
 						},
 					},
 				},
