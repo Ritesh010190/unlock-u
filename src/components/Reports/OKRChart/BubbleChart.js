@@ -264,14 +264,14 @@ const BubbleChart = ({
 								for (let i = 0; i <= secContributor.length; i++) {
 									if (secContributor[i]) {
 										if (secContributor[i].imagePath) {
-											img = img + `<img class='avatar-chart' src=${secContributor[i].imagePath}/>`;
+											img = img + `<div class='avatar-chart'><img src=${secContributor[i].imagePath}/></div>`;
 										} else {
 											img = img + `<div class='avatar-chart'>${getUserName(secContributor[i])}</div>`;
 										}
 									}
 								}
 							}
-							return `<div>${img}</div><div class="bubble-wrapper">
+							return `<div class='report-avatar-group'>${img}</div><div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
 							<p class="bubble-label-2">${this.point.contributorsName}</p><div/>`;
 						},
