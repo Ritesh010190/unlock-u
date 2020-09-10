@@ -33,10 +33,6 @@ const WeeklyKRGrowthChart = (props) => {
 		return radius;
 	};
 
-	const getRepeatedDetails = (data, score, week) => {
-		return data.value.data.entity[week].filter((item) => item.goalScore === score);
-	};
-
 	useEffect(() => {
 		getWeeklyKrReportDetails();
 	}, [chartData]);
@@ -224,11 +220,9 @@ const WeeklyKRGrowthChart = (props) => {
 		setAnchorEl(null);
 		setSelectedObjective(0);
 	};
-	const openOkrProgressView = (event, category, yAxis) => {
-		const { custom } = event.point;
+	const openOkrProgressView = (event, details) => {
 		setAnchorEl(event);
-		const details = getRepeatedDetails(chartData, custom.goalScore, event.point.options.weekKey);
-		setAPIDetails(details);
+		setAPIDetails(details.map((detail) => detail.custom));
 	};
 	const onContributorNameClick = (event, contributorDetails) => {
 		event.preventDefault();
@@ -281,7 +275,12 @@ const WeeklyKRGrowthChart = (props) => {
 				point: {
 					events: {
 						click: function (event) {
-							openOkrProgressView(event, this.category, this.y);
+							const currentPointWeek = event.point.weekKey;
+							const overlappedKR = chartDetails
+								.map((detail) => detail.data.filter((item) => item.weekKey === currentPointWeek))
+								.flat()
+								.filter((detail) => detail.y === this.y);
+							openOkrProgressView(event, overlappedKR);
 						},
 					},
 				},
