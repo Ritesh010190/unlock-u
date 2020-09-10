@@ -134,3 +134,49 @@ body{
     border-bottom: 1px solid rgba(161, 171, 185, 0.5);
     padding: 0.5em 1.25em;
 }
+.PhoneInputCountryIconImg{
+    color:$color1;
+}
+.image-edit-area{
+    .upload-action{
+        @include flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5em 1.5em 1em;
+        .upload-button{
+            label{
+                width: 10em;
+                height: 2.75em;
+                line-height: 2.75em;
+                text-align: center;
+                @include border-radius(3em);
+                border: 1px solid $backgroundColor1;
+                color: $backgroundColor1;
+                display: block;
+                cursor: pointer;
+            }
+            .upload-image-file-input{
+                display:none;
+            }
+        }
+    }
+    .MuiTypography-body1{
+        color:$backgroundColor1;
+    }
+    .reset-btn{
+        svg{
+            path{
+                fill:$backgroundColor1;
+            }
+        }
+    }
+    .MuiSlider-root{
+        color:$color1;
+        .MuiSlider-rail{
+            background-color: #C4C4C4;
+        }
+    }
+}
+.image-edit-action{
+    padding: 3em 10.5% 2em;
+}

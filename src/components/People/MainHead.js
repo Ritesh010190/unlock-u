@@ -22,13 +22,13 @@ export default function MainHead(props) {
 										</Typography>
 									</ListItemText>
 								</ListItem>
-								<ListItem>
+								{/* <ListItem>
 									<ListItemText>
 										<Typography>
 											People <span>0</span>
 										</Typography>
 									</ListItemText>
-								</ListItem>
+								</ListItem> */}
 							</List>
 						</div>
 						<ButtonGroup aria-label='split button'>
