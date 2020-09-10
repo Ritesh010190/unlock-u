@@ -22,14 +22,14 @@ const WeeklyKRGrowthChart = (props) => {
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
 
-	const getRadius = (data, item) => {
+	const getRadius = (data, score) => {
 		var lappedCount = {};
 		let radius = 4;
 		data.forEach(function (i) {
 			lappedCount[i.goalScore] = (lappedCount[i.goalScore] || 0) + 1;
 		});
 
-		lappedCount[item.goalScore] > 1 ? (radius = 6) : (radius = 4);
+		lappedCount[score] > 1 ? (radius = 7) : (radius = 4);
 
 		return radius;
 	};
@@ -90,21 +90,24 @@ const WeeklyKRGrowthChart = (props) => {
 					finalSeries = [...Array(iterations).keys()].map((item) => {
 						return {
 							name: targetKey[item].goalKeyId,
-							marker: {
-								enabledThreshold: 0,
-								symbol: 'circle',
-								radius: getRadius(details[chartSeries[item]], targetKey[item]),
-							},
-							weekKey: chartSeries[item],
 						};
 					});
+
 					finalSeries =
 						finalSeries &&
 						finalSeries.length > 0 &&
 						finalSeries.map((item) => ({
 							...item,
-							data: getKRDetails(item.name, details, weekKeys).map((detail) => {
-								return { ...detail, weekKey: item.weekKey };
+							data: getKRDetails(item.name, details, weekKeys).map((detail, i) => {
+								return {
+									...detail,
+									weekKey: chartSeries[i],
+									marker: {
+										enabledThreshold: 0,
+										symbol: 'circle',
+										radius: getRadius(details[chartSeries[i]], detail.custom.goalScore),
+									},
+								};
 							}),
 						}));
 				} else if (cycleDuration === 'Half Yearly') {
@@ -225,7 +228,7 @@ const WeeklyKRGrowthChart = (props) => {
 	const openOkrProgressView = (event, category, yAxis) => {
 		const { custom } = event.point;
 		setAnchorEl(event);
-		const details = getRepeatedDetails(chartData, custom.goalScore, event.point.weekKey);
+		const details = getRepeatedDetails(chartData, custom.goalScore, event.point.options.weekKey);
 		setAPIDetails(details);
 	};
 	const onContributorNameClick = (event, contributorDetails) => {
