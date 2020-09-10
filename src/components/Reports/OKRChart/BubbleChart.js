@@ -250,9 +250,10 @@ const BubbleChart = ({
 									}
 								}
 							}
-							return `<div>${img}</div><div class="bubble-wrapper">
+							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
-							<p class="bubble-label-2">${this.point.contributorsName}</p><div/>`;
+							<p class="bubble-label-2">${this.point.contributorsName}</p>
+							<div>${img}</div><div/>`;
 						},
 					},
 				},
