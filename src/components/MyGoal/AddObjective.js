@@ -105,7 +105,6 @@ export const AddObjective = (props) => {
 			const { objective } = props;
 			const clone = { ...objective };
 			const { myGoalsDetails, goalObjectiveId } = clone;
-			console.log(myGoalsDetails);
 			const updated = myGoalsDetails.map((item) => {
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
@@ -494,7 +493,7 @@ export const AddObjective = (props) => {
 													error={isFormSubmit && goal.objectiveName === ''}
 													helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
 												/>
-												{isPrivateObjective && isPrivateObjective === true && (
+												{isPrivateObjective && Boolean(isPrivateObjective) === true && (
 													<div className='objective-label'>
 														<FormControlLabel
 															control={
