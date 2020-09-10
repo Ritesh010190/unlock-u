@@ -78,12 +78,23 @@ export default function UpdateProfile(props) {
         }
     };
 
+    const changePhoneNumber = (value) => {
+        if (value.length >= 15) {
+            return false;
+        } else {
+            setFormData({ ...formData, ['phoneNumber']: value });
+        }
+        props.setFormDataUpdated(true);
+    }
     const handleChange = (e, name) => {
         e.preventDefault();
         const { target } = e;
-
+        if (name === 'deskPhoneNumber' && target.value.length >= 15) {
+            return false;
+        } else {
+            setFormData({ ...formData, [name]: target.value });
+        }
         props.setFormDataUpdated(true);
-        setFormData({ ...formData, [name]: target.value });
     };
 
     const uploadImage = async (file) => {
@@ -234,8 +245,8 @@ export default function UpdateProfile(props) {
                             international
                             limitMaxLength={true}
                             placeholder="Phone Number"
-                            value={phoneNumber}
-                            onChange={(value) => setFormData({ ...formData, ['phoneNumber']: value })}
+                            value={formData.phoneNumber}
+                            onChange={(value) => changePhoneNumber(value) }
                             disabled={isReadOnlyMode}
                             //onCountryChange={setCountryStdCode}
                         />
@@ -256,7 +267,7 @@ export default function UpdateProfile(props) {
                         disabled={isReadOnlyMode}
                         placeholder='Add your number'
                         label='Desk Phone'
-                        defaultValue={deskPhoneNumber}
+                        value={formData.deskPhoneNumber}
                         onChange={(e) => handleChange(e, 'deskPhoneNumber')}
                     />
                 </div>
@@ -273,7 +284,7 @@ export default function UpdateProfile(props) {
                         }}
                         placeholder='Paste your Skype login here'
                         label='Skype'
-                        defaultValue={skypeUrl}
+                        value={formData.skypeUrl}
                         onChange={(e) => handleChange(e, 'skypeUrl')}
                     />
                     <TextField
@@ -288,7 +299,7 @@ export default function UpdateProfile(props) {
                         }}
                         placeholder='Paste your URL here'
                         label='Twitter'
-                        defaultValue={twitterUrl}
+                        value={formData.twitterUrl}
                         onChange={(e) => handleChange(e, 'twitterUrl')}
                     />
                 </div>
@@ -306,7 +317,7 @@ export default function UpdateProfile(props) {
                         }}
                         placeholder='Paste your URL here'
                         label='LinkedIn'
-                        defaultValue={linkedInUrl}
+                        value={formData.linkedInUrl}
                         onChange={(e) => handleChange(e, 'linkedInUrl')}
                     />
                 </div>
