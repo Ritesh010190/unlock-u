@@ -27,7 +27,7 @@ export default function UpdateProfile(props) {
         firstName, lastName, employeeCode, emailId, designation,
         phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
         imagePath, department, objectives, keyResults, score, team, setProfileDetail,
-        countryStdCode,
+        countryStdCode, showImageEditor,
     } = props;
     const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
     const { enqueueSnackbar } = useSnackbar();
@@ -156,7 +156,7 @@ export default function UpdateProfile(props) {
 					<div
 						className='profile-image-wrapper'
 						style={{ cursor: 'pointer' }}
-						//onClick={(event) => showImageEditor(event, true)}
+						onClick={(event) => showImageEditor(event, true)}
 					>
 						<Avatar
 							id='outImage'
