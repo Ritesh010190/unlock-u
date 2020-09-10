@@ -207,6 +207,10 @@ const BubbleChart = ({
 							objectiveDetails: bubble.objectiveDetails,
 							contributorsName: bubble.contributorsName,
 							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
+							dataLabels: {
+								align: 'center',
+								shape: null,
+							},
 						})),
 					],
 				},
@@ -224,14 +228,14 @@ const BubbleChart = ({
 							const { secondLevelContributors, objectiveDetails, isContributor } = options.point;
 							console.log(options.point);
 							if (isContributor) {
-								setShowSecondLevelContributors(false);
+								// setShowSecondLevelContributors(false);
 							}
 							if (secondLevelContributors && secondLevelContributors.length > 0 && objectiveDetails) {
 								const secondLevel = secondLevelContributors.filter((item) => item.score > 0);
 								const contributorData = [...secondLevel, objectiveDetails];
 								getOKRDetails([...contributorData], true);
-								setShowSecondLevelContributors(true);
 							}
+							setShowSecondLevelContributors((prev) => !prev);
 						},
 						mouseOut: () => {
 							setShowSecondLevelContributors(false);
@@ -261,14 +265,9 @@ const BubbleChart = ({
 														<div class='avatar-chart'>
 																<img src=${secContributor[i].imagePath}/>
 															</div> 
-																${getFullName(secContributor[i])}
 													</li>`;
 										} else {
-											img =
-												img +
-												`<li><div class='avatar-chart'>${getUserName(secContributor[i])}</div> ${getFullName(
-													secContributor[i]
-												)}</li>`;
+											img = img + `<li><div class='avatar-chart'>${getUserName(secContributor[i])}</div></li>`;
 										}
 									}
 								}
