@@ -8,10 +8,9 @@ import { Pencil } from '../../../config/svg/Pencil';
 import Camera from '../../../images/camera.svg';
 import { getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
-import { setLocalStorageItem } from '../../../services/StorageService';
 
 import 'react-phone-number-input/style.css'
-import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input'
+import PhoneInput, { isValidPhoneNumber, getCountryCallingCode } from 'react-phone-number-input'
 
 export default function UpdateProfile(props) {
     const userDetail = JSON.parse(localStorage.getItem('userDetail'));
@@ -19,6 +18,7 @@ export default function UpdateProfile(props) {
         firstName, lastName, employeeCode, emailId, designation,
         phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
         imagePath, department, objectives, keyResults, score, team, setProfileDetail,
+        countryStdCode,
     } = props;
     const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
     const { enqueueSnackbar } = useSnackbar();
@@ -29,7 +29,8 @@ export default function UpdateProfile(props) {
         deskPhoneNumber: deskPhoneNumber,
         skypeUrl: skypeUrl,
         twitterUrl: twitterUrl,
-        linkedInUrl: linkedInUrl
+        linkedInUrl: linkedInUrl,
+        countryStdCode: countryStdCode,
     };
     const [formData, setFormData] = useState(initialData);
 
@@ -41,10 +42,14 @@ export default function UpdateProfile(props) {
         }
     };
 
+    const setCountryStdCode = (countryCode) => {
+        setFormData({ ...formData, ['countryStdCode']: getCountryCallingCode(countryCode)});
+    }
+
     const checkValidation = () => {
-        if (formData.phoneNumber === '' || !isValidPhoneNumber(formData.phoneNumber)) {
-            return false;
-        }
+        // if (formData.phoneNumber === '' || !isValidPhoneNumber(formData.phoneNumber)) {
+        //     return false;
+        // }
         return true;
     };
 
@@ -72,10 +77,6 @@ export default function UpdateProfile(props) {
             }
         }
     };
-
-    const setPhoneNumber = (value) => {
-        setFormData({ ...formData, ['phoneNumber']: value });
-    }
 
     const handleChange = (e, name) => {
         e.preventDefault();
@@ -231,10 +232,12 @@ export default function UpdateProfile(props) {
                         <InputLabel shrink>Phone Number</InputLabel>
                         <PhoneInput
                             international
+                            limitMaxLength={true}
                             placeholder="Phone Number"
                             value={phoneNumber}
-                            onChange={setPhoneNumber}
+                            onChange={(value) => setFormData({ ...formData, ['phoneNumber']: value })}
                             disabled={isReadOnlyMode}
+                            //onCountryChange={setCountryStdCode}
                         />
                         {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
                             <FormHelperText>Phone number is invalid</FormHelperText>
