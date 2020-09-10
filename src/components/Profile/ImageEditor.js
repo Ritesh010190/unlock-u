@@ -113,7 +113,7 @@ export const ImageEditor = (props) => {
 				.deleteProfilePic()
 				.then((response) => {
 					if (response && response.data && response.data.entity) {
-						// setProfileDetail(response.data.entity);
+						setProfileDetail({ ...props.profileDetail, imagePath: '' });
 						const UserDetailUpdate = {
 							...userDetails,
 							imagePath: '',

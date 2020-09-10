@@ -70,6 +70,7 @@ export default function Profile(props) {
 							handleDrawerConfirmation={handleDrawerConfirmation}
 							setFormDataUpdated={setFormDataUpdated}
 							showImageEditor={showImageEditor} 
+							profileDetail={profileDetail}
 							setProfileDetail={setProfileDetail} />
 					</div>
 				) : (
