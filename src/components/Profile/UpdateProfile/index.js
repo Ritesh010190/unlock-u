@@ -1,5 +1,14 @@
 import React, { useState, Fragment } from 'react';
-import { TextField, Typography, Button, Avatar, Chip, InputAdornment, FormHelperText, InputLabel } from '@material-ui/core';
+import {
+    TextField,
+    Typography,
+    Button,
+    Avatar,
+    Chip,
+    InputAdornment,
+    FormHelperText,
+    InputLabel,
+} from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import { SkypeIcon } from '../../../config/svg/SkypeIcon';
@@ -18,7 +27,7 @@ export default function UpdateProfile(props) {
         firstName, lastName, employeeCode, emailId, designation,
         phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
         imagePath, department, objectives, keyResults, score, team, setProfileDetail,
-        countryStdCode,
+        countryStdCode, showImageEditor,
     } = props;
     const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
     const { enqueueSnackbar } = useSnackbar();
@@ -36,14 +45,19 @@ export default function UpdateProfile(props) {
 
     const handleDrawerConfirmation = () => {
         if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
-            props.setModalProps({ open: true, type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?', module: 'profile' });
+            props.setModalProps({
+                open: true,
+                type: 'closeDrawer',
+                message: 'You have unsaved items. Are you sure you want cancel it?',
+                module: 'profile',
+            });
         } else {
             props.setProfileOpen(false);
         }
     };
 
     const setCountryStdCode = (countryCode) => {
-        setFormData({ ...formData, ['countryStdCode']: getCountryCallingCode(countryCode)});
+        setFormData({ ...formData, ['countryStdCode']: getCountryCallingCode(countryCode) });
     }
 
     const checkValidation = () => {
@@ -78,59 +92,72 @@ export default function UpdateProfile(props) {
         }
     };
 
+    const changePhoneNumber = (value) => {
+        if (value && value.length >= 15) {
+            return false;
+        } else {
+            setFormData({ ...formData, ['phoneNumber']: value });
+        }
+        props.setFormDataUpdated(true);
+    }
     const handleChange = (e, name) => {
         e.preventDefault();
         const { target } = e;
-
+        if (name === 'deskPhoneNumber' && target.value.length >= 15) {
+            return false;
+        } else {
+            setFormData({ ...formData, [name]: target.value });
+        }
         props.setFormDataUpdated(true);
-        setFormData({ ...formData, [name]: target.value });
     };
 
-    const uploadImage = async (file) => {
-        const formData = new FormData();
-        formData.append('file', file);
+    // const uploadImage = async (file) => {
+    // 	const formData = new FormData();
+    // 	formData.append('file', file);
+    // 	let resp = await props.updateProfilePic(formData);
+    // 	if (resp.data.status === 200) {
+    // 		props.getProfile('').then((response) => {
+    // 			if (response && response.data && response.data.entity) {
+    // 				setProfileDetail(response.data.entity);
+    // 				const UserDetailUpdate = {
+    // 					...userDetail,
+    // 					imagePath: response.data.entity.imagePath,
+    // 				};
+    // 				localStorage.setItem('userDetail', JSON.stringify(UserDetailUpdate));
+    // 			}
+    // 		});
+    // 		enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
+    // 	} else {
+    // 		const responseAPI = resp.data.messageList;
+    // 		const keys = Object.keys(responseAPI);
+    // 		const messages = keys.map((item) => responseAPI[item]);
+    // 		enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
+    // 	}
+    // };
 
-        let resp = await props.updateProfilePic(formData);
-        if (resp.data.status === 200) {
-            props.getProfile('').then((response) => {
-                if (response && response.data && response.data.entity) {
-                    setProfileDetail(response.data.entity);
-                    const UserDetailUpdate = {
-                        ...userDetail,
-                        imagePath: response.data.entity.imagePath
-                    }
-                    localStorage.setItem("userDetail", JSON.stringify(UserDetailUpdate));
-                }
-            });
-            enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
-        } else {
-            const responseAPI = resp.data.messageList;
-            const keys = Object.keys(responseAPI);
-            const messages = keys.map((item) => responseAPI[item]);
-            enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
-        }
-    }
-
-    const onImageLoad = async (e) => {
-        setImageUploaded(true);
-        let file = document.getElementById('file-input').files[0];
-        let reader = new FileReader();
-        reader.onload = function (e) {
-            let image = document.getElementById('outImage').getElementsByTagName('img')[0];
-            image.src = e.target.result;
-            console.log('e.target', e.target)
-            document.getElementById('outImage').appendChild(image);
-
-            uploadImage(file);//, file.name
-        };
-        reader.readAsDataURL(file);
-    }
+    // const onImageLoad = async (e) => {
+    // 	setImageUploaded(true);
+    // 	let file = document.getElementById('file-input').files[0];
+    // 	let reader = new FileReader();
+    // 	reader.onload = function (e) {
+    // 		let image = document.getElementById('outImage').getElementsByTagName('img')[0];
+    // 		image.src = e.target.result;
+    // 		console.log('e.target', e.target);
+    // 		document.getElementById('outImage').appendChild(image);
+    // 		uploadImage(file); //, file.name
+    // 	};
+    // 	reader.readAsDataURL(file);
+    // };
 
     return (
         <Fragment>
             <form className='okr-form-fields'>
                 <div className='profile-user-info'>
-                    <div className='profile-image-wrapper'>
+                    <div
+                        className='profile-image-wrapper'
+                        style={{ cursor: 'pointer' }}
+                        onClick={(event) => showImageEditor(event, true)}
+                    >
                         <Avatar
                             id='outImage'
                             src={imagePath ? imagePath : ''}
@@ -149,7 +176,7 @@ export default function UpdateProfile(props) {
                                 accept='image/x-png,image/gif,image/jpeg'
                                 type='file'
                                 id='file-input'
-                                onChange={(e) => onImageLoad(e)}
+                            // onChange={(e) => onImageLoad(e)}
                             ></input>
                         </div>
                     </div>
@@ -223,7 +250,7 @@ export default function UpdateProfile(props) {
                     {/* {isReadOnlyMode && ( */}
                     <div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
                         <Pencil />
-                        <span className='underlined-text'>Edit Details</span>
+                        <span className='underlined-text'>Add/Edit Details</span>
                     </div>
                     {/* )} */}
                 </div>
@@ -234,14 +261,14 @@ export default function UpdateProfile(props) {
                             international
                             limitMaxLength={true}
                             placeholder="Phone Number"
-                            value={phoneNumber}
-                            onChange={(value) => setFormData({ ...formData, ['phoneNumber']: value })}
+                            value={formData.phoneNumber}
+                            onChange={(value) => changePhoneNumber(value)}
                             disabled={isReadOnlyMode}
-                            //onCountryChange={setCountryStdCode}
+                        //onCountryChange={setCountryStdCode}
                         />
-                        {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
+                        {/* {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
                             <FormHelperText>Phone number is invalid</FormHelperText>
-                        }
+                        } */}
                     </div>
                     <TextField
                         className='users-fields-col2'
@@ -256,7 +283,7 @@ export default function UpdateProfile(props) {
                         disabled={isReadOnlyMode}
                         placeholder='Add your number'
                         label='Desk Phone'
-                        defaultValue={deskPhoneNumber}
+                        value={formData.deskPhoneNumber}
                         onChange={(e) => handleChange(e, 'deskPhoneNumber')}
                     />
                 </div>
@@ -273,7 +300,7 @@ export default function UpdateProfile(props) {
                         }}
                         placeholder='Paste your Skype login here'
                         label='Skype'
-                        defaultValue={skypeUrl}
+                        value={formData.skypeUrl}
                         onChange={(e) => handleChange(e, 'skypeUrl')}
                     />
                     <TextField
@@ -288,13 +315,13 @@ export default function UpdateProfile(props) {
                         }}
                         placeholder='Paste your URL here'
                         label='Twitter'
-                        defaultValue={twitterUrl}
+                        value={formData.twitterUrl}
                         onChange={(e) => handleChange(e, 'twitterUrl')}
                     />
                 </div>
                 <div className='users-fields'>
                     <TextField
-                        className='one-description-input'
+                        className='users-fields-col2'
                         fullWidth={true}
                         disabled={isReadOnlyMode}
                         InputProps={{
@@ -306,7 +333,7 @@ export default function UpdateProfile(props) {
                         }}
                         placeholder='Paste your URL here'
                         label='LinkedIn'
-                        defaultValue={linkedInUrl}
+                        value={formData.linkedInUrl}
                         onChange={(e) => handleChange(e, 'linkedInUrl')}
                     />
                 </div>
@@ -314,7 +341,7 @@ export default function UpdateProfile(props) {
                     <Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
                         {'Save & Exit'}
                     </Button>
-                    <Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+                    <Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
                         {'Cancel'}
                     </Button>
                 </div>
