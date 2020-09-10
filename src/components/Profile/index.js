@@ -1,14 +1,13 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import PropTypes from 'prop-types';
-import { IconButton, Drawer, Paper, Tab, Tabs } from '@material-ui/core';
+import { IconButton, Drawer, Tab, Tabs } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
 import { PROFILE_TABS_LABELS } from '../../config/constant';
 import '../../styles/profile.scss';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
+import { ImageEditor } from './ImageEditor';
 
 export default function Profile(props) {
 	const { open, setProfileOpen, userData } = props;
@@ -17,33 +16,42 @@ export default function Profile(props) {
 	const [profileDetail, setProfileDetail] = useState({});
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
-	
+	const [isImageEditor, setIsImageEditor] = useState(false);
+
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
 			setProfileOpen(false);
 		}
-		setModalProps({ open: false, type: '', message: '', module: '' })
+		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
-	useEffect(() =>{
+	useEffect(() => {
 		setLoader(true);
-		props.getProfile('')
-			.then((response) => {
-				if (response && response.data && response.data.entity) {
-					setProfileDetail(response.data.entity);
-					setLoader(false);
-				}
-			});
-	}, [])
+		props.getProfile('').then((response) => {
+			if (response && response.data && response.data.entity) {
+				setProfileDetail(response.data.entity);
+				setLoader(false);
+			}
+		});
+	}, []);
 
 	const handleDrawerConfirmation = () => {
 		if (formDataUpdated) {
-			setModalProps({ open: true, type: 'closeDrawer', message: 'You have unsaved items. Are you sure you want cancel it?', module: 'profile' });
+			setModalProps({
+				open: true,
+				type: 'closeDrawer',
+				message: 'You have unsaved items. Are you sure you want cancel it?',
+				module: 'profile',
+			});
 		} else {
 			setProfileOpen(false);
 		}
-    };
+	};
+
+	const showImageEditor = (event, open) => {
+		setIsImageEditor(open);
+	};
 
 	return (
 		<Fragment>
@@ -53,50 +61,58 @@ export default function Profile(props) {
 				</IconButton>
 
 				{loader && <LinearLoader />}
-
-				<div className='okr-drawer-area'>
-					<div className='drawer-head'>
-						<Tabs
-							value={value}
-							onChange={(e, value) => setValue(value)}
-							TabIndicatorProps={{ style: { background: '#39A3FA' } }}
-							textColor='primary'
-							className='drawer-tabs'
-							centered
-						>
-							{PROFILE_TABS_LABELS.map((label) => (
-								<Tab key={label} label={label} />
-							))}
-						</Tabs>
+				{isImageEditor ? (
+					<div className='okr-drawer-area'>
+						<ImageEditor {...props} showImageEditor={showImageEditor} setProfileDetail={setProfileDetail} />
 					</div>
-					<div className='okr-drawer-content' id='custom-scroll'>
-						<div className='okr-drawer-content-inner'>
-							<div className='okr-drawer-form-area'>
-								{value === 0 ? (
-									profileDetail && profileDetail.firstName && (
-										<UpdateProfile
+				) : (
+					<div className='okr-drawer-area'>
+						<div className='drawer-head'>
+							<Tabs
+								value={value}
+								onChange={(e, value) => setValue(value)}
+								TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+								textColor='primary'
+								className='drawer-tabs'
+								centered
+							>
+								{PROFILE_TABS_LABELS.map((label) => (
+									<Tab key={label} label={label} />
+								))}
+							</Tabs>
+						</div>
+						<div className='okr-drawer-content' id='custom-scroll'>
+							<div className='okr-drawer-content-inner'>
+								<div className='okr-drawer-form-area'>
+									{value === 0 ? (
+										profileDetail &&
+										profileDetail.firstName && (
+											<UpdateProfile
+												{...props}
+												{...profileDetail}
+												setProfileOpen={setProfileOpen}
+												userData={userData}
+												setLoader={setLoader}
+												setModalProps={setModalProps}
+												setFormDataUpdated={setFormDataUpdated}
+												setProfileDetail={setProfileDetail}
+												showImageEditor={showImageEditor}
+											/>
+										)
+									) : (
+										<ChangePassword
 											{...props}
-											{...profileDetail}
 											setProfileOpen={setProfileOpen}
-											userData={userData}
 											setLoader={setLoader}
 											setModalProps={setModalProps}
 											setFormDataUpdated={setFormDataUpdated}
-											setProfileDetail={setProfileDetail}
 										/>
-									)
-								) : (
-									<ChangePassword {...props} 
-										setProfileOpen={setProfileOpen} 
-										setLoader={setLoader}
-										setModalProps={setModalProps}
-										setFormDataUpdated={setFormDataUpdated}
-									/>
-								)}
+									)}
+								</div>
 							</div>
 						</div>
 					</div>
-				</div>
+				)}
 			</Drawer>
 
 			{modalProps.open && (
