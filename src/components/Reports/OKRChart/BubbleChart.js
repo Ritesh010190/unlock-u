@@ -18,7 +18,6 @@ const BubbleChart = ({
 }) => {
 	const [showSecondLevelContributors, setShowSecondLevelContributors] = useState(false);
 
-	console.log('detailsData', data);
 	useEffect(() => {
 		if (showSecondLevelContributors === false) {
 			getOKRDetails(contributorDetail);
@@ -164,7 +163,6 @@ const BubbleChart = ({
 						},
 					},
 				},
-
 				series: {
 					point: {
 						events: {
@@ -219,15 +217,19 @@ const BubbleChart = ({
 					maxSize: '60%',
 
 					dataLabels: {
-						color: 'white',
+						color: 'black',
 					},
 					events: {
 						click: (options) => {
-							const { secondLevelContributors, objectiveDetails } = options.point;
+							const { secondLevelContributors, objectiveDetails, isContributor } = options.point;
+							console.log(options.point);
+							if (isContributor) {
+								setShowSecondLevelContributors(false);
+							}
 							if (secondLevelContributors && secondLevelContributors.length > 0 && objectiveDetails) {
 								const secondLevel = secondLevelContributors.filter((item) => item.score > 0);
 								const contributorData = [...secondLevel, objectiveDetails];
-								getOKRDetails([...contributorData]);
+								getOKRDetails([...contributorData], true);
 								setShowSecondLevelContributors(true);
 							}
 						},
