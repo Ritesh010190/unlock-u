@@ -253,7 +253,7 @@ const BubbleChart = ({
 							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y}%</p>
 							<p class="bubble-label-2">${this.point.contributorsName}</p>
-							<div class="contributor-details"><div class="contributor-child" id="custom-scroll"><ul>${img}</ul></div></div></div>`;
+							<div class="contributor-details" id="custom-scroll"><div class="contributor-child"><ul>${img}</ul></div></div></div>`;
 						},
 					},
 				},
