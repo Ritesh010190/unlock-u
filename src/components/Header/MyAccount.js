@@ -25,16 +25,7 @@ export default function MyAccount(props) {
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
 	};
-
-	useEffect(() =>{
-		props.getProfile('')
-			.then((response) => {
-				if (response && response.data && response.data.entity) {
-					setLocalStorageItem('profileDetail', JSON.stringify(response.data.entity));
-				}
-			});
-	}, [])
-
+	
 	const handleClose = (event) => {
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;

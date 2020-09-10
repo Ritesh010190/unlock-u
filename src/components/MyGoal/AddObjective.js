@@ -493,7 +493,7 @@ export const AddObjective = (props) => {
 													error={isFormSubmit && goal.objectiveName === ''}
 													helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
 												/>
-												{isPrivateObjective && isPrivateObjective === true && (
+												{isPrivateObjective && Boolean(isPrivateObjective) === true && (
 													<div className='objective-label'>
 														<FormControlLabel
 															control={

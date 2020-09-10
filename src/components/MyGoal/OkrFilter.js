@@ -87,6 +87,7 @@ export default function OkrFilter(props) {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<Fragment>
+									{ props.filterCondition.type && props.filterCondition.type.length > 0 &&
 									<div className='okr-type-filter'>
 										<Typography variant='body2'>By Type:</Typography>
 										<List>
@@ -107,6 +108,7 @@ export default function OkrFilter(props) {
 											))}
 										</List>
 									</div>
+									}
 									<div className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
