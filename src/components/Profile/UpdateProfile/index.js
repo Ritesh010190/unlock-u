@@ -93,7 +93,7 @@ export default function UpdateProfile(props) {
 	};
 
     const changePhoneNumber = (value) => {
-        if (value.length >= 15) {
+        if (value && value.length >= 15) {
             return false;
         } else {
             setFormData({ ...formData, ['phoneNumber']: value });
@@ -250,7 +250,7 @@ export default function UpdateProfile(props) {
                     {/* {isReadOnlyMode && ( */}
                     <div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
                         <Pencil />
-                        <span className='underlined-text'>Edit Details</span>
+                        <span className='underlined-text'>Add/Edit Details</span>
                     </div>
                     {/* )} */}
                 </div>
@@ -266,9 +266,9 @@ export default function UpdateProfile(props) {
                             disabled={isReadOnlyMode}
                             //onCountryChange={setCountryStdCode}
                         />
-                        {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
+                        {/* {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
                             <FormHelperText>Phone number is invalid</FormHelperText>
-                        }
+                        } */}
                     </div>
                     <TextField
                         className='users-fields-col2'
