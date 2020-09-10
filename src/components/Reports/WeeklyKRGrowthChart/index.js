@@ -6,7 +6,7 @@ import KRContributors from '../KRContributors';
 import './styles.scss';
 
 const WeeklyKRGrowthChart = (props) => {
-	const { KRWeek, chartData } = props;
+	const { KRWeek: KRTop, chartData } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [chartDetails, setChartDetails] = useState([
 		{
@@ -80,11 +80,11 @@ const WeeklyKRGrowthChart = (props) => {
 									return item;
 							  })
 							: [];
-					let iterations = KRWeek;
-					if (KRWeek === 0) {
+					let iterations = KRTop;
+					if (KRTop === 0) {
 						iterations = maxLen;
 					} else {
-						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+						iterations = KRTop > maxLen ? maxLen : KRTop;
 					}
 					const targetKey = details[maxLenKey];
 					finalSeries = [...Array(iterations).keys()].map((item) => {
@@ -122,11 +122,11 @@ const WeeklyKRGrowthChart = (props) => {
 									return item;
 							  })
 							: [];
-					let iterations = KRWeek;
-					if (KRWeek === 0) {
+					let iterations = KRTop;
+					if (KRTop === 0) {
 						iterations = maxLen;
 					} else {
-						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+						iterations = KRTop > maxLen ? maxLen : KRTop;
 					}
 					const targetKey = details[maxLenKey];
 					finalSeries = [...Array(iterations).keys()].map((item) => ({
@@ -157,11 +157,11 @@ const WeeklyKRGrowthChart = (props) => {
 									return item;
 							  })
 							: [];
-					let iterations = KRWeek;
-					if (KRWeek === 0) {
+					let iterations = KRTop;
+					if (KRTop === 0) {
 						iterations = maxLen;
 					} else {
-						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+						iterations = KRTop > maxLen ? maxLen : KRTop;
 					}
 					const targetKey = details[maxLenKey];
 					finalSeries = [...Array(iterations).keys()].map((item) => ({
@@ -192,11 +192,11 @@ const WeeklyKRGrowthChart = (props) => {
 									return item;
 							  })
 							: [];
-					let iterations = KRWeek;
-					if (KRWeek === 0) {
+					let iterations = KRTop;
+					if (KRTop === 0) {
 						iterations = maxLen;
 					} else {
-						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+						iterations = KRTop > maxLen ? maxLen : KRTop;
 					}
 					const targetKey = details[maxLenKey];
 					finalSeries = [...Array(iterations).keys()].map((item) => ({
