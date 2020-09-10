@@ -174,6 +174,7 @@ export const ImageEditor = (props) => {
 						<Typography>Zoom</Typography>
 						<Slider
 							min={1}
+							max={3}
 							value={typeof sliderValue === 'number' ? sliderValue : 1}
 							onChange={handleSliderChange}
 							aria-labelledby='input-slider'
