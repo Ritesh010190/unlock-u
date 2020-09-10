@@ -26,9 +26,8 @@ const WeeklyKRGrowthChart = (props) => {
 		var lappedCount = {};
 		let radius = 4;
 		data.forEach(function (i) {
-			lappedCount[i.goalScore] = (lappedCount[i.goalScore] || 0) + 1;
+			lappedCount[i.score] = (lappedCount[i.score] || 0) + 1;
 		});
-
 		lappedCount[score] > 1 ? (radius = 7) : (radius = 4);
 
 		return radius;
@@ -105,7 +104,7 @@ const WeeklyKRGrowthChart = (props) => {
 									marker: {
 										enabledThreshold: 0,
 										symbol: 'circle',
-										radius: getRadius(details[chartSeries[i]], detail.custom.goalScore),
+										radius: getRadius(details[chartSeries[i]], detail.custom.score),
 									},
 								};
 							}),
