@@ -88,6 +88,7 @@ export const ImageEditor = (props) => {
 
 		const resp = await props.updateProfilePic(formData);
 		if (resp.data.status === 200) {
+			props.setFormDataUpdated(false);
 			props.getProfile('').then((response) => {
 				if (response && response.data && response.data.entity) {
 					setProfileDetail(response.data.entity);
