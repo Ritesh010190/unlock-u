@@ -22,6 +22,7 @@ export default function Profile(props) {
 		e.preventDefault();
 		if (type === 1) {
 			setProfileOpen(false);
+			showImageEditor(e, false);
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
@@ -36,7 +37,7 @@ export default function Profile(props) {
 		});
 	}, []);
 
-	const handleDrawerConfirmation = () => {
+	const handleDrawerConfirmation = (event) => {
 		if (formDataUpdated) {
 			setModalProps({
 				open: true,
@@ -46,6 +47,7 @@ export default function Profile(props) {
 			});
 		} else {
 			setProfileOpen(false);
+			showImageEditor(event, false);
 		}
 	};
 
@@ -63,7 +65,12 @@ export default function Profile(props) {
 				{loader && <LinearLoader />}
 				{isImageEditor ? (
 					<div className='okr-drawer-area'>
-						<ImageEditor {...props} showImageEditor={showImageEditor} setProfileDetail={setProfileDetail} />
+						<ImageEditor {...props} 
+							setModalProps={setModalProps}
+							handleDrawerConfirmation={handleDrawerConfirmation}
+							setFormDataUpdated={setFormDataUpdated}
+							showImageEditor={showImageEditor} 
+							setProfileDetail={setProfileDetail} />
 					</div>
 				) : (
 					<div className='okr-drawer-area'>
