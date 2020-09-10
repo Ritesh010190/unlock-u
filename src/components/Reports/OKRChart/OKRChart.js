@@ -80,7 +80,7 @@ const OKRGraph = (props) => {
 			console.log(data);
 			const filterScore = data.filter((i) => i.score && i.score > 0);
 			setResponseDetail(filterScore);
-			getDetailOnMouseHover({ objectiveDetails: data[0] });
+			getDetailOnMouseHover({ objectiveDetails: filterScore[0] });
 		}
 	};
 

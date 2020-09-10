@@ -77,8 +77,8 @@ const BubbleChart = ({
 		yAxis: {
 			startOnTick: false,
 			endOnTick: false,
-			max: 120,
-			min: 0,
+			max: 150,
+			min: -20,
 			title: {
 				enabled: false,
 			},
@@ -87,6 +87,7 @@ const BubbleChart = ({
 			},
 			tickInterval: 10,
 			showLastLabel: false,
+			showFirsLabel: false,
 			plotBands: [
 				{
 					color: {
@@ -105,8 +106,8 @@ const BubbleChart = ({
 							['100%', '#FF0000'],
 						],
 					},
-					from: 0,
-					to: 1.5,
+					from: -20,
+					to: -16,
 				},
 			],
 		},
