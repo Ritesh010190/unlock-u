@@ -203,7 +203,7 @@ const BubbleChart = ({
 						...data.map((bubble) => ({
 							x: bubble.axis,
 							y: bubble.score,
-							z: bubble.contributorsCount ? bubble.contributorsCount : bubble.score,
+							z: bubble.contributorsCount,
 							objectiveDetails: bubble.objectiveDetails,
 							contributorsName: bubble.contributorsName,
 							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
