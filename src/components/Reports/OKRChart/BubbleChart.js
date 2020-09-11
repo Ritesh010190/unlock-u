@@ -217,7 +217,7 @@ const BubbleChart = ({
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '20%',
+					minSize: '40%',
 					maxSize: '60%',
 
 					dataLabels: {

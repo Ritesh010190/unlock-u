@@ -83,7 +83,9 @@ const OKRGraph = (props) => {
 
 	/* set details on hovering on bubble */
 	const getDetailOnMouseHover = (detail) => {
-		setHoverDetail(detail.objectiveDetails);
+		if (detail.objectiveDetails && (detail.objectiveDetails.goalObjectiveId || detail.objectiveDetails.goalKeyId)) {
+			setHoverDetail(detail.objectiveDetails);
+		}
 	};
 
 	const storeDataBeforeHover = (contributor) => {
