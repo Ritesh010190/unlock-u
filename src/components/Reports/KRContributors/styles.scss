@@ -1,0 +1,36 @@
+@import '../../../styles/base.scss';
+
+
+.chart-contributors-list {
+    .okr-progress {
+        display: flex;
+        flex-direction: column;
+        margin-top: 7px;
+        margin-bottom: 10px;
+
+        .MuiTypography-root.MuiTypography-body1 {
+            color: $color3;
+        }
+    }
+
+    .objective-name {
+        font-size: 13px;
+    }
+
+    .contributor-pagination-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        user-select: none;
+
+        .contributor-pagination-arrow {
+            cursor: pointer;
+            width: 5px;
+        }
+
+        .MuiTypography-subtitle2 {
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+    }
+}

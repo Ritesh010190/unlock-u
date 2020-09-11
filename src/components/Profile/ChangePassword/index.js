@@ -118,7 +118,7 @@ export default function ChangePassword(props) {
                     <div className='input-group-wrapper'>
                         <InputLabel htmlFor='profile-oldpassword'>Old Password</InputLabel>
                         <Input
-                            className={formData.oldPassword ? 'valid' :  'invalid'}
+                            className={formData.oldPassword ? 'valid' : 'invalid'}
                             fullWidth={true}
                             id='profile-oldpassword'
                             type={showOldPassword ? 'text' : 'password'}
@@ -138,7 +138,7 @@ export default function ChangePassword(props) {
 
                         <InputLabel htmlFor='profile-newpassword'>New Password</InputLabel>
                         <Input
-                            className={formData.newPassword ? 'valid' :  'invalid'}
+                            className={formData.newPassword ? 'valid' : 'invalid'}
                             fullWidth={true}
                             id='profile-newpassword'
                             type={showNewPassword ? 'text' : 'password'}
@@ -200,7 +200,7 @@ export default function ChangePassword(props) {
                             >
                                 {'Save & Exit'}
                             </Button>
-                            <Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+                            <Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
                                 {'Cancel'}
                             </Button>
                         </div>
@@ -208,7 +208,7 @@ export default function ChangePassword(props) {
                 </form>
             </div>
             {modalOpen && (
-                <AlertDialog 
+                <AlertDialog
                     module='changePassword'
                     message={'Upon updating your current password, you will be logged out of the application and will be re-directed to the login page. Would you like to proceed?'}
                     handleCloseModal={handleCloseModal}

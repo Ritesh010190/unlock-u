@@ -1,11 +1,12 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { CssBaseline } from '@material-ui/core';
+import { CssBaseline, Typography } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
-import KRContributor from '../KRContributor';
+import KRContributors from '../KRContributors';
+import './styles.scss';
 
 const WeeklyKRGrowthChart = (props) => {
-	const { KRWeek, chartData } = props;
+	const { KRWeek: KRTop, chartData } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [chartDetails, setChartDetails] = useState([
 		{
@@ -16,9 +17,22 @@ const WeeklyKRGrowthChart = (props) => {
 			data: [],
 		},
 	]);
-	const [apiDetails, setAPIDetails] = useState(null);
+	const [selectedObjective, setSelectedObjective] = useState(0);
+	const [apiDetails, setAPIDetails] = useState([]);
 	const [chartCategories, setChartCategories] = useState();
 	const cycleDuration = localStorage.getItem('cycleDuration') ? localStorage.getItem('cycleDuration') : 'Quarterly';
+
+	const getRadius = (data, score) => {
+		var lappedCount = {};
+		let radius = 4;
+		data.forEach(function (i) {
+			lappedCount[i.score] = (lappedCount[i.score] || 0) + 1;
+		});
+		lappedCount[score] > 1 ? (radius = 7) : (radius = 4);
+
+		return radius;
+	};
+
 	useEffect(() => {
 		getWeeklyKrReportDetails();
 	}, [chartData]);
@@ -61,25 +75,36 @@ const WeeklyKRGrowthChart = (props) => {
 									return item;
 							  })
 							: [];
-					let iterations = KRWeek;
-					if (KRWeek === 0) {
+					let iterations = KRTop;
+					if (KRTop === 0) {
 						iterations = maxLen;
 					} else {
-						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+						iterations = KRTop > maxLen ? maxLen : KRTop;
 					}
 					const targetKey = details[maxLenKey];
-					finalSeries = [...Array(iterations).keys()].map((item) => ({
-						name: targetKey[item].goalKeyId,
-						marker: {
-							enabledThreshold: 0,
-							symbol: 'circle',
-						},
-						data: [],
-					}));
+					finalSeries = [...Array(iterations).keys()].map((item) => {
+						return {
+							name: targetKey[item].goalKeyId,
+						};
+					});
+
 					finalSeries =
 						finalSeries &&
 						finalSeries.length > 0 &&
-						finalSeries.map((item) => ({ ...item, data: [...getKRDetails(item.name, details, weekKeys)] }));
+						finalSeries.map((item) => ({
+							...item,
+							data: getKRDetails(item.name, details, weekKeys).map((detail, i) => {
+								return {
+									...detail,
+									weekKey: chartSeries[i],
+									marker: {
+										enabledThreshold: 0,
+										symbol: 'circle',
+										radius: getRadius(details[chartSeries[i]], detail.custom.score),
+									},
+								};
+							}),
+						}));
 				} else if (cycleDuration === 'Half Yearly') {
 					const weekKeys = keys.filter((item) => item.includes('month'));
 					setChartCategories(
@@ -95,11 +120,11 @@ const WeeklyKRGrowthChart = (props) => {
 									return item;
 							  })
 							: [];
-					let iterations = KRWeek;
-					if (KRWeek === 0) {
+					let iterations = KRTop;
+					if (KRTop === 0) {
 						iterations = maxLen;
 					} else {
-						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+						iterations = KRTop > maxLen ? maxLen : KRTop;
 					}
 					const targetKey = details[maxLenKey];
 					finalSeries = [...Array(iterations).keys()].map((item) => ({
@@ -130,11 +155,11 @@ const WeeklyKRGrowthChart = (props) => {
 									return item;
 							  })
 							: [];
-					let iterations = KRWeek;
-					if (KRWeek === 0) {
+					let iterations = KRTop;
+					if (KRTop === 0) {
 						iterations = maxLen;
 					} else {
-						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+						iterations = KRTop > maxLen ? maxLen : KRTop;
 					}
 					const targetKey = details[maxLenKey];
 					finalSeries = [...Array(iterations).keys()].map((item) => ({
@@ -165,11 +190,11 @@ const WeeklyKRGrowthChart = (props) => {
 									return item;
 							  })
 							: [];
-					let iterations = KRWeek;
-					if (KRWeek === 0) {
+					let iterations = KRTop;
+					if (KRTop === 0) {
 						iterations = maxLen;
 					} else {
-						iterations = KRWeek > maxLen ? maxLen : KRWeek;
+						iterations = KRTop > maxLen ? maxLen : KRTop;
 					}
 					const targetKey = details[maxLenKey];
 					finalSeries = [...Array(iterations).keys()].map((item) => ({
@@ -193,14 +218,15 @@ const WeeklyKRGrowthChart = (props) => {
 
 	const handleClose = () => {
 		setAnchorEl(null);
+		setSelectedObjective(0);
 	};
-	const openOkrProgressView = (event, category, yAxis) => {
-		const { custom } = event.point;
-		setAPIDetails(custom);
+	const openOkrProgressView = (event, details) => {
 		setAnchorEl(event);
+		setAPIDetails(details.map((detail) => detail.custom));
 	};
 	const onContributorNameClick = (event, contributorDetails) => {
 		event.preventDefault();
+		setSelectedObjective(0);
 		setAnchorEl(null);
 	};
 
@@ -222,6 +248,9 @@ const WeeklyKRGrowthChart = (props) => {
 			min: 0,
 		},
 		yAxis: {
+			title: {
+				text: 'KR score',
+			},
 			categories: ['', '20', '40', '60', '80', '100', '120'],
 			minTickInterval: 20,
 			max: 120,
@@ -246,7 +275,12 @@ const WeeklyKRGrowthChart = (props) => {
 				point: {
 					events: {
 						click: function (event) {
-							openOkrProgressView(event, this.category, this.y);
+							const currentPointWeek = event.point.weekKey;
+							const overlappedKR = chartDetails
+								.map((detail) => detail.data.filter((item) => item.weekKey === currentPointWeek))
+								.flat()
+								.filter((detail) => detail.y === this.y);
+							openOkrProgressView(event, overlappedKR);
 						},
 					},
 				},
@@ -262,18 +296,35 @@ const WeeklyKRGrowthChart = (props) => {
 		<Fragment>
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={splineChartData} />
-			{apiDetails && (
-				<KRContributor
-					contributorList={apiDetails.keyContributorsResponses}
+			<div className='chart-description-wrapper'>
+				<div className='chart-description'>
+					<span class='chart-description-dot big'></span>
+					<Typography className='chart-description-subtitle' variant='body2'>
+						{'>1 Objectives'}
+					</Typography>
+				</div>
+				<div className='chart-description'>
+					<span class='chart-description-dot small'></span>
+					<Typography className='chart-description-subtitle' variant='body2'>
+						{'1 Objective'}
+					</Typography>
+				</div>
+			</div>
+			{apiDetails && apiDetails.length > 0 && (
+				<KRContributors
+					contributorList={apiDetails[selectedObjective].keyContributorsResponses}
 					anchorEl={anchorEl}
 					onContributorNameClick={onContributorNameClick}
 					handleClose={handleClose}
-					dueDate={apiDetails.dueDate || new Date()}
-					score={apiDetails.score ? parseInt(apiDetails.score) : 0}
+					dueDate={apiDetails[selectedObjective].dueDate || new Date()}
+					score={apiDetails[selectedObjective].score ? parseInt(apiDetails[selectedObjective].score) : 0}
 					isProgress={true}
-					objectiveName={apiDetails.objectiveName || ''}
-					keyDescription={apiDetails.keyDescription || ''}
+					objectiveName={apiDetails[selectedObjective].objectiveName || ''}
+					keyDescription={apiDetails[selectedObjective].keyDescription || ''}
 					isWeekly={true}
+					objectivesCount={apiDetails.length}
+					selectedObjective={selectedObjective}
+					setSelectedObjective={setSelectedObjective}
 					{...props}
 				/>
 			)}
