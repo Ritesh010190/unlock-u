@@ -8,6 +8,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
 import { FullScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
+import OKRChart from './OKRChart';
 import '../../styles/reports.scss';
 
 const useStyle = makeStyles((theme) => ({
@@ -64,11 +65,15 @@ const Reports = (props) => {
 		const employeeId = userDetail ? userDetail.employeeId : 0;
 		const selectedYear = getLocalStorageItem('year') || currentYear;
 		const cycleId = getLocalStorageItem('cycleId') || 0;
+		const orgId = userDetail.organisationId;
 		if (type === 'feedback') {
 			return `empId=${employeeId}`;
+		} else if (type === 'bubble') {
+			return `empId=${employeeId}&cycle=${cycleId}&orgId=${orgId}&year=${selectedYear} `;
 		}
 		return `empId=${employeeId}&cycleId=${cycleId}&year=${selectedYear} `;
 	};
+
 	const clickFullScreenHandle = (event, index, chartName) => {
 		console.log(event, index, chartName);
 		setIsFullScreen((prev) => !prev);
@@ -83,10 +88,17 @@ const Reports = (props) => {
 
 	return (
 		<Fragment>
-			<Header />
-			{/* {!isFullScreen && chartIndex === 0 ? <Header /> : ''} */}
+			{!isFullScreen && chartIndex === 0 ? <Header /> : ''}
 			<div className='inner-wrapper' id='custom-scroll'>
 				<div className='reports-graph-container'>
+					<Box>
+						<Box className='graph-full-container'>
+							<Box className='graph-title' display='flex' justifyContent='space-between'>
+								<Typography variant='h4'>Most/Lease OKRs at Risk</Typography>
+							</Box>
+							<OKRChart getUserDetails={getUserDetails} {...props} />
+						</Box>
+					</Box>
 					<Box display='flex' justifyContent='space-between'>
 						<Box
 							className={
@@ -243,8 +255,8 @@ const Reports = (props) => {
 								isFullScreen && chartIndex === 5
 									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 5
-									? classes.hideDisplay
-									: 'graph-container'
+										? classes.hideDisplay
+										: 'graph-container'
 							}
 						>
 							<Box className='graph-title'>
@@ -262,13 +274,13 @@ const Reports = (props) => {
 											<ReCenterIcon />
 										</IconButton>
 									) : (
-										<IconButton
-											className='fit-to-screen-icon'
-											onClick={(event) => clickFullScreenHandle(event, 5, 'Feedback')}
-										>
-											<FullScreenIcon />
-										</IconButton>
-									)}
+											<IconButton
+												className='fit-to-screen-icon'
+												onClick={(event) => clickFullScreenHandle(event, 5, 'Feedback')}
+											>
+												<FullScreenIcon />
+											</IconButton>
+										)}
 								</Box>
 								<FeedbackChart
 									key={chartIndex}
