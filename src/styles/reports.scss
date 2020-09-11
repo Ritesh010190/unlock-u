@@ -17,6 +17,7 @@
     background: $backgroundColor4;
     color: $color6;
     font-weight:400;
+    margin-right:0.5em;
   }
   .graph-full-container,
   .graph-container {
@@ -84,7 +85,7 @@
         }
       }
       &.graph-okr-chart {
-        margin-top: -2.25em;
+        margin-top: -2.5em;
         border-radius: 0 0 6px 6px;
         padding-top: 3em;
         position: relative;
@@ -122,15 +123,6 @@
         }
       }
     }
-    .back-btn {
-      position: absolute;
-      top: 0.5em;
-      @include flex;
-      cursor: pointer;
-      p {
-        color: $color1;
-      }
-    }
   }
   .graph-header {
     margin: -4em 2em 0;
@@ -139,8 +131,9 @@
   }
   .okr-listing-content {
     background-color: #ffffff;
-    padding: 1em 1.5em;
+    padding: 1.25em 1.5em 1em;
     border-radius: 6px;
+    position:relative;
     ul {
       padding: 0;
       display: flex;
@@ -164,6 +157,15 @@
           align-items: center;
           justify-content: space-between;
         }
+      }
+    }
+    .back-btn {
+      position: absolute;
+      top: 0.35em;
+      @include flex;
+      cursor: pointer;
+      p {
+        color: $color1;
       }
     }
   }
@@ -243,13 +245,11 @@
     font-size: 10px;
   }
   .contributor-details{
-    padding:1em;
     position: absolute;
     right:100%;
-    top:50%;
-    width: 240px;
+    top:0;
+    width: 220px;
     max-height: 180px;
-    background: $backgroundColor1;
     z-index:3;
     box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
     border-radius: 0.5em;
@@ -263,25 +263,21 @@
         display:block;
         padding:0;
         li{
-           display:flex;
-           padding: 0.75em 0.5em 0.75em 1em; 
+          background: $backgroundColor1;
+           @include flex;
+           padding: 0.5em 1em;
+           color: $color3;
+          align-items: center;
+          font-weight: 400;
         }
     }
-    .contributor-child{
-        ul{
-            li{
-                padding: 0.5em 0;
-            }
-        }
-    }
-}
-&:hover{
-  .contributor-details{
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
   }
-}
-
+    &:hover{
+      .contributor-details{
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+      }
+    }
 }
 

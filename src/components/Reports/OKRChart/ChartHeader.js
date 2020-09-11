@@ -4,13 +4,26 @@ import { Avatar, Box } from '@material-ui/core';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import { getMonthDate } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
-
+import ArrowBackIcon from '@material-ui/icons/ArrowBack';
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
 
 const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedButton }) => (
 	<div className='graph-header'>
 		{objectiveDetails && (
 			<div className='okr-listing-content'>
+				{showDetails && (
+					<div className='back-btn'>
+						<ArrowBackIcon
+							onClick={() => setShowDetails(false)}
+							color='disabled'
+							style={{ fontSize: 16 }}
+							className='arrow-back'
+						/>
+						<Typography onClick={() => setShowDetails(false)} variant='body2'>
+							Back
+						</Typography>
+					</div>
+				)}
 				<List component='ul'>
 					<ListItem className='okr-col1'>
 						<Typography className='graph-description'>

@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
 import { ButtonGroup, Button, Typography, Box } from '@material-ui/core';
-import ArrowBackIcon from '@material-ui/icons/ArrowBack';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import './styles.scss';
@@ -129,19 +128,6 @@ const OKRGraph = (props) => {
 	return (
 		<Fragment>
 			<Box className='okr-report-header'>
-				{showDetails && (
-					<div className='back-btn'>
-						<ArrowBackIcon
-							onClick={() => setShowDetails(false)}
-							color='disabled'
-							style={{ fontSize: 16 }}
-							className='arrow-back'
-						/>
-						<Typography onClick={() => setShowDetails(false)} variant='body2'>
-							Back
-						</Typography>
-					</div>
-				)}
 				<Typography>{selectedButton === 0 ? 'Objectives' : 'Key Result'}</Typography>
 				<ButtonGroup size='large' color='primary' aria-label='button group' className='okr-filter-group'>
 					<Button className={selectedButton === 0 ? 'contained-button' : ''} onClick={() => getReportDetail('okr')}>
