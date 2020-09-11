@@ -3,7 +3,7 @@ import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 import HC_more from 'highcharts/highcharts-more';
 import { getStatusAxis } from './OKRChart';
-import { getOkrProgressDetails, getUserName } from '../../../config/utils';
+import { getOkrProgressDetails, getUserName, getFullName } from '../../../config/utils';
 
 HC_more(Highcharts);
 
@@ -221,7 +221,7 @@ const BubbleChart = ({
 					maxSize: '60%',
 
 					dataLabels: {
-						color: 'black',
+						color: 'white',
 					},
 					events: {
 						click: (options) => {
@@ -258,9 +258,17 @@ const BubbleChart = ({
 								for (let i = 0; i <= secContributor.length; i++) {
 									if (secContributor[i]) {
 										if (secContributor[i].imagePath) {
-											img = img + `<li><div class='avatar-chart'><img src=${secContributor[i].imagePath}/></div></li>`;
+											img =
+												img +
+												`<li><div class='avatar-chart'><img src=${
+													secContributor[i].imagePath
+												}/></div><div>${getFullName(secContributor[i])}</div></li>`;
 										} else {
-											img = img + `<li><div class='avatar-chart'>${getUserName(secContributor[i])}</div></li>`;
+											img =
+												img +
+												`<li><div class='avatar-chart'>${getUserName(secContributor[i])}</div><div>${getFullName(
+													secContributor[i]
+												)}</div></li>`;
 										}
 									}
 								}
