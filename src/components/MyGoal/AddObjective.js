@@ -25,7 +25,7 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd } from '../../config/utils';
+import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AssignContributor from './AssignContributor';
@@ -355,21 +355,33 @@ export const AddObjective = (props) => {
 		setModalOpen(false);
 	};
 
-	const onSelectedUser = (selected) => {
+	const onSelectedUser = async (selected) => {
 		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
-			const allUser = [...goal.selectedUser, { ...goal.selectedUser, ...selected[0] }];
-			const allUserIds = allUser.map((item) => item.employeeId);
+			const sourceId = goal.source && goal.source > 0 ? goal.source : 0;
+			const apiData = `sourceType=1&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
+			const resp = await props.checkAlignStatus(apiData);
+			const { entity } = resp.data;
 
-			setGoal(() => ({
-				...goal,
-				selectedUser: allUser,
-				contributors: allUserIds,
-				myGoalsDetails: goal.myGoalsDetails.map((item) => {
-					item.contributors = [...new Set([...item.contributors, ...allUserIds])];
-					return item;
-				}),
-			}));
+			if (!entity) {
+				const allUser = [...goal.selectedUser, { ...goal.selectedUser, ...selected[0] }];
+				const allUserIds = allUser.map((item) => item.employeeId);
+
+				setGoal(() => ({
+					...goal,
+					selectedUser: allUser,
+					contributors: allUserIds,
+					myGoalsDetails: goal.myGoalsDetails.map((item) => {
+						item.contributors = [...new Set([...item.contributors, ...allUserIds])];
+						return item;
+					}),
+				}));
+			} else {
+				enqueueSnackbar(`${getFullName(selected[0])} is already aligned with this Objective`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			}
 		}
 		setIsUpdate(true);
 	};
