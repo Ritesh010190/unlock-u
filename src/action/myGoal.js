@@ -11,6 +11,7 @@ import {
 	getOkrStatusListApi,
 	getEmployeeViewGoalsApi,
 	dashboardMyGoalAPI,
+	checkAlignStatusAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -294,5 +295,11 @@ export const updateStatus = () => ({
 export const getDashboardUpdatedDetails = (data) => {
 	return () => {
 		return dashboardMyGoalAPI(data);
+	};
+};
+
+export const checkAlignStatus = (data) => {
+	return () => {
+		return checkAlignStatusAPI(data);
 	};
 };
