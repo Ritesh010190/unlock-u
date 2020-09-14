@@ -32,12 +32,12 @@ export const ChangeRole = (props) => {
 		if (JSON.stringify(formData) !== JSON.stringify(staticData)) {
 			setModalOpen(true);
 		} else {
-			handleDrawerClose('', '');
+			handleDrawerClose('', 'cancel');
 		}
 	};
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
-		handleDrawerClose('', '');
+		handleDrawerClose('', 'cancel');
 		setModalOpen(false);
 	};
 
