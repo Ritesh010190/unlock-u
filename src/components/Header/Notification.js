@@ -182,6 +182,21 @@ export default function Notification(props) {
 						handleNotificationClose();
 					}
 				}
+			} else if (item.url && item.url.includes('Comments')) {
+				const itemArray = item.url.split('/');
+				const type = itemArray[1] ? itemArray[1] : 0;
+				const id = itemArray[2] ? itemArray[2] : 0;
+				const commentId = itemArray[3] ? itemArray[3] : 0;
+				if (id && id !== 0 && type && type !== 0) {
+					setNotificationBy(item.notificationsBy);
+					setFeedbackType(type);
+					const feedbackDetail = await props.redirectToFeedback(`feedbckRequestId=${id}`);
+					if (feedbackDetail.status === 200) {
+						setFeedbackRedirection(true);
+						setFeedbackData({ ...feedbackDetail.data, feedbackRequestId: id });
+						handleNotificationClose();
+					}
+				}
 			}
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {
