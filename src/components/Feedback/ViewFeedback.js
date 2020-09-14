@@ -26,7 +26,7 @@ export default function ViewFeedback(props) {
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(true);
 	const [showCommentForm, setShowCommentForm] = useState(false);
-	const [feedbackDetailId, setFeedbackDetailId] = useState(false);
+	const [feedbackDetailId, setFeedbackDetailId] = useState(props.feedbackDetailId > 0 ? parseInt(props.feedbackDetailId) : 0 );
 	const [formData, setFormData] = useState({
 		message: '',
 		submit: false,
@@ -178,7 +178,7 @@ export default function ViewFeedback(props) {
 									>
 										<Box display='flex' justifyContent='space-between'>
 											<Typography variant='body2'>
-												Given By: {feedback.firstName} {feedback.lastName}
+											Given By: {feedback.firstName} {feedback.lastName} 
 											</Typography>
 											<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
 										</Box>
