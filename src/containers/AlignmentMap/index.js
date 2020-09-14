@@ -24,6 +24,7 @@ import {
 	alignMyGoals,
 	getOkrStatusList,
 	getEmployeeViewGoals,
+	checkAlignStatus,
 } from '../../action/myGoal';
 import { searchEmployee } from '../../action/search';
 
@@ -93,6 +94,7 @@ const mapDispatchToProps = (dispatch) =>
 			requestOneToOneFeedback,
 			fetchFeedback,
 			updatePrevRoute,
+			checkAlignStatus,
 		},
 		dispatch
 	);

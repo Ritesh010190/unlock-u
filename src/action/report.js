@@ -3,6 +3,8 @@ import {
 	getMostWeeklyKrReportApi,
 	getMostFeedbackReportApi,
 	getWeeklyKrGrowthReportApi,
+	getLeastRiskOkrReportApi,
+	getLeastRiskKrReportApi,
 } from '../services/ReportService';
 
 export const getAvgOkrReport = (data) => {
@@ -26,5 +28,17 @@ export const getMostFeedbackReport = (data) => {
 export const getWeeklyKrGrowthReport = (data) => {
 	return () => {
 		return getWeeklyKrGrowthReportApi(data);
+	};
+};
+
+export const getLeastRiskOkrReport = (data) => {
+	return () => {
+		return getLeastRiskOkrReportApi(data);
+	};
+};
+
+export const getLeastRiskKrReport = (data) => {
+	return () => {
+		return getLeastRiskKrReportApi(data);
 	};
 };

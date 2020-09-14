@@ -88,6 +88,7 @@ export const ImageEditor = (props) => {
 
 		const resp = await props.updateProfilePic(formData);
 		if (resp.data.status === 200) {
+			props.setFormDataUpdated(false);
 			props.getProfile('').then((response) => {
 				if (response && response.data && response.data.entity) {
 					setProfileDetail(response.data.entity);
@@ -187,7 +188,7 @@ export const ImageEditor = (props) => {
 						<Typography>Zoom</Typography>
 						<Slider
 							min={1}
-							max={3}
+							max={20}
 							value={typeof sliderValue === 'number' ? sliderValue : 1}
 							onChange={handleSliderChange}
 							aria-labelledby='input-slider'

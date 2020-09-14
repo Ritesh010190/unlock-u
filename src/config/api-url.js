@@ -62,6 +62,7 @@ export const ALIGN_GOALS = `${OkrManagement}/MyGoals/Align`;
 export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
+export const ALIGN_STATUS = `${OkrManagement}/MyGoals/AlignStatus`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
@@ -76,6 +77,8 @@ export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
 export const WEEKLY_KR_REPORT = `${OkrManagement}/Report/WeeklyKrReports`;
 export const MOST_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}MostFeedbackReport`;
 export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCycle`;
+export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
+export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;
 
 /** Global Search */
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;

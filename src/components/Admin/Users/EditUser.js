@@ -54,13 +54,13 @@ export const EditUser = (props) => {
 		if (JSON.stringify(formData) !== JSON.stringify(userData)) {
 			setModalOpen(true);
 		} else {
-			handleDrawerClose('', editUsersStatus);
+			handleDrawerClose('', 'cancel');
 		}
 	};
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
-			handleDrawerClose('', editUsersStatus);
+			handleDrawerClose('', 'cancel');
 		}
 		setModalOpen(false);
 	};

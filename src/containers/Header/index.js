@@ -17,9 +17,15 @@ import {
 	getOrganizationObjective,
 	updatePrevRoute,
 } from '../../action/common';
-import { getObjectiveList, resetOkr } from '../../action/myGoal';
+import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
-import { updateProfileDetail, updateProfilePassword, deleteProfilePic, getProfile, updateProfilePic} from '../../action/users';
+import {
+	updateProfileDetail,
+	updateProfilePassword,
+	deleteProfilePic,
+	getProfile,
+	updateProfilePic,
+} from '../../action/users';
 
 import {
 	redirectToFeedback,
@@ -97,7 +103,12 @@ const mapDispatchToProps = (dispatch) =>
 			getOrganization,
 			getOrganizationObjective,
 			updatePrevRoute,
-			updateProfileDetail, updateProfilePassword, deleteProfilePic, getProfile, updateProfilePic,
+			updateProfileDetail,
+			updateProfilePassword,
+			deleteProfilePic,
+			getProfile,
+			updateProfilePic,
+			checkAlignStatus,
 		},
 		dispatch
 	);

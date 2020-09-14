@@ -1,5 +1,4 @@
 import { connect } from 'react-redux';
-
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import {
@@ -17,6 +16,7 @@ import {
 	getOkrStatusList,
 	getEmployeeViewGoals,
 	getDashboardUpdatedDetails,
+	checkAlignStatus,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -96,6 +96,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateRoute,
 			getDashboardUpdatedDetails,
 			updatePrevRoute,
+			checkAlignStatus,
 		},
 		dispatch
 	);

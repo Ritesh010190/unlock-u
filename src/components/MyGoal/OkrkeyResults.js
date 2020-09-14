@@ -15,7 +15,7 @@ import {
 import { useSnackbar } from 'notistack';
 import { RightToggleArrow } from '../../config/svg/GlobalSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
-import { getMonthDate, formatDate, createUUID } from '../../config/utils';
+import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/utils';
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
 import AssignContributor from './AssignContributor';
@@ -94,21 +94,33 @@ const AddKeyResult = forwardRef((props, ref) => {
 		selectedUser: [...goal.selectedUser],
 	});
 
-	const onSelectedUser = (selected) => {
+	const onSelectedUser = async (selected) => {
 		// const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		const isExistInKey =
 			keyDetail.selectedUser && keyDetail.selectedUser.find((user) => user.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExistInKey) {
-			setCheckUpdate(true);
-			const allUser = [...keyDetail.selectedUser, selected[0]];
-			const allUserIds = allUser.map((item) => item.employeeId);
-			setKeyDetail(() => ({
-				...keyDetail,
-				selectedUser: allUser,
-				contributors: allUserIds,
-			}));
-			if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
-				props.updateKeyDetail(allUserIds, 'contributors');
+			const sourceId = keyDetail.source && keyDetail.source > 0 ? keyDetail.source : 0;
+			const apiData = `sourceType=2&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
+			const resp = await props.checkAlignStatus(apiData);
+			const { entity } = resp.data;
+
+			if (!entity) {
+				setCheckUpdate(true);
+				const allUser = [...keyDetail.selectedUser, selected[0]];
+				const allUserIds = allUser.map((item) => item.employeeId);
+				setKeyDetail(() => ({
+					...keyDetail,
+					selectedUser: allUser,
+					contributors: allUserIds,
+				}));
+				if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
+					props.updateKeyDetail(allUserIds, 'contributors');
+				}
+			} else {
+				enqueueSnackbar(`${getFullName(selected[0])} is already aligned with this Key Result`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
 			}
 		}
 	};

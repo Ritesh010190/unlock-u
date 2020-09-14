@@ -2,7 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
-import KRContributor from '../KRContributor';
+import KRContributors from '../KRContributors';
 
 const WeeklyKRChart = (props) => {
 	const { chartData } = props;
@@ -143,7 +143,7 @@ const WeeklyKRChart = (props) => {
 			<CssBaseline />
 			<HighchartsReact highcharts={Highcharts} options={basicColumnChartData} />
 			{memberDetails && (
-				<KRContributor
+				<KRContributors
 					contributorList={[
 						{
 							firstName: memberDetails?.firstName,
