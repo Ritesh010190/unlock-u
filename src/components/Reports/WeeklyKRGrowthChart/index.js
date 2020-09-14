@@ -100,7 +100,7 @@ const WeeklyKRGrowthChart = (props) => {
 									marker: {
 										enabledThreshold: 0,
 										symbol: 'circle',
-										radius: getRadius(details[chartSeries[i]], detail.custom.score),
+										radius: getRadius(details[chartSeries[i]].slice(0, 5), detail.custom.score),
 									},
 								};
 							}),
