@@ -18,6 +18,7 @@ import {
 	getEmployeeViewGoals,
 	getDashboardDetail,
 	getDashboardUpdatedDetails,
+	checkAlignStatus,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -97,6 +98,7 @@ const mapDispatchToProps = (dispatch) =>
 			getDashboardDetail,
 			getDashboardUpdatedDetails,
 			updatePrevRoute,
+			checkAlignStatus,
 		},
 		dispatch
 	);
