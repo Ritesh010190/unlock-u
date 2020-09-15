@@ -31,9 +31,12 @@
                 p {
                     font-size: $textSize3;
                     margin-bottom: 0.75em;
-                    max-width: 17em;
+                    // max-width: 17em;
                     line-height: 1.31em;
                     margin-top: 0.2em;
+                }
+                .Mui-disabled {
+                    box-shadow: none;
                 }
                 .login-inner-form {
                     .makeStyles-margin-1 {
@@ -193,14 +196,19 @@
                     .reset-form {
                         .MuiInput-root {
                             margin-top: 1.2em;
-
-                            // &.reset-pass {
-                            //     margin-bottom: 2em;
-                            // }
                         }
                         .login-btn {
                             box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
                             margin-top: 2em;
+                        }
+                        .pass-error {
+                            color: $color3;
+                            font-style: italic;
+                            &.Mui-error {
+                                color: $backgroundColor6;
+                                font-style: normal;
+                            }
+
                         }
                     }
                 }
