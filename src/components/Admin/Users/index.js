@@ -100,11 +100,15 @@ export default function Users(props) {
 				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 			});
 		}
-		fetchUsers([], pageIndex, pageSize);
-		props.updateStatus();
-		setSearchTextArray([]);
-		setCheckedUser([]);
-		setCheckedAll(false);
+		
+		if (status !== 'cancel') {
+			//if cancel btn clicked in drawer
+			fetchUsers([], pageIndex, pageSize);
+			props.updateStatus();
+			setSearchTextArray([]);
+			setCheckedUser([]);
+			setCheckedAll(false);
+		}
 	};
 
 	const handleMenuClick = (e, type, userDetail) => {

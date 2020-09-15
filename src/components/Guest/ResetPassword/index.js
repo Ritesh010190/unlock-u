@@ -115,6 +115,7 @@ export default function ResetPassword(props) {
 									variant='outlined'
 									style={{ width: '100%' }}
 									className='pass-txtbox'
+									error={isFormSubmit && !formData.isPasswordValid}
 								>
 									<Input
 										id='standard-adornment-password'
@@ -131,14 +132,20 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{isFormSubmit && !formData.isPasswordValid && (
-										<FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
-									)}
+									{/* {isFormSubmit && !formData.isPasswordValid && (
+										<FormHelperText >{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
+									)} */}
+									{!formData.isPasswordValid && (
+
+<FormHelperText className='pass-error'>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
+
+)}
 								</FormControl>
 								<FormControl
 									variant='outlined'
 									style={{ width: '100%' }}
 									className='repass-txtbox'
+									error={isFormSubmit && !formData.isRePasswordValid}
 								>
 									<Input
 										id='standard-adornment-retype-password'

@@ -163,8 +163,6 @@ const ChartNode = ({
 		}
 	};
 
-	console.log(checked.objectiveId, datasource.goalObjectiveId);
-
 	return (
 		<Fragment>
 			<li

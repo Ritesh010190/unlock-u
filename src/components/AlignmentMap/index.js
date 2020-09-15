@@ -189,6 +189,7 @@ export default function AlignmentMap(props) {
 	}, [alignStatus]);
 
 	const getAlignmentData = () => {
+		removeLocalStorageItem('scale');
 		setData([]);
 		setOpenKeyResult({
 			open: false,

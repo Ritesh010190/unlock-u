@@ -12,6 +12,7 @@ import {
 	ALIGNMENT_LIST,
 	ALIGNMENT_DETAIL_LIST,
 	ALIGNMENT_PARENT_DETAIL,
+	ALIGN_STATUS,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -22,6 +23,7 @@ export const alignGoalsAPI = (data) => getRequest(`${ALIGN_GOALS}?${data}`, data
 export const updateGoalsAPI = (data) => putRequest(`${ADD_GOALS}`, data);
 export const deleteGoalsAPI = (data) => deleteRequest(`${ADD_GOALS}?${data}`, data);
 export const deleteContributorAPI = (data) => deleteRequest(`${CONTRIBUTORS}?${data}`, data);
+export const checkAlignStatusAPI = (data) => getRequest(`${ALIGN_STATUS}?${data}`, data);
 
 export const updateKrProgressAPI = (data) => putRequest(`${UPDATE_KR_PROGRESS}`, data);
 export const unlockRequestAPI = (data) => postRequest(`${UNLOCK_REQUEST}`, data);
