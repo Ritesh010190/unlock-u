@@ -1,7 +1,8 @@
 import React, { Fragment } from 'react';
-import { Typography, List, ListItem, ListItemText, ButtonGroup, Button } from '@material-ui/core';
+import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
 import { DownloadIcon, LockIconPurple } from '../../config/svg/MyGoalSvg';
-import { isModulePermission } from '../../config/utils';
+import { FitToScreenIcon } from '../../config/svg/GlobalSvg';
+import { scaleBasedOnWindow } from '../../config/utils';
 
 export default function MainHead(props) {
 	const { peopleViewResult } = props;
@@ -22,28 +23,30 @@ export default function MainHead(props) {
 										</Typography>
 									</ListItemText>
 								</ListItem>
-								{/* <ListItem>
-									<ListItemText>
-										<Typography>
-											People <span>0</span>
-										</Typography>
-									</ListItemText>
-								</ListItem> */}
 							</List>
 						</div>
-						<ButtonGroup aria-label='split button'>
+						{/** <ButtonGroup aria-label='split button'>
 							{isModulePermission(3, 'People', 'My Connection view') && (
 								<Button className='connections-btn' disabled>
 									My Connections
 								</Button>
 							)}
-						</ButtonGroup>
+						</ButtonGroup> **/}
 					</div>
 					<div className='global-head-action'>
 						<Button className='download-btn'>
 							<DownloadIcon />
 						</Button>
-
+						<div className='fit-screen-action'>
+							<Tooltip title={'Zoom to Fit'} arrow>
+								<Button
+									className='fit-to-screen-icon'
+									onClick={() => scaleBasedOnWindow(document.querySelector('.orgchart'))}
+								>
+									<FitToScreenIcon />
+								</Button>
+							</Tooltip>
+						</div>
 						{isLock && (
 							<Button className='lock-btn' disabled>
 								<LockIconPurple />
