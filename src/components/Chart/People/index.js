@@ -9,6 +9,7 @@ import { createUUID } from '../../../config/utils';
 
 import './style.scss';
 import PeopleMenu from '../../People/PeopleMenu';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -141,20 +142,31 @@ const ChartContainer = forwardRef(
 			}
 			if (transform === '') {
 				if (transform.indexOf('3d') === -1) {
-					setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+					const ele = document.querySelector('.myChart');
+					if (ele) {
+						const elemTransform = ele.style.transform;
+						if (elemTransform) {
+							setTransform(elemTransform);
+						} else {
+							setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+						}
+					} else {
+						setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+					}
 				} else {
 					setTransform('matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
 				}
 			} else {
-				let matrix = transform.split(',');
-				if (transform.indexOf('3d') === -1) {
-					matrix[4] = newX;
-					matrix[5] = newY + ')';
-				} else {
-					matrix[12] = newX;
-					matrix[13] = newY;
+				let scale = 1;
+				if (getLocalStorageItem('people_scale')) {
+					scale = parseFloat(getLocalStorageItem('people_scale'));
 				}
-				setTransform(matrix.join(','));
+
+				if (transform.indexOf('3d') === -1) {
+					setTransform('matrix(' + scale + ',0,0,' + scale + ',' + newX + ',' + newY + ')');
+				} else {
+					setTransform('matrix3d(' + scale + ',0,0,0,0,' + scale + ',0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
+				}
 			}
 		};
 
