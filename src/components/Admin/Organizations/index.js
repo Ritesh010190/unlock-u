@@ -5,6 +5,7 @@ import CreateOrganization from './CreateOrganization';
 import CreateChild from './CreateChild';
 import { AddUser } from '../Users/AddUser';
 import '../../../styles/organization.scss';
+import { Typography } from '@material-ui/core';
 
 export default function Organizations(props) {
 	const [drawerProps, setDrawerProps] = useState({ type: '', header: '' });
@@ -75,6 +76,10 @@ export default function Organizations(props) {
 					{...props}
 				/>
 			)}
+			<div className='scroll-drag-info'>
+				<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+				<Typography variant='body2'>Drag to move view Left/Right</Typography>
+			</div>
 		</Fragment>
 	);
 }
