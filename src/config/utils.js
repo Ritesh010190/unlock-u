@@ -253,13 +253,14 @@ const nestedFind = (pred) => (xs) =>
 
 export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
 
-export const scaleBasedOnWindow = (elm) => {
+export const scaleBasedOnWindow = (elm, type) => {
 	const xFactor = elm.clientWidth / elm.scrollWidth;
 	const yFactor = elm.clientHeight / elm.scrollHeight;
 	const zoomFactor = xFactor < yFactor ? xFactor : yFactor;
 	let scale = 0.6 * zoomFactor;
 	let top = -100;
-	if (parseFloat(getLocalStorageItem('scale')) === scale) {
+	setLocalStorageItem('type', type);
+	if (parseFloat(getLocalStorageItem('scale')) === scale && getLocalStorageItem('type') === type) {
 		scale = 1;
 		top = 0;
 	}

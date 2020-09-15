@@ -28,7 +28,7 @@ const Reports = (props) => {
 	const [chartIndex, setChartIndex] = useState(0);
 	const [KRWeek, setKRWeek] = useState(6);
 	const [chartData, setChartData] = useState([]);
-	const [weeklyKrKey, setWeeklyKrKey] = useState(0);
+	const [weeklyKrKey, setWeeklyKrKey] = useState(-1);
 
 	useEffect(() => {
 		callApis();
@@ -83,7 +83,7 @@ const Reports = (props) => {
 	const clickExitFullScreenHandle = () => {
 		setIsFullScreen(false);
 		setChartIndex(0);
-		setWeeklyKrKey(0);
+		setWeeklyKrKey(-1);
 	};
 
 	return (
