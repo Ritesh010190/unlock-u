@@ -339,15 +339,11 @@ export const AddObjective = (props) => {
 		setIsUpdate(true);
 	};
 
-	const handleDrawerConfirmation = (e, type) => {
-		if (type === 1) {
+	const handleDrawerConfirmation = () => {
+		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
 			setModalOpen(true);
 		} else {
-			if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
-				setModalOpen(true);
-			} else {
-				handleDrawerClose('', addGoalsStatus);
-			}
+			handleDrawerClose('', addGoalsStatus);
 		}
 	};
 
