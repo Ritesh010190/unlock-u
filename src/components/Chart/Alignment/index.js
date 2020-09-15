@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
 import './ChartContainer.scss';
-import { setLocalStorageItem } from '../../../services/StorageService';
+import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -122,6 +122,7 @@ const ChartContainer = forwardRef(
 					const ele = document.querySelector('.myChart');
 					if (ele) {
 						const elemTransform = ele.style.transform;
+
 						if (elemTransform) {
 							setTransform(elemTransform);
 						} else {
@@ -135,15 +136,15 @@ const ChartContainer = forwardRef(
 					setTransform('matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
 				}
 			} else {
-				let matrix = transform.split(',');
-				if (transform.indexOf('3d') === -1) {
-					matrix[4] = newX;
-					matrix[5] = newY + ')';
-				} else {
-					matrix[12] = newX;
-					matrix[13] = newY;
+				let scale = 1;
+				if (getLocalStorageItem('scale')) {
+					scale = parseFloat(getLocalStorageItem('scale'));
 				}
-				setTransform(matrix.join(','));
+				if (transform.indexOf('3d') === -1) {
+					setTransform('matrix(' + scale + ',0,0,' + scale + ',' + newX + ',' + newY + ')');
+				} else {
+					setTransform('matrix3d(' + scale + ',0,0,0,0,' + scale + ',0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
+				}
 			}
 		};
 
@@ -207,7 +208,6 @@ const ChartContainer = forwardRef(
 		const zoomHandler = (e) => {
 			let newScale = 1 + (e.deltaY > 0 ? -0.2 : 0.2);
 			setLocalStorageItem('scale', newScale);
-
 			updateChartScale(newScale);
 		};
 
