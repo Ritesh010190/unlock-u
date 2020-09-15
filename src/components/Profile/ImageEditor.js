@@ -165,20 +165,23 @@ export const ImageEditor = (props) => {
 					</Box>
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='center'>
-					<AvatarEditor
-						ref={avatarEditorRef}
-						image={image}
-						width={320}
-						height={320}
-						border={0}
-						// color={[255, 255, 255, 0.6]} // RGBA
-						borderRadius={250}
-						scale={sliderValue}
-						rotate={straightenValue}
-						disableBoundaryChecks={true}
-						disableHiDPIScaling={true}
-						crossOrigin={''}
-					/>
+					<Box className="profile-avatar">
+						<AvatarEditor
+							ref={avatarEditorRef}
+							image={image}
+							width={320}
+							height={320}
+							border={0}
+							// color={[255, 255, 255, 0.6]} // RGBA
+							borderRadius={250}
+							scale={sliderValue}
+							rotate={straightenValue}
+							disableBoundaryChecks={true}
+							disableHiDPIScaling={true}
+							crossOrigin={''}
+							className='image-section'
+						/>
+					</Box>
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='space-between'>
 					<Box width={'100%'} p={2}>
