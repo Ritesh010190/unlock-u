@@ -129,9 +129,11 @@ const GlobalSearch = (props) => {
 				options: [],
 				query: null,
 				page: 1,
+				selected: [],
 			});
 			//	setDefaultId(0);
-
+		}
+		if (props.globalSearchPage > 1) {
 			props.updatePage(1);
 		}
 	};
@@ -147,13 +149,14 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (e) { }
+				} catch (e) {}
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
 					options: [],
 					query: null,
 					page: 1,
+					selected: [],
 				});
 			}
 		} else if (props.module === 'alignObjective') {
@@ -167,8 +170,9 @@ const GlobalSearch = (props) => {
 					options: [],
 					query: null,
 					page: 1,
+					selected: [],
 				});
-			} catch (e) { }
+			} catch (e) {}
 		}
 	};
 
@@ -176,7 +180,6 @@ const GlobalSearch = (props) => {
 		try {
 			if (props.module !== 'feedback' || props.module === 'myGoal' || initial.selected.length === 0) {
 				ref.current.blur();
-
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -186,8 +189,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-			props.updatePage(1);
-		} catch (e) { }
+		} catch (e) {}
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -201,8 +203,9 @@ const GlobalSearch = (props) => {
 				options: [],
 				query: null,
 				page: 1,
+				selected: [],
 			});
-		} catch (e) { }
+		} catch (e) {}
 		if (type === 1) {
 			props.resetAlignment();
 			history.push(ALIGNMENT_MAP);
@@ -216,62 +219,67 @@ const GlobalSearch = (props) => {
 			ref.current.clear();
 		}
 	};
+
+	console.log(initial);
+
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
-			<AsyncTypeahead
-				{...initial}
-				id='async-pagination'
-				multiple={props.multiple}
-				paginate
-				ref={ref}
-				delay={400}
-				minLength={1}
-				maxResults={5}
-				onPaginate={_handlePagination}
-				onChange={_handleOnChange}
-				onSearch={_handleSearch}
-				onInputChange={_handleInputChange}
-				placeholder='Search Employee(s)'
-				emptyLabel={<NoRecordFound text={''} />}
-				selected={initial.selected}
-				labelKey={(option) => `${option.firstName} ${option.lastName}`}
-				renderMenuItemChildren={(option, props) => {
-					if (option.length === 0) {
-						return null;
-					}
-					return (
-						<Fragment>
-							<div className='search-result'>
-								<div className='search-user-img'>
-									{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
-								</div>
-								<div className='search-user-info'>
-									<div className='user-info'>
-										<Typography key={option.employeeId}>
-											<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
-										</Typography>
-										<Typography variant='body2' color='textSecondary'>
-											{option.designation}
-										</Typography>
+			<div>
+				<AsyncTypeahead
+					{...initial}
+					id='async-pagination'
+					multiple={props.multiple}
+					paginate
+					ref={ref}
+					delay={100}
+					minLength={1}
+					maxResults={5}
+					onPaginate={_handlePagination}
+					onChange={_handleOnChange}
+					onSearch={_handleSearch}
+					onInputChange={_handleInputChange}
+					placeholder='Search Employee(s)'
+					emptyLabel={<NoRecordFound text={''} />}
+					selected={initial.selected}
+					labelKey={(option) => `${option.firstName} ${option.lastName}`}
+					renderMenuItemChildren={(option, props) => {
+						if (option.length === 0) {
+							return null;
+						}
+						return (
+							<Fragment>
+								<div className='search-result'>
+									<div className='search-user-img'>
+										{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 									</div>
-									{module === 'global' && (
-										<div className='search-action'>
-											{' '}
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
-												{'Alignment'}
-											</Button>{' '}
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
-												{'Goals'}
-											</Button>
+									<div className='search-user-info'>
+										<div className='user-info'>
+											<Typography key={option.employeeId}>
+												<Highlighter search={props.text}>{`${option.firstName} ${option.lastName}`}</Highlighter>
+											</Typography>
+											<Typography variant='body2' color='textSecondary'>
+												{option.designation}
+											</Typography>
 										</div>
-									)}
+										{module === 'global' && (
+											<div className='search-action'>
+												{' '}
+												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
+													{'Alignment'}
+												</Button>{' '}
+												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
+													{'Goals'}
+												</Button>
+											</div>
+										)}
+									</div>
 								</div>
-							</div>
-						</Fragment>
-					);
-				}}
-				useCache={false}
-			/>
+							</Fragment>
+						);
+					}}
+					useCache={false}
+				/>
+			</div>
 		</ClickAwayListener>
 	);
 };
