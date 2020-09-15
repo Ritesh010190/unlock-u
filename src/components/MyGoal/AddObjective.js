@@ -340,7 +340,7 @@ export const AddObjective = (props) => {
 	};
 
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(goal) !== JSON.stringify(staticData)) {
+		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
 			setModalOpen(true);
 		} else {
 			handleDrawerClose('', addGoalsStatus);
@@ -643,7 +643,7 @@ export const AddObjective = (props) => {
 													disabled={editGoalsStatus === 'pending'}
 													className='btn5'
 													color='primary'
-													onClick={handleDrawerConfirmation}
+													onClick={(e) => handleDrawerConfirmation(e, 1)}
 												>
 													{'Cancel'}
 												</Button>

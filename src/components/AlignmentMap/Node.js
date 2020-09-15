@@ -53,7 +53,6 @@ const MyNode = ({
 		okr = getObjectives(nodeData.objectiveId);
 	}
 
-	console.log(okr);
 	if (!nodeData.isCurrent) {
 		if (type === 'okr') {
 			currentUserObjective = {

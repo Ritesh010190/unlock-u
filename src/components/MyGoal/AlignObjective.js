@@ -123,7 +123,12 @@ export const AlignObjective = (props) => {
 	}, [alignGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		setModalOpen(true);
+		if (selected && selected.length > 0) {
+			setModalOpen(true);
+		} else {
+			resetData();
+			handleDrawerClose('', alignGoalsStatus);
+		}
 	};
 
 	const handleCloseModal = (e, type) => {
@@ -328,8 +333,8 @@ export const AlignObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-												<Typography></Typography>
-											)}
+										<Typography></Typography>
+									)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>
