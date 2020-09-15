@@ -122,7 +122,6 @@ const ChartContainer = forwardRef(
 					const ele = document.querySelector('.myChart');
 					if (ele) {
 						const elemTransform = ele.style.transform;
-
 						if (elemTransform) {
 							setTransform(elemTransform);
 						} else {
