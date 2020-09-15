@@ -23,9 +23,12 @@
         justify-content: space-around;
         user-select: none;
 
-        .contributor-pagination-arrow {
-            cursor: pointer;
+        .contributor-pagination-arrow-wrapper {
             width: 5px;
+
+            .contributor-pagination-arrow {
+                cursor: pointer;
+            }
         }
 
         .MuiTypography-subtitle2 {

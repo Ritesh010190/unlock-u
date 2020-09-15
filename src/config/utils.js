@@ -258,9 +258,15 @@ export const scaleBasedOnWindow = (elm) => {
 	const yFactor = elm.clientHeight / elm.scrollHeight;
 	const zoomFactor = xFactor < yFactor ? xFactor : yFactor;
 	let scale = 0.6 * zoomFactor;
+	let top = -100;
+	if (parseFloat(getLocalStorageItem('scale')) === scale) {
+		scale = 1;
+		top = 0;
+	}
+
 	setLocalStorageItem('scale', scale);
 
-	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, -200)';
+	elm.style.transform = 'matrix(' + scale + ', 0, 0, ' + scale + ', 0, ' + top + ')';
 };
 
 export const isCurrentCycle = () => {

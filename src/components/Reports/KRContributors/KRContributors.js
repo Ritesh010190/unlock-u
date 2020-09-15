@@ -81,12 +81,26 @@ const KRContributors = (props) => {
 				<Box>
 					{objectivesCount > 1 && selectedObjective >= 0 ? (
 						<div className='contributor-pagination-wrapper'>
-							<div onClick={() => setSelectedObjective(selectedObjective - 1)} className='contributor-pagination-arrow'>
-								{selectedObjective > 0 && <LeftArrowIcon />}
+							<div className='contributor-pagination-arrow-wrapper'>
+								{selectedObjective > 0 && (
+									<div
+										className='contributor-pagination-arrow'
+										onClick={() => setSelectedObjective(selectedObjective  - 1)}
+									>
+										<LeftArrowIcon />
+									</div>
+								)}
 							</div>
 							<Typography variant='subtitle2'>{`${selectedObjective + 1}/${objectivesCount} objective`}</Typography>
-							<div onClick={() => setSelectedObjective(selectedObjective + 1)} className='contributor-pagination-arrow'>
-								{selectedObjective < objectivesCount - 1 && <RightArrowIcon />}
+							<div className='contributor-pagination-arrow-wrapper'>
+								{selectedObjective < objectivesCount - 1 && (
+									<div
+										className='contributor-pagination-arrow'
+										onClick={() => setSelectedObjective(selectedObjective + 1)}
+									>
+										<RightArrowIcon />
+									</div>
+								)}
 							</div>
 						</div>
 					) : (
