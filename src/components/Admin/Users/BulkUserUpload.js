@@ -180,7 +180,7 @@ export const BulkUserUpload = (props) => {
                                             className='error-log-btn'
                                             filename='BulkUploadErrors'
                                             fields={{
-                                                "Key": "S. No.",
+                                                "Key": "Key",
                                                 "Value": "Errors",
                                             }}
                                             text={'Error Log file'}

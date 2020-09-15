@@ -347,6 +347,7 @@ export default function Feedback(props) {
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					notificationBy={notificationBy}
 					currentUser={props.currentUser}
+					feedbackRequestId={props.feedbackRequestId}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>
@@ -360,6 +361,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 					handleRequestOnToOne={handleRequestOnToOne}
 					handleDrawerConfirmation={handleDrawerConfirmation}
+					feedbackRequestId={props.feedbackRequestId}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openViewFeedback}>
@@ -371,6 +373,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 					handleRequestOnToOne={handleRequestOnToOne}
 					handleDrawerConfirmation={handleDrawerConfirmation}
+					feedbackDetailId={props.feedbackDetailId}
 				/>
 			</Drawer>
 
