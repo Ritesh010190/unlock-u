@@ -29,6 +29,11 @@ const Reports = (props) => {
 	const [KRWeek, setKRWeek] = useState(6);
 	const [chartData, setChartData] = useState([]);
 	const [weeklyKrKey, setWeeklyKrKey] = useState(0);
+	const [showAllKR, setShowAllKR] = useState(false);
+
+	const getAllKRCount = (chartData) =>
+		chartData.length > 0 &&
+		chartData.filter((data) => data.value.config.url.includes('KrUpdateGrowthCycle'))[0].value.data.entity.week2.length;
 
 	useEffect(() => {
 		callApis();
@@ -53,10 +58,11 @@ const Reports = (props) => {
 		setAnchorEl(event.currentTarget);
 	};
 
-	const handleClose = (event, weekNumber) => {
+	const handleClose = (event, weekNumber, showAllKR) => {
 		setAnchorEl(null);
 		weekNumber !== '' && setKRWeek(weekNumber);
 		setWeeklyKrKey(weekNumber);
+		showAllKR ? setShowAllKR(true) : setShowAllKR(false);
 	};
 
 	const getUserDetails = (type) => {
@@ -75,7 +81,6 @@ const Reports = (props) => {
 	};
 
 	const clickFullScreenHandle = (event, index, chartName) => {
-		console.log(event, index, chartName);
 		setIsFullScreen((prev) => !prev);
 		setChartIndex(index);
 		setWeeklyKrKey(index);
@@ -208,7 +213,8 @@ const Reports = (props) => {
 									onClick={handleClick}
 									style={{ backgroundColor: '#fff' }}
 								>
-									{KRWeek === 0 ? 'All Key Results' : `Top ${KRWeek} Key Results`} <ExpandMoreOutlinedIcon />
+									{showAllKR ? 'All Key Results' : `Top ${KRWeek} Key Results`}
+									<ExpandMoreOutlinedIcon />
 								</Button>
 								<Menu
 									id='simple-menu'
@@ -220,7 +226,13 @@ const Reports = (props) => {
 									<MenuItem onClick={(e) => handleClose(e, 3)}>Top 3 Key Results</MenuItem>
 									<MenuItem onClick={(e) => handleClose(e, 6)}>Top 6 Key Results</MenuItem>
 									<MenuItem onClick={(e) => handleClose(e, 10)}>Top 10 Key Results</MenuItem>
-									<MenuItem onClick={(e) => handleClose(e, 0)}>All Key Results</MenuItem>
+									<MenuItem
+										onClick={(e) => {
+											handleClose(e, getAllKRCount(chartData), true);
+										}}
+									>
+										All Key Results
+									</MenuItem>
 								</Menu>
 							</Box>
 							<Box className='graph-chart'>
