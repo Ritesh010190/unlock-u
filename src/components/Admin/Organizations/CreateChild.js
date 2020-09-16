@@ -338,7 +338,7 @@ export default function CreateChild(props) {
 										</FormControl>
 									</div>
 									{createType === 'editChild' ? (
-										<div class='okr-form-action'>
+										<div className='okr-form-action'>
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
 												{'Save & Exit'}
 											</Button>
@@ -347,7 +347,7 @@ export default function CreateChild(props) {
 											</Button>
 										</div>
 									) : (
-										<div class='okr-form-action'>
+										<div className='okr-form-action'>
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
 												{'Save & Add Another'}
 											</Button>
