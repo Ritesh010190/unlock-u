@@ -249,21 +249,6 @@ export const AddUser = (props) => {
 										</div>
 
 										<div className='users-fields'>
-											{/* <TextField
-												required
-												className='users-fields-col2 designation'
-												id='designation'
-												label='Designation'
-												placeholder='Type Designation...'
-												fullWidth
-												InputLabelProps={{
-													shrink: true,
-												}}
-												value={formData.designation}
-												onChange={(e) => handleChange(e, 'designation')}
-												error={isFormSubmit && formData.designation === ''}
-												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
-											/> */}
 											<Autocomplete
 												freeSolo
 												className='users-fields-col2 designation'

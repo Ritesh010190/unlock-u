@@ -7,7 +7,6 @@ import {
 	Input,
 	InputAdornment,
 	IconButton,
-	FormGroup,
 	FormControlLabel,
 	Checkbox,
 	Button,
@@ -23,7 +22,6 @@ import { getQuarterStartEnd } from '../../../config/utils';
 
 export default function CustomDomain(props) {
 	let { currentYear } = getQuarterStartEnd();
-	const [loader, setLoader] = useState('false');
 	const [formData, setFormData] = React.useState({
 		url: '',
 		password: '',
@@ -47,9 +45,6 @@ export default function CustomDomain(props) {
 			setFormData({ ...formData, [prop]: event.target.value });
 		}
 	};
-	// const handleChange = (prop) => (event) => {
-	// 	setValues({ ...values, [prop]: event.target.value });
-	// };
 
 	const handleClickShowPassword = () => {
 		setFormData({ ...formData, showPassword: !formData.showPassword });
@@ -61,7 +56,6 @@ export default function CustomDomain(props) {
 
 	const submitForm = (e) => {
 		e.preventDefault();
-		setLoader(true);
 		if (formData.formValid) {
 			const data = {
 				url: formData.url,
