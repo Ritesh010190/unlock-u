@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import LineTo from 'react-lineto';
+import LineTo, { SteppedLineTo } from 'react-lineto';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
 
@@ -368,15 +368,6 @@ const ChartContainer = forwardRef(
 										onClickNode={onClickNode}
 										updateChart={updateChart}
 										handleToggle={handleToggle}
-									/>
-									{/* <LineTo from={'child_2' + ds.employeeId} to={'parent_1' + node.employeeId} /> */}
-									<LineTo
-										from={'child_2' + ds.employeeId}
-										to={'parent_1' + node.employeeId}
-										delay={true}
-										zIndex={1}
-										borderWidth={2}
-										borderColor={'#3fa9fff2'}
 									/>
 								</Fragment>
 							))}

@@ -27,6 +27,7 @@
       position: relative;
     }
   }
+
   /* excluding root node */
   .orgchart > ul > li > ul li::before {
     content: '';
@@ -187,20 +188,8 @@
     transition: 0.2s;
   }
 
-  .orgchart .oc-node .oc-edge::before {
-    border-color: rgba(68, 157, 68, 0.5);
-  }
-
-  .orgchart.noncollapsable .oc-node .oc-edge {
-    display: none;
-  }
-
   .orgchart .oc-node .oc-edge:hover {
     cursor: pointer;
-  }
-
-  .orgchart .oc-edge:hover::before {
-    border-color: #449d44;
   }
 
   .orgchart .oc-node .verticalEdge {
@@ -286,195 +275,5 @@
   .orgchart .slide-down {
     opacity: 0;
     transform: translateY(40px);
-  }
-
-  .orgchart .slide-left {
-    opacity: 0;
-    transform: translateX(-130px);
-  }
-
-  .orgchart .slide-right {
-    opacity: 0;
-    transform: translateX(130px);
-  }
-
-  /* oci means organization chart icons */
-  .oci {
-    display: inline-block;
-    position: relative;
-    font-style: normal;
-    font-family: Arial;
-  }
-
-  .oci-chevron-up::before {
-    content: '';
-    display: inline-block;
-    box-sizing: border-box;
-    vertical-align: text-bottom;
-    width: 0.625rem;
-    height: 0.625rem;
-    border-width: 0 0.2rem 0.2rem 0;
-    border-style: solid;
-    border-color: #000;
-    background: transparent;
-    transform: rotate(-135deg);
-  }
-
-  .oci-chevron-right::before {
-    content: '';
-    display: inline-block;
-    box-sizing: border-box;
-    width: 0.625rem;
-    height: 0.625rem;
-    border-width: 0 0.2rem 0.2rem 0;
-    border-style: solid;
-    border-color: #000;
-    background: transparent;
-    transform: rotate(-45deg);
-  }
-
-  .oci-chevron-down::before {
-    content: '';
-    display: inline-block;
-    box-sizing: border-box;
-    width: 0.625rem;
-    height: 0.625rem;
-    border-width: 0 0.2rem 0.2rem 0;
-    border-style: solid;
-    border-color: #000;
-    background: transparent;
-    transform: rotate(45deg);
-  }
-
-  .oci-chevron-left::before {
-    content: '';
-    display: inline-block;
-    box-sizing: border-box;
-    width: 0.625rem;
-    height: 0.625rem;
-    border-width: 0 0.2rem 0.2rem 0;
-    border-style: solid;
-    border-color: #000;
-    background: transparent;
-    transform: rotate(135deg);
-  }
-
-  .oci-leader::before {
-    position: absolute;
-    content: '';
-    display: inline-block;
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 0.2rem;
-    background: #000;
-    top: -0.75rem;
-    left: 0.125rem;
-  }
-
-  .oci-leader::after {
-    position: absolute;
-    content: '';
-    display: inline-block;
-    width: 0.875rem;
-    height: 0.375rem;
-    border-radius: 0.25rem 0.25rem 0 0;
-    background: #000;
-    top: -0.3rem;
-    left: -0.125rem;
-  }
-
-  .oci-plus-square::before {
-    content: '+';
-    display: inline-block;
-    vertical-align: text-bottom;
-    text-align: center;
-    width: 1rem;
-    height: 1rem;
-    background-color: #000;
-    color: #fff;
-  }
-
-  .oci-plus-circle::before {
-    content: '+';
-    display: inline-block;
-    vertical-align: text-bottom;
-    text-align: center;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 0.5rem;
-    background-color: #000;
-    color: #fff;
-  }
-
-  .oci-minus-square::before {
-    content: '−';
-    display: inline-block;
-    vertical-align: text-bottom;
-    text-align: center;
-    width: 1rem;
-    height: 1rem;
-    background-color: #000;
-    color: #fff;
-  }
-
-  .oci-minus-circle::before {
-    content: '−';
-    display: inline-block;
-    vertical-align: text-bottom;
-    text-align: center;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 0.5rem;
-    background-color: #000;
-    color: #fff;
-  }
-
-  .oci-arrow-circle-up::before {
-    content: '▲';
-    display: inline-block;
-    text-align: center;
-    vertical-align: text-bottom;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 0.5rem;
-    background-color: #000;
-    color: #fff;
-    font-size: 0.875rem;
-  }
-
-  .oci-arrow-circle-down::before {
-    content: '▼';
-    text-align: center;
-    display: inline-block;
-    vertical-align: text-bottom;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 0.5rem;
-    background-color: #000;
-    color: #fff;
-    font-size: 0.875rem;
-  }
-
-  .oci-info-circle::before {
-    content: 'i';
-    display: inline-block;
-    vertical-align: text-bottom;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 0.5rem;
-    background-color: #000;
-    color: #fff;
-    text-align: center;
-    font-weight: bold;
-  }
-
-  @keyframes oci-infinite-spinning {
-    from {
-      transform: rotate(0deg);
-    }
-
-    to {
-      transform: rotate(360deg);
-    }
   }
 }
