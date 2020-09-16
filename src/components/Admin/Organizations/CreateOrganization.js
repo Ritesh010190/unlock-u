@@ -402,7 +402,7 @@ export default function CreateOrganization(props) {
 										/>
 										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
 									</FormControl>
-									<div class='okr-form-action'>
+									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (
 											<Fragment>
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
