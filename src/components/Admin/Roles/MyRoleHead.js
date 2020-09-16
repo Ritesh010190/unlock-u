@@ -1,14 +1,6 @@
-import React, { Fragment, useRef, useEffect, useState } from 'react';
-import {
-	Button,
-	Typography,
-	InputBase,
-} from '@material-ui/core';
-import {
-	DownloadIcon,
-	SearchIcon,
-	AddIconWhite
-} from '../../../config/svg/MyGoalSvg';
+import React, { Fragment, useState } from 'react';
+import { Button, Typography, InputBase } from '@material-ui/core';
+import { SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';

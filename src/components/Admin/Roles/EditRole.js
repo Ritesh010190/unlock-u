@@ -9,7 +9,7 @@ import {
 	Button,
 	List,
 	ListItem,
-	Switch
+	Switch,
 } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
@@ -17,7 +17,6 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignUser from './AssignUser';
-import { withStyles } from '@material-ui/core/styles'
 
 export const EditRole = (props) => {
 	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus } = props;
@@ -34,11 +33,11 @@ export const EditRole = (props) => {
 		status: roleDetail.status,
 		assignUsers: [],
 		selectedUser: [],
-	}
+	};
 
 	const [formData, setFormData] = useState(roleData);
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(formData) !== JSON.stringify(roleData)) {
+		if (JSON.stringify(formData) !== JSON.stringify(roleData) && !checkForUpdate()) {
 			setModalOpen(true);
 		} else {
 			handleDrawerClose('', editRolesStatus);
@@ -54,13 +53,14 @@ export const EditRole = (props) => {
 	};
 
 	const onSelectedUser = (selected) => {
-		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		const isExist =
+			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => {
 				return {
 					employeeId: item.employeeId,
-				}
+				};
 			});
 
 			setFormData(() => ({
@@ -78,7 +78,7 @@ export const EditRole = (props) => {
 		setFormData({
 			...formData,
 			selectedUser: user,
-			assignUsers: userIds
+			assignUsers: userIds,
 		});
 	};
 
@@ -104,7 +104,6 @@ export const EditRole = (props) => {
 		if (formData.roleName === '') {
 			return false;
 		}
-
 		return true;
 	};
 
@@ -126,7 +125,7 @@ export const EditRole = (props) => {
 	};
 
 	const handleSwitch = (event) => {
-		setFormData({ ...formData, ['status']: event.target.checked });
+		setFormData({ ...formData, status: event.target.checked });
 	};
 
 	useEffect(() => {
@@ -163,8 +162,33 @@ export const EditRole = (props) => {
 			roleName: '',
 			roleDescription: '',
 			status: false,
-			assignUsers: []
+			assignUsers: [],
 		});
+	};
+
+	const checkForUpdate = () => {
+		const { roleName, roleDescription, status, assignUsers, selectedUser } = roleData;
+		if (roleName !== formData.roleName) {
+			return false;
+		} else if (roleDescription !== formData.roleDescription) {
+			return false;
+		} else if (status !== formData.status) {
+			return false;
+		} else if (
+			assignUsers &&
+			formData.assignUsers &&
+			(assignUsers.length > formData.assignUsers.length || assignUsers.length < formData.assignUsers.length)
+		) {
+			return false;
+		} else if (
+			selectedUser &&
+			formData.selectedUser &&
+			(selectedUser.length > formData.selectedUser.length || selectedUser.length < formData.selectedUser.length)
+		) {
+			return false;
+		}
+
+		return true;
 	};
 
 	return (
@@ -228,20 +252,20 @@ export const EditRole = (props) => {
 											/>
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
-											<Typography>Status <em>*</em></Typography>
-											<List component="ul">
+											<Typography>
+												Status <em>*</em>
+											</Typography>
+											<List component='ul'>
 												<ListItem>Inactive</ListItem>
 												<ListItem>
-													<Switch disabled={formData.roleId === 3}
-														checked={formData.status}
-														onChange={handleSwitch} />
+													<Switch disabled={formData.roleId === 3} checked={formData.status} onChange={handleSwitch} />
 												</ListItem>
 												<ListItem>Active</ListItem>
 											</List>
 										</FormControl>
 										<div className='okr-form-action'>
 											<Button
-												disabled={props.editRolesStatus === 'pending'}
+												disabled={props.editRolesStatus === 'pending' || checkForUpdate()}
 												className='submitBtn btn1'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
@@ -252,8 +276,10 @@ export const EditRole = (props) => {
 												{'Cancel'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>
