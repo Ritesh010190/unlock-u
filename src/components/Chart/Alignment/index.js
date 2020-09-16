@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle } f
 import PropTypes from 'prop-types';
 import JSONDigger from 'json-digger';
 import ChartNode from './ChartNode';
-import './ChartContainer.scss';
+import '../style.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
 
 const propTypes = {
@@ -235,7 +235,7 @@ const ChartContainer = forwardRef(
 		return (
 			<div
 				ref={container}
-				className={'align-chart-container ' + containerClass}
+				className={'main-chart-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 				onMouseDown={pan ? panStartHandler : undefined}
