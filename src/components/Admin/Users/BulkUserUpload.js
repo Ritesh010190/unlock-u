@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
     Drawer,
     IconButton,
@@ -145,7 +145,6 @@ export const BulkUserUpload = (props) => {
                 {loader && <LinearLoader />}
 
 
-                {/* <form className='okr-form-fields' noValidate autoComplete='off'> */}
                 <input ref={inputFileRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
                 <div className='okr-drawer-content' id='custom-scroll'>
                     <div className='okr-drawer-content-inner'>
@@ -233,7 +232,6 @@ export const BulkUserUpload = (props) => {
                         </div>
                     </div>
                 </div>
-                {/* </form> */}
 
             </div>
             {modalProps.open && (

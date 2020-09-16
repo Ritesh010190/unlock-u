@@ -7,13 +7,11 @@ import UserIcon from '../../../images/user-icon2.svg';
 import RecoverImg from '../../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
-import LinearLoader from '../../Common/Loader';
 import { useSnackbar } from 'notistack';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
-	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [formData, setFormData] = React.useState({
 		emailId: '',
@@ -39,7 +37,6 @@ export default function ForgotPassword(props) {
 
 	const submitForm = (e) => {
 		e.preventDefault();
-		setLoader(true);
 		setIsFormSubmit(true);
 		if (formData.formValid) {
 			let data = {
@@ -59,14 +56,12 @@ export default function ForgotPassword(props) {
 		} else if (props.forgotPasswordStatus === 400) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
-		setLoader(false);
 		props.updateStatus();
 	}, [props.forgotPasswordStatus]);
 
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-				{/* {loader && <LinearLoader />} */}
 
 				<div className='login-screen'>
 					<div className='inner'>
