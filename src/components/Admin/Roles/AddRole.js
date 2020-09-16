@@ -1,16 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect } from 'react';
-import {
-	Drawer,
-	IconButton,
-	Typography,
-	FormControl,
-	TextField,
-	Button,
-	List,
-	ListItem,
-	Switch
-} from '@material-ui/core';
+import { Drawer,	IconButton,	Typography,	FormControl, TextField, Button, List, ListItem, Switch } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
@@ -29,7 +19,7 @@ export const AddRole = (props) => {
 		roleName: "",
 		roleDescription: "",
 		status: true,
-		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
+		assignUsers: [],
 		selectedUser: []
 	};
 
@@ -60,7 +50,6 @@ export const AddRole = (props) => {
 					employeeId: item.employeeId,
 				}
 			});
-
 			setFormData(() => ({
 				...formData,
 				selectedUser: allUser,
@@ -72,7 +61,6 @@ export const AddRole = (props) => {
 	const removeUser = async ({ employeeId }) => {
 		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = formData.assignUsers.filter((keys) => keys.employeeId !== employeeId);
-
 		setFormData({
 			...formData,
 			selectedUser: user,
@@ -89,7 +77,6 @@ export const AddRole = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-
 		if (name === 'roleName' && !checkWordCounter(target.value)) {
 			return false;
 		} else {
@@ -103,13 +90,14 @@ export const AddRole = (props) => {
 		} else if (formData.assignUsers.length == 0) {
 			return false;
 		}
-
 		return true;
 	};
+
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
 		return data;
 	};
+
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
@@ -219,9 +207,6 @@ export const AddRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
-											{/* {isFormSubmit && formData.assignUsers.length === 0 &&
-												<Typography variant="body2" className="MuiFormHelperText-root">Select Users</Typography>
-											} */}
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
 											<Typography>Status <em>*</em></Typography>

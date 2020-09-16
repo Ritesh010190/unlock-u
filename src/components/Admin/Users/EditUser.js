@@ -1,16 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect } from 'react';
-import {
-	Drawer,
-	IconButton,
-	Typography,
-	FormControl,
-	TextField,
-	InputLabel,
-	Button,
-	Select,
-	MenuItem,
-} from '@material-ui/core';
+import { Drawer, IconButton, Typography, FormControl, TextField, InputLabel, Button, Select, MenuItem } from '@material-ui/core';
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
@@ -22,8 +12,7 @@ import Autocomplete from "@material-ui/lab/Autocomplete";
 
 export const EditUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { editUsersStatus, editUsersError, handleDrawerClose, updateStatus, organizationList,
-		roleList, userDetail } = props;
+	const { editUsersStatus, editUsersError, handleDrawerClose, updateStatus, organizationList, roleList, userDetail } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -80,7 +69,6 @@ export const EditUser = (props) => {
 		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
 			return false;
 		}
-
 		return true;
 	};
 
@@ -88,6 +76,7 @@ export const EditUser = (props) => {
 		delete data['selectedUser'];
 		return data;
 	};
+
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
@@ -138,7 +127,6 @@ export const EditUser = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-
 		if (name === 'firstName' && !checkWordCounter(target.value)) {
 			return false;
 		} else if (name === 'lastName' && !checkWordCounter(target.value)) {
@@ -239,21 +227,6 @@ export const EditUser = (props) => {
 										</div>
 
 										<div className='users-fields'>
-											{/* <TextField
-												required
-												className='users-fields-col2 designation'
-												id='designation'
-												label='Designation'
-												placeholder='Type Designation...'
-												fullWidth
-												InputLabelProps={{
-													shrink: true,
-												}}
-												value={formData.designation}
-												onChange={(e) => handleChange(e, 'designation')}
-												error={isFormSubmit && formData.designation === ''}
-												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
-											/> */}
 											<Autocomplete
 												value={formData.designation}
 												className='users-fields-col2 designation'

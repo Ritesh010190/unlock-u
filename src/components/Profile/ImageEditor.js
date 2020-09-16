@@ -172,7 +172,6 @@ export const ImageEditor = (props) => {
 							width={320}
 							height={320}
 							border={0}
-							// color={[255, 255, 255, 0.6]} // RGBA
 							borderRadius={250}
 							scale={sliderValue}
 							rotate={straightenValue}

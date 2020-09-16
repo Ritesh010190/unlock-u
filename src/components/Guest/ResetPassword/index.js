@@ -7,7 +7,6 @@ import VisibilityOff from '../../../images/hide-password-icon.svg';
 import Visibility from '../../../images/visible-password.svg';
 import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
-import LinearLoader from '../../Common/Loader';
 import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 
@@ -31,7 +30,6 @@ export default function ResetPassword(props) {
 		setFormData({ ...formData, showRePassword: !formData.showRePassword });
 	};
 
-	const [loader, setLoader] = useState(false);
 	const [formData, setFormData] = React.useState({
 		password: '',
 		rePassword: '',
@@ -67,7 +65,6 @@ export default function ResetPassword(props) {
 
 	const submitForm = (e) => {
 		e.preventDefault();
-		setLoader(true);
 		setIsFormSubmit(true);
 		if (formData.formValid) {
 			let data = {
@@ -90,14 +87,12 @@ export default function ResetPassword(props) {
 		} else if (props.resetPasswordStatus === 401) {
 			enqueueSnackbar(`Request token is not valid`, { variant: 'error', autoHideDuration: 5000 });
 		}
-		setLoader(false);
 		props.updateStatus();
 	}, [props.resetPasswordStatus]);
 
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-				{/* {loader && <LinearLoader />} */}
 
 				<div className='login-screen'>
 					<div className='inner'>
@@ -132,14 +127,7 @@ export default function ResetPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{/* {isFormSubmit && !formData.isPasswordValid && (
-										<FormHelperText >{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
-									)} */}
-									{!formData.isPasswordValid && (
-
-<FormHelperText className='pass-error'>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
-
-)}
+									{!formData.isPasswordValid && ( <FormHelperText className='pass-error'>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText> )}
 								</FormControl>
 								<FormControl
 									variant='outlined'
