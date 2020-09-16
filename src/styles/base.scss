@@ -1274,3 +1274,23 @@ body {
         display:inline-block;
     }          
 }
+
+/** Global Fit to Screen CSS **/
+.fit-screen-action {
+    @include flex;
+    justify-content: flex-end;
+    padding: 0 3%;
+
+    button {
+      min-width: auto;
+      max-width: 32px;
+      width: 32px;
+      height: 32px;
+      background: $backgroundColor1;
+      border-radius: 100%;
+      border: 1px solid $color2Light4;
+      display: flex;
+      align-items: center;
+      margin-left: 0.75em;
+    }
+  }
