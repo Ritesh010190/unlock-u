@@ -1,14 +1,5 @@
 import React, { useState, Fragment } from 'react';
-import {
-    TextField,
-    Typography,
-    Button,
-    Avatar,
-    Chip,
-    InputAdornment,
-    FormHelperText,
-    InputLabel,
-} from '@material-ui/core';
+import { TextField, Typography, Button, Avatar, Chip, InputAdornment, InputLabel } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/DeskPhone';
 import { TwitterIcon } from '../../../config/svg/TwitterIcon';
 import { SkypeIcon } from '../../../config/svg/SkypeIcon';
@@ -19,19 +10,15 @@ import { getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
 import 'react-phone-number-input/style.css'
-import PhoneInput, { isValidPhoneNumber, getCountryCallingCode } from 'react-phone-number-input'
+import PhoneInput from 'react-phone-number-input'
 
 export default function UpdateProfile(props) {
-    const userDetail = JSON.parse(localStorage.getItem('userDetail'));
-    const {
-        firstName, lastName, employeeCode, emailId, designation,
+
+    const { firstName, lastName, employeeCode, emailId, designation, countryStdCode, showImageEditor,
         phoneNumber, deskPhoneNumber, skypeUrl, twitterUrl, linkedInUrl, role,
         imagePath, department, objectives, keyResults, score, team, setProfileDetail,
-        countryStdCode, showImageEditor,
     } = props;
-    const [isImageUploaded, setImageUploaded] = useState(imagePath || false);
     const { enqueueSnackbar } = useSnackbar();
-    const [isFormSubmit, setIsFormSubmit] = useState(false);
     const [isReadOnlyMode, changeReadOnlyMode] = useState(true);
     const initialData = {
         phoneNumber: phoneNumber,
@@ -56,20 +43,12 @@ export default function UpdateProfile(props) {
         }
     };
 
-    const setCountryStdCode = (countryCode) => {
-        setFormData({ ...formData, ['countryStdCode']: getCountryCallingCode(countryCode) });
-    }
-
     const checkValidation = () => {
-        // if (formData.phoneNumber === '' || !isValidPhoneNumber(formData.phoneNumber)) {
-        //     return false;
-        // }
         return true;
     };
 
     const submitRequest = async (e, type) => {
         e.preventDefault();
-        setIsFormSubmit(true);
         if (checkValidation()) {
             props.setLoader(true);
             let resp = await props.updateProfileDetail(formData);
@@ -111,44 +90,6 @@ export default function UpdateProfile(props) {
         props.setFormDataUpdated(true);
     };
 
-    // const uploadImage = async (file) => {
-    // 	const formData = new FormData();
-    // 	formData.append('file', file);
-    // 	let resp = await props.updateProfilePic(formData);
-    // 	if (resp.data.status === 200) {
-    // 		props.getProfile('').then((response) => {
-    // 			if (response && response.data && response.data.entity) {
-    // 				setProfileDetail(response.data.entity);
-    // 				const UserDetailUpdate = {
-    // 					...userDetail,
-    // 					imagePath: response.data.entity.imagePath,
-    // 				};
-    // 				localStorage.setItem('userDetail', JSON.stringify(UserDetailUpdate));
-    // 			}
-    // 		});
-    // 		enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
-    // 	} else {
-    // 		const responseAPI = resp.data.messageList;
-    // 		const keys = Object.keys(responseAPI);
-    // 		const messages = keys.map((item) => responseAPI[item]);
-    // 		enqueueSnackbar(`${messages}`, { variant: 'error', autoHideDuration: 5000 });
-    // 	}
-    // };
-
-    // const onImageLoad = async (e) => {
-    // 	setImageUploaded(true);
-    // 	let file = document.getElementById('file-input').files[0];
-    // 	let reader = new FileReader();
-    // 	reader.onload = function (e) {
-    // 		let image = document.getElementById('outImage').getElementsByTagName('img')[0];
-    // 		image.src = e.target.result;
-    // 		console.log('e.target', e.target);
-    // 		document.getElementById('outImage').appendChild(image);
-    // 		uploadImage(file); //, file.name
-    // 	};
-    // 	reader.readAsDataURL(file);
-    // };
-
     return (
         <Fragment>
             <form className='okr-form-fields'>
@@ -164,8 +105,7 @@ export default function UpdateProfile(props) {
                             className='profile-avatar'
                             alt={`${firstName} ${lastName}`}
                         >
-                            {imagePath ? '' : isImageUploaded ? '' : getUserName({ firstName, lastName })}
-                            {isImageUploaded && <img src='' className='MuiAvatar-img' />}
+                            {imagePath ? '' : getUserName({ firstName, lastName })}
                         </Avatar>
                         <div className='camera-icon'>
                             <label htmlFor='file-input' className='upload-image-label'>
@@ -176,7 +116,6 @@ export default function UpdateProfile(props) {
                                 accept='image/x-png,image/gif,image/jpeg'
                                 type='file'
                                 id='file-input'
-                            // onChange={(e) => onImageLoad(e)}
                             ></input>
                         </div>
                     </div>
@@ -197,9 +136,6 @@ export default function UpdateProfile(props) {
                 </div>
                 <div className='title-wrapper'>
                     <Typography variant='h3'>General Details</Typography>
-                    {/* <Typography variant='body2'>
-							This is a prefeiled section and cannot be modified. See an error here, click here!
-						</Typography> */}
                 </div>
                 <div className='users-fields'>
                     <TextField
@@ -246,13 +182,11 @@ export default function UpdateProfile(props) {
                 <div className='details-wrapper'>
                     <Typography className='title' variant='h3'>
                         Contact Details
-						</Typography>
-                    {/* {isReadOnlyMode && ( */}
+                    </Typography>
                     <div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
                         <Pencil />
                         <span className='underlined-text'>Add/Edit Details</span>
                     </div>
-                    {/* )} */}
                 </div>
                 <div className='users-fields'>
                     <div className='users-fields-col2'>
@@ -264,11 +198,7 @@ export default function UpdateProfile(props) {
                             value={formData.phoneNumber}
                             onChange={(value) => changePhoneNumber(value)}
                             disabled={isReadOnlyMode}
-                        //onCountryChange={setCountryStdCode}
                         />
-                        {/* {isFormSubmit && !isValidPhoneNumber(formData.phoneNumber) &&
-                            <FormHelperText>Phone number is invalid</FormHelperText>
-                        } */}
                     </div>
                     <TextField
                         className='users-fields-col2'

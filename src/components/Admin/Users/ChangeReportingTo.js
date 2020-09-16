@@ -1,10 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment } from 'react';
-import {
-	Drawer, IconButton, Typography,
-	FormControl, InputLabel, Button,
-	FormHelperText,
-} from '@material-ui/core';
+import { Drawer, IconButton, Typography, FormControl, InputLabel, Button, FormHelperText } from '@material-ui/core';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
@@ -13,9 +9,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 
 export const ChangeReportingTo = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { 
-		changeUsersReportingTo, handleDrawerClose, checkedUser
-	} = props;
+	const { changeUsersReportingTo, handleDrawerClose, checkedUser } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -36,7 +30,7 @@ export const ChangeReportingTo = (props) => {
 			handleDrawerClose('', 'cancel');
 		}
 	};
-	const handleCloseModal = (e, type) => {
+	const handleCloseModal = (e) => {
 		e.preventDefault();
 		handleDrawerClose('', 'cancel');
 		setModalOpen(false);
@@ -48,6 +42,7 @@ export const ChangeReportingTo = (props) => {
 		}
 		return true;
 	};
+
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
 			setFormData({ ...formData, newReportingToId: selected[0].employeeId, selectedUser: selected });
@@ -60,6 +55,7 @@ export const ChangeReportingTo = (props) => {
 		delete data['selectedUser'];
 		return data;
 	};
+
 	const submitRequest = async (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);

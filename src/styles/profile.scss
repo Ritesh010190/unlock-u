@@ -181,3 +181,17 @@ body{
 .image-edit-action{
     padding: 3em 10.5% 2em;
 }
+
+.image-edit-area {
+    .profile-avatar{
+        width: 320px;
+        height: 320px;
+        @include border-radius(100%);
+        overflow:hidden;    
+        canvas {
+            &.image-section {
+                background: #fff url(../images/default-profile-avatar.svg) center center no-repeat;
+            }
+        }
+    }
+}

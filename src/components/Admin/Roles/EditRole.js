@@ -1,23 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect } from 'react';
-import {
-	Drawer,
-	IconButton,
-	Typography,
-	FormControl,
-	TextField,
-	Button,
-	List,
-	ListItem,
-	Switch
-} from '@material-ui/core';
+import { Drawer, IconButton, Typography, FormControl, TextField, Button, List, ListItem, Switch } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignUser from './AssignUser';
-import { withStyles } from '@material-ui/core/styles'
 
 export const EditRole = (props) => {
 	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus } = props;
@@ -104,7 +93,6 @@ export const EditRole = (props) => {
 		if (formData.roleName === '') {
 			return false;
 		}
-
 		return true;
 	};
 

@@ -1,22 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect } from 'react';
-import {
-	Drawer,
-	IconButton,
-	Typography,
-	FormControl,
-	Button,
-} from '@material-ui/core';
+import { Drawer, IconButton, Typography, FormControl, Button } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignUser from './AssignUser';
-import { withStyles } from '@material-ui/core/styles'
 
 export const AssignRole = (props) => {
-	const { assignRolesStatus, assignRolesError, handleDrawerClose, roleDetail } = props;
+	const { assignRolesStatus, handleDrawerClose, roleDetail } = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -78,6 +71,7 @@ export const AssignRole = (props) => {
 		}
 		setModalOpen(false);
 	};
+
 	const onSelectedUser = (selected) => {
 		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
@@ -119,6 +113,7 @@ export const AssignRole = (props) => {
 		delete data['selectedUser'];
 		return data;
 	};
+
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);

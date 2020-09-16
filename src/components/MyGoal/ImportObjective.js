@@ -159,7 +159,12 @@ export const ImportObjective = (props) => {
 	}, [addGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		setModalOpen(true);
+		if (goalList && goalList.length > 0) {
+			setModalOpen(true);
+		} else {
+			resetData();
+			handleDrawerClose('', addGoalsStatus);
+		}
 	};
 
 	const handleCloseModal = (e, type) => {
