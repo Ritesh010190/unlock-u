@@ -94,9 +94,8 @@ export default function ForgotPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{isFormSubmit && !formData.isEmailValid && (
-										<FormHelperText>{`Email is not valid`}</FormHelperText>
-									)}
+									{isFormSubmit && !formData.emailId && <FormHelperText>{`Email is required`}</FormHelperText>}
+									{isFormSubmit && formData.emailId && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
 								</FormControl>
 
 								<Button type='submit' className='btn1 login-btn'>
