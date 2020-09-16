@@ -160,7 +160,8 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{isFormSubmit && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
+								{isFormSubmit && !formData.userName && <FormHelperText>{`Email is required`}</FormHelperText>}
+								{isFormSubmit && formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
 							</FormControl>
 							<FormControl
 								variant='outlined'
@@ -183,7 +184,8 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{isFormSubmit && !formData.isPasswordValid && <FormHelperText>{`Password is required`}</FormHelperText>}
+								{isFormSubmit && !formData.password && <FormHelperText>{`Password is required`}</FormHelperText>}
+								{isFormSubmit && formData.password && !formData.isPasswordValid && <FormHelperText>{`Password is not valid`}</FormHelperText>}
 							</FormControl>
 							{/* <FormControlLabel
 								value='remember_me'
