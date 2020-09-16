@@ -47,7 +47,8 @@ export default function CreateOrganization(props) {
 	const [orgData, setOrgData] = useState(defaultValue);
 	const [formError, setFormError] = useState({});
 	const [modalOpen, setModalOpen] = useState(false);
-
+	const [updateData, setUpdateData] = useState(defaultValue);
+	const [isUpdate, setIsUpdate] = useState(false);
 	useEffect(() => {
 		if (createType === 'editOrg') {
 			setLoader(true);
@@ -56,6 +57,7 @@ export default function CreateOrganization(props) {
 				.then((response) => {
 					setLoader(false);
 					if (response && response.data && response.data.entity) {
+						setUpdateData(response.data.entity);
 						const {
 							organisationName,
 							organisationLeader,
@@ -89,7 +91,7 @@ export default function CreateOrganization(props) {
 	}, [createType]);
 
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(orgData) !== JSON.stringify(defaultValue)) {
+		if (JSON.stringify(orgData) !== JSON.stringify(defaultValue) && !checkForUpdate()) {
 			setModalOpen(true);
 		} else {
 			closeSlider();
@@ -102,6 +104,27 @@ export default function CreateOrganization(props) {
 			closeSlider();
 		}
 		setModalOpen(false);
+	};
+
+	const checkForUpdate = () => {
+		const { organisationName, organisationLeader, cycleDurationId, isPrivate, leaderName, logoName } = updateData;
+		if (organisationName !== orgData.organisationName) {
+			return false;
+		} else if (organisationLeader !== orgData.organisationLeader) {
+			return false;
+		} else if (logoName !== orgData.logoName) {
+			return false;
+		} else if (leaderName !== orgData.leaderName) {
+			return false;
+		} else if (isPrivate !== orgData.isPrivate) {
+			return false;
+		} else if (cycleDurationId !== orgData.cycleDuration) {
+			return false;
+		} else if (isUpdate) {
+			return false;
+		}
+
+		return true;
 	};
 
 	const submitRequest = async (e, type) => {
@@ -202,6 +225,7 @@ export default function CreateOrganization(props) {
 		}
 	};
 	const handleDateChange = (date) => {
+		setIsUpdate(true);
 		setOrgData({ ...orgData, cycleStartDate: date });
 	};
 
@@ -218,6 +242,7 @@ export default function CreateOrganization(props) {
 	};
 
 	const handleFileChange = async (e) => {
+		setIsUpdate(true);
 		setFormError({});
 		const file = e.target.files[0];
 		const fSize = file.size;
@@ -236,6 +261,7 @@ export default function CreateOrganization(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
+			setIsUpdate(true);
 			setOrgData({ ...orgData, organisationLeader: selected[0].employeeId });
 		}
 	};
@@ -243,6 +269,7 @@ export default function CreateOrganization(props) {
 	const removeLogo = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
+		setIsUpdate(true);
 		setOrgData({ ...orgData, imagePath: null, logoName: '', organisationLogo: '', logoUploaded: false });
 	};
 
@@ -415,7 +442,12 @@ export default function CreateOrganization(props) {
 										)}
 										{createType === 'editOrg' && (
 											<Fragment>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+												<Button
+													disabled={checkForUpdate()}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
 													{'Save & Exit'}
 												</Button>
 												<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
