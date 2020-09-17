@@ -10,7 +10,7 @@ const Header = (props) => {
 		<div className='global-header'>
 			<div className='global-head-info'>
 				<div className='global-head-title'>
-					<Typography variant='h2'>Reports</Typography>
+					<Typography variant='h2'>Insights</Typography>
 				</div>
 			</div>
 			<div className='global-head-action'>

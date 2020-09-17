@@ -99,7 +99,7 @@ const Reports = (props) => {
 					<Box>
 						<Box className='graph-full-container'>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
-								<Typography variant='h4'>Most/Lease OKRs at Risk</Typography>
+								<Typography variant='h4'>OKRs to focus</Typography>
 							</Box>
 							<OKRChart getUserDetails={getUserDetails} {...props} />
 						</Box>
@@ -115,7 +115,7 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>Average OKR Score</Typography>
+								<Typography variant='h4'>Team Performance</Typography>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -160,7 +160,7 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>Most Weekly KR Updates</Typography>
+								<Typography variant='h4'>KRs with most activity this week</Typography>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -206,7 +206,7 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
-								<Typography variant='h4'>Most Weekly KR Update Growth Cycle</Typography>
+								<Typography variant='h4'>OKR Weekly Progression</Typography>
 								<Button
 									aria-controls='simple-menu'
 									aria-haspopup='true'

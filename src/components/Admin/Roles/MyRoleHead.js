@@ -23,45 +23,43 @@ export default function MyRoleHead(props) {
 	const className = 'download-btn',
 		filename = 'RoleList',
 		fields = {
-			"roleName": "Role Name",
-			"roleDescription": "Role Description",
-			"status": "Status",
-			"totalAssignedUsers": "Total Assigned Users",
+			roleName: 'Role Name',
+			roleDescription: 'Role Description',
+			status: 'Status',
+			totalAssignedUsers: 'Total Assigned Users',
 		},
 		style = {
-			padding: "5px"
+			padding: '5px',
 		},
 		data = roleList,
-		text = "";
+		text = '';
 	/*============ Download User List End ============*/
 	return (
 		<Fragment>
-			<div className="global-header">
+			<div className='global-header'>
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
 							<Typography variant='h2'>Roles</Typography>
 						</div>
-						<div className='global-head-link'>
-
-						</div>
+						<div className='global-head-link'></div>
 					</Fragment>
 				</div>
 				<div className='role-head-action'>
 					<div className='global-head-action'>
-						<div className="search-btn">
-							<div className="search-icon">
+						<div className='search-btn'>
+							<div className='search-icon'>
 								<SearchIcon />
 							</div>
 							<InputBase
-								placeholder="Search…"
+								placeholder='Search…'
 								value={searchValue}
 								onChange={(e) => handleChange(e)}
 								onKeyDown={(e) => searchClicked(e)}
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						{roleList && roleList.length > 0 &&
+						{roleList && roleList.length > 0 && (
 							<JsonToExcel
 								data={roleList}
 								className={className}
@@ -70,7 +68,7 @@ export default function MyRoleHead(props) {
 								style={style}
 								text={text}
 							/>
-						}
+						)}
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
 							<AddIconWhite />
 						</Button>
