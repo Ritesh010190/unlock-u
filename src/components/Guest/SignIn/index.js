@@ -20,12 +20,10 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../services/Stor
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
-import LinearLoader from '../../Common/Loader';
 
 export default function Login(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
-	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [formData, setFormData] = React.useState({
 		userName: '',
@@ -100,20 +98,17 @@ export default function Login(props) {
 				props.history.push('/unlock-me');
 			}
 			window.location.reload();
-			setLoader(false);
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
-			setLoader(false);
 		}
 		props.updateStatus();
 	}, [props.signInStatus]);
 
 	const submitForm = (e) => {
 		e.preventDefault();
-		setLoader(true);
 		setIsFormSubmit(true);
 		if (formData.formValid) {
 			const data = {
@@ -135,7 +130,6 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
-			{/* {loader && <LinearLoader />} */}
 
 			<div className='login-screen'>
 				<div className='inner'>
@@ -160,7 +154,8 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{isFormSubmit && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
+								{isFormSubmit && !formData.userName && <FormHelperText>{`Email is required`}</FormHelperText>}
+								{isFormSubmit && formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
 							</FormControl>
 							<FormControl
 								variant='outlined'
@@ -183,15 +178,9 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{isFormSubmit && !formData.isPasswordValid && <FormHelperText>{`Password is required`}</FormHelperText>}
+								{isFormSubmit && !formData.password && <FormHelperText>{`Password is required`}</FormHelperText>}
+								{isFormSubmit && formData.password && !formData.isPasswordValid && <FormHelperText>{`Password is not valid`}</FormHelperText>}
 							</FormControl>
-							{/* <FormControlLabel
-								value='remember_me'
-								control={<Checkbox color='primary' />}
-								label='Remember Me'
-								labelPlacement='end'
-								className='rememberMe_box'
-							/> */}
 
 							<Button type='submit' className='btn1 login-btn'>
 								Log In
@@ -199,21 +188,10 @@ export default function Login(props) {
 						</form>
 						<div className='forget-pass'>
 							<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
-							{/* <Link>Use Custom Domain</Link> */}
 						</div>
-						{/* <div className='signup-content'>
-                        <Typography>Or Sign-Up with</Typography>
-                        <div className='social-btn'>
-                            <Button className='google-btn'>
-                                <img src={Google}  />
-                            </Button>
-                            <Button>
-                                <img src={Microsoft} />
-                            </Button>
-                        </div>
-                    </div> */}
 						<div className='footer-content'>
-							&copy; {currentYear} Infopro Learning, Inc. All rights reserved. <Link>Privacy Policy</Link>
+							&copy; {currentYear} Infopro Learning, Inc. All rights reserved. 
+							<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}>Privacy Policy</Link>
 						</div>
 					</div>
 				</div>

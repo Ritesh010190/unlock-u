@@ -9,7 +9,7 @@ import {
 	Button,
 	List,
 	ListItem,
-	Switch
+	Switch,
 } from '@material-ui/core';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
@@ -26,16 +26,16 @@ export const AddRole = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const staticData = {
-		roleName: "",
-		roleDescription: "",
+		roleName: '',
+		roleDescription: '',
 		status: true,
-		assignUsers: [], //{"employeeId": 0,"employeeCode": "string"}
-		selectedUser: []
+		assignUsers: [],
+		selectedUser: [],
 	};
 
 	const [formData, setFormData] = useState(staticData);
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(formData) !== JSON.stringify(staticData)) {
+		if (JSON.stringify(formData) !== JSON.stringify(staticData) && !checkForUpdate()) {
 			setModalOpen(true);
 		} else {
 			handleDrawerClose('', addRolesStatus);
@@ -51,16 +51,16 @@ export const AddRole = (props) => {
 	};
 
 	const onSelectedUser = (selected) => {
-		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		const isExist =
+			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => {
 				return {
 					employeeCode: item.employeeCode,
 					employeeId: item.employeeId,
-				}
+				};
 			});
-
 			setFormData(() => ({
 				...formData,
 				selectedUser: allUser,
@@ -72,11 +72,10 @@ export const AddRole = (props) => {
 	const removeUser = async ({ employeeId }) => {
 		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = formData.assignUsers.filter((keys) => keys.employeeId !== employeeId);
-
 		setFormData({
 			...formData,
 			selectedUser: user,
-			assignUsers: userIds
+			assignUsers: userIds,
 		});
 	};
 
@@ -89,7 +88,6 @@ export const AddRole = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-
 		if (name === 'roleName' && !checkWordCounter(target.value)) {
 			return false;
 		} else {
@@ -103,13 +101,14 @@ export const AddRole = (props) => {
 		} else if (formData.assignUsers.length == 0) {
 			return false;
 		}
-
 		return true;
 	};
+
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
 		return data;
 	};
+
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
@@ -149,15 +148,38 @@ export const AddRole = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [addRolesStatus]);
 
-
 	const resetData = () => {
 		setIsFormSubmit(false);
 		setFormData(staticData);
 	};
 
-
 	const handleSwitch = (event) => {
-		setFormData({ ...formData, ['status']: event.target.checked });
+		setFormData({ ...formData, status: event.target.checked });
+	};
+
+	const checkForUpdate = () => {
+		const { roleName, roleDescription, status, assignUsers, selectedUser } = staticData;
+		if (roleName !== formData.roleName) {
+			return false;
+		} else if (roleDescription !== formData.roleDescription) {
+			return false;
+		} else if (status !== formData.status) {
+			return false;
+		} else if (
+			assignUsers &&
+			formData.assignUsers &&
+			(assignUsers.length > formData.assignUsers.length || assignUsers.length < formData.assignUsers.length)
+		) {
+			return false;
+		} else if (
+			selectedUser &&
+			formData.selectedUser &&
+			(selectedUser.length > formData.selectedUser.length || selectedUser.length < formData.selectedUser.length)
+		) {
+			return false;
+		}
+
+		return true;
 	};
 
 	return (
@@ -219,13 +241,12 @@ export const AddRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
-											{/* {isFormSubmit && formData.assignUsers.length === 0 &&
-												<Typography variant="body2" className="MuiFormHelperText-root">Select Users</Typography>
-											} */}
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
-											<Typography>Status <em>*</em></Typography>
-											<List component="ul">
+											<Typography>
+												Status <em>*</em>
+											</Typography>
+											<List component='ul'>
 												<ListItem>Inactive</ListItem>
 												<ListItem>
 													<Switch checked={formData.status} onChange={handleSwitch} />
@@ -251,8 +272,10 @@ export const AddRole = (props) => {
 												{'Save & Exit'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>
