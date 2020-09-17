@@ -352,7 +352,7 @@ const ChartContainer = forwardRef(
 					onClick={clickChartHandler}
 				>
 					{ds.parent && ds.parent.length > 0 && (
-						<ul className={'parent'}>
+						<ul className={'parent-div'}>
 							{ds.parent.map((node) => (
 								<Fragment>
 									<ChartNode

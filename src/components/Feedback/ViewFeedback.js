@@ -38,6 +38,7 @@ export default function ViewFeedback(props) {
 	const keysDetail = keyDetails ? keyDetails : myGoalsDetails;
 
 	const setMessageValue = (event) => {
+		props.setFormDataUpdated(true);
 		event.stopPropagation();
 		setFormData({ ...formData, message: event.target.value });
 	};
@@ -83,6 +84,7 @@ export default function ViewFeedback(props) {
 			setLoader(false);
 
 			if (props.commentFeedbackStatus === 'success') {
+				props.setFormDataUpdated(false);
 				setShowCommentForm(false);
 				resetFormData();
 				//=== fetch latest comment
