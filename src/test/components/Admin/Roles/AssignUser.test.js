@@ -4,7 +4,7 @@ import AssignUser from '../../../../components/Admin/Roles/AssignUser';
 
 describe('<AssignUser />', () => {
 	const props = { open: false };
- 
+
 	const component = mount(<AssignUser {...props} />);
 
 	it('renders', () => {

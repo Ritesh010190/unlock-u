@@ -1,10 +1,10 @@
 import React, { Fragment, useState } from 'react';
 import { Button, Typography, InputBase } from '@material-ui/core';
-import { SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
+import { JsonToExcel } from 'react-json-excel';
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
-import { JsonToExcel } from 'react-json-excel';
+import { SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;
@@ -36,25 +36,23 @@ export default function MyRoleHead(props) {
 	/*============ Download User List End ============*/
 	return (
 		<Fragment>
-			<div className="global-header">
+			<div className='global-header'>
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
 							<Typography variant='h2'>Roles</Typography>
 						</div>
-						<div className='global-head-link'>
-
-						</div>
+						<div className='global-head-link'></div>
 					</Fragment>
 				</div>
 				<div className='role-head-action'>
 					<div className='global-head-action'>
-						<div className="search-btn">
-							<div className="search-icon">
+						<div className='search-btn'>
+							<div className='search-icon'>
 								<SearchIcon />
 							</div>
 							<InputBase
-								placeholder="Search…"
+								placeholder='Search…'
 								value={searchValue}
 								onChange={(e) => handleChange(e)}
 								onKeyDown={(e) => searchClicked(e)}

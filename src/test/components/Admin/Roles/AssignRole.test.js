@@ -9,7 +9,7 @@ describe('<AssignRole />', () => {
 		assignRolesError: () => {},
 		handleDrawerClose: () => {},
 		roleDetail: [],
-	}; 
+	};
 
 	const component = mount(
 		<SnackbarProvider>
@@ -19,5 +19,11 @@ describe('<AssignRole />', () => {
 
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
+	});
+
+	it('renders close button', () => {
+		const iconWrapper = component.find('.drawer-close-btn');
+		const icon = iconWrapper.find('svg').exists();
+		expect(icon).toBeTruthy();
 	});
 });

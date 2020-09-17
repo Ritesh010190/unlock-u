@@ -10,7 +10,7 @@ describe('<EditRole />', () => {
 		handleDrawerClose: () => {},
 		roleDetail: [],
 		updateStatus: () => {},
-	}; 
+	};
 
 	const component = mount(
 		<SnackbarProvider>
@@ -20,5 +20,11 @@ describe('<EditRole />', () => {
 
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
+	});
+
+	it('renders close button', () => {
+		const iconWrapper = component.find('.drawer-close-btn');
+		const icon = iconWrapper.find('svg').exists();
+		expect(icon).toBeTruthy();
 	});
 });
