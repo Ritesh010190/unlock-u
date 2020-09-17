@@ -7,6 +7,7 @@ import { toTree, find } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
 import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
+import Tree from '../../ChartD3/index';
 
 export default function OrganizationList(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -140,14 +141,16 @@ export default function OrganizationList(props) {
 				filterSearchValue={filterSearchValue}
 			/>
 			{orgData && orgData.length > 0 ? (
-				<OrganizationChart
+				<Tree data={orgData} orientation={'vertical'} />
+			) : (
+				/** <OrganizationChart
 					handleDeleteOrganization={handleDeleteOrganization}
 					dataSource={orgData}
 					closeSlider={props.closeDrawer}
 					openDrawer={props.openDrawer}
 					isSearch={isSearch}
-				/>
-			) : (
+				/>**/
+
 				!loaderStatus &&
 				dataFound && (
 					<div className='inner-wrapper' id='custom-scroll'>

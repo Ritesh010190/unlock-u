@@ -1,5 +1,5 @@
 import { csv, json } from 'd3';
-import uuid from 'uuid';
+import { v4 as uuid } from 'uuid';
 
 /**
  * _transformToHierarchy - Transforms a flat array of parent-child links
@@ -46,8 +46,8 @@ function _transformToHierarchy(links, attributeFields) {
 		const parent = link.source;
 		const child = link.target;
 
-		parent.id = uuid.v4();
-		child.id = uuid.v4();
+		parent.id = uuid();
+		child.id = uuid();
 		child.parent = parent.name || null;
 
     parent._collapsed = child._collapsed = false; // eslint-disable-line
