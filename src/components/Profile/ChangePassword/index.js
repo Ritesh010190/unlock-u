@@ -1,5 +1,5 @@
 import React, { useState, Fragment } from 'react';
-import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, FormControl, FormHelperText } from '@material-ui/core';
+import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, FormHelperText } from '@material-ui/core';
 import { Visibility, VisibilityOff } from '@material-ui/icons';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
@@ -12,7 +12,6 @@ export default function ChangePassword(props) {
     const [isFormSubmit, setIsFormSubmit] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
     const initialData = {
-        employeeId: 398,//employeeId,
         oldPassword: "",
         newPassword: "",
         confirmPassword: "",
@@ -22,7 +21,6 @@ export default function ChangePassword(props) {
         formValid: false,
     };
     const [formData, setFormData] = useState(initialData);
-
 
     const handleDrawerConfirmation = () => {
         if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
@@ -72,7 +70,6 @@ export default function ChangePassword(props) {
             setFormData({ ...formData, [prop]: event.target.value });
         }
     };
-
 
     const submitRequest = async (e, type) => {
         e.preventDefault();
@@ -190,7 +187,6 @@ export default function ChangePassword(props) {
                         {isFormSubmit && !formData.isConfirmPasswordValid && (
                             <FormHelperText>{`Password and confirm password does not match`}</FormHelperText>
                         )}
-                        {/* </FormControl> */}
 
                         <div className='okr-form-action'>
                             <Button

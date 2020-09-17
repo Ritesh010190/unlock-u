@@ -1,18 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect } from 'react';
-import { Typography } from '@material-ui/core';
-import '../../../styles/admin.scss';
-import MyRoleHead from './MyRoleHead';
-import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
 import { useSnackbar } from 'notistack';
-import RoleList from './RoleList';
 import _ from 'lodash';
+import { Typography } from '@material-ui/core';
+import MyRoleHead from './MyRoleHead';
+import RoleList from './RoleList';
+import '../../../styles/admin.scss';
+import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
 
 export default function Organization(props) {
-
 	const [roleDetail, setRoleDetail] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
-	const [filteredList, setFilteredList]  = useState([]);
+	const [filteredList, setFilteredList] = useState([]);
 
 	useEffect(() => {
 		fetchRoles();
@@ -23,24 +22,19 @@ export default function Organization(props) {
 		props.getRolesList('');
 	};
 
-	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		createRole: false,
 		assignRole: false,
 		editRole: false,
 	});
 
-	const closePopup = () => {
-		setAnchorEl(null);
-	};
-	
-	const handleDrawerClose = (e, status, type=0) => {
+	const handleDrawerClose = (e, status, type = 0) => {
 		if (status === 'success') {
 			if (drawer.editRole) {
 				enqueueSnackbar('Role Updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.createRole) {
 				enqueueSnackbar('Role Created successfully', { variant: 'success', autoHideDuration: 3000 });
-			}else if (drawer.assignRole) {
+			} else if (drawer.assignRole) {
 				enqueueSnackbar('Role assigned successfully', { variant: 'success', autoHideDuration: 3000 });
 			}
 			fetchRoles();
@@ -63,18 +57,19 @@ export default function Organization(props) {
 			enqueueSnackbar('Status Updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			fetchRoles();
 		}
-	}
+	};
 
 	const updateRolePermission = async (roleDetail, checked) => {
-		const response = await props.changeRolePermission(`roleId=${roleDetail.roleId}&permissionId=${roleDetail.permissionId}&isChecked=${checked}`);
+		const response = await props.changeRolePermission(
+			`roleId=${roleDetail.roleId}&permissionId=${roleDetail.permissionId}&isChecked=${checked}`
+		);
 		if (response.data.status === 200) {
 			enqueueSnackbar('Permission Updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			fetchRoles();
 		}
-	}
+	};
 
 	const openDrawer = (e, type, roleDetail) => {
-		closePopup();
 		if (type === 'createRole') {
 			setDrawer({
 				createRole: true,
@@ -105,11 +100,11 @@ export default function Organization(props) {
 		});
 		setFilteredList(updatedList);
 	};
-	useEffect(() =>{
+	useEffect(() => {
 		if (props.listRolesSuccess) {
 			setFilteredList(props.listRolesResult);
 		}
-	}, [props.listRolesSuccess])
+	}, [props.listRolesSuccess]);
 	/* ======== Search Role End ========= */
 
 	/*========= Sorting ============*/
@@ -119,41 +114,46 @@ export default function Organization(props) {
 		setFilteredList(list);
 		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
 	};
-    /*========= Sorting End ============*/
+	/*========= Sorting End ============*/
 
 	return (
 		<Fragment>
-			<MyRoleHead fetchRoles={fetchRoles} 
+			<MyRoleHead
+				fetchRoles={fetchRoles}
 				handleSearch={handleSearch}
 				openDrawer={openDrawer}
 				handleDrawerClose={handleDrawerClose}
 				drawer={drawer}
 				roleDetail={roleDetail}
 				roleList={props.listRolesResult}
-				{...props} />
+				{...props}
+			/>
 
-			{props.listMasterDataResult.roleMasterDetails && props.listMasterDataResult.roleMasterDetails.length > 0 
-			&& filteredList && filteredList.length > 0 ? (
-				<RoleList 
-					rolePermissionData={filteredList} 
-					listMasterData={props.listMasterDataResult} 
+			{props.listMasterDataResult.roleMasterDetails &&
+			props.listMasterDataResult.roleMasterDetails.length > 0 &&
+			filteredList &&
+			filteredList.length > 0 ? (
+				<RoleList
+					rolePermissionData={filteredList}
+					listMasterData={props.listMasterDataResult}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
 					drawer={drawer}
 					updateRoleStatus={updateRoleStatus}
 					updateRolePermission={updateRolePermission}
 					sortRoleList={sortRoleList}
-					{...props} />
-            ) : props.listMasterDataSuccess && props.listRolesSuccess ? (
-                <div className='welcome-content'>
-                    <div align='center'>
-                        <RoleImage />
-                        <Typography variant='h2'>No Roles</Typography>
-                    </div>
-                </div>
-            ) : (
-                <Typography></Typography>
-            )}
+					{...props}
+				/>
+			) : props.listMasterDataSuccess && props.listRolesSuccess ? (
+				<div className='welcome-content'>
+					<div align='center'>
+						<RoleImage />
+						<Typography variant='h2'>No Roles</Typography>
+					</div>
+				</div>
+			) : (
+				<Typography></Typography>
+			)}
 		</Fragment>
 	);
 }

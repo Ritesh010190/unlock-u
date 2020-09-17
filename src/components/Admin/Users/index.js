@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox,
-	 TablePagination, Tooltip } from '@material-ui/core';
+import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox, TablePagination, Tooltip } from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -77,7 +76,6 @@ export default function Users(props) {
 		setAnchorEl(null);
 	};
 
-
 	const handleDrawerClose = (e, status, type = 0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
@@ -119,6 +117,7 @@ export default function Users(props) {
 			setModalProps({ open: true, message: 'Are you sure you want to unlock user?', type: 'unlockOkr' });
 		}
 	}
+
 	const openDrawer = (e, type, userDetail = {}) => {
 		closePopup();
 		if (type === 'createUser') {
@@ -391,14 +390,14 @@ export default function Users(props) {
 										) : (
 											<FormControlLabel
 												control={
-														<Checkbox
-															id={`userChk${user.employeeId}`}
-															checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
-															onChange={(e) => handleChecked(e, user)}
-															value={user.employeeId}
-														/>
-													}
-													label=''
+													<Checkbox
+														id={`userChk${user.employeeId}`}
+														checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
+														onChange={(e) => handleChecked(e, user)}
+														value={user.employeeId}
+													/>
+												}
+												label=''
 											/>
 										)}
 										<div className="user-details">
@@ -425,8 +424,8 @@ export default function Users(props) {
 										) : user && user.reportingToFirstName ? (
 											<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
 										) : (
-													<Avatar></Avatar>
-												)}
+											<Avatar></Avatar>
+										)}
 										<div>
 											<Typography>{user.reportingToFirstName} {user.reportingToLastName}</Typography>
 											<Typography variant="body2">{user.reportingToDesignation}</Typography>
@@ -488,8 +487,8 @@ export default function Users(props) {
 						</div>
 					</div>
 				) : (
-							<Typography></Typography>
-						)}
+					<Typography></Typography>
+				)}
 			</div>
 
 			{modalProps.open && (

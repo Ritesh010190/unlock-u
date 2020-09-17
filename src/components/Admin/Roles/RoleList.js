@@ -3,7 +3,7 @@ import '../../../styles/rolesList.scss';
 import {
     Typography, ListItem, List, ListItemText, Button, Checkbox,
     Fade, Menu, MenuItem, Table, TableRow,
-    TableBody, TableHead, TableContainer, TableCell
+    TableBody, TableHead, TableCell
 } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
 import MoreMenu from '../../../images/kebab-icon.svg';
@@ -146,4 +146,3 @@ export default function RoleList(props) {
         </Fragment>
     )
 }
-
