@@ -172,6 +172,7 @@ body {
         font-size: $textSize3;
         color: $color3;
         font-weight: 400;
+        line-height: 1.32em;
     }
     .MuiTooltip-tooltip {
         font-size: $textSize2;
@@ -589,7 +590,7 @@ body {
 .MuiLinearProgress-colorPrimary {
     background-color: #dcdbdc;
     .MuiLinearProgress-barColorPrimary {
-        background-color: #af0cd9;
+        background-color: #cb00ff;
     }
 }
 
@@ -700,6 +701,7 @@ body {
     flex: 1;
     .MuiTypography-h2{
         text-transform: capitalize;
+        padding-bottom: 0.75em;
     }
     .global-head-title{
       @include flex;
@@ -1266,7 +1268,7 @@ body {
         line-height: 2em;
         padding: 0 0.75em 0 1em;
         color: #39a3fa;
-        background: rgba(57, 163, 250, 0.15);
+        background: $color1Light1;
         font-size: 12px;
         font-weight: 500;
         box-shadow: none;

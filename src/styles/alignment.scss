@@ -24,6 +24,7 @@
       padding: 1em 1.25em;
       overflow: inherit;
       margin: 18px;
+      position: relative;
       // z-index: 1;
       .highlight-node {
         .alignment-node-card:not(.kr-list) {
@@ -36,11 +37,14 @@
         padding: 0;
 
         .MuiCardHeader-action {
-          margin-top: -0.5em;
-          margin-right: -1.25em;
-
+          margin-top: 0;
+          margin-right: 0;
+          position: absolute;
+          right: 0;
+          top: 0.25em;
+          cursor: pointer;
           button {
-            padding: 0.25em;
+            padding: 0.15em;
           }
         }
       }
@@ -187,7 +191,7 @@
     }
 
     .MuiCard-root {
-      padding: 10px 20px;
+      padding: 1em 1.5em;
       box-shadow: none;
       border: 1px solid rgba(161, 171, 185, 0.3);
       border-radius: 6px;
@@ -198,11 +202,11 @@
     }
 
     .MuiCardHeader-root {
-      .MuiCardHeader-action {
-        margin-top: 0;
-        margin-right: -13px;
-        cursor: pointer;
-      }
+      // .MuiCardHeader-action {
+      //   margin-top: 0;
+      //   margin-right: -13px;
+      //   cursor: pointer;
+      // }
 
       .MuiCardHeader-title {
         font-weight: 300;

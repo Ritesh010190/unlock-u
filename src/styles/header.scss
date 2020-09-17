@@ -8,7 +8,7 @@ body{
 
     .MuiDrawer-paper {
       top: $headerHeight;
-      width: 229px;
+      width: 253px;
       height: calc(100vh - #{$headerHeight});
       box-shadow: none;
 
@@ -32,32 +32,28 @@ body{
 
             &:hover {
               .MuiTypography-body1{
-                color: $color1;
                 -webkit-transform: translateX(5px);
                 transform: translateX(5px);
               }
               svg {
                 -webkit-transform: translateX(5px);
                 transform: translateX(5px);
-                path {
-                  stroke: $color1;
-                }
               }
             }
             &>*{
               @include transition
             }
           }
-          &:nth-child(2){
-            &:hover{
-              svg {
-                path {
-                  fill: $color1;
-                  stroke: unset;
-                }
-              }
-            }
-          }
+          // &:nth-child(2){
+          //   &:hover{
+          //     svg {
+          //       path {
+          //         fill: $color1;
+          //         stroke: unset;
+          //       }
+          //     }
+          //   }
+          // }
           &.feedback-link{
             a{
               svg{
@@ -65,16 +61,19 @@ body{
                 margin-right: 0.625em;
               }
             }
-            &:hover{
-              a{
-                svg{
-                  path{
-                    fill: $color1;
-                    stroke: unset;
-                  }
-                }
-              }
-            }
+            // &:hover{
+            //   a{
+            //     svg{
+            //       path{
+            //         fill: $color1;
+            //         stroke: unset;
+            //       }
+            //     }
+            //   }
+            // }
+          }
+          &:hover{
+            background: $color1Light1;
           }
         }
       }
@@ -100,6 +99,11 @@ body{
       }
       .app-logo{
         padding: 0 1em;
+        button{
+          &:hover{
+            background: transparent;
+          }
+        }
       }
       .drawer-open{
         width:44px;
@@ -146,7 +150,10 @@ body{
                 fill: $color1;
               }
             }           
-          }          
+          }
+          &:hover{
+            background-color: $color1Light1
+          }         
         }
       }
     }
@@ -457,31 +464,16 @@ body{
               align-items: center;         
           }                 
           &:hover{
+            background-color: $color1Light1;
               svg{
                 -webkit-transform: translateX(5px);
                 transform: translateX(5px);
-                path{
-                  fill: $color1;
-                }
               }
               .MuiTypography-body1{
                 -webkit-transform: translateX(5px);
                 transform: translateX(5px);
-                color: $color1;
               }
-          }
-          &.admin-btn,
-          &.user-btn{
-            &:hover{
-              svg{
-                path{
-                  fill: $color1;
-                  stroke: $color1;
-                }
-              }
-            }
-          }
-
+          }          
           .MuiTypography-body1{
             padding:0;
           }
