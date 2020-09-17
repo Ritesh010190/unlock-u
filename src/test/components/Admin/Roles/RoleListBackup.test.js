@@ -3,7 +3,14 @@ import { mount } from 'enzyme';
 import RoleListBackup from '../../../../components/Admin/Roles/RoleListBackup';
 
 describe('<OrganizationMenu />', () => {
-	const props = { open: false };
+	const props = {
+		listMasterData: [],
+		rolePermissionData: [],
+		openDrawer: false,
+		updateRoleStatus: () => {},
+		sortRoleList: () => {},
+		updateRolePermission: () => {},
+	};
 
 	const component = mount(<RoleListBackup {...props} />);
 

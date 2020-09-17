@@ -13,7 +13,6 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignUser from './AssignUser';
-import { withStyles } from '@material-ui/core/styles'
 
 export const AssignRole = (props) => {
 	const { assignRolesStatus, assignRolesError, handleDrawerClose, roleDetail } = props;

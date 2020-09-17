@@ -1,11 +1,21 @@
 import React from 'react';
 import { mount } from 'enzyme';
-import AssignRole from '../../../../components/Admin/Roles/AssignRole';
+import { SnackbarProvider } from 'notistack';
+import { AssignRole } from '../../../../components/Admin/Roles/AssignRole';
 
-describe('<OrganizationMenu />', () => {
-	const props = { open: false };
+describe('<AssignRole />', () => {
+	const props = {
+		assignRolesStatus: () => {},
+		assignRolesError: () => {},
+		handleDrawerClose: () => {},
+		roleDetail: [],
+	};
 
-	const component = mount(<AssignRole {...props} />);
+	const component = mount(
+		<SnackbarProvider>
+			<AssignRole {...props} />
+		</SnackbarProvider>
+	);
 
 	it('renders', () => {
 		expect(component.exists()).toBe(true);

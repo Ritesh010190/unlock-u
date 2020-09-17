@@ -100,7 +100,7 @@ export default function RoleList(props) {
                                     <TableHead>
                                         <TableRow>
                                             {
-                                                listMasterData.permissionMasters.map((per, idx) => (
+                                                 listMasterData.permissionMasters && listMasterData.permissionMasters.map((per, idx) => (
                                                     <TableCell>{per.permission}</TableCell>
                                                 ))
                                             }
