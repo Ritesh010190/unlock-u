@@ -4,6 +4,7 @@ import { Visibility, VisibilityOff } from '@material-ui/icons';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 import { LockProfileIcon } from '../../../config/svg/ProfileSvg';
+// import LockProfileIcon from '../../../images/LockProfileIcon.svg';
 
 export default function ChangePassword(props) {
 	const [showOldPassword, setShowOldPassword] = useState(false);
@@ -143,6 +144,7 @@ export default function ChangePassword(props) {
 							startAdornment={
 								<InputAdornment position='start'>
 									<LockProfileIcon />
+									{/* <img src={LockProfileIcon} /> */}
 								</InputAdornment>
 							}
 							endAdornment={
