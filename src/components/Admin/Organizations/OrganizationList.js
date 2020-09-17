@@ -141,7 +141,7 @@ export default function OrganizationList(props) {
 				filterSearchValue={filterSearchValue}
 			/>
 			{orgData && orgData.length > 0 ? (
-				<Tree data={orgData} orientation={'vertical'} />
+				<Tree data={[{ id: 1, name: 'parent', children: [...orgData] }]} orientation={'vertical'} />
 			) : (
 				/** <OrganizationChart
 					handleDeleteOrganization={handleDeleteOrganization}

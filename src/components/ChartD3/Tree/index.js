@@ -44,6 +44,7 @@ class Tree extends React.Component {
 			derivedState = derivedState || {};
 			derivedState.d3 = d3;
 		}
+		console.log(d3, '-->', nextProps, derivedState);
 
 		return derivedState;
 	}
@@ -465,6 +466,7 @@ class Tree extends React.Component {
 
 	render() {
 		const { nodes, links } = this.generateTree();
+		console.log(nodes);
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const {
 			nodeSvgShape,
@@ -485,7 +487,7 @@ class Tree extends React.Component {
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
-			<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`}>
+			<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 				<svg className={rd3tSvgClassName} width='100%' height='100%'>
 					<NodeWrapper
 						transitionDuration={transitionDuration}
