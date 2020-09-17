@@ -1,10 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, Fragment, useEffect } from 'react';
-import {
-	Drawer, IconButton, Typography,
-	FormControl, InputLabel, Button,
-	Select, MenuItem, FormHelperText,
-} from '@material-ui/core';
+import React, { useState, Fragment } from 'react';
+import { Drawer, IconButton, Typography,FormControl, InputLabel, Button, Select, MenuItem, FormHelperText } from '@material-ui/core';
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
@@ -13,9 +9,7 @@ import { useSnackbar } from 'notistack';
 
 export const ChangeOrganization = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { 
-		changeUsersOrganization, organizationList, handleDrawerClose, checkedUser
-	} = props;
+	const { changeUsersOrganization, organizationList, handleDrawerClose, checkedUser } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -35,7 +29,7 @@ export const ChangeOrganization = (props) => {
 			handleDrawerClose('', 'cancel');
 		}
 	};
-	const handleCloseModal = (e, type) => {
+	const handleCloseModal = (e) => {
 		e.preventDefault();
 		handleDrawerClose('', 'cancel');
 		setModalOpen(false);

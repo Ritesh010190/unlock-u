@@ -88,7 +88,7 @@ const Reports = (props) => {
 	const clickExitFullScreenHandle = () => {
 		setIsFullScreen(false);
 		setChartIndex(0);
-		setWeeklyKrKey(0);
+		setWeeklyKrKey(-1);
 	};
 
 	return (

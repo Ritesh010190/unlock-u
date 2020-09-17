@@ -10,7 +10,13 @@ export default function PeopleView({ nodeData, handleToggle }) {
 			{nodeData.currentUser ? (
 				<div
 					className={
-						nodeData.children && nodeData.children.length > 0 ? `current-user view-people-info` : `view-people-info`
+						nodeData.parent && nodeData.parent.length > 0 && nodeData.children && nodeData.children.length > 0
+							? `current-user-parent current-user view-people-info`
+							: nodeData.parent && nodeData.parent.length > 0
+							? `current-user-parent view-people-info`
+							: nodeData.children && nodeData.children.length > 0
+							? `current-user view-people-info`
+							: `view-people-info`
 					}
 				>
 					{nodeData.imagePath ? (

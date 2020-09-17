@@ -213,7 +213,6 @@ export default function MyUserHead(props) {
 						</div>
 					)}
 				</div>
-
 			</div>
 
 			{drawer.createUser && (

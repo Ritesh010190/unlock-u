@@ -13,9 +13,7 @@ export default function AssignUser(props) {
 			</InputLabel>
 			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
 
-			{formData &&
-				formData.selectedUser &&
-				formData.selectedUser.length > 0 &&
+			{formData && formData.selectedUser && formData.selectedUser.length > 0 && (
 				<div className='contributors-chip'>
 					<List>
 						{formData.selectedUser.map((item) => (
@@ -29,7 +27,7 @@ export default function AssignUser(props) {
 						))}
 					</List>
 				</div>
-			}
+			)}
 		</Fragment>
 	);
 }
