@@ -11,7 +11,52 @@
     width: 2px;
     height: 30px;
     background-color: #3fa9fff2;
-    top: 110px;
+    top: 114px;
+  }
+
+  .current-user-parent::before {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 30px;
+    background-color: #3fa9fff2;
+    top: -28px;
+  }
+
+  .parent-div {
+    .oc-node::after {
+      content: '';
+      position: absolute;
+      top: 126px;
+      left: calc(50% - 1px);
+      height: 44px;
+      width: 2px;
+      background: #3fa9fff2;
+    }
+
+    .oc-node.isChildrenCollapsed:not(:only-child)::after {
+      content: none;
+    }
+
+    li:not(:only-child)::before {
+      content: '';
+      position: absolute;
+      top: 200px;
+      left: 0;
+      width: 100%;
+      border-top: 2px solid #3fa9fff2;
+      box-sizing: border-box;
+    }
+    li:first-child::before {
+      left: calc(50% - 1px);
+      width: calc(50% + 1px);
+    }
+
+    li:last-child::before {
+      width: calc(50% + 1px);
+    }
   }
 
   .orgchart ul {
