@@ -90,7 +90,7 @@ const FeedbackMenu = (props) => {
 									)}
 
 									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
-										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>
+										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Request Feedback</MenuItem>
 									)}
 									{isModulePermission(2, 'Feedback', 'Give Feedback') &&
 										currentUser &&
@@ -98,7 +98,7 @@ const FeedbackMenu = (props) => {
 											<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 										)}
 									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && (
-										<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>
+										<MenuItem onClick={props.handleViewFeedback}>Read Feedback</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
@@ -114,7 +114,7 @@ const FeedbackMenu = (props) => {
 										)
 									)}
 									{isPermission(4, 'AlignmentMap') && !alignment && (
-										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Alignment map</MenuItem>
+										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Goal map</MenuItem>
 									)}
 								</MenuList>
 							</ClickAwayListener>
