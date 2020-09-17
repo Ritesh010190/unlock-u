@@ -9,7 +9,7 @@ describe('<AddRole />', () => {
 		addRolesError: () => {},
 		handleDrawerClose: () => {},
 		updateStatus: () => {},
-	};
+	}; 
 
 	const component = mount(
 		<SnackbarProvider>

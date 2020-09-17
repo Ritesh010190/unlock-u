@@ -10,7 +10,7 @@ describe('<EditRole />', () => {
 		handleDrawerClose: () => {},
 		roleDetail: [],
 		updateStatus: () => {},
-	};
+	}; 
 
 	const component = mount(
 		<SnackbarProvider>

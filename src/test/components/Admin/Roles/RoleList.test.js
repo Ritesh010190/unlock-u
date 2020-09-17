@@ -4,7 +4,7 @@ import RoleList from '../../../../components/Admin/Roles/RoleList';
 
 describe('<RoleList />', () => {
 	const props = {
-		listMasterData: [],
+		listMasterData: {},
 		rolePermissionData: [],
 		openDrawer: false,
 		updateRoleStatus: () => {},

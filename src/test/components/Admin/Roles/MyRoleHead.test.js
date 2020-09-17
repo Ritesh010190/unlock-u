@@ -9,5 +9,5 @@ describe('<MyRoleHead />', () => {
 
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
-	});
+	}); 
 });
