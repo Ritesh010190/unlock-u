@@ -1,11 +1,22 @@
 import React from 'react';
 import { mount } from 'enzyme';
-import EditRole from '../../../../components/Admin/Roles/EditRole';
+import { SnackbarProvider } from 'notistack';
+import { EditRole } from '../../../../components/Admin/Roles/EditRole';
 
-describe('<OrganizationMenu />', () => {
-	const props = { open: false };
+describe('<EditRole />', () => {
+	const props = {
+		editRolesStatus: () => {},
+		editRolesError: () => {},
+		handleDrawerClose: () => {},
+		roleDetail: [],
+		updateStatus: () => {},
+	};
 
-	const component = mount(<EditRole {...props} />);
+	const component = mount(
+		<SnackbarProvider>
+			<EditRole {...props} />
+		</SnackbarProvider>
+	);
 
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
