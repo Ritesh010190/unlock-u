@@ -63,8 +63,12 @@ export default function OkrFilter(props) {
 								</ListItem>
 							))}
 
-					{((props.filterCondition.score && props.filterCondition.score.filter((item) => item.checked).length > 0) ||
-						(props.filterCondition.type && props.filterCondition.type.filter((item) => item.checked).length > 0)) && (
+					{((props.filterCondition &&
+						props.filterCondition.score &&
+						props.filterCondition.score.filter((item) => item.checked).length > 0) ||
+						(props.filterCondition &&
+							props.filterCondition.type &&
+							props.filterCondition.type.filter((item) => item.checked).length > 0)) && (
 						<ListItem className='clear-all'>
 							<Link onClick={() => props.clearAllFilter()}>Clear All</Link>
 						</ListItem>
@@ -87,28 +91,28 @@ export default function OkrFilter(props) {
 						<ClickAwayListener onClickAway={handleClose}>
 							<Paper>
 								<Fragment>
-									{ props.filterCondition.type && props.filterCondition.type.length > 0 &&
-									<div className='okr-type-filter'>
-										<Typography variant='body2'>By Type:</Typography>
-										<List>
-											{props.filterCondition.type.map((item) => (
-												<ListItem key={`typeChk${item.objectiveId}`}>
-													<FormControlLabel
-														control={
-															<Checkbox
-																id={`type${item.objectiveId}`}
-																checked={item.checked ? true : false}
-																color='primary'
-																onClick={(e) => props.filterList(e, 'type', item)}
-															/>
-														}
-														label={item.objectiveName}
-													/>
-												</ListItem>
-											))}
-										</List>
-									</div>
-									}
+									{props.filterCondition.type && props.filterCondition.type.length > 0 && (
+										<div className='okr-type-filter'>
+											<Typography variant='body2'>By Type:</Typography>
+											<List>
+												{props.filterCondition.type.map((item) => (
+													<ListItem key={`typeChk${item.objectiveId}`}>
+														<FormControlLabel
+															control={
+																<Checkbox
+																	id={`type${item.objectiveId}`}
+																	checked={item.checked ? true : false}
+																	color='primary'
+																	onClick={(e) => props.filterList(e, 'type', item)}
+																/>
+															}
+															label={item.objectiveName}
+														/>
+													</ListItem>
+												))}
+											</List>
+										</div>
+									)}
 									<div className='okr-progress-filter'>
 										<Typography variant='body2'>By Progress:</Typography>
 										<List>
