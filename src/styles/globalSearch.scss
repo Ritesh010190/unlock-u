@@ -29,7 +29,7 @@
     max-height: 330px !important;
     border-radius: 0 0 6px 6px;
     border-top: 1px solid $color2Light2;
-    padding: 1em 0;
+    padding: 0;
     margin: 0;
     z-index: 1;    
     a {
@@ -38,14 +38,19 @@
         height: auto;
         overflow: unset;
 
+        &:first-child {
+            padding-top: 1em;
+        }
         &.disabled {
             text-align: center;
             height: 100%;
+            padding-bottom: 1em;
         }
 
         .search-no-record {
             height: 100%;
             padding-top: 1.5em;
+            padding-bottom: 1em;
 
             img {
                 margin-top: 2em;
@@ -93,6 +98,7 @@
         &.rbt-menu-pagination-option {
             padding-top: 1em;
             color: $color1;
+            padding-bottom: 1em;
         }
     }
 }
