@@ -101,11 +101,17 @@ const MyNode = ({
 				<div className='alignment-okr-obj'>
 					<Box style={Styles.twoLine}>
 						{type === 'okr' ? (
-							<Tooltip title={nodeData.objectiveName.length > 50 ? nodeData.objectiveName : ''} arrow>
+							<Tooltip
+								title={nodeData.objectiveName && nodeData.objectiveName.length > 50 ? nodeData.objectiveName : ''}
+								arrow
+							>
 								<Typography>{nodeData.objectiveName}</Typography>
 							</Tooltip>
 						) : (
-							<Tooltip title={nodeData.keyDescription.length > 50 ? nodeData.keyDescription : ''} arrow>
+							<Tooltip
+								title={nodeData.keyDescription && nodeData.keyDescription.length > 50 ? nodeData.keyDescription : ''}
+								arrow
+							>
 								<Typography>{nodeData.keyDescription}</Typography>
 							</Tooltip>
 						)}
@@ -195,7 +201,7 @@ const MyNode = ({
 							className={checked.isOpen && checked.id === nodeData.goalObjectiveId ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={(e) => handleChange(e, nodeData)}
 						>
-							{`${nodeData.myGoalsDetails.length} Keys Result(s)`}
+							{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} Keys Result(s)`}
 							<RightToggleArrow />
 						</Button>
 					</div>
