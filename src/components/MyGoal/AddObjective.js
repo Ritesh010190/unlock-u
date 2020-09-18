@@ -44,7 +44,7 @@ export const AddObjective = (props) => {
 		year: selectedYear,
 		objectiveId: 0,
 		goalObjectiveId: 0,
-		employeeId: userDetail.employeeId,
+		employeeId: userDetail ? userDetail.employeeId : '',
 		isPrivate: false,
 		objectiveName: '',
 		objectiveDescription: '',
