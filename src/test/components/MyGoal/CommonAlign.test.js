@@ -5,7 +5,11 @@ import CommonAlign from '../../../components/MyGoal/CommonAlign';
 
 // Error with get localStorage item
 describe('<CommonAlign />', () => {
-	const props = { isAlign: false, listAlignOkrResult: {}, getPreviousCycleDetails: {} };
+	const props = {
+		isAlign: false,
+		listAlignOkrResult: {},
+		getPreviousCycleDetails: jest.fn().mockImplementation(() => Promise.resolve({})),
+	};
 	afterEach(cleanup);
 	const component = mount(<CommonAlign {...props} />);
 
