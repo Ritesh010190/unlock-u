@@ -14,6 +14,6 @@ describe('<MyRoleHead />', () => {
 	it('renders add button', () => {
 		const iconWrapper = component.find('.add-btn');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBeTruthy();
+		expect(icon).toBe(true);
 	});
 });

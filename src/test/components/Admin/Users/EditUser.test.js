@@ -26,20 +26,20 @@ describe('<EditUser />', () => {
 	});
 
 	it('renders edit user form', () => {
-		expect(component.find('.okr-form-fields').exists()).toBeTruthy();
+		expect(component.find('.okr-form-fields').exists()).toBe(true);
 	});
 
 	it('renders close button', () => {
 		const iconWrapper = component.find('.drawer-close-btn');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBeTruthy();
+		expect(icon).toBe(true);
 	});
 
 	it('renders saving button', () => {
-		expect(component.find('.submitBtn').exists()).toBeTruthy();
+		expect(component.find('.submitBtn').exists()).toBe(true);
 	});
 
 	it('renders canceling or exiting button', () => {
-		expect(component.find('.btn5').exists()).toBeTruthy();
+		expect(component.find('.btn5').exists()).toBe(true);
 	});
 });

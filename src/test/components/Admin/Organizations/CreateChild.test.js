@@ -30,14 +30,14 @@ describe('<CreateChild />', () => {
 	});
 
 	it('renders editing or creating child form', () => {
-		expect(component.find('.okr-form-action').exists()).toBeTruthy();
+		expect(component.find('.okr-form-action').exists()).toBe(true);
 	});
 
 	it('renders saving button', () => {
-		expect(component.find('.submitBtn').exists()).toBeTruthy();
+		expect(component.find('.submitBtn').exists()).toBe(true);
 	});
 
 	it('renders canceling or exiting button', () => {
-		expect(component.find('.btn5').exists()).toBeTruthy();
+		expect(component.find('.btn5').exists()).toBe(true);
 	});
 });

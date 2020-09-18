@@ -24,6 +24,6 @@ describe('<AssignRole />', () => {
 	it('renders close button', () => {
 		const iconWrapper = component.find('.drawer-close-btn');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBeTruthy();
+		expect(icon).toBe(true);
 	});
 });

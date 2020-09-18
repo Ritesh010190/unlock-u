@@ -32,12 +32,12 @@ describe('<MyUserHead />', () => {
 	it('renders edit button', () => {
 		const iconWrapper = component.find('.edit-icon');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBeTruthy();
+		expect(icon).toBe(true);
 	});
 
 	it('renders search icon', () => {
 		const iconWrapper = component.find('.search-icon');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBeTruthy();
+		expect(icon).toBe(true);
 	});
 });

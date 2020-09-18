@@ -27,16 +27,16 @@ describe('<CreateOrganization />', () => {
 	});
 
 	it('renders drawer', () => {
-		expect(component.find('.okr-drawer').exists()).toBeTruthy();
+		expect(component.find('.okr-drawer').exists()).toBe(true);
 	});
 
 	it('renders closing icon', () => {
 		const iconWrapper = component.find('.drawer-close-btn');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBeTruthy();
+		expect(icon).toBe(true);
 	});
 
 	it('renders organizations form', () => {
-		expect(component.find('.okr-form-fields').exists()).toBeTruthy();
+		expect(component.find('.okr-form-fields').exists()).toBe(true);
 	});
 });

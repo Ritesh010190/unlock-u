@@ -14,12 +14,12 @@ describe('<OrgHeader />', () => {
 	it('renders dowload icon', () => {
 		const iconWrapper = component.find('.download-btn');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBeTruthy();
+		expect(icon).toBe(true);
 	});
 
 	it('renders add organization icon', () => {
 		const iconWrapper = component.find('.add-btn');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBeTruthy();
+		expect(icon).toBe(true);
 	});
 });
