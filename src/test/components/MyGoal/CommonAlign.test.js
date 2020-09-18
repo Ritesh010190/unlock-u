@@ -1,19 +1,12 @@
 import React from 'react';
 import { mount } from 'enzyme';
+import { cleanup } from '@testing-library/react';
 import CommonAlign from '../../../components/MyGoal/CommonAlign';
 
 // Error with get localStorage item
-
 describe('<CommonAlign />', () => {
-	const props = { isAlign: false, listAlignOkrResult: {} };
-
-	let mockStorage = {};
-
-	module.exports = window.localStorage = {
-		setItem: (key, val) => Object.assign(mockStorage, { [key]: val }),
-		getItem: (key) => mockStorage[key],
-	};
-
+	const props = { isAlign: false, listAlignOkrResult: {}, getPreviousCycleDetails: {} };
+	afterEach(cleanup);
 	const component = mount(<CommonAlign {...props} />);
 
 	it('renders', () => {
