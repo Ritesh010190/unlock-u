@@ -2,6 +2,8 @@ import React from 'react';
 import { mount } from 'enzyme';
 import CommonAlign from '../../../components/MyGoal/CommonAlign';
 
+// Error with get localStorage item
+
 describe('<CommonAlign />', () => {
 	const props = { isAlign: false, listAlignOkrResult: {} };
 
