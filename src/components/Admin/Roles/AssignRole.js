@@ -17,7 +17,7 @@ export const AssignRole = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 	const staticData = {
 		roleId: roleDetail.roleId,
-		assignUsers: [], 
+		assignUsers: [],
 		selectedUser: [],
 	};
 
@@ -59,11 +59,11 @@ export const AssignRole = (props) => {
 		setIsFormSubmit(false);
 		setFormData({
 			roleId: roleDetail.roleId,
-			assignUsers: [], 
+			assignUsers: [],
 			selectedUser: [],
 		});
 	};
-	
+
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -73,14 +73,15 @@ export const AssignRole = (props) => {
 	};
 
 	const onSelectedUser = (selected) => {
-		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		const isExist =
+			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => {
 				return {
 					employeeCode: item.employeeCode,
 					employeeId: item.employeeId,
-				}
+				};
 			});
 
 			setFormData(() => ({
@@ -98,7 +99,7 @@ export const AssignRole = (props) => {
 		setFormData({
 			...formData,
 			selectedUser: user,
-			assignUsers: userIds
+			assignUsers: userIds,
 		});
 	};
 
@@ -108,7 +109,7 @@ export const AssignRole = (props) => {
 		}
 		return true;
 	};
-	
+
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
 		return data;
@@ -152,11 +153,11 @@ export const AssignRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
-											{isFormSubmit && formData.assignUsers.length === 0 &&
-												<span style={{ color: '#f44336'}}>Select Users</span>
-											}
+											{isFormSubmit && formData.assignUsers.length === 0 && (
+												<span style={{ color: '#f44336' }}>Select Users</span>
+											)}
 										</FormControl>
-										
+
 										<div className='okr-form-action'>
 											<Button
 												disabled={props.assignRolesStatus === 'pending'}
@@ -175,8 +176,10 @@ export const AssignRole = (props) => {
 												{'Save & Exit'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>

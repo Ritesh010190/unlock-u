@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 import HC_more from 'highcharts/highcharts-more';
-import { getStatusAxis } from './OKRChart';
-import { getOkrProgressDetails, getUserName, getFullName } from '../../../config/utils';
+import { getUserName, getFullName } from '../../../config/utils';
 
 HC_more(Highcharts);
 

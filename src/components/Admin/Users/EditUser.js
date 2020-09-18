@@ -1,6 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect } from 'react';
-import { Drawer, IconButton, Typography, FormControl, TextField, InputLabel, Button, Select, MenuItem } from '@material-ui/core';
+import {
+	Drawer,
+	IconButton,
+	Typography,
+	FormControl,
+	TextField,
+	InputLabel,
+	Button,
+	Select,
+	MenuItem,
+} from '@material-ui/core';
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
@@ -8,11 +18,19 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
-import Autocomplete from "@material-ui/lab/Autocomplete";
+import Autocomplete from '@material-ui/lab/Autocomplete';
 
 export const EditUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { editUsersStatus, editUsersError, handleDrawerClose, updateStatus, organizationList, roleList, userDetail } = props;
+	const {
+		editUsersStatus,
+		editUsersError,
+		handleDrawerClose,
+		updateStatus,
+		organizationList,
+		roleList,
+		userDetail,
+	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -27,7 +45,7 @@ export const EditUser = (props) => {
 		roleId: userDetail.roleId,
 		organizationId: userDetail.organisationId,
 		reportingTo: userDetail.reportingTo,
-		selectedUser: []
+		selectedUser: [],
 	};
 
 	const onSelectedUser = (selected) => {
@@ -40,7 +58,7 @@ export const EditUser = (props) => {
 
 	const [formData, setFormData] = useState(userData);
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(formData) !== JSON.stringify(userData)) {
+		if (JSON.stringify(formData) !== JSON.stringify(userData) && !checkForUpdate()) {
 			setModalOpen(true);
 		} else {
 			handleDrawerClose('', 'cancel');
@@ -92,8 +110,15 @@ export const EditUser = (props) => {
 	const resetData = () => {
 		setIsFormSubmit(false);
 		setFormData({
-			employeeId: 0, firstName: "", lastName: "", employeeCode: "", emailId: "",
-			designation: "", roleId: 0, organizationId: 0, reportingTo: 0,
+			employeeId: 0,
+			firstName: '',
+			lastName: '',
+			employeeCode: '',
+			emailId: '',
+			designation: '',
+			roleId: 0,
+			organizationId: 0,
+			reportingTo: 0,
 		});
 	};
 
@@ -140,6 +165,28 @@ export const EditUser = (props) => {
 		if (name === 'designation') {
 			props.fetchDesignation(e);
 		}
+	};
+
+	const checkForUpdate = () => {
+		const { firstName, lastName, employeeCode, emailId, designation, roleId, organizationId, reportingTo } = userData;
+		if (firstName !== formData.firstName) {
+			return false;
+		} else if (lastName !== formData.lastName) {
+			return false;
+		} else if (employeeCode !== formData.employeeCode) {
+			return false;
+		} else if (designation !== formData.designation) {
+			return false;
+		} else if (roleId !== formData.roleId) {
+			return false;
+		} else if (emailId !== formData.emailId) {
+			return false;
+		} else if (organizationId !== formData.organizationId) {
+			return false;
+		} else if (reportingTo !== formData.reportingTo) {
+			return false;
+		}
+		return true;
 	};
 
 	return (
@@ -222,7 +269,13 @@ export const EditUser = (props) => {
 												value={formData.emailId}
 												onChange={(e) => handleChange(e, 'emailId')}
 												error={isFormSubmit && formData.emailId === ''}
-												helperText={(isFormSubmit && !isValidEmail(formData.emailId)) ? 'Email Id is not valid' : (isFormSubmit && formData.emailId === '') ? 'Please enter Email Id' : ''}
+												helperText={
+													isFormSubmit && !isValidEmail(formData.emailId)
+														? 'Email Id is not valid'
+														: isFormSubmit && formData.emailId === ''
+														? 'Please enter Email Id'
+														: ''
+												}
 											/>
 										</div>
 
@@ -233,18 +286,19 @@ export const EditUser = (props) => {
 												freeSolo
 												disableClearable
 												onChange={(event, newValue) => {
-													setFormData({ ...formData, ['designation']: newValue });
+													setFormData({ ...formData, designation: newValue });
 												}}
 												options={props.designationList.map((option) => option)}
 												renderInput={(params) => (
-												<TextField 
-													{...params} label="Designation" 
-													margin="normal"
-													onChange={(e) => handleChange(e, 'designation')}
-												/>
+													<TextField
+														{...params}
+														label='Designation'
+														margin='normal'
+														onChange={(e) => handleChange(e, 'designation')}
+													/>
 												)}
 											/>
-											<FormControl className="users-fields-col2 role-name">
+											<FormControl className='users-fields-col2 role-name'>
 												<InputLabel required>Role</InputLabel>
 												<Select
 													required
@@ -255,17 +309,15 @@ export const EditUser = (props) => {
 														id: 'role-name',
 													}}
 												>
-													{
-														roleList.map((role) => (
-															<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
-														))
-													}
+													{roleList.map((role) => (
+														<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
+													))}
 												</Select>
 											</FormControl>
 										</div>
 
 										<div className='users-fields'>
-											<FormControl className="users-fields-col2 role-name">
+											<FormControl className='users-fields-col2 role-name'>
 												<InputLabel>Organization</InputLabel>
 												<Select
 													required
@@ -278,28 +330,29 @@ export const EditUser = (props) => {
 														id: 'organization-name',
 													}}
 												>
-													{
-														organizationList.map((org) => (
-															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
-														))
-													}
+													{organizationList.map((org) => (
+														<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+													))}
 												</Select>
 											</FormControl>
 										</div>
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
-												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>Reporting To</InputLabel>
+												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+													Reporting To
+												</InputLabel>
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}
 													{...props}
 													module='feedback'
-													defaultValue={formData.reportingTo} />
+													defaultValue={formData.reportingTo}
+												/>
 											</FormControl>
 										</div>
 
 										<div className='okr-form-action'>
 											<Button
-												disabled={props.editUsersStatus === 'pending'}
+												disabled={props.editUsersStatus === 'pending' || checkForUpdate()}
 												className='submitBtn btn1'
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
@@ -310,8 +363,10 @@ export const EditUser = (props) => {
 												{'Cancel'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>
