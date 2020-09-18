@@ -7,6 +7,13 @@ import CommonAlign from '../../../components/MyGoal/CommonAlign';
 describe('<CommonAlign />', () => {
 	const props = { isAlign: false, listAlignOkrResult: {} };
 
+	let mockStorage = {};
+
+	module.exports = window.localStorage = {
+		setItem: (key, val) => Object.assign(mockStorage, { [key]: val }),
+		getItem: (key) => mockStorage[key],
+	};
+
 	const component = mount(<CommonAlign {...props} />);
 
 	it('renders', () => {
