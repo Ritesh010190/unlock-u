@@ -136,9 +136,10 @@ const ChartContainer = forwardRef(
 				}
 			} else {
 				let scale = 1;
-				if (getLocalStorageItem('scale')) {
-					scale = parseFloat(getLocalStorageItem('scale'));
+				if (getLocalStorageItem('alignment_scale')) {
+					scale = parseFloat(getLocalStorageItem('alignment_scale'));
 				}
+
 				if (transform.indexOf('3d') === -1) {
 					setTransform('matrix(' + scale + ',0,0,' + scale + ',' + newX + ',' + newY + ')');
 				} else {
@@ -206,7 +207,7 @@ const ChartContainer = forwardRef(
 
 		const zoomHandler = (e) => {
 			let newScale = 1 + (e.deltaY > 0 ? -0.2 : 0.2);
-			setLocalStorageItem('scale', newScale);
+			// setLocalStorageItem('scale', newScale);
 			updateChartScale(newScale);
 		};
 

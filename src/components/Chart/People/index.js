@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, forwardRef, useImperativeHandle, Fragment } from 'react';
 import PropTypes from 'prop-types';
-import LineTo from 'react-lineto';
+import LineTo, { SteppedLineTo } from 'react-lineto';
 import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
 
@@ -9,6 +9,7 @@ import { createUUID } from '../../../config/utils';
 
 import './style.scss';
 import PeopleMenu from '../../People/PeopleMenu';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 const propTypes = {
 	datasource: PropTypes.array.isRequired,
@@ -141,20 +142,31 @@ const ChartContainer = forwardRef(
 			}
 			if (transform === '') {
 				if (transform.indexOf('3d') === -1) {
-					setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+					const ele = document.querySelector('.myChart');
+					if (ele) {
+						const elemTransform = ele.style.transform;
+						if (elemTransform) {
+							setTransform(elemTransform);
+						} else {
+							setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+						}
+					} else {
+						setTransform('matrix(1,0,0,1,' + newX + ',' + newY + ')');
+					}
 				} else {
 					setTransform('matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
 				}
 			} else {
-				let matrix = transform.split(',');
-				if (transform.indexOf('3d') === -1) {
-					matrix[4] = newX;
-					matrix[5] = newY + ')';
-				} else {
-					matrix[12] = newX;
-					matrix[13] = newY;
+				let scale = 1;
+				if (getLocalStorageItem('people_scale')) {
+					scale = parseFloat(getLocalStorageItem('people_scale'));
 				}
-				setTransform(matrix.join(','));
+
+				if (transform.indexOf('3d') === -1) {
+					setTransform('matrix(' + scale + ',0,0,' + scale + ',' + newX + ',' + newY + ')');
+				} else {
+					setTransform('matrix3d(' + scale + ',0,0,0,0,' + scale + ',0,0,0,0,1,0,' + newX + ', ' + newY + ',0,1)');
+				}
 			}
 		};
 
@@ -340,7 +352,7 @@ const ChartContainer = forwardRef(
 					onClick={clickChartHandler}
 				>
 					{ds.parent && ds.parent.length > 0 && (
-						<ul className={'parent'}>
+						<ul className={'parent-div'}>
 							{ds.parent.map((node) => (
 								<Fragment>
 									<ChartNode
@@ -356,15 +368,6 @@ const ChartContainer = forwardRef(
 										onClickNode={onClickNode}
 										updateChart={updateChart}
 										handleToggle={handleToggle}
-									/>
-									{/* <LineTo from={'child_2' + ds.employeeId} to={'parent_1' + node.employeeId} /> */}
-									<LineTo
-										from={'child_2' + ds.employeeId}
-										to={'parent_1' + node.employeeId}
-										delay={true}
-										zIndex={1}
-										borderWidth={2}
-										borderColor={'#3fa9fff2'}
 									/>
 								</Fragment>
 							))}

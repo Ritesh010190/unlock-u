@@ -101,7 +101,8 @@ input::-webkit-input-placeholder {
 .default-dialog {
     z-index: 9991 !important;
     .MuiDialog-paper {
-        padding: 1.5em 6em;
+        padding: 1.5em 4em;
+        // padding: 1.5em 6em;
         max-width: 432px;
         .MuiDialogContent-root {
             padding: 0;
@@ -1274,3 +1275,23 @@ body {
         display:inline-block;
     }          
 }
+
+/** Global Fit to Screen CSS **/
+.fit-screen-action {
+    @include flex;
+    justify-content: flex-end;
+    padding: 0 3%;
+
+    button {
+      min-width: auto;
+      max-width: 32px;
+      width: 32px;
+      height: 32px;
+      background: $backgroundColor1;
+      border-radius: 100%;
+      border: 1px solid $color2Light4;
+      display: flex;
+      align-items: center;
+      margin-left: 0.75em;
+    }
+  }
