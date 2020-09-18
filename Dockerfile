@@ -16,6 +16,8 @@ RUN npm install
 
 COPY . /app
 
+RUN npm run coverage
+
 RUN npm run build
 
 FROM nginx:1.16.0-alpine
