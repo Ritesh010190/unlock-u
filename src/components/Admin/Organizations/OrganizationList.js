@@ -210,15 +210,18 @@ export default function OrganizationList(props) {
 						},
 					}}
 					orientation={'vertical'}
+					nodeSvgShape={{
+						shape: 'none',
+					}}
 				/>
 			) : (
 				/** <OrganizationChart
-						handleDeleteOrganization={handleDeleteOrganization}
-						dataSource={orgData}
-						closeSlider={props.closeDrawer}
-						openDrawer={props.openDrawer}
-						isSearch={isSearch}
-					/>**/
+							handleDeleteOrganization={handleDeleteOrganization}
+							dataSource={orgData}
+							closeSlider={props.closeDrawer}
+							openDrawer={props.openDrawer}
+							isSearch={isSearch}
+						/>**/
 
 				!loaderStatus &&
 				dataFound && (
