@@ -224,7 +224,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
 						>
-							{`${goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+							{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 						</Button>
 						{addKey.type !== 'assignOkr' && (
 							<Typography variant='body2'>
@@ -236,6 +236,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 						<List>
 							{addKey.type !== 'editKey' &&
 								addKey.type !== 'assignKr' &&
+								goal.myGoalsDetails &&
 								goal.myGoalsDetails.map((item) => (
 									<ListItem key={`${item.keyId}_${createUUID()}`}>
 										<Typography>{item.keyDescription}</Typography>
