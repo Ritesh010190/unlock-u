@@ -153,15 +153,17 @@ export default function TenureNavigation(props) {
 		let updatedDetail = [];
 		setYearAndQuarter(data);
 		data.cycleDetails.forEach((item) => {
-			item.quarterDetails.forEach((q, idx) => {
-				const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
-				const navId = getLocalStorageItem('navigationId');
-				json.active = navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
-				json.label = `${q.symbol} ${item.year}`;
-				json.id = `${idx + 1}${item.year}`;
-				json.organisationCycleId = q.organisationCycleId;
-				updatedDetail = [...updatedDetail, json];
-			});
+			if (item.quarterDetails && item.quarterDetails.length > 0) {
+				item.quarterDetails.reverse().forEach((q, idx) => {
+					const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
+					const navId = getLocalStorageItem('navigationId');
+					json.active = navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
+					json.label = `${q.symbol} ${item.year}`;
+					json.id = `${idx + 1}${item.year}`;
+					json.organisationCycleId = q.organisationCycleId;
+					updatedDetail = [...updatedDetail, json];
+				});
+			}
 		});
 		setStepper(updatedDetail);
 	};
