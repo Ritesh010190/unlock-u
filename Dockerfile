@@ -14,9 +14,9 @@ COPY package.json .
 
 RUN npm install
 
-RUN npm run coverage
-
 COPY . /app
+
+RUN npm run coverage
 
 RUN npm run build
 
