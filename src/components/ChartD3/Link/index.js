@@ -41,7 +41,11 @@ export default class Link extends React.PureComponent {
 	}
 
 	drawDiagonalPath(linkData, orientation) {
-		const diagonal = svg.diagonal().projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x, d.y]));
+		console.log(linkData);
+
+		const diagonal = svg
+			.diagonal()
+			.projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x + 145, d.y + 290]));
 		return diagonal(linkData);
 	}
 
@@ -75,7 +79,6 @@ export default class Link extends React.PureComponent {
 
 	drawPath() {
 		const { linkData, orientation, pathFunc } = this.props;
-
 		if (typeof pathFunc === 'function') {
 			return pathFunc(linkData, orientation);
 		}
