@@ -44,7 +44,6 @@ class Tree extends React.Component {
 			derivedState = derivedState || {};
 			derivedState.d3 = d3;
 		}
-		console.log(d3, '-->', nextProps, derivedState);
 
 		return derivedState;
 	}
@@ -466,7 +465,6 @@ class Tree extends React.Component {
 
 	render() {
 		const { nodes, links } = this.generateTree();
-		console.log(nodes);
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const {
 			nodeSvgShape,

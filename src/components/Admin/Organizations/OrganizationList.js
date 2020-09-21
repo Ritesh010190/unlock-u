@@ -206,12 +206,24 @@ export default function OrganizationList(props) {
 					nodeLabelComponent={{
 						render: <NodeLabel className='myLabelComponentInSvg' />,
 						foreignObjectWrapper: {
-							y: 24,
+							y: -290,
+							height: 290,
+							width: 290,
+							x: -100,
 						},
 					}}
+					separation={{ siblings: 2 }}
 					orientation={'vertical'}
 					nodeSvgShape={{
 						shape: 'none',
+					}}
+					translate={{ x: 500, y: 100 }}
+					nodeSize={{ x: 290, y: 500 }}
+					styles={{
+						links: {
+							stroke: 'blue',
+							strokeWidth: 3,
+						},
 					}}
 				/>
 			) : (

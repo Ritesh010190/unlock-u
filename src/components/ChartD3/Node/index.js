@@ -43,7 +43,10 @@ export default class Node extends React.Component {
 		return orientation === 'horizontal' ? `translate(${y},${x})` : `translate(${x},${y})`;
 	}
 
-	applyTransform(transform, transitionDuration, opacity = 1, done = () => {}) {
+	applyTransform(nodeData, transform, transitionDuration, opacity = 1, done = () => {}) {
+		if (nodeData.name === 'parent') {
+			opacity = 0;
+		}
 		if (transitionDuration === 0) {
 			select(this.node).attr('transform', transform).style('opacity', opacity);
 			done();
@@ -61,7 +64,7 @@ export default class Node extends React.Component {
 		const { nodeData, orientation, transitionDuration } = this.props;
 		const transform = this.setTransform(nodeData, orientation);
 
-		this.applyTransform(transform, transitionDuration);
+		this.applyTransform(nodeData, transform, transitionDuration);
 	}
 
 	renderNodeElement = (nodeStyle) => {
@@ -100,7 +103,6 @@ export default class Node extends React.Component {
 	render() {
 		const { nodeData, nodeSize, nodeLabelComponent, allowForeignObjects, styles } = this.props;
 		const nodeStyle = nodeData._children ? { ...styles.node } : { ...styles.leafNode };
-		console.log(nodeData);
 		return (
 			<g
 				id={nodeData.id}
@@ -113,11 +115,12 @@ export default class Node extends React.Component {
 				onClick={this.handleOnClick}
 				onMouseOver={this.handleOnMouseOver}
 				onMouseOut={this.handleOnMouseOut}
+				opacity={nodeData.name === 'parent' ? 0 : 1}
 			>
 				{this.renderNodeElement(nodeStyle)}
 
 				{allowForeignObjects && nodeLabelComponent ? (
-					<ForeignObjectElement nodeData={nodeData} nodeSize={nodeSize} {...nodeLabelComponent} />
+					<ForeignObjectElement textAnchor='end' nodeData={nodeData} nodeSize={nodeSize} {...nodeLabelComponent} />
 				) : (
 					<SvgTextElement {...this.props} nodeStyle={nodeStyle} />
 				)}
