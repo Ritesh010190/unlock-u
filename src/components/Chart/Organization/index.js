@@ -5,7 +5,7 @@ import JSONDigger from 'json-digger';
 import html2canvas from 'html2canvas';
 import ChartNode from './Node';
 import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
-import '../style.scss';
+// import './style.css';
 
 const propTypes = {
 	datasource: PropTypes.object.isRequired,
@@ -300,7 +300,7 @@ const ChartContainer = forwardRef(
 		return (
 			<div
 				ref={container}
-				className={'main-chart-container ' + containerClass}
+				className={'orgchart-container ' + containerClass}
 				onWheel={zoom ? zoomHandler : undefined}
 				onMouseUp={pan && panning ? panEndHandler : undefined}
 				onMouseDown={pan ? panStartHandler : undefined}

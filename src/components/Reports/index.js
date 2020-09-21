@@ -65,13 +65,9 @@ const Reports = (props) => {
 					setChartData(response);
 				}
 			});
-<<<<<<< HEAD
-		} catch (e) { }
-=======
 		} catch (e) {
 			showLoader(false);
 		}
->>>>>>> 3cb85d7856f68ea1a4435f3371384932666a479a
 	};
 
 	const handleClick = (event) => {
