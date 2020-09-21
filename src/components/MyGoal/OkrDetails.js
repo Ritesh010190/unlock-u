@@ -24,15 +24,16 @@ export default function OkrDetails(props) {
 						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 						onClick={(e) => handleChange(e)}
 					>
-						{`${props.okr.okrDetailsList.length} Keys Result(s)`} <RightToggleArrow />
+						{`${props.okr.okrDetailsList && props.okr.okrDetailsList.length} Keys Result(s)`} <RightToggleArrow />
 					</Button>
 					<Collapse in={checked}>
 						<List>
-							{props.okr.okrDetailsList.map((item) => (
-								<ListItem key={`krDesc${item.keyId}`}>
-									<ListItemText primary={item.keyDesc} />
-								</ListItem>
-							))}
+							{props.okr.okrDetailsList &&
+								props.okr.okrDetailsList.map((item) => (
+									<ListItem key={`krDesc${item.keyId}`}>
+										<ListItemText primary={item.keyDesc} />
+									</ListItem>
+								))}
 						</List>
 					</Collapse>
 				</Fragment>

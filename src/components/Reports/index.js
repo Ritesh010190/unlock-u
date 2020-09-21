@@ -1,4 +1,4 @@
-import React, { Fragment, useState, useEffect } from 'react';
+import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles } from '@material-ui/core';
 import Header from './Header';
 import OkrProgressChart from './OkrProgressChart/index';
@@ -21,7 +21,7 @@ const useStyle = makeStyles((theme) => ({
 }));
 
 const Reports = (props) => {
-	const { getAvgOkrReport, getMostWeeklyKrReport, getWeeklyKrGrowthReport } = props;
+	const { showLoader, getAvgOkrReport, getMostWeeklyKrReport, getWeeklyKrGrowthReport, getLeastRiskOkrReport } = props;
 	const classes = useStyle();
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [isFullScreen, setIsFullScreen] = useState(false);
@@ -30,17 +30,31 @@ const Reports = (props) => {
 	const [chartData, setChartData] = useState([]);
 	const [weeklyKrKey, setWeeklyKrKey] = useState(0);
 	const [showAllKR, setShowAllKR] = useState(false);
+	const [okrDetail, setOkrDetail] = useState([]);
+	const chartOneRef = useRef();
+	const chartTwoRef = useRef();
+	const chartThreeRef = useRef();
+	const chartFourRef = useRef();
 
 	const getAllKRCount = (chartData) =>
 		chartData.length > 0 &&
 		chartData.filter((data) => data.value.config.url.includes('KrUpdateGrowthCycle'))[0].value.data.entity.week2.length;
 
 	useEffect(() => {
+		showLoader(true);
 		callApis();
 	}, []);
 
 	const callApis = () => {
 		try {
+			const data = getUserDetails('bubble');
+			getLeastRiskOkrReport(data).then((response) => {
+				showLoader(false);
+				if (response.data && response.data.entity) {
+					setOkrDetail(response.data.entity);
+				}
+			});
+
 			Promise.allSettled([
 				getAvgOkrReport(getUserDetails()),
 				getMostWeeklyKrReport(getUserDetails()),
@@ -51,7 +65,9 @@ const Reports = (props) => {
 					setChartData(response);
 				}
 			});
-		} catch (e) {}
+		} catch (e) {
+			showLoader(false);
+		}
 	};
 
 	const handleClick = (event) => {
@@ -86,6 +102,19 @@ const Reports = (props) => {
 		setWeeklyKrKey(index);
 	};
 	const clickExitFullScreenHandle = () => {
+		if (chartIndex === 2) {
+			if (chartTwoRef.current) {
+				chartTwoRef.current.scrollIntoView();
+			}
+		} else if (chartIndex === 3) {
+			if (chartThreeRef.current) {
+				chartThreeRef.current.scrollIntoView();
+			}
+		} else if (chartIndex === 4) {
+			if (chartFourRef.current) {
+				chartFourRef.current.scrollIntoView();
+			}
+		}
 		setIsFullScreen(false);
 		setChartIndex(0);
 		setWeeklyKrKey(-1);
@@ -93,29 +122,33 @@ const Reports = (props) => {
 
 	return (
 		<Fragment>
-			{!isFullScreen && chartIndex === 0 ? <Header /> : ''}
+			<Box>
+				<Header />
+			</Box>
 			<div className='inner-wrapper' id='custom-scroll'>
 				<div className='reports-graph-container'>
-					<Box>
-						<Box className='graph-full-container'>
-							<Box className='graph-title' display='flex' justifyContent='space-between'>
-								<Typography variant='h4'>Most/Lease OKRs at Risk</Typography>
+					{!isFullScreen && (
+						<Box>
+							<Box className='graph-full-container'>
+								<Box className='graph-title' display='flex' justifyContent='space-between'>
+									<Typography variant='h4'>OKRs to focus</Typography>
+								</Box>
+								<OKRChart ref={chartOneRef} okrDetail={okrDetail} getUserDetails={getUserDetails} {...props} />
 							</Box>
-							<OKRChart getUserDetails={getUserDetails} {...props} />
 						</Box>
-					</Box>
+					)}
 					<Box display='flex' justifyContent='space-between'>
 						<Box
 							className={
 								isFullScreen && chartIndex === 2
 									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 2
-									? classes.hideDisplay
-									: 'graph-container'
+										? classes.hideDisplay
+										: 'graph-container'
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>Average OKR Score</Typography>
+								<Typography variant='h4'>Team Performance</Typography>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -127,21 +160,23 @@ const Reports = (props) => {
 											<ReCenterIcon />
 										</IconButton>
 									) : (
-										<IconButton
-											className='fit-to-screen-icon'
-											onClick={(event) => clickFullScreenHandle(event, 2, 'OKRScore')}
-										>
-											<FullScreenIcon />
-										</IconButton>
-									)}
+											<IconButton
+												className='fit-to-screen-icon'
+												onClick={(event) => clickFullScreenHandle(event, 2, 'OKRScore')}
+											>
+												<FullScreenIcon />
+											</IconButton>
+										)}
 								</Box>
-								<OkrProgressChart
-									key={chartIndex}
-									{...props}
-									getAvgOkrReport={getAvgOkrReport}
-									getUserDetails={getUserDetails}
-									chartData={chartData && chartData.length > 0 ? chartData[0] : []}
-								/>
+								<Box ref={chartTwoRef}>
+									<OkrProgressChart
+										key={chartIndex}
+										{...props}
+										getAvgOkrReport={getAvgOkrReport}
+										getUserDetails={getUserDetails}
+										chartData={chartData && chartData.length > 0 ? chartData[0] : []}
+									/>
+								</Box>
 								<Box className='min-threshold-content' display='flex' justifyContent='center'>
 									<Typography variant='body2'>Minimum Organizational Threshold</Typography>
 									<Typography variant='body2' className='avg-org-txt' style={{ color: '#BF3002 ' }}>
@@ -155,12 +190,12 @@ const Reports = (props) => {
 								isFullScreen && chartIndex === 3
 									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 3
-									? classes.hideDisplay
-									: 'graph-container'
+										? classes.hideDisplay
+										: 'graph-container'
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>Most Weekly KR Updates</Typography>
+								<Typography variant='h4'>KRs with most activity this week</Typography>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -172,25 +207,27 @@ const Reports = (props) => {
 											<ReCenterIcon />
 										</IconButton>
 									) : (
-										<IconButton
-											className='fit-to-screen-icon'
-											onClick={(event) => clickFullScreenHandle(event, 3, 'KRUpdate')}
-										>
-											<FullScreenIcon />
-										</IconButton>
-									)}
+											<IconButton
+												className='fit-to-screen-icon'
+												onClick={(event) => clickFullScreenHandle(event, 3, 'KRUpdate')}
+											>
+												<FullScreenIcon />
+											</IconButton>
+										)}
 								</Box>
-								<WeeklyKRChart
-									key={chartIndex}
-									{...props}
-									getMostWeeklyKrReport={getMostWeeklyKrReport}
-									getUserDetails={getUserDetails}
-									chartData={chartData && chartData.length > 0 ? chartData[1] : []}
-								/>
-								<Box display='flex' justifyContent='center'>
-									<Typography variant='body2' style={{ color: '#292929' }}>
-										Top 6 KR with most updates in a week
-									</Typography>
+								<Box ref={chartThreeRef}>
+									<WeeklyKRChart
+										key={chartIndex}
+										{...props}
+										getMostWeeklyKrReport={getMostWeeklyKrReport}
+										getUserDetails={getUserDetails}
+										chartData={chartData && chartData.length > 0 ? chartData[1] : []}
+									/>
+									<Box display='flex' justifyContent='center'>
+										<Typography variant='body2' style={{ color: '#292929' }}>
+											Top 6 KR with most updates in a week
+										</Typography>
+									</Box>
 								</Box>
 							</Box>
 						</Box>
@@ -201,12 +238,12 @@ const Reports = (props) => {
 								isFullScreen && chartIndex === 4
 									? 'graph-full-container'
 									: isFullScreen && chartIndex !== 4
-									? classes.hideDisplay
-									: 'graph-container graph-full-container'
+										? classes.hideDisplay
+										: 'graph-container graph-full-container'
 							}
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
-								<Typography variant='h4'>Most Weekly KR Update Growth Cycle</Typography>
+								<Typography variant='h4'>OKR Weekly Progression</Typography>
 								<Button
 									aria-controls='simple-menu'
 									aria-haspopup='true'
@@ -235,7 +272,7 @@ const Reports = (props) => {
 									</MenuItem>
 								</Menu>
 							</Box>
-							<Box className='graph-chart'>
+							<Box className='graph-chart' ref={chartFourRef}>
 								<Box className='graph-actions'>
 									{isFullScreen && chartIndex === 4 ? (
 										<IconButton
@@ -245,62 +282,25 @@ const Reports = (props) => {
 											<ReCenterIcon />
 										</IconButton>
 									) : (
-										<IconButton
-											className='fit-to-screen-icon'
-											onClick={(event) => clickFullScreenHandle(event, 4, 'MostKRUpdate')}
-										>
-											<FullScreenIcon />
-										</IconButton>
-									)}
-								</Box>
-								<WeeklyKRGrowthChart
-									key={weeklyKrKey}
-									{...props}
-									getUserDetails={getUserDetails}
-									KRWeek={KRWeek}
-									chartData={chartData && chartData.length > 0 ? chartData[2] : []}
-								/>
-							</Box>
-						</Box>
-						{/** <Box
-							className={
-								isFullScreen && chartIndex === 5
-									? 'graph-full-container'
-									: isFullScreen && chartIndex !== 5
-										? classes.hideDisplay
-										: 'graph-container'
-							}
-						>
-							<Box className='graph-title'>
-								<Typography variant='h4'>
-									Most Feedback
-								</Typography>
-							</Box>
-							<Box className='graph-chart'>
-								<Box className='graph-actions'>
-									{isFullScreen && chartIndex === 5 ? (
-										<IconButton
-											className='fit-to-screen-icon'
-											onClick={(event) => clickExitFullScreenHandle(event, 5, 'Feedback')}
-										>
-											<ReCenterIcon />
-										</IconButton>
-									) : (
 											<IconButton
 												className='fit-to-screen-icon'
-												onClick={(event) => clickFullScreenHandle(event, 5, 'Feedback')}
+												onClick={(event) => clickFullScreenHandle(event, 4, 'MostKRUpdate')}
 											>
 												<FullScreenIcon />
 											</IconButton>
 										)}
 								</Box>
-								<FeedbackChart
-									key={chartIndex}
-									{...props}
-									chartData={chartData && chartData.length > 0 ? chartData[3] : []}
-								/>
+								<Box>
+									<WeeklyKRGrowthChart
+										key={weeklyKrKey}
+										{...props}
+										getUserDetails={getUserDetails}
+										KRWeek={KRWeek}
+										chartData={chartData && chartData.length > 0 ? chartData[2] : []}
+									/>
+								</Box>
 							</Box>
-						</Box> **/}
+						</Box>
 					</Box>
 				</div>
 			</div>

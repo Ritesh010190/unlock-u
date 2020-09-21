@@ -149,6 +149,7 @@
                 }
                 .add-kr-btn{
                     padding-left:4em;
+                    margin-top: 1.5em;
                     button{
                         margin-right:0.5em;
                     }
@@ -283,7 +284,7 @@
         padding:0;
         display:block;
         &.import-okr-col1{
-            width:72%;
+            width:68%;
             @include flex;
             align-items: flex-start;
             label{
@@ -344,7 +345,7 @@
             }
             li{
                 &.import-okr-col1{
-                    width:85%;
+                    width:80%;
                 }
                 &.import-okr-col2{
                     width:15%;
