@@ -30,6 +30,7 @@ export const EditUser = (props) => {
 		organizationList,
 		roleList,
 		userDetail,
+		designationList,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -288,7 +289,7 @@ export const EditUser = (props) => {
 												onChange={(event, newValue) => {
 													setFormData({ ...formData, designation: newValue });
 												}}
-												options={props.designationList.map((option) => option)}
+												options={designationList.map((option) => option)}
 												renderInput={(params) => (
 													<TextField
 														{...params}
