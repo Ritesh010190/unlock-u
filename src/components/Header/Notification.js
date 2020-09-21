@@ -311,7 +311,7 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-										<ListItem>
+										<ListItem className='no-notification'>
 											<ListItemText>
 												<Typography component='p'>{'No New Notification'}</Typography>
 											</ListItemText>
