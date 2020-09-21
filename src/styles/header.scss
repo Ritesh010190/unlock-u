@@ -481,3 +481,9 @@ body{
       }
     }
   }
+  .no-notification {
+    &:hover {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+  }
