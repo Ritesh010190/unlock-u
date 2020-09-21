@@ -89,7 +89,6 @@ const MyNode = ({
 						/>
 					</div>
 				}
-				title={!nodeData.isPrivate && type === 'okr' ? 'Organizational' : ''}
 				titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
 			/>
 			<CardContent>
@@ -105,10 +104,10 @@ const MyNode = ({
 								<Typography>{nodeData.objectiveName}</Typography>
 							</Tooltip>
 						) : (
-							<Tooltip title={nodeData.keyDescription.length > 50 ? nodeData.keyDescription : ''} arrow>
-								<Typography>{nodeData.keyDescription}</Typography>
-							</Tooltip>
-						)}
+								<Tooltip title={nodeData.keyDescription.length > 50 ? nodeData.keyDescription : ''} arrow>
+									<Typography>{nodeData.keyDescription}</Typography>
+								</Tooltip>
+							)}
 					</Box>
 				</div>
 				<div className='alignment-details'>
@@ -119,13 +118,13 @@ const MyNode = ({
 									<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
 								</div>
 							) : (
-								nodeData.contributors &&
-								nodeData.contributors.length > 0 && (
-									<div className='contributors'>
-										<Contributors type='key' contributors={nodeData.contributors} okr={okr} />
-									</div>
-								)
-							)}
+									nodeData.contributors &&
+									nodeData.contributors.length > 0 && (
+										<div className='contributors'>
+											<Contributors type='key' contributors={nodeData.contributors} okr={okr} />
+										</div>
+									)
+								)}
 
 							{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 								!currentUserObjective &&
@@ -140,16 +139,16 @@ const MyNode = ({
 										</IconButton>
 									</Fragment>
 								) : (
-									<Fragment>
-										<IconButton
-											size='small'
-											className='add-btn2'
-											onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
-										>
-											<AddIcon />
-										</IconButton>
-									</Fragment>
-								))}
+										<Fragment>
+											<IconButton
+												size='small'
+												className='add-btn2'
+												onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
+											>
+												<AddIcon />
+											</IconButton>
+										</Fragment>
+									))}
 						</Fragment>
 					)}
 					<div className='cycle-info'>
@@ -172,19 +171,19 @@ const MyNode = ({
 							{...props}
 						/>
 					) : (
-						<OkrProgress
-							type={type}
-							id={nodeData.goalKeyId}
-							goalKeyId={nodeData.goalKeyId}
-							okr={okr}
-							value={nodeData.score}
-							dueDate={nodeData.dueDate}
-							updateObjectiveSlider={updateObjectiveSlider}
-							listOkrStatusResult={props.listOkrStatusResult}
-							currentUser={currentUserObjective}
-							{...props}
-						/>
-					)}
+							<OkrProgress
+								type={type}
+								id={nodeData.goalKeyId}
+								goalKeyId={nodeData.goalKeyId}
+								okr={okr}
+								value={nodeData.score}
+								dueDate={nodeData.dueDate}
+								updateObjectiveSlider={updateObjectiveSlider}
+								listOkrStatusResult={props.listOkrStatusResult}
+								currentUser={currentUserObjective}
+								{...props}
+							/>
+						)}
 				</div>
 			</CardContent>
 			{type !== 'kr' && (
