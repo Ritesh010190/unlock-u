@@ -1,12 +1,15 @@
 import React from 'react';
 import { mount } from 'enzyme';
+import { cleanup } from '@testing-library/react';
 import { ImportObjective } from '../../../components/MyGoal/ImportObjective';
 
-// Error with get localStorage item
-
 describe('<ImportObjective />', () => {
-	const props = {};
-
+	const props = {
+		isAlign: false,
+		listAlignOkrResult: {},
+		getPreviousCycleDetails: jest.fn().mockImplementation(() => Promise.resolve({})),
+	};
+	afterEach(cleanup);
 	const component = mount(<ImportObjective {...props} />);
 
 	it('renders', () => {

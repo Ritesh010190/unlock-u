@@ -3,7 +3,6 @@ import { mount } from 'enzyme';
 import { cleanup } from '@testing-library/react';
 import CommonAlign from '../../../components/MyGoal/CommonAlign';
 
-// Error with get localStorage item
 describe('<CommonAlign />', () => {
 	const props = {
 		isAlign: false,
