@@ -1,7 +1,7 @@
 import React, { useState, useRef, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import LineTo from 'react-lineto';
-import './ChartNode.scss';
+// import './ChartNode.scss';
 
 const propTypes = {
 	datasource: PropTypes.object,
@@ -213,10 +213,10 @@ const ChartNode = ({
 						datasource.hideItem
 							? `${nodeClass} hidden`
 							: datasource.locateMe
-							? `locate-me ${nodeClass}`
-							: checked.id === datasource.goalObjectiveId
-							? `kr-opened ${nodeClass}`
-							: `${nodeClass}`
+								? `locate-me ${nodeClass}`
+								: checked.id === datasource.goalObjectiveId
+									? `kr-opened ${nodeClass}`
+									: `${nodeClass}`
 					}
 					draggable={draggable ? 'true' : undefined}
 					onClick={(e) => clickHandler(e, datasource)}
@@ -241,7 +241,7 @@ const ChartNode = ({
 						<i
 							className={`oc-edge verticalEdge topEdge oci ${
 								topEdgeExpanded === undefined ? '' : topEdgeExpanded ? 'oci-chevron-expand' : 'oci-chevron-up'
-							}`}
+								}`}
 							onClick={(e) => topEdgeClickHandler(e, datasource)}
 						/>
 					)}
@@ -251,9 +251,9 @@ const ChartNode = ({
 								checked.id === datasource.goalObjectiveId
 									? 'key-result-expand'
 									: bottomEdgeExpanded
-									? ' oc-edge verticalEdge bottomEdge oci oci-chevron-expand'
-									: ' oc-edge verticalEdge bottomEdge oci oci-chevron-down'
-							}`}
+										? ' oc-edge verticalEdge bottomEdge oci oci-chevron-expand'
+										: ' oc-edge verticalEdge bottomEdge oci oci-chevron-down'
+								}`}
 							onClick={(e) => bottomEdgeClickHandler(e, datasource)}
 						/>
 					)}
