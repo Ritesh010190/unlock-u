@@ -11,4 +11,3 @@ describe('<keyList />', () => {
 		expect(component.exists()).toBe(true);
 	});
 });
- 
