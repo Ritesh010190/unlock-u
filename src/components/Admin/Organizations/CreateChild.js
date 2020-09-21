@@ -81,8 +81,8 @@ export default function CreateChild(props) {
 						setUpdateData(response.data.entity);
 						const updatedList = resp.employeeList
 							? resp.employeeList.map((item) => {
-								return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
-							})
+									return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+							  })
 							: [];
 						setOrgData({
 							childOrganisationId: resp.organisationId,
@@ -133,7 +133,7 @@ export default function CreateChild(props) {
 					setUserList(updatedList);
 				}
 			})
-			.catch((error) => { });
+			.catch((error) => {});
 	};
 
 	const submitRequest = async (e, type) => {
