@@ -1,7 +1,7 @@
 import React from 'react';
 import { mount, shallow } from 'enzyme';
 import Node from '../../../components/AlignmentMap/Node';
-import { Tooltip } from '@material-ui/core';
+import { Tooltip, Button, CardActions } from '@material-ui/core';
 
 describe('<Node />', () => {
 	const props = {
@@ -15,7 +15,6 @@ describe('<Node />', () => {
 		updateObjectiveSlider: () => {},
 		getObjectiveByObjectiveId: () => {},
 	};
-
 	const component = mount(<Node {...props} />);
 
 	it('renders', () => {
@@ -63,6 +62,15 @@ describe('<Node />', () => {
 		const card = component.find('.card_main1');
 		const button = card.find('.btn-collapsed');
 		expect(button.exists()).toBe(true);
+	});
+
+	it('handle Button click', () => {
+		const mockCallBack = jest.fn();
+		const component = shallow(
+			<Node {...Object.assign(props, { nodeData: { type: 'okr' }, handleChange: mockCallBack })} />
+		);
+		component.find(CardActions).find(Button).simulate('click');
+		expect(mockCallBack).toHaveBeenCalled();
 	});
 
 	it('renders button for non checked KR', () => {
