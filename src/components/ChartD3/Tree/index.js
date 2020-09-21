@@ -430,6 +430,7 @@ class Tree extends React.Component {
 		if (depthFactor) {
 			nodes.forEach((node) => {
 				node.y = node.depth * depthFactor;
+				node.x = node.depth * (290 * 1.5);
 			});
 		}
 
