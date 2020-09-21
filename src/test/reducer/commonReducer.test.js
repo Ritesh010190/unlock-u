@@ -6,6 +6,12 @@ describe('common reducer', () => {
 		expect(commonReducer(undefined, {})).toEqual({
 			loaderStatus: false,
 			currentRoute: '/unlock-me',
+			prevRoute: '',
+			globalSearchPage: 1,
+			listMasterDataPending: false,
+			listMasterDataSuccess: false,
+			listMasterDataError: {},
+			listMasterDataResult: {},
 		});
 	});
 

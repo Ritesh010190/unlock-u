@@ -28,8 +28,10 @@ describe('Get OKR List', () => {
 		});
 
 		const expectedActions = [
+			{ type: actionTypes.SHOW_LOADER, payload: true },
 			{ type: actionTypes.FETCH_OKR_PENDING },
 			{ type: actionTypes.FETCH_OKR_SUCCESS, payload: { data: [] } },
+			{ type: actionTypes.SHOW_LOADER, payload: false },
 		];
 
 		const store = mockStore({ data: [] });
@@ -49,11 +51,13 @@ describe('Get OKR List', () => {
 		});
 
 		const expectedActions = [
+			{ type: actionTypes.SHOW_LOADER, payload: true },
 			{ type: actionTypes.FETCH_OKR_PENDING },
 			{
 				type: actionTypes.FETCH_OKR_FAILED,
 				error: new Error('Request failed with status code 400'),
 			},
+			{ type: actionTypes.SHOW_LOADER, payload: false },
 		];
 
 		const store = mockStore({ error: '' });
