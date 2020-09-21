@@ -1,6 +1,7 @@
 import React from 'react';
 import { mount } from 'enzyme';
 import Node from '../../../components/AlignmentMap/Node';
+import { Tooltip } from '@material-ui/core';
 
 describe('<Node />', () => {
 	const props = {
@@ -19,6 +20,30 @@ describe('<Node />', () => {
 
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
+	});
+
+	it('okr tooltip has right title with long objective name', () => {
+		const objectiveName = 'abc'.repeat(20);
+		const component = mount(<Node {...Object.assign(props, { nodeData: { type: 'okr', objectiveName } })} />);
+		expect(component.find(Tooltip).prop('title')).toEqual(objectiveName);
+	});
+
+	it('okr tooltip has right title with short objective name', () => {
+		const objectiveName = 'abc';
+		const component = mount(<Node {...Object.assign(props, { nodeData: { type: 'okr', objectiveName } })} />);
+		expect(component.find(Tooltip).prop('title')).toEqual('');
+	});
+
+	it('kr tooltip has right title with long objective name', () => {
+		const keyDescription = 'abc'.repeat(20);
+		const component = mount(<Node {...Object.assign(props, { nodeData: { type: 'kr', keyDescription } })} />);
+		expect(component.find(Tooltip).prop('title')).toEqual(keyDescription);
+	});
+
+	it('kr tooltip has right title with short objective name', () => {
+		const keyDescription = 'abc';
+		const component = mount(<Node {...Object.assign(props, { nodeData: { type: 'kr', keyDescription } })} />);
+		expect(component.find(Tooltip).prop('title')).toEqual('');
 	});
 
 	it('renders button for checked KR', () => {
