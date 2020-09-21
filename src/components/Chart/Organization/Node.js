@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { dragNodeService, selectNodeService } from './service';
+import './node.scss';
 
 const propTypes = {
 	datasource: PropTypes.object,
@@ -199,21 +200,21 @@ const ChartNode = ({
 				{NodeTemplate ? (
 					<NodeTemplate nodeData={datasource} handleToggle={handleToggle} />
 				) : (
-						<Fragment>
-							<div className='oc-heading'>
-								{datasource.relationship && datasource.relationship.charAt(2) === '1' && (
-									<i className='oci oci-leader oc-symbol' />
-								)}
-								{datasource.name}
-							</div>
-							<div className='oc-content'>{datasource.title}</div>
-						</Fragment>
-					)}
+					<Fragment>
+						<div className='oc-heading'>
+							{datasource.relationship && datasource.relationship.charAt(2) === '1' && (
+								<i className='oci oci-leader oc-symbol' />
+							)}
+							{datasource.name}
+						</div>
+						<div className='oc-content'>{datasource.title}</div>
+					</Fragment>
+				)}
 				{collapsible && datasource.relationship && datasource.relationship.charAt(2) === '1' && (
 					<i
 						className={`oc-edge verticalEdge bottomEdge oci ${
 							bottomEdgeExpanded === undefined ? '' : bottomEdgeExpanded ? 'oci-chevron-up' : 'oci-chevron-down'
-							}`}
+						}`}
 						onClick={bottomEdgeClickHandler}
 					/>
 				)}

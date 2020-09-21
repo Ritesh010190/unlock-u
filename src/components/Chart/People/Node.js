@@ -107,6 +107,16 @@ const ChartNode = ({
 		// dragNodeService.sendDragInfo(id);
 	};
 
+	const clickNodeHandler = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (onClickNode) {
+			onClickNode(datasource);
+		}
+
+		// selectNodeService.sendSelectedNodeInfo(datasource.employeeId);
+	};
+
 	const dragstartHandler = (event) => {
 		const copyDS = { ...datasource };
 		delete copyDS.relationship;
@@ -133,44 +143,6 @@ const ChartNode = ({
 		changeHierarchy(JSON.parse(event.dataTransfer.getData('text/plain')), event.currentTarget.id);
 	};
 
-	const clickHandler = (e) => {
-		const actionNode = e.target.closest('li');
-		let node = actionNode?.parentNode;
-		const element1 = document.querySelectorAll('.parent-div');
-		if (element1) {
-			element1.forEach((el) => {
-				if (el) {
-					el.classList.add('highlight-node');
-				}
-			});
-		}
-		if (node && actionNode.firstChild.classList) {
-			actionNode.firstChild.classList.add('highlight-node');
-			while (node.closest('li')) {
-				if (node.closest('li').firstChild) {
-					node.closest('li').firstChild.classList.add('highlight-node');
-
-					node = node.parentNode;
-				}
-			}
-		}
-	};
-
-	const removeHandler = () => {
-		const element = document.querySelectorAll('.oc-node.highlight-node');
-
-		const element1 = document.querySelectorAll('.parent-div.highlight-node');
-		if (element) {
-			// element1.classList.remove('highlight-node');
-			element.forEach((el) => {
-				el.classList.remove('highlight-node');
-			});
-			element1.forEach((el) => {
-				el.classList.remove('highlight-node');
-			});
-		}
-	};
-
 	return (
 		<li className='oc-hierarchy'>
 			<div
@@ -178,13 +150,11 @@ const ChartNode = ({
 				id={datasource.employeeId}
 				className={nodeClass}
 				draggable={draggable ? 'true' : undefined}
+				onClick={clickNodeHandler}
 				onDragStart={dragstartHandler}
 				onDragOver={dragoverHandler}
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
-				onClick={(e) => clickHandler(e, datasource)}
-				onMouseEnter={(e) => clickHandler(e, datasource)}
-				onMouseLeave={removeHandler}
 			>
 				{NodeTemplate ? (
 					<NodeTemplate nodeData={datasource} handleToggle={handleToggle} />
