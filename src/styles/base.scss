@@ -1103,6 +1103,13 @@ body {
                 color: $backgroundColor1;
                 z-index: 2!important;
             }
+            &.MuiAvatar-colorDefault.removeBlue:nth-child(3){
+                background: $backgroundColor4;
+                color: $color6;
+                font-size: 14px;
+                width: 30px;
+                height: 30px;
+            }
         }
     }
     .contributor-details{
