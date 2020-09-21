@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { mount, shallow } from 'enzyme';
 import Node from '../../../components/AlignmentMap/Node';
 import { Tooltip } from '@material-ui/core';
 
@@ -44,6 +44,19 @@ describe('<Node />', () => {
 		const keyDescription = 'abc';
 		const component = mount(<Node {...Object.assign(props, { nodeData: { type: 'kr', keyDescription } })} />);
 		expect(component.find(Tooltip).prop('title')).toEqual('');
+	});
+
+	it('renders contributors', () => {
+		const component = mount(<Node {...Object.assign(props, { type: 'kr', nodeData: { contributors: [{}] } })} />);
+		const contributorsWrapper = component.find('.contributors');
+		expect(contributorsWrapper.find('Contributors').exists()).toBe(true);
+	});
+
+	it('renders contributors', () => {
+		const dueCycle = 123;
+		const cycleText = `Cycle: ${dueCycle}`;
+		const component = shallow(<Node {...Object.assign(props, { type: 'kr', nodeData: { dueCycle } })} />).dive();
+		expect(component.find('.cycle-text').text()).toEqual(cycleText);
 	});
 
 	it('renders button for checked KR', () => {
