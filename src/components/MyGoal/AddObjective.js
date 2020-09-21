@@ -464,14 +464,16 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
-							<Typography variant='h4'>{'Assign Contributor(s)'}</Typography>
+							<Typography variant='h4'>{'Add Contributor(s)'}</Typography>
 						)}
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
-						<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
-							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
-						</Select>
+						{addKey.type === 'addObjective' && (
+							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
+								<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
+								<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
+								<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
+							</Select>
+						)}
 					</div>
 					{loader && <LinearLoader data={props.addGoalStatus === 'success'} />}
 					<div className='okr-drawer-content' id='custom-scroll'>
@@ -485,7 +487,7 @@ export const AddObjective = (props) => {
 											onClick={() => handleObjectiveAttribute()}
 										>
 											{showKeyResult ? <ArrowIcon /> : <DownArrowIcon />}
-											Objective Attribute
+											Goal's Detail
 										</Button>
 									</div>
 									{!showKeyResult ? (

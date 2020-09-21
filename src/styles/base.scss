@@ -101,7 +101,8 @@ input::-webkit-input-placeholder {
 .default-dialog {
     z-index: 9991 !important;
     .MuiDialog-paper {
-        padding: 1.5em 6em;
+        padding: 1.5em 4em;
+        // padding: 1.5em 6em;
         max-width: 432px;
         .MuiDialogContent-root {
             padding: 0;
@@ -172,6 +173,7 @@ body {
         font-size: $textSize3;
         color: $color3;
         font-weight: 400;
+        line-height: 1.32em;
     }
     .MuiTooltip-tooltip {
         font-size: $textSize2;
@@ -589,7 +591,7 @@ body {
 .MuiLinearProgress-colorPrimary {
     background-color: #dcdbdc;
     .MuiLinearProgress-barColorPrimary {
-        background-color: #af0cd9;
+        background-color: #cb00ff;
     }
 }
 
@@ -700,6 +702,7 @@ body {
     flex: 1;
     .MuiTypography-h2{
         text-transform: capitalize;
+        padding-bottom: 0.75em;
     }
     .global-head-title{
       @include flex;
@@ -1100,6 +1103,13 @@ body {
                 color: $backgroundColor1;
                 z-index: 2!important;
             }
+            &.MuiAvatar-colorDefault.removeBlue:nth-child(3){
+                background: $backgroundColor4;
+                color: $color6;
+                font-size: 14px;
+                width: 30px;
+                height: 30px;
+            }
         }
     }
     .contributor-details{
@@ -1266,7 +1276,7 @@ body {
         line-height: 2em;
         padding: 0 0.75em 0 1em;
         color: #39a3fa;
-        background: rgba(57, 163, 250, 0.15);
+        background: $color1Light1;
         font-size: 12px;
         font-weight: 500;
         box-shadow: none;
@@ -1274,3 +1284,23 @@ body {
         display:inline-block;
     }          
 }
+
+/** Global Fit to Screen CSS **/
+.fit-screen-action {
+    @include flex;
+    justify-content: flex-end;
+    padding: 0 3%;
+
+    button {
+      min-width: auto;
+      max-width: 32px;
+      width: 32px;
+      height: 32px;
+      background: $backgroundColor1;
+      border-radius: 100%;
+      border: 1px solid $color2Light4;
+      display: flex;
+      align-items: center;
+      margin-left: 0.75em;
+    }
+  }

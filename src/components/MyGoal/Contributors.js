@@ -30,12 +30,15 @@ export default function Contributors(props) {
 							item && [
 								item.imagePath ? (
 									<Avatar
+										className={contributors.length <= 3 ? 'removeBlue' : ''}
 										key={`contributor${item.employeeId}_${createUUID()}`}
 										alt={`${item.firstName} item.lastName`}
 										src={item.imagePath ? item.imagePath : ''}
 									/>
 								) : (
-									<Avatar key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
+									<Avatar 
+										className={contributors.length <= 3 ? 'removeBlue' : ''}
+										key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
 								),
 							],
 						])}

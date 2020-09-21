@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React from 'react';
 import { Typography, List, ListItem } from '@material-ui/core';
 import { Avatar, Box } from '@material-ui/core';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';

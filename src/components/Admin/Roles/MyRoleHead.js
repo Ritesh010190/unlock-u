@@ -23,16 +23,16 @@ export default function MyRoleHead(props) {
 	const className = 'download-btn',
 		filename = 'RoleList',
 		fields = {
-			"roleName": "Role Name",
-			"roleDescription": "Role Description",
-			"status": "Status",
-			"totalAssignedUsers": "Total Assigned Users",
+			roleName: 'Role Name',
+			roleDescription: 'Role Description',
+			status: 'Status',
+			totalAssignedUsers: 'Total Assigned Users',
 		},
 		style = {
-			padding: "5px"
+			padding: '5px',
 		},
 		data = roleList,
-		text = "";
+		text = '';
 	/*============ Download User List End ============*/
 	return (
 		<Fragment>
@@ -59,7 +59,7 @@ export default function MyRoleHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						{roleList && roleList.length > 0 &&
+						{roleList && roleList.length > 0 && (
 							<JsonToExcel
 								data={roleList}
 								className={className}
@@ -68,7 +68,7 @@ export default function MyRoleHead(props) {
 								style={style}
 								text={text}
 							/>
-						}
+						)}
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
 							<AddIconWhite />
 						</Button>

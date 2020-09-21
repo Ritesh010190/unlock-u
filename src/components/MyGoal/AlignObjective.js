@@ -73,10 +73,12 @@ export const AlignObjective = (props) => {
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		const dataToBeSave = findValues();
-		if (dataToBeSave) {
+		if (dataToBeSave.length > 0) {
 			setLoader(true);
 			setCheckSaveType(type);
 			props.alignMyGoals(dataToBeSave);
+		} else {
+			enqueueSnackbar('Select atleast one objective', { variant: 'error', autoHideDuration: 3000 });
 		}
 	};
 

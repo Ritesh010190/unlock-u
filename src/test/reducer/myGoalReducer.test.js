@@ -8,6 +8,22 @@ describe('OKR reducer', () => {
 			listOkrSuccess: '',
 			listOkrResult: [],
 			listOkrError: '',
+			listAlignOkrPending: false,
+			listAlignOkrSuccess: false,
+			listAlignOkrResult: [],
+			listAlignOkrError: '',
+			addGoalsStatus: '',
+			editGoalsStatus: '',
+			addGoalsSuccess: false,
+			addGoalsPending: false,
+			addGoalsError: false,
+			updateKrProgressStatus: '',
+			updateKrProgressSuccess: false,
+			updateKrProgressPending: false,
+			updateKrProgressError: false,
+			alignGoalsStatus: '',
+			listOkrStatusSuccess: '',
+			listOkrStatusResult: [],
 		});
 	});
 

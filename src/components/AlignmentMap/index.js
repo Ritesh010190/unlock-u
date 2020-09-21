@@ -189,7 +189,7 @@ export default function AlignmentMap(props) {
 	}, [alignStatus]);
 
 	const getAlignmentData = () => {
-		removeLocalStorageItem('scale');
+		removeLocalStorageItem('alignment_scale');
 		setData([]);
 		setOpenKeyResult({
 			open: false,
@@ -519,7 +519,7 @@ export default function AlignmentMap(props) {
 							<Tooltip title={'Zoom to Fit'} arrow>
 								<Button
 									className='fit-to-screen-icon'
-									onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'))}
+									onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'), 'alignment')}
 								>
 									<FitToScreenIcon />
 								</Button>

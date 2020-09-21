@@ -220,8 +220,6 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	console.log(initial);
-
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<div>
@@ -238,7 +236,7 @@ const GlobalSearch = (props) => {
 					onChange={_handleOnChange}
 					onSearch={_handleSearch}
 					onInputChange={_handleInputChange}
-					placeholder='Search Employee(s)'
+					placeholder='Search People'
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}

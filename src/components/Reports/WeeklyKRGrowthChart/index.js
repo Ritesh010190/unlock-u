@@ -299,13 +299,13 @@ const WeeklyKRGrowthChart = (props) => {
 				<div className='chart-description'>
 					<span class='chart-description-dot big'></span>
 					<Typography className='chart-description-subtitle' variant='body2'>
-						{'>1 Objectives'}
+						{'Multiple OKRs'}
 					</Typography>
 				</div>
 				<div className='chart-description'>
 					<span class='chart-description-dot small'></span>
 					<Typography className='chart-description-subtitle' variant='body2'>
-						{'1 Objective'}
+						{'Single OKR'}
 					</Typography>
 				</div>
 			</div>
