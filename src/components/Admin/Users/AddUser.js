@@ -32,6 +32,7 @@ export const AddUser = (props) => {
 		organizationList,
 		roleList,
 		openDrawer,
+		designationList,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -285,7 +286,7 @@ export const AddUser = (props) => {
 												freeSolo
 												className='users-fields-col2 designation'
 												disableClearable
-												options={props.designationList.map((option) => option)}
+												options={designationList.map((option) => option)}
 												onChange={(event, newValue) => {
 													setFormData({ ...formData, designation: newValue });
 												}}

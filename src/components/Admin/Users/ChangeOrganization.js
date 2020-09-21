@@ -65,7 +65,6 @@ export const ChangeOrganization = (props) => {
 		e.preventDefault();
 		const { target } = e;
 		setFormData({ ...formData, [name]: target.value });
-		
 	};
 
 	return (

@@ -220,8 +220,6 @@ const GlobalSearch = (props) => {
 		}
 	};
 
-	console.log(initial);
-
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
 			<div>
