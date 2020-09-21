@@ -43,9 +43,7 @@ export default class Link extends React.PureComponent {
 	drawDiagonalPath(linkData, orientation) {
 		console.log(linkData);
 
-		const diagonal = svg
-			.diagonal()
-			.projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x + 145, d.y + 290]));
+		const diagonal = svg.diagonal().projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x + 145, d.y]));
 		return diagonal(linkData);
 	}
 
@@ -113,20 +111,22 @@ export default class Link extends React.PureComponent {
 	render() {
 		const { styles } = this.props;
 		return (
-			<path
-				ref={(l) => {
-					this.link = l;
-				}}
-				style={{ ...this.state.initialStyle, ...styles }}
-				className='linkBase'
-				d={this.drawPath()}
-				onClick={this.handleOnClick}
-				onMouseOver={this.handleOnMouseOver}
-				onMouseOut={this.handleOnMouseOut}
-				data-source-id={this.props.linkData.source.id}
-				data-target-id={this.props.linkData.target.id}
-				opacity={this.props.linkData.source.name === 'parent' ? 0 : 1}
-			/>
+			<g className='link'>
+				<path
+					ref={(l) => {
+						this.link = l;
+					}}
+					style={{ ...this.state.initialStyle, ...styles }}
+					className='linkBase'
+					d={this.drawPath()}
+					onClick={this.handleOnClick}
+					onMouseOver={this.handleOnMouseOver}
+					onMouseOut={this.handleOnMouseOut}
+					data-source-id={this.props.linkData.source.id}
+					data-target-id={this.props.linkData.target.id}
+					opacity={this.props.linkData.source.name === 'parent' ? 0 : 1}
+				/>
+			</g>
 		);
 	}
 }

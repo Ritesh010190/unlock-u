@@ -429,8 +429,7 @@ class Tree extends React.Component {
 
 		if (depthFactor) {
 			nodes.forEach((node) => {
-				node.y = node.depth * depthFactor;
-				node.x = node.depth * (290 * 1.5);
+				node.y = node.depth * (290 * 1.5);
 			});
 		}
 
@@ -448,6 +447,7 @@ class Tree extends React.Component {
 	 * @return {object} {translate: {x: number, y: number}, zoom: number}
 	 */
 	static calculateD3Geometry(nextProps) {
+		console.log(nextProps);
 		let scale;
 
 		if (nextProps.zoom > nextProps.scaleExtent.max) {
@@ -485,6 +485,7 @@ class Tree extends React.Component {
 		} = this.props;
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
+
 		return (
 			<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 				<svg className={rd3tSvgClassName} width='100%' height='100%'>
@@ -507,7 +508,6 @@ class Tree extends React.Component {
 								styles={styles.links}
 							/>
 						))}
-
 						{nodes.map((nodeData) => (
 							<Node
 								key={nodeData.id}

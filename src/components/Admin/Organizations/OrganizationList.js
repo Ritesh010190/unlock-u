@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import OrganizationChart from './OrganizationChart';
@@ -69,6 +69,7 @@ class NodeLabel extends React.PureComponent {
 }
 
 export default function OrganizationList(props) {
+	const treeRef = useRef(null);
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		getOrgList,
@@ -84,6 +85,7 @@ export default function OrganizationList(props) {
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
+	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
 	const handleDeleteOrganization = (e, organisation) => {
 		e.preventDefault();
@@ -116,6 +118,17 @@ export default function OrganizationList(props) {
 		showLoader(true);
 		fetchOrganization();
 	}, [history.location]);
+
+	useEffect(() => {
+		if (orgData && orgData.length > 0) {
+			const dimensions = treeRef?.current?.getBoundingClientRect();
+			console.log(dimensions);
+			setTranslate({
+				x: dimensions && dimensions.width ? dimensions.width / 2 : 500,
+				y: -130,
+			});
+		}
+	}, [orgData]);
 
 	useEffect(() => {
 		if (callApi) {
@@ -191,6 +204,11 @@ export default function OrganizationList(props) {
 			});
 	};
 
+	const containerStyles = {
+		width: '100%',
+		height: '100vh',
+	};
+
 	return (
 		<Fragment>
 			<OrgHeader
@@ -200,38 +218,43 @@ export default function OrganizationList(props) {
 				filterSearchValue={filterSearchValue}
 			/>
 			{orgData && orgData.length > 0 ? (
-				<Tree
-					data={[{ id: 1, name: 'parent', children: [...orgData] }]}
-					allowForeignObjects
-					nodeLabelComponent={{
-						render: <NodeLabel className='myLabelComponentInSvg' />,
-						foreignObjectWrapper: {
-							height: 290,
-							width: 290,
-							x: 5,
-							y: 5,
-						},
-					}}
-					orientation={'vertical'}
-					nodeSvgShape={{
-						shape: 'none',
-					}}
-					translate={{ x: 500, y: 100 }}
-					styles={{
-						links: {
-							stroke: 'blue',
-							strokeWidth: 3,
-						},
-					}}
-				/>
+				<div style={containerStyles} ref={treeRef}>
+					<Tree
+						data={[{ id: 1, name: 'parent', children: [...orgData] }]}
+						allowForeignObjects
+						nodeLabelComponent={{
+							render: <NodeLabel className='myLabelComponentInSvg' />,
+							foreignObjectWrapper: {
+								height: 290,
+								width: 290,
+								x: 5,
+								y: 5,
+							},
+						}}
+						translate={translate}
+						orientation={'vertical'}
+						nodeSvgShape={{
+							shape: 'none',
+						}}
+						nodeSize={{ x: 290, y: 290 }}
+						separation={{ siblings: 1.5, nonSiblings: 4 }}
+						styles={{
+							links: {
+								stroke: 'blue',
+								strokeWidth: 3,
+							},
+						}}
+						transitionDuration={700}
+					/>
+				</div>
 			) : (
 				/** <OrganizationChart
-							handleDeleteOrganization={handleDeleteOrganization}
-							dataSource={orgData}
-							closeSlider={props.closeDrawer}
-							openDrawer={props.openDrawer}
-							isSearch={isSearch}
-						/>**/
+									handleDeleteOrganization={handleDeleteOrganization}
+									dataSource={orgData}
+									closeSlider={props.closeDrawer}
+									openDrawer={props.openDrawer}
+									isSearch={isSearch}
+								/>**/
 
 				!loaderStatus &&
 				dataFound && (
