@@ -1,13 +1,13 @@
 import React from 'react';
 import T from 'prop-types';
 
-export const BASE_MARGIN = 24;
+export const BASE_MARGIN = 100;
 
 export default class ForeignObjectElement extends React.PureComponent {
 	render() {
 		const { nodeData, nodeSize, render, foreignObjectWrapper } = this.props;
 		return (
-			<foreignObject width={nodeSize.x - BASE_MARGIN} height={nodeSize.y - BASE_MARGIN} {...foreignObjectWrapper}>
+			<foreignObject width={nodeSize.x} height={nodeSize.y - BASE_MARGIN} {...foreignObjectWrapper}>
 				{React.cloneElement(render, { nodeData })}
 			</foreignObject>
 		);

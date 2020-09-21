@@ -225,10 +225,10 @@ export default function OrganizationList(props) {
 						nodeLabelComponent={{
 							render: <NodeLabel className='myLabelComponentInSvg' />,
 							foreignObjectWrapper: {
-								height: 290,
-								width: 290,
-								x: 5,
-								y: 5,
+								// height: 290,
+								// width: 290,
+								// x: 5,
+								// y: -50,
 							},
 						}}
 						translate={translate}
@@ -236,15 +236,15 @@ export default function OrganizationList(props) {
 						nodeSvgShape={{
 							shape: 'none',
 						}}
-						nodeSize={{ x: 290, y: 290 }}
-						separation={{ siblings: 1.5, nonSiblings: 4 }}
+						nodeSize={{ x: 290, y: 500 }}
+						separation={{ siblings: 1.2, nonSiblings: 1.2 }}
 						styles={{
 							links: {
 								stroke: 'blue',
 								strokeWidth: 3,
 							},
 						}}
-						transitionDuration={700}
+						transitionDuration={750}
 					/>
 				</div>
 			) : (

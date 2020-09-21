@@ -40,11 +40,35 @@ export default class Link extends React.PureComponent {
 			: `M${source.x},${source.y} V${source.y + deltaY / 2} H${target.x} V${target.y}`;
 	}
 
-	drawDiagonalPath(linkData, orientation) {
-		console.log(linkData);
-
-		const diagonal = svg.diagonal().projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x + 145, d.y]));
-		return diagonal(linkData);
+	drawDiagonalPath(d, orientation) {
+		console.log(svg.diagonal());
+		var p0 = {
+				x: d.source.x + 150,
+				y: d.source.y + 300,
+			},
+			p3 = {
+				x: d.target.x + 150,
+				y: d.target.y, // -12, so the end arrows are just before the rect node
+			},
+			m = (p0.y + p3.y) / 2,
+			p = [
+				p0,
+				{
+					x: p0.x,
+					y: m,
+				},
+				{
+					x: p3.x,
+					y: m,
+				},
+				p3,
+			];
+		p = p.map(function (d) {
+			return [d.x, d.y];
+		});
+		return 'M' + p[0] + 'C' + p[1] + ' ' + p[2] + ' ' + p[3];
+		//	const diagonal = svg.diagonal().projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x + 145, d.y]));
+		//return diagonal(linkData);
 	}
 
 	drawStraightPath(linkData, orientation) {
