@@ -25,4 +25,14 @@ describe('AlignmentMap index file', () => {
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
 	});
+
+	it('renders goal head', () => {
+		const component = mount(
+			<SnackbarProvider>
+				<Index {...Object.assign(props, { alignStatus: 'success' })} />
+			</SnackbarProvider>
+		);
+		const goalHead = component.find('MyGoalHead');
+		expect(goalHead.exists()).toBe(true);
+	});
 });
