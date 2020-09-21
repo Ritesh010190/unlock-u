@@ -36,15 +36,18 @@ export default function Contributors(props) {
 										src={item.imagePath ? item.imagePath : ''}
 									/>
 								) : (
-									<Avatar 
+									<Avatar
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
-										key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
+										key={`contributor${item.employeeId}`}
+									>
+										{getUserName(item)}
+									</Avatar>
 								),
 							],
 						])}
 					</AvatarGroup>
 				)}
-				{okr && <ContributorsList okr={okr} contributors={okr ? contributors : []} />}
+				{okr && <ContributorsList okr={okr} contributors={okr && contributors ? contributors : []} />}
 			</div>
 		</Fragment>
 	);
