@@ -349,7 +349,7 @@ export default function CreateOrganization(props) {
 										</FormControl>
 									)}
 									<div className='due-date'>
-										<FormLabel required>When does your cycle starts?</FormLabel>
+										<FormLabel required>When does the cycle start?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar
@@ -375,7 +375,7 @@ export default function CreateOrganization(props) {
 										)}
 									</div>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel required>Cycle Duration</FormLabel>
+										<FormLabel required>How long is the cycle?</FormLabel>
 										<RadioGroup
 											row
 											aria-label='cycleDuration'
@@ -387,25 +387,25 @@ export default function CreateOrganization(props) {
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'1'}
 												control={<Radio />}
-												label='Quarterly'
+												label='Quarter'
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'2'}
 												control={<Radio />}
-												label='Half Yearly'
+												label='Half Year'
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'3'}
 												control={<Radio />}
-												label='Yearly'
+												label='Year'
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'4'}
 												control={<Radio />}
-												label='3 Yearly'
+												label='3 Years'
 											/>
 										</RadioGroup>
 										{formError.cycleDuration && (

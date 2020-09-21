@@ -101,7 +101,8 @@ input::-webkit-input-placeholder {
 .default-dialog {
     z-index: 9991 !important;
     .MuiDialog-paper {
-        padding: 1.5em 6em;
+        padding: 1.5em 4em;
+        // padding: 1.5em 6em;
         max-width: 432px;
         .MuiDialogContent-root {
             padding: 0;

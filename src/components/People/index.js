@@ -18,7 +18,7 @@ export default function People(props) {
 
 	useEffect(() => {
 		//
-
+		removeLocalStorageItem('people_scale');
 		if (cycleId !== 0) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}`;
 			getPeopleViewList(data);
