@@ -61,7 +61,7 @@ export default function AlignmentMap(props) {
 				resetFeedback();
 				resetOkr();
 				updateStatus();
-			} catch (e) {}
+			} catch (err) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -81,7 +81,7 @@ export default function AlignmentMap(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -136,7 +136,7 @@ export default function AlignmentMap(props) {
 		});
 		setChecked({});
 		removeLocalStorageItem('originalData');
-		getOkrStatusList(`organisationId=${userDetail.organisationId}`);
+		getOkrStatusList(`organisationId=${userDetail && userDetail.organisationId}`);
 		if (cycleId !== 0) {
 			getAlignmentData();
 		} else {
@@ -198,7 +198,9 @@ export default function AlignmentMap(props) {
 		});
 		setChecked({});
 		removeLocalStorageItem('originalData');
-		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}`;
+		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&orgId=${
+			userDetail && userDetail.organisationId
+		}&year=${selectedYear}`;
 		getAlignmentList(data);
 	};
 
@@ -235,7 +237,9 @@ export default function AlignmentMap(props) {
 				objId = item.importedId;
 				isAligned = true;
 			}
-			const param = `objId=${objId}&cycle=${cycleId}&orgId=${userDetail.organisationId}&year=${selectedYear}&isAligned=${isAligned}`;
+			const param = `objId=${objId}&cycle=${cycleId}&orgId=${
+				userDetail && userDetail.organisationId
+			}&year=${selectedYear}&isAligned=${isAligned}`;
 			const response = await getAlignmentObjectivesList(param, type);
 			if (item.relationship === '000' || item.employeeId === userDetail.employeeId) {
 				item.rootNode = item.goalObjectiveId;
@@ -316,10 +320,10 @@ export default function AlignmentMap(props) {
 					let message = 'okr';
 					if (modalProps.type === 'okr') {
 						message = 'Objective';
-						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
+						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail && userDetail.employeeId}`;
 					} else {
 						message = 'Key Result';
-						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
+						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail && userDetail.employeeId}`;
 					}
 					setModalProps({ open: false, message: '' });
 					const response = await props.deleteObjective(data);
@@ -335,7 +339,7 @@ export default function AlignmentMap(props) {
 							autoHideDuration: 5000,
 						});
 					}
-				} catch (e) {
+				} catch (err) {
 					enqueueSnackbar(`Some error occurred`, {
 						variant: 'error',
 						autoHideDuration: 5000,
@@ -345,7 +349,7 @@ export default function AlignmentMap(props) {
 				const data = {
 					year: selectedYear,
 					cycle: cycleId,
-					employeeId: userDetail.employeeId,
+					employeeId: userDetail && userDetail.employeeId,
 				};
 				try {
 					setModalProps({ open: false });
@@ -361,7 +365,7 @@ export default function AlignmentMap(props) {
 							autoHideDuration: 5000,
 						});
 					}
-				} catch (e) {
+				} catch (err) {
 					enqueueSnackbar(`Problem while raising Unlock request`, {
 						variant: 'error',
 						autoHideDuration: 5000,

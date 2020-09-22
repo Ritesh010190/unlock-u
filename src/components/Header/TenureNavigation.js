@@ -121,7 +121,7 @@ export default function TenureNavigation(props) {
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (e) {}
+						} catch (err) {}
 					}
 				});
 			} else {

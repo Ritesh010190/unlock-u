@@ -32,6 +32,7 @@ export const AddUser = (props) => {
 		organizationList,
 		roleList,
 		openDrawer,
+		designationList,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -163,21 +164,15 @@ export const AddUser = (props) => {
 
 	const checkForUpdate = () => {
 		const { firstName, lastName, employeeCode, emailId, designation, roleId, organizationId, reportingTo } = staticData;
-		if (firstName !== formData.firstName) {
-			return false;
-		} else if (lastName !== formData.lastName) {
-			return false;
-		} else if (employeeCode !== formData.employeeCode) {
-			return false;
-		} else if (designation !== formData.designation) {
-			return false;
-		} else if (roleId !== formData.roleId) {
-			return false;
-		} else if (emailId !== formData.emailId) {
-			return false;
-		} else if (organizationId !== formData.organizationId) {
-			return false;
-		} else if (reportingTo !== formData.reportingTo) {
+		if (firstName !== formData.firstName
+			|| lastName !== formData.lastName
+			|| employeeCode !== formData.employeeCode
+			|| designation !== formData.designation
+			|| roleId !== formData.roleId
+			|| emailId !== formData.emailId
+			|| organizationId !== formData.organizationId
+			|| reportingTo !== formData.reportingTo
+		) {
 			return false;
 		}
 
@@ -285,7 +280,7 @@ export const AddUser = (props) => {
 												freeSolo
 												className='users-fields-col2 designation'
 												disableClearable
-												options={props.designationList.map((option) => option)}
+												options={designationList.map((option) => option)}
 												onChange={(event, newValue) => {
 													setFormData({ ...formData, designation: newValue });
 												}}

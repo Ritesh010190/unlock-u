@@ -312,7 +312,7 @@ const ChartContainer = forwardRef(
 					style={{ transform: transform, cursor: cursor }}
 					onClick={clickChartHandler}
 				>
-					{ds &&
+					{ds.length > 0 &&
 						ds.map((item) => (
 							<ul>
 								<ChartNode

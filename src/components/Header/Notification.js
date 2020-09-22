@@ -203,7 +203,7 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			});
-		} catch (e) { }
+		} catch (err) { }
 	};
 
 	const readAlerts = async (e) => {
@@ -222,7 +222,7 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			}
-		} catch (e) { }
+		} catch (err) { }
 	};
 
 	/** render notification tab */
@@ -311,7 +311,7 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-										<ListItem>
+										<ListItem className='no-notification'>
 											<ListItemText>
 												<Typography component='p'>{'No New Notification'}</Typography>
 											</ListItemText>

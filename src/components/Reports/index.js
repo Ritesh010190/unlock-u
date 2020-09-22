@@ -65,7 +65,7 @@ const Reports = (props) => {
 					setChartData(response);
 				}
 			});
-		} catch (e) {
+		} catch (err) {
 			showLoader(false);
 		}
 	};

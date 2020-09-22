@@ -159,22 +159,17 @@ export const AddRole = (props) => {
 
 	const checkForUpdate = () => {
 		const { roleName, roleDescription, status, assignUsers, selectedUser } = staticData;
-		if (roleName !== formData.roleName) {
-			return false;
-		} else if (roleDescription !== formData.roleDescription) {
-			return false;
-		} else if (status !== formData.status) {
-			return false;
-		} else if (
-			assignUsers &&
-			formData.assignUsers &&
-			(assignUsers.length > formData.assignUsers.length || assignUsers.length < formData.assignUsers.length)
-		) {
-			return false;
-		} else if (
-			selectedUser &&
-			formData.selectedUser &&
-			(selectedUser.length > formData.selectedUser.length || selectedUser.length < formData.selectedUser.length)
+		if (roleName !== formData.roleName
+			|| roleDescription !== formData.roleDescription
+			|| status !== formData.status
+			|| (assignUsers &&
+				formData.assignUsers &&
+				(assignUsers.length > formData.assignUsers.length 
+					|| assignUsers.length < formData.assignUsers.length))
+			|| (selectedUser &&
+				formData.selectedUser &&
+				(selectedUser.length > formData.selectedUser.length 
+					|| selectedUser.length < formData.selectedUser.length))
 		) {
 			return false;
 		}
