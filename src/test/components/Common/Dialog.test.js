@@ -1,12 +1,36 @@
 import React from 'react';
 import { mount, shallow } from 'enzyme';
-import { DialogContent } from '@material-ui/core';
+import { DialogContent, Button } from '@material-ui/core';
 import Dialog from '../../../components/Common/Dialog';
 
 describe('<Dialog />', () => {
 	it('render Global Search', () => {
 		const component = mount(<Dialog />);
 		expect(component.exists()).toBe(true);
+	});
+
+	it('handles click if canceled', () => {
+		const mockCallBack = jest.fn();
+		const component = shallow(<Dialog {...{ handleCloseModal: mockCallBack, isCancel: true }} />);
+		const button = component.find(Button);
+		button.simulate('click');
+		expect(mockCallBack).toHaveBeenCalled();
+	});
+
+	it('handles click on first button if not canceled', () => {
+		const mockCallBack = jest.fn();
+		const component = shallow(<Dialog {...{ handleCloseModal: mockCallBack, isCancel: false }} />);
+		const button = component.find(Button).first();
+		button.simulate('click');
+		expect(mockCallBack).toHaveBeenCalled();
+	});
+
+	it('handles click on second button if not canceled', () => {
+		const mockCallBack = jest.fn();
+		const component = shallow(<Dialog {...{ handleCloseModal: mockCallBack, isCancel: false }} />);
+		const button = component.find(Button).at(1);
+		button.simulate('click');
+		expect(mockCallBack).toHaveBeenCalled();
 	});
 
 	it('displays correct icon for one-to-one module', () => {
