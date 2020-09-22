@@ -447,7 +447,6 @@ class Tree extends React.Component {
 	 * @return {object} {translate: {x: number, y: number}, zoom: number}
 	 */
 	static calculateD3Geometry(nextProps) {
-		console.log(nextProps);
 		let scale;
 
 		if (nextProps.zoom > nextProps.scaleExtent.max) {

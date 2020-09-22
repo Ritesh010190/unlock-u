@@ -160,14 +160,19 @@ export const createUUID = () =>
 export const toTree = (flat, pid = 0) => {
 	const result = [];
 	flat.forEach((node) => {
+		node['_collapsed'] = true;
+
 		// No parentId means top level
 		if (!node.parentId) return result.push(node);
 
 		// Insert node as child of parent in flat array
 		const parentIndex = flat.findIndex((el) => el.organisationId === node.parentId);
+
 		if (!flat[parentIndex].children) {
 			return (flat[parentIndex].children = [node]);
 		}
+
+		console.log(node);
 
 		flat[parentIndex].children.push(node);
 	});

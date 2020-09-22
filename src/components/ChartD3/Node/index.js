@@ -34,7 +34,6 @@ export default class Node extends React.Component {
 
 	setTransform(nodeData, orientation, shouldTranslateToOrigin = false) {
 		const { x, y, parent } = nodeData;
-		console.log(x, y);
 		// const yWidth = y + 280;
 		if (shouldTranslateToOrigin) {
 			const hasParent = typeof parent === 'object';
@@ -53,7 +52,6 @@ export default class Node extends React.Component {
 			select(this.node).attr('transform', transform).style('opacity', opacity);
 			done();
 		} else {
-			console.log(this.node, nodeData);
 			select(this.node)
 				.transition()
 				.duration(transitionDuration)

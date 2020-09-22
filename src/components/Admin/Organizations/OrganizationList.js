@@ -18,7 +18,7 @@ class NodeLabel extends React.PureComponent {
 		const { className, nodeData, handleToggle, handleDeleteOrganization } = this.props;
 		return (
 			<div className={className}>
-				<div>
+				<div className='oc-node'>
 					<Card className='org-node-card'>
 						<div className='card-head-action'>
 							<IconButton
@@ -122,10 +122,9 @@ export default function OrganizationList(props) {
 	useEffect(() => {
 		if (orgData && orgData.length > 0) {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
-			console.log(dimensions);
 			setTranslate({
-				x: dimensions && dimensions.width ? dimensions.width / 2 : 500,
-				y: -130,
+				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+				y: -500,
 			});
 		}
 	}, [orgData]);
@@ -208,7 +207,7 @@ export default function OrganizationList(props) {
 		width: '100%',
 		height: '100vh',
 	};
-
+	console.log(orgData);
 	return (
 		<Fragment>
 			<OrgHeader
@@ -220,10 +219,11 @@ export default function OrganizationList(props) {
 			{orgData && orgData.length > 0 ? (
 				<div style={containerStyles} ref={treeRef}>
 					<Tree
+						useCollapseData={true}
 						data={[{ id: 1, name: 'parent', children: [...orgData] }]}
 						allowForeignObjects
 						nodeLabelComponent={{
-							render: <NodeLabel className='myLabelComponentInSvg' />,
+							render: <NodeLabel className='edit-chart-wrapper' />,
 							foreignObjectWrapper: {
 								// height: 290,
 								// width: 290,
@@ -236,12 +236,12 @@ export default function OrganizationList(props) {
 						nodeSvgShape={{
 							shape: 'none',
 						}}
-						nodeSize={{ x: 290, y: 500 }}
-						separation={{ siblings: 1.2, nonSiblings: 1.2 }}
+						nodeSize={{ x: 300, y: 500 }}
+						separation={{ siblings: 1.1, nonSiblings: 1.1 }}
 						styles={{
 							links: {
-								stroke: 'blue',
-								strokeWidth: 3,
+								stroke: '#39A3FA',
+								strokeWidth: 2,
 							},
 						}}
 						transitionDuration={750}
