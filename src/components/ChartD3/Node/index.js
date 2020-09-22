@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import T from 'prop-types';
 import { select } from 'd3';
 
@@ -105,27 +105,31 @@ export default class Node extends React.Component {
 		const { nodeData, nodeSize, nodeLabelComponent, allowForeignObjects, styles } = this.props;
 		const nodeStyle = nodeData._children ? { ...styles.node } : { ...styles.leafNode };
 		return (
-			<g
-				id={nodeData.id}
-				ref={(n) => {
-					this.node = n;
-				}}
-				style={this.state.initialStyle}
-				className={nodeData._children ? 'nodeBase' : 'leafNodeBase'}
-				transform={this.state.transform}
-				onClick={this.handleOnClick}
-				onMouseOver={this.handleOnMouseOver}
-				onMouseOut={this.handleOnMouseOut}
-				opacity={nodeData.name === 'parent' ? 0 : 1}
-			>
-				{this.renderNodeElement(nodeStyle)}
-
-				{allowForeignObjects && nodeLabelComponent ? (
-					<ForeignObjectElement textAnchor='end' nodeData={nodeData} nodeSize={nodeSize} {...nodeLabelComponent} />
-				) : (
-					<SvgTextElement {...this.props} nodeStyle={nodeStyle} />
-				)}
-			</g>
+			<Fragment>
+				<g
+					id={nodeData.id}
+					ref={(n) => {
+						this.node = n;
+					}}
+					style={this.state.initialStyle}
+					className={nodeData._children ? 'nodeBase' : 'leafNodeBase'}
+					onMouseOver={this.handleOnMouseOver}
+					onMouseOut={this.handleOnMouseOut}
+					opacity={nodeData.name === 'parent' ? 0 : 1}
+				>
+					{allowForeignObjects && nodeLabelComponent ? (
+						<ForeignObjectElement
+							handleOnClick={this.handleOnClick}
+							textAnchor='end'
+							nodeData={nodeData}
+							nodeSize={nodeSize}
+							{...nodeLabelComponent}
+						/>
+					) : (
+						<SvgTextElement {...this.props} nodeStyle={nodeStyle} />
+					)}
+				</g>
+			</Fragment>
 		);
 	}
 }

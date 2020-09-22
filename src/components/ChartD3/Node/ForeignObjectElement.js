@@ -1,15 +1,43 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import T from 'prop-types';
 
 export let BASE_MARGIN = 100;
 
 export default class ForeignObjectElement extends React.PureComponent {
 	render() {
-		const { nodeData, nodeSize, render, foreignObjectWrapper } = this.props;
+		const { nodeData, nodeSize, render, foreignObjectWrapper, handleOnClick } = this.props;
+		const x = nodeSize.x / 2;
+		const y = nodeData.parentId === 0 ? nodeSize.y / 2 + 50 : nodeSize.y / 2 - 25;
+		const height = nodeData.parentId === 0 ? nodeSize.y - BASE_MARGIN : nodeSize.y / 2;
+		console.log(height, nodeData);
 		return (
-			<foreignObject width={nodeSize.x} height={nodeSize.y - BASE_MARGIN} {...foreignObjectWrapper}>
-				{React.cloneElement(render, { nodeData })}
-			</foreignObject>
+			<Fragment>
+				<foreignObject width={nodeSize.x} height={height} {...foreignObjectWrapper}>
+					{React.cloneElement(render, { nodeData })}
+				</foreignObject>
+				{nodeData['_children'] && nodeData['_children'].length > 0 && (
+					<g
+						fill='none'
+						transform={`translate(${x},${y})`}
+						width={10}
+						height={10}
+						onClick={handleOnClick}
+						opacity='0.5'
+					>
+						<circle r='9' fill='#39A3FA' stroke='white' />
+						{nodeData['_collapsed'] ? (
+							<text stroke='white' transform='translate(-3.5, 5)' class='minus' style={{ fontSize: '15px' }}>
+								+
+							</text>
+						) : (
+							<text stroke='white' transform='translate(-3.5, 5)' class='minus' style={{ fontSize: '15px' }}>
+								-
+							</text>
+						)}
+						}
+					</g>
+				)}
+			</Fragment>
 		);
 	}
 }
@@ -26,4 +54,5 @@ ForeignObjectElement.propTypes = {
 		y: T.number,
 	}).isRequired,
 	foreignObjectWrapper: T.object,
+	handleOnClick: T.func,
 };
