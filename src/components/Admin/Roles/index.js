@@ -70,27 +70,14 @@ export default function Organization(props) {
 	};
 
 	const openDrawer = (e, type, roleDetail) => {
-		if (type === 'createRole') {
-			setDrawer({
-				createRole: true,
-				assignRole: false,
-				editRole: false,
-			});
-		} else if (type === 'assignRole') {
+		if (type === 'assignRole' || type === 'editRole') {
 			setRoleDetail(roleDetail);
-			setDrawer({
-				createRole: false,
-				assignRole: true,
-				editRole: false,
-			});
-		} else if (type === 'editRole') {
-			setRoleDetail(roleDetail);
-			setDrawer({
-				createRole: false,
-				assignRole: false,
-				editRole: true,
-			});
-		}
+		} 
+		setDrawer({
+			createRole: (type === 'createRole') ? true : false,
+			assignRole: (type === 'assignRole') ? true : false,
+			editRole: (type === 'editRole') ? true : false,
+		});
 	};
 
 	/* ======== Search Role ========= */

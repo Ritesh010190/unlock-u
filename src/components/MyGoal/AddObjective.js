@@ -233,11 +233,9 @@ export const AddObjective = (props) => {
 			return false;
 		} else if (!goal.startDate) {
 			enqueueSnackbar('Please enter Start Date', { variant: 'error', autoHideDuration: 3000 });
-
 			return false;
 		} else if (!goal.endDate) {
 			enqueueSnackbar('Please enter End Date', { variant: 'error', autoHideDuration: 3000 });
-
 			return false;
 		} else if (
 			goal.myGoalsDetails.length === 0 ||
@@ -249,7 +247,6 @@ export const AddObjective = (props) => {
 					autoHideDuration: 3000,
 				});
 			}
-
 			return false;
 		}
 

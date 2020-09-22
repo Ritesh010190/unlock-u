@@ -358,7 +358,7 @@ export default function CreateOrganization(props) {
 												}}
 												minDate={createType !== 'editOrg' ? getMonthFirstDate() : null}
 												value={orgData.cycleStartDate}
-												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
+												onChange={(e) => handleDateChange(e)}
 												inputProps={{ readOnly: true }}
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 											/>
