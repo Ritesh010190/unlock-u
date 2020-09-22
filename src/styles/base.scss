@@ -247,12 +247,12 @@ body {
 		@include border-radius(30px);
 		color: $backgroundColor1;
 		background: $color1;
-		padding: 0 1.5em;
+		padding: 0 1.25em;
 		&:hover {
 			background: $color1;
 			color: $backgroundColor1;
-			box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px,
-				rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
+			// box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 			@include transition;
 		}
 		&.Mui-disabled {
@@ -269,14 +269,16 @@ body {
 		text-decoration: underline;
 		padding: 0;
 		margin-left: 2em;
+		@include transition;
 		&:hover {
 			background: none;
+			@include transition;
 		}
 		.MuiTouchRipple-root {
 			display: none;
 		}
 		&.cancel-btn {
-			margin-left: 2.5em;
+			margin-left: 1.875em;
 		}
 	}
 	.btn3 {
@@ -290,6 +292,7 @@ body {
 		font-weight: 500;
 		box-shadow: none;
 		border-radius: 0.5em;
+		@include transition;
 		&:hover {
 			background: $color1Light1;
 			box-shadow: none;
@@ -298,6 +301,10 @@ body {
 	.btn4 {
 		@include btn;
 		box-shadow: 6px 9px 26px $color2Light3;
+		@include transition;
+		&:hover {
+			box-shadow: 6px 9px 26px rgba(161, 171, 185, 0.2);
+		}
 	}
 	.btn5 {
 		@include btn;
@@ -306,8 +313,12 @@ body {
 		border: 1px solid $color1;
 		color: $color1;
 		border-radius: 3em;
+		@include transition;
 		&.Mui-disabled {
 			border: 1px solid rgba(0, 0, 0, 0.12);
+		}
+		&:hover {
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
 		}
 	}
 	.drawer-close-btn {

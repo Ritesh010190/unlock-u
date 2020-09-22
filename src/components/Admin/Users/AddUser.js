@@ -82,13 +82,11 @@ export const AddUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.firstName === '') {
-			return false;
-		} else if (formData.lastName === '') {
-			return false;
-		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
-			return false;
-		} else if (formData.organizationId === 0) {
+		if (formData.firstName === ''
+			|| formData.lastName === ''
+			|| ( formData.emailId === '' || !isValidEmail(formData.emailId) ) 
+			|| formData.organizationId === 0
+		) {
 			return false;
 		}
 
