@@ -41,9 +41,6 @@
 		// &:first-child {
 		// 	padding-top: 1em;
 		// }
-		&:hover {
-			background: $color1Light1;
-		}
 		&.disabled {
 			text-align: center;
 			height: 100%;
@@ -69,7 +66,9 @@
 			@include flex;
 			padding: 1em;
 			border-bottom: 1px solid $color2Light3;
-
+			&:hover {
+				background: $color1Light1;
+			}
 			.search-user-img {
 				margin-right: 10px;
 			}
