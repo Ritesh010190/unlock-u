@@ -337,18 +337,6 @@ body {
 				.MuiExpansionPanelSummary-root {
 					background: $color1Light1;
 				}
-				.MuiExpansionPanelSummary-content {
-					p {
-						color: $color1;
-					}
-				}
-				.MuiExpansionPanelSummary-expandIcon {
-					svg {
-						path {
-							fill: $color1;
-						}
-					}
-				}
 			}
 			.MuiCollapse-entered {
 				border-bottom: 1px solid rgba(215, 215, 215, 0.5);
