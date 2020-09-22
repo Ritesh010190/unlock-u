@@ -460,7 +460,7 @@ export const AddObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create New Objective	'}</Typography>}
+						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create New Objective'}</Typography>}
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
