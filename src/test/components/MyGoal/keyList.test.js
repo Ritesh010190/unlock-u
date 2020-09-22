@@ -1,5 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import * as React from 'react';
+import { mount, shallow } from 'enzyme';
 import { Button, Link, ListItem } from '@material-ui/core';
 import KeyList from '../../../components/MyGoal/keyList';
 
@@ -7,9 +7,22 @@ describe('<keyList />', () => {
 	const props = { goal: {} };
 
 	const component = mount(<KeyList {...props} />);
+	const setState = jest.fn();
+	const useStateMock = (initState) => [initState, setState];
+
+	afterEach(() => {
+		jest.clearAllMocks();
+	});
 
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
+	});
+
+	it('sets state after clicking on button', () => {
+		jest.spyOn(React, 'useState').mockImplementation(useStateMock);
+		const wrapper = shallow(<KeyList {...props} />);
+		wrapper.find(Button).first().simulate('click');
+		expect(setState).toHaveBeenCalledTimes(1);
 	});
 
 	it('handles click on adding kr button', () => {
