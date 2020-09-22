@@ -26,11 +26,21 @@ export default class ForeignObjectElement extends React.PureComponent {
 					>
 						<circle r='9' fill='#39A3FA' stroke='white' />
 						{nodeData['_collapsed'] ? (
-							<text stroke='white' transform='translate(-3.5, 5)' class='minus' style={{ fontSize: '15px' }}>
+							<text
+								stroke='white'
+								transform='translate(-3.5, 4.5)'
+								class='minus'
+								style={{ fontSize: '15px', fontFamily: 'lighter' }}
+							>
 								+
 							</text>
 						) : (
-							<text stroke='white' transform='translate(-3.5, 5)' class='minus' style={{ fontSize: '15px' }}>
+							<text
+								stroke='white'
+								transform='translate(-2.5, 3.5)'
+								class='minus'
+								style={{ fontSize: '15px', fontFamily: 'lighter' }}
+							>
 								-
 							</text>
 						)}
