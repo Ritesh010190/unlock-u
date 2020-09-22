@@ -61,7 +61,7 @@ export default function AlignmentMap(props) {
 				resetFeedback();
 				resetOkr();
 				updateStatus();
-			} catch (e) {}
+			} catch (err) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -81,7 +81,7 @@ export default function AlignmentMap(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -339,7 +339,7 @@ export default function AlignmentMap(props) {
 							autoHideDuration: 5000,
 						});
 					}
-				} catch (e) {
+				} catch (err) {
 					enqueueSnackbar(`Some error occurred`, {
 						variant: 'error',
 						autoHideDuration: 5000,
@@ -365,7 +365,7 @@ export default function AlignmentMap(props) {
 							autoHideDuration: 5000,
 						});
 					}
-				} catch (e) {
+				} catch (err) {
 					enqueueSnackbar(`Problem while raising Unlock request`, {
 						variant: 'error',
 						autoHideDuration: 5000,

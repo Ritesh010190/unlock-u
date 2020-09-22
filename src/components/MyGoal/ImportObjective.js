@@ -132,7 +132,7 @@ export const ImportObjective = (props) => {
 			importCycle.forEach((item) => {
 				removeLocalStorageItem(item.organizationCycleId);
 			});
-		} catch (e) {}
+		} catch (err) {}
 		// getPreviousCycle();
 	};
 

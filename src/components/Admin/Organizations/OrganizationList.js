@@ -95,7 +95,7 @@ export default function OrganizationList(props) {
 				} else {
 					enqueueSnackbar(`Problem while deleting Organization`, { variant: 'error', autoHideDuration: 5000 });
 				}
-			} catch (e) {
+			} catch (err) {
 				enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}

@@ -149,7 +149,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (e) {}
+				} catch (err) {}
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -172,7 +172,7 @@ const GlobalSearch = (props) => {
 					page: 1,
 					selected: [],
 				});
-			} catch (e) {}
+			} catch (err) {}
 		}
 	};
 
@@ -189,7 +189,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} catch (e) {}
+		} catch (err) {}
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -205,7 +205,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 				selected: [],
 			});
-		} catch (e) {}
+		} catch (err) {}
 		if (type === 1) {
 			props.resetAlignment();
 			history.push(ALIGNMENT_MAP);
