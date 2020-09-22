@@ -31,7 +31,6 @@ export default function MyRoleHead(props) {
 		style = {
 			padding: '5px',
 		},
-		data = roleList,
 		text = '';
 	/*============ Download User List End ============*/
 	return (

@@ -109,10 +109,10 @@ export default function RoleList(props) {
 
                                     <TableBody>
                                         {
-                                            rolePermissionData.map((role, idx) => (
+                                            rolePermissionData.map((role) => (
                                                 <TableRow>
                                                     {
-                                                        listMasterData.permissionMasters.map((per, idx) => (
+                                                        listMasterData.permissionMasters.map((per) => (
                                                             <TableCell align="right">
                                                                 <Checkbox
                                                                     checked={getPermissionStatus(role.permission, per.permissionId)}
