@@ -113,7 +113,7 @@ export const BulkUserUpload = (props) => {
                     const errorDetail = fileUploadDetails.entity.bulkErrors;
                     setErrorLogMessage(errorDetail);
                 }
-            } catch (e) {
+            } catch (err) {
                 setLoader(false);
                 enqueueSnackbar(`Error while uploading file `, { variant: 'error', autoHideDuration: 5000 });
             }

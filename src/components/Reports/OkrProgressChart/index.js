@@ -79,7 +79,7 @@ const OkrProgressChart = (props) => {
 					setLowestSeries(lowRangeData);
 				}
 			}
-		} catch (e) {
+		} catch (err) {
 			showLoader(false);
 		}
 	};
