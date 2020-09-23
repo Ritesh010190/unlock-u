@@ -242,11 +242,11 @@ export default function TenureNavigation(props) {
 											<ExpansionPanelDetails>
 												<List component='nav' aria-label='tenure list'>
 													{keys.quarterDetails &&
-														keys.quarterDetails.map((quarter, idx) => (
+														keys.quarterDetails.map((quarter, qid) => (
 															<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
 																<ListItemText
 																	primary={`${quarter.symbol} ${keys.year}`}
-																	onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
+																	onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																/>
 															</ListItem>
 														))}
