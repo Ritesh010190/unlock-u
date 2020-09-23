@@ -182,8 +182,8 @@ const ChartNode = ({
 				onDragOver={dragoverHandler}
 				onDragEnd={dragendHandler}
 				onDrop={dropHandler}
-				onClick={(e) => clickHandler(e, datasource)}
-				onMouseEnter={(e) => clickHandler(e, datasource)}
+				onClick={(e) => clickHandler(e)}
+				onMouseEnter={(e) => clickHandler(e)}
 				onMouseLeave={removeHandler}
 			>
 				{NodeTemplate ? (
