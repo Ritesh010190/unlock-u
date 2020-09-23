@@ -14,7 +14,7 @@ export default function MainHead(props) {
 				<Fragment>
 					<div className='global-head-info'>
 						<div className='global-head-title'>
-							<Typography variant='h2'>My People View</Typography>
+							<Typography variant='h2'>People Map</Typography>
 							<List>
 								<ListItem>
 									<ListItemText>
