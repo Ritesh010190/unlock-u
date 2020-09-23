@@ -1,6 +1,6 @@
 import React from 'react';
 import { mount, shallow } from 'enzyme';
-import { Tooltip, FormControlLabel, IconButton } from '@material-ui/core';
+import { Tooltip, FormControlLabel, IconButton, Button } from '@material-ui/core';
 import { cleanup } from '@testing-library/react';
 import { ImportObjective } from '../../../components/MyGoal/ImportObjective';
 
@@ -39,7 +39,28 @@ describe('<ImportObjective />', () => {
 		expect(mockCallBack).toHaveBeenCalled();
 	});
 
-	it('handles click on closing modal', () => {
+	it('hadles modal closing with type "1"', () => {
+		const type = 1;
+		const mockCallBack = jest.fn();
+		const event = {
+			preventDefault() {},
+		};
+		const component = shallow(
+			<ImportObjective
+				{...Object.assign(props, {
+					handleDrawerClose: mockCallBack,
+					goalList: [{ myGoalsDetails: [] }],
+				})}
+			/>
+		);
+		const button = component.find(IconButton);
+		button.simulate('click');
+		component.find('AlertDialog').prop('handleCloseModal')(event, type);
+		expect(component.find('AlertDialog').exists()).toBe(false);
+		expect(mockCallBack).toHaveBeenCalled();
+	});
+
+	it('closes modal after hadling closing function', () => {
 		const mockCallBack = jest.fn();
 		const event = {
 			preventDefault() {},
