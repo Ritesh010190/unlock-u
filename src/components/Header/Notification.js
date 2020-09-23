@@ -14,7 +14,8 @@ import {
 	ListItem,
 	Avatar,
 } from '@material-ui/core';
-import { NotificationIcon, RightArrowIcon, DeleteIcon } from '../../config/svg/NotificationSvg';
+import { RightArrowIcon, DeleteIcon } from '../../config/svg/NotificationSvg';
+import { NotificationIcon} from '../../config/svg/HeaderActionSvg';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';

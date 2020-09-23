@@ -12,9 +12,10 @@
 		width: 100%;
 		border: none;
 		background-color: transparent;
-		background-image: url(../images/search-icon.svg);
+		background-image: url(../images_new/search-icon.svg);
 		background-repeat: no-repeat;
 		background-position: 0.75em center;
+		background-size: 15px;
 		@include transition;
 		// &.focus {
 		// 	box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
