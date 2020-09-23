@@ -96,9 +96,8 @@ export const AddRole = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.roleName === '') {
-			return false;
-		} else if (formData.assignUsers.length == 0) {
+		if (formData.roleName === ''
+			|| formData.assignUsers.length === 0) {
 			return false;
 		}
 		return true;

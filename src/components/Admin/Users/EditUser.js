@@ -81,11 +81,10 @@ export const EditUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.firstName === '') {
-			return false;
-		} else if (formData.lastName === '') {
-			return false;
-		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
+		if (formData.firstName === ''
+			|| formData.lastName === ''
+			|| (formData.emailId === '' || !isValidEmail(formData.emailId))
+		) {
 			return false;
 		}
 		return true;
