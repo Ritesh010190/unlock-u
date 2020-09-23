@@ -231,6 +231,9 @@ export const AddObjective = (props) => {
 		if (goal.objectiveName === '') {
 			enqueueSnackbar('Please enter Objective Name', { variant: 'error', autoHideDuration: 3000 });
 			return false;
+		} else if (goal.objectiveName.length > 200) {
+			enqueueSnackbar('Objective Name should be less than 200', { variant: 'error', autoHideDuration: 3000 });
+			return false;
 		} else if (!goal.startDate) {
 			enqueueSnackbar('Please enter Start Date', { variant: 'error', autoHideDuration: 3000 });
 			return false;
@@ -264,18 +267,10 @@ export const AddObjective = (props) => {
 		return true;
 	};
 
-	const checkWordCounter = (value) => {
-		if (_.size(_.words(value.trim())) >= 35) {
-			return false;
-		}
-		return true;
-	};
-
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-
-		if (name === 'objectiveName' && !checkWordCounter(target.value)) {
+		if (name === 'objectiveName' && target.value.length > 200) {
 			return false;
 		} else {
 			setGoal({ ...goal, [name]: target.value });
