@@ -2,6 +2,8 @@ import React from 'react';
 import { mount } from 'enzyme';
 import { SnackbarProvider } from 'notistack';
 import Index from '../../../components/AlignmentMap';
+import { getOkrStatusList, updateStatus } from '../../../action/myGoal';
+import { resetAlignment, getAlignmentList } from '../../../action/alignment';
 
 jest.mock('react-router-dom', () => ({
 	useHistory: jest.fn().mockReturnValue({
@@ -15,15 +17,71 @@ jest.mock('react-router-dom', () => ({
 }));
 
 describe('AlignmentMap index file', () => {
-	const props = { getOkrStatusList: () => {} };
-	const component = mount(
-		<SnackbarProvider>
-			<Index {...props} />
-		</SnackbarProvider>
-	);
+	const props = {
+		getOkrStatusList,
+		resetAlignment,
+		updateStatus,
+		getAlignmentList,
+		giveFeedbackStatus: '',
+	};
 
-	it('renders', () => {
+	beforeEach(() => {
+		localStorage.setItem('currentUser', JSON.stringify({ employeId: 1222 }));
+		localStorage.setItem('cycleId', JSON.stringify(33));
+	});
+
+	afterEach(() => {
+		localStorage.removeItem('currentUser');
+		localStorage.removeItem('cycleId');
+	});
+
+	it('renders mount and unmount', () => {
+		const component = mount(
+			<SnackbarProvider>
+				<Index {...props} />
+			</SnackbarProvider>
+		);
 		expect(component.exists()).toBe(true);
+
+		component.unmount();
+	});
+
+	it('status success', () => {
+		localStorage.setItem('currentUser', null);
+		const component = mount(
+			<SnackbarProvider>
+				<Index
+					{...Object.assign(props, {
+						feedbackOneOnOneStatus: 'success',
+						commentFeedbackStatus: 'success',
+						addGoalsStatus: 'success',
+						askFeedbackStatus: 'success',
+						giveFeedbackStatus: 'success',
+					})}
+				/>
+			</SnackbarProvider>
+		);
+		expect(component.exists()).toBe(true);
+		component.unmount();
+	});
+
+	it('status error', () => {
+		localStorage.setItem('cycleId', null);
+		const component = mount(
+			<SnackbarProvider>
+				<Index
+					{...Object.assign(props, {
+						feedbackOneOnOneStatus: 'error',
+						commentFeedbackStatus: 'error',
+						addGoalsStatus: 'error',
+						askFeedbackStatus: 'error',
+						giveFeedbackStatus: 'error',
+					})}
+				/>
+			</SnackbarProvider>
+		);
+		expect(component.exists()).toBe(true);
+		component.unmount();
 	});
 
 	it('renders goal head', () => {
@@ -34,5 +92,6 @@ describe('AlignmentMap index file', () => {
 		);
 		const goalHead = component.find('MyGoalHead');
 		expect(goalHead.exists()).toBe(true);
+		component.unmount();
 	});
 });
