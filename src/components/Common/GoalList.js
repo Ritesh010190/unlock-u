@@ -12,7 +12,7 @@ export default function GoalList(props) {
 				<Typography variant='body2' component='span'>
 					{props.type === 2 ? '' : ''}
 				</Typography>
-				<Box style={Styles.twoLine}>
+				<Box style={okr.expand ? {} : Styles.twoLine}>
 					<Tooltip title={okr.objectiveDescription} arrow>
 						<Typography>{okr.objectiveName}</Typography>
 					</Tooltip>
@@ -22,7 +22,6 @@ export default function GoalList(props) {
 				<Button
 					variant='contained'
 					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
-					// onClick={(e) => handleChange(e, okr)}
 				>
 					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 				</Button>
