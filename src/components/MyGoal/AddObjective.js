@@ -231,8 +231,8 @@ export const AddObjective = (props) => {
 		if (goal.objectiveName === '') {
 			enqueueSnackbar('Please enter Objective Name', { variant: 'error', autoHideDuration: 3000 });
 			return false;
-		} else if (goal.objectiveName.length > 200) {
-			enqueueSnackbar('Objective Name should be less than 200', { variant: 'error', autoHideDuration: 3000 });
+		} else if (goal.objectiveName.length > 250) {
+			enqueueSnackbar('Objective Name should be less than 250', { variant: 'error', autoHideDuration: 3000 });
 			return false;
 		} else if (!goal.startDate) {
 			enqueueSnackbar('Please enter Start Date', { variant: 'error', autoHideDuration: 3000 });
@@ -270,7 +270,7 @@ export const AddObjective = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-		if (name === 'objectiveName' && target.value.length > 200) {
+		if (name === 'objectiveName' && target.value.length > 250) {
 			return false;
 		} else {
 			setGoal({ ...goal, [name]: target.value });
