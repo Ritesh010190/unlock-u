@@ -89,6 +89,12 @@
 					line-height: 2em;
 					padding: 0 1em;
 				}
+				.search-action {
+					@include flex;
+					button {
+						margin-left: 0.5em;
+					}
+				}
 			}
 		}
 		&:last-child {
