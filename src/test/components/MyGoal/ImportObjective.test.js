@@ -39,6 +39,22 @@ describe('<ImportObjective />', () => {
 		expect(mockCallBack).toHaveBeenCalled();
 	});
 
+	it('handles click on keys cycle button', () => {
+		const mockCallBack = jest.fn();
+		const component = shallow(
+			<ImportObjective
+				{...Object.assign(props, {
+					handleChange: mockCallBack,
+					goalList: [{ myGoalsDetails: [] }],
+				})}
+			/>
+		);
+		const butonWrapper = component.find('.okr-keys-cycle');
+		const button = butonWrapper.find(Button);
+		button.simulate('click');
+		expect(mockCallBack).toHaveBeenCalled();
+	});
+
 	it('hadles modal closing with type "1"', () => {
 		const type = 1;
 		const mockCallBack = jest.fn();
