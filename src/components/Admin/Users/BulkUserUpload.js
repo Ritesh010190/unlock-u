@@ -85,7 +85,6 @@ export const BulkUserUpload = (props) => {
     const [errorLogMessage, setErrorLogMessage] = useState([])
 
     /*============ Download User List Upload Error Log END ============*/
-    const [checkSaveType, setCheckSaveType] = useState(1);
     const submitRequest = async (e, type) => {
         setLoader(true);
         if (uploadFileData.fileName && uploadFileData.fileUploaded) {
