@@ -41,17 +41,21 @@ describe('<ImportObjective />', () => {
 
 	it('handles click on closing modal', () => {
 		const mockCallBack = jest.fn();
+		const event = {
+			preventDefault() {},
+		};
 		const component = shallow(
 			<ImportObjective
 				{...Object.assign(props, {
 					handleDrawerClose: mockCallBack,
-					goalList: [],
+					goalList: [{ myGoalsDetails: [] }],
 				})}
 			/>
 		);
 		const button = component.find(IconButton);
 		button.simulate('click');
-		expect(mockCallBack).toHaveBeenCalled();
+		component.find('AlertDialog').prop('handleCloseModal')(event);
+		expect(component.find('AlertDialog').exists()).toBe(false);
 	});
 
 	it('renders modal', () => {
