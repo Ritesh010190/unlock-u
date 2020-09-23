@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { mount, shallow } from 'enzyme';
 import { SnackbarProvider } from 'notistack';
 import Index from '../../../components/AlignmentMap';
 import { getOkrStatusList, updateStatus } from '../../../action/myGoal';
@@ -82,6 +82,30 @@ describe('AlignmentMap index file', () => {
 		);
 		expect(component.exists()).toBe(true);
 		component.unmount();
+	});
+
+	it('call reset okr function after onmounting component', () => {
+		const mockCallBack = jest.fn();
+		const component = mount(
+			<SnackbarProvider>
+				<Index {...Object.assign(props, { giveFeedbackStatus: '', resetOkr: mockCallBack, resetFeedback: () => {} })} />
+			</SnackbarProvider>
+		);
+		component.unmount();
+		expect(mockCallBack).toHaveBeenCalled();
+	});
+
+	it('call update status function after onmounting component', () => {
+		const mockCallBack = jest.fn();
+		const component = mount(
+			<SnackbarProvider>
+				<Index
+					{...Object.assign(props, { giveFeedbackStatus: '', updateStatus: mockCallBack, resetFeedback: () => {} })}
+				/>
+			</SnackbarProvider>
+		);
+		component.unmount();
+		expect(mockCallBack).toHaveBeenCalled();
 	});
 
 	it('renders goal head', () => {
