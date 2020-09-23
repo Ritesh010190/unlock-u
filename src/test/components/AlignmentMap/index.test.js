@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount, shallow } from 'enzyme';
+import { mount } from 'enzyme';
 import { SnackbarProvider } from 'notistack';
 import Index from '../../../components/AlignmentMap';
 import { getOkrStatusList, updateStatus } from '../../../action/myGoal';
