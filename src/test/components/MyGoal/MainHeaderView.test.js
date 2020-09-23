@@ -12,7 +12,7 @@ describe('<MainHeaderView />', () => {
 		expect(component.exists()).toBe(true);
 	});
 
-	it('displays arrow icon if expanding all goals ', () => {
+	it('displays arrow icon if expanding all goals', () => {
 		const component = mount(<MainHeaderView {...Object.assign(props, { expandAll: true })} />);
 		const link = component.find(Link);
 		expect(link.find('ArrowIcon').exists()).toBe(true);
