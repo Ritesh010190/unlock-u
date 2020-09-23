@@ -13,7 +13,8 @@ import {
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
-import { ProfileIcon, LogOutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
+// import { SwitchToAdmin } from '../../config/svg/ProfileSvg';
+import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svgnew/ProfileSvg';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isPermission } from '../../config/utils';
 
@@ -91,7 +92,7 @@ export default function MyAccount(props) {
 											</MenuItem>
 										))}
 									<MenuItem className='logout-btn' onClick={logoutUser}>
-										<LogOutIcon />
+										<LogoutIcon />
 										<Typography>Logout</Typography>
 									</MenuItem>
 								</MenuList>

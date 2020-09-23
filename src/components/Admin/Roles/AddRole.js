@@ -15,7 +15,8 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+// import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
 import AssignUser from './AssignUser';
 
 export const AddRole = (props) => {

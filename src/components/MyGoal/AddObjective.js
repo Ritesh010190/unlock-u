@@ -27,7 +27,7 @@ import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import AssignContributor from './AssignContributor';
 
 export const AddObjective = (props) => {

@@ -1,6 +1,7 @@
 import React, { Fragment, useRef } from 'react';
 import { Link, Typography, Button } from '@material-ui/core';
-import { DownloadIcon, AddIconWhite } from '../../config/svg/MyGoalSvg';
+import { AddIconWhite } from '../../config/svg/MyGoalSvg';
+import { DownloadIcon } from '../../config/svgnew/CommonSvg';
 
 const Header = (props) => {
 	const { listOkrResult } = props;

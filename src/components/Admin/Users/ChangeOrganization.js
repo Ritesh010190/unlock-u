@@ -3,7 +3,8 @@ import React, { useState, Fragment } from 'react';
 import { Drawer, IconButton, Typography,FormControl, InputLabel, Button, Select, MenuItem, FormHelperText } from '@material-ui/core';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+// import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
 import { useSnackbar } from 'notistack';
 
 export const ChangeOrganization = (props) => {

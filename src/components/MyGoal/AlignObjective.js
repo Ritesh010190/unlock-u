@@ -19,7 +19,7 @@ import {
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import { RightToggleArrow, TipsIcon } from '../../config/svg/GlobalSvg';
 import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';

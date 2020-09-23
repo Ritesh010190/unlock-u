@@ -1,6 +1,7 @@
 import React, { Fragment } from 'react';
 import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
-import { DownloadIcon, LockIconPurple } from '../../config/svg/MyGoalSvg';
+import { LockIconPurple } from '../../config/svg/MyGoalSvg';
+import { DownloadIcon } from '../../config/svgnew/CommonSvg';
 import { FitToScreenIcon } from '../../config/svg/GlobalSvg';
 import { scaleBasedOnWindow } from '../../config/utils';
 
@@ -14,7 +15,7 @@ export default function MainHead(props) {
 				<Fragment>
 					<div className='global-head-info'>
 						<div className='global-head-title'>
-							<Typography variant='h2'>People Map</Typography>
+							<Typography variant='h2'>People</Typography>
 							<List>
 								<ListItem>
 									<ListItemText>
