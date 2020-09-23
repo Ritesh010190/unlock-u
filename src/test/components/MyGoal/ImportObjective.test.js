@@ -45,6 +45,22 @@ describe('<ImportObjective />', () => {
 			<ImportObjective
 				{...Object.assign(props, {
 					handleChange: mockCallBack,
+					goalList: [{ myGoalsDetails: [], expand: true }],
+				})}
+			/>
+		);
+		const butonWrapper = component.find('.okr-keys-cycle');
+		const button = butonWrapper.find(Button);
+		const className = button.prop('className');
+		expect(className).toEqual('btn3 btn-collapsed');
+	});
+
+	it('handles click on keys cycle button', () => {
+		const mockCallBack = jest.fn();
+		const component = shallow(
+			<ImportObjective
+				{...Object.assign(props, {
+					handleChange: mockCallBack,
 					goalList: [{ myGoalsDetails: [] }],
 				})}
 			/>
