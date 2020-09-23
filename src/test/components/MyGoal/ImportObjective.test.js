@@ -39,6 +39,37 @@ describe('<ImportObjective />', () => {
 		expect(mockCallBack).toHaveBeenCalled();
 	});
 
+	it('handles click on closing modal', () => {
+		const mockCallBack = jest.fn();
+		const component = shallow(
+			<ImportObjective
+				{...Object.assign(props, {
+					handleDrawerClose: mockCallBack,
+					goalList: [],
+				})}
+			/>
+		);
+		const button = component.find(IconButton);
+		button.simulate('click');
+		expect(mockCallBack).toHaveBeenCalled();
+	});
+
+	it('renders modal', () => {
+		const mockCallBack = jest.fn();
+		const component = shallow(
+			<ImportObjective
+				{...Object.assign(props, {
+					handleDrawerClose: mockCallBack,
+					goalList: [{ myGoalsDetails: [] }],
+				})}
+			/>
+		);
+		const button = component.find(IconButton);
+		button.simulate('click');
+		const modal = component.find('AlertDialog');
+		expect(modal.exists()).toBe(true);
+	});
+
 	it('displays import okr list', () => {
 		const component = shallow(<ImportObjective {...Object.assign(props, { goalList: [{ myGoalsDetails: [] }] })} />);
 		const okrListWrapper = component.find('.import-okr-list');
