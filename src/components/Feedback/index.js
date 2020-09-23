@@ -232,7 +232,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (err) {}
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -300,7 +300,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (err) {}
 		}
 		setWarningModalOpen(false);
 	};

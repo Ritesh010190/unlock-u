@@ -46,8 +46,8 @@ export const ImageEditor = (props) => {
 			} else {
 				event.target.value = '';
 			}
-		} catch (error) {
-			console.log(error);
+		} catch (err) {
+			console.log(err);
 		}
 	};
 	const handleSliderChange = (event, newValue) => {
@@ -77,8 +77,8 @@ export const ImageEditor = (props) => {
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file);
 			}
-		} catch (error) {
-			console.log(error);
+		} catch (err) {
+			console.log(err);
 		}
 	};
 	const updateImage = async (file) => {
