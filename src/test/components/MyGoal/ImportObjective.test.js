@@ -1,6 +1,6 @@
 import React from 'react';
 import { mount, shallow } from 'enzyme';
-import { Tooltip, FormControlLabel, IconButton } from '@material-ui/core';
+import { Tooltip, FormControlLabel, IconButton, Button } from '@material-ui/core';
 import { cleanup } from '@testing-library/react';
 import { ImportObjective } from '../../../components/MyGoal/ImportObjective';
 
@@ -39,19 +39,60 @@ describe('<ImportObjective />', () => {
 		expect(mockCallBack).toHaveBeenCalled();
 	});
 
-	it('handles click on closing modal', () => {
+	it('handles click on keys cycle button', () => {
 		const mockCallBack = jest.fn();
 		const component = shallow(
 			<ImportObjective
 				{...Object.assign(props, {
+					handleChange: mockCallBack,
+					goalList: [{ myGoalsDetails: [] }],
+				})}
+			/>
+		);
+		const butonWrapper = component.find('.okr-keys-cycle');
+		const button = butonWrapper.find(Button);
+		button.simulate('click');
+		expect(mockCallBack).toHaveBeenCalled();
+	});
+
+	it('hadles modal closing with type "1"', () => {
+		const type = 1;
+		const mockCallBack = jest.fn();
+		const event = {
+			preventDefault() {},
+		};
+		const component = shallow(
+			<ImportObjective
+				{...Object.assign(props, {
 					handleDrawerClose: mockCallBack,
-					goalList: [],
+					goalList: [{ myGoalsDetails: [] }],
 				})}
 			/>
 		);
 		const button = component.find(IconButton);
 		button.simulate('click');
+		component.find('AlertDialog').prop('handleCloseModal')(event, type);
+		expect(component.find('AlertDialog').exists()).toBe(false);
 		expect(mockCallBack).toHaveBeenCalled();
+	});
+
+	it('closes modal after hadling closing function', () => {
+		const mockCallBack = jest.fn();
+		const event = {
+			preventDefault() {},
+		};
+		const component = shallow(
+			<ImportObjective
+				{...Object.assign(props, {
+					handleDrawerClose: mockCallBack,
+					goalList: [{ myGoalsDetails: [] }],
+				})}
+			/>
+		);
+		const button = component.find(IconButton);
+		button.simulate('click');
+		component.find('AlertDialog').prop('handleCloseModal')(event);
+		expect(component.find('AlertDialog').exists()).toBe(false);
 	});
 
 	it('renders modal', () => {
