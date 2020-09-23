@@ -9,6 +9,18 @@ describe('<Dialog />', () => {
 		expect(component.exists()).toBe(true);
 	});
 
+	it('displays correct name of first button if module is "changePassword"', () => {
+		const component = shallow(<Dialog {...{ module: 'changePassword' }} />);
+		const button = component.find(Button).first();
+		expect(button.text()).toEqual('Proceed');
+	});
+
+	it('displays correct name of second button if module is "Proceed"', () => {
+		const component = shallow(<Dialog {...{ module: 'changePassword' }} />);
+		const button = component.find(Button).at(1);
+		expect(button.text()).toEqual('Cancel');
+	});
+
 	it('handles click on second button if not canceled', () => {
 		const mockCallBack = jest.fn();
 		const component = shallow(<Dialog {...{ handleCloseModal: mockCallBack }} />);
