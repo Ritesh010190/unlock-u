@@ -231,6 +231,9 @@ export const AddObjective = (props) => {
 		if (goal.objectiveName === '') {
 			enqueueSnackbar('Please enter Objective Name', { variant: 'error', autoHideDuration: 3000 });
 			return false;
+		} else if (goal.objectiveName.length > 250) {
+			enqueueSnackbar('Objective Name should be less than 250', { variant: 'error', autoHideDuration: 3000 });
+			return false;
 		} else if (!goal.startDate) {
 			enqueueSnackbar('Please enter Start Date', { variant: 'error', autoHideDuration: 3000 });
 			return false;
@@ -264,18 +267,10 @@ export const AddObjective = (props) => {
 		return true;
 	};
 
-	const checkWordCounter = (value) => {
-		if (_.size(_.words(value.trim())) >= 35) {
-			return false;
-		}
-		return true;
-	};
-
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-
-		if (name === 'objectiveName' && !checkWordCounter(target.value)) {
+		if (name === 'objectiveName' && target.value.length > 250) {
 			return false;
 		} else {
 			setGoal({ ...goal, [name]: target.value });
@@ -457,7 +452,7 @@ export const AddObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create New Objective	'}</Typography>}
+						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Set a New Goal'}</Typography>}
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
@@ -466,9 +461,9 @@ export const AddObjective = (props) => {
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-								<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
-								<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
-								<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
+								<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
+								<MenuItem value={'alignObjective'}>{'Align to Someones Goal'}</MenuItem>
+								<MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>
 							</Select>
 						)}
 					</div>
