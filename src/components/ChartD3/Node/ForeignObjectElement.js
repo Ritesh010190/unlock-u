@@ -5,7 +5,15 @@ export let BASE_MARGIN = 100;
 
 export default class ForeignObjectElement extends React.PureComponent {
 	render() {
-		const { nodeData, nodeSize, render, foreignObjectWrapper, handleOnClick } = this.props;
+		const {
+			nodeData,
+			nodeSize,
+			render,
+			foreignObjectWrapper,
+			handleOnClick,
+			handleToggle,
+			handleDeleteOrganization,
+		} = this.props;
 		const x = nodeSize.x / 2;
 		const y = nodeData.parentId === 0 ? nodeSize.y / 2 + 50 : nodeSize.y / 2 - 25;
 		const height = nodeData.parentId === 0 ? nodeSize.y - BASE_MARGIN : nodeSize.y / 2;
@@ -13,7 +21,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 		return (
 			<Fragment>
 				<foreignObject width={nodeSize.x} height={height} {...foreignObjectWrapper}>
-					{React.cloneElement(render, { nodeData })}
+					{React.cloneElement(render, { nodeData, handleToggle, handleDeleteOrganization })}
 				</foreignObject>
 				{nodeData['_children'] && nodeData['_children'].length > 0 && (
 					<g

@@ -2,9 +2,7 @@
 import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import OrganizationChart from './OrganizationChart';
 import { toTree, find } from '../../../config/utils';
-import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
 import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
 import Tree from '../../ChartD3/index';
@@ -84,35 +82,7 @@ export default function OrganizationList(props) {
 	} = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
-	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-
-	const handleDeleteOrganization = (e, organisation) => {
-		e.preventDefault();
-		e.stopPropagation();
-
-		let isCancel = false;
-		let message = '';
-		if (organisation.children && organisation.children.length > 0) {
-			isCancel = true;
-			message = 'You have child organization, you can not delete this organization. First Delete the child.';
-		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {
-			message = 'If you will delete this Organization, All the users will be moved to parent organization';
-		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
-			isCancel = true;
-			message =
-				'Go and change the organization of all the user aligned to this organization first otherwise all the user aligned to organization will be deleted on the deletion of this organization.';
-		} else {
-			message = `Are you sure you want to delete this organization? This action can not be undone!`;
-		}
-
-		setModalProps({
-			open: true,
-			message: message,
-			organisation,
-			isCancel,
-		});
-	};
 
 	useEffect(() => {
 		showLoader(true);
@@ -151,27 +121,6 @@ export default function OrganizationList(props) {
 
 			setOrgData(result);
 		}
-	};
-
-	const handleCloseModal = async (e, type) => {
-		if (type === 1 && !modalProps.isCancel) {
-			try {
-				const { organisation } = modalProps;
-				const data = `organisationId=${organisation.organisationId}`;
-
-				setModalProps({ open: false, message: '' });
-				const response = await props.deleteOrganization(data);
-				if (response.data.status === 200) {
-					fetchOrganization();
-					enqueueSnackbar(`Organization deleted successfully`, { variant: 'success', autoHideDuration: 5000 });
-				} else {
-					enqueueSnackbar(`Problem while deleting Organization`, { variant: 'error', autoHideDuration: 5000 });
-				}
-			} catch (e) {
-				enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
-			}
-		}
-		setModalProps({ open: false, message: '' });
 	};
 
 	const fetchOrganization = (isLoader) => {
@@ -224,12 +173,6 @@ export default function OrganizationList(props) {
 						allowForeignObjects
 						nodeLabelComponent={{
 							render: <NodeLabel className='edit-chart-wrapper' />,
-							foreignObjectWrapper: {
-								// height: 290,
-								// width: 290,
-								// x: 5,
-								// y: -50,
-							},
 						}}
 						translate={translate}
 						orientation={'vertical'}
@@ -244,18 +187,13 @@ export default function OrganizationList(props) {
 								strokeWidth: 2,
 							},
 						}}
-						transitionDuration={750}
+						enqueueSnackbar={enqueueSnackbar}
+						closeSlider={props.closeDrawer}
+						openDrawer={props.openDrawer}
+						transitionDuration={700}
 					/>
 				</div>
 			) : (
-				/** <OrganizationChart
-									handleDeleteOrganization={handleDeleteOrganization}
-									dataSource={orgData}
-									closeSlider={props.closeDrawer}
-									openDrawer={props.openDrawer}
-									isSearch={isSearch}
-								/>**/
-
 				!loaderStatus &&
 				dataFound && (
 					<div className='inner-wrapper' id='custom-scroll'>
@@ -272,15 +210,6 @@ export default function OrganizationList(props) {
 					</div>
 				)
 			)}
-			{modalProps.open && (
-				<AlertDialog
-					module='organization'
-					message={modalProps.message}
-					handleCloseModal={handleCloseModal}
-					modalOpen={modalProps.open}
-					isCancel={modalProps.isCancel}
-				/>
-			)}{' '}
 		</Fragment>
 	);
 }

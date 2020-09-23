@@ -123,6 +123,8 @@ export default class Node extends React.Component {
 							textAnchor='end'
 							nodeData={nodeData}
 							nodeSize={nodeSize}
+							handleToggle={this.props.handleToggle}
+							handleDeleteOrganization={this.props.handleDeleteOrganization}
 							{...nodeLabelComponent}
 						/>
 					) : (

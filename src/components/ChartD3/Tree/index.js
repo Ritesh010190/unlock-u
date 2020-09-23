@@ -10,6 +10,8 @@ import NodeWrapper from './NodeWrapper';
 import Node from '../Node';
 import Link from '../Link';
 import './style.css';
+import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
+import AlertDialog from '../../Common/Dialog';
 
 class Tree extends React.Component {
 	state = {
@@ -19,6 +21,88 @@ class Tree extends React.Component {
 		d3: Tree.calculateD3Geometry(this.props),
 		rd3tSvgClassName: `_${uuid()}`,
 		rd3tGClassName: `_${uuid()}`,
+		open: false,
+		anchorEl: null,
+		currentOrg: {},
+		modalProps: { open: false, message: '' },
+	};
+
+	handleToggle = (event, targetVal, currentItem) => {
+		event.preventDefault();
+		event.stopPropagation();
+		this.setState({
+			...this.state,
+			open: !this.state.open,
+			anchorEl: targetVal,
+			currentOrg: currentItem,
+		});
+	};
+
+	handleClose = (event) => {
+		this.setState({ ...this.state, anchorEl: null, open: false });
+	};
+
+	handleCloseModal = async (e, type) => {
+		if (type === 1 && !this.state.modalProps.isCancel) {
+			try {
+				const { organisation } = this.state.modalProps;
+				const data = `organisationId=${organisation.organisationId}`;
+
+				this.setState({
+					...this.state,
+					modalProps: { open: false, message: '' },
+				});
+				const response = await this.props.deleteOrganization(data);
+				if (response.data.status === 200) {
+					this.props.fetchOrganization();
+					this.props.enqueueSnackbar(`Organization deleted successfully`, {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
+				} else {
+					this.props.enqueueSnackbar(`Problem while deleting Organization`, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			} catch (e) {
+				this.props.enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
+			}
+		}
+		this.setState({
+			...this.state,
+			modalProps: { open: false, message: '' },
+		});
+	};
+
+	handleDeleteOrganization = (e, organisation) => {
+		e.preventDefault();
+		e.stopPropagation();
+
+		let isCancel = false;
+		let message = '';
+		if (organisation.children && organisation.children.length > 0) {
+			isCancel = true;
+			message = 'You have child organization, you can not delete this organization. First Delete the child.';
+		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {
+			message = 'If you will delete this Organization, All the users will be moved to parent organization';
+		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
+			isCancel = true;
+			message =
+				'Go and change the organization of all the user aligned to this organization first otherwise all the user aligned to organization will be deleted on the deletion of this organization.';
+		} else {
+			message = `Are you sure you want to delete this organization? This action can not be undone!`;
+		}
+
+		this.setState({
+			...this.state,
+			modalProps: {
+				open: true,
+				message: message,
+				organisation,
+				isCancel,
+			},
+		});
 	};
 
 	internalState = {
@@ -526,10 +610,31 @@ class Tree extends React.Component {
 								subscriptions={subscriptions}
 								allowForeignObjects={allowForeignObjects}
 								styles={styles.nodes}
+								handleToggle={this.handleToggle}
+								handleDeleteOrganization={this.handleDeleteOrganization}
 							/>
 						))}
 					</NodeWrapper>
 				</svg>
+				{this.state.open && (
+					<OrganizationMenu
+						open={this.state.open}
+						handleClose={this.handleClose}
+						anchorEl={this.state.anchorEl}
+						currentOrg={this.state.currentOrg}
+						closeSlider={this.props.closeDrawer}
+						openDrawer={this.props.openDrawer}
+					/>
+				)}
+				{this.state.modalProps.open && (
+					<AlertDialog
+						module='organization'
+						message={this.state.modalProps.message}
+						handleCloseModal={this.handleCloseModal}
+						modalOpen={this.state.modalProps.open}
+						isCancel={this.state.modalProps.isCancel}
+					/>
+				)}
 			</div>
 		);
 	}
