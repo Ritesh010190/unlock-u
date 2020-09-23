@@ -187,7 +187,7 @@ export default function AskFeedback(props) {
 			<div className='okr-drawer-area' onClick={handleEvent}>
 				<div className='drawer-head'>
 					{!requestOneOnOne ? (
-						<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
+						<Typography variant='h4'>{isAskFeedback ? 'Request feedback' : 'Give Feedback'}</Typography>
 					) : (
 							<Typography variant='h4'>{'Request 1 to 1'}</Typography>
 						)}
