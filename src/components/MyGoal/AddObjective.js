@@ -642,7 +642,7 @@ export const AddObjective = (props) => {
 													disabled={editGoalsStatus === 'pending'}
 													className='btn5'
 													color='primary'
-													onClick={(e) => handleDrawerConfirmation(e, 1)}
+													onClick={() => handleDrawerConfirmation()}
 												>
 													{'Cancel'}
 												</Button>

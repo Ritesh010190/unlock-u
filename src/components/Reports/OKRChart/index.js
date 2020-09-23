@@ -50,7 +50,7 @@ const OKRChart = (props) => {
 	const [responseDetail, setResponseDetail] = useState([]);
 
 	useEffect(() => {
-		getOkrReportDetail('okr');
+		getOkrReportDetail();
 	}, [okrDetail]);
 
 	const getOkrReportDetail = () => {

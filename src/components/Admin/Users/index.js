@@ -56,14 +56,10 @@ export default function Users(props) {
 	}
 
 	const [userDetail, setUserDetail] = useState({});
-	const anchorRef = useRef(null);
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
 	});
-
-	const open = Boolean(anchorEl);
-	const id = open ? 'transitions-popper' : undefined;
 
 	const [userList, setUserList] = useState([]);
 	useEffect(() => {

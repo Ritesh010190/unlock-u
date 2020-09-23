@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment } from 'react';
 import { Drawer, IconButton, Typography,FormControl, InputLabel, Button, Select, MenuItem, FormHelperText } from '@material-ui/core';
-import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
