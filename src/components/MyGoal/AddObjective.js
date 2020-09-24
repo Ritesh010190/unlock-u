@@ -19,8 +19,8 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { AddIcon } from '../../config/svg/MyGoalSvg';
-import { ArrowIcon, DownArrowIcon } from '../../config/svg/GlobalSvg';
+import { AddIconSvg } from '../../config/svgnew/CommonSvg';
+import { TopArrowIcon, DownArrowIcon } from '../../config/svgnew/ArrowSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
@@ -478,7 +478,7 @@ export const AddObjective = (props) => {
 											className='objective-attribute-btn'
 											onClick={() => handleObjectiveAttribute()}
 										>
-											{showKeyResult ? <ArrowIcon /> : <DownArrowIcon />}
+											{showKeyResult ? <TopArrowIcon /> : <DownArrowIcon />}
 											Goal's Detail
 										</Button>
 									</div>
@@ -598,7 +598,7 @@ export const AddObjective = (props) => {
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>
-														<AddIcon />
+														<AddIconSvg />
 													</Button>
 													<Link>Add Key Result</Link>
 												</div>

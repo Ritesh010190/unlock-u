@@ -18,7 +18,6 @@ import {
 	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -108,9 +107,9 @@ export const ImportObjective = (props) => {
 
 	const getAlignObjective = (e, type, id, objective) => {
 		const { target } = e;
-		const isCheck = target.checked && target.checked ? true : false;
+		const isCheck = target.checked ? true : false;
 		const updatedList = alignToObjective(e, type, id, objective, isCheck);
-		setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
+		if (importCycle[active]) setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
 		setGoalList([...updatedList]);
 	};
 
@@ -260,7 +259,7 @@ export const ImportObjective = (props) => {
 																					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																					onClick={(e) => handleChange(e, okr)}
 																				>
-																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 																				</Button>
 																				<Typography variant='body2'>
 																					{getMonthDate(okr.dueDate)}, Session: {okr.dueCycle}

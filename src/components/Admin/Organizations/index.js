@@ -11,7 +11,9 @@ export default function Organizations(props) {
 	const [drawerProps, setDrawerProps] = useState({ type: '', header: '' });
 
 	const openDrawer = (type, header, currentItem) => {
-		setDrawerProps({ createType: type, header, currentItem });
+		setTimeout(() => { 
+			setDrawerProps({ createType: type, header, currentItem });
+		}, 4000);
 	};
 
 	const closeDrawer = () => {

@@ -13,7 +13,7 @@ import {
 	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
 import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/utils';
 import Contributors from './Contributors';
@@ -224,7 +224,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
 						>
-							{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+							{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 						</Button>
 						{addKey.type !== 'assignOkr' && (
 							<Typography variant='body2'>

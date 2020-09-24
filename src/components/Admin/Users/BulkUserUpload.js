@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Drawer, IconButton, Typography, Button, Link } from '@material-ui/core';
-// import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
-import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import UploadIcon from '../../../images/upload-icon.svg';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';

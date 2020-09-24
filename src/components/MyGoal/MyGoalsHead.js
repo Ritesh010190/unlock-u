@@ -11,14 +11,9 @@ import {
 	Grow,
 	ClickAwayListener,
 } from '@material-ui/core';
-import {
-	AddIconWhite,
-	CreateObjective,
-	AlignObjectives,
-	ImportPreviousObjective,
-	LockIconPurple,
-} from '../../config/svg/MyGoalSvg';
-import { DownloadIcon } from '../../config/svgnew/CommonSvg';
+import { CreateObjective, AlignObjectives, ImportPreviousObjective, LockIconPurple } from '../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, SetGoalIcon, ImportFromObjectiveIcon } from '../../config/svgnew/MyGoalSvg';
+import { DownloadIcon, AddIconSvg } from '../../config/svgnew/CommonSvg';
 import { AddObjective } from './AddObjective';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import CommonAlign from './CommonAlign';
@@ -34,7 +29,7 @@ const OkrItemLists = (props) => {
 				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 						<ListItemAvatar>
-							<AlignObjectives />
+							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
 							primary='Align to Someone Goal'
@@ -51,7 +46,7 @@ const OkrItemLists = (props) => {
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
 						<ListItemAvatar>
-							<CreateObjective />
+							<SetGoalIcon />
 						</ListItemAvatar>
 						<ListItemText
 							primary='Set a New Goal'
@@ -68,7 +63,7 @@ const OkrItemLists = (props) => {
 				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
 						<ListItemAvatar>
-							<ImportPreviousObjective />
+							<ImportFromObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
 							primary='Import a Goal From Previous Cycle'
@@ -236,7 +231,7 @@ export default function MyGoalHead(props) {
 								ref={anchorRef}
 								onClick={handleToggle}
 							>
-								<AddIconWhite />
+								<AddIconSvg />
 							</Button>
 						)}
 

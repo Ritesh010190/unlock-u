@@ -4,7 +4,8 @@ import { JsonToExcel } from 'react-json-excel';
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
-import { SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
+import { SearchIcon } from '../../../config/svg/MyGoalSvg';
+import { AddIconSvg } from '../../../config/svgnew/CommonSvg';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;
@@ -69,7 +70,7 @@ export default function MyRoleHead(props) {
 							/>
 						)}
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
-							<AddIconWhite />
+							<AddIconSvg />
 						</Button>
 					</div>
 				</div>

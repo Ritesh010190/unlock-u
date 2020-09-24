@@ -14,13 +14,13 @@ export const ChangeReportingTo = (props) => {
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
-	
+
 	const staticData = {
 		newReportingToId: 0,
 		employeeIds: checkedUser.map((item) => {
 			return item.employeeId;
 		}),
-		selectedUser: []
+		selectedUser: [],
 	};
 
 	const [formData, setFormData] = useState(staticData);
@@ -107,9 +107,9 @@ export const ChangeReportingTo = (props) => {
 													module='feedback'
 													defaultValue={formData.newReportingToId}
 												/>
-												{ isFormSubmit && formData.newReportingToId === 0 &&
+												{isFormSubmit && formData.newReportingToId === 0 && (
 													<FormHelperText>Please select reporting</FormHelperText>
-												}
+												)}
 											</FormControl>
 										</div>
 										<div className='okr-form-action'>
@@ -120,8 +120,10 @@ export const ChangeReportingTo = (props) => {
 												{'Cancel'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>

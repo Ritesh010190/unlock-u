@@ -1,7 +1,20 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { Button, Typography, InputBase, List, ListItem, Link, Popper, 
-	Grow, ClickAwayListener, Paper, MenuList, MenuItem, Tooltip } from '@material-ui/core';
-import { SearchIcon, AddIconWhite, CancelIcon } from '../../../config/svg/MyGoalSvg';
+import {
+	Button,
+	Typography,
+	InputBase,
+	List,
+	ListItem,
+	Link,
+	Popper,
+	Grow,
+	ClickAwayListener,
+	Paper,
+	MenuList,
+	MenuItem,
+	Tooltip,
+} from '@material-ui/core';
+import { SearchIcon, CancelIcon } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
 import { ChangeRole } from './ChangeRole';
@@ -13,14 +26,22 @@ import { JsonToExcel } from 'react-json-excel';
 import { ArrowIcon } from '../../../config/svg/GlobalSvg';
 import AlertDialog from '../../Common/Dialog';
 import { UnLockIcon } from '../../../config/svg/UserSvg';
+import { AddIconSvg } from '../../../config/svgnew/CommonSvg';
 
 export default function MyUserHead(props) {
 	const {
-		openDrawer, handleDrawerClose, drawer,
+		openDrawer,
+		handleDrawerClose,
+		drawer,
 		checkUserSelected,
-		organizationList, roleList, userList, checkedUser, userDetail,
-		searchTextArray, handleSearch, clearSearch,
-
+		organizationList,
+		roleList,
+		userList,
+		checkedUser,
+		userDetail,
+		searchTextArray,
+		handleSearch,
+		clearSearch,
 	} = props;
 
 	/*=========== Search User ==============*/
@@ -50,7 +71,7 @@ export default function MyUserHead(props) {
 		if (resp.data.status === 200) {
 			setDesignationList(resp.data.entityList);
 		}
-	}
+	};
 	/*===== fetch Designation End ======*/
 
 	const [openUserAction, setOpenUserAction] = useState(false);
@@ -74,21 +95,21 @@ export default function MyUserHead(props) {
 	const className = 'download-btn',
 		filename = 'UserList',
 		fields = {
-			"firstName": "First Name",
-			"LastName": "Last Name",
-			"emailId": "Email Id",
-			"roleName": "Role Name",
-			"organisationName": "Organisation Name",
-			"employeeCode": "Employee Code",
-			"designation": "Designation",
-			"reportingToFirstName": "Reporting To FirstName",
-			"reportingToLastName": "Reporting To LastName",
-			"reportingToDesignation": "Reporting To Designation",
+			firstName: 'First Name',
+			LastName: 'Last Name',
+			emailId: 'Email Id',
+			roleName: 'Role Name',
+			organisationName: 'Organisation Name',
+			employeeCode: 'Employee Code',
+			designation: 'Designation',
+			reportingToFirstName: 'Reporting To FirstName',
+			reportingToLastName: 'Reporting To LastName',
+			reportingToDesignation: 'Reporting To Designation',
 		},
 		style = {
-			padding: "5px"
+			padding: '5px',
 		},
-		text = "";
+		text = '';
 	/*============ Download User List End ============*/
 
 	/*==== Delete User Popup ======*/
@@ -97,12 +118,12 @@ export default function MyUserHead(props) {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps.type === 'deleteUser') {
-				checkUserSelected(e, 'deleteUser')
+				checkUserSelected(e, 'deleteUser');
 			} else if (modalProps.type === 'lockMultipleUser') {
 				checkUserSelected(e, 'lockMultipleUser');
 			}
 		}
-		setModalProps({ open: false, type: '', message: '' })
+		setModalProps({ open: false, type: '', message: '' });
 	};
 	/*=== Delete User Popup End ===*/
 
@@ -115,8 +136,11 @@ export default function MyUserHead(props) {
 							<Typography variant='h2'>Users</Typography>
 						</div>
 						<div className='user-list-actions'>
-							<div className="user-action-dropdown">
-								<Button className="edit-icon" onClick={handleActionListToggle}><EditIcon /><ArrowIcon /></Button>
+							<div className='user-action-dropdown'>
+								<Button className='edit-icon' onClick={handleActionListToggle}>
+									<EditIcon />
+									<ArrowIcon />
+								</Button>
 								<Popper
 									className='popper-menu-list'
 									open={openUserAction}
@@ -131,7 +155,9 @@ export default function MyUserHead(props) {
 													<MenuList autoFocusItem={openUserAction} id='user-action-list-grow'>
 														<MenuItem onClick={(e) => checkUserSelected(e, 'changeRole')}>Change Role</MenuItem>
 														<MenuItem onClick={(e) => checkUserSelected(e, 'changeOrg')}>Change Organization</MenuItem>
-														<MenuItem onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>Change Reporting</MenuItem>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>
+															Change Reporting
+														</MenuItem>
 													</MenuList>
 												</Paper>
 											</ClickAwayListener>
@@ -139,21 +165,47 @@ export default function MyUserHead(props) {
 									)}
 								</Popper>
 							</div>
-							<div className="user-lock">
-								{(checkedUser.length > 0) ? (
-									<Button className="user-lock-btn" onClick={() => setModalProps({ open: true, type:"lockMultipleUser", message: 'Are you sure you want to unlock user(s)?' })}><UnLockIcon /></Button>
+							<div className='user-lock'>
+								{checkedUser.length > 0 ? (
+									<Button
+										className='user-lock-btn'
+										onClick={() =>
+											setModalProps({
+												open: true,
+												type: 'lockMultipleUser',
+												message: 'Are you sure you want to unlock user(s)?',
+											})
+										}
+									>
+										<UnLockIcon />
+									</Button>
 								) : (
 									<Tooltip title={`Select User`} arrow>
-										<Button className="user-lock-btn disabled"><UnLockIcon /></Button>
+										<Button className='user-lock-btn disabled'>
+											<UnLockIcon />
+										</Button>
 									</Tooltip>
 								)}
 							</div>
-							<div className="user-delete">
-								{(checkedUser.length > 0) ? (
-									<Button className="delete-btn" onClick={() => setModalProps({ open: true, type: "deleteUser", message: 'Are you sure you want to delete user(s)?' })}><DeleteIconWhite /></Button>
+							<div className='user-delete'>
+								{checkedUser.length > 0 ? (
+									<Button
+										className='delete-btn'
+										onClick={() =>
+											setModalProps({
+												open: true,
+												type: 'deleteUser',
+												message: 'Are you sure you want to delete user(s)?',
+											})
+										}
+									>
+										<DeleteIconWhite />
+									</Button>
 								) : (
 									<Tooltip title={`Select User`} arrow>
-										<Button className="delete-btn disabled"><DeleteIconWhite /></Button>
+										<Button className='delete-btn disabled'>
+											<DeleteIconWhite />
+										</Button>
 									</Tooltip>
 								)}
 							</div>
@@ -177,7 +229,7 @@ export default function MyUserHead(props) {
 							/>
 						</div>
 
-						{userList && userList.length > 0 &&
+						{userList && userList.length > 0 && (
 							<JsonToExcel
 								data={userList}
 								className={className}
@@ -186,13 +238,12 @@ export default function MyUserHead(props) {
 								style={style}
 								text={text}
 							/>
-						}
-						{organizationList && organizationList.length > 0 &&
-							roleList && roleList.length > 0 &&
+						)}
+						{organizationList && organizationList.length > 0 && roleList && roleList.length > 0 && (
 							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
-								<AddIconWhite />
+								<AddIconSvg />
 							</Button>
-						}
+						)}
 					</div>
 
 					{searchTextArray && searchTextArray.length > 0 && (
@@ -267,13 +318,7 @@ export default function MyUserHead(props) {
 					{...props}
 				/>
 			)}
-			{drawer.bulkUpload && (
-				<BulkUserUpload
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					{...props}
-				/>
-			)}
+			{drawer.bulkUpload && <BulkUserUpload handleDrawerClose={handleDrawerClose} openDrawer={openDrawer} {...props} />}
 
 			{modalProps.open && (
 				<AlertDialog

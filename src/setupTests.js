@@ -14,6 +14,7 @@ let localStorageMock = (function () {
 			emailId: 'rashmi.tiwari@compunneldigital.com',
 			employeeCode: '14328',
 		}),
+		tokenId: JSON.stringify('drtetdhdghdetetyetyetycvbcvb'),
 	};
 	return {
 		getItem: function (key) {

@@ -23,6 +23,7 @@ import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
 import { AddIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
+import { AddIconSvg } from '../../config/svgnew/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';
 import { getOkrProgressDetails } from '../../config/utils';
@@ -278,7 +279,9 @@ export default function MyGoal(props) {
 			e.preventDefault();
 			e.stopPropagation();
 		}
-		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
+		setTimeout(() => { 
+			setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
+		}, 4000);
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -694,7 +697,7 @@ export default function MyGoal(props) {
 															className='add-btn2'
 															onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
 														>
-															<AddIcon />
+															<AddIconSvg />
 														</Button>
 													)}
 											</div>
@@ -745,7 +748,7 @@ export default function MyGoal(props) {
 																	className='add-btn2'
 																	onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
 																>
-																	<AddIcon />
+																	<AddIconSvg />
 																</Button>
 															)}
 													</div>
@@ -785,7 +788,7 @@ export default function MyGoal(props) {
 										{!props.listOkrResult.isLocked && !currentUser && isModulePermission(1, 'MyGoal', 'Create KR') && (
 											<div className='add-kr-btn'>
 												<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
-													<AddIcon />
+													<AddIconSvg />
 												</Button>
 												<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
 											</div>

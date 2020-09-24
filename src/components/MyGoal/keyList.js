@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { List, ListItem, ListItemText, Button, Collapse, Link, Box, Typography } from '@material-ui/core';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import { AddIcon } from '../../config/svg/MyGoalSvg';
 import Contributors from './Contributors';
 import { getMonthDate } from '../../config/utils';
@@ -9,7 +9,7 @@ export default function KeyList(props) {
 	const { goal, setShowKeyResult } = props;
 	const [checked, setChecked] = useState(true);
 	const handleChange = (e) => {
-		e.stopPropagation();
+		if (e) e.stopPropagation();
 		setChecked((prev) => !prev);
 	};
 
@@ -24,7 +24,7 @@ export default function KeyList(props) {
 		<div className='okr-keys'>
 			<Fragment>
 				<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-					{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+					{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 				</Button>
 				<Collapse in={checked}>
 					<List>

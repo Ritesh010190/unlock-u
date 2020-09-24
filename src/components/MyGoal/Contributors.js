@@ -16,12 +16,12 @@ export default function Contributors(props) {
 						okr.imagePath ? (
 							<Avatar
 								alt={`${okr.firstName} ${okr.lastName}`}
-								src={okr.imagePath ? okr.imagePath : ''}
+								src={okr.imagePath}
 								className='contributor-owner'
 								key={`${createUUID()}`}
 							></Avatar>
 						) : (
-							<Avatar key={`contributor${okr.employeeId}`}>{okr ? getUserName(okr) : ''}</Avatar>
+							<Avatar key={`contributor${okr.employeeId}`}>{getUserName(okr)}</Avatar>
 						),
 					]}
 				{contributors && (
@@ -33,18 +33,21 @@ export default function Contributors(props) {
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
 										key={`contributor${item.employeeId}_${createUUID()}`}
 										alt={`${item.firstName} item.lastName`}
-										src={item.imagePath ? item.imagePath : ''}
+										src={item.imagePath}
 									/>
 								) : (
-									<Avatar 
+									<Avatar
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
-										key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
+										key={`contributor${item.employeeId}`}
+									>
+										{getUserName(item)}
+									</Avatar>
 								),
 							],
 						])}
 					</AvatarGroup>
 				)}
-				{okr && <ContributorsList okr={okr} contributors={okr ? contributors : []} />}
+				{okr && <ContributorsList okr={okr} contributors={okr && contributors ? contributors : []} />}
 			</div>
 		</Fragment>
 	);
