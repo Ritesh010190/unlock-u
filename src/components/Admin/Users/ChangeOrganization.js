@@ -11,7 +11,6 @@ import {
 	MenuItem,
 	FormHelperText,
 } from '@material-ui/core';
-import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';

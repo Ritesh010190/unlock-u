@@ -37,11 +37,11 @@ const OkrItemLists = (props) => {
 							<AlignObjectives />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Align to Objectives'
+							primary='Align to Someone Goal'
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
-										Align to Objectives
+										Align to Someone's Goal
 									</Typography>
 								</Fragment>
 							}
@@ -54,11 +54,11 @@ const OkrItemLists = (props) => {
 							<CreateObjective />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Create New Objective'
+							primary='Set a New Goal'
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
-										Create New Objective
+										Set a New Goal
 									</Typography>
 								</Fragment>
 							}
@@ -71,11 +71,11 @@ const OkrItemLists = (props) => {
 							<ImportPreviousObjective />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Import Previous Objectives'
+							primary='Import a Goal From Previous Cycle'
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
-										Import Previous Objectives
+										Import a Goal From Previous Cycle
 									</Typography>
 								</Fragment>
 							}

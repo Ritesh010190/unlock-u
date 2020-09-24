@@ -81,7 +81,6 @@ export const BulkUserUpload = (props) => {
 	const [errorLogMessage, setErrorLogMessage] = useState([]);
 
 	/*============ Download User List Upload Error Log END ============*/
-	const [checkSaveType, setCheckSaveType] = useState(1);
 	const submitRequest = async (e, type) => {
 		setLoader(true);
 		if (uploadFileData.fileName && uploadFileData.fileUploaded) {
@@ -109,7 +108,7 @@ export const BulkUserUpload = (props) => {
 					const errorDetail = fileUploadDetails.entity.bulkErrors;
 					setErrorLogMessage(errorDetail);
 				}
-			} catch (e) {
+			} catch (err) {
 				setLoader(false);
 				enqueueSnackbar(`Error while uploading file `, { variant: 'error', autoHideDuration: 5000 });
 			}

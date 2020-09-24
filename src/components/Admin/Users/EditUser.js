@@ -81,11 +81,10 @@ export const EditUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.firstName === '') {
-			return false;
-		} else if (formData.lastName === '') {
-			return false;
-		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
+		if (formData.firstName === ''
+			|| formData.lastName === ''
+			|| (formData.emailId === '' || !isValidEmail(formData.emailId))
+		) {
 			return false;
 		}
 		return true;
@@ -170,21 +169,15 @@ export const EditUser = (props) => {
 
 	const checkForUpdate = () => {
 		const { firstName, lastName, employeeCode, emailId, designation, roleId, organizationId, reportingTo } = userData;
-		if (firstName !== formData.firstName) {
-			return false;
-		} else if (lastName !== formData.lastName) {
-			return false;
-		} else if (employeeCode !== formData.employeeCode) {
-			return false;
-		} else if (designation !== formData.designation) {
-			return false;
-		} else if (roleId !== formData.roleId) {
-			return false;
-		} else if (emailId !== formData.emailId) {
-			return false;
-		} else if (organizationId !== formData.organizationId) {
-			return false;
-		} else if (reportingTo !== formData.reportingTo) {
+		if (firstName !== formData.firstName
+			|| lastName !== formData.lastName
+			|| employeeCode !== formData.employeeCode
+			|| designation !== formData.designation
+			|| roleId !== formData.roleId
+			|| emailId !== formData.emailId
+			|| organizationId !== formData.organizationId
+			|| reportingTo !== formData.reportingTo
+		) {
 			return false;
 		}
 		return true;

@@ -6,7 +6,7 @@ export default function AlignmentHead({ alignResult }) {
 		<div className='global-head-info'>
 			{alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 && (
 				<div className='global-head-title'>
-					<Typography variant='h2'>Alignment Map</Typography>
+					<Typography variant='h2'>Goals Map</Typography>
 					<List className=''>
 						<ListItem>
 							<ListItemText>

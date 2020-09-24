@@ -65,7 +65,7 @@ const Reports = (props) => {
 					setChartData(response);
 				}
 			});
-		} catch (e) {
+		} catch (err) {
 			showLoader(false);
 		}
 	};
@@ -155,7 +155,7 @@ const Reports = (props) => {
 									{isFullScreen && chartIndex === 2 ? (
 										<IconButton
 											className='fit-to-screen-icon'
-											onClick={(event) => clickExitFullScreenHandle(event, 2, 'OKRScore')}
+											onClick={() => clickExitFullScreenHandle()}
 										>
 											<ReCenterIcon />
 										</IconButton>
@@ -202,7 +202,7 @@ const Reports = (props) => {
 									{isFullScreen && chartIndex === 3 ? (
 										<IconButton
 											className='fit-to-screen-icon'
-											onClick={(event) => clickExitFullScreenHandle(event, 3, 'KRUpdate')}
+											onClick={() => clickExitFullScreenHandle()}
 										>
 											<ReCenterIcon />
 										</IconButton>
@@ -277,7 +277,7 @@ const Reports = (props) => {
 									{isFullScreen && chartIndex === 4 ? (
 										<IconButton
 											className='fit-to-screen-icon'
-											onClick={(event) => clickExitFullScreenHandle(event, 4, 'MostKRUpdate')}
+											onClick={() => clickExitFullScreenHandle()}
 										>
 											<ReCenterIcon />
 										</IconButton>
