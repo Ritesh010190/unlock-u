@@ -214,7 +214,7 @@ export default function TenureNavigation(props) {
 					)}
 					<Drawer
 						className='tenure-drawer'
-						anchor='top'
+						anchor='right'
 						open={openTenureList}
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
