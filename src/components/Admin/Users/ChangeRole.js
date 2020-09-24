@@ -1,7 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, Fragment, useEffect } from 'react';
-import { Drawer, IconButton, Typography, FormControl, InputLabel, Button, Select, MenuItem, FormHelperText } from '@material-ui/core';
-import _ from 'lodash';
+import React, { useState, Fragment } from 'react';
+import {
+	Drawer,
+	IconButton,
+	Typography,
+	FormControl,
+	InputLabel,
+	Button,
+	Select,
+	MenuItem,
+	FormHelperText,
+} from '@material-ui/core';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
@@ -13,7 +22,7 @@ export const ChangeRole = (props) => {
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
-	
+
 	const staticData = {
 		newRoleId: 0,
 		employeeIds: checkedUser.map((item) => {
@@ -107,14 +116,18 @@ export const ChangeRole = (props) => {
 														getContentAnchorEl: null,
 													}}
 												>
-													<MenuItem disabled value="0"><em>Select from the list</em></MenuItem>
+													<MenuItem disabled value='0'>
+														<em>Select from the list</em>
+													</MenuItem>
 													{roleList.map((role) => (
-														<MenuItem key={`roleOption${role.roleId}`} value={role.roleId}>{role.roleName}</MenuItem>
+														<MenuItem key={`roleOption${role.roleId}`} value={role.roleId}>
+															{role.roleName}
+														</MenuItem>
 													))}
 												</Select>
-												{ isFormSubmit && formData.newRoleId === 0 &&
+												{isFormSubmit && formData.newRoleId === 0 && (
 													<FormHelperText>Please select role</FormHelperText>
-												}
+												)}
 											</FormControl>
 										</div>
 
@@ -126,8 +139,10 @@ export const ChangeRole = (props) => {
 												{'Cancel'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>

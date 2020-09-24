@@ -73,17 +73,17 @@ export default function Organization(props) {
 		if (type === 'createRole') {
 			setTimeout(() => { setDrawer({
 				createRole: true, assignRole: false, editRole: false,
-			}); }, 3000);
+			}); }, 4000);
 		} else if (type === 'assignRole') {
 			setRoleDetail(roleDetail);
 			setTimeout(() => { setDrawer({
 				createRole: false, assignRole: true, editRole: false,
-			}); }, 3000);
+			}); }, 4000);
 		} else if (type === 'editRole') {
 			setRoleDetail(roleDetail);
 			setTimeout(() => { setDrawer({
 				createRole: false, assignRole: false, editRole: true,
-			}); }, 3000);
+			}); }, 4000);
 		}
 	};
 

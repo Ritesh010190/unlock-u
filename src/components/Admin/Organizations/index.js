@@ -13,7 +13,7 @@ export default function Organizations(props) {
 	const openDrawer = (type, header, currentItem) => {
 		setTimeout(() => { 
 			setDrawerProps({ createType: type, header, currentItem });
-		}, 3000);
+		}, 4000);
 	};
 
 	const closeDrawer = () => {

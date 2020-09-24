@@ -5,7 +5,6 @@ const INITIAL_STATE = {
 	fetchFeedbackSuccess: false,
 	fetchFeedbackResult: [],
 	fetchFeedbackError: {},
-
 	giveFeedbackStatus: '',
 	askFeedbackStatus: '',
 	feedback1To1Status: '',

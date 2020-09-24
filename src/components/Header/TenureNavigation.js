@@ -121,7 +121,7 @@ export default function TenureNavigation(props) {
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (e) {}
+						} catch (err) {}
 					}
 				});
 			} else {
@@ -242,19 +242,19 @@ export default function TenureNavigation(props) {
 											<ExpansionPanelDetails>
 												<List component='nav' aria-label='tenure list'>
 													{keys.quarterDetails &&
-														keys.quarterDetails.map((quarter, idx) => (
+														keys.quarterDetails.map((quarter, qid) => (
 															<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
 																<ListItemText
 																	primary={`${quarter.symbol} ${keys.year}`}
-																	onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
+																	onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																/>
 															</ListItem>
-														))}
+														)).reverse()}
 												</List>
 											</ExpansionPanelDetails>
 										</ExpansionPanel>
 									);
-								})}
+								}).reverse()}
 						</div>
 					</Drawer>
 				</div>
