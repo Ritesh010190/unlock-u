@@ -1,23 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
-import OrganizationList from './OrganizationList';
-import CreateOrganization from './CreateOrganization';
-import CreateChild from './CreateChild';
-import { AddUser } from '../Users/AddUser';
-import '../../../styles/organization.scss';
 import { Typography } from '@material-ui/core';
+import OrganizationList from './OrganizationList';
+import '../../../styles/organization.scss';
 
 export default function Organizations(props) {
-	const [drawerProps, setDrawerProps] = useState({ type: '', header: '' });
-
-	const openDrawer = (type, header, currentItem) => {
-		setDrawerProps({ createType: type, header, currentItem });
-	};
-
-	const closeDrawer = () => {
-		setDrawerProps({ createType: '', header: '', callApi: true });
-	};
-
 	/* ==== Add Users ====*/
 	useEffect(() => {
 		props.getMasterData();
@@ -49,33 +36,12 @@ export default function Organizations(props) {
 	return (
 		<Fragment>
 			<OrganizationList
+				organizationList={organizationList}
+				fetchDesignation={fetchDesignation}
+				designationList={designationList}
 				{...props}
-				setDrawerProps={setDrawerProps}
-				{...drawerProps}
-				closeSlider={closeDrawer}
-				openDrawer={openDrawer}
 			/>
-			{(drawerProps.createType === 'addOrg' ||
-				drawerProps.createType === 'addParent' ||
-				drawerProps.createType === 'editOrg') && (
-				<CreateOrganization {...props} {...drawerProps} closeSlider={closeDrawer} />
-			)}
-			{drawerProps.createType === 'addChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
-			{drawerProps.createType === 'editChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
 
-			{drawerProps.createType === 'addUser' && (
-				<AddUser
-					handleDrawerClose={closeDrawer}
-					openDrawer={openDrawer}
-					{...drawerProps}
-					organizationList={organizationList}
-					roleList={props.listMasterDataResult.roleMasterDetails}
-					designationList={designationList}
-					fetchDesignation={fetchDesignation}
-					showBulkUpload={false}
-					{...props}
-				/>
-			)}
 			<div className='scroll-drag-info'>
 				<Typography variant='body2'>Scroll to zoom In/Out</Typography>
 				<Typography variant='body2'>Drag to move view Left/Right</Typography>

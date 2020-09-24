@@ -78,11 +78,12 @@ export default function CreateChild(props) {
 					setLoader(false);
 					if (response && response.data && response.data.entity) {
 						const resp = response.data.entity;
-						setUpdateData(response.data.entity);
+						const employees = resp.employeeList || [];
+						setUpdateData({ ...response.data.entity, employeeList: employees });
 						const updatedList = resp.employeeList
 							? resp.employeeList.map((item) => {
-								return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
-							})
+									return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+							  })
 							: [];
 						setOrgData({
 							childOrganisationId: resp.organisationId,
@@ -133,7 +134,7 @@ export default function CreateChild(props) {
 					setUserList(updatedList);
 				}
 			})
-			.catch((error) => { });
+			.catch((error) => {});
 	};
 
 	const submitRequest = async (e, type) => {
@@ -163,7 +164,7 @@ export default function CreateChild(props) {
 							};
 							await changeUsersOrganization(dataToSave);
 						}
-					} catch (e) { }
+					} catch (e) {}
 				}
 				const resp = await addChild(requestData, createType);
 				if (type === 1) {
@@ -368,15 +369,15 @@ export default function CreateChild(props) {
 											</Button>
 										</div>
 									) : (
-											<div class='okr-form-action'>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-													{'Save & Add Another'}
-												</Button>
-												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-													{'Save & Exit'}
-												</Button>
-											</div>
-										)}
+										<div class='okr-form-action'>
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+												{'Save & Add Another'}
+											</Button>
+											<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+												{'Save & Exit'}
+											</Button>
+										</div>
+									)}
 								</form>
 							</div>
 						</div>
