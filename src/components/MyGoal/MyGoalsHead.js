@@ -17,7 +17,7 @@ import {
 	CreateObjective,
 	AlignObjectives,
 	ImportPreviousObjective,
-	LockIconPurple
+	LockIconPurple,
 } from '../../config/svg/MyGoalSvg';
 import { AddObjective } from './AddObjective';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
@@ -185,25 +185,25 @@ export default function MyGoalHead(props) {
 			{listOkrSuccess === 'success' && (
 				<div className={getClass()}>
 					{listOkrResult &&
-						listOkrResult.myGoalOkrResponses &&
-						listOkrResult.myGoalOkrResponses.length > 0 &&
-						!currentUser &&
-						!isDashboard &&
-						!alignmentMap ? (
-							<MainHeaderView
-								{...props}
-								currentUser={currentUser}
-								listOkrResult={listOkrResult}
-								clearAllFilter={props.clearAllFilter}
-								uncheckFilterCondition={props.uncheckFilterCondition}
-								filterCondition={props.filterCondition}
-								filterList={props.filterList}
-							/>
-						) : alignmentMap ? (
-							<AlignmentHead alignResult={listOkrResult} />
-						) : (
-								listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-							)}
+					listOkrResult.myGoalOkrResponses &&
+					listOkrResult.myGoalOkrResponses.length > 0 &&
+					!currentUser &&
+					!isDashboard &&
+					!alignmentMap ? (
+						<MainHeaderView
+							{...props}
+							currentUser={currentUser}
+							listOkrResult={listOkrResult}
+							clearAllFilter={props.clearAllFilter}
+							uncheckFilterCondition={props.uncheckFilterCondition}
+							filterCondition={props.filterCondition}
+							filterList={props.filterList}
+						/>
+					) : alignmentMap ? (
+						<AlignmentHead alignResult={listOkrResult} />
+					) : (
+						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+					)}
 
 					{isDashboard && (
 						<div className='global-head-info'>
