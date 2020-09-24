@@ -1,4 +1,4 @@
-import { resetPasswordAPI } from '../services/ResetPasswordService';
+import { resetPasswordAPI, generateResetPasswordMailAPI } from '../services/ResetPasswordService';
 import * as actionTypes from './actionTypes';
 
 const resetPasswordPending = () => ({
@@ -32,3 +32,9 @@ export const resetPasswordAction = (data) => {
 export const updateStatus = () => ({
 	type: actionTypes.UPDATE_STATUS,
 });
+
+export const generateResetPasswordMail = () => {
+	return () => {
+		return generateResetPasswordMailAPI();
+	};
+};
