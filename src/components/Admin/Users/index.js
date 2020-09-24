@@ -1,6 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Typography, List, ListItem, Button, Avatar, FormControlLabel, Checkbox, TablePagination, Tooltip } from '@material-ui/core';
+import {
+	Typography,
+	List,
+	ListItem,
+	Button,
+	Avatar,
+	FormControlLabel,
+	Checkbox,
+	TablePagination,
+	Tooltip,
+} from '@material-ui/core';
 import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
@@ -21,11 +31,13 @@ export default function Users(props) {
 		e.preventDefault();
 		if (type === 1) {
 			if (modalProps.type === 'unlockOkr') {
-				let data = [{
-					employeeId: userDetail.employeeId,
-					year: userDetail.currentCycleYear,
-					cycle: userDetail.currentCycleId
-				}];
+				let data = [
+					{
+						employeeId: userDetail.employeeId,
+						year: userDetail.currentCycleYear,
+						cycle: userDetail.currentCycleId,
+					},
+				];
 				const response = await props.unlockUsers(data);
 				if (response.data.status === 200) {
 					enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
@@ -51,14 +63,19 @@ export default function Users(props) {
 	}, [props.history.location]);
 
 	const fetchUsers = (users = [], pi, ps) => {
-		pi = (pi > 0) ? pi : 1;
+		pi = pi > 0 ? pi : 1;
 		props.getUsersList(users, `pageIndex=${pi}&pageSize=${ps}`);
-	}
+	};
 
 	const [userDetail, setUserDetail] = useState({});
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
-		createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
+		createUser: false,
+		editUser: false,
+		changeRole: false,
+		changeOrg: false,
+		changeReportingTo: false,
+		bulkUpload: false,
 	});
 
 	const [userList, setUserList] = useState([]);
@@ -91,10 +108,15 @@ export default function Users(props) {
 
 		if (type !== 1) {
 			setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
+				createUser: false,
+				editUser: false,
+				changeRole: false,
+				changeOrg: false,
+				changeReportingTo: false,
+				bulkUpload: false,
 			});
 		}
-		
+
 		if (status !== 'cancel') {
 			//if cancel btn clicked in drawer
 			fetchUsers([], pageIndex, pageSize);
@@ -112,49 +134,48 @@ export default function Users(props) {
 			setUserDetail(userDetail);
 			setModalProps({ open: true, message: 'Are you sure you want to unlock user?', type: 'unlockOkr' });
 		}
-	}
+	};
 
 	const openDrawer = (e, type, userDetail = {}) => {
 		closePopup();
 		if (type === 'createUser') {
-			setDrawer({
+			setTimeout(() => { setDrawer({
 				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
-			});
+			}); }, 4000);
 		} else if (type === 'editUser') {
 			setUserDetail(userDetail);
-			setDrawer({
+			setTimeout(() => { setDrawer({
 				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
-			});
+			}); }, 4000);
 		} else if (type === 'changeRole') {
-			setDrawer({
+			setTimeout(() => { setDrawer({
 				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false, bulkUpload: false,
-			});
+			}); }, 4000);
 		} else if (type === 'changeOrg') {
-			setDrawer({
+			setTimeout(() => { setDrawer({
 				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false, bulkUpload: false,
-			});
+			}); }, 4000);
 		} else if (type === 'changeReportingTo') {
-			setDrawer({
+			setTimeout(() => { setDrawer({
 				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true, bulkUpload: false,
-			});
+			}); }, 4000);
 		} else if (type === 'bulkUpload') {
-			setDrawer({
+			setTimeout(() => { setDrawer({
 				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: true,
-			});
+			}); }, 4000);
 		}
 	};
 
 	const [organizationList, setOrganizationList] = useState({});
 	const fetchOrganization = () => {
-		props.getOrgList()
-			.then((response) => {
-				if (response.status === 200) {
-					if (response.data && response.data.entityList) {
-						setOrganizationList(response.data.entityList);
-					}
+		props.getOrgList().then((response) => {
+			if (response.status === 200) {
+				if (response.data && response.data.entityList) {
+					setOrganizationList(response.data.entityList);
 				}
-			});
-	}
+			}
+		});
+	};
 
 	/***** ==========  Pagination =========== *****/
 	const [pageIndex, setPageIndex] = useState(1);
@@ -181,7 +202,7 @@ export default function Users(props) {
 		setCheckedAll(false);
 		const updatedValue = [...searchTextArray, value];
 		setPageIndex(1);
-		setSearchTextArray(updatedValue)
+		setSearchTextArray(updatedValue);
 		fetchUsers(updatedValue, 1, pageSize);
 	};
 	const clearSearch = (searchText) => {
@@ -196,7 +217,7 @@ export default function Users(props) {
 			setSearchTextArray(newArray);
 			fetchUsers(newArray, 1, pageSize);
 		}
-	}
+	};
 	/***** ==========  Searching end =========== *****/
 
 	/*========= Sorting ============*/
@@ -213,11 +234,14 @@ export default function Users(props) {
 	const [checkedAll, setCheckedAll] = useState(false);
 	const handleChecked = (e, user) => {
 		if (e.target.checked) {
-			setCheckedUser([...checkedUser, {
-				employeeId: user.employeeId,
-				year: user.currentCycleYear,
-				cycle: user.currentCycleId
-			}]);
+			setCheckedUser([
+				...checkedUser,
+				{
+					employeeId: user.employeeId,
+					year: user.currentCycleYear,
+					cycle: user.currentCycleId,
+				},
+			]);
 		} else {
 			const newCheckedUser = checkedUser.filter((item) => item.employeeId !== user.employeeId);
 			setCheckedUser(newCheckedUser);
@@ -228,29 +252,29 @@ export default function Users(props) {
 			setCheckedAll(true);
 			//======= filter Already selected userId
 			const newUserList = userList.filter((user) => {
-				if (typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) === 'undefined') {
+				if (typeof checkedUser.find((item) => item.employeeId === user.employeeId) === 'undefined') {
 					return true;
 				} else {
 					return false;
 				}
-			})
+			});
 			//====== get all userId in the page
 			let newList = newUserList.map((user) => {
-				if (typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) === 'undefined') {
+				if (typeof checkedUser.find((item) => item.employeeId === user.employeeId) === 'undefined') {
 					return {
 						employeeId: user.employeeId,
 						year: user.currentCycleYear,
-						cycle: user.currentCycleId
+						cycle: user.currentCycleId,
 					};
 				}
-			})
+			});
 			newList = newList.concat(checkedUser);
 			setCheckedUser(newList);
 		} else {
 			setCheckedAll(false);
 			setCheckedUser([]);
 		}
-	}
+	};
 
 	const checkUserSelected = async (e, type) => {
 		if (checkedUser.length > 0) {
@@ -264,7 +288,7 @@ export default function Users(props) {
 		} else {
 			setModalProps({ open: true, message: 'Select Users', type: 'general' });
 		}
-	}
+	};
 	const deleteSelectedUser = async () => {
 		if (checkedUser.length > 0) {
 			const deleteData = checkedUser.map((item) => {
@@ -285,7 +309,7 @@ export default function Users(props) {
 		} else {
 			setModalProps({ open: true, message: 'Select Users', type: 'general' });
 		}
-	}
+	};
 	const lockSelectedUser = async () => {
 		if (checkedUser.length > 0) {
 			const response = await props.unlockUsers(checkedUser);
@@ -303,7 +327,7 @@ export default function Users(props) {
 		} else {
 			setModalProps({ open: true, message: 'Select Users', type: 'general' });
 		}
-	}
+	};
 	/*========= Select User with checkbox End ========*/
 
 	return (
@@ -330,30 +354,37 @@ export default function Users(props) {
 					<List component='ul'>
 						<ListItem className='user-col1'>
 							<FormControlLabel
-								control={
-									<Checkbox
-										checked={checkedAll}
-										onChange={(e) => handleAllChecked(e)}
-									/>
-								}
+								control={<Checkbox checked={checkedAll} onChange={(e) => handleAllChecked(e)} />}
 								label=''
 							/>
-							<Typography onClick={(e) => sortUserList(e, 'firstName')}>Name <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'firstName')}>
+								Name <SortIcon />
+							</Typography>
 						</ListItem>
 						<ListItem className='user-col2'>
-							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>EMP ID <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>
+								EMP ID <SortIcon />
+							</Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
-							<Typography onClick={(e) => sortUserList(e, 'reportingToFirstName')}>Reporting <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'reportingToFirstName')}>
+								Reporting <SortIcon />
+							</Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
-							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>Organisation <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>
+								Organisation <SortIcon />
+							</Typography>
 						</ListItem>
 						<ListItem className='user-col5'>
-							<Typography onClick={(e) => sortUserList(e, 'headOrganisationName')}>Parent Organisation <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'headOrganisationName')}>
+								Parent Organisation <SortIcon />
+							</Typography>
 						</ListItem>
 						<ListItem className='user-col6'>
-							<Typography onClick={(e) => sortUserList(e, 'roleName')}>Role <SortIcon /></Typography>
+							<Typography onClick={(e) => sortUserList(e, 'roleName')}>
+								Role <SortIcon />
+							</Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
 							<Typography>Actions </Typography>
@@ -365,111 +396,134 @@ export default function Users(props) {
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listUsersResult.records && props.listUsersResult.records.length > 0 ? (
 					<div className='user-listing-area'>
-
-						{userList && userList.map((user) => (
-							<div key={`userList${user.employeeId}`} className='user-listing-content'>
-								<List component='ul'>
-									<ListItem className='user-col1'>
-										{loginUser && loginUser.employeeId === user.employeeId ? (
-											<Tooltip title={`Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.`} arrow>
+						{userList &&
+							userList.map((user) => (
+								<div key={`userList${user.employeeId}`} className='user-listing-content'>
+									<List component='ul'>
+										<ListItem className='user-col1'>
+											{loginUser && loginUser.employeeId === user.employeeId ? (
+												<Tooltip
+													title={`Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.`}
+													arrow
+												>
+													<FormControlLabel
+														control={
+															<Checkbox
+																id={`userChk${user.employeeId}`}
+																checked={
+																	typeof checkedUser.find((item) => item.employeeId === user.employeeId) !== 'undefined'
+																}
+																value={user.employeeId}
+															/>
+														}
+														label=''
+													/>
+												</Tooltip>
+											) : (
 												<FormControlLabel
 													control={
 														<Checkbox
 															id={`userChk${user.employeeId}`}
-															checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
+															checked={
+																typeof checkedUser.find((item) => item.employeeId === user.employeeId) !== 'undefined'
+															}
+															onChange={(e) => handleChecked(e, user)}
 															value={user.employeeId}
 														/>
 													}
 													label=''
 												/>
-											</Tooltip>
-										) : (
-											<FormControlLabel
-												control={
-													<Checkbox
-														id={`userChk${user.employeeId}`}
-														checked={typeof (checkedUser.find((item) => item.employeeId === user.employeeId)) !== 'undefined'}
-														onChange={(e) => handleChecked(e, user)}
-														value={user.employeeId}
-													/>
-												}
-												label=''
-											/>
-										)}
-										<div className="user-details">
-											{user && user.imagePath && user.imagePath.trim() !== '' ? (
-												<Avatar src={user.imagePath} />
-											) : user && user.firstName ? (
-												<Avatar>{getUserName(user)}</Avatar>
-											) : (
-														<Avatar></Avatar>
-													)}
-											<div className="user-details-content">
-												<Typography>{user.firstName} {user.lastName}</Typography>
-												<Typography variant="body2">{user.designation}</Typography>
-												<Typography variant="body2">{user.emailId}</Typography>
+											)}
+											<div className='user-details'>
+												{user && user.imagePath && user.imagePath.trim() !== '' ? (
+													<Avatar src={user.imagePath} />
+												) : user && user.firstName ? (
+													<Avatar>{getUserName(user)}</Avatar>
+												) : (
+													<Avatar></Avatar>
+												)}
+												<div className='user-details-content'>
+													<Typography>
+														{user.firstName} {user.lastName}
+													</Typography>
+													<Typography variant='body2'>{user.designation}</Typography>
+													<Typography variant='body2'>{user.emailId}</Typography>
+												</div>
 											</div>
-										</div>
-									</ListItem>
-									<ListItem className='user-col2'>
-										<Typography>{user.employeeCode}</Typography>
-									</ListItem>
-									<ListItem className='user-col3'>
-										{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
-											<Avatar src={user.reportingToImagePath} />
-										) : user && user.reportingToFirstName ? (
-											<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
-										) : (
-											<Avatar></Avatar>
-										)}
-										<div>
-											<Typography>{user.reportingToFirstName} {user.reportingToLastName}</Typography>
-											<Typography variant="body2">{user.reportingToDesignation}</Typography>
-										</div>
-									</ListItem>
-									<ListItem className='user-col4'>
-										<Typography>{user.organisationName}</Typography>
-									</ListItem>
-									<ListItem className='user-col5'>
-										<Typography>{user.headOrganisationName}</Typography>
-									</ListItem>
-									<ListItem className='user-col6'>
-										<Typography>{user.roleName}</Typography>
-									</ListItem>
-									<ListItem className='user-col7'>
-									{organizationList && organizationList.length > 0 &&
-										props.listMasterDataResult.roleMasterDetails && props.listMasterDataResult.roleMasterDetails.length > 0 &&
-										<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}><EditIcon /></Button>
-									}
-										{user && (user.lockStatus === -1) &&
-											//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-											<Tooltip title={`You cannot unlock user right now.`} arrow>
-												<Button><LockIcon /></Button>
-											</Tooltip>
-										}
-										{user && (user.lockStatus === 0) &&
-											//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
-											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}><LockIcon /></Button>
-										}
-										{user && (user.lockStatus === 1) &&
-											//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
-											<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}><LockIconPurple /></Button>
-										}
-										{user && (user.lockStatus === 2) &&
-											//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-											<Tooltip title={`User is already unlocked`} arrow>
-												<Button><UnLockIcon /></Button>
-											</Tooltip>
-										}
-									</ListItem>
-								</List>
-							</div>
-						))}
+										</ListItem>
+										<ListItem className='user-col2'>
+											<Typography>{user.employeeCode}</Typography>
+										</ListItem>
+										<ListItem className='user-col3'>
+											{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
+												<Avatar src={user.reportingToImagePath} />
+											) : user && user.reportingToFirstName ? (
+												<Avatar>{`${user.reportingToFirstName.charAt(0)}${user.reportingToLastName.charAt(0)}`}</Avatar>
+											) : (
+												<Avatar></Avatar>
+											)}
+											<div>
+												<Typography>
+													{user.reportingToFirstName} {user.reportingToLastName}
+												</Typography>
+												<Typography variant='body2'>{user.reportingToDesignation}</Typography>
+											</div>
+										</ListItem>
+										<ListItem className='user-col4'>
+											<Typography>{user.organisationName}</Typography>
+										</ListItem>
+										<ListItem className='user-col5'>
+											<Typography>{user.headOrganisationName}</Typography>
+										</ListItem>
+										<ListItem className='user-col6'>
+											<Typography>{user.roleName}</Typography>
+										</ListItem>
+										<ListItem className='user-col7'>
+											{organizationList &&
+												organizationList.length > 0 &&
+												props.listMasterDataResult.roleMasterDetails &&
+												props.listMasterDataResult.roleMasterDetails.length > 0 && (
+													<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
+														<EditIcon />
+													</Button>
+												)}
+											{user && user.lockStatus === -1 && (
+												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
+												<Tooltip title={`You cannot unlock user right now.`} arrow>
+													<Button>
+														<LockIcon />
+													</Button>
+												</Tooltip>
+											)}
+											{user && user.lockStatus === 0 && (
+												//lockStatus = 0 (default) - action btn manual unlock - We are using lock gray ICON
+												<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
+													<LockIcon />
+												</Button>
+											)}
+											{user && user.lockStatus === 1 && (
+												//lockStatus = 1 - action btn approve users unlock request - We are using lock purple ICON
+												<Button onClick={(e) => handleMenuClick(e, 'unlockOkr', user)}>
+													<LockIconPurple />
+												</Button>
+											)}
+											{user && user.lockStatus === 2 && (
+												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
+												<Tooltip title={`User is already unlocked`} arrow>
+													<Button>
+														<UnLockIcon />
+													</Button>
+												</Tooltip>
+											)}
+										</ListItem>
+									</List>
+								</div>
+							))}
 						<TablePagination
-							component="div"
-							className="user-list-pagination"
+							component='div'
+							className='user-list-pagination'
 							count={props.listUsersResult.totalRecords}
-							page={pageIndex > 1 ? (pageIndex - 1) : 0}
+							page={pageIndex > 1 ? pageIndex - 1 : 0}
 							onChangePage={handleChangePage}
 							rowsPerPage={pageSize}
 							onChangeRowsPerPage={handleChangeRowsPerPage}
