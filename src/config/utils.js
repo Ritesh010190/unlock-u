@@ -233,6 +233,7 @@ export function find(array, name) {
 	const result = array.filter(function search(a) {
 		var children;
 		if (a.organisationName.toLowerCase().startsWith(name.toLowerCase())) {
+			a._collapsed = false;
 			a.highlight = true;
 			return true;
 		}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { polyfill } from 'react-lifecycles-compat';
 import T from 'prop-types';
 import { layout, select, behavior, event } from 'd3';
@@ -12,6 +12,10 @@ import Link from '../Link';
 import './style.css';
 import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
 import AlertDialog from '../../Common/Dialog';
+import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
+import CreateChild from '../../Admin/Organizations/CreateChild';
+import { AddUser } from '../../Admin/Users/AddUser';
+import OrgHeader from '../../Admin/Organizations/OrgHeader';
 
 class Tree extends React.Component {
 	state = {
@@ -25,6 +29,21 @@ class Tree extends React.Component {
 		anchorEl: null,
 		currentOrg: {},
 		modalProps: { open: false, message: '' },
+		drawerProps: { createType: '', header: '', callApi: false },
+	};
+
+	openDrawer = (type, header, currentItem) => {
+		this.setState({
+			...this.state,
+			drawerProps: { createType: type, header, currentItem },
+		});
+	};
+
+	closeDrawer = () => {
+		this.setState({
+			...this.state,
+			drawerProps: { createType: '', header: '', callApi: true },
+		});
 	};
 
 	handleToggle = (event, targetVal, currentItem) => {
@@ -574,77 +593,117 @@ class Tree extends React.Component {
 			circleRadius,
 			allowForeignObjects,
 			styles,
+			organizationList,
+			designationList,
+			listMasterDataResult,
+			fetchDesignation,
+			filterSearchValue,
 		} = this.props;
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
-
+		const { drawerProps } = this.state;
 		return (
-			<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
-				<svg className={rd3tSvgClassName} width='100%' height='100%'>
-					<NodeWrapper
-						transitionDuration={transitionDuration}
-						component='g'
-						className={rd3tGClassName}
-						transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
-					>
-						{links.map((linkData) => (
-							<Link
-								key={uuid()}
-								orientation={orientation}
-								pathFunc={pathFunc}
-								linkData={linkData}
-								onClick={this.handleOnLinkClickCb}
-								onMouseOver={this.handleOnLinkMouseOverCb}
-								onMouseOut={this.handleOnLinkMouseOutCb}
-								transitionDuration={transitionDuration}
-								styles={styles.links}
-							/>
-						))}
-						{nodes.map((nodeData) => (
-							<Node
-								key={nodeData.id}
-								nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-								nodeLabelComponent={nodeLabelComponent}
-								nodeSize={nodeSize}
-								orientation={orientation}
-								transitionDuration={transitionDuration}
-								nodeData={nodeData}
-								name={nodeData.name}
-								attributes={nodeData.attributes}
-								onClick={this.handleNodeToggle}
-								onMouseOver={this.handleOnMouseOverCb}
-								onMouseOut={this.handleOnMouseOutCb}
-								textLayout={nodeData.textLayout || textLayout}
-								circleRadius={circleRadius}
-								subscriptions={subscriptions}
-								allowForeignObjects={allowForeignObjects}
-								styles={styles.nodes}
-								handleToggle={this.handleToggle}
-								handleDeleteOrganization={this.handleDeleteOrganization}
-							/>
-						))}
-					</NodeWrapper>
-				</svg>
-				{this.state.open && (
-					<OrganizationMenu
-						open={this.state.open}
-						handleClose={this.handleClose}
-						anchorEl={this.state.anchorEl}
-						currentOrg={this.state.currentOrg}
-						closeSlider={this.props.closeDrawer}
-						openDrawer={this.props.openDrawer}
-					/>
-				)}
-				{this.state.modalProps.open && (
-					<AlertDialog
-						module='organization'
-						message={this.state.modalProps.message}
-						handleCloseModal={this.handleCloseModal}
-						modalOpen={this.state.modalProps.open}
-						isCancel={this.state.modalProps.isCancel}
-					/>
-				)}
-			</div>
+			<Fragment>
+				<OrgHeader
+					{...this.props}
+					drawerProps={drawerProps}
+					openDrawer={this.openDrawer}
+					filterSearchValue={filterSearchValue}
+				/>
+
+				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
+					<svg className={rd3tSvgClassName} width='100%' height='100%'>
+						<NodeWrapper
+							transitionDuration={transitionDuration}
+							component='g'
+							className={rd3tGClassName}
+							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
+						>
+							{links.map((linkData) => (
+								<Link
+									key={uuid()}
+									orientation={orientation}
+									pathFunc={pathFunc}
+									linkData={linkData}
+									onClick={this.handleOnLinkClickCb}
+									onMouseOver={this.handleOnLinkMouseOverCb}
+									onMouseOut={this.handleOnLinkMouseOutCb}
+									transitionDuration={transitionDuration}
+									styles={styles.links}
+								/>
+							))}
+							{nodes.map((nodeData) => (
+								<Node
+									key={nodeData.id}
+									nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
+									nodeLabelComponent={nodeLabelComponent}
+									nodeSize={nodeSize}
+									orientation={orientation}
+									transitionDuration={transitionDuration}
+									nodeData={nodeData}
+									name={nodeData.name}
+									attributes={nodeData.attributes}
+									onClick={this.handleNodeToggle}
+									onMouseOver={this.handleOnMouseOverCb}
+									onMouseOut={this.handleOnMouseOutCb}
+									textLayout={nodeData.textLayout || textLayout}
+									circleRadius={circleRadius}
+									subscriptions={subscriptions}
+									allowForeignObjects={allowForeignObjects}
+									styles={styles.nodes}
+									handleToggle={this.handleToggle}
+									handleDeleteOrganization={this.handleDeleteOrganization}
+								/>
+							))}
+						</NodeWrapper>
+					</svg>
+
+					{(drawerProps.createType === 'addOrg' ||
+						drawerProps.createType === 'addParent' ||
+						drawerProps.createType === 'editOrg') && (
+						<CreateOrganization {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
+					)}
+					{drawerProps.createType === 'addChild' && (
+						<CreateChild {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
+					)}
+					{drawerProps.createType === 'editChild' && (
+						<CreateChild {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
+					)}
+
+					{drawerProps.createType === 'addUser' && (
+						<AddUser
+							handleDrawerClose={this.closeDrawer}
+							openDrawer={this.openDrawer}
+							{...drawerProps}
+							organizationList={organizationList}
+							roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
+							designationList={designationList}
+							fetchDesignation={fetchDesignation}
+							showBulkUpload={false}
+							{...this.props}
+						/>
+					)}
+					{this.state.open && (
+						<OrganizationMenu
+							open={this.state.open}
+							handleClose={this.handleClose}
+							anchorEl={this.state.anchorEl}
+							currentOrg={this.state.currentOrg}
+							closeSlider={this.closeDrawer}
+							openDrawer={this.openDrawer}
+						/>
+					)}
+					{this.state.modalProps.open && (
+						<AlertDialog
+							module='organization'
+							message={this.state.modalProps.message}
+							handleCloseModal={this.handleCloseModal}
+							modalOpen={this.state.modalProps.open}
+							isCancel={this.state.modalProps.isCancel}
+						/>
+					)}
+				</div>
+			</Fragment>
 		);
 	}
 }

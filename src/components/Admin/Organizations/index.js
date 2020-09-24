@@ -1,39 +1,104 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, Fragment } from 'react';
-import OrganizationList from './OrganizationList';
-import CreateOrganization from './CreateOrganization';
-import CreateChild from './CreateChild';
-import { AddUser } from '../Users/AddUser';
-import '../../../styles/organization.scss';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { Typography } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
+import Tree from '../../ChartD3/index';
+import { toTree, find } from '../../../config/utils';
+import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
+import OrganizationChart from './OrganizationChart';
+import '../../../styles/organization.scss';
 
 export default function Organizations(props) {
-	const [drawerProps, setDrawerProps] = useState({ type: '', header: '' });
+	const [organizationList, setOrganizationList] = useState({});
 
-	const openDrawer = (type, header, currentItem) => {
-		setDrawerProps({ createType: type, header, currentItem });
+	const treeRef = useRef(null);
+	const { enqueueSnackbar } = useSnackbar();
+	const {
+		getOrgList,
+		history,
+		fetchOrgCompleted,
+		fetchOrgFailed,
+		callApi,
+		showLoader,
+		loaderStatus,
+		listOrgResult,
+	} = props;
+	const [dataFound, setDataFound] = useState(false);
+	const [orgData, setOrgData] = useState([]);
+	const [translate, setTranslate] = useState({ x: 0, y: 0 });
+
+	useEffect(() => {
+		showLoader(true);
+		fetchOrganization();
+	}, [history.location]);
+
+	useEffect(() => {
+		if (orgData && orgData.length > 0) {
+			const dimensions = treeRef?.current?.getBoundingClientRect();
+			setTranslate({
+				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+				y: -500,
+			});
+		}
+	}, [orgData]);
+
+	const [isSearch, setIsSearch] = useState(false);
+	const filterSearchValue = (text) => {
+		if (text === '') {
+			setIsSearch(false);
+			fetchOrganization();
+		} else {
+			const dataToSearch = listOrgResult ? listOrgResult : [];
+			const result = find(dataToSearch, text);
+			setIsSearch(true);
+			if (result.length === 0) {
+				setDataFound(true);
+			}
+
+			setOrgData(result);
+		}
 	};
 
-	const closeDrawer = () => {
-		setDrawerProps({ createType: '', header: '', callApi: true });
+	const fetchOrganization = (isLoader) => {
+		getOrgList()
+			.then((response) => {
+				if (response.status === 200) {
+					showLoader(false);
+					if (response.data && response.data.entityList) {
+						setOrganizationList(response.data.entityList);
+						const data = [...response.data.entityList];
+						if (data.length === 0) {
+							setDataFound(true);
+						} else {
+							const result = toTree(data);
+							fetchOrgCompleted(result);
+							setOrgData(result);
+						}
+					} else {
+						fetchOrgFailed('error');
+					}
+				} else {
+					setDataFound(true);
+					showLoader(false);
+				}
+			})
+			.catch((error) => {
+				setDataFound(true);
+				showLoader(false);
+				fetchOrgFailed(error);
+			});
+	};
+
+	const containerStyles = {
+		width: '100%',
+		height: '100vh',
 	};
 
 	/* ==== Add Users ====*/
 	useEffect(() => {
 		props.getMasterData();
-		fetchOrganization();
 	}, [props.history.location]);
 
-	const [organizationList, setOrganizationList] = useState({});
-	const fetchOrganization = () => {
-		props.getOrgList().then((response) => {
-			if (response.status === 200) {
-				if (response.data && response.data.entityList) {
-					setOrganizationList(response.data.entityList);
-				}
-			}
-		});
-	};
 	/*===== fetch Designation =========*/
 	const [designationList, setDesignationList] = useState(['']);
 	const fetchDesignation = async (e) => {
@@ -48,33 +113,56 @@ export default function Organizations(props) {
 
 	return (
 		<Fragment>
-			<OrganizationList
-				{...props}
-				setDrawerProps={setDrawerProps}
-				{...drawerProps}
-				closeSlider={closeDrawer}
-				openDrawer={openDrawer}
-			/>
-			{(drawerProps.createType === 'addOrg' ||
-				drawerProps.createType === 'addParent' ||
-				drawerProps.createType === 'editOrg') && (
-				<CreateOrganization {...props} {...drawerProps} closeSlider={closeDrawer} />
-			)}
-			{drawerProps.createType === 'addChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
-			{drawerProps.createType === 'editChild' && <CreateChild {...props} {...drawerProps} closeSlider={closeDrawer} />}
-
-			{drawerProps.createType === 'addUser' && (
-				<AddUser
-					handleDrawerClose={closeDrawer}
-					openDrawer={openDrawer}
-					{...drawerProps}
-					organizationList={organizationList}
-					roleList={props.listMasterDataResult.roleMasterDetails}
-					designationList={designationList}
-					fetchDesignation={fetchDesignation}
-					showBulkUpload={false}
-					{...props}
-				/>
+			{orgData && orgData.length > 0 ? (
+				<div style={containerStyles} ref={treeRef}>
+					<Tree
+						useCollapseData={true}
+						data={[{ id: 1, name: 'parent', children: [...orgData] }]}
+						allowForeignObjects
+						nodeLabelComponent={{
+							render: <OrganizationChart className='edit-chart-wrapper' />,
+						}}
+						translate={translate}
+						orientation={'vertical'}
+						nodeSvgShape={{
+							shape: 'none',
+						}}
+						nodeSize={{ x: 308, y: 500 }}
+						separation={{ siblings: 1.1, nonSiblings: 1.1 }}
+						styles={{
+							links: {
+								stroke: '#39A3FA',
+								strokeWidth: 2,
+							},
+						}}
+						enqueueSnackbar={enqueueSnackbar}
+						transitionDuration={700}
+						deleteOrganization={props.deleteOrganization}
+						fetchOrganization={fetchOrganization}
+						organizationList={organizationList}
+						designationList={designationList}
+						listMasterDataResult={props.listMasterDataResult}
+						fetchDesignation={fetchDesignation}
+						filterSearchValue={filterSearchValue}
+						{...props}
+					/>
+				</div>
+			) : (
+				!loaderStatus &&
+				dataFound && (
+					<div className='inner-wrapper' id='custom-scroll'>
+						<div className='welcome-content'>
+							<div align='center'>
+								<OrgnizationImage />
+								<Typography variant='h2'>
+									Itaque earum rerum hic tenetur a sapiente delectus, <br />
+									ut aut reiciendis voluptatibus maiores alias.
+								</Typography>
+								<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
+							</div>
+						</div>
+					</div>
+				)
 			)}
 			<div className='scroll-drag-info'>
 				<Typography variant='body2'>Scroll to zoom In/Out</Typography>
