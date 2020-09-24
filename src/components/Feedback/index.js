@@ -90,7 +90,7 @@ const FeedbackMenu = (props) => {
 									)}
 
 									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
-										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Ask Feedback</MenuItem>
+										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Request Feedback</MenuItem>
 									)}
 									{isModulePermission(2, 'Feedback', 'Give Feedback') &&
 										currentUser &&
@@ -98,7 +98,7 @@ const FeedbackMenu = (props) => {
 											<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 										)}
 									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && (
-										<MenuItem onClick={props.handleViewFeedback}>View Feedback</MenuItem>
+										<MenuItem onClick={props.handleViewFeedback}>Read Feedback</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
@@ -114,7 +114,7 @@ const FeedbackMenu = (props) => {
 										)
 									)}
 									{isPermission(4, 'AlignmentMap') && !alignment && (
-										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Alignment map</MenuItem>
+										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Goal map</MenuItem>
 									)}
 								</MenuList>
 							</ClickAwayListener>
@@ -133,6 +133,7 @@ export default function Feedback(props) {
 	const [openViewFeedback, setOpenViewFeedback] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [modalWaringOpen, setWarningModalOpen] = useState(false);
+	const [formDataUpdated, setFormDataUpdated] = useState(false);
 
 	const [feedbackDetail, setFeedbackDetail] = useState({ id: 0, employeeId: 0 });
 	const {
@@ -231,7 +232,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (err) {}
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -285,7 +286,11 @@ export default function Feedback(props) {
 
 	/** open popup for warning */
 	const handleDrawerConfirmation = (event) => {
-		setWarningModalOpen(true);
+		if (formDataUpdated) {
+			setWarningModalOpen(true);
+		} else {
+			handleWaringCloseModal(event, 1)
+		}
 	};
 
 	/** open warning popup */
@@ -295,7 +300,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (err) {}
 		}
 		setWarningModalOpen(false);
 	};
@@ -333,6 +338,7 @@ export default function Feedback(props) {
 					handleFeedbackClose={handleFeedbackClose}
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					feedbackRequestId={props.feedbackRequestId}
+					setFormDataUpdated={setFormDataUpdated}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openGiveFeedback}>
@@ -348,6 +354,7 @@ export default function Feedback(props) {
 					notificationBy={notificationBy}
 					currentUser={props.currentUser}
 					feedbackRequestId={props.feedbackRequestId}
+					setFormDataUpdated={setFormDataUpdated}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>
@@ -362,6 +369,7 @@ export default function Feedback(props) {
 					handleRequestOnToOne={handleRequestOnToOne}
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					feedbackRequestId={props.feedbackRequestId}
+					setFormDataUpdated={setFormDataUpdated}
 				/>
 			</Drawer>
 			<Drawer className='okr-drawer' anchor='right' open={openViewFeedback}>
@@ -374,6 +382,7 @@ export default function Feedback(props) {
 					handleRequestOnToOne={handleRequestOnToOne}
 					handleDrawerConfirmation={handleDrawerConfirmation}
 					feedbackDetailId={props.feedbackDetailId}
+					setFormDataUpdated={setFormDataUpdated}
 				/>
 			</Drawer>
 

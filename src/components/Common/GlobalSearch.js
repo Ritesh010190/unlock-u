@@ -149,7 +149,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (e) {}
+				} catch (err) {}
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -172,7 +172,7 @@ const GlobalSearch = (props) => {
 					page: 1,
 					selected: [],
 				});
-			} catch (e) {}
+			} catch (err) {}
 		}
 	};
 
@@ -189,7 +189,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} catch (e) {}
+		} catch (err) {}
 	};
 
 	const changeRoute = (e, type, option) => {
@@ -205,7 +205,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 				selected: [],
 			});
-		} catch (e) {}
+		} catch (err) {}
 		if (type === 1) {
 			props.resetAlignment();
 			history.push(ALIGNMENT_MAP);
@@ -219,8 +219,6 @@ const GlobalSearch = (props) => {
 			ref.current.clear();
 		}
 	};
-
-	console.log(initial);
 
 	return (
 		<ClickAwayListener onClickAway={handleClickAway}>
@@ -238,7 +236,7 @@ const GlobalSearch = (props) => {
 					onChange={_handleOnChange}
 					onSearch={_handleSearch}
 					onInputChange={_handleInputChange}
-					placeholder='Search Employee(s)'
+					placeholder='Search People'
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}

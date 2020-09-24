@@ -78,6 +78,12 @@ export default function AskFeedback(props) {
 		) {
 			setLoader(true);
 		}
+
+		if (askFeedbackStatus === 'success' || 
+				giveFeedbackStatus === 'success' || 
+					feedbackOneOnOneStatus === 'success') {
+			props.setFormDataUpdated(false);
+		}
 	}, [askFeedbackStatus, giveFeedbackStatus, feedbackOneOnOneStatus]);
 
 	const handleChange = (e) => {
@@ -86,6 +92,7 @@ export default function AskFeedback(props) {
 	};
 
 	const setMessageValue = (event) => {
+		props.setFormDataUpdated(true);
 		event.preventDefault();
 		event.stopPropagation();
 		setFormData({ ...formData, message: event.target.value });
@@ -157,7 +164,6 @@ export default function AskFeedback(props) {
 				};
 				props.giveFeedback(giveFeedback);
 			}
-
 			// eslint-disable-next-line no-restricted-globals
 		}
 	};
@@ -181,7 +187,7 @@ export default function AskFeedback(props) {
 			<div className='okr-drawer-area' onClick={handleEvent}>
 				<div className='drawer-head'>
 					{!requestOneOnOne ? (
-						<Typography variant='h4'>{isAskFeedback ? 'Ask feedback' : 'Give Feedback'}</Typography>
+						<Typography variant='h4'>{isAskFeedback ? 'Request feedback' : 'Give Feedback'}</Typography>
 					) : (
 							<Typography variant='h4'>{'Request 1 to 1'}</Typography>
 						)}

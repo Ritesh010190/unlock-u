@@ -1,22 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect } from 'react';
-import {
-	Drawer,
-	IconButton,
-	Typography,
-	FormControl,
-	Button,
-} from '@material-ui/core';
-import _ from 'lodash';
+import { Drawer, IconButton, Typography, FormControl, Button } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import AssignUser from './AssignUser';
-import { withStyles } from '@material-ui/core/styles'
 
 export const AssignRole = (props) => {
-	const { assignRolesStatus, assignRolesError, handleDrawerClose, roleDetail } = props;
+	const { assignRolesStatus, handleDrawerClose, roleDetail } = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -24,7 +16,7 @@ export const AssignRole = (props) => {
 	const [modalOpen, setModalOpen] = useState(false);
 	const staticData = {
 		roleId: roleDetail.roleId,
-		assignUsers: [], 
+		assignUsers: [],
 		selectedUser: [],
 	};
 
@@ -66,11 +58,11 @@ export const AssignRole = (props) => {
 		setIsFormSubmit(false);
 		setFormData({
 			roleId: roleDetail.roleId,
-			assignUsers: [], 
+			assignUsers: [],
 			selectedUser: [],
 		});
 	};
-	
+
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -78,15 +70,17 @@ export const AssignRole = (props) => {
 		}
 		setModalOpen(false);
 	};
+
 	const onSelectedUser = (selected) => {
-		const isExist = formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		const isExist =
+			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
 			const allUserIds = allUser.map((item) => {
 				return {
 					employeeCode: item.employeeCode,
 					employeeId: item.employeeId,
-				}
+				};
 			});
 
 			setFormData(() => ({
@@ -104,7 +98,7 @@ export const AssignRole = (props) => {
 		setFormData({
 			...formData,
 			selectedUser: user,
-			assignUsers: userIds
+			assignUsers: userIds,
 		});
 	};
 
@@ -114,11 +108,12 @@ export const AssignRole = (props) => {
 		}
 		return true;
 	};
-	
+
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
 		return data;
 	};
+
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		setIsFormSubmit(true);
@@ -157,11 +152,11 @@ export const AssignRole = (props) => {
 												onSelectedUser={onSelectedUser}
 												removeUser={removeUser}
 											/>
-											{isFormSubmit && formData.assignUsers.length === 0 &&
-												<span style={{ color: '#f44336'}}>Select Users</span>
-											}
+											{isFormSubmit && formData.assignUsers.length === 0 && (
+												<span style={{ color: '#f44336' }}>Select Users</span>
+											)}
 										</FormControl>
-										
+
 										<div className='okr-form-action'>
 											<Button
 												disabled={props.assignRolesStatus === 'pending'}
@@ -180,8 +175,10 @@ export const AssignRole = (props) => {
 												{'Save & Exit'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>

@@ -2,7 +2,7 @@ import React from 'react';
 import { mount } from 'enzyme';
 import GlobalSearch from '../../../components/Common/GlobalSearch';
 
-describe('Global Search', () => {
+describe('<GlobalSearch />', () => {
 	const props = {};
 
 	it('render Global Search', () => {

@@ -1,5 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect } from 'react';
+import { useSnackbar } from 'notistack';
+import Autocomplete from '@material-ui/lab/Autocomplete';
 import {
 	Drawer,
 	IconButton,
@@ -7,7 +9,8 @@ import {
 	FormControl,
 	TextField,
 	InputLabel,
-	Button, Link,
+	Button,
+	Link,
 	Select,
 	MenuItem,
 } from '@material-ui/core';
@@ -18,14 +21,18 @@ import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import { UploadIcon } from '../../../config/svg/UserSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
-import { useSnackbar } from 'notistack';
-import Autocomplete from "@material-ui/lab/Autocomplete";
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
-		addUsersStatus, addUsersError, handleDrawerClose, updateStatus,
-		organizationList, roleList, openDrawer,
+		addUsersStatus,
+		addUsersError,
+		handleDrawerClose,
+		updateStatus,
+		organizationList,
+		roleList,
+		openDrawer,
+		designationList,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -53,7 +60,7 @@ export const AddUser = (props) => {
 
 	const [formData, setFormData] = useState(staticData);
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(formData) !== JSON.stringify(staticData)) {
+		if (JSON.stringify(formData) !== JSON.stringify(staticData) && !checkForUpdate()) {
 			setModalOpen(true);
 		} else {
 			handleDrawerClose('', 'cancel');
@@ -75,13 +82,11 @@ export const AddUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.firstName === '') {
-			return false;
-		} else if (formData.lastName === '') {
-			return false;
-		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
-			return false;
-		} else if (formData.organizationId === 0) {
+		if (formData.firstName === ''
+			|| formData.lastName === ''
+			|| ( formData.emailId === '' || !isValidEmail(formData.emailId) ) 
+			|| formData.organizationId === 0
+		) {
 			return false;
 		}
 
@@ -155,6 +160,23 @@ export const AddUser = (props) => {
 		}
 	};
 
+	const checkForUpdate = () => {
+		const { firstName, lastName, employeeCode, emailId, designation, roleId, organizationId, reportingTo } = staticData;
+		if (firstName !== formData.firstName
+			|| lastName !== formData.lastName
+			|| employeeCode !== formData.employeeCode
+			|| designation !== formData.designation
+			|| roleId !== formData.roleId
+			|| emailId !== formData.emailId
+			|| organizationId !== formData.organizationId
+			|| reportingTo !== formData.reportingTo
+		) {
+			return false;
+		}
+
+		return true;
+	};
+
 	return (
 		<Fragment>
 			<Drawer className='okr-drawer' anchor='right' open={true}>
@@ -165,9 +187,12 @@ export const AddUser = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						<Typography variant='h4'>{'Add Users'}</Typography>
-						{props.showBulkUpload &&
-							<Link className="bulk-upload-btn" onClick={(e) => openDrawer(e, 'bulkUpload')}><UploadIcon />{'Bulk User Upload'}</Link>
-						}
+						{props.showBulkUpload && (
+							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
+								<UploadIcon />
+								{'Bulk User Upload'}
+							</Link>
+						)}
 					</div>
 					{loader && <LinearLoader data={props.addUsersStatus === 'success'} />}
 
@@ -242,48 +267,35 @@ export const AddUser = (props) => {
 													isFormSubmit && !isValidEmail(formData.emailId)
 														? 'Email Id is not valid'
 														: isFormSubmit && formData.emailId === ''
-															? 'Please enter Email Id'
-															: ''
+														? 'Please enter Email Id'
+														: ''
 												}
 											/>
 										</div>
 
 										<div className='users-fields'>
-											{/* <TextField
-												required
-												className='users-fields-col2 designation'
-												id='designation'
-												label='Designation'
-												placeholder='Type Designation...'
-												fullWidth
-												InputLabelProps={{
-													shrink: true,
-												}}
-												value={formData.designation}
-												onChange={(e) => handleChange(e, 'designation')}
-												error={isFormSubmit && formData.designation === ''}
-												helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
-											/> */}
 											<Autocomplete
 												freeSolo
 												className='users-fields-col2 designation'
 												disableClearable
-												options={props.designationList.map((option) => option)}
+												options={designationList.map((option) => option)}
 												onChange={(event, newValue) => {
-													setFormData({ ...formData, ['designation']: newValue });
+													setFormData({ ...formData, designation: newValue });
 												}}
 												renderInput={(params) => (
 													<TextField
-														{...params} label="Designation"
+														{...params}
+														label='Designation'
 														onChange={(e) => handleChange(e, 'designation')}
 														value={formData.designation}
 													/>
 												)}
 											/>
 
-
 											<FormControl className='users-fields-col2 role-name'>
-												<InputLabel id='role-select-label' required>Role</InputLabel>
+												<InputLabel id='role-select-label' required>
+													Role
+												</InputLabel>
 												<Select
 													labelId='role-select-label'
 													id='role-select'
@@ -303,7 +315,9 @@ export const AddUser = (props) => {
 													}}
 												>
 													{roleList.map((role) => (
-														<MenuItem key={`role${role.roleId}`} value={role.roleId}>{role.roleName}</MenuItem>
+														<MenuItem key={`role${role.roleId}`} value={role.roleId}>
+															{role.roleName}
+														</MenuItem>
 													))}
 												</Select>
 											</FormControl>
@@ -371,8 +385,10 @@ export const AddUser = (props) => {
 												{'Save & Exit'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>

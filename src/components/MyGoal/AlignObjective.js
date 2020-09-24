@@ -73,10 +73,12 @@ export const AlignObjective = (props) => {
 	const submitRequest = (e, type) => {
 		e.preventDefault();
 		const dataToBeSave = findValues();
-		if (dataToBeSave) {
+		if (dataToBeSave.length > 0) {
 			setLoader(true);
 			setCheckSaveType(type);
 			props.alignMyGoals(dataToBeSave);
+		} else {
+			enqueueSnackbar('Select atleast one objective', { variant: 'error', autoHideDuration: 3000 });
 		}
 	};
 
@@ -123,7 +125,12 @@ export const AlignObjective = (props) => {
 	}, [alignGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		setModalOpen(true);
+		if (selected && selected.length > 0) {
+			setModalOpen(true);
+		} else {
+			resetData();
+			handleDrawerClose('', alignGoalsStatus);
+		}
 	};
 
 	const handleCloseModal = (e, type) => {
@@ -143,7 +150,7 @@ export const AlignObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Align to Objectives'}</Typography>
+						<Typography variant='h4'>{'Align to Someone Goal'}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -153,9 +160,9 @@ export const AlignObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
-							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Align to Someone Goal'}</MenuItem>
+							<MenuItem value={'importObjective'}>{'Import a Goal From Previous Cycle'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
@@ -328,8 +335,8 @@ export const AlignObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-												<Typography></Typography>
-											)}
+										<Typography></Typography>
+									)}
 
 									{goalList && goalList.length > 0 && (
 										<div className='okr-form-action'>

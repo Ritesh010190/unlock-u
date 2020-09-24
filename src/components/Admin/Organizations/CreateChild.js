@@ -63,6 +63,8 @@ export default function CreateChild(props) {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [userList, setUserList] = useState([]);
 	const [allUserList, setAllUserList] = useState([]);
+	const [updateData, setUpdateData] = useState(defaultValue);
+	const [isUpdate, setIsUpdate] = useState(false);
 	useEffect(() => {
 		fetchUsers();
 	}, []);
@@ -76,10 +78,11 @@ export default function CreateChild(props) {
 					setLoader(false);
 					if (response && response.data && response.data.entity) {
 						const resp = response.data.entity;
+						setUpdateData(response.data.entity);
 						const updatedList = resp.employeeList
 							? resp.employeeList.map((item) => {
-									return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
-							  })
+								return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+							})
 							: [];
 						setOrgData({
 							childOrganisationId: resp.organisationId,
@@ -97,7 +100,7 @@ export default function CreateChild(props) {
 						setAllUserList([...userIds]);
 					}
 				})
-				.catch((error) => {
+				.catch((err) => {
 					setLoader(false);
 					enqueueSnackbar(`Some Error occurred while getting organization `, {
 						variant: 'error',
@@ -130,8 +133,7 @@ export default function CreateChild(props) {
 					setUserList(updatedList);
 				}
 			})
-			.catch((error) => {
-			});
+			.catch((err) => { });
 	};
 
 	const submitRequest = async (e, type) => {
@@ -161,8 +163,7 @@ export default function CreateChild(props) {
 							};
 							await changeUsersOrganization(dataToSave);
 						}
-					} catch (e) {
-					}
+					} catch (err) { }
 				}
 				const resp = await addChild(requestData, createType);
 				if (type === 1) {
@@ -194,7 +195,7 @@ export default function CreateChild(props) {
 						autoHideDuration: 5000,
 					});
 				}
-			} catch (e) {
+			} catch (err) {
 				setLoader(false);
 				enqueueSnackbar('Some error occurred while saving Child ', {
 					variant: 'error',
@@ -203,10 +204,6 @@ export default function CreateChild(props) {
 			}
 		} else {
 			setLoader(false);
-			// enqueueSnackbar('Please fill all mandatory details ', {
-			// 	variant: 'error',
-			// 	autoHideDuration: 5000,
-			// });
 		}
 	};
 
@@ -230,6 +227,7 @@ export default function CreateChild(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
+			setIsUpdate(true);
 			setOrgData({
 				...orgData,
 				leaderId: selected[0].employeeId ? parseInt(selected[0].employeeId) : 0,
@@ -238,7 +236,7 @@ export default function CreateChild(props) {
 	};
 
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(orgData) !== JSON.stringify(defaultValue)) {
+		if (JSON.stringify(orgData) !== JSON.stringify(defaultValue) && !checkForUpdate()) {
 			setModalOpen(true);
 		} else {
 			closeSlider();
@@ -254,7 +252,22 @@ export default function CreateChild(props) {
 	};
 
 	const onChange = (selectedOptions) => {
+		setIsUpdate(true);
 		setOrgData({ ...orgData, employeeList: selectedOptions });
+	};
+
+	const checkForUpdate = () => {
+		const { organisationName, description, organisationLeader, employeeList } = updateData;
+		if (organisationName !== orgData.childOrganisationName 
+			|| description !== orgData.description 
+			|| organisationLeader !== orgData.leaderId 
+			||employeeList.length !== orgData.employeeList.length 
+			|| isUpdate
+		) {
+			return false;
+		}
+
+		return true;
 	};
 
 	return (
@@ -339,7 +352,12 @@ export default function CreateChild(props) {
 									</div>
 									{createType === 'editChild' ? (
 										<div class='okr-form-action'>
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+											<Button
+												disabled={checkForUpdate()}
+												className='submitBtn btn1'
+												color='primary'
+												onClick={(e) => submitRequest(e, 2)}
+											>
 												{'Save & Exit'}
 											</Button>
 											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
@@ -347,15 +365,15 @@ export default function CreateChild(props) {
 											</Button>
 										</div>
 									) : (
-										<div class='okr-form-action'>
-											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-												{'Save & Add Another'}
-											</Button>
-											<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-												{'Save & Exit'}
-											</Button>
-										</div>
-									)}
+											<div class='okr-form-action'>
+												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+													{'Save & Add Another'}
+												</Button>
+												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+													{'Save & Exit'}
+												</Button>
+											</div>
+										)}
 								</form>
 							</div>
 						</div>

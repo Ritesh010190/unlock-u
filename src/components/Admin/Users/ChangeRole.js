@@ -1,11 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, Fragment, useEffect } from 'react';
-import {
-	Drawer, IconButton, Typography,
-	FormControl, InputLabel, Button,
-	Select, MenuItem, FormHelperText,
-} from '@material-ui/core';
-import _ from 'lodash';
+import React, { useState, Fragment } from 'react';
+import { Drawer, IconButton, Typography, FormControl, InputLabel, Button, Select, MenuItem, FormHelperText } from '@material-ui/core';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
@@ -13,9 +8,7 @@ import { useSnackbar } from 'notistack';
 
 export const ChangeRole = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { 
-		changeUsersRole, handleDrawerClose, roleList, checkedUser
-	} = props;
+	const { changeUsersRole, handleDrawerClose, roleList, checkedUser } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -35,7 +28,7 @@ export const ChangeRole = (props) => {
 			handleDrawerClose('', 'cancel');
 		}
 	};
-	const handleCloseModal = (e, type) => {
+	const handleCloseModal = (e) => {
 		e.preventDefault();
 		handleDrawerClose('', 'cancel');
 		setModalOpen(false);
@@ -71,7 +64,6 @@ export const ChangeRole = (props) => {
 		e.preventDefault();
 		const { target } = e;
 		setFormData({ ...formData, [name]: target.value });
-		
 	};
 
 	return (

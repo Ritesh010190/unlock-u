@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
     Drawer,
     IconButton,
@@ -85,7 +85,6 @@ export const BulkUserUpload = (props) => {
     const [errorLogMessage, setErrorLogMessage] = useState([])
 
     /*============ Download User List Upload Error Log END ============*/
-    const [checkSaveType, setCheckSaveType] = useState(1);
     const submitRequest = async (e, type) => {
         setLoader(true);
         if (uploadFileData.fileName && uploadFileData.fileUploaded) {
@@ -113,7 +112,7 @@ export const BulkUserUpload = (props) => {
                     const errorDetail = fileUploadDetails.entity.bulkErrors;
                     setErrorLogMessage(errorDetail);
                 }
-            } catch (e) {
+            } catch (err) {
                 setLoader(false);
                 enqueueSnackbar(`Error while uploading file `, { variant: 'error', autoHideDuration: 5000 });
             }
@@ -145,7 +144,6 @@ export const BulkUserUpload = (props) => {
                 {loader && <LinearLoader />}
 
 
-                {/* <form className='okr-form-fields' noValidate autoComplete='off'> */}
                 <input ref={inputFileRef} type="file" style={{ display: 'none' }} onChange={handleFileChange} />
                 <div className='okr-drawer-content' id='custom-scroll'>
                     <div className='okr-drawer-content-inner'>
@@ -233,7 +231,6 @@ export const BulkUserUpload = (props) => {
                         </div>
                     </div>
                 </div>
-                {/* </form> */}
 
             </div>
             {modalProps.open && (

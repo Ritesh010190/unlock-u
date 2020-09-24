@@ -22,7 +22,6 @@ const OkrProgressChart = (props) => {
 	const [modalOpen, setModalOpen] = React.useState(false);
 	const [feedbackDetail, setFeedbackDetail] = React.useState({ id: 0, employeeId: 0 });
 	useEffect(() => {
-		showLoader(true);
 		getReportDetails();
 	}, [chartData]);
 
@@ -46,7 +45,7 @@ const OkrProgressChart = (props) => {
 		try {
 			if (chartData.status === 'fulfilled') {
 				const avgOkrReportData = chartData.value;
-				showLoader(false);
+
 				if (avgOkrReportData && avgOkrReportData.data && avgOkrReportData.data.entity) {
 					const details = avgOkrReportData.data.entity;
 					const { contributorsDotResponses, avgOrganisationalScore, minimumOrganisationThreshold } = details;
@@ -80,7 +79,7 @@ const OkrProgressChart = (props) => {
 					setLowestSeries(lowRangeData);
 				}
 			}
-		} catch (e) {
+		} catch (err) {
 			showLoader(false);
 		}
 	};

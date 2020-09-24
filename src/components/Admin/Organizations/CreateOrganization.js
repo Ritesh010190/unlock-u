@@ -47,7 +47,8 @@ export default function CreateOrganization(props) {
 	const [orgData, setOrgData] = useState(defaultValue);
 	const [formError, setFormError] = useState({});
 	const [modalOpen, setModalOpen] = useState(false);
-
+	const [updateData, setUpdateData] = useState(defaultValue);
+	const [isUpdate, setIsUpdate] = useState(false);
 	useEffect(() => {
 		if (createType === 'editOrg') {
 			setLoader(true);
@@ -56,6 +57,7 @@ export default function CreateOrganization(props) {
 				.then((response) => {
 					setLoader(false);
 					if (response && response.data && response.data.entity) {
+						setUpdateData(response.data.entity);
 						const {
 							organisationName,
 							organisationLeader,
@@ -89,7 +91,7 @@ export default function CreateOrganization(props) {
 	}, [createType]);
 
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(orgData) !== JSON.stringify(defaultValue)) {
+		if (JSON.stringify(orgData) !== JSON.stringify(defaultValue) && !checkForUpdate()) {
 			setModalOpen(true);
 		} else {
 			closeSlider();
@@ -104,6 +106,22 @@ export default function CreateOrganization(props) {
 		setModalOpen(false);
 	};
 
+	const checkForUpdate = () => {
+		const { organisationName, organisationLeader, cycleDurationId, isPrivate, leaderName, logoName } = updateData;
+		if (organisationName !== orgData.organisationName
+			|| organisationLeader !== orgData.organisationLeader
+			|| logoName !== orgData.logoName
+			|| leaderName !== orgData.leaderName
+			|| isPrivate !== orgData.isPrivate
+			|| cycleDurationId !== orgData.cycleDuration
+			|| isUpdate
+		) {
+			return false;
+		}
+
+		return true;
+	};
+
 	const submitRequest = async (e, type) => {
 		if (validRequest()) {
 			try {
@@ -113,7 +131,7 @@ export default function CreateOrganization(props) {
 					try {
 						const logoDetails = await uploadLogoHandler();
 						data.imagePath = logoDetails;
-					} catch (e) {
+					} catch (err) {
 						enqueueSnackbar(`Error while uploading logo `, { variant: 'error', autoHideDuration: 5000 });
 					}
 				}
@@ -166,7 +184,7 @@ export default function CreateOrganization(props) {
 						autoHideDuration: 5000,
 					});
 				}
-			} catch (e) {
+			} catch (err) {
 				setLoader(false);
 
 				enqueueSnackbar('Some error occurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
@@ -202,6 +220,7 @@ export default function CreateOrganization(props) {
 		}
 	};
 	const handleDateChange = (date) => {
+		setIsUpdate(true);
 		setOrgData({ ...orgData, cycleStartDate: date });
 	};
 
@@ -218,6 +237,7 @@ export default function CreateOrganization(props) {
 	};
 
 	const handleFileChange = async (e) => {
+		setIsUpdate(true);
 		setFormError({});
 		const file = e.target.files[0];
 		const fSize = file.size;
@@ -236,6 +256,7 @@ export default function CreateOrganization(props) {
 
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
+			setIsUpdate(true);
 			setOrgData({ ...orgData, organisationLeader: selected[0].employeeId });
 		}
 	};
@@ -243,6 +264,7 @@ export default function CreateOrganization(props) {
 	const removeLogo = (e) => {
 		e.preventDefault();
 		e.stopPropagation();
+		setIsUpdate(true);
 		setOrgData({ ...orgData, imagePath: null, logoName: '', organisationLogo: '', logoUploaded: false });
 	};
 
@@ -322,7 +344,7 @@ export default function CreateOrganization(props) {
 										</FormControl>
 									)}
 									<div className='due-date'>
-										<FormLabel required>When does your cycle starts?</FormLabel>
+										<FormLabel required>When does the cycle start?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar
@@ -336,7 +358,7 @@ export default function CreateOrganization(props) {
 												}}
 												minDate={createType !== 'editOrg' ? getMonthFirstDate() : null}
 												value={orgData.cycleStartDate}
-												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
+												onChange={(e) => handleDateChange(e)}
 												inputProps={{ readOnly: true }}
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 											/>
@@ -348,7 +370,7 @@ export default function CreateOrganization(props) {
 										)}
 									</div>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel required>Cycle Duration</FormLabel>
+										<FormLabel required>How long is the cycle?</FormLabel>
 										<RadioGroup
 											row
 											aria-label='cycleDuration'
@@ -360,25 +382,25 @@ export default function CreateOrganization(props) {
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'1'}
 												control={<Radio />}
-												label='Quarterly'
+												label='Quarter'
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'2'}
 												control={<Radio />}
-												label='Half Yearly'
+												label='Half Year'
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'3'}
 												control={<Radio />}
-												label='Yearly'
+												label='Year'
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'4'}
 												control={<Radio />}
-												label='3 Yearly'
+												label='3 Years'
 											/>
 										</RadioGroup>
 										{formError.cycleDuration && (
@@ -402,7 +424,7 @@ export default function CreateOrganization(props) {
 										/>
 										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
 									</FormControl>
-									<div class='okr-form-action'>
+									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (
 											<Fragment>
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
@@ -415,7 +437,12 @@ export default function CreateOrganization(props) {
 										)}
 										{createType === 'editOrg' && (
 											<Fragment>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+												<Button
+													disabled={checkForUpdate()}
+													className='submitBtn btn1'
+													color='primary'
+													onClick={(e) => submitRequest(e, 2)}
+												>
 													{'Save & Exit'}
 												</Button>
 												<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>

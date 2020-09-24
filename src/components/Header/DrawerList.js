@@ -15,7 +15,7 @@ export default function DrawerList() {
 			<MenuItem className=''>
 				<Link to={'/#'}>
 					<ReportsIcon />
-					<Typography>Reports</Typography>
+					<Typography>Insights</Typography>
 				</Link>
 			</MenuItem>
 			<MenuItem className=''>
@@ -27,7 +27,7 @@ export default function DrawerList() {
 			<MenuItem className='feedback-link'>
 				<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
 					<HelpIcon />
-					<Typography>Provide Feedback</Typography>
+					<Typography>Share your opinion</Typography>
 				</Link>
 			</MenuItem>
 		</MenuList>

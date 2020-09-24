@@ -121,7 +121,7 @@ export default function TenureNavigation(props) {
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (e) {}
+						} catch (err) {}
 					}
 				});
 			} else {
@@ -153,15 +153,17 @@ export default function TenureNavigation(props) {
 		let updatedDetail = [];
 		setYearAndQuarter(data);
 		data.cycleDetails.forEach((item) => {
-			item.quarterDetails.forEach((q, idx) => {
-				const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
-				const navId = getLocalStorageItem('navigationId');
-				json.active = navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
-				json.label = `${q.symbol} ${item.year}`;
-				json.id = `${idx + 1}${item.year}`;
-				json.organisationCycleId = q.organisationCycleId;
-				updatedDetail = [...updatedDetail, json];
-			});
+			if (item.quarterDetails && item.quarterDetails.length > 0) {
+				item.quarterDetails.reverse().forEach((q, idx) => {
+					const json = { active: false, label: '', year: item.year, id: '', quarter: 0 };
+					const navId = getLocalStorageItem('navigationId');
+					json.active = navId && navId === `${idx + 1}${item.year}` ? true : q.isCurrentQuarter;
+					json.label = `${q.symbol} ${item.year}`;
+					json.id = `${idx + 1}${item.year}`;
+					json.organisationCycleId = q.organisationCycleId;
+					updatedDetail = [...updatedDetail, json];
+				});
+			}
 		});
 		setStepper(updatedDetail);
 	};
@@ -240,11 +242,11 @@ export default function TenureNavigation(props) {
 											<ExpansionPanelDetails>
 												<List component='nav' aria-label='tenure list'>
 													{keys.quarterDetails &&
-														keys.quarterDetails.map((quarter, idx) => (
+														keys.quarterDetails.map((quarter, qid) => (
 															<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
 																<ListItemText
 																	primary={`${quarter.symbol} ${keys.year}`}
-																	onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
+																	onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																/>
 															</ListItem>
 														))}

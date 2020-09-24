@@ -65,7 +65,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (err) {}
 		};
 	}, [giveFeedbackStatus]);
 
@@ -85,7 +85,7 @@ export default function MyGoal(props) {
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
 
@@ -217,7 +217,7 @@ export default function MyGoal(props) {
 					setDashboardDetails(response.data.entity);
 				}
 			})
-			.catch((error) => {});
+			.catch((err) => {});
 	};
 
 	const updateExpandOption = (isExpand) => {
@@ -272,7 +272,12 @@ export default function MyGoal(props) {
 		objective: '',
 		type: '',
 	});
+
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
+		if(e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
@@ -325,7 +330,7 @@ export default function MyGoal(props) {
 							autoHideDuration: 5000,
 						});
 					}
-				} catch (e) {
+				} catch (err) {
 					enqueueSnackbar(`Some error occurred`, {
 						variant: 'error',
 						autoHideDuration: 5000,
@@ -351,7 +356,7 @@ export default function MyGoal(props) {
 							autoHideDuration: 5000,
 						});
 					}
-				} catch (e) {
+				} catch (err) {
 					enqueueSnackbar(`Problem while raising Unlock request`, {
 						variant: 'error',
 						autoHideDuration: 5000,
@@ -671,7 +676,7 @@ export default function MyGoal(props) {
 									}
 									key={`okr${okr.goalObjectiveId}`}
 								>
-									<List component='ul'>
+									<List component='ul' onClick={(e) => handleChange(e, okr)}>
 										<GoalList okr={okr} handleChange={handleChange} {...props} />
 										<ListItem className='okr-col2'>
 											<div className='contributors'>

@@ -1,12 +1,12 @@
-import React, { useState, Fragment, useEffect } from 'react';
-import '../../../styles/rolesList.scss'
+import React, { useState, Fragment } from 'react';
+import '../../../styles/rolesList.scss';
 import {
     Typography, ListItem, List, ListItemText, Button, Checkbox,
     Fade, Menu, MenuItem, Table, TableRow,
-    TableBody, TableHead, TableContainer, TableCell
+    TableBody, TableHead, TableCell
 } from '@material-ui/core';
 import { SortIcon } from '../../../config/svg/MyGoalSvg';
-import MoreMenu from '../../../images/kebab-icon.svg'
+import MoreMenu from '../../../images/kebab-icon.svg';
 import AlertDialog from '../../Common/Dialog';
 
 export default function RoleList(props) {
@@ -100,7 +100,7 @@ export default function RoleList(props) {
                                     <TableHead>
                                         <TableRow>
                                             {
-                                                listMasterData.permissionMasters.map((per, idx) => (
+                                                listMasterData.permissionMasters && listMasterData.permissionMasters.map((per, idx) => (
                                                     <TableCell>{per.permission}</TableCell>
                                                 ))
                                             }
@@ -109,10 +109,10 @@ export default function RoleList(props) {
 
                                     <TableBody>
                                         {
-                                            rolePermissionData.map((role, idx) => (
+                                            rolePermissionData.map((role) => (
                                                 <TableRow>
                                                     {
-                                                        listMasterData.permissionMasters.map((per, idx) => (
+                                                        listMasterData.permissionMasters.map((per) => (
                                                             <TableCell align="right">
                                                                 <Checkbox
                                                                     checked={getPermissionStatus(role.permission, per.permissionId)}
@@ -146,4 +146,3 @@ export default function RoleList(props) {
         </Fragment>
     )
 }
-

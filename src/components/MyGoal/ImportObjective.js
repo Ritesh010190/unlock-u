@@ -132,7 +132,7 @@ export const ImportObjective = (props) => {
 			importCycle.forEach((item) => {
 				removeLocalStorageItem(item.organizationCycleId);
 			});
-		} catch (e) {}
+		} catch (err) {}
 		// getPreviousCycle();
 	};
 
@@ -159,7 +159,12 @@ export const ImportObjective = (props) => {
 	}, [addGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		setModalOpen(true);
+		if (goalList && goalList.length > 0) {
+			setModalOpen(true);
+		} else {
+			resetData();
+			handleDrawerClose('', addGoalsStatus);
+		}
 	};
 
 	const handleCloseModal = (e, type) => {
@@ -180,7 +185,7 @@ export const ImportObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Import Previous Objectives'}</Typography>
+						<Typography variant='h4'>{'Import a Goal From Previous Cycle'}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -190,9 +195,9 @@ export const ImportObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
-							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
+							<MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Align to Someones Goal'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
