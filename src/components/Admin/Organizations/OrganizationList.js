@@ -156,7 +156,7 @@ export default function OrganizationList(props) {
 		width: '100%',
 		height: '100vh',
 	};
-	console.log(orgData);
+
 	return (
 		<Fragment>
 			<OrgHeader
@@ -191,6 +191,8 @@ export default function OrganizationList(props) {
 						closeSlider={props.closeDrawer}
 						openDrawer={props.openDrawer}
 						transitionDuration={700}
+						deleteOrganization={props.deleteOrganization}
+						fetchOrganization={fetchOrganization}
 					/>
 				</div>
 			) : (

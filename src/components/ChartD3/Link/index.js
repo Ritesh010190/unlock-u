@@ -41,7 +41,6 @@ export default class Link extends React.PureComponent {
 	}
 
 	drawDiagonalPath(d, orientation) {
-		console.log(d);
 		const sourceY = d.source.parentId === 0 ? 305 : 235;
 		var p0 = {
 				x: d.source.x + 150,

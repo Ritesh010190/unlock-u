@@ -59,6 +59,14 @@ class Tree extends React.Component {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
+				} else if (response.data && response.data.status === 400) {
+					const responseAPI = response.data.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					this.props.enqueueSnackbar(`${messages} `, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				} else {
 					this.props.enqueueSnackbar(`Problem while deleting Organization`, {
 						variant: 'error',
@@ -66,6 +74,7 @@ class Tree extends React.Component {
 					});
 				}
 			} catch (e) {
+				console.log(e);
 				this.props.enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
@@ -78,10 +87,10 @@ class Tree extends React.Component {
 	handleDeleteOrganization = (e, organisation) => {
 		e.preventDefault();
 		e.stopPropagation();
-
+		console.log(organisation);
 		let isCancel = false;
 		let message = '';
-		if (organisation.children && organisation.children.length > 0) {
+		if (organisation._children && organisation._children.length > 0) {
 			isCancel = true;
 			message = 'You have child organization, you can not delete this organization. First Delete the child.';
 		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {

@@ -172,8 +172,6 @@ export const toTree = (flat, pid = 0) => {
 			return (flat[parentIndex].children = [node]);
 		}
 
-		console.log(node);
-
 		flat[parentIndex].children.push(node);
 	});
 
