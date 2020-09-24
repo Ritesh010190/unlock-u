@@ -214,7 +214,7 @@ export default function TenureNavigation(props) {
 					)}
 					<Drawer
 						className='tenure-drawer'
-						anchor='top'
+						anchor='right'
 						open={openTenureList}
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
@@ -249,12 +249,12 @@ export default function TenureNavigation(props) {
 																	onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
 																/>
 															</ListItem>
-														))}
+														)).reverse()}
 												</List>
 											</ExpansionPanelDetails>
 										</ExpansionPanel>
 									);
-								})}
+								}).reverse()}
 						</div>
 					</Drawer>
 				</div>

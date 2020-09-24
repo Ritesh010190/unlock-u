@@ -30,7 +30,7 @@ describe('<CreateChild />', () => {
 	});
 
 	it('renders editing or creating child form', () => {
-		expect(component.find('.okr-form-action').exists()).toBe(true);
+		expect(component.find('.okr-form-fields').exists()).toBe(true);
 	});
 
 	it('renders saving button', () => {
