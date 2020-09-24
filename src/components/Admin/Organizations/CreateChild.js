@@ -81,8 +81,8 @@ export default function CreateChild(props) {
 						setUpdateData(response.data.entity);
 						const updatedList = resp.employeeList
 							? resp.employeeList.map((item) => {
-								return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
-							})
+									return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+							  })
 							: [];
 						setOrgData({
 							childOrganisationId: resp.organisationId,
@@ -133,7 +133,7 @@ export default function CreateChild(props) {
 					setUserList(updatedList);
 				}
 			})
-			.catch((err) => { });
+			.catch((err) => {});
 	};
 
 	const submitRequest = async (e, type) => {
@@ -163,7 +163,7 @@ export default function CreateChild(props) {
 							};
 							await changeUsersOrganization(dataToSave);
 						}
-					} catch (err) { }
+					} catch (err) {}
 				}
 				const resp = await addChild(requestData, createType);
 				if (type === 1) {
@@ -258,11 +258,12 @@ export default function CreateChild(props) {
 
 	const checkForUpdate = () => {
 		const { organisationName, description, organisationLeader, employeeList } = updateData;
-		if (organisationName !== orgData.childOrganisationName 
-			|| description !== orgData.description 
-			|| organisationLeader !== orgData.leaderId 
-			||employeeList.length !== orgData.employeeList.length 
-			|| isUpdate
+		if (
+			organisationName !== orgData.childOrganisationName ||
+			description !== orgData.description ||
+			organisationLeader !== orgData.leaderId ||
+			employeeList.length !== orgData.employeeList.length ||
+			isUpdate
 		) {
 			return false;
 		}
@@ -365,15 +366,15 @@ export default function CreateChild(props) {
 											</Button>
 										</div>
 									) : (
-											<div class='okr-form-action'>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-													{'Save & Add Another'}
-												</Button>
-												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-													{'Save & Exit'}
-												</Button>
-											</div>
-										)}
+										<div class='okr-form-action'>
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+												{'Save & Add Another'}
+											</Button>
+											<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+												{'Save & Exit'}
+											</Button>
+										</div>
+									)}
 								</form>
 							</div>
 						</div>

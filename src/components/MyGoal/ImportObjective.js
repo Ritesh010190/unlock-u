@@ -108,9 +108,9 @@ export const ImportObjective = (props) => {
 
 	const getAlignObjective = (e, type, id, objective) => {
 		const { target } = e;
-		const isCheck = target.checked && target.checked ? true : false;
+		const isCheck = target.checked ? true : false;
 		const updatedList = alignToObjective(e, type, id, objective, isCheck);
-		setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
+		if (importCycle[active]) setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
 		setGoalList([...updatedList]);
 	};
 

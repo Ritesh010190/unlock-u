@@ -11,53 +11,61 @@ export default function NoDataFound() {
 				<List component='ul'>
 					<ListItem className='okr-col1'>
 						<div className='okr-objective'>
-							<Skeleton width="100%" animation='false'>
+							<Skeleton width='100%' animation='false'>
 								<Typography>.</Typography>
 							</Skeleton>
 						</div>
 						<div className='okr-keys'>
-							<Skeleton width="25%" animation='false'>
-								<Button className="btn3"></Button>
+							<Skeleton width='25%' animation='false'>
+								<Button className='btn3'></Button>
 							</Skeleton>
 						</div>
 					</ListItem>
 					<ListItem className='okr-col2'>
 						<div className='contributors'>
 							<div className='contributors-avatar-group'>
-								<Skeleton variant="circle" animation='false'>
+								<Skeleton variant='circle' animation='false'>
 									<Avatar className='contributor-owner' />
 								</Skeleton>
 								<AvatarGroup max={3} className='contributor-list'>
-									<Skeleton variant="circle" animation='false'><Avatar /></Skeleton>
-									<Skeleton variant="circle" animation='false'><Avatar /></Skeleton>
-									<Skeleton variant="circle" animation='false'><Avatar /></Skeleton>
+									<Skeleton variant='circle' animation='false'>
+										<Avatar />
+									</Skeleton>
+									<Skeleton variant='circle' animation='false'>
+										<Avatar />
+									</Skeleton>
+									<Skeleton variant='circle' animation='false'>
+										<Avatar />
+									</Skeleton>
 								</AvatarGroup>
 							</div>
-							<Skeleton variant="circle" width={30} height={30} animation='false'><Button className='add-btn2'></Button></Skeleton>
+							<Skeleton variant='circle' width={30} height={30} animation='false'>
+								<Button className='add-btn2'></Button>
+							</Skeleton>
 						</div>
 					</ListItem>
 					<ListItem className='okr-col3'>
-						<Skeleton width="40%" animation='false'>
+						<Skeleton width='40%' animation='false'>
 							<Typography>.</Typography>
 						</Skeleton>
-						<Skeleton width="60%" animation='false'>
+						<Skeleton width='60%' animation='false'>
 							<Typography>.</Typography>
 						</Skeleton>
 					</ListItem>
 					<ListItem className='okr-col4'>
 						<div className='okr-progress'>
-							<Skeleton width="10%" animation='false'>
+							<Skeleton width='10%' animation='false'>
 								<Typography>.</Typography>
 							</Skeleton>
-							<Skeleton width="100%" animation='false' />
-							<Skeleton width="60%" animation='false'>
+							<Skeleton width='100%' animation='false' />
+							<Skeleton width='60%' animation='false'>
 								<Typography>.</Typography>
 							</Skeleton>
 						</div>
 					</ListItem>
 				</List>
 			</div>
-			<div className="no-record-message" align="center">
+			<div className='no-record-message' align='center'>
 				<Typography variant='h1' component='h2'>
 					{'OOPS!'}
 				</Typography>

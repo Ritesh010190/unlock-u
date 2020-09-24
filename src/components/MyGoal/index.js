@@ -272,8 +272,15 @@ export default function MyGoal(props) {
 		objective: '',
 		type: '',
 	});
+
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
+		if(e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
+		setTimeout(() => { 
+			setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
+		}, 4000);
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -671,7 +678,7 @@ export default function MyGoal(props) {
 									}
 									key={`okr${okr.goalObjectiveId}`}
 								>
-									<List component='ul'>
+									<List component='ul' onClick={(e) => handleChange(e, okr)}>
 										<GoalList okr={okr} handleChange={handleChange} {...props} />
 										<ListItem className='okr-col2'>
 											<div className='contributors'>
