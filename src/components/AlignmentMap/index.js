@@ -32,11 +32,12 @@ export default function AlignmentMap(props) {
 		alignStatus,
 		updateStatus,
 	} = props;
+
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const history = useHistory();
-	if (getLocalStorageItem('currentUser')) {
-		userDetail = JSON.parse(getLocalStorageItem('currentUser'));
+	if (currentUser) {
+		userDetail = currentUser;
 	}
 
 	const [data, setData] = useState([]);
