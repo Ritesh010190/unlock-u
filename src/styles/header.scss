@@ -177,7 +177,7 @@ body {
 }
 .tenure-stepper {
 	position: relative;
-	width: 140px;
+	width: 125px;
 	min-height: $headerHeight;
 	@include flex;
 	align-items: center;
@@ -402,13 +402,13 @@ body {
 		margin-top: 1.65em;
 		&::before {
 			@include border-radius(3px);
-			width: 18px;
-			height: 18px;
+			width: 15px;
+			height: 15px;
 			content: '';
 			position: absolute;
-			margin-left: -9px;
-			right: 30px;
-			top: -9px;
+			margin-left: -7px;
+			right: 12px;
+			top: -7px;
 			transform: translateX(-50%);
 			background: #fff;
 			transform: rotate(45deg);

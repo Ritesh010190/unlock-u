@@ -289,7 +289,7 @@ export default function Feedback(props) {
 		if (formDataUpdated) {
 			setWarningModalOpen(true);
 		} else {
-			handleWaringCloseModal(event, 1)
+			handleWaringCloseModal(event, 1);
 		}
 	};
 
