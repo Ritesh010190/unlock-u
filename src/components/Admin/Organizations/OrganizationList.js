@@ -187,11 +187,10 @@ export default function OrganizationList(props) {
 								strokeWidth: 2,
 							},
 						}}
-						organizationList={props.organizationList}
-						fetchDesignation={props.fetchDesignation}
-						designationList={props.designationList}
 						enqueueSnackbar={enqueueSnackbar}
-						transitionDuration={'700'}
+						closeSlider={props.closeDrawer}
+						openDrawer={props.openDrawer}
+						transitionDuration={700}
 					/>
 				</div>
 			) : (

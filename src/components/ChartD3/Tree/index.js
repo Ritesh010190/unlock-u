@@ -25,21 +25,6 @@ class Tree extends React.Component {
 		anchorEl: null,
 		currentOrg: {},
 		modalProps: { open: false, message: '' },
-		drawerProps: { open: false, type: '', header: '' },
-	};
-
-	openDrawer = (type, header, currentItem) => {
-		this.setState({
-			...this.state,
-			drawerProps: { open: true, createType: type, header, currentItem },
-		});
-	};
-
-	closeDrawer = () => {
-		this.setState({
-			...this.state,
-			drawerProps: { open: true, createType: '', header: '', callApi: true },
-		});
 	};
 
 	handleToggle = (event, targetVal, currentItem) => {
@@ -513,7 +498,7 @@ class Tree extends React.Component {
 
 		const tree = layout
 			.tree()
-			.nodeSize(orientation === 'horizontal' ? [nodeSize.y, nodeSize.x] : [nodeSize.x, nodeSize.y - 100])
+			.nodeSize(orientation === 'horizontal' ? [nodeSize.y, nodeSize.x] : [nodeSize.x, nodeSize.y])
 			.separation((a, b) => (a.parent.id === b.parent.id ? separation.siblings : separation.nonSiblings))
 			.children((d) => (d._collapsed ? null : d._children));
 
@@ -637,8 +622,8 @@ class Tree extends React.Component {
 						handleClose={this.handleClose}
 						anchorEl={this.state.anchorEl}
 						currentOrg={this.state.currentOrg}
-						closeSlider={this.closeDrawer}
-						openDrawer={this.openDrawer}
+						closeSlider={this.props.closeDrawer}
+						openDrawer={this.props.openDrawer}
 					/>
 				)}
 				{this.state.modalProps.open && (
