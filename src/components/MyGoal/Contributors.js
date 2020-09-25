@@ -11,14 +11,19 @@ export default function Contributors(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	return (
 		<Fragment>
-			<div className='contributors-avatar-group'>
+			<div
+				className={contributors.length == 0 ? 'contributors-avatar-group no-contributors' : 'contributors-avatar-group'}
+			>
 				{type === 'list' &&
 					okr && [
 						okr.imagePath ? (
 							<Avatar
 								alt={`${okr.firstName} ${okr.lastName}`}
-								src={ userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' 
-									? userDetail.imagePath : okr.imagePath}
+								src={
+									userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== ''
+										? userDetail.imagePath
+										: okr.imagePath
+								}
 								className='contributor-owner'
 								key={`${createUUID()}`}
 							></Avatar>

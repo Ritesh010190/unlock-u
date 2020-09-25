@@ -1105,7 +1105,7 @@ body {
 	.contributor-list {
 		@include flex;
 		align-items: center;
-		margin: 0 0.5em;
+		margin: 0 0.5em 0 0;
 		.MuiAvatarGroup-avatar {
 			border: none;
 			width: 30px;
@@ -1174,11 +1174,20 @@ body {
 	}
 	.contributors-avatar-group {
 		@include flex;
+		> .contributor-owner,
+		> .MuiAvatar-colorDefault {
+			margin-right: 0.5em;
+		}
 		&:hover {
 			.contributor-details {
 				opacity: 1;
 				visibility: visible;
 				transform: translateY(0);
+			}
+		}
+		&.no-contributors {
+			.contributor-list {
+				margin: 0;
 			}
 		}
 	}
