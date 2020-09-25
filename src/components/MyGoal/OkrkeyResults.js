@@ -24,7 +24,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const { addKey, setIsKeyResultAdded, setCheckUpdate } = props;
-	const [checked, setChecked] = useState(true);
+	const [checked, setChecked] = useState(false);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 	const handleDateChange = (date) => {
 		setErrorObj(() => ({ validKey: true, validDueDate: true }));
@@ -232,8 +232,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 							</Typography>
 						)}
 					</div>
-					<Collapse className='okr-key-content' in={checked}>
-						<List>
+					
+					<List>
+						<Collapse className='okr-key-content' in={checked}>
 							{addKey.type !== 'editKey' &&
 								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails &&
@@ -256,42 +257,43 @@ const AddKeyResult = forwardRef((props, ref) => {
 									</ListItem>
 								</Fragment>
 							)}
+						</Collapse>
 
-							{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
-								<ListItem>
-									{addKey.type !== 'assignKr' && (
-										<TextField
-											className='key-result-name'
-											id='kr-name'
-											placeholder='Type Key Result Name...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={keyDetail.keyDescription}
-											onChange={(e) => handleKeyChange(e)}
-											error={keyDetail.keyDescription === '' && !errorObj.validKey}
-											helperText={
-												keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''
-											}
-										/>
-									)}
-									<KeyContributor />
-								</ListItem>
-							)}
+						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
+							<ListItem>
+								{addKey.type !== 'assignKr' && (
+									<TextField
+										className='key-result-name'
+										id='kr-name'
+										placeholder='Type Key Result Name...'
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+										value={keyDetail.keyDescription}
+										onChange={(e) => handleKeyChange(e)}
+										error={keyDetail.keyDescription === '' && !errorObj.validKey}
+										helperText={
+											keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''
+										}
+									/>
+								)}
+								<KeyContributor />
+							</ListItem>
+						)}
 
-							{(addKey.type === 'addObjective' || addKey.type === 'editOkr' || addKey.type === 'addKey') && (
-								<ListItem>
-									<div className='add-kr-btn'>
-										<Button className='add-btn2' onClick={() => addKeysForm(false)}>
-											<AddIcon />
-										</Button>
-										<Link onClick={() => addKeysForm(false)}>Add Key Result</Link>
-									</div>
-								</ListItem>
-							)}
-						</List>
-					</Collapse>
+						{(addKey.type === 'addObjective' || addKey.type === 'editOkr' || addKey.type === 'addKey') && (
+							<ListItem>
+								<div className='add-kr-btn'>
+									<Button className='add-btn2' onClick={() => addKeysForm(false)}>
+										<AddIcon />
+									</Button>
+									<Link onClick={() => addKeysForm(false)}>Add Key Result</Link>
+								</div>
+							</ListItem>
+						)}
+					</List>
+					
 				</Fragment>
 			</div>
 		</Fragment>
