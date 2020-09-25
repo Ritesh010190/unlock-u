@@ -831,6 +831,15 @@ body {
 		.okr-keys {
 			padding-bottom: 3em;
 			.okr-keys-cycle {
+				.btn3 {
+					&.Mui-disabled {
+						svg {
+							path {
+								fill: rgba(0, 0, 0, 0.26);
+							}
+						}
+					}
+				}
 				@include flex;
 				.MuiTypography-body2 {
 					margin-left: 1em;

@@ -22,6 +22,7 @@ import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { SystemAlert } from '../Common/SystemAlert';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
 
 function NotificationTabPanel(props) {
@@ -55,7 +56,6 @@ function a11yProps(index) {
 export default function Notification(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [openNotification, setOpenNotification] = useState(false);
-	const [openAlert, setOpenAlert] = useState({ type: '', message: '', open: false });
 	const [value, setValue] = useState(0);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [notificationId, setNotificationId] = useState(0);
@@ -65,6 +65,7 @@ export default function Notification(props) {
 	const [notificationBy, setNotificationBy] = useState(0);
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess, resetNotification } = props;
+	const { enqueueSnackbar } = useSnackbar();
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
@@ -76,9 +77,10 @@ export default function Notification(props) {
 	}, []);
 
 	/** delete notification tracking */
+
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
-			showSystemAlert('success', 'Notification Deleted Successfully');
+			enqueueSnackbar(`Notification Deleted Successfully`, { variant: 'success', autoHideDuration: 5000 });
 		}
 	}, [deleteNotificationSuccess]);
 
@@ -88,24 +90,6 @@ export default function Notification(props) {
 			const data = `employeeId=${userDetail.employeeId}`;
 			props.fetchNotification(data);
 		}
-	};
-
-	/** close snackbar */
-	const handleClose = () => {
-		setOpenAlert({
-			type: '',
-			message: '',
-			open: false,
-		});
-	};
-
-	/** show snackbar */
-	const showSystemAlert = (type, message) => {
-		setOpenAlert({
-			type,
-			message,
-			open: true,
-		});
 	};
 
 	/** open notification */
@@ -275,14 +259,6 @@ export default function Notification(props) {
 				</Badge>
 			</IconButton>
 			<Drawer className='notification-drawer' anchor='right' open={openNotification}>
-				{openAlert.open && (
-					<SystemAlert
-						severity={openAlert.type}
-						message={openAlert.message}
-						open={openAlert.open}
-						handleClose={handleClose}
-					/>
-				)}
 				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />
 				</IconButton>

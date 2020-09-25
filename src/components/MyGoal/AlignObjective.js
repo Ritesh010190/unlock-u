@@ -52,12 +52,12 @@ export const AlignObjective = (props) => {
 
 	useEffect(() => {
 		if (props.listAlignOkrSuccess) {
-			setLoader(false);
 			if (props.listAlignOkrResult) {
 				const goalListUpdated = updateExpandOption(false);
 				setGoalList(goalListUpdated);
 			}
 		}
+		setTimeout(() => { setLoader(false); }, 2000);
 	}, [props.listAlignOkrSuccess]);
 
 	const handleLinkChange = (event) => {
@@ -99,6 +99,7 @@ export const AlignObjective = (props) => {
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
 			setLoader(true);
+			setGoalList([]); //=== reset goal list
 
 			setSelected(selected);
 			const empId = selected[0].employeeId;
@@ -324,7 +325,6 @@ export const AlignObjective = (props) => {
 										))
 									) : props.listAlignOkrSuccess ? (
 										<Fragment>
-											<LoadSkeleton />
 											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}
@@ -335,10 +335,14 @@ export const AlignObjective = (props) => {
 											</div>
 										</Fragment>
 									) : (
-										<Typography></Typography>
+										loader ? (
+											<LoadSkeleton />
+										) : (
+											<Typography></Typography>
+										)	
 									)}
 
-									{goalList && goalList.length > 0 && (
+									{goalList && goalList.length > 0 && !loader && (
 										<div className='okr-form-action'>
 											<Button
 												disabled={alignGoalsStatus === 'pending'}

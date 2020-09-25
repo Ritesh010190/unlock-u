@@ -336,7 +336,6 @@ export const ImportObjective = (props) => {
 										</div>
 									) : listAlignOkrSuccess && goalList.length === 0 ? (
 										<Fragment>
-											<LoadSkeleton />
 											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}

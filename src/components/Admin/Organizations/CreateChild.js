@@ -262,7 +262,7 @@ export default function CreateChild(props) {
 			organisationName !== orgData.childOrganisationName ||
 			description !== orgData.description ||
 			organisationLeader !== orgData.leaderId ||
-			employeeList.length !== orgData.employeeList.length ||
+			(employeeList && employeeList.length !== orgData.employeeList.length) ||
 			isUpdate
 		) {
 			return false;

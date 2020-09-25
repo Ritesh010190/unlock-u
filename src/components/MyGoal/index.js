@@ -102,6 +102,11 @@ export default function MyGoal(props) {
 				autoHideDuration: 3000,
 			});
 		}
+		return () => {
+			try {
+				resetFeedback();
+			} catch (err) {}
+		};
 	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
@@ -275,13 +280,13 @@ export default function MyGoal(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		if(e) {
+		if (e) {
 			e.preventDefault();
 			e.stopPropagation();
 		}
-		setTimeout(() => { 
+		setTimeout(() => {
 			setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
-		}, 4000);
+		}, 500);
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -797,7 +802,7 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-							<NoDataFound />
+							<NoDataFound loader={false} />
 						)}
 					</div>
 				) : props.listOkrSuccess === 'success' ? (

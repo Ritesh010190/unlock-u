@@ -4,10 +4,11 @@ import { AvatarGroup } from '@material-ui/lab';
 import { getUserName, createUUID } from '../../config/utils';
 import ContributorsList from './ContributorsList';
 import { Fragment } from 'react';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function Contributors(props) {
 	const { type, contributors, okr } = props;
-
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	return (
 		<Fragment>
 			<div className='contributors-avatar-group'>
@@ -16,7 +17,8 @@ export default function Contributors(props) {
 						okr.imagePath ? (
 							<Avatar
 								alt={`${okr.firstName} ${okr.lastName}`}
-								src={okr.imagePath}
+								src={ userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' 
+									? userDetail.imagePath : okr.imagePath}
 								className='contributor-owner'
 								key={`${createUUID()}`}
 							></Avatar>

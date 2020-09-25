@@ -9,9 +9,11 @@ import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
 import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
+import { generate } from 'rxjs';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
+	const [isTokenExpire, setIsTokenExpire] = useState(false);
 	useEffect(() => {
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
@@ -74,6 +76,19 @@ export default function ResetPassword(props) {
 		}
 	};
 
+	const generateMail = () => {
+		props.generateResetPasswordMail()
+			.then((response) => {
+				setIsTokenExpire(false);
+				if (response && response.data) {
+					const responseAPI = response.data.messageList;
+					const keys = Object.keys(responseAPI);
+					const messages = keys.map((item) => responseAPI[item]);
+					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+				}
+			})
+	}
+
 	useEffect(() => {
 		const responseAPI = props.messageList;
 		const keys = Object.keys(responseAPI);
@@ -85,6 +100,7 @@ export default function ResetPassword(props) {
 		} else if (props.resetPasswordStatus === 400) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		} else if (props.resetPasswordStatus === 401) {
+			setIsTokenExpire(true);
 			enqueueSnackbar(`Request token is not valid`, { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
@@ -106,6 +122,11 @@ export default function ResetPassword(props) {
 							<Typography variant='h5'>Create password</Typography>
 							<Typography>Please enter a new password. </Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
+								{ isTokenExpire &&
+								<Typography>Your token is expired 
+									<Link onClick={() => generateMail()}> click here </Link>
+									 to generate new.</Typography>
+								}
 								<FormControl
 									variant='outlined'
 									style={{ width: '100%' }}

@@ -20,7 +20,6 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { isModulePermission, getMonthDate } from '../../config/utils';
 import { Styles } from '../../config/constant';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 const propTypes = {
 	nodeData: PropTypes.object.isRequired,
@@ -37,6 +36,7 @@ const MyNode = ({
 	updateObjectiveSlider,
 	...props
 }) => {
+	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	let currentUserObjective = currentUser;
 	const { type } = nodeData;
 	const { getObjectiveByObjectiveId } = props;
@@ -68,6 +68,8 @@ const MyNode = ({
 			};
 		}
 	}
+
+	console.log(currentUserObjective, currentUser);
 
 	return (
 		<Card className={type === 'kr' ? 'kr-list alignment-node-card' : 'alignment-node-card'}>

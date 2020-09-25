@@ -1,200 +1,201 @@
-@import "../styles/base.scss";
+@import '../styles/base.scss';
 
-.okr-drawer-area{
-    .drawer-tabs{
-        min-height: 63px;
-        .MuiTab-root{
-            min-width: 100px;
-            min-height:63px;
-            text-transform: inherit;
-            color: $color3;
-            opacity: 1;
-            font-weight: $fontWeight;
-            margin-right: 1.75em;
-            &.Mui-selected{
-            color: $color1;
-            }
-        }
-        .MuiTabs-indicator{
-            height: 3px;
-            background-color: $color1;
-        }
-    }
+.okr-drawer-area {
+	.drawer-tabs {
+		min-height: 63px;
+		.MuiTab-root {
+			min-width: 100px;
+			min-height: 63px;
+			text-transform: inherit;
+			color: $color3;
+			opacity: 1;
+			font-weight: $fontWeight;
+			margin-right: 1.75em;
+			&.Mui-selected {
+				color: $color1;
+			}
+		}
+		.MuiTabs-indicator {
+			height: 3px;
+			background-color: $color1;
+		}
+	}
 }
 .profile-user-info {
-    display: flex;
-    flex-direction: row;
-    margin-bottom:2em;
-    .profile-image-wrapper {
-        position: relative;
-        .profile-avatar {
-            width: 100px;
-            height: 100px;
-            font-size: 2em;
-        }
-        .camera-icon {
-            position: absolute;
-            left: 65px;
-            width: 38px;
-            top: 65px;
-            height: 38px;
-            img{
-                cursor: pointer;
-            }
-        }
-        .upload-image-file-input {
-            display: none;
-        }
-    }
-    .user-description {
-        margin-left: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-around; 
-        .user-role-subtitle {
-            font-weight: 300;
-            font-size: 14px;
-        }
-        .chip-wrapper {
-            .MuiChip-root {
-                background: rgba(243, 243, 243, 0.6);
-            }
-    
-            :first-child { 
-                margin-right: 5px;
-            }
-    
-            :last-child {
-                margin-left: 5px;
-            }
-        }  
-    }    
+	display: flex;
+	flex-direction: row;
+	margin-bottom: 2em;
+	.profile-image-wrapper {
+		position: relative;
+		.profile-avatar {
+			width: 100px;
+			height: 100px;
+			font-size: 2em;
+		}
+		.camera-icon {
+			position: absolute;
+			left: 65px;
+			width: 38px;
+			top: 65px;
+			height: 38px;
+			img {
+				cursor: pointer;
+			}
+		}
+		.upload-image-file-input {
+			display: none;
+		}
+	}
+	.user-description {
+		margin-left: 20px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-around;
+		.user-role-subtitle {
+			font-weight: 300;
+			font-size: 14px;
+		}
+		.chip-wrapper {
+			.MuiChip-root {
+				background: rgba(243, 243, 243, 0.6);
+			}
+
+			:first-child {
+				margin-right: 5px;
+			}
+
+			:last-child {
+				margin-left: 5px;
+			}
+		}
+	}
 }
 .title-wrapper {
-    width: 100%;
-    margin-bottom: 2em;
+	width: 100%;
+	margin-bottom: 2em;
 }
-body{
-    .title-wrapper {
-        h3{
-            font-weight: 400;
-        }
-    }
+body {
+	.title-wrapper {
+		h3 {
+			font-weight: 400;
+		}
+	}
 }
 
-    .details-wrapper {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom:2em;
-        .edit-details-wrapper {
-            display: flex;
-            align-items: center;
-            cursor: pointer;            
-            svg{
-                margin-right: 0.25em;
-            }
-            span{
-                color: $color1;
-                text-decoration: underline;
-            }            
-        }
-    }  
-        
+.details-wrapper {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 2em;
+	.edit-details-wrapper {
+		display: flex;
+		align-items: center;
+		cursor: pointer;
+		svg {
+			margin-right: 0.25em;
+		}
+		span {
+			color: $color1;
+			text-decoration: underline;
+		}
+	}
+}
 
 .password-wrapper {
-    height: 100%;     
-    .valid.MuiInputBase-root:before {
-        border-bottom: 2px solid #04C000;
-    }
+	height: 100%;
+	.valid.MuiInputBase-root:before {
+		border-bottom: 2px solid #04c000;
+	}
 
-    .invalid.MuiInputBase-root:before {
-        border-bottom: 2px solid rgba(255, 0, 0, 0.5);
-    }
+	.invalid.MuiInputBase-root:before {
+		border-bottom: 2px solid rgba(255, 0, 0, 0.5);
+	}
 
-    .MuiInput-underline:after {
-            border-bottom: 2px solid $color1;
-    }
+	.MuiInput-underline:after {
+		border-bottom: 2px solid $color1;
+	}
 
-    .MuiInputLabel-root {
-        margin-top: 2em;
-    }
-    
-    .password-alert {
-        position: absolute;
-        left: -50%;
-        bottom: 30px;
-    }
+	.MuiInputLabel-root {
+		margin-top: 2em;
+	}
+
+	.password-alert {
+		position: absolute;
+		left: -50%;
+		bottom: 30px;
+	}
 }
 
-.PhoneInputInput{
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-    padding: 0.5em 1.25em;
+.PhoneInputInput {
+	background: transparent;
+	border: none;
+	border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+	padding: 0.5em 1.25em;
 }
-.PhoneInputCountryIconImg{
-    color:$color1;
+.PhoneInputCountryIconImg {
+	color: $color1;
 }
-.image-edit-area{
-    height: 480px;
-    .upload-action{
-        @include flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1.5em 1.5em 1em;
-        .upload-button{
-            label{
-                width: 10em;
-                height: 2.75em;
-                line-height: 2.75em;
-                text-align: center;
-                @include border-radius(3em);
-                border: 1px solid $backgroundColor1;
-                color: $backgroundColor1;
-                display: block;
-                cursor: pointer;
-            }
-            .upload-image-file-input{
-                display:none;
-            }
-        }
-    }
-    .MuiTypography-body1{
-        color:$backgroundColor1;
-    }
-    .reset-btn{
-        svg{
-            path{
-                fill:$backgroundColor1;
-            }
-        }
-    }
-    .MuiSlider-root{
-        color:$color1;
-        .MuiSlider-rail{
-            background-color: #C4C4C4;
-        }
-    }
+.image-edit-area {
+	height: 480px;
+	.upload-action {
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 1.5em 1.5em 1em;
+		.upload-button {
+			label {
+				width: 10em;
+				height: 2.75em;
+				line-height: 2.75em;
+				text-align: center;
+				@include border-radius(3em);
+				border: 1px solid $backgroundColor1;
+				color: $backgroundColor1;
+				display: block;
+				cursor: pointer;
+			}
+			.upload-image-file-input {
+				display: none;
+			}
+		}
+	}
+	.MuiTypography-body1 {
+		color: $backgroundColor1;
+	}
+	.reset-btn {
+		svg {
+			path {
+				fill: $backgroundColor1;
+			}
+		}
+	}
+	.MuiSlider-root {
+		color: $color1;
+		.MuiSlider-rail {
+			background-color: #c4c4c4;
+		}
+	}
 }
-.image-edit-action{
-    padding: 3em 10.5% 2em;
+.image-edit-action {
+	padding: 3em 10.5% 2em;
 }
 
 .image-edit-area {
-    .profile-avatar{
-        width: 320px;
-        height: 320px;
-        @include border-radius(100%);
-        overflow:hidden;    
-        canvas {
-            &.image-section {
-                background: #fff url(../images/default-profile-avatar.svg) center center no-repeat;
-            }
-        }
-    }
+	.profile-avatar {
+		width: 320px;
+		height: 320px;
+		@include border-radius(100%);
+		overflow: hidden;
+		canvas {
+			&.image-section {
+				width: 320px !important;
+				height: 320px !important;
+				background: #fff url(../images/default-profile-avatar.svg) center center no-repeat;
+			}
+		}
+	}
 }
 .alert-info-text {
-    margin-top: 0.8em;
+	margin-top: 0.8em;
 }
