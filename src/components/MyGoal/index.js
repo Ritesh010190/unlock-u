@@ -101,6 +101,11 @@ export default function MyGoal(props) {
 				autoHideDuration: 3000,
 			});
 		}
+		return () => {
+			try {
+				resetFeedback();
+			} catch (err) {}
+		};
 	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
