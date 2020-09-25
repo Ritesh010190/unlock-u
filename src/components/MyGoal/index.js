@@ -286,7 +286,7 @@ export default function MyGoal(props) {
 		}
 		setTimeout(() => {
 			setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
-		}, 2000);
+		}, 500);
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
