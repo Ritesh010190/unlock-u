@@ -10,7 +10,7 @@ const OrganizationChart = (props) => {
 
 	return (
 		<div className={className}>
-			<div className='oc-node'>
+			<div className={nodeData.highlight ? 'oc-node highlight-node' : 'oc-node'}>
 				<Card className='org-node-card'>
 					<div className='card-head-action'>
 						<IconButton

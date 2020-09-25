@@ -65,13 +65,15 @@ export default function Profile(props) {
 				{loader && <LinearLoader />}
 				{isImageEditor ? (
 					<div className='okr-drawer-area'>
-						<ImageEditor {...props} 
+						<ImageEditor
+							{...props}
 							setModalProps={setModalProps}
 							handleDrawerConfirmation={handleDrawerConfirmation}
 							setFormDataUpdated={setFormDataUpdated}
-							showImageEditor={showImageEditor} 
+							showImageEditor={showImageEditor}
 							profileDetail={profileDetail}
-							setProfileDetail={setProfileDetail} />
+							setProfileDetail={setProfileDetail}
+						/>
 					</div>
 				) : (
 					<div className='okr-drawer-area'>

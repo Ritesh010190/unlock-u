@@ -231,7 +231,7 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 
 export function find(array, name) {
 	const result = array.filter(function search(a) {
-		var children;
+		let children;
 		if (a.organisationName.toLowerCase().startsWith(name.toLowerCase())) {
 			a._collapsed = false;
 			a.highlight = true;
@@ -242,10 +242,12 @@ export function find(array, name) {
 		}
 		children = a.children.filter(search);
 		if (children.length) {
+			a._collapsed = false;
 			a.children = children;
 			return true;
 		}
 	});
+	console.log(result);
 	return result;
 }
 
