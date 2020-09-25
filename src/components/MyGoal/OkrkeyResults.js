@@ -232,8 +232,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 							</Typography>
 						)}
 					</div>
-					<Collapse className='okr-key-content' in={checked}>
-						<List>
+					
+					<List>
+						<Collapse className='okr-key-content' in={checked}>
 							{addKey.type !== 'editKey' &&
 								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails &&
@@ -256,9 +257,8 @@ const AddKeyResult = forwardRef((props, ref) => {
 									</ListItem>
 								</Fragment>
 							)}
-						</List>
-					</Collapse>
-					<div className='okr-key-content'>
+						</Collapse>
+
 						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
 							<ListItem>
 								{addKey.type !== 'assignKr' && (
@@ -292,7 +292,8 @@ const AddKeyResult = forwardRef((props, ref) => {
 								</div>
 							</ListItem>
 						)}
-					</div>
+					</List>
+					
 				</Fragment>
 			</div>
 		</Fragment>
