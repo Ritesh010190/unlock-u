@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
 import { LockIconPurple } from '../../config/svg/MyGoalSvg';
 import { DownloadIcon } from '../../config/svgnew/CommonSvg';
-import { FitToScreenIcon } from '../../config/svg/GlobalSvg';
+import { FitToScreenIcon } from '../../config/svgnew/ActionSvg';
 import { scaleBasedOnWindow } from '../../config/utils';
 
 export default function MainHead(props) {

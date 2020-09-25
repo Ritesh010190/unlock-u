@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
-// import { AddIcon } from '../../config/svg/MyGoalSvg';
+import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import { AddIconSvg } from '../../config/svgnew/CommonSvg';
 import {
 	Typography,
@@ -202,7 +201,7 @@ const MyNode = ({
 							onClick={(e) => handleChange(e, nodeData)}
 						>
 							{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} Keys Result(s)`}
-							<RightToggleArrow />
+							<RightArrowIcon />
 						</Button>
 					</div>
 				</CardActions>
