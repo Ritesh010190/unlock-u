@@ -21,12 +21,11 @@ import { ChangeRole } from './ChangeRole';
 import { ChangeOrganization } from './ChangeOrganization';
 import { ChangeReportingTo } from './ChangeReportingTo';
 import { BulkUserUpload } from './BulkUserUpload';
-import { EditIcon, DeleteIcon } from '../../../config/svgnew/CommonSvg';
 import { JsonToExcel } from 'react-json-excel';
-import { ArrowIcon } from '../../../config/svg/GlobalSvg';
 import AlertDialog from '../../Common/Dialog';
 import { UnLockIcon } from '../../../config/svg/UserSvg';
-import { AddIconSvg, SearchIcon } from '../../../config/svgnew/CommonSvg';
+import { AddIconSvg, SearchIcon, EditIcon, DeleteIcon } from '../../../config/svgnew/CommonSvg';
+import { DownArrowIcon } from '../../../config/svgnew/ArrowSvg';
 
 export default function MyUserHead(props) {
 	const {
@@ -139,7 +138,7 @@ export default function MyUserHead(props) {
 							<div className='user-action-dropdown'>
 								<Button className='edit-icon' onClick={handleActionListToggle}>
 									<EditIcon />
-									<ArrowIcon />
+									<DownArrowIcon />
 								</Button>
 								<Popper
 									className='popper-menu-list'
