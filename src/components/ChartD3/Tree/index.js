@@ -202,6 +202,48 @@ class Tree extends React.Component {
 		});
 	}
 
+	zoomFit = (paddingPercent, transitionDuration) => {
+		const { scaleExtent, onUpdate } = this.props;
+		const { rd3tGClassName } = this.state;
+		const root = select(`.${rd3tGClassName}`);
+		var bounds = root.node().getBBox();
+		var parent = root.node().parentElement;
+		var fullWidth = parent.clientWidth,
+			fullHeight = parent.clientHeight;
+		var width = bounds.width,
+			height = bounds.height;
+		var midX = bounds.x + width / 2,
+			midY = bounds.y + height / 2;
+		if (width === 0 || height === 0) return; // nothing to fit
+		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 290];
+
+		console.trace('zoomFit', translate, scale);
+		root
+			.transition()
+			.duration(transitionDuration || 0) // milliseconds
+			.call(
+				behavior
+					.zoom()
+					.scaleExtent([1 / 4, 4])
+					.on('zoom', () => {
+						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+						if (typeof onUpdate === 'function') {
+							// This callback is magically called not only on "zoom", but on "drag", as well,
+							// even though event.type == "zoom".
+							// Taking advantage of this and not writing a "drag" handler.
+							onUpdate({
+								node: null,
+								zoom: event.scale,
+								translate: { x: event.translate[0], y: event.translate[1] },
+							});
+						}
+					})
+					.translate(translate)
+					.scale(scale).event
+			);
+	};
+
 	/**
 	 * bindZoomListener - If `props.zoomable`, binds a listener for
 	 * "zoom" events to the SVG and sets scaleExtent to min/max
@@ -609,6 +651,7 @@ class Tree extends React.Component {
 					drawerProps={drawerProps}
 					openDrawer={this.openDrawer}
 					filterSearchValue={filterSearchValue}
+					zoomFit={this.zoomFit}
 				/>
 
 				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>

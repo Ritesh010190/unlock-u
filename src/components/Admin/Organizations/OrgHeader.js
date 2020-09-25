@@ -28,6 +28,7 @@ export default function OrgHeader(props) {
 					</Fragment>
 				</div>
 				<div className='global-head-action'>
+					<Button onClick={() => props.zoomFit(0.95, 500)}>Zoom To Fit</Button>
 					<div className='search-btn'>
 						<div className='search-icon'>
 							<SearchIcon />
