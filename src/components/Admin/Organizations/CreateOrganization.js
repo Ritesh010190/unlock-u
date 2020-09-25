@@ -108,19 +108,15 @@ export default function CreateOrganization(props) {
 
 	const checkForUpdate = () => {
 		const { organisationName, organisationLeader, cycleDurationId, isPrivate, leaderName, logoName } = updateData;
-		if (organisationName !== orgData.organisationName) {
-			return false;
-		} else if (organisationLeader !== orgData.organisationLeader) {
-			return false;
-		} else if (logoName !== orgData.logoName) {
-			return false;
-		} else if (leaderName !== orgData.leaderName) {
-			return false;
-		} else if (isPrivate !== orgData.isPrivate) {
-			return false;
-		} else if (cycleDurationId !== orgData.cycleDuration) {
-			return false;
-		} else if (isUpdate) {
+		if (
+			organisationName !== orgData.organisationName ||
+			organisationLeader !== orgData.organisationLeader ||
+			logoName !== orgData.logoName ||
+			leaderName !== orgData.leaderName ||
+			isPrivate !== orgData.isPrivate ||
+			cycleDurationId !== orgData.cycleDuration ||
+			isUpdate
+		) {
 			return false;
 		}
 
@@ -136,7 +132,7 @@ export default function CreateOrganization(props) {
 					try {
 						const logoDetails = await uploadLogoHandler();
 						data.imagePath = logoDetails;
-					} catch (e) {
+					} catch (err) {
 						enqueueSnackbar(`Error while uploading logo `, { variant: 'error', autoHideDuration: 5000 });
 					}
 				}
@@ -189,7 +185,7 @@ export default function CreateOrganization(props) {
 						autoHideDuration: 5000,
 					});
 				}
-			} catch (e) {
+			} catch (err) {
 				setLoader(false);
 
 				enqueueSnackbar('Some error occurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
@@ -363,7 +359,7 @@ export default function CreateOrganization(props) {
 												}}
 												minDate={createType !== 'editOrg' ? getMonthFirstDate() : null}
 												value={orgData.cycleStartDate}
-												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
+												onChange={(e) => handleDateChange(e)}
 												inputProps={{ readOnly: true }}
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 											/>
@@ -429,7 +425,7 @@ export default function CreateOrganization(props) {
 										/>
 										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
 									</FormControl>
-									<div class='okr-form-action'>
+									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (
 											<Fragment>
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>

@@ -57,21 +57,10 @@ const FeedbackMenu = (props) => {
 											Edit Objective
 										</MenuItem>
 									)}
-									{isModulePermission(1, 'MyGoal', 'Create KR') && !currentUser && type === 'okr' && !isLocked && (
-										<MenuItem
-											key={`menu_2}`}
-											onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, objId)}
-										>
-											Add Key Result
-										</MenuItem>
-									)}
 									{isModulePermission(1, 'MyGoal', 'Edit KR') && !currentUser && type === 'kr' && !isLocked && (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, objId)}>
 											Edit Key Result
 										</MenuItem>
-									)}
-									{!currentUser && !isLocked && (
-										<MenuItem onClick={() => props.handleDeleteObjective(objId, type, objective)}>Delete</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 									!currentUser &&
@@ -87,6 +76,14 @@ const FeedbackMenu = (props) => {
 												Assign to
 											</MenuItem>
 										)
+									)}
+									{isModulePermission(1, 'MyGoal', 'Create KR') && !currentUser && type === 'okr' && !isLocked && (
+										<MenuItem
+											key={`menu_2}`}
+											onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, objId)}
+										>
+											Add Key Result
+										</MenuItem>
 									)}
 
 									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
@@ -115,6 +112,9 @@ const FeedbackMenu = (props) => {
 									)}
 									{isPermission(4, 'AlignmentMap') && !alignment && (
 										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Goal map</MenuItem>
+									)}
+									{!currentUser && !isLocked && (
+										<MenuItem onClick={() => props.handleDeleteObjective(objId, type, objective)}>Delete</MenuItem>
 									)}
 								</MenuList>
 							</ClickAwayListener>
@@ -232,7 +232,7 @@ export default function Feedback(props) {
 		if (showGiveFeedback) {
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (err) {}
 		}
 		//=== on close right section
 		//=== reset feedback data
@@ -289,7 +289,7 @@ export default function Feedback(props) {
 		if (formDataUpdated) {
 			setWarningModalOpen(true);
 		} else {
-			handleWaringCloseModal(event, 1)
+			handleWaringCloseModal(event, 1);
 		}
 	};
 
@@ -300,7 +300,7 @@ export default function Feedback(props) {
 			handleFeedbackClose(e);
 			try {
 				resetNotificationData();
-			} catch (e) {}
+			} catch (err) {}
 		}
 		setWarningModalOpen(false);
 	};

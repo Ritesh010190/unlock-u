@@ -1,10 +1,10 @@
 import React, { Fragment, useState } from 'react';
 import { Button, Typography, InputBase } from '@material-ui/core';
-import { SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
+import { JsonToExcel } from 'react-json-excel';
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
-import { JsonToExcel } from 'react-json-excel';
+import { SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;
@@ -31,7 +31,6 @@ export default function MyRoleHead(props) {
 		style = {
 			padding: '5px',
 		},
-		data = roleList,
 		text = '';
 	/*============ Download User List End ============*/
 	return (

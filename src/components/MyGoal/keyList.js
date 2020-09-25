@@ -9,7 +9,7 @@ export default function KeyList(props) {
 	const { goal, setShowKeyResult } = props;
 	const [checked, setChecked] = useState(true);
 	const handleChange = (e) => {
-		e.stopPropagation();
+		if (e) e.stopPropagation();
 		setChecked((prev) => !prev);
 	};
 
@@ -24,7 +24,7 @@ export default function KeyList(props) {
 		<div className='okr-keys'>
 			<Fragment>
 				<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-					{`${goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+					{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 				</Button>
 				<Collapse in={checked}>
 					<List>

@@ -4,10 +4,11 @@ import { AvatarGroup } from '@material-ui/lab';
 import { getUserName, createUUID } from '../../config/utils';
 import ContributorsList from './ContributorsList';
 import { Fragment } from 'react';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function Contributors(props) {
 	const { type, contributors, okr } = props;
-
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	return (
 		<Fragment>
 			<div className='contributors-avatar-group'>
@@ -16,12 +17,13 @@ export default function Contributors(props) {
 						okr.imagePath ? (
 							<Avatar
 								alt={`${okr.firstName} ${okr.lastName}`}
-								src={okr.imagePath ? okr.imagePath : ''}
+								src={ userDetail && userDetail.imagePath && userDetail.imagePath.trim() !== '' 
+									? userDetail.imagePath : okr.imagePath}
 								className='contributor-owner'
 								key={`${createUUID()}`}
 							></Avatar>
 						) : (
-							<Avatar key={`contributor${okr.employeeId}`}>{okr ? getUserName(okr) : ''}</Avatar>
+							<Avatar key={`contributor${okr.employeeId}`}>{getUserName(okr)}</Avatar>
 						),
 					]}
 				{contributors && (
@@ -33,18 +35,21 @@ export default function Contributors(props) {
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
 										key={`contributor${item.employeeId}_${createUUID()}`}
 										alt={`${item.firstName} item.lastName`}
-										src={item.imagePath ? item.imagePath : ''}
+										src={item.imagePath}
 									/>
 								) : (
-									<Avatar 
+									<Avatar
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
-										key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
+										key={`contributor${item.employeeId}`}
+									>
+										{getUserName(item)}
+									</Avatar>
 								),
 							],
 						])}
 					</AvatarGroup>
 				)}
-				{okr && <ContributorsList okr={okr} contributors={okr ? contributors : []} />}
+				{okr && <ContributorsList okr={okr} contributors={okr && contributors ? contributors : []} />}
 			</div>
 		</Fragment>
 	);

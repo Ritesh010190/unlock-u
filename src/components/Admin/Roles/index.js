@@ -71,25 +71,19 @@ export default function Organization(props) {
 
 	const openDrawer = (e, type, roleDetail) => {
 		if (type === 'createRole') {
-			setDrawer({
-				createRole: true,
-				assignRole: false,
-				editRole: false,
-			});
+			setTimeout(() => { setDrawer({
+				createRole: true, assignRole: false, editRole: false,
+			}); }, 2000);
 		} else if (type === 'assignRole') {
 			setRoleDetail(roleDetail);
-			setDrawer({
-				createRole: false,
-				assignRole: true,
-				editRole: false,
-			});
+			setTimeout(() => { setDrawer({
+				createRole: false, assignRole: true, editRole: false,
+			}); }, 2000);
 		} else if (type === 'editRole') {
 			setRoleDetail(roleDetail);
-			setDrawer({
-				createRole: false,
-				assignRole: false,
-				editRole: true,
-			});
+			setTimeout(() => { setDrawer({
+				createRole: false, assignRole: false, editRole: true,
+			}); }, 2000);
 		}
 	};
 

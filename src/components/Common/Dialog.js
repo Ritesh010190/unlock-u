@@ -15,16 +15,15 @@ export default function AlertDialog(props) {
 			aria-describedby='alert-dialog-slide-description'
 		>
 			<DialogContent>
-				{module === 'oneToOne' ? <OneToOneIcon />
-					:
-					(module === 'delete' ? <AlertDeleteIcon />
-						:
-						(module === 'saveAndAdd' ? <AlertSavedIcon />
-							:
-							<AlertUnsavedIcon />
-						)
-					)
-				}
+				{module === 'oneToOne' ? (
+					<OneToOneIcon />
+				) : module === 'delete' ? (
+					<AlertDeleteIcon />
+				) : module === 'saveAndAdd' ? (
+					<AlertSavedIcon />
+				) : (
+					<AlertUnsavedIcon />
+				)}
 				<DialogContentText id='alert-dialog-slide-description'>{message}</DialogContentText>
 			</DialogContent>
 			<DialogActions>

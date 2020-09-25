@@ -1,7 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment } from 'react';
-import { Drawer, IconButton, Typography,FormControl, InputLabel, Button, Select, MenuItem, FormHelperText } from '@material-ui/core';
-import _ from 'lodash';
+import {
+	Drawer,
+	IconButton,
+	Typography,
+	FormControl,
+	InputLabel,
+	Button,
+	Select,
+	MenuItem,
+	FormHelperText,
+} from '@material-ui/core';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
@@ -13,7 +22,7 @@ export const ChangeOrganization = (props) => {
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
-	
+
 	const staticData = {
 		newOrganisationId: 0,
 		employeeIds: checkedUser.map((item) => {
@@ -65,7 +74,6 @@ export const ChangeOrganization = (props) => {
 		e.preventDefault();
 		const { target } = e;
 		setFormData({ ...formData, [name]: target.value });
-		
 	};
 
 	return (
@@ -86,7 +94,7 @@ export const ChangeOrganization = (props) => {
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<Fragment>
-									<div className='users-fields'>
+										<div className='users-fields'>
 											<FormControl className='org-select' style={{ width: '100%' }}>
 												<InputLabel id='org-select-label'>Organization</InputLabel>
 												<Select
@@ -108,12 +116,14 @@ export const ChangeOrganization = (props) => {
 													}}
 												>
 													{organizationList.map((org) => (
-														<MenuItem key={`orgList${org.organisationId}`} value={org.organisationId}>{org.organisationName}</MenuItem>
+														<MenuItem key={`orgList${org.organisationId}`} value={org.organisationId}>
+															{org.organisationName}
+														</MenuItem>
 													))}
 												</Select>
-												{ isFormSubmit && formData.newOrganisationId === 0 &&
+												{isFormSubmit && formData.newOrganisationId === 0 && (
 													<FormHelperText>Please select organization</FormHelperText>
-												}
+												)}
 											</FormControl>
 										</div>
 										<div className='okr-form-action'>
@@ -124,8 +134,10 @@ export const ChangeOrganization = (props) => {
 												{'Cancel'}
 											</Button>
 										</div>
-										<div className="okr-form-notes">
-											<Typography><strong>Note:</strong> Email notification will be sent to the user(s) once assigned!</Typography>
+										<div className='okr-form-notes'>
+											<Typography>
+												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+											</Typography>
 										</div>
 									</Fragment>
 								</form>
