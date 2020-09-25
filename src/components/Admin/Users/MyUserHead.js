@@ -14,19 +14,19 @@ import {
 	MenuItem,
 	Tooltip,
 } from '@material-ui/core';
-import { SearchIcon, CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { CancelIcon } from '../../../config/svg/MyGoalSvg';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
 import { ChangeRole } from './ChangeRole';
 import { ChangeOrganization } from './ChangeOrganization';
 import { ChangeReportingTo } from './ChangeReportingTo';
 import { BulkUserUpload } from './BulkUserUpload';
-import { EditIcon, DeleteIconWhite } from '../../../config/svg/UserSvg';
+import { EditIcon, DeleteIcon } from '../../../config/svgnew/CommonSvg';
 import { JsonToExcel } from 'react-json-excel';
 import { ArrowIcon } from '../../../config/svg/GlobalSvg';
 import AlertDialog from '../../Common/Dialog';
 import { UnLockIcon } from '../../../config/svg/UserSvg';
-import { AddIconSvg } from '../../../config/svgnew/CommonSvg';
+import { AddIconSvg, SearchIcon } from '../../../config/svgnew/CommonSvg';
 
 export default function MyUserHead(props) {
 	const {
@@ -199,12 +199,12 @@ export default function MyUserHead(props) {
 											})
 										}
 									>
-										<DeleteIconWhite />
+										<DeleteIcon />
 									</Button>
 								) : (
 									<Tooltip title={`Select User`} arrow>
 										<Button className='delete-btn disabled'>
-											<DeleteIconWhite />
+											<DeleteIcon />
 										</Button>
 									</Tooltip>
 								)}

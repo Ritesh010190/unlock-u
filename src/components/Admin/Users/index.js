@@ -18,7 +18,8 @@ import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import '../../../styles/users.scss';
-import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
+import { UnLockIcon } from '../../../config/svg/UserSvg';
+import { EditIcon, LockIcon } from '../../../config/svgnew/CommonSvg';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { SortIcon, LockIconPurple } from '../../../config/svg/MyGoalSvg';
@@ -139,30 +140,72 @@ export default function Users(props) {
 	const openDrawer = (e, type, userDetail = {}) => {
 		closePopup();
 		if (type === 'createUser') {
-			setTimeout(() => { setDrawer({
-				createUser: true, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
-			}); }, 500);
+			setTimeout(() => {
+				setDrawer({
+					createUser: true,
+					editUser: false,
+					changeRole: false,
+					changeOrg: false,
+					changeReportingTo: false,
+					bulkUpload: false,
+				});
+			}, 500);
 		} else if (type === 'editUser') {
 			setUserDetail(userDetail);
-			setTimeout(() => { setDrawer({
-				createUser: false, editUser: true, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: false,
-			}); }, 500);
+			setTimeout(() => {
+				setDrawer({
+					createUser: false,
+					editUser: true,
+					changeRole: false,
+					changeOrg: false,
+					changeReportingTo: false,
+					bulkUpload: false,
+				});
+			}, 500);
 		} else if (type === 'changeRole') {
-			setTimeout(() => { setDrawer({
-				createUser: false, editUser: false, changeRole: true, changeOrg: false, changeReportingTo: false, bulkUpload: false,
-			}); }, 500);
+			setTimeout(() => {
+				setDrawer({
+					createUser: false,
+					editUser: false,
+					changeRole: true,
+					changeOrg: false,
+					changeReportingTo: false,
+					bulkUpload: false,
+				});
+			}, 500);
 		} else if (type === 'changeOrg') {
-			setTimeout(() => { setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: true, changeReportingTo: false, bulkUpload: false,
-			}); }, 500);
+			setTimeout(() => {
+				setDrawer({
+					createUser: false,
+					editUser: false,
+					changeRole: false,
+					changeOrg: true,
+					changeReportingTo: false,
+					bulkUpload: false,
+				});
+			}, 500);
 		} else if (type === 'changeReportingTo') {
-			setTimeout(() => { setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: true, bulkUpload: false,
-			}); }, 500);
+			setTimeout(() => {
+				setDrawer({
+					createUser: false,
+					editUser: false,
+					changeRole: false,
+					changeOrg: false,
+					changeReportingTo: true,
+					bulkUpload: false,
+				});
+			}, 500);
 		} else if (type === 'bulkUpload') {
-			setTimeout(() => { setDrawer({
-				createUser: false, editUser: false, changeRole: false, changeOrg: false, changeReportingTo: false, bulkUpload: true,
-			}); }, 500);
+			setTimeout(() => {
+				setDrawer({
+					createUser: false,
+					editUser: false,
+					changeRole: false,
+					changeOrg: false,
+					changeReportingTo: false,
+					bulkUpload: true,
+				});
+			}, 500);
 		}
 	};
 

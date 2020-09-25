@@ -13,7 +13,6 @@ import {
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
-// import { SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svgnew/ProfileSvg';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isPermission } from '../../config/utils';
@@ -26,7 +25,7 @@ export default function MyAccount(props) {
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
 	};
-	
+
 	const handleClose = (event) => {
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
@@ -101,7 +100,7 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
-			
+
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
 		</div>
 	);

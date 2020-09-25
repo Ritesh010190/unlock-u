@@ -1,7 +1,7 @@
 import React, { Fragment, useState } from 'react';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
-import { Logo, LeftArrowIcon } from '../../config/svg/HeaderSvg';
+import { Logo } from '../../config/svg/HeaderSvg';
 import { MenuIcon } from '../../config/svgnew/HeaderActionSvg';
 import { LeftArrow } from '../../config/svgnew/ArrowSvg';
 import DrawerList from './DrawerList';

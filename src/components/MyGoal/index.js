@@ -22,7 +22,7 @@ import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
 import { SortIcon } from '../../config/svg/MyGoalSvg';
-import { AddIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
+import { CancelIcon } from '../../config/svg/MyGoalSvg';
 import { AddIconSvg } from '../../config/svgnew/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';

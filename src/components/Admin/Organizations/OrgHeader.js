@@ -1,7 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { Button, Typography, InputBase } from '@material-ui/core';
-import { SearchIcon } from '../../../config/svg/MyGoalSvg';
-import { DownloadIcon, AddIconSvg } from '../../../config/svgnew/CommonSvg';
+import { DownloadIcon, AddIconSvg, SearchIcon } from '../../../config/svgnew/CommonSvg';
 
 export default function OrgHeader(props) {
 	const { filterSearchValue } = props;

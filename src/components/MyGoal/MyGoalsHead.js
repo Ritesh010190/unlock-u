@@ -11,7 +11,7 @@ import {
 	Grow,
 	ClickAwayListener,
 } from '@material-ui/core';
-import { CreateObjective, AlignObjectives, ImportPreviousObjective, LockIconPurple } from '../../config/svg/MyGoalSvg';
+import { LockIconPurple } from '../../config/svg/MyGoalSvg';
 import { AlignObjectiveIcon, SetGoalIcon, ImportFromObjectiveIcon } from '../../config/svgnew/MyGoalSvg';
 import { DownloadIcon, AddIconSvg } from '../../config/svgnew/CommonSvg';
 import { AddObjective } from './AddObjective';
