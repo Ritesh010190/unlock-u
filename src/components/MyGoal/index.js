@@ -602,6 +602,7 @@ export default function MyGoal(props) {
 			{props.listOkrResult &&
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+				myGoalList && myGoalList.length > 0 &&
 				!isDashboard && (
 					<div className='okr-listing-top'>
 						<div className='okr-listing-head'>
