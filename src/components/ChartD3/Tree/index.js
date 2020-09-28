@@ -201,43 +201,53 @@ class Tree extends React.Component {
 		});
 	}
 
-	clickHandler = (e) => {
-		const actionNode = e.target.closest('g');
-		let node = actionNode?.parentNode;
-		const element1 = document.querySelectorAll('.parent-div');
-		if (element1) {
-			element1.forEach((el) => {
-				if (el) {
-					el.classList.add('highlight-node');
-				}
-			});
-		}
-		if (node) {
-			if (actionNode.querySelector('.oc-node')) {
-				actionNode.querySelector('.oc-node').classList.add('highlight-node');
-			}
-			console.log(node, node.closest('g'));
-			while (node.closest('g')) {
-				if (node.closest('g').querySelector('.oc-node')) {
-					node.closest('g').querySelector('.oc-node').classList.add('highlight-node');
+	clickHandler = (nodeId, event) => {
+		const { rd3tGClassName } = this.state;
+		const g = select(`.${rd3tGClassName}`);
+		const data = clone(this.state.data);
+		const matches = this.findNodesById(nodeId, data, []);
+		let targetNode = matches[0];
+		let nodes = [];
+		try {
+			if (targetNode) {
+				nodes.push(targetNode);
 
-					node = node.parentNode;
+				while (targetNode.parent) {
+					targetNode = targetNode.parent;
+					nodes.push(targetNode);
 				}
+
+				const node = g.selectAll('.node')[0];
+				const link = g.selectAll('.link')[0];
+				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
+				const filterLinks = link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')));
+				filterNode.forEach((el) => {
+					if (el) {
+						el.querySelector('.oc-node').classList.add('highlight-node');
+					}
+				});
+				filterLinks.forEach((el) => {
+					if (el) {
+						el.querySelector('.linkBase').style.stroke = 'red';
+					}
+				});
 			}
+		} catch (error) {
+			console.log(error);
 		}
 	};
 
 	removeHandler = () => {
 		const element = document.querySelectorAll('.highlight-node');
 
-		const element1 = document.querySelectorAll('.highlight-node');
+		const element1 = document.querySelectorAll('.linkBase');
 		if (element) {
 			// element1.classList.remove('highlight-node');
 			element.forEach((el) => {
 				el.classList.remove('highlight-node');
 			});
 			element1.forEach((el) => {
-				el.classList.remove('highlight-node');
+				el.style.stroke = '#39A3FA';
 			});
 		}
 	};
@@ -245,6 +255,7 @@ class Tree extends React.Component {
 	zoomFit = (paddingPercent, transitionDuration) => {
 		const { scaleExtent, onUpdate } = this.props;
 		const { rd3tGClassName } = this.state;
+
 		const root = select(`.${rd3tGClassName}`);
 		var bounds = root.node().getBBox();
 		var parent = root.node().parentElement;
@@ -258,7 +269,6 @@ class Tree extends React.Component {
 		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
 		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 200];
 
-		console.trace('zoomFit', translate, scale);
 		root
 			.transition()
 			.duration(transitionDuration || 0) // milliseconds
@@ -523,12 +533,13 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleOnMouseOverCb = (nodeId, evt) => {
-		this.clickHandler(evt);
+		this.clickHandler(nodeId, evt);
 		const { onMouseOver } = this.props;
 		if (onMouseOver && typeof onMouseOver === 'function') {
 			const data = clone(this.state.data);
 			const matches = this.findNodesById(nodeId, data, []);
 			const targetNode = matches[0];
+
 			// Persist the SyntheticEvent for downstream handling by users.
 			evt.persist();
 			onMouseOver(clone(targetNode), evt);
@@ -547,6 +558,8 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleOnLinkMouseOverCb = (linkSource, linkTarget, evt) => {
+		evt.preventDefault();
+		evt.stopPropagation();
 		const { onLinkMouseOver } = this.props;
 		if (onLinkMouseOver && typeof onLinkMouseOver === 'function') {
 			// Persist the SyntheticEvent for downstream handling by users.

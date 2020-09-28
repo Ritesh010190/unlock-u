@@ -15,7 +15,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 			handleDeleteOrganization,
 		} = this.props;
 		const x = nodeSize.x / 2;
-		const y = nodeData.parentId === 0 ? nodeSize.y / 2 + 50 : nodeSize.y / 2 - 25;
+		const y = nodeData.parentId === 0 ? nodeSize.y / 2 + 60 : nodeSize.y / 2 - 15;
 		const height = nodeData.parentId === 0 ? nodeSize.y - BASE_MARGIN : nodeSize.y / 2;
 		return (
 			<Fragment>

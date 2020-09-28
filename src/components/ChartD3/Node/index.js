@@ -84,6 +84,8 @@ export default class Node extends React.Component {
 	};
 
 	handleOnClick = (evt) => {
+		evt.preventDefault();
+		evt.stopPropagation();
 		this.props.onClick(this.props.nodeData.id, evt);
 	};
 
@@ -112,7 +114,9 @@ export default class Node extends React.Component {
 						this.node = n;
 					}}
 					style={this.state.initialStyle}
-					className={nodeData._children ? 'nodeBase' : 'leafNodeBase'}
+					className={
+						nodeData._children ? 'node nodeBase node_' + nodeData.id + '' : 'node leafNodeBase node_' + nodeData.id + ''
+					}
 					onMouseOver={this.handleOnMouseOver}
 					onMouseOut={this.handleOnMouseOut}
 					opacity={nodeData.name === 'parent' ? 0 : 1}

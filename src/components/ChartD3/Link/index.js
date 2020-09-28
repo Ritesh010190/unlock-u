@@ -135,7 +135,7 @@ export default class Link extends React.PureComponent {
 	render() {
 		const { styles } = this.props;
 		return (
-			<g className='link'>
+			<g className='link' target={this.props.linkData.target.id}>
 				<path
 					ref={(l) => {
 						this.link = l;

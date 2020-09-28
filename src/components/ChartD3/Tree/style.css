@@ -14,3 +14,8 @@
     cursor: -moz-grabbing;
     cursor: -webkit-grabbing;
 }
+
+
+.highlight-link {
+stroke: red;
+}

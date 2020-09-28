@@ -2,3 +2,8 @@
   fill: none;
   stroke: #000;
 }
+
+
+.highlight-link {
+stroke: red;
+}
