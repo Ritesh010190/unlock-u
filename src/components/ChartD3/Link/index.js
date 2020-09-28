@@ -142,7 +142,7 @@ export default class Link extends React.PureComponent {
 					}}
 					style={{ ...this.state.initialStyle, ...styles }}
 					className='linkBase'
-					d={this.drawPath()}
+					d={this.props.linkData.source.name === 'parent' ? 0 : this.drawPath()}
 					onMouseOver={this.handleOnMouseOver}
 					onMouseOut={this.handleOnMouseOut}
 					data-source-id={this.props.linkData.source.id}
