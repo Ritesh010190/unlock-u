@@ -36,4 +36,12 @@ describe('common actions', () => {
 			payload: 1,
 		});
 	});
+
+	it('should get Cycle details', () => {
+		expect(actions.getCycleDetails({})).toEqual({});
+	});
+
+	it('should get Organization Objective', () => {
+		expect(actions.getOrganizationObjective({})).toEqual({});
+	});
 });
