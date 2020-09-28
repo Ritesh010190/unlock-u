@@ -16,6 +16,7 @@ export const ImageEditor = (props) => {
 	const [straightenValue, setStraightenValue] = useState(0);
 	const [imageName, setImageName] = useState('');
 	const [isImageUpload, setIsImageUpload] = useState(true);
+	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef();
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -29,7 +30,7 @@ export const ImageEditor = (props) => {
 				const fSize = file.size;
 				const fileSize = Math.round(fSize / 1000);
 				if (fileSize > 5000) {
-					enqueueSnackbar('Image size exceeds 5MB', { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar('Picture size should be less than 5MB', { variant: 'error', autoHideDuration: 5000 });
 					event.target.value = '';
 				} else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
 					enqueueSnackbar(`Invalid file type. It should be ${allowedExtensions.toString()}`, {
@@ -71,6 +72,7 @@ export const ImageEditor = (props) => {
 		return new Blob([ia], { type: mimeString });
 	};
 	const onClickSave = () => {
+		setUploadingPic(true);
 		try {
 			if (avatarEditorRef && avatarEditorRef.current) {
 				const imageBase64 = avatarEditorRef.current.getImage().toDataURL();
@@ -78,6 +80,7 @@ export const ImageEditor = (props) => {
 				updateImage(file);
 			}
 		} catch (err) {
+			setUploadingPic(false);
 			console.log(err);
 		}
 	};
@@ -88,6 +91,7 @@ export const ImageEditor = (props) => {
 
 		const resp = await props.updateProfilePic(formData);
 		if (resp.data.status === 200) {
+			setUploadingPic(false);
 			props.setFormDataUpdated(false);
 			props.getProfile('').then((response) => {
 				if (response && response.data && response.data.entity) {
@@ -103,6 +107,7 @@ export const ImageEditor = (props) => {
 			});
 			enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
 		} else {
+			setUploadingPic(false);
 			const responseAPI = resp.data.messageList;
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
@@ -212,7 +217,7 @@ export const ImageEditor = (props) => {
 			</Box>
 			<Box className="image-edit-action">
 				<div className='okr-form-action'>
-					<Button className='submitBtn btn1' color='primary' onClick={onClickSave}>
+					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
 						{'Save & Exit'}
 					</Button>
 					<Button className='cancel-btn btn2' color='primary' onClick={props.handleDrawerConfirmation}>
