@@ -716,6 +716,7 @@ class Tree extends React.Component {
 										onMouseOut={this.handleOnLinkMouseOutCb}
 										transitionDuration={transitionDuration}
 										styles={styles.links}
+										nodeSize={nodeSize}
 									/>
 								))}
 							</g>

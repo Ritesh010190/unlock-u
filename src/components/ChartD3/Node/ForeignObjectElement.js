@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import T from 'prop-types';
 
-export let BASE_MARGIN = 100;
+export let BASE_MARGIN = 200;
 
 export default class ForeignObjectElement extends React.PureComponent {
 	render() {

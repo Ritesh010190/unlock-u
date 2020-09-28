@@ -41,13 +41,13 @@ export default class Link extends React.PureComponent {
 	}
 
 	drawDiagonalPath(d, orientation) {
-		const sourceY = d.source.parentId === 0 ? 305 : 235;
+		const sourceY = d.source.parentId === 0 ? this.props.nodeSize.y - 200 : this.props.nodeSize.y - 265;
 		var p0 = {
-				x: d.source.x + 150,
+				x: d.source.x + this.props.nodeSize.x / 2,
 				y: d.source.y + sourceY,
 			},
 			p3 = {
-				x: d.target.x + 150,
+				x: d.target.x + this.props.nodeSize.x / 2,
 				y: d.target.y, // -12, so the end arrows are just before the rect node
 			},
 			m = (p0.y + p3.y) / 2,
