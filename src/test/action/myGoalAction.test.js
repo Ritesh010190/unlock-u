@@ -37,7 +37,6 @@ describe('Get OKR List', () => {
 		const store = mockStore({ data: [] });
 		return store.dispatch(action.getObjectiveList(`empId=398&cycle=33&year=2020`)).then((resp) => {
 			// return of async actions
-			console.log('store.getActions()', store.getActions())
 			expect(store.getActions()).toEqual(expectedActions);
 		});
 	}, 3000);
