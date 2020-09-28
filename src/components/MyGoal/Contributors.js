@@ -12,7 +12,7 @@ export default function Contributors(props) {
 	return (
 		<Fragment>
 			<div
-				className={contributors.length == 0 ? 'contributors-avatar-group no-contributors' : 'contributors-avatar-group'}
+				className={contributors && contributors.length === 0 ? 'contributors-avatar-group no-contributors' : 'contributors-avatar-group'}
 			>
 				{type === 'list' &&
 					okr && [
