@@ -279,7 +279,7 @@ export default function MyGoal(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		if (e) {
+		if (typeof e === 'object') {
 			e.preventDefault();
 			e.stopPropagation();
 		}
