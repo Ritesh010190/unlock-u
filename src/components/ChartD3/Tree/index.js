@@ -106,7 +106,6 @@ class Tree extends React.Component {
 	handleDeleteOrganization = (e, organisation) => {
 		e.preventDefault();
 		e.stopPropagation();
-		console.log(organisation);
 		let isCancel = false;
 		let message = '';
 		if (organisation._children && organisation._children.length > 0) {
@@ -202,6 +201,47 @@ class Tree extends React.Component {
 		});
 	}
 
+	clickHandler = (e) => {
+		const actionNode = e.target.closest('g');
+		let node = actionNode?.parentNode;
+		const element1 = document.querySelectorAll('.parent-div');
+		if (element1) {
+			element1.forEach((el) => {
+				if (el) {
+					el.classList.add('highlight-node');
+				}
+			});
+		}
+		if (node) {
+			if (actionNode.querySelector('.oc-node')) {
+				actionNode.querySelector('.oc-node').classList.add('highlight-node');
+			}
+			console.log(node, node.closest('g'));
+			while (node.closest('g')) {
+				if (node.closest('g').querySelector('.oc-node')) {
+					node.closest('g').querySelector('.oc-node').classList.add('highlight-node');
+
+					node = node.parentNode;
+				}
+			}
+		}
+	};
+
+	removeHandler = () => {
+		const element = document.querySelectorAll('.highlight-node');
+
+		const element1 = document.querySelectorAll('.highlight-node');
+		if (element) {
+			// element1.classList.remove('highlight-node');
+			element.forEach((el) => {
+				el.classList.remove('highlight-node');
+			});
+			element1.forEach((el) => {
+				el.classList.remove('highlight-node');
+			});
+		}
+	};
+
 	zoomFit = (paddingPercent, transitionDuration) => {
 		const { scaleExtent, onUpdate } = this.props;
 		const { rd3tGClassName } = this.state;
@@ -216,7 +256,7 @@ class Tree extends React.Component {
 			midY = bounds.y + height / 2;
 		if (width === 0 || height === 0) return; // nothing to fit
 		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 290];
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 200];
 
 		console.trace('zoomFit', translate, scale);
 		root
@@ -483,6 +523,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleOnMouseOverCb = (nodeId, evt) => {
+		this.clickHandler(evt);
 		const { onMouseOver } = this.props;
 		if (onMouseOver && typeof onMouseOver === 'function') {
 			const data = clone(this.state.data);
@@ -524,6 +565,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleOnMouseOutCb = (nodeId, evt) => {
+		this.removeHandler(evt);
 		const { onMouseOut } = this.props;
 		if (onMouseOut && typeof onMouseOut === 'function') {
 			const data = clone(this.state.data);
@@ -662,42 +704,46 @@ class Tree extends React.Component {
 							className={rd3tGClassName}
 							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
 						>
-							{links.map((linkData) => (
-								<Link
-									key={uuid()}
-									orientation={orientation}
-									pathFunc={pathFunc}
-									linkData={linkData}
-									onClick={this.handleOnLinkClickCb}
-									onMouseOver={this.handleOnLinkMouseOverCb}
-									onMouseOut={this.handleOnLinkMouseOutCb}
-									transitionDuration={transitionDuration}
-									styles={styles.links}
-								/>
-							))}
-							{nodes.map((nodeData) => (
-								<Node
-									key={nodeData.id}
-									nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-									nodeLabelComponent={nodeLabelComponent}
-									nodeSize={nodeSize}
-									orientation={orientation}
-									transitionDuration={transitionDuration}
-									nodeData={nodeData}
-									name={nodeData.name}
-									attributes={nodeData.attributes}
-									onClick={this.handleNodeToggle}
-									onMouseOver={this.handleOnMouseOverCb}
-									onMouseOut={this.handleOnMouseOutCb}
-									textLayout={nodeData.textLayout || textLayout}
-									circleRadius={circleRadius}
-									subscriptions={subscriptions}
-									allowForeignObjects={allowForeignObjects}
-									styles={styles.nodes}
-									handleToggle={this.handleToggle}
-									handleDeleteOrganization={this.handleDeleteOrganization}
-								/>
-							))}
+							<g className='links'>
+								{links.map((linkData) => (
+									<Link
+										key={uuid()}
+										orientation={orientation}
+										pathFunc={pathFunc}
+										linkData={linkData}
+										onClick={this.handleOnLinkClickCb}
+										onMouseOver={this.handleOnLinkMouseOverCb}
+										onMouseOut={this.handleOnLinkMouseOutCb}
+										transitionDuration={transitionDuration}
+										styles={styles.links}
+									/>
+								))}
+							</g>
+							<g className='nodes'>
+								{nodes.map((nodeData) => (
+									<Node
+										key={nodeData.id}
+										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
+										nodeLabelComponent={nodeLabelComponent}
+										nodeSize={nodeSize}
+										orientation={orientation}
+										transitionDuration={transitionDuration}
+										nodeData={nodeData}
+										name={nodeData.name}
+										attributes={nodeData.attributes}
+										onClick={this.handleNodeToggle}
+										onMouseOver={this.handleOnMouseOverCb}
+										onMouseOut={this.handleOnMouseOutCb}
+										textLayout={nodeData.textLayout || textLayout}
+										circleRadius={circleRadius}
+										subscriptions={subscriptions}
+										allowForeignObjects={allowForeignObjects}
+										styles={styles.nodes}
+										handleToggle={this.handleToggle}
+										handleDeleteOrganization={this.handleDeleteOrganization}
+									/>
+								))}
+							</g>
 						</NodeWrapper>
 					</svg>
 

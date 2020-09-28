@@ -89,11 +89,6 @@ export default function Organizations(props) {
 			});
 	};
 
-	const containerStyles = {
-		width: '100%',
-		height: '100vh',
-	};
-
 	/* ==== Add Users ====*/
 	useEffect(() => {
 		props.getMasterData();
@@ -114,7 +109,13 @@ export default function Organizations(props) {
 	return (
 		<Fragment>
 			{orgData && orgData.length > 0 ? (
-				<div style={containerStyles} ref={treeRef}>
+				<div
+					style={{
+						width: '100%',
+						height: '100vh',
+					}}
+					ref={treeRef}
+				>
 					<Tree
 						useCollapseData={true}
 						data={[{ id: 1, name: 'parent', children: [...orgData] }]}
