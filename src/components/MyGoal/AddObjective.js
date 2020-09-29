@@ -20,14 +20,13 @@ import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import { AddIconSvg } from '../../config/svgnew/CommonSvg';
-import { TopArrowIcon, DownArrowIcon } from '../../config/svgnew/ArrowSvg';
+import { TopArrowIcon, DownArrowIcon, RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import AssignContributor from './AssignContributor';
 
 export const AddObjective = (props) => {

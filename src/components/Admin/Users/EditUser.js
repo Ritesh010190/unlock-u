@@ -14,7 +14,6 @@ import {
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-// import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
@@ -82,9 +81,11 @@ export const EditUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.firstName === ''
-			|| formData.lastName === ''
-			|| (formData.emailId === '' || !isValidEmail(formData.emailId))
+		if (
+			formData.firstName === '' ||
+			formData.lastName === '' ||
+			formData.emailId === '' ||
+			!isValidEmail(formData.emailId)
 		) {
 			return false;
 		}
@@ -170,14 +171,15 @@ export const EditUser = (props) => {
 
 	const checkForUpdate = () => {
 		const { firstName, lastName, employeeCode, emailId, designation, roleId, organizationId, reportingTo } = userData;
-		if (firstName !== formData.firstName
-			|| lastName !== formData.lastName
-			|| employeeCode !== formData.employeeCode
-			|| designation !== formData.designation
-			|| roleId !== formData.roleId
-			|| emailId !== formData.emailId
-			|| organizationId !== formData.organizationId
-			|| reportingTo !== formData.reportingTo
+		if (
+			firstName !== formData.firstName ||
+			lastName !== formData.lastName ||
+			employeeCode !== formData.employeeCode ||
+			designation !== formData.designation ||
+			roleId !== formData.roleId ||
+			emailId !== formData.emailId ||
+			organizationId !== formData.organizationId ||
+			reportingTo !== formData.reportingTo
 		) {
 			return false;
 		}

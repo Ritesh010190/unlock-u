@@ -1,6 +1,5 @@
 import React, { Fragment } from 'react';
 import { Card, CardHeader, Avatar, IconButton, CardContent, Typography } from '@material-ui/core';
-// import { KebabIcon } from '../../config/svg/GlobalSvg';
 import { KebabIcon } from '../../config/svgnew/CommonSvg';
 import { getUserName, getFullName } from '../../config/utils';
 

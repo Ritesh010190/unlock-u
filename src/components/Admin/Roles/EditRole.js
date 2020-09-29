@@ -15,7 +15,6 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-// import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
 import AssignUser from './AssignUser';
 
@@ -169,14 +168,14 @@ export const EditRole = (props) => {
 
 	const checkForUpdate = () => {
 		const { roleName, roleDescription, status, assignUsers, selectedUser } = roleData;
-		if (roleName !== formData.roleName
-			|| roleDescription !== formData.roleDescription
-			|| status !== formData.status
-			|| ( assignUsers &&
+		if (
+			roleName !== formData.roleName ||
+			roleDescription !== formData.roleDescription ||
+			status !== formData.status ||
+			(assignUsers &&
 				formData.assignUsers &&
-				(assignUsers.length > formData.assignUsers.length 
-					|| assignUsers.length < formData.assignUsers.length)) 
-			|| (selectedUser &&
+				(assignUsers.length > formData.assignUsers.length || assignUsers.length < formData.assignUsers.length)) ||
+			(selectedUser &&
 				formData.selectedUser &&
 				(selectedUser.length > formData.selectedUser.length || selectedUser.length < formData.selectedUser.length))
 		) {

@@ -19,10 +19,10 @@ import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import '../../../styles/users.scss';
 import { UnLockIcon } from '../../../config/svg/UserSvg';
-import { EditIcon, LockIcon } from '../../../config/svgnew/CommonSvg';
+import { EditIcon, LockIcon, SortIcon } from '../../../config/svgnew/CommonSvg';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { SortIcon, LockIconPurple } from '../../../config/svg/MyGoalSvg';
+import { LockIconPurple } from '../../../config/svg/MyGoalSvg';
 
 export default function Users(props) {
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));

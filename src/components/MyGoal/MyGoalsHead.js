@@ -11,9 +11,8 @@ import {
 	Grow,
 	ClickAwayListener,
 } from '@material-ui/core';
-import { LockIconPurple } from '../../config/svg/MyGoalSvg';
 import { AlignObjectiveIcon, SetGoalIcon, ImportFromObjectiveIcon } from '../../config/svgnew/MyGoalSvg';
-import { DownloadIcon, AddIconSvg } from '../../config/svgnew/CommonSvg';
+import { DownloadIcon, AddIconSvg, LockIcon } from '../../config/svgnew/CommonSvg';
 import { AddObjective } from './AddObjective';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import CommonAlign from './CommonAlign';
@@ -219,8 +218,12 @@ export default function MyGoalHead(props) {
 							</Button>
 						)}
 						{listOkrResult && listOkrResult.isLocked && (
-							<Button disabled={currentUser ? true : false} className='download-btn' onClick={sendUnlockRequest}>
-								<LockIconPurple />
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={sendUnlockRequest}
+							>
+								<LockIcon />
 							</Button>
 						)}
 						{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (

@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
 import { LockIconPurple } from '../../config/svg/MyGoalSvg';
-import { DownloadIcon } from '../../config/svgnew/CommonSvg';
+import { DownloadIcon, LockIcon } from '../../config/svgnew/CommonSvg';
 import { FitToScreenIcon } from '../../config/svgnew/ActionSvg';
 import { scaleBasedOnWindow } from '../../config/utils';
 
@@ -49,8 +49,8 @@ export default function MainHead(props) {
 							</Tooltip>
 						</div>
 						{isLock && (
-							<Button className='lock-btn' disabled>
-								<LockIconPurple />
+							<Button className='lock-btn lockPurple' disabled>
+								<LockIcon />
 							</Button>
 						)}
 					</div>

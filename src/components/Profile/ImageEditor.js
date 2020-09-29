@@ -4,7 +4,8 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { DeleteIconWhite } from '../../config/svg/UserSvg';
+// import { DeleteIconWhite } from '../../config/svg/UserSvg';
+import { DeleteIcon } from '../../config/svgnew/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 
 export const ImageEditor = (props) => {
@@ -131,7 +132,7 @@ export const ImageEditor = (props) => {
 						showImageEditor({}, false);
 					}
 				})
-				.catch(() => { });
+				.catch(() => {});
 		} else {
 			setImage(imagePath);
 			setIsImageUpload(true);
@@ -149,8 +150,8 @@ export const ImageEditor = (props) => {
 
 	return (
 		<Fragment>
-			<Box className="image-edit-area" style={{ backgroundColor: '#292929' }}>
-				<Box className="upload-action">
+			<Box className='image-edit-area' style={{ backgroundColor: '#292929' }}>
+				<Box className='upload-action'>
 					<div className='upload-button'>
 						<label htmlFor='file-input-for-editor' className='upload-image-label'>
 							Upload Photo
@@ -164,13 +165,13 @@ export const ImageEditor = (props) => {
 						/>
 					</div>
 					<Box>
-						<IconButton size='small' onClick={() => setModalOpen(true)}>
-							<DeleteIconWhite />
+						<IconButton size='small' className="deleteIcon" onClick={() => setModalOpen(true)}>
+							<DeleteIcon />
 						</IconButton>
 					</Box>
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='center'>
-					<Box className="profile-avatar">
+					<Box className='profile-avatar'>
 						<AvatarEditor
 							ref={avatarEditorRef}
 							image={image}
@@ -209,13 +210,13 @@ export const ImageEditor = (props) => {
 						/>
 					</Box>
 					<Box>
-						<IconButton className="reset-btn" size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
+						<IconButton className='reset-btn' size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
 							<RefreshIcon />
 						</IconButton>
 					</Box>
 				</Box>
 			</Box>
-			<Box className="image-edit-action">
+			<Box className='image-edit-action'>
 				<div className='okr-form-action'>
 					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
 						{'Save & Exit'}
