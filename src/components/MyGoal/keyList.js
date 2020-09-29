@@ -7,7 +7,7 @@ import { getMonthDate } from '../../config/utils';
 
 export default function KeyList(props) {
 	const { goal, setShowKeyResult } = props;
-	const [checked, setChecked] = useState(true);
+	const [checked, setChecked] = useState(false);
 	const handleChange = (e) => {
 		if (e) e.stopPropagation();
 		setChecked((prev) => !prev);
@@ -26,24 +26,25 @@ export default function KeyList(props) {
 				<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
 					{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
 				</Button>
-				<Collapse in={checked}>
-					<List>
+				
+				<List>
+					<Collapse in={checked}>
 						{goal.myGoalsDetails &&
 							goal.myGoalsDetails.map((item) => (
 								<ListItem key={`kr_list${item.goalKeyId}`}>
 									<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
 								</ListItem>
 							))}
-						<ListItem>
-							<div className='add-kr-btn'>
-								<Button className='add-btn2' onClick={() => setShowKeyResult(true)}>
-									<AddIcon />
-								</Button>
-								<Link onClick={() => setShowKeyResult(true)}>Add Key Result</Link>
-							</div>
-						</ListItem>
-					</List>
-				</Collapse>
+					</Collapse>
+					<ListItem>
+						<div className='add-kr-btn'>
+							<Button className='add-btn2' onClick={() => setShowKeyResult(true)}>
+								<AddIcon />
+							</Button>
+							<Link onClick={() => setShowKeyResult(true)}>Add Key Result</Link>
+						</div>
+					</ListItem>
+				</List>
 			</Fragment>
 		</div>
 	);
