@@ -1,35 +1,45 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { MenuList, MenuItem, Typography } from '@material-ui/core';
-import { ReportsIcon, AdminIcon, MarketPlaceIcon, HelpIcon } from '../../config/svg/DrawerSvg';
+import { UnlockIcon, LearningIcon, MarketPlaceIcon, SettingsIcon, HelpIcon } from '../../config/svg/DrawerSvg';
 
 export default function DrawerList() {
 	return (
-		<MenuList className='drawer-link-list'>
-			<MenuItem className=''>
-				<Link to={'/#'}>
-					<AdminIcon />
-					<Typography>Admin</Typography>
-				</Link>
-			</MenuItem>
-			<MenuItem className=''>
-				<Link to={'/#'}>
-					<ReportsIcon />
-					<Typography>Insights</Typography>
-				</Link>
-			</MenuItem>
-			<MenuItem className=''>
-				<Link to={'/#'}>
-					<MarketPlaceIcon />
-					<Typography>Marketplace</Typography>
-				</Link>
-			</MenuItem>
-			<MenuItem className='feedback-link'>
-				<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
-					<HelpIcon />
-					<Typography>Share your opinion</Typography>
-				</Link>
-			</MenuItem>
-		</MenuList>
+		<Fragment>
+			<MenuList className='drawer-link-list'>
+				<MenuItem>
+					<Link to={'/#'}>
+						<UnlockIcon />
+						<Typography>About UnlockOKR</Typography>
+					</Link>
+				</MenuItem>
+				<MenuItem>
+					<Link to={'/#'}>
+						<LearningIcon />
+						<Typography>Learning</Typography>
+					</Link>
+				</MenuItem>
+				<MenuItem>
+					<Link to={'/#'}>
+						<MarketPlaceIcon />
+						<Typography>Marketplace</Typography>
+					</Link>
+				</MenuItem>
+				<MenuItem className='settings-link'>
+					<Link to={'/#'}>
+						<SettingsIcon />
+						<Typography>Settings</Typography>
+					</Link>
+				</MenuItem>
+			</MenuList>
+			<MenuList className='drawer-bottom-links'>
+				<MenuItem>
+					<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
+						<HelpIcon />
+						<Typography>Share your opinion</Typography>
+					</Link>
+				</MenuItem>
+			</MenuList>
+		</Fragment>
 	);
 }

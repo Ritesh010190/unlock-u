@@ -749,7 +749,7 @@ body {
 		}
 	}
 	.global-head-link {
-		padding-top: 2em;
+		padding: 1em 0;
 		@include flex;
 		align-items: center;
 		a {
