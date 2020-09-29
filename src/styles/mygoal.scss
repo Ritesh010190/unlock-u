@@ -478,10 +478,11 @@
 	@include flex;
 	align-items: center;
 	flex: 1;
+	justify-content: center;
 	.MuiAvatar-root,
 	.view-people-img {
-		width: 4em;
-		height: 4em;
+		width: 4.6em;
+		height: 4.6em;
 		@include border-radius(100%);
 		margin-right: 0.5em;
 		font-size: 2em;

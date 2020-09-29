@@ -3,17 +3,19 @@ import React, { useEffect, Fragment, useRef, useState } from 'react';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import MainHead from './MainHead';
 import PeopleView from './PeopleView';
-import Chart from '../Chart/People';
+// import Chart from '../Chart/People';
+import PeopleTree from '../ChartD3/PeopleTree';
 import '../../styles/people.scss';
 import { Typography } from '@material-ui/core';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const [createData, setCreateData] = useState([]);
+	const [createData, setCreateData] = useState({});
 	const [isLoading, setIsLoading] = useState(true);
+	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const orgchart = useRef();
+	const treeRef = useRef();
 	const ref = React.createRef();
 
 	useEffect(() => {
@@ -34,6 +36,11 @@ export default function People(props) {
 			setIsLoading(false);
 			const currentUser = drawRelationShip(peopleViewResult);
 			setCreateData({ ...currentUser });
+			const dimensions = treeRef?.current?.getBoundingClientRect();
+			setTranslate({
+				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+				y: -500,
+			});
 		}
 	}, [peopleViewResult]);
 
@@ -61,7 +68,7 @@ export default function People(props) {
 		};
 		return currentUser;
 	};
-
+	console.log(createData);
 	return (
 		<Fragment>
 			{!isLoading && (
@@ -75,7 +82,7 @@ export default function People(props) {
 					</div> */}
 						{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
 							<div className='people-map'>
-								<Chart
+								{/* <Chart
 									ref={orgchart}
 									datasource={createData}
 									multipleSelect={false}
@@ -83,6 +90,29 @@ export default function People(props) {
 									isChildrenCollapsed={false}
 									pan={true}
 									zoom={true}
+									{...props}
+								/> */}
+								<PeopleTree
+									useCollapseData={true}
+									data={[{ id: 1, name: 'parent', children: [createData] }]}
+									allowForeignObjects
+									nodeLabelComponent={{
+										render: <PeopleView className='edit-chart-wrapper' />,
+									}}
+									translate={translate}
+									orientation={'vertical'}
+									nodeSvgShape={{
+										shape: 'none',
+									}}
+									nodeSize={{ x: 300, y: 300 }}
+									separation={{ siblings: 1.1, nonSiblings: 1.1 }}
+									styles={{
+										links: {
+											stroke: '#39A3FA',
+											strokeWidth: 2,
+										},
+									}}
+									transitionDuration={700}
 									{...props}
 								/>
 							</div>
