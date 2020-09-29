@@ -22,4 +22,26 @@ describe('common actions', () => {
 			payload: '/unloack-me',
 		});
 	});
+
+	it('should update Prev Route', () => {
+		expect(actions.updatePrevRoute('/unloack-me')).toEqual({
+			type: actionTypes.UPDATE_PREV_ROUTE,
+			payload: '/unloack-me',
+		});
+	});
+	
+	it('should update Page', () => {
+		expect(actions.updatePage(1)).toEqual({
+			type: actionTypes.UPDATE_PAGE,
+			payload: 1,
+		});
+	});
+
+	// it('should get Cycle details', () => {
+	// 	expect(actions.getCycleDetails({})).toEqual({});
+	// });
+
+	// it('should get Organization Objective', () => {
+	// 	expect(actions.getOrganizationObjective({})).toEqual({});
+	// });
 });
