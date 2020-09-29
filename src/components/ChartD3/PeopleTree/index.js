@@ -494,6 +494,32 @@ class Tree extends React.Component {
 		return { nodes, links };
 	}
 
+	generateParentTree() {
+		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
+
+		const tree = layout
+			.tree()
+			.nodeSize(orientation === 'horizontal' ? [nodeSize.y, nodeSize.x] : [nodeSize.x, nodeSize.y])
+			.separation((a, b) => (a.parent.id === b.parent.id ? separation.siblings : separation.nonSiblings))
+			.children((d) => (d._collapsed ? null : d.parent));
+		const rootNode = this.state.data[0];
+		let nodesParent = tree.nodes(rootNode);
+
+		// set `initialDepth` on first render if specified
+		if (useCollapseData === false && initialDepth !== undefined && this.internalState.initialRender) {
+			this.setInitialTreeDepth(nodesParent, initialDepth);
+			nodesParent = tree.nodes(rootNode);
+		}
+
+		//if (depthFactor) {
+		nodesParent.forEach((node) => {
+			node.y = node.depth * (420 * -1.0);
+		});
+		//}
+
+		const linksParent = tree.links(nodesParent);
+		return { nodesParent, linksParent };
+	}
 	/**
 	 * calculateD3Geometry - Set initial zoom and position.
 	 * Also limit zoom level according to `scaleExtent` on initial display. This is necessary,
@@ -522,6 +548,7 @@ class Tree extends React.Component {
 
 	render() {
 		const { nodes, links } = this.generateTree();
+		const { nodesParent, linksParent } = this.generateParentTree();
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const {
 			nodeSvgShape,
@@ -552,6 +579,50 @@ class Tree extends React.Component {
 							className={rd3tGClassName + ' main-node'}
 							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
 						>
+							<g className='links'>
+								{linksParent.map((linkData) => (
+									<Link
+										key={uuid()}
+										orientation={orientation}
+										pathFunc={pathFunc}
+										linkData={linkData}
+										onClick={this.handleOnLinkClickCb}
+										onMouseOver={this.handleOnLinkMouseOverCb}
+										onMouseOut={this.handleOnLinkMouseOutCb}
+										transitionDuration={transitionDuration}
+										styles={styles.links}
+										nodeSize={nodeSize}
+										linkSize={270}
+									/>
+								))}
+							</g>
+							<g className='nodes'>
+								{nodesParent.map((nodeData) => (
+									<Node
+										key={nodeData.id}
+										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
+										nodeLabelComponent={nodeLabelComponent}
+										nodeSize={nodeSize}
+										orientation={orientation}
+										transitionDuration={transitionDuration}
+										nodeData={nodeData}
+										name={nodeData.name}
+										attributes={nodeData.attributes}
+										onClick={this.handleNodeToggle}
+										onMouseOver={this.handleOnMouseOverCb}
+										onMouseOut={this.handleOnMouseOutCb}
+										textLayout={nodeData.textLayout || textLayout}
+										circleRadius={circleRadius}
+										subscriptions={subscriptions}
+										allowForeignObjects={allowForeignObjects}
+										styles={styles.nodes}
+										handleToggle={this.handleToggle}
+										handleDeleteOrganization={this.handleDeleteOrganization}
+										chartType='people'
+									/>
+								))}
+							</g>
+
 							<g className='links'>
 								{links.map((linkData) => (
 									<Link
