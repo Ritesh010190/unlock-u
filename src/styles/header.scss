@@ -19,7 +19,7 @@ body {
 					padding: 0;
 					font-size: $textSize1;
 					a {
-						padding: 1em 1em 1em 2em;
+						padding: 0.85em 1em 0.85em 2em;
 						color: $color3;
 						width: $fullWidth;
 						@include flex;
@@ -28,38 +28,40 @@ body {
 						svg {
 							margin-right: 1em;
 							width: 18px;
+							height: 18px;
 						}
 						& > * {
 							@include transition;
 						}
 					}
-					// &:nth-child(2){
-					//   &:hover{
-					//     svg {
-					//       path {
-					//         fill: $color1;
-					//         stroke: unset;
-					//       }
-					//     }
-					//   }
-					// }
-					&.feedback-link {
-						a {
-							svg {
-								width: 1.5em;
-								margin-right: 0.625em;
-							}
+					&.settings-link {
+						border-top: 1px solid $color2Light1;
+					}
+					&:hover {
+						background: $color1Light1;
+					}
+				}
+			}
+			.drawer-bottom-links {
+				padding: 3em 0;
+				li {
+					padding: 0;
+					font-size: $textSize1;
+					a {
+						padding: 0.85em 1em 0.85em 2em;
+						color: $color3;
+						width: $fullWidth;
+						@include flex;
+						align-items: center;
+
+						svg {
+							margin-right: 1em;
+							width: 18px;
+							height: 18px;
 						}
-						// &:hover{
-						//   a{
-						//     svg{
-						//       path{
-						//         fill: $color1;
-						//         stroke: unset;
-						//       }
-						//     }
-						//   }
-						// }
+						& > * {
+							@include transition;
+						}
 					}
 					&:hover {
 						background: $color1Light1;

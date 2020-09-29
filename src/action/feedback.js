@@ -94,7 +94,7 @@ export const askFeedback = (data) => {
 };
 
 const request1To1Pending = () => ({
-	type: actionTypes.FETCH_FEEDBACK_PENDING,
+	type: actionTypes.FEEDBACK_1_TO_1_PENDING,
 });
 
 const request1To1Success = (payload) => ({
