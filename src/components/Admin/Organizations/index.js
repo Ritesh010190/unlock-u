@@ -37,7 +37,7 @@ export default function Organizations(props) {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
 				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-				y: -500,
+				y: -370,
 			});
 		}
 	}, [orgData]);

@@ -636,11 +636,12 @@ class Tree extends React.Component {
 			nodes = tree.nodes(rootNode);
 		}
 
-		if (depthFactor) {
-			nodes.forEach((node) => {
-				node.y = node.depth * (290 * 1.5);
-			});
-		}
+		//if (depthFactor) {
+		nodes.forEach((node) => {
+			console.log(node);
+			node.y = node.level === 1 ? node.depth * (280 * 1.5) : node.depth * (260 * 1.5);
+		});
+		//}
 
 		const links = tree.links(nodes);
 		return { nodes, links };
