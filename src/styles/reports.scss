@@ -1,178 +1,174 @@
 @import '../styles/globalVariable.scss';
 
 .reports-graph-container {
-  .avatar-chart{
-    width: 40px;
-    height: 40px;
-    display: flex;
-    overflow: hidden;
-    position: relative;
-    font-size: 1em;
-    align-items: center;
-    flex-shrink: 0;
-    line-height: 1;
-    user-select: none;
-    border-radius: 50%;
-    justify-content: center;
-    background: $backgroundColor4;
-    color: $color6;
-    font-weight:400;
-    margin-right:0.5em;
-  }
-  .graph-full-container,
-  .graph-container {
-    width: 48%;
-    margin-bottom: 3em;
-    .graph-title {
-      height: 4em;
-      @include flex;
-      align-items: center;
-      button {
-        text-transform: inherit;
-      }
-      .MuiTypography-h4 {
-        font-weight: 300;
-        svg {
-          margin-left: 0.25em;
-        }
-      }
-    }
-    .graph-chart {
-      background: $backgroundColor1;
-      padding: 2em;
-      @include border-radius(0.5em);
-      .graph-actions {
-        @include flex;
-        justify-content: flex-end;
-        svg {
-          width: 18px;
-          height: 18px;
-        }
-      }
-      .min-threshold-content {
-        p {
-          position: relative;
-          padding: 0 0 0 3em;
-          margin-right: 1em;
-          &:before {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            content: '';
-            width: 2.5em;
-            height: 1px;
-            background: #000;
-          }
-          &:first-child {
-            color: #cb00ff;
-            &:before {
-              background: #cb00ff;
-            }
-          }
-          &:last-child {
-            color: #bf3002;
-            &:before {
-              background: #bf3002;
-            }
-          }
-        }
-      }
-      svg {
-        .highcharts-legend {
-          text {
-            fill: #292929 !important;
-            font-weight: 300 !important;
-          }
-          .highcharts-legend-box {
-            stroke: none;
-          }
-        }
-      }
-      &.graph-okr-chart {
-        margin-top: -2.5em;
-        border-radius: 0 0 6px 6px;
-        padding-top: 3em;
-        position: relative;
-      }
-    }
-  }
-  .graph-full-container {
-    width: 100%;
-  }
-  .okr-report-header {
-    background: #e3e6ea;
-    @include flex;
-    justify-content: space-between;
-    padding: 2em 2em 6em;
-    border-radius: 6px 6px 0 0;
-    position: relative;
-    .MuiTypography-body1 {
-      color: $color5;
-    }
-    .okr-filter-group {
-      background: $backgroundColor1;
-      button {
-        margin: 0;
-        padding: 0.3em 1em;
-        text-transform: unset;
-        border: 1px solid $color2;
-        color: $color2;
-        &.contained-button {
-          background: $color1;
-          color: #fff;
-          border: 1px solid $color1;
-        }
-        &:not(:last-child) {
-          border-right-color: transparent;
-        }
-      }
-    }
-  }
-  .graph-header {
-    margin: -4em 2em 0;
-    position: relative;
-    z-index: 1;
-  }
-  .okr-listing-content {
-    background-color: #ffffff;
-    padding: 1.25em 1.5em 1em;
-    border-radius: 6px;
-    position:relative;
-    ul {
-      padding: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      li {
-        display: block;
-        padding: 0;
-        &.okr-col1 {
-          width: 44%;
-        }
-        &.okr-col2 {
-          width: 18%;
-        }
-        &.okr-col3 {
-          width: 15%;
-        }
-        &.okr-col4 {
-          width: 23%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-      }
-    }
-    .back-btn {
-      position: absolute;
-      top: 0.35em;
-      @include flex;
-      cursor: pointer;
-      p {
-        color: $color1;
-      }
-    }
-  }
+	.avatar-chart {
+		width: 40px;
+		height: 40px;
+		display: flex;
+		overflow: hidden;
+		position: relative;
+		font-size: 1em;
+		align-items: center;
+		flex-shrink: 0;
+		line-height: 1;
+		user-select: none;
+		border-radius: 50%;
+		justify-content: center;
+		background: $backgroundColor4;
+		color: $color6;
+		font-weight: 400;
+		margin-right: 0.5em;
+	}
+	.graph-full-container,
+	.graph-container {
+		width: 48%;
+		margin-bottom: 3em;
+		.graph-title {
+			height: 4em;
+			@include flex;
+			align-items: center;
+			button {
+				text-transform: inherit;
+			}
+			.MuiTypography-h4 {
+				font-weight: 300;
+				svg {
+					margin-left: 0.25em;
+				}
+			}
+		}
+		.graph-chart {
+			background: $backgroundColor1;
+			padding: 2em;
+			@include border-radius(0.5em);
+			.graph-actions {
+				@include flex;
+				justify-content: flex-end;
+			}
+			.min-threshold-content {
+				p {
+					position: relative;
+					padding: 0 0 0 3em;
+					margin-right: 1em;
+					&:before {
+						position: absolute;
+						left: 0;
+						top: 50%;
+						content: '';
+						width: 2.5em;
+						height: 1px;
+						background: #000;
+					}
+					&:first-child {
+						color: #cb00ff;
+						&:before {
+							background: #cb00ff;
+						}
+					}
+					&:last-child {
+						color: #bf3002;
+						&:before {
+							background: #bf3002;
+						}
+					}
+				}
+			}
+			svg {
+				.highcharts-legend {
+					text {
+						fill: #292929 !important;
+						font-weight: 300 !important;
+					}
+					.highcharts-legend-box {
+						stroke: none;
+					}
+				}
+			}
+			&.graph-okr-chart {
+				margin-top: -2.5em;
+				border-radius: 0 0 6px 6px;
+				padding-top: 3em;
+				position: relative;
+			}
+		}
+	}
+	.graph-full-container {
+		width: 100%;
+	}
+	.okr-report-header {
+		background: rgba(227, 230, 234, 0.3);
+		@include flex;
+		justify-content: space-between;
+		padding: 2em 2em 6em;
+		border-radius: 6px 6px 0 0;
+		position: relative;
+		.MuiTypography-body1 {
+			color: $color5;
+		}
+		.okr-filter-group {
+			background: $backgroundColor1;
+			button {
+				margin: 0;
+				padding: 0.3em 1em;
+				text-transform: unset;
+				border: 1px solid $color2;
+				color: $color2;
+				&.contained-button {
+					background: $color1;
+					color: #fff;
+					border: 1px solid $color1;
+				}
+				&:not(:last-child) {
+					border-right-color: transparent;
+				}
+			}
+		}
+	}
+	.graph-header {
+		margin: -4em 2em 0;
+		position: relative;
+		z-index: 1;
+	}
+	.okr-listing-content {
+		background-color: #ffffff;
+		padding: 1.25em 1.5em 1em;
+		border-radius: 6px;
+		position: relative;
+		ul {
+			padding: 0;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			li {
+				display: block;
+				padding: 0;
+				&.okr-col1 {
+					width: 44%;
+				}
+				&.okr-col2 {
+					width: 18%;
+				}
+				&.okr-col3 {
+					width: 15%;
+				}
+				&.okr-col4 {
+					width: 23%;
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+				}
+			}
+		}
+		.back-btn {
+			position: absolute;
+			top: 0.35em;
+			@include flex;
+			cursor: pointer;
+			p {
+				color: $color1;
+			}
+		}
+	}
 }
 
 .custom-node-card {

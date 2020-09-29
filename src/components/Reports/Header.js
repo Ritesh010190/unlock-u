@@ -3,9 +3,6 @@ import { Link, Typography, Button } from '@material-ui/core';
 import { DownloadIcon } from '../../config/svgnew/CommonSvg';
 
 const Header = (props) => {
-	const { listOkrResult } = props;
-	const anchorRef = useRef(null);
-
 	return (
 		<div className='global-header'>
 			<div className='global-head-info'>
@@ -17,15 +14,6 @@ const Header = (props) => {
 				<Button className='download-btn'>
 					<DownloadIcon />
 				</Button>
-				{/**<Button
-					aria-describedby={'Add Reports'}
-					className={'add-btn'}
-					color='primary'
-					ref={anchorRef}
-					onClick={() => {}}
-				>
-					<AddIconWhite />
-				</Button> **/}
 			</div>
 		</div>
 	);

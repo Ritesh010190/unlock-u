@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
 import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles } from '@material-ui/core';
 import Header from './Header';
@@ -31,10 +32,10 @@ const Reports = (props) => {
 	const [weeklyKrKey, setWeeklyKrKey] = useState(0);
 	const [showAllKR, setShowAllKR] = useState(false);
 	const [okrDetail, setOkrDetail] = useState([]);
-	const chartOneRef = useRef();
-	const chartTwoRef = useRef();
-	const chartThreeRef = useRef();
-	const chartFourRef = useRef();
+	const chartOneRef = useRef(null);
+	const chartTwoRef = useRef(null);
+	const chartThreeRef = useRef(null);
+	const chartFourRef = useRef(null);
 
 	const getAllKRCount = (chartData) =>
 		chartData.length > 0 &&
@@ -60,7 +61,6 @@ const Reports = (props) => {
 				getMostWeeklyKrReport(getUserDetails()),
 				getWeeklyKrGrowthReport(getUserDetails()),
 			]).then((response) => {
-				console.log(response);
 				if (response) {
 					setChartData(response);
 				}
@@ -101,18 +101,25 @@ const Reports = (props) => {
 		setChartIndex(index);
 		setWeeklyKrKey(index);
 	};
+
 	const clickExitFullScreenHandle = () => {
 		if (chartIndex === 2) {
 			if (chartTwoRef.current) {
-				chartTwoRef.current.scrollIntoView();
+				setTimeout(() => {
+					chartTwoRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				}, 100);
 			}
 		} else if (chartIndex === 3) {
 			if (chartThreeRef.current) {
-				chartThreeRef.current.scrollIntoView();
+				setTimeout(() => {
+					chartThreeRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				}, 100);
 			}
 		} else if (chartIndex === 4) {
 			if (chartFourRef.current) {
-				chartFourRef.current.scrollIntoView();
+				setTimeout(() => {
+					chartFourRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				}, 100);
 			}
 		}
 		setIsFullScreen(false);
@@ -128,7 +135,7 @@ const Reports = (props) => {
 			<div className='inner-wrapper' id='custom-scroll'>
 				<div className='reports-graph-container'>
 					{!isFullScreen && (
-						<Box>
+						<Box display='flex'>
 							<Box className='graph-full-container'>
 								<Box className='graph-title' display='flex' justifyContent='space-between'>
 									<Typography variant='h4'>OKRs to focus</Typography>
