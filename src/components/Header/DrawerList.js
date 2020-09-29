@@ -1,7 +1,15 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { MenuList, MenuItem, Typography } from '@material-ui/core';
-import { UnlockIcon, LearningIcon, MarketPlaceIcon, SettingsIcon, HelpIcon } from '../../config/svg/DrawerSvg';
+import {
+	UnlockIcon,
+	LearningIcon,
+	MarketPlaceIcon,
+	SettingsIcon,
+	OpinionIcon,
+	JourneyIcon,
+	HelpIcon,
+} from '../../config/svg/DrawerSvg';
 
 export default function DrawerList() {
 	return (
@@ -35,8 +43,20 @@ export default function DrawerList() {
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
 					<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
-						<HelpIcon />
+						<OpinionIcon />
 						<Typography>Share your opinion</Typography>
+					</Link>
+				</MenuItem>
+				<MenuItem>
+					<Link to={'/#'}>
+						<JourneyIcon />
+						<Typography>Product Tour</Typography>
+					</Link>
+				</MenuItem>
+				<MenuItem>
+					<Link to={'/#'}>
+						<HelpIcon />
+						<Typography>Help Center</Typography>
 					</Link>
 				</MenuItem>
 			</MenuList>
