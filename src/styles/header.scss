@@ -125,15 +125,15 @@ body {
 					a {
 						color: $color1;
 					}
-					&::after {
-						position: absolute;
-						left: 0;
-						bottom: 0;
-						height: 3px;
-						background-color: $color1;
-						content: '';
-						width: $fullWidth;
-					}
+					// &::after {
+					// 	position: absolute;
+					// 	left: 0;
+					// 	bottom: 0;
+					// 	height: 3px;
+					// 	background-color: $color1;
+					// 	content: '';
+					// 	width: $fullWidth;
+					// }
 					svg {
 						path {
 							fill: $color1;
