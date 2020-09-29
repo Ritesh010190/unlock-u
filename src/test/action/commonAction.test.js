@@ -37,11 +37,11 @@ describe('common actions', () => {
 		});
 	});
 
-	it('should get Cycle details', () => {
-		expect(actions.getCycleDetails({})).toEqual({});
-	});
+	// it('should get Cycle details', () => {
+	// 	expect(actions.getCycleDetails({})).toEqual({});
+	// });
 
-	it('should get Organization Objective', () => {
-		expect(actions.getOrganizationObjective({})).toEqual({});
-	});
+	// it('should get Organization Objective', () => {
+	// 	expect(actions.getOrganizationObjective({})).toEqual({});
+	// });
 });
