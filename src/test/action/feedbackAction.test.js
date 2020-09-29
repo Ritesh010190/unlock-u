@@ -241,7 +241,7 @@ describe('Feedback Action', () => {
 			const formData = {
 				requestId: 1234,
 				requestType: 1,
-				requstedTo: 413,
+				requestedTo: 413,
 				requestedFrom: 398,
 				onetoOneRemark: 'Unit Testing',
 			};
@@ -272,7 +272,7 @@ describe('Feedback Action', () => {
 			const formData = {
 				requestId: null,
 				requestType: null,
-				requstedTo: null,
+				requestedTo: null,
 				requestedFrom: null,
 				onetoOneRemark: 'Unit Testing',
 			};
