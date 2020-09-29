@@ -39,7 +39,7 @@ export default function People(props) {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
 				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-				y: -500,
+				y: -300,
 			});
 		}
 	}, [peopleViewResult]);
@@ -82,16 +82,6 @@ export default function People(props) {
 					</div> */}
 						{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
 							<div className='people-map'>
-								{/* <Chart
-									ref={orgchart}
-									datasource={createData}
-									multipleSelect={false}
-									NodeTemplate={PeopleView}
-									isChildrenCollapsed={false}
-									pan={true}
-									zoom={true}
-									{...props}
-								/> */}
 								<PeopleTree
 									useCollapseData={true}
 									data={[{ id: 1, name: 'parent', children: [createData] }]}

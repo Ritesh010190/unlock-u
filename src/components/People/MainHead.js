@@ -41,7 +41,7 @@ export default function MainHead(props) {
 							<Tooltip title={'Zoom to Fit'} arrow>
 								<Button
 									className='fit-to-screen-icon'
-									onClick={() => scaleBasedOnWindow(document.querySelector('.orgchart'), 'people')}
+									onClick={() => scaleBasedOnWindow(document.querySelector('.main-node'), 'people')}
 								>
 									<FitToScreenIcon />
 								</Button>

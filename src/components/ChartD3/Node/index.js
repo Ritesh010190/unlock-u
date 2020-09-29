@@ -129,6 +129,7 @@ export default class Node extends React.Component {
 							nodeSize={nodeSize}
 							handleToggle={this.props.handleToggle}
 							handleDeleteOrganization={this.props.handleDeleteOrganization}
+							chartType={this.props.chartType}
 							{...nodeLabelComponent}
 						/>
 					) : (

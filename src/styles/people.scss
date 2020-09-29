@@ -1,32 +1,45 @@
 @import '../styles/base.scss';
 
-.people-wrapper{
-    .global-header{
-        position: relative;
-        z-index: 99;
-        background: #eef5ff;
-    }
+.people-wrapper {
+  .global-header {
+    position: relative;
+    z-index: 99;
+    background: #eef5ff;
+  }
 }
 
-.people-map-area{
-    .people-top-text{
-        @include flex;
-        justify-content: center;
-        .MuiTypography-body1{
-            max-width: 25em;
-            text-align: center;
-        }
+.people-map-area {
+  .people-top-text {
+    @include flex;
+    justify-content: center;
+    .MuiTypography-body1 {
+      max-width: 25em;
+      text-align: center;
     }
-    .people-map{
-        .view-people-info{
-            .view-people-img{
-                margin:0;
-            }
+  }
+  .people-map {
+    .oc-node {
+      padding: 0;
+      &.highlight-node {
+        .view-people-img {
+          border: 1px solid #cb00ff !important;
+          box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5) !important;
+          border-radius: 50%;
         }
+        .custom-node-card {
+          border: 1px solid #cb00ff !important;
+          box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5) !important;
+        }
+      }
     }
+    .view-people-info {
+      .view-people-img {
+        margin: 0;
+      }
+    }
+  }
 }
 
-
-.orgchart ul li .oc-node:hover{
-    background-color: transparent;
+.orgchart ul li .oc-node:hover {
+  background-color: transparent;
 }

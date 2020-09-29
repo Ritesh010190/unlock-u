@@ -13,7 +13,9 @@ export default class ForeignObjectElement extends React.PureComponent {
 			handleOnClick,
 			handleToggle,
 			handleDeleteOrganization,
+			chartType,
 		} = this.props;
+		console.log(nodeData);
 		const x = nodeSize.x / 2;
 		const y = nodeData.parentId === 0 ? nodeSize.y / 2 + 60 : nodeSize.y / 2 - 15;
 		const height = nodeData.name === 'parent' ? 0 : nodeData.parentId === 0 ? nodeSize.y - BASE_MARGIN : nodeSize.y / 2;
@@ -28,8 +30,8 @@ export default class ForeignObjectElement extends React.PureComponent {
 						transform={`translate(${x},${y})`}
 						width={10}
 						height={10}
-						onClick={handleOnClick}
-						opacity='0.5'
+						onClick={!nodeData.currentUser && handleOnClick}
+						opacity={chartType === 'people' && nodeData.currentUser ? 0 : 0.5}
 					>
 						<circle r='9' fill='#39A3FA' stroke='white' />
 						{nodeData['_collapsed'] ? (

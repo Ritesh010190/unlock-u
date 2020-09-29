@@ -10,12 +10,6 @@ import NodeWrapper from './NodeWrapper';
 import Node from '../Node';
 import Link from '../Link';
 import './style.css';
-import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
-import AlertDialog from '../../Common/Dialog';
-import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
-import CreateChild from '../../Admin/Organizations/CreateChild';
-import { AddUser } from '../../Admin/Users/AddUser';
-import OrgHeader from '../../Admin/Organizations/OrgHeader';
 
 class Tree extends React.Component {
 	state = {
@@ -27,109 +21,6 @@ class Tree extends React.Component {
 		rd3tGClassName: `_${uuid()}`,
 		open: false,
 		anchorEl: null,
-		currentOrg: {},
-		modalProps: { open: false, message: '' },
-		drawerProps: { createType: '', header: '', callApi: false },
-	};
-
-	openDrawer = (type, header, currentItem) => {
-		this.setState({
-			...this.state,
-			drawerProps: { createType: type, header, currentItem },
-		});
-	};
-
-	closeDrawer = () => {
-		this.setState({
-			...this.state,
-			drawerProps: { createType: '', header: '', callApi: true },
-		});
-	};
-
-	handleToggle = (event, targetVal, currentItem) => {
-		event.preventDefault();
-		event.stopPropagation();
-		this.setState({
-			...this.state,
-			open: !this.state.open,
-			anchorEl: targetVal,
-			currentOrg: currentItem,
-		});
-	};
-
-	handleClose = (event) => {
-		this.setState({ ...this.state, anchorEl: null, open: false });
-	};
-
-	handleCloseModal = async (e, type) => {
-		if (type === 1 && !this.state.modalProps.isCancel) {
-			try {
-				const { organisation } = this.state.modalProps;
-				const data = `organisationId=${organisation.organisationId}`;
-
-				this.setState({
-					...this.state,
-					modalProps: { open: false, message: '' },
-				});
-				const response = await this.props.deleteOrganization(data);
-				if (response.data.status === 200) {
-					this.props.fetchOrganization();
-					this.props.enqueueSnackbar(`Organization deleted successfully`, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
-				} else if (response.data && response.data.status === 400) {
-					const responseAPI = response.data.messageList;
-					const keys = Object.keys(responseAPI);
-					const messages = keys.map((item) => responseAPI[item]);
-					this.props.enqueueSnackbar(`${messages} `, {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
-				} else {
-					this.props.enqueueSnackbar(`Problem while deleting Organization`, {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
-				}
-			} catch (e) {
-				console.log(e);
-				this.props.enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
-			}
-		}
-		this.setState({
-			...this.state,
-			modalProps: { open: false, message: '' },
-		});
-	};
-
-	handleDeleteOrganization = (e, organisation) => {
-		e.preventDefault();
-		e.stopPropagation();
-		let isCancel = false;
-		let message = '';
-		if (organisation._children && organisation._children.length > 0) {
-			isCancel = true;
-			message = 'You have child organization, you can not delete this organization. First Delete the child.';
-		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {
-			message = 'If you will delete this Organization, All the users will be moved to parent organization';
-		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
-			isCancel = true;
-			message =
-				'Go and change the organization of all the user aligned to this organization first otherwise all the user aligned to organization will be deleted on the deletion of this organization.';
-		} else {
-			message = `Are you sure you want to delete this organization? This action can not be undone!`;
-		}
-
-		this.setState({
-			...this.state,
-			modalProps: {
-				open: true,
-				message: message,
-				organisation,
-				isCancel,
-			},
-		});
 	};
 
 	internalState = {
@@ -250,48 +141,6 @@ class Tree extends React.Component {
 				el.style.stroke = '#39A3FA';
 			});
 		}
-	};
-
-	zoomFit = (paddingPercent, transitionDuration) => {
-		const { scaleExtent, onUpdate } = this.props;
-		const { rd3tGClassName } = this.state;
-
-		const root = select(`.${rd3tGClassName}`);
-		var bounds = root.node().getBBox();
-		var parent = root.node().parentElement;
-		var fullWidth = parent.clientWidth,
-			fullHeight = parent.clientHeight;
-		var width = bounds.width,
-			height = bounds.height;
-		var midX = bounds.x + width / 2,
-			midY = bounds.y + height / 2;
-		if (width === 0 || height === 0) return; // nothing to fit
-		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 200];
-
-		root
-			.transition()
-			.duration(transitionDuration || 0) // milliseconds
-			.call(
-				behavior
-					.zoom()
-					.scaleExtent([1 / 4, 4])
-					.on('zoom', () => {
-						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-						if (typeof onUpdate === 'function') {
-							// This callback is magically called not only on "zoom", but on "drag", as well,
-							// even though event.type == "zoom".
-							// Taking advantage of this and not writing a "drag" handler.
-							onUpdate({
-								node: null,
-								zoom: event.scale,
-								translate: { x: event.translate[0], y: event.translate[1] },
-							});
-						}
-					})
-					.translate(translate)
-					.scale(scale).event
-			);
 	};
 
 	/**
@@ -619,7 +468,6 @@ class Tree extends React.Component {
 	 * @return {object} Object containing `nodes` and `links`.
 	 */
 	generateTree() {
-		debugger;
 		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
 
 		const tree = layout
@@ -627,7 +475,6 @@ class Tree extends React.Component {
 			.nodeSize(orientation === 'horizontal' ? [nodeSize.y, nodeSize.x] : [nodeSize.x, nodeSize.y])
 			.separation((a, b) => (a.parent.id === b.parent.id ? separation.siblings : separation.nonSiblings))
 			.children((d) => (d._collapsed ? null : d._children));
-
 		const rootNode = this.state.data[0];
 		let nodes = tree.nodes(rootNode);
 
@@ -691,32 +538,18 @@ class Tree extends React.Component {
 			circleRadius,
 			allowForeignObjects,
 			styles,
-			organizationList,
-			designationList,
-			listMasterDataResult,
-			fetchDesignation,
-			filterSearchValue,
 		} = this.props;
 		console.log(nodes);
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
-		const { drawerProps } = this.state;
 		return (
 			<Fragment>
-				{/* <OrgHeader
-					{...this.props}
-					drawerProps={drawerProps}
-					openDrawer={this.openDrawer}
-					filterSearchValue={filterSearchValue}
-					zoomFit={this.zoomFit}
-				/> */}
-
 				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>
 						<NodeWrapper
 							transitionDuration={transitionDuration}
 							component='g'
-							className={rd3tGClassName}
+							className={rd3tGClassName + ' main-node'}
 							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
 						>
 							<g className='links'>
@@ -732,6 +565,7 @@ class Tree extends React.Component {
 										transitionDuration={transitionDuration}
 										styles={styles.links}
 										nodeSize={nodeSize}
+										linkSize={165}
 									/>
 								))}
 							</g>
@@ -757,56 +591,12 @@ class Tree extends React.Component {
 										styles={styles.nodes}
 										handleToggle={this.handleToggle}
 										handleDeleteOrganization={this.handleDeleteOrganization}
+										chartType='people'
 									/>
 								))}
 							</g>
 						</NodeWrapper>
 					</svg>
-
-					{(drawerProps.createType === 'addOrg' ||
-						drawerProps.createType === 'addParent' ||
-						drawerProps.createType === 'editOrg') && (
-						<CreateOrganization {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
-					)}
-					{drawerProps.createType === 'addChild' && (
-						<CreateChild {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
-					)}
-					{drawerProps.createType === 'editChild' && (
-						<CreateChild {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
-					)}
-
-					{drawerProps.createType === 'addUser' && (
-						<AddUser
-							handleDrawerClose={this.closeDrawer}
-							openDrawer={this.openDrawer}
-							{...drawerProps}
-							organizationList={organizationList}
-							roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
-							designationList={designationList}
-							fetchDesignation={fetchDesignation}
-							showBulkUpload={false}
-							{...this.props}
-						/>
-					)}
-					{this.state.open && (
-						<OrganizationMenu
-							open={this.state.open}
-							handleClose={this.handleClose}
-							anchorEl={this.state.anchorEl}
-							currentOrg={this.state.currentOrg}
-							closeSlider={this.closeDrawer}
-							openDrawer={this.openDrawer}
-						/>
-					)}
-					{this.state.modalProps.open && (
-						<AlertDialog
-							module='organization'
-							message={this.state.modalProps.message}
-							handleCloseModal={this.handleCloseModal}
-							modalOpen={this.state.modalProps.open}
-							isCancel={this.state.modalProps.isCancel}
-						/>
-					)}
 				</div>
 			</Fragment>
 		);
