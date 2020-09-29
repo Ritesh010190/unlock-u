@@ -39,7 +39,7 @@ export default function People(props) {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
 				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-				y: 0,
+				y: 350,
 			});
 		}
 	}, [peopleViewResult]);

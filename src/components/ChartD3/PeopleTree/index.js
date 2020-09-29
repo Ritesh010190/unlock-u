@@ -513,7 +513,7 @@ class Tree extends React.Component {
 
 		//if (depthFactor) {
 		nodesParent.forEach((node) => {
-			node.y = node.depth * (420 * -1.0);
+			node.y = node.depth * (320 * -1.0);
 		});
 		//}
 
@@ -592,7 +592,7 @@ class Tree extends React.Component {
 										transitionDuration={transitionDuration}
 										styles={styles.links}
 										nodeSize={nodeSize}
-										linkSize={270}
+										linkSize={250}
 									/>
 								))}
 							</g>
