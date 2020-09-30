@@ -98,6 +98,7 @@ class Tree extends React.Component {
 		const data = clone(this.state.data);
 		const matches = this.findNodesById(nodeId, data, []);
 		let targetNode = matches[0];
+
 		let nodes = [];
 		try {
 			if (targetNode) {
@@ -107,23 +108,24 @@ class Tree extends React.Component {
 					targetNode = targetNode.parent;
 					nodes.push(targetNode);
 				}
-
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
-				const parentNode = g.selectAll('.parentNodes')[0];
-				const parentLinks = g.selectAll('.parentLinks')[0];
-				console.log(parentNode[0].childNodes, parentLinks[0].childNodes);
-				if (parentNode[0].childNodes && parentLinks[0].childNodes) {
-					parentNode[0].childNodes.forEach((el) => {
-						if (el && el.querySelector('.oc-node')) {
-							el.querySelector('.oc-node').classList.add('highlight-node');
-						}
-					});
-					parentLinks[0].childNodes.forEach((el) => {
-						if (el && el.querySelector('.linkBase')) {
-							el.querySelector('.linkBase').style.stroke = 'red';
-						}
-					});
+				if (matches[0] && matches[0].currentUser) {
+					const parentNode = g.selectAll('.parentNodes')[0];
+					const parentLinks = g.selectAll('.parentLinks')[0];
+					console.log(parentNode[0].childNodes, parentLinks[0].childNodes);
+					if (parentNode[0].childNodes && parentLinks[0].childNodes) {
+						parentNode[0].childNodes.forEach((el) => {
+							if (el && el.querySelector('.oc-node')) {
+								el.querySelector('.oc-node').classList.add('highlight-node');
+							}
+						});
+						parentLinks[0].childNodes.forEach((el) => {
+							if (el && el.querySelector('.linkBase')) {
+								el.querySelector('.linkBase').style.stroke = 'red';
+							}
+						});
+					}
 				}
 
 				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
