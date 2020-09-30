@@ -110,10 +110,26 @@ class Tree extends React.Component {
 
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
+				const parentNode = g.selectAll('.parentNodes')[0];
+				const parentLinks = g.selectAll('.parentLinks')[0];
+				console.log(parentNode[0].childNodes, parentLinks[0].childNodes);
+				if (parentNode[0].childNodes && parentLinks[0].childNodes) {
+					parentNode[0].childNodes.forEach((el) => {
+						if (el && el.querySelector('.oc-node')) {
+							el.querySelector('.oc-node').classList.add('highlight-node');
+						}
+					});
+					parentLinks[0].childNodes.forEach((el) => {
+						if (el && el.querySelector('.linkBase')) {
+							el.querySelector('.linkBase').style.stroke = 'red';
+						}
+					});
+				}
+
 				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
 				const filterLinks = link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')));
 				filterNode.forEach((el) => {
-					if (el) {
+					if (el && el.querySelector('.oc-node')) {
 						el.querySelector('.oc-node').classList.add('highlight-node');
 					}
 				});
@@ -579,7 +595,7 @@ class Tree extends React.Component {
 							className={rd3tGClassName + ' main-node'}
 							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
 						>
-							<g className='links'>
+							<g className='parentLinks'>
 								{linksParent.map((linkData) => (
 									<Link
 										key={uuid()}
@@ -596,7 +612,7 @@ class Tree extends React.Component {
 									/>
 								))}
 							</g>
-							<g className='nodes'>
+							<g className='parentNodes'>
 								{nodesParent.map((nodeData) => (
 									<Node
 										key={nodeData.id}
