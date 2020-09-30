@@ -378,6 +378,7 @@
 .okr-filter {
 	width: 260px;
 	margin-top: 0.5em;
+	z-index: 9;
 	.MuiPaper-elevation1 {
 		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
 		@include border-radius(6px);
