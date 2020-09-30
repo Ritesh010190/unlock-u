@@ -98,12 +98,9 @@
   }
 }
 
-.orgchart {
-  &.myChart {
+.rd3t-tree-container {
+  &.rd3t-grabbable {
     padding: 20px 10px 0 10px;
-
-    ul {
-      li {
         .oc-node {
           margin-bottom: 9px;
 
@@ -193,8 +190,8 @@
             left: 10px;
           }
         }
-      }
-    }
+
+    
 
     .MuiCard-root {
       padding: 10px 20px;

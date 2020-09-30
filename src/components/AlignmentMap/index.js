@@ -554,7 +554,7 @@ export default function AlignmentMap(props) {
 							nodeSvgShape={{
 								shape: 'none',
 							}}
-							nodeSize={{ x: 300, y: 500 }}
+							nodeSize={{ x: 320, y: 450 }}
 							separation={{ siblings: 1.1, nonSiblings: 1.1 }}
 							styles={{
 								links: {
