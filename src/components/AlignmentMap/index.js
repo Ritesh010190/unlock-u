@@ -1,18 +1,18 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState, Fragment } from 'react';
+import React, { useEffect, useState, Fragment, useRef } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd, scaleBasedOnWindow, findById, getUserName, getFullName } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
-import Chart from '../Chart/Alignment/';
-import MyNode from './Node';
+import AlignmentTree from '../ChartD3/AlignmentTree';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
 import { CancelIcon } from '../../config/svg/MyGoalSvg';
+import MyNode from './Node';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -39,6 +39,7 @@ export default function AlignmentMap(props) {
 	if (currentUser) {
 		userDetail = currentUser;
 	}
+	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
 	const [data, setData] = useState([]);
 	let { currentYear } = getQuarterStartEnd();
@@ -47,6 +48,7 @@ export default function AlignmentMap(props) {
 	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
+	const treeRef = useRef();
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -203,6 +205,11 @@ export default function AlignmentMap(props) {
 			userDetail && userDetail.organisationId
 		}&year=${selectedYear}`;
 		getAlignmentList(data);
+		const dimensions = treeRef?.current?.getBoundingClientRect();
+		setTranslate({
+			x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+			y: -350,
+		});
 	};
 
 	const updateAlignmentList = (arr, current, child, type) => {
@@ -535,7 +542,31 @@ export default function AlignmentMap(props) {
 								<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
 							)}
 						</div>
-						<Chart
+						<AlignmentTree
+							ref={treeRef}
+							data={[{ name: 'parent', children: [...data] }]}
+							allowForeignObjects
+							nodeLabelComponent={{
+								render: <MyNode />,
+							}}
+							translate={translate}
+							orientation={'vertical'}
+							nodeSvgShape={{
+								shape: 'none',
+							}}
+							nodeSize={{ x: 300, y: 500 }}
+							separation={{ siblings: 1.1, nonSiblings: 1.1 }}
+							styles={{
+								links: {
+									stroke: '#39A3FA',
+									strokeWidth: 2,
+								},
+							}}
+							transitionDuration={700}
+							initialDepth={1}
+							{...props}
+						/>
+						{/** <Chart
 							{...props}
 							isChildrenCollapsed={true}
 							datasource={data}
@@ -553,7 +584,7 @@ export default function AlignmentMap(props) {
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
-						/>
+						/> **/}
 					</Fragment>
 				) : (
 					dataFound && (

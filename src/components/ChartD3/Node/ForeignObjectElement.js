@@ -18,7 +18,14 @@ export default class ForeignObjectElement extends React.PureComponent {
 		console.log(nodeData);
 		const x = nodeSize.x / 2;
 		const y = nodeData.parentId === 0 ? nodeSize.y / 2 + 60 : nodeSize.y / 2 - 15;
-		const height = nodeData.name === 'parent' ? 0 : nodeData.parentId === 0 ? nodeSize.y - BASE_MARGIN : nodeSize.y / 2;
+		const height =
+			chartType === 'alignment'
+				? nodeSize.y - BASE_MARGIN
+				: nodeData.name === 'parent'
+				? 0
+				: nodeData.parentId === 0
+				? nodeSize.y - BASE_MARGIN
+				: nodeSize.y / 2;
 		return (
 			<Fragment>
 				<foreignObject width={nodeSize.x} height={height} {...foreignObjectWrapper}>
