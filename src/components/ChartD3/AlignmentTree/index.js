@@ -15,7 +15,7 @@ class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
 		dataRef: this.props.data,
-		data: Tree.assignInternalProperties(clone(this.props.data)),
+		data: Tree.assignInternalProperties(this.props.data),
 		d3: Tree.calculateD3Geometry(this.props),
 		rd3tSvgClassName: `_${uuid()}`,
 		rd3tGClassName: `_${uuid()}`,
@@ -37,7 +37,7 @@ class Tree extends React.Component {
 			derivedState = {
 				// eslint-disable-next-line react/no-unused-state
 				dataRef: nextProps.data,
-				data: Tree.assignInternalProperties(clone(nextProps.data)),
+				data: Tree.assignInternalProperties(nextProps.data),
 			};
 		}
 
@@ -69,7 +69,7 @@ class Tree extends React.Component {
 
 		if (typeof this.props.onUpdate === 'function') {
 			this.props.onUpdate({
-				node: this.internalState.targetNode ? clone(this.internalState.targetNode) : null,
+				node: this.internalState.targetNode ? this.internalState.targetNode : null,
 				zoom: this.state.d3.scale,
 				translate: this.state.d3.translate,
 			});
@@ -113,7 +113,7 @@ class Tree extends React.Component {
 				if (matches[0] && matches[0].currentUser) {
 					const parentNode = g.selectAll('.parentNodes')[0];
 					const parentLinks = g.selectAll('.parentLinks')[0];
-					console.log(parentNode[0].childNodes, parentLinks[0].childNodes);
+
 					if (parentNode[0].childNodes && parentLinks[0].childNodes) {
 						parentNode[0].childNodes.forEach((el) => {
 							if (el && el.querySelector('.oc-node')) {
@@ -331,12 +331,13 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleNodeToggle = (nodeId, evt) => {
-		const data = clone(this.state.data);
+		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
 		// Persist the SyntheticEvent for downstream handling by users.
-		evt.persist();
-
+		// evt.persist();
+		this.setState({ isTransitioning: false });
+		this.props.getChildOrParent(targetNode, 'children');
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
 				Tree.expandNode(targetNode);
@@ -345,12 +346,10 @@ class Tree extends React.Component {
 				Tree.collapseNode(targetNode);
 			}
 			// Lock node toggling while transition takes place
-			this.setState({ data, isTransitioning: true }, () => this.handleOnClickCb(targetNode, evt));
+			this.setState({ data, isTransitioning: false }, () => this.handleOnClickCb(targetNode, evt));
 			// Await transitionDuration + 10 ms before unlocking node toggling again
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
-		} else {
-			this.handleOnClickCb(targetNode, evt);
 		}
 	};
 
@@ -584,7 +583,7 @@ class Tree extends React.Component {
 			allowForeignObjects,
 			styles,
 		} = this.props;
-		console.log(nodes);
+
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (

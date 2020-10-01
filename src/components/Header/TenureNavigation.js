@@ -139,12 +139,14 @@ export default function TenureNavigation(props) {
 			const currentDetail = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
 			if (currentDetail) {
 				const { organisationCycleId, endDate, startDate } = currentDetail;
-				localStorage.setItem('year', year);
-				localStorage.setItem('cycleId', organisationCycleId);
-				localStorage.setItem('currentCycleId', organisationCycleId);
-				localStorage.setItem('cycleEndDate', endDate);
-				localStorage.setItem('cycleStartDate', startDate);
-				localStorage.setItem('cycleDuration', data.cycleDuration);
+				if (!getLocalStorageItem('navigationId')) {
+					localStorage.setItem('year', year);
+					localStorage.setItem('cycleId', organisationCycleId);
+					localStorage.setItem('currentCycleId', organisationCycleId);
+					localStorage.setItem('cycleEndDate', endDate);
+					localStorage.setItem('cycleStartDate', startDate);
+					localStorage.setItem('cycleDuration', data.cycleDuration);
+				}
 			}
 		}
 	};
@@ -225,36 +227,40 @@ export default function TenureNavigation(props) {
 						<div className='tenure-list'>
 							{organizationCycle &&
 								organizationCycle.cycleDetails &&
-								organizationCycle.cycleDetails.map((keys, idx) => {
-									return (
-										<ExpansionPanel
-											key={`navigation-${idx}`}
-											expanded={expanded === keys}
-											onChange={handleChange(keys)}
-										>
-											<ExpansionPanelSummary
-												expandIcon={<RightArrowIcon />}
-												aria-controls='panel1a-content'
-												id='panel1a-header'
+								organizationCycle.cycleDetails
+									.map((keys, idx) => {
+										return (
+											<ExpansionPanel
+												key={`navigation-${idx}`}
+												expanded={expanded === keys}
+												onChange={handleChange(keys)}
 											>
-												<Typography>Year {keys.year}</Typography>
-											</ExpansionPanelSummary>
-											<ExpansionPanelDetails>
-												<List component='nav' aria-label='tenure list'>
-													{keys.quarterDetails &&
-														keys.quarterDetails.map((quarter, qid) => (
-															<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
-																<ListItemText
-																	primary={`${quarter.symbol} ${keys.year}`}
-																	onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
-																/>
-															</ListItem>
-														)).reverse()}
-												</List>
-											</ExpansionPanelDetails>
-										</ExpansionPanel>
-									);
-								}).reverse()}
+												<ExpansionPanelSummary
+													expandIcon={<RightArrowIcon />}
+													aria-controls='panel1a-content'
+													id='panel1a-header'
+												>
+													<Typography>Year {keys.year}</Typography>
+												</ExpansionPanelSummary>
+												<ExpansionPanelDetails>
+													<List component='nav' aria-label='tenure list'>
+														{keys.quarterDetails &&
+															keys.quarterDetails
+																.map((quarter, qid) => (
+																	<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+																		<ListItemText
+																			primary={`${quarter.symbol} ${keys.year}`}
+																			onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
+																		/>
+																	</ListItem>
+																))
+																.reverse()}
+													</List>
+												</ExpansionPanelDetails>
+											</ExpansionPanel>
+										);
+									})
+									.reverse()}
 						</div>
 					</Drawer>
 				</div>

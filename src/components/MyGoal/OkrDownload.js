@@ -13,7 +13,7 @@ export default function OkrDownload(props) {
 	const [loader, setLoader] = useState(false);
 	const { userDetail, cycleId, currentYear } = props;
 
-	console.log('okrDetail', okrDetail);
+	//console.log('okrDetail', okrDetail);
 
 	useEffect(() => {
 		return () => {

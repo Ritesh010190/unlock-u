@@ -69,8 +69,6 @@ const MyNode = ({
 		}
 	}
 
-	console.log(currentUserObjective, currentUser);
-
 	return (
 		<div className='align-chart-container'>
 			<Card className={type === 'kr' ? 'kr-list alignment-node-card' : 'alignment-node-card'}>

@@ -212,7 +212,7 @@ export default function AlignmentMap(props) {
 		});
 	};
 
-	const updateAlignmentList = (arr, current, child, type) => {
+	const updateAlignmentList = (arr) => {
 		const list = arr.map((item) => {
 			if (item.employeeId === userDetail.employeeId) {
 				item.isCurrent = true;
@@ -234,6 +234,7 @@ export default function AlignmentMap(props) {
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
+		console.log(item, type);
 		setChecked({ isOpen: false, nodeData: {} });
 		removeLocalStorageItem('originalData');
 		if (!isExpand) {
@@ -480,6 +481,7 @@ export default function AlignmentMap(props) {
 	const handleDialogClose = () => {
 		setOpenDialog(false);
 	};
+	//console.log(data, '---------');
 	/*==========================*/
 	return (
 		<Fragment>
@@ -564,6 +566,15 @@ export default function AlignmentMap(props) {
 							}}
 							transitionDuration={700}
 							initialDepth={1}
+							getChildOrParent={getChildOrParent}
+							alignResult={alignResult}
+							resetFeedback={props.resetFeedback}
+							handleDeleteObjective={handleDeleteObjective}
+							openAddKeyResult={openAddKeyResult}
+							handleChange={handleChange}
+							checked={checked}
+							updateObjectiveSlider={updateObjectiveSlider}
+							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
 							{...props}
 						/>
 						{/** <Chart
