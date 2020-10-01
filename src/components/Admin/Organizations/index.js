@@ -132,7 +132,7 @@ export default function Organizations(props) {
 						separation={{ siblings: 1.1, nonSiblings: 1.1 }}
 						styles={{
 							links: {
-								stroke: '#39A3FA',
+								stroke: '',
 								strokeWidth: 2,
 							},
 						}}

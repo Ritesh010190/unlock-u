@@ -1,8 +1,7 @@
 import React from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
-import { KebabIcon } from '../../../config/svg/GlobalSvg';
+import { KebabIcon, OrganizationIcon } from '../../../config/svg/D3ChartSvg';
 import { DeleteIcon } from '../../../config/svg/AdminSvg';
-import { OrganizationIcon } from '../../../config/svg/OrganizationSvg';
 import { getUserName } from '../../../config/utils';
 
 const OrganizationChart = (props) => {
