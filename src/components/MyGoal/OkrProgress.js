@@ -5,21 +5,15 @@ import { getOkrProgressDetails } from '../../config/utils';
 export default function OkrProgress(props) {
 	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser } = props;
 
-	const [sliderValue, setSliderValue] = useState(0);
-	const [dueDateValue, setDueDateValue] = useState(0);
-	const handleSliderChange = (event, newValue, okr, id) => {
-		setSliderValue(newValue);
-		setDueDateValue(okr.dueDate);
-		_handleSliderChange(event, newValue, okr, id);
-	};
-	const { getPercent, color, okrProgress } = getOkrProgressDetails({value: sliderValue, dueDate: dueDateValue});
+	const [sliderValue, setSliderValue] = useState(props.value);
+	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
 
 	let goalKey = id;
 	if (props.type === 'kr' && !id) {
 		goalKey = props.goalKeyId;
 	}
 
-	const _handleSliderChange = (event, newValue, okr, id) => {
+	const handleSliderChange = (event, newValue, okr, id) => {
 		updateObjectiveSlider(okr, id, newValue, okrProgress);
 
 		if (listOkrStatusResult) {
@@ -58,7 +52,8 @@ export default function OkrProgress(props) {
 				/>
 			) : (
 					<Slider
-						value={typeof getPercent === 'number' ? getPercent : 0}
+						value={typeof sliderValue === 'number' ? sliderValue : 0}
+						onChange={(e, value) => setSliderValue(value)}
 						onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, goalKey)}
 						valueLabelDisplay='off'
 						aria-label='Progress Slider'
