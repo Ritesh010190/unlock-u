@@ -176,7 +176,13 @@ export const AddRole = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={true}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>

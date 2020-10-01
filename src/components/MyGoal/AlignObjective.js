@@ -57,7 +57,9 @@ export const AlignObjective = (props) => {
 				setGoalList(goalListUpdated);
 			}
 		}
-		setTimeout(() => { setLoader(false); }, 2000);
+		setTimeout(() => {
+			setLoader(false);
+		}, 2000);
 	}, [props.listAlignOkrSuccess]);
 
 	const handleLinkChange = (event) => {
@@ -145,7 +147,13 @@ export const AlignObjective = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={true}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -334,12 +342,10 @@ export const AlignObjective = (props) => {
 												<img alt={'No Record Found'} src={noFound} />
 											</div>
 										</Fragment>
+									) : loader ? (
+										<LoadSkeleton />
 									) : (
-										loader ? (
-											<LoadSkeleton />
-										) : (
-											<Typography></Typography>
-										)	
+										<Typography></Typography>
 									)}
 
 									{goalList && goalList.length > 0 && !loader && (
