@@ -41,9 +41,9 @@ export default function OrgHeader(props) {
 							inputProps={{ 'aria-label': 'search' }}
 						/>
 					</div>
-					<Button className='download-btn' color='primary'>
+					{/* <Button className='download-btn' color='primary'>
 						<DownloadIcon />
-					</Button>
+					</Button> */}
 					<Button className='add-btn' color='primary' onClick={() => props.openDrawer('addOrg', 'Create Organization')}>
 						<AddIconWhite />
 					</Button>

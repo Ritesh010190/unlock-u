@@ -13,7 +13,7 @@ import {
 } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import { getQuarterStartEnd, getMonthDate, isModulePermission } from '../../config/utils';
-import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import '../../styles/mygoal.scss';
 import Feedback from '../Feedback';
 import { useSnackbar } from 'notistack';
@@ -101,6 +101,11 @@ export default function MyGoal(props) {
 				autoHideDuration: 3000,
 			});
 		}
+		return () => {
+			try {
+				resetFeedback();
+			} catch (err) {}
+		};
 	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
@@ -153,7 +158,6 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
-			setLoader(false);
 			if (props.listOkrResult) {
 				if (getLocalStorageItem('maxGoalObjectiveId')) {
 					setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
@@ -176,7 +180,6 @@ export default function MyGoal(props) {
 				}
 			}
 		} else if (props.listOkrSuccess === 'error') {
-			setLoader(false);
 			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
 				variant: 'error',
 				autoHideDuration: 3000,
@@ -194,18 +197,14 @@ export default function MyGoal(props) {
 	}, [props.listOkrStatusSuccess]);
 
 	/** fetch Okr */
-	const [loader, setLoader] = useState(false);
 	const fetchOkr = (isLoader) => {
 		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
-			setLoader(true);
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getObjectiveList(data);
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
-			setLoader(true);
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
 		} else if (isDashboard && cycleId !== 0) {
-			setLoader(true);
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
 		}
@@ -280,13 +279,13 @@ export default function MyGoal(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		if (e) {
+		if (typeof e === 'object') {
 			e.preventDefault();
 			e.stopPropagation();
 		}
 		setTimeout(() => {
 			setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
-		}, 2000);
+		}, 500);
 	};
 
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
@@ -603,6 +602,7 @@ export default function MyGoal(props) {
 			{props.listOkrResult &&
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
+				myGoalList && myGoalList.length > 0 &&
 				!isDashboard && (
 					<div className='okr-listing-top'>
 						<div className='okr-listing-head'>
@@ -802,7 +802,7 @@ export default function MyGoal(props) {
 								</div>
 							))
 						) : (
-							<NoDataFound loader={loader} />
+							<NoDataFound loader={false} />
 						)}
 					</div>
 				) : props.listOkrSuccess === 'success' ? (

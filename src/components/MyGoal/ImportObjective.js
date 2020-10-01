@@ -179,7 +179,13 @@ export const ImportObjective = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={true}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -337,7 +343,6 @@ export const ImportObjective = (props) => {
 										</div>
 									) : listAlignOkrSuccess && goalList.length === 0 ? (
 										<Fragment>
-											<LoadSkeleton />
 											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}

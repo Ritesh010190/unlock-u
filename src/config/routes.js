@@ -55,10 +55,12 @@ export default function AppRoutes(props) {
 							: `${url}-wrapper user-wrapper wrapper`
 					}
 				>
-					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
-					<main role='main' className='main-wrapper'>
-						{props.children}
-					</main>
+					<div className='building-img'>
+						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
+						<main role='main' className='main-wrapper'>
+							{props.children}
+						</main>
+					</div>
 				</div>
 			</Fragment>
 		);

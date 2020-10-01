@@ -96,8 +96,7 @@ export const AddRole = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.roleName === ''
-			|| formData.assignUsers.length === 0) {
+		if (formData.roleName === '') {
 			return false;
 		}
 		return true;
@@ -158,17 +157,16 @@ export const AddRole = (props) => {
 
 	const checkForUpdate = () => {
 		const { roleName, roleDescription, status, assignUsers, selectedUser } = staticData;
-		if (roleName !== formData.roleName
-			|| roleDescription !== formData.roleDescription
-			|| status !== formData.status
-			|| (assignUsers &&
+		if (
+			roleName !== formData.roleName ||
+			roleDescription !== formData.roleDescription ||
+			status !== formData.status ||
+			(assignUsers &&
 				formData.assignUsers &&
-				(assignUsers.length > formData.assignUsers.length 
-					|| assignUsers.length < formData.assignUsers.length))
-			|| (selectedUser &&
+				(assignUsers.length > formData.assignUsers.length || assignUsers.length < formData.assignUsers.length)) ||
+			(selectedUser &&
 				formData.selectedUser &&
-				(selectedUser.length > formData.selectedUser.length 
-					|| selectedUser.length < formData.selectedUser.length))
+				(selectedUser.length > formData.selectedUser.length || selectedUser.length < formData.selectedUser.length))
 		) {
 			return false;
 		}
@@ -178,7 +176,13 @@ export const AddRole = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={true}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>

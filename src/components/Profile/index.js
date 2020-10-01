@@ -57,7 +57,13 @@ export default function Profile(props) {
 
 	return (
 		<Fragment>
-			<Drawer open={open} anchor='right' className='okr-drawer'>
+			<Drawer
+				open={open}
+				anchor='right'
+				className='okr-drawer'
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={() => handleDrawerConfirmation()}>
 					<RightArrowIcon />
 				</IconButton>

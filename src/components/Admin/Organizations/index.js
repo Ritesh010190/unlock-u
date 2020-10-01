@@ -108,7 +108,7 @@ export default function Organizations(props) {
 
 	return (
 		<Fragment>
-			{orgData && orgData.length > 0 ? (
+			{(orgData && orgData.length > 0) || isSearch ? (
 				<div
 					style={{
 						width: '100%',

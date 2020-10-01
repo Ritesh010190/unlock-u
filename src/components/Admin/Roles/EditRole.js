@@ -168,14 +168,14 @@ export const EditRole = (props) => {
 
 	const checkForUpdate = () => {
 		const { roleName, roleDescription, status, assignUsers, selectedUser } = roleData;
-		if (roleName !== formData.roleName
-			|| roleDescription !== formData.roleDescription
-			|| status !== formData.status
-			|| ( assignUsers &&
+		if (
+			roleName !== formData.roleName ||
+			roleDescription !== formData.roleDescription ||
+			status !== formData.status ||
+			(assignUsers &&
 				formData.assignUsers &&
-				(assignUsers.length > formData.assignUsers.length 
-					|| assignUsers.length < formData.assignUsers.length)) 
-			|| (selectedUser &&
+				(assignUsers.length > formData.assignUsers.length || assignUsers.length < formData.assignUsers.length)) ||
+			(selectedUser &&
 				formData.selectedUser &&
 				(selectedUser.length > formData.selectedUser.length || selectedUser.length < formData.selectedUser.length))
 		) {
@@ -187,7 +187,13 @@ export const EditRole = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={true}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
