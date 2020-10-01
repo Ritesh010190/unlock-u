@@ -1,17 +1,25 @@
-import React, { Fragment } from 'react';
+import React, { useState } from 'react';
 import { Slider, Typography } from '@material-ui/core';
 import { getOkrProgressDetails } from '../../config/utils';
 
 export default function OkrProgress(props) {
 	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser } = props;
-	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
+
+	const [sliderValue, setSliderValue] = useState(0);
+	const [dueDateValue, setDueDateValue] = useState(0);
+	const handleSliderChange = (event, newValue, okr, id) => {
+		setSliderValue(newValue);
+		setDueDateValue(okr.dueDate);
+		_handleSliderChange(event, newValue, okr, id);
+	};
+	const { getPercent, color, okrProgress } = getOkrProgressDetails({value: sliderValue, dueDate: dueDateValue});
 
 	let goalKey = id;
 	if (props.type === 'kr' && !id) {
 		goalKey = props.goalKeyId;
 	}
 
-	const handleSliderChange = (event, newValue, okr, id) => {
+	const _handleSliderChange = (event, newValue, okr, id) => {
 		updateObjectiveSlider(okr, id, newValue, okrProgress);
 
 		if (listOkrStatusResult) {
