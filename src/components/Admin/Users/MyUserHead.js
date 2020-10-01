@@ -95,7 +95,7 @@ export default function MyUserHead(props) {
 		filename = 'UserList',
 		fields = {
 			firstName: 'First Name',
-			LastName: 'Last Name',
+			lastName: 'Last Name',
 			emailId: 'Email Id',
 			roleName: 'Role Name',
 			organisationName: 'Organisation Name',
@@ -228,7 +228,7 @@ export default function MyUserHead(props) {
 							/>
 						</div>
 
-						{userList && userList.length > 0 && (
+						{/* {userList && userList.length > 0 && (
 							<JsonToExcel
 								data={userList}
 								className={className}
@@ -237,7 +237,7 @@ export default function MyUserHead(props) {
 								style={style}
 								text={text}
 							/>
-						)}
+						)} */}
 						{organizationList && organizationList.length > 0 && roleList && roleList.length > 0 && (
 							<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createUser')}>
 								<AddIconSvg />

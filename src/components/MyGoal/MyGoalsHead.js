@@ -20,6 +20,8 @@ import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
 import { getFullName, isModulePermission, isCurrentCycle } from '../../config/utils';
 import AlignmentHead from '../AlignmentMap/AlignmentHead';
+import { getQuarterStartEnd } from '../../config/utils';
+import OkrDownload from './OkrDownload';
 
 const OkrItemLists = (props) => {
 	return (
@@ -98,6 +100,10 @@ export default function MyGoalHead(props) {
 		createObjective: false,
 		importObjective: false,
 	});
+
+	let { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
 		if (openKeyResult.open) {
@@ -214,7 +220,11 @@ export default function MyGoalHead(props) {
 					<div className='global-head-action'>
 						{listOkrResult && (
 							<Button className='download-btn' color='primary'>
-								<DownloadIcon />
+								<OkrDownload {...props} 
+									cycleId={cycleId} 
+									currentYear={selectedYear} 
+									data={listOkrResult} 
+									userDetail={userDetail} />
 							</Button>
 						)}
 						{listOkrResult && listOkrResult.isLocked && (

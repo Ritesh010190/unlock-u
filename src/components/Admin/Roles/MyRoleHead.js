@@ -58,7 +58,7 @@ export default function MyRoleHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						{roleList && roleList.length > 0 && (
+						{/* {roleList && roleList.length > 0 && (
 							<JsonToExcel
 								data={roleList}
 								className={className}
@@ -67,7 +67,7 @@ export default function MyRoleHead(props) {
 								style={style}
 								text={text}
 							/>
-						)}
+						)} */}
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
 							<AddIconSvg />
 						</Button>
