@@ -33,6 +33,12 @@ export default function Organizations(props) {
 	}, [history.location]);
 
 	useEffect(() => {
+		if (callApi) {
+			fetchOrganization();
+		}
+	}, [callApi]);
+
+	useEffect(() => {
 		if (orgData && orgData.length > 0) {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
@@ -44,13 +50,13 @@ export default function Organizations(props) {
 
 	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
+		setIsSearch(true);
 		if (text === '') {
-			setIsSearch(false);
 			fetchOrganization();
 		} else {
 			const dataToSearch = listOrgResult ? listOrgResult : [];
 			const result = find(dataToSearch, text);
-			setIsSearch(true);
+
 			if (result.length === 0) {
 				setDataFound(true);
 			}
@@ -64,6 +70,7 @@ export default function Organizations(props) {
 			.then((response) => {
 				if (response.status === 200) {
 					showLoader(false);
+					props.callAPI(false);
 					if (response.data && response.data.entityList) {
 						setOrganizationList(response.data.entityList);
 						const data = [...response.data.entityList];
@@ -132,12 +139,11 @@ export default function Organizations(props) {
 						separation={{ siblings: 1.1, nonSiblings: 1.1 }}
 						styles={{
 							links: {
-								stroke: '#39A3FA',
+								stroke: '',
 								strokeWidth: 2,
 							},
 						}}
 						enqueueSnackbar={enqueueSnackbar}
-						transitionDuration={700}
 						deleteOrganization={props.deleteOrganization}
 						fetchOrganization={fetchOrganization}
 						organizationList={organizationList}

@@ -37,13 +37,15 @@ class Tree extends React.Component {
 			...this.state,
 			drawerProps: { createType: type, header, currentItem },
 		});
+		this.props.callAPI(false);
 	};
 
 	closeDrawer = () => {
 		this.setState({
 			...this.state,
-			drawerProps: { createType: '', header: '', callApi: true },
+			drawerProps: { createType: '', header: '' },
 		});
+		this.props.fetchOrganization();
 	};
 
 	handleToggle = (event, targetVal, currentItem) => {
