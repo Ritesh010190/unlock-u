@@ -563,9 +563,15 @@ body {
 	padding-bottom: 3em;
 	overflow: hidden;
 	background-color: #eef5ff;
-	background-image: url(../images/admin-wrapper-bg.svg);
-	background-position: center 10em;
-	background-repeat: no-repeat;
+	&.user-wrapper {
+		background-image: url(../images/userpage-bg.svg);
+		background-repeat: no-repeat;
+	}
+	.building-img {
+		background-image: url(../images/admin-wrapper-bg.svg);
+		background-position: center 5em;
+		background-repeat: no-repeat;
+	}
 }
 
 .main-wrapper {
