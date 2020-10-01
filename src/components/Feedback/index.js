@@ -327,7 +327,13 @@ export default function Feedback(props) {
 				/>
 			)}
 
-			<Drawer className='okr-drawer' anchor='right' open={openAskFeedback}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={openAskFeedback}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -341,7 +347,13 @@ export default function Feedback(props) {
 					setFormDataUpdated={setFormDataUpdated}
 				/>
 			</Drawer>
-			<Drawer className='okr-drawer' anchor='right' open={openGiveFeedback}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={openGiveFeedback}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -357,7 +369,13 @@ export default function Feedback(props) {
 					setFormDataUpdated={setFormDataUpdated}
 				/>
 			</Drawer>
-			<Drawer className='okr-drawer' anchor='right' open={openRequestOneOnOne}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={openRequestOneOnOne}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -372,7 +390,13 @@ export default function Feedback(props) {
 					setFormDataUpdated={setFormDataUpdated}
 				/>
 			</Drawer>
-			<Drawer className='okr-drawer' anchor='right' open={openViewFeedback}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={openViewFeedback}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
