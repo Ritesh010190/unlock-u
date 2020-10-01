@@ -33,8 +33,8 @@ export default function OkrDownload(props) {
 	return (
 		<Fragment>
 			{loader && <LinearLoader />}
-			<Fragment>
-				<Button className='import-btn downloadpdf-btn' onClick={() => downloadPdf()}>
+			{/* <Fragment>
+				<Button className='download-btn' onClick={() => downloadPdf()}>
 					<DownloadIcon />
 				</Button>
 				{show && (
@@ -43,12 +43,12 @@ export default function OkrDownload(props) {
 						fileName={userDetail && `${userDetail.firstName}_${userDetail.lastName}_Q${cycleId}_${currentYear}.pdf`}
 						className='hidden'
 					>
-						<Button className='import-btn downloadpdf-btn' ref={textInput}>
+						<Button className='download-btn' ref={textInput}>
 							<DownloadIcon />
 						</Button>
 					</PDFDownloadLink>
 				)}
-			</Fragment>
+			</Fragment> */}
 		</Fragment>
 	);
 }
