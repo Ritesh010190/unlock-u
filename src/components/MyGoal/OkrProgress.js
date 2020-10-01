@@ -1,25 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, Fragment } from 'react';
 import { Slider, Typography } from '@material-ui/core';
 import { getOkrProgressDetails } from '../../config/utils';
 
 export default function OkrProgress(props) {
 	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser } = props;
 
-	const [sliderValue, setSliderValue] = useState(0);
-	const [dueDateValue, setDueDateValue] = useState(0);
-	const handleSliderChange = (event, newValue, okr, id) => {
-		setSliderValue(newValue);
-		setDueDateValue(okr.dueDate);
-		_handleSliderChange(event, newValue, okr, id);
-	};
-	const { getPercent, color, okrProgress } = getOkrProgressDetails({value: sliderValue, dueDate: dueDateValue});
+	const [sliderValue, setSliderValue] = useState(props.value);
+	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
 
 	let goalKey = id;
 	if (props.type === 'kr' && !id) {
 		goalKey = props.goalKeyId;
 	}
 
-	const _handleSliderChange = (event, newValue, okr, id) => {
+	const handleSliderChange = (event, newValue, okr, id) => {
 		updateObjectiveSlider(okr, id, newValue, okrProgress);
 
 		if (listOkrStatusResult) {
@@ -45,20 +39,25 @@ export default function OkrProgress(props) {
 
 	return (
 		<div className="okr-progress">
-			<Typography>{getPercent}%</Typography>
 			{props.type === 'okr' ? (
-				<Slider
-					value={typeof getPercent === 'number' ? getPercent : 0}
-					valueLabelDisplay='off'
-					aria-label='Progress Slider'
-					marks={false}
-					step={10}
-					disabled
-					style={{ color }}
-				/>
-			) : (
+				<Fragment>
+					<Typography>{getPercent}%</Typography>
 					<Slider
 						value={typeof getPercent === 'number' ? getPercent : 0}
+						valueLabelDisplay='off'
+						aria-label='Progress Slider'
+						marks={false}
+						step={10}
+						disabled
+						style={{ color }}
+					/>
+				</Fragment>
+			) : (
+				<Fragment>
+					<Typography>{sliderValue}%</Typography>
+					<Slider
+						value={typeof sliderValue === 'number' ? sliderValue : 0}
+						onChange={(e, value) => setSliderValue(value)}
 						onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, goalKey)}
 						valueLabelDisplay='off'
 						aria-label='Progress Slider'
@@ -67,6 +66,7 @@ export default function OkrProgress(props) {
 						style={{ color }}
 						disabled={currentUser ? true : false}
 					/>
+				</Fragment>
 				)}
 			{/* <Typography variant="body2">{okrProgress}</Typography> */}
 		</div>
