@@ -33,7 +33,7 @@ export default function OkrDownload(props) {
 	return (
 		<Fragment>
 			{loader && <LinearLoader />}
-			<Fragment>
+			{/* <Fragment>
 				<Button className='download-btn' onClick={() => downloadPdf()}>
 					<DownloadIcon />
 				</Button>
@@ -48,7 +48,7 @@ export default function OkrDownload(props) {
 						</Button>
 					</PDFDownloadLink>
 				)}
-			</Fragment>
+			</Fragment> */}
 		</Fragment>
 	);
 }
