@@ -12,7 +12,8 @@ import {
 	ListItem,
 	ListItemText,
 } from '@material-ui/core';
-import { LeftArrow, RightArrowIcon } from '../../config/svgnew/ArrowSvg';
+import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
+// import { LeftArrow, RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import { MY_GOAL, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
@@ -49,12 +50,12 @@ const TenureStepper = (props) => {
 				activeStep={activeStep}
 				nextButton={
 					<Button className='tenure-next' size='small' onClick={handleNext} disabled={activeStep === maxSteps - 1}>
-						{theme.direction === 'rtl' ? <LeftArrow /> : <RightArrowIcon />}
+						{theme.direction === 'rtl' ? <LeftArrowIcon /> : <RightArrowIcon />}
 					</Button>
 				}
 				backButton={
 					<Button className='tenure-previous' size='small' onClick={handleBack} disabled={activeStep === 0}>
-						{theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrow />}
+						{theme.direction === 'rtl' ? <RightArrowIcon /> : <LeftArrowIcon />}
 					</Button>
 				}
 			/>

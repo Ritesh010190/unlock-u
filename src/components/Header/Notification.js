@@ -14,7 +14,6 @@ import {
 	ListItem,
 	Avatar,
 } from '@material-ui/core';
-// import { DeleteIcon } from '../../config/svg/NotificationSvg';
 import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
 import { DeleteIcon } from '../../config/svgnew/CommonSvg';
 import { NotificationIcon } from '../../config/svgnew/HeaderActionSvg';

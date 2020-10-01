@@ -16,7 +16,7 @@ import {
 	TableHead,
 	TableCell,
 } from '@material-ui/core';
-import { SortIcon } from '../../../config/svg/MyGoalSvg';
+import { SortIcon } from '../../../config/svgnew/CommonSvg';
 import MoreMenu from '../../../images/kebab-icon.svg';
 import AlertDialog from '../../Common/Dialog';
 

@@ -1368,3 +1368,30 @@ body {
 		}
 	}
 }
+
+.notification-delete {
+	svg {
+		path {
+			fill: #ffffff;
+		}
+	}
+}
+#panel1a-header {
+	svg {
+		width: 10px;
+		height: 10px;
+	}
+}
+
+.global-head-action {
+	button {
+		margin-left: 0;
+	}
+	.download-btn {
+		margin-right: 0.75em;
+		margin-left: 0;
+	}
+	.search-btn {
+		margin-right: 0.75em;
+	}
+}

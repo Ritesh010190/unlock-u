@@ -13,7 +13,6 @@ import {
 } from '@material-ui/core';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-// import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
 import { useSnackbar } from 'notistack';
 

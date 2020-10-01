@@ -4,7 +4,6 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-// import { DeleteIconWhite } from '../../config/svg/UserSvg';
 import { DeleteIcon } from '../../config/svgnew/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 
