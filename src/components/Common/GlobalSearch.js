@@ -193,6 +193,9 @@ const GlobalSearch = (props) => {
 	};
 
 	const changeRoute = (e, type, option) => {
+		if(module !== 'global') {
+			return false;
+		}
 		e.preventDefault();
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
