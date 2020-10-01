@@ -11,6 +11,7 @@ import Node from '../Node';
 import Link from '../Link';
 import './style.css';
 import PeopleView from '../../People/PeopleView';
+import PeopleMenu from '../../People/PeopleMenu';
 
 class Tree extends React.Component {
 	state = {
@@ -22,12 +23,33 @@ class Tree extends React.Component {
 		rd3tGClassName: `_${uuid()}`,
 		open: false,
 		anchorEl: null,
+		currentOrg: {},
 	};
 
 	internalState = {
 		initialRender: true,
 		targetNode: null,
 		isTransitioning: false,
+	};
+
+	handleToggle = (event, targetVal, currentItem) => {
+		event.preventDefault();
+		event.stopPropagation();
+		this.setState({
+			...this.state,
+			open: !this.state.open,
+			anchorEl: targetVal,
+			currentOrg: currentItem,
+		});
+	};
+
+	handleClose = (event) => {
+		this.setState({
+			...this.state,
+			open: false,
+			anchorEl: null,
+			currentOrg: {},
+		});
 	};
 
 	static getDerivedStateFromProps(nextProps, prevState) {
@@ -692,6 +714,15 @@ class Tree extends React.Component {
 						</NodeWrapper>
 					</svg>
 				</div>
+				{this.state.open && (
+					<PeopleMenu
+						open={this.state.open}
+						handleClose={this.handleClose}
+						anchorEl={this.state.anchorEl}
+						currentOrg={this.state.currentOrg}
+						{...this.props}
+					/>
+				)}
 			</Fragment>
 		);
 	}
