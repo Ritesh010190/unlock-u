@@ -10,6 +10,7 @@ import NodeWrapper from './NodeWrapper';
 import Node from '../Node';
 import Link from '../Link';
 import './style.css';
+import PeopleView from '../../People/PeopleView';
 
 class Tree extends React.Component {
 	state = {
@@ -619,7 +620,9 @@ class Tree extends React.Component {
 									<Node
 										key={nodeData.id}
 										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-										nodeLabelComponent={nodeLabelComponent}
+										nodeLabelComponent={{
+											render: <PeopleView className='edit-chart-wrapper' />,
+										}}
 										nodeSize={nodeSize}
 										orientation={orientation}
 										transitionDuration={transitionDuration}
@@ -663,7 +666,9 @@ class Tree extends React.Component {
 									<Node
 										key={nodeData.id}
 										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-										nodeLabelComponent={nodeLabelComponent}
+										nodeLabelComponent={{
+											render: <PeopleView className='edit-chart-wrapper' />,
+										}}
 										nodeSize={nodeSize}
 										orientation={orientation}
 										transitionDuration={transitionDuration}

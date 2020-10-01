@@ -85,9 +85,6 @@ export default function People(props) {
 								<PeopleTree
 									data={createData}
 									allowForeignObjects
-									nodeLabelComponent={{
-										render: <PeopleView className='edit-chart-wrapper' />,
-									}}
 									translate={translate}
 									orientation={'vertical'}
 									nodeSvgShape={{
