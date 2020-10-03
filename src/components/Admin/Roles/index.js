@@ -5,7 +5,6 @@ import _ from 'lodash';
 import { Typography } from '@material-ui/core';
 import MyRoleHead from './MyRoleHead';
 import RoleList from './RoleList';
-import '../../../styles/admin.scss';
 import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
 
 export default function Organization(props) {

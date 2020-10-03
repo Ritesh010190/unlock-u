@@ -3,6 +3,7 @@ import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActi
 import { KebabIcon, OrganizationIcon } from '../../../config/svg/D3ChartSvg';
 import { DeleteIcon } from '../../../config/svg/AdminSvg';
 import { getUserName } from '../../../config/utils';
+import  '../../../styles/customTree.scss';
 
 const OrganizationChart = (props) => {
 	const { className, nodeData, handleToggle, handleDeleteOrganization } = props;

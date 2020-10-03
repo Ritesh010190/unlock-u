@@ -6,6 +6,7 @@ import PeopleView from './PeopleView';
 // import Chart from '../Chart/People';
 import PeopleTree from '../ChartD3/PeopleTree';
 import '../../styles/people.scss';
+import '../../styles/customTree.scss';
 import { Typography } from '@material-ui/core';
 
 export default function People(props) {
