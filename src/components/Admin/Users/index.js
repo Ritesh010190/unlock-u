@@ -15,7 +15,6 @@ import MyUserHead from './MyUserHead';
 import { ReactComponent as UserImage } from '../../../images/my-user-bg.svg';
 import AlertDialog from '../../Common/Dialog';
 import { useSnackbar } from 'notistack';
-import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import '../../../styles/users.scss';
 import { EditIcon, LockIcon, UnLockIcon } from '../../../config/svg/UserSvg';
