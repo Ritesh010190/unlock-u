@@ -16,13 +16,15 @@ export default class ForeignObjectElement extends React.PureComponent {
 			chartType,
 		} = this.props;
 		//	console.log(nodeData);
-		const x = nodeSize.x / 2;
+		const x = chartType === 'people' ? nodeSize.x / 2 - 25 : nodeSize.x / 2 - 24;
 		const y =
 			chartType === 'alignment'
 				? nodeSize.y / 2 + 30
 				: nodeData.parentId === 0
-				? nodeSize.y / 2 + 50
-				: nodeSize.y / 2 - 15;
+				? nodeSize.y / 2 + 30
+				: chartType === 'people'
+				? nodeSize.y / 2 - 24
+				: nodeSize.y / 2 - 35;
 		const height =
 			chartType === 'alignment'
 				? nodeSize.y - BASE_MARGIN
@@ -39,7 +41,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 				{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) && (
 					<g
 						fill='none'
-						transform={`translate(${x - 25},${y - 15})`}
+						transform={`translate(${x},${y})`}
 						width={48}
 						height={48}
 						onClick={!nodeData.currentUser && handleOnClick}
