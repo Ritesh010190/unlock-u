@@ -689,7 +689,7 @@ class Tree extends React.Component {
 										key={nodeData.id}
 										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
 										nodeLabelComponent={{
-											render: <PeopleView className='edit-chart-wrapper' />,
+											render: <PeopleView />,
 										}}
 										nodeSize={nodeSize}
 										orientation={orientation}

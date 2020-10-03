@@ -6,7 +6,7 @@ import { getUserName, getFullName } from '../../config/utils';
 export default function PeopleView({ nodeData, handleToggle }) {
 	const item = nodeData;
 	return (
-		<Fragment>
+		<div className='edit-chart-wrapper'>
 			<div className='oc-node'>
 				{nodeData.currentUser ? (
 					<div
@@ -64,6 +64,6 @@ export default function PeopleView({ nodeData, handleToggle }) {
 					</Card>
 				)}
 			</div>
-		</Fragment>
+		</div>
 	);
 }
