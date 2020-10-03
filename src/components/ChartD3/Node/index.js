@@ -4,7 +4,7 @@ import { select } from 'd3';
 
 import SvgTextElement from './SvgTextElement';
 import ForeignObjectElement from './ForeignObjectElement';
-import './style.css';
+import './style.scss';
 
 export default class Node extends React.Component {
 	state = {
@@ -34,14 +34,15 @@ export default class Node extends React.Component {
 
 	setTransform(nodeData, orientation, shouldTranslateToOrigin = false) {
 		const { x, y, parent } = nodeData;
-		// const yWidth = y + 280;
+		const { type } = this.props;
+		const yWidth = type === 'topNode' ? y - 200 : y;
 		if (shouldTranslateToOrigin) {
 			const hasParent = typeof parent === 'object';
 			const originX = hasParent ? parent.x : 0;
 			const originY = hasParent ? parent.y : 0;
 			return orientation === 'horizontal' ? `translate(${originY},${originX})` : `translate(${originX},${originY})`;
 		}
-		return orientation === 'horizontal' ? `translate(${y},${x})` : `translate(${x},${y})`;
+		return orientation === 'horizontal' ? `translate(${y},${x})` : `translate(${x},${yWidth})`;
 	}
 
 	applyTransform(nodeData, transform, transitionDuration, opacity = 1, done = () => {}) {

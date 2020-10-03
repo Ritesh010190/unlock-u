@@ -41,6 +41,9 @@ export default class Link extends React.PureComponent {
 	}
 
 	drawDiagonalPath(d, orientation) {
+		const { type } = this.props;
+		console.log(type);
+		const typT = type === 'topLink' ? 100 : 0;
 		const sourceY = d.source.parentId === 0 ? this.props.nodeSize.y - 200 : this.props.nodeSize.y - this.props.linkSize;
 		var p0 = {
 				x: d.source.x + this.props.nodeSize.x / 2,
@@ -48,7 +51,7 @@ export default class Link extends React.PureComponent {
 			},
 			p3 = {
 				x: d.target.x + this.props.nodeSize.x / 2,
-				y: d.target.y, // -12, so the end arrows are just before the rect node
+				y: d.target.y - typT, // -12, so the end arrows are just before the rect node
 			},
 			m = (p0.y + p3.y) / 2,
 			p = [

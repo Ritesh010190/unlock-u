@@ -14,6 +14,7 @@
 
 .nodeNameBase {
   fill: #000;
+
   stroke: #000;
   stroke-width: 1;
 }
@@ -23,4 +24,10 @@
   stroke: #777;
   stroke-width: 1;
   font-size: smaller;
+}
+
+.parentNodes {
+.current-user-parent {
+  display: none;
+}
 }

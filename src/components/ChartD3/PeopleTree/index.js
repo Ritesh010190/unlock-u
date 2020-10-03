@@ -6,13 +6,13 @@ import clone from 'clone';
 import deepEqual from 'deep-equal';
 import { v4 as uuid } from 'uuid';
 
+import PeopleView from '../../People/PeopleView';
+import PeopleMenu from '../../People/PeopleMenu';
+
 import NodeWrapper from './NodeWrapper';
 import Node from '../Node';
 import Link from '../Link';
 import './style.css';
-import PeopleView from '../../People/PeopleView';
-import PeopleMenu from '../../People/PeopleMenu';
-
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
@@ -554,7 +554,7 @@ class Tree extends React.Component {
 
 		//if (depthFactor) {
 		nodesParent.forEach((node) => {
-			node.y = node.depth * (320 * -1.0);
+			node.y = node.depth * (150 * -1.0);
 		});
 		//}
 
@@ -620,52 +620,6 @@ class Tree extends React.Component {
 							className={rd3tGClassName + ' main-node'}
 							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
 						>
-							<g className='parentLinks'>
-								{linksParent.map((linkData) => (
-									<Link
-										key={uuid()}
-										orientation={orientation}
-										pathFunc={pathFunc}
-										linkData={linkData}
-										onClick={this.handleOnLinkClickCb}
-										onMouseOver={this.handleOnLinkMouseOverCb}
-										onMouseOut={this.handleOnLinkMouseOutCb}
-										transitionDuration={transitionDuration}
-										styles={styles.links}
-										nodeSize={nodeSize}
-										linkSize={250}
-									/>
-								))}
-							</g>
-							<g className='parentNodes'>
-								{nodesParent.map((nodeData) => (
-									<Node
-										key={nodeData.id}
-										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-										nodeLabelComponent={{
-											render: <PeopleView className='edit-chart-wrapper' />,
-										}}
-										nodeSize={nodeSize}
-										orientation={orientation}
-										transitionDuration={transitionDuration}
-										nodeData={nodeData}
-										name={nodeData.name}
-										attributes={nodeData.attributes}
-										onClick={this.handleNodeToggle}
-										onMouseOver={this.handleOnMouseOverCb}
-										onMouseOut={this.handleOnMouseOutCb}
-										textLayout={nodeData.textLayout || textLayout}
-										circleRadius={circleRadius}
-										subscriptions={subscriptions}
-										allowForeignObjects={allowForeignObjects}
-										styles={styles.nodes}
-										handleToggle={this.handleToggle}
-										handleDeleteOrganization={this.handleDeleteOrganization}
-										chartType='people'
-									/>
-								))}
-							</g>
-
 							<g className='links'>
 								{links.map((linkData) => (
 									<Link
@@ -680,6 +634,24 @@ class Tree extends React.Component {
 										styles={styles.links}
 										nodeSize={nodeSize}
 										linkSize={165}
+									/>
+								))}
+							</g>
+							<g className='parentLinks'>
+								{linksParent.map((linkData) => (
+									<Link
+										key={uuid()}
+										orientation={orientation}
+										pathFunc={pathFunc}
+										linkData={linkData}
+										onClick={this.handleOnLinkClickCb}
+										onMouseOver={this.handleOnLinkMouseOverCb}
+										onMouseOut={this.handleOnLinkMouseOutCb}
+										transitionDuration={transitionDuration}
+										styles={styles.links}
+										nodeSize={nodeSize}
+										linkSize={290}
+										type={'topLink'}
 									/>
 								))}
 							</g>
@@ -708,6 +680,35 @@ class Tree extends React.Component {
 										handleToggle={this.handleToggle}
 										handleDeleteOrganization={this.handleDeleteOrganization}
 										chartType='people'
+									/>
+								))}
+							</g>
+							<g className='parentNodes'>
+								{nodesParent.map((nodeData) => (
+									<Node
+										key={nodeData.id}
+										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
+										nodeLabelComponent={{
+											render: <PeopleView className='edit-chart-wrapper' />,
+										}}
+										nodeSize={nodeSize}
+										orientation={orientation}
+										transitionDuration={transitionDuration}
+										nodeData={nodeData}
+										name={nodeData.name}
+										attributes={nodeData.attributes}
+										onClick={this.handleNodeToggle}
+										onMouseOver={this.handleOnMouseOverCb}
+										onMouseOut={this.handleOnMouseOutCb}
+										textLayout={nodeData.textLayout || textLayout}
+										circleRadius={circleRadius}
+										subscriptions={subscriptions}
+										allowForeignObjects={allowForeignObjects}
+										styles={styles.nodes}
+										handleToggle={this.handleToggle}
+										handleDeleteOrganization={this.handleDeleteOrganization}
+										chartType='people'
+										type={'topNode'}
 									/>
 								))}
 							</g>
