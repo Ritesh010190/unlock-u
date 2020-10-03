@@ -1,18 +1,18 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState, Fragment, useRef } from 'react';
+import React, { useEffect, useState, Fragment } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd, scaleBasedOnWindow, findById, getUserName, getFullName } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import AlertDialog from '../Common/Dialog';
-import AlignmentTree from '../ChartD3/AlignmentTree';
+import Chart from '../Chart/Alignment/';
+import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
 import { CancelIcon } from '../../config/svg/MyGoalSvg';
-import MyNode from './Node';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -39,7 +39,6 @@ export default function AlignmentMap(props) {
 	if (currentUser) {
 		userDetail = currentUser;
 	}
-	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
 	const [data, setData] = useState([]);
 	let { currentYear } = getQuarterStartEnd();
@@ -48,7 +47,6 @@ export default function AlignmentMap(props) {
 	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
-	const treeRef = useRef();
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
@@ -205,14 +203,9 @@ export default function AlignmentMap(props) {
 			userDetail && userDetail.organisationId
 		}&year=${selectedYear}`;
 		getAlignmentList(data);
-		const dimensions = treeRef?.current?.getBoundingClientRect();
-		setTranslate({
-			x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-			y: -350,
-		});
 	};
 
-	const updateAlignmentList = (arr) => {
+	const updateAlignmentList = (arr, current, child, type) => {
 		const list = arr.map((item) => {
 			if (item.employeeId === userDetail.employeeId) {
 				item.isCurrent = true;
@@ -234,7 +227,6 @@ export default function AlignmentMap(props) {
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
-		console.log(item, type);
 		setChecked({ isOpen: false, nodeData: {} });
 		removeLocalStorageItem('originalData');
 		if (!isExpand) {
@@ -481,7 +473,6 @@ export default function AlignmentMap(props) {
 	const handleDialogClose = () => {
 		setOpenDialog(false);
 	};
-	//console.log(data, '---------');
 	/*==========================*/
 	return (
 		<Fragment>
@@ -544,40 +535,7 @@ export default function AlignmentMap(props) {
 								<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
 							)}
 						</div>
-						<AlignmentTree
-							ref={treeRef}
-							data={[{ name: 'parent', children: [...data] }]}
-							allowForeignObjects
-							nodeLabelComponent={{
-								render: <MyNode />,
-							}}
-							translate={translate}
-							orientation={'vertical'}
-							nodeSvgShape={{
-								shape: 'none',
-							}}
-							nodeSize={{ x: 320, y: 450 }}
-							separation={{ siblings: 1.1, nonSiblings: 1.1 }}
-							styles={{
-								links: {
-									stroke: '#39A3FA',
-									strokeWidth: 2,
-								},
-							}}
-							transitionDuration={700}
-							initialDepth={1}
-							getChildOrParent={getChildOrParent}
-							alignResult={alignResult}
-							resetFeedback={props.resetFeedback}
-							handleDeleteObjective={handleDeleteObjective}
-							openAddKeyResult={openAddKeyResult}
-							handleChange={handleChange}
-							checked={checked}
-							updateObjectiveSlider={updateObjectiveSlider}
-							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
-							{...props}
-						/>
-						{/** <Chart
+						<Chart
 							{...props}
 							isChildrenCollapsed={true}
 							datasource={data}
@@ -595,7 +553,7 @@ export default function AlignmentMap(props) {
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
-						/> **/}
+						/>
 					</Fragment>
 				) : (
 					dataFound && (
