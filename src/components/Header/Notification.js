@@ -256,7 +256,13 @@ export default function Notification(props) {
 					<NotificationIcon />
 				</Badge>
 			</IconButton>
-			<Drawer className='notification-drawer' anchor='right' open={openNotification}>
+			<Drawer
+				className='notification-drawer'
+				anchor='right'
+				open={openNotification}
+				onEscapeKeyDown={handleNotificationClose}
+				onBackdropClick={handleNotificationClose}
+			>
 				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />
 				</IconButton>

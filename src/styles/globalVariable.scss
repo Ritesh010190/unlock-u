@@ -1,5 +1,5 @@
 $color1: #39a3fa;
-$color1Light1: rgba(57,163,250,0.15);
+$color1Light1: rgba(57, 163, 250, 0.15);
 
 $color2: #a1abb9;
 $color2Light1: rgba(161, 171, 185, 0.5);
@@ -7,20 +7,20 @@ $color2Light2: rgba(161, 171, 185, 0.3);
 $color2Light3: rgba(161, 171, 185, 0.2);
 $color2Light4: rgba(161, 171, 185, 0.4);
 
-$color3: #626262;
+$color3: #292929;
 $color4: #ffe55a;
 $color5: #292929;
-$color6: #FF9E9E;
-$color7: #D049FF;
+$color6: #ff9e9e;
+$color7: #d049ff;
 $backgroundColor1: #ffffff;
 $backgroundColor2: #eef5ff;
-$backgroundColor3: #E1F1FE;
-$backgroundColor4: #FFE3E3;
-$backgroundColor5: #EEEEEE;
-$backgroundColor6: #FA0000;
-$backgroundColor7: #FF9401;
-$backgroundColor8: #60A917;
-$fontFamily: 'Roboto',sans-serif;
+$backgroundColor3: #e1f1fe;
+$backgroundColor4: #ffe3e3;
+$backgroundColor5: #eeeeee;
+$backgroundColor6: #fa0000;
+$backgroundColor7: #ff9401;
+$backgroundColor8: #60a917;
+$fontFamily: 'Roboto', sans-serif;
 $fontWeight: normal;
 $fullWidth: 100%;
 $headerHeight: 64px;
@@ -32,26 +32,26 @@ $textSize1: 14px;
 $textSize2: 12px;
 $textSize3: 16px;
 @mixin btn {
-    min-width: 7.5em;
-    height: 35px;
-    line-height: 35px;
-    text-transform: inherit;
+	min-width: 7.5em;
+	height: 35px;
+	line-height: 35px;
+	text-transform: inherit;
 }
 
 @mixin border-radius($radius) {
-    -webkit-border-radius: $radius;
-    -moz-border-radius: $radius;
-    border-radius: $radius;
+	-webkit-border-radius: $radius;
+	-moz-border-radius: $radius;
+	border-radius: $radius;
 }
 
 @mixin flex {
-    display: -webkit-flex;
-    display: flex;
+	display: -webkit-flex;
+	display: flex;
 }
 
 @mixin transition {
-    transition: all ease-in-out 0.25s;
-    -webkit-transition: all ease-in-out 0.25s;
-    -moz-transition: all ease-in-out 0.25s;
-    -o-transition: all ease-in-out 0.25s;
+	transition: all ease-in-out 0.25s;
+	-webkit-transition: all ease-in-out 0.25s;
+	-moz-transition: all ease-in-out 0.25s;
+	-o-transition: all ease-in-out 0.25s;
 }

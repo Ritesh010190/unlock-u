@@ -100,10 +100,17 @@
 			border-radius: 6px;
 			margin-bottom: 1em;
 			@include transition;
-			// &:hover {
-			// 	-webkit-filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
-			// 	filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
-			// }
+			cursor: pointer;
+			position: relative;
+			transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			z-index: 1;
+			&:hover {
+				box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
+				transform: scale(1.02);
+				z-index: 2;
+			}
 			&.okr-no-listing {
 				background-color: rgba(255, 255, 255, 0.3);
 			}
@@ -140,6 +147,7 @@
 					li {
 						&.okr-col1 {
 							padding-left: 6em;
+							padding-right: 3em;
 							background: none;
 							&::before {
 								content: '';
@@ -202,6 +210,7 @@
 .my-goal-actions {
 	max-width: 350px;
 	width: 100%;
+	z-index: 9;
 	.MuiPaper-root {
 		margin-top: 0.5em;
 		@include border-radius(6px);
@@ -229,7 +238,7 @@
 	z-index: 9990 !important;
 	.MuiDrawer-paper {
 		overflow: inherit;
-		width: 65%;
+		width: 60%;
 	}
 }
 .drawer-head {
@@ -370,6 +379,7 @@
 .okr-filter {
 	width: 260px;
 	margin-top: 0.5em;
+	z-index: 9;
 	.MuiPaper-elevation1 {
 		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
 		@include border-radius(6px);

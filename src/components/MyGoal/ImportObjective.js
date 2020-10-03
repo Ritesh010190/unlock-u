@@ -50,7 +50,7 @@ export const ImportObjective = (props) => {
 	const [importCycle, setImportCycle] = useState([]);
 	const [active, setActive] = useState(0);
 	const [loader, setLoader] = useState(false);
-
+	const currentCycleId = getLocalStorageItem('currentCycleId');
 	const getPreviousCycle = useCallback(() => {
 		const data = `organisationId=${organisationId}&currentCycleId=${cycleId}&cycleYear=${selectedYear}`;
 		getPreviousCycleDetails(data).then((response) => {
@@ -97,7 +97,7 @@ export const ImportObjective = (props) => {
 	};
 
 	const getPreviousYearData = ({ organizationCycleId, cycleYear }) => {
-		const data = `empId=${employeeId}&cycle=${organizationCycleId}&year=${cycleYear}`;
+		const data = `empId=${employeeId}&cycle=${organizationCycleId}&year=${cycleYear}&&currentCycleId=${currentCycleId}`;
 		props.getAlignObjective(data);
 	};
 
@@ -179,7 +179,13 @@ export const ImportObjective = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={true}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>

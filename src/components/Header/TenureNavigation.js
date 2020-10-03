@@ -139,12 +139,12 @@ export default function TenureNavigation(props) {
 			const currentDetail = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
 			if (currentDetail) {
 				const { organisationCycleId, endDate, startDate } = currentDetail;
-				localStorage.setItem('year', year);
-				localStorage.setItem('cycleId', organisationCycleId);
-				localStorage.setItem('currentCycleId', organisationCycleId);
-				localStorage.setItem('cycleEndDate', endDate);
-				localStorage.setItem('cycleStartDate', startDate);
-				localStorage.setItem('cycleDuration', data.cycleDuration);
+				if( !getLocalStorageItem('year')) { setLocalStorageItem('year', year); }
+				if( !getLocalStorageItem('cycleId')) { setLocalStorageItem('cycleId', organisationCycleId); }
+				if( !getLocalStorageItem('currentCycleId')) { setLocalStorageItem('currentCycleId', organisationCycleId); }
+				setLocalStorageItem('cycleEndDate', endDate);
+				setLocalStorageItem('cycleStartDate', startDate);
+				setLocalStorageItem('cycleDuration', data.cycleDuration);
 			}
 		}
 	};

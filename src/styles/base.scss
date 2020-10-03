@@ -10,7 +10,7 @@ $color2Light2: rgba(161, 171, 185, 0.3);
 $color2Light3: rgba(161, 171, 185, 0.2);
 $color2Light4: rgba(161, 171, 185, 0.4);
 
-$color3: #626262;
+$color3: #292929;
 $color4: #ffe55a;
 $color5: #292929;
 $color6: #ff9e9e;
@@ -167,7 +167,6 @@ body {
 	.MuiTypography-body2 {
 		font-size: $textSize2;
 		color: $color3;
-		font-weight: 300;
 	}
 	.MuiTypography-subtitle1 {
 		font-size: $textSize3;
@@ -564,9 +563,16 @@ body {
 	padding-bottom: 3em;
 	overflow: hidden;
 	background-color: #eef5ff;
-	background-image: url(../images/admin-wrapper-bg.svg);
-	background-position: center 10em;
-	background-repeat: no-repeat;
+	&.user-wrapper {
+		background-image: url(../images/userpage-bg.svg);
+		background-repeat: no-repeat;
+		background-size: cover;
+	}
+	.building-img {
+		background-image: url(../images/admin-wrapper-bg.svg);
+		background-position: center 5em;
+		background-repeat: no-repeat;
+	}
 }
 
 .main-wrapper {
@@ -711,7 +717,7 @@ body {
 	flex: 1;
 	.MuiTypography-h2 {
 		text-transform: capitalize;
-		padding-bottom: 0.75em;
+		padding-bottom: 0.5em;
 	}
 	.global-head-title {
 		@include flex;
@@ -749,7 +755,7 @@ body {
 		}
 	}
 	.global-head-link {
-		padding-top: 2em;
+		padding: 1em 0;
 		@include flex;
 		align-items: center;
 		a {

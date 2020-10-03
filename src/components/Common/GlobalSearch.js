@@ -193,6 +193,9 @@ const GlobalSearch = (props) => {
 	};
 
 	const changeRoute = (e, type, option) => {
+		if(module !== 'global') {
+			return false;
+		}
 		e.preventDefault();
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
@@ -246,7 +249,7 @@ const GlobalSearch = (props) => {
 						}
 						return (
 							<Fragment>
-								<div className='search-result'>
+								<div className='search-result' onClick={(e) => changeRoute(e, 2, option)}>
 									<div className='search-user-img'>
 										{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 									</div>
@@ -263,7 +266,7 @@ const GlobalSearch = (props) => {
 											<div className='search-action'>
 												{' '}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
-													{'Alignment'}
+													{'Goal Map'}
 												</Button>{' '}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
 													{'Goals'}
