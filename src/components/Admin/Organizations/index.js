@@ -139,7 +139,7 @@ export default function Organizations(props) {
 						separation={{ siblings: 1.1, nonSiblings: 1.1 }}
 						styles={{
 							links: {
-								stroke: '',
+								stroke: '#39A3FA',
 								strokeWidth: 2,
 							},
 						}}
@@ -152,6 +152,7 @@ export default function Organizations(props) {
 						fetchDesignation={fetchDesignation}
 						filterSearchValue={filterSearchValue}
 						{...props}
+						chartType='organization'
 					/>
 				</div>
 			) : (
