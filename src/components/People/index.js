@@ -1,13 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, Fragment, useRef, useState } from 'react';
+import { Typography } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import MainHead from './MainHead';
-import PeopleView from './PeopleView';
-// import Chart from '../Chart/People';
 import PeopleTree from '../ChartD3/PeopleTree';
 import '../../styles/people.scss';
 import '../../styles/customTree.scss';
-import { Typography } from '@material-ui/core';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
@@ -69,18 +67,12 @@ export default function People(props) {
 		};
 		return currentUser;
 	};
-	console.log(createData);
 	return (
 		<Fragment>
 			{!isLoading && (
 				<Fragment>
 					<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
 					<div className='people-map-area' ref={ref}>
-						{/* <div className='people-top-text'>
-						<Typography>
-							The people you are contributing to and all the people who are contributing to your Objectives
-						</Typography>
-					</div> */}
 						{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
 							<div className='people-map'>
 								<PeopleTree

@@ -35,11 +35,14 @@ class Tree extends React.Component {
 	handleToggle = (event, targetVal, currentItem) => {
 		event.preventDefault();
 		event.stopPropagation();
+		const currentItemData = clone(currentItem);
+		delete currentItemData['parent'];
 		this.setState({
 			...this.state,
 			open: !this.state.open,
 			anchorEl: targetVal,
-			currentOrg: currentItem,
+			currentOrg: currentItemData,
+			isTransitioning: false,
 		});
 	};
 
@@ -136,7 +139,6 @@ class Tree extends React.Component {
 				if (matches[0] && matches[0].currentUser) {
 					const parentNode = g.selectAll('.parentNodes')[0];
 					const parentLinks = g.selectAll('.parentLinks')[0];
-					console.log(parentNode[0].childNodes, parentLinks[0].childNodes);
 					if (parentNode[0].childNodes && parentLinks[0].childNodes) {
 						parentNode[0].childNodes.forEach((el) => {
 							if (el && el.querySelector('.oc-node')) {
@@ -607,7 +609,6 @@ class Tree extends React.Component {
 			allowForeignObjects,
 			styles,
 		} = this.props;
-		console.log(nodes);
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
@@ -720,7 +721,7 @@ class Tree extends React.Component {
 						open={this.state.open}
 						handleClose={this.handleClose}
 						anchorEl={this.state.anchorEl}
-						currentOrg={this.state.currentOrg}
+						currentData={this.state.currentOrg}
 						{...this.props}
 					/>
 				)}
