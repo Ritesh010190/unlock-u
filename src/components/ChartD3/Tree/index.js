@@ -733,7 +733,7 @@ class Tree extends React.Component {
 										transitionDuration={transitionDuration}
 										styles={styles.links}
 										nodeSize={nodeSize}
-										linkSize={240}
+										linkSize={250}
 									/>
 								))}
 							</g>

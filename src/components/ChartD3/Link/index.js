@@ -44,7 +44,7 @@ export default class Link extends React.PureComponent {
 		const { type } = this.props;
 		console.log(type);
 		const typT = type === 'topLink' ? 100 : 0;
-		const sourceY = d.source.parentId === 0 ? this.props.nodeSize.y - 180 : this.props.nodeSize.y - this.props.linkSize;
+		const sourceY = d.source.parentId === 0 ? this.props.nodeSize.y - 190 : this.props.nodeSize.y - this.props.linkSize;
 		var p0 = {
 				x: d.source.x + this.props.nodeSize.x / 2,
 				y: d.source.y + sourceY,
