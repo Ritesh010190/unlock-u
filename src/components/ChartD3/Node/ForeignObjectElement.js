@@ -39,7 +39,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 				{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) && (
 					<g
 						fill='none'
-						transform={`translate(${x - 25},${y})`}
+						transform={`translate(${x - 25},${y - 15})`}
 						width={48}
 						height={48}
 						onClick={!nodeData.currentUser && handleOnClick}
