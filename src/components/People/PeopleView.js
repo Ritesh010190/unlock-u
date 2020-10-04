@@ -12,12 +12,12 @@ export default function PeopleView({ nodeData, handleToggle }) {
 					<div
 						className={
 							nodeData.parent && nodeData.parent.length > 0 && nodeData.children && nodeData.children.length > 0
-								? `current-user-parent current-user view-people-info`
+								? `current-user-parent current-user view-people-info people-map`
 								: nodeData.parent && nodeData.parent.length > 0
-								? `current-user-parent view-people-info`
+								? `current-user-parent view-people-info people-map`
 								: nodeData.children && nodeData.children.length > 0
-								? `current-user view-people-info`
-								: `view-people-info`
+								? `current-user view-people-info people-map`
+								: `view-people-info people-map`
 						}
 					>
 						{nodeData.imagePath ? (
