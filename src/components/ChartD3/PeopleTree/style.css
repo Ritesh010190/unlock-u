@@ -4,18 +4,21 @@
 }
 
 .rd3t-grabbable {
-  cursor: move; /* fallback if grab cursor is unsupported */
+  cursor: move;
+  /* fallback if grab cursor is unsupported */
   cursor: grab;
   cursor: -moz-grab;
   cursor: -webkit-grab;
 }
+
 .rd3t-grabbable:active {
-    cursor: grabbing;
-    cursor: -moz-grabbing;
-    cursor: -webkit-grabbing;
+  cursor: grabbing;
+  cursor: -moz-grabbing;
+  cursor: -webkit-grabbing;
 }
 
 
 .highlight-link {
-stroke: red;
+  stroke: red;
+stroke-width: 2.5px;
 }

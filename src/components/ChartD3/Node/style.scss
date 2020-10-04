@@ -27,6 +27,9 @@
 }
 
 .parentNodes {
+  g:first-child {
+    display: none;
+  }
   .view-people-img {
     display: none;
   }
