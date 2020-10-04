@@ -1,6 +1,7 @@
 import React, { Fragment, useState } from 'react';
-import { Button, Typography, InputBase } from '@material-ui/core';
+import { Button, Typography, InputBase, Tooltip } from '@material-ui/core';
 import { DownloadIcon, SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
+import { FitToScreenIcon } from '../../../config/svg/GlobalSvg';
 
 export default function OrgHeader(props) {
 	const { filterSearchValue } = props;
@@ -28,7 +29,6 @@ export default function OrgHeader(props) {
 					</Fragment>
 				</div>
 				<div className='global-head-action'>
-					<Button onClick={() => props.zoomFit(0.95, 500)}>Zoom To Fit</Button>
 					<div className='search-btn'>
 						<div className='search-icon'>
 							<SearchIcon />
@@ -47,6 +47,13 @@ export default function OrgHeader(props) {
 					<Button className='add-btn' color='primary' onClick={() => props.openDrawer('addOrg', 'Create Organization')}>
 						<AddIconWhite />
 					</Button>
+					<div className='fit-screen-action'>
+						<Tooltip title={'Zoom to Fit'} arrow>
+							<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.6, 500)}>
+								<FitToScreenIcon />
+							</Button>
+						</Tooltip>
+					</div>
 				</div>
 			</div>
 		</Fragment>

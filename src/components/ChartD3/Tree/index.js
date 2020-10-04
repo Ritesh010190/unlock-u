@@ -58,7 +58,6 @@ class Tree extends React.Component {
 				if (response.status === 200) {
 					if (response.data && response.data.entityList) {
 						const data = [...response.data.entityList];
-						console.log('--->1', data);
 						const result = toTree(data, 'refresh');
 						// fetchOrgCompleted(result);
 						this.setState({
@@ -132,7 +131,6 @@ class Tree extends React.Component {
 					});
 				}
 			} catch (e) {
-				console.log(e);
 				this.props.enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
@@ -293,9 +291,9 @@ class Tree extends React.Component {
 	};
 
 	zoomFit = (paddingPercent, transitionDuration) => {
-		const { scaleExtent, onUpdate } = this.props;
-		const { rd3tGClassName } = this.state;
-
+		const { scaleExtent } = this.props;
+		const { rd3tSvgClassName, rd3tGClassName } = this.state;
+		const svg = select(`.${rd3tSvgClassName}`);
 		const root = select(`.${rd3tGClassName}`);
 		var bounds = root.node().getBBox();
 		var parent = root.node().parentElement;
@@ -307,31 +305,20 @@ class Tree extends React.Component {
 			midY = bounds.y + height / 2;
 		if (width === 0 || height === 0) return; // nothing to fit
 		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 200];
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 152];
 
-		root
-			.transition()
-			.duration(transitionDuration || 0) // milliseconds
-			.call(
-				behavior
-					.zoom()
-					.scaleExtent([1 / 4, 4])
-					.on('zoom', () => {
-						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-						if (typeof onUpdate === 'function') {
-							// This callback is magically called not only on "zoom", but on "drag", as well,
-							// even though event.type == "zoom".
-							// Taking advantage of this and not writing a "drag" handler.
-							onUpdate({
-								node: null,
-								zoom: event.scale,
-								translate: { x: event.translate[0], y: event.translate[1] },
-							});
-						}
-					})
-					.translate(translate)
-					.scale(scale).event
-			);
+		svg.transition().call(
+			behavior
+				.zoom()
+				.scaleExtent([scaleExtent.min, scaleExtent.max])
+				.on('zoom', () => {
+					this.state.d3.scale = scale;
+					this.state.d3.translate = { x: translate[0], y: translate[1] };
+					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+				})
+				.translate(translate)
+				.scale(scale).event
+		);
 	};
 
 	/**
@@ -342,7 +329,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	bindZoomListener(props) {
-		const { zoomable, scaleExtent, translate, zoom, onUpdate } = props;
+		const { zoomable, scaleExtent, onUpdate } = props;
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
 		const g = select(`.${rd3tGClassName}`);
@@ -353,7 +340,13 @@ class Tree extends React.Component {
 					.zoom()
 					.scaleExtent([scaleExtent.min, scaleExtent.max])
 					.on('zoom', () => {
+						console.log(this.state.d3.scale, event);
+						if (event.scale === 1 && this.state.d3.scale !== 1) {
+							event.scale = this.state.d3.scale;
+						}
+
 						g.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+
 						if (typeof onUpdate === 'function') {
 							// This callback is magically called not only on "zoom", but on "drag", as well,
 							// even though event.type == "zoom".
@@ -363,13 +356,12 @@ class Tree extends React.Component {
 								zoom: event.scale,
 								translate: { x: event.translate[0], y: event.translate[1] },
 							});
-							this.state.d3.scale = event.scale;
-							this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 						}
+						this.state.d3.scale = event.scale;
+						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
-					// Offset so that first pan and zoom does not jump back to [0,0] coords
-					.scale(zoom)
-					.translate([translate.x, translate.y])
+					.scale(this.state.d3.scale)
+					.translate([this.state.d3.translate.x, this.state.d3.translate.y])
 			);
 		}
 	}
@@ -678,7 +670,6 @@ class Tree extends React.Component {
 
 		//if (depthFactor) {
 		nodes.forEach((node) => {
-			//	console.log(node);
 			node.y = node.level === 1 ? node.depth * (280 * 1.5) : node.depth * (270 * 1.5);
 		});
 		//}
