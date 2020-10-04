@@ -16,12 +16,14 @@ import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
 import CreateChild from '../../Admin/Organizations/CreateChild';
 import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
+import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
+import { toTree } from '../../../config/utils';
 
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
 		dataRef: this.props.data,
-		data: Tree.assignInternalProperties(clone(this.props.data)),
+		data: Tree.assignInternalProperties(this.props.data),
 		d3: Tree.calculateD3Geometry(this.props),
 		rd3tSvgClassName: `_${uuid()}`,
 		rd3tGClassName: `_${uuid()}`,
@@ -30,6 +32,7 @@ class Tree extends React.Component {
 		currentOrg: {},
 		modalProps: { open: false, message: '' },
 		drawerProps: { createType: '', header: '', callApi: false },
+		designationList: [],
 	};
 
 	openDrawer = (type, header, currentItem) => {
@@ -37,7 +40,6 @@ class Tree extends React.Component {
 			...this.state,
 			drawerProps: { createType: type, header, currentItem },
 		});
-		this.props.callAPI(false);
 	};
 
 	closeDrawer = () => {
@@ -45,8 +47,43 @@ class Tree extends React.Component {
 			...this.state,
 			drawerProps: { createType: '', header: '' },
 		});
-		this.props.fetchOrganization();
+
+		// this.props.fetchOrganization();
 	};
+
+	static updateData = (props) => {
+		let { getOrgList, fetchOrgFailed, fetchOrgCompleted } = props || this.props;
+		getOrgList()
+			.then((response) => {
+				if (response.status === 200) {
+					if (response.data && response.data.entityList) {
+						const data = [...response.data.entityList];
+						console.log('--->1', data);
+						const result = toTree(data, 'refresh');
+						// fetchOrgCompleted(result);
+						this.setState({
+							...this.state,
+							data: Tree.assignInternalProperties([{ id: 1, name: 'parent', children: [...result] }]),
+						});
+					}
+				} else {
+					fetchOrgFailed('error');
+				}
+			})
+			.catch((error) => {
+				fetchOrgFailed(error);
+			});
+	};
+
+	/*===== fetch Designation =========*/
+	fetchDesignation = async (e) => {
+		const { target } = e;
+		let resp = await this.props.getDesignation(`designation=${target.value}`);
+		if (resp.data.status === 200) {
+			this.setState({ designationList: resp.data.entityList });
+		}
+	};
+	/*===== fetch Designation End ======*/
 
 	handleToggle = (event, targetVal, currentItem) => {
 		event.preventDefault();
@@ -75,7 +112,7 @@ class Tree extends React.Component {
 				});
 				const response = await this.props.deleteOrganization(data);
 				if (response.data.status === 200) {
-					this.props.fetchOrganization();
+					Tree.updateData(this.props);
 					this.props.enqueueSnackbar(`Organization deleted successfully`, {
 						variant: 'success',
 						autoHideDuration: 5000,
@@ -148,7 +185,7 @@ class Tree extends React.Component {
 			derivedState = {
 				// eslint-disable-next-line react/no-unused-state
 				dataRef: nextProps.data,
-				data: Tree.assignInternalProperties(clone(nextProps.data)),
+				data: Tree.assignInternalProperties(nextProps.data),
 			};
 		}
 
@@ -162,6 +199,7 @@ class Tree extends React.Component {
 	}
 
 	componentDidMount() {
+		//
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 	}
@@ -621,7 +659,7 @@ class Tree extends React.Component {
 	 * @return {object} Object containing `nodes` and `links`.
 	 */
 	generateTree() {
-		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
+		const { initialDepth, useCollapseData, separation, nodeSize, orientation } = this.props;
 
 		const tree = layout
 			.tree()
@@ -640,8 +678,8 @@ class Tree extends React.Component {
 
 		//if (depthFactor) {
 		nodes.forEach((node) => {
-			console.log(node);
-			node.y = node.level === 1 ? node.depth * (280 * 1.5) : node.depth * (260 * 1.5);
+			//	console.log(node);
+			node.y = node.level === 1 ? node.depth * (280 * 1.5) : node.depth * (270 * 1.5);
 		});
 		//}
 
@@ -680,7 +718,6 @@ class Tree extends React.Component {
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const {
 			nodeSvgShape,
-			nodeLabelComponent,
 			orientation,
 			pathFunc,
 			transitionDuration,
@@ -694,9 +731,7 @@ class Tree extends React.Component {
 			allowForeignObjects,
 			styles,
 			organizationList,
-			designationList,
 			listMasterDataResult,
-			fetchDesignation,
 			filterSearchValue,
 		} = this.props;
 		const { translate, scale } = this.state.d3;
@@ -715,7 +750,7 @@ class Tree extends React.Component {
 				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>
 						<NodeWrapper
-							transitionDuration={transitionDuration}
+							transitionDuration={0}
 							component='g'
 							className={rd3tGClassName}
 							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
@@ -730,7 +765,7 @@ class Tree extends React.Component {
 										onClick={this.handleOnLinkClickCb}
 										onMouseOver={this.handleOnLinkMouseOverCb}
 										onMouseOut={this.handleOnLinkMouseOutCb}
-										transitionDuration={transitionDuration}
+										transitionDuration={0}
 										styles={styles.links}
 										nodeSize={nodeSize}
 										linkSize={250}
@@ -742,7 +777,9 @@ class Tree extends React.Component {
 									<Node
 										key={nodeData.id}
 										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-										nodeLabelComponent={nodeLabelComponent}
+										nodeLabelComponent={{
+											render: <OrganizationChart className='edit-chart-wrapper' />,
+										}}
 										nodeSize={nodeSize}
 										orientation={orientation}
 										transitionDuration={transitionDuration}
@@ -784,8 +821,8 @@ class Tree extends React.Component {
 							{...drawerProps}
 							organizationList={organizationList}
 							roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
-							designationList={designationList}
-							fetchDesignation={fetchDesignation}
+							designationList={this.state.designationList}
+							fetchDesignation={this.fetchDesignation}
 							showBulkUpload={false}
 							{...this.props}
 						/>
@@ -831,9 +868,9 @@ Tree.defaultProps = {
 	onLinkMouseOut: undefined,
 	onUpdate: undefined,
 	orientation: 'horizontal',
-	translate: { x: 0, y: 0 },
+	translate: { x: 500, y: -370 },
 	pathFunc: 'diagonal',
-	transitionDuration: 500,
+	transitionDuration: 700,
 	depthFactor: undefined,
 	collapsible: true,
 	useCollapseData: false,

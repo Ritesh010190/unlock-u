@@ -40,9 +40,8 @@ export default class Link extends React.PureComponent {
 			: `M${source.x},${source.y} V${source.y + deltaY / 2} H${target.x} V${target.y}`;
 	}
 
-	drawDiagonalPath(d, orientation) {
+	drawDiagonalPath(d) {
 		const { type } = this.props;
-		console.log(type);
 		const typT = type === 'topLink' ? 100 : 0;
 		const sourceY = d.source.parentId === 0 ? this.props.nodeSize.y - 190 : this.props.nodeSize.y - this.props.linkSize;
 		var p0 = {
@@ -145,7 +144,7 @@ export default class Link extends React.PureComponent {
 					}}
 					style={{ ...this.state.initialStyle, ...styles }}
 					className='linkBase'
-					d={this.props.linkData.source.name === 'parent' ? 0 : this.drawPath()}
+					d={this.drawPath()}
 					onMouseOver={this.handleOnMouseOver}
 					onMouseOut={this.handleOnMouseOut}
 					data-source-id={this.props.linkData.source.id}

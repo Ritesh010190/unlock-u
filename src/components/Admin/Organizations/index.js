@@ -5,48 +5,23 @@ import { useSnackbar } from 'notistack';
 import Tree from '../../ChartD3/index';
 import { toTree, find } from '../../../config/utils';
 import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
-import OrganizationChart from './OrganizationChart';
 import '../../../styles/organization.scss';
 
 export default function Organizations(props) {
-	const [organizationList, setOrganizationList] = useState({});
-
+	console.log(props, '=======');
 	const treeRef = useRef(null);
 	const { enqueueSnackbar } = useSnackbar();
-	const {
-		getOrgList,
-		history,
-		fetchOrgCompleted,
-		fetchOrgFailed,
-		callApi,
-		showLoader,
-		loaderStatus,
-		listOrgResult,
-	} = props;
+	const { getOrgList, history, fetchOrgFailed, showLoader, loaderStatus, listOrgResult, fetchOrgCompleted } = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
-	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
 	useEffect(() => {
+		console.log('--->0');
+
 		showLoader(true);
+		props.getMasterData();
 		fetchOrganization();
 	}, [history.location]);
-
-	useEffect(() => {
-		if (callApi) {
-			fetchOrganization();
-		}
-	}, [callApi]);
-
-	useEffect(() => {
-		if (orgData && orgData.length > 0) {
-			const dimensions = treeRef?.current?.getBoundingClientRect();
-			setTranslate({
-				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-				y: -370,
-			});
-		}
-	}, [orgData]);
 
 	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
@@ -65,14 +40,16 @@ export default function Organizations(props) {
 		}
 	};
 
-	const fetchOrganization = (isLoader) => {
+	const fetchOrganization = () => {
+		console.log('--->2');
+
 		getOrgList()
 			.then((response) => {
 				if (response.status === 200) {
 					showLoader(false);
-					props.callAPI(false);
+					// props.callAPI(false);
 					if (response.data && response.data.entityList) {
-						setOrganizationList(response.data.entityList);
+						// setOrganizationList(response.data.entityList);
 						const data = [...response.data.entityList];
 						if (data.length === 0) {
 							setDataFound(true);
@@ -96,23 +73,8 @@ export default function Organizations(props) {
 			});
 	};
 
-	/* ==== Add Users ====*/
-	useEffect(() => {
-		props.getMasterData();
-	}, [props.history.location]);
-
-	/*===== fetch Designation =========*/
-	const [designationList, setDesignationList] = useState(['']);
-	const fetchDesignation = async (e) => {
-		const { target } = e;
-		let resp = await props.getDesignation(`designation=${target.value}`);
-		if (resp.data.status === 200) {
-			setDesignationList(resp.data.entityList);
-		}
-	};
-	/*===== fetch Designation End ======*/
 	/* ==== Add Users ==== */
-
+	console.log(orgData, '----come');
 	return (
 		<Fragment>
 			{(orgData && orgData.length > 0) || isSearch ? (
@@ -127,10 +89,6 @@ export default function Organizations(props) {
 						useCollapseData={true}
 						data={[{ id: 1, name: 'parent', children: [...orgData] }]}
 						allowForeignObjects
-						nodeLabelComponent={{
-							render: <OrganizationChart className='edit-chart-wrapper' />,
-						}}
-						translate={translate}
 						orientation={'vertical'}
 						nodeSvgShape={{
 							shape: 'none',
@@ -145,14 +103,11 @@ export default function Organizations(props) {
 						}}
 						enqueueSnackbar={enqueueSnackbar}
 						deleteOrganization={props.deleteOrganization}
-						fetchOrganization={fetchOrganization}
-						organizationList={organizationList}
-						designationList={designationList}
 						listMasterDataResult={props.listMasterDataResult}
-						fetchDesignation={fetchDesignation}
 						filterSearchValue={filterSearchValue}
-						{...props}
 						chartType='organization'
+						callApi={props.callApi}
+						{...props}
 					/>
 				</div>
 			) : (

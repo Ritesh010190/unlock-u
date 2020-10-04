@@ -157,7 +157,7 @@ export const createUUID = () =>
 		(c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)
 	);
 
-export const toTree = (flat, pid = 0) => {
+export const toTree = (flat, type) => {
 	const result = [];
 	flat.forEach((node) => {
 		node['_collapsed'] = true;
@@ -237,13 +237,13 @@ export function find(array, name) {
 			a.highlight = true;
 			return true;
 		}
-		if (!Array.isArray(a.children)) {
+		if (!Array.isArray(a._children)) {
 			return false;
 		}
-		children = a.children.filter(search);
+		children = a._children.filter(search);
 		if (children.length) {
 			a._collapsed = false;
-			a.children = children;
+			a._children = children;
 			return true;
 		}
 	});

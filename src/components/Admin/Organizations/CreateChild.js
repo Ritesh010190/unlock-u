@@ -7,6 +7,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
+import Tree from '../../ChartD3/Tree';
 
 const customStyles = {
 	option: (provided, state) => ({
@@ -195,7 +196,9 @@ export default function CreateChild(props) {
 						autoHideDuration: 5000,
 					});
 				}
+				Tree.updateData(props);
 			} catch (err) {
+				console.log(err);
 				setLoader(false);
 				enqueueSnackbar('Some error occurred while saving Child ', {
 					variant: 'error',
