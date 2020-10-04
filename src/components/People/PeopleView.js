@@ -21,9 +21,9 @@ export default function PeopleView({ nodeData, handleToggle }) {
 						}
 					>
 						{nodeData.imagePath ? (
-							<Avatar aria-label='login user' className='view-people-img' src={nodeData.imagePath} />
+							<Avatar aria-label='login user' className='view-people-map-img' src={nodeData.imagePath} />
 						) : (
-							<Avatar aria-label='login user' className='view-people-img'>
+							<Avatar aria-label='login user' className='view-people-map-img'>
 								{getUserName(nodeData)}
 							</Avatar>
 						)}
