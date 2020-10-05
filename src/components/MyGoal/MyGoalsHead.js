@@ -218,7 +218,7 @@ export default function MyGoalHead(props) {
 					)}
 
 					<div className='global-head-action'>
-						{listOkrResult && (
+						{/* {listOkrResult && (
 							<Button className='download-btn' color='primary'>
 								<OkrDownload {...props} 
 									cycleId={cycleId} 
@@ -226,7 +226,7 @@ export default function MyGoalHead(props) {
 									data={listOkrResult} 
 									userDetail={userDetail} />
 							</Button>
-						)}
+						)} */}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
 								disabled={currentUser ? true : false}

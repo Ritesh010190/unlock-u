@@ -34,9 +34,9 @@ export default function MainHead(props) {
 						</ButtonGroup> **/}
 					</div>
 					<div className='global-head-action'>
-						<Button className='download-btn'>
+						{/* <Button className='download-btn'>
 							<DownloadIcon />
-						</Button>
+						</Button> */}
 						<div className='fit-screen-action'>
 							<Tooltip title={'Zoom to Fit'} arrow>
 								<Button
