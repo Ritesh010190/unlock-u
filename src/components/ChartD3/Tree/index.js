@@ -84,7 +84,7 @@ class Tree extends React.Component {
 		});
 	};
 
-	handleClose = (event) => {
+	handleClose = () => {
 		this.setState({ ...this.state, anchorEl: null, open: false });
 	};
 
@@ -501,10 +501,12 @@ class Tree extends React.Component {
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
+				targetNode.highlight = true;
 				Tree.expandNode(targetNode);
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 				setTimeout(() => this.zoomFit(0.75, 750), 755);
 			} else {
+				targetNode.highlight = false;
 				Tree.collapseNode(targetNode, true);
 				setTimeout(() => this.zoomFit(0.95, 750), 755);
 			}
