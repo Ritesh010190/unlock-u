@@ -11,9 +11,9 @@ const Header = (props) => {
 				</div>
 			</div>
 			<div className='global-head-action'>
-				<Button className='download-btn'>
+				{/* <Button className='download-btn'>
 					<DownloadIcon />
-				</Button>
+				</Button> */}
 			</div>
 		</div>
 	);
