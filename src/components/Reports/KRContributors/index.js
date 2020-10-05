@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
-import { LeftArrowIcon, RightArrowIcon } from '../../../config/svg/TenureSvg';
+import { LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
@@ -83,7 +83,7 @@ const KRContributors = (props) => {
 										className='contributor-pagination-arrow'
 										onClick={() => setSelectedObjective(selectedObjective - 1)}
 									>
-										<LeftArrowIcon />
+										<LeftArrow />
 									</div>
 								)}
 							</div>

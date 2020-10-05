@@ -345,6 +345,10 @@ body {
 		}
 		svg {
 			transition: 0.5s all;
+
+			path {
+				stroke : #ffffff;
+			}
 		}
 		&.active {
 			svg {
@@ -426,6 +430,12 @@ body {
 		box-shadow: none;
 		&:hover {
 			background: $backgroundColor3;
+		}
+		svg {
+			width: 12px;
+			path {
+				stroke: $color1;
+			}
 		}
 	}
 	.add-kr-btn {
@@ -850,6 +860,10 @@ body {
 				svg {
 					margin-left: 0.5em;
 					transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+					width: 10px;
+					path {
+						fill: $color1;
+					}
 				}
 				&.btn-collapsed {
 					svg {
@@ -903,6 +917,11 @@ body {
 			.feedback-employee-search {
 				width: 100%;
 				padding-bottom: 3em;
+				svg {
+					path {
+						fill: #AF0CD9;
+					}
+				}
 			}
 			.MuiFormControl-root {
 				padding-bottom: 3em;
@@ -1339,5 +1358,40 @@ body {
 		display: flex;
 		align-items: center;
 		margin-left: 0.75em;
+	}
+}
+
+.deleteIcon {
+	svg {
+		path {
+			fill: #ffffff;
+		}
+	}
+}
+
+.notification-delete {
+	svg {
+		path {
+			fill: #ffffff;
+		}
+	}
+}
+#panel1a-header {
+	svg {
+		width: 10px;
+		height: 10px;
+	}
+}
+
+.global-head-action {
+	button {
+		margin-left: 0;
+	}
+	.download-btn {
+		margin-right: 0.75em;
+		margin-left: 0;
+	}
+	.search-btn {
+		margin-right: 0.75em;
 	}
 }

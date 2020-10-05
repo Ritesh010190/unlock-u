@@ -17,8 +17,8 @@ import {
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
-import { UploadIcon } from '../../../config/svg/UserSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { UploadIcon } from '../../../config/svg/Action';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 

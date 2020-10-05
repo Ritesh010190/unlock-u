@@ -1,6 +1,6 @@
-import React from 'react';
-import { Typography, Button } from '@material-ui/core';
-import { DownloadIcon } from '../../config/svg/MyGoalSvg';
+import React, { Fragment, useRef } from 'react';
+import { Link, Typography, Button } from '@material-ui/core';
+import { DownloadIcon } from '../../config/svg/CommonSvg';
 
 const Header = (props) => {
 	return (

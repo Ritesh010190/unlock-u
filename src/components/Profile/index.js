@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { IconButton, Drawer, Tab, Tabs } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
 import { PROFILE_TABS_LABELS } from '../../config/constant';
