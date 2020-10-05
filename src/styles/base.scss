@@ -796,6 +796,8 @@ body {
 .global-head-action {
 	@include flex;
 	align-items: center;
+	justify-content: flex-end;
+	flex:1;
 	button {
 		margin-left: 0.75em;
 	}
