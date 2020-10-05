@@ -13,7 +13,6 @@ export default function Organizations(props) {
 	const { getOrgList, history, fetchOrgFailed, showLoader, loaderStatus, listOrgResult, fetchOrgCompleted } = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
-	const [originalData, setOriginalData] = useState([]);
 	useEffect(() => {
 		console.log('--->0');
 
@@ -39,7 +38,7 @@ export default function Organizations(props) {
 		}
 	};
 
-	const fetchOrganization = () => {
+	const fetchOrganization = (currentItem) => {
 		getOrgList()
 			.then((response) => {
 				if (response.status === 200) {
@@ -47,12 +46,13 @@ export default function Organizations(props) {
 					// props.callAPI(false);
 					if (response.data && response.data.entityList) {
 						// setOrganizationList(response.data.entityList);
-						const data = [...response.data.entityList];
-						setOriginalData(data);
+						const data = response.data.entityList;
 						if (data.length === 0) {
 							setDataFound(true);
 						} else {
-							const result = toTree(data);
+							let result = toTree(data, currentItem);
+
+							currentItem && Tree.collapseNode(currentItem, false);
 							fetchOrgCompleted(result);
 							setOrgData(result);
 						}
@@ -70,7 +70,6 @@ export default function Organizations(props) {
 				fetchOrgFailed(error);
 			});
 	};
-
 	/* ==== Add Users ==== */
 	// console.log(orgData, '----come');
 	return (
@@ -105,7 +104,7 @@ export default function Organizations(props) {
 						filterSearchValue={filterSearchValue}
 						chartType='organization'
 						callApi={props.callApi}
-						originalData={originalData}
+						fetchOrganization={fetchOrganization}
 						{...props}
 					/>
 				</div>

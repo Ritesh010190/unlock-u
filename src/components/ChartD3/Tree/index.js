@@ -17,7 +17,6 @@ import CreateChild from '../../Admin/Organizations/CreateChild';
 import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
-import { toTree } from '../../../config/utils';
 
 class Tree extends React.Component {
 	state = {
@@ -51,26 +50,13 @@ class Tree extends React.Component {
 		// this.props.fetchOrganization();
 	};
 
-	static updateData = (props) => {
-		let { getOrgList, fetchOrgFailed } = props;
-		getOrgList()
-			.then((response) => {
-				if (response.status === 200) {
-					if (response.data && response.data.entityList) {
-						const data = [...response.data.entityList];
-						const result = toTree(data, 'refresh');
-						// console.log(result, originalData);
-						Tree.assignInternalProperties([{ id: 1, name: 'parent', children: [...result] }]);
-						// fetchOrgCompleted(result);
-					}
-				} else {
-					fetchOrgFailed('error');
-				}
-			})
-			.catch((error) => {
-				console.log(error);
-				fetchOrgFailed(error);
-			});
+	static updateData = (props, organisation) => {
+		let { fetchOrganization, currentItem } = props;
+		if (organisation) {
+			fetchOrganization(organisation);
+		} else {
+			fetchOrganization(currentItem);
+		}
 	};
 
 	/*===== fetch Designation =========*/
@@ -110,7 +96,7 @@ class Tree extends React.Component {
 				});
 				const response = await this.props.deleteOrganization(data);
 				if (response.data.status === 200) {
-					Tree.updateData(this.props);
+					Tree.updateData(this.props, organisation);
 					this.props.enqueueSnackbar(`Organization deleted successfully`, {
 						variant: 'success',
 						autoHideDuration: 5000,
@@ -377,7 +363,6 @@ class Tree extends React.Component {
 	 * @return {array} `data` array with internal properties added
 	 */
 	static assignInternalProperties(data) {
-		console.log(data);
 		// Wrap the root node into an array for recursive transformations if it wasn't in one already.
 		const d = Array.isArray(data) ? data : [data];
 		return d.map((node) => {
@@ -449,11 +434,11 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	static collapseNode(node) {
-		node._collapsed = true;
+	static collapseNode(node, collapse) {
+		node._collapsed = collapse;
 		if (node._children && node._children.length > 0) {
 			node._children.forEach((child) => {
-				Tree.collapseNode(child);
+				Tree.collapseNode(child, collapse);
 			});
 		}
 	}
@@ -480,7 +465,7 @@ class Tree extends React.Component {
 	 */
 	collapseNeighborNodes(targetNode, nodeSet) {
 		const neighbors = this.findNodesAtDepth(targetNode.depth, nodeSet, []).filter((node) => node.id !== targetNode.id);
-		neighbors.forEach((neighbor) => Tree.collapseNode(neighbor));
+		neighbors.forEach((neighbor) => Tree.collapseNode(neighbor, true));
 	}
 
 	/**
@@ -500,6 +485,7 @@ class Tree extends React.Component {
 		const data = clone(this.state.data);
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
+
 		// Persist the SyntheticEvent for downstream handling by users.
 		evt.persist();
 
@@ -508,7 +494,7 @@ class Tree extends React.Component {
 				Tree.expandNode(targetNode);
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 			} else {
-				Tree.collapseNode(targetNode);
+				Tree.collapseNode(targetNode, true);
 			}
 			// Lock node toggling while transition takes place
 			this.setState({ data, isTransitioning: true }, () => this.handleOnClickCb(targetNode, evt));
