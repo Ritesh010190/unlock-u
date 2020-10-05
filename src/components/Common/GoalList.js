@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography, Button, ListItem, Tooltip, Box } from '@material-ui/core';
 import { Styles, MaxLength } from '../../config/constant';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 
 export default function GoalList(props) {
 	const { okr, handleChange } = props;

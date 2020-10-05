@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
-import { LeftArrow, RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
+import { LeftArrow, RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
-import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svgnew/CommonSvg';
+import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
 import Chart from '../../Chart/Organization';
 import { getUserName } from '../../../config/utils';
 

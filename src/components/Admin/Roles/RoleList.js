@@ -16,8 +16,7 @@ import {
 	TableHead,
 	TableCell,
 } from '@material-ui/core';
-import { SortIcon } from '../../../config/svgnew/CommonSvg';
-import MoreMenu from '../../../images/kebab-icon.svg';
+import { SortIcon, KebabIcon } from '../../../config/svg/CommonSvg';
 import AlertDialog from '../../Common/Dialog';
 
 export default function RoleList(props) {
@@ -88,12 +87,16 @@ export default function RoleList(props) {
 								{rolePermissionData.map((role, idx) => (
 									<ListItem className={role.status ? `role-col${idx + 1}` : `role-col${idx + 1} disabled`}>
 										<ListItemText>
-											<img
+											<Button className='more-option' onClick={() => handleClick(role.roleId)}>
+												<KebabIcon />
+											</Button>
+
+											{/* <img
 												alt='more-menu-option'
 												src={MoreMenu}
 												className='more-option'
 												onClick={() => handleClick(role.roleId)}
-											/>
+											/> */}
 											<Menu
 												id={`fade-menu${role.roleId}`}
 												anchorEl={anchorEl}

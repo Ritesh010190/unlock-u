@@ -17,7 +17,7 @@ import {
 	Collapse,
 	Tooltip,
 } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';

@@ -1,13 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { Drawer, IconButton, Typography, Button, Link } from '@material-ui/core';
-import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import UploadIcon from '../../../images/upload-icon.svg';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 import '../../../styles/users.scss';
-import { AddIconFilled, DeleteIconWhite } from '../../../config/svg/UserSvg';
+import { AddIconFilled, DeleteIconWhite } from '../../../config/svg/Action';
 
 export const BulkUserUpload = (props) => {
 	const { uploadUser, handleDrawerClose, openDrawer } = props;

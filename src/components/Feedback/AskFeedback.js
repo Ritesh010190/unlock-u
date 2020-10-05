@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 import { createUUID } from '../../config/utils';

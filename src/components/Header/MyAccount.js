@@ -13,7 +13,7 @@ import {
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
-import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svgnew/ProfileSvg';
+import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isPermission } from '../../config/utils';
 

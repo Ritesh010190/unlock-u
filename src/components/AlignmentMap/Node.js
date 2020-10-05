@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
-import { AddIconSvg } from '../../config/svgnew/CommonSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
 import {
 	Typography,
 	Card,

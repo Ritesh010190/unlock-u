@@ -4,7 +4,7 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { DeleteIcon } from '../../config/svgnew/CommonSvg';
+import { DeleteIcon } from '../../config/svg/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 
 export const ImageEditor = (props) => {

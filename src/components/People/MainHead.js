@@ -1,8 +1,7 @@
 import React, { Fragment } from 'react';
 import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
-import { LockIconPurple } from '../../config/svg/MyGoalSvg';
-import { DownloadIcon, LockIcon } from '../../config/svgnew/CommonSvg';
-import { FitToScreenIcon } from '../../config/svgnew/ActionSvg';
+import { DownloadIcon, LockIcon } from '../../config/svg/CommonSvg';
+import { FitToScreenIcon } from '../../config/svg/ActionSvg';
 import { scaleBasedOnWindow } from '../../config/utils';
 
 export default function MainHead(props) {

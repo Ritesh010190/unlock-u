@@ -13,9 +13,8 @@ import {
 	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
-import { AddIcon } from '../../config/svg/MyGoalSvg';
-import { AddIconSvg } from '../../config/svgnew/CommonSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/utils';
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';

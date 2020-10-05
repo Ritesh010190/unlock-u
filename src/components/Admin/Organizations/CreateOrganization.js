@@ -18,11 +18,11 @@ import {
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
-import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
-import { CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { CancelIcon } from '../../../config/svg/Action';
 import AlertDialog from '../../Common/Dialog';
 import { getMonthFirstDate } from '../../../config/utils';
 

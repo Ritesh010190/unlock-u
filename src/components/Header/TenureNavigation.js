@@ -12,8 +12,7 @@ import {
 	ListItem,
 	ListItemText,
 } from '@material-ui/core';
-import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
-// import { LeftArrow, RightArrowIcon } from '../../config/svgnew/ArrowSvg';
+import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { MY_GOAL, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';

@@ -1,7 +1,7 @@
 import React, { Fragment, useState } from 'react';
 import { List, ListItem, ListItemText, Button, Collapse, Link, Box, Typography } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
-import { AddIconSvg } from '../../config/svgnew/CommonSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
 import Contributors from './Contributors';
 import { getMonthDate } from '../../config/utils';
 

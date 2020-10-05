@@ -14,7 +14,7 @@ import {
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';

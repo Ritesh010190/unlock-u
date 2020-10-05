@@ -14,7 +14,7 @@ import {
 	MenuItem,
 	Tooltip,
 } from '@material-ui/core';
-import { CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { CancelIcon } from '../../../config/svg/Action';
 import { AddUser } from './AddUser';
 import { EditUser } from './EditUser';
 import { ChangeRole } from './ChangeRole';
@@ -23,9 +23,9 @@ import { ChangeReportingTo } from './ChangeReportingTo';
 import { BulkUserUpload } from './BulkUserUpload';
 import { JsonToExcel } from 'react-json-excel';
 import AlertDialog from '../../Common/Dialog';
-import { UnLockIcon } from '../../../config/svg/UserSvg';
-import { AddIconSvg, SearchIcon, EditIcon, DeleteIcon } from '../../../config/svgnew/CommonSvg';
-import { DownArrowIcon } from '../../../config/svgnew/ArrowSvg';
+import { UnLockIconUser } from '../../../config/svg/Action';
+import { AddIconSvg, SearchIcon, EditIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
+import { DownArrowIcon } from '../../../config/svg/ArrowSvg';
 
 export default function MyUserHead(props) {
 	const {
@@ -176,12 +176,12 @@ export default function MyUserHead(props) {
 											})
 										}
 									>
-										<UnLockIcon />
+										<UnLockIconUser />
 									</Button>
 								) : (
 									<Tooltip title={`Select User`} arrow>
 										<Button className='user-lock-btn disabled'>
-											<UnLockIcon />
+											<UnLockIconUser />
 										</Button>
 									</Tooltip>
 								)}

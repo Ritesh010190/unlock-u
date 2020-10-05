@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { MenuList, MenuItem, Typography } from '@material-ui/core';
-import { AdminIcon, Insights, MarketplaceIcon, ShareOpinionSvg } from '../../config/svgnew/SideNavSvg';
+import { AdminIcon, Insights, MarketplaceIcon, ShareOpinionSvg } from '../../config/svg/SideNavSvg';
 
 export default function DrawerList() {
 	return (

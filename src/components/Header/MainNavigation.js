@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, INSIGHT } from '../../config/app-url';
-import { HomeIcon } from '../../config/svgnew/HeaderActionSvg';
+import { HomeIcon } from '../../config/svg/HeaderActionSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { isPermission } from '../../config/utils';
 

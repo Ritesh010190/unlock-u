@@ -1,6 +1,6 @@
 import React, { useState, Fragment } from 'react';
 import { List, ListItem, Button, Typography, Collapse, ListItemText } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 
 export default function OkrDetails(props) {
 	const [checked, setChecked] = useState(false);

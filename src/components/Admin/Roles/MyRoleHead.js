@@ -4,7 +4,7 @@ import { JsonToExcel } from 'react-json-excel';
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
-import { AddIconSvg, SearchIcon } from '../../../config/svgnew/CommonSvg';
+import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;

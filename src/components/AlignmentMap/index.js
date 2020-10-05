@@ -10,9 +10,9 @@ import Chart from '../Chart/Alignment/';
 import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
-import { AlignmentImage } from '../../config/svg/AlignmentSvg';
-import { ReCenterIcon, FitToScreenIcon } from '../../config/svgnew/ActionSvg';
-import { CancelIcon } from '../../config/svg/MyGoalSvg';
+import { AlignmentImage } from '../../config/svg/Action';
+import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
+import { CancelIcon } from '../../config/svg/Action';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();

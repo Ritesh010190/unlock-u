@@ -18,11 +18,11 @@ import { useSnackbar } from 'notistack';
 import '../../../styles/admin.scss';
 import { getUserName } from '../../../config/utils';
 import '../../../styles/users.scss';
-import { UnLockIcon } from '../../../config/svg/UserSvg';
-import { EditIcon, LockIcon, SortIcon } from '../../../config/svgnew/CommonSvg';
+import { UnLockIconUser } from '../../../config/svg/Action';
+import { EditIcon, LockIcon, SortIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { LockIconPurple } from '../../../config/svg/MyGoalSvg';
+import { LockIconPurple } from '../../../config/svg/Action';
 
 export default function Users(props) {
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
@@ -554,7 +554,7 @@ export default function Users(props) {
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
 												<Tooltip title={`User is already unlocked`} arrow>
 													<Button>
-														<UnLockIcon />
+														<UnLockIconUser />
 													</Button>
 												</Tooltip>
 											)}

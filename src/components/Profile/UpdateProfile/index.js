@@ -1,10 +1,10 @@
 import React, { useState, Fragment } from 'react';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment, InputLabel } from '@material-ui/core';
-import { DeskPhone } from '../../../config/svg/DeskPhone';
-import { TwitterIcon } from '../../../config/svg/TwitterIcon';
-import { SkypeIcon } from '../../../config/svg/SkypeIcon';
-import { LinkedInIcon } from '../../../config/svg/LinkedInIcon';
-import { Pencil } from '../../../config/svg/Pencil';
+import { DeskPhone } from '../../../config/svg/GlobalSvg';
+import { TwitterIcon } from '../../../config/svg/GlobalSvg';
+import { SkypeIcon } from '../../../config/svg/GlobalSvg';
+import { LinkedInIcon } from '../../../config/svg/GlobalSvg';
+import { Pencil } from '../../../config/svg/ProfileSvg';
 import Camera from '../../../images/camera.svg';
 import { getUserName } from '../../../config/utils';
 import { useSnackbar } from 'notistack';

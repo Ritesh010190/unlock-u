@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { Avatar, Typography, Link, List, ListItem, Modal, Backdrop, Fade } from '@material-ui/core';
-import { BackArrow } from '../../config/svg/MyGoalSvg';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
 

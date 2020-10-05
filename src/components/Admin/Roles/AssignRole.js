@@ -4,7 +4,7 @@ import { Drawer, IconButton, Typography, FormControl, Button } from '@material-u
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svgnew/ArrowSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import AssignUser from './AssignUser';
 
 export const AssignRole = (props) => {

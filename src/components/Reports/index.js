@@ -8,7 +8,7 @@ import WeeklyKRGrowthChart from './WeeklyKRGrowthChart/index';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
-import { ReCenterIcon, FitToScreenIcon } from '../../config/svgnew/ActionSvg';
+import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
 import OKRChart from './OKRChart';
 import '../../styles/reports.scss';
 

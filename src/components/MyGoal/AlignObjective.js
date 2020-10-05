@@ -19,8 +19,8 @@ import {
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
-import { RightArrowIcon } from '../../config/svgnew/ArrowSvg';
-import { TipsIcon } from '../../config/svgnew/CommonSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { TipsIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
