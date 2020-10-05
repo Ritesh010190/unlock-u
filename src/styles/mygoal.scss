@@ -329,6 +329,13 @@
 			}
 			.okr-keys {
 				padding: 0 !important;
+				svg {
+					width: 11px;
+					height: 11px;
+					path {
+						fill: $color1;
+					}
+				}
 			}
 			.okr-progress {
 				.MuiTypography-body2 {
@@ -644,6 +651,16 @@
 		height: 18px;
 		path {
 			fill: #CB00FF;
+		}
+	}
+}
+
+.rightarrow {
+	svg {
+		width: 11px;
+		height: 11px;
+		path {
+			fill: $color1;
 		}
 	}
 }

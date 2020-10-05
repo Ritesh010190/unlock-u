@@ -18,7 +18,7 @@ export default function GoalList(props) {
 					</Tooltip>
 				</Box>
 			</div>
-			<div className='okr-keys'>
+			<div className='okr-keys rightarrow'>
 				<Button variant='contained' className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}>
 					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 				</Button>

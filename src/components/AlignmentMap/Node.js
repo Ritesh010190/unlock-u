@@ -195,7 +195,7 @@ const MyNode = ({
 				</div>
 			</CardContent>
 			{type !== 'kr' && (
-				<CardActions>
+				<CardActions className='rightarrow'>
 					<div className={'card_main' + nodeData.goalObjectiveId}>
 						<Button
 							variant='contained'
