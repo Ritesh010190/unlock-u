@@ -17,8 +17,7 @@ import {
 	Collapse,
 	Tooltip,
 } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -276,7 +275,7 @@ export const ImportObjective = (props) => {
 																					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																					onClick={(e) => handleChange(e, okr)}
 																				>
-																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 																				</Button>
 																				<Typography variant='body2'>
 																					{getMonthDate(okr.dueDate)}, Session: {okr.dueCycle}

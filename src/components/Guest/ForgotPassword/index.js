@@ -3,7 +3,7 @@ import '../../../styles/login.scss';
 import '../SignIn/style.scss';
 import { Typography, FormControl, Input, InputAdornment, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
-import UserIcon from '../../../images/user-icon2.svg';
+import { ProfileIcon } from '../../../config/svg/ProfileSvg';
 import RecoverImg from '../../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
@@ -62,7 +62,6 @@ export default function ForgotPassword(props) {
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
@@ -85,12 +84,15 @@ export default function ForgotPassword(props) {
 										onChange={handleChange('emailId')}
 										endAdornment={
 											<InputAdornment position='end'>
-												<img src={UserIcon} alt='' />
+												<ProfileIcon />
+												{/* <img src={UserIcon} alt='' /> */}
 											</InputAdornment>
 										}
 									/>
 									{isFormSubmit && !formData.emailId && <FormHelperText>{`Email is required`}</FormHelperText>}
-									{isFormSubmit && formData.emailId && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
+									{isFormSubmit && formData.emailId && !formData.isEmailValid && (
+										<FormHelperText>{`Email is not valid`}</FormHelperText>
+									)}
 								</FormControl>
 
 								<Button type='submit' className='btn1 login-btn'>

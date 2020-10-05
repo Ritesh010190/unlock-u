@@ -1,65 +1,35 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { MenuList, MenuItem, Typography } from '@material-ui/core';
-import {
-	UnlockIcon,
-	LearningIcon,
-	MarketPlaceIcon,
-	SettingsIcon,
-	OpinionIcon,
-	JourneyIcon,
-	HelpIcon,
-} from '../../config/svg/DrawerSvg';
+import { AdminIcon, Insights, MarketplaceIcon, ShareOpinionSvg } from '../../config/svg/SideNavSvg';
 
 export default function DrawerList() {
 	return (
-		<Fragment>
-			<MenuList className='drawer-link-list'>
-				<MenuItem>
-					<Link to={'/#'}>
-						<UnlockIcon />
-						<Typography>About UnlockOKR</Typography>
-					</Link>
-				</MenuItem>
-				<MenuItem>
-					<Link to={'/#'}>
-						<LearningIcon />
-						<Typography>Learning</Typography>
-					</Link>
-				</MenuItem>
-				<MenuItem>
-					<Link to={'/#'}>
-						<MarketPlaceIcon />
-						<Typography>Marketplace</Typography>
-					</Link>
-				</MenuItem>
-				<MenuItem className='settings-link'>
-					<Link to={'/#'}>
-						<SettingsIcon />
-						<Typography>Settings</Typography>
-					</Link>
-				</MenuItem>
-			</MenuList>
-			<MenuList className='drawer-bottom-links'>
-				<MenuItem>
-					<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
-						<OpinionIcon />
-						<Typography>Share your opinion</Typography>
-					</Link>
-				</MenuItem>
-				<MenuItem>
-					<Link to={'/#'}>
-						<JourneyIcon />
-						<Typography>Product Tour</Typography>
-					</Link>
-				</MenuItem>
-				<MenuItem>
-					<Link to={'/#'}>
-						<HelpIcon />
-						<Typography>Help Center</Typography>
-					</Link>
-				</MenuItem>
-			</MenuList>
-		</Fragment>
+		<MenuList className='drawer-link-list'>
+			<MenuItem className=''>
+				<Link to={'/#'}>
+					<AdminIcon />
+					<Typography>Admin</Typography>
+				</Link>
+			</MenuItem>
+			<MenuItem className=''>
+				<Link to={'/#'}>
+					<Insights />
+					<Typography>Insights</Typography>
+				</Link>
+			</MenuItem>
+			<MenuItem className=''>
+				<Link to={'/#'}>
+					<MarketplaceIcon />
+					<Typography>Marketplace</Typography>
+				</Link>
+			</MenuItem>
+			<MenuItem className='feedback-link'>
+				<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
+					<ShareOpinionSvg />
+					<Typography>Share your opinion</Typography>
+				</Link>
+			</MenuItem>
+		</MenuList>
 	);
 }

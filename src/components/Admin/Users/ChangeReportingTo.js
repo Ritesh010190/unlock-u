@@ -3,7 +3,7 @@ import React, { useState, Fragment } from 'react';
 import { Drawer, IconButton, Typography, FormControl, InputLabel, Button, FormHelperText } from '@material-ui/core';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 
