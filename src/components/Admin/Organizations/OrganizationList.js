@@ -6,7 +6,7 @@ import OrganizationChart from './OrganizationChart';
 import { toTree, find } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
-import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
+import { OrgnizationImage } from '../../../config/svg/Action';
 
 export default function OrganizationList(props) {
 	const { enqueueSnackbar } = useSnackbar();

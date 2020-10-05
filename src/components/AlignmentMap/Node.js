@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
-import { AddIcon } from '../../config/svg/MyGoalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
 import {
 	Typography,
 	Card,
@@ -143,7 +143,7 @@ const MyNode = ({
 											className='add-btn2'
 											onClick={(e) => openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)}
 										>
-											<AddIcon />
+											<AddIconSvg />
 										</IconButton>
 									</Fragment>
 								) : (
@@ -153,7 +153,7 @@ const MyNode = ({
 											className='add-btn2'
 											onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
 										>
-											<AddIcon />
+											<AddIconSvg />
 										</IconButton>
 									</Fragment>
 								))}
@@ -195,7 +195,7 @@ const MyNode = ({
 				</div>
 			</CardContent>
 			{type !== 'kr' && (
-				<CardActions>
+				<CardActions className='rightarrow'>
 					<div className={'card_main' + nodeData.goalObjectiveId}>
 						<Button
 							variant='contained'
@@ -203,7 +203,7 @@ const MyNode = ({
 							onClick={(e) => handleChange(e, nodeData)}
 						>
 							{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} Keys Result(s)`}
-							<RightToggleArrow />
+							<RightArrowIcon />
 						</Button>
 					</div>
 				</CardActions>

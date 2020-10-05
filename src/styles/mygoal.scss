@@ -84,6 +84,10 @@
 						svg {
 							margin-left: 0.5em;
 							transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+							width: 10px;
+							 path {
+								fill: $color1;
+							 }
 						}
 						&.btn-collapsed {
 							svg {
@@ -325,6 +329,13 @@
 			}
 			.okr-keys {
 				padding: 0 !important;
+				svg {
+					width: 11px;
+					height: 11px;
+					path {
+						fill: $color1;
+					}
+				}
 			}
 			.okr-progress {
 				.MuiTypography-body2 {
@@ -630,5 +641,26 @@
 	.view-people-img {
 		width: 20em;
 		height: 20em;
+	}
+}
+
+
+.lockPurple {
+	svg {
+		width: 18px;
+		height: 18px;
+		path {
+			fill: #CB00FF;
+		}
+	}
+}
+
+.rightarrow {
+	svg {
+		width: 11px;
+		height: 11px;
+		path {
+			fill: $color1;
+		}
 	}
 }

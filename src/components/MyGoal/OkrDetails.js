@@ -1,6 +1,6 @@
 import React, { useState, Fragment } from 'react';
 import { List, ListItem, Button, Typography, Collapse, ListItemText } from '@material-ui/core';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 
 export default function OkrDetails(props) {
 	const [checked, setChecked] = useState(false);
@@ -24,7 +24,7 @@ export default function OkrDetails(props) {
 						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 						onClick={(e) => handleChange(e)}
 					>
-						{`${props.okr.okrDetailsList && props.okr.okrDetailsList.length} Keys Result(s)`} <RightToggleArrow />
+						{`${props.okr.okrDetailsList && props.okr.okrDetailsList.length} Keys Result(s)`} <RightArrowIcon />
 					</Button>
 					<Collapse in={checked}>
 						<List>

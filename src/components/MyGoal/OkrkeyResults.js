@@ -13,8 +13,8 @@ import {
 	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
-import { AddIcon } from '../../config/svg/MyGoalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/utils';
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
@@ -224,7 +224,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
 						>
-							{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+							{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 						</Button>
 						{addKey.type !== 'assignOkr' && (
 							<Typography variant='body2'>
@@ -232,7 +232,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 							</Typography>
 						)}
 					</div>
-					
+
 					<List>
 						<Collapse className='okr-key-content' in={checked}>
 							{addKey.type !== 'editKey' &&
@@ -273,9 +273,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 										value={keyDetail.keyDescription}
 										onChange={(e) => handleKeyChange(e)}
 										error={keyDetail.keyDescription === '' && !errorObj.validKey}
-										helperText={
-											keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''
-										}
+										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''}
 									/>
 								)}
 								<KeyContributor />
@@ -286,14 +284,13 @@ const AddKeyResult = forwardRef((props, ref) => {
 							<ListItem>
 								<div className='add-kr-btn'>
 									<Button className='add-btn2' onClick={() => addKeysForm(false)}>
-										<AddIcon />
+										<AddIconSvg />
 									</Button>
 									<Link onClick={() => addKeysForm(false)}>Add Key Result</Link>
 								</div>
 							</ListItem>
 						)}
 					</List>
-					
 				</Fragment>
 			</div>
 		</Fragment>

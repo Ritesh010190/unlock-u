@@ -3,8 +3,7 @@ import '../../../styles/login.scss';
 import '../SignIn/style.scss';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
-import VisibilityOff from '../../../images/hide-password-icon.svg';
-import Visibility from '../../../images/visible-password.svg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
 import { useSnackbar } from 'notistack';
@@ -77,17 +76,16 @@ export default function ResetPassword(props) {
 	};
 
 	const generateMail = () => {
-		props.generateResetPasswordMail()
-			.then((response) => {
-				setIsTokenExpire(false);
-				if (response && response.data) {
-					const responseAPI = response.data.messageList;
-					const keys = Object.keys(responseAPI);
-					const messages = keys.map((item) => responseAPI[item]);
-					enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
-				}
-			})
-	}
+		props.generateResetPasswordMail().then((response) => {
+			setIsTokenExpire(false);
+			if (response && response.data) {
+				const responseAPI = response.data.messageList;
+				const keys = Object.keys(responseAPI);
+				const messages = keys.map((item) => responseAPI[item]);
+				enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
+			}
+		});
+	};
 
 	useEffect(() => {
 		const responseAPI = props.messageList;
@@ -109,7 +107,6 @@ export default function ResetPassword(props) {
 	return (
 		<Fragment>
 			<section className='sign-in-area'>
-
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
@@ -122,11 +119,13 @@ export default function ResetPassword(props) {
 							<Typography variant='h5'>Create password</Typography>
 							<Typography>Please enter a new password. </Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
-								{ isTokenExpire &&
-								<Typography>Your token is expired 
-									<Link onClick={() => generateMail()}> click here </Link>
-									 to generate new.</Typography>
-								}
+								{isTokenExpire && (
+									<Typography>
+										Your token is expired
+										<Link onClick={() => generateMail()}> click here </Link>
+										to generate new.
+									</Typography>
+								)}
 								<FormControl
 									variant='outlined'
 									style={{ width: '100%' }}
@@ -143,12 +142,14 @@ export default function ResetPassword(props) {
 										endAdornment={
 											<InputAdornment position='end'>
 												<IconButton aria-label='toggle password visibility' onClick={handleClickShowPassword}>
-													{formData.showPassword ? <img src={Visibility} alt='' /> : <img src={VisibilityOff} alt='' />}
+													{formData.showPassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>
 										}
 									/>
-									{!formData.isPasswordValid && ( <FormHelperText className='pass-error'>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText> )}
+									{!formData.isPasswordValid && (
+										<FormHelperText className='pass-error'>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
+									)}
 								</FormControl>
 								<FormControl
 									variant='outlined'
@@ -166,11 +167,7 @@ export default function ResetPassword(props) {
 										endAdornment={
 											<InputAdornment position='end'>
 												<IconButton aria-label='toggle password visibility' onClick={handleClickShowRePassword}>
-													{formData.showRePassword ? (
-														<img src={Visibility} alt='' />
-													) : (
-														<img src={VisibilityOff} alt='' />
-													)}
+													{formData.showRePassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>
 										}
