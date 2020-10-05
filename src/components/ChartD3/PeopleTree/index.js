@@ -185,6 +185,7 @@ class Tree extends React.Component {
 			});
 			element1.forEach((el) => {
 				el.style.stroke = '#39A3FA';
+				el.style.strokeWidth = '2.0px';
 			});
 		}
 	};
