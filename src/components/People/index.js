@@ -5,6 +5,8 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import PeopleTree from '../ChartD3/PeopleTree';
 import '../../styles/people.scss';
 import '../../styles/customTree.scss';
+import { AlignmentImage } from '../../config/svg/AlignmentSvg';
+import MainHead from './MainHead';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
@@ -79,7 +81,9 @@ export default function People(props) {
 			{!isLoading && (
 				<Fragment>
 					<div className='people-map-area' ref={ref}>
-						{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
+						{peopleViewStatus === 'success' &&
+						peopleViewResult.peopleAlignmentResponse &&
+						peopleViewResult.peopleAlignmentResponse.length > 0 ? (
 							<div className='people-map'>
 								<PeopleTree
 									data={createData}
@@ -103,11 +107,38 @@ export default function People(props) {
 									{...props}
 								/>
 							</div>
+						) : (
+							<div>
+								{peopleViewStatus !== 'pending' && (
+									<Fragment>
+										<MainHead />
+										<div>
+											<div className='welcome-content'>
+												<div align='center'>
+													<AlignmentImage />
+													<Typography variant='h2'>
+														Lorem ipsum dolor sit amet, consectetur <br />
+														adipiscing elit sed do eiusmod
+													</Typography>
+													<Typography>
+														Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+														pariatur.
+													</Typography>
+												</div>
+											</div>
+										</div>
+									</Fragment>
+								)}
+							</div>
 						)}
-						<div className='scroll-drag-info'>
-							<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-							<Typography variant='body2'>Drag to move view Left/Right</Typography>
-						</div>
+						{peopleViewStatus === 'success' &&
+							peopleViewResult.peopleAlignmentResponse &&
+							peopleViewResult.peopleAlignmentResponse.length > 0 && (
+								<div className='scroll-drag-info'>
+									<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+									<Typography variant='body2'>Drag to move view Left/Right</Typography>
+								</div>
+							)}
 					</div>
 				</Fragment>
 			)}

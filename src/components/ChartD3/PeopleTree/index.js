@@ -37,12 +37,12 @@ class Tree extends React.Component {
 		event.preventDefault();
 		event.stopPropagation();
 		const currentItemData = clone(currentItem);
-		delete currentItemData['parent'];
+		const { employeeId, imagePath, firstName, lastName } = currentItemData;
 		this.setState({
 			...this.state,
 			open: !this.state.open,
 			anchorEl: targetVal,
-			currentOrg: currentItemData,
+			currentOrg: { employeeId, imagePath, firstName, lastName },
 			isTransitioning: false,
 		});
 	};
@@ -80,6 +80,9 @@ class Tree extends React.Component {
 	componentDidMount() {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
+		// setTimeout(() => {
+		// 	this.zoomFit(0.6, 500, 50);
+		// }, 505);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -190,7 +193,7 @@ class Tree extends React.Component {
 		}
 	};
 
-	zoomFit = (paddingPercent, transitionDuration) => {
+	zoomFit = (paddingPercent, transitionDuration, top) => {
 		const { scaleExtent } = this.props;
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
@@ -205,7 +208,7 @@ class Tree extends React.Component {
 			midY = bounds.y + height / 2;
 		if (width === 0 || height === 0) return; // nothing to fit
 		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 50];
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
 
 		svg.transition().call(
 			behavior
@@ -412,6 +415,9 @@ class Tree extends React.Component {
 			// Await transitionDuration + 10 ms before unlocking node toggling again
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
+			setTimeout(() => {
+				this.zoomFit(0.6, 500, 50);
+			}, 550);
 		} else {
 			this.handleOnClickCb(targetNode, evt);
 		}
