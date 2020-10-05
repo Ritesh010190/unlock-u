@@ -266,6 +266,7 @@ class Tree extends React.Component {
 				filterLinks.forEach((el) => {
 					if (el) {
 						el.querySelector('.linkBase').style.stroke = 'red';
+						el.querySelector('.linkBase').style.strokeWidth = '3.0px';
 					}
 				});
 			}

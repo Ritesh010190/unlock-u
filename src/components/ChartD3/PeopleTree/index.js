@@ -149,6 +149,7 @@ class Tree extends React.Component {
 						parentLinks[0].childNodes.forEach((el) => {
 							if (el && el.querySelector('.linkBase')) {
 								el.querySelector('.linkBase').style.stroke = 'red';
+								el.querySelector('.linkBase').style.strokeWidth = '3.0px';
 							}
 						});
 					}
@@ -164,6 +165,7 @@ class Tree extends React.Component {
 				filterLinks.forEach((el) => {
 					if (el) {
 						el.querySelector('.linkBase').style.stroke = 'red';
+						el.querySelector('.linkBase').style.strokeWidth = '3.0px';
 					}
 				});
 			}
@@ -202,7 +204,7 @@ class Tree extends React.Component {
 			midY = bounds.y + height / 2;
 		if (width === 0 || height === 0) return; // nothing to fit
 		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 152];
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 50];
 
 		svg.transition().call(
 			behavior
@@ -237,6 +239,9 @@ class Tree extends React.Component {
 					.zoom()
 					.scaleExtent([scaleExtent.min, scaleExtent.max])
 					.on('zoom', () => {
+						if (event.scale === 1 && this.state.d3.scale !== 1) {
+							event.scale = this.state.d3.scale;
+						}
 						g.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
 						if (typeof onUpdate === 'function') {
 							// This callback is magically called not only on "zoom", but on "drag", as well,
@@ -247,9 +252,9 @@ class Tree extends React.Component {
 								zoom: event.scale,
 								translate: { x: event.translate[0], y: event.translate[1] },
 							});
-							this.state.d3.scale = event.scale;
-							this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 						}
+						this.state.d3.scale = event.scale;
+						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords
 					.scale(zoom)

@@ -2,7 +2,6 @@
 import React, { useEffect, Fragment, useRef, useState } from 'react';
 import { Typography } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import MainHead from './MainHead';
 import PeopleTree from '../ChartD3/PeopleTree';
 import '../../styles/people.scss';
 import '../../styles/customTree.scss';
@@ -36,10 +35,18 @@ export default function People(props) {
 			const currentUser = drawRelationShip(peopleViewResult);
 			setCreateData({ ...currentUser });
 			const dimensions = treeRef?.current?.getBoundingClientRect();
-			setTranslate({
-				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-				y: 350,
-			});
+
+			if (peopleViewResult.peopleAlignmentResponse && peopleViewResult.peopleAlignmentResponse.length > 0) {
+				setTranslate({
+					x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+					y: 350,
+				});
+			} else {
+				setTranslate({
+					x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+					y: 0,
+				});
+			}
 		}
 	}, [peopleViewResult]);
 
