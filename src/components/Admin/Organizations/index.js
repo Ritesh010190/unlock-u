@@ -15,8 +15,6 @@ export default function Organizations(props) {
 	const [organizationList, setOrganizationList] = useState([]);
 
 	useEffect(() => {
-		console.log('--->0');
-
 		showLoader(true);
 		props.getMasterData();
 		fetchOrganization();

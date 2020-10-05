@@ -501,10 +501,10 @@ class Tree extends React.Component {
 			if (targetNode._collapsed) {
 				Tree.expandNode(targetNode);
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
-				setTimeout(() => this.zoomFit(0.75, 500), 505);
+				setTimeout(() => this.zoomFit(0.75, 750), 755);
 			} else {
 				Tree.collapseNode(targetNode, true);
-				setTimeout(() => this.zoomFit(0.95, 500), 505);
+				setTimeout(() => this.zoomFit(0.95, 750), 755);
 			}
 
 			// Lock node toggling while transition takes place
