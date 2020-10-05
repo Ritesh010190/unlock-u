@@ -13,6 +13,8 @@ export default function Organizations(props) {
 	const { getOrgList, history, fetchOrgFailed, showLoader, loaderStatus, listOrgResult, fetchOrgCompleted } = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
+	const [organizationList, setOrganizationList] = useState([]);
+
 	useEffect(() => {
 		console.log('--->0');
 
@@ -45,7 +47,7 @@ export default function Organizations(props) {
 					showLoader(false);
 					// props.callAPI(false);
 					if (response.data && response.data.entityList) {
-						// setOrganizationList(response.data.entityList);
+						setOrganizationList(response.data.entityList);
 						const data = response.data.entityList;
 						if (data.length === 0) {
 							setDataFound(true);
@@ -105,6 +107,7 @@ export default function Organizations(props) {
 						chartType='organization'
 						callApi={props.callApi}
 						fetchOrganization={fetchOrganization}
+						organizationList={organizationList}
 						{...props}
 					/>
 				</div>
