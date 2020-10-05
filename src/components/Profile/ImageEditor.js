@@ -191,11 +191,13 @@ export const ImageEditor = (props) => {
 					<Box width={'100%'} p={2}>
 						<Typography>Zoom</Typography>
 						<Slider
+							step={0.1}
 							min={1}
-							max={20}
+							max={5}
 							value={typeof sliderValue === 'number' ? sliderValue : 1}
 							onChange={handleSliderChange}
 							aria-labelledby='input-slider'
+							
 						/>
 					</Box>
 					<Box width={'100%'} p={2}>
