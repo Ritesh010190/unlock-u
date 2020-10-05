@@ -8,7 +8,7 @@ import WeeklyKRGrowthChart from './WeeklyKRGrowthChart/index';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
-import { FullScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
+import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
 import OKRChart from './OKRChart';
 import '../../styles/reports.scss';
 
@@ -168,7 +168,7 @@ const Reports = (props) => {
 											className='fit-to-screen-icon'
 											onClick={(event) => clickFullScreenHandle(event, 2, 'OKRScore')}
 										>
-											<FullScreenIcon />
+											<FitToScreenIcon />
 										</IconButton>
 									)}
 								</Box>
@@ -212,7 +212,7 @@ const Reports = (props) => {
 											className='fit-to-screen-icon'
 											onClick={(event) => clickFullScreenHandle(event, 3, 'KRUpdate')}
 										>
-											<FullScreenIcon />
+											<FitToScreenIcon />
 										</IconButton>
 									)}
 								</Box>
@@ -284,7 +284,7 @@ const Reports = (props) => {
 											className='fit-to-screen-icon'
 											onClick={(event) => clickFullScreenHandle(event, 4, 'MostKRUpdate')}
 										>
-											<FullScreenIcon />
+											<FitToScreenIcon />
 										</IconButton>
 									)}
 								</Box>

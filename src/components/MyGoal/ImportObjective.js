@@ -17,8 +17,7 @@ import {
 	Collapse,
 	Tooltip,
 } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -50,13 +49,18 @@ export const ImportObjective = (props) => {
 	const [importCycle, setImportCycle] = useState([]);
 	const [active, setActive] = useState(0);
 	const [loader, setLoader] = useState(false);
-
+	const [selectedPrevData, setSelectedPrevData] = useState({organizationCycleId: 0, cycleYear: 0});
+	const currentCycleId = getLocalStorageItem('currentCycleId');
 	const getPreviousCycle = useCallback(() => {
 		const data = `organisationId=${organisationId}&currentCycleId=${cycleId}&cycleYear=${selectedYear}`;
 		getPreviousCycleDetails(data).then((response) => {
 			if (response.status === 200) {
 				setImportCycle(response.data.entityList);
 				getPreviousYearData(response.data.entityList[0]);
+				setSelectedPrevData({
+					organizationCycleId: response.data.entityList[0].organizationCycleId, 
+					cycleYear: response.data.entityList[0].cycleYear,
+				})
 			}
 		});
 	}, []);
@@ -82,6 +86,7 @@ export const ImportObjective = (props) => {
 		e.preventDefault();
 		setGoalList([]);
 		setActive(index);
+		setSelectedPrevData({organizationCycleId: item.organizationCycleId, cycleYear: item.cycleYear})
 		if (getLocalStorageItem(item.organizationCycleId)) {
 			const filterPrevious = JSON.parse(getLocalStorageItem(item.organizationCycleId));
 			if (filterPrevious.length > 0) {
@@ -97,7 +102,7 @@ export const ImportObjective = (props) => {
 	};
 
 	const getPreviousYearData = ({ organizationCycleId, cycleYear }) => {
-		const data = `empId=${employeeId}&cycle=${organizationCycleId}&year=${cycleYear}`;
+		const data = `empId=${employeeId}&cycle=${organizationCycleId}&year=${cycleYear}&&currentCycleId=${currentCycleId}`;
 		props.getAlignObjective(data);
 	};
 
@@ -153,6 +158,10 @@ export const ImportObjective = (props) => {
 			if (checkSaveType === 2) {
 				resetData();
 				handleDrawerClose('', addGoalsStatus);
+			}
+
+			if (addGoalsStatus === 'success') {
+				getPreviousYearData(selectedPrevData);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -266,7 +275,7 @@ export const ImportObjective = (props) => {
 																					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																					onClick={(e) => handleChange(e, okr)}
 																				>
-																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 																				</Button>
 																				<Typography variant='body2'>
 																					{getMonthDate(okr.dueDate)}, Session: {okr.dueCycle}

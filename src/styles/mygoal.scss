@@ -41,141 +41,147 @@
   }
 }
 .inner-wrapper {
-  max-height: calc(100vh - 250px);
-  min-height: calc(100vh - 250px);
-  overflow-y: auto;
-  padding: 0 3% 3em;
-  .welcome-content {
-    @include flex;
-    justify-content: center;
-    .MuiTypography-h2 {
-      padding-bottom: 0.2em;
-    }
-  }
-  .my-goal-content-area {
-    min-height: calc(100vh - 250px);
-    ul {
-      padding: 0;
-      @include flex;
-      justify-content: space-between;
-      align-items: center;
-      li {
-        display: block;
-        padding: 0;
-        &.okr-col1 {
-          width: 44%;
-          padding-left: 4em;
-        }
-        &.okr-col2 {
-          width: 18%;
-        }
-        &.okr-col3 {
-          width: 15%;
-        }
-        &.okr-col4 {
-          width: 23%;
-          @include flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-        .okr-keys {
-          margin-top: 0.25em;
-          .btn3 {
-            svg {
-              margin-left: 0.5em;
-              transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-            }
-            &.btn-collapsed {
-              svg {
-                transform: rotate(90deg);
-              }
-            }
-          }
-        }
-      }
-    }
-    .okr-listing-content {
-      background-color: $backgroundColor1;
-      padding: 1.5em 0;
-      border-radius: 6px;
-      margin-bottom: 1em;
-      @include transition;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-      transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
-      transition: transform 0.2s, filter 0.2s, box-shadow 0.4s,
-        -webkit-filter 0.2s;
-      z-index: 1;
-      &:hover {
-        box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
-        transform: scale(1.02);
-        z-index: 2;
-      }
-      &.okr-no-listing {
-        background-color: rgba(255, 255, 255, 0.3);
-      }
-      ul {
-        li {
-          &.okr-col1 {
-            background: url(../images/drag_indicator.svg) 1.5em 1.5em no-repeat;
-          }
-          .okr-objective {
-            padding-right: 3em;
-            .MuiTypography-body1 {
-              font-size: $textSize3;
-              word-break: break-word;
-            }
-          }
-        }
-      }
-      .okr-keys-listing {
-        position: relative;
-        // padding-top: 0.35em;
-        // margin-top: -0.35em;
-        &::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 5em;
-          height: 100%;
-          width: 0.1em;
-          background: #e1f1fe;
-          border-radius: 0.25em;
-        }
-        ul {
-          padding: 0.75em 0 0;
-          li {
-            &.okr-col1 {
-              padding-left: 6em;
-              padding-right: 3em;
-              background: none;
-              &::before {
-                content: '';
-                position: absolute;
-                left: 4.675em;
-                top: 0.65em;
-                width: 0.75em;
-                height: 0.75em;
-                @include border-radius(1em);
-                background: $backgroundColor3;
-              }
-            }
-          }
-        }
-        .add-kr-btn {
-          padding-left: 4em;
-          margin-top: 1.5em;
-          button {
-            margin-right: 0.5em;
-          }
-        }
-      }
-    }
-  }
-  .okr-progress {
-    width: 80%;
-  }
+	max-height: calc(100vh - 250px);
+	min-height: calc(100vh - 250px);
+	overflow-y: auto;
+	padding: 0 3% 3em;
+	.welcome-content {
+		@include flex;
+		justify-content: center;
+		.MuiTypography-h2 {
+			padding-bottom: 0.2em;
+		}
+		svg{
+			margin-bottom: 2em;
+		}
+	}
+	.my-goal-content-area {
+		min-height: calc(100vh - 250px);
+		ul {
+			padding: 0;
+			@include flex;
+			justify-content: space-between;
+			align-items: center;
+			li {
+				display: block;
+				padding: 0;
+				&.okr-col1 {
+					width: 44%;
+					padding-left: 4em;
+				}
+				&.okr-col2 {
+					width: 18%;
+				}
+				&.okr-col3 {
+					width: 15%;
+				}
+				&.okr-col4 {
+					width: 23%;
+					@include flex;
+					align-items: center;
+					justify-content: space-between;
+				}
+				.okr-keys {
+					margin-top: 0.25em;
+					.btn3 {
+						svg {
+							margin-left: 0.5em;
+							transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+							width: 10px;
+							 path {
+								fill: $color1;
+							 }
+						}
+						&.btn-collapsed {
+							svg {
+								transform: rotate(90deg);
+							}
+						}
+					}
+				}
+			}
+		}
+		.okr-listing-content {
+			background-color: $backgroundColor1;
+			padding: 1.5em 0;
+			border-radius: 6px;
+			margin-bottom: 1em;
+			@include transition;
+			cursor: pointer;
+			position: relative;
+			transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+			z-index: 1;
+			&:hover {
+				box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
+				transform: scale(1.02);
+				z-index: 2;
+			}
+			&.okr-no-listing {
+				background-color: rgba(255, 255, 255, 0.3);
+			}
+			ul {
+				li {
+					&.okr-col1 {
+						background: url(../images/drag_indicator.svg) 1.5em 1.5em no-repeat;
+					}
+					.okr-objective {
+						padding-right: 3em;
+						.MuiTypography-body1 {
+							font-size: $textSize3;
+							word-break: break-word;
+						}
+					}
+				}
+			}
+			.okr-keys-listing {
+				position: relative;
+				// padding-top: 0.35em;
+				// margin-top: -0.35em;
+				&::before {
+					content: '';
+					position: absolute;
+					top: 0;
+					left: 5em;
+					height: 100%;
+					width: 0.1em;
+					background: #e1f1fe;
+					border-radius: 0.25em;
+				}
+				ul {
+					padding: 0.75em 0 0;
+					li {
+						&.okr-col1 {
+							padding-left: 6em;
+							padding-right: 3em;
+							background: none;
+							&::before {
+								content: '';
+								position: absolute;
+								left: 4.675em;
+								top: 0.65em;
+								width: 0.75em;
+								height: 0.75em;
+								@include border-radius(1em);
+								background: $backgroundColor3;
+							}
+						}
+					}
+				}
+				.add-kr-btn {
+					padding-left: 4em;
+					margin-top: 1.5em;
+					button {
+						margin-right: 0.5em;
+					}
+				}
+			}
+		}
+	}
+	.okr-progress {
+		width: 80%;
+	}
 }
 .okr-progress {
   .MuiSlider-root {
@@ -273,105 +279,112 @@
   }
 }
 .import-okr-list {
-  background: $backgroundColor1;
-  -webkit-transition: all 0.5s ease-in-out;
-  -moz-transition: all 0.5s ease-in-out;
-  transition: all 0.5s ease-in-out;
-  border: 1px solid $color2Light1;
-  @include border-radius(6px);
-  margin-bottom: 0.75em;
-  padding: 1em;
-  &:hover {
-    box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-    border: 1px solid #cb00ff;
-  }
-  &.active {
-    -webkit-transform: scale(1.03);
-    -moz-transform: scale(1.03);
-    transform: scale(1.03);
-    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
-  }
-  ul {
-    padding: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    li {
-      padding: 0;
-      display: block;
-      &.import-okr-col1 {
-        width: 68%;
-        @include flex;
-        align-items: flex-start;
-        label {
-          margin-left: 0;
-          margin-right: 0.5em;
-          span {
-            padding: 0;
-          }
-        }
-      }
-      &.import-okr-col2 {
-        width: 25%;
-      }
-      .okr-objective {
-        @include flex;
-        align-items: inherit;
-        .MuiTypography-body1 {
-          font-size: $textSize3;
-        }
-        .MuiFormControlLabel-root {
-          margin-right: 0.5em;
-        }
-      }
-      .okr-keys {
-        padding: 0 !important;
-      }
-      .okr-progress {
-        .MuiTypography-body2 {
-          display: none;
-        }
-      }
-    }
-  }
-  .import-keys-list {
-    position: relative;
-    padding-top: 0.5em;
-    &:before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 3.25em;
-      height: 100%;
-      width: 0.1em;
-      background: #e1f1fe;
-      border-radius: 0.25em;
-    }
-    ul {
-      padding: 0.75em 0;
-      &::before {
-        content: '';
-        position: absolute;
-        left: 2.975em;
-        top: 1.2em;
-        width: 0.75em;
-        height: 0.75em;
-        border-radius: 1em;
-        background: #e1f1fe;
-      }
-      li {
-        &.import-okr-col1 {
-          width: 80%;
-        }
-        &.import-okr-col2 {
-          width: 15%;
-        }
-        label {
-          margin-right: 3em;
-        }
-      }
-    }
-  }
+	background: $backgroundColor1;
+	-webkit-transition: all 0.5s ease-in-out;
+	-moz-transition: all 0.5s ease-in-out;
+	transition: all 0.5s ease-in-out;
+	border: 1px solid $color2Light1;
+	@include border-radius(6px);
+	margin-bottom: 0.75em;
+	padding: 1em;
+	&:hover {
+		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+		border: 1px solid #cb00ff;
+	}
+	&.active {
+		-webkit-transform: scale(1.03);
+		-moz-transform: scale(1.03);
+		transform: scale(1.03);
+		box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+	}
+	ul {
+		padding: 0;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		li {
+			padding: 0;
+			display: block;
+			&.import-okr-col1 {
+				width: 68%;
+				@include flex;
+				align-items: flex-start;
+				label {
+					margin-left: 0;
+					margin-right: 0.5em;
+					span {
+						padding: 0;
+					}
+				}
+			}
+			&.import-okr-col2 {
+				width: 25%;
+			}
+			.okr-objective {
+				@include flex;
+				align-items: inherit;
+				.MuiTypography-body1 {
+					font-size: $textSize3;
+				}
+				.MuiFormControlLabel-root {
+					margin-right: 0.5em;
+				}
+			}
+			.okr-keys {
+				padding: 0 !important;
+				svg {
+					width: 11px;
+					height: 11px;
+					path {
+						fill: $color1;
+					}
+				}
+			}
+			.okr-progress {
+				.MuiTypography-body2 {
+					display: none;
+				}
+			}
+		}
+	}
+	.import-keys-list {
+		position: relative;
+		padding-top: 0.5em;
+		&:before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 3.25em;
+			height: 100%;
+			width: 0.1em;
+			background: #e1f1fe;
+			border-radius: 0.25em;
+		}
+		ul {
+			padding: 0.75em 0;
+			&::before {
+				content: '';
+				position: absolute;
+				left: 2.975em;
+				top: 1.2em;
+				width: 0.75em;
+				height: 0.75em;
+				border-radius: 1em;
+				background: #e1f1fe;
+			}
+			li {
+				&.import-okr-col1 {
+					width: 80%;
+				}
+				&.import-okr-col2 {
+					width: 15%;
+				}
+				label {
+					margin-right: 3em;
+				}
+			}
+		}
+	}
 }
 
 .newly-highlighted {
@@ -646,4 +659,25 @@
     width: 20em;
     height: 20em;
   }
+}
+
+
+.lockPurple {
+	svg {
+		width: 18px;
+		height: 18px;
+		path {
+			fill: #CB00FF;
+		}
+	}
+}
+
+.rightarrow {
+	svg {
+		width: 11px;
+		height: 11px;
+		path {
+			fill: $color1;
+		}
+	}
 }

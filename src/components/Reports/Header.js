@@ -1,6 +1,6 @@
-import React from 'react';
-import { Typography, Button } from '@material-ui/core';
-import { DownloadIcon } from '../../config/svg/MyGoalSvg';
+import React, { Fragment, useRef } from 'react';
+import { Link, Typography, Button } from '@material-ui/core';
+import { DownloadIcon } from '../../config/svg/CommonSvg';
 
 const Header = (props) => {
 	return (
@@ -11,9 +11,9 @@ const Header = (props) => {
 				</div>
 			</div>
 			<div className='global-head-action'>
-				<Button className='download-btn'>
+				{/* <Button className='download-btn'>
 					<DownloadIcon />
-				</Button>
+				</Button> */}
 			</div>
 		</div>
 	);

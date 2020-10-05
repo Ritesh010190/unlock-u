@@ -14,9 +14,7 @@ import {
 } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import LoginImage from '../../../images/login-bg.svg';
-import UserIcon from '../../../images/user-icon2.svg';
-import VisibilityOff from '../../../images/hide-password-icon.svg';
-import Visibility from '../../../images/visible-password.svg';
+import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 
@@ -87,7 +85,7 @@ export default function CustomDomain(props) {
 										onChange={handleChange('url')}
 										endAdornment={
 											<InputAdornment position='end'>
-												<img src={UserIcon} alt='' />
+												<ProfileIcon />
 											</InputAdornment>
 										}
 									/>
@@ -110,7 +108,7 @@ export default function CustomDomain(props) {
 											onChange={handleChange('username')}
 											endAdornment={
 												<InputAdornment position='end'>
-													<img src={UserIcon} alt='' />
+													<ProfileIcon />
 												</InputAdornment>
 											}
 										/>
@@ -128,11 +126,7 @@ export default function CustomDomain(props) {
 														onClick={handleClickShowPassword}
 														onMouseDown={handleMouseDownPassword}
 													>
-														{formData.showPassword ? (
-															<img src={Visibility} alt='' />
-														) : (
-															<img src={VisibilityOff} alt='' />
-														)}
+														{formData.showPassword ? <Visibility /> : <VisibilityOff />}
 													</IconButton>
 												</InputAdornment>
 											}

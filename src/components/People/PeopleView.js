@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Card, CardHeader, Avatar, IconButton, CardContent, Typography } from '@material-ui/core';
-import { KebabIcon } from '../../config/svg/D3ChartSvg';
+import { KebabIcon } from '../../config/svg/CommonSvg';
 import { getUserName, getFullName } from '../../config/utils';
 
 export default function PeopleView({ nodeData, handleToggle }) {

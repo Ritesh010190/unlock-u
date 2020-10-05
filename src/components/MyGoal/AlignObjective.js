@@ -19,8 +19,8 @@ import {
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { RightToggleArrow, TipsIcon } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { TipsIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
@@ -239,7 +239,7 @@ export const AlignObjective = (props) => {
 																			className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																			onClick={(e) => handleChange(e, okr)}
 																		>
-																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 																		</Button>
 																		<Typography variant='body2'>
 																			{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}

@@ -199,3 +199,10 @@ body {
 .alert-info-text {
 	margin-top: 0.8em;
 }
+.edit-details-wrapper {
+	svg {
+		path {
+			fill: $color1;
+		}
+	}
+}
