@@ -128,10 +128,12 @@ export default function Organizations(props) {
 					</div>
 				)
 			)}
-			<div className='scroll-drag-info'>
-				<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-				<Typography variant='body2'>Drag to move view Left/Right</Typography>
-			</div>
+			{orgData && orgData.length > 0 && (
+				<div className='scroll-drag-info'>
+					<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+					<Typography variant='body2'>Drag to move view Left/Right</Typography>
+				</div>
+			)}
 		</Fragment>
 	);
 }

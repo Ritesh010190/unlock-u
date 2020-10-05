@@ -25,7 +25,6 @@ export default function OrgHeader(props) {
 						<div className='global-head-title'>
 							<Typography variant='h2'>Organizations</Typography>
 						</div>
-						<div className='global-head-link'></div>
 					</Fragment>
 				</div>
 				<div className='global-head-action'>
