@@ -5,7 +5,7 @@ import { FitToScreenIcon } from '../../config/svg/GlobalSvg';
 import { scaleBasedOnWindow } from '../../config/utils';
 
 export default function MainHead(props) {
-	const { peopleViewResult } = props;
+	const { peopleViewResult, zoomFit } = props;
 	const { objectiveCount, isLock } = peopleViewResult || { objectiveCount: 0, isLock: true };
 
 	return (
@@ -39,10 +39,7 @@ export default function MainHead(props) {
 						</Button>
 						<div className='fit-screen-action'>
 							<Tooltip title={'Zoom to Fit'} arrow>
-								<Button
-									className='fit-to-screen-icon'
-									onClick={() => scaleBasedOnWindow(document.querySelector('.main-node'), 'people')}
-								>
+								<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.6, 500)}>
 									<FitToScreenIcon />
 								</Button>
 							</Tooltip>

@@ -13,6 +13,7 @@ import NodeWrapper from './NodeWrapper';
 import Node from '../Node';
 import Link from '../Link';
 import './style.css';
+import MainHead from '../../People/MainHead';
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
@@ -184,6 +185,37 @@ class Tree extends React.Component {
 				el.style.stroke = '#39A3FA';
 			});
 		}
+	};
+
+	zoomFit = (paddingPercent, transitionDuration) => {
+		const { scaleExtent } = this.props;
+		const { rd3tSvgClassName, rd3tGClassName } = this.state;
+		const svg = select(`.${rd3tSvgClassName}`);
+		const root = select(`.${rd3tGClassName}`);
+		var bounds = root.node().getBBox();
+		var parent = root.node().parentElement;
+		var fullWidth = parent.clientWidth,
+			fullHeight = parent.clientHeight;
+		var width = bounds.width,
+			height = bounds.height;
+		var midX = bounds.x + width / 2,
+			midY = bounds.y + height / 2;
+		if (width === 0 || height === 0) return; // nothing to fit
+		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 152];
+
+		svg.transition().call(
+			behavior
+				.zoom()
+				.scaleExtent([scaleExtent.min, scaleExtent.max])
+				.on('zoom', () => {
+					this.state.d3.scale = scale;
+					this.state.d3.translate = { x: translate[0], y: translate[1] };
+					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+				})
+				.translate(translate)
+				.scale(scale).event
+		);
 	};
 
 	/**
@@ -595,7 +627,6 @@ class Tree extends React.Component {
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const {
 			nodeSvgShape,
-			nodeLabelComponent,
 			orientation,
 			pathFunc,
 			transitionDuration,
@@ -613,6 +644,7 @@ class Tree extends React.Component {
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
 			<Fragment>
+				<MainHead peopleViewResult={this.props.peopleViewResult} zoomFit={this.zoomFit} />
 				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>
 						<NodeWrapper

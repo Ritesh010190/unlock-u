@@ -71,7 +71,6 @@ export default function People(props) {
 		<Fragment>
 			{!isLoading && (
 				<Fragment>
-					<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
 					<div className='people-map-area' ref={ref}>
 						{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
 							<div className='people-map'>
@@ -93,6 +92,7 @@ export default function People(props) {
 									}}
 									transitionDuration={700}
 									initialDepth={1}
+									peopleViewResult={peopleViewResult}
 									{...props}
 								/>
 							</div>
