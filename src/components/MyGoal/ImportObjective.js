@@ -49,6 +49,7 @@ export const ImportObjective = (props) => {
 	const [importCycle, setImportCycle] = useState([]);
 	const [active, setActive] = useState(0);
 	const [loader, setLoader] = useState(false);
+	const [selectedPrevData, setSelectedPrevData] = useState({organizationCycleId: 0, cycleYear: 0});
 	const currentCycleId = getLocalStorageItem('currentCycleId');
 	const getPreviousCycle = useCallback(() => {
 		const data = `organisationId=${organisationId}&currentCycleId=${cycleId}&cycleYear=${selectedYear}`;
@@ -56,6 +57,10 @@ export const ImportObjective = (props) => {
 			if (response.status === 200) {
 				setImportCycle(response.data.entityList);
 				getPreviousYearData(response.data.entityList[0]);
+				setSelectedPrevData({
+					organizationCycleId: response.data.entityList[0].organizationCycleId, 
+					cycleYear: response.data.entityList[0].cycleYear,
+				})
 			}
 		});
 	}, []);
@@ -81,6 +86,7 @@ export const ImportObjective = (props) => {
 		e.preventDefault();
 		setGoalList([]);
 		setActive(index);
+		setSelectedPrevData({organizationCycleId: item.organizationCycleId, cycleYear: item.cycleYear})
 		if (getLocalStorageItem(item.organizationCycleId)) {
 			const filterPrevious = JSON.parse(getLocalStorageItem(item.organizationCycleId));
 			if (filterPrevious.length > 0) {
@@ -152,6 +158,10 @@ export const ImportObjective = (props) => {
 			if (checkSaveType === 2) {
 				resetData();
 				handleDrawerClose('', addGoalsStatus);
+			}
+
+			if (addGoalsStatus === 'success') {
+				getPreviousYearData(selectedPrevData);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
