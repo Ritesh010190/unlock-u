@@ -48,7 +48,7 @@ export default function OrgHeader(props) {
 					</Button>
 					<div className='fit-screen-action'>
 						<Tooltip title={'Zoom to Fit'} arrow>
-							<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.6, 500)}>
+							<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.75, 500)}>
 								<FitToScreenIcon />
 							</Button>
 						</Tooltip>

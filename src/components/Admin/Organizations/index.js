@@ -4,7 +4,6 @@ import { Typography } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import Tree from '../../ChartD3/index';
 import { toTree, find } from '../../../config/utils';
-import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
 import '../../../styles/organization.scss';
 
 export default function Organizations(props) {
@@ -25,13 +24,13 @@ export default function Organizations(props) {
 
 	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
-		setIsSearch(true);
 		if (text === '') {
 			fetchOrganization();
+			setIsSearch(false);
 		} else {
 			const dataToSearch = listOrgResult ? listOrgResult : [];
 			const result = find(dataToSearch, text);
-
+			setIsSearch(true);
 			if (result.length === 0) {
 				setDataFound(true);
 			}
@@ -53,8 +52,6 @@ export default function Organizations(props) {
 							setDataFound(true);
 						} else {
 							let result = toTree(data, currentItem);
-
-							currentItem && Tree.collapseNode(currentItem, false);
 							fetchOrgCompleted(result);
 							setOrgData(result);
 						}
@@ -73,61 +70,47 @@ export default function Organizations(props) {
 			});
 	};
 	/* ==== Add Users ==== */
-	// console.log(orgData, '----come');
 	return (
 		<Fragment>
-			{(orgData && orgData.length > 0) || isSearch ? (
-				<div
-					style={{
-						width: '100%',
-						height: '100vh',
+			<div
+				style={{
+					width: '100%',
+					height: '100vh',
+				}}
+				ref={treeRef}
+			>
+				<Tree
+					useCollapseData={true}
+					data={[{ id: 1, name: 'parent', children: orgData }]}
+					allowForeignObjects
+					orientation={'vertical'}
+					nodeSvgShape={{
+						shape: 'none',
 					}}
-					ref={treeRef}
-				>
-					<Tree
-						useCollapseData={true}
-						data={[{ id: 1, name: 'parent', children: [...orgData] }]}
-						allowForeignObjects
-						orientation={'vertical'}
-						nodeSvgShape={{
-							shape: 'none',
-						}}
-						nodeSize={{ x: 308, y: 500 }}
-						separation={{ siblings: 1.1, nonSiblings: 1.1 }}
-						styles={{
-							links: {
-								stroke: '#39A3FA',
-								strokeWidth: 2,
-							},
-						}}
-						enqueueSnackbar={enqueueSnackbar}
-						deleteOrganization={props.deleteOrganization}
-						listMasterDataResult={props.listMasterDataResult}
-						filterSearchValue={filterSearchValue}
-						chartType='organization'
-						callApi={props.callApi}
-						fetchOrganization={fetchOrganization}
-						organizationList={organizationList}
-						{...props}
-					/>
-				</div>
-			) : (
-				!loaderStatus &&
-				dataFound && (
-					<div className='inner-wrapper' id='custom-scroll'>
-						<div className='welcome-content'>
-							<div align='center'>
-								<OrgnizationImage />
-								<Typography variant='h2'>
-									Itaque earum rerum hic tenetur a sapiente delectus, <br />
-									ut aut reiciendis voluptatibus maiores alias.
-								</Typography>
-								<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
-							</div>
-						</div>
-					</div>
-				)
-			)}
+					nodeSize={{ x: 308, y: 500 }}
+					separation={{ siblings: 1.1, nonSiblings: 1.1 }}
+					styles={{
+						links: {
+							stroke: '#39A3FA',
+							strokeWidth: 2,
+						},
+					}}
+					enqueueSnackbar={enqueueSnackbar}
+					deleteOrganization={props.deleteOrganization}
+					listMasterDataResult={props.listMasterDataResult}
+					filterSearchValue={filterSearchValue}
+					chartType='organization'
+					callApi={props.callApi}
+					fetchOrganization={fetchOrganization}
+					organizationList={organizationList}
+					loaderStatus={loaderStatus}
+					dataFound={dataFound}
+					orgData={orgData}
+					isSearch={isSearch}
+					{...props}
+				/>
+			</div>
+
 			{orgData && orgData.length > 0 && (
 				<div className='scroll-drag-info'>
 					<Typography variant='body2'>Scroll to zoom In/Out</Typography>

@@ -17,6 +17,8 @@ import CreateChild from '../../Admin/Organizations/CreateChild';
 import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
+import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
+import { Typography } from '@material-ui/core';
 
 class Tree extends React.Component {
 	state = {
@@ -164,25 +166,25 @@ class Tree extends React.Component {
 		let derivedState = null;
 
 		// Clone new data & assign internal properties if `data` object reference changed.
-		if (nextProps.data !== prevState.dataRef) {
+		if (nextProps.orgData && nextProps.orgData.length > 0 && nextProps.data !== prevState.dataRef) {
 			derivedState = {
 				// eslint-disable-next-line react/no-unused-state
 				dataRef: nextProps.data,
 				data: Tree.assignInternalProperties(nextProps.data),
 			};
 		}
-
-		const d3 = Tree.calculateD3Geometry(nextProps);
-		if (!deepEqual(d3, prevState.d3)) {
-			derivedState = derivedState || {};
-			derivedState.d3 = d3;
+		if (nextProps.orgData && nextProps.orgData.length > 0) {
+			const d3 = Tree.calculateD3Geometry(nextProps);
+			if (!deepEqual(d3, prevState.d3)) {
+				derivedState = derivedState || {};
+				derivedState.d3 = d3;
+			}
 		}
 
 		return derivedState;
 	}
 
 	componentDidMount() {
-		//
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 	}
@@ -191,12 +193,19 @@ class Tree extends React.Component {
 		// If zoom-specific props change -> rebind listener with new values
 		// Or: rebind zoom listeners to new DOM nodes in case NodeWrapper switched <TransitionGroup> <-> <g>
 		if (
+			this.props.orgData.length > 0 ||
 			!deepEqual(this.props.translate, prevProps.translate) ||
 			!deepEqual(this.props.scaleExtent, prevProps.scaleExtent) ||
 			this.props.zoom !== prevProps.zoom ||
 			this.props.transitionDuration !== prevProps.transitionDuration
 		) {
-			this.bindZoomListener(this.props);
+			if (this.props.orgData && this.props.orgData.length > 0) {
+				this.bindZoomListener(this.props);
+			}
+		}
+
+		if (this.props.isSearch) {
+			this.zoomFit(0.85, 10);
 		}
 
 		if (typeof this.props.onUpdate === 'function') {
@@ -320,7 +329,6 @@ class Tree extends React.Component {
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
 		const g = select(`.${rd3tGClassName}`);
-
 		if (zoomable) {
 			svg.call(
 				behavior
@@ -493,7 +501,7 @@ class Tree extends React.Component {
 			if (targetNode._collapsed) {
 				Tree.expandNode(targetNode);
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
-				setTimeout(() => this.zoomFit(0.65, 500), 505);
+				setTimeout(() => this.zoomFit(0.75, 500), 505);
 			} else {
 				Tree.collapseNode(targetNode, true);
 				setTimeout(() => this.zoomFit(0.95, 500), 505);
@@ -714,6 +722,9 @@ class Tree extends React.Component {
 			organizationList,
 			listMasterDataResult,
 			filterSearchValue,
+			loaderStatus,
+			orgData,
+			dataFound,
 		} = this.props;
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
@@ -727,62 +738,80 @@ class Tree extends React.Component {
 					filterSearchValue={filterSearchValue}
 					zoomFit={this.zoomFit}
 				/>
-
-				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
-					<svg className={rd3tSvgClassName} width='100%' height='100%'>
-						<NodeWrapper
-							transitionDuration={0}
-							component='g'
-							className={rd3tGClassName}
-							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
-						>
-							<g className='links'>
-								{links.map((linkData) => (
-									<Link
-										key={uuid()}
-										orientation={orientation}
-										pathFunc={pathFunc}
-										linkData={linkData}
-										onClick={this.handleOnLinkClickCb}
-										onMouseOver={this.handleOnLinkMouseOverCb}
-										onMouseOut={this.handleOnLinkMouseOutCb}
-										transitionDuration={0}
-										styles={styles.links}
-										nodeSize={nodeSize}
-										linkSize={250}
-									/>
-								))}
-							</g>
-							<g className='nodes'>
-								{nodes.map((nodeData) => (
-									<Node
-										key={nodeData.id}
-										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-										nodeLabelComponent={{
-											render: <OrganizationChart className='edit-chart-wrapper' />,
-										}}
-										nodeSize={nodeSize}
-										orientation={orientation}
-										transitionDuration={transitionDuration}
-										nodeData={nodeData}
-										name={nodeData.name}
-										attributes={nodeData.attributes}
-										onClick={this.handleNodeToggle}
-										onMouseOver={this.handleOnMouseOverCb}
-										onMouseOut={this.handleOnMouseOutCb}
-										textLayout={nodeData.textLayout || textLayout}
-										circleRadius={circleRadius}
-										subscriptions={subscriptions}
-										allowForeignObjects={allowForeignObjects}
-										styles={styles.nodes}
-										handleToggle={this.handleToggle}
-										handleDeleteOrganization={this.handleDeleteOrganization}
-									/>
-								))}
-							</g>
-						</NodeWrapper>
-					</svg>
-
+				{orgData && orgData.length > 0 ? (
+					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
+						<svg className={rd3tSvgClassName} width='100%' height='100%'>
+							<NodeWrapper
+								transitionDuration={0}
+								component='g'
+								className={rd3tGClassName}
+								transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
+							>
+								<g className='links'>
+									{links.map((linkData) => (
+										<Link
+											key={uuid()}
+											orientation={orientation}
+											pathFunc={pathFunc}
+											linkData={linkData}
+											onClick={this.handleOnLinkClickCb}
+											onMouseOver={this.handleOnLinkMouseOverCb}
+											onMouseOut={this.handleOnLinkMouseOutCb}
+											transitionDuration={0}
+											styles={styles.links}
+											nodeSize={nodeSize}
+											linkSize={250}
+										/>
+									))}
+								</g>
+								<g className='nodes'>
+									{nodes.map((nodeData) => (
+										<Node
+											key={nodeData.id}
+											nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
+											nodeLabelComponent={{
+												render: <OrganizationChart className='edit-chart-wrapper' />,
+											}}
+											nodeSize={nodeSize}
+											orientation={orientation}
+											transitionDuration={transitionDuration}
+											nodeData={nodeData}
+											name={nodeData.name}
+											attributes={nodeData.attributes}
+											onClick={this.handleNodeToggle}
+											onMouseOver={this.handleOnMouseOverCb}
+											onMouseOut={this.handleOnMouseOutCb}
+											textLayout={nodeData.textLayout || textLayout}
+											circleRadius={circleRadius}
+											subscriptions={subscriptions}
+											allowForeignObjects={allowForeignObjects}
+											styles={styles.nodes}
+											handleToggle={this.handleToggle}
+											handleDeleteOrganization={this.handleDeleteOrganization}
+										/>
+									))}
+								</g>
+							</NodeWrapper>
+						</svg>
+					</div>
+				) : (
+					!loaderStatus &&
+					dataFound && (
+						<div className='inner-wrapper' id='custom-scroll'>
+							<div className='welcome-content'>
+								<div align='center'>
+									<OrgnizationImage />
+									<Typography variant='h2'>
+										Itaque earum rerum hic tenetur a sapiente delectus, <br />
+										ut aut reiciendis voluptatibus maiores alias.
+									</Typography>
+									<Typography>Aut perferendis doloribus asperiores repellat.</Typography>
+								</div>
+							</div>
+						</div>
+					)
+				)}
+				<Fragment>
 					{(drawerProps.createType === 'addOrg' ||
 						drawerProps.createType === 'addParent' ||
 						drawerProps.createType === 'editOrg') && (
@@ -827,7 +856,7 @@ class Tree extends React.Component {
 							isCancel={this.state.modalProps.isCancel}
 						/>
 					)}
-				</div>
+				</Fragment>
 			</Fragment>
 		);
 	}
