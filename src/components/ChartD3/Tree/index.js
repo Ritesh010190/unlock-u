@@ -39,6 +39,8 @@ class Tree extends React.Component {
 	openDrawer = (type, header, currentItem) => {
 		this.setState({
 			...this.state,
+			anchorEl: null,
+			open: false,
 			drawerProps: { createType: type, header, currentItem },
 		});
 	};
