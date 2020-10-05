@@ -8,13 +8,12 @@ import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
 import '../../../styles/organization.scss';
 
 export default function Organizations(props) {
-	console.log(props, '=======');
 	const treeRef = useRef(null);
 	const { enqueueSnackbar } = useSnackbar();
 	const { getOrgList, history, fetchOrgFailed, showLoader, loaderStatus, listOrgResult, fetchOrgCompleted } = props;
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
-
+	const [originalData, setOriginalData] = useState([]);
 	useEffect(() => {
 		console.log('--->0');
 
@@ -41,8 +40,6 @@ export default function Organizations(props) {
 	};
 
 	const fetchOrganization = () => {
-		console.log('--->2');
-
 		getOrgList()
 			.then((response) => {
 				if (response.status === 200) {
@@ -51,6 +48,7 @@ export default function Organizations(props) {
 					if (response.data && response.data.entityList) {
 						// setOrganizationList(response.data.entityList);
 						const data = [...response.data.entityList];
+						setOriginalData(data);
 						if (data.length === 0) {
 							setDataFound(true);
 						} else {
@@ -74,7 +72,7 @@ export default function Organizations(props) {
 	};
 
 	/* ==== Add Users ==== */
-	console.log(orgData, '----come');
+	// console.log(orgData, '----come');
 	return (
 		<Fragment>
 			{(orgData && orgData.length > 0) || isSearch ? (
@@ -107,6 +105,7 @@ export default function Organizations(props) {
 						filterSearchValue={filterSearchValue}
 						chartType='organization'
 						callApi={props.callApi}
+						originalData={originalData}
 						{...props}
 					/>
 				</div>

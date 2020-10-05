@@ -174,6 +174,7 @@ export default function CreateChild(props) {
 					closeSlider();
 				}
 				if (resp.status === 200 || resp.status === 204) {
+					Tree.updateData(props);
 					setLoader(false);
 					if (resp.data && resp.data.status === 400) {
 						const responseAPI = resp.data.messageList;
@@ -196,7 +197,6 @@ export default function CreateChild(props) {
 						autoHideDuration: 5000,
 					});
 				}
-				Tree.updateData(props);
 			} catch (err) {
 				console.log(err);
 				setLoader(false);

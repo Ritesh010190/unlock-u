@@ -160,6 +160,7 @@ export default function CreateOrganization(props) {
 				}
 
 				if (resp.status === 200) {
+					Tree.updateData(props);
 					setLoader(false);
 					let message = 'Organization added successfully';
 					if (resp.data.status === 400) {
@@ -185,7 +186,6 @@ export default function CreateOrganization(props) {
 						autoHideDuration: 5000,
 					});
 				}
-				Tree.updateData(props);
 			} catch (err) {
 				console.log(err);
 				setLoader(false);

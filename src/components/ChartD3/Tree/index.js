@@ -52,24 +52,23 @@ class Tree extends React.Component {
 	};
 
 	static updateData = (props) => {
-		let { getOrgList, fetchOrgFailed, fetchOrgCompleted } = props || this.props;
+		let { getOrgList, fetchOrgFailed } = props;
 		getOrgList()
 			.then((response) => {
 				if (response.status === 200) {
 					if (response.data && response.data.entityList) {
 						const data = [...response.data.entityList];
 						const result = toTree(data, 'refresh');
+						// console.log(result, originalData);
+						Tree.assignInternalProperties([{ id: 1, name: 'parent', children: [...result] }]);
 						// fetchOrgCompleted(result);
-						this.setState({
-							...this.state,
-							data: Tree.assignInternalProperties([{ id: 1, name: 'parent', children: [...result] }]),
-						});
 					}
 				} else {
 					fetchOrgFailed('error');
 				}
 			})
 			.catch((error) => {
+				console.log(error);
 				fetchOrgFailed(error);
 			});
 	};
@@ -340,7 +339,6 @@ class Tree extends React.Component {
 					.zoom()
 					.scaleExtent([scaleExtent.min, scaleExtent.max])
 					.on('zoom', () => {
-						console.log(this.state.d3.scale, event);
 						if (event.scale === 1 && this.state.d3.scale !== 1) {
 							event.scale = this.state.d3.scale;
 						}
@@ -377,6 +375,7 @@ class Tree extends React.Component {
 	 * @return {array} `data` array with internal properties added
 	 */
 	static assignInternalProperties(data) {
+		console.log(data);
 		// Wrap the root node into an array for recursive transformations if it wasn't in one already.
 		const d = Array.isArray(data) ? data : [data];
 		return d.map((node) => {
