@@ -13,7 +13,7 @@ body {
 			box-shadow: 1px 4px 12px rgba(174, 174, 174, 0.2);
 
 			.drawer-link-list {
-				padding: 3em 0;
+				padding: 2em 0;
 
 				li {
 					padding: 0;
@@ -460,13 +460,5 @@ body {
 	&:hover {
 		box-shadow: none !important;
 		border-radius: 0 !important;
-	}
-}
-
-
-.tenure-stepper {
-	svg {
-		width: 10px;
-		height: 10px;
 	}
 }
