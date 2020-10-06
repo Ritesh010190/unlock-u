@@ -162,6 +162,7 @@ export const EDIT_USERS_FAILED = 'EDIT_USERS_FAILED';
 export const FETCH_PEOPLE_PENDING = 'FETCH_PEOPLE_PENDING';
 export const FETCH_PEOPLE_SUCCESS = 'FETCH_PEOPLE_SUCCESS';
 export const FETCH_PEOPLE_FAILED = 'FETCH_PEOPLE_FAILED';
+export const RESET_PEOPLE_DATA = 'RESET_PEOPLE_DATA';
 /** ====================================================================== */
 
 /** ==================== ALIGN ================================== */
