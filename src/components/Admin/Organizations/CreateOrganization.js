@@ -25,6 +25,7 @@ import DateFnsUtils from '@date-io/date-fns';
 import { CancelIcon } from '../../../config/svg/Action';
 import AlertDialog from '../../Common/Dialog';
 import { getMonthFirstDate } from '../../../config/utils';
+import Tree from '../../ChartD3/Tree';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -159,9 +160,9 @@ export default function CreateOrganization(props) {
 				}
 
 				if (resp.status === 200) {
+					Tree.updateData(props);
 					setLoader(false);
 					let message = 'Organization added successfully';
-
 					if (resp.data.status === 400) {
 						const responseAPI = resp.data.messageList;
 						const keys = Object.keys(responseAPI);
@@ -186,6 +187,7 @@ export default function CreateOrganization(props) {
 					});
 				}
 			} catch (err) {
+				console.log(err);
 				setLoader(false);
 
 				enqueueSnackbar('Some error occurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });

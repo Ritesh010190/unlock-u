@@ -1,15 +1,14 @@
 import React from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
 import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
-import Chart from '../../Chart/Organization';
 import { getUserName } from '../../../config/utils';
 
 const OrganizationChart = (props) => {
-	const { dataSource, handleDeleteOrganization, isSearch } = props;
+	const { nodeData, handleToggle, handleDeleteOrganization } = props;
 
-	const MyNode = ({ nodeData, handleToggle }) => {
-		return (
-			<div>
+	return (
+		<div className='edit-chart-wrapper'>
+			<div className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
 				<Card className='org-node-card'>
 					<div className='card-head-action'>
 						<IconButton
@@ -54,21 +53,6 @@ const OrganizationChart = (props) => {
 					</CardActions>
 				</Card>
 			</div>
-		);
-	};
-
-	return (
-		<div className='edit-chart-wrapper'>
-			<Chart
-				datasource={dataSource}
-				multipleSelect={false}
-				NodeTemplate={MyNode}
-				isChildrenCollapsed={!isSearch}
-				pan={true}
-				zoom={true}
-				closeSlider={props.closeDrawer}
-				openDrawer={props.openDrawer}
-			/>
 		</div>
 	);
 };

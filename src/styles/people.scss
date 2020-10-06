@@ -1,32 +1,31 @@
 @import '../styles/base.scss';
 
-.people-wrapper{
-    .global-header{
-        position: relative;
-        z-index: 99;
-        background: #eef5ff;
-    }
+.people-wrapper {
+  .global-header {
+    position: relative;
+    z-index: 99;
+    background: #eef5ff;
+  }
 }
 
-.people-map-area{
-    .people-top-text{
-        @include flex;
-        justify-content: center;
-        .MuiTypography-body1{
-            max-width: 25em;
-            text-align: center;
-        }
+.people-map-area {
+  .people-top-text {
+    @include flex;
+    justify-content: center;
+    .MuiTypography-body1 {
+      max-width: 25em;
+      text-align: center;
     }
-    .people-map{
-        .view-people-info{
-            .view-people-img{
-                margin:0;
-            }
-        }
+  }
+  .people-map {
+    .view-people-info {
+      .view-people-img {
+        margin: 0;
+      }
     }
+  }
 }
 
-
-.orgchart ul li .oc-node:hover{
-    background-color: transparent;
+.orgchart ul li .oc-node:hover {
+  background-color: transparent;
 }

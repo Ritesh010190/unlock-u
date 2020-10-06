@@ -9,7 +9,7 @@ export default function PeopleMenu(props) {
 	const history = useHistory();
 
 	const openProfile = (item) => {
-		setLocalStorageItem('currentUser', JSON.stringify(item));
+		setLocalStorageItem('currentUser', JSON.stringify(currentData));
 		props.updatePrevRoute(props.currentRoute);
 		history.push(USER_VIEW);
 		props.updateRoute(USER_VIEW);
