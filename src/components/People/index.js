@@ -5,7 +5,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import PeopleTree from '../ChartD3/PeopleTree';
 import '../../styles/people.scss';
 import '../../styles/customTree.scss';
-import { AlignmentImage } from '../../config/svg/AlignmentSvg';
+import { PeopleImage } from '../../config/svg/PeopleSvg';
 import MainHead from './MainHead';
 
 export default function People(props) {
@@ -115,7 +115,7 @@ export default function People(props) {
 										<div>
 											<div className='welcome-content'>
 												<div align='center'>
-													<AlignmentImage />
+													<PeopleImage />
 													<Typography variant='h2'>
 														Lorem ipsum dolor sit amet, consectetur <br />
 														adipiscing elit sed do eiusmod
