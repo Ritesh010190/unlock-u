@@ -123,6 +123,11 @@
           height: 1.5em;
         }
       }
+      svg{
+        path{
+          stroke: none;
+        }
+      }
     }
   }
 }
