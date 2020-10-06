@@ -262,6 +262,7 @@ const GlobalSearch = (props) => {
 												{option.designation}
 											</Typography>
 										</div>
+										
 										{module === 'global' && (
 											<div className='search-action'>
 												{' '}
