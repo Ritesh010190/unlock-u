@@ -286,3 +286,10 @@
 		min-height: calc(100vh - 200px);
 	}
 }
+
+.fit-to-screen-icon {
+	svg {
+		width: 20px;
+		height: 20px;
+	}
+}
