@@ -578,6 +578,9 @@ body {
 		background-repeat: no-repeat;
 		background-size: cover;
 	}
+	&.admin-wrapper {
+		background: #fffbe9;
+	  }
 	.building-img {
 		background-image: url(../images/admin-wrapper-bg.svg);
 		background-position: center 5em;
@@ -803,6 +806,8 @@ body {
 .global-head-action {
 	@include flex;
 	align-items: center;
+	justify-content: flex-end;
+	flex:1;
 	button {
 		margin-left: 0.75em;
 	}

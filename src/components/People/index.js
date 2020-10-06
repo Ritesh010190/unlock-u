@@ -1,19 +1,21 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, Fragment, useRef, useState } from 'react';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import MainHead from './MainHead';
-import PeopleView from './PeopleView';
-import Chart from '../Chart/People';
-import '../../styles/people.scss';
 import { Typography } from '@material-ui/core';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import PeopleTree from '../ChartD3/PeopleTree';
+import '../../styles/people.scss';
+import '../../styles/customTree.scss';
+import { AlignmentImage } from '../../config/svg/AlignmentSvg';
+import MainHead from './MainHead';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const [createData, setCreateData] = useState([]);
+	const [createData, setCreateData] = useState({});
 	const [isLoading, setIsLoading] = useState(true);
+	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 	const cycleId = getLocalStorageItem('cycleId') || 0;
-	const orgchart = useRef();
+	const treeRef = useRef();
 	const ref = React.createRef();
 
 	useEffect(() => {
@@ -34,6 +36,19 @@ export default function People(props) {
 			setIsLoading(false);
 			const currentUser = drawRelationShip(peopleViewResult);
 			setCreateData({ ...currentUser });
+			const dimensions = treeRef?.current?.getBoundingClientRect();
+
+			if (peopleViewResult.peopleAlignmentResponse && peopleViewResult.peopleAlignmentResponse.length > 0) {
+				setTranslate({
+					x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+					y: 350,
+				});
+			} else {
+				setTranslate({
+					x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+					y: 0,
+				});
+			}
 		}
 	}, [peopleViewResult]);
 
@@ -61,36 +76,69 @@ export default function People(props) {
 		};
 		return currentUser;
 	};
-
 	return (
 		<Fragment>
 			{!isLoading && (
 				<Fragment>
-					<MainHead peopleViewResult={peopleViewResult} chartRef={ref} />
 					<div className='people-map-area' ref={ref}>
-						{/* <div className='people-top-text'>
-						<Typography>
-							The people you are contributing to and all the people who are contributing to your Objectives
-						</Typography>
-					</div> */}
-						{peopleViewStatus === 'success' && peopleViewResult && peopleViewResult.employeeId && (
+						{peopleViewStatus === 'success' &&
+						peopleViewResult.peopleAlignmentResponse &&
+						peopleViewResult.peopleAlignmentResponse.length > 0 ? (
 							<div className='people-map'>
-								<Chart
-									ref={orgchart}
-									datasource={createData}
-									multipleSelect={false}
-									NodeTemplate={PeopleView}
-									isChildrenCollapsed={false}
-									pan={true}
-									zoom={true}
+								<PeopleTree
+									data={createData}
+									allowForeignObjects
+									translate={translate}
+									orientation={'vertical'}
+									nodeSvgShape={{
+										shape: 'none',
+									}}
+									nodeSize={{ x: 300, y: 300 }}
+									separation={{ siblings: 1.1, nonSiblings: 1.1 }}
+									styles={{
+										links: {
+											stroke: '#39A3FA',
+											strokeWidth: 2,
+										},
+									}}
+									transitionDuration={100}
+									initialDepth={1}
+									peopleViewResult={peopleViewResult}
 									{...props}
 								/>
 							</div>
+						) : (
+							<div>
+								{peopleViewStatus !== 'pending' && (
+									<Fragment>
+										<MainHead />
+										<div>
+											<div className='welcome-content'>
+												<div align='center'>
+													<AlignmentImage />
+													<Typography variant='h2'>
+														Lorem ipsum dolor sit amet, consectetur <br />
+														adipiscing elit sed do eiusmod
+													</Typography>
+													<Typography>
+														Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+														pariatur.
+													</Typography>
+												</div>
+											</div>
+										</div>
+									</Fragment>
+								)}
+							</div>
 						)}
-						<div className='scroll-drag-info'>
-							<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-							<Typography variant='body2'>Drag to move view Left/Right</Typography>
-						</div>
+						{peopleViewStatus === 'success' &&
+							peopleViewResult.peopleAlignmentResponse &&
+							peopleViewResult.peopleAlignmentResponse.length > 0 && (
+								<div className='scroll-drag-info'>
+									<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+									<Typography variant='body2'>Drag to move view Left/Right</Typography>
+								</div>
+							)}
 					</div>
 				</Fragment>
 			)}

@@ -12,6 +12,7 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const SIGN_IN = `${UserManagement}/User/Login`;
+export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
 export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
 export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
 export const RESET_PASSWORD_MAIL = `${UserManagement}/User/ReSendResetPasswordMail`;
@@ -64,6 +65,7 @@ export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
 export const ALIGN_STATUS = `${OkrManagement}/MyGoals/AlignStatus`;
+export const DOWNLOAD_GOAL_PDF= `${OkrManagement}/MyGoals/DownloadPdf`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
