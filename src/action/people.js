@@ -36,3 +36,7 @@ export const getPeopleViewList = (data) => {
 			});
 	};
 };
+
+export const resetPeople = () => ({
+	type: actionTypes.RESET_PEOPLE_DATA,
+});
