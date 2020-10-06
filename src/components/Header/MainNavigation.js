@@ -46,7 +46,7 @@ export default function MainNavigation(props) {
 					className={currentRoute === ALIGNMENT_MAP ? 'active' : ''}
 					onClick={(e) => updateCurrentRoute(e, ALIGNMENT_MAP)}
 				>
-					<Link>Goal Map</Link>
+					<Link>Goals Map</Link>
 				</MenuItem>
 			)}
 			{isPermission(3, 'People') && (

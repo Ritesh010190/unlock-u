@@ -22,6 +22,7 @@ import { getFullName, isModulePermission, isCurrentCycle } from '../../config/ut
 import AlignmentHead from '../AlignmentMap/AlignmentHead';
 import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
+import { IS_VISIBLE } from '../../config/constant';
 
 const OkrItemLists = (props) => {
 	return (
@@ -61,7 +62,7 @@ const OkrItemLists = (props) => {
 						/>
 					</ListItem>
 				)}
-				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && (
+				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && IS_VISIBLE && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
 						<ListItemAvatar>
 							<ImportFromObjectiveIcon />
