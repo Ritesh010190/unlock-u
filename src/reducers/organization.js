@@ -9,6 +9,7 @@ const INITIAL_STATE = {
 	addOrgPending: false,
 	addOrgError: false,
 	addUpdateOrgStatus: '',
+	callApi: false,
 };
 
 export default function organizationReducer(state = INITIAL_STATE, action) {
@@ -57,12 +58,12 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				addOrgSuccess: false,
 				addUpdateOrgStatus: 'error',
 			};
-
-		/*case actionTypes.RESET_ORG: {
+		case actionTypes.CALL_API: {
 			return {
-				...INITIAL_STATE,
+				...state,
+				callApi: action.payload,
 			};
-		}*/
+		}
 		default:
 			return state;
 	}

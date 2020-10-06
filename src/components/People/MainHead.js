@@ -1,11 +1,10 @@
 import React, { Fragment } from 'react';
 import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
-import { DownloadIcon, LockIcon } from '../../config/svg/CommonSvg';
+import { LockIcon } from '../../config/svg/CommonSvg';
 import { FitToScreenIcon } from '../../config/svg/ActionSvg';
-import { scaleBasedOnWindow } from '../../config/utils';
 
 export default function MainHead(props) {
-	const { peopleViewResult } = props;
+	const { peopleViewResult, zoomFit } = props;
 	const { objectiveCount, isLock } = peopleViewResult || { objectiveCount: 0, isLock: true };
 
 	return (
@@ -39,10 +38,7 @@ export default function MainHead(props) {
 						</Button> */}
 						<div className='fit-screen-action'>
 							<Tooltip title={'Zoom to Fit'} arrow>
-								<Button
-									className='fit-to-screen-icon'
-									onClick={() => scaleBasedOnWindow(document.querySelector('.orgchart'), 'people')}
-								>
+								<Button className='fit-to-screen-icon' onClick={() => zoomFit(0.6, 500, 50)}>
 									<FitToScreenIcon />
 								</Button>
 							</Tooltip>
