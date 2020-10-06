@@ -81,7 +81,7 @@ class Tree extends React.Component {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 		setTimeout(() => {
-			this.zoomFit(0.6, 500, 50);
+			this.zoomFit(0.65, 500, 80);
 		}, 501);
 	}
 
@@ -416,7 +416,7 @@ class Tree extends React.Component {
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
 			setTimeout(() => {
-				this.zoomFit(0.6, 500, 50);
+				this.zoomFit(0.6, 500, 80);
 			}, 550);
 		} else {
 			this.handleOnClickCb(targetNode, evt);
@@ -571,11 +571,11 @@ class Tree extends React.Component {
 			nodes = tree.nodes(rootNode);
 		}
 
-		if (depthFactor) {
-			nodes.forEach((node) => {
-				node.y = node.depth * (290 * 1.5);
-			});
-		}
+		//if (depthFactor) {
+		nodes.forEach((node) => {
+			node.y = node.depth * (150 * 1.5);
+		});
+		//}
 
 		const links = tree.links(nodes);
 		return { nodes, links };
@@ -600,7 +600,7 @@ class Tree extends React.Component {
 
 		//if (depthFactor) {
 		nodesParent.forEach((node) => {
-			node.y = node.depth * (150 * -1.0);
+			node.y = node.depth * (50 * -1.0);
 		});
 		//}
 
