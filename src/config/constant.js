@@ -28,3 +28,4 @@ export const Styles = {
 	},
 };
 export const PROFILE_TABS_LABELS = ['Update Profile', 'Change Password'];
+export const IS_VISIBLE = false;

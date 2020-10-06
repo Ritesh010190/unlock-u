@@ -28,6 +28,7 @@ import Contributors from './Contributors';
 import AlertDialog from '../Common/Dialog';
 import noFound from '../../images/no-found.svg';
 import LoadSkeleton from '../Common/LoadSkeleton';
+import { IS_VISIBLE } from '../../config/constant';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -170,7 +171,7 @@ export const AlignObjective = (props) => {
 							}}
 						>
 							<MenuItem value={'alignObjective'}>{'Align to Someone Goal'}</MenuItem>
-							<MenuItem value={'importObjective'}>{'Import a Goal From Previous Cycle'}</MenuItem>
+							{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From Previous Cycle'}</MenuItem>}
 							<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
 						</Select>
 					</div>
