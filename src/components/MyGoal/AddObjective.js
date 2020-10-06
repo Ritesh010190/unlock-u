@@ -28,6 +28,7 @@ import AlertDialog from '../Common/Dialog';
 import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
+import { IS_VISIBLE } from '../../config/constant';
 
 export const AddObjective = (props) => {
 	const { addGoalsStatus, addKey, editGoalsStatus } = props;
@@ -468,7 +469,7 @@ export const AddObjective = (props) => {
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 								<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
 								<MenuItem value={'alignObjective'}>{'Align to Someones Goal'}</MenuItem>
-								<MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>
+								{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>}
 							</Select>
 						)}
 					</div>
