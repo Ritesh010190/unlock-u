@@ -164,7 +164,7 @@ export const toTree = (flat, type) => {
 			node.rootNodeId = node.organisationId;
 		}
 
-		if (type && type.rootNodeId === node.rootNodeId) {
+		if (type && type.rootNodeId === node.rootNodeId && type.parentId !== 0) {
 			node['_collapsed'] = false;
 		} else {
 			node['_collapsed'] = true;
@@ -176,7 +176,7 @@ export const toTree = (flat, type) => {
 		const parentIndex = flat.findIndex((el) => el.organisationId === node.parentId);
 		if (flat[parentIndex].rootNodeId) {
 			node.rootNodeId = flat[parentIndex].rootNodeId;
-			if (type && type.rootNodeId === node.rootNodeId) {
+			if (type && type.rootNodeId === node.rootNodeId && type.parentId !== 0) {
 				node['_collapsed'] = false;
 			}
 		}
