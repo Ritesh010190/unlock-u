@@ -79,7 +79,7 @@ const OkrProgressView = (props) => {
 								<KebabIcon />
 							</IconButton>
 							<Menu id='menu-list-grow' anchorEl={anchorEl} keepMounted open={open} onClose={handleClose}>
-								<MenuItem onClick={(e) => handleMenuClick(e, 1)}>View Goal Map</MenuItem>
+								<MenuItem onClick={(e) => handleMenuClick(e, 1)}>View Goals Map</MenuItem>
 								<MenuItem onClick={(e) => handleMenuClick(e, 2)}>View Profile</MenuItem>
 								<MenuItem onClick={(e) => handleMenuClick(e, 3)}>Request 1:1</MenuItem>
 							</Menu>
