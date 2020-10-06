@@ -9,7 +9,7 @@ import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import MainHead from './MainHead';
 
 export default function People(props) {
-	const { getPeopleViewList, peopleViewStatus, peopleViewResult } = props;
+	const { getPeopleViewList, peopleViewStatus, peopleViewResult, resetPeople } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [createData, setCreateData] = useState({});
 	const [isLoading, setIsLoading] = useState(true);
@@ -28,6 +28,7 @@ export default function People(props) {
 		return () => {
 			setCreateData({});
 			removeLocalStorageItem('people_scale');
+			resetPeople();
 		};
 	}, []);
 
@@ -41,7 +42,7 @@ export default function People(props) {
 			if (peopleViewResult.peopleAlignmentResponse && peopleViewResult.peopleAlignmentResponse.length > 0) {
 				setTranslate({
 					x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-					y: 350,
+					y: 0,
 				});
 			} else {
 				setTranslate({
