@@ -219,10 +219,11 @@ export default function MyGoalHead(props) {
 					)}
 
 					<div className='global-head-action'>
-						{listOkrResult && !isDashboard && (
+						{listOkrResult && (
 							<OkrDownload {...props} 
 								cycleId={cycleId} 
 								currentYear={selectedYear} 
+								isDashboard={isDashboard}
 								userDetail={userDetail} />
 						)}
 						{listOkrResult && listOkrResult.isLocked && (
