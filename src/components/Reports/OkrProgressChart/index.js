@@ -27,7 +27,7 @@ const OkrProgressChart = (props) => {
 
 	useEffect(() => {
 		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', {
+			enqueueSnackbar('Request 1:1 has been raised successfully', {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
