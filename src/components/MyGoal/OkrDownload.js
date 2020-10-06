@@ -11,7 +11,7 @@ export default function OkrDownload(props) {
 	const [okrDetail, setOkrDetail] = useState(undefined);
 	const [show, setShow] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const { userDetail, cycleId, currentYear } = props;
+	const { userDetail, cycleId, currentYear, isDashboard } = props;
 
 	useEffect(() => {
 		return () => {
@@ -40,9 +40,11 @@ export default function OkrDownload(props) {
         <Fragment>
             {/* {loader && <LinearLoader />} */}
             <Fragment>
+				{ !isDashboard && (
                 <Button className="download-btn" onClick={() => downloadPdf()}>
                     <DownloadIcon />
                 </Button>
+				)}
                 {show && <PDFDownloadLink
                     document={okrDetail && <OkrDetailPdf data={okrDetail} />}
                     fileName={okrDetail && `${okrDetail.name}_${okrDetail.myGoalsPeriod}.pdf`}
