@@ -4,9 +4,10 @@ import Select from 'react-select';
 import { Button, FormControl, Drawer, IconButton, Typography, TextField, InputLabel } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
+import Tree from '../../ChartD3/Tree';
 
 const customStyles = {
 	option: (provided, state) => ({
@@ -173,6 +174,7 @@ export default function CreateChild(props) {
 					closeSlider();
 				}
 				if (resp.status === 200 || resp.status === 204) {
+					Tree.updateData(props);
 					setLoader(false);
 					if (resp.data && resp.data.status === 400) {
 						const responseAPI = resp.data.messageList;
@@ -196,6 +198,7 @@ export default function CreateChild(props) {
 					});
 				}
 			} catch (err) {
+				console.log(err);
 				setLoader(false);
 				enqueueSnackbar('Some error occurred while saving Child ', {
 					variant: 'error',

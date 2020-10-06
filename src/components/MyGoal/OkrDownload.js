@@ -3,7 +3,7 @@ import React, { useState, useRef, Fragment, useEffect } from 'react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { OkrDetailPdf } from './OkrDetailPdf';
 import { Button } from '@material-ui/core';
-import { DownloadIcon } from '../../config/svg/MyGoalSvg';
+import { DownloadIcon } from '../../config/svg/CommonSvg';
 import LinearLoader from '../Common/Loader';
 
 export default function OkrDownload(props) {
@@ -13,7 +13,7 @@ export default function OkrDownload(props) {
 	const [loader, setLoader] = useState(false);
 	const { userDetail, cycleId, currentYear } = props;
 
-	console.log('okrDetail', okrDetail);
+	//console.log('okrDetail', okrDetail);
 
 	useEffect(() => {
 		return () => {

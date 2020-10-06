@@ -1,7 +1,9 @@
 import React, { Fragment, useState } from 'react';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
-import { Logo, MenuIcon, LeftArrowIcon } from '../../config/svg/HeaderSvg';
+import { Logo } from '../../config/svg/GlobalSvg';
+import { MenuIcon } from '../../config/svg/HeaderActionSvg';
+import { LeftArrow } from '../../config/svg/ArrowSvg';
 import DrawerList from './DrawerList';
 import PrimarySearch from './PrimarySearch';
 import AdminNavigation from './AdminNavigation';
@@ -61,7 +63,7 @@ export default function Header(props) {
 							edge='start'
 							className='drawer-open'
 						>
-							{open ? <LeftArrowIcon /> : <MenuIcon />}
+							{open ? <LeftArrow /> : <MenuIcon />}
 						</IconButton>
 						<div className='app-logo'>
 							<IconButton color='inherit' onClick={() => navigateToHomePage()}>

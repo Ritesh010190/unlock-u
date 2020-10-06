@@ -12,6 +12,7 @@ import peopleReducer from '../reducers/people';
 import alignReducer from '../reducers/alignment';
 import forgotPasswordReducer  from '../reducers/forgotPassword';
 import resetPasswordReducer  from '../reducers/resetPassword';
+import ssoLoginReducer from '../reducers/ssoLogin';
 
 const mainReducer = combineReducers({
 	commonReducer,
@@ -25,6 +26,7 @@ const mainReducer = combineReducers({
 	usersReducer,
 	peopleReducer,
 	alignReducer,
+	ssoLoginReducer,
 });
 
 const rootReducer = (state, action) => {

@@ -14,6 +14,7 @@ import {
 	deleteOrganization,
 	uploadLogo,
 	getAllUsers,
+	callAPI,
 } from '../../../action/organization';
 import { getUsersList, addUsers, changeUsersOrganization, getDesignation } from '../../../action/users';
 import { bindActionCreators } from 'redux';
@@ -42,6 +43,7 @@ const mapStateToProps = (state) => {
 		addUsersPending: state.usersReducer.addUsersPending,
 		addUsersError: state.usersReducer.addUsersError,
 		addUsersStatus: state.usersReducer.addUsersStatus,
+		callApi: state.organizationReducer.callApi,
 	};
 };
 
@@ -68,8 +70,10 @@ const mapDispatchToProps = (dispatch) =>
 			getMasterData,
 			addUsers,
 			getAllUsers,
-			showLoader, getDesignation,
+			showLoader,
+			getDesignation,
 			changeUsersOrganization,
+			callAPI,
 		},
 		dispatch
 	);

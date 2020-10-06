@@ -11,14 +11,8 @@ import {
 	Grow,
 	ClickAwayListener,
 } from '@material-ui/core';
-import {
-	DownloadIcon,
-	AddIconWhite,
-	CreateObjective,
-	AlignObjectives,
-	ImportPreviousObjective,
-	LockIconPurple,
-} from '../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, SetGoalIcon, ImportFromObjectiveIcon } from '../../config/svg/MyGoalSvg';
+import { DownloadIcon, AddIconSvg, LockIcon } from '../../config/svg/CommonSvg';
 import { AddObjective } from './AddObjective';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import CommonAlign from './CommonAlign';
@@ -28,6 +22,7 @@ import { getFullName, isModulePermission, isCurrentCycle } from '../../config/ut
 import AlignmentHead from '../AlignmentMap/AlignmentHead';
 import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
+import { IS_VISIBLE } from '../../config/constant';
 
 const OkrItemLists = (props) => {
 	return (
@@ -36,7 +31,7 @@ const OkrItemLists = (props) => {
 				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 						<ListItemAvatar>
-							<AlignObjectives />
+							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
 							primary='Align to Someone Goal'
@@ -53,7 +48,7 @@ const OkrItemLists = (props) => {
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
 						<ListItemAvatar>
-							<CreateObjective />
+							<SetGoalIcon />
 						</ListItemAvatar>
 						<ListItemText
 							primary='Set a New Goal'
@@ -67,10 +62,10 @@ const OkrItemLists = (props) => {
 						/>
 					</ListItem>
 				)}
-				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && (
+				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && IS_VISIBLE && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
 						<ListItemAvatar>
-							<ImportPreviousObjective />
+							<ImportFromObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
 							primary='Import a Goal From Previous Cycle'
@@ -234,8 +229,12 @@ export default function MyGoalHead(props) {
 							</Button>
 						)} */}
 						{listOkrResult && listOkrResult.isLocked && (
-							<Button disabled={currentUser ? true : false} className='download-btn' onClick={sendUnlockRequest}>
-								<LockIconPurple />
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={sendUnlockRequest}
+							>
+								<LockIcon />
 							</Button>
 						)}
 						{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
@@ -246,7 +245,7 @@ export default function MyGoalHead(props) {
 								ref={anchorRef}
 								onClick={handleToggle}
 							>
-								<AddIconWhite />
+								<AddIconSvg />
 							</Button>
 						)}
 

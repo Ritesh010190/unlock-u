@@ -1,11 +1,10 @@
 import React, { Fragment } from 'react';
 import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
-import { DownloadIcon, LockIconPurple } from '../../config/svg/MyGoalSvg';
-import { FitToScreenIcon } from '../../config/svg/GlobalSvg';
-import { scaleBasedOnWindow } from '../../config/utils';
+import { LockIcon } from '../../config/svg/CommonSvg';
+import { FitToScreenIcon } from '../../config/svg/ActionSvg';
 
 export default function MainHead(props) {
-	const { peopleViewResult } = props;
+	const { peopleViewResult, zoomFit } = props;
 	const { objectiveCount, isLock } = peopleViewResult || { objectiveCount: 0, isLock: true };
 
 	return (
@@ -14,7 +13,7 @@ export default function MainHead(props) {
 				<Fragment>
 					<div className='global-head-info'>
 						<div className='global-head-title'>
-							<Typography variant='h2'>People Map</Typography>
+							<Typography variant='h2'>People</Typography>
 							<List>
 								<ListItem>
 									<ListItemText>
@@ -39,17 +38,14 @@ export default function MainHead(props) {
 						</Button> */}
 						<div className='fit-screen-action'>
 							<Tooltip title={'Zoom to Fit'} arrow>
-								<Button
-									className='fit-to-screen-icon'
-									onClick={() => scaleBasedOnWindow(document.querySelector('.orgchart'), 'people')}
-								>
+								<Button className='fit-to-screen-icon' onClick={() => zoomFit(0.6, 500, 50)}>
 									<FitToScreenIcon />
 								</Button>
 							</Tooltip>
 						</div>
 						{isLock && (
-							<Button className='lock-btn' disabled>
-								<LockIconPurple />
+							<Button className='lock-btn lockPurple' disabled>
+								<LockIcon />
 							</Button>
 						)}
 					</div>
