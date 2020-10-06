@@ -12,6 +12,7 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const SIGN_IN = `${UserManagement}/User/Login`;
+export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
 export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
 export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
 export const RESET_PASSWORD_MAIL = `${UserManagement}/User/ReSendResetPasswordMail`;
