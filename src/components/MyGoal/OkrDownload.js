@@ -8,47 +8,51 @@ import LinearLoader from '../Common/Loader';
 
 export default function OkrDownload(props) {
 	const textInput = useRef();
-	const [okrDetail, setOkrDetail] = useState(props.data);
-	const [show, setHide] = useState(false);
+	const [okrDetail, setOkrDetail] = useState(undefined);
+	const [show, setShow] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const { userDetail, cycleId, currentYear } = props;
-
-	//console.log('okrDetail', okrDetail);
 
 	useEffect(() => {
 		return () => {
 			clearTimeout();
 		};
 	}, []);
+	
 
-	const downloadPdf = () => {
+	const fetchOkrDetail = async () => {
+        try {
+            const requestData = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${currentYear}`;
+			let res = await props.downloadPdf(requestData);
+            setShow(true);
+			setOkrDetail(res.data.entity);
+            setTimeout(() => { textInput.current.click(); setLoader(false) }, 500)
+        } catch (error) {
+        }
+    };
+
+    const downloadPdf = () => {
 		setLoader(true);
-		setHide(true);
-		setTimeout(() => {
-			textInput.current.click();
-			setLoader(false);
-		}, 500);
-	};
+        fetchOkrDetail()
+    }
 
 	return (
-		<Fragment>
-			{loader && <LinearLoader />}
-			{/* <Fragment>
-				<Button className='download-btn' onClick={() => downloadPdf()}>
-					<DownloadIcon />
-				</Button>
-				{show && (
-					<PDFDownloadLink
-						document={okrDetail && <OkrDetailPdf data={okrDetail} userDetail={userDetail} />}
-						fileName={userDetail && `${userDetail.firstName}_${userDetail.lastName}_Q${cycleId}_${currentYear}.pdf`}
-						className='hidden'
-					>
-						<Button className='download-btn' ref={textInput}>
-							<DownloadIcon />
-						</Button>
-					</PDFDownloadLink>
-				)}
-			</Fragment> */}
-		</Fragment>
-	);
+        <Fragment>
+            {/* {loader && <LinearLoader />} */}
+            <Fragment>
+                <Button className="download-btn" onClick={() => downloadPdf()}>
+                    <DownloadIcon />
+                </Button>
+                {show && <PDFDownloadLink
+                    document={okrDetail && <OkrDetailPdf data={okrDetail} />}
+                    fileName={okrDetail && `${okrDetail.name}_${okrDetail.myGoalsPeriod}.pdf`}
+                    style={{ display: 'none' }}
+                >
+                    <Button className="download-btn" ref={textInput}>
+                        <DownloadIcon />
+                    </Button>
+                </PDFDownloadLink>}
+            </Fragment>
+        </Fragment>
+    );
 }
