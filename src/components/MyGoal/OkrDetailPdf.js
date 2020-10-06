@@ -206,7 +206,7 @@ export function OkrDetailPdf(props) {
                             </View>
                             <View style={styles.header_bottom}>
                                 <View style={styles.profile_details}>
-                                    {userData.imagePath && userData.imagePath !== null && userData.imagePath.trim() !== '' ?
+                                    {/* {userData.imagePath && userData.imagePath !== null && userData.imagePath.trim() !== '' ?
                                         <Image
                                             style={styles.user_image}
                                             source={`data:image/png;base64, ${userData.imagePath.trim()}`}
@@ -216,7 +216,7 @@ export function OkrDetailPdf(props) {
                                             style={styles.user_image}
                                             source={USER_IMAGE}
                                         />
-                                    }
+                                    } */}
                                     <View style={styles.profile_info}>
                                         <Text style={styles.user_name}>{userData.name}</Text>
                                         <Text style={styles.text1}>Empl ID: {userData.employeeCode}</Text>
