@@ -33,14 +33,15 @@ export default function RoleList(props) {
 	} = props;
 
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [openMenu, setOpenMenu] = useState(false);
+	const [openMenu, setOpenMenu] = useState({ open: false, role: {} });
 	const anchorRef = useRef(null);
 	const [modalProps, setModalProps] = useState({ open: false, message: '', roleDetail: {} });
 
-	const handleClick = (event, roleId) => {
+	const handleClick = (event, role) => {
 		setAnchorEl(event.currentTarget);
-		setOpenMenu(roleId);
+		setOpenMenu({ open: true, role });
 	};
+
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -54,7 +55,7 @@ export default function RoleList(props) {
 		if (anchorRef.current && anchorRef.current.contains(event.target)) {
 			return;
 		}
-		setOpenMenu(false);
+		setOpenMenu({ open: false, role: {} });
 	};
 
 	const handleMenuClick = (e, type, roleDetail) => {
@@ -95,7 +96,7 @@ export default function RoleList(props) {
 								{rolePermissionData.map((role, idx) => (
 									<ListItem className={role.status ? `role-col${idx + 1}` : `role-col${idx + 1} disabled`}>
 										<ListItemText>
-											<Button className='more-option' onClick={(event) => handleClick(event, role.roleId)}>
+											<Button className='more-option' onClick={(event) => handleClick(event, role)}>
 												<KebabIcon />
 											</Button>
 											<Typography variant='h3'>{role.roleName}</Typography>
@@ -109,30 +110,36 @@ export default function RoleList(props) {
 								))}
 							</List>
 							<Popper
-												className='popper-menu-list'
-												open={openMenu}
-												anchorEl={anchorEl}
-												transition
-												placement='bottom-start'
-											>
-												{({ TransitionProps }) => (
-													<Grow {...TransitionProps}>
-														<ClickAwayListener onClickAway={handleClose}>
-															<Paper>
-																<MenuList autoFocusItem={openMenu} id='role-list-grow'>
-																	<MenuItem onClick={(e) => handleMenuClick(e, 'editRole', role)}>Edit</MenuItem>
-																	<MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', role)}>Assign User(s)</MenuItem>
-																	{role.roleId !== 3 && (
-																		<MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>
-																	{role.status ? `Inactive` : `Active`}
-																		</MenuItem>
-																	)}
-																</MenuList>
-															</Paper>
-														</ClickAwayListener>
-													</Grow>
-												)}
-											</Popper>
+								className='popper-menu-list'
+								open={openMenu.open}
+								anchorEl={anchorEl}
+								transition
+								anchorOrigin={{
+									vertical: 'bottom',
+									horizontal: 'right',
+								}}
+								placement='bottom-end'
+							>
+								{({ TransitionProps }) => (
+									<Grow {...TransitionProps}>
+										<ClickAwayListener onClickAway={handleClose}>
+											<Paper>
+												<MenuList autoFocusItem={openMenu.open} id='role-list-grow'>
+													<MenuItem onClick={(e) => handleMenuClick(e, 'editRole', openMenu.role)}>Edit</MenuItem>
+													<MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', openMenu.role)}>
+														Assign User(s)
+													</MenuItem>
+													{openMenu.role.roleId !== 3 && (
+														<MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', openMenu.role)}>
+															{openMenu.role.status ? `Inactive` : `Active`}
+														</MenuItem>
+													)}
+												</MenuList>
+											</Paper>
+										</ClickAwayListener>
+									</Grow>
+								)}
+							</Popper>
 						</div>
 					</div>
 					<div className='checklist-inner-wrapper scrollbar'>
