@@ -9,7 +9,6 @@ import { v4 as uuid } from 'uuid';
 import NodeWrapper from './NodeWrapper';
 import Node from '../Node';
 import Link from '../Link';
-import './style.css';
 import OrganizationMenu from '../../Admin/Organizations/OrganizationMenu';
 import AlertDialog from '../../Common/Dialog';
 import CreateOrganization from '../../Admin/Organizations/CreateOrganization';
@@ -19,6 +18,7 @@ import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Typography } from '@material-ui/core';
 import { OrgnizationImage } from '../../../config/svg/Action';
+import './style.css';
 
 class Tree extends React.Component {
 	state = {
@@ -774,7 +774,7 @@ class Tree extends React.Component {
 											key={nodeData.id}
 											nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
 											nodeLabelComponent={{
-												render: <OrganizationChart className='edit-chart-wrapper' />,
+												render: <OrganizationChart />,
 											}}
 											nodeSize={nodeSize}
 											orientation={orientation}

@@ -5,6 +5,7 @@ import { useSnackbar } from 'notistack';
 import Tree from '../../ChartD3/index';
 import { toTree, find } from '../../../config/utils';
 import '../../../styles/organization.scss';
+import '../../../styles/customTree.scss';
 
 export default function Organizations(props) {
 	const treeRef = useRef(null);

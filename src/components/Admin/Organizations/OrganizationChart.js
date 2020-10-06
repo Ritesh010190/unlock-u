@@ -4,10 +4,10 @@ import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/Com
 import { getUserName } from '../../../config/utils';
 
 const OrganizationChart = (props) => {
-	const { className, nodeData, handleToggle, handleDeleteOrganization } = props;
+	const { nodeData, handleToggle, handleDeleteOrganization } = props;
 
 	return (
-		<div className={className}>
+		<div className='edit-chart-wrapper'>
 			<div className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
 				<Card className='org-node-card'>
 					<div className='card-head-action'>
