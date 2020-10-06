@@ -1,4 +1,4 @@
-import React, { useState, Fragment } from 'react';
+import React, { useState, useRef, Fragment } from 'react';
 import '../../../styles/rolesList.scss';
 import {
 	Typography,
@@ -7,8 +7,11 @@ import {
 	ListItemText,
 	Button,
 	Checkbox,
-	Fade,
-	Menu,
+	Popper,
+	Grow,
+	ClickAwayListener,
+	Paper,
+	MenuList,
 	MenuItem,
 	Table,
 	TableRow,
@@ -30,10 +33,12 @@ export default function RoleList(props) {
 	} = props;
 
 	const [anchorEl, setAnchorEl] = useState(null);
-	const [openMenu, setOpenMenu] = useState(0);
+	const [openMenu, setOpenMenu] = useState(false);
+	const anchorRef = useRef(null);
 	const [modalProps, setModalProps] = useState({ open: false, message: '', roleDetail: {} });
 
-	const handleClick = (roleId) => {
+	const handleClick = (event, roleId) => {
+		setAnchorEl(event.currentTarget);
 		setOpenMenu(roleId);
 	};
 	const handleCloseModal = (e, type) => {
@@ -44,9 +49,12 @@ export default function RoleList(props) {
 		setModalProps({ open: false, message: '', roleDetail: {} });
 	};
 
-	const handleClose = () => {
+	const handleClose = (event) => {
 		setAnchorEl(null);
-		setOpenMenu(0);
+		if (anchorRef.current && anchorRef.current.contains(event.target)) {
+			return;
+		}
+		setOpenMenu(false);
 	};
 
 	const handleMenuClick = (e, type, roleDetail) => {
@@ -87,33 +95,9 @@ export default function RoleList(props) {
 								{rolePermissionData.map((role, idx) => (
 									<ListItem className={role.status ? `role-col${idx + 1}` : `role-col${idx + 1} disabled`}>
 										<ListItemText>
-											<Button className='more-option' onClick={() => handleClick(role.roleId)}>
+											<Button className='more-option' onClick={(event) => handleClick(event, role.roleId)}>
 												<KebabIcon />
 											</Button>
-
-											{/* <img
-												alt='more-menu-option'
-												src={MoreMenu}
-												className='more-option'
-												onClick={() => handleClick(role.roleId)}
-											/> */}
-											<Menu
-												id={`fade-menu${role.roleId}`}
-												anchorEl={anchorEl}
-												keepMounted
-												open={openMenu === role.roleId}
-												onClose={handleClose}
-												TransitionComponent={Fade}
-												className='roles-menu'
-											>
-												<MenuItem onClick={(e) => handleMenuClick(e, 'editRole', role)}>Edit</MenuItem>
-												<MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', role)}>Assign User(s)</MenuItem>
-												{role.roleId !== 3 && (
-													<MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>
-														{role.status ? `Inactive` : `Active`}
-													</MenuItem>
-												)}
-											</Menu>
 											<Typography variant='h3'>{role.roleName}</Typography>
 											<Typography variant='body2'>{role.roleDescription}</Typography>
 											<Button className='active'>{role.status ? 'Active' : 'Inactive'}</Button>
@@ -124,6 +108,31 @@ export default function RoleList(props) {
 									</ListItem>
 								))}
 							</List>
+							<Popper
+												className='popper-menu-list'
+												open={openMenu}
+												anchorEl={anchorEl}
+												transition
+												placement='bottom-start'
+											>
+												{({ TransitionProps }) => (
+													<Grow {...TransitionProps}>
+														<ClickAwayListener onClickAway={handleClose}>
+															<Paper>
+																<MenuList autoFocusItem={openMenu} id='role-list-grow'>
+																	<MenuItem onClick={(e) => handleMenuClick(e, 'editRole', role)}>Edit</MenuItem>
+																	<MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', role)}>Assign User(s)</MenuItem>
+																	{role.roleId !== 3 && (
+																		<MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', role)}>
+																	{role.status ? `Inactive` : `Active`}
+																		</MenuItem>
+																	)}
+																</MenuList>
+															</Paper>
+														</ClickAwayListener>
+													</Grow>
+												)}
+											</Popper>
 						</div>
 					</div>
 					<div className='checklist-inner-wrapper scrollbar'>
