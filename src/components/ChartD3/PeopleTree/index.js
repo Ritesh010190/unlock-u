@@ -82,7 +82,7 @@ class Tree extends React.Component {
 		this.internalState.initialRender = false;
 		setTimeout(() => {
 			this.zoomFit(0.6, 500, 50);
-		}, 1000);
+		}, 501);
 	}
 
 	componentDidUpdate(prevProps) {

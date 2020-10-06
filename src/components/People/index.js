@@ -101,7 +101,7 @@ export default function People(props) {
 											strokeWidth: 2,
 										},
 									}}
-									transitionDuration={700}
+									transitionDuration={100}
 									initialDepth={1}
 									peopleViewResult={peopleViewResult}
 									{...props}
