@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
 
 export function OkrDetailPdf(props) {
     const userData = props.data;
-    const userDetail = props.userDetail;
+    console.log(userData);
     let { quarter, currentYear } = getQuarterStartEnd();
 
     return (
@@ -206,32 +206,27 @@ export function OkrDetailPdf(props) {
                             </View>
                             <View style={styles.header_bottom}>
                                 <View style={styles.profile_details}>
-                                    {/* {userDetail.imagePath && userDetail.imagePath !== null && userDetail.imagePath.trim() !== '' ?
+                                    {userData.imagePath && userData.imagePath !== null && userData.imagePath.trim() !== '' ?
                                         <Image
                                             style={styles.user_image}
-                                            source={`data:image/png;base64, ${userDetail.imagePath.trim()}`}
+                                            source={`data:image/png;base64, ${userData.imagePath.trim()}`}
                                         />
                                         :
                                         <Image
                                             style={styles.user_image}
                                             source={USER_IMAGE}
                                         />
-                                    } */}
-                                    <Image
-                                            style={styles.user_image}
-                                            source={USER_IMAGE}
-                                        />
+                                    }
                                     <View style={styles.profile_info}>
-                                        <Text style={styles.user_name}>{userDetail.firstName} {userDetail.lastName}</Text>
-                                        <Text style={styles.text1}>{userData.competencyName}</Text>
-                                        <Text style={styles.text1}>Empl ID: {userDetail.employeeId} | {userData.grade}</Text>
-                                        <Text style={styles.text1}>{userDetail.organizationName}</Text>
-                                        <Text style={styles.text1}>{userDetail.emailId}</Text>
+                                        <Text style={styles.user_name}>{userData.name}</Text>
+                                        <Text style={styles.text1}>Empl ID: {userData.employeeCode}</Text>
+                                        <Text style={styles.text1}>{userData.organizationName}</Text>
+                                        <Text style={styles.text1}>{userData.emailId}</Text>
                                     </View>
                                 </View>
                                 <View style={styles.okr_avg_score}>
-                                    <Text style={styles.avg_score}>25%</Text>
-                                    {/* {userData.averageScore} */}
+                                    <Text style={styles.avg_score}>{userData.averageScore}%</Text>
+                                    {/* <Text style={styles.text1}>Out of 10</Text> */}
                                 </View>
                             </View>
                         </View>
@@ -242,21 +237,19 @@ export function OkrDetailPdf(props) {
                         <View style={styles.pdf_content}>
                             <View style={styles.okr_details}>
                                 <View style={styles.okr_details_head}>
-                                    <Text style={styles.text2}>Aspirational OKRs {userData.okrPeriod ? userData.okrPeriod : 'Q' + quarter + ' ' + currentYear}</Text>
-                                    <Text style={styles.button}>Score 25%</Text>
-                                    {/* {userData.averageAspScore} */}
+                                    <Text style={styles.text2}>Organizational OKRs {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}</Text>
+                                    <Text style={styles.button}>Score {userData.averageOrganisationalScore}%</Text>
                                 </View>
 
-                                <OkrObjective data={userData.aspScoreCard} />
+                                <OkrObjective data={userData.organisationalMyGoals} />
                             </View>
                             <View style={styles.okr_details}>
                                 <View style={styles.okr_details_head}>
-                                    <Text style={styles.text2}>Operational OKRs {userData.okrPeriod ? userData.okrPeriod : 'Q' + quarter + ' ' + currentYear}</Text>
-                                    <Text style={styles.button}>Score 25%</Text>
-                                    {/* {userData.averageOppScore} */}
+                                    <Text style={styles.text2}>Private OKRs {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}</Text>
+                                    <Text style={styles.button}>Score {userData.averagePrivateScore}%</Text>
                                 </View>
 
-                                <OkrObjective data={userData.oprScoreCard} />
+                                <OkrObjective data={userData.privateMyGoals} />
                             </View>
                         </View>
                     </Page>
@@ -278,7 +271,7 @@ export function OkrObjective(props) {
                                 <Text style={styles.obj_title}>{a.okrObjective}</Text>
                                 <Text style={styles.obj_score}>{a.objAvgScore}%</Text>
                             </View>
-                            <OkrKeyResult data={a.scoreCardKeys} />
+                            <OkrKeyResult data={a.scoreKeys} />
                         </View>
                     );
                 })

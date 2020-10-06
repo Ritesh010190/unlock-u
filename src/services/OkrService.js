@@ -12,7 +12,7 @@ import {
 	ALIGNMENT_LIST,
 	ALIGNMENT_DETAIL_LIST,
 	ALIGNMENT_PARENT_DETAIL,
-	ALIGN_STATUS,
+	ALIGN_STATUS, DOWNLOAD_GOAL_PDF,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -34,3 +34,4 @@ export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data
 export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`, data);
 export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST}?${data}`, data);
 export const getAllParentByObjective = (data) => getRequest(`${ALIGNMENT_PARENT_DETAIL}?${data}`, data);
+export const downloadPdfAPI= (data) => postRequest(`${DOWNLOAD_GOAL_PDF}?${data}`, data);
