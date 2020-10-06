@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, INSIGHT } from '../../config/app-url';
-import { HomeIcon } from '../../config/svg/HeaderSvg';
+import { HomeIcon } from '../../config/svg/HeaderActionSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { isPermission } from '../../config/utils';
 
@@ -46,7 +46,7 @@ export default function MainNavigation(props) {
 					className={currentRoute === ALIGNMENT_MAP ? 'active' : ''}
 					onClick={(e) => updateCurrentRoute(e, ALIGNMENT_MAP)}
 				>
-					<Link>Goal Map</Link>
+					<Link>Goals Map</Link>
 				</MenuItem>
 			)}
 			{isPermission(3, 'People') && (

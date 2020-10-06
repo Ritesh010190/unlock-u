@@ -19,16 +19,16 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { AddIcon } from '../../config/svg/MyGoalSvg';
-import { ArrowIcon, DownArrowIcon } from '../../config/svg/GlobalSvg';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { TopArrowIcon, DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AssignContributor from './AssignContributor';
+import { IS_VISIBLE } from '../../config/constant';
 
 export const AddObjective = (props) => {
 	const { addGoalsStatus, addKey, editGoalsStatus } = props;
@@ -469,7 +469,7 @@ export const AddObjective = (props) => {
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 								<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
 								<MenuItem value={'alignObjective'}>{'Align to Someones Goal'}</MenuItem>
-								<MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>
+								{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>}
 							</Select>
 						)}
 					</div>
@@ -484,7 +484,7 @@ export const AddObjective = (props) => {
 											className='objective-attribute-btn'
 											onClick={() => handleObjectiveAttribute()}
 										>
-											{showKeyResult ? <ArrowIcon /> : <DownArrowIcon />}
+											{showKeyResult ? <TopArrowIcon /> : <DownArrowIcon />}
 											Goal's Detail
 										</Button>
 									</div>
@@ -604,7 +604,7 @@ export const AddObjective = (props) => {
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>
-														<AddIcon />
+														<AddIconSvg />
 													</Button>
 													<Link>Add Key Result</Link>
 												</div>

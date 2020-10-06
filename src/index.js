@@ -8,7 +8,7 @@ import { render } from 'react-dom';
 import i18n from './config/i18n';
 import App from './App.js';
 import { SnackbarProvider } from 'notistack';
-import { CancelIcon } from './config/svg/MyGoalSvg';
+import { CancelIcon } from './config/svg/Action';
 import { Button } from '@material-ui/core';
 
 const customHistory = createBrowserHistory(); //This maintains custom history

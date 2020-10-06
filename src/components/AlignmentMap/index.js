@@ -10,9 +10,9 @@ import Chart from '../Chart/Alignment/';
 import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
-import { AlignmentImage } from '../../config/svg/AlignmentSvg';
-import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
-import { CancelIcon } from '../../config/svg/MyGoalSvg';
+import { AlignmentImage } from '../../config/svg/Action';
+import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
+import { CancelIcon } from '../../config/svg/Action';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -88,7 +88,7 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', {
+			enqueueSnackbar('Request 1:1 has been raised successfully', {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});

@@ -4,9 +4,7 @@ import './style.scss';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
-import UserIcon from '../../../images/user-icon2.svg';
-import VisibilityOff from '../../../images/hide-password-icon.svg';
-import Visibility from '../../../images/visible-password.svg';
+import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getQuarterStartEnd } from '../../../config/utils';
@@ -140,7 +138,7 @@ export default function Login(props) {
 									onChange={handleChange('userName')}
 									endAdornment={
 										<InputAdornment position='end'>
-											<img src={UserIcon} alt='' />
+											<ProfileIcon />
 										</InputAdornment>
 									}
 								/>
@@ -161,7 +159,7 @@ export default function Login(props) {
 												onClick={handleClickShowPassword}
 												onMouseDown={handleMouseDownPassword}
 											>
-												{formData.showPassword ? <img src={Visibility} alt='' /> : <img src={VisibilityOff} alt='' />}
+												{formData.showPassword ? <Visibility /> : <VisibilityOff />}
 											</IconButton>
 										</InputAdornment>
 									}
@@ -180,8 +178,7 @@ export default function Login(props) {
 							<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
 						</div>
 						<div className='footer-content'>
-							&copy; {currentYear} Infopro Learning, Inc. All rights reserved.
-							<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}>Privacy Policy</Link>
+							&copy; {currentYear} Infopro Learning, Inc. All rights reserved.<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> Privacy Policy</Link>
 						</div>
 					</div>
 				</div>

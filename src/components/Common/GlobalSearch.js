@@ -262,11 +262,12 @@ const GlobalSearch = (props) => {
 												{option.designation}
 											</Typography>
 										</div>
+										
 										{module === 'global' && (
 											<div className='search-action'>
 												{' '}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
-													{'Goal Map'}
+													{'Goals Map'}
 												</Button>{' '}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
 													{'Goals'}

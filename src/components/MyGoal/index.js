@@ -21,8 +21,8 @@ import MyGoalHead from './MyGoalsHead';
 import Contributors from './Contributors';
 import OkrProgress from './OkrProgress';
 import { ReactComponent as WelcomeImage } from '../../images/my-goal-bg.svg';
-import { SortIcon } from '../../config/svg/MyGoalSvg';
-import { AddIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
+import { SortIcon, AddIconSvg } from '../../config/svg/CommonSvg';
+import { CancelIcon } from '../../config/svg/Action';
 import AlertDialog from '../Common/Dialog';
 import _ from 'lodash';
 import { getOkrProgressDetails } from '../../config/utils';
@@ -91,7 +91,7 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', {
+			enqueueSnackbar('Request 1:1 has been raised successfully', {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
@@ -702,7 +702,7 @@ export default function MyGoal(props) {
 															className='add-btn2'
 															onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
 														>
-															<AddIcon />
+															<AddIconSvg />
 														</Button>
 													)}
 											</div>
@@ -753,7 +753,7 @@ export default function MyGoal(props) {
 																	className='add-btn2'
 																	onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', item.goalKeyId)}
 																>
-																	<AddIcon />
+																	<AddIconSvg />
 																</Button>
 															)}
 													</div>
@@ -793,7 +793,7 @@ export default function MyGoal(props) {
 										{!props.listOkrResult.isLocked && !currentUser && isModulePermission(1, 'MyGoal', 'Create KR') && (
 											<div className='add-kr-btn'>
 												<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
-													<AddIcon />
+													<AddIconSvg />
 												</Button>
 												<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
 											</div>

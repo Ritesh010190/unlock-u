@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Card, CardHeader, Avatar, IconButton, CardContent, Typography, Menu, MenuItem } from '@material-ui/core';
-import { KebabIcon } from '../../../config/svg/GlobalSvg';
+import { KebabIcon } from '../../../config/svg/CommonSvg';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../../config/app-url';
@@ -79,7 +79,7 @@ const OkrProgressView = (props) => {
 								<KebabIcon />
 							</IconButton>
 							<Menu id='menu-list-grow' anchorEl={anchorEl} keepMounted open={open} onClose={handleClose}>
-								<MenuItem onClick={(e) => handleMenuClick(e, 1)}>View Goal Map</MenuItem>
+								<MenuItem onClick={(e) => handleMenuClick(e, 1)}>View Goals Map</MenuItem>
 								<MenuItem onClick={(e) => handleMenuClick(e, 2)}>View Profile</MenuItem>
 								<MenuItem onClick={(e) => handleMenuClick(e, 3)}>Request 1:1</MenuItem>
 							</Menu>

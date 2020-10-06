@@ -12,7 +12,7 @@ import {
 	ListItem,
 	ListItemText,
 } from '@material-ui/core';
-import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
+import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { MY_GOAL, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
@@ -139,9 +139,15 @@ export default function TenureNavigation(props) {
 			const currentDetail = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
 			if (currentDetail) {
 				const { organisationCycleId, endDate, startDate } = currentDetail;
-				if( !getLocalStorageItem('year')) { setLocalStorageItem('year', year); }
-				if( !getLocalStorageItem('cycleId')) { setLocalStorageItem('cycleId', organisationCycleId); }
-				if( !getLocalStorageItem('currentCycleId')) { setLocalStorageItem('currentCycleId', organisationCycleId); }
+				if (!getLocalStorageItem('year')) {
+					setLocalStorageItem('year', year);
+				}
+				if (!getLocalStorageItem('cycleId')) {
+					setLocalStorageItem('cycleId', organisationCycleId);
+				}
+				if (!getLocalStorageItem('currentCycleId')) {
+					setLocalStorageItem('currentCycleId', organisationCycleId);
+				}
 				setLocalStorageItem('cycleEndDate', endDate);
 				setLocalStorageItem('cycleStartDate', startDate);
 				setLocalStorageItem('cycleDuration', data.cycleDuration);
@@ -225,36 +231,40 @@ export default function TenureNavigation(props) {
 						<div className='tenure-list'>
 							{organizationCycle &&
 								organizationCycle.cycleDetails &&
-								organizationCycle.cycleDetails.map((keys, idx) => {
-									return (
-										<ExpansionPanel
-											key={`navigation-${idx}`}
-											expanded={expanded === keys}
-											onChange={handleChange(keys)}
-										>
-											<ExpansionPanelSummary
-												expandIcon={<RightArrowIcon />}
-												aria-controls='panel1a-content'
-												id='panel1a-header'
+								organizationCycle.cycleDetails
+									.map((keys, idx) => {
+										return (
+											<ExpansionPanel
+												key={`navigation-${idx}`}
+												expanded={expanded === keys}
+												onChange={handleChange(keys)}
 											>
-												<Typography>Year {keys.year}</Typography>
-											</ExpansionPanelSummary>
-											<ExpansionPanelDetails>
-												<List component='nav' aria-label='tenure list'>
-													{keys.quarterDetails &&
-														keys.quarterDetails.map((quarter, qid) => (
-															<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
-																<ListItemText
-																	primary={`${quarter.symbol} ${keys.year}`}
-																	onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
-																/>
-															</ListItem>
-														)).reverse()}
-												</List>
-											</ExpansionPanelDetails>
-										</ExpansionPanel>
-									);
-								}).reverse()}
+												<ExpansionPanelSummary
+													expandIcon={<RightArrowIcon />}
+													aria-controls='panel1a-content'
+													id='panel1a-header'
+												>
+													<Typography>Year {keys.year}</Typography>
+												</ExpansionPanelSummary>
+												<ExpansionPanelDetails>
+													<List component='nav' aria-label='tenure list'>
+														{keys.quarterDetails &&
+															keys.quarterDetails
+																.map((quarter, qid) => (
+																	<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+																		<ListItemText
+																			primary={`${quarter.symbol} ${keys.year}`}
+																			onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
+																		/>
+																	</ListItem>
+																))
+																.reverse()}
+													</List>
+												</ExpansionPanelDetails>
+											</ExpansionPanel>
+										);
+									})
+									.reverse()}
 						</div>
 					</Drawer>
 				</div>
