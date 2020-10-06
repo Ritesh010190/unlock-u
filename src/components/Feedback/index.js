@@ -111,7 +111,7 @@ const FeedbackMenu = (props) => {
 										)
 									)}
 									{isPermission(4, 'AlignmentMap') && !alignment && (
-										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Goal map</MenuItem>
+										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Goals map</MenuItem>
 									)}
 									{!currentUser && !isLocked && (
 										<MenuItem onClick={() => props.handleDeleteObjective(objId, type, objective)}>Delete</MenuItem>
