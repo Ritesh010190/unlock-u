@@ -71,7 +71,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				goalKeyId: 0,
 				keyDescription: '',
 				score: 0,
-				dueDate: null,
+				dueDate: formatDate(goal.endDate),
 				contributors: [...goal.contributors],
 				importedType: 0,
 				importedId: 0,
@@ -87,7 +87,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		goalKeyId: 0,
 		keyDescription: '',
 		score: 0,
-		dueDate: null,
+		dueDate: formatDate(goal.endDate),
 		contributors: [...goal.contributors],
 		importedType: 0,
 		importedId: 0,
@@ -169,7 +169,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				</FormControl>
 				<div className='due-date'>
 					<DatePicker
-						value={keyDetail.dueDate ? keyDetail.dueDate : goal.endDate}
+						value={keyDetail.dueDate}
 						handleDateChange={handleDateChange}
 						format='MMMM d'
 						name={'endDate'}
