@@ -124,7 +124,8 @@
 			ul {
 				li {
 					&.okr-col1 {
-						background: url(../images/drag_indicator.svg) 1.5em 1.5em no-repeat;
+						// background: url(../images/drag_indicator.svg) 1.5em 1.5em no-repeat;
+						padding-left: 1em;
 					}
 					.okr-objective {
 						padding-right: 3em;
@@ -681,4 +682,23 @@
 			fill: $color1;
 		}
 	}
+}
+
+.okr-drag-info {
+  padding-left: 1.5em;
+  .rightarrow {
+    padding-left: 3em;
+  }
+  .okr-objective {
+    padding-left: 3em;
+    position: relative;
+    svg {
+      position: absolute;
+      top: 1.5em;
+      left: 0.5em;
+      path {
+        fill: #DADADA;
+      }
+    }
+  }
 }

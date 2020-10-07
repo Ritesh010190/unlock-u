@@ -286,3 +286,9 @@
 		min-height: calc(100vh - 200px);
 	}
 }
+.contributor-pagination-arrow {
+	svg {
+		width: 12px;
+		height: 12px;
+	}
+}
