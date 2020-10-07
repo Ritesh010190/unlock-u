@@ -25,6 +25,10 @@ export default function peopleReducer(state = INITIAL_STATE, action) {
 				peopleViewStatus: 'error',
 				peopleViewResult: [],
 			};
+		case actionTypes.RESET_PEOPLE_DATA:
+			return {
+				...INITIAL_STATE,
+			};
 		default:
 			return state;
 	}

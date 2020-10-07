@@ -14,6 +14,7 @@ export default function Organizations(props) {
 	const [dataFound, setDataFound] = useState(false);
 	const [orgData, setOrgData] = useState([]);
 	const [organizationList, setOrganizationList] = useState([]);
+	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
 	useEffect(() => {
 		showLoader(true);
@@ -53,6 +54,12 @@ export default function Organizations(props) {
 							let result = toTree(data, currentItem);
 							fetchOrgCompleted(result);
 							setOrgData(result);
+							const dimensions = treeRef?.current?.getBoundingClientRect();
+							console.log(dimensions);
+							setTranslate({
+								x: dimensions && dimensions.width ? dimensions.width / 2 - 308 / 2 : 500,
+								y: -370,
+							});
 						}
 					} else {
 						fetchOrgFailed('error');
@@ -106,6 +113,7 @@ export default function Organizations(props) {
 					dataFound={dataFound}
 					orgData={orgData}
 					isSearch={isSearch}
+					translate={translate}
 					{...props}
 				/>
 			</div>

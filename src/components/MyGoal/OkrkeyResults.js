@@ -169,7 +169,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				</FormControl>
 				<div className='due-date'>
 					<DatePicker
-						value={keyDetail.dueDate}
+						value={keyDetail.dueDate ? keyDetail.dueDate : goal.endDate}
 						handleDateChange={handleDateChange}
 						format='MMMM d'
 						name={'endDate'}
@@ -219,7 +219,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				<Fragment>
 					<div className='okr-keys-cycle'>
 						<Button
-							disabled={addKey.type === 'editKey'}
+							disabled={addKey.type === 'editKey'  || addKey.type === 'assignKr'}
 							variant='contained'
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
@@ -246,19 +246,19 @@ const AddKeyResult = forwardRef((props, ref) => {
 										</Box>
 									</ListItem>
 								))}
-							{addKey.type === 'assignKr' && (
-								<Fragment>
-									<ListItem key={keyDetail.goalKeyId}>
-										<Typography>{keyDetail.keyDescription}</Typography>
-										<Box display='flex' alignItems='center' mb={2}>
-											{getContributorAndDueDate(keyDetail)}
-										</Box>
-										<KeyContributor />
-									</ListItem>
-								</Fragment>
-							)}
 						</Collapse>
-
+						{addKey.type === 'assignKr' && (
+							<Fragment>
+								<ListItem key={keyDetail.goalKeyId}>
+									<Typography>{keyDetail.keyDescription}</Typography>
+									<Box display='flex' alignItems='center' mb={2}>
+										{getContributorAndDueDate(keyDetail)}
+									</Box>
+									<KeyContributor />
+								</ListItem>
+							</Fragment>
+						)}
+						
 						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
 							<ListItem>
 								{addKey.type !== 'assignKr' && (
