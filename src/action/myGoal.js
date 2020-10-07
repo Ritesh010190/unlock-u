@@ -326,7 +326,6 @@ export const fetchQuarterReport = (data) => {
 
 export const fetchProgressReport = (data) => {
 	return () => {
-		alert(data);
 		return fetchProgressReportAPI(data);
 	};
 };
