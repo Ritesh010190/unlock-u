@@ -313,6 +313,7 @@ class Tree extends React.Component {
 					this.state.d3.scale = scale;
 					this.state.d3.translate = { x: translate[0], y: translate[1] };
 					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+					this.bindZoomListener(this.props);
 				})
 				.translate(translate)
 				.scale(scale).event
