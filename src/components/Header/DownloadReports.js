@@ -1,22 +1,25 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { MenuItem, MenuList, Typography } from '@material-ui/core';
+import { MenuItem, MenuList } from '@material-ui/core';
 import { JsonToExcel } from 'react-json-excel';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { SettingsIcon } from '../../config/svg/DrawerSvg';
 import { DownloadIcon } from '../../config/svg/CommonSvg';
 
 export default function DownloadReports(props) {
 	let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 	useEffect(() => {
-		const data = `cycle=${cycleId}&year=${selectedYear}`;
-		statusReport(data);
-		quarterReport(data);
-		progressReport(data);
+		if (userDetail.loggedInAs &&
+			userDetail.loggedInAs === 'Admin' && 
+			getLocalStorageItem('LoginAs') === 'user') {
+				const data = `cycle=${cycleId}&year=${selectedYear}`;
+				statusReport(data);
+				quarterReport(data);
+				progressReport(data);
+		}
 	}, []);
 
 	const [statusReportData, setStatusReportData] = useState([]);
@@ -54,9 +57,9 @@ export default function DownloadReports(props) {
 
 	return (
 		<MenuList className='drawer-link-list'>
-			<MenuItem className='settings-link reports-download'>
-				<DownloadIcon />
-				{statusReportData && statusReportData.length > 0 && (
+			{statusReportData && statusReportData.length > 0 && (
+				<MenuItem className='settings-link reports-download'>
+					<DownloadIcon />
 					<JsonToExcel
 						data={statusReportData}
 						className=''
@@ -74,12 +77,12 @@ export default function DownloadReports(props) {
 						}}
 						text='Status Report'
 					/>
-				)}
-			</MenuItem>
+				</MenuItem>
+			)}
 
-			<MenuItem className='settings-link reports-download'>
-				<DownloadIcon />
-				{quarterReportData && quarterReportData.length > 0 && (
+			{quarterReportData && quarterReportData.length > 0 && (
+				<MenuItem className='settings-link reports-download'>
+					<DownloadIcon />
 					<JsonToExcel
 						data={quarterReportData}
 						className=''
@@ -97,12 +100,12 @@ export default function DownloadReports(props) {
 						}}
 						text='Quarter Report'
 					/>
-				)}
-			</MenuItem>
+				</MenuItem>
+			)}
 
-			<MenuItem className='settings-link reports-download'>
-				<DownloadIcon />
-				{progressReportData && progressReportData.length > 0 && (
+			{progressReportData && progressReportData.length > 0 && (
+				<MenuItem className='settings-link reports-download'>
+					<DownloadIcon />
 					<JsonToExcel
 						data={progressReportData}
 						className=''
@@ -118,8 +121,8 @@ export default function DownloadReports(props) {
 						}}
 						text='Progress Report'
 					/>
-				)}
-			</MenuItem>
+				</MenuItem>
+			)}
 		</MenuList>
 	);
 }

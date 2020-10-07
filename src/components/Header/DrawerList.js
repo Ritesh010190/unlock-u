@@ -11,8 +11,10 @@ import {
 	HelpIcon,
 } from '../../config/svg/DrawerSvg';
 import DownloadReports from './DownloadReports';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function DrawerList(props) {
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
@@ -41,7 +43,11 @@ export default function DrawerList(props) {
 					</Link>
 				</MenuItem>
 
-				<DownloadReports {...props}/>
+				{userDetail.loggedInAs &&
+					userDetail.loggedInAs === 'Admin' && 
+					getLocalStorageItem('LoginAs') === 'user' && 
+						<DownloadReports {...props}/>
+				}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>

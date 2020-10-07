@@ -57,7 +57,11 @@ export default function Header(props) {
 	};
 
 	useEffect(() => {
-		fetchReportsData();
+		if (userDetail.loggedInAs &&
+			userDetail.loggedInAs === 'Admin' && 
+			getLocalStorageItem('LoginAs') === 'user') {
+				fetchReportsData();
+		}
 	})
 
 	const fetchReportsData = async () => {
@@ -76,7 +80,6 @@ export default function Header(props) {
 			let respProgress = await props.fetchProgressReport(data);
         	setLocalStorageItem('fetchProgressReport', JSON.stringify(respProgress.data.entity));
 		}
-		
 	}
 
 	return (
