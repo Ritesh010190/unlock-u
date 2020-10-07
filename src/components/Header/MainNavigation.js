@@ -36,11 +36,11 @@ export default function MainNavigation(props) {
 					<HomeIcon />
 				</Link>
 			</MenuItem>
-			{isPermission(1, 'MyGoal') && (
+			{/* {isPermission(1, 'MyGoal') && (
 				<MenuItem className={currentRoute === MY_GOAL ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
 					<Link>My Goals</Link>
 				</MenuItem>
-			)}
+			)} */}
 			{isPermission(4, 'AlignmentMap') && (
 				<MenuItem
 					className={currentRoute === ALIGNMENT_MAP ? 'active' : ''}
