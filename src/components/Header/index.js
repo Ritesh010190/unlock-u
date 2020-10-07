@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
 import { Logo } from '../../config/svg/GlobalSvg';
@@ -13,8 +13,9 @@ import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { HOME, ORGANIZATIONS } from '../../config/app-url';
+import { getQuarterStartEnd } from '../../config/utils';
 
 export default function Header(props) {
 	const { loaderStatus, listOkrResult } = props;
@@ -23,6 +24,10 @@ export default function Header(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const token = localStorage.getItem('tokenId');
 	const [open, setOpen] = useState(false);
+
+	let { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+    const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	if (!userDetail || !token) {
 		localStorage.clear();
@@ -50,6 +55,32 @@ export default function Header(props) {
 			props.updateRoute(ORGANIZATIONS);
 		}
 	};
+
+	useEffect(() => {
+		if (userDetail.loggedInAs &&
+			userDetail.loggedInAs === 'Admin' && 
+			getLocalStorageItem('LoginAs') === 'user') {
+				fetchReportsData();
+		}
+	})
+
+	const fetchReportsData = async () => {
+		const data = `cycle=${cycleId}&year=${selectedYear}`;
+		if (!getLocalStorageItem('fetchStatusReport')){
+			let respStatus = await props.fetchStatusReport(data);
+			setLocalStorageItem('fetchStatusReport', JSON.stringify(respStatus.data.entity));
+		}
+		
+		if (!getLocalStorageItem('fetchQuarterReport')){
+			let respQuarter = await props.fetchQuarterReport(data);
+			setLocalStorageItem('fetchQuarterReport', JSON.stringify(respQuarter.data.entity));
+		}
+		
+		if (!getLocalStorageItem('fetchProgressReport')){
+			let respProgress = await props.fetchProgressReport(data);
+        	setLocalStorageItem('fetchProgressReport', JSON.stringify(respProgress.data.entity));
+		}
+	}
 
 	return (
 		<Fragment>
@@ -100,7 +131,7 @@ export default function Header(props) {
 				onEscapeKeyDown={handleDrawerClose}
 				onBackdropClick={handleDrawerClose}
 			>
-				<DrawerList />
+				<DrawerList {...props} />
 			</Drawer>
 		</Fragment>
 	);
