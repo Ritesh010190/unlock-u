@@ -17,7 +17,7 @@ import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Typography } from '@material-ui/core';
-import { OrgnizationImage } from '../../../config/svg/Action';
+import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
 
 class Tree extends React.Component {
@@ -313,6 +313,7 @@ class Tree extends React.Component {
 					this.state.d3.scale = scale;
 					this.state.d3.translate = { x: translate[0], y: translate[1] };
 					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+					this.bindZoomListener(this.props);
 				})
 				.translate(translate)
 				.scale(scale).event
