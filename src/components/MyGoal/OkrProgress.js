@@ -1,6 +1,6 @@
 import React, { useState, Fragment } from 'react';
 import { Slider, Typography } from '@material-ui/core';
-import { getOkrProgressDetails } from '../../config/utils';
+import { getOkrProgressDetails, isCurrentQuarterDate } from '../../config/utils';
 
 export default function OkrProgress(props) {
 	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser } = props;
@@ -38,7 +38,7 @@ export default function OkrProgress(props) {
 	};
 
 	return (
-		<div className="okr-progress">
+		<div className='okr-progress'>
 			{props.type === 'okr' ? (
 				<Fragment>
 					<Typography>{getPercent}%</Typography>
@@ -64,10 +64,10 @@ export default function OkrProgress(props) {
 						marks={false}
 						step={10}
 						style={{ color }}
-						disabled={currentUser ? true : false}
+						disabled={currentUser || isCurrentQuarterDate() ? true : false}
 					/>
 				</Fragment>
-				)}
+			)}
 			{/* <Typography variant="body2">{okrProgress}</Typography> */}
 		</div>
 	);
