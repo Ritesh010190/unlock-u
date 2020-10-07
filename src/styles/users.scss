@@ -251,7 +251,7 @@
 		justify-content: center;
 		align-items: center;
 		background-size: cover;
-		border: 1px solid #e3e6ea;
+		border: 1px solid $color5;
 		@include border-radius(10px);
 		@include flex;
 
