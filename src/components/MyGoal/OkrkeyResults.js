@@ -169,7 +169,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				</FormControl>
 				<div className='due-date'>
 					<DatePicker
-						value={keyDetail.dueDate}
+						value={keyDetail.dueDate ? keyDetail.dueDate : goal.endDate}
 						handleDateChange={handleDateChange}
 						format='MMMM d'
 						name={'endDate'}
