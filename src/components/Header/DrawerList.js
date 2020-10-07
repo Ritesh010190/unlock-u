@@ -10,8 +10,9 @@ import {
 	JourneyIcon,
 	HelpIcon,
 } from '../../config/svg/DrawerSvg';
+import DownloadReports from './DownloadReports';
 
-export default function DrawerList() {
+export default function DrawerList(props) {
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
@@ -39,6 +40,8 @@ export default function DrawerList() {
 						<Typography>Settings</Typography>
 					</Link>
 				</MenuItem>
+
+				<DownloadReports {...props}/>
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
