@@ -685,7 +685,7 @@ export default function MyGoal(props) {
 									key={`okr${okr.goalObjectiveId}`}
 									onClick={(e) => handleChange(e, okr)}
 								>
-									<List component='ul'>
+									<List component='ul' className={okr.expand ? 'expandedUl' : ''}>
 										<GoalList okr={okr} handleChange={handleChange} {...props} />
 										<ListItem className='okr-col2'>
 											<div className='contributors'>
