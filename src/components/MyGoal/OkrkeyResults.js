@@ -219,7 +219,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				<Fragment>
 					<div className='okr-keys-cycle'>
 						<Button
-							disabled={addKey.type === 'editKey'}
+							disabled={addKey.type === 'editKey'  || addKey.type === 'assignKr'}
 							variant='contained'
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
