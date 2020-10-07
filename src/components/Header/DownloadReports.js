@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import { Link } from 'react-router-dom';
 import { MenuItem, MenuList } from '@material-ui/core';
 import { JsonToExcel } from 'react-json-excel';
@@ -6,11 +6,10 @@ import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 
 export default function DownloadReports(props) {
-    
-    console.log(props)
+
     let { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
-    const cycleId = getLocalStorageItem('currentCycleId') || 0;
+    const cycleId = getLocalStorageItem('cycleId') || 0;
     
     useEffect(() => {
         const data = `cycle=${cycleId}&year=${selectedYear}`;
@@ -19,17 +18,37 @@ export default function DownloadReports(props) {
         progressReport(data);
     }, []);
 
+    const [statusReportData, setStatusReportData] = useState([]);
     const statusReport = async (data) => {
-        let resp = await props.fetchStatusReport(data);
-        setLocalStorageItem('fetchStatusReport', resp);
+        if (!getLocalStorageItem('fetchStatusReport')){
+            let resp = await props.fetchStatusReport(data);
+            setLocalStorageItem('fetchStatusReport', JSON.stringify(resp.data.entity));
+            setStatusReportData(resp.data.entity);
+        } else {
+            setStatusReportData(JSON.parse(getLocalStorageItem('fetchStatusReport')));
+        }
     }
+
+    const [quarterReportData, setQuarterReportData] = useState([]);
     const quarterReport = async (data) => {
-        let resp = await props.fetchQuarterReport(data);
-        setLocalStorageItem('fetchQuarterReport', resp);
+        if (!getLocalStorageItem('fetchQuarterReport')){
+            let resp = await props.fetchQuarterReport(data);
+            setLocalStorageItem('fetchQuarterReport', JSON.stringify(resp.data.entity));
+            setQuarterReportData(resp.data.entity);
+        } else {
+            setQuarterReportData(JSON.parse(getLocalStorageItem('fetchQuarterReport')));
+        }
     }
+
+    const [progressReportData, setProgressReportData] = useState([]);
     const progressReport = async (data) => {
-        let resp = await props.fetchProgressReport(data);
-        setLocalStorageItem('fetchProgressReport', resp);
+        if (!getLocalStorageItem('fetchProgressReport')){
+            let resp = await props.fetchProgressReport(data);
+            setLocalStorageItem('fetchProgressReport', JSON.stringify(resp.data.entity));
+            setProgressReportData(resp.data.entity)
+        } else {
+            setProgressReportData(JSON.parse(getLocalStorageItem('fetchProgressReport')));
+        }
     }
 
     const downloadRep = () => {
@@ -39,45 +58,73 @@ export default function DownloadReports(props) {
         <MenuList className='drawer-link-list'>
             <MenuItem className='settings-link'>
                 <Link onClick={() => downloadRep()}>
-                    {/* {userList && userList.length > 0 && ( */}
+                    {statusReportData && statusReportData.length > 0 && (
                         <JsonToExcel
-                            data={[]}
+                            data={statusReportData}
                             className='download-btn'
-                            filename='reports'
-                            fields={{}}
-                            text='Download'
+                            filename='statusReports'
+                            fields={{
+                                employeeCode: 'Employee ID',
+                                firstName: "Employee First Name",
+                                lastName: "Employee Last Name",
+                                business: "Business",
+                                lobName: "LOB Name",
+                                division: "Division",
+                                roleName: "Role Name",
+                                emailId: "Mail Id",
+                                status: "Status"
+                            }}
+                            text='Status Report'
                         />
-                    {/* )} */}
+                    )}
                     
                 </Link>
             </MenuItem>
             
             <MenuItem className='settings-link'>
                 <Link onClick={() => downloadRep()}>
-                    {/* {userList && userList.length > 0 && ( */}
+                    {quarterReportData && quarterReportData.length > 0 && (
                         <JsonToExcel
-                            data={[]}
+                            data={quarterReportData}
                             className='download-btn'
-                            filename='reports'
-                            fields={{}}
-                            text='Download'
+                            filename='quarterReports'
+                            fields={{
+                                employeeCode: 'Employee ID',
+                                firstName: "Employee First Name",
+                                lastName: "Employee Last Name",
+                                objectiveName: "OKR",
+                                objectiveDesc: "OKR Description",
+                                firstNameRTo: "Reporting To First Name",
+                                lastNameRTo: "Reporting To Last Name",
+                                cycle: "Cycle",
+                                score: "score"
+                            }}
+                            text='Quarter Report'
                         />
-                    {/* )} */}
+                    )}
                     
                 </Link>
             </MenuItem>
             
             <MenuItem className='settings-link'>
                 <Link onClick={() => downloadRep()}>
-                    {/* {userList && userList.length > 0 && ( */}
+                    {progressReportData && progressReportData.length > 0 && (
                         <JsonToExcel
-                            data={[]}
+                            data={progressReportData}
                             className='download-btn'
-                            filename='reports'
-                            fields={{}}
-                            text='Download'
+                            filename='progressReports'
+                            fields={{
+                                employeCode: 'Employee ID',
+                                firstName: "Employee First Name",
+                                lastName: "Employee Last Name",
+                                lobName: "LOB Name",
+                                orgOkrScore: "Organizational Score",
+                                privateOkrScore: "Private Score",
+                                totalOkrScore: "Score"
+                            }}
+                            text='Progress Report'
                         />
-                    {/* )} */}
+                    )} 
                     
                 </Link>
             </MenuItem>
