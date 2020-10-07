@@ -611,19 +611,19 @@ export default function MyGoal(props) {
 									<Typography>Objective(s)</Typography>
 								</ListItem>
 								<ListItem className='okr-col2'>
-									<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+									<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'noOfContributor')}>
 										Contributor(s)
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col3'>
-									<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
+									<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'dueDate')}>
 										Due date
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col4'>
-									<Typography onClick={(e) => sortGoalList(e, 'score')}>
+									<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'score')}>
 										Progress
 										<SortIcon />
 									</Typography>
@@ -649,18 +649,18 @@ export default function MyGoal(props) {
 										<Typography>Objective(s)</Typography>
 									</ListItem>
 									<ListItem className='okr-col2'>
-										<Typography onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+										<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'noOfContributor')}>
 											Contributor(s)
 											<SortIcon />
 										</Typography>
 									</ListItem>
 									<ListItem className='okr-col3'>
-										<Typography onClick={(e) => sortGoalList(e, 'dueDate')}>
+										<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'dueDate')}>
 											Due date
 											<SortIcon />
 										</Typography>
 									</ListItem>
-									<ListItem className='okr-col4'>
+									<ListItem className="sorting-txt" className='okr-col4'>
 										<Typography onClick={(e) => sortGoalList(e, 'score')}>
 											Progress
 											<SortIcon />
@@ -683,8 +683,9 @@ export default function MyGoal(props) {
 											: 'okr-listing-content'
 									}
 									key={`okr${okr.goalObjectiveId}`}
+									onClick={(e) => handleChange(e, okr)}
 								>
-									<List component='ul' onClick={(e) => handleChange(e, okr)}>
+									<List component='ul'>
 										<GoalList okr={okr} handleChange={handleChange} {...props} />
 										<ListItem className='okr-col2'>
 											<div className='contributors'>
