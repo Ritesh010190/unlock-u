@@ -218,6 +218,7 @@ class Tree extends React.Component {
 					this.state.d3.scale = scale;
 					this.state.d3.translate = { x: translate[0], y: translate[1] };
 					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+					this.bindZoomListener(this.props);
 				})
 				.translate(translate)
 				.scale(scale).event
@@ -232,7 +233,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	bindZoomListener(props) {
-		const { zoomable, scaleExtent, translate, zoom, onUpdate } = props;
+		const { zoomable, scaleExtent, onUpdate } = props;
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
 		const g = select(`.${rd3tGClassName}`);
@@ -261,8 +262,8 @@ class Tree extends React.Component {
 						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords
-					.scale(zoom)
-					.translate([translate.x, translate.y])
+					.scale(this.state.d3.scale)
+					.translate([this.state.d3.translate.x, this.state.d3.translate.y])
 			);
 		}
 	}
