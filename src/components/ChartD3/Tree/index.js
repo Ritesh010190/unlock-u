@@ -17,7 +17,7 @@ import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Typography } from '@material-ui/core';
-import { OrgnizationImage } from '../../../config/svg/Action';
+import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
 
 class Tree extends React.Component {
