@@ -148,8 +148,12 @@ export default function TenureNavigation(props) {
 				if (!getLocalStorageItem('currentCycleId')) {
 					setLocalStorageItem('currentCycleId', organisationCycleId);
 				}
-				setLocalStorageItem('cycleEndDate', endDate);
-				setLocalStorageItem('cycleStartDate', startDate);
+				if (!getLocalStorageItem('cycleEndDate')) {
+					setLocalStorageItem('cycleEndDate', endDate);
+				}
+				if (!getLocalStorageItem('cycleStartDate')) {
+					setLocalStorageItem('cycleStartDate', startDate);
+				}
 				setLocalStorageItem('cycleDuration', data.cycleDuration);
 			}
 		}
@@ -167,6 +171,8 @@ export default function TenureNavigation(props) {
 					json.label = `${q.symbol} ${item.year}`;
 					json.id = `${idx + 1}${item.year}`;
 					json.organisationCycleId = q.organisationCycleId;
+					json.endDate = q.endDate;
+					json.startDate = q.startDate;
 					updatedDetail = [...updatedDetail, json];
 				});
 			}
@@ -195,6 +201,8 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('navigationId', id);
 		setLocalStorageItem('year', year);
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
+		setLocalStorageItem('cycleEndDate', quarterData.endDate);
+		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 		history.push(MY_GOAL);
 		props.updateRoute(MY_GOAL);
 	};
