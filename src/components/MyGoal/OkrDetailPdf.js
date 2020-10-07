@@ -202,7 +202,7 @@ export function OkrDetailPdf(props) {
                                     style={styles.okr_logo}
                                     source={OKR_LOGO}
                                 />
-                                <Text style={styles.okr_period}>OKR {userData.okrPeriod ? userData.okrPeriod : 'Q' + quarter + ' ' + currentYear}</Text>
+                                <Text style={styles.okr_period}>OKR {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}</Text>
                             </View>
                             <View style={styles.header_bottom}>
                                 <View style={styles.profile_details}>

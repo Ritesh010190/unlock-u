@@ -29,7 +29,11 @@ export default function MainHeaderView(props) {
 				</div>
 				<div className='global-head-link'>
 					<Link onClick={props.expandAllObjective}>
-						{props.expandAll ? <TopArrowIcon /> : <DownArrowIcon />} Expand All
+						{props.expandAll ? (
+							<Typography><TopArrowIcon /> Expand All</Typography>
+						) : (
+							<Typography><DownArrowIcon /> Collapse All</Typography>
+						)} 
 					</Link>
 					<OkrFilter
 						{...props}
