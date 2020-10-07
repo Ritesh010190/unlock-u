@@ -51,13 +51,9 @@ export default function DownloadReports(props) {
         }
     }
 
-    const downloadRep = () => {
-        return false;
-    }
 	return (
         <MenuList className='drawer-link-list'>
             <MenuItem className='settings-link'>
-                <Link onClick={() => downloadRep()}>
                     {statusReportData && statusReportData.length > 0 && (
                         <JsonToExcel
                             data={statusReportData}
@@ -77,12 +73,9 @@ export default function DownloadReports(props) {
                             text='Status Report'
                         />
                     )}
-                    
-                </Link>
             </MenuItem>
             
             <MenuItem className='settings-link'>
-                <Link onClick={() => downloadRep()}>
                     {quarterReportData && quarterReportData.length > 0 && (
                         <JsonToExcel
                             data={quarterReportData}
@@ -102,12 +95,9 @@ export default function DownloadReports(props) {
                             text='Quarter Report'
                         />
                     )}
-                    
-                </Link>
             </MenuItem>
             
             <MenuItem className='settings-link'>
-                <Link onClick={() => downloadRep()}>
                     {progressReportData && progressReportData.length > 0 && (
                         <JsonToExcel
                             data={progressReportData}
@@ -125,8 +115,6 @@ export default function DownloadReports(props) {
                             text='Progress Report'
                         />
                     )} 
-                    
-                </Link>
             </MenuItem>
         </MenuList>
     )
