@@ -32,7 +32,7 @@ export const UploadIcon = () => (
 			d='M9.18821 19C9.17475 19 9.162 18.9994 9.14783 18.9981C7.35362 18.8222 6 17.4847 6 15.8879C6 14.2336 7.45846 12.8754 9.298 12.7646C9.78817 10.6005 11.9734 9 14.5 9C16.484 9 18.3115 9.9881 19.2125 11.5322C21.3531 11.7307 23 13.3344 23 15.2617C23 16.9399 21.7278 18.4239 19.9074 18.8698C19.7176 18.9155 19.5235 18.8178 19.4718 18.6512C19.4194 18.4847 19.5299 18.3118 19.7183 18.2661C21.2334 17.8954 22.2917 16.6594 22.2917 15.2617C22.2917 13.6043 20.8304 12.2342 18.9646 12.1428C18.8336 12.1365 18.7181 12.067 18.6629 11.9624C17.9135 10.5435 16.28 9.62617 14.5 9.62617C12.2227 9.62617 10.2663 11.1259 9.94896 13.114C9.92417 13.268 9.77471 13.3832 9.59833 13.3832C7.97908 13.3832 6.70833 14.5066 6.70833 15.8879C6.70833 17.1653 7.79067 18.2348 9.22717 18.3757C9.42125 18.3951 9.5615 18.5498 9.53954 18.7214C9.51971 18.8817 9.366 19 9.18821 19Z'
 			fill='white'
 			stroke='white'
-			stroke-width='0.5'
+			strokeWidth='0.5'
 			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>
@@ -42,8 +42,8 @@ export const UploadIcon = () => (
 export const AddIconFilled = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<rect width='30' height='30' rx='15' fill='#39A3FA' />
-		<path d='M15 11.3999V18.5999' stroke='white' stroke-width='2' stroke-linecap='round' strokeLinejoin='round' />
-		<path d='M11.4023 15H18.6023' stroke='white' stroke-width='2' stroke-linecap='round' strokeLinejoin='round' />
+		<path d='M15 11.3999V18.5999' stroke='white' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
+		<path d='M11.4023 15H18.6023' stroke='white' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
 	</svg>
 );
 
