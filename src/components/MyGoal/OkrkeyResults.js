@@ -246,19 +246,19 @@ const AddKeyResult = forwardRef((props, ref) => {
 										</Box>
 									</ListItem>
 								))}
-							{addKey.type === 'assignKr' && (
-								<Fragment>
-									<ListItem key={keyDetail.goalKeyId}>
-										<Typography>{keyDetail.keyDescription}</Typography>
-										<Box display='flex' alignItems='center' mb={2}>
-											{getContributorAndDueDate(keyDetail)}
-										</Box>
-										<KeyContributor />
-									</ListItem>
-								</Fragment>
-							)}
 						</Collapse>
-
+						{addKey.type === 'assignKr' && (
+							<Fragment>
+								<ListItem key={keyDetail.goalKeyId}>
+									<Typography>{keyDetail.keyDescription}</Typography>
+									<Box display='flex' alignItems='center' mb={2}>
+										{getContributorAndDueDate(keyDetail)}
+									</Box>
+									<KeyContributor />
+								</ListItem>
+							</Fragment>
+						)}
+						
 						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
 							<ListItem>
 								{addKey.type !== 'assignKr' && (
