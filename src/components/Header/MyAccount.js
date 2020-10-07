@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import Profile from '../Profile';
 import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isPermission } from '../../config/utils';
 
 export default function MyAccount(props) {
