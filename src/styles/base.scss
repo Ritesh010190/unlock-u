@@ -779,9 +779,12 @@ body {
 					transform: rotate(180deg);
 				}
 			}
+			&.expand-btn{
+				min-width: 90px;
+			}
 		}
 		.filter-btn {
-			margin-left: 1em;
+			margin-left: 0.5em;
 		}
 	}
 	.connections-btn {
