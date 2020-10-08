@@ -63,7 +63,7 @@ export default function DrawerList(props) {
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
-					<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
+					<Link onClick={() => window.showCollectorDialog()}>
 						<OpinionIcon />
 						<Typography>Share your opinion</Typography>
 					</Link>
