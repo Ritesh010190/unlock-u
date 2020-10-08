@@ -20,7 +20,6 @@ import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 
 const TenureStepper = (props) => {
-	
 	const { stepper, handleTenureList } = props || [];
 	const [activeStep, setActiveStep] = useState(stepper.findIndex((item) => item.active));
 	const maxSteps = stepper ? stepper.length : 0;
@@ -29,7 +28,6 @@ const TenureStepper = (props) => {
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
 	};
-
 
 	const handleBack = () => {
 		setActiveStep((prevActiveStep) => prevActiveStep - 1);
@@ -207,6 +205,7 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 		history.push(MY_GOAL);
 		props.updateRoute(MY_GOAL);
+		props.handleToggle(2);
 	};
 
 	const updateCurrentSelected = (id) => {
