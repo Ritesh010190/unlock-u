@@ -484,7 +484,7 @@ export const AddObjective = (props) => {
 											className='objective-attribute-btn'
 											onClick={() => handleObjectiveAttribute()}
 										>
-											{showKeyResult ? (
+											{showKeyResult && addKey.type === 'assignKr' ? (
 												<Typography><TopArrowIcon /> Goal's Detail</Typography>
 											): ''}
 										</Button>
