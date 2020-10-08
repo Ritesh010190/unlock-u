@@ -314,7 +314,7 @@ export default function CreateOrganization(props) {
 										<GlobalSearch
 											onSelectedUser={onSelectedUser}
 											{...props}
-											module='feedback'
+											module='organization'
 											defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 										/>
 									</FormControl>
@@ -369,7 +369,7 @@ export default function CreateOrganization(props) {
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e)}
 												inputProps={{ readOnly: true }}
-												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
+												disabled={createType === 'editOrg'}//&& currentItem && currentItem.parentId !== 0
 											/>
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (

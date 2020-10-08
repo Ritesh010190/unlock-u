@@ -21,8 +21,13 @@
 		// 	box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
 		// };
 	}
+	.rbt-input-hint{
+		display:none;
+	}
 }
-
+.rbt-input-hint{
+	display:none;
+}
 .rbt-menu {
 	background-color: $backgroundColor1;
 	box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
