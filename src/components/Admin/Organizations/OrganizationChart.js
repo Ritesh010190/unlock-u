@@ -38,9 +38,13 @@ const OrganizationChart = (props) => {
 					)}
 					<CardContent>
 						{nodeData.headImage ? (
-							<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+							<div className="map-user-avatar">
+								<img alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+							</div>
 						) : (
-							<Avatar>{getUserName({ fullName: nodeData.organisationHead })}</Avatar>
+							<div className="map-user-avatar">
+								<Typography>{getUserName({ fullName: nodeData.organisationHead })}</Typography>
+							</div>
 						)}
 						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
