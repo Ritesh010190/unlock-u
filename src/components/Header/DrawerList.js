@@ -15,29 +15,35 @@ import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
+	const handleMenuClick = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		return false;
+	}
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
 				<MenuItem>
-					<Link to={'/#'}>
+					<Link onClick={(e) => handleMenuClick(e)}>
 						<UnlockIcon />
 						<Typography>About UnlockOKR</Typography>
 					</Link>
 				</MenuItem>
 				<MenuItem>
-					<Link to={'/#'}>
+					<Link onClick={(e) => handleMenuClick(e)}>
 						<LearningIcon />
 						<Typography>Learning</Typography>
 					</Link>
 				</MenuItem>
 				<MenuItem>
-					<Link to={'/#'}>
+					<Link onClick={(e) => handleMenuClick(e)}>
 						<MarketPlaceIcon />
 						<Typography>Marketplace</Typography>
 					</Link>
 				</MenuItem>
 				<MenuItem className='settings-link'>
-					<Link to={'/#'}>
+					<Link onClick={(e) => handleMenuClick(e)}>
 						<SettingsIcon />
 						<Typography>Settings</Typography>
 					</Link>
@@ -57,13 +63,13 @@ export default function DrawerList(props) {
 					</Link>
 				</MenuItem>
 				<MenuItem>
-					<Link to={'/#'}>
+					<Link onClick={(e) => handleMenuClick(e)}>
 						<JourneyIcon />
 						<Typography>Product Tour</Typography>
 					</Link>
 				</MenuItem>
 				<MenuItem>
-					<Link to={'/#'}>
+					<Link onClick={(e) => handleMenuClick(e)}>
 						<HelpIcon />
 						<Typography>Help Center</Typography>
 					</Link>
