@@ -118,12 +118,10 @@ export default function People(props) {
 												<div align='center'>
 													<PeopleImage />
 													<Typography variant='h2'>
-														Lorem ipsum dolor sit amet, consectetur <br />
-														adipiscing elit sed do eiusmod
+														A good team keeps you steady in execution of your goals!
 													</Typography>
 													<Typography>
-														Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-														pariatur.
+													    Assign and align your OKRs to your team to see your contributor and their relationship with your goals.
 													</Typography>
 												</div>
 											</div>
