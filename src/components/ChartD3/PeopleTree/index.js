@@ -165,8 +165,15 @@ class Tree extends React.Component {
 							(item.sourceAlign && item.sourceAlign.split(',').includes(d.getAttribute('sourceId')))
 					)
 				);
-				console.log(parentLinks[0].children);
-				const filterLinks = [link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')))];
+				console.log(link);
+				const filterLinks = link.filter((d) =>
+					nodes.find(
+						(item) =>
+							item?.id === d?.getAttribute('target') ||
+							(item.sourceAlign && item.sourceAlign.split(',').includes(d.getAttribute('sourceId')))
+					)
+				);
+
 				filterNode.forEach((el) => {
 					if (el && el.querySelector('.oc-node')) {
 						el.querySelector('.oc-node').classList.add('highlight-node');

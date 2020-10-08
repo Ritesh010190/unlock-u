@@ -137,7 +137,7 @@ export default class Link extends React.PureComponent {
 	render() {
 		const { styles } = this.props;
 		return (
-			<g className='link' target={this.props.linkData.target.id}>
+			<g className='link' target={this.props.linkData.target.id} sourceId={this.props.linkData.target.employeeId}>
 				<path
 					ref={(l) => {
 						this.link = l;
@@ -149,7 +149,6 @@ export default class Link extends React.PureComponent {
 					onMouseOut={this.handleOnMouseOut}
 					data-source-id={this.props.linkData.source.id}
 					data-target-id={this.props.linkData.target.id}
-					sourceId={this.props.linkData.target.employeeId}
 					opacity={this.props.linkData.source.name === 'parent' ? 0 : 1}
 				/>
 			</g>
