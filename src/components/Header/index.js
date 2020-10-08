@@ -81,7 +81,7 @@ export default function Header(props) {
 								)}
 							</nav>
 							<div className='header-right'>
-								<TenureNavigation {...props} />
+								<TenureNavigation {...props} handleToggle={handleToggle} />
 								<Notification {...props} />
 								<MyAccount
 									{...props}

@@ -57,9 +57,7 @@ export default function DrawerList(props) {
 					</Tooltip>
 				</MenuItem>
 
-				{userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && getLocalStorageItem('LoginAs') === 'user' && (
-					<DownloadReports {...props} />
-				)}
+				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
