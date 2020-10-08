@@ -52,7 +52,6 @@ export default function SearchView(props) {
 								<List>
 									<ListItem>{listOkrResult.designation}</ListItem>
 									<ListItem>{listOkrResult.department}</ListItem>
-									<ListItem>{listOkrResult.team}</ListItem>
 								</List>
 							</div>
 							<List className='view-profiles-okrs'>
