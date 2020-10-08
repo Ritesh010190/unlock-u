@@ -562,12 +562,10 @@ export default function AlignmentMap(props) {
 								<div align='center'>
 									<AlignmentImage />
 									<Typography variant='h2'>
-										Lorem ipsum dolor sit amet, consectetur <br />
-										adipiscing elit sed do eiusmod
+										A good objective alignment goes a long way!	
 									</Typography>
 									<Typography>
-										Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-										pariatur.
+									    Start adding contributors to see your focused goal map
 									</Typography>
 								</div>
 							</div>
