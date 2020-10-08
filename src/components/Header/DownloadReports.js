@@ -12,13 +12,11 @@ export default function DownloadReports(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 	useEffect(() => {
-		if (userDetail.loggedInAs &&
-			userDetail.loggedInAs === 'Admin' && 
-			getLocalStorageItem('LoginAs') === 'user') {
-				const data = `cycle=${cycleId}&year=${selectedYear}`;
-				statusReport(data);
-				quarterReport(data);
-				progressReport(data);
+		if (userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
+			const data = `cycle=${cycleId}&year=${selectedYear}`;
+			statusReport(data);
+			quarterReport(data);
+			progressReport(data);
 		}
 	}, []);
 
@@ -96,7 +94,7 @@ export default function DownloadReports(props) {
 						className=''
 						filename='progressReports'
 						fields={{
-							employeCode: 'Employee ID',
+							employeeCode: 'Employee ID',
 							firstName: 'Employee First Name',
 							lastName: 'Employee Last Name',
 							lobName: 'LOB Name',
