@@ -3,8 +3,10 @@ import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, Form
 import { Visibility, VisibilityOff } from '@material-ui/icons';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export default function ChangePassword(props) {
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [showOldPassword, setShowOldPassword] = useState(false);
 	const [showNewPassword, setShowNewPassword] = useState(false);
 	const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -19,6 +21,7 @@ export default function ChangePassword(props) {
 		isNewPasswordValid: false,
 		isConfirmPasswordValid: false,
 		formValid: false,
+		disabled: userDetail.ssoLogin ? userDetail.ssoLogin : false,
 	};
 	const [formData, setFormData] = useState(initialData);
 
@@ -124,9 +127,11 @@ export default function ChangePassword(props) {
 						<Typography className='title' variant='h3'>
 							Reset Password
 						</Typography>
-						{/* <Typography variant='body2'>
-							Phasellus commodo nisl eget est rhoncus, sed aliquet quam elementum.
-						</Typography> */}
+						{formData.disabled &&
+							<Typography variant='body2'>
+								You can't make modifications to this section as your credentials are created outside this application.
+							</Typography>
+						}
 					</div>
 					<div className='input-group-wrapper'>
 						<InputLabel htmlFor='profile-oldpassword'>Old Password</InputLabel>
@@ -147,6 +152,7 @@ export default function ChangePassword(props) {
 									</IconButton>
 								</InputAdornment>
 							}
+							disabled={formData.disabled}
 						/>
 
 						<InputLabel htmlFor='profile-newpassword'>New Password</InputLabel>
@@ -167,6 +173,7 @@ export default function ChangePassword(props) {
 									</IconButton>
 								</InputAdornment>
 							}
+							disabled={formData.disabled}
 						/>
 						{isFormSubmit && !formData.isNewPasswordValid && (
 							<FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
@@ -198,16 +205,21 @@ export default function ChangePassword(props) {
 									</IconButton>
 								</InputAdornment>
 							}
+							disabled={formData.disabled}
 						/>
 						{isFormSubmit && !formData.isConfirmPasswordValid && (
 							<FormHelperText>{`Password and confirm password does not match`}</FormHelperText>
 						)}
 
 						<div className='okr-form-action'>
-							<Button className='submitBtn btn1' color='primary' onClick={() => setModalOpen(true)}>
+							<Button className='submitBtn btn1' color='primary' 
+								onClick={() => setModalOpen(true)}
+								disabled={formData.disabled}>
 								{'Save & Exit'}
 							</Button>
-							<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
+							<Button className='cancel-btn btn2' color='primary' 
+								onClick={handleDrawerConfirmation}
+								disabled={formData.disabled}>
 								{'Cancel'}
 							</Button>
 						</div>
