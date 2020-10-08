@@ -4,7 +4,7 @@ import { useHistory } from 'react-router-dom';
 import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, INSIGHT } from '../../config/app-url';
 import { HomeIcon } from '../../config/svg/HeaderActionSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
-import { isPermission } from '../../config/utils';
+import { isPermission, isModulePermission } from '../../config/utils';
 
 export default function MainNavigation(props) {
 	const { currentRoute, updateRoute, location, resetOkr } = props;
@@ -36,11 +36,11 @@ export default function MainNavigation(props) {
 					<HomeIcon />
 				</Link>
 			</MenuItem>
-			{/* {isPermission(1, 'MyGoal') && (
+			{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
 				<MenuItem className={currentRoute === MY_GOAL ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
 					<Link>My Goals</Link>
 				</MenuItem>
-			)} */}
+			)}
 			{isPermission(4, 'AlignmentMap') && (
 				<MenuItem
 					className={currentRoute === ALIGNMENT_MAP ? 'active' : ''}

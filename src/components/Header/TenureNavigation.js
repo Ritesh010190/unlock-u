@@ -207,14 +207,6 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 		history.push(MY_GOAL);
 		props.updateRoute(MY_GOAL);
-
-		if (userDetail.loggedInAs &&
-			userDetail.loggedInAs === 'Admin' && 
-			getLocalStorageItem('LoginAs') === 'user') {
-				fetchStatusReportsData({cycleId: quarterData.organisationCycleId, year: year});
-				fetchProgressReportsData({cycleId: quarterData.organisationCycleId, year: year});
-				fetchQuarterReportsData({cycleId: quarterData.organisationCycleId, year: year});
-		} 
 	};
 
 	const updateCurrentSelected = (id) => {
@@ -228,25 +220,6 @@ export default function TenureNavigation(props) {
 		});
 		setStepper(updatedStepper);
 	};
-
-
-	const fetchStatusReportsData = async ({cycleId, year}) => {
-		const data = `cycle=${cycleId}&year=${year}`;
-		let respStatus = await props.fetchStatusReport(data);
-		setLocalStorageItem('fetchStatusReport', JSON.stringify(respStatus.data.entity));
-	}
-
-	const fetchQuarterReportsData = async ({cycleId, year}) => {
-		const data = `cycle=${cycleId}&year=${year}`;
-		let respQuarter = await props.fetchQuarterReport(data);
-		setLocalStorageItem('fetchQuarterReport', JSON.stringify(respQuarter.data.entity));
-	}
-
-	const fetchProgressReportsData = async ({cycleId, year}) => {
-		const data = `cycle=${cycleId}&year=${year}`;
-		let respProgress = await props.fetchProgressReport(data);
-		setLocalStorageItem('fetchProgressReport', JSON.stringify(respProgress.data.entity));
-	}
 	return (
 		<Fragment>
 			{getLocalStorageItem('LoginAs') === 'user' && (

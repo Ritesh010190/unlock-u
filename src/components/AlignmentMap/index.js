@@ -574,10 +574,12 @@ export default function AlignmentMap(props) {
 						</div>
 					)
 				)}
-				<div className='scroll-drag-info'>
-					<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-					<Typography variant='body2'>Drag to move view Left/Right</Typography>
-				</div>
+				{data && data.length > 0 && (
+					<div className='scroll-drag-info'>
+						<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+						<Typography variant='body2'>Drag to move view Left/Right</Typography>
+					</div>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog
