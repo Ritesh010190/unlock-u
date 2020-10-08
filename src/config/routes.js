@@ -44,6 +44,7 @@ export default function AppRoutes(props) {
 
 	/** render route with header */
 	const RenderRoute = (props) => {
+		
 		let url = props.location.pathname;
 		url = url.replace('/', '');
 		checkForAuthorization(url);
@@ -89,12 +90,7 @@ export default function AppRoutes(props) {
 				getLocalStorageItem('userDetail') ? (
 					<Component {...props} />
 				) : (
-					<Redirect
-						to={{
-							pathname: '/',
-							state: { from: props.location },
-						}}
-					/>
+					window.location = 'https://passport.compunnel.com'
 				)
 			}
 		/>
@@ -107,7 +103,7 @@ export default function AppRoutes(props) {
 
 	return (
 		<Switch>
-			<Route path='/' exact component={SignInComponent} />
+			<Route path='/secretlogin' exact component={SignInComponent} />
 			<Route path='/sso-login' exact component={SsoLogin} />
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
@@ -115,6 +111,7 @@ export default function AppRoutes(props) {
 			<Route path='/unauthorized' exact />
 
 			<RenderRoute>
+				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />

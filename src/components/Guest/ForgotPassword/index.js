@@ -8,6 +8,7 @@ import RecoverImg from '../../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import { SECRET_LOGIN } from '../../../config/app-url';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -52,7 +53,7 @@ export default function ForgotPassword(props) {
 		const messages = keys.map((item) => responseAPI[item]);
 		if (props.forgotPasswordStatus === 200) {
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
-			props.history.push('/');
+			props.history.push(SECRET_LOGIN);
 		} else if (props.forgotPasswordStatus === 400) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
