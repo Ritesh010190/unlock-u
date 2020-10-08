@@ -28,7 +28,7 @@ export default function MainHeaderView(props) {
 					</List>
 				</div>
 				<div className='global-head-link'>
-					<Link onClick={props.expandAllObjective}>
+					<Link className="expand-btn" onClick={props.expandAllObjective}>
 						{props.expandAll ? (
 							<Typography><TopArrowIcon /> Expand All</Typography>
 						) : (
