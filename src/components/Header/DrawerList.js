@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { MenuList, MenuItem, Typography } from '@material-ui/core';
+import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
 import {
 	UnlockIcon,
 	LearningIcon,
@@ -25,28 +25,36 @@ export default function DrawerList(props) {
 		<Fragment>
 			<MenuList className='drawer-link-list'>
 				<MenuItem>
+					<Tooltip title={'comming soon'} arrow>
 					<Link onClick={(e) => handleMenuClick(e)}>
 						<UnlockIcon />
 						<Typography>About UnlockOKR</Typography>
 					</Link>
+					</Tooltip>
 				</MenuItem>
 				<MenuItem>
+					<Tooltip title={'comming soon'} arrow>
 					<Link onClick={(e) => handleMenuClick(e)}>
 						<LearningIcon />
 						<Typography>Learning</Typography>
 					</Link>
+					</Tooltip>
 				</MenuItem>
 				<MenuItem>
+					<Tooltip title={'comming soon'} arrow>
 					<Link onClick={(e) => handleMenuClick(e)}>
 						<MarketPlaceIcon />
 						<Typography>Marketplace</Typography>
 					</Link>
+					</Tooltip>
 				</MenuItem>
 				<MenuItem className='settings-link'>
+					<Tooltip title={'comming soon'} arrow>
 					<Link onClick={(e) => handleMenuClick(e)}>
 						<SettingsIcon />
 						<Typography>Settings</Typography>
 					</Link>
+					</Tooltip>
 				</MenuItem>
 
 				{userDetail.loggedInAs &&
@@ -63,16 +71,20 @@ export default function DrawerList(props) {
 					</Link>
 				</MenuItem>
 				<MenuItem>
+					<Tooltip title={'comming soon'} arrow>
 					<Link onClick={(e) => handleMenuClick(e)}>
 						<JourneyIcon />
 						<Typography>Product Tour</Typography>
 					</Link>
+					</Tooltip>
 				</MenuItem>
 				<MenuItem>
+					<Tooltip title={'comming soon'} arrow>
 					<Link onClick={(e) => handleMenuClick(e)}>
 						<HelpIcon />
 						<Typography>Help Center</Typography>
 					</Link>
+					</Tooltip>
 				</MenuItem>
 			</MenuList>
 		</Fragment>
