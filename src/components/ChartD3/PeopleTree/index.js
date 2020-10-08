@@ -140,9 +140,10 @@ class Tree extends React.Component {
 				}
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
+				const parentLinks = g.selectAll('.parentLinks')[0];
 				if (matches[0] && matches[0].currentUser) {
 					const parentNode = g.selectAll('.parentNodes')[0];
-					const parentLinks = g.selectAll('.parentLinks')[0];
+
 					if (parentNode[0].childNodes && parentLinks[0].childNodes) {
 						parentNode[0].childNodes.forEach((el) => {
 							if (el && el.querySelector('.oc-node')) {
@@ -157,14 +158,21 @@ class Tree extends React.Component {
 						});
 					}
 				}
-
-				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
-				const filterLinks = link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')));
+				const filterNode = node.filter((d) =>
+					nodes.find(
+						(item) =>
+							item?.id === d?.getAttribute('id') ||
+							(item.sourceAlign && item.sourceAlign.split(',').includes(d.getAttribute('sourceId')))
+					)
+				);
+				console.log(parentLinks[0].children);
+				const filterLinks = [link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')))];
 				filterNode.forEach((el) => {
 					if (el && el.querySelector('.oc-node')) {
 						el.querySelector('.oc-node').classList.add('highlight-node');
 					}
 				});
+
 				filterLinks.forEach((el) => {
 					if (el) {
 						el.querySelector('.linkBase').style.stroke = 'red';

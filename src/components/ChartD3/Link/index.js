@@ -149,6 +149,7 @@ export default class Link extends React.PureComponent {
 					onMouseOut={this.handleOnMouseOut}
 					data-source-id={this.props.linkData.source.id}
 					data-target-id={this.props.linkData.target.id}
+					sourceId={this.props.linkData.target.employeeId}
 					opacity={this.props.linkData.source.name === 'parent' ? 0 : 1}
 				/>
 			</g>

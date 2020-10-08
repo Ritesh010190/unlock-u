@@ -121,6 +121,7 @@ export default class Node extends React.Component {
 					onMouseOver={this.handleOnMouseOver}
 					onMouseOut={this.handleOnMouseOut}
 					opacity={nodeData.name === 'parent' ? 0 : 1}
+					sourceId={nodeData.employeeId}
 				>
 					{allowForeignObjects && nodeLabelComponent ? (
 						<ForeignObjectElement
