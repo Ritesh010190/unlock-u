@@ -20,48 +20,46 @@ export default function DrawerList(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		return false;
-	}
+	};
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
 				<MenuItem>
-					<Tooltip title={'comming soon'} arrow>
-					<Link onClick={(e) => handleMenuClick(e)}>
-						<UnlockIcon />
-						<Typography>About UnlockOKR</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<UnlockIcon />
+							<Typography>About UnlockOKR</Typography>
+						</Link>
 					</Tooltip>
 				</MenuItem>
 				<MenuItem>
-					<Tooltip title={'comming soon'} arrow>
-					<Link onClick={(e) => handleMenuClick(e)}>
-						<LearningIcon />
-						<Typography>Learning</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<LearningIcon />
+							<Typography>Learning</Typography>
+						</Link>
 					</Tooltip>
 				</MenuItem>
 				<MenuItem>
-					<Tooltip title={'comming soon'} arrow>
-					<Link onClick={(e) => handleMenuClick(e)}>
-						<MarketPlaceIcon />
-						<Typography>Marketplace</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<MarketPlaceIcon />
+							<Typography>Marketplace</Typography>
+						</Link>
 					</Tooltip>
 				</MenuItem>
 				<MenuItem className='settings-link'>
-					<Tooltip title={'comming soon'} arrow>
-					<Link onClick={(e) => handleMenuClick(e)}>
-						<SettingsIcon />
-						<Typography>Settings</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<SettingsIcon />
+							<Typography>Settings</Typography>
+						</Link>
 					</Tooltip>
 				</MenuItem>
 
-				{userDetail.loggedInAs &&
-					userDetail.loggedInAs === 'Admin' && 
-					getLocalStorageItem('LoginAs') === 'user' && 
-						<DownloadReports {...props}/>
-				}
+				{userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && getLocalStorageItem('LoginAs') === 'user' && (
+					<DownloadReports {...props} />
+				)}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
@@ -71,19 +69,19 @@ export default function DrawerList(props) {
 					</Link>
 				</MenuItem>
 				<MenuItem>
-					<Tooltip title={'comming soon'} arrow>
-					<Link onClick={(e) => handleMenuClick(e)}>
-						<JourneyIcon />
-						<Typography>Product Tour</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<JourneyIcon />
+							<Typography>Product Tour</Typography>
+						</Link>
 					</Tooltip>
 				</MenuItem>
 				<MenuItem>
-					<Tooltip title={'comming soon'} arrow>
-					<Link onClick={(e) => handleMenuClick(e)}>
-						<HelpIcon />
-						<Typography>Help Center</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<HelpIcon />
+							<Typography>Help Center</Typography>
+						</Link>
 					</Tooltip>
 				</MenuItem>
 			</MenuList>
