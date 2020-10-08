@@ -1,6 +1,5 @@
 import React from 'react';
-import { Typography, ListItemText, ListItem, Tooltip, Box } from '@material-ui/core';
-import { Styles, MaxLength } from '../../config/constant';
+import { Typography, ListItemText, ListItem } from '@material-ui/core';
 
 export default function GoalKeys(props) {
 	const { item } = props;
