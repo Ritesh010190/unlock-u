@@ -36,7 +36,14 @@ export default class ForeignObjectElement extends React.PureComponent {
 		return (
 			<Fragment>
 				{chartType === 'alignment' && nodeData.isParent && (
-					<g fill='none' transform={`translate(${x},0)`} width={48} height={48} onClick={handleOnClick} opacity={1}>
+					<g
+						fill='none'
+						transform={`translate(${x},10) rotate(180)`}
+						width={48}
+						height={48}
+						onClick={handleOnClick}
+						opacity={1}
+					>
 						{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
 						{nodeData['_collapsed'] ? (
 							<svg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'>
