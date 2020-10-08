@@ -252,7 +252,13 @@ export default function MyGoal(props) {
 	const [expandAll, setExpandAll] = useState(true);
 	const handleChange = (e, goal) => {
 		e.preventDefault();
-		//e.stopPropagation();
+		if (
+			(e.target && e.target.classList && e.target.classList.contains('MuiSlider-root')) ||
+			e.target.classList.contains('MuiSlider-thumb') ||
+			e.target.classList.contains('okr-progress')
+		) {
+			return false;
+		}
 		const updatedList = myGoalList.map((item) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
 				if (item.expand) {
@@ -264,6 +270,7 @@ export default function MyGoal(props) {
 			return item;
 		});
 		setMyGoalList(updatedList);
+
 		// setChecked((prev) => !prev);
 	};
 
@@ -602,7 +609,8 @@ export default function MyGoal(props) {
 			{props.listOkrResult &&
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
-				myGoalList && myGoalList.length > 0 &&
+				myGoalList &&
+				myGoalList.length > 0 &&
 				!isDashboard && (
 					<div className='okr-listing-top'>
 						<div className='okr-listing-head'>
@@ -611,19 +619,19 @@ export default function MyGoal(props) {
 									<Typography>Objective(s)</Typography>
 								</ListItem>
 								<ListItem className='okr-col2'>
-									<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
 										Contributor(s)
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col3'>
-									<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'dueDate')}>
+									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
 										Due date
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col4'>
-									<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'score')}>
+									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
 										Progress
 										<SortIcon />
 									</Typography>
@@ -649,18 +657,18 @@ export default function MyGoal(props) {
 										<Typography>Objective(s)</Typography>
 									</ListItem>
 									<ListItem className='okr-col2'>
-										<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
 											Contributor(s)
 											<SortIcon />
 										</Typography>
 									</ListItem>
 									<ListItem className='okr-col3'>
-										<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'dueDate')}>
+										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
 											Due date
 											<SortIcon />
 										</Typography>
 									</ListItem>
-									<ListItem className="sorting-txt" className='okr-col4'>
+									<ListItem className='sorting-txt' className='okr-col4'>
 										<Typography onClick={(e) => sortGoalList(e, 'score')}>
 											Progress
 											<SortIcon />
