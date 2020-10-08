@@ -48,6 +48,7 @@ export default function AlignmentMap(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
+	const [transitionDuration, setTransitionDuration] = useState(0);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -562,7 +563,7 @@ export default function AlignmentMap(props) {
 									strokeWidth: 2,
 								},
 							}}
-							transitionDuration={700}
+							transitionDuration={transitionDuration}
 							initialDepth={1}
 							getChildOrParent={getChildOrParent}
 							alignResult={alignResult}
