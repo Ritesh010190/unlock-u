@@ -23,7 +23,7 @@ export default function OkrDownload(props) {
 	const fetchOkrDetail = async () => {
         try {
             const requestData = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${currentYear}`;
-			let res = await props.downloadPdf(requestData);
+            let res = await props.downloadPdf(requestData);
             setShow(true);
 			setOkrDetail(res.data.entity);
             setTimeout(() => { textInput.current.click(); setLoader(false) }, 500)
@@ -40,11 +40,11 @@ export default function OkrDownload(props) {
         <Fragment>
             {/* {loader && <LinearLoader />} */}
             <Fragment>
-				{ !isDashboard && (
+				{/* { !isDashboard && ( */}
                 <Button className="download-btn" onClick={() => downloadPdf()}>
                     <DownloadIcon />
                 </Button>
-				)}
+				{/* )} */}
                 {show && <PDFDownloadLink
                     document={okrDetail && <OkrDetailPdf data={okrDetail} />}
                     fileName={okrDetail && `${okrDetail.name}_${okrDetail.myGoalsPeriod}.pdf`}
