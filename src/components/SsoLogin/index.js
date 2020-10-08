@@ -19,7 +19,7 @@ export default function SsoLogin(props) {
             }
            ssoLogin(data);
         } else {
-			window.location = 'https://passport.compunnel.com';
+            window.location = 'https://passport.compunnel.com';
 		}
     }, [history, props.location.search]);
 
