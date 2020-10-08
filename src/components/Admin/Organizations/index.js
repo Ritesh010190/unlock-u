@@ -55,7 +55,6 @@ export default function Organizations(props) {
 							fetchOrgCompleted(result);
 							setOrgData(result);
 							const dimensions = treeRef?.current?.getBoundingClientRect();
-							console.log(dimensions);
 							setTranslate({
 								x: dimensions && dimensions.width ? dimensions.width / 2 - 308 / 2 : 500,
 								y: -370,
