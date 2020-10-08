@@ -47,9 +47,9 @@ const OrganizationChart = (props) => {
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						<IconButton aria-label='delete' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
+						<div className="map-delete-icon" onClick={(e) => handleDeleteOrganization(e, nodeData)}>
 							<DeleteIcon />
-						</IconButton>
+						</div>
 					</CardActions>
 				</Card>
 			</div>
