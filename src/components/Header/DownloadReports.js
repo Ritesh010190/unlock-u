@@ -24,35 +24,20 @@ export default function DownloadReports(props) {
 
 	const [statusReportData, setStatusReportData] = useState([]);
 	const statusReport = async (data) => {
-		if (!getLocalStorageItem('fetchStatusReport')) {
-			let resp = await props.fetchStatusReport(data);
-			setLocalStorageItem('fetchStatusReport', JSON.stringify(resp.data.entity));
-			setStatusReportData(resp.data.entity);
-		} else {
-			setStatusReportData(JSON.parse(getLocalStorageItem('fetchStatusReport')));
-		}
+		let resp = await props.fetchStatusReport(data);
+		setStatusReportData(resp.data.entity);
 	};
 
 	const [quarterReportData, setQuarterReportData] = useState([]);
 	const quarterReport = async (data) => {
-		if (!getLocalStorageItem('fetchQuarterReport')) {
-			let resp = await props.fetchQuarterReport(data);
-			setLocalStorageItem('fetchQuarterReport', JSON.stringify(resp.data.entity));
-			setQuarterReportData(resp.data.entity);
-		} else {
-			setQuarterReportData(JSON.parse(getLocalStorageItem('fetchQuarterReport')));
-		}
+		let resp = await props.fetchQuarterReport(data);
+		setQuarterReportData(resp.data.entity);
 	};
 
 	const [progressReportData, setProgressReportData] = useState([]);
 	const progressReport = async (data) => {
-		if (!getLocalStorageItem('fetchProgressReport')) {
-			let resp = await props.fetchProgressReport(data);
-			setLocalStorageItem('fetchProgressReport', JSON.stringify(resp.data.entity));
-			setProgressReportData(resp.data.entity);
-		} else {
-			setProgressReportData(JSON.parse(getLocalStorageItem('fetchProgressReport')));
-		}
+		let resp = await props.fetchProgressReport(data);
+		setProgressReportData(resp.data.entity);
 	};
 
 	return (

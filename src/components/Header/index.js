@@ -56,32 +56,6 @@ export default function Header(props) {
 		}
 	};
 
-	useEffect(() => {
-		if (userDetail.loggedInAs &&
-			userDetail.loggedInAs === 'Admin' && 
-			getLocalStorageItem('LoginAs') === 'user') {
-				fetchReportsData();
-		}
-	})
-
-	const fetchReportsData = async () => {
-		const data = `cycle=${cycleId}&year=${selectedYear}`;
-		if (!getLocalStorageItem('fetchStatusReport')){
-			let respStatus = await props.fetchStatusReport(data);
-			setLocalStorageItem('fetchStatusReport', JSON.stringify(respStatus.data.entity));
-		}
-		
-		if (!getLocalStorageItem('fetchQuarterReport')){
-			let respQuarter = await props.fetchQuarterReport(data);
-			setLocalStorageItem('fetchQuarterReport', JSON.stringify(respQuarter.data.entity));
-		}
-		
-		if (!getLocalStorageItem('fetchProgressReport')){
-			let respProgress = await props.fetchProgressReport(data);
-        	setLocalStorageItem('fetchProgressReport', JSON.stringify(respProgress.data.entity));
-		}
-	}
-
 	return (
 		<Fragment>
 			<AppBar className='app-header' position='fixed'>
