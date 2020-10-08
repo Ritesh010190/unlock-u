@@ -159,7 +159,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} else if (props.module === 'alignObjective') {
+		} else if (props.module === 'alignObjective' || props.module == 'organization') {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 		} else {
