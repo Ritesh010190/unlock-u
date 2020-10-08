@@ -668,8 +668,8 @@ export default function MyGoal(props) {
 											<SortIcon />
 										</Typography>
 									</ListItem>
-									<ListItem className='sorting-txt' className='okr-col4'>
-										<Typography onClick={(e) => sortGoalList(e, 'score')}>
+									<ListItem className='okr-col4'>
+										<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'score')}>
 											Progress
 											<SortIcon />
 										</Typography>
