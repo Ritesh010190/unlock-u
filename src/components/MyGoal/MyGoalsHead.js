@@ -34,11 +34,11 @@ const OkrItemLists = (props) => {
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary="Align to Someone's Goal"
+							primary="Align to a Colleague's Goal"
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
-										Align to Someone's Goal
+										Align to a Colleague's Goal
 									</Typography>
 								</Fragment>
 							}
