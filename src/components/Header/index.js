@@ -13,25 +13,19 @@ import Notification from './Notification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { HOME, ORGANIZATIONS } from '../../config/app-url';
-import { getQuarterStartEnd } from '../../config/utils';
 
 export default function Header(props) {
 	const { loaderStatus, listOkrResult } = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const token = localStorage.getItem('tokenId');
 	const [open, setOpen] = useState(false);
 
-	let { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
-    const cycleId = getLocalStorageItem('cycleId') || 0;
-
-	if (!userDetail || !token) {
+	if (!userDetail) {
 		localStorage.clear();
-		history.push('/');
+		window.location = 'https://passport.compunnel.com';
 	}
 
 	const handleToggle = (flag) => {
@@ -58,55 +52,59 @@ export default function Header(props) {
 
 	return (
 		<Fragment>
-			<AppBar className='app-header' position='fixed'>
-				<Toolbar>
-					<div className='header-left'>
-						<IconButton
-							color='inherit'
-							aria-label='open drawer'
-							onClick={() => handleToggle(1)}
-							edge='start'
-							className='drawer-open'
-						>
-							{open ? <LeftArrow /> : <MenuIcon />}
-						</IconButton>
-						<div className='app-logo'>
-							<IconButton color='inherit' onClick={() => navigateToHomePage()}>
-								<Logo />
-							</IconButton>
-						</div>
-						{getLocalStorageItem('LoginAs') === 'user' && <PrimarySearch {...props} />}
-					</div>
-					<nav className='main-nav' aria-label='Main'>
-						{getLocalStorageItem('LoginAs') === 'admin' ? (
-							<AdminNavigation {...props} />
-						) : (
-							<MainNavigation {...props} />
-						)}
-					</nav>
-					<div className='header-right'>
-						<TenureNavigation {...props} />
-						<Notification {...props} />
-						<MyAccount
-							{...props}
-							profileOpen={profileOpen}
-							setProfileOpen={setProfileOpen}
-							switchUser={props.switchUser}
-							loginAs={props.loginAs}
-						/>
-					</div>
-				</Toolbar>
-				{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
-			</AppBar>
-			<Drawer
-				className='drawer-nav'
-				anchor='left'
-				open={open}
-				onEscapeKeyDown={handleDrawerClose}
-				onBackdropClick={handleDrawerClose}
-			>
-				<DrawerList {...props} />
-			</Drawer>
+			{userDetail && (
+				<Fragment>
+					<AppBar className='app-header' position='fixed'>
+						<Toolbar>
+							<div className='header-left'>
+								<IconButton
+									color='inherit'
+									aria-label='open drawer'
+									onClick={() => handleToggle(1)}
+									edge='start'
+									className='drawer-open'
+								>
+									{open ? <LeftArrow /> : <MenuIcon />}
+								</IconButton>
+								<div className='app-logo'>
+									<IconButton color='inherit' onClick={() => navigateToHomePage()}>
+										<Logo />
+									</IconButton>
+								</div>
+								{getLocalStorageItem('LoginAs') === 'user' && <PrimarySearch {...props} />}
+							</div>
+							<nav className='main-nav' aria-label='Main'>
+								{getLocalStorageItem('LoginAs') === 'admin' ? (
+									<AdminNavigation {...props} />
+								) : (
+									<MainNavigation {...props} />
+								)}
+							</nav>
+							<div className='header-right'>
+								<TenureNavigation {...props} />
+								<Notification {...props} />
+								<MyAccount
+									{...props}
+									profileOpen={profileOpen}
+									setProfileOpen={setProfileOpen}
+									switchUser={props.switchUser}
+									loginAs={props.loginAs}
+								/>
+							</div>
+						</Toolbar>
+						{loaderStatus && <LinearLoader data={listOkrResult && listOkrResult.length > 0 ? true : false} />}
+					</AppBar>
+					<Drawer
+						className='drawer-nav'
+						anchor='left'
+						open={open}
+						onEscapeKeyDown={handleDrawerClose}
+						onBackdropClick={handleDrawerClose}
+					>
+						<DrawerList {...props} />
+					</Drawer>
+				</Fragment>
+			)}
 		</Fragment>
 	);
 }

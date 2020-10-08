@@ -75,7 +75,7 @@ export default function TenureNavigation(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
-		history.push('/');
+		window.location = 'https://passport.compunnel.com';
 	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 

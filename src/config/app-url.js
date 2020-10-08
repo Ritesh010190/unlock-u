@@ -6,6 +6,7 @@ export const USER_VIEW = 'people-view';
 export const ORGANIZATIONS = '/organization';
 export const ROLES = 'roles';
 export const USERS = 'users';
+export const SECRET_LOGIN = '/secretlogin'
 export const INSIGHT = '/insight';
 export const ADMIN_ROUTES = ['organization', 'roles', 'users'];
 export const USER_ROUTES = ['unlock-me', 'my-goal', 'people', 'people-view', 'alignment-map', 'insight'];
