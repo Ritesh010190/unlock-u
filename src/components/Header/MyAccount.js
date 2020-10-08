@@ -36,7 +36,11 @@ export default function MyAccount(props) {
 	const logoutUser = () => {
 		props.logoutAction();
 		localStorage.clear();
-		window.location.reload();
+		if (userDetail.ssoLogin) {
+			window.location = 'https://passport.compunnel.com';
+		} else {
+			window.location.reload();
+		}
 	};
 
 	return (
