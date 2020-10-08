@@ -34,7 +34,7 @@ const OkrItemLists = (props) => {
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Align to Someone Goal'
+							primary="Align to Someone's Goal"
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
@@ -209,7 +209,7 @@ export default function MyGoalHead(props) {
 					{isDashboard && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className=''>
-								{getFullName(userDetail)}
+								{userDetail.firstName}
 							</Typography>
 							<Typography variant='subtitle1'>
 								Have a nice day at work. All your defined goals are organized here.
