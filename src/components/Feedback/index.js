@@ -276,7 +276,7 @@ export default function Feedback(props) {
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message
 					? feedbackDetail.message
-					: 'Thank you for the feedback. Can I request you for a 1 on 1?',
+					: 'Thank you for the feedback. Can I request you for a 1:1?',
 			};
 			setModalOpen(false);
 			props.requestOneToOneFeedback(data);

@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { MenuList, MenuItem, Typography } from '@material-ui/core';
+import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
 import {
 	UnlockIcon,
 	LearningIcon,
@@ -10,54 +10,77 @@ import {
 	JourneyIcon,
 	HelpIcon,
 } from '../../config/svg/DrawerSvg';
+import DownloadReports from './DownloadReports';
+import { getLocalStorageItem } from '../../services/StorageService';
 
-export default function DrawerList() {
+export default function DrawerList(props) {
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
+	const handleMenuClick = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		return false;
+	};
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
 				<MenuItem>
-					<Link to={'/#'}>
-						<UnlockIcon />
-						<Typography>About UnlockOKR</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<UnlockIcon />
+							<Typography>About UnlockOKR</Typography>
+						</Link>
+					</Tooltip>
 				</MenuItem>
 				<MenuItem>
-					<Link to={'/#'}>
-						<LearningIcon />
-						<Typography>Learning</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<LearningIcon />
+							<Typography>Learning</Typography>
+						</Link>
+					</Tooltip>
 				</MenuItem>
 				<MenuItem>
-					<Link to={'/#'}>
-						<MarketPlaceIcon />
-						<Typography>Marketplace</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<MarketPlaceIcon />
+							<Typography>Marketplace</Typography>
+						</Link>
+					</Tooltip>
 				</MenuItem>
 				<MenuItem className='settings-link'>
-					<Link to={'/#'}>
-						<SettingsIcon />
-						<Typography>Settings</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<SettingsIcon />
+							<Typography>Settings</Typography>
+						</Link>
+					</Tooltip>
 				</MenuItem>
+
+				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
-					<Link to={'/#'} onClick={() => window.showCollectorDialog()}>
+					<Link onClick={() => window.showCollectorDialog()}>
 						<OpinionIcon />
 						<Typography>Share your opinion</Typography>
 					</Link>
 				</MenuItem>
 				<MenuItem>
-					<Link to={'/#'}>
-						<JourneyIcon />
-						<Typography>Product Tour</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<JourneyIcon />
+							<Typography>Product Tour</Typography>
+						</Link>
+					</Tooltip>
 				</MenuItem>
 				<MenuItem>
-					<Link to={'/#'}>
-						<HelpIcon />
-						<Typography>Help Center</Typography>
-					</Link>
+					<Tooltip title={'coming soon'} arrow>
+						<Link onClick={(e) => handleMenuClick(e)}>
+							<HelpIcon />
+							<Typography>Help Center</Typography>
+						</Link>
+					</Tooltip>
 				</MenuItem>
 			</MenuList>
 		</Fragment>

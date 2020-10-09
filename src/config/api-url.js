@@ -65,7 +65,10 @@ export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
 export const ALIGN_STATUS = `${OkrManagement}/MyGoals/AlignStatus`;
-export const DOWNLOAD_GOAL_PDF= `${OkrManagement}/MyGoals/DownloadPdf`;
+export const DOWNLOAD_GOAL_PDF = `${OkrManagement}/MyGoals/DownloadPdf`;
+export const QUARTER_REPORT = `${OkrManagement}/Report/QuarterReport`;
+export const STATUS_REPORT = `${OkrManagement}/Report/StatusReport`;
+export const PROGRESS_REPORT = `${OkrManagement}/Report/ProgressReport`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;

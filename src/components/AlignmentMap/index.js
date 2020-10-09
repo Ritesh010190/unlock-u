@@ -494,7 +494,7 @@ export default function AlignmentMap(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Alignment Map ` : ''}
+							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Goals Map ` : ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
@@ -606,22 +606,22 @@ export default function AlignmentMap(props) {
 								<div align='center'>
 									<AlignmentImage />
 									<Typography variant='h2'>
-										Lorem ipsum dolor sit amet, consectetur <br />
-										adipiscing elit sed do eiusmod
+										A good objective alignment goes a long way!	
 									</Typography>
 									<Typography>
-										Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-										pariatur.
+									    Start adding contributors to see your focused goal map
 									</Typography>
 								</div>
 							</div>
 						</div>
 					)
 				)}
-				<div className='scroll-drag-info'>
-					<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-					<Typography variant='body2'>Drag to move view Left/Right</Typography>
-				</div>
+				{data && data.length > 0 && (
+					<div className='scroll-drag-info'>
+						<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+						<Typography variant='body2'>Drag to move view Left/Right</Typography>
+					</div>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

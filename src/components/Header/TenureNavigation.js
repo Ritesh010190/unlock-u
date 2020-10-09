@@ -18,6 +18,7 @@ import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
+import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -73,7 +74,7 @@ export default function TenureNavigation(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
-		history.push('/');
+		window.location = LOGIN_INITIATOR_URL;
 	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -205,6 +206,7 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
 		history.push(MY_GOAL);
 		props.updateRoute(MY_GOAL);
+		props.handleToggle(2);
 	};
 
 	const updateCurrentSelected = (id) => {
@@ -218,7 +220,6 @@ export default function TenureNavigation(props) {
 		});
 		setStepper(updatedStepper);
 	};
-
 	return (
 		<Fragment>
 			{getLocalStorageItem('LoginAs') === 'user' && (

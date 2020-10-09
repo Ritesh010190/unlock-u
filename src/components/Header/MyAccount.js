@@ -14,8 +14,9 @@ import {
 } from '@material-ui/core';
 import Profile from '../Profile';
 import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isPermission } from '../../config/utils';
+import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -36,7 +37,11 @@ export default function MyAccount(props) {
 	const logoutUser = () => {
 		props.logoutAction();
 		localStorage.clear();
-		window.location.reload();
+		if (userDetail.ssoLogin) {
+			window.location = LOGIN_INITIATOR_URL;
+		} else {
+			window.location.reload();
+		}
 	};
 
 	return (

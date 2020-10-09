@@ -40,6 +40,18 @@ body {
 					&:hover {
 						background: $color1Light1;
 					}
+					&.reports-download {
+						padding: 0.85em 1em 0.85em 2em;
+						button {
+							background: transparent;
+							border: 0;
+						}
+						svg {
+							width: 18px;
+							height: 18px;
+							margin-right: 0.5em;
+						}
+					}
 				}
 			}
 			.drawer-bottom-links {
@@ -462,3 +474,4 @@ body {
 		border-radius: 0 !important;
 	}
 }
+

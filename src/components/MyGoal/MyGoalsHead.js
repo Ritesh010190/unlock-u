@@ -34,11 +34,11 @@ const OkrItemLists = (props) => {
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Align to Someone Goal'
+							primary="Align to a Colleague's Goal"
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
-										Align to Someone's Goal
+										Align to a Colleague's Goal
 									</Typography>
 								</Fragment>
 							}
@@ -209,7 +209,7 @@ export default function MyGoalHead(props) {
 					{isDashboard && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className=''>
-								{getFullName(userDetail)}
+								{userDetail.firstName}
 							</Typography>
 							<Typography variant='subtitle1'>
 								Have a nice day at work. All your defined goals are organized here.
@@ -219,13 +219,18 @@ export default function MyGoalHead(props) {
 					)}
 
 					<div className='global-head-action'>
-						{listOkrResult && (
-							<OkrDownload {...props} 
-								cycleId={cycleId} 
-								currentYear={selectedYear} 
-								isDashboard={isDashboard}
-								userDetail={userDetail} />
-						)}
+						{listOkrResult &&
+							listOkrResult.myGoalOkrResponses &&
+							listOkrResult.myGoalOkrResponses.length > 0 &&
+							!currentUser && (
+								<OkrDownload
+									{...props}
+									cycleId={cycleId}
+									currentYear={selectedYear}
+									isDashboard={isDashboard}
+									userDetail={userDetail}
+								/>
+							)}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
 								disabled={currentUser ? true : false}

@@ -12,7 +12,7 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, LOGIN_INITIATOR_URL } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -44,6 +44,7 @@ export default function AppRoutes(props) {
 
 	/** render route with header */
 	const RenderRoute = (props) => {
+		
 		let url = props.location.pathname;
 		url = url.replace('/', '');
 		checkForAuthorization(url);
@@ -89,12 +90,7 @@ export default function AppRoutes(props) {
 				getLocalStorageItem('userDetail') ? (
 					<Component {...props} />
 				) : (
-					<Redirect
-						to={{
-							pathname: '/',
-							state: { from: props.location },
-						}}
-					/>
+					window.location = LOGIN_INITIATOR_URL
 				)
 			}
 		/>
@@ -107,7 +103,7 @@ export default function AppRoutes(props) {
 
 	return (
 		<Switch>
-			<Route path='/' exact component={SignInComponent} />
+			<Route path='/secretlogin' exact component={SignInComponent} />
 			<Route path='/sso-login' exact component={SsoLogin} />
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
@@ -115,6 +111,7 @@ export default function AppRoutes(props) {
 			<Route path='/unauthorized' exact />
 
 			<RenderRoute>
+				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
