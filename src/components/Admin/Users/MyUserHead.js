@@ -35,7 +35,7 @@ export default function MyUserHead(props) {
 		checkUserSelected,
 		organizationList,
 		roleList,
-		userList,
+		doNotUnlock,
 		checkedUser,
 		userDetail,
 		searchTextArray,
@@ -165,7 +165,7 @@ export default function MyUserHead(props) {
 								</Popper>
 							</div>
 							<div className='user-lock'>
-								{checkedUser.length > 0 ? (
+								{(checkedUser.length > 0 && !doNotUnlock) ? (
 									<Button
 										className='user-lock-btn'
 										onClick={() =>
@@ -179,7 +179,7 @@ export default function MyUserHead(props) {
 										<UnLockIconUser />
 									</Button>
 								) : (
-									<Tooltip title={`Select User`} arrow>
+									<Tooltip title={doNotUnlock ? `User is already unlocked` : `Select User`} arrow>
 										<Button className='user-lock-btn disabled'>
 											<UnLockIconUser />
 										</Button>
