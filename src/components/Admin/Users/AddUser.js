@@ -334,7 +334,7 @@ export const AddUser = (props) => {
 
 										<div className='users-fields'>
 											<FormControl className='org-select' style={{ width: '100%' }}>
-												<InputLabel id='org-select-label'>Organization</InputLabel>
+												<InputLabel id='org-select-label' required>Organization</InputLabel>
 												<Select
 													required
 													labelId='org-select-label'
