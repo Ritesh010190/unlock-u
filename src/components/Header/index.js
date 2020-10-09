@@ -14,7 +14,7 @@ import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { HOME, ORGANIZATIONS } from '../../config/app-url';
+import { HOME, ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../config/app-url';
 
 export default function Header(props) {
 	const { loaderStatus, listOkrResult } = props;
@@ -25,7 +25,7 @@ export default function Header(props) {
 
 	if (!userDetail) {
 		localStorage.clear();
-		window.location = 'https://passport.compunnel.com';
+		window.location = LOGIN_INITIATOR_URL;
 	}
 
 	const handleToggle = (flag) => {
