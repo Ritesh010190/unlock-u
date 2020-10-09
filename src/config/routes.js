@@ -44,7 +44,6 @@ export default function AppRoutes(props) {
 
 	/** render route with header */
 	const RenderRoute = (props) => {
-		
 		let url = props.location.pathname;
 		url = url.replace('/', '');
 		checkForAuthorization(url);
@@ -87,11 +86,7 @@ export default function AppRoutes(props) {
 		<Route
 			{...rest}
 			render={(props) =>
-				getLocalStorageItem('userDetail') ? (
-					<Component {...props} />
-				) : (
-					window.location = LOGIN_INITIATOR_URL
-				)
+				getLocalStorageItem('userDetail') ? <Component {...props} /> : (window.location = LOGIN_INITIATOR_URL)
 			}
 		/>
 	);
