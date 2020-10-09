@@ -55,21 +55,21 @@ export default function Dashboard(props) {
 						className={isClicked === item.id ? 'progress-card clicked' : 'progress-card'}
 						onClick={() => progressListItemClick(item)}
 					>
-						<div className={`pie-wrapper ${item.code}`}>
-							<div className='csspie' data-value={dataValue}></div>
-						</div>
 						<div className='progress-card-content'>
 							<Typography variant='h4' className=''>
 								{item.statusName}
 							</Typography>
-							<div className='okr-details'>
-								<Typography variant='body2'>
-									Objective(s)<span className='point'>{details.objectiveCount}</span>
-								</Typography>
-								<Typography variant='body2' className=''>
-									Key Result(s)<span className='point'>{details.keyResultCount}</span>
-								</Typography>
+							<div className={`pie-wrapper ${item.code}`}>
+								<div className='csspie' data-value={dataValue}></div>
 							</div>
+						</div>
+						<div className='okr-details'>
+							<Typography variant='body2'>
+								Objective(s)<span className='point'>{details.objectiveCount}</span>
+							</Typography>
+							<Typography variant='body2' className=''>
+								Key Result(s)<span className='point'>{details.keyResultCount}</span>
+							</Typography>
 						</div>
 					</div>
 				);
