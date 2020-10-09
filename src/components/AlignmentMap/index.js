@@ -272,7 +272,7 @@ export default function AlignmentMap(props) {
 				}
 				if (item.importedId !== 0 && type === 'parent') {
 					// const lastChildren = item.filter((item) => item.children);
-					item.parent = list;
+					item._parent = list;
 					item.showKr = false;
 				}
 				updateAlignmentList(data, item, list, type);
@@ -413,7 +413,7 @@ export default function AlignmentMap(props) {
 					}
 				}
 				Array.isArray(item.children) && item.children.map(iter);
-				Array.isArray(item.parent) && item.parent.map(iter);
+				Array.isArray(item._parent) && item._parent.map(iter);
 				return item;
 			});
 
@@ -421,10 +421,10 @@ export default function AlignmentMap(props) {
 				(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
 			);
 
-			if (elements && elements.parent) {
-				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
+			if (elements && elements._parent) {
+				const index = elements._parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
 				if (index > -1) {
-					elements.parent = elements.parent.slice(index);
+					elements._parent = elements._parent.slice(index);
 					elements.hideItem = true;
 					elements.children = [];
 					setData([elements]);
@@ -469,7 +469,7 @@ export default function AlignmentMap(props) {
 				item.locateMe = false;
 			}
 			Array.isArray(item.children) && item.children.map(iter);
-			Array.isArray(item.parent) && item.parent.map(iter);
+			Array.isArray(item._parent) && item._parent.map(iter);
 			return item;
 		});
 
@@ -481,6 +481,7 @@ export default function AlignmentMap(props) {
 	const handleDialogClose = () => {
 		setOpenDialog(false);
 	};
+	console.log(data);
 	/*==========================*/
 	return (
 		<Fragment>

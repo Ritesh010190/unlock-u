@@ -330,14 +330,15 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	handleNodeToggle = (nodeId, evt) => {
+	handleNodeToggle = (nodeId, evt, type) => {
 		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
 		// Persist the SyntheticEvent for downstream handling by users.
 		// evt.persist();
 		this.setState({ isTransitioning: false });
-		this.props.getChildOrParent(targetNode, 'children');
+		this.props.getChildOrParent(targetNode, type);
+
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
 				Tree.expandNode(targetNode);
@@ -346,7 +347,7 @@ class Tree extends React.Component {
 				Tree.collapseNode(targetNode);
 			}
 			// Lock node toggling while transition takes place
-			this.setState({ data, isTransitioning: false }, () => this.handleOnClickCb(targetNode, evt));
+			this.setState({ data, isTransitioning: false }, () => this.handleOnClickCb(targetNode, evt, type));
 			// Await transitionDuration + 10 ms before unlocking node toggling again
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
@@ -362,10 +363,10 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	handleOnClickCb = (targetNode, evt) => {
+	handleOnClickCb = (targetNode, evt, type) => {
 		const { onClick } = this.props;
 		if (onClick && typeof onClick === 'function') {
-			onClick(clone(targetNode), evt);
+			onClick(clone(targetNode), evt, type);
 		}
 	};
 
@@ -518,7 +519,7 @@ class Tree extends React.Component {
 			.tree()
 			.nodeSize(orientation === 'horizontal' ? [nodeSize.y, nodeSize.x] : [nodeSize.x, nodeSize.y])
 			.separation((a, b) => (a.parent.id === b.parent.id ? separation.siblings : separation.nonSiblings))
-			.children((d) => (d._collapsed ? null : d.parent));
+			.children((d) => (d._collapsed ? null : d._parent));
 		const rootNode = this.state.data[0];
 		let nodesParent = tree.nodes(rootNode);
 

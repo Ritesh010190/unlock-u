@@ -84,10 +84,10 @@ export default class Node extends React.Component {
 			  });
 	};
 
-	handleOnClick = (evt) => {
+	handleOnClick = (evt, type) => {
 		evt.preventDefault();
 		evt.stopPropagation();
-		this.props.onClick(this.props.nodeData.id, evt);
+		this.props.onClick(this.props.nodeData.id, evt, type);
 	};
 
 	handleOnMouseOver = (evt) => {
