@@ -165,7 +165,7 @@ export const BulkUserUpload = (props) => {
 									<em>Need help!</em> Download the
 									<a
 										target='_blank'
-										href='https://d1c4w4cknd36sb.cloudfront.net/SampleFile/EmployeeBulkUploadTemplate.csv'
+										href='https://d1c4w4cknd36sb.cloudfront.net/SampleFile/BulkUploadEmployeeTemplate.csv'
 									>
 										template
 									</a>
