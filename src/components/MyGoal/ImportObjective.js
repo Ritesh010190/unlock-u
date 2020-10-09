@@ -57,11 +57,13 @@ export const ImportObjective = (props) => {
 		getPreviousCycleDetails(data).then((response) => {
 			if (response.status === 200) {
 				setImportCycle(response.data.entityList);
-				getPreviousYearData(response.data.entityList[0]);
-				setSelectedPrevData({
-					organizationCycleId: response.data.entityList[0].organizationCycleId,
-					cycleYear: response.data.entityList[0].cycleYear,
-				});
+				if (response.data.entityList[0]) {
+					getPreviousYearData(response.data.entityList[0]);
+					setSelectedPrevData({
+						organizationCycleId: response.data.entityList[0].organizationCycleId,
+						cycleYear: response.data.entityList[0].cycleYear,
+					});
+				}
 			}
 		});
 	}, []);
