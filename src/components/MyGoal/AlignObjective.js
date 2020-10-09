@@ -339,7 +339,7 @@ export const AlignObjective = (props) => {
 													{'OOPS!'}
 												</Typography>
 												<Typography variant='h3'>{'No record found'}</Typography>
-												<Typography>It seems you need to harum quidem rerum facils</Typography>
+												<Typography>It seems your colleague is yet to create his goals. <br/>Once it is created, you would be able to align to them.</Typography>
 												<img alt={'No Record Found'} src={noFound} />
 											</div>
 										</Fragment>
