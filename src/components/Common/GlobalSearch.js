@@ -178,7 +178,7 @@ const GlobalSearch = (props) => {
 
 	const handleClickAway = (e) => {
 		try {
-			if (props.module !== 'feedback' || props.module === 'myGoal' || initial.selected.length === 0) {
+			if ((props.module !== 'feedback' && props.module !== 'organization') || props.module === 'myGoal' || initial.selected.length === 0) {
 				ref.current.blur();
 				ref.current.clear();
 				setInitial({
