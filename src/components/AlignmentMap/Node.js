@@ -69,7 +69,7 @@ const MyNode = ({
 		}
 	}
 
-	console.log(currentUserObjective, currentUser);
+	// console.log(currentUserObjective, currentUser);
 
 	return (
 		<div className='edit-chart-wrapper'>

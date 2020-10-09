@@ -191,6 +191,23 @@ export const toTree = (flat, type) => {
 	return result;
 };
 
+export const toAlignTree = (flat) => {
+	const result = [];
+	flat.forEach((node) => {
+		if (node.source === 0) return result.push(node);
+
+		// Insert node as child of parent in flat array
+		const parentIndex = flat.findIndex((el) => el.goalObjectiveId === node.importedId);
+		if (!flat[parentIndex].children) {
+			return (flat[parentIndex].children = [node]);
+		}
+
+		flat[parentIndex].children.push(node);
+	});
+
+	return result;
+};
+
 export const isValidEmail = (email) => {
 	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
 };

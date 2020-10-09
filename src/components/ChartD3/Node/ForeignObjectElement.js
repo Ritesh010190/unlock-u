@@ -15,7 +15,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 			handleDeleteOrganization,
 			chartType,
 		} = this.props;
-		console.log(nodeData);
+		//console.log(nodeData);
 		const x = chartType === 'people' ? nodeSize.x / 2 - 25 : nodeSize.x / 2 - 24;
 		const y =
 			chartType === 'alignment'

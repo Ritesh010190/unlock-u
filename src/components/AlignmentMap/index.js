@@ -3,7 +3,7 @@ import React, { useEffect, useState, Fragment, useRef } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, scaleBasedOnWindow, findById, getFullName } from '../../config/utils';
+import { getQuarterStartEnd, scaleBasedOnWindow, findById, getFullName, toAlignTree } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
@@ -269,13 +269,27 @@ export default function AlignmentMap(props) {
 				if (item.isAssigned && type === 'children') {
 					item.children = list;
 					item.showKr = false;
+					updateAlignmentList(data, item, list, type);
 				}
 				if (item.importedId !== 0 && type === 'parent') {
 					// const lastChildren = item.filter((item) => item.children);
-					item._parent = list;
+					// item._parent = list[0];
+					list[0].children = [{ ...item }];
+					const parentTree = toAlignTree(list);
+					console.log(parentTree);
 					item.showKr = false;
+					const updatedData = data.map((element) => {
+						let arr = { ...element };
+						if (element.goalObjectiveId === item.goalObjectiveId) {
+							arr = { ...parentTree[0] };
+						}
+
+						return arr;
+					});
+					console.log(updatedData);
+					setData(updatedData);
+					updateAlignmentList(updatedData, item, list, type);
 				}
-				updateAlignmentList(data, item, list, type);
 			}
 		} else {
 			item[type] = [];
@@ -605,12 +619,8 @@ export default function AlignmentMap(props) {
 							<div className='welcome-content'>
 								<div align='center'>
 									<AlignmentImage />
-									<Typography variant='h2'>
-										A good objective alignment goes a long way!	
-									</Typography>
-									<Typography>
-									    Start adding contributors to see your focused goal map
-									</Typography>
+									<Typography variant='h2'>A good objective alignment goes a long way!</Typography>
+									<Typography>Start adding contributors to see your focused goal map</Typography>
 								</div>
 							</div>
 						</div>
