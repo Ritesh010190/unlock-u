@@ -122,6 +122,7 @@ export default class Node extends React.Component {
 					onMouseOut={this.handleOnMouseOut}
 					opacity={nodeData.name === 'parent' ? 0 : 1}
 					sourceId={nodeData.employeeId}
+					level={nodeData.alignLevel}
 				>
 					{allowForeignObjects && nodeLabelComponent ? (
 						<ForeignObjectElement
