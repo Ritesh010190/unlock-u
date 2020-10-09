@@ -18,6 +18,7 @@ import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
+import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -73,7 +74,7 @@ export default function TenureNavigation(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
-		window.location = 'https://passport.compunnel.com';
+		window.location = LOGIN_INITIATOR_URL;
 	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
