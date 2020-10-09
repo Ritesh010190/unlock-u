@@ -274,7 +274,10 @@ export default function Users(props) {
 	/*========== Select User with checkbox ========*/
 	const [checkedUser, setCheckedUser] = useState([]);
 	const [checkedAll, setCheckedAll] = useState(false);
+	const [doNotUnlock, setDoNotUnlock] = useState(false);
 	const handleChecked = (e, user) => {
+		if (user.lockStatus === -1) { setDoNotUnlock(true); }
+
 		if (e.target.checked) {
 			setCheckedUser([
 				...checkedUser,
@@ -388,6 +391,7 @@ export default function Users(props) {
 				userList={props.listUsersResult.records}
 				checkUserSelected={checkUserSelected}
 				checkedUser={checkedUser}
+				doNotUnlock={doNotUnlock}
 				{...props}
 			/>
 
@@ -531,9 +535,9 @@ export default function Users(props) {
 												)}
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												<Tooltip title={`You cannot unlock user right now.`} arrow>
+												<Tooltip title={`User is already unlocked`} arrow>
 													<Button>
-														<LockIcon />
+														<UnLockIconUser />
 													</Button>
 												</Tooltip>
 											)}
