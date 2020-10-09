@@ -18,6 +18,8 @@ import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
+import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { isModulePermission } from '../../config/utils';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -73,7 +75,7 @@ export default function TenureNavigation(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
-		history.push('/');
+		window.location = LOGIN_INITIATOR_URL;
 	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -148,8 +150,12 @@ export default function TenureNavigation(props) {
 				if (!getLocalStorageItem('currentCycleId')) {
 					setLocalStorageItem('currentCycleId', organisationCycleId);
 				}
-				setLocalStorageItem('cycleEndDate', endDate);
-				setLocalStorageItem('cycleStartDate', startDate);
+				if (!getLocalStorageItem('cycleEndDate')) {
+					setLocalStorageItem('cycleEndDate', endDate);
+				}
+				if (!getLocalStorageItem('cycleStartDate')) {
+					setLocalStorageItem('cycleStartDate', startDate);
+				}
 				setLocalStorageItem('cycleDuration', data.cycleDuration);
 			}
 		}
@@ -167,6 +173,8 @@ export default function TenureNavigation(props) {
 					json.label = `${q.symbol} ${item.year}`;
 					json.id = `${idx + 1}${item.year}`;
 					json.organisationCycleId = q.organisationCycleId;
+					json.endDate = q.endDate;
+					json.startDate = q.startDate;
 					updatedDetail = [...updatedDetail, json];
 				});
 			}
@@ -195,8 +203,16 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('navigationId', id);
 		setLocalStorageItem('year', year);
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
-		history.push(MY_GOAL);
-		props.updateRoute(MY_GOAL);
+		setLocalStorageItem('cycleEndDate', quarterData.endDate);
+		setLocalStorageItem('cycleStartDate', quarterData.startDate);
+		if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
+			history.push(MY_GOAL);
+			props.updateRoute(MY_GOAL);
+		} else {
+			history.push(HOME);
+			props.updateRoute(HOME);
+		}
+		props.handleToggle(2);
 	};
 
 	const updateCurrentSelected = (id) => {
@@ -210,7 +226,6 @@ export default function TenureNavigation(props) {
 		});
 		setStepper(updatedStepper);
 	};
-
 	return (
 		<Fragment>
 			{getLocalStorageItem('LoginAs') === 'user' && (

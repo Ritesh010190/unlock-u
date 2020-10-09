@@ -35,15 +35,15 @@ export default function KeyList(props) {
 									<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
 								</ListItem>
 							))}
-						<ListItem>
-							<div className='add-kr-btn'>
-								<Button className='add-btn2' onClick={() => setShowKeyResult(true)}>
-									<AddIconSvg />
-								</Button>
-								<Link onClick={() => setShowKeyResult(true)}>Add Key Result</Link>
-							</div>
-						</ListItem>
 					</Collapse>
+					<ListItem>
+						<div className='add-kr-btn'>
+							<Button className='add-btn2' onClick={() => setShowKeyResult(true)}>
+								<AddIconSvg />
+							</Button>
+							<Link onClick={() => setShowKeyResult(true)}>Add Key Result</Link>
+						</div>
+					</ListItem>
 				</List>
 			</Fragment>
 		</div>

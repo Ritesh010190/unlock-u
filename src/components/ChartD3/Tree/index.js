@@ -17,7 +17,7 @@ import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Typography } from '@material-ui/core';
-import { OrgnizationImage } from '../../../config/svg/Action';
+import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
 
 class Tree extends React.Component {
@@ -293,30 +293,33 @@ class Tree extends React.Component {
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
 		const root = select(`.${rd3tGClassName}`);
-		var bounds = root.node().getBBox();
-		var parent = root.node().parentElement;
-		var fullWidth = parent.clientWidth,
-			fullHeight = parent.clientHeight;
-		var width = bounds.width,
-			height = bounds.height;
-		var midX = bounds.x + width / 2,
-			midY = bounds.y + height / 2;
-		if (width === 0 || height === 0) return; // nothing to fit
-		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 152];
+		if (root && root.node()) {
+			var bounds = root.node().getBBox();
+			var parent = root.node().parentElement;
+			var fullWidth = parent.clientWidth,
+				fullHeight = parent.clientHeight;
+			var width = bounds.width,
+				height = bounds.height;
+			var midX = bounds.x + width / 2,
+				midY = bounds.y + height / 2;
+			if (width === 0 || height === 0) return; // nothing to fit
+			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 152];
 
-		svg.transition().call(
-			behavior
-				.zoom()
-				.scaleExtent([scaleExtent.min, scaleExtent.max])
-				.on('zoom', () => {
-					this.state.d3.scale = scale;
-					this.state.d3.translate = { x: translate[0], y: translate[1] };
-					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-				})
-				.translate(translate)
-				.scale(scale).event
-		);
+			svg.transition().call(
+				behavior
+					.zoom()
+					.scaleExtent([scaleExtent.min, scaleExtent.max])
+					.on('zoom', () => {
+						this.state.d3.scale = scale;
+						this.state.d3.translate = { x: translate[0], y: translate[1] };
+						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+						this.bindZoomListener(this.props);
+					})
+					.translate(translate)
+					.scale(scale).event
+			);
+		}
 	};
 
 	/**

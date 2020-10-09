@@ -81,7 +81,7 @@ class Tree extends React.Component {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 		setTimeout(() => {
-			this.zoomFit(0.6, 500, 50);
+			this.zoomFit(0.65, 500, 80);
 		}, 501);
 	}
 
@@ -140,9 +140,10 @@ class Tree extends React.Component {
 				}
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
+				const parentLinks = g.selectAll('.parentLinks')[0];
 				if (matches[0] && matches[0].currentUser) {
 					const parentNode = g.selectAll('.parentNodes')[0];
-					const parentLinks = g.selectAll('.parentLinks')[0];
+
 					if (parentNode[0].childNodes && parentLinks[0].childNodes) {
 						parentNode[0].childNodes.forEach((el) => {
 							if (el && el.querySelector('.oc-node')) {
@@ -157,15 +158,32 @@ class Tree extends React.Component {
 						});
 					}
 				}
-
+				// ||	(item.sourceAlign && item.sourceAlign.split(',').includes(d.getAttribute('sourceId')))
 				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
+				const filterTopNode = g
+					.selectAll('.node')[0]
+					.filter(
+						(d) =>
+							d.getAttribute('level') === '0' &&
+							matches[0].sourceAlign &&
+							matches[0].sourceAlign.split(',').includes(d.getAttribute('sourceId'))
+					);
 				const filterLinks = link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')));
-				filterNode.forEach((el) => {
+
+				[...filterNode, ...filterTopNode].forEach((el) => {
 					if (el && el.querySelector('.oc-node')) {
 						el.querySelector('.oc-node').classList.add('highlight-node');
 					}
 				});
-				filterLinks.forEach((el) => {
+				const filterTopLink = g
+					.selectAll('.link')[0]
+					.filter(
+						(d) =>
+							d.getAttribute('level') === '0' &&
+							matches[0].sourceAlign &&
+							matches[0].sourceAlign.split(',').includes(d.getAttribute('sourceId'))
+					);
+				[...filterLinks, ...filterTopLink].forEach((el) => {
 					if (el) {
 						el.querySelector('.linkBase').style.stroke = 'red';
 						el.querySelector('.linkBase').style.strokeWidth = '3.0px';
@@ -218,6 +236,7 @@ class Tree extends React.Component {
 					this.state.d3.scale = scale;
 					this.state.d3.translate = { x: translate[0], y: translate[1] };
 					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+					this.bindZoomListener(this.props);
 				})
 				.translate(translate)
 				.scale(scale).event
@@ -232,7 +251,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	bindZoomListener(props) {
-		const { zoomable, scaleExtent, translate, zoom, onUpdate } = props;
+		const { zoomable, scaleExtent, onUpdate } = props;
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
 		const g = select(`.${rd3tGClassName}`);
@@ -261,8 +280,8 @@ class Tree extends React.Component {
 						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords
-					.scale(zoom)
-					.translate([translate.x, translate.y])
+					.scale(this.state.d3.scale)
+					.translate([this.state.d3.translate.x, this.state.d3.translate.y])
 			);
 		}
 	}
@@ -416,7 +435,7 @@ class Tree extends React.Component {
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
 			setTimeout(() => {
-				this.zoomFit(0.6, 500, 50);
+				this.zoomFit(0.6, 500, 80);
 			}, 550);
 		} else {
 			this.handleOnClickCb(targetNode, evt);
@@ -571,11 +590,11 @@ class Tree extends React.Component {
 			nodes = tree.nodes(rootNode);
 		}
 
-		if (depthFactor) {
-			nodes.forEach((node) => {
-				node.y = node.depth * (290 * 1.5);
-			});
-		}
+		//if (depthFactor) {
+		nodes.forEach((node) => {
+			node.y = node.depth * (150 * 1.5);
+		});
+		//}
 
 		const links = tree.links(nodes);
 		return { nodes, links };
@@ -600,7 +619,7 @@ class Tree extends React.Component {
 
 		//if (depthFactor) {
 		nodesParent.forEach((node) => {
-			node.y = node.depth * (150 * -1.0);
+			node.y = node.depth * (50 * -1.0);
 		});
 		//}
 

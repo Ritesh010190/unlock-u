@@ -5,7 +5,7 @@ import { getLocalStorageItem, removeLocalStorageItem } from '../../services/Stor
 import PeopleTree from '../ChartD3/PeopleTree';
 import '../../styles/people.scss';
 import '../../styles/customTree.scss';
-import { AlignmentImage } from '../../config/svg/AlignmentSvg';
+import { PeopleImage } from '../../config/svg/PeopleSvg';
 import MainHead from './MainHead';
 
 export default function People(props) {
@@ -42,7 +42,7 @@ export default function People(props) {
 			if (peopleViewResult.peopleAlignmentResponse && peopleViewResult.peopleAlignmentResponse.length > 0) {
 				setTranslate({
 					x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-					y: 350,
+					y: 0,
 				});
 			} else {
 				setTranslate({
@@ -116,14 +116,12 @@ export default function People(props) {
 										<div>
 											<div className='welcome-content'>
 												<div align='center'>
-													<AlignmentImage />
+													<PeopleImage />
 													<Typography variant='h2'>
-														Lorem ipsum dolor sit amet, consectetur <br />
-														adipiscing elit sed do eiusmod
+														A good team keeps you steady in execution of your goals!
 													</Typography>
 													<Typography>
-														Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-														pariatur.
+													    Assign and align your OKRs to your team to see your contributor and their relationship with your goals.
 													</Typography>
 												</div>
 											</div>

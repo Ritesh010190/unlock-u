@@ -71,13 +71,14 @@ const AddKeyResult = forwardRef((props, ref) => {
 				goalKeyId: 0,
 				keyDescription: '',
 				score: 0,
-				dueDate: null,
+				dueDate: formatDate(goal.endDate),
 				contributors: [...goal.contributors],
 				importedType: 0,
 				importedId: 0,
 				keyAdded: true,
 				selectedUser: [...goal.selectedUser],
 			});
+			setChecked(true);
 		}
 	};
 
@@ -87,7 +88,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		goalKeyId: 0,
 		keyDescription: '',
 		score: 0,
-		dueDate: null,
+		dueDate: formatDate(goal.endDate),
 		contributors: [...goal.contributors],
 		importedType: 0,
 		importedId: 0,
@@ -219,7 +220,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				<Fragment>
 					<div className='okr-keys-cycle'>
 						<Button
-							disabled={addKey.type === 'editKey'}
+							disabled={addKey.type === 'editKey'  || addKey.type === 'assignKr'}
 							variant='contained'
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
@@ -246,19 +247,19 @@ const AddKeyResult = forwardRef((props, ref) => {
 										</Box>
 									</ListItem>
 								))}
-							{addKey.type === 'assignKr' && (
-								<Fragment>
-									<ListItem key={keyDetail.goalKeyId}>
-										<Typography>{keyDetail.keyDescription}</Typography>
-										<Box display='flex' alignItems='center' mb={2}>
-											{getContributorAndDueDate(keyDetail)}
-										</Box>
-										<KeyContributor />
-									</ListItem>
-								</Fragment>
-							)}
 						</Collapse>
-
+						{addKey.type === 'assignKr' && (
+							<Fragment>
+								<ListItem key={keyDetail.goalKeyId}>
+									<Typography>{keyDetail.keyDescription}</Typography>
+									<Box display='flex' alignItems='center' mb={2}>
+										{getContributorAndDueDate(keyDetail)}
+									</Box>
+									<KeyContributor />
+								</ListItem>
+							</Fragment>
+						)}
+						
 						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
 							<ListItem>
 								{addKey.type !== 'assignKr' && (

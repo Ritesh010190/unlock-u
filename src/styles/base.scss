@@ -2,7 +2,7 @@
 @import '../styles/reset.scss';
 
 $color1: #39a3fa;
-$color1Light1: rgba(57, 163, 250, 0.15);
+$color1Light1:#BBE7FF;
 
 $color2: #a1abb9;
 $color2Light1: rgba(161, 171, 185, 0.5);
@@ -12,7 +12,7 @@ $color2Light4: rgba(161, 171, 185, 0.4);
 
 $color3: #292929;
 $color4: #ffe55a;
-$color5: #292929;
+$color5: #E3E6EA;
 $color6: #ff9e9e;
 $color7: #d049ff;
 $color8: #d0d5dc;
@@ -184,7 +184,7 @@ body {
 	}
 	.MuiPickersDay-day {
 		.MuiTypography-body2 {
-			color: $color5;
+			color: $color3;
 			font-weight: 500;
 		}
 	}
@@ -255,8 +255,8 @@ body {
 			@include transition;
 		}
 		&.Mui-disabled {
-			background-color: rgba(0, 0, 0, 0.12);
-			color: rgba(0, 0, 0, 0.26);
+			background-color: $color5;
+			color:$color2;
 		}
 	}
 	.btn2 {
@@ -314,7 +314,7 @@ body {
 		border-radius: 3em;
 		@include transition;
 		&.Mui-disabled {
-			border: 1px solid rgba(0, 0, 0, 0.12);
+			border: 1px solid $color5;
 		}
 		&:hover {
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
@@ -779,9 +779,12 @@ body {
 					transform: rotate(180deg);
 				}
 			}
+			&.expand-btn{
+				min-width: 90px;
+			}
 		}
 		.filter-btn {
-			margin-left: 1em;
+			margin-left: 0.5em;
 		}
 	}
 	.connections-btn {
@@ -799,7 +802,7 @@ body {
 			background: $color1;
 		}
 		&.Mui-disabled {
-			color: rgba(255, 255, 255, 0.75);
+			color: $color2;
 		}
 	}
 }
@@ -836,7 +839,7 @@ body {
 				display: block;
 			}
 			.active-obj {
-				color: $color5;
+				color: $color3;
 			}
 		}
 		.okr-keys {
@@ -909,7 +912,7 @@ body {
 					}
 					.active-key {
 						.MuiTypography-body1 {
-							color: $color5;
+							color: $color3;
 						}
 					}
 				}

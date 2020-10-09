@@ -1,6 +1,7 @@
 import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { setLocalStorageItem } from '../../services/StorageService';
+import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 
 export default function SsoLogin(props) {
 
@@ -19,7 +20,7 @@ export default function SsoLogin(props) {
             }
            ssoLogin(data);
         } else {
-			window.location = 'https://passport.compunnel.com';
+            window.location = LOGIN_INITIATOR_URL;
 		}
     }, [history, props.location.search]);
 
@@ -41,10 +42,10 @@ export default function SsoLogin(props) {
                 }
                 window.location.reload();
             }else {
-                window.location = 'https://passport.compunnel.com';
+                window.location = LOGIN_INITIATOR_URL;
             }
         } catch (err) {
-            window.location = 'https://passport.compunnel.com';
+            window.location = LOGIN_INITIATOR_URL;
         }
     }
 

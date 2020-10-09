@@ -121,7 +121,7 @@ const OkrProgressChart = (props) => {
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message
 					? feedbackDetail.message
-					: 'Thank you for the feedback. Can I request you for a 1 on 1?',
+					: 'Thank you for the feedback. Can I request you for a 1:1?',
 			};
 			setModalOpen(false);
 			props.requestOneToOneFeedback(data);
@@ -278,7 +278,7 @@ const OkrProgressChart = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='oneToOne'
-					message={'Are you sure you want to send a request for setting up a 1 on 1?'}
+					message={'Are you sure you want to send a request for setting up a 1:1?'}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>
