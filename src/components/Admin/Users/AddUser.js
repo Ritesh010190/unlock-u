@@ -34,6 +34,7 @@ export const AddUser = (props) => {
 		roleList,
 		openDrawer,
 		designationList,
+		open,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -90,7 +91,6 @@ export const AddUser = (props) => {
 			!isValidEmail(formData.emailId) ||
 			formData.organizationId === 0 ||
 			formData.designation === ''
-
 		) {
 			return false;
 		}
@@ -188,7 +188,7 @@ export const AddUser = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
@@ -329,18 +329,21 @@ export const AddUser = (props) => {
 														getContentAnchorEl: null,
 													}}
 												>
-													{roleList.map((role) => (
-														<MenuItem key={`role${role.roleId}`} value={role.roleId}>
-															{role.roleName}
-														</MenuItem>
-													))}
+													{roleList &&
+														roleList.map((role) => (
+															<MenuItem key={`role${role.roleId}`} value={role.roleId}>
+																{role.roleName}
+															</MenuItem>
+														))}
 												</Select>
 											</FormControl>
 										</div>
 
 										<div className='users-fields'>
 											<FormControl className='org-select' style={{ width: '100%' }}>
-												<InputLabel id='org-select-label' required>Organization</InputLabel>
+												<InputLabel id='org-select-label' required>
+													Organization
+												</InputLabel>
 												<Select
 													required
 													labelId='org-select-label'
