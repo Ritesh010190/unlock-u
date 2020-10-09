@@ -290,7 +290,7 @@ export const AddUser = (props) => {
 												freeSolo
 												className='users-fields-col2 designation'
 												disableClearable
-												options={designationList.map((option) => option)}
+												options={designationList && designationList.map((option) => option)}
 												onChange={(newValue) => {
 													setFormData({ ...formData, designation: newValue });
 												}}
@@ -363,9 +363,11 @@ export const AddUser = (props) => {
 														getContentAnchorEl: null,
 													}}
 												>
-													{organizationList.map((org) => (
-														<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
-													))}
+													{organizationList &&
+														organizationList.length > 0 &&
+														organizationList.map((org) => (
+															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+														))}
 												</Select>
 												{isFormSubmit && formData.organizationId === 0 && (
 													<FormHelperText>Please select organization</FormHelperText>

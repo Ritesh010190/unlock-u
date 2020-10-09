@@ -18,7 +18,7 @@ import { useSnackbar } from 'notistack';
 
 export const ChangeOrganization = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { changeUsersOrganization, organizationList, handleDrawerClose, checkedUser } = props;
+	const { changeUsersOrganization, organizationList, handleDrawerClose, checkedUser, open } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -81,7 +81,7 @@ export const ChangeOrganization = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
@@ -121,11 +121,13 @@ export const ChangeOrganization = (props) => {
 														getContentAnchorEl: null,
 													}}
 												>
-													{organizationList.map((org) => (
-														<MenuItem key={`orgList${org.organisationId}`} value={org.organisationId}>
-															{org.organisationName}
-														</MenuItem>
-													))}
+													{organizationList &&
+														organizationList.length > 0 &&
+														organizationList.map((org) => (
+															<MenuItem key={`orgList${org.organisationId}`} value={org.organisationId}>
+																{org.organisationName}
+															</MenuItem>
+														))}
 												</Select>
 												{isFormSubmit && formData.newOrganisationId === 0 && (
 													<FormHelperText>Please select organization</FormHelperText>

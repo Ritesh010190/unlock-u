@@ -10,7 +10,7 @@ import '../../../styles/users.scss';
 import { AddIconFilled, DeleteIconWhite } from '../../../config/svg/Action';
 
 export const BulkUserUpload = (props) => {
-	const { uploadUser, handleDrawerClose, openDrawer } = props;
+	const { uploadUser, handleDrawerClose, openDrawer, open } = props;
 	const preventDefault = (event) => event.preventDefault();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
@@ -135,7 +135,7 @@ export const BulkUserUpload = (props) => {
 		<Drawer
 			className='okr-drawer'
 			anchor='right'
-			open={true}
+			open={open}
 			onEscapeKeyDown={handleDrawerConfirmation}
 			onBackdropClick={handleDrawerConfirmation}
 		>
