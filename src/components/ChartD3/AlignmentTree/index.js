@@ -520,33 +520,6 @@ class Tree extends React.Component {
 		const links = tree.links(nodes);
 		return { nodes, links };
 	}
-
-	generateParentTree() {
-		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
-
-		const tree = layout
-			.tree()
-			.nodeSize(orientation === 'horizontal' ? [nodeSize.y, nodeSize.x] : [nodeSize.x, nodeSize.y])
-			.separation((a, b) => (a.parent.id === b.parent.id ? separation.siblings : separation.nonSiblings))
-			.children((d) => (d._collapsed ? null : d._parent));
-		const rootNode = this.state.data[0];
-		let nodesParent = tree.nodes(rootNode);
-
-		// set `initialDepth` on first render if specified
-		if (useCollapseData === false && initialDepth !== undefined && this.internalState.initialRender) {
-			this.setInitialTreeDepth(nodesParent, initialDepth);
-			nodesParent = tree.nodes(rootNode);
-		}
-
-		//if (depthFactor) {
-		nodesParent.forEach((node) => {
-			node.y = node.depth * (320 * -1.0);
-		});
-		//}
-
-		const linksParent = tree.links(nodesParent);
-		return { nodesParent, linksParent };
-	}
 	/**
 	 * calculateD3Geometry - Set initial zoom and position.
 	 * Also limit zoom level according to `scaleExtent` on initial display. This is necessary,
@@ -575,7 +548,6 @@ class Tree extends React.Component {
 
 	render() {
 		const { nodes, links } = this.generateTree();
-		const { nodesParent, linksParent } = this.generateParentTree();
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const {
 			nodeSvgShape,
@@ -606,50 +578,6 @@ class Tree extends React.Component {
 							className={rd3tGClassName + ' main-node'}
 							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
 						>
-							<g className='parentLinks'>
-								{linksParent.map((linkData) => (
-									<Link
-										key={uuid()}
-										orientation={orientation}
-										pathFunc={pathFunc}
-										linkData={linkData}
-										onClick={this.handleOnLinkClickCb}
-										onMouseOver={this.handleOnLinkMouseOverCb}
-										onMouseOut={this.handleOnLinkMouseOutCb}
-										transitionDuration={transitionDuration}
-										styles={styles.links}
-										nodeSize={nodeSize}
-										linkSize={250}
-									/>
-								))}
-							</g>
-							<g className='parentNodes'>
-								{nodesParent.map((nodeData) => (
-									<Node
-										key={nodeData.id}
-										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-										nodeLabelComponent={nodeLabelComponent}
-										nodeSize={nodeSize}
-										orientation={orientation}
-										transitionDuration={transitionDuration}
-										nodeData={nodeData}
-										name={nodeData.name}
-										attributes={nodeData.attributes}
-										onClick={this.handleNodeToggle}
-										onMouseOver={this.handleOnMouseOverCb}
-										onMouseOut={this.handleOnMouseOutCb}
-										textLayout={nodeData.textLayout || textLayout}
-										circleRadius={circleRadius}
-										subscriptions={subscriptions}
-										allowForeignObjects={allowForeignObjects}
-										styles={styles.nodes}
-										handleToggle={this.handleToggle}
-										handleDeleteOrganization={this.handleDeleteOrganization}
-										chartType='alignment'
-									/>
-								))}
-							</g>
-
 							<g className='links'>
 								{links.map((linkData) => (
 									<Link
@@ -690,6 +618,13 @@ class Tree extends React.Component {
 										handleToggle={this.handleToggle}
 										handleDeleteOrganization={this.handleDeleteOrganization}
 										chartType='alignment'
+										alignResult={this.props.alignResult}
+										handleDeleteObjective={this.props.handleDeleteObjective}
+										openAddKeyResult={this.props.openAddKeyResult}
+										handleChange={this.props.handleChange}
+										checked={this.props.checked}
+										updateObjectiveSlider={this.props.updateObjectiveSlider}
+										getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
 									/>
 								))}
 							</g>

@@ -25,7 +25,7 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
+import { formatDate, getQuarterStartEnd, getFullName, getCircularReplacer } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
@@ -332,7 +332,7 @@ export const AddObjective = (props) => {
 	};
 
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
+		if (!checkForNewChanges()) {
 			setModalOpen(true);
 		} else {
 			handleDrawerClose('', addGoalsStatus);

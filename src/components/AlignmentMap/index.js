@@ -3,7 +3,14 @@ import React, { useEffect, useState, Fragment, useRef } from 'react';
 import { useSnackbar } from 'notistack';
 import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, scaleBasedOnWindow, findById, getFullName, toAlignTree } from '../../config/utils';
+import {
+	getQuarterStartEnd,
+	scaleBasedOnWindow,
+	findById,
+	getFullName,
+	toAlignTree,
+	getCircularReplacer,
+} from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
@@ -157,6 +164,7 @@ export default function AlignmentMap(props) {
 
 	/** find by id */
 	const getObjectiveByObjectiveId = (id) => {
+		console.log(id, data);
 		const result = findById(id)(data);
 		return result;
 	};
@@ -408,7 +416,7 @@ export default function AlignmentMap(props) {
 	const handleChange = (e, obj) => {
 		e.preventDefault();
 		if (!getLocalStorageItem('originalData')) {
-			setLocalStorageItem('originalData', JSON.stringify(data));
+			setLocalStorageItem('originalData', JSON.stringify(data, getCircularReplacer()));
 		}
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
@@ -588,7 +596,6 @@ export default function AlignmentMap(props) {
 							initialDepth={1}
 							getChildOrParent={getChildOrParent}
 							alignResult={alignResult}
-							resetFeedback={props.resetFeedback}
 							handleDeleteObjective={handleDeleteObjective}
 							openAddKeyResult={openAddKeyResult}
 							handleChange={handleChange}

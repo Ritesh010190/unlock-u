@@ -282,12 +282,16 @@ export function find(array, name) {
 	return result;
 }
 
-const nestedFind = (pred) => (xs) =>
-	xs.reduce(
-		(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x.children ? x.children : [])),
-		undefined
-	);
-
+const nestedFind = (pred) => (xs) => {
+	console.log(xs);
+	if (xs.children) {
+		return xs.children.reduce(
+			(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x._children ? x._children : [])),
+			undefined
+		);
+	}
+	return undefined;
+};
 export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
 
 export const scaleBasedOnWindow = (elm, type) => {
@@ -320,4 +324,17 @@ export const isCurrentCycle = () => {
 export const isCurrentQuarterDate = () => {
 	const quarterEndDate = getLocalStorageItem('cycleEndDate');
 	return moment(new Date(quarterEndDate)).isSameOrBefore(new Date());
+};
+
+export const getCircularReplacer = () => {
+	const seen = new WeakSet();
+	return (key, value) => {
+		if (typeof value === 'object' && value !== null) {
+			if (seen.has(value)) {
+				return;
+			}
+			seen.add(value);
+		}
+		return value;
+	};
 };

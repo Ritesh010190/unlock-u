@@ -14,6 +14,14 @@ export default class ForeignObjectElement extends React.PureComponent {
 			handleToggle,
 			handleDeleteOrganization,
 			chartType,
+			alignResult,
+			resetFeedback,
+			handleDeleteObjective,
+			openAddKeyResult,
+			handleChange,
+			checked,
+			updateObjectiveSlider,
+			getObjectiveByObjectiveId,
 		} = this.props;
 		//console.log(nodeData);
 		const x = chartType === 'people' ? nodeSize.x / 2 - 25 : nodeSize.x / 2 - 24;
@@ -123,7 +131,19 @@ export default class ForeignObjectElement extends React.PureComponent {
 					</g>
 				)}
 				<foreignObject width={nodeSize.x} height={height} {...foreignObjectWrapper}>
-					{React.cloneElement(render, { nodeData, handleToggle, handleDeleteOrganization })}
+					{React.cloneElement(render, {
+						nodeData,
+						handleToggle,
+						handleDeleteOrganization,
+						alignResult,
+						resetFeedback,
+						handleDeleteObjective,
+						openAddKeyResult,
+						handleChange,
+						checked,
+						updateObjectiveSlider,
+						getObjectiveByObjectiveId,
+					})}
 				</foreignObject>
 				{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) && (
 					<g
