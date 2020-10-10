@@ -213,7 +213,7 @@ export default function AlignmentMap(props) {
 		});
 	};
 
-	const updateAlignmentList = (arr, current, child, type) => {
+	const updateAlignmentList = (arr) => {
 		const list = arr.map((item) => {
 			if (item.employeeId === userDetail.employeeId) {
 				item.isCurrent = true;
@@ -274,26 +274,31 @@ export default function AlignmentMap(props) {
 				if (item.importedId !== 0 && type === 'parent') {
 					// const lastChildren = item.filter((item) => item.children);
 					// item._parent = list[0];
-					list[0].children = [{ ...item }];
-					const parentTree = toAlignTree(list);
-					console.log(parentTree);
-					item.showKr = false;
-					const updatedData = data.map((element) => {
-						let arr = { ...element };
-						if (element.goalObjectiveId === item.goalObjectiveId) {
-							arr = { ...parentTree[0] };
-						}
+					if (list && list.length > 0) {
+						item.parentOpen = true;
+						list[0].children = [{ ...item }];
+						const parentTree = toAlignTree(list);
+						item.showKr = false;
+						const updatedData = data.map((element) => {
+							let arr = { ...element };
+							if (element.goalObjectiveId === item.goalObjectiveId) {
+								arr = { ...parentTree[0] };
+							}
 
-						return arr;
-					});
-					console.log(updatedData);
-					setData(updatedData);
-					updateAlignmentList(updatedData, item, list, type);
+							return arr;
+						});
+						console.log(updatedData);
+						setData(updatedData);
+						updateAlignmentList(updatedData, item, list, type);
+					}
 				}
 			}
 		} else {
 			item[type] = [];
 			item.showKr = false;
+			if (item.parentOpen) {
+				item.parentOpen = false;
+			}
 			updateAlignmentList(data, item, []);
 		}
 	};
@@ -307,6 +312,7 @@ export default function AlignmentMap(props) {
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
+
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
