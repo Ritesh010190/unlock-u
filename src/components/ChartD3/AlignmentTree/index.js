@@ -565,7 +565,7 @@ class Tree extends React.Component {
 			allowForeignObjects,
 			styles,
 		} = this.props;
-
+		console.log(pathFunc, '------->');
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (

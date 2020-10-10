@@ -34,13 +34,19 @@ export default class Link extends React.PureComponent {
 	drawStepPath(linkData, orientation) {
 		const { source, target } = linkData;
 		const deltaY = target.y - source.y;
-
+		const sourceY = this.props.nodeSize.y - this.props.linkSize;
 		return orientation === 'horizontal'
 			? `M${source.y},${source.x} H${source.y + deltaY / 2} V${target.x} H${target.y}`
-			: `M${source.x},${source.y} V${source.y + deltaY / 2} H${target.x} V${target.y}`;
+			: `M${source.x + this.props.nodeSize.x / 2},${source.y + sourceY} V${source.y + sourceY + 60} H${
+					target.x + this.props.nodeSize.x / 2
+			  } V${target.y}`;
 	}
 
-	drawDiagonalPath(d) {
+	drawDiagonalPath(d, orientation) {
+		if (orientation === 'horizontal') {
+			const diagonal = svg.diagonal().projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x + 145, d.y]));
+			return diagonal(d);
+		}
 		const { type } = this.props;
 		const typT = type === 'topLink' ? 60 : 0;
 		const sourceY = d.source.parentId === 0 ? this.props.nodeSize.y - 190 : this.props.nodeSize.y - this.props.linkSize;
@@ -69,20 +75,20 @@ export default class Link extends React.PureComponent {
 			return [d.x, d.y];
 		});
 		return 'M' + p[0] + 'C' + p[1] + ' ' + p[2] + ' ' + p[3];
-		//	const diagonal = svg.diagonal().projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x + 145, d.y]));
-		//return diagonal(linkData);
 	}
 
 	drawStraightPath(linkData, orientation) {
+		const sourceY = this.props.nodeSize.y - this.props.linkSize;
+
 		const straight = svg
 			.line()
 			.interpolate('basis')
-			.x((d) => d.x)
-			.y((d) => d.y);
+			.x((d) => d.x + this.props.nodeSize.x / 2)
+			.y((d) => d.y + sourceY);
 
 		let data = [
-			{ x: linkData.source.x, y: linkData.source.y },
-			{ x: linkData.target.x, y: linkData.target.y },
+			{ x: linkData.source.x + this.props.nodeSize.x / 2, y: linkData.source.y + sourceY },
+			{ x: linkData.target.x + this.props.nodeSize.x / 2, y: linkData.target.y },
 		];
 
 		if (orientation === 'horizontal') {
@@ -96,13 +102,15 @@ export default class Link extends React.PureComponent {
 	}
 
 	drawElbowPath(d, orientation) {
+		const sourceY = this.props.nodeSize.y - this.props.linkSize;
 		return orientation === 'horizontal'
 			? `M${d.source.y},${d.source.x}V${d.target.x}H${d.target.y}`
-			: `M${d.source.x},${d.source.y}V${d.target.y}H${d.target.x}`;
+			: `M${d.source.x},${d.source.y + sourceY}V${d.target.y - 10}H${d.target.x}`;
 	}
 
 	drawPath() {
 		const { linkData, orientation, pathFunc } = this.props;
+		console.log(pathFunc);
 		if (typeof pathFunc === 'function') {
 			return pathFunc(linkData, orientation);
 		}

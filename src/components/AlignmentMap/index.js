@@ -602,6 +602,7 @@ export default function AlignmentMap(props) {
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
+							pathFunc={checked.isOpen ? 'step' : 'diagonal'}
 							{...props}
 						/>
 						{/**
