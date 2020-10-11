@@ -24,10 +24,15 @@ export default class ForeignObjectElement extends React.PureComponent {
 			getObjectiveByObjectiveId,
 		} = this.props;
 		//console.log(nodeData);
-		const x = chartType === 'people' ? nodeSize.x / 2 - 25 : nodeSize.x / 2 - 24;
+		const x =
+			chartType === 'people'
+				? nodeSize.x / 2 - 25
+				: chartType === 'alignment'
+				? nodeSize.x / 2 - 25
+				: nodeSize.x / 2 - 24;
 		const y =
 			chartType === 'alignment'
-				? nodeSize.y / 2 + 30
+				? nodeSize.y / 2 + 10
 				: nodeData.parentId === 0
 				? nodeSize.y / 2 + 30
 				: chartType === 'people'
@@ -35,7 +40,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 				: nodeSize.y / 2 - 35;
 		const height =
 			chartType === 'alignment'
-				? nodeSize.y - BASE_MARGIN
+				? nodeSize.y - (BASE_MARGIN + 40)
 				: nodeData.name === 'parent'
 				? 0
 				: nodeData.parentId === 0
@@ -43,10 +48,10 @@ export default class ForeignObjectElement extends React.PureComponent {
 				: nodeSize.y / 2 + 10;
 		return (
 			<Fragment>
-				{chartType === 'alignment' && nodeData.isParent && (
+				{chartType === 'alignment' && nodeData.isParent && !nodeData.parentNode && (
 					<g
 						fill='none'
-						transform={`translate(${x},10) rotate(180)`}
+						transform={`translate(${x + 48},25) rotate(180)`}
 						width={48}
 						height={48}
 						onClick={(event) => handleOnClick(event, 'parent')}
@@ -145,7 +150,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 						getObjectiveByObjectiveId,
 					})}
 				</foreignObject>
-				{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) && (
+				{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) && !nodeData.parentNode && (
 					<g
 						fill='none'
 						transform={`translate(${x},${y})`}

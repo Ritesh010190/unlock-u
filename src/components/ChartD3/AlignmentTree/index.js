@@ -337,7 +337,9 @@ class Tree extends React.Component {
 		// Persist the SyntheticEvent for downstream handling by users.
 		// evt.persist();
 		this.setState({ isTransitioning: false });
+		//if (targetNode.showKr === false) {
 		this.props.getChildOrParent(targetNode, type);
+		//}
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
@@ -505,9 +507,12 @@ class Tree extends React.Component {
 		//if (depthFactor) {
 		nodes.forEach((node) => {
 			if (node.parentNode) {
-				node.y = node.depth * (100 * -5.0);
+				if (node.position === 1) {
+					node.y = node.position * (0 * -1.0);
+				} else {
+					node.y = (node.position - 1) * (250 * -1.5);
+				}
 			} else if (node.parentOpen) {
-				console.log(node);
 				node.y = 1 * (250 * 1.5);
 			} else if (node.isCurrent && !node.parentOpen) {
 				node.y = node.depth * (250 * 1.5);
@@ -515,6 +520,8 @@ class Tree extends React.Component {
 				node.y = node.depth * (250 * 1.5);
 			}
 		});
+
+		console.log(nodes);
 		//	}
 
 		const links = tree.links(nodes);

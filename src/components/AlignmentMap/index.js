@@ -285,8 +285,9 @@ export default function AlignmentMap(props) {
 					// item._parent = list[0];
 					if (list && list.length > 0) {
 						item.parentOpen = true;
+						item._collapse = false;
 						list[0].children = [{ ...item }];
-						const parentTree = toAlignTree(list).reverse();
+						const parentTree = toAlignTree(list.reverse());
 						console.log(parentTree);
 						item.showKr = false;
 						const updatedData = data.map((element) => {

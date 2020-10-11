@@ -195,10 +195,17 @@ export const toAlignTree = (flat) => {
 	const result = [];
 	flat.forEach((node) => {
 		node.parentNode = true;
+		if (node.source === 0) {
+			node.position = flat.length;
+		}
+
 		if (node.source === 0) return result.push(node);
 
 		// Insert node as child of parent in flat array
 		const parentIndex = flat.findIndex((el) => el.goalObjectiveId === node.importedId);
+		if (flat[parentIndex].position) {
+			node.position = flat[parentIndex].position - 1;
+		}
 		if (!flat[parentIndex].children) {
 			return (flat[parentIndex].children = [node]);
 		}
