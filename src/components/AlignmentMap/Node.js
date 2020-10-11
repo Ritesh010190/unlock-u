@@ -35,7 +35,6 @@ const MyNode = ({
 	updateObjectiveSlider,
 	...props
 }) => {
-	console.log(props);
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	let currentUserObjective = currentUser;
 	const { type } = nodeData;

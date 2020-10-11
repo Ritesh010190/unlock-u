@@ -421,8 +421,9 @@ export default function AlignmentMap(props) {
 	const handleChange = (e, obj) => {
 		e.preventDefault();
 		if (!getLocalStorageItem('originalData')) {
-			setLocalStorageItem('originalData', JSON.stringify(data, getCircularReplacer()));
+			setLocalStorageItem('originalData', JSON.stringify(data._children, getCircularReplacer()));
 		}
+		console.log(checked, obj);
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
 
@@ -436,7 +437,7 @@ export default function AlignmentMap(props) {
 						keys.dueCycle = obj.dueCycle;
 						keys.isCurrent = obj.isCurrent;
 						keys.objectiveId = obj.goalObjectiveId;
-
+						keys._collapsed = false;
 						return keys;
 					});
 				} else {
@@ -466,9 +467,20 @@ export default function AlignmentMap(props) {
 				setData(updated);
 			}
 		} else {
+			console.log(checked, obj, '====>else');
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			const original = JSON.parse(getLocalStorageItem('originalData'));
-			setData(original);
+			const updated = original.map((item) => {
+				item.showKr = false;
+				if (item.goalObjectiveId === obj.goalObjectiveId) {
+					item.children = [...item.myGoalsDetails].map((keys) => {
+						keys._collapsed = true;
+						return keys;
+					});
+				}
+				return item;
+			});
+			setData(updated);
 			removeLocalStorageItem('originalData');
 		}
 	};
@@ -608,6 +620,7 @@ export default function AlignmentMap(props) {
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
 							useCollapseData={true}
+							pathFunc={'diagonal'}
 							{...props}
 						/>
 						{/**

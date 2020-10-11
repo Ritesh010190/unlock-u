@@ -593,7 +593,7 @@ class Tree extends React.Component {
 									<Link
 										key={uuid()}
 										orientation={orientation}
-										pathFunc={pathFunc}
+										pathFunc={linkData.source.showKr ? 'step' : pathFunc}
 										linkData={linkData}
 										onClick={this.handleOnLinkClickCb}
 										onMouseOver={this.handleOnLinkMouseOverCb}
