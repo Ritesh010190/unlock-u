@@ -506,18 +506,21 @@ class Tree extends React.Component {
 
 		//if (depthFactor) {
 		nodes.forEach((node) => {
+			console.log(node, '===>');
 			if (node.parentNode) {
 				if (node.position === 1) {
 					node.y = node.position * (0 * -1.0);
 				} else {
 					node.y = (node.position - 1) * (250 * -1.5);
 				}
-			} else if (node.parentOpen) {
+			} else if (node.parentOpen && node.isCurrent) {
 				node.y = 1 * (250 * 1.5);
-			} else if (node.isCurrent && !node.parentOpen) {
-				node.y = node.depth * (250 * 1.5);
 			} else {
-				node.y = node.depth * (250 * 1.5);
+				if (node.parent && node.parent.parentOpen) {
+					node.y = (node.depth - 1) * (250 * 1.5);
+				} else {
+					node.y = node.depth * (250 * 1.5);
+				}
 			}
 		});
 

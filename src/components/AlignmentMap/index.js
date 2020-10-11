@@ -607,6 +607,7 @@ export default function AlignmentMap(props) {
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
+							useCollapseData={true}
 							{...props}
 						/>
 						{/**
