@@ -593,15 +593,23 @@ class Tree extends React.Component {
 									<Link
 										key={uuid()}
 										orientation={orientation}
-										pathFunc={linkData.source.showKr ? 'step' : pathFunc}
+										pathFunc={this.props.checked.isOpen ? 'step' : pathFunc}
 										linkData={linkData}
 										onClick={this.handleOnLinkClickCb}
 										onMouseOver={this.handleOnLinkMouseOverCb}
 										onMouseOut={this.handleOnLinkMouseOutCb}
 										transitionDuration={transitionDuration}
-										styles={styles.links}
+										styles={
+											linkData.source.showKr
+												? {
+														stroke: '#C4E4FF',
+														strokeWidth: 1,
+												  }
+												: styles.links
+										}
 										nodeSize={nodeSize}
-										linkSize={180}
+										linkSize={linkData.source.showKr ? 230 : 190}
+										type={linkData.source.showKr ? 'topLink' : ''}
 									/>
 								))}
 							</g>
