@@ -72,7 +72,7 @@ const MyNode = ({
 	// console.log(currentUserObjective, currentUser);
 
 	return (
-		<div className='edit-chart-wrapper'>
+		<div className='edit-chart-wrapper align-chart-container'>
 			<div className='oc-node'>
 				<Card
 					className={

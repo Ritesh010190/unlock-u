@@ -277,6 +277,7 @@ export default function AlignmentMap(props) {
 				if (item.isAssigned && type === 'children') {
 					item.children = list;
 					item.showKr = false;
+					item.childOpen = true;
 					updateAlignmentList(data, item, list, type);
 				}
 				if (item.importedId !== 0 && type === 'parent') {
@@ -285,7 +286,8 @@ export default function AlignmentMap(props) {
 					if (list && list.length > 0) {
 						item.parentOpen = true;
 						list[0].children = [{ ...item }];
-						const parentTree = toAlignTree(list);
+						const parentTree = toAlignTree(list).reverse();
+						console.log(parentTree);
 						item.showKr = false;
 						const updatedData = data.map((element) => {
 							let arr = { ...element };
@@ -297,7 +299,7 @@ export default function AlignmentMap(props) {
 						});
 						console.log(updatedData);
 						setData(updatedData);
-						updateAlignmentList(updatedData, item, list, type);
+						// updateAlignmentList(updatedData, item, list, type);
 					}
 				}
 			}
@@ -306,6 +308,8 @@ export default function AlignmentMap(props) {
 			item.showKr = false;
 			if (item.parentOpen) {
 				item.parentOpen = false;
+			} else if (item.childOpen) {
+				item.childOpen = false;
 			}
 			updateAlignmentList(data, item, []);
 		}
@@ -602,7 +606,6 @@ export default function AlignmentMap(props) {
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
-							pathFunc={checked.isOpen ? 'step' : 'diagonal'}
 							{...props}
 						/>
 						{/**
