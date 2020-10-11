@@ -28,7 +28,6 @@ const propTypes = {
 const MyNode = ({
 	nodeData,
 	alignResult,
-	resetFeedback,
 	handleDeleteObjective,
 	openAddKeyResult,
 	handleChange,
@@ -36,6 +35,7 @@ const MyNode = ({
 	updateObjectiveSlider,
 	...props
 }) => {
+	console.log(props);
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	let currentUserObjective = currentUser;
 	const { type } = nodeData;
@@ -89,7 +89,6 @@ const MyNode = ({
 									currentUser={currentUserObjective}
 									userDetail={userDetail}
 									isLocked={alignResult && alignResult.isLocked}
-									resetFeedback={resetFeedback}
 									handleDeleteObjective={handleDeleteObjective}
 									openAddKeyResult={openAddKeyResult}
 									alignment={true}

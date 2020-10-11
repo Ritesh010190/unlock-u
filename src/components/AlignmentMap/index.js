@@ -582,7 +582,7 @@ export default function AlignmentMap(props) {
 							data={[{ name: 'parent', children: [...data] }]}
 							allowForeignObjects
 							nodeLabelComponent={{
-								render: <MyNode />,
+								render: <MyNode {...props} />,
 							}}
 							translate={translate}
 							orientation={'vertical'}
