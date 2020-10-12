@@ -20,6 +20,7 @@ import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 import { createUUID, getTime, getUserName } from '../../config/utils';
 
 export default function AskFeedback(props) {
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const {
 		notificationBy,
 		isAskFeedback,
@@ -269,7 +270,7 @@ export default function AskFeedback(props) {
 								) : (
 									<Fragment>
 										<div className={`feedback-comments active`}>
-											<div className={'comments-zoom-out animate animate-fadeIn'}>
+											<div className={'comments-zoom-out'}>
 											
 												<List className='comments-sub-list'>
 													<ListItem alignItems='flex-start'>
@@ -285,9 +286,9 @@ export default function AskFeedback(props) {
 															secondary={
 																<Fragment>
 																	<Typography component='small' variant='body2'>
-																		{objective.createdOn ? getTime(objective.createdOn) : ''}
+																		{objective.askByCreatedOn ? getTime(objective.askByCreatedOn) : ''}
 																	</Typography>
-																	<Typography component='span'>{objective.requestRemark ? objective.requestRemark : ''}</Typography>
+																	<Typography component='span'>{objective.askByRequestRemark ? objective.askByRequestRemark : ''}</Typography>
 																</Fragment>
 															}
 														/>
@@ -296,18 +297,32 @@ export default function AskFeedback(props) {
 											</div>
 										
 											<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-												<TextField
-													id='standard-multiline-static'
-													label='Message'
-													multiline
-													rows={4}
-													placeholder='Type your message here'
-													value={formData.message}
-													onFocus={handleEvent}
-													onChange={setMessageValue}
-													error={formData.submit && formData.message.trim() === ''}
-													helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
-												/>
+												<ListItem alignItems='flex-start'>
+													<ListItemAvatar>
+														{userDetail.imagePath ? (
+															<Avatar src={userDetail.imagePath} />
+														) : (
+															<Avatar>{getUserName(userDetail)}</Avatar>
+														)}
+													</ListItemAvatar>
+													<ListItemText
+														primary={`${userDetail.firstName} ${userDetail.lastName}`}
+														secondary={
+															<TextField
+																id='standard-multiline-static'
+																label='Message'
+																multiline
+																rows={4}
+																placeholder='Type your message here'
+																value={formData.message}
+																onFocus={handleEvent}
+																onChange={setMessageValue}
+																error={formData.submit && formData.message.trim() === ''}
+																helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
+															/>
+														}
+													/>
+												</ListItem>
 											</FormControl>
 										</div>
 									</Fragment>
