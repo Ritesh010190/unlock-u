@@ -127,13 +127,23 @@ const MyNode = ({
 								<Fragment>
 									{type === 'okr' ? (
 										<div className='contributors'>
-											<Contributors type='list' contributors={nodeData.contributors} okr={nodeData} />
+											<Contributors
+												key={'contributor_okr'}
+												type='list'
+												contributors={nodeData.contributors}
+												okr={nodeData}
+											/>
 										</div>
 									) : (
 										nodeData.contributors &&
 										nodeData.contributors.length > 0 && (
 											<div className='contributors'>
-												<Contributors type='key' contributors={nodeData.contributors} okr={okr} />
+												<Contributors
+													key={'contributor_kr'}
+													type='key'
+													contributors={nodeData.contributors}
+													okr={okr}
+												/>
 											</div>
 										)
 									)}
@@ -143,6 +153,7 @@ const MyNode = ({
 										(type === 'okr' ? (
 											<Fragment>
 												<IconButton
+													key={'add_btn2_contributor'}
 													size='small'
 													className='add-btn2'
 													onClick={(e) =>
@@ -174,6 +185,7 @@ const MyNode = ({
 						<div className='okr-progress'>
 							{type === 'okr' ? (
 								<OkrProgress
+									key={'pr_okr'}
 									type={type}
 									id={nodeData.goalObjectiveId}
 									okr={nodeData}
@@ -186,6 +198,7 @@ const MyNode = ({
 								/>
 							) : (
 								<OkrProgress
+									key={'pr_kr'}
 									type={type}
 									id={nodeData.goalKeyId}
 									goalKeyId={nodeData.goalKeyId}
