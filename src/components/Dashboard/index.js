@@ -56,9 +56,14 @@ export default function Dashboard(props) {
 						onClick={() => progressListItemClick(item)}
 					>
 						<div className='progress-card-content'>
-							<Typography variant='h4' className=''>
-								{item.statusName}
-							</Typography>
+							<div>
+								<Typography variant='h4' className=''>
+									{item.statusName}
+								</Typography>
+								<Typography>
+									{item.description}
+								</Typography>
+							</div>
 							<div className={`pie-wrapper ${item.code}`}>
 								<div className='csspie' data-value={dataValue}></div>
 							</div>
