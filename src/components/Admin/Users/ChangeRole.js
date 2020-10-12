@@ -18,7 +18,7 @@ import { useSnackbar } from 'notistack';
 
 export const ChangeRole = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { changeUsersRole, handleDrawerClose, roleList, checkedUser } = props;
+	const { changeUsersRole, handleDrawerClose, roleList, checkedUser, open } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -81,7 +81,7 @@ export const ChangeRole = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
@@ -125,11 +125,13 @@ export const ChangeRole = (props) => {
 													<MenuItem disabled value='0'>
 														<em>Select from the list</em>
 													</MenuItem>
-													{roleList.map((role) => (
-														<MenuItem key={`roleOption${role.roleId}`} value={role.roleId}>
-															{role.roleName}
-														</MenuItem>
-													))}
+													{roleList &&
+														roleList.length > 0 &&
+														roleList.map((role) => (
+															<MenuItem key={`roleOption${role.roleId}`} value={role.roleId}>
+																{role.roleName}
+															</MenuItem>
+														))}
 												</Select>
 												{isFormSubmit && formData.newRoleId === 0 && (
 													<FormHelperText>Please select role</FormHelperText>
