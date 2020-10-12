@@ -206,7 +206,7 @@ export default function MyGoalHead(props) {
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}
 
-					{isDashboard && (
+					{isDashboard && !currentUser && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className=''>
 								{userDetail.firstName}
