@@ -7,7 +7,7 @@ axios.interceptors.request.use((req) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (loginRequired && userDetail && 
-				(req.method === 'post' || req.method === 'put' || req.method === 'delete')
+				(req && req.method === 'post' || req.method === 'put' || req.method === 'delete')
 		) {
 			setTimeout(() => {
 				const data = `employeeId=${userDetail.employeeId}`;
