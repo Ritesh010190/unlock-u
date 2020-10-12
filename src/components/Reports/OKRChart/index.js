@@ -113,7 +113,7 @@ const OKRChart = (props) => {
 	}));
 
 	/* detail */
-	const getOKRDetails = (OKRContributors, isContributor) => {
+	const getOKRDetails = (OKRContributors, isContributor, date) => {
 		const axis = getStatusAxis(
 			OKRContributors.map((data) => {
 				return getOkrProgressDetails({ dueDate: new Date(), value: data.score }).okrProgress;
@@ -129,6 +129,7 @@ const OKRChart = (props) => {
 				contributorsCount: contributor.secondLevelContributors ? contributor.secondLevelContributors.length : 0,
 				objectiveDetails: contributor,
 				contributorsName: `${contributor.firstName} ${contributor.lastName}`,
+				endDate: contributor.endDate,
 			};
 		});
 
