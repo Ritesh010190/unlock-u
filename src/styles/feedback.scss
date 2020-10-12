@@ -117,4 +117,29 @@
 .feedback-action{
   justify-content: flex-end;
 }
+
+// New code
     
+.feedback-item {
+  padding-left: 4em !important;
+  padding-bottom: 0em !important;
+
+  .feedback-field {
+    .MuiTextField-root {
+      width: 100%;
+    }
+  }
+}
+.key-result {
+  padding-bottom: 0.5em !important;
+}
+
+.okr-new-form-area {
+  small {
+    display: block;
+    padding-bottom: 1em;
+  }
+  .okr-form-action {
+    padding-top: 1em;
+  }
+}

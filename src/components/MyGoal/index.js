@@ -204,7 +204,7 @@ export default function MyGoal(props) {
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
-		} else if (isDashboard && cycleId !== 0) {
+		} else if (isDashboard && cycleId !== 0 && !currentUser) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
 		}
@@ -642,6 +642,7 @@ export default function MyGoal(props) {
 				)}
 			<div className='inner-wrapper' id='custom-scroll'>
 				{isDashboard &&
+					!currentUser &&
 					props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
@@ -669,7 +670,7 @@ export default function MyGoal(props) {
 										</Typography>
 									</ListItem>
 									<ListItem className='okr-col4'>
-										<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'score')}>
+										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
 											Progress
 											<SortIcon />
 										</Typography>
