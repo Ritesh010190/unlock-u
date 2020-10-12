@@ -70,6 +70,10 @@ class Tree extends React.Component {
 			this.bindZoomListener(this.props);
 		}
 
+		if (this.props.checked && this.props.checked.isOpen) {
+			this.zoomFit(0.7, 0, 150);
+		}
+
 		if (typeof this.props.onUpdate === 'function') {
 			this.props.onUpdate({
 				node: this.internalState.targetNode ? this.internalState.targetNode : null,
@@ -537,7 +541,11 @@ class Tree extends React.Component {
 					node.y = (node.position - 1) * (250 * -1.5);
 				}
 			} else if (node.parentOpen) {
-				node.y = 1 * (250 * 1.5);
+				if (node.rootNode === node.goalObjectiveId) {
+					node.y = 1 * (250 * 1.5);
+				} else {
+					node.y = (node.depth - 1) * (250 * 1.5);
+				}
 			} else {
 				if (node.parent && node.parent.parentOpen) {
 					node.y = (node.depth - 1) * (250 * 1.5);
