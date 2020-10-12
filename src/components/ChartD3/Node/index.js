@@ -139,6 +139,7 @@ export default class Node extends React.Component {
 							checked={this.props.checked}
 							updateObjectiveSlider={this.props.updateObjectiveSlider}
 							getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
+							resetFeedback={this.props.resetFeedback}
 							{...nodeLabelComponent}
 						/>
 					) : (

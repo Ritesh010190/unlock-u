@@ -608,7 +608,7 @@ class Tree extends React.Component {
 									<Link
 										key={uuid()}
 										orientation={orientation}
-										pathFunc={this.props.checked.isOpen ? 'step' : pathFunc}
+										pathFunc={linkData.target.type === 'kr' ? 'step' : 'diagonal'}
 										linkData={linkData}
 										onClick={this.handleOnLinkClickCb}
 										onMouseOver={this.handleOnLinkMouseOverCb}
@@ -624,7 +624,7 @@ class Tree extends React.Component {
 										}
 										nodeSize={nodeSize}
 										linkSize={linkData.source.showKr ? 230 : 190}
-										type={linkData.source.showKr ? 'topLink' : ''}
+										type={linkData.target.showKr ? 'topLink' : ''}
 									/>
 								))}
 							</g>
@@ -658,6 +658,7 @@ class Tree extends React.Component {
 										checked={this.props.checked}
 										updateObjectiveSlider={this.props.updateObjectiveSlider}
 										getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
+										resetFeedback={this.props.resetFeedback}
 									/>
 								))}
 							</g>

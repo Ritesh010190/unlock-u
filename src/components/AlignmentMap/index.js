@@ -459,23 +459,23 @@ export default function AlignmentMap(props) {
 				Array.isArray(item._parent) && item._parent.map(iter);
 				return item;
 			});
-
-			setData(updated);
-
-			// const elements = updated.find(
-			// 			(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
-			// 		);
-			// if (elements && elements._parent) {
-			// 	const index = elements._parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
-			// 	if (index > -1) {
-			// 		elements._parent = elements._parent.slice(index);
-			// 		elements.hideItem = true;
-			// 		elements.children = [];
-			// 		setData([elements]);
-			// 	}
-			// } else {
-
-			//	}
+			const elements = updated.find(
+				(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
+			);
+			console.log(elements);
+			if (elements && elements.find((ele) => ele.parentNode)) {
+				const index = elements.elements
+					.filter((ele) => ele.parentNode)
+					.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
+				if (index > -1) {
+					elements._parent = elements._parent.slice(index);
+					elements.hideItem = true;
+					elements.children = [];
+					setData([elements]);
+				}
+			} else {
+				setData(updated);
+			}
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			const original = clone(prevData);
@@ -620,6 +620,7 @@ export default function AlignmentMap(props) {
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
 							useCollapseData={true}
 							pathFunc={'diagonal'}
+							resetFeedback={props.resetFeedback}
 							{...props}
 						/>
 						{/**
