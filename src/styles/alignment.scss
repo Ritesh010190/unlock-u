@@ -69,6 +69,7 @@
 					.alignment-details {
 						@include flex;
 						justify-content: space-between;
+						align-items: center;
 						margin-bottom: 0.5em;
 
 						.cycle-text {
