@@ -8,7 +8,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import AssignUser from './AssignUser';
 
 export const AssignRole = (props) => {
-	const { assignRolesStatus, handleDrawerClose, roleDetail } = props;
+	const { assignRolesStatus, handleDrawerClose, roleDetail, open } = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -131,7 +131,7 @@ export const AssignRole = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
