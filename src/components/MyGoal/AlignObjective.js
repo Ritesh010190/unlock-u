@@ -151,7 +151,7 @@ export const AlignObjective = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={props.open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>

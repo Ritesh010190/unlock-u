@@ -56,11 +56,11 @@ export default function Dashboard(props) {
 						onClick={() => progressListItemClick(item)}
 					>
 						<div className='progress-card-content'>
-							<div>
+							<div className="progress-title">
 								<Typography variant='h4' className=''>
 									{item.statusName}
 								</Typography>
-								<Typography>
+								<Typography variant="body2">
 									{item.description}
 								</Typography>
 							</div>

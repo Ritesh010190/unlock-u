@@ -165,7 +165,7 @@ export default function MyUserHead(props) {
 								</Popper>
 							</div>
 							<div className='user-lock'>
-								{(checkedUser.length > 0 && !doNotUnlock) ? (
+								{checkedUser.length > 0 && !doNotUnlock ? (
 									<Button
 										className='user-lock-btn'
 										onClick={() =>
@@ -264,60 +264,61 @@ export default function MyUserHead(props) {
 					)}
 				</div>
 			</div>
+			<AddUser
+				fetchUsers={props.fetchUsers}
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				organizationList={organizationList}
+				roleList={roleList}
+				designationList={designationList}
+				showBulkUpload={true}
+				fetchDesignation={fetchDesignation}
+				open={drawer.createUser}
+				{...props}
+			/>
 
-			{drawer.createUser && (
-				<AddUser
-					fetchUsers={props.fetchUsers}
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					organizationList={organizationList}
-					roleList={roleList}
-					designationList={designationList}
-					showBulkUpload={true}
-					fetchDesignation={fetchDesignation}
-					{...props}
-				/>
-			)}
-			{drawer.editUser && (
-				<EditUser
-					fetchUsers={props.fetchUsers}
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					userDetail={userDetail}
-					organizationList={organizationList}
-					roleList={roleList}
-					designationList={designationList}
-					fetchDesignation={fetchDesignation}
-					{...props}
-				/>
-			)}
-			{drawer.changeRole && (
-				<ChangeRole
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					checkedUser={checkedUser}
-					roleList={roleList}
-					{...props}
-				/>
-			)}
-			{drawer.changeOrg && (
-				<ChangeOrganization
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					checkedUser={checkedUser}
-					organizationList={organizationList}
-					{...props}
-				/>
-			)}
-			{drawer.changeReportingTo && (
-				<ChangeReportingTo
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					checkedUser={checkedUser}
-					{...props}
-				/>
-			)}
-			{drawer.bulkUpload && <BulkUserUpload handleDrawerClose={handleDrawerClose} openDrawer={openDrawer} {...props} />}
+			<EditUser
+				fetchUsers={props.fetchUsers}
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				userDetail={userDetail}
+				organizationList={organizationList}
+				roleList={roleList}
+				designationList={designationList}
+				fetchDesignation={fetchDesignation}
+				open={drawer.editUser}
+				{...props}
+			/>
+
+			<ChangeRole
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				checkedUser={checkedUser}
+				roleList={roleList}
+				open={drawer.changeRole}
+				{...props}
+			/>
+			<ChangeOrganization
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				checkedUser={checkedUser}
+				organizationList={organizationList}
+				open={drawer.changeOrg}
+				{...props}
+			/>
+			<ChangeReportingTo
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				checkedUser={checkedUser}
+				open={drawer.changeReportingTo}
+				{...props}
+			/>
+			<BulkUserUpload
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				open={drawer.bulkUpload}
+				{...props}
+			/>
 
 			{modalProps.open && (
 				<AlertDialog

@@ -31,6 +31,7 @@ export const EditUser = (props) => {
 		roleList,
 		userDetail,
 		designationList,
+		open,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -191,7 +192,7 @@ export const EditUser = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
@@ -312,9 +313,9 @@ export const EditUser = (props) => {
 														id: 'role-name',
 													}}
 												>
-													{roleList.map((role) => (
-														<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
-													))}
+													{roleList &&
+														roleList.length > 0 &&
+														roleList.map((role) => <MenuItem value={role.roleId}>{role.roleName}</MenuItem>)}
 												</Select>
 											</FormControl>
 										</div>
@@ -333,9 +334,11 @@ export const EditUser = (props) => {
 														id: 'organization-name',
 													}}
 												>
-													{organizationList.map((org) => (
-														<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
-													))}
+													{organizationList &&
+														organizationList.length > 0 &&
+														organizationList.map((org) => (
+															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+														))}
 												</Select>
 											</FormControl>
 										</div>

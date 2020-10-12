@@ -74,30 +74,27 @@ export default function MyRoleHead(props) {
 					</div>
 				</div>
 			</div>
-			{drawer.createRole && (
-				<AddRole
-					fetchRoles={props.fetchRoles}
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					{...props}
-				/>
-			)}
-			{drawer.assignRole && (
-				<AssignRole
-					handleDrawerClose={handleDrawerClose}
-					roleDetail={props.roleDetail}
-					openDrawer={openDrawer}
-					{...props}
-				/>
-			)}
-			{drawer.editRole && (
-				<EditRole
-					roleDetail={props.roleDetail}
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					{...props}
-				/>
-			)}
+			<AddRole
+				fetchRoles={props.fetchRoles}
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				open={drawer.createRole}
+				{...props}
+			/>
+			<AssignRole
+				handleDrawerClose={handleDrawerClose}
+				roleDetail={props.roleDetail}
+				openDrawer={openDrawer}
+				open={drawer.assignRole}
+				{...props}
+			/>
+			<EditRole
+				roleDetail={props.roleDetail}
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				open={drawer.editRole}
+				{...props}
+			/>
 		</Fragment>
 	);
 }
