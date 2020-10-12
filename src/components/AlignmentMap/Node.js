@@ -70,7 +70,7 @@ const MyNode = ({
 					: 'edit-chart-wrapper align-chart-container'
 			}
 		>
-			<div className={!Boolean(nodeData.childOpen) ? 'child-card oc-node' : 'oc-node'}>
+			<div className={nodeData.isChild && !nodeData.childOpen ? 'child-card oc-node' : 'oc-node'}>
 				<Card
 					className={
 						type === 'kr' ? 'custom-node-card kr-list alignment-node-card' : 'custom-node-card alignment-node-card'
