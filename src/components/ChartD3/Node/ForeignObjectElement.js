@@ -173,7 +173,6 @@ export default class ForeignObjectElement extends React.PureComponent {
 							height={48}
 							onClick={!nodeData.currentUser ? (event) => handleOnClick(event, 'children') : ''}
 							opacity={chartType === 'people' && nodeData.currentUser ? 0 : 1}
-							className={!Boolean(nodeData.childOpen) ? 'oci-chevron-down' : ''}
 						>
 							{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
 							{!nodeData['_collapsed'] && Boolean(nodeData.childOpen) ? (
