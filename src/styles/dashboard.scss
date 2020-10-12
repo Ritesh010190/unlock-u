@@ -91,6 +91,9 @@ $csspieheight: 64px;
 				align-items: center;
 				justify-content: space-between;
 				margin-bottom: 1.5em;
+				.progress-title{
+					width: calc(100% - 70px);
+				}
 			}
 			.okr-details {
 				@include flex;
