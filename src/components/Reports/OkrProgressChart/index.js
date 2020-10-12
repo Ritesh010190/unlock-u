@@ -37,6 +37,11 @@ const OkrProgressChart = (props) => {
 				autoHideDuration: 3000,
 			});
 		}
+		return () => {
+			try {
+				props.resetFeedback();
+			} catch (err) {}
+		};
 	}, [feedbackOneOnOneStatus]);
 
 	const [score, setScore] = useState({});
