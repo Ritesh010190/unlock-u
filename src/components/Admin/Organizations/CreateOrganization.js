@@ -29,7 +29,7 @@ import Tree from '../../ChartD3/Tree';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization } = props;
+	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization, open } = props;
 	const defaultValue = {
 		organisationName: '',
 		organisationLeader: 0,
@@ -276,7 +276,7 @@ export default function CreateOrganization(props) {
 			<Drawer
 				className='okr-drawer edit-org-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
@@ -353,7 +353,7 @@ export default function CreateOrganization(props) {
 										</FormControl>
 									)}
 									<div className='due-date'>
-										<FormLabel required>When does the cycle start?</FormLabel>
+										<FormLabel required>When does the current cycle start?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar

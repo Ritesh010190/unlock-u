@@ -31,9 +31,8 @@ import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus, addKey, editGoalsStatus } = props;
+	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const { handleDrawerClose } = props;
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -449,7 +448,7 @@ export const AddObjective = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>

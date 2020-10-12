@@ -9,7 +9,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 
 export const ChangeReportingTo = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { changeUsersReportingTo, handleDrawerClose, checkedUser } = props;
+	const { changeUsersReportingTo, handleDrawerClose, checkedUser, open } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -82,7 +82,7 @@ export const ChangeReportingTo = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>

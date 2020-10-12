@@ -106,7 +106,7 @@ export default function MyAccount(props) {
 				)}
 			</Popper>
 
-			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
+			<Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />
 		</div>
 	);
 }
