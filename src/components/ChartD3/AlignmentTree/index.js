@@ -220,6 +220,7 @@ class Tree extends React.Component {
 			if (node._collapsed === undefined) {
 				node._collapsed = false;
 			}
+			// console.log(node);
 			// If there are children, recursively assign properties to them too
 			if (node.children && node.children.length > 0) {
 				node.children = Tree.assignInternalProperties(node.children);
@@ -334,11 +335,14 @@ class Tree extends React.Component {
 		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
+		console.log(targetNode);
 		// Persist the SyntheticEvent for downstream handling by users.
 		// evt.persist();
 		this.setState({ isTransitioning: false });
 		//if (targetNode.showKr === false) {
-		this.props.getChildOrParent(targetNode, type);
+		const isExpand = targetNode.childOpen && targetNode.parentOpen;
+		console.log(isExpand);
+		this.props.getChildOrParent(targetNode, type, isExpand);
 		//}
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
@@ -506,14 +510,13 @@ class Tree extends React.Component {
 
 		//if (depthFactor) {
 		nodes.forEach((node) => {
-			console.log(node, '===>');
 			if (node.parentNode) {
 				if (node.position === 1) {
 					node.y = node.position * (0 * -1.0);
 				} else {
 					node.y = (node.position - 1) * (250 * -1.5);
 				}
-			} else if (node.parentOpen && node.isCurrent) {
+			} else if (node.parentOpen) {
 				node.y = 1 * (250 * 1.5);
 			} else {
 				if (node.parent && node.parent.parentOpen) {
@@ -524,7 +527,7 @@ class Tree extends React.Component {
 			}
 		});
 
-		console.log(nodes);
+		//console.log(nodes);
 		//	}
 
 		const links = tree.links(nodes);
@@ -575,7 +578,6 @@ class Tree extends React.Component {
 			allowForeignObjects,
 			styles,
 		} = this.props;
-		console.log(pathFunc, '------->');
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (

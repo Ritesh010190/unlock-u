@@ -110,7 +110,7 @@ export default class Link extends React.PureComponent {
 
 	drawPath() {
 		const { linkData, orientation, pathFunc } = this.props;
-		console.log(pathFunc);
+		// console.log(pathFunc);
 		if (typeof pathFunc === 'function') {
 			return pathFunc(linkData, orientation);
 		}

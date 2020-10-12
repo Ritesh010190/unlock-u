@@ -85,6 +85,7 @@ const OkrItemLists = (props) => {
 };
 
 export default function MyGoalHead(props) {
+	console.log(props);
 	const anchorRef = useRef(null);
 	const {
 		alignmentMap,
