@@ -38,18 +38,10 @@ const MyNode = ({
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	let currentUserObjective = currentUser;
 	const { type } = nodeData;
-	const { getObjectiveByObjectiveId } = props;
 	let okr;
 
-	const getObjectives = (id) => {
-		const getData = getObjectiveByObjectiveId(id);
-		if (getData) {
-			return getData;
-		}
-	};
-
 	if (type === 'kr') {
-		okr = getObjectives(nodeData.objectiveId);
+		okr = nodeData.parent;
 	}
 
 	if (!nodeData.isCurrent) {
@@ -68,7 +60,7 @@ const MyNode = ({
 		}
 	}
 
-	// console.log(currentUserObjective, currentUser);
+	// console.log(okr, nodeData, type);
 
 	return (
 		<div className='edit-chart-wrapper align-chart-container'>

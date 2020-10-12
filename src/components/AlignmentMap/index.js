@@ -1,16 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useState, Fragment, useRef } from 'react';
 import { useSnackbar } from 'notistack';
+import clone from 'clone';
 import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import {
-	getQuarterStartEnd,
-	scaleBasedOnWindow,
-	findById,
-	getFullName,
-	toAlignTree,
-	getCircularReplacer,
-} from '../../config/utils';
+import { getQuarterStartEnd, scaleBasedOnWindow, findById, getFullName, toAlignTree } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
@@ -21,6 +15,7 @@ import MyNode from './Node';
 import AlertDialog from '../Common/Dialog';
 import '../../styles/alignment.scss';
 
+export let prevData = [];
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
@@ -214,11 +209,13 @@ export default function AlignmentMap(props) {
 			userDetail && userDetail.organisationId
 		}&year=${selectedYear}`;
 		getAlignmentList(data);
-		const dimensions = treeRef?.current?.getBoundingClientRect();
-		setTranslate({
-			x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-			y: -350,
-		});
+		try {
+			const dimensions = treeRef?.current?.getBoundingClientRect();
+			setTranslate({
+				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+				y: -350,
+			});
+		} catch (e) {}
 	};
 
 	const updateAlignmentList = (arr) => {
@@ -245,6 +242,7 @@ export default function AlignmentMap(props) {
 	const getChildOrParent = async (item, type, isExpand) => {
 		setChecked({ isOpen: false, nodeData: {} });
 		removeLocalStorageItem('originalData');
+		console.log(item, type, isExpand);
 		if (!isExpand) {
 			// item.children = [];
 			let isAligned = false;
@@ -268,9 +266,11 @@ export default function AlignmentMap(props) {
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
 						ele.isParent = false;
+						ele._collapsed = false;
 					} else if (isAligned && ele.importedId !== 0 && type === 'parent') {
 						ele.isChild = false;
 						ele.isParent = true;
+						ele._collapsed = false;
 					}
 					return ele;
 				});
@@ -278,6 +278,7 @@ export default function AlignmentMap(props) {
 					item.children = list;
 					item.showKr = false;
 					item.childOpen = true;
+					item._collapsed = false;
 					updateAlignmentList(data, item, list, type);
 				}
 				if (item.importedId !== 0 && type === 'parent') {
@@ -285,10 +286,10 @@ export default function AlignmentMap(props) {
 					// item._parent = list[0];
 					if (list && list.length > 0) {
 						item.parentOpen = true;
-						item._collapse = false;
+						item._collapsed = false;
 						list[0].children = [{ ...item }];
 						const parentTree = toAlignTree(list.reverse());
-						console.log(parentTree);
+						//	console.log(parentTree);
 						item.showKr = false;
 						const updatedData = data.map((element) => {
 							let arr = { ...element };
@@ -298,7 +299,7 @@ export default function AlignmentMap(props) {
 
 							return arr;
 						});
-						console.log(updatedData);
+						//console.log(updatedData);
 						setData(updatedData);
 						// updateAlignmentList(updatedData, item, list, type);
 					}
@@ -323,6 +324,7 @@ export default function AlignmentMap(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
+		console.log(open, okr, type, okrType, id);
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
@@ -420,10 +422,10 @@ export default function AlignmentMap(props) {
 
 	const handleChange = (e, obj) => {
 		e.preventDefault();
-		if (!getLocalStorageItem('originalData')) {
-			setLocalStorageItem('originalData', JSON.stringify(data._children, getCircularReplacer()));
+		if (prevData.length === 0) {
+			prevData = [...clone(data)];
 		}
-		console.log(checked, obj);
+
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
 
@@ -441,47 +443,39 @@ export default function AlignmentMap(props) {
 						return keys;
 					});
 				} else {
-					if (item.showKr || (item.children && item.children.findIndex((el) => el.goalKeyId) > -1)) {
+					if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
 						item.showKr = false;
 						item.children = [];
+						item._children = [];
+						item._collapsed = true;
 					}
 				}
-				Array.isArray(item.children) && item.children.map(iter);
+				Array.isArray(item._children) && item._children.map(iter);
 				Array.isArray(item._parent) && item._parent.map(iter);
 				return item;
 			});
 
-			const elements = updated.find(
-				(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
-			);
-
-			if (elements && elements._parent) {
-				const index = elements._parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
-				if (index > -1) {
-					elements._parent = elements._parent.slice(index);
-					elements.hideItem = true;
-					elements.children = [];
-					setData([elements]);
-				}
-			} else {
-				setData(updated);
-			}
-		} else {
-			console.log(checked, obj, '====>else');
-			setChecked({ isOpen: false, nodeData: {}, id: 0 });
-			const original = JSON.parse(getLocalStorageItem('originalData'));
-			const updated = original.map((item) => {
-				item.showKr = false;
-				if (item.goalObjectiveId === obj.goalObjectiveId) {
-					item.children = [...item.myGoalsDetails].map((keys) => {
-						keys._collapsed = true;
-						return keys;
-					});
-				}
-				return item;
-			});
 			setData(updated);
-			removeLocalStorageItem('originalData');
+
+			// const elements = updated.find(
+			// 			(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
+			// 		);
+			// if (elements && elements._parent) {
+			// 	const index = elements._parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
+			// 	if (index > -1) {
+			// 		elements._parent = elements._parent.slice(index);
+			// 		elements.hideItem = true;
+			// 		elements.children = [];
+			// 		setData([elements]);
+			// 	}
+			// } else {
+
+			//	}
+		} else {
+			setChecked({ isOpen: false, nodeData: {}, id: 0 });
+			const original = clone(prevData);
+			setData(original);
+			prevData = [];
 		}
 	};
 

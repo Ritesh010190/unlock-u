@@ -195,6 +195,7 @@ export const toAlignTree = (flat) => {
 	const result = [];
 	flat.forEach((node) => {
 		node.parentNode = true;
+		node._collapsed = false;
 		if (node.source === 0) {
 			node.position = flat.length;
 		}
