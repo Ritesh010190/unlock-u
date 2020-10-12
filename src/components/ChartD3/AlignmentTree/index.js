@@ -284,12 +284,21 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	static collapseNode(node) {
-		node._collapsed = true;
-		if (node._children && node._children.length > 0) {
-			node._children.forEach((child) => {
-				Tree.collapseNode(child);
-			});
+	static collapseNode(node, type) {
+		if (type === 'parent') {
+			// node.parent._collapsed = true;
+			// if (node._children && node._children.length > 0) {
+			// 	node._children.forEach((child) => {
+			// 		Tree.collapseNode(child);
+			// 	});
+			// }
+		} else {
+			node._collapsed = true;
+			if (node._children && node._children.length > 0) {
+				node._children.forEach((child) => {
+					Tree.collapseNode(child);
+				});
+			}
 		}
 	}
 
@@ -340,17 +349,21 @@ class Tree extends React.Component {
 		// evt.persist();
 		this.setState({ isTransitioning: false });
 		//if (targetNode.showKr === false) {
-		const isExpand = targetNode.childOpen && targetNode.parentOpen;
+		const isExpand = Boolean(targetNode.childOpen) && Boolean(targetNode.parentOpen);
 		console.log(isExpand);
-		this.props.getChildOrParent(targetNode, type, isExpand);
+		if (type === 'parent') {
+			this.props.getChildOrParent(targetNode, type, targetNode.parentOpen);
+		} else if (type === 'children') {
+			this.props.getChildOrParent(targetNode, type, targetNode.childOpen);
+		}
 		//}
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
-				Tree.expandNode(targetNode);
+				Tree.expandNode(targetNode, type);
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 			} else {
-				Tree.collapseNode(targetNode);
+				Tree.collapseNode(targetNode, type);
 			}
 			// Lock node toggling while transition takes place
 			this.setState({ data, isTransitioning: false }, () => this.handleOnClickCb(targetNode, evt, type));

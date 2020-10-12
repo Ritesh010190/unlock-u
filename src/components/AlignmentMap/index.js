@@ -242,8 +242,9 @@ export default function AlignmentMap(props) {
 	const getChildOrParent = async (item, type, isExpand) => {
 		setChecked({ isOpen: false, nodeData: {} });
 		removeLocalStorageItem('originalData');
-		console.log(item, type, isExpand);
 		if (!isExpand) {
+			console.log(item, type, isExpand);
+
 			// item.children = [];
 			let isAligned = false;
 			let objId = item.goalObjectiveId;
@@ -306,13 +307,17 @@ export default function AlignmentMap(props) {
 				}
 			}
 		} else {
-			item[type] = [];
 			item.showKr = false;
-			if (item.parentOpen) {
+			if (type === 'parent') {
 				item.parentOpen = false;
+				const index = data.findIndex((el) => el.rootNode === item.goalObjectiveId);
+				data.splice(index, 1, { ...item });
+				console.log(data, '---->else');
+				// item.parent._collapsed = true;
 			} else if (item.childOpen) {
 				item.childOpen = false;
 			}
+			console.log(item);
 			updateAlignmentList(data, item, []);
 		}
 	};
