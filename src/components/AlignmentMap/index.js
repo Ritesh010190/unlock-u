@@ -2,12 +2,11 @@
 import React, { useEffect, useState, Fragment, useRef } from 'react';
 import { useSnackbar } from 'notistack';
 import clone from 'clone';
-import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
-import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, scaleBasedOnWindow, findById, getFullName, toAlignTree } from '../../config/utils';
+import { Typography, Button, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getQuarterStartEnd, findById, toAlignTree } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
-import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
 import { CancelIcon } from '../../config/svg/Action';
 import AlignmentTree from '../ChartD3/AlignmentTree';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
@@ -433,48 +432,44 @@ export default function AlignmentMap(props) {
 
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
-
-			let dataForKeyResult = [];
-			dataForKeyResult = [...data];
-			const updated = dataForKeyResult.map(function iter(item) {
-				if (item.goalObjectiveId === obj.goalObjectiveId) {
-					item.showKr = true;
-					item.children = [...item.myGoalsDetails].map((keys) => {
-						keys.type = 'kr';
-						keys.dueCycle = obj.dueCycle;
-						keys.isCurrent = obj.isCurrent;
-						keys.objectiveId = obj.goalObjectiveId;
-						keys._collapsed = false;
-						return keys;
-					});
-				} else {
-					if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
-						item.showKr = false;
-						item.children = [];
-						item._children = [];
-						item._collapsed = true;
+			if (!obj.parentNode) {
+				let dataForKeyResult = [];
+				dataForKeyResult = [...data];
+				const updated = dataForKeyResult.map(function iter(item) {
+					if (item.goalObjectiveId === obj.goalObjectiveId) {
+						item.showKr = true;
+						item.children = [...item.myGoalsDetails].map((keys) => {
+							keys.type = 'kr';
+							keys.dueCycle = obj.dueCycle;
+							keys.isCurrent = obj.isCurrent;
+							keys.objectiveId = obj.goalObjectiveId;
+							keys._collapsed = false;
+							return keys;
+						});
+					} else {
+						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
+							item.showKr = false;
+							item.children = [];
+							item._children = [];
+							item._collapsed = true;
+						}
 					}
-				}
-				Array.isArray(item._children) && item._children.map(iter);
-				Array.isArray(item._parent) && item._parent.map(iter);
-				return item;
-			});
-			const elements = updated.find(
-				(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
-			);
-			console.log(elements);
-			if (elements && elements.find((ele) => ele.parentNode)) {
-				const index = elements.elements
-					.filter((ele) => ele.parentNode)
-					.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
-				if (index > -1) {
-					elements._parent = elements._parent.slice(index);
-					elements.hideItem = true;
-					elements.children = [];
-					setData([elements]);
-				}
-			} else {
+					Array.isArray(item._children) && item._children.map(iter);
+					Array.isArray(item._parent) && item._parent.map(iter);
+					return item;
+				});
 				setData(updated);
+			} else {
+				obj.showKr = true;
+				obj.children = [...obj.myGoalsDetails].map((keys) => {
+					keys.type = 'kr';
+					keys.dueCycle = obj.dueCycle;
+					keys.isCurrent = obj.isCurrent;
+					keys.objectiveId = obj.goalObjectiveId;
+					keys._collapsed = false;
+					return keys;
+				});
+				setData([{ ...obj }]);
 			}
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
@@ -564,30 +559,6 @@ export default function AlignmentMap(props) {
 			<div className='alignment-map-area'>
 				{data && data.length > 0 ? (
 					<Fragment>
-						<div className='fit-screen-action'>
-							<Tooltip title={'Locate Me'} arrow>
-								<Button className='recenter-icon' onClick={locateMe}>
-									<ReCenterIcon />
-								</Button>
-							</Tooltip>
-							<Tooltip title={'Zoom to Fit'} arrow>
-								<Button
-									className='fit-to-screen-icon'
-									onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'), 'alignment')}
-								>
-									<FitToScreenIcon />
-								</Button>
-							</Tooltip>
-						</div>
-						<div className='alignment-top-text'>
-							{currentUser ? (
-								<Typography variant='body1'>
-									See how {`${getFullName(currentUser)}`} is aligned with organization's objectives
-								</Typography>
-							) : (
-								<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
-							)}
-						</div>
 						<AlignmentTree
 							ref={treeRef}
 							data={[{ name: 'parent', children: [...data] }]}
@@ -621,6 +592,8 @@ export default function AlignmentMap(props) {
 							useCollapseData={true}
 							pathFunc={'diagonal'}
 							resetFeedback={props.resetFeedback}
+							locateMe={locateMe}
+							currentUser={currentUser}
 							{...props}
 						/>
 						{/**

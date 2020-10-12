@@ -63,7 +63,13 @@ const MyNode = ({
 	// console.log(okr, nodeData, type);
 
 	return (
-		<div className='edit-chart-wrapper align-chart-container'>
+		<div
+			className={
+				nodeData.locateMe
+					? 'edit-chart-wrapper align-chart-container locate-me'
+					: 'edit-chart-wrapper align-chart-container'
+			}
+		>
 			<div className='oc-node'>
 				<Card
 					className={

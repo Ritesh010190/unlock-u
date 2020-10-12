@@ -1,15 +1,18 @@
 import React, { Fragment } from 'react';
 import { polyfill } from 'react-lifecycles-compat';
+import { Typography, Button, Tooltip } from '@material-ui/core';
 import T from 'prop-types';
 import { layout, select, behavior, event } from 'd3';
 import clone from 'clone';
 import deepEqual from 'deep-equal';
 import { v4 as uuid } from 'uuid';
+import { ReCenterIcon, FitToScreenIcon } from '../../../config/svg/ActionSvg';
 
 import NodeWrapper from './NodeWrapper';
 import Node from '../Node';
 import Link from '../Link';
 import './style.css';
+import { getFullName } from '../../../config/utils';
 
 class Tree extends React.Component {
 	state = {
@@ -169,7 +172,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	bindZoomListener(props) {
-		const { zoomable, scaleExtent, translate, zoom, onUpdate } = props;
+		const { zoomable, scaleExtent, onUpdate } = props;
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
 		const g = select(`.${rd3tGClassName}`);
@@ -180,6 +183,9 @@ class Tree extends React.Component {
 					.zoom()
 					.scaleExtent([scaleExtent.min, scaleExtent.max])
 					.on('zoom', () => {
+						if (event.scale === 1 && this.state.d3.scale !== 1) {
+							event.scale = this.state.d3.scale;
+						}
 						g.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
 						if (typeof onUpdate === 'function') {
 							// This callback is magically called not only on "zoom", but on "drag", as well,
@@ -190,13 +196,13 @@ class Tree extends React.Component {
 								zoom: event.scale,
 								translate: { x: event.translate[0], y: event.translate[1] },
 							});
-							this.state.d3.scale = event.scale;
-							this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 						}
+						this.state.d3.scale = event.scale;
+						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords
-					.scale(zoom)
-					.translate([translate.x, translate.y])
+					.scale(this.state.d3.scale)
+					.translate([this.state.d3.translate.x, this.state.d3.translate.y])
 			);
 		}
 	}
@@ -370,6 +376,7 @@ class Tree extends React.Component {
 			// Await transitionDuration + 10 ms before unlocking node toggling again
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
+			this.zoomFit(0.6, 0, 150);
 		}
 	};
 
@@ -627,6 +634,27 @@ class Tree extends React.Component {
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
 			<Fragment>
+				<div className='fit-screen-action'>
+					<Tooltip title={'Locate Me'} arrow>
+						<Button className='recenter-icon' onClick={() => this.props.locateMe()}>
+							<ReCenterIcon />
+						</Button>
+					</Tooltip>
+					<Tooltip title={'Zoom to Fit'} arrow>
+						<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.6, 0, 150)}>
+							<FitToScreenIcon />
+						</Button>
+					</Tooltip>
+				</div>
+				<div className='alignment-top-text'>
+					{this.props.currentUser ? (
+						<Typography variant='body1'>
+							See how {`${getFullName(this.props.currentUser)}`} is aligned with organization's objectives
+						</Typography>
+					) : (
+						<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+					)}
+				</div>
 				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>
 						<NodeWrapper
