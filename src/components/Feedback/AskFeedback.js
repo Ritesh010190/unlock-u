@@ -239,7 +239,7 @@ export default function AskFeedback(props) {
 						</div>
 						<div className='okr-drawer-form-area okr-new-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
-								{isAskFeedback || requestOneOnOne ? (
+								{(isAskFeedback || requestOneOnOne) ? (
 									<Fragment>
 										<FormControl className='feedback-employee-search' variant='outlined'>
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
@@ -327,7 +327,7 @@ export default function AskFeedback(props) {
 														secondary={
 															<TextField
 																id='standard-multiline-static'
-																label='Message'
+																label=''
 																multiline
 																rows={4}
 																placeholder='Type your message here'
