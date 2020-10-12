@@ -10,14 +10,14 @@ import {
 	InputLabel,
 	TextField,
 	Button,
-	Collapse,
+	Collapse, Box
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
-import { createUUID } from '../../config/utils';
+import { createUUID, getTime } from '../../config/utils';
 
 export default function AskFeedback(props) {
 	const {
@@ -236,35 +236,67 @@ export default function AskFeedback(props) {
 						</div>
 						<div className='okr-drawer-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
-								{(isAskFeedback || requestOneOnOne) && (
-									<FormControl className='feedback-employee-search' variant='outlined'>
-										<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-											{isAskFeedback ? 'Who are you asking feedback from?' : 'With whom you want to set 1 to 1?'}
-										</InputLabel>
-										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-										{!formData.selectedUser && formData.submit ? (
-											<Typography variant='caption' color='error'>
-												{'Please select employee'}
-											</Typography>
-										) : (
-											''
-										)}
+								{(isAskFeedback || requestOneOnOne) ? (
+									<Fragment>
+										<FormControl className='feedback-employee-search' variant='outlined'>
+											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+												{isAskFeedback ? 'Who are you asking feedback from?' : 'With whom you want to set 1 to 1?'}
+											</InputLabel>
+											<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+											{!formData.selectedUser && formData.submit ? (
+												<Typography variant='caption' color='error'>
+													{'Please select employee'}
+												</Typography>
+											) : (
+												''
+											)}
+										</FormControl>
+										<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+										<TextField
+											id='standard-multiline-static'
+											label='Message'
+											multiline
+											rows={4}
+											placeholder='Type your message here'
+											value={formData.message}
+											onFocus={handleEvent}
+											onChange={setMessageValue}
+											error={formData.submit && formData.message.trim() === ''}
+											helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
+										/>
 									</FormControl>
+									</Fragment>
+								) : (
+									<Fragment>
+										<div className={`feedback-comments active`}>
+											<div className={'comments-zoom-out animate animate-fadeIn'}>
+													<Box display='flex' justifyContent='space-between'>
+													<Typography variant='body2'>
+														Given By: 
+														{objective.askByFirstName ? objective.askByFirstName : ''} 
+														{objective.askByLastName ? objective.askByLastName : ''}
+													</Typography>
+													<Typography variant='body2'>{objective.createdOn ? getTime(objective.createdOn) : ''}</Typography>
+												</Box>
+												<Typography>{objective.requestRemark ? objective.requestRemark : ''}</Typography>
+											</div>
+													<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+														<TextField
+															id='standard-multiline-static'
+															label='Message'
+															multiline
+															rows={4}
+															placeholder='Type your message here'
+															value={formData.message}
+															onFocus={handleEvent}
+															onChange={setMessageValue}
+															error={formData.submit && formData.message.trim() === ''}
+															helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
+														/>
+													</FormControl>
+										</div>
+									</Fragment>
 								)}
-								<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-									<TextField
-										id='standard-multiline-static'
-										label='Message'
-										multiline
-										rows={4}
-										placeholder='Type your message here'
-										value={formData.message}
-										onFocus={handleEvent}
-										onChange={setMessageValue}
-										error={formData.submit && formData.message.trim() === ''}
-										helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
-									/>
-								</FormControl>
 								<div className='okr-form-action feedback-action'>
 									<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
 										Send
