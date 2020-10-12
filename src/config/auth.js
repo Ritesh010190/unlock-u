@@ -1,10 +1,25 @@
 import axios from 'axios';
 import { getLocalStorageItem } from '../services/StorageService';
+import store from '../store/configureStore';
+import { fetchNotification } from '../action/notification';
 
-axios.interceptors.response.use(null, (error) => {
-	showErrorDialog(error.response);
-	return Promise.reject(error);
-});
+axios.interceptors.request.use((req) => {
+	const loginRequired = getLocalStorageItem('signInStatus');
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+		if (loginRequired && userDetail && 
+				(req && req.method === 'post' || req.method === 'put' || req.method === 'delete')
+		) {
+			setTimeout(() => {
+				const data = `employeeId=${userDetail.employeeId}`;
+				store.dispatch(fetchNotification(data))
+			}, 2000);
+		}
+		return req;
+   	}, (error) => {
+		showErrorDialog(error.response);
+		return Promise.reject(error);
+	}
+);
 
 const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
