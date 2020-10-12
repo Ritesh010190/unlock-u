@@ -102,6 +102,8 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (addKey.open) {
 			const { objective } = props;
+			delete objective.parent;
+			delete objective.children;
 			const clone = { ...objective };
 			const { myGoalsDetails, goalObjectiveId } = clone;
 			const updated = myGoalsDetails.map((item) => {
@@ -591,7 +593,9 @@ export const AddObjective = (props) => {
 														minDate={goal.startDate}
 														maxDate={cycleEndDate}
 														invalidDateMessage={'Please enter valid End Date'}
-														minDateMessage={'End Date should not be before Start Date'}
+														minDateMessage={
+															addKey.type === 'addObjective' ? 'End Date should not be before Start Date' : ''
+														}
 														maxDateMessage={'End Date should not be after Cycle End Date'}
 													/>
 												</MuiPickersUtilsProvider>
