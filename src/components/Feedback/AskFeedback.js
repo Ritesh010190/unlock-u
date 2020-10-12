@@ -10,14 +10,14 @@ import {
 	InputLabel,
 	TextField,
 	Button,
-	Collapse, Box
+	Collapse, Avatar, ListItemAvatar
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
-import { createUUID, getTime } from '../../config/utils';
+import { createUUID, getTime, getUserName } from '../../config/utils';
 
 export default function AskFeedback(props) {
 	const {
@@ -270,30 +270,45 @@ export default function AskFeedback(props) {
 									<Fragment>
 										<div className={`feedback-comments active`}>
 											<div className={'comments-zoom-out animate animate-fadeIn'}>
-													<Box display='flex' justifyContent='space-between'>
-													<Typography variant='body2'>
-														Given By: 
-														{objective.askByFirstName ? objective.askByFirstName : ''} 
-														{objective.askByLastName ? objective.askByLastName : ''}
-													</Typography>
-													<Typography variant='body2'>{objective.createdOn ? getTime(objective.createdOn) : ''}</Typography>
-												</Box>
-												<Typography>{objective.requestRemark ? objective.requestRemark : ''}</Typography>
-											</div>
-													<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-														<TextField
-															id='standard-multiline-static'
-															label='Message'
-															multiline
-															rows={4}
-															placeholder='Type your message here'
-															value={formData.message}
-															onFocus={handleEvent}
-															onChange={setMessageValue}
-															error={formData.submit && formData.message.trim() === ''}
-															helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
+											
+												<List className='comments-sub-list'>
+													<ListItem alignItems='flex-start'>
+														<ListItemAvatar>
+															{objective.askByImagePath ? (
+																<Avatar src={objective.askByImagePath} />
+															) : (
+																<Avatar>{getUserName({firstName: objective.askByFirstName, lastName: objective.askByLastName})}</Avatar>
+															)}
+														</ListItemAvatar>
+														<ListItemText
+															primary={`${objective.askByFirstName ? objective.askByFirstName : ''} ${objective.askByLastName ? objective.askByLastName : ''}`}
+															secondary={
+																<Fragment>
+																	<Typography component='small' variant='body2'>
+																		{objective.createdOn ? getTime(objective.createdOn) : ''}
+																	</Typography>
+																	<Typography component='span'>{objective.requestRemark ? objective.requestRemark : ''}</Typography>
+																</Fragment>
+															}
 														/>
-													</FormControl>
+													</ListItem>
+												</List>
+											</div>
+										
+											<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+												<TextField
+													id='standard-multiline-static'
+													label='Message'
+													multiline
+													rows={4}
+													placeholder='Type your message here'
+													value={formData.message}
+													onFocus={handleEvent}
+													onChange={setMessageValue}
+													error={formData.submit && formData.message.trim() === ''}
+													helperText={formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''}
+												/>
+											</FormControl>
 										</div>
 									</Fragment>
 								)}
