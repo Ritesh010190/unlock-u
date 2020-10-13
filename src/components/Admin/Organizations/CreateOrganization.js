@@ -352,7 +352,7 @@ export default function CreateOrganization(props) {
 											)}
 										</FormControl>
 									)}
-									<div className='due-date'>
+									<div className='due-date calender-date'>
 										<FormLabel required>When does the current cycle start?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
@@ -369,7 +369,7 @@ export default function CreateOrganization(props) {
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e)}
 												inputProps={{ readOnly: true }}
-												disabled={createType === 'editOrg'}//&& currentItem && currentItem.parentId !== 0
+												disabled={createType === 'editOrg'} //&& currentItem && currentItem.parentId !== 0
 											/>
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (

@@ -553,7 +553,7 @@ export const AddObjective = (props) => {
 													</Button>
 												</ButtonGroup>
 											</FormControl>
-											<div className='due-date'>
+											<div className='due-date calender-date'>
 												<MuiPickersUtilsProvider utils={DateFnsUtils}>
 													<KeyboardDatePicker
 														disableToolbar
