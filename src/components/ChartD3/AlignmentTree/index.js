@@ -558,20 +558,21 @@ class Tree extends React.Component {
 				node.y = 1 * (250 * 1.5);
 				node.depth = 1;
 			} else {
-				if (node.parent && node.parent.parentOpen) {
-					node.y = (node.depth - 1) * (250 * 1.5);
-					node.depth = node.depth - 1;
-				} else {
-					if (node.parent && node.parent.position && node.type === 'kr') {
-						node.y = 1 * (250 * 1.5);
-					} else if (node.parent && node.type === 'kr') {
-						node.y = (node.parent.depth + 1) * (250 * 1.5);
+				if (node.parent && node.parent.position && node.type === 'kr') {
+					node.y = 1 * (250 * 1.5);
+				} else if (node.type === 'kr') {
+					const nodeItem = nodes.find((item) => item.rootNode === node.objectiveId);
+					console.log(nodeItem);
+					if (nodeItem && nodeItem.parentOpen) {
+						node.y = (nodeItem.depth - 1) * (250 * 1.5);
 					} else {
 						const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
-						console.log(parentDepth);
-						node.depth = parentDepth;
 						node.y = parentDepth * (250 * 1.5);
 					}
+				} else {
+					const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
+					node.depth = parentDepth;
+					node.y = parentDepth * (250 * 1.5);
 				}
 			}
 		});
@@ -697,7 +698,7 @@ class Tree extends React.Component {
 									<Link
 										key={uuid()}
 										orientation={orientation}
-										pathFunc={linkData.target.type === 'kr' ? 'step' : 'diagonal'}
+										pathFunc={linkData.target.type === 'kr' ? 'step' : pathFunc}
 										linkData={linkData}
 										onClick={this.handleOnLinkClickCb}
 										onMouseOver={this.handleOnLinkMouseOverCb}

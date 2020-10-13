@@ -47,7 +47,6 @@ export default class Link extends React.PureComponent {
 			const diagonal = svg.diagonal().projection((d) => (orientation === 'horizontal' ? [d.y, d.x] : [d.x + 145, d.y]));
 			return diagonal(d);
 		}
-		const { type } = this.props;
 		const sourceY = d.source.parentId === 0 ? this.props.nodeSize.y - 190 : this.props.nodeSize.y - this.props.linkSize;
 		var p0 = {
 				x: d.source.x + this.props.nodeSize.x / 2,

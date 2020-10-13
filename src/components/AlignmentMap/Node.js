@@ -216,9 +216,7 @@ const MyNode = ({
 							<div className={'card_main' + nodeData.goalObjectiveId}>
 								<Button
 									variant='contained'
-									className={
-										checked && checked.isOpen && checked.id === nodeData.goalObjectiveId ? 'btn3 btn-collapsed' : 'btn3'
-									}
+									className={nodeData.showKr ? 'btn3 btn-collapsed' : 'btn3'}
 									onClick={(e) => handleChange(e, nodeData)}
 								>
 									{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} Keys Result(s)`}
