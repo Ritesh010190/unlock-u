@@ -45,15 +45,27 @@ const FeedbackMenu = (props) => {
 
 	return (
 		<Fragment>
-			<Icon
-				className="card-menu-icon"
-				ref={anchorRef}
-				aria-controls={open ? 'menu-list-grow' : undefined}
-				aria-haspopup='true'
-				onClick={handleToggle}
-			>
-				<KebabIcon />
-			</Icon>
+			{alignment ? (
+				<Icon
+					className='card-menu-icon'
+					ref={anchorRef}
+					aria-controls={open ? 'menu-list-grow' : undefined}
+					aria-haspopup='true'
+					onClick={handleToggle}
+				>
+					<KebabIcon />
+				</Icon>
+			) : (
+				<IconButton
+					className='card-menu-icon'
+					ref={anchorRef}
+					aria-controls={open ? 'menu-list-grow' : undefined}
+					aria-haspopup='true'
+					onClick={handleToggle}
+				>
+					<KebabIcon />
+				</IconButton>
+			)}
 			<Popper className='popper-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
