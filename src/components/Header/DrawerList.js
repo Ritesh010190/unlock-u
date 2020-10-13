@@ -21,6 +21,13 @@ export default function DrawerList(props) {
 		e.stopPropagation();
 		return false;
 	};
+
+	const openJiraIssueCollector = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		props.handleToggle(2);
+		window.showCollectorDialog(e);
+	};
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
@@ -61,11 +68,10 @@ export default function DrawerList(props) {
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
-				{/* onClick={() => window.showCollectorDialog()} */}
-					<a href="mailto:compunneladminsupport@unlockokr.com" target="_top">
+					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
 						<Typography>Share your opinion</Typography>
-					</a>
+					</Link>
 				</MenuItem>
 				<MenuItem>
 					<Tooltip title={'coming soon'} arrow>

@@ -160,7 +160,7 @@ export default function Header(props) {
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
 					>
-						<DrawerList {...props} />
+						<DrawerList {...props} handleToggle={handleToggle} />
 					</Drawer>
 				</Fragment>
 			)}
