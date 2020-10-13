@@ -3,7 +3,7 @@ import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, Form
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { LockIcon } from '../../../config/svg/CommonSvg';
+import { LockIconLine } from '../../../config/svg/CommonSvg';
 
 export default function ChangePassword(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -14,7 +14,6 @@ export default function ChangePassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
 	const initialData = {
-		employeeId: 398, //employeeId,
 		oldPassword: '',
 		newPassword: '',
 		confirmPassword: '',
@@ -146,8 +145,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'oldPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIcon />
-									{/* <img src={LockIcon} /> */}
+									<LockIconLine />
 								</InputAdornment>
 							}
 							endAdornment={
@@ -172,7 +170,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'newPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIcon />
+									<LockIconLine />
 								</InputAdornment>
 							}
 							endAdornment={
@@ -209,7 +207,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'confirmPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIcon />
+									<LockIconLine />
 								</InputAdornment>
 							}
 							endAdornment={
