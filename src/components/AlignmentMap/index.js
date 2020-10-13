@@ -544,7 +544,7 @@ export default function AlignmentMap(props) {
 								shape: 'none',
 							}}
 							nodeSize={{ x: 300, y: 450 }}
-							separation={{ siblings: 1.1, nonSiblings: 1.1 }}
+							separation={{ siblings: 1.2, nonSiblings: 1.5 }}
 							styles={{
 								links: {
 									stroke: '#39A3FA',

@@ -141,7 +141,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 						width='11'
 						stroke='none'
 						height='10'
-						transform={`translate(${x + 19},-30)`}
+						transform={`translate(${x + 19},-60)`}
 						viewBox='0 0 11 10'
 						fill='none'
 					>

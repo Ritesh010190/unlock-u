@@ -39,7 +39,7 @@ export default class Link extends React.PureComponent {
 			? `M${source.y},${source.x} H${source.y + deltaY / 2} V${target.x} H${target.y}`
 			: `M${source.x + this.props.nodeSize.x / 2},${source.y + sourceY} V${source.y + sourceY + 60} H${
 					target.x + this.props.nodeSize.x / 2
-			  } V${target.y - 20}`;
+			  } V${target.y - 50}`;
 	}
 
 	drawDiagonalPath(d, orientation) {
@@ -48,7 +48,6 @@ export default class Link extends React.PureComponent {
 			return diagonal(d);
 		}
 		const { type } = this.props;
-		const typT = type === 'topLink' ? 60 : 0;
 		const sourceY = d.source.parentId === 0 ? this.props.nodeSize.y - 190 : this.props.nodeSize.y - this.props.linkSize;
 		var p0 = {
 				x: d.source.x + this.props.nodeSize.x / 2,
@@ -56,7 +55,7 @@ export default class Link extends React.PureComponent {
 			},
 			p3 = {
 				x: d.target.x + this.props.nodeSize.x / 2,
-				y: d.target.y - typT, // -12, so the end arrows are just before the rect node
+				y: d.target.y, // -12, so the end arrows are just before the rect node
 			},
 			m = (p0.y + p3.y) / 2,
 			p = [

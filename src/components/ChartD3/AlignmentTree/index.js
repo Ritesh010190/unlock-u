@@ -548,7 +548,7 @@ class Tree extends React.Component {
 		nodes.forEach((node) => {
 			if (node.parentNode) {
 				if (node.position === 1) {
-					node.y = node.position * (30 * -1.0);
+					node.y = node.position * (0 * -1.0);
 					node.depth = node.position;
 				} else {
 					node.y = (node.position - 1) * (250 * -1.5);
@@ -556,6 +556,7 @@ class Tree extends React.Component {
 				}
 			} else if (node.parentOpen) {
 				node.y = 1 * (250 * 1.5);
+				node.depth = 1;
 			} else {
 				if (node.parent && node.parent.parentOpen) {
 					node.y = (node.depth - 1) * (250 * 1.5);
@@ -563,6 +564,8 @@ class Tree extends React.Component {
 				} else {
 					if (node.parent && node.parent.position && node.type === 'kr') {
 						node.y = 1 * (250 * 1.5);
+					} else if (node.parent && node.type === 'kr') {
+						node.y = (node.parent.depth + 1) * (250 * 1.5);
 					} else {
 						const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
 						console.log(parentDepth);
@@ -709,7 +712,7 @@ class Tree extends React.Component {
 												: styles.links
 										}
 										nodeSize={nodeSize}
-										linkSize={linkData.source.showKr ? 230 : 190}
+										linkSize={linkData.source.showKr ? 200 : linkData.source.parentNode ? 200 : 190}
 										type={linkData.target.showKr ? 'topLink' : ''}
 									/>
 								))}
