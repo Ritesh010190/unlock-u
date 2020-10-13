@@ -116,7 +116,6 @@ export default function CommonAlign(props) {
 			})
 		);
 	};
-
 	return (
 		<Fragment>
 			{isAlign ? (
