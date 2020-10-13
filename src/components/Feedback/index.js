@@ -46,6 +46,7 @@ const FeedbackMenu = (props) => {
 	return (
 		<Fragment>
 			<Icon
+				className="card-menu-icon"
 				ref={anchorRef}
 				aria-controls={open ? 'menu-list-grow' : undefined}
 				aria-haspopup='true'
