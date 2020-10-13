@@ -7,6 +7,11 @@ import {
 	readSingleNotification,
 	resetNotification,
 } from '../../action/notification';
+import {
+	fetchProgressReport, 
+	fetchStatusReport,
+	fetchQuarterReport,
+} from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
 import { logoutAction } from '../../action/signin';
 import {
@@ -109,6 +114,9 @@ const mapDispatchToProps = (dispatch) =>
 			getProfile,
 			updateProfilePic,
 			checkAlignStatus,
+			fetchProgressReport, 
+			fetchStatusReport,
+			fetchQuarterReport,
 		},
 		dispatch
 	);

@@ -4,7 +4,7 @@ import { JsonToExcel } from 'react-json-excel';
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
-import { SearchIcon, AddIconWhite } from '../../../config/svg/MyGoalSvg';
+import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;
@@ -31,7 +31,6 @@ export default function MyRoleHead(props) {
 		style = {
 			padding: '5px',
 		},
-		data = roleList,
 		text = '';
 	/*============ Download User List End ============*/
 	return (
@@ -59,7 +58,7 @@ export default function MyRoleHead(props) {
 								inputProps={{ 'aria-label': 'search' }}
 							/>
 						</div>
-						{roleList && roleList.length > 0 && (
+						{/* {roleList && roleList.length > 0 && (
 							<JsonToExcel
 								data={roleList}
 								className={className}
@@ -68,37 +67,34 @@ export default function MyRoleHead(props) {
 								style={style}
 								text={text}
 							/>
-						)}
+						)} */}
 						<Button className='add-btn' color='primary' onClick={(e) => openDrawer(e, 'createRole')}>
-							<AddIconWhite />
+							<AddIconSvg />
 						</Button>
 					</div>
 				</div>
 			</div>
-			{drawer.createRole && (
-				<AddRole
-					fetchRoles={props.fetchRoles}
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					{...props}
-				/>
-			)}
-			{drawer.assignRole && (
-				<AssignRole
-					handleDrawerClose={handleDrawerClose}
-					roleDetail={props.roleDetail}
-					openDrawer={openDrawer}
-					{...props}
-				/>
-			)}
-			{drawer.editRole && (
-				<EditRole
-					roleDetail={props.roleDetail}
-					handleDrawerClose={handleDrawerClose}
-					openDrawer={openDrawer}
-					{...props}
-				/>
-			)}
+			<AddRole
+				fetchRoles={props.fetchRoles}
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				open={drawer.createRole}
+				{...props}
+			/>
+			<AssignRole
+				handleDrawerClose={handleDrawerClose}
+				roleDetail={props.roleDetail}
+				openDrawer={openDrawer}
+				open={drawer.assignRole}
+				{...props}
+			/>
+			<EditRole
+				roleDetail={props.roleDetail}
+				handleDrawerClose={handleDrawerClose}
+				openDrawer={openDrawer}
+				open={drawer.editRole}
+				{...props}
+			/>
 		</Fragment>
 	);
 }

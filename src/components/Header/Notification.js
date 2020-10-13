@@ -14,12 +14,15 @@ import {
 	ListItem,
 	Avatar,
 } from '@material-ui/core';
-import { NotificationIcon, RightArrowIcon, DeleteIcon } from '../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { DeleteIcon } from '../../config/svg/CommonSvg';
+import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
 import { SystemAlert } from '../Common/SystemAlert';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
 
 function NotificationTabPanel(props) {
@@ -53,7 +56,6 @@ function a11yProps(index) {
 export default function Notification(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [openNotification, setOpenNotification] = useState(false);
-	const [openAlert, setOpenAlert] = useState({ type: '', message: '', open: false });
 	const [value, setValue] = useState(0);
 	const [modalOpen, setModalOpen] = useState(false);
 	const [notificationId, setNotificationId] = useState(0);
@@ -63,6 +65,7 @@ export default function Notification(props) {
 	const [notificationBy, setNotificationBy] = useState(0);
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess, resetNotification } = props;
+	const { enqueueSnackbar } = useSnackbar();
 
 	/** call fetch notification at initial loading */
 	useEffect(() => {
@@ -74,9 +77,10 @@ export default function Notification(props) {
 	}, []);
 
 	/** delete notification tracking */
+
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
-			showSystemAlert('success', 'Notification Deleted Successfully');
+			enqueueSnackbar(`Notification Deleted Successfully`, { variant: 'success', autoHideDuration: 5000 });
 		}
 	}, [deleteNotificationSuccess]);
 
@@ -86,24 +90,6 @@ export default function Notification(props) {
 			const data = `employeeId=${userDetail.employeeId}`;
 			props.fetchNotification(data);
 		}
-	};
-
-	/** close snackbar */
-	const handleClose = () => {
-		setOpenAlert({
-			type: '',
-			message: '',
-			open: false,
-		});
-	};
-
-	/** show snackbar */
-	const showSystemAlert = (type, message) => {
-		setOpenAlert({
-			type,
-			message,
-			open: true,
-		});
 	};
 
 	/** open notification */
@@ -203,7 +189,7 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			});
-		} catch (e) { }
+		} catch (err) {}
 	};
 
 	const readAlerts = async (e) => {
@@ -213,8 +199,9 @@ export default function Notification(props) {
 			if (
 				userDetail &&
 				userDetail.employeeId &&
-				listNotificationResult.unreadNotifications &&
-				listNotificationResult.unreadNotifications[1].countUnreadNotifications > 0
+				listNotificationResult &&
+				listNotificationResult?.unreadNotifications &&
+				listNotificationResult?.unreadNotifications[1]?.countUnreadNotifications > 0
 			) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
@@ -222,7 +209,7 @@ export default function Notification(props) {
 					fetchNotifications();
 				}
 			}
-		} catch (e) { }
+		} catch (err) {}
 	};
 
 	/** render notification tab */
@@ -231,24 +218,27 @@ export default function Notification(props) {
 
 		return listNotificationResult &&
 			listNotificationResult.unreadNotifications &&
-			listNotificationResult.unreadNotifications[tab].countUnreadNotifications > 0 ? (
-				<Badge
-					color='secondary'
-					variant='dot'
-					invisible={props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0}
-				>
-					{text}
-				</Badge>
-			) : (
-				text
-			);
+			listNotificationResult?.unreadNotifications[tab]?.countUnreadNotifications > 0 ? (
+			<Badge
+				color='secondary'
+				variant='dot'
+				invisible={
+					Boolean(!props.listNotificationResult) ||
+					props.listNotificationResult.unreadNotifications[tab].countUnreadNotifications === 0
+				}
+			>
+				{text}
+			</Badge>
+		) : (
+			text
+		);
 	};
 
 	return (
 		<div className='notification-area'>
 			<IconButton
 				className={
-					props.listNotificationResult.length || props.listNotificationResult.totalUnreadNotifications > 0
+					props?.listNotificationResult?.length || props?.listNotificationResult?.totalUnreadNotifications > 0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -260,21 +250,21 @@ export default function Notification(props) {
 					className='chat-bubble'
 					color='secondary'
 					invisible={
-						props.listNotificationResult.length === 0 || props.listNotificationResult.totalUnreadNotifications === 0
+						Boolean(!props.listNotificationResult) ||
+						props?.listNotificationResult.length === 0 ||
+						props?.listNotificationResult?.totalUnreadNotifications === 0
 					}
 				>
 					<NotificationIcon />
 				</Badge>
 			</IconButton>
-			<Drawer className='notification-drawer' anchor='right' open={openNotification}>
-				{openAlert.open && (
-					<SystemAlert
-						severity={openAlert.type}
-						message={openAlert.message}
-						open={openAlert.open}
-						handleClose={handleClose}
-					/>
-				)}
+			<Drawer
+				className='notification-drawer'
+				anchor='right'
+				open={openNotification}
+				onEscapeKeyDown={handleNotificationClose}
+				onBackdropClick={handleNotificationClose}
+			>
 				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
 					<RightArrowIcon />
 				</IconButton>
@@ -286,10 +276,10 @@ export default function Notification(props) {
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
 							<List autoFocusItem={openNotification} id='menu-list-grow'>
-								{props.listNotificationResult.getMessage && (
+								{props?.listNotificationResult?.getMessage && (
 									<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
 								)}
-								{props.listNotificationResult.getMessage && props.listNotificationResult.getMessage.length > 0 ? (
+								{props?.listNotificationResult?.getMessage && props?.listNotificationResult?.getMessage?.length > 0 ? (
 									props.listNotificationResult.getMessage.map((item) => (
 										<ListItem
 											key={item.id}
@@ -299,7 +289,7 @@ export default function Notification(props) {
 											{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
 											<ListItemText onClick={(e) => readNotifications(e, item)}>
 												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
-												<Typography variant="body2">{getTime(item.createdOn)}</Typography>
+												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
 											</ListItemText>
 											<div
 												className='notification-delete'
@@ -311,20 +301,20 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-										<ListItem>
-											<ListItemText>
-												<Typography component='p'>{'No New Notification'}</Typography>
-											</ListItemText>
-										</ListItem>
-									)}
+									<ListItem className='no-notification'>
+										<ListItemText>
+											<Typography component='p'>{'No New Notification'}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
 							</List>
 						</NotificationTabPanel>
 						<NotificationTabPanel value={value} index={1}>
 							<List id='menu-list-grow'>
-								{props.listNotificationResult.getSystem && (
+								{props?.listNotificationResult?.getSystem && (
 									<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
 								)}
-								{props.listNotificationResult.getSystem && props.listNotificationResult.getSystem.length > 0 ? (
+								{props?.listNotificationResult?.getSystem && props?.listNotificationResult?.getSystem?.length > 0 ? (
 									props.listNotificationResult.getSystem.map((item) => (
 										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
 											<Avatar>!</Avatar>
@@ -334,12 +324,12 @@ export default function Notification(props) {
 										</ListItem>
 									))
 								) : (
-										<ListItem>
-											<ListItemText>
-												<Typography component='p'>{'No New Alerts'}</Typography>
-											</ListItemText>
-										</ListItem>
-									)}
+									<ListItem className='no-notification'>
+										<ListItemText>
+											<Typography component='p'>{'No New Alerts'}</Typography>
+										</ListItemText>
+									</ListItem>
+								)}
 							</List>
 						</NotificationTabPanel>
 					</div>

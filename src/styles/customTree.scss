@@ -1,0 +1,262 @@
+@import '../styles/base.scss';
+.edit-chart-wrapper {
+  height: 100%;
+  @include flex;
+  justify-content: center;
+  .oc-node {
+    padding: 0;
+    &.highlight-node {
+      .org-node-card {
+        box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5);
+        background: $backgroundColor1;
+        border: 1px solid $color7;
+      }
+      .view-people-map-img {
+        border: 1px solid #cb00ff !important;
+        box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5) !important;
+        border-radius: 50%;
+      }
+      .custom-node-card {
+        border: 1px solid #cb00ff !important;
+        box-shadow: 0px 5px 15px rgba(174, 174, 174, 0.5) !important;
+      }
+    }
+    &.highlight-node-default {
+      .org-node-card {
+        box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5);
+        background: $backgroundColor1;
+        border: 1px solid $color7;
+      }
+      .view-people-map-img {
+        border: 1px solid #cb00ff !important;
+        box-shadow: 0px 10px 20px rgba(174, 174, 174, 0.5) !important;
+        border-radius: 50%;
+      }
+      .custom-node-card {
+        border: 1px solid #cb00ff !important;
+        box-shadow: 0px 5px 15px rgba(174, 174, 174, 0.5) !important;
+      }
+    }
+    .view-people-map-img {
+      width: 5em;
+      height: 5em;
+      @include border-radius(100%);
+      margin-right: 0;
+      font-size: 2em;
+    }
+    .custom-node-card {
+      border: 1px solid $backgroundColor1;
+      box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+      svg{
+        path{
+          stroke: none;
+        }
+      }
+    }
+    .org-node-card {
+      background: #ffffff;
+      border: 1px solid $color2Light2;
+      @include border-radius(6px);
+      box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+      width: 22em;
+      .MuiCardHeader-root {
+        padding: 0 0.5em;
+        flex-direction: column;
+        margin-top: -1.75em;
+        .MuiCardHeader-avatar {
+          margin: 0;
+          width: 5em;
+          height: 5em;
+          .MuiAvatar-root {
+            width: 100%;
+            height: 100%;
+            font-size: 2em;
+          }
+          .no-org-image {
+            width: 100%;
+            height: 100%;
+            @include flex;
+            align-items: center;
+            justify-content: center;
+            @include border-radius(100%);
+            background: $backgroundColor4;
+            svg {
+              path {
+                fill: $color6;
+              }
+            }
+          }
+        }
+        .MuiCardHeader-content {
+          margin: 2em 0 1em 0;
+          .MuiTypography-h4 {
+            color: $color3;
+          }
+        }
+      }
+      .MuiCardContent-root {
+        padding: 0;
+        @include flex;
+        flex-direction: column;
+        align-items: center;
+        .map-user-avatar {
+          @include flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          overflow: hidden;
+          position: relative;
+          background: $backgroundColor4;
+          @include border-radius(50%);
+          .MuiTypography-body1{
+            color: $color6;
+            font-size: $textSize1;
+          }
+        }
+        .org-people-count {
+          padding-left: 1.5em;
+          background: url(../images/user-icon1.svg) left center no-repeat;
+          display: inline-block;
+          margin-top: 1em;
+          color: #292929;
+        }
+      }
+      .card-head-action {
+        @include flex;
+        justify-content: flex-end;
+        button {
+          padding: 0.5em;
+        }
+      }
+      .MuiCardActions-root {
+        justify-content: flex-end;
+        padding: 0;
+        .map-delete-icon {
+          display: inline-flex;
+          align-items: center;
+          padding: 0.75em;
+          @include border-radius(50%);
+          &:hover{
+            background-color: rgba(0, 0, 0, 0.04);
+          }          
+        }
+      }
+      svg{
+        path{
+          stroke: none;
+        }
+      }
+    }
+  }
+}
+
+.rd3t-tree-container {
+  &.rd3t-grabbable {
+    padding: 20px 10px 0 10px;
+
+    ul {
+      li {
+        .oc-node {
+          margin-bottom: 9px;
+
+          > div {
+            box-shadow: none;
+          }
+
+          &:hover {
+            background-color: transparent;
+          }
+
+          &.selected {
+            background-color: transparent;
+          }
+
+          .oc-edge {
+            &:before {
+              width: 24px;
+              height: 24px;
+              content: '';
+              border: none;
+              left: 50%;
+              transform: translateX(-50%);
+              background-color: $backgroundColor1;
+              background-position: center;
+              background-repeat: no-repeat;
+              background-image: url('../images/up-arrow.svg');
+              box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+              border-radius: 50%;
+              z-index: 2;
+            }
+          }
+
+          .oci-chevron-down {
+            &:before {
+              background-image: url('../images/arrow-2.svg');
+              bottom: 0;
+            }
+            &:after {
+              width: 100%;
+              height: 19px;
+              content: '';
+              background: url(../images/cards.svg) left bottom / 100% no-repeat;
+              position: absolute;
+              left: 0;
+              top: 0;
+            }
+          }
+
+          .oci-chevron-up {
+            &:before {
+              background-image: url('../images/up-arrow.svg');
+            }
+          }
+
+          .oci-chevron-expand {
+            &:before {
+              background-image: url('../images/slide-icon-minus.svg');
+              z-index: 12;
+              bottom: 0;
+            }
+
+            &.topEdge {
+              &:before {
+                bottom: -12px;
+              }
+            }
+          }
+
+          .oci-chevron-left {
+            &:before {
+              background-image: url('../images/up-arrow.svg');
+              bottom: -9px !important;
+              z-index: 1;
+            }
+          }
+
+          &:not(:only-child):after {
+            bottom: -9px;
+          }
+
+          .rightEdge {
+            right: 13px;
+          }
+
+          .leftEdge {
+            left: 10px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.people-wrapper {
+  .edit-chart-wrapper {
+    .custom-node-card {
+      .MuiCardHeader-content {
+        min-height: 75px;
+      }
+    }
+  }
+}

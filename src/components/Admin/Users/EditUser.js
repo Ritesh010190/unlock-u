@@ -14,7 +14,7 @@ import {
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
@@ -31,6 +31,7 @@ export const EditUser = (props) => {
 		roleList,
 		userDetail,
 		designationList,
+		open,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -81,11 +82,12 @@ export const EditUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.firstName === '') {
-			return false;
-		} else if (formData.lastName === '') {
-			return false;
-		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
+		if (
+			formData.firstName === '' ||
+			formData.lastName === '' ||
+			formData.emailId === '' ||
+			!isValidEmail(formData.emailId)
+		) {
 			return false;
 		}
 		return true;
@@ -170,21 +172,16 @@ export const EditUser = (props) => {
 
 	const checkForUpdate = () => {
 		const { firstName, lastName, employeeCode, emailId, designation, roleId, organizationId, reportingTo } = userData;
-		if (firstName !== formData.firstName) {
-			return false;
-		} else if (lastName !== formData.lastName) {
-			return false;
-		} else if (employeeCode !== formData.employeeCode) {
-			return false;
-		} else if (designation !== formData.designation) {
-			return false;
-		} else if (roleId !== formData.roleId) {
-			return false;
-		} else if (emailId !== formData.emailId) {
-			return false;
-		} else if (organizationId !== formData.organizationId) {
-			return false;
-		} else if (reportingTo !== formData.reportingTo) {
+		if (
+			firstName !== formData.firstName ||
+			lastName !== formData.lastName ||
+			employeeCode !== formData.employeeCode ||
+			designation !== formData.designation ||
+			roleId !== formData.roleId ||
+			emailId !== formData.emailId ||
+			organizationId !== formData.organizationId ||
+			reportingTo !== formData.reportingTo
+		) {
 			return false;
 		}
 		return true;
@@ -192,7 +189,13 @@ export const EditUser = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -310,9 +313,9 @@ export const EditUser = (props) => {
 														id: 'role-name',
 													}}
 												>
-													{roleList.map((role) => (
-														<MenuItem value={role.roleId}>{role.roleName}</MenuItem>
-													))}
+													{roleList &&
+														roleList.length > 0 &&
+														roleList.map((role) => <MenuItem value={role.roleId}>{role.roleName}</MenuItem>)}
 												</Select>
 											</FormControl>
 										</div>
@@ -331,9 +334,11 @@ export const EditUser = (props) => {
 														id: 'organization-name',
 													}}
 												>
-													{organizationList.map((org) => (
-														<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
-													))}
+													{organizationList &&
+														organizationList.length > 0 &&
+														organizationList.map((org) => (
+															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+														))}
 												</Select>
 											</FormControl>
 										</div>

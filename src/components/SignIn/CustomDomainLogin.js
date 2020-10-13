@@ -13,12 +13,8 @@ import {
 } from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
-import UserIcon from '../../images/user-icon2.svg';
-import VisibilityOff from '../../images/hide-password-icon.svg';
-import Visibility from '../../images/visible-password.svg';
+import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
-import AlertIcon from '../../images/alert-icon.svg';
-import DeleteIcon from '../../images/delete-red.png';
 
 function CustomDomainLogin() {
 	const [values, setValues] = React.useState({
@@ -52,14 +48,14 @@ function CustomDomainLogin() {
 					<div className='login-inner-wrapper custom-login'>
 						<img src={Logo} className='logo' />
 						<Typography variant='h5'>Welcome</Typography>
-						<Typography>Praesent odio orci morbi massa</Typography>
+						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
 						<form className='login-inner-form custom-login-form'>
 							<FormControl>
 								<Input
 									id='input-with-icon-adornment'
 									endAdornment={
 										<InputAdornment position='end'>
-											<img src={UserIcon} />
+											<ProfileIcon />
 										</InputAdornment>
 									}
 								/>
@@ -77,7 +73,7 @@ function CustomDomainLogin() {
 												onClick={handleClickShowPassword}
 												onMouseDown={handleMouseDownPassword}
 											>
-												{values.showPassword ? <img src={Visibility} /> : <img src={VisibilityOff} />}
+												{values.showPassword ? <Visibility /> : <VisibilityOff />}
 											</IconButton>
 										</InputAdornment>
 									}

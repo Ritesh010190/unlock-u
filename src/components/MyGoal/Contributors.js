@@ -4,13 +4,16 @@ import { AvatarGroup } from '@material-ui/lab';
 import { getUserName, createUUID } from '../../config/utils';
 import ContributorsList from './ContributorsList';
 import { Fragment } from 'react';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function Contributors(props) {
 	const { type, contributors, okr } = props;
-
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	return (
 		<Fragment>
-			<div className='contributors-avatar-group'>
+			<div
+				className={contributors && contributors.length === 0 ? 'contributors-avatar-group no-contributors' : 'contributors-avatar-group'}
+			>
 				{type === 'list' &&
 					okr && [
 						okr.imagePath ? (
@@ -33,18 +36,21 @@ export default function Contributors(props) {
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
 										key={`contributor${item.employeeId}_${createUUID()}`}
 										alt={`${item.firstName} item.lastName`}
-										src={item.imagePath ? item.imagePath : ''}
+										src={item.imagePath}
 									/>
 								) : (
-									<Avatar 
+									<Avatar
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
-										key={`contributor${item.employeeId}`}>{getUserName(item)}</Avatar>
+										key={`contributor${item.employeeId}`}
+									>
+										{getUserName(item)}
+									</Avatar>
 								),
 							],
 						])}
 					</AvatarGroup>
 				)}
-				{okr && <ContributorsList okr={okr} contributors={okr ? contributors : []} />}
+				{okr && <ContributorsList okr={okr} contributors={okr && contributors ? contributors : []} />}
 			</div>
 		</Fragment>
 	);

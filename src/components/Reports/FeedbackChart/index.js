@@ -81,7 +81,7 @@ const FeedbackChart = (props) => {
 		},
 		series: [
 			{
-				name: '1 on 1 Requested',
+				name: '1:1 Requested',
 				data: [...oneOnOneRequested],
 				color: '#FF9401',
 			},

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { IconButton, Drawer, Tab, Tabs } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
 import { PROFILE_TABS_LABELS } from '../../config/constant';
@@ -57,7 +57,13 @@ export default function Profile(props) {
 
 	return (
 		<Fragment>
-			<Drawer open={open} anchor='right' className='okr-drawer'>
+			<Drawer
+				open={open}
+				anchor='right'
+				className='okr-drawer'
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={() => handleDrawerConfirmation()}>
 					<RightArrowIcon />
 				</IconButton>
@@ -65,13 +71,15 @@ export default function Profile(props) {
 				{loader && <LinearLoader />}
 				{isImageEditor ? (
 					<div className='okr-drawer-area'>
-						<ImageEditor {...props} 
+						<ImageEditor
+							{...props}
 							setModalProps={setModalProps}
 							handleDrawerConfirmation={handleDrawerConfirmation}
 							setFormDataUpdated={setFormDataUpdated}
-							showImageEditor={showImageEditor} 
+							showImageEditor={showImageEditor}
 							profileDetail={profileDetail}
-							setProfileDetail={setProfileDetail} />
+							setProfileDetail={setProfileDetail}
+						/>
 					</div>
 				) : (
 					<div className='okr-drawer-area'>

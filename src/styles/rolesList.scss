@@ -4,6 +4,7 @@
         .download-btn{
             text-indent: -9999px;
             background: #fff url(../images/download-icon.svg) center no-repeat;
+            background-size: 18px;
         }
     }
 }
@@ -98,24 +99,22 @@
                         background: $color2Light2;
                         color: $color3;
                     }
+                    &.more-option {
+                        position: absolute;
+                        right: 0.5em;
+                        top: 0.5em;
+                        padding: 0.875em;
+                        line-height: unset;
+                        cursor: pointer;
+                        @include border-radius(100%);
+                        min-width: auto;
+                    }
                 }
             }   
         }
         
     }
-    .more-option {
-        position: absolute;
-        right: 0.6em;
-        top: 1.5em;
-        padding: 0;
-        line-height: unset;
-        cursor: pointer;
-        @include border-radius(0);
-
-        &:hover {
-            background-color: transparent;
-        }
-    }
+    
     .checklist-inner-wrapper {
        @include flex;
         flex-wrap: nowrap;
@@ -161,14 +160,7 @@
 }
 
 .roles-menu{
-    .MuiPopover-paper {
-        position: absolute;
-        max-width: 12em !important;
-        width: 100%;
-        top: 18.5em !important;
-        left: 10em !important;
-        box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2) !important;
-    
+    .MuiPopover-paper {    
         ul{
             padding:0;
             li {

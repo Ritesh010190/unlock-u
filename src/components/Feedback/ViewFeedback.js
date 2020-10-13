@@ -13,7 +13,7 @@ import {
 	Avatar,
 	Box,
 } from '@material-ui/core';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { getTime, getUserName } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -26,7 +26,9 @@ export default function ViewFeedback(props) {
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(true);
 	const [showCommentForm, setShowCommentForm] = useState(false);
-	const [feedbackDetailId, setFeedbackDetailId] = useState(props.feedbackDetailId > 0 ? parseInt(props.feedbackDetailId) : 0 );
+	const [feedbackDetailId, setFeedbackDetailId] = useState(
+		props.feedbackDetailId > 0 ? parseInt(props.feedbackDetailId) : 0
+	);
 	const [formData, setFormData] = useState({
 		message: '',
 		submit: false,
@@ -124,7 +126,7 @@ export default function ViewFeedback(props) {
 	return (
 		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
-				<Typography variant='h4'>Received/View Feedback</Typography>
+				<Typography variant='h4'>Received/Read Feedback</Typography>
 			</div>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
@@ -138,7 +140,7 @@ export default function ViewFeedback(props) {
 						{type === 'okr' || feedbackOnTypeId === 1 ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${keysDetail.length} Keys Result(s)`} <RightToggleArrow />
+									{`${keysDetail.length} Keys Result(s)`} <RightArrowIcon />
 								</Button>
 								<Collapse in={checked}>
 									<List>
@@ -180,7 +182,7 @@ export default function ViewFeedback(props) {
 									>
 										<Box display='flex' justifyContent='space-between'>
 											<Typography variant='body2'>
-											Given By: {feedback.firstName} {feedback.lastName} 
+												Given By: {feedback.firstName} {feedback.lastName}
 											</Typography>
 											<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
 										</Box>

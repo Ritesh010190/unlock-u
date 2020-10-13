@@ -1,108 +1,125 @@
-@import "../styles/base.scss";
+@import '../styles/base.scss';
 
 .primary-search-field {
-    z-index: 1;
-    width: calc(100% - 95px);
+	z-index: 1;
+	width: calc(100% - 95px);
 
-    .rbt-input-main {
-        padding: 0 2em 0 2.5em;
-        height: $headerHeight;
-        line-height: 1.5;
-        color: $color2;
-        width: 100%;
-        border: none;
-        background-color: transparent;
-        background-image: url(../images/search-icon.svg);
-        background-repeat: no-repeat;
-        background-position: 0.75em center;
-        @include transition
-
-        &.focus {
-            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
-        }
-    }
+	.rbt-input-main {
+		padding: 0 2em 0 2.5em;
+		height: $headerHeight;
+		line-height: 1.5;
+		color: $color2;
+		width: 100%;
+		border: none;
+		background-color: transparent;
+		background-image: url(../images/search-icon.svg);
+		background-repeat: no-repeat;
+		background-position: 0.75em center;
+		background-size: 15px;
+		@include transition;
+		// &.focus {
+		// 	box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+		// };
+	}
+	.rbt-input-hint{
+		display:none;
+	}
 }
-
+.rbt-input-hint{
+	display:none;
+}
 .rbt-menu {
-    background-color: $backgroundColor1;
-    box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
-    max-height: 330px !important;
-    border-radius: 0 0 6px 6px;
-    border-top: 1px solid $color2Light2;
-    padding: 0;
-    margin: 0;
-    z-index: 1;    
-    a {
-        color: $color2;
-        display: block;
-        height: auto;
-        overflow: unset;
+	background-color: $backgroundColor1;
+	box-shadow: 0px 25px 30px rgba(0, 0, 0, 0.1);
+	max-height: 330px !important;
+	border-radius: 0 0 6px 6px;
+	border-top: 1px solid $color2Light2;
+	padding: 0;
+	margin: 0;
+	z-index: 1;
+	width: 30em !important;
+	a {
+		color: $color2;
+		display: block;
+		height: auto;
+		overflow: unset;
 
-        &:first-child {
-            padding-top: 1em;
-        }
-        &.disabled {
-            text-align: center;
-            height: 100%;
-            padding-bottom: 1em;
-        }
+		// &:first-child {
+		// 	padding-top: 1em;
+		// }
+		&.disabled {
+			text-align: center;
+			height: 100%;
+			padding-bottom: 1em;
+			padding-top: 1em;
 
-        .search-no-record {
-            height: 100%;
-            padding-top: 1.5em;
-            padding-bottom: 1em;
+		}
 
-            img {
-                margin-top: 2em;
-            }
-        }
+		.search-no-record {
+			height: 100%;
+			padding-top: 1.5em;
+			padding-bottom: 1em;
 
-        .MuiTypography-body1 {
-            color: $color2;
-            font-weight: 300;
-        }
+			img {
+				margin-top: 2em;
+				width: 57%;
+			}
+		}
 
-        .search-result {
-            @include flex;
-            padding: 1em;
-            border-bottom: 1px solid $color2Light3;
+		.MuiTypography-body1 {
+			color: $color2;
+			font-weight: 300;
+		}
 
-            &:hover {
-                box-shadow: 1px 1px 10px rgba(107, 107, 107, 0.25);
-            }
+		.search-result {
+			@include flex;
+			padding: 1em;
+			border-bottom: 1px solid $color2Light3;
+			&:hover {
+				background: $color1Light1;
+			}
+			.search-user-img {
+				margin-right: 10px;
+			}
 
-            .search-user-img {
-                margin-right: 10px;
-            }
+			.search-user-info {
+				@include flex;
+				justify-content: space-between;
+				flex: 1;
+				align-items: center;
+				.MuiTypography-body1 {
+					color: $color3;
+					font-weight: 400;
+				}
+				.btn1 {
+					min-width: 7.25em;
+					font-size: 0.875em;
+					height: 2em;
+					line-height: 2em;
+					padding: 0 1em;
+				}
+				.search-action {
+					@include flex;
+					button {
+						margin-left: 0.5em;
+					}
+				}
+			}
+		}
+		&:last-child {
+			.search-result {
+				border-bottom: none;
+			}
+		}
 
-            .search-user-info {
-                .MuiTypography-body1 {
-                    color: $color3;
-                    font-weight: 400;
-                }
-                .btn1{
-                    min-width:6.5em;
-                    font-size: 0.875em;
-                    height: 2em;
-                    line-height: 2em;
-                    padding:0 1em;
-                }
-            }
-        }
-        &:last-child {
-            .search-result {
-                border-bottom: none;
-            }
-        }
-
-        &.rbt-menu-pagination-option {
-            padding-top: 1em;
-            color: $color1;
-            padding-bottom: 1em;
-        }
-    }
+		&.rbt-menu-pagination-option {
+			padding-top: 1em;
+			color: $color1;
+			padding-bottom: 1em;
+		}
+	}
 }
 
 .rbt-loader {
-    display: none !important;
+	display: none !important;
 }

@@ -4,231 +4,248 @@ $csspieheight: 64px;
 
 // Browser Prefixes
 @mixin transform($transforms) {
-  -webkit-transform: $transforms;
-  -moz-transform: $transforms;
-  -ms-transform: $transforms;
-  transform: $transforms;
+	-webkit-transform: $transforms;
+	-moz-transform: $transforms;
+	-ms-transform: $transforms;
+	transform: $transforms;
 }
 
 .my-progress {
-  .home-title {
-    font-weight: 300;
-    padding-bottom: 1.5em;
-  }
+	.home-title {
+		font-weight: 300;
+		padding-bottom: 1.5em;
+	}
 }
 
 .okr-progress-area {
-  @include flex;
-  align-items: center;
-  padding-bottom: 2em;
+	@include flex;
+	align-items: center;
+	padding-bottom: 2em;
 
-  .donut-chart-dashboard {
-    max-width: 17em;
-  }
+	.donut-chart-dashboard {
+		max-width: 15em;
+		min-width: 15em;
+	}
 
-  .okr-progress-filter {
-    @include flex;
-    flex-wrap: wrap;
-    margin-left: 3em;
-    width: 45em;
-    .clicked {
-      background: $backgroundColor1;
-      box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
-      @include border-radius(6px);
+	.okr-progress-filter {
+		@include flex;
+		justify-content: space-between;
+		margin-left: 3em;
+		width: calc(100% - 20em);
+		.clicked {
+			background: $backgroundColor1;
+			box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
+			@include border-radius(6px);
 
-      .pie-wrapper {
-        &:after {
-          background: $backgroundColor1;
-        }
-      }
-    }
-    .progress-card {
-      flex: 0 0 22em;
-      margin: 0.5em 0.5em 0.5em 0;
-      padding: 0.5em;
-      border-radius: 0.5em;
-      @include flex;
-      align-items: center;
-      @include transition;
+			.pie-wrapper {
+				&:after {
+					background: $backgroundColor1;
+				}
+			}
+		}
+		.progress-card {
+			width: 24%;
+			margin: 0;
+			padding: 1em;
+			border-radius: 0.5em;
+			@include flex;
+			@include transition;
+			flex-direction: column;
+			&:hover {
+				background: $backgroundColor1;
+				box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
+				@include border-radius(6px);
 
-      &:hover {
-        background: $backgroundColor1;
-        box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
-        @include border-radius(6px);
+				.pie-wrapper {
+					&:after {
+						background: $backgroundColor1;
+					}
+				}
+			}
 
-        .pie-wrapper {
-          &:after {
-            background: $backgroundColor1;
-          }
-        }
-      }
+			.pie-wrapper {
+				height: 64px;
+				width: 64px;
+				position: relative;
+				@include border-radius($csspieheight / 2);
+				margin-right: 0.5em;
+				@include transition;
 
-      .pie-wrapper {
-        height: 64px;
-        width: 64px;
-        position: relative;
-        @include border-radius($csspieheight / 2);
-        margin-right: 0.5em;
-        @include transition;
+				&:after {
+					width: 50px;
+					height: 50px;
+					position: absolute;
+					left: 50%;
+					top: 50%;
+					transform: translate(-50%, -50%);
+					background: $backgroundColor2;
+					border: 2px solid #dae0ea;
+					content: '';
+					border-radius: 100%;
+					z-index: 0;
+				}
+			}
 
-        &:after {
-          width: 50px;
-          height: 50px;
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          background: $backgroundColor2;
-          border: 2px solid #dae0ea;
-          content: '';
-          border-radius: 100%;
-          z-index: 0;
-        }
-      }
+			.progress-card-content {
+				@include flex;
+				align-items: center;
+				justify-content: space-between;
+				margin-bottom: 1.5em;
+				.progress-title{
+					width: calc(100% - 64px);
+				}
+			}
+			.okr-details {
+				@include flex;
 
-      .progress-card-content {
-        .okr-details {
-          @include flex;
+				h4 {
+					color: #292929;
+				}
 
-          h4 {
-            color: #292929;
-          }
+				p {
+					margin-right: 0.5em;
+					@include flex;
+					align-items: center;
+					flex: 1;
+					&:last-child{
+						margin-right:0;
+					}
+				}
 
-          p {
-            margin-right: 0.75em;
-            @include flex;
-            align-items: center;
-          }
-
-          span {
-            width: 1.75em;
-            height: 1.75em;
-            line-height: 1.75em;
-            border-radius: 100%;
-            background: #ffdff8;
-            color: #ff00c7;
-            font-size: $textSize2;
-            text-align: center;
-            margin-left: 0.5em;
-            display: inline-block;
-            font-weight: 500;
-          }
-        }
-      }
-    }
-  }
+				span {
+					width: 1.75em;
+					height: 1.75em;
+					line-height: 1.75em;
+					border-radius: 100%;
+					background: #ffdff8;
+					color: #ff00c7;
+					font-size: $textSize2;
+					text-align: center;
+					margin-left: 0.5em;
+					display: inline-block;
+					font-weight: 500;
+				}
+			}
+		}
+	}
 }
 
 .csspie {
-  position: absolute;
-  width: $csspieheight/2;
-  height: $csspieheight;
-  overflow: hidden;
-  transform-origin: left center;
-  z-index: 1;
+	position: absolute;
+	width: $csspieheight/2;
+	height: $csspieheight;
+	overflow: hidden;
+	transform-origin: left center;
+	z-index: 1;
 
-  //the visible part of the pie
-  &:before {
-    content: '';
-    position: absolute;
-    width: $csspieheight / 2;
-    height: $csspieheight;
-    left: -($csspieheight / 2);
-    border-radius: ($csspieheight / 2) 0 0 ($csspieheight / 2);
-    transform-origin: right center;
-  }
+	//the visible part of the pie
+	&:before {
+		content: '';
+		position: absolute;
+		width: $csspieheight / 2;
+		height: $csspieheight;
+		left: -($csspieheight / 2);
+		border-radius: ($csspieheight / 2) 0 0 ($csspieheight / 2);
+		transform-origin: right center;
+	}
 }
 
 //add color to pie pieces
 .notStarted {
-  .csspie:before,
-  .csspie:after {
-    background-color: $color2;
-  }
+	.csspie:before,
+	.csspie:after {
+		background-color: $color2;
+	}
 }
 
 .atRisk {
-  .csspie:before,
-  .csspie:after {
-    background-color: $backgroundColor6;
-  }
+	.csspie:before,
+	.csspie:after {
+		background-color: $backgroundColor6;
+	}
 }
 
 .lagging {
-  .csspie:before,
-  .csspie:after {
-    background-color: $backgroundColor7;
-  }
+	.csspie:before,
+	.csspie:after {
+		background-color: $backgroundColor7;
+	}
 }
 
 .onTrack {
-  .csspie:before,
-  .csspie:after {
-    background-color: $backgroundColor8;
-  }
+	.csspie:before,
+	.csspie:after {
+		background-color: $backgroundColor8;
+	}
 }
 
 //rotate the amount of the pie that's showing
 @for $i from 1 through 99 {
-  .csspie[data-value='#{$i}']:before {
-    @include transform(rotate(#{$i * 3.6}deg));
-    transition: All 1s ease;
-  }
+	.csspie[data-value='#{$i}']:before {
+		@include transform(rotate(#{$i * 3.6}deg));
+		transition: All 1s ease;
+	}
 }
 
 @for $i from 50 through 100 {
-  .csspie[data-value='#{$i}'] {
-    width: $csspieheight;
-    height: $csspieheight;
-    transform-origin: center;
+	.csspie[data-value='#{$i}'] {
+		width: $csspieheight;
+		height: $csspieheight;
+		transform-origin: center;
 
-    &:before {
-      left: 0px;
-    }
+		&:before {
+			left: 0px;
+		}
 
-    //big pieces (>50%) need a second semicircle pointed in the opposite direction to hide the first part behind
-    &:after {
-      content: '';
-      position: absolute;
-      width: $csspieheight / 2;
-      height: $csspieheight;
-      left: $csspieheight / 2;
-      border-radius: 0 ($csspieheight / 2) ($csspieheight / 2) 0;
-    }
-  }
+		//big pieces (>50%) need a second semicircle pointed in the opposite direction to hide the first part behind
+		&:after {
+			content: '';
+			position: absolute;
+			width: $csspieheight / 2;
+			height: $csspieheight;
+			left: $csspieheight / 2;
+			border-radius: 0 ($csspieheight / 2) ($csspieheight / 2) 0;
+		}
+	}
 }
 
 @for $i from 0 through 49 {
-  .csspie[data-value='#{$i}'] {
-    left: $csspieheight * 0.5;
-  }
+	.csspie[data-value='#{$i}'] {
+		left: $csspieheight * 0.5;
+	}
 }
 
 @keyframes glow {
-  0% {
-    box-shadow: 0px 0px 12px 0px rgba(255, 255, 255, 0.75);
-  }
+	0% {
+		box-shadow: 0px 0px 12px 0px rgba(255, 255, 255, 0.75);
+	}
 
-  50% {
-    box-shadow: 0px 0px 18px 0px rgba(255, 255, 255, 0.75);
-  }
+	50% {
+		box-shadow: 0px 0px 18px 0px rgba(255, 255, 255, 0.75);
+	}
 
-  75% {
-    box-shadow: 0px 0px 16px 0px rgba(255, 255, 255, 0.75);
-  }
+	75% {
+		box-shadow: 0px 0px 16px 0px rgba(255, 255, 255, 0.75);
+	}
 
-  100% {
-    box-shadow: 0px 0px 14px 0px rgba(255, 255, 255, 0.75);
-  }
+	100% {
+		box-shadow: 0px 0px 14px 0px rgba(255, 255, 255, 0.75);
+	}
 }
 
 .dashboard-my-goals {
-  .my-gaol-title {
-    @include flex;
-    align-items: center;
-    padding-bottom:1em;
-    .home-title {
-      margin-right: 0.5em;
-    }
-  }
+	.my-gaol-title {
+		@include flex;
+		align-items: center;
+		padding-bottom: 1em;
+		.home-title {
+			margin-right: 0.5em;
+		}
+	}
+}
+.unlock-me-wrapper {
+	.okr-listing-head {
+		margin-right: 0;
+		margin-bottom:0.5em;
+	}
 }

@@ -149,7 +149,7 @@ const GlobalSearch = (props) => {
 			if (props.module === 'myGoal') {
 				try {
 					ref.current.blur();
-				} catch (e) {}
+				} catch (err) {}
 				ref.current.clear();
 				setInitial({
 					isLoading: false,
@@ -159,7 +159,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} else if (props.module === 'alignObjective') {
+		} else if (props.module === 'alignObjective' || props.module == 'organization') {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 		} else {
@@ -172,13 +172,13 @@ const GlobalSearch = (props) => {
 					page: 1,
 					selected: [],
 				});
-			} catch (e) {}
+			} catch (err) {}
 		}
 	};
 
 	const handleClickAway = (e) => {
 		try {
-			if (props.module !== 'feedback' || props.module === 'myGoal' || initial.selected.length === 0) {
+			if ((props.module !== 'feedback' && props.module !== 'organization') || props.module === 'myGoal' || initial.selected.length === 0) {
 				ref.current.blur();
 				ref.current.clear();
 				setInitial({
@@ -189,10 +189,13 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} catch (e) {}
+		} catch (err) {}
 	};
 
 	const changeRoute = (e, type, option) => {
+		if(module !== 'global') {
+			return false;
+		}
 		e.preventDefault();
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
@@ -205,7 +208,7 @@ const GlobalSearch = (props) => {
 				page: 1,
 				selected: [],
 			});
-		} catch (e) {}
+		} catch (err) {}
 		if (type === 1) {
 			props.resetAlignment();
 			history.push(ALIGNMENT_MAP);
@@ -246,7 +249,7 @@ const GlobalSearch = (props) => {
 						}
 						return (
 							<Fragment>
-								<div className='search-result'>
+								<div className='search-result' onClick={(e) => changeRoute(e, 2, option)}>
 									<div className='search-user-img'>
 										{option.imagePath ? <Avatar src={option.imagePath} /> : <Avatar>{getUserName(option)}</Avatar>}
 									</div>
@@ -259,11 +262,12 @@ const GlobalSearch = (props) => {
 												{option.designation}
 											</Typography>
 										</div>
+										
 										{module === 'global' && (
 											<div className='search-action'>
 												{' '}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
-													{'Alignment'}
+													{'Goals Map'}
 												</Button>{' '}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
 													{'Goals'}

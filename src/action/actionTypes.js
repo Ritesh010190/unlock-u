@@ -30,6 +30,10 @@ export const SIGIN_PENDING = 'SIGIN_PENDING';
 export const SIGIN_SUCCESS = 'SIGIN_SUCCESS';
 export const SIGIN_FAILED = 'SIGIN_FAILED';
 
+export const SSO_LOGIN_PENDING = 'SSO_LOGIN_PENDING';
+export const SSO_LOGIN_SUCCESS = 'SSO_LOGIN_SUCCESS';
+export const SSO_LOGIN_FAILED = 'SSO_LOGIN_FAILED';
+
 export const FORGOT_PASSWORD_PENDING = 'FORGOT_PASSWORD_PENDING';
 export const FORGOT_PASSWORD_SUCCESS = 'FORGOT_PASSWORD_SUCCESS';
 export const FORGOT_PASSWORD_FAILED = 'FORGOT_PASSWORD_FAILED';
@@ -114,6 +118,8 @@ export const FETCH_ORG_FAILED = 'FETCH_ORG_FAILED';
 export const ADD_ORG_PENDING = 'ADD_ORG_PENDING';
 export const ADD_ORG_SUCCESS = 'ADD_ORG_SUCCESS';
 export const ADD_ORG_FAILED = 'ADD_ORG_FAILED';
+export const CALL_API = 'CALL_API';
+
 /**========================== Organization END ================================**/
 
 /**========================== Roles ====================================**/
@@ -156,6 +162,7 @@ export const EDIT_USERS_FAILED = 'EDIT_USERS_FAILED';
 export const FETCH_PEOPLE_PENDING = 'FETCH_PEOPLE_PENDING';
 export const FETCH_PEOPLE_SUCCESS = 'FETCH_PEOPLE_SUCCESS';
 export const FETCH_PEOPLE_FAILED = 'FETCH_PEOPLE_FAILED';
+export const RESET_PEOPLE_DATA = 'RESET_PEOPLE_DATA';
 /** ====================================================================== */
 
 /** ==================== ALIGN ================================== */

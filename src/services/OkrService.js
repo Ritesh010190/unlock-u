@@ -12,8 +12,10 @@ import {
 	ALIGNMENT_LIST,
 	ALIGNMENT_DETAIL_LIST,
 	ALIGNMENT_PARENT_DETAIL,
-	ALIGN_STATUS,
+	ALIGN_STATUS, DOWNLOAD_GOAL_PDF,
+	QUARTER_REPORT, STATUS_REPORT, PROGRESS_REPORT
 } from '../config/api-url';
+import { get } from 'lodash';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
 export const getEmployeeViewGoalsApi = (data) => getRequest(`${EMPLOYEE_VIEW}?${data}`, data);
@@ -34,3 +36,8 @@ export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data
 export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`, data);
 export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST}?${data}`, data);
 export const getAllParentByObjective = (data) => getRequest(`${ALIGNMENT_PARENT_DETAIL}?${data}`, data);
+export const downloadPdfAPI= (data) => postRequest(`${DOWNLOAD_GOAL_PDF}?${data}`, data);
+
+export const fetchQuarterReportAPI = (data) => getRequest(`${QUARTER_REPORT}?${data}`, data);
+export const fetchStatusReportAPI = (data) => getRequest(`${STATUS_REPORT}?${data}`, data);
+export const fetchProgressReportAPI = (data) => getRequest(`${PROGRESS_REPORT}?${data}`, data);

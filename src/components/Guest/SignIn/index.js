@@ -1,20 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import '../../../styles/login.scss';
 import './style.scss';
-import {
-	Typography,
-	FormControl,
-	Input,
-	InputAdornment,
-	IconButton,
-	Button,
-	FormHelperText,
-} from '@material-ui/core';
+import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
-import UserIcon from '../../../images/user-icon2.svg';
-import VisibilityOff from '../../../images/hide-password-icon.svg';
-import Visibility from '../../../images/visible-password.svg';
+import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getQuarterStartEnd } from '../../../config/utils';
@@ -59,8 +49,7 @@ export default function Login(props) {
 				isPasswordValid: psdValid,
 				formValid: value.trim() && formData.password.trim() && emlValid && psdValid,
 			});
-		} 
-		else if ((prop = 'password')) {
+		} else if ((prop = 'password')) {
 			let emlValid = formData.userName.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i) ? true : false;
 			let psdValid = value.length > 0 ? true : false;
 			setFormData({
@@ -130,7 +119,6 @@ export default function Login(props) {
 
 	return (
 		<section className='sign-in-area'>
-
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
@@ -141,7 +129,7 @@ export default function Login(props) {
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>Welcome</Typography>
-						<Typography>Praesent odio orci morbi massa</Typography>
+						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
 							<FormControl>
 								<Input
@@ -150,18 +138,16 @@ export default function Login(props) {
 									onChange={handleChange('userName')}
 									endAdornment={
 										<InputAdornment position='end'>
-											<img src={UserIcon} alt='' />
+											<ProfileIcon />
 										</InputAdornment>
 									}
 								/>
 								{isFormSubmit && !formData.userName && <FormHelperText>{`Email is required`}</FormHelperText>}
-								{isFormSubmit && formData.userName && !formData.isEmailValid && <FormHelperText>{`Email is not valid`}</FormHelperText>}
+								{isFormSubmit && formData.userName && !formData.isEmailValid && (
+									<FormHelperText>{`Email is not valid`}</FormHelperText>
+								)}
 							</FormControl>
-							<FormControl
-								variant='outlined'
-								style={{ width: '100%' }}
-								className='pass-txtbox'
-							>
+							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
@@ -173,13 +159,15 @@ export default function Login(props) {
 												onClick={handleClickShowPassword}
 												onMouseDown={handleMouseDownPassword}
 											>
-												{formData.showPassword ? <img src={Visibility} alt='' /> : <img src={VisibilityOff} alt='' />}
+												{formData.showPassword ? <Visibility /> : <VisibilityOff />}
 											</IconButton>
 										</InputAdornment>
 									}
 								/>
 								{isFormSubmit && !formData.password && <FormHelperText>{`Password is required`}</FormHelperText>}
-								{isFormSubmit && formData.password && !formData.isPasswordValid && <FormHelperText>{`Password is not valid`}</FormHelperText>}
+								{isFormSubmit && formData.password && !formData.isPasswordValid && (
+									<FormHelperText>{`Password is not valid`}</FormHelperText>
+								)}
 							</FormControl>
 
 							<Button type='submit' className='btn1 login-btn'>
@@ -190,8 +178,7 @@ export default function Login(props) {
 							<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
 						</div>
 						<div className='footer-content'>
-							&copy; {currentYear} Infopro Learning, Inc. All rights reserved. 
-							<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}>Privacy Policy</Link>
+							&copy; {currentYear} Infopro Learning, Inc. All rights reserved.<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> Privacy Policy</Link>
 						</div>
 					</div>
 				</div>

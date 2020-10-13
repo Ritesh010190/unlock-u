@@ -12,7 +12,8 @@ import {
 	Button,
 	Link,
 } from '@material-ui/core';
-import { FilterIcon, CancelIcon } from '../../config/svg/MyGoalSvg';
+import { CancelIcon } from '../../config/svg/Action';
+import { FilterIcon } from '../../config/svg/CommonSvg';
 
 export default function OkrFilter(props) {
 	const [openFilter, setOpenFilter] = useState(false);

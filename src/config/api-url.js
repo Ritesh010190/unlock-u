@@ -12,8 +12,10 @@ export const READ_ALERTS = `${NOTIFICATION_BASE_V2_URL}/ReadAlerts`;
 
 /** ------UserManagement------- */
 export const SIGN_IN = `${UserManagement}/User/Login`;
+export const SSO_LOGIN = `${UserManagement}/PassportSso/SsoAuthentication`;
 export const FORGOT_PASSWORD = `${UserManagement}/User/SendResetPasswordMail`;
 export const RESET_PASSWORD = `${UserManagement}/User/ResetPassword`;
+export const RESET_PASSWORD_MAIL = `${UserManagement}/User/ReSendResetPasswordMail`;
 export const OKR_STATUS = `${UserManagement}/Master/GetAllOkrFilters`;
 export const MASTER_DATA = `${UserManagement}/Master/GetAllMaster`;
 export const LIST_USER = `${UserManagement}/User/MultiSearchUserList`;
@@ -63,6 +65,10 @@ export const CONTRIBUTORS = `${OkrManagement}/MyGoals/Contributors`;
 export const UPDATE_KR_PROGRESS = `${OkrManagement}/MyGoals/keyScore`;
 export const UNLOCK_REQUEST = `${OkrManagement}/MyGoals/AskUnLock`;
 export const ALIGN_STATUS = `${OkrManagement}/MyGoals/AlignStatus`;
+export const DOWNLOAD_GOAL_PDF = `${OkrManagement}/MyGoals/DownloadPdf`;
+export const QUARTER_REPORT = `${OkrManagement}/Report/QuarterReport`;
+export const STATUS_REPORT = `${OkrManagement}/Report/StatusReport`;
+export const PROGRESS_REPORT = `${OkrManagement}/Report/ProgressReport`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;

@@ -18,17 +18,18 @@ import {
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
-import { CancelIcon } from '../../../config/svg/MyGoalSvg';
+import { CancelIcon } from '../../../config/svg/Action';
 import AlertDialog from '../../Common/Dialog';
 import { getMonthFirstDate } from '../../../config/utils';
+import Tree from '../../ChartD3/Tree';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization } = props;
+	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization, open } = props;
 	const defaultValue = {
 		organisationName: '',
 		organisationLeader: 0,
@@ -108,19 +109,15 @@ export default function CreateOrganization(props) {
 
 	const checkForUpdate = () => {
 		const { organisationName, organisationLeader, cycleDurationId, isPrivate, leaderName, logoName } = updateData;
-		if (organisationName !== orgData.organisationName) {
-			return false;
-		} else if (organisationLeader !== orgData.organisationLeader) {
-			return false;
-		} else if (logoName !== orgData.logoName) {
-			return false;
-		} else if (leaderName !== orgData.leaderName) {
-			return false;
-		} else if (isPrivate !== orgData.isPrivate) {
-			return false;
-		} else if (cycleDurationId !== orgData.cycleDuration) {
-			return false;
-		} else if (isUpdate) {
+		if (
+			organisationName !== orgData.organisationName ||
+			organisationLeader !== orgData.organisationLeader ||
+			logoName !== orgData.logoName ||
+			leaderName !== orgData.leaderName ||
+			isPrivate !== orgData.isPrivate ||
+			cycleDurationId !== orgData.cycleDuration ||
+			isUpdate
+		) {
 			return false;
 		}
 
@@ -136,7 +133,7 @@ export default function CreateOrganization(props) {
 					try {
 						const logoDetails = await uploadLogoHandler();
 						data.imagePath = logoDetails;
-					} catch (e) {
+					} catch (err) {
 						enqueueSnackbar(`Error while uploading logo `, { variant: 'error', autoHideDuration: 5000 });
 					}
 				}
@@ -163,9 +160,9 @@ export default function CreateOrganization(props) {
 				}
 
 				if (resp.status === 200) {
+					Tree.updateData(props);
 					setLoader(false);
 					let message = 'Organization added successfully';
-
 					if (resp.data.status === 400) {
 						const responseAPI = resp.data.messageList;
 						const keys = Object.keys(responseAPI);
@@ -189,7 +186,8 @@ export default function CreateOrganization(props) {
 						autoHideDuration: 5000,
 					});
 				}
-			} catch (e) {
+			} catch (err) {
+				console.log(err);
 				setLoader(false);
 
 				enqueueSnackbar('Some error occurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
@@ -275,7 +273,13 @@ export default function CreateOrganization(props) {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer edit-org-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer edit-org-drawer'
+				anchor='right'
+				open={open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -310,7 +314,7 @@ export default function CreateOrganization(props) {
 										<GlobalSearch
 											onSelectedUser={onSelectedUser}
 											{...props}
-											module='feedback'
+											module='organization'
 											defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
 										/>
 									</FormControl>
@@ -349,7 +353,7 @@ export default function CreateOrganization(props) {
 										</FormControl>
 									)}
 									<div className='due-date'>
-										<FormLabel required>When does the cycle start?</FormLabel>
+										<FormLabel required>When does the current cycle start?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar
@@ -363,9 +367,9 @@ export default function CreateOrganization(props) {
 												}}
 												minDate={createType !== 'editOrg' ? getMonthFirstDate() : null}
 												value={orgData.cycleStartDate}
-												onChange={(e) => handleDateChange(e, 'cycleStartDate')}
+												onChange={(e) => handleDateChange(e)}
 												inputProps={{ readOnly: true }}
-												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
+												disabled={createType === 'editOrg'}//&& currentItem && currentItem.parentId !== 0
 											/>
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (

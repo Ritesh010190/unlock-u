@@ -4,7 +4,7 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
-import { DeleteIconWhite } from '../../config/svg/UserSvg';
+import { DeleteIcon } from '../../config/svg/CommonSvg';
 import AlertDialog from '../Common/Dialog';
 
 export const ImageEditor = (props) => {
@@ -16,6 +16,7 @@ export const ImageEditor = (props) => {
 	const [straightenValue, setStraightenValue] = useState(0);
 	const [imageName, setImageName] = useState('');
 	const [isImageUpload, setIsImageUpload] = useState(true);
+	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef();
 	const { enqueueSnackbar } = useSnackbar();
 
@@ -29,7 +30,7 @@ export const ImageEditor = (props) => {
 				const fSize = file.size;
 				const fileSize = Math.round(fSize / 1000);
 				if (fileSize > 5000) {
-					enqueueSnackbar('Image size exceeds 5MB', { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar('Picture size should be less than 5MB', { variant: 'error', autoHideDuration: 5000 });
 					event.target.value = '';
 				} else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
 					enqueueSnackbar(`Invalid file type. It should be ${allowedExtensions.toString()}`, {
@@ -46,8 +47,8 @@ export const ImageEditor = (props) => {
 			} else {
 				event.target.value = '';
 			}
-		} catch (error) {
-			console.log(error);
+		} catch (err) {
+			console.log(err);
 		}
 	};
 	const handleSliderChange = (event, newValue) => {
@@ -71,14 +72,16 @@ export const ImageEditor = (props) => {
 		return new Blob([ia], { type: mimeString });
 	};
 	const onClickSave = () => {
+		setUploadingPic(true);
 		try {
 			if (avatarEditorRef && avatarEditorRef.current) {
 				const imageBase64 = avatarEditorRef.current.getImage().toDataURL();
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file);
 			}
-		} catch (error) {
-			console.log(error);
+		} catch (err) {
+			setUploadingPic(false);
+			console.log(err);
 		}
 	};
 	const updateImage = async (file) => {
@@ -88,6 +91,7 @@ export const ImageEditor = (props) => {
 
 		const resp = await props.updateProfilePic(formData);
 		if (resp.data.status === 200) {
+			setUploadingPic(false);
 			props.setFormDataUpdated(false);
 			props.getProfile('').then((response) => {
 				if (response && response.data && response.data.entity) {
@@ -103,6 +107,7 @@ export const ImageEditor = (props) => {
 			});
 			enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
 		} else {
+			setUploadingPic(false);
 			const responseAPI = resp.data.messageList;
 			const keys = Object.keys(responseAPI);
 			const messages = keys.map((item) => responseAPI[item]);
@@ -126,7 +131,7 @@ export const ImageEditor = (props) => {
 						showImageEditor({}, false);
 					}
 				})
-				.catch(() => { });
+				.catch(() => {});
 		} else {
 			setImage(imagePath);
 			setIsImageUpload(true);
@@ -144,8 +149,8 @@ export const ImageEditor = (props) => {
 
 	return (
 		<Fragment>
-			<Box className="image-edit-area" style={{ backgroundColor: '#292929' }}>
-				<Box className="upload-action">
+			<Box className='image-edit-area' style={{ backgroundColor: '#292929' }}>
+				<Box className='upload-action'>
 					<div className='upload-button'>
 						<label htmlFor='file-input-for-editor' className='upload-image-label'>
 							Upload Photo
@@ -159,13 +164,13 @@ export const ImageEditor = (props) => {
 						/>
 					</div>
 					<Box>
-						<IconButton size='small' onClick={() => setModalOpen(true)}>
-							<DeleteIconWhite />
+						<IconButton size='small' className="deleteIcon" onClick={() => setModalOpen(true)}>
+							<DeleteIcon />
 						</IconButton>
 					</Box>
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='center'>
-					<Box className="profile-avatar">
+					<Box className='profile-avatar'>
 						<AvatarEditor
 							ref={avatarEditorRef}
 							image={image}
@@ -186,11 +191,13 @@ export const ImageEditor = (props) => {
 					<Box width={'100%'} p={2}>
 						<Typography>Zoom</Typography>
 						<Slider
+							step={0.1}
 							min={1}
-							max={20}
+							max={5}
 							value={typeof sliderValue === 'number' ? sliderValue : 1}
 							onChange={handleSliderChange}
 							aria-labelledby='input-slider'
+							
 						/>
 					</Box>
 					<Box width={'100%'} p={2}>
@@ -204,15 +211,15 @@ export const ImageEditor = (props) => {
 						/>
 					</Box>
 					<Box>
-						<IconButton className="reset-btn" size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
+						<IconButton className='reset-btn' size='small' onClick={onRefreshIconClick} style={{ marginTop: 10 }}>
 							<RefreshIcon />
 						</IconButton>
 					</Box>
 				</Box>
 			</Box>
-			<Box className="image-edit-action">
+			<Box className='image-edit-action'>
 				<div className='okr-form-action'>
-					<Button className='submitBtn btn1' color='primary' onClick={onClickSave}>
+					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
 						{'Save & Exit'}
 					</Button>
 					<Button className='cancel-btn btn2' color='primary' onClick={props.handleDrawerConfirmation}>

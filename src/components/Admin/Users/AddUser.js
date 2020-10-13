@@ -13,12 +13,13 @@ import {
 	Link,
 	Select,
 	MenuItem,
+	FormHelperText,
 } from '@material-ui/core';
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
-import { UploadIcon } from '../../../config/svg/UserSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import { UploadIcon } from '../../../config/svg/Action';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 
@@ -33,6 +34,7 @@ export const AddUser = (props) => {
 		roleList,
 		openDrawer,
 		designationList,
+		open,
 	} = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -82,13 +84,14 @@ export const AddUser = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.firstName === '') {
-			return false;
-		} else if (formData.lastName === '') {
-			return false;
-		} else if (formData.emailId === '' || !isValidEmail(formData.emailId)) {
-			return false;
-		} else if (formData.organizationId === 0) {
+		if (
+			formData.firstName === '' ||
+			formData.lastName === '' ||
+			formData.emailId === '' ||
+			!isValidEmail(formData.emailId) ||
+			formData.organizationId === 0 ||
+			formData.designation === ''
+		) {
 			return false;
 		}
 
@@ -164,21 +167,16 @@ export const AddUser = (props) => {
 
 	const checkForUpdate = () => {
 		const { firstName, lastName, employeeCode, emailId, designation, roleId, organizationId, reportingTo } = staticData;
-		if (firstName !== formData.firstName) {
-			return false;
-		} else if (lastName !== formData.lastName) {
-			return false;
-		} else if (employeeCode !== formData.employeeCode) {
-			return false;
-		} else if (designation !== formData.designation) {
-			return false;
-		} else if (roleId !== formData.roleId) {
-			return false;
-		} else if (emailId !== formData.emailId) {
-			return false;
-		} else if (organizationId !== formData.organizationId) {
-			return false;
-		} else if (reportingTo !== formData.reportingTo) {
+		if (
+			firstName !== formData.firstName ||
+			lastName !== formData.lastName ||
+			employeeCode !== formData.employeeCode ||
+			designation !== formData.designation ||
+			roleId !== formData.roleId ||
+			emailId !== formData.emailId ||
+			organizationId !== formData.organizationId ||
+			reportingTo !== formData.reportingTo
+		) {
 			return false;
 		}
 
@@ -187,7 +185,13 @@ export const AddUser = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -286,16 +290,19 @@ export const AddUser = (props) => {
 												freeSolo
 												className='users-fields-col2 designation'
 												disableClearable
-												options={designationList.map((option) => option)}
-												onChange={(event, newValue) => {
+												options={designationList && designationList.map((option) => option)}
+												onChange={(newValue) => {
 													setFormData({ ...formData, designation: newValue });
 												}}
 												renderInput={(params) => (
 													<TextField
 														{...params}
+														required
 														label='Designation'
 														onChange={(e) => handleChange(e, 'designation')}
 														value={formData.designation}
+														error={isFormSubmit && formData.designation === ''}
+														helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
 													/>
 												)}
 											/>
@@ -322,26 +329,27 @@ export const AddUser = (props) => {
 														getContentAnchorEl: null,
 													}}
 												>
-													{roleList.map((role) => (
-														<MenuItem key={`role${role.roleId}`} value={role.roleId}>
-															{role.roleName}
-														</MenuItem>
-													))}
+													{roleList &&
+														roleList.map((role) => (
+															<MenuItem key={`role${role.roleId}`} value={role.roleId}>
+																{role.roleName}
+															</MenuItem>
+														))}
 												</Select>
 											</FormControl>
 										</div>
 
 										<div className='users-fields'>
 											<FormControl className='org-select' style={{ width: '100%' }}>
-												<InputLabel id='org-select-label'>Organization</InputLabel>
+												<InputLabel id='org-select-label' required>
+													Organization
+												</InputLabel>
 												<Select
 													required
 													labelId='org-select-label'
 													id='org-select'
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
-													error={isFormSubmit && formData.organizationId === 0}
-													helperText={isFormSubmit && formData.organizationId === 0 ? 'Please enter organization' : ''}
 													MenuProps={{
 														anchorOrigin: {
 															vertical: 'bottom',
@@ -355,10 +363,15 @@ export const AddUser = (props) => {
 														getContentAnchorEl: null,
 													}}
 												>
-													{organizationList.map((org) => (
-														<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
-													))}
+													{organizationList &&
+														organizationList.length > 0 &&
+														organizationList.map((org) => (
+															<MenuItem value={org.organisationId}>{org.organisationName}</MenuItem>
+														))}
 												</Select>
+												{isFormSubmit && formData.organizationId === 0 && (
+													<FormHelperText>Please select organization</FormHelperText>
+												)}
 											</FormControl>
 										</div>
 										<div className='users-fields'>

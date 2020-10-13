@@ -17,8 +17,7 @@ import {
 	Collapse,
 	Tooltip,
 } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrProgress from './OkrProgress';
 import Contributors from './Contributors';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -43,6 +42,7 @@ export const ImportObjective = (props) => {
 		updateExpandOption,
 		setGoalList,
 		findAllCheckedValues,
+		open,
 	} = props;
 	const [okrLink, setOkrLink] = useState('importObjective');
 	const { employeeId, organisationId } = JSON.parse(getLocalStorageItem('userDetail'));
@@ -50,13 +50,20 @@ export const ImportObjective = (props) => {
 	const [importCycle, setImportCycle] = useState([]);
 	const [active, setActive] = useState(0);
 	const [loader, setLoader] = useState(false);
-
+	const [selectedPrevData, setSelectedPrevData] = useState({ organizationCycleId: 0, cycleYear: 0 });
+	const currentCycleId = getLocalStorageItem('currentCycleId');
 	const getPreviousCycle = useCallback(() => {
 		const data = `organisationId=${organisationId}&currentCycleId=${cycleId}&cycleYear=${selectedYear}`;
 		getPreviousCycleDetails(data).then((response) => {
 			if (response.status === 200) {
 				setImportCycle(response.data.entityList);
-				getPreviousYearData(response.data.entityList[0]);
+				if (response.data.entityList[0]) {
+					getPreviousYearData(response.data.entityList[0]);
+					setSelectedPrevData({
+						organizationCycleId: response.data.entityList[0].organizationCycleId,
+						cycleYear: response.data.entityList[0].cycleYear,
+					});
+				}
 			}
 		});
 	}, []);
@@ -71,7 +78,9 @@ export const ImportObjective = (props) => {
 			setLoader(false);
 			if (listAlignOkrResult) {
 				const goalListUpdated = updateExpandOption(false);
-				setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(goalListUpdated));
+				if (importCycle && importCycle[active] && importCycle[active].organizationCycleId ) {
+					setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(goalListUpdated));
+				}
 				setGoalList(goalListUpdated);
 			}
 		}
@@ -82,6 +91,7 @@ export const ImportObjective = (props) => {
 		e.preventDefault();
 		setGoalList([]);
 		setActive(index);
+		setSelectedPrevData({ organizationCycleId: item.organizationCycleId, cycleYear: item.cycleYear });
 		if (getLocalStorageItem(item.organizationCycleId)) {
 			const filterPrevious = JSON.parse(getLocalStorageItem(item.organizationCycleId));
 			if (filterPrevious.length > 0) {
@@ -97,7 +107,7 @@ export const ImportObjective = (props) => {
 	};
 
 	const getPreviousYearData = ({ organizationCycleId, cycleYear }) => {
-		const data = `empId=${employeeId}&cycle=${organizationCycleId}&year=${cycleYear}`;
+		const data = `empId=${employeeId}&cycle=${organizationCycleId}&year=${cycleYear}&&currentCycleId=${currentCycleId}`;
 		props.getAlignObjective(data);
 	};
 
@@ -108,9 +118,9 @@ export const ImportObjective = (props) => {
 
 	const getAlignObjective = (e, type, id, objective) => {
 		const { target } = e;
-		const isCheck = target.checked && target.checked ? true : false;
+		const isCheck = target.checked ? true : false;
 		const updatedList = alignToObjective(e, type, id, objective, isCheck);
-		setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
+		if (importCycle[active]) setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(updatedList));
 		setGoalList([...updatedList]);
 	};
 
@@ -132,7 +142,7 @@ export const ImportObjective = (props) => {
 			importCycle.forEach((item) => {
 				removeLocalStorageItem(item.organizationCycleId);
 			});
-		} catch (e) {}
+		} catch (err) {}
 		// getPreviousCycle();
 	};
 
@@ -153,6 +163,10 @@ export const ImportObjective = (props) => {
 			if (checkSaveType === 2) {
 				resetData();
 				handleDrawerClose('', addGoalsStatus);
+			}
+
+			if (addGoalsStatus === 'success') {
+				getPreviousYearData(selectedPrevData);
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -179,13 +193,19 @@ export const ImportObjective = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Import Previous Objectives'}</Typography>
+						<Typography variant='h4'>{'Import a Goal From Previous Cycle'}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -195,9 +215,9 @@ export const ImportObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
-							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
+							<MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Align to Someones Goal'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
@@ -260,7 +280,7 @@ export const ImportObjective = (props) => {
 																					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																					onClick={(e) => handleChange(e, okr)}
 																				>
-																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 																				</Button>
 																				<Typography variant='body2'>
 																					{getMonthDate(okr.dueDate)}, Session: {okr.dueCycle}
@@ -337,7 +357,6 @@ export const ImportObjective = (props) => {
 										</div>
 									) : listAlignOkrSuccess && goalList.length === 0 ? (
 										<Fragment>
-											<LoadSkeleton />
 											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}

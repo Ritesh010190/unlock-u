@@ -6,7 +6,7 @@ import OrganizationChart from './OrganizationChart';
 import { toTree, find } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
-import { OrgnizationImage } from '../../../config/svg/OrganizationSvg';
+import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 
 export default function OrganizationList(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -95,7 +95,7 @@ export default function OrganizationList(props) {
 				} else {
 					enqueueSnackbar(`Problem while deleting Organization`, { variant: 'error', autoHideDuration: 5000 });
 				}
-			} catch (e) {
+			} catch (err) {
 				enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
 			}
 		}

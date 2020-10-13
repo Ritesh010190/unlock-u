@@ -15,11 +15,11 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import AssignUser from './AssignUser';
 
 export const EditRole = (props) => {
-	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus } = props;
+	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus, open } = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
@@ -168,22 +168,16 @@ export const EditRole = (props) => {
 
 	const checkForUpdate = () => {
 		const { roleName, roleDescription, status, assignUsers, selectedUser } = roleData;
-		if (roleName !== formData.roleName) {
-			return false;
-		} else if (roleDescription !== formData.roleDescription) {
-			return false;
-		} else if (status !== formData.status) {
-			return false;
-		} else if (
-			assignUsers &&
-			formData.assignUsers &&
-			(assignUsers.length > formData.assignUsers.length || assignUsers.length < formData.assignUsers.length)
-		) {
-			return false;
-		} else if (
-			selectedUser &&
-			formData.selectedUser &&
-			(selectedUser.length > formData.selectedUser.length || selectedUser.length < formData.selectedUser.length)
+		if (
+			roleName !== formData.roleName ||
+			roleDescription !== formData.roleDescription ||
+			status !== formData.status ||
+			(assignUsers &&
+				formData.assignUsers &&
+				(assignUsers.length > formData.assignUsers.length || assignUsers.length < formData.assignUsers.length)) ||
+			(selectedUser &&
+				formData.selectedUser &&
+				(selectedUser.length > formData.selectedUser.length || selectedUser.length < formData.selectedUser.length))
 		) {
 			return false;
 		}
@@ -193,7 +187,13 @@ export const EditRole = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>

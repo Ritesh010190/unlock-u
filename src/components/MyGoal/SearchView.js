@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { Avatar, Typography, Link, List, ListItem, Modal, Backdrop, Fade } from '@material-ui/core';
-import { BackArrow } from '../../config/svg/MyGoalSvg';
+import { BackArrow } from '../../config/svg/GlobalSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
 
@@ -52,7 +52,6 @@ export default function SearchView(props) {
 								<List>
 									<ListItem>{listOkrResult.designation}</ListItem>
 									<ListItem>{listOkrResult.department}</ListItem>
-									<ListItem>{listOkrResult.team}</ListItem>
 								</List>
 							</div>
 							<List className='view-profiles-okrs'>

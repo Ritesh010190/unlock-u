@@ -4,9 +4,10 @@ import Select from 'react-select';
 import { Button, FormControl, Drawer, IconButton, Typography, TextField, InputLabel } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
-import { RightArrowIcon } from '../../../config/svg/NotificationSvg';
+import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
+import Tree from '../../ChartD3/Tree';
 
 const customStyles = {
 	option: (provided, state) => ({
@@ -42,14 +43,23 @@ const customStyles = {
 };
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { currentItem, closeSlider, header, addChild, createType, getOrganization, changeUsersOrganization } = props;
+	const {
+		currentItem,
+		closeSlider,
+		header,
+		addChild,
+		createType,
+		getOrganization,
+		changeUsersOrganization,
+		open,
+	} = props;
 	const defaultValue = {
 		childOrganisationId: 0,
-		parentOrganisationId: currentItem.organisationId,
-		organisationName: currentItem.organisationName,
+		parentOrganisationId: currentItem && currentItem.organisationId,
+		organisationName: currentItem && currentItem.organisationName,
 		childOrganisationName: '',
 		description: '',
-		organisationHead: currentItem.organisationHead,
+		organisationHead: currentItem && currentItem.organisationHead,
 		leaderId: 0,
 		logoImage: '',
 		logoName: '',
@@ -81,8 +91,8 @@ export default function CreateChild(props) {
 						setUpdateData(response.data.entity);
 						const updatedList = resp.employeeList
 							? resp.employeeList.map((item) => {
-								return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
-							})
+									return { label: `${item.firstName} ${item.lastName}`, value: item.employeeId };
+							  })
 							: [];
 						setOrgData({
 							childOrganisationId: resp.organisationId,
@@ -100,7 +110,7 @@ export default function CreateChild(props) {
 						setAllUserList([...userIds]);
 					}
 				})
-				.catch((error) => {
+				.catch((err) => {
 					setLoader(false);
 					enqueueSnackbar(`Some Error occurred while getting organization `, {
 						variant: 'error',
@@ -133,7 +143,7 @@ export default function CreateChild(props) {
 					setUserList(updatedList);
 				}
 			})
-			.catch((error) => { });
+			.catch((err) => {});
 	};
 
 	const submitRequest = async (e, type) => {
@@ -163,7 +173,7 @@ export default function CreateChild(props) {
 							};
 							await changeUsersOrganization(dataToSave);
 						}
-					} catch (e) { }
+					} catch (err) {}
 				}
 				const resp = await addChild(requestData, createType);
 				if (type === 1) {
@@ -173,6 +183,7 @@ export default function CreateChild(props) {
 					closeSlider();
 				}
 				if (resp.status === 200 || resp.status === 204) {
+					Tree.updateData(props);
 					setLoader(false);
 					if (resp.data && resp.data.status === 400) {
 						const responseAPI = resp.data.messageList;
@@ -195,7 +206,8 @@ export default function CreateChild(props) {
 						autoHideDuration: 5000,
 					});
 				}
-			} catch (e) {
+			} catch (err) {
+				console.log(err);
 				setLoader(false);
 				enqueueSnackbar('Some error occurred while saving Child ', {
 					variant: 'error',
@@ -258,15 +270,13 @@ export default function CreateChild(props) {
 
 	const checkForUpdate = () => {
 		const { organisationName, description, organisationLeader, employeeList } = updateData;
-		if (organisationName !== orgData.childOrganisationName) {
-			return false;
-		} else if (description !== orgData.description) {
-			return false;
-		} else if (organisationLeader !== orgData.leaderId) {
-			return false;
-		} else if (employeeList.length !== orgData.employeeList.length) {
-			return false;
-		} else if (isUpdate) {
+		if (
+			organisationName !== orgData.childOrganisationName ||
+			description !== orgData.description ||
+			organisationLeader !== orgData.leaderId ||
+			(employeeList && employeeList.length !== orgData.employeeList.length) ||
+			isUpdate
+		) {
 			return false;
 		}
 
@@ -275,7 +285,13 @@ export default function CreateChild(props) {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
@@ -368,15 +384,15 @@ export default function CreateChild(props) {
 											</Button>
 										</div>
 									) : (
-											<div class='okr-form-action'>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-													{'Save & Add Another'}
-												</Button>
-												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-													{'Save & Exit'}
-												</Button>
-											</div>
-										)}
+										<div class='okr-form-action'>
+											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+												{'Save & Add Another'}
+											</Button>
+											<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+												{'Save & Exit'}
+											</Button>
+										</div>
+									)}
 								</form>
 							</div>
 						</div>

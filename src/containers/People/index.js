@@ -2,7 +2,7 @@ import { connect } from 'react-redux';
 
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
-import { getPeopleViewList } from '../../action/people';
+import { getPeopleViewList, resetPeople } from '../../action/people';
 import People from '../../components/People';
 import { updatePage, updateRoute, updatePrevRoute } from '../../action/common';
 
@@ -21,6 +21,7 @@ const mapDispatchToProps = (dispatch) =>
 			updatePage,
 			updateRoute,
 			updatePrevRoute,
+			resetPeople,
 		},
 		dispatch
 	);

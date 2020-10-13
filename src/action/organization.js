@@ -26,7 +26,6 @@ export const fetchOrgFailed = (error) => ({
 
 export const getOrgList = () => {
 	return (dispatch) => {
-		dispatch(fetchOrgPending());
 		return getOrgListApi();
 	};
 };
@@ -45,7 +44,6 @@ export const addOrgFailed = (error) => ({
 
 export const addOrg = (data) => {
 	return (dispatch) => {
-		dispatch(addOrgPending());
 		return addOrgAPI(data);
 	};
 };
@@ -92,3 +90,8 @@ export const getAllUsers = (data) => {
 		return getAllUsersAPI(data);
 	};
 };
+
+export const callAPI = (payload) => ({
+	type: actionTypes.ADD_ORG_SUCCESS,
+	payload,
+});

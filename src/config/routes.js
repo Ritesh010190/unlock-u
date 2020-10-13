@@ -12,12 +12,13 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, LOGIN_INITIATOR_URL } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
+import SsoLogin from '../containers/SsoLogin';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -55,10 +56,12 @@ export default function AppRoutes(props) {
 							: `${url}-wrapper user-wrapper wrapper`
 					}
 				>
-					<Header {...props} switchUser={switchUser} loginAs={loginAs} />
-					<main role='main' className='main-wrapper'>
-						{props.children}
-					</main>
+					<div className='building-img'>
+						<Header {...props} switchUser={switchUser} loginAs={loginAs} />
+						<main role='main' className='main-wrapper'>
+							{props.children}
+						</main>
+					</div>
 				</div>
 			</Fragment>
 		);
@@ -83,16 +86,7 @@ export default function AppRoutes(props) {
 		<Route
 			{...rest}
 			render={(props) =>
-				getLocalStorageItem('userDetail') ? (
-					<Component {...props} />
-				) : (
-					<Redirect
-						to={{
-							pathname: '/',
-							state: { from: props.location },
-						}}
-					/>
-				)
+				getLocalStorageItem('userDetail') ? <Component {...props} /> : ''
 			}
 		/>
 	);
@@ -104,13 +98,15 @@ export default function AppRoutes(props) {
 
 	return (
 		<Switch>
-			<Route path='/' exact component={SignInComponent} />
+			<Route path='/secretlogin' exact component={SignInComponent} />
+			<Route path='/sso-login' exact component={SsoLogin} />
 			<Route path='/forgot-password' exact component={ForgotPasswordComponent} />
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
 			<Route path='/custom-login' exact component={CustomDomainComponent} />
 			<Route path='/unauthorized' exact />
 
 			<RenderRoute>
+				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />

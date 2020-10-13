@@ -11,14 +11,8 @@ import {
 	Grow,
 	ClickAwayListener,
 } from '@material-ui/core';
-import {
-	DownloadIcon,
-	AddIconWhite,
-	CreateObjective,
-	AlignObjectives,
-	ImportPreviousObjective,
-	LockIconPurple
-} from '../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, SetGoalIcon, ImportFromObjectiveIcon } from '../../config/svg/MyGoalSvg';
+import { DownloadIcon, AddIconSvg, LockIcon } from '../../config/svg/CommonSvg';
 import { AddObjective } from './AddObjective';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import CommonAlign from './CommonAlign';
@@ -26,6 +20,9 @@ import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
 import { getFullName, isModulePermission, isCurrentCycle } from '../../config/utils';
 import AlignmentHead from '../AlignmentMap/AlignmentHead';
+import { getQuarterStartEnd } from '../../config/utils';
+import OkrDownload from './OkrDownload';
+import { IS_VISIBLE } from '../../config/constant';
 
 const OkrItemLists = (props) => {
 	return (
@@ -34,14 +31,14 @@ const OkrItemLists = (props) => {
 				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 						<ListItemAvatar>
-							<AlignObjectives />
+							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Align to Objectives'
+							primary="Align to a Colleague's Goal"
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
-										Align to Objectives
+										Align to a Colleague's Goal
 									</Typography>
 								</Fragment>
 							}
@@ -51,31 +48,31 @@ const OkrItemLists = (props) => {
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
 						<ListItemAvatar>
-							<CreateObjective />
+							<SetGoalIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Create New Objective'
+							primary='Set a New Goal'
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
-										Create New Objective
+										Set a New Goal
 									</Typography>
 								</Fragment>
 							}
 						/>
 					</ListItem>
 				)}
-				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && (
+				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && IS_VISIBLE && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
 						<ListItemAvatar>
-							<ImportPreviousObjective />
+							<ImportFromObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Import Previous Objectives'
+							primary='Import a Goal From Previous Cycle'
 							secondary={
 								<Fragment>
 									<Typography component='span' variant='body2' color='textPrimary'>
-										Import Previous Objectives
+										Import a Goal From Previous Cycle
 									</Typography>
 								</Fragment>
 							}
@@ -104,6 +101,10 @@ export default function MyGoalHead(props) {
 		createObjective: false,
 		importObjective: false,
 	});
+
+	let { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
 
 	useEffect(() => {
 		if (openKeyResult.open) {
@@ -185,30 +186,30 @@ export default function MyGoalHead(props) {
 			{listOkrSuccess === 'success' && (
 				<div className={getClass()}>
 					{listOkrResult &&
-						listOkrResult.myGoalOkrResponses &&
-						listOkrResult.myGoalOkrResponses.length > 0 &&
-						!currentUser &&
-						!isDashboard &&
-						!alignmentMap ? (
-							<MainHeaderView
-								{...props}
-								currentUser={currentUser}
-								listOkrResult={listOkrResult}
-								clearAllFilter={props.clearAllFilter}
-								uncheckFilterCondition={props.uncheckFilterCondition}
-								filterCondition={props.filterCondition}
-								filterList={props.filterList}
-							/>
-						) : alignmentMap ? (
-							<AlignmentHead alignResult={listOkrResult} />
-						) : (
-								listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
-							)}
+					listOkrResult.myGoalOkrResponses &&
+					listOkrResult.myGoalOkrResponses.length > 0 &&
+					!currentUser &&
+					!isDashboard &&
+					!alignmentMap ? (
+						<MainHeaderView
+							{...props}
+							currentUser={currentUser}
+							listOkrResult={listOkrResult}
+							clearAllFilter={props.clearAllFilter}
+							uncheckFilterCondition={props.uncheckFilterCondition}
+							filterCondition={props.filterCondition}
+							filterList={props.filterList}
+						/>
+					) : alignmentMap ? (
+						<AlignmentHead alignResult={listOkrResult} />
+					) : (
+						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
+					)}
 
-					{isDashboard && (
+					{isDashboard && !currentUser && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className=''>
-								{getFullName(userDetail)}
+								{userDetail.firstName}
 							</Typography>
 							<Typography variant='subtitle1'>
 								Have a nice day at work. All your defined goals are organized here.
@@ -218,14 +219,25 @@ export default function MyGoalHead(props) {
 					)}
 
 					<div className='global-head-action'>
-						{listOkrResult && (
-							<Button className='download-btn' color='primary'>
-								<DownloadIcon />
-							</Button>
-						)}
+						{listOkrResult &&
+							listOkrResult.myGoalOkrResponses &&
+							listOkrResult.myGoalOkrResponses.length > 0 &&
+							!currentUser && (
+								<OkrDownload
+									{...props}
+									cycleId={cycleId}
+									currentYear={selectedYear}
+									isDashboard={isDashboard}
+									userDetail={userDetail}
+								/>
+							)}
 						{listOkrResult && listOkrResult.isLocked && (
-							<Button disabled={currentUser ? true : false} className='download-btn' onClick={sendUnlockRequest}>
-								<LockIconPurple />
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={sendUnlockRequest}
+							>
+								<LockIcon />
 							</Button>
 						)}
 						{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
@@ -236,7 +248,7 @@ export default function MyGoalHead(props) {
 								ref={anchorRef}
 								onClick={handleToggle}
 							>
-								<AddIconWhite />
+								<AddIconSvg />
 							</Button>
 						)}
 
@@ -260,34 +272,31 @@ export default function MyGoalHead(props) {
 				</div>
 			)}
 
-			{drawer.alignObjective && (
-				<CommonAlign
-					fetchOkr={props.fetchOkr}
-					openDrawer={openDrawer}
-					handleDrawerClose={handleDrawerClose}
-					{...props}
-					isAlign={true}
-				/>
-			)}
-			{drawer.createObjective && (
-				<AddObjective
-					fetchOkr={props.fetchOkr}
-					handleDrawerClose={handleDrawerClose}
-					addKey={openKeyResult}
-					openDrawer={openDrawer}
-					objective={openKeyResult.objective}
-					{...props}
-				/>
-			)}
-			{drawer.importObjective && (
-				<CommonAlign
-					fetchOkr={props.fetchOkr}
-					openDrawer={openDrawer}
-					handleDrawerClose={handleDrawerClose}
-					{...props}
-					isAlign={false}
-				/>
-			)}
+			<CommonAlign
+				fetchOkr={props.fetchOkr}
+				openDrawer={openDrawer}
+				handleDrawerClose={handleDrawerClose}
+				open={drawer.alignObjective}
+				{...props}
+				isAlign={true}
+			/>
+			<AddObjective
+				fetchOkr={props.fetchOkr}
+				handleDrawerClose={handleDrawerClose}
+				addKey={openKeyResult}
+				openDrawer={openDrawer}
+				objective={openKeyResult.objective}
+				open={drawer.createObjective}
+				{...props}
+			/>
+			<CommonAlign
+				fetchOkr={props.fetchOkr}
+				openDrawer={openDrawer}
+				handleDrawerClose={handleDrawerClose}
+				{...props}
+				open={drawer.importObjective}
+				isAlign={false}
+			/>
 		</Fragment>
 	);
 }

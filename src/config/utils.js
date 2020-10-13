@@ -157,14 +157,30 @@ export const createUUID = () =>
 		(c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)
 	);
 
-export const toTree = (flat, pid = 0) => {
+export const toTree = (flat, type) => {
 	const result = [];
 	flat.forEach((node) => {
-		// No parentId means top level
+		if (node.parentId === 0) {
+			node.rootNodeId = node.organisationId;
+		}
+
+		if (type && type.rootNodeId === node.rootNodeId && type.parentId !== 0) {
+			node['_collapsed'] = false;
+		} else {
+			node['_collapsed'] = true;
+		}
+
 		if (!node.parentId) return result.push(node);
 
 		// Insert node as child of parent in flat array
 		const parentIndex = flat.findIndex((el) => el.organisationId === node.parentId);
+		if (flat[parentIndex].rootNodeId) {
+			node.rootNodeId = flat[parentIndex].rootNodeId;
+			if (type && type.rootNodeId === node.rootNodeId && type.parentId !== 0) {
+				node['_collapsed'] = false;
+			}
+		}
+
 		if (!flat[parentIndex].children) {
 			return (flat[parentIndex].children = [node]);
 		}
@@ -228,20 +244,23 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 
 export function find(array, name) {
 	const result = array.filter(function search(a) {
-		var children;
+		let children;
 		if (a.organisationName.toLowerCase().startsWith(name.toLowerCase())) {
+			a._collapsed = false;
 			a.highlight = true;
 			return true;
 		}
-		if (!Array.isArray(a.children)) {
+		if (!Array.isArray(a._children)) {
 			return false;
 		}
-		children = a.children.filter(search);
+		children = a._children.filter(search);
 		if (children.length) {
-			a.children = children;
+			a._collapsed = false;
+			a._children = children;
 			return true;
 		}
 	});
+	console.log(result);
 	return result;
 }
 
@@ -278,4 +297,9 @@ export const isCurrentCycle = () => {
 		}
 	}
 	return false;
+};
+
+export const isCurrentQuarterDate = () => {
+	const quarterEndDate = getLocalStorageItem('cycleEndDate');
+	return moment(new Date(quarterEndDate)).isSameOrBefore(new Date());
 };

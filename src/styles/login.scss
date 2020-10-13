@@ -7,6 +7,7 @@
     background: url('../images/Default_Background.png') no-repeat center center;
     flex-wrap: wrap;
     position: relative;
+    background-size: cover;
     .inner {
         flex: 0 0 50%;
 
@@ -123,7 +124,7 @@
                     &.recover-form {
                         
                         button {
-                            box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
+                            // box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
                             margin-bottom: 1.875em;
                             margin-top: 1.5em;
                         }
@@ -186,6 +187,10 @@
                     a {
                         color: $color1;
                         text-decoration: underline;
+                        transition: 0.3s ease-in-out;
+                        &:hover {
+                            text-decoration: none;
+                        }
                     }
                 }
 
@@ -198,7 +203,7 @@
                             margin-top: 1.2em;
                         }
                         .login-btn {
-                            box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
+                            // box-shadow: 6px 10px 30px rgba(57, 163, 250, 0.4);
                             margin-top: 2em;
                         }
                         .pass-error {

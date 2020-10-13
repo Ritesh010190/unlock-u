@@ -12,6 +12,8 @@ import {
 	getEmployeeViewGoalsApi,
 	dashboardMyGoalAPI,
 	checkAlignStatusAPI,
+	downloadPdfAPI,
+	fetchQuarterReportAPI, fetchStatusReportAPI, fetchProgressReportAPI
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -301,5 +303,29 @@ export const getDashboardUpdatedDetails = (data) => {
 export const checkAlignStatus = (data) => {
 	return () => {
 		return checkAlignStatusAPI(data);
+	};
+};
+
+export const downloadPdf = (data) => {
+	return () => {
+		return downloadPdfAPI(data);
+	};
+};
+
+export const fetchStatusReport = (data) => {
+	return () => {
+		return fetchStatusReportAPI(data);
+	};
+};
+
+export const fetchQuarterReport = (data) => {
+	return () => {
+		return fetchQuarterReportAPI(data);
+	};
+};
+
+export const fetchProgressReport = (data) => {
+	return () => {
+		return fetchProgressReportAPI(data);
 	};
 };

@@ -12,12 +12,14 @@ import {
 	ListItem,
 	ListItemText,
 } from '@material-ui/core';
-import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/TenureSvg';
+import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { MY_GOAL, HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
+import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { isModulePermission } from '../../config/utils';
 
 const TenureStepper = (props) => {
 	const { stepper, handleTenureList } = props || [];
@@ -73,7 +75,7 @@ export default function TenureNavigation(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
-		history.push('/');
+		window.location = LOGIN_INITIATOR_URL;
 	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -121,7 +123,7 @@ export default function TenureNavigation(props) {
 							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
 								showErrorPopup();
 							}
-						} catch (e) {}
+						} catch (err) {}
 					}
 				});
 			} else {
@@ -139,12 +141,22 @@ export default function TenureNavigation(props) {
 			const currentDetail = cycleDetails.quarterDetails.find((item) => item.isCurrentQuarter);
 			if (currentDetail) {
 				const { organisationCycleId, endDate, startDate } = currentDetail;
-				localStorage.setItem('year', year);
-				localStorage.setItem('cycleId', organisationCycleId);
-				localStorage.setItem('currentCycleId', organisationCycleId);
-				localStorage.setItem('cycleEndDate', endDate);
-				localStorage.setItem('cycleStartDate', startDate);
-				localStorage.setItem('cycleDuration', data.cycleDuration);
+				if (!getLocalStorageItem('year')) {
+					setLocalStorageItem('year', year);
+				}
+				if (!getLocalStorageItem('cycleId')) {
+					setLocalStorageItem('cycleId', organisationCycleId);
+				}
+				if (!getLocalStorageItem('currentCycleId')) {
+					setLocalStorageItem('currentCycleId', organisationCycleId);
+				}
+				if (!getLocalStorageItem('cycleEndDate')) {
+					setLocalStorageItem('cycleEndDate', endDate);
+				}
+				if (!getLocalStorageItem('cycleStartDate')) {
+					setLocalStorageItem('cycleStartDate', startDate);
+				}
+				setLocalStorageItem('cycleDuration', data.cycleDuration);
 			}
 		}
 	};
@@ -161,6 +173,8 @@ export default function TenureNavigation(props) {
 					json.label = `${q.symbol} ${item.year}`;
 					json.id = `${idx + 1}${item.year}`;
 					json.organisationCycleId = q.organisationCycleId;
+					json.endDate = q.endDate;
+					json.startDate = q.startDate;
 					updatedDetail = [...updatedDetail, json];
 				});
 			}
@@ -189,8 +203,16 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('navigationId', id);
 		setLocalStorageItem('year', year);
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
-		history.push(MY_GOAL);
-		props.updateRoute(MY_GOAL);
+		setLocalStorageItem('cycleEndDate', quarterData.endDate);
+		setLocalStorageItem('cycleStartDate', quarterData.startDate);
+		if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
+			history.push(MY_GOAL);
+			props.updateRoute(MY_GOAL);
+		} else {
+			history.push(HOME);
+			props.updateRoute(HOME);
+		}
+		props.handleToggle(2);
 	};
 
 	const updateCurrentSelected = (id) => {
@@ -204,7 +226,6 @@ export default function TenureNavigation(props) {
 		});
 		setStepper(updatedStepper);
 	};
-
 	return (
 		<Fragment>
 			{getLocalStorageItem('LoginAs') === 'user' && (
@@ -214,7 +235,7 @@ export default function TenureNavigation(props) {
 					)}
 					<Drawer
 						className='tenure-drawer'
-						anchor='top'
+						anchor='right'
 						open={openTenureList}
 						onEscapeKeyDown={handleDrawerClose}
 						onBackdropClick={handleDrawerClose}
@@ -225,36 +246,40 @@ export default function TenureNavigation(props) {
 						<div className='tenure-list'>
 							{organizationCycle &&
 								organizationCycle.cycleDetails &&
-								organizationCycle.cycleDetails.map((keys, idx) => {
-									return (
-										<ExpansionPanel
-											key={`navigation-${idx}`}
-											expanded={expanded === keys}
-											onChange={handleChange(keys)}
-										>
-											<ExpansionPanelSummary
-												expandIcon={<RightArrowIcon />}
-												aria-controls='panel1a-content'
-												id='panel1a-header'
+								organizationCycle.cycleDetails
+									.map((keys, idx) => {
+										return (
+											<ExpansionPanel
+												key={`navigation-${idx}`}
+												expanded={expanded === keys}
+												onChange={handleChange(keys)}
 											>
-												<Typography>Year {keys.year}</Typography>
-											</ExpansionPanelSummary>
-											<ExpansionPanelDetails>
-												<List component='nav' aria-label='tenure list'>
-													{keys.quarterDetails &&
-														keys.quarterDetails.map((quarter, idx) => (
-															<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
-																<ListItemText
-																	primary={`${quarter.symbol} ${keys.year}`}
-																	onClick={() => redirectTo(`${idx + 1}${keys.year}`, quarter, keys.year)}
-																/>
-															</ListItem>
-														))}
-												</List>
-											</ExpansionPanelDetails>
-										</ExpansionPanel>
-									);
-								})}
+												<ExpansionPanelSummary
+													expandIcon={<RightArrowIcon />}
+													aria-controls='panel1a-content'
+													id='panel1a-header'
+												>
+													<Typography>Year {keys.year}</Typography>
+												</ExpansionPanelSummary>
+												<ExpansionPanelDetails>
+													<List component='nav' aria-label='tenure list'>
+														{keys.quarterDetails &&
+															keys.quarterDetails
+																.map((quarter, qid) => (
+																	<ListItem button key={`tenure${quarter.symbol}${keys.year}`}>
+																		<ListItemText
+																			primary={`${quarter.symbol} ${keys.year}`}
+																			onClick={() => redirectTo(`${qid + 1}${keys.year}`, quarter, keys.year)}
+																		/>
+																	</ListItem>
+																))
+																.reverse()}
+													</List>
+												</ExpansionPanelDetails>
+											</ExpansionPanel>
+										);
+									})
+									.reverse()}
 						</div>
 					</Drawer>
 				</div>

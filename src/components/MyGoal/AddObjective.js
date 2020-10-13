@@ -19,21 +19,20 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { AddIcon } from '../../config/svg/MyGoalSvg';
-import { ArrowIcon, DownArrowIcon } from '../../config/svg/GlobalSvg';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { TopArrowIcon, DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
 import AssignContributor from './AssignContributor';
+import { IS_VISIBLE } from '../../config/constant';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus, addKey, editGoalsStatus } = props;
+	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const { handleDrawerClose } = props;
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -231,13 +230,14 @@ export const AddObjective = (props) => {
 		if (goal.objectiveName === '') {
 			enqueueSnackbar('Please enter Objective Name', { variant: 'error', autoHideDuration: 3000 });
 			return false;
+		} else if (goal.objectiveName.length > 250) {
+			enqueueSnackbar('Objective Name should be less than 250', { variant: 'error', autoHideDuration: 3000 });
+			return false;
 		} else if (!goal.startDate) {
 			enqueueSnackbar('Please enter Start Date', { variant: 'error', autoHideDuration: 3000 });
-
 			return false;
 		} else if (!goal.endDate) {
 			enqueueSnackbar('Please enter End Date', { variant: 'error', autoHideDuration: 3000 });
-
 			return false;
 		} else if (
 			goal.myGoalsDetails.length === 0 ||
@@ -249,7 +249,6 @@ export const AddObjective = (props) => {
 					autoHideDuration: 3000,
 				});
 			}
-
 			return false;
 		}
 
@@ -267,18 +266,10 @@ export const AddObjective = (props) => {
 		return true;
 	};
 
-	const checkWordCounter = (value) => {
-		if (_.size(_.words(value.trim())) >= 35) {
-			return false;
-		}
-		return true;
-	};
-
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-
-		if (name === 'objectiveName' && !checkWordCounter(target.value)) {
+		if (name === 'objectiveName' && target.value.length > 250) {
 			return false;
 		} else {
 			setGoal({ ...goal, [name]: target.value });
@@ -454,13 +445,19 @@ export const AddObjective = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create New Objective	'}</Typography>}
+						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Set a New Goal'}</Typography>}
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
@@ -469,9 +466,9 @@ export const AddObjective = (props) => {
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-								<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
-								<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
-								<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
+								<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
+								<MenuItem value={'alignObjective'}>{'Align to Someones Goal'}</MenuItem>
+								{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>}
 							</Select>
 						)}
 					</div>
@@ -486,8 +483,13 @@ export const AddObjective = (props) => {
 											className='objective-attribute-btn'
 											onClick={() => handleObjectiveAttribute()}
 										>
-											{showKeyResult ? <ArrowIcon /> : <DownArrowIcon />}
-											Goal's Detail
+											{showKeyResult && addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' ? (
+												<Typography>
+													<TopArrowIcon /> {`Goal's Detail`}
+												</Typography>
+											) : (
+												''
+											)}
 										</Button>
 									</div>
 									{!showKeyResult ? (
@@ -606,7 +608,7 @@ export const AddObjective = (props) => {
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>
-														<AddIcon />
+														<AddIconSvg />
 													</Button>
 													<Link>Add Key Result</Link>
 												</div>
@@ -645,7 +647,7 @@ export const AddObjective = (props) => {
 													disabled={editGoalsStatus === 'pending'}
 													className='btn5'
 													color='primary'
-													onClick={(e) => handleDrawerConfirmation(e, 1)}
+													onClick={() => handleDrawerConfirmation()}
 												>
 													{'Cancel'}
 												</Button>

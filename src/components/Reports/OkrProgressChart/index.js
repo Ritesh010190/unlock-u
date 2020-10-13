@@ -26,17 +26,11 @@ const OkrProgressChart = (props) => {
 	}, [chartData]);
 
 	useEffect(() => {
-		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-		} else if (feedbackOneOnOneStatus === 'error') {
-			enqueueSnackbar('Error while raising Request 1:1', {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
-		}
+		return () => {
+			try {
+				props.resetFeedback();
+			} catch (err) {}
+		};
 	}, [feedbackOneOnOneStatus]);
 
 	const [score, setScore] = useState({});
@@ -79,7 +73,7 @@ const OkrProgressChart = (props) => {
 					setLowestSeries(lowRangeData);
 				}
 			}
-		} catch (e) {
+		} catch (err) {
 			showLoader(false);
 		}
 	};
@@ -117,11 +111,11 @@ const OkrProgressChart = (props) => {
 			const data = {
 				requestId: feedbackDetail.id,
 				requestType: feedbackDetail.typeId,
-				requstedTo: feedbackDetail.employeeId,
+				requestedTo: feedbackDetail.employeeId,
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message
 					? feedbackDetail.message
-					: 'Thank you for the feedback. Can I request you for a 1 on 1?',
+					: 'Thank you for the feedback. Can I request you for a 1:1?',
 			};
 			setModalOpen(false);
 			props.requestOneToOneFeedback(data);
@@ -278,7 +272,7 @@ const OkrProgressChart = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='oneToOne'
-					message={'Are you sure you want to send a request for setting up a 1 on 1?'}
+					message={'Are you sure you want to send a request for setting up a 1:1?'}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

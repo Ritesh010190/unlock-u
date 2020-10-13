@@ -10,4 +10,10 @@ describe('<AlignmentHead />', () => {
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
 	});
+
+	it('renders alignment head', () => {
+		const component = mount(<AlignmentHead {...Object.assign(props, { alignResult: { myGoalOkrResponses: [{}] } })} />);
+		const headTitle = component.find('.global-head-title');
+		expect(headTitle.exists()).toBe(true);
+	});
 });

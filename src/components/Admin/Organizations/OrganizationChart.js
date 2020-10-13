@@ -1,17 +1,14 @@
 import React from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
-import { KebabIcon } from '../../../config/svg/GlobalSvg';
-import { DeleteIcon } from '../../../config/svg/AdminSvg';
-import Chart from '../../Chart/Organization';
+import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
-import { OrganizationIcon } from '../../../config/svg/OrganizationSvg';
 
 const OrganizationChart = (props) => {
-	const { dataSource, handleDeleteOrganization, isSearch } = props;
+	const { nodeData, handleToggle, handleDeleteOrganization } = props;
 
-	const MyNode = ({ nodeData, handleToggle }) => {
-		return (
-			<div>
+	return (
+		<div className='edit-chart-wrapper'>
+			<div className={nodeData.highlight ? 'oc-node highlight-node-default' : 'oc-node'}>
 				<Card className='org-node-card'>
 					<div className='card-head-action'>
 						<IconButton
@@ -26,54 +23,40 @@ const OrganizationChart = (props) => {
 					{nodeData.parentId === 0 ? (
 						<CardHeader
 							avatar={
-								nodeData.orgLogo ?
-									<Avatar
-										alt={nodeData.organisationName}
-										className=''
-										src={nodeData.orgLogo}
-									/>
-									:
-									<div className="no-org-image">
+								nodeData.orgLogo ? (
+									<Avatar alt={nodeData.organisationName} className='' src={nodeData.orgLogo} />
+								) : (
+									<div className='no-org-image'>
 										<OrganizationIcon />
 									</div>
+								)
 							}
 							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
 						/>
 					) : (
-							<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
-						)}
+						<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
+					)}
 					<CardContent>
 						{nodeData.headImage ? (
-							<Avatar alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+							<div className="map-user-avatar">
+								<img alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
+							</div>
 						) : (
-								<Avatar>{getUserName({ fullName: nodeData.organisationHead })}</Avatar>
-							)}
+							<div className="map-user-avatar">
+								<Typography>{getUserName({ fullName: nodeData.organisationHead })}</Typography>
+							</div>
+						)}
 						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						<IconButton aria-label='delete' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
+						<div className="map-delete-icon" onClick={(e) => handleDeleteOrganization(e, nodeData)}>
 							<DeleteIcon />
-						</IconButton>
+						</div>
 					</CardActions>
 				</Card>
 			</div>
-		);
-	};
-
-	return (
-		<div className='edit-chart-wrapper'>
-			<Chart
-				datasource={dataSource}
-				multipleSelect={false}
-				NodeTemplate={MyNode}
-				isChildrenCollapsed={!isSearch}
-				pan={true}
-				zoom={true}
-				closeSlider={props.closeDrawer}
-				openDrawer={props.openDrawer}
-			/>
 		</div>
 	);
 };

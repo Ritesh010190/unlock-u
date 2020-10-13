@@ -19,8 +19,8 @@ import {
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
-import { RightArrowIcon } from '../../config/svg/NotificationSvg';
-import { RightToggleArrow, TipsIcon } from '../../config/svg/GlobalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { TipsIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, createUUID } from '../../config/utils';
 import LinearLoader from '../Common/Loader';
 import OkrProgress from './OkrProgress';
@@ -28,6 +28,7 @@ import Contributors from './Contributors';
 import AlertDialog from '../Common/Dialog';
 import noFound from '../../images/no-found.svg';
 import LoadSkeleton from '../Common/LoadSkeleton';
+import { IS_VISIBLE } from '../../config/constant';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,12 +53,14 @@ export const AlignObjective = (props) => {
 
 	useEffect(() => {
 		if (props.listAlignOkrSuccess) {
-			setLoader(false);
 			if (props.listAlignOkrResult) {
 				const goalListUpdated = updateExpandOption(false);
 				setGoalList(goalListUpdated);
 			}
 		}
+		setTimeout(() => {
+			setLoader(false);
+		}, 2000);
 	}, [props.listAlignOkrSuccess]);
 
 	const handleLinkChange = (event) => {
@@ -99,6 +102,7 @@ export const AlignObjective = (props) => {
 	const onSelectedUser = (selected) => {
 		if (selected.length > 0) {
 			setLoader(true);
+			setGoalList([]); //=== reset goal list
 
 			setSelected(selected);
 			const empId = selected[0].employeeId;
@@ -144,13 +148,19 @@ export const AlignObjective = (props) => {
 
 	return (
 		<Fragment>
-			<Drawer className='okr-drawer' anchor='right' open={true}>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={props.open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
 				<IconButton className='drawer-close-btn' onClick={handleDrawerConfirmation}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Align to Objectives'}</Typography>
+						<Typography variant='h4'>{"Align to a Colleague's Goal"}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -160,9 +170,9 @@ export const AlignObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'alignObjective'}>{'Align to Objectives'}</MenuItem>
-							<MenuItem value={'importObjective'}>{'Import Previous Objectives'}</MenuItem>
-							<MenuItem value={'createObjective'}>{'Create New Objective'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{"Align to a Colleague's Goal"}</MenuItem>
+							{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From Previous Cycle'}</MenuItem>}
+							<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
@@ -230,7 +240,7 @@ export const AlignObjective = (props) => {
 																			className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																			onClick={(e) => handleChange(e, okr)}
 																		>
-																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 																		</Button>
 																		<Typography variant='body2'>
 																			{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}
@@ -324,21 +334,22 @@ export const AlignObjective = (props) => {
 										))
 									) : props.listAlignOkrSuccess ? (
 										<Fragment>
-											<LoadSkeleton />
 											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}
 												</Typography>
 												<Typography variant='h3'>{'No record found'}</Typography>
-												<Typography>It seems you need to harum quidem rerum facils</Typography>
+												<Typography>It seems your colleague is yet to create his goals. <br/>Once it is created, you would be able to align to them.</Typography>
 												<img alt={'No Record Found'} src={noFound} />
 											</div>
 										</Fragment>
+									) : loader ? (
+										<LoadSkeleton />
 									) : (
 										<Typography></Typography>
 									)}
 
-									{goalList && goalList.length > 0 && (
+									{goalList && goalList.length > 0 && !loader && (
 										<div className='okr-form-action'>
 											<Button
 												disabled={alignGoalsStatus === 'pending'}

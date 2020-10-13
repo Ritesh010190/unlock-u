@@ -11,8 +11,8 @@ import MyNode from './Node';
 import '../../styles/alignment.scss';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
-import { FitToScreenIcon, ReCenterIcon } from '../../config/svg/GlobalSvg';
-import { CancelIcon } from '../../config/svg/MyGoalSvg';
+import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
+import { CancelIcon } from '../../config/svg/Action';
 
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -32,11 +32,12 @@ export default function AlignmentMap(props) {
 		alignStatus,
 		updateStatus,
 	} = props;
+
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const history = useHistory();
-	if (getLocalStorageItem('currentUser')) {
-		userDetail = JSON.parse(getLocalStorageItem('currentUser'));
+	if (currentUser) {
+		userDetail = currentUser;
 	}
 
 	const [data, setData] = useState([]);
@@ -48,55 +49,29 @@ export default function AlignmentMap(props) {
 	const [dataFound, setDataFound] = useState(false);
 
 	useEffect(() => {
-		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been given successfully', {
-				variant: 'success',
-			});
-		} else if (giveFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
-		}
-
 		return () => {
 			try {
 				resetFeedback();
 				resetOkr();
 				updateStatus();
-			} catch (e) {}
+			} catch (err) {}
 		};
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
-		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been requested successfully', {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while requesting feedback', {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
-		}
-
 		return () => {
 			try {
 				resetFeedback();
-			} catch (e) {}
+			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
 
 	useEffect(() => {
-		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has raised successfully', {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-		} else if (feedbackOneOnOneStatus === 'error') {
-			enqueueSnackbar('Error while raising Request 1:1', {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
-		}
+		return () => {
+			try {
+				resetFeedback();
+			} catch (err) {}
+		};
 	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
@@ -339,7 +314,7 @@ export default function AlignmentMap(props) {
 							autoHideDuration: 5000,
 						});
 					}
-				} catch (e) {
+				} catch (err) {
 					enqueueSnackbar(`Some error occurred`, {
 						variant: 'error',
 						autoHideDuration: 5000,
@@ -365,7 +340,7 @@ export default function AlignmentMap(props) {
 							autoHideDuration: 5000,
 						});
 					}
-				} catch (e) {
+				} catch (err) {
 					enqueueSnackbar(`Problem while raising Unlock request`, {
 						variant: 'error',
 						autoHideDuration: 5000,
@@ -484,7 +459,7 @@ export default function AlignmentMap(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Alignment Map ` : ''}
+							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Goals Map ` : ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
@@ -561,22 +536,22 @@ export default function AlignmentMap(props) {
 								<div align='center'>
 									<AlignmentImage />
 									<Typography variant='h2'>
-										Lorem ipsum dolor sit amet, consectetur <br />
-										adipiscing elit sed do eiusmod
+										A good objective alignment goes a long way!	
 									</Typography>
 									<Typography>
-										Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-										pariatur.
+									    Start adding contributors to see your focused goal map
 									</Typography>
 								</div>
 							</div>
 						</div>
 					)
 				)}
-				<div className='scroll-drag-info'>
-					<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-					<Typography variant='body2'>Drag to move view Left/Right</Typography>
-				</div>
+				{data && data.length > 0 && (
+					<div className='scroll-drag-info'>
+						<Typography variant='body2'>Scroll to zoom In/Out</Typography>
+						<Typography variant='body2'>Drag to move view Left/Right</Typography>
+					</div>
+				)}
 			</div>
 			{modalProps.open && (
 				<AlertDialog

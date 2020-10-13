@@ -13,8 +13,8 @@ import {
 	Box,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { RightToggleArrow } from '../../config/svg/GlobalSvg';
-import { AddIcon } from '../../config/svg/MyGoalSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/utils';
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
@@ -24,7 +24,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 	const { enqueueSnackbar } = useSnackbar();
 
 	const { addKey, setIsKeyResultAdded, setCheckUpdate } = props;
-	const [checked, setChecked] = useState(true);
+	const [checked, setChecked] = useState(false);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 	const handleDateChange = (date) => {
 		setErrorObj(() => ({ validKey: true, validDueDate: true }));
@@ -71,13 +71,14 @@ const AddKeyResult = forwardRef((props, ref) => {
 				goalKeyId: 0,
 				keyDescription: '',
 				score: 0,
-				dueDate: null,
+				dueDate: formatDate(goal.endDate),
 				contributors: [...goal.contributors],
 				importedType: 0,
 				importedId: 0,
 				keyAdded: true,
 				selectedUser: [...goal.selectedUser],
 			});
+			setChecked(true);
 		}
 	};
 
@@ -87,7 +88,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		goalKeyId: 0,
 		keyDescription: '',
 		score: 0,
-		dueDate: null,
+		dueDate: formatDate(goal.endDate),
 		contributors: [...goal.contributors],
 		importedType: 0,
 		importedId: 0,
@@ -219,12 +220,12 @@ const AddKeyResult = forwardRef((props, ref) => {
 				<Fragment>
 					<div className='okr-keys-cycle'>
 						<Button
-							disabled={addKey.type === 'editKey'}
+							disabled={addKey.type === 'editKey'  || addKey.type === 'assignKr'}
 							variant='contained'
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
 						>
-							{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightToggleArrow />
+							{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
 						</Button>
 						{addKey.type !== 'assignOkr' && (
 							<Typography variant='body2'>
@@ -232,8 +233,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 							</Typography>
 						)}
 					</div>
-					<Collapse className='okr-key-content' in={checked}>
-						<List>
+
+					<List>
+						<Collapse className='okr-key-content' in={checked}>
 							{addKey.type !== 'editKey' &&
 								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails &&
@@ -245,53 +247,51 @@ const AddKeyResult = forwardRef((props, ref) => {
 										</Box>
 									</ListItem>
 								))}
-							{addKey.type === 'assignKr' && (
-								<Fragment>
-									<ListItem key={keyDetail.goalKeyId}>
-										<Typography>{keyDetail.keyDescription}</Typography>
-										<Box display='flex' alignItems='center' mb={2}>
-											{getContributorAndDueDate(keyDetail)}
-										</Box>
-										<KeyContributor />
-									</ListItem>
-								</Fragment>
-							)}
-
-							{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
-								<ListItem>
-									{addKey.type !== 'assignKr' && (
-										<TextField
-											className='key-result-name'
-											id='kr-name'
-											placeholder='Type Key Result Name...'
-											fullWidth
-											InputLabelProps={{
-												shrink: true,
-											}}
-											value={keyDetail.keyDescription}
-											onChange={(e) => handleKeyChange(e)}
-											error={keyDetail.keyDescription === '' && !errorObj.validKey}
-											helperText={
-												keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''
-											}
-										/>
-									)}
+						</Collapse>
+						{addKey.type === 'assignKr' && (
+							<Fragment>
+								<ListItem key={keyDetail.goalKeyId}>
+									<Typography>{keyDetail.keyDescription}</Typography>
+									<Box display='flex' alignItems='center' mb={2}>
+										{getContributorAndDueDate(keyDetail)}
+									</Box>
 									<KeyContributor />
 								</ListItem>
-							)}
+							</Fragment>
+						)}
+						
+						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
+							<ListItem>
+								{addKey.type !== 'assignKr' && (
+									<TextField
+										className='key-result-name'
+										id='kr-name'
+										placeholder='Type Key Result Name...'
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+										value={keyDetail.keyDescription}
+										onChange={(e) => handleKeyChange(e)}
+										error={keyDetail.keyDescription === '' && !errorObj.validKey}
+										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''}
+									/>
+								)}
+								<KeyContributor />
+							</ListItem>
+						)}
 
-							{(addKey.type === 'addObjective' || addKey.type === 'editOkr' || addKey.type === 'addKey') && (
-								<ListItem>
-									<div className='add-kr-btn'>
-										<Button className='add-btn2' onClick={() => addKeysForm(false)}>
-											<AddIcon />
-										</Button>
-										<Link onClick={() => addKeysForm(false)}>Add Key Result</Link>
-									</div>
-								</ListItem>
-							)}
-						</List>
-					</Collapse>
+						{(addKey.type === 'addObjective' || addKey.type === 'editOkr' || addKey.type === 'addKey') && (
+							<ListItem>
+								<div className='add-kr-btn'>
+									<Button className='add-btn2' onClick={() => addKeysForm(false)}>
+										<AddIconSvg />
+									</Button>
+									<Link onClick={() => addKeysForm(false)}>Add Key Result</Link>
+								</div>
+							</ListItem>
+						)}
+					</List>
 				</Fragment>
 			</div>
 		</Fragment>
