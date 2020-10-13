@@ -15,11 +15,12 @@ axios.interceptors.request.use((req) => {
 			}, 2000);
 		}
 		return req;
-   	}, (error) => {
-		showErrorDialog(error.response);
-		return Promise.reject(error);
-	}
+   	}
 );
+axios.interceptors.response.use(null, (error) => {
+	showErrorDialog(error.response);
+	return Promise.reject(error);
+});
 
 const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
