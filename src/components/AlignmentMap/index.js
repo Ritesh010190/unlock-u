@@ -284,6 +284,8 @@ export default function AlignmentMap(props) {
 				// item.parent._collapsed = true;
 			} else if (item.childOpen) {
 				item.childOpen = false;
+				item.children = [];
+				item._children = [];
 			}
 			updateAlignmentList(data, item, []);
 		}

@@ -367,21 +367,25 @@ class Tree extends React.Component {
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
-				targetNode.highlight = false;
+				if (type === 'children') {
+					targetNode.highlight = false;
+				}
 				Tree.expandNode(targetNode, type);
 				if (type === 'parent') {
-					this.zoomFit(1, 500, 0);
+					//	this.zoomFit(1, 500, 0);
 				} else {
-					this.zoomFit(0.8, 500, 150);
+					//	this.zoomFit(0.8, 500, 150);
 				}
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 			} else {
-				targetNode.highlight = true;
+				if (type === 'children') {
+					targetNode.highlight = true;
+				}
 				Tree.collapseNode(targetNode, type);
 				if (type === 'parent') {
-					this.zoomFit(1, 500, 0);
+					//this.zoomFit(1, 500, 0);
 				} else {
-					this.zoomFit(0.8, 500, 150);
+					//	this.zoomFit(0.8, 500, 150);
 				}
 			}
 			// Lock node toggling while transition takes place
@@ -544,9 +548,11 @@ class Tree extends React.Component {
 		nodes.forEach((node) => {
 			if (node.parentNode) {
 				if (node.position === 1) {
-					node.y = node.position * (0 * -1.0);
+					node.y = node.position * (30 * -1.0);
+					node.depth = node.position;
 				} else {
 					node.y = (node.position - 1) * (250 * -1.5);
+					node.depth = node.position - 1;
 				}
 			} else if (node.parentOpen) {
 				node.y = 1 * (250 * 1.5);
@@ -555,14 +561,19 @@ class Tree extends React.Component {
 					node.y = (node.depth - 1) * (250 * 1.5);
 					node.depth = node.depth - 1;
 				} else {
-					const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
-					node.depth = parentDepth;
-					node.y = parentDepth * (250 * 1.5);
+					if (node.parent && node.parent.position && node.type === 'kr') {
+						node.y = 1 * (250 * 1.5);
+					} else {
+						const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
+						console.log(parentDepth);
+						node.depth = parentDepth;
+						node.y = parentDepth * (250 * 1.5);
+					}
 				}
 			}
 		});
 
-		//console.log(nodes);
+		console.log(nodes);
 		//	}
 
 		const links = tree.links(nodes);

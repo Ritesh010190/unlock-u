@@ -102,9 +102,13 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (addKey.open) {
 			const { objective } = props;
+
 			delete objective.parent;
 			delete objective.children;
+			console.log(objective);
 			const clone = { ...objective };
+			delete clone.parent;
+			delete clone.children;
 			const { myGoalsDetails, goalObjectiveId } = clone;
 			const updated = myGoalsDetails.map((item) => {
 				const newItems = { ...item };
