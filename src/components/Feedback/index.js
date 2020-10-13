@@ -1,6 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useRef, useEffect } from 'react';
-import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
+import {
+	Drawer,
+	IconButton,
+	Popper,
+	Grow,
+	Paper,
+	ClickAwayListener,
+	MenuList,
+	MenuItem,
+	Icon,
+} from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/CommonSvg';
 import AskFeedback from '../Feedback/AskFeedback';
 import ViewFeedback from '../Feedback/ViewFeedback';
@@ -35,14 +45,14 @@ const FeedbackMenu = (props) => {
 
 	return (
 		<Fragment>
-			<IconButton
+			<Icon
 				ref={anchorRef}
 				aria-controls={open ? 'menu-list-grow' : undefined}
 				aria-haspopup='true'
 				onClick={handleToggle}
 			>
 				<KebabIcon />
-			</IconButton>
+			</Icon>
 			<Popper className='popper-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>

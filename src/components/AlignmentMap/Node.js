@@ -2,17 +2,7 @@ import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { AddIconSvg } from '../../config/svg/CommonSvg';
-import {
-	Typography,
-	Card,
-	CardContent,
-	CardActions,
-	Button,
-	CardHeader,
-	IconButton,
-	Box,
-	Tooltip,
-} from '@material-ui/core';
+import { Typography, Card, CardContent, CardActions, Button, CardHeader, Icon, Box, Tooltip } from '@material-ui/core';
 import Contributors from '../MyGoal/Contributors';
 import OkrProgress from '../MyGoal/OkrProgress';
 import Feedback from '../Feedback';
@@ -152,7 +142,7 @@ const MyNode = ({
 										!currentUserObjective &&
 										(type === 'okr' ? (
 											<Fragment>
-												<IconButton
+												<Icon
 													key={'add_btn2_contributor'}
 													size='small'
 													className='add-btn2'
@@ -161,17 +151,17 @@ const MyNode = ({
 													}
 												>
 													<AddIconSvg />
-												</IconButton>
+												</Icon>
 											</Fragment>
 										) : (
 											<Fragment>
-												<IconButton
+												<Icon
 													size='small'
 													className='add-btn2'
 													onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
 												>
 													<AddIconSvg />
-												</IconButton>
+												</Icon>
 											</Fragment>
 										))}
 								</Fragment>
