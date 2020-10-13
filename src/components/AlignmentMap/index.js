@@ -49,14 +49,6 @@ export default function AlignmentMap(props) {
 	const [dataFound, setDataFound] = useState(false);
 
 	useEffect(() => {
-		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been given successfully', {
-				variant: 'success',
-			});
-		} else if (giveFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
-		}
-
 		return () => {
 			try {
 				resetFeedback();
@@ -67,18 +59,6 @@ export default function AlignmentMap(props) {
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
-		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been requested successfully', {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while requesting feedback', {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
-		}
-
 		return () => {
 			try {
 				resetFeedback();
@@ -87,17 +67,11 @@ export default function AlignmentMap(props) {
 	}, [askFeedbackStatus]);
 
 	useEffect(() => {
-		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has been raised successfully', {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-		} else if (feedbackOneOnOneStatus === 'error') {
-			enqueueSnackbar('Error while raising Request 1:1', {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
-		}
+		return () => {
+			try {
+				resetFeedback();
+			} catch (err) {}
+		};
 	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
