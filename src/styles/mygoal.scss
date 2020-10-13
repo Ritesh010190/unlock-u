@@ -105,26 +105,30 @@
 				}
 			}
 		}
-		.okr-listing-content {
-			background-color: $backgroundColor1;
-			padding: 1.5em 0;
-			border-radius: 6px;
+		.okr-listing-content {			
+			padding: 0;			
 			margin-bottom: 1em;
-			@include transition;
 			cursor: pointer;
-			position: relative;
-			transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
-			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-			z-index: 1;
-			&:hover {
-				box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
-				transform: scale(1.02);
-				z-index: 2;
-			}
 			&.okr-no-listing {
 				background-color: rgba(255, 255, 255, 0.3);
-			}
+      }
+      .okr-listing-inner{
+        padding:1.5em 0;
+        position: relative;
+        @include transition;
+        transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+        transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+        transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+        z-index: 1;
+        background-color: $backgroundColor1;
+        border-radius: 6px;
+        &:hover,
+        &.active-okr-list {
+            box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
+            transform: scale(1.02);
+            z-index: 2;
+        }
+      }
 			ul {
 				li {
 					&.okr-col1 {
