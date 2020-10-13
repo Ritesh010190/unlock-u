@@ -19,7 +19,7 @@ const BubbleChart = ({
 
 	useEffect(() => {
 		if (showSecondLevelContributors === false) {
-			getOKRDetails(contributorDetail, '', contributorDetail[0]?.endDate);
+			getOKRDetails(contributorDetail);
 		}
 	}, [showSecondLevelContributors]);
 
@@ -142,13 +142,10 @@ const BubbleChart = ({
 							const contributorsCount = options.point.z;
 							const contributors = options.point.objectiveDetails.contributors.filter((item) => item.score > 0);
 							if (contributorsCount > 0 && contributors.length > 0) {
-								const endDate = options?.point?.objectiveDetails?.endDate;
-								const updatedContributors =
-									contributors && contributors.length ? contributors.map((item) => ({ ...item, endDate })) : [];
 								setShowDetails(true);
 
-								storeDataBeforeHover(updatedContributors);
-								getOKRDetails(updatedContributors, '', endDate);
+								storeDataBeforeHover(contributors);
+								getOKRDetails(contributors);
 							}
 						},
 					},
@@ -236,7 +233,7 @@ const BubbleChart = ({
 								const secondLevel = secondLevelContributors.filter((item) => item.score > 0);
 								const contributorData = [...secondLevel, objectiveDetails];
 
-								getOKRDetails([...contributorData], true, objectiveDetails.endDate);
+								getOKRDetails([...contributorData], true);
 							}
 							setShowSecondLevelContributors((prev) => !prev);
 						},
