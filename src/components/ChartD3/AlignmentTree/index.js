@@ -108,7 +108,7 @@ class Tree extends React.Component {
 
 		let nodes = [];
 		try {
-			if (targetNode) {
+			if (targetNode && targetNode.type !== 'kr') {
 				nodes.push(targetNode);
 
 				while (targetNode.parent) {
@@ -712,7 +712,7 @@ class Tree extends React.Component {
 												: styles.links
 										}
 										nodeSize={nodeSize}
-										linkSize={linkData.source.showKr ? 200 : linkData.source.parentNode ? 200 : 190}
+										linkSize={linkData.source.showKr ? 220 : linkData.source.parentNode ? 220 : 205}
 										type={linkData.target.showKr ? 'topLink' : ''}
 									/>
 								))}

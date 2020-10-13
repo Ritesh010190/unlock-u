@@ -39,7 +39,7 @@ export default class Link extends React.PureComponent {
 			? `M${source.y},${source.x} H${source.y + deltaY / 2} V${target.x} H${target.y}`
 			: `M${source.x + this.props.nodeSize.x / 2},${source.y + sourceY} V${source.y + sourceY + 60} H${
 					target.x + this.props.nodeSize.x / 2
-			  } V${target.y - 50}`;
+			  } V${target.y - 30}`;
 	}
 
 	drawDiagonalPath(d, orientation) {

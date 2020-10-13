@@ -52,7 +52,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 				<g>
 					{chartType === 'alignment' && nodeData.isParent && !nodeData.parentNode && (
 						<g
-							id='shape2'
+							id={nodeData.goalObjectiveId}
 							fill='none'
 							transform={`translate(${x + 48},20) rotate(180)`}
 							width={48}
@@ -152,7 +152,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 							width='11'
 							stroke='none'
 							height='10'
-							transform={`translate(${x + 19},-60)`}
+							transform={`translate(${x + 19},-38)`}
 							viewBox='0 0 11 10'
 							fill='none'
 						>
@@ -181,7 +181,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 						!nodeData.showKr && (
 							<g
 								fill='none'
-								transform={`translate(${x},${y})`}
+								transform={`translate(${x},${y - 15})`}
 								width={48}
 								height={48}
 								onClick={!nodeData.currentUser ? (event) => handleOnClick(event, 'children') : ''}
@@ -273,7 +273,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 								)}
 							</g>
 						)}
-					<use xlinkHref='#shape2' />
+					<use xlinkHref={'#' + nodeData.goalObjectiveId} onClick={(event) => handleOnClick(event, 'parent')} />
 				</g>
 			</Fragment>
 		);
