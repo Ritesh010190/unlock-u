@@ -207,11 +207,11 @@ export const toAlignTree = (flat) => {
 		if (flat[parentIndex].position) {
 			node.position = flat[parentIndex].position - 1;
 		}
-		if (!flat[parentIndex].children) {
-			return (flat[parentIndex].children = [node]);
+		if (!flat[parentIndex]._children) {
+			return (flat[parentIndex]._children = [node]);
 		}
 
-		flat[parentIndex].children.push(node);
+		flat[parentIndex]._children.push(node);
 	});
 
 	return result;

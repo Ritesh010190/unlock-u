@@ -46,13 +46,13 @@ export default class ForeignObjectElement extends React.PureComponent {
 				: nodeData.parentId === 0
 				? nodeSize.y - BASE_MARGIN
 				: nodeSize.y / 2 + 10;
-		//console.log('=========>', nodeData);
+		//	console.log('=========>', nodeData);
 		return (
 			<Fragment>
 				<g>
 					{chartType === 'alignment' && nodeData.isParent && !nodeData.parentNode && (
 						<g
-							id={nodeData.goalObjectiveId}
+							id={nodeData.goalObjectiveId + '_parent'}
 							fill='none'
 							transform={`translate(${x + 48},20) rotate(180)`}
 							width={48}
@@ -146,7 +146,6 @@ export default class ForeignObjectElement extends React.PureComponent {
 							)}
 						</g>
 					)}
-
 					{nodeData.goalKeyId && (
 						<g
 							width='11'
@@ -180,6 +179,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 						!nodeData.parentNode &&
 						!nodeData.showKr && (
 							<g
+								id={nodeData.goalObjectiveId + '_child'}
 								fill='none'
 								transform={`translate(${x},${y - 15})`}
 								width={48}
@@ -273,7 +273,10 @@ export default class ForeignObjectElement extends React.PureComponent {
 								)}
 							</g>
 						)}
-					<use xlinkHref={'#' + nodeData.goalObjectiveId} onClick={(event) => handleOnClick(event, 'parent')} />
+					<use
+						xlinkHref={'#' + nodeData.goalObjectiveId + '_parent'}
+						onClick={(event) => handleOnClick(event, 'parent')}
+					/>
 				</g>
 			</Fragment>
 		);

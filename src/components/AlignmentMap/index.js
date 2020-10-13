@@ -209,7 +209,7 @@ export default function AlignmentMap(props) {
 			return item;
 		});
 		setData(list);
-		// setTransitionDuration(500);
+		setTransitionDuration(50);
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
@@ -252,7 +252,6 @@ export default function AlignmentMap(props) {
 					item.childOpen = true;
 					item._collapsed = false;
 					updateAlignmentList(data, item, list, type);
-					prevData = [...clone(data)];
 				}
 				if (item.importedId !== 0 && type === 'parent') {
 					// const lastChildren = item.filter((item) => item.children);
@@ -260,9 +259,8 @@ export default function AlignmentMap(props) {
 					if (list && list.length > 0) {
 						item.parentOpen = true;
 						item._collapsed = false;
-						list[0].children = [{ ...item }];
+						list[0]._children = [{ ...item }];
 						const parentTree = toAlignTree(list.reverse());
-						item.showKr = false;
 						const updatedData = data.map((element) => {
 							let arr = { ...element };
 							if (element.goalObjectiveId === item.goalObjectiveId) {
@@ -271,9 +269,8 @@ export default function AlignmentMap(props) {
 
 							return arr;
 						});
-						prevData = [...clone(updatedData)];
-						setData(updatedData);
-						// updateAlignmentList(updatedData, item, list, type);
+						//setData(updatedData);
+						updateAlignmentList(updatedData, item, list, type);
 					}
 				}
 			}
@@ -411,7 +408,7 @@ export default function AlignmentMap(props) {
 						item.showKr = true;
 						item.highlight = true;
 						item._collapsed = false;
-						item._children = [...item.myGoalsDetails].map((keys) => {
+						item.children = [...item.myGoalsDetails].map((keys) => {
 							keys.type = 'kr';
 							keys.dueCycle = obj.dueCycle;
 							keys.isCurrent = obj.isCurrent;
@@ -454,6 +451,7 @@ export default function AlignmentMap(props) {
 					items._children = [];
 					items.showKr = false;
 					items.highlight = false;
+					items._collapsed = true;
 				}
 				Array.isArray(items.children) && items.children.map(iter);
 				return items;

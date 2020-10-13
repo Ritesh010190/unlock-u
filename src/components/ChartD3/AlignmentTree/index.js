@@ -296,7 +296,7 @@ class Tree extends React.Component {
 	 */
 	static collapseNode(node, type) {
 		if (type === 'parent') {
-			// node.parent._collapsed = true;
+			node.parentOpen = false;
 			// if (node._children && node._children.length > 0) {
 			// 	node._children.forEach((child) => {
 			// 		Tree.collapseNode(child);
@@ -320,7 +320,10 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	static expandNode(node) {
+	static expandNode(node, type) {
+		if (type === 'parent') {
+			node.parentOpen = true;
+		}
 		node._collapsed = false;
 	}
 
@@ -372,9 +375,9 @@ class Tree extends React.Component {
 				}
 				Tree.expandNode(targetNode, type);
 				if (type === 'parent') {
-					//	this.zoomFit(1, 500, 0);
+					this.zoomFit(0.6, 500, 0);
 				} else {
-					//	this.zoomFit(0.8, 500, 150);
+					this.zoomFit(0.6, 500, 150);
 				}
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 			} else {
@@ -382,11 +385,8 @@ class Tree extends React.Component {
 					targetNode.highlight = true;
 				}
 				Tree.collapseNode(targetNode, type);
-				if (type === 'parent') {
-					//this.zoomFit(1, 500, 0);
-				} else {
-					//	this.zoomFit(0.8, 500, 150);
-				}
+
+				this.zoomFit(0.8, 500, 150);
 			}
 			// Lock node toggling while transition takes place
 			this.setState({ data, isTransitioning: false }, () => this.handleOnClickCb(targetNode, evt, type));

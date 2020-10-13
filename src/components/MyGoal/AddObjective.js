@@ -15,6 +15,7 @@ import {
 	FormControlLabel,
 	Checkbox,
 } from '@material-ui/core';
+import clone from 'clone';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
@@ -102,14 +103,11 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (addKey.open) {
 			const { objective } = props;
-
-			delete objective.parent;
-			delete objective.children;
-			console.log(objective);
-			const clone = { ...objective };
-			delete clone.parent;
-			delete clone.children;
-			const { myGoalsDetails, goalObjectiveId } = clone;
+			const cloned = clone(objective);
+			delete cloned.parent;
+			delete cloned.children;
+			delete cloned._children;
+			const { myGoalsDetails, goalObjectiveId } = cloned;
 			const updated = myGoalsDetails.map((item) => {
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
@@ -118,11 +116,11 @@ export const AddObjective = (props) => {
 			});
 
 			setGoal({
-				...clone,
+				...cloned,
 				objectiveCycleId: cycleId,
 				year: currentYear,
-				selectedUser: clone.contributors,
-				contributors: [...clone.contributors.map((item) => item.employeeId)],
+				selectedUser: cloned.contributors,
+				contributors: [...cloned.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: [...updated],
 			});
 			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignKr') {
