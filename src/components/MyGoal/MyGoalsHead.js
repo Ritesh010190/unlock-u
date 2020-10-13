@@ -220,6 +220,7 @@ export default function MyGoalHead(props) {
 
 					<div className='global-head-action'>
 						{listOkrResult &&
+							!alignmentMap &&
 							listOkrResult.myGoalOkrResponses &&
 							listOkrResult.myGoalOkrResponses.length > 0 &&
 							!currentUser && (
@@ -272,31 +273,38 @@ export default function MyGoalHead(props) {
 				</div>
 			)}
 
-			<CommonAlign
-				fetchOkr={props.fetchOkr}
-				openDrawer={openDrawer}
-				handleDrawerClose={handleDrawerClose}
-				open={drawer.alignObjective}
-				{...props}
-				isAlign={true}
-			/>
-			<AddObjective
-				fetchOkr={props.fetchOkr}
-				handleDrawerClose={handleDrawerClose}
-				addKey={openKeyResult}
-				openDrawer={openDrawer}
-				objective={openKeyResult.objective}
-				open={drawer.createObjective}
-				{...props}
-			/>
-			<CommonAlign
-				fetchOkr={props.fetchOkr}
-				openDrawer={openDrawer}
-				handleDrawerClose={handleDrawerClose}
-				{...props}
-				open={drawer.importObjective}
-				isAlign={false}
-			/>
+			{drawer.alignObjective && (
+				<CommonAlign
+					fetchOkr={props.fetchOkr}
+					openDrawer={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					open={drawer.alignObjective}
+					{...props}
+					isAlign={true}
+				/>
+			)}
+			{drawer.createObjective && (
+				<AddObjective
+					fetchOkr={props.fetchOkr}
+					handleDrawerClose={handleDrawerClose}
+					addKey={openKeyResult}
+					openDrawer={openDrawer}
+					objective={openKeyResult.objective}
+					open={drawer.createObjective}
+					{...props}
+				/>
+			)}
+
+			{drawer.importObjective && (
+				<CommonAlign
+					fetchOkr={props.fetchOkr}
+					openDrawer={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					open={drawer.importObjective}
+					isAlign={false}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 }

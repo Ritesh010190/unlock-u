@@ -163,7 +163,7 @@ export default function ViewFeedback(props) {
 							</List>
 						)}
 					</div>
-					<div className='feedback-comments-area'>
+					<div className='feedback-comments-area view-feedback-area'>
 						{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
 							props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
 								<div

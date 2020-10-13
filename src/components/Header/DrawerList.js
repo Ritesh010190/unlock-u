@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
 import {
-	UnlockIcon,
+	UnlockOkrIcon,
 	LearningIcon,
 	MarketPlaceIcon,
 	SettingsIcon,
@@ -21,13 +21,20 @@ export default function DrawerList(props) {
 		e.stopPropagation();
 		return false;
 	};
+
+	const openJiraIssueCollector = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		props.handleToggle(2);
+		window.showCollectorDialog(e);
+	};
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
 				<MenuItem>
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
-							<UnlockIcon />
+							<UnlockOkrIcon />
 							<Typography>About UnlockOKR</Typography>
 						</Link>
 					</Tooltip>
@@ -61,8 +68,7 @@ export default function DrawerList(props) {
 			</MenuList>
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
-				{/* onClick={() => window.showCollectorDialog()} */}
-					<Link onClick={(e) => handleMenuClick(e)}>
+					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
 						<Typography>Share your opinion</Typography>
 					</Link>
