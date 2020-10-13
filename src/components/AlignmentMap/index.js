@@ -426,6 +426,9 @@ export default function AlignmentMap(props) {
 
 	const handleChange = (e, obj) => {
 		e.preventDefault();
+		if (prevData.length > 0) {
+			// prevData = [];
+		}
 		if (prevData.length === 0) {
 			prevData = [...clone(data)];
 		}
@@ -473,6 +476,7 @@ export default function AlignmentMap(props) {
 			}
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
+			obj.showKr = false;
 			const original = clone(prevData);
 			setData(original);
 			prevData = [];
