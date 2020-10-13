@@ -273,77 +273,98 @@ export default function AskFeedback(props) {
 									</Fragment>
 								) : (
 									<Fragment>
-										<div className={`feedback-comments active`}>
-											<div className={'comments-zoom-out '}>
-												<List className='comments-sub-list'>
+										{ (objective.askByRequestRemark && objective.askByCreatedOn ) ? (
+											//=== if giving feedback when someone asked and redirected from notification
+											<div className={`feedback-comments active`}>
+												<div className={'comments-zoom-out '}>
+													<List className='comments-sub-list'>
+														<ListItem alignItems='flex-start'>
+															<ListItemAvatar>
+																{objective.askByImagePath ? (
+																	<Avatar src={objective.askByImagePath} />
+																) : (
+																	<Avatar>
+																		{getUserName({
+																			firstName: objective.askByFirstName,
+																			lastName: objective.askByLastName,
+																		})}
+																	</Avatar>
+																)}
+															</ListItemAvatar>
+															<ListItemText
+																primary={`${objective.askByFirstName ? objective.askByFirstName : ''} ${
+																	objective.askByLastName ? objective.askByLastName : ''
+																}`}
+																secondary={
+																	<Fragment>
+																		<Typography component='small' variant='body2'>
+																			{objective.askByCreatedOn ? getTime(objective.askByCreatedOn) : ''}
+																		</Typography>
+																		<Typography component='span'>
+																			{objective.askByRequestRemark ? objective.askByRequestRemark : ''}
+																		</Typography>
+																	</Fragment>
+																}
+															/>
+														</ListItem>
+													</List>
+												</div>
+
+												<FormControl
+													className='feedback-message feedback-item'
+													variant='outlined'
+													style={{ width: '100%' }}
+												>
 													<ListItem alignItems='flex-start'>
 														<ListItemAvatar>
-															{objective.askByImagePath ? (
-																<Avatar src={objective.askByImagePath} />
+															{userDetail.imagePath ? (
+																<Avatar src={userDetail.imagePath} />
 															) : (
-																<Avatar>
-																	{getUserName({
-																		firstName: objective.askByFirstName,
-																		lastName: objective.askByLastName,
-																	})}
-																</Avatar>
+																<Avatar>{getUserName(userDetail)}</Avatar>
 															)}
 														</ListItemAvatar>
 														<ListItemText
-															primary={`${objective.askByFirstName ? objective.askByFirstName : ''} ${
-																objective.askByLastName ? objective.askByLastName : ''
-															}`}
+															primary={`${userDetail.firstName} ${userDetail.lastName}`}
+															className='feedback-field'
 															secondary={
-																<Fragment>
-																	<Typography component='small' variant='body2'>
-																		{objective.askByCreatedOn ? getTime(objective.askByCreatedOn) : ''}
-																	</Typography>
-																	<Typography component='span'>
-																		{objective.askByRequestRemark ? objective.askByRequestRemark : ''}
-																	</Typography>
-																</Fragment>
+																<TextField
+																	id='standard-multiline-static'
+																	label=''
+																	multiline
+																	rows={4}
+																	placeholder='Type your message here'
+																	value={formData.message}
+																	onFocus={handleEvent}
+																	onChange={setMessageValue}
+																	error={formData.submit && formData.message.trim() === ''}
+																	helperText={
+																		formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''
+																	}
+																/>
 															}
 														/>
 													</ListItem>
-												</List>
+												</FormControl>
 											</div>
-
-											<FormControl
-												className='feedback-message feedback-item'
-												variant='outlined'
-												style={{ width: '100%' }}
-											>
-												<ListItem alignItems='flex-start'>
-													<ListItemAvatar>
-														{userDetail.imagePath ? (
-															<Avatar src={userDetail.imagePath} />
-														) : (
-															<Avatar>{getUserName(userDetail)}</Avatar>
-														)}
-													</ListItemAvatar>
-													<ListItemText
-														primary={`${userDetail.firstName} ${userDetail.lastName}`}
-														className='feedback-field'
-														secondary={
-															<TextField
-																id='standard-multiline-static'
-																label=''
-																multiline
-																rows={4}
-																placeholder='Type your message here'
-																value={formData.message}
-																onFocus={handleEvent}
-																onChange={setMessageValue}
-																error={formData.submit && formData.message.trim() === ''}
-																helperText={
-																	formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''
-																}
-															/>
-														}
-													/>
-												</ListItem>
+										) : (
+											//=== if giving feedback directly by going to others goal
+											<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+												<TextField
+													id='standard-multiline-static'
+													label='Message'
+													multiline
+													rows={4}
+													placeholder='Type your message here'
+													value={formData.message}
+													onFocus={handleEvent}
+													onChange={setMessageValue}
+													error={formData.submit && formData.message.trim() === ''}
+													helperText={
+														formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''
+													}
+												/>
 											</FormControl>
-										</div>
+										)}
 									</Fragment>
 								)}
 								<div className='okr-form-action feedback-action'>
