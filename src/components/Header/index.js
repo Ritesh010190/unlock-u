@@ -15,9 +15,11 @@ import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { HOME, ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { useSnackbar } from 'notistack';
 
 export default function Header(props) {
-	const { loaderStatus, listOkrResult } = props;
+	const { enqueueSnackbar } = useSnackbar();
+	const { loaderStatus, listOkrResult, giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus, resetFeedback } = props;
 	const history = useHistory();
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -49,6 +51,63 @@ export default function Header(props) {
 			props.updateRoute(ORGANIZATIONS);
 		}
 	};
+
+
+	useEffect(() => {
+		if (giveFeedbackStatus === 'success') {
+			enqueueSnackbar('Feedback has been given successfully', {
+				variant: 'success',
+			});
+		} else if (giveFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (err) {}
+		};
+	}, [giveFeedbackStatus]);
+
+	useEffect(() => {
+		if (askFeedbackStatus === 'success') {
+			enqueueSnackbar('Feedback has been requested successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+		} else if (askFeedbackStatus === 'error') {
+			enqueueSnackbar('Error while requesting feedback', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (err) {}
+		};
+	}, [askFeedbackStatus]);
+
+	useEffect(() => {
+		if (feedbackOneOnOneStatus === 'success') {
+			enqueueSnackbar('Request 1:1 has been raised successfully', {
+				variant: 'success',
+				autoHideDuration: 3000,
+			});
+		} else if (feedbackOneOnOneStatus === 'error') {
+			enqueueSnackbar('Error while raising Request 1:1', {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+
+		return () => {
+			try {
+				resetFeedback();
+			} catch (err) {}
+		};
+	}, [feedbackOneOnOneStatus]);
 
 	return (
 		<Fragment>
