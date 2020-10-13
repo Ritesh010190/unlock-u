@@ -116,15 +116,16 @@ body {
 		border-bottom: 2px solid $color1;
 	}
 
-	.MuiInputLabel-root {
-		margin-top: 2em;
-	}
-
-	.password-alert {
-		position: absolute;
-		left: -50%;
-		bottom: 30px;
-	}
+    .MuiInputLabel-root {
+        margin-top: 3em;
+        margin-bottom: 0.5em;
+    }
+    
+    .password-alert {
+        position: absolute;
+        left: -50%;
+        bottom: 30px;
+    }
 }
 
 .PhoneInputInput {
@@ -193,6 +194,60 @@ body {
 				height: 320px !important;
 				background: #fff url(../images/default-profile-avatar.svg) center center no-repeat;
 			}
+		}
+	}
+}
+
+.reset-password-forminfo {
+    h3 {
+        font-size: 1.375em !important;
+    }
+    label {
+        color: $color3;
+    }
+    .MuiInput-underline:hover:not(.Mui-disabled):before {
+        border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+    }
+    .MuiInput-root {
+        // margin-bottom: 2.813em;
+    }
+    button {
+        &:hover {
+            background: transparent;
+        }
+        span {
+            a {
+                color: $color1;
+                font-size: $textSize1;
+                &:hover {
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+    .first-lbl {
+        margin-top: 0;
+    }
+    p {
+        font-style: italic;
+        margin-top: 0.5em;
+    }
+    .password-btn-action {
+        &.okr-form-action {
+            padding-top: 4em !important;
+        }
+        .save-btn {
+            padding: 0 2.5em !important;
+        }
+    }
+    
+    .MuiInput-underline:before {
+        border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+	}
+	.MuiInputAdornment-positionStart{
+		svg{
+			width: 18px;
+			height: 18px;
 		}
 	}
 }

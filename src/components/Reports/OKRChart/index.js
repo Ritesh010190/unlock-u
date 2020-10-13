@@ -113,10 +113,10 @@ const OKRChart = (props) => {
 		endDate: responseDetail[index].endDate,
 	}));
 	/* detail */
-	const getOKRDetails = (OKRContributors, isContributor, date) => {
+	const getOKRDetails = (OKRContributors, isContributor) => {
 		const axis = getStatusAxis(
 			OKRContributors.map((data) => {
-				return getOkrProgressDetails({ dueDate: new Date(date), value: data.score }).okrProgress;
+				return getOkrProgressDetails({ dueDate: new Date(data.endDate), value: data.score }).okrProgress;
 			})
 		);
 		const detailsData = axis.map((axis, index) => {
