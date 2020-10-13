@@ -244,6 +244,12 @@ body {
     .MuiInput-underline:before {
         border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 	}
+	.MuiInputAdornment-positionStart{
+		svg{
+			width: 18px;
+			height: 18px;
+		}
+	}
 }
 .alert-info-text {
 	margin-top: 0.8em;

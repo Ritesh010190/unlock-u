@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
 import {
-	UnlockIcon,
+	UnlockOkrIcon,
 	LearningIcon,
 	MarketPlaceIcon,
 	SettingsIcon,
@@ -27,7 +27,7 @@ export default function DrawerList(props) {
 				<MenuItem>
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
-							<UnlockIcon />
+							<UnlockOkrIcon />
 							<Typography>About UnlockOKR</Typography>
 						</Link>
 					</Tooltip>
