@@ -78,7 +78,9 @@ export const ImportObjective = (props) => {
 			setLoader(false);
 			if (listAlignOkrResult) {
 				const goalListUpdated = updateExpandOption(false);
-				setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(goalListUpdated));
+				if (importCycle && importCycle[active] && importCycle[active].organizationCycleId ) {
+					setLocalStorageItem(importCycle[active].organizationCycleId, JSON.stringify(goalListUpdated));
+				}
 				setGoalList(goalListUpdated);
 			}
 		}
