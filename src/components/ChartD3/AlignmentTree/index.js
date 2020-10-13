@@ -9,8 +9,8 @@ import { v4 as uuid } from 'uuid';
 import { ReCenterIcon, FitToScreenIcon } from '../../../config/svg/ActionSvg';
 
 import NodeWrapper from './NodeWrapper';
-import Node from '../Node';
-import Link from '../Link';
+import Node from './Node';
+import Link from './Link';
 import './style.css';
 import { getFullName } from '../../../config/utils';
 

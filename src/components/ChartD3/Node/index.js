@@ -84,10 +84,10 @@ export default class Node extends React.Component {
 			  });
 	};
 
-	handleOnClick = (evt, type) => {
+	handleOnClick = (evt) => {
 		evt.preventDefault();
 		evt.stopPropagation();
-		this.props.onClick(this.props.nodeData.id, evt, type);
+		this.props.onClick(this.props.nodeData.id, evt);
 	};
 
 	handleOnMouseOver = (evt) => {
@@ -133,13 +133,6 @@ export default class Node extends React.Component {
 							handleToggle={this.props.handleToggle}
 							handleDeleteOrganization={this.props.handleDeleteOrganization}
 							chartType={this.props.chartType}
-							handleDeleteObjective={this.props.handleDeleteObjective}
-							openAddKeyResult={this.props.openAddKeyResult}
-							handleChange={this.props.handleChange}
-							checked={this.props.checked}
-							updateObjectiveSlider={this.props.updateObjectiveSlider}
-							getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
-							resetFeedback={this.props.resetFeedback}
 							{...nodeLabelComponent}
 						/>
 					) : (
