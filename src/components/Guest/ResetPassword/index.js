@@ -8,7 +8,6 @@ import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
 import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
-import { generate } from 'rxjs';
 import { SECRET_LOGIN } from '../../../config/app-url';
 
 export default function ResetPassword(props) {
