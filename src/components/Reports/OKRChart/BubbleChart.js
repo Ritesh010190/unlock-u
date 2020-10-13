@@ -143,6 +143,7 @@ const BubbleChart = ({
 							const contributors = options.point.objectiveDetails.contributors.filter((item) => item.score > 0);
 							if (contributorsCount > 0 && contributors.length > 0) {
 								setShowDetails(true);
+
 								storeDataBeforeHover(contributors);
 								getOKRDetails(contributors);
 							}
@@ -225,13 +226,13 @@ const BubbleChart = ({
 					events: {
 						click: (options) => {
 							const { secondLevelContributors, objectiveDetails, isContributor } = options.point;
-							console.log(options.point);
 							if (isContributor) {
 								// setShowSecondLevelContributors(false);
 							}
 							if (secondLevelContributors && secondLevelContributors.length > 0 && objectiveDetails) {
 								const secondLevel = secondLevelContributors.filter((item) => item.score > 0);
 								const contributorData = [...secondLevel, objectiveDetails];
+
 								getOKRDetails([...contributorData], true);
 							}
 							setShowSecondLevelContributors((prev) => !prev);

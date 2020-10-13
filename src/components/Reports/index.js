@@ -244,7 +244,7 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
-								<Typography variant='h4'>OKR Weekly Progression</Typography>
+								<Typography variant='h4'>KR Weekly Progression</Typography>
 								<Button
 									aria-controls='simple-menu'
 									aria-haspopup='true'

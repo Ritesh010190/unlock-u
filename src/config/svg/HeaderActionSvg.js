@@ -1,5 +1,4 @@
 import React from 'react';
-import '../../styles/jhumurBase.scss';
 
 export const HomeIcon = () => (
 	<svg width='18' height='18' viewBox='0 0 33 32' fill='none' xmlns='http://www.w3.org/2000/svg'>
