@@ -62,10 +62,10 @@ export default function DrawerList(props) {
 			<MenuList className='drawer-bottom-links'>
 				<MenuItem>
 				{/* onClick={() => window.showCollectorDialog()} */}
-					<Link onClick={(e) => handleMenuClick(e)}>
+					<a href="mailto:compunneladminsupport@unlockokr.com" target="_top">
 						<OpinionIcon />
 						<Typography>Share your opinion</Typography>
-					</Link>
+					</a>
 				</MenuItem>
 				<MenuItem>
 					<Tooltip title={'coming soon'} arrow>
