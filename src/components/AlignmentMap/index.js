@@ -132,7 +132,6 @@ export default function AlignmentMap(props) {
 
 	/** find by id */
 	const getObjectiveByObjectiveId = (id) => {
-		console.log(id, data);
 		const result = findById(id)(data);
 		return result;
 	};
@@ -216,8 +215,6 @@ export default function AlignmentMap(props) {
 		setChecked({ isOpen: false, nodeData: {} });
 		removeLocalStorageItem('originalData');
 		if (!isExpand) {
-			console.log(item, type, isExpand);
-
 			// item.children = [];
 			let isAligned = false;
 			let objId = item.goalObjectiveId;
@@ -263,7 +260,6 @@ export default function AlignmentMap(props) {
 						item._collapsed = false;
 						list[0].children = [{ ...item }];
 						const parentTree = toAlignTree(list.reverse());
-						//	console.log(parentTree);
 						item.showKr = false;
 						const updatedData = data.map((element) => {
 							let arr = { ...element };
@@ -285,12 +281,10 @@ export default function AlignmentMap(props) {
 				item.parentOpen = false;
 				const index = data.findIndex((el) => el.rootNode === item.goalObjectiveId);
 				data.splice(index, 1, { ...item });
-				console.log(data, '---->else');
 				// item.parent._collapsed = true;
 			} else if (item.childOpen) {
 				item.childOpen = false;
 			}
-			console.log(item);
 			updateAlignmentList(data, item, []);
 		}
 	};
@@ -302,7 +296,6 @@ export default function AlignmentMap(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		console.log(open, okr, type, okrType, id);
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
@@ -498,7 +491,6 @@ export default function AlignmentMap(props) {
 	const handleDialogClose = () => {
 		setOpenDialog(false);
 	};
-	console.log(data);
 	/*==========================*/
 	return (
 		<Fragment>
