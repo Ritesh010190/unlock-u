@@ -220,6 +220,7 @@ export default function MyGoalHead(props) {
 
 					<div className='global-head-action'>
 						{listOkrResult &&
+							!alignmentMap &&
 							listOkrResult.myGoalOkrResponses &&
 							listOkrResult.myGoalOkrResponses.length > 0 &&
 							!currentUser && (
