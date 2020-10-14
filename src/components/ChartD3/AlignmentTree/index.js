@@ -72,6 +72,8 @@ class Tree extends React.Component {
 
 		if (this.props.checked && this.props.checked.isOpen) {
 			this.zoomFit(0.7, 0, 150);
+		} else {
+			this.zoomFit(0.7, 0, 150);
 		}
 
 		if (typeof this.props.onUpdate === 'function') {
