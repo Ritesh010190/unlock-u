@@ -302,17 +302,22 @@ class Tree extends React.Component {
 	 */
 	static collapseNode(node, type) {
 		if (type === 'parent') {
-			node.parentOpen = false;
-			// if (node._children && node._children.length > 0) {
-			// 	node._children.forEach((child) => {
-			// 		Tree.collapseNode(child);
-			// 	});
-			// }
-		} else {
-			node._collapsed = true;
+			console.log(node);
+			node._collapsed = node.childOpen ? false : true;
 			if (node._children && node._children.length > 0) {
 				node._children.forEach((child) => {
-					Tree.collapseNode(child);
+					if (child.parentItem) {
+						Tree.collapseNode(child, 'parent');
+					}
+				});
+			}
+		} else {
+			node._collapsed = node.parentOpen ? false : true;
+			if (node._children && node._children.length > 0) {
+				node._children.forEach((child) => {
+					if (!child.parentItem) {
+						Tree.collapseNode(child, 'children');
+					}
 				});
 			}
 		}
@@ -376,16 +381,14 @@ class Tree extends React.Component {
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
-				if (type === 'children') {
-					targetNode.highlight = false;
-				}
+				targetNode.highlight = true;
+
 				Tree.expandNode(targetNode, type);
 
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 			} else {
-				if (type === 'children') {
-					targetNode.highlight = true;
-				}
+				targetNode.highlight = false;
+
 				Tree.collapseNode(targetNode, type);
 			}
 			// Lock node toggling while transition takes place
@@ -549,35 +552,39 @@ class Tree extends React.Component {
 
 		//	if (depthFactor) {
 		nodes.forEach((node) => {
-			if (node.parentNode) {
-				if (node.position === 1) {
-					node.y = node.position * (0 * -1.0);
-					node.depth = 0;
+			//	console.log(node, 'inside====>');
+
+			if (node.parentItem) {
+				//console.log(node, '====>');
+				if (node.depth > 2) {
+					node.y = node.depth * (100 * -1.0);
+					node.x = node.parent ? node.parent.x : node.x;
 				} else {
-					node.y = (node.position - 1) * (250 * -1.5);
-					node.depth = node.position - 1;
-				}
-			} else if (node.parentOpen) {
-				node.y = 1 * (250 * 1.5);
-				node.depth = 1;
-			} else {
-				if (node.parent && node.parent.position && node.type === 'kr') {
-					node.y = 1 * (250 * 1.5);
-				} else if (node.type === 'kr') {
-					const nodeItem = nodes.find((item) => item.rootNode === node.objectiveId);
-					console.log(nodeItem);
-					if (nodeItem && nodeItem.parentOpen) {
-						node.y = (nodeItem.depth - 1) * (250 * 1.5);
-					} else {
-						const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
-						node.y = parentDepth * (250 * 1.5);
-					}
-				} else {
-					const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
-					node.depth = parentDepth;
-					node.y = parentDepth * (250 * 1.5);
+					node.y = node.depth * (0 * -1.0);
+					node.x = node.parent ? node.parent.x : node.x;
 				}
 			}
+			// else if (node.parentOpen) {
+			// 				node.y = 1 * (250 * 1.5);
+			// 				node.depth = 1;
+			// 			} else {
+			// 				if (node.parent && node.parent.position && node.type === 'kr') {
+			// 					node.y = 1 * (250 * 1.5);
+			// 				} else if (node.type === 'kr') {
+			// 					const nodeItem = nodes.find((item) => item.rootNode === node.objectiveId);
+			// 					console.log(nodeItem);
+			// 					if (nodeItem && nodeItem.parentOpen) {
+			// 						node.y = (nodeItem.depth - 1) * (250 * 1.5);
+			// 					} else {
+			// 						const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
+			// 						node.y = parentDepth * (250 * 1.5);
+			// 					}
+			// 				} else {
+			// 					const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
+			// 					node.depth = parentDepth;
+			// 					node.y = parentDepth * (250 * 1.5);
+			// 				}
+			// 			}
 		});
 
 		console.log(nodes);

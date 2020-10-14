@@ -235,6 +235,11 @@ export default function AlignmentMap(props) {
 				const list = response.data.entity.map((ele) => {
 					ele.type = 'okr';
 					ele.rootNode = item.rootNode;
+					if (type === 'parent') {
+						ele.parentItem = true;
+					} else {
+						ele.parentItem = false;
+					}
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
 						ele.isParent = false;
@@ -247,7 +252,13 @@ export default function AlignmentMap(props) {
 					return ele;
 				});
 				if (item.isAssigned && type === 'children') {
-					item.children = list;
+					console.log(item, item.children);
+					if ((item.children || item._children) && item._children.length > 0) {
+						item.children = [...item._children, ...list];
+					} else {
+						item.children = [...list];
+					}
+
 					item.showKr = false;
 					item.childOpen = true;
 					item._collapsed = false;
@@ -259,18 +270,27 @@ export default function AlignmentMap(props) {
 					if (list && list.length > 0) {
 						item.parentOpen = true;
 						item._collapsed = false;
-						list[0].children = [{ ...item }];
-						const parentTree = toAlignTree(list.reverse());
-						const updatedData = data.map((element) => {
-							let arr = { ...element };
-							if (element.goalObjectiveId === item.goalObjectiveId) {
-								arr = { ...parentTree[0] };
-							}
+						const revList = list;
+						console.log(revList);
+						const parentTree = revList.length > 1 ? toAlignTree(revList) : revList;
+						if (item.children && item.children.length > 0) {
+							const index = item.children.length / 2;
+							item.children = item.children.splice(index, 0, { ...parentTree[0] });
+						} else {
+							item.children = [...parentTree];
+						}
+						// list[0].children = [{ ...item }];
+						// const parentTree = toAlignTree(list.reverse());
+						// const updatedData = data.map((element) => {
+						// 	let arr = { ...element };
+						// 	if (element.goalObjectiveId === item.goalObjectiveId) {
+						// 		arr = { ...parentTree[0] };
+						// 	}
 
-							return arr;
-						});
+						// 	return arr;
+						// });
 						//setData(updatedData);
-						updateAlignmentList(updatedData, item, list, type);
+						updateAlignmentList(data, item, list, type);
 					}
 				}
 			}
@@ -278,13 +298,15 @@ export default function AlignmentMap(props) {
 			item.showKr = false;
 			if (type === 'parent') {
 				item.parentOpen = false;
-				const index = data.findIndex((el) => el.rootNode === item.goalObjectiveId);
-				data.splice(index, 1, { ...item });
+				if (item.children && item.children.length > 0) {
+					item.children = item.children.filter((item) => !item.parentItem);
+				}
 				// item.parent._collapsed = true;
 			} else if (item.childOpen) {
 				item.childOpen = false;
-				item.children = [];
-				item._children = [];
+				if (item.children && item.children.length > 0) {
+					item.children = item.children.filter((item) => item.parentItem);
+				}
 			}
 			updateAlignmentList(data, item, []);
 		}
@@ -554,7 +576,7 @@ export default function AlignmentMap(props) {
 								shape: 'none',
 							}}
 							nodeSize={{ x: 300, y: 450 }}
-							separation={{ siblings: 1.1, nonSiblings: 1.5 }}
+							separation={{ siblings: 1.1, nonSiblings: 1.1 }}
 							styles={{
 								links: {
 									stroke: '#39A3FA',
