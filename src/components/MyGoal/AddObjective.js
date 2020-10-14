@@ -15,6 +15,7 @@ import {
 	FormControlLabel,
 	Checkbox,
 } from '@material-ui/core';
+import clone from 'clone';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
@@ -25,7 +26,7 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
+import { formatDate, getQuarterStartEnd, getFullName, getCircularReplacer } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
@@ -103,8 +104,11 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (addKey.open) {
 			const { objective } = props;
-			const clone = { ...objective };
-			const { myGoalsDetails, goalObjectiveId } = clone;
+			const cloned = clone(objective);
+			delete cloned.parent;
+			delete cloned.children;
+			delete cloned._children;
+			const { myGoalsDetails, goalObjectiveId } = cloned;
 			const updated = myGoalsDetails.map((item) => {
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
@@ -113,11 +117,11 @@ export const AddObjective = (props) => {
 			});
 
 			setGoal({
-				...clone,
+				...cloned,
 				objectiveCycleId: cycleId,
 				year: currentYear,
-				selectedUser: clone.contributors,
-				contributors: [...clone.contributors.map((item) => item.employeeId)],
+				selectedUser: cloned.contributors,
+				contributors: [...cloned.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: [...updated],
 			});
 			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignKr') {
@@ -487,7 +491,7 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
-							<Typography variant='h4'>{'Add Contributor(s)'}</Typography>
+							<Typography variant='h4'>{'Assign Contributor(s)'}</Typography>
 						)}
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						{addKey.type === 'addObjective' && (
@@ -549,7 +553,7 @@ export const AddObjective = (props) => {
 															label='Private'
 														/>
 														<Typography variant='body2'>
-															Select if you don't want this obj. to be visible to all.
+															Select if you don't want this objective to be visible to all.
 														</Typography>
 													</div>
 												)}
@@ -617,7 +621,9 @@ export const AddObjective = (props) => {
 														minDate={goal.startDate}
 														maxDate={cycleEndDate}
 														invalidDateMessage={'Please enter valid End Date'}
-														minDateMessage={'End Date should not be before Start Date'}
+														minDateMessage={
+															addKey.type === 'addObjective' ? 'End Date should not be before Start Date' : ''
+														}
 														maxDateMessage={'End Date should not be after Cycle End Date'}
 													/>
 												</MuiPickersUtilsProvider>
