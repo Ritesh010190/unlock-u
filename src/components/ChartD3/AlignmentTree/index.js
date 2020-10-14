@@ -442,7 +442,6 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleOnMouseOverCb = (nodeId, evt) => {
-		this.clickHandler(nodeId, evt);
 		const { onMouseOver } = this.props;
 		if (onMouseOver && typeof onMouseOver === 'function') {
 			const data = clone(this.state.data);
@@ -453,6 +452,7 @@ class Tree extends React.Component {
 			evt.persist();
 			onMouseOver(clone(targetNode), evt);
 		}
+		this.clickHandler(nodeId, evt);
 	};
 
 	/**
@@ -544,12 +544,12 @@ class Tree extends React.Component {
 			nodes = tree.nodes(rootNode);
 		}
 
-		//if (depthFactor) {
+		//	if (depthFactor) {
 		nodes.forEach((node) => {
 			if (node.parentNode) {
 				if (node.position === 1) {
 					node.y = node.position * (0 * -1.0);
-					node.depth = node.position;
+					node.depth = 0;
 				} else {
 					node.y = (node.position - 1) * (250 * -1.5);
 					node.depth = node.position - 1;

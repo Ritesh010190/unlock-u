@@ -247,7 +247,7 @@ export default function AlignmentMap(props) {
 					return ele;
 				});
 				if (item.isAssigned && type === 'children') {
-					item._children = list;
+					item.children = list;
 					item.showKr = false;
 					item.childOpen = true;
 					item._collapsed = false;
@@ -259,7 +259,7 @@ export default function AlignmentMap(props) {
 					if (list && list.length > 0) {
 						item.parentOpen = true;
 						item._collapsed = false;
-						list[0]._children = [{ ...item }];
+						list[0].children = [{ ...item }];
 						const parentTree = toAlignTree(list.reverse());
 						const updatedData = data.map((element) => {
 							let arr = { ...element };
