@@ -1,15 +1,18 @@
 import React, { Fragment } from 'react';
 import { polyfill } from 'react-lifecycles-compat';
+import { Typography, Button, Tooltip } from '@material-ui/core';
 import T from 'prop-types';
 import { layout, select, behavior, event } from 'd3';
 import clone from 'clone';
 import deepEqual from 'deep-equal';
 import { v4 as uuid } from 'uuid';
+import { ReCenterIcon, FitToScreenIcon } from '../../../config/svg/ActionSvg';
 
 import NodeWrapper from './NodeWrapper';
-import Node from '../Node';
-import Link from '../Link';
+import Node from './Node';
+import Link from './Link';
 import './style.css';
+import { getFullName } from '../../../config/utils';
 
 class Tree extends React.Component {
 	state = {
@@ -67,6 +70,10 @@ class Tree extends React.Component {
 			this.bindZoomListener(this.props);
 		}
 
+		if (this.props.checked && this.props.checked.isOpen) {
+			this.zoomFit(0.7, 0, 150);
+		}
+
 		if (typeof this.props.onUpdate === 'function') {
 			this.props.onUpdate({
 				node: this.internalState.targetNode ? this.internalState.targetNode : null,
@@ -101,7 +108,7 @@ class Tree extends React.Component {
 
 		let nodes = [];
 		try {
-			if (targetNode) {
+			if (targetNode && targetNode.type !== 'kr') {
 				nodes.push(targetNode);
 
 				while (targetNode.parent) {
@@ -169,7 +176,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	bindZoomListener(props) {
-		const { zoomable, scaleExtent, translate, zoom, onUpdate } = props;
+		const { zoomable, scaleExtent, onUpdate } = props;
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
 		const g = select(`.${rd3tGClassName}`);
@@ -180,6 +187,9 @@ class Tree extends React.Component {
 					.zoom()
 					.scaleExtent([scaleExtent.min, scaleExtent.max])
 					.on('zoom', () => {
+						if (event.scale === 1 && this.state.d3.scale !== 1) {
+							event.scale = this.state.d3.scale;
+						}
 						g.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
 						if (typeof onUpdate === 'function') {
 							// This callback is magically called not only on "zoom", but on "drag", as well,
@@ -190,13 +200,13 @@ class Tree extends React.Component {
 								zoom: event.scale,
 								translate: { x: event.translate[0], y: event.translate[1] },
 							});
-							this.state.d3.scale = event.scale;
-							this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 						}
+						this.state.d3.scale = event.scale;
+						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords
-					.scale(zoom)
-					.translate([translate.x, translate.y])
+					.scale(this.state.d3.scale)
+					.translate([this.state.d3.translate.x, this.state.d3.translate.y])
 			);
 		}
 	}
@@ -220,6 +230,7 @@ class Tree extends React.Component {
 			if (node._collapsed === undefined) {
 				node._collapsed = false;
 			}
+			// console.log(node);
 			// If there are children, recursively assign properties to them too
 			if (node.children && node.children.length > 0) {
 				node.children = Tree.assignInternalProperties(node.children);
@@ -283,12 +294,21 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	static collapseNode(node) {
-		node._collapsed = true;
-		if (node._children && node._children.length > 0) {
-			node._children.forEach((child) => {
-				Tree.collapseNode(child);
-			});
+	static collapseNode(node, type) {
+		if (type === 'parent') {
+			node.parentOpen = false;
+			// if (node._children && node._children.length > 0) {
+			// 	node._children.forEach((child) => {
+			// 		Tree.collapseNode(child);
+			// 	});
+			// }
+		} else {
+			node._collapsed = true;
+			if (node._children && node._children.length > 0) {
+				node._children.forEach((child) => {
+					Tree.collapseNode(child);
+				});
+			}
 		}
 	}
 
@@ -300,7 +320,10 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	static expandNode(node) {
+	static expandNode(node, type) {
+		if (type === 'parent') {
+			node.parentOpen = true;
+		}
 		node._collapsed = false;
 	}
 
@@ -330,23 +353,43 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	handleNodeToggle = (nodeId, evt) => {
+	handleNodeToggle = (nodeId, evt, type) => {
 		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
 		// Persist the SyntheticEvent for downstream handling by users.
 		// evt.persist();
 		this.setState({ isTransitioning: false });
-		this.props.getChildOrParent(targetNode, 'children');
+		//if (targetNode.showKr === false) {
+		if (type === 'parent') {
+			this.props.getChildOrParent(targetNode, type, targetNode.parentOpen);
+		} else if (type === 'children') {
+			this.props.getChildOrParent(targetNode, type, targetNode.childOpen);
+		}
+		//}
+
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
-				Tree.expandNode(targetNode);
+				if (type === 'children') {
+					targetNode.highlight = false;
+				}
+				Tree.expandNode(targetNode, type);
+				if (type === 'parent') {
+					this.zoomFit(0.6, 500, 0);
+				} else {
+					this.zoomFit(0.6, 500, 150);
+				}
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 			} else {
-				Tree.collapseNode(targetNode);
+				if (type === 'children') {
+					targetNode.highlight = true;
+				}
+				Tree.collapseNode(targetNode, type);
+
+				this.zoomFit(0.8, 500, 150);
 			}
 			// Lock node toggling while transition takes place
-			this.setState({ data, isTransitioning: false }, () => this.handleOnClickCb(targetNode, evt));
+			this.setState({ data, isTransitioning: false }, () => this.handleOnClickCb(targetNode, evt, type));
 			// Await transitionDuration + 10 ms before unlocking node toggling again
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
@@ -362,10 +405,10 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	handleOnClickCb = (targetNode, evt) => {
+	handleOnClickCb = (targetNode, evt, type) => {
 		const { onClick } = this.props;
 		if (onClick && typeof onClick === 'function') {
-			onClick(clone(targetNode), evt);
+			onClick(clone(targetNode), evt, type);
 		}
 	};
 
@@ -399,7 +442,6 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleOnMouseOverCb = (nodeId, evt) => {
-		this.clickHandler(nodeId, evt);
 		const { onMouseOver } = this.props;
 		if (onMouseOver && typeof onMouseOver === 'function') {
 			const data = clone(this.state.data);
@@ -410,6 +452,7 @@ class Tree extends React.Component {
 			evt.persist();
 			onMouseOver(clone(targetNode), evt);
 		}
+		this.clickHandler(nodeId, evt);
 	};
 
 	/**
@@ -501,41 +544,44 @@ class Tree extends React.Component {
 			nodes = tree.nodes(rootNode);
 		}
 
-		if (depthFactor) {
-			nodes.forEach((node) => {
-				node.y = node.depth * (290 * 1.5);
-			});
-		}
+		//	if (depthFactor) {
+		nodes.forEach((node) => {
+			if (node.parentNode) {
+				if (node.position === 1) {
+					node.y = node.position * (0 * -1.0);
+					node.depth = 0;
+				} else {
+					node.y = (node.position - 1) * (250 * -1.5);
+					node.depth = node.position - 1;
+				}
+			} else if (node.parentOpen) {
+				node.y = 1 * (250 * 1.5);
+				node.depth = 1;
+			} else {
+				if (node.parent && node.parent.position && node.type === 'kr') {
+					node.y = 1 * (250 * 1.5);
+				} else if (node.type === 'kr') {
+					const nodeItem = nodes.find((item) => item.rootNode === node.objectiveId);
+					console.log(nodeItem);
+					if (nodeItem && nodeItem.parentOpen) {
+						node.y = (nodeItem.depth - 1) * (250 * 1.5);
+					} else {
+						const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
+						node.y = parentDepth * (250 * 1.5);
+					}
+				} else {
+					const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
+					node.depth = parentDepth;
+					node.y = parentDepth * (250 * 1.5);
+				}
+			}
+		});
+
+		console.log(nodes);
+		//	}
 
 		const links = tree.links(nodes);
 		return { nodes, links };
-	}
-
-	generateParentTree() {
-		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
-
-		const tree = layout
-			.tree()
-			.nodeSize(orientation === 'horizontal' ? [nodeSize.y, nodeSize.x] : [nodeSize.x, nodeSize.y])
-			.separation((a, b) => (a.parent.id === b.parent.id ? separation.siblings : separation.nonSiblings))
-			.children((d) => (d._collapsed ? null : d.parent));
-		const rootNode = this.state.data[0];
-		let nodesParent = tree.nodes(rootNode);
-
-		// set `initialDepth` on first render if specified
-		if (useCollapseData === false && initialDepth !== undefined && this.internalState.initialRender) {
-			this.setInitialTreeDepth(nodesParent, initialDepth);
-			nodesParent = tree.nodes(rootNode);
-		}
-
-		//if (depthFactor) {
-		nodesParent.forEach((node) => {
-			node.y = node.depth * (320 * -1.0);
-		});
-		//}
-
-		const linksParent = tree.links(nodesParent);
-		return { nodesParent, linksParent };
 	}
 	/**
 	 * calculateD3Geometry - Set initial zoom and position.
@@ -563,9 +609,40 @@ class Tree extends React.Component {
 		};
 	}
 
+	zoomFit = (paddingPercent, transitionDuration, top) => {
+		const { scaleExtent } = this.props;
+		const { rd3tSvgClassName, rd3tGClassName } = this.state;
+		const svg = select(`.${rd3tSvgClassName}`);
+		const root = select(`.${rd3tGClassName}`);
+		var bounds = root.node().getBBox();
+		var parent = root.node().parentElement;
+		var fullWidth = parent.clientWidth,
+			fullHeight = parent.clientHeight;
+		var width = bounds.width,
+			height = bounds.height;
+		var midX = bounds.x + width / 2,
+			midY = bounds.y + height / 2;
+		if (width === 0 || height === 0) return; // nothing to fit
+		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
+
+		svg.transition().call(
+			behavior
+				.zoom()
+				.scaleExtent([scaleExtent.min, scaleExtent.max])
+				.on('zoom', () => {
+					this.state.d3.scale = scale;
+					this.state.d3.translate = { x: translate[0], y: translate[1] };
+					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+					this.bindZoomListener(this.props);
+				})
+				.translate(translate)
+				.scale(scale).event
+		);
+	};
+
 	render() {
 		const { nodes, links } = this.generateTree();
-		const { nodesParent, linksParent } = this.generateParentTree();
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const {
 			nodeSvgShape,
@@ -583,11 +660,31 @@ class Tree extends React.Component {
 			allowForeignObjects,
 			styles,
 		} = this.props;
-
 		const { translate, scale } = this.state.d3;
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
 			<Fragment>
+				<div className='fit-screen-action'>
+					<Tooltip title={'Locate Me'} arrow>
+						<Button className='recenter-icon' onClick={() => this.props.locateMe()}>
+							<ReCenterIcon />
+						</Button>
+					</Tooltip>
+					<Tooltip title={'Zoom to Fit'} arrow>
+						<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.6, 0, 150)}>
+							<FitToScreenIcon />
+						</Button>
+					</Tooltip>
+				</div>
+				<div className='alignment-top-text'>
+					{this.props.currentUser ? (
+						<Typography variant='body1'>
+							See how {`${getFullName(this.props.currentUser)}`} is aligned with organization's objectives
+						</Typography>
+					) : (
+						<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+					)}
+				</div>
 				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>
 						<NodeWrapper
@@ -596,64 +693,28 @@ class Tree extends React.Component {
 							className={rd3tGClassName + ' main-node'}
 							transform={`translate(${translate.x},${translate.y}) scale(${scale})`}
 						>
-							<g className='parentLinks'>
-								{linksParent.map((linkData) => (
-									<Link
-										key={uuid()}
-										orientation={orientation}
-										pathFunc={pathFunc}
-										linkData={linkData}
-										onClick={this.handleOnLinkClickCb}
-										onMouseOver={this.handleOnLinkMouseOverCb}
-										onMouseOut={this.handleOnLinkMouseOutCb}
-										transitionDuration={transitionDuration}
-										styles={styles.links}
-										nodeSize={nodeSize}
-										linkSize={250}
-									/>
-								))}
-							</g>
-							<g className='parentNodes'>
-								{nodesParent.map((nodeData) => (
-									<Node
-										key={nodeData.id}
-										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-										nodeLabelComponent={nodeLabelComponent}
-										nodeSize={nodeSize}
-										orientation={orientation}
-										transitionDuration={transitionDuration}
-										nodeData={nodeData}
-										name={nodeData.name}
-										attributes={nodeData.attributes}
-										onClick={this.handleNodeToggle}
-										onMouseOver={this.handleOnMouseOverCb}
-										onMouseOut={this.handleOnMouseOutCb}
-										textLayout={nodeData.textLayout || textLayout}
-										circleRadius={circleRadius}
-										subscriptions={subscriptions}
-										allowForeignObjects={allowForeignObjects}
-										styles={styles.nodes}
-										handleToggle={this.handleToggle}
-										handleDeleteOrganization={this.handleDeleteOrganization}
-										chartType='alignment'
-									/>
-								))}
-							</g>
-
 							<g className='links'>
 								{links.map((linkData) => (
 									<Link
 										key={uuid()}
 										orientation={orientation}
-										pathFunc={pathFunc}
+										pathFunc={linkData.target.type === 'kr' ? 'step' : pathFunc}
 										linkData={linkData}
 										onClick={this.handleOnLinkClickCb}
 										onMouseOver={this.handleOnLinkMouseOverCb}
 										onMouseOut={this.handleOnLinkMouseOutCb}
 										transitionDuration={transitionDuration}
-										styles={styles.links}
+										styles={
+											linkData.source.showKr
+												? {
+														stroke: '#C4E4FF',
+														strokeWidth: 1,
+												  }
+												: styles.links
+										}
 										nodeSize={nodeSize}
-										linkSize={165}
+										linkSize={linkData.source.showKr ? 220 : linkData.source.parentNode ? 220 : 205}
+										type={linkData.target.showKr ? 'topLink' : ''}
 									/>
 								))}
 							</g>
@@ -680,6 +741,14 @@ class Tree extends React.Component {
 										handleToggle={this.handleToggle}
 										handleDeleteOrganization={this.handleDeleteOrganization}
 										chartType='alignment'
+										alignResult={this.props.alignResult}
+										handleDeleteObjective={this.props.handleDeleteObjective}
+										openAddKeyResult={this.props.openAddKeyResult}
+										handleChange={this.props.handleChange}
+										checked={this.props.checked}
+										updateObjectiveSlider={this.props.updateObjectiveSlider}
+										getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
+										resetFeedback={this.props.resetFeedback}
 									/>
 								))}
 							</g>
