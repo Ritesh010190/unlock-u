@@ -431,7 +431,7 @@ export default function CreateOrganization(props) {
 											}
 											label='Private'
 										/>
-										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
+										<Typography variant='body2'>Select if you don't want this objective to be visible to all.</Typography>
 									</FormControl>
 									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (
