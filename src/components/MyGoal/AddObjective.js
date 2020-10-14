@@ -63,12 +63,13 @@ export const AddObjective = (props) => {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const [modalOpen, setModalOpen] = useState(false);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '' });
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const { enqueueSnackbar } = useSnackbar();
 	const [isUpdate, setIsUpdate] = useState(false);
 	const [isKeyResultAdded, setIsKeyResultAdded] = useState(false);
 	const [checkUpdate, setCheckUpdate] = useState(false);
+	const [checkOkrEndDate, setCheckOkrEndDate] = useState(true);
 
 	const childRef = useRef();
 	useEffect(() => {
@@ -208,7 +209,8 @@ export const AddObjective = (props) => {
 	};
 
 	const submitEditRequest = (e) => {
-		e.preventDefault();
+		if (e) {e.preventDefault();}
+		
 		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
 		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false) {
@@ -254,10 +256,27 @@ export const AddObjective = (props) => {
 				});
 			}
 			return false;
+		} else if (checkOkrEndDate && checkForValidOkrEndDate()) {
+			setModalProps({ open: true, type: 'checkOkrEndDate', message: 'As the edited objective end date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?'});
+			return false;
 		}
 
 		return true;
 	};
+
+	const checkForValidOkrEndDate = () => {
+		if (goal.myGoalsDetails.length > 0) {
+			const data = goal.myGoalsDetails.find((item) => {
+				if (new Date(item.dueDate) > new Date(goal.endDate)) {
+					return true;
+				} else {
+					return false;
+				}
+			});
+			console.log(data ? true : false);
+			return data ? true : false;
+		}
+	}
 
 	const checkObjAttribute = () => {
 		if (goal.objectiveName === '') {
@@ -335,19 +354,26 @@ export const AddObjective = (props) => {
 	};
 
 	const handleDrawerConfirmation = () => {
-		if (!checkForNewChanges()) {
-			setModalOpen(true);
+		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
+			setModalProps({ open: true, type: '', message: 'You have unsaved items. Are you sure you want cancel it?' });
 		} else {
 			handleDrawerClose('', addGoalsStatus);
 		}
 	};
 
+	useEffect((e) => {
+		if (!checkOkrEndDate) {
+			submitEditRequest(e);
+		}
+	}, [checkOkrEndDate]);
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
-		if (type === 1) {
+		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
+			setCheckOkrEndDate(false);
+		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate') {
 			handleDrawerClose('', addGoalsStatus);
 		}
-		setModalOpen(false);
+		setModalProps({ open: false, type: '', message: '' });
 	};
 
 	const onSelectedUser = async (selected) => {
@@ -685,12 +711,13 @@ export const AddObjective = (props) => {
 					</div>
 				</div>
 			</Drawer>
-			{modalOpen && (
+			
+			{modalProps.open && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
-					modalOpen={modalOpen}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>
