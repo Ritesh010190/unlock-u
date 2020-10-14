@@ -10,7 +10,7 @@ export default function AssignContributor(props) {
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>
-				{'Add Contributor(s)'}
+				{'Assign Contributor(s)'}
 			</InputLabel>
 			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
 			<div className='contributors-chip'>
