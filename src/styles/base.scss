@@ -1353,7 +1353,7 @@ body {
 .fit-screen-action {
 	@include flex;
 	justify-content: flex-end;
-	padding: 0 3%;
+	margin-left: 0.75em;
 
 	button {
 		min-width: auto;
