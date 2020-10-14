@@ -430,6 +430,7 @@ export default function AlignmentMap(props) {
 				setData(updated);
 			} else {
 				obj.showKr = true;
+				obj.position = 1;
 				obj.children = [...obj.myGoalsDetails].map((keys) => {
 					keys.type = 'kr';
 					keys.dueCycle = obj.dueCycle;
