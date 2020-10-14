@@ -461,7 +461,7 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
-							<Typography variant='h4'>{'Add Contributor(s)'}</Typography>
+							<Typography variant='h4'>{'Assign Contributor(s)'}</Typography>
 						)}
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						{addKey.type === 'addObjective' && (
@@ -523,7 +523,7 @@ export const AddObjective = (props) => {
 															label='Private'
 														/>
 														<Typography variant='body2'>
-															Select if you don't want this obj. to be visible to all.
+															Select if you don't want this objective to be visible to all.
 														</Typography>
 													</div>
 												)}

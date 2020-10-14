@@ -54,7 +54,7 @@ describe('<AlignmentHead />', () => {
 	});
 
 	it('shows right head text with type "assignOkr" or "assignKr"', () => {
-		const text = 'Add Contributor(s)';
+		const text = 'Assign Contributor(s)';
 		const component = mount(
 			<SnackbarProvider>
 				<AddObjective {...Object.assign(props, { addKey: { type: 'assignOkr' } })} />
