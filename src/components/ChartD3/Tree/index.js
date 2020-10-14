@@ -819,42 +819,53 @@ class Tree extends React.Component {
 					)
 				)}
 				<Fragment>
-					<CreateOrganization
-						{...this.props}
-						{...drawerProps}
-						open={
-							drawerProps.createType === 'addOrg' ||
-							drawerProps.createType === 'addParent' ||
-							drawerProps.createType === 'editOrg'
-						}
-						closeSlider={this.closeDrawer}
-					/>
-					<CreateChild
-						{...this.props}
-						{...drawerProps}
-						closeSlider={this.closeDrawer}
-						open={drawerProps.createType === 'addChild'}
-					/>
+					{(drawerProps.createType === 'addOrg' ||
+-						drawerProps.createType === 'addParent' ||
+-						drawerProps.createType === 'editOrg') && (
+						<CreateOrganization
+							{...this.props}
+							{...drawerProps}
+							open={
+								drawerProps.createType === 'addOrg' ||
+								drawerProps.createType === 'addParent' ||
+								drawerProps.createType === 'editOrg'
+							}
+							closeSlider={this.closeDrawer}
+						/>
+					)}
 
-					<CreateChild
-						{...this.props}
-						{...drawerProps}
-						closeSlider={this.closeDrawer}
-						open={drawerProps.createType === 'editChild'}
-					/>
+					{drawerProps.createType === 'addChild' && (
+						<CreateChild
+							{...this.props}
+							{...drawerProps}
+							closeSlider={this.closeDrawer}
+							open={drawerProps.createType === 'addChild'}
+						/>
+					)}
 
-					<AddUser
-						handleDrawerClose={this.closeDrawer}
-						openDrawer={this.openDrawer}
-						{...drawerProps}
-						organizationList={organizationList}
-						roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
-						designationList={this.state.designationList}
-						fetchDesignation={this.fetchDesignation}
-						showBulkUpload={false}
-						open={drawerProps.createType === 'addUser'}
-						{...this.props}
-					/>
+					{drawerProps.createType === 'editChild' && (
+						<CreateChild
+							{...this.props}
+							{...drawerProps}
+							closeSlider={this.closeDrawer}
+							open={drawerProps.createType === 'editChild'}
+						/>
+					)}
+
+					{drawerProps.createType === 'addUser' && (
+						<AddUser
+							handleDrawerClose={this.closeDrawer}
+							openDrawer={this.openDrawer}
+							{...drawerProps}
+							organizationList={organizationList}
+							roleList={listMasterDataResult ? listMasterDataResult.roleMasterDetails : []}
+							designationList={this.state.designationList}
+							fetchDesignation={this.fetchDesignation}
+							showBulkUpload={false}
+							open={drawerProps.createType === 'addUser'}
+							{...this.props}
+						/>
+					)}
 					{this.state.open && (
 						<OrganizationMenu
 							open={this.state.open}
