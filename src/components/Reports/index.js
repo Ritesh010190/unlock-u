@@ -130,7 +130,7 @@ const Reports = (props) => {
 	return (
 		<Fragment>
 			<Box>
-				<Header />
+				<Header callApis={callApis}/>
 			</Box>
 			<div className='inner-wrapper' id='custom-scroll'>
 				<div className='reports-graph-container'>

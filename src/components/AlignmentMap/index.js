@@ -1,19 +1,20 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState, Fragment } from 'react';
+import React, { useEffect, useState, Fragment, useRef } from 'react';
 import { useSnackbar } from 'notistack';
-import { Typography, Button, Tooltip, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
-import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, scaleBasedOnWindow, findById, getUserName, getFullName } from '../../config/utils';
+import clone from 'clone';
+import { Typography, Button, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { getQuarterStartEnd, findById, toAlignTree } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
-import AlertDialog from '../Common/Dialog';
-import Chart from '../Chart/Alignment/';
-import MyNode from './Node';
-import '../../styles/alignment.scss';
-import MyGoalHead from '../MyGoal/MyGoalsHead';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
-import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
 import { CancelIcon } from '../../config/svg/Action';
+import AlignmentTree from '../ChartD3/AlignmentTree';
+import MyGoalHead from '../MyGoal/MyGoalsHead';
+import MyNode from './Node';
+import AlertDialog from '../Common/Dialog';
+import '../../styles/alignment.scss';
 
+export let prevData = [];
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
@@ -47,6 +48,9 @@ export default function AlignmentMap(props) {
 	const [checked, setChecked] = useState({ isOpen: false, nodeData: {}, classes: '' });
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
+	const [translate, setTranslate] = useState({ x: 0, y: 0 });
+	const [transitionDuration, setTransitionDuration] = useState(0);
+	const treeRef = useRef();
 
 	useEffect(() => {
 		return () => {
@@ -177,9 +181,16 @@ export default function AlignmentMap(props) {
 			userDetail && userDetail.organisationId
 		}&year=${selectedYear}`;
 		getAlignmentList(data);
+		try {
+			const dimensions = treeRef?.current?.getBoundingClientRect();
+			setTranslate({
+				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
+				y: -350,
+			});
+		} catch (e) {}
 	};
 
-	const updateAlignmentList = (arr, current, child, type) => {
+	const updateAlignmentList = (arr) => {
 		const list = arr.map((item) => {
 			if (item.employeeId === userDetail.employeeId) {
 				item.isCurrent = true;
@@ -198,10 +209,11 @@ export default function AlignmentMap(props) {
 			return item;
 		});
 		setData(list);
+		setTransitionDuration(50);
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
-		setChecked({ isOpen: false, nodeData: {} });
+		//
 		removeLocalStorageItem('originalData');
 		if (!isExpand) {
 			// item.children = [];
@@ -226,26 +238,54 @@ export default function AlignmentMap(props) {
 					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
 						ele.isChild = true;
 						ele.isParent = false;
+						ele._collapsed = false;
 					} else if (isAligned && ele.importedId !== 0 && type === 'parent') {
 						ele.isChild = false;
 						ele.isParent = true;
+						ele._collapsed = false;
 					}
 					return ele;
 				});
 				if (item.isAssigned && type === 'children') {
 					item.children = list;
 					item.showKr = false;
+					item.childOpen = true;
+					item._collapsed = false;
+					updateAlignmentList(data, item, list, type);
 				}
 				if (item.importedId !== 0 && type === 'parent') {
 					// const lastChildren = item.filter((item) => item.children);
-					item.parent = list;
-					item.showKr = false;
+					// item._parent = list[0];
+					if (list && list.length > 0) {
+						item.parentOpen = true;
+						item._collapsed = false;
+						list[0].children = [{ ...item }];
+						const parentTree = toAlignTree(list.reverse());
+						const updatedData = data.map((element) => {
+							let arr = { ...element };
+							if (element.goalObjectiveId === item.goalObjectiveId) {
+								arr = { ...parentTree[0] };
+							}
+
+							return arr;
+						});
+						//setData(updatedData);
+						updateAlignmentList(updatedData, item, list, type);
+					}
 				}
-				updateAlignmentList(data, item, list, type);
 			}
 		} else {
-			item[type] = [];
 			item.showKr = false;
+			if (type === 'parent') {
+				item.parentOpen = false;
+				const index = data.findIndex((el) => el.rootNode === item.goalObjectiveId);
+				data.splice(index, 1, { ...item });
+				// item.parent._collapsed = true;
+			} else if (item.childOpen) {
+				item.childOpen = false;
+				item.children = [];
+				item._children = [];
+			}
 			updateAlignmentList(data, item, []);
 		}
 	};
@@ -259,6 +299,7 @@ export default function AlignmentMap(props) {
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
+
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
@@ -353,56 +394,71 @@ export default function AlignmentMap(props) {
 
 	const handleChange = (e, obj) => {
 		e.preventDefault();
-		if (!getLocalStorageItem('originalData')) {
-			setLocalStorageItem('originalData', JSON.stringify(data));
+
+		if (prevData.length === 0) {
+			prevData = [...clone(data)];
 		}
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
-
-			let dataForKeyResult = [];
-			dataForKeyResult = [...data];
-			const updated = dataForKeyResult.map(function iter(item) {
-				if (item.goalObjectiveId === obj.goalObjectiveId) {
-					item.showKr = true;
-					item.children = [...item.myGoalsDetails].map((keys) => {
-						keys.type = 'kr';
-						keys.dueCycle = obj.dueCycle;
-						keys.isCurrent = obj.isCurrent;
-						keys.objectiveId = obj.goalObjectiveId;
-
-						return keys;
-					});
-				} else {
-					if (item.showKr || (item.children && item.children.findIndex((el) => el.goalKeyId) > -1)) {
-						item.showKr = false;
-						item.children = [];
+			if (!obj.parentNode) {
+				let dataForKeyResult = [];
+				dataForKeyResult = [...data];
+				const updated = dataForKeyResult.map(function iter(item) {
+					if (item.goalObjectiveId === obj.goalObjectiveId) {
+						item.showKr = true;
+						item.highlight = true;
+						item._collapsed = false;
+						item.children = [...item.myGoalsDetails].map((keys) => {
+							keys.type = 'kr';
+							keys.dueCycle = obj.dueCycle;
+							keys.isCurrent = obj.isCurrent;
+							keys.objectiveId = obj.goalObjectiveId;
+							keys._collapsed = false;
+							return keys;
+						});
+					} else {
+						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
+							item.showKr = false;
+							item.children = [];
+							item._children = [];
+							item._collapsed = true;
+						}
 					}
-				}
-				Array.isArray(item.children) && item.children.map(iter);
-				Array.isArray(item.parent) && item.parent.map(iter);
-				return item;
-			});
-
-			const elements = updated.find(
-				(item) => item.rootNode === obj.rootNode && obj.goalObjectiveId !== item.goalObjectiveId
-			);
-
-			if (elements && elements.parent) {
-				const index = elements.parent.findIndex((item) => item.goalObjectiveId === obj.goalObjectiveId);
-				if (index > -1) {
-					elements.parent = elements.parent.slice(index);
-					elements.hideItem = true;
-					elements.children = [];
-					setData([elements]);
-				}
-			} else {
+					Array.isArray(item._children) && item._children.map(iter);
+					return item;
+				});
 				setData(updated);
+			} else {
+				obj.showKr = true;
+				obj.position = 1;
+				obj.children = [...obj.myGoalsDetails].map((keys) => {
+					keys.type = 'kr';
+					keys.dueCycle = obj.dueCycle;
+					keys.isCurrent = obj.isCurrent;
+					keys.objectiveId = obj.goalObjectiveId;
+					keys._collapsed = false;
+					return keys;
+				});
+				setData([{ ...obj }]);
 			}
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
-			const original = JSON.parse(getLocalStorageItem('originalData'));
-			setData(original);
-			removeLocalStorageItem('originalData');
+			obj.showKr = false;
+			obj.highlight = false;
+			const original = clone(prevData);
+			const goalKeyIds = original.map(function iter(items) {
+				if (items.goalObjectiveId === obj.goalObjectiveId && !obj.parentNode) {
+					items.children = [];
+					items._children = [];
+					items.showKr = false;
+					items.highlight = false;
+					items._collapsed = true;
+				}
+				Array.isArray(items.children) && items.children.map(iter);
+				return items;
+			});
+			setData(goalKeyIds);
+			prevData = [];
 		}
 	};
 
@@ -435,7 +491,7 @@ export default function AlignmentMap(props) {
 				item.locateMe = false;
 			}
 			Array.isArray(item.children) && item.children.map(iter);
-			Array.isArray(item.parent) && item.parent.map(iter);
+			Array.isArray(item._parent) && item._parent.map(iter);
 			return item;
 		});
 
@@ -485,49 +541,64 @@ export default function AlignmentMap(props) {
 			<div className='alignment-map-area'>
 				{data && data.length > 0 ? (
 					<Fragment>
-						<div className='fit-screen-action'>
-							<Tooltip title={'Locate Me'} arrow>
-								<Button className='recenter-icon' onClick={locateMe}>
-									<ReCenterIcon />
-								</Button>
-							</Tooltip>
-							<Tooltip title={'Zoom to Fit'} arrow>
-								<Button
-									className='fit-to-screen-icon'
-									onClick={() => scaleBasedOnWindow(document.querySelector('.myChart'), 'alignment')}
-								>
-									<FitToScreenIcon />
-								</Button>
-							</Tooltip>
-						</div>
-						<div className='alignment-top-text'>
-							{currentUser ? (
-								<Typography variant='body1'>
-									See how {`${getFullName(currentUser)}`} is aligned with organization's objectives
-								</Typography>
-							) : (
-								<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
-							)}
-						</div>
-						<Chart
-							{...props}
-							isChildrenCollapsed={true}
-							datasource={data}
-							chartClass='myChart'
-							draggable={false}
-							NodeTemplate={MyNode}
-							pan={true}
-							zoom={true}
+						<AlignmentTree
+							ref={treeRef}
+							data={[{ name: 'parent', children: [...data] }]}
+							allowForeignObjects
+							nodeLabelComponent={{
+								render: <MyNode {...props} />,
+							}}
+							translate={translate}
+							orientation={'vertical'}
+							nodeSvgShape={{
+								shape: 'none',
+							}}
+							nodeSize={{ x: 300, y: 450 }}
+							separation={{ siblings: 1.1, nonSiblings: 1.5 }}
+							styles={{
+								links: {
+									stroke: '#39A3FA',
+									strokeWidth: 2,
+								},
+							}}
+							transitionDuration={transitionDuration}
+							initialDepth={1}
 							getChildOrParent={getChildOrParent}
 							alignResult={alignResult}
-							resetFeedback={props.resetFeedback}
 							handleDeleteObjective={handleDeleteObjective}
 							openAddKeyResult={openAddKeyResult}
 							handleChange={handleChange}
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
+							useCollapseData={true}
+							pathFunc={'diagonal'}
+							resetFeedback={props.resetFeedback}
+							locateMe={locateMe}
+							currentUser={currentUser}
+							{...props}
 						/>
+						{/**
+							<Chart
+								{...props}
+								isChildrenCollapsed={true}
+								datasource={data}
+								chartClass='myChart'
+								draggable={false}
+								NodeTemplate={MyNode}
+								pan={true}
+								zoom={true}
+								getChildOrParent={getChildOrParent}
+								alignResult={alignResult}
+								resetFeedback={props.resetFeedback}
+								handleDeleteObjective={handleDeleteObjective}
+								openAddKeyResult={openAddKeyResult}
+								handleChange={handleChange}
+								checked={checked}
+								updateObjectiveSlider={updateObjectiveSlider}
+								getObjectiveByObjectiveId={getObjectiveByObjectiveId}
+							/>
+						 */}
 					</Fragment>
 				) : (
 					dataFound && (
@@ -535,12 +606,8 @@ export default function AlignmentMap(props) {
 							<div className='welcome-content'>
 								<div align='center'>
 									<AlignmentImage />
-									<Typography variant='h2'>
-										A good objective alignment goes a long way!	
-									</Typography>
-									<Typography>
-									    Start adding contributors to see your focused goal map
-									</Typography>
+									<Typography variant='h2'>A good objective alignment goes a long way!</Typography>
+									<Typography>Start adding contributors to see your focused goal map</Typography>
 								</div>
 							</div>
 						</div>

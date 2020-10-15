@@ -1037,7 +1037,7 @@ body {
 			}
 			.due-date {
 				.MuiFormControl-root {
-					margin-right: 4em;
+					margin-right: 5em;
 					&.end-date {
 						margin-right: 0;
 					}
@@ -1438,5 +1438,17 @@ body {
 			font-size: 1.75em;
 			padding-bottom: .5em;
 		}
+	}
+}
+
+@media (min-width: 1400px) {
+	.welcome-content {
+		margin-top: 140px;
+	}
+}
+.calender-date {
+	.MuiInputAdornment-positionEnd {
+		position: absolute;
+    	right: -1em;
 	}
 }
