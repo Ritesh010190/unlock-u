@@ -303,7 +303,7 @@ class Tree extends React.Component {
 	static collapseNode(node, type) {
 		if (type === 'parent') {
 			console.log(node);
-			node._collapsed = node.childOpen ? false : true;
+			node._collapsed = node.childOpen || node.showKr ? false : true;
 			if (node._children && node._children.length > 0) {
 				node._children.forEach((child) => {
 					if (child.parentItem) {

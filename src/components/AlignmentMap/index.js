@@ -209,6 +209,9 @@ export default function AlignmentMap(props) {
 			return item;
 		});
 		setData(list);
+		if (prevData.length > 0) {
+			prevData = [...clone(data)];
+		}
 		setTransitionDuration(50);
 	};
 
@@ -252,7 +255,6 @@ export default function AlignmentMap(props) {
 					return ele;
 				});
 				if (item.isAssigned && type === 'children') {
-					console.log(item, item.children);
 					if ((item.children || item._children) && item._children.length > 0) {
 						const index = Math.round((list.length - 1) / 2);
 						const parentNodeItem = item._children.filter((item) => item.parentItem);
@@ -268,53 +270,49 @@ export default function AlignmentMap(props) {
 					updateAlignmentList(data, item, list, type);
 				}
 				if (item.importedId !== 0 && type === 'parent') {
-					// const lastChildren = item.filter((item) => item.children);
-					// item._parent = list[0];
 					if (list && list.length > 0) {
 						item.parentOpen = true;
 						item._collapsed = false;
 						const revList = list;
-
+						console.log(item);
 						const parentTree = revList.length > 1 ? toAlignTree(revList) : revList;
-						if (item && item.children && item.children.length > 0) {
-							const childNodeItem = item.children.filter((item) => !item.parentItem);
+						if ((item.children || item._children) && item._children.length > 0) {
+							let childNodeItem = [];
+							if (item.showKr) {
+								childNodeItem = item._children ? item._children.filter((items) => items.type === 'kr') : [];
+							} else {
+								childNodeItem = item._children.filter((item) => !item.parentItem);
+							}
 							const index = Math.round((childNodeItem.length - 1) / 2);
 							childNodeItem.splice(index, 0, { ...parentTree[0] });
 							item.children = [...childNodeItem];
 						} else {
 							item.children = [...parentTree];
 						}
-						// list[0].children = [{ ...item }];
-						// const parentTree = toAlignTree(list.reverse());
-						// const updatedData = data.map((element) => {
-						// 	let arr = { ...element };
-						// 	if (element.goalObjectiveId === item.goalObjectiveId) {
-						// 		arr = { ...parentTree[0] };
-						// 	}
 
-						// 	return arr;
-						// });
-						//setData(updatedData);
 						updateAlignmentList(data, item, list, type);
 					}
 				}
 			}
 		} else {
-			item.showKr = false;
 			if (type === 'parent') {
 				item.parentOpen = false;
-				if (item.children) {
-					item.children = item.children.filter((item) => !item.parentItem);
-					item._children = item.children.filter((item) => !item.parentItem);
+				console.log(item);
+
+				if (item._children) {
+					if (item.showKr) {
+						item.children = item._children.filter((item) => item.type === 'kr');
+					} else {
+						item.children = item._children.filter((item) => !item.parentItem);
+					}
 				}
 			} else if (type === 'children') {
 				item.childOpen = false;
+				item.showKr = false;
 				if (item.children) {
-					item.children = item.children.filter((item) => item.parentItem);
-					item._children = item._children.filter((item) => item.parentItem);
+					item.children = item._children.filter((item) => item.parentItem);
 				}
 			}
-			console.log(item);
 			updateAlignmentList(data, item, []);
 		}
 	};
@@ -437,6 +435,7 @@ export default function AlignmentMap(props) {
 						item.showKr = true;
 						item.highlight = true;
 						item._collapsed = false;
+
 						item.children = [...item.myGoalsDetails].map((keys) => {
 							keys.type = 'kr';
 							keys.dueCycle = obj.dueCycle;
@@ -445,6 +444,11 @@ export default function AlignmentMap(props) {
 							keys._collapsed = false;
 							return keys;
 						});
+						if (item.parentOpen) {
+							const index = Math.round((item.myGoalsDetails.length - 1) / 2);
+							const parentNodeItem = item._children.filter((item) => item.parentItem);
+							item.children.splice(index, 0, { ...parentNodeItem[0] });
+						}
 					} else {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
 							item.showKr = false;
@@ -459,7 +463,6 @@ export default function AlignmentMap(props) {
 				setData(updated);
 			} else {
 				obj.showKr = true;
-				obj.position = 1;
 				obj.children = [...obj.myGoalsDetails].map((keys) => {
 					keys.type = 'kr';
 					keys.dueCycle = obj.dueCycle;
@@ -477,11 +480,14 @@ export default function AlignmentMap(props) {
 			const original = clone(prevData);
 			const goalKeyIds = original.map(function iter(items) {
 				if (items.goalObjectiveId === obj.goalObjectiveId && !obj.parentNode) {
-					items.children = [];
-					items._children = [];
+					if (items.parentOpen && items._children) {
+						items.children = items._children.filter((item) => item.parentItem);
+					} else {
+						items.children = [];
+						items._children = [];
+					}
 					items.showKr = false;
 					items.highlight = false;
-					items._collapsed = true;
 				}
 				Array.isArray(items.children) && items.children.map(iter);
 				return items;
