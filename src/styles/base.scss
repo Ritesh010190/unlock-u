@@ -21,8 +21,8 @@ $backgroundColor2: #eef5ff;
 $backgroundColor3: #e1f1fe;
 $backgroundColor4: #ffe3e3;
 $backgroundColor5: #eeeeee;
-$backgroundColor6: #fa0000;
-$backgroundColor7: #ff9401;
+$backgroundColor6: #FF0000;
+$backgroundColor7: #FF9401;
 $backgroundColor8: #60a917;
 $fontFamily: 'Roboto', sans-serif;
 $fontWeight: normal;
@@ -448,7 +448,6 @@ body {
 		}
 	}
 	.clear-filter-btn {
-		filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
 		color: $color1;
 		font-weight: 300;
 		font-size: 12px;
@@ -458,6 +457,10 @@ body {
 		height: 32px;
 		padding-left: 13px;
 		padding-right: 13px;
+		filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
+		&:hover{
+			background-color: $backgroundColor1;
+		}
 	}
 	.MuiAvatar-colorDefault {
 		background: $backgroundColor4;
