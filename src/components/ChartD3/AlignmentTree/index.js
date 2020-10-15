@@ -123,17 +123,17 @@ class Tree extends React.Component {
 				}
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
-				if (matches[0] && matches[0].currentUser) {
-					const parentNode = g.selectAll('.parentNodes')[0];
-					const parentLinks = g.selectAll('.parentLinks')[0];
+				if (matches[0]) {
+					const parentNode = g.selectAll('.parentNode')[0];
+					const parentLinks = g.selectAll('.parentLink')[0];
 
-					if (parentNode[0].childNodes && parentLinks[0].childNodes) {
-						parentNode[0].childNodes.forEach((el) => {
+					if (parentNode && parentLinks) {
+						parentNode.forEach((el) => {
 							if (el && el.querySelector('.oc-node')) {
 								el.querySelector('.oc-node').classList.add('highlight-node');
 							}
 						});
-						parentLinks[0].childNodes.forEach((el) => {
+						parentLinks.forEach((el) => {
 							if (el && el.querySelector('.linkBase')) {
 								el.querySelector('.linkBase').style.stroke = 'red';
 							}
@@ -381,7 +381,7 @@ class Tree extends React.Component {
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
-				targetNode.highlight = true;
+				targetNode.highlight = false;
 
 				Tree.expandNode(targetNode, type);
 				setTimeout(() => {
@@ -393,10 +393,10 @@ class Tree extends React.Component {
 				setTimeout(() => {
 					this.zoomFit(0.85, 500, 80);
 				}, 1011);
-				if (!targetNode.childOpen && type === 'children') {
-					targetNode.highlight = false;
-				} else if (!targetNode.childOpen && type === 'parent') {
-					targetNode.highlight = false;
+				if (targetNode.childOpen && type === 'children') {
+					targetNode.highlight = true;
+				} else if (targetNode.childOpen && type === 'parent') {
+					targetNode.highlight = true;
 				}
 			}
 			// Lock node toggling while transition takes place
@@ -568,6 +568,8 @@ class Tree extends React.Component {
 					node.y = node.depth * (0 * -1.0);
 					node.x = node.parent ? node.parent.x : node.x;
 				}
+			} else if (node.parent && node.parent.position && node.type === 'kr') {
+				node.y = 1 * (250 * 1.5);
 			}
 			// else if (node.parentOpen) {
 			// 				node.y = 1 * (250 * 1.5);

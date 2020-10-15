@@ -144,7 +144,7 @@ export default class Link extends React.PureComponent {
 		const { styles } = this.props;
 		return (
 			<g
-				className='link'
+				className={this.props.linkData.target.parentItem ? 'parentLink link' : 'link'}
 				target={this.props.linkData.target.id}
 				sourceId={this.props.linkData.target.employeeId}
 				level={this.props.linkData.target.alignLevel}

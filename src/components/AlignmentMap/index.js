@@ -254,7 +254,10 @@ export default function AlignmentMap(props) {
 				if (item.isAssigned && type === 'children') {
 					console.log(item, item.children);
 					if ((item.children || item._children) && item._children.length > 0) {
-						item.children = [...item._children, ...list];
+						const index = Math.round((list.length - 1) / 2);
+						const parentNodeItem = item._children.filter((item) => item.parentItem);
+						list.splice(index, 0, { ...parentNodeItem[0] });
+						item.children = [...list];
 					} else {
 						item.children = [...list];
 					}
@@ -271,11 +274,13 @@ export default function AlignmentMap(props) {
 						item.parentOpen = true;
 						item._collapsed = false;
 						const revList = list;
-						console.log(revList);
+
 						const parentTree = revList.length > 1 ? toAlignTree(revList) : revList;
-						if (item.children && item.children.length > 0) {
-							const index = item.children.length / 2;
-							item.children = item.children.splice(index, 0, { ...parentTree[0] });
+						if (item && item.children && item.children.length > 0) {
+							const childNodeItem = item.children.filter((item) => !item.parentItem);
+							const index = Math.round((childNodeItem.length - 1) / 2);
+							childNodeItem.splice(index, 0, { ...parentTree[0] });
+							item.children = [...childNodeItem];
 						} else {
 							item.children = [...parentTree];
 						}
@@ -298,16 +303,18 @@ export default function AlignmentMap(props) {
 			item.showKr = false;
 			if (type === 'parent') {
 				item.parentOpen = false;
-				if (item.children && item.children.length > 0) {
+				if (item.children) {
 					item.children = item.children.filter((item) => !item.parentItem);
+					item._children = item.children.filter((item) => !item.parentItem);
 				}
-				// item.parent._collapsed = true;
-			} else if (item.childOpen) {
+			} else if (type === 'children') {
 				item.childOpen = false;
-				if (item.children && item.children.length > 0) {
+				if (item.children) {
 					item.children = item.children.filter((item) => item.parentItem);
+					item._children = item._children.filter((item) => item.parentItem);
 				}
 			}
+			console.log(item);
 			updateAlignmentList(data, item, []);
 		}
 	};

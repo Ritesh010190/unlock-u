@@ -116,7 +116,13 @@ export default class Node extends React.Component {
 					}}
 					style={this.state.initialStyle}
 					className={
-						nodeData._children ? 'node nodeBase node_' + nodeData.id + '' : 'node leafNodeBase node_' + nodeData.id + ''
+						nodeData._children
+							? nodeData.parentItem
+								? 'parentNode node leafNodeBase node_' + nodeData.id + ''
+								: 'node nodeBase node_' + nodeData.id + ''
+							: nodeData.parentItem
+							? 'parentNode node leafNodeBase node_' + nodeData.id + ''
+							: 'node leafNodeBase node_' + nodeData.id + ''
 					}
 					onMouseOver={this.handleOnMouseOver}
 					onMouseOut={this.handleOnMouseOut}
