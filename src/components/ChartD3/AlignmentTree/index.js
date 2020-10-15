@@ -71,9 +71,13 @@ class Tree extends React.Component {
 		}
 
 		if (this.props.checked && this.props.checked.isOpen) {
-			this.zoomFit(0.6, 0, 150);
+			setTimeout(() => {
+				this.zoomFit(0.65, 500, 80);
+			}, 511);
 		} else {
-			this.zoomFit(0.6, 0, 150);
+			setTimeout(() => {
+				this.zoomFit(0.65, 500, 80);
+			}, 511);
 		}
 
 		if (typeof this.props.onUpdate === 'function') {
@@ -389,7 +393,9 @@ class Tree extends React.Component {
 			// Await transitionDuration + 10 ms before unlocking node toggling again
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
-			this.zoomFit(0.6, 500, 0);
+			setTimeout(() => {
+				this.zoomFit(0.5, 500, 80);
+			}, 1500);
 		}
 	};
 
@@ -668,7 +674,7 @@ class Tree extends React.Component {
 						</Button>
 					</Tooltip>
 					<Tooltip title={'Zoom to Fit'} arrow>
-						<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.6, 0, 150)}>
+						<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.6, 0, 80)}>
 							<FitToScreenIcon />
 						</Button>
 					</Tooltip>
