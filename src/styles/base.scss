@@ -1037,7 +1037,7 @@ body {
 			}
 			.due-date {
 				.MuiFormControl-root {
-					margin-right: 4em;
+					margin-right: 5em;
 					&.end-date {
 						margin-right: 0;
 					}
@@ -1414,5 +1414,12 @@ body {
 	}
 	.search-btn {
 		margin-right: 0.75em;
+	}
+}
+
+.calender-date {
+	.MuiInputAdornment-positionEnd {
+		position: absolute;
+    	right: -1em;
 	}
 }
