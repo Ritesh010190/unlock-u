@@ -60,7 +60,9 @@
         padding-bottom: 1.5em;
       }
       &.comments-sub-list{
-        padding-left: 4em;
+        li {
+          padding-left: 4em;
+        }
       }
       li{
         padding:0;
@@ -117,4 +119,41 @@
 .feedback-action{
   justify-content: flex-end;
 }
+
+// New code
     
+.feedback-item {
+  padding-left: 4em !important;
+  padding-bottom: 0em !important;
+
+  .feedback-field {
+    .MuiTextField-root {
+      width: 100%;
+    }
+  }
+}
+.key-result {
+  padding-bottom: 0.5em !important;
+}
+
+.okr-new-form-area {
+  small {
+    display: block;
+    padding-bottom: 1em;
+  }
+  .okr-form-action {
+    padding-top: 1em;
+  }
+}
+
+.view-feedback-area {
+  
+  .okr-form-action {
+    justify-content: flex-end;
+    border-top: 1px solid rgba(161, 171, 185, 0.2);
+    .request-btn {
+      margin-left: 0.65em !important;
+      margin-right: 0.5em;
+    }
+  }
+}

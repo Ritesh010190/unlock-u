@@ -140,9 +140,10 @@ class Tree extends React.Component {
 				}
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
+				const parentLinks = g.selectAll('.parentLinks')[0];
 				if (matches[0] && matches[0].currentUser) {
 					const parentNode = g.selectAll('.parentNodes')[0];
-					const parentLinks = g.selectAll('.parentLinks')[0];
+
 					if (parentNode[0].childNodes && parentLinks[0].childNodes) {
 						parentNode[0].childNodes.forEach((el) => {
 							if (el && el.querySelector('.oc-node')) {
@@ -157,15 +158,32 @@ class Tree extends React.Component {
 						});
 					}
 				}
-
+				// ||	(item.sourceAlign && item.sourceAlign.split(',').includes(d.getAttribute('sourceId')))
 				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
+				const filterTopNode = g
+					.selectAll('.node')[0]
+					.filter(
+						(d) =>
+							d.getAttribute('level') === '0' &&
+							matches[0].sourceAlign &&
+							matches[0].sourceAlign.split(',').includes(d.getAttribute('sourceId'))
+					);
 				const filterLinks = link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')));
-				filterNode.forEach((el) => {
+
+				[...filterNode, ...filterTopNode].forEach((el) => {
 					if (el && el.querySelector('.oc-node')) {
 						el.querySelector('.oc-node').classList.add('highlight-node');
 					}
 				});
-				filterLinks.forEach((el) => {
+				const filterTopLink = g
+					.selectAll('.link')[0]
+					.filter(
+						(d) =>
+							d.getAttribute('level') === '0' &&
+							matches[0].sourceAlign &&
+							matches[0].sourceAlign.split(',').includes(d.getAttribute('sourceId'))
+					);
+				[...filterLinks, ...filterTopLink].forEach((el) => {
 					if (el) {
 						el.querySelector('.linkBase').style.stroke = 'red';
 						el.querySelector('.linkBase').style.strokeWidth = '3.0px';

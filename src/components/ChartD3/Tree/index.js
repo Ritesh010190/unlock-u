@@ -820,15 +820,44 @@ class Tree extends React.Component {
 				)}
 				<Fragment>
 					{(drawerProps.createType === 'addOrg' ||
-						drawerProps.createType === 'addParent' ||
-						drawerProps.createType === 'editOrg') && (
-						<CreateOrganization {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
+-						drawerProps.createType === 'addParent') && (
+						<CreateOrganization
+							{...this.props}
+							{...drawerProps}
+							open={
+								drawerProps.createType === 'addOrg' ||
+								drawerProps.createType === 'addParent' 
+							}
+							closeSlider={this.closeDrawer}
+						/>
 					)}
+					{drawerProps.createType === 'editOrg' && (
+						<CreateOrganization
+							{...this.props}
+							{...drawerProps}
+							open={
+								drawerProps.createType === 'editOrg'
+							}
+							closeSlider={this.closeDrawer}
+						/>
+					)}
+
 					{drawerProps.createType === 'addChild' && (
-						<CreateChild {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
+						<CreateChild
+							{...this.props}
+							{...drawerProps}
+							closeSlider={this.closeDrawer}
+							open={drawerProps.createType === 'addChild'}
+						/>
 					)}
+
 					{drawerProps.createType === 'editChild' && (
-						<CreateChild {...this.props} {...drawerProps} closeSlider={this.closeDrawer} />
+						<CreateChild
+							{...this.props}
+							{...drawerProps}
+							closeSlider={this.closeDrawer}
+							open={drawerProps.createType === 'editChild'}
+						/>
 					)}
 
 					{drawerProps.createType === 'addUser' && (
@@ -841,6 +870,7 @@ class Tree extends React.Component {
 							designationList={this.state.designationList}
 							fetchDesignation={this.fetchDesignation}
 							showBulkUpload={false}
+							open={drawerProps.createType === 'addUser'}
 							{...this.props}
 						/>
 					)}

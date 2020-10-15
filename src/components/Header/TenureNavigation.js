@@ -18,9 +18,10 @@ import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
+import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { isModulePermission } from '../../config/utils';
 
 const TenureStepper = (props) => {
-	
 	const { stepper, handleTenureList } = props || [];
 	const [activeStep, setActiveStep] = useState(stepper.findIndex((item) => item.active));
 	const maxSteps = stepper ? stepper.length : 0;
@@ -29,7 +30,6 @@ const TenureStepper = (props) => {
 		setActiveStep((prevActiveStep) => prevActiveStep + 1);
 		props.updateStepper(stepper[activeStep + 1]?.id, stepper[activeStep + 1], stepper[activeStep + 1]?.year);
 	};
-
 
 	const handleBack = () => {
 		setActiveStep((prevActiveStep) => prevActiveStep - 1);
@@ -75,7 +75,7 @@ export default function TenureNavigation(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (!userDetail) {
-		history.push('/');
+		window.location = LOGIN_INITIATOR_URL;
 	}
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -205,8 +205,14 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
-		history.push(MY_GOAL);
-		props.updateRoute(MY_GOAL);
+		if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
+			history.push(MY_GOAL);
+			props.updateRoute(MY_GOAL);
+		} else {
+			history.push(HOME);
+			props.updateRoute(HOME);
+		}
+		props.handleToggle(2);
 	};
 
 	const updateCurrentSelected = (id) => {

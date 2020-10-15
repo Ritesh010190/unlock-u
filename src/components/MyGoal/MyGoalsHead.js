@@ -206,7 +206,7 @@ export default function MyGoalHead(props) {
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}
 
-					{isDashboard && (
+					{isDashboard && !currentUser && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className=''>
 								{userDetail.firstName}
@@ -219,13 +219,19 @@ export default function MyGoalHead(props) {
 					)}
 
 					<div className='global-head-action'>
-						{listOkrResult && !currentUser && (
-							<OkrDownload {...props} 
-								cycleId={cycleId} 
-								currentYear={selectedYear} 
-								isDashboard={isDashboard}
-								userDetail={userDetail} />
-						)}
+						{listOkrResult &&
+							!alignmentMap &&
+							listOkrResult.myGoalOkrResponses &&
+							listOkrResult.myGoalOkrResponses.length > 0 &&
+							!currentUser && (
+								<OkrDownload
+									{...props}
+									cycleId={cycleId}
+									currentYear={selectedYear}
+									isDashboard={isDashboard}
+									userDetail={userDetail}
+								/>
+							)}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
 								disabled={currentUser ? true : false}
@@ -272,6 +278,7 @@ export default function MyGoalHead(props) {
 					fetchOkr={props.fetchOkr}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
+					open={drawer.alignObjective}
 					{...props}
 					isAlign={true}
 				/>
@@ -283,16 +290,19 @@ export default function MyGoalHead(props) {
 					addKey={openKeyResult}
 					openDrawer={openDrawer}
 					objective={openKeyResult.objective}
+					open={drawer.createObjective}
 					{...props}
 				/>
 			)}
+
 			{drawer.importObjective && (
 				<CommonAlign
 					fetchOkr={props.fetchOkr}
 					openDrawer={openDrawer}
 					handleDrawerClose={handleDrawerClose}
-					{...props}
+					open={drawer.importObjective}
 					isAlign={false}
+					{...props}
 				/>
 			)}
 		</Fragment>

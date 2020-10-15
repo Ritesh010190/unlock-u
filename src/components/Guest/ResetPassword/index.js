@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import CatWalkImage from '../../../images/login5_catwalk.svg';
 import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
-import { generate } from 'rxjs';
+import { SECRET_LOGIN } from '../../../config/app-url';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -94,7 +94,7 @@ export default function ResetPassword(props) {
 		if (props.resetPasswordStatus === 200) {
 			localStorage.clear();
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
-			props.history.push('/');
+			props.history.push(SECRET_LOGIN);
 		} else if (props.resetPasswordStatus === 400) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		} else if (props.resetPasswordStatus === 401) {

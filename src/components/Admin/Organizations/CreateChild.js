@@ -43,14 +43,23 @@ const customStyles = {
 };
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { currentItem, closeSlider, header, addChild, createType, getOrganization, changeUsersOrganization } = props;
+	const {
+		currentItem,
+		closeSlider,
+		header,
+		addChild,
+		createType,
+		getOrganization,
+		changeUsersOrganization,
+		open,
+	} = props;
 	const defaultValue = {
 		childOrganisationId: 0,
-		parentOrganisationId: currentItem.organisationId,
-		organisationName: currentItem.organisationName,
+		parentOrganisationId: currentItem && currentItem.organisationId,
+		organisationName: currentItem && currentItem.organisationName,
 		childOrganisationName: '',
 		description: '',
-		organisationHead: currentItem.organisationHead,
+		organisationHead: currentItem && currentItem.organisationHead,
 		leaderId: 0,
 		logoImage: '',
 		logoName: '',
@@ -279,7 +288,7 @@ export default function CreateChild(props) {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>

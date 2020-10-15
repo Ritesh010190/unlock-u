@@ -3,6 +3,23 @@
   height: 100%;
   @include flex;
   justify-content: center;
+&.locate-me {
+    .alignment-node-card {
+      position: relative;
+      &:before {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        content: '';
+        background: rgba(205, 12, 255, 0.5);
+        z-index: 9;
+        border-radius: 3px;
+        border: 1px solid rgb(205, 12, 255);
+      }
+    }
+  }
   .oc-node {
     padding: 0;
     &.highlight-node {
@@ -99,10 +116,20 @@
         @include flex;
         flex-direction: column;
         align-items: center;
-        .MuiAvatar-root {
+        .map-user-avatar {
           @include flex;
           align-items: center;
           justify-content: center;
+          width: 40px;
+          height: 40px;
+          overflow: hidden;
+          position: relative;
+          background: $backgroundColor4;
+          @include border-radius(50%);
+          .MuiTypography-body1{
+            color: $color6;
+            font-size: $textSize1;
+          }
         }
         .org-people-count {
           padding-left: 1.5em;
@@ -122,10 +149,14 @@
       .MuiCardActions-root {
         justify-content: flex-end;
         padding: 0;
-        .MuiIconButton-root {
-          padding: 0.25em;
-          width: 1.5em;
-          height: 1.5em;
+        .map-delete-icon {
+          display: inline-flex;
+          align-items: center;
+          padding: 0.75em;
+          @include border-radius(50%);
+          &:hover{
+            background-color: rgba(0, 0, 0, 0.04);
+          }          
         }
       }
       svg{

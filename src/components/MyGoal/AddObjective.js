@@ -15,6 +15,7 @@ import {
 	FormControlLabel,
 	Checkbox,
 } from '@material-ui/core';
+import clone from 'clone';
 import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
@@ -25,15 +26,14 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
+import { formatDate, getQuarterStartEnd, getFullName, getCircularReplacer } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus, addKey, editGoalsStatus } = props;
+	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const { handleDrawerClose } = props;
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -63,12 +63,13 @@ export const AddObjective = (props) => {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const [modalOpen, setModalOpen] = useState(false);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '' });
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const { enqueueSnackbar } = useSnackbar();
 	const [isUpdate, setIsUpdate] = useState(false);
 	const [isKeyResultAdded, setIsKeyResultAdded] = useState(false);
 	const [checkUpdate, setCheckUpdate] = useState(false);
+	const [checkOkrEndDate, setCheckOkrEndDate] = useState(true);
 
 	const childRef = useRef();
 	useEffect(() => {
@@ -103,8 +104,11 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (addKey.open) {
 			const { objective } = props;
-			const clone = { ...objective };
-			const { myGoalsDetails, goalObjectiveId } = clone;
+			const cloned = clone(objective);
+			delete cloned.parent;
+			delete cloned.children;
+			delete cloned._children;
+			const { myGoalsDetails, goalObjectiveId } = cloned;
 			const updated = myGoalsDetails.map((item) => {
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
@@ -113,11 +117,11 @@ export const AddObjective = (props) => {
 			});
 
 			setGoal({
-				...clone,
+				...cloned,
 				objectiveCycleId: cycleId,
 				year: currentYear,
-				selectedUser: clone.contributors,
-				contributors: [...clone.contributors.map((item) => item.employeeId)],
+				selectedUser: cloned.contributors,
+				contributors: [...cloned.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: [...updated],
 			});
 			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignKr') {
@@ -205,7 +209,8 @@ export const AddObjective = (props) => {
 	};
 
 	const submitEditRequest = (e) => {
-		e.preventDefault();
+		if (e) {e.preventDefault();}
+		
 		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
 		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false) {
@@ -251,10 +256,27 @@ export const AddObjective = (props) => {
 				});
 			}
 			return false;
+		} else if (checkOkrEndDate && checkForValidOkrEndDate()) {
+			setModalProps({ open: true, type: 'checkOkrEndDate', message: 'As the edited objective end date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?'});
+			return false;
 		}
 
 		return true;
 	};
+
+	const checkForValidOkrEndDate = () => {
+		if (goal.myGoalsDetails.length > 0) {
+			const data = goal.myGoalsDetails.find((item) => {
+				if (new Date(item.dueDate) > new Date(goal.endDate)) {
+					return true;
+				} else {
+					return false;
+				}
+			});
+			console.log(data ? true : false);
+			return data ? true : false;
+		}
+	}
 
 	const checkObjAttribute = () => {
 		if (goal.objectiveName === '') {
@@ -333,18 +355,25 @@ export const AddObjective = (props) => {
 
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
-			setModalOpen(true);
+			setModalProps({ open: true, type: '', message: 'You have unsaved items. Are you sure you want cancel it?' });
 		} else {
 			handleDrawerClose('', addGoalsStatus);
 		}
 	};
 
+	useEffect((e) => {
+		if (!checkOkrEndDate) {
+			submitEditRequest(e);
+		}
+	}, [checkOkrEndDate]);
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
-		if (type === 1) {
+		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
+			setCheckOkrEndDate(false);
+		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate') {
 			handleDrawerClose('', addGoalsStatus);
 		}
-		setModalOpen(false);
+		setModalProps({ open: false, type: '', message: '' });
 	};
 
 	const onSelectedUser = async (selected) => {
@@ -449,7 +478,7 @@ export const AddObjective = (props) => {
 			<Drawer
 				className='okr-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
@@ -462,7 +491,7 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
-							<Typography variant='h4'>{'Add Contributor(s)'}</Typography>
+							<Typography variant='h4'>{'Assign Contributor(s)'}</Typography>
 						)}
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						{addKey.type === 'addObjective' && (
@@ -484,8 +513,13 @@ export const AddObjective = (props) => {
 											className='objective-attribute-btn'
 											onClick={() => handleObjectiveAttribute()}
 										>
-											{showKeyResult ? <TopArrowIcon /> : <DownArrowIcon />}
-											Goal's Detail
+											{showKeyResult && addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' ? (
+												<Typography>
+													<TopArrowIcon /> {`Goal's Detail`}
+												</Typography>
+											) : (
+												''
+											)}
 										</Button>
 									</div>
 									{!showKeyResult ? (
@@ -519,7 +553,7 @@ export const AddObjective = (props) => {
 															label='Private'
 														/>
 														<Typography variant='body2'>
-															Select if you don't want this obj. to be visible to all.
+															Select if you don't want this objective to be visible to all.
 														</Typography>
 													</div>
 												)}
@@ -549,7 +583,7 @@ export const AddObjective = (props) => {
 													</Button>
 												</ButtonGroup>
 											</FormControl>
-											<div className='due-date'>
+											<div className='due-date calender-date'>
 												<MuiPickersUtilsProvider utils={DateFnsUtils}>
 													<KeyboardDatePicker
 														disableToolbar
@@ -587,7 +621,9 @@ export const AddObjective = (props) => {
 														minDate={goal.startDate}
 														maxDate={cycleEndDate}
 														invalidDateMessage={'Please enter valid End Date'}
-														minDateMessage={'End Date should not be before Start Date'}
+														minDateMessage={
+															addKey.type === 'addObjective' ? 'End Date should not be before Start Date' : ''
+														}
 														maxDateMessage={'End Date should not be after Cycle End Date'}
 													/>
 												</MuiPickersUtilsProvider>
@@ -675,12 +711,13 @@ export const AddObjective = (props) => {
 					</div>
 				</div>
 			</Drawer>
-			{modalOpen && (
+			
+			{modalProps.open && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
-					modalOpen={modalOpen}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>

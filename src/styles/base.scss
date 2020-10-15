@@ -501,12 +501,12 @@ body {
 			&.custom-snackbar-success {
 				background-color: #ddffeb;
 				background-image: url(../images/success-icon.svg);
-				color: #3dd37a;
+				color:$backgroundColor8;
 				.cancel-btn {
-					background: #c8f3da;
+					background:rgba(96,169,23,0.1);
 					svg {
 						path {
-							fill: #3dd37a;
+							fill: $backgroundColor8;
 						}
 					}
 				}
@@ -520,7 +520,20 @@ body {
 					background: rgba(249, 209, 200, 0.8);
 					svg {
 						path {
-							fill: #f56160;
+							fill: #FF0000;
+						}
+					}
+				}
+			}
+			&.custom-snackbar-info {
+				background-color: #E0F7FA;
+				background-image: url(../images/alert-info-icon.svg);
+				color: $color1;
+				.cancel-btn {
+					background: rgba(57,163,250,0.1);
+					svg {
+						path {
+							fill: $color1;
 						}
 					}
 				}
@@ -1024,7 +1037,7 @@ body {
 			}
 			.due-date {
 				.MuiFormControl-root {
-					margin-right: 4em;
+					margin-right: 5em;
 					&.end-date {
 						margin-right: 0;
 					}
@@ -1303,7 +1316,7 @@ body {
 .scroll-drag-info {
 	position: fixed;
 	bottom: 2em;
-	right: 2em;
+	right: 4%;
 	z-index: 9;
 	text-align: right;
 	padding-right: 2.5em;
@@ -1353,7 +1366,7 @@ body {
 .fit-screen-action {
 	@include flex;
 	justify-content: flex-end;
-	padding: 0 3%;
+	margin-left: 0.75em;
 
 	button {
 		min-width: auto;
@@ -1407,5 +1420,11 @@ body {
 @media (min-width: 1400px) {
 	.welcome-content {
 		margin-top: 140px;
+	}
+}
+.calender-date {
+	.MuiInputAdornment-positionEnd {
+		position: absolute;
+    	right: -1em;
 	}
 }

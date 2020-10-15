@@ -29,7 +29,7 @@ import Tree from '../../ChartD3/Tree';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization } = props;
+	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization, open } = props;
 	const defaultValue = {
 		organisationName: '',
 		organisationLeader: 0,
@@ -276,7 +276,7 @@ export default function CreateOrganization(props) {
 			<Drawer
 				className='okr-drawer edit-org-drawer'
 				anchor='right'
-				open={true}
+				open={open}
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
@@ -352,8 +352,8 @@ export default function CreateOrganization(props) {
 											)}
 										</FormControl>
 									)}
-									<div className='due-date'>
-										<FormLabel required>When does the cycle start?</FormLabel>
+									<div className='due-date calender-date'>
+										<FormLabel required>When does the current cycle start?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar
@@ -369,7 +369,7 @@ export default function CreateOrganization(props) {
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e)}
 												inputProps={{ readOnly: true }}
-												disabled={createType === 'editOrg'}//&& currentItem && currentItem.parentId !== 0
+												disabled={createType === 'editOrg'} //&& currentItem && currentItem.parentId !== 0
 											/>
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (
@@ -431,7 +431,7 @@ export default function CreateOrganization(props) {
 											}
 											label='Private'
 										/>
-										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
+										<Typography variant='body2'>Select if you don't want this objective to be visible to all.</Typography>
 									</FormControl>
 									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (

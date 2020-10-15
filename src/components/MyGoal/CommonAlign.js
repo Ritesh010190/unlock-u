@@ -5,9 +5,8 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd, formatDate } from '../../config/utils';
 
 export default function CommonAlign(props) {
-	const { isAlign } = props;
+	const { isAlign, open } = props;
 	let { currentYear } = getQuarterStartEnd();
-	console.log(getLocalStorageItem('userDetail'));
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -117,7 +116,6 @@ export default function CommonAlign(props) {
 			})
 		);
 	};
-
 	return (
 		<Fragment>
 			{isAlign ? (
@@ -130,6 +128,7 @@ export default function CommonAlign(props) {
 					findAllCheckedValues={findAllCheckedValues}
 					setGoalList={setGoalList}
 					goalList={goalList}
+					open={open}
 					{...props}
 				/>
 			) : (
@@ -142,6 +141,7 @@ export default function CommonAlign(props) {
 					findAllCheckedValues={findAllCheckedValues}
 					setGoalList={setGoalList}
 					goalList={goalList}
+					open={open}
 					{...props}
 				/>
 			)}

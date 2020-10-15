@@ -191,6 +191,32 @@ export const toTree = (flat, type) => {
 	return result;
 };
 
+export const toAlignTree = (flat) => {
+	const result = [];
+	flat.forEach((node) => {
+		node.parentNode = true;
+		node._collapsed = false;
+		if (node.source === 0) {
+			node.position = flat.length;
+		}
+
+		if (node.source === 0) return result.push(node);
+
+		// Insert node as child of parent in flat array
+		const parentIndex = flat.findIndex((el) => el.goalObjectiveId === node.importedId);
+		if (flat[parentIndex].position) {
+			node.position = flat[parentIndex].position - 1;
+		}
+		if (!flat[parentIndex].children) {
+			return (flat[parentIndex].children = [node]);
+		}
+
+		flat[parentIndex].children.push(node);
+	});
+
+	return result;
+};
+
 export const isValidEmail = (email) => {
 	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
 };
@@ -264,12 +290,16 @@ export function find(array, name) {
 	return result;
 }
 
-const nestedFind = (pred) => (xs) =>
-	xs.reduce(
-		(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x.children ? x.children : [])),
-		undefined
-	);
-
+const nestedFind = (pred) => (xs) => {
+	console.log(xs);
+	if (xs.children) {
+		return xs.children.reduce(
+			(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x._children ? x._children : [])),
+			undefined
+		);
+	}
+	return undefined;
+};
 export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
 
 export const scaleBasedOnWindow = (elm, type) => {
@@ -302,4 +332,17 @@ export const isCurrentCycle = () => {
 export const isCurrentQuarterDate = () => {
 	const quarterEndDate = getLocalStorageItem('cycleEndDate');
 	return moment(new Date(quarterEndDate)).isSameOrBefore(new Date());
+};
+
+export const getCircularReplacer = () => {
+	const seen = new WeakSet();
+	return (key, value) => {
+		if (typeof value === 'object' && value !== null) {
+			if (seen.has(value)) {
+				return;
+			}
+			seen.add(value);
+		}
+		return value;
+	};
 };

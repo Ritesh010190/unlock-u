@@ -54,14 +54,6 @@ export default function MyGoal(props) {
 	const [previousClicked, setPreviousClicked] = useState(0);
 
 	useEffect(() => {
-		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been given successfully', {
-				variant: 'success',
-			});
-		} else if (giveFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
-		}
-
 		return () => {
 			try {
 				resetFeedback();
@@ -70,18 +62,6 @@ export default function MyGoal(props) {
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
-		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been requested successfully', {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while requesting feedback', {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
-		}
-
 		return () => {
 			try {
 				resetFeedback();
@@ -90,17 +70,6 @@ export default function MyGoal(props) {
 	}, [askFeedbackStatus]);
 
 	useEffect(() => {
-		if (feedbackOneOnOneStatus === 'success') {
-			enqueueSnackbar('Request 1:1 has been raised successfully', {
-				variant: 'success',
-				autoHideDuration: 3000,
-			});
-		} else if (feedbackOneOnOneStatus === 'error') {
-			enqueueSnackbar('Error while raising Request 1:1', {
-				variant: 'error',
-				autoHideDuration: 3000,
-			});
-		}
 		return () => {
 			try {
 				resetFeedback();
@@ -204,7 +173,7 @@ export default function MyGoal(props) {
 		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
 			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getEmployeeViewGoals(data);
-		} else if (isDashboard && cycleId !== 0) {
+		} else if (isDashboard && cycleId !== 0 && !currentUser) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
 		}
@@ -642,6 +611,7 @@ export default function MyGoal(props) {
 				)}
 			<div className='inner-wrapper' id='custom-scroll'>
 				{isDashboard &&
+					!currentUser &&
 					props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
 					props.listOkrResult.myGoalOkrResponses.length > 0 && (
@@ -669,7 +639,7 @@ export default function MyGoal(props) {
 										</Typography>
 									</ListItem>
 									<ListItem className='okr-col4'>
-										<Typography className="sorting-txt" onClick={(e) => sortGoalList(e, 'score')}>
+										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
 											Progress
 											<SortIcon />
 										</Typography>
@@ -693,7 +663,8 @@ export default function MyGoal(props) {
 									key={`okr${okr.goalObjectiveId}`}
 									onClick={(e) => handleChange(e, okr)}
 								>
-									<List component='ul' className={okr.expand ? 'expandedUl' : ''}>
+									<div className={okr.expand ? 'okr-listing-inner active-okr-list' : 'okr-listing-inner'}>
+									<List component='ul'>
 										<GoalList okr={okr} handleChange={handleChange} {...props} />
 										<ListItem className='okr-col2'>
 											<div className='contributors'>
@@ -808,6 +779,7 @@ export default function MyGoal(props) {
 											</div>
 										)}
 									</Collapse>
+									</div>
 								</div>
 							))
 						) : (

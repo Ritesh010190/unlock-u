@@ -78,6 +78,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				keyAdded: true,
 				selectedUser: [...goal.selectedUser],
 			});
+			setChecked(true);
 		}
 	};
 
