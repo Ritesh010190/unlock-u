@@ -1417,6 +1417,11 @@ body {
 	}
 }
 
+@media (min-width: 1400px) {
+	.welcome-content {
+		margin-top: 140px;
+	}
+}
 .calender-date {
 	.MuiInputAdornment-positionEnd {
 		position: absolute;
