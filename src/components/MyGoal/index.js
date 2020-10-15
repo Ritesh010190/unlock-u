@@ -621,30 +621,32 @@ export default function MyGoal(props) {
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
 							/>
-							<div className='okr-listing-head'>
-								<List component='ul'>
-									<ListItem className='okr-col1'>
-										<Typography>Objective(s)</Typography>
-									</ListItem>
-									<ListItem className='okr-col2'>
-										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-											Contributor(s)
-											<SortIcon />
-										</Typography>
-									</ListItem>
-									<ListItem className='okr-col3'>
-										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
-											Due date
-											<SortIcon />
-										</Typography>
-									</ListItem>
-									<ListItem className='okr-col4'>
-										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
-											Progress
-											<SortIcon />
-										</Typography>
-									</ListItem>
-								</List>
+							<div className='okr-listing-top'>
+								<div className='okr-listing-head'>
+									<List component='ul'>
+										<ListItem className='okr-col1'>
+											<Typography>Objective(s)</Typography>
+										</ListItem>
+										<ListItem className='okr-col2'>
+											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+												Contributor(s)
+												<SortIcon />
+											</Typography>
+										</ListItem>
+										<ListItem className='okr-col3'>
+											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
+												Due date
+												<SortIcon />
+											</Typography>
+										</ListItem>
+										<ListItem className='okr-col4'>
+											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
+												Progress
+												<SortIcon />
+											</Typography>
+										</ListItem>
+									</List>
+								</div>
 							</div>
 						</Fragment>
 					)}
