@@ -274,7 +274,6 @@ export default function AlignmentMap(props) {
 						item.parentOpen = true;
 						item._collapsed = false;
 						const revList = list;
-						console.log(item);
 						const parentTree = revList.length > 1 ? toAlignTree(revList) : revList;
 						if ((item.children || item._children) && item._children.length > 0) {
 							let childNodeItem = [];
@@ -297,8 +296,6 @@ export default function AlignmentMap(props) {
 		} else {
 			if (type === 'parent') {
 				item.parentOpen = false;
-				console.log(item);
-
 				if (item._children) {
 					if (item.showKr) {
 						item.children = item._children.filter((item) => item.type === 'kr');

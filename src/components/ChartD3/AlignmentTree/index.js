@@ -302,7 +302,6 @@ class Tree extends React.Component {
 	 */
 	static collapseNode(node, type) {
 		if (type === 'parent') {
-			console.log(node);
 			node._collapsed = node.childOpen || node.showKr ? false : true;
 			if (node._children && node._children.length > 0) {
 				node._children.forEach((child) => {
@@ -557,10 +556,7 @@ class Tree extends React.Component {
 
 		//	if (depthFactor) {
 		nodes.forEach((node) => {
-			//	console.log(node, 'inside====>');
-
 			if (node.parentItem) {
-				//console.log(node, '====>');
 				if (node.depth > 2) {
 					node.y = node.depth * (100 * -1.0);
 					node.x = node.parent ? node.parent.x : node.x;
@@ -571,31 +567,7 @@ class Tree extends React.Component {
 			} else if (node.parent && node.parent.position && node.type === 'kr') {
 				node.y = 1 * (250 * 1.5);
 			}
-			// else if (node.parentOpen) {
-			// 				node.y = 1 * (250 * 1.5);
-			// 				node.depth = 1;
-			// 			} else {
-			// 				if (node.parent && node.parent.position && node.type === 'kr') {
-			// 					node.y = 1 * (250 * 1.5);
-			// 				} else if (node.type === 'kr') {
-			// 					const nodeItem = nodes.find((item) => item.rootNode === node.objectiveId);
-			// 					console.log(nodeItem);
-			// 					if (nodeItem && nodeItem.parentOpen) {
-			// 						node.y = (nodeItem.depth - 1) * (250 * 1.5);
-			// 					} else {
-			// 						const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
-			// 						node.y = parentDepth * (250 * 1.5);
-			// 					}
-			// 				} else {
-			// 					const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
-			// 					node.depth = parentDepth;
-			// 					node.y = parentDepth * (250 * 1.5);
-			// 				}
-			// 			}
 		});
-
-		console.log(nodes);
-		//	}
 
 		const links = tree.links(nodes);
 		return { nodes, links };
