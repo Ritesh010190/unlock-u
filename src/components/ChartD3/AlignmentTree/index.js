@@ -116,30 +116,50 @@ class Tree extends React.Component {
 		try {
 			if (targetNode && targetNode.type !== 'kr') {
 				nodes.push(targetNode);
-
-				while (targetNode.parent) {
-					targetNode = targetNode.parent;
-					nodes.push(targetNode);
+				if (targetNode.source !== 0 && !targetNode.parentItem) {
+					while (targetNode.parent) {
+						targetNode = targetNode.parent;
+						nodes.push(targetNode);
+					}
 				}
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
+				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
+				const filterLinks = link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')));
 
-				const filterNode = node.filter((d) =>
-					nodes.find((item) => item?.id === d?.getAttribute('id') || item.parentItem)
-				);
-				const filterLinks = link.filter((d) =>
-					nodes.find((item) => item?.id === d?.getAttribute('target') || item.parentItem)
-				);
 				filterNode.forEach((el) => {
 					if (el && el.querySelector('.oc-node')) {
 						el.querySelector('.oc-node').classList.add('highlight-node');
 					}
 				});
-				filterLinks.forEach((el) => {
-					if (el) {
-						el.querySelector('.linkBase').style.stroke = 'red';
-					}
-				});
+
+				if (matches[0].source !== 0 && !matches[0].parentItem) {
+					g.selectAll('.node')[0]
+						.filter(
+							(d) =>
+								d?.getAttribute('source-id') == matches[0].rootNode && d?.getAttribute('class').includes('parentNode')
+						)
+						.forEach((el) => {
+							if (el && el.querySelector('.oc-node')) {
+								el.querySelector('.oc-node').classList.add('highlight-node');
+							}
+						});
+					g.selectAll('.link')[0]
+						.filter(
+							(d) =>
+								d?.getAttribute('source-id') == matches[0].rootNode && d?.getAttribute('class').includes('parentLink')
+						)
+						.forEach((el) => {
+							if (el) {
+								el.querySelector('.linkBase').style.stroke = 'red';
+							}
+						});
+					filterLinks.forEach((el) => {
+						if (el) {
+							el.querySelector('.linkBase').style.stroke = 'red';
+						}
+					});
+				}
 			}
 		} catch (error) {
 			console.log(error);
@@ -601,7 +621,6 @@ class Tree extends React.Component {
 		if (width === 0 || height === 0) return; // nothing to fit
 		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
 		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
-
 		svg.transition().call(
 			behavior
 				.zoom()
