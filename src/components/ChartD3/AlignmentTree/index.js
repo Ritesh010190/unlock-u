@@ -565,7 +565,6 @@ class Tree extends React.Component {
 					node.y = 1 * (250 * 1.5);
 				} else if (node.type === 'kr') {
 					const nodeItem = nodes.find((item) => item.rootNode === node.objectiveId);
-					console.log(nodeItem);
 					if (nodeItem && nodeItem.parentOpen) {
 						node.y = (nodeItem.depth - 1) * (250 * 1.5);
 					} else {
@@ -580,7 +579,6 @@ class Tree extends React.Component {
 			}
 		});
 
-		console.log(nodes);
 		//	}
 
 		const links = tree.links(nodes);
