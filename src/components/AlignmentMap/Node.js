@@ -206,6 +206,7 @@ const MyNode = ({
 									updateObjectiveSlider={updateObjectiveSlider}
 									listOkrStatusResult={props.listOkrStatusResult}
 									currentUser={currentUserObjective}
+									isScoreLocked={alignResult && alignResult.isScoreLocked}
 									{...props}
 								/>
 							)}
