@@ -170,7 +170,7 @@ const BubbleChart = ({
 					},
 					color: '#39a3fa',
 					marker: {
-						fillOpacity: 1,
+						fillOpacity: 0.5,
 						fillColor: 'white',
 						lineWidth: 2,
 						states: {
