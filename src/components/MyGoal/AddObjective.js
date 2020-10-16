@@ -634,6 +634,7 @@ export const AddObjective = (props) => {
 													goal={goal}
 													onSelectedUser={onSelectedUser}
 													removeUser={removeUser}
+													addKey={addKey}
 												/>
 											</FormControl>
 											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
