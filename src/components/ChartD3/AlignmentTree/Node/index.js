@@ -146,6 +146,7 @@ export default class Node extends React.Component {
 							updateObjectiveSlider={this.props.updateObjectiveSlider}
 							getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
 							resetFeedback={this.props.resetFeedback}
+							alignResult={this.props.alignResult}
 							{...nodeLabelComponent}
 						/>
 					) : (

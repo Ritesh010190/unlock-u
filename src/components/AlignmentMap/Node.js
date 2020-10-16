@@ -50,8 +50,6 @@ const MyNode = ({
 		}
 	}
 
-	// console.log(okr, nodeData, type);
-
 	return (
 		<div
 			className={
