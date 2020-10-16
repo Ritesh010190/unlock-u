@@ -153,7 +153,7 @@ const MyNode = ({
 												<Icon
 													key={'add_btn2_contributor'}
 													size='small'
-													className='add-btn2'
+													className='add-btn2 node-bottom-arrow'
 													onClick={(e) =>
 														openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)
 													}
@@ -165,7 +165,7 @@ const MyNode = ({
 											<Fragment>
 												<Icon
 													size='small'
-													className='add-btn2'
+													className='add-btn2 node-bottom-arrow'
 													onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
 												>
 													<AddIconSvg />
