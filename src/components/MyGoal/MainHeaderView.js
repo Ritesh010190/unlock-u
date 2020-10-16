@@ -4,29 +4,31 @@ import { DownArrowIcon, TopArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrFilter from './OkrFilter';
 
 export default function MainHeaderView(props) {
-	const { listOkrResult } = props;
+	const { listOkrResult, isDashboard } = props;
 	return (
 		<div className='global-head-info'>
 			<Fragment>
-				<div className='global-head-title'>
-					<Typography variant='h2'>My Goals</Typography>
-					<List className=''>
-						<ListItem>
-							<ListItemText>
-								<Typography>
-									Objectives <span>{listOkrResult.okrCount}</span>
-								</Typography>
-							</ListItemText>
-						</ListItem>
-						<ListItem>
-							<ListItemText>
-								<Typography>
-									Key Results <span>{listOkrResult.keyCount}</span>
-								</Typography>
-							</ListItemText>
-						</ListItem>
-					</List>
-				</div>
+				{!isDashboard && (
+					<div className='global-head-title'>
+						<Typography variant='h2'>My Goals</Typography>
+						<List className=''>
+							<ListItem>
+								<ListItemText>
+									<Typography>
+										Objectives <span>{listOkrResult.okrCount}</span>
+									</Typography>
+								</ListItemText>
+							</ListItem>
+							<ListItem>
+								<ListItemText>
+									<Typography>
+										Key Results <span>{listOkrResult.keyCount}</span>
+									</Typography>
+								</ListItemText>
+							</ListItem>
+						</List>
+					</div>
+				)}
 				<div className='global-head-link'>
 					<Link className='expand-btn' onClick={props.expandAllObjective}>
 						{props.expandAll ? (

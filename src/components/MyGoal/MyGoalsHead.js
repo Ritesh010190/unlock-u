@@ -35,13 +35,13 @@ const OkrItemLists = (props) => {
 						</ListItemAvatar>
 						<ListItemText
 							primary="Align to a Colleague's Goal"
-							secondary={
-								<Fragment>
-									<Typography component='span' variant='body2' color='textPrimary'>
-										Align to a Colleague's Goal
-									</Typography>
-								</Fragment>
-							}
+							// secondary={
+							// 	<Fragment>
+							// 		<Typography component='span' variant='body2' color='textPrimary'>
+							// 			Align to a Colleague's Goal
+							// 		</Typography>
+							// 	</Fragment>
+							// }
 						/>
 					</ListItem>
 				)}
@@ -52,13 +52,13 @@ const OkrItemLists = (props) => {
 						</ListItemAvatar>
 						<ListItemText
 							primary='Set a New Goal'
-							secondary={
-								<Fragment>
-									<Typography component='span' variant='body2' color='textPrimary'>
-										Set a New Goal
-									</Typography>
-								</Fragment>
-							}
+							// secondary={
+							// 	<Fragment>
+							// 		<Typography component='span' variant='body2' color='textPrimary'>
+							// 			Set a New Goal
+							// 		</Typography>
+							// 	</Fragment>
+							// }
 						/>
 					</ListItem>
 				)}
@@ -69,13 +69,13 @@ const OkrItemLists = (props) => {
 						</ListItemAvatar>
 						<ListItemText
 							primary='Import a Goal From Previous Cycle'
-							secondary={
-								<Fragment>
-									<Typography component='span' variant='body2' color='textPrimary'>
-										Import a Goal From Previous Cycle
-									</Typography>
-								</Fragment>
-							}
+							// secondary={
+							// 	<Fragment>
+							// 		<Typography component='span' variant='body2' color='textPrimary'>
+							// 			Import a Goal From Previous Cycle
+							// 		</Typography>
+							// 	</Fragment>
+							// }
 						/>
 					</ListItem>
 				)}
@@ -193,6 +193,7 @@ export default function MyGoalHead(props) {
 					!alignmentMap ? (
 						<MainHeaderView
 							{...props}
+							isDashboard={isDashboard}
 							currentUser={currentUser}
 							listOkrResult={listOkrResult}
 							clearAllFilter={props.clearAllFilter}
