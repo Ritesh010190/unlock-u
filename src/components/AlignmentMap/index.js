@@ -50,6 +50,7 @@ export default function AlignmentMap(props) {
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 	const [transitionDuration, setTransitionDuration] = useState(0);
+	const [callZoom, setCallZoom] = useState(false);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -292,25 +293,30 @@ export default function AlignmentMap(props) {
 						updateAlignmentList(data, item, list, type);
 					}
 				}
+				setCallZoom(true);
 			}
 		} else {
 			if (type === 'parent') {
 				item.parentOpen = false;
 				if (item._children) {
 					if (item.showKr) {
-						item.children = item._children.filter((item) => item.type === 'kr');
+						item._children = item._children.filter((item) => item.type === 'kr');
+						item.children = item._children;
 					} else {
-						item.children = item._children.filter((item) => !item.parentItem);
+						item._children = item._children.filter((item) => !item.parentItem);
+						item.children = item._children;
 					}
 				}
 			} else if (type === 'children') {
 				item.childOpen = false;
 				item.showKr = false;
-				if (item.children) {
-					item.children = item._children.filter((item) => item.parentItem);
+				if (item._children) {
+					item._children = item._children.filter((item) => item.parentItem);
+					item.children = item._children;
 				}
 			}
 			updateAlignmentList(data, item, []);
+			setCallZoom(true);
 		}
 	};
 
@@ -321,6 +327,7 @@ export default function AlignmentMap(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
+		setCallZoom(false);
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
@@ -458,6 +465,7 @@ export default function AlignmentMap(props) {
 					return item;
 				});
 				setData(updated);
+				setCallZoom(true);
 			} else {
 				obj.showKr = true;
 				obj.children = [...obj.myGoalsDetails].map((keys) => {
@@ -469,6 +477,7 @@ export default function AlignmentMap(props) {
 					return keys;
 				});
 				setData([{ ...obj }]);
+				setCallZoom(true);
 			}
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
@@ -492,6 +501,7 @@ export default function AlignmentMap(props) {
 			});
 			setData(goalKeyIds);
 			prevData = [];
+			setCallZoom(true);
 		}
 	};
 
@@ -609,6 +619,7 @@ export default function AlignmentMap(props) {
 							resetFeedback={props.resetFeedback}
 							locateMe={locateMe}
 							currentUser={currentUser}
+							callZoom={callZoom}
 							{...props}
 						/>
 						{/**

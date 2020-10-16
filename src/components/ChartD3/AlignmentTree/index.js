@@ -69,12 +69,11 @@ class Tree extends React.Component {
 		) {
 			this.bindZoomListener(this.props);
 		}
-
 		if (this.props.checked && this.props.checked.isOpen) {
 			setTimeout(() => {
 				this.zoomFit(0.65, 500, 80);
 			}, 511);
-		} else {
+		} else if (this.props.callZoom) {
 			setTimeout(() => {
 				this.zoomFit(0.65, 500, 80);
 			}, 511);
