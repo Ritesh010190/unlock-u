@@ -185,7 +185,7 @@ export default function AlignmentMap(props) {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
 				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-				y: -350,
+				y: -300,
 			});
 		} catch (e) {}
 	};

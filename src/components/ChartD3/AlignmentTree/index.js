@@ -392,13 +392,13 @@ class Tree extends React.Component {
 				Tree.expandNode(targetNode, type);
 				setTimeout(() => {
 					this.zoomFit(0.65, 500, 80);
-				}, 1011);
+				}, 811);
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 			} else {
 				Tree.collapseNode(targetNode, type);
 				setTimeout(() => {
 					this.zoomFit(0.85, 500, 80);
-				}, 1011);
+				}, 811);
 				if (targetNode.childOpen && type === 'children') {
 					targetNode.highlight = true;
 				} else if (targetNode.childOpen && type === 'parent') {
@@ -571,8 +571,10 @@ class Tree extends React.Component {
 					node.y = node.depth * (0 * -1.0);
 					node.x = node.parent ? node.parent.x : node.x;
 				}
-			} else if (node.parent && node.parent.position && node.type === 'kr') {
-				node.y = 1 * (250 * 1.5);
+			} else if (node.parent && node.parent.parentItem && node.type === 'kr') {
+				node.y = 1 * (230 * 1.5);
+			} else {
+				node.y = node.depth * (230 * 1.5);
 			}
 		});
 
@@ -620,7 +622,7 @@ class Tree extends React.Component {
 			midY = bounds.y + height / 2;
 		if (width === 0 || height === 0) return; // nothing to fit
 		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 230 / 2];
 		svg.transition().call(
 			behavior
 				.zoom()
