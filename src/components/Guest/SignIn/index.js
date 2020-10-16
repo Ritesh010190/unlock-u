@@ -176,9 +176,6 @@ export default function Login(props) {
 								Log In
 							</Button>
 						</form>
-						<div className='forget-pass'>
-							<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
-						</div>
 						<div className='footer-content'>
 							&copy; {currentYear} Infopro Learning, Inc. All rights reserved.
 							<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> Privacy Policy</Link>
