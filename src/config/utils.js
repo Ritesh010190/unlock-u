@@ -144,7 +144,7 @@ export const getOkrProgressDetails = (props) => {
 			color = '#ff2200'; //red
 			okrProgress = 'atRisk';
 		} else if (deviation < 20) {
-			color = '#008000'; //green
+			color = '#60A917'; //green
 			okrProgress = 'onTrack';
 		}
 	}

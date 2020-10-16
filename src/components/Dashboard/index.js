@@ -1,15 +1,21 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment } from 'react';
-import { Typography, Grid, Button } from '@material-ui/core';
+import { Typography, Button } from '@material-ui/core';
+import { GoToButton } from '../../config/svg/Action';
 import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
+import {isModulePermission } from '../../config/utils';
+import { MY_GOAL } from '../../config/app-url';
+import { removeLocalStorageItem } from '../../services/StorageService';
+import { useHistory } from 'react-router-dom';
 
 export default function Dashboard(props) {
-	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler } = props;
+	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler, resetOkr, updateRoute } = props;
 	const { okrStatusDetails } = listOkrStatusResult;
 	const [selected, setSelected] = React.useState(-1);
 	const [chartData, setChartData] = React.useState([]);
 	const [isClicked, setIsClicked] = React.useState(0);
+	const history = useHistory();
 
 	React.useEffect(() => {
 		if (listOkrResult) {
@@ -72,14 +78,22 @@ export default function Dashboard(props) {
 							<Typography variant='body2'>
 								Objective(s)<span className='point'>{details.objectiveCount}</span>
 							</Typography>
-							<Typography variant='body2' className=''>
+							{/* <Typography variant='body2' className=''>
 								Key Result(s)<span className='point'>{details.keyResultCount}</span>
-							</Typography>
+							</Typography> */}
 						</div>
 					</div>
 				);
 			})
 		);
+	};
+
+	const updateCurrentRoute = (e, route) => {
+		e.preventDefault();
+		resetOkr();
+		removeLocalStorageItem('currentUser');
+		updateRoute(route);
+		history.push(route);
 	};
 
 	return (
@@ -122,10 +136,15 @@ export default function Dashboard(props) {
 				)}
 			</div>
 			<div className='dashboard-my-goals'>
-				<div className='my-gaol-title'>
+				<div className='my-goal-title'>
 					<Typography variant='h4' className='home-title'>
 						My Goals
 					</Typography>
+					{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
+					<Button className='go-to-link' onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
+						<GoToButton/>
+					</Button>
+					)}
 					{isClicked > 0 && (
 						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
 							Clear Filter
