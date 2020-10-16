@@ -150,6 +150,7 @@
         justify-content: flex-end;
         padding: 0;
         .map-delete-icon {
+          cursor: pointer;
           display: inline-flex;
           align-items: center;
           padding: 0.75em;
@@ -276,4 +277,7 @@
       }
     }
   }
+}
+.node-bottom-arrow{
+  cursor:pointer;
 }

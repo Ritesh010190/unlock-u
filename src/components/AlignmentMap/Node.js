@@ -50,8 +50,6 @@ const MyNode = ({
 		}
 	}
 
-	// console.log(okr, nodeData, type);
-
 	return (
 		<div
 			className={
@@ -206,6 +204,7 @@ const MyNode = ({
 									updateObjectiveSlider={updateObjectiveSlider}
 									listOkrStatusResult={props.listOkrStatusResult}
 									currentUser={currentUserObjective}
+									isScoreLocked={alignResult && alignResult.isScoreLocked}
 									{...props}
 								/>
 							)}
