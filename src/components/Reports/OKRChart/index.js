@@ -3,7 +3,6 @@ import React, { useState, useEffect, Fragment } from 'react';
 import { ButtonGroup, Button, Typography, Box } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
-import './styles.scss';
 import ChartHeader from './ChartHeader';
 
 export const getStatusAxis = (statusData) => {

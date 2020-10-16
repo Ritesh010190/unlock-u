@@ -1,4 +1,5 @@
 @import '../styles/globalVariable.scss';
+@import '../styles/base.scss';
 
 .reports-graph-container {
 	.avatar-chart {
@@ -96,10 +97,10 @@
 		width: 100%;
 	}
 	.okr-report-header {
-		background: rgba(227, 230, 234, 0.3);
+		background: $backgroundColor9;
 		@include flex;
 		justify-content: space-between;
-		padding: 2em 2em 6em;
+		padding: 2.5em 2em 5em;
 		border-radius: 6px 6px 0 0;
 		position: relative;
 		.MuiTypography-body1 {
@@ -109,10 +110,16 @@
 			background: $backgroundColor1;
 			button {
 				margin: 0;
-				padding: 0.3em 1em;
+				padding: 0.2em 0.9em;
 				text-transform: unset;
 				border: 1px solid $color2;
 				color: $color2;
+				&:first-child {
+					border-radius: 6px 0 0 6px;
+				}
+				&:last-child {
+					border-radius: 0 6px 6px 0;
+				}
 				&.contained-button {
 					background: $color1;
 					color: #fff;
