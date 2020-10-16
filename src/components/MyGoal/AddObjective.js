@@ -473,6 +473,17 @@ export const AddObjective = (props) => {
 		return true;
 	};
 
+	const assignContributorSubmitRef = useRef(null);
+	useEffect(() => {
+		if (addKey.type === 'assignOkr' || addKey.type === 'assignKr'){
+			setTimeout(() => {
+				if (assignContributorSubmitRef.current){
+					assignContributorSubmitRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+				}
+			}, 500);
+		}
+	}, [addKey])
+
 	return (
 		<Fragment>
 			<Drawer
@@ -669,6 +680,7 @@ export const AddObjective = (props) => {
 										{addKey.type !== 'addObjective' ? (
 											<Fragment>
 												<Button
+													ref={assignContributorSubmitRef}
 													disabled={editGoalsStatus === 'pending' || checkForNewChanges()}
 													className='submitBtn btn1'
 													color='primary'
