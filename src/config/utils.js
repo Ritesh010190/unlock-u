@@ -201,7 +201,6 @@ export const toAlignTree = (flat) => {
 
 		// Insert node as child of parent in flat array
 		const parentIndex = flat.findIndex((el) => el.source === node.goalObjectiveId);
-		console.log(flat[parentIndex]);
 		if (flat[parentIndex]) {
 			if (!flat[parentIndex].children) {
 				return (flat[parentIndex].children = [node]);

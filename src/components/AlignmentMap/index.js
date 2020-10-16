@@ -477,6 +477,7 @@ export default function AlignmentMap(props) {
 			const original = clone(prevData);
 			const goalKeyIds = original.map(function iter(items) {
 				if (items.goalObjectiveId === obj.goalObjectiveId && !obj.parentNode) {
+					items.childOpen = false;
 					if (items.parentOpen && items._children) {
 						items.children = items._children.filter((item) => item.parentItem);
 					} else {
