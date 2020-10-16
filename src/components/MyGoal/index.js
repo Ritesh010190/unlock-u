@@ -30,6 +30,7 @@ import NoDataFound from '../Common/NoDataFound';
 import GoalList from '../Common/GoalList';
 import GoalKeys from '../Common/GoalKeys';
 import Dashboard from '../Dashboard';
+import MainHeaderView from './MainHeaderView';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,7 +53,7 @@ export default function MyGoal(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
 	const [previousClicked, setPreviousClicked] = useState(0);
-
+	
 	useEffect(() => {
 		return () => {
 			try {
@@ -620,6 +621,18 @@ export default function MyGoal(props) {
 								listOkrResult={dashboardDetails}
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
+							/>
+							<MainHeaderView
+								{...props}
+								isDashboard={isDashboard}
+								currentUser={currentUser}
+								filterList={filterList}
+								clearAllFilter={clearAllFilter}
+								uncheckFilterCondition={uncheckFilterCondition}
+								filterCondition={filterCondition}
+								filterList={filterList}
+								expandAllObjective={expandAllObjective}
+								expandAll={expandAll}
 							/>
 							<div className='okr-listing-head'>
 								<List component='ul'>

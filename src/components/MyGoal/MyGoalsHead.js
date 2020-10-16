@@ -193,6 +193,7 @@ export default function MyGoalHead(props) {
 					!alignmentMap ? (
 						<MainHeaderView
 							{...props}
+							isDashboard={isDashboard}
 							currentUser={currentUser}
 							listOkrResult={listOkrResult}
 							clearAllFilter={props.clearAllFilter}
