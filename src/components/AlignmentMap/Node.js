@@ -50,8 +50,6 @@ const MyNode = ({
 		}
 	}
 
-	// console.log(okr, nodeData, type);
-
 	return (
 		<div
 			className={
@@ -130,6 +128,7 @@ const MyNode = ({
 												type='list'
 												contributors={nodeData.contributors}
 												okr={nodeData}
+												hideList={true}
 											/>
 										</div>
 									) : (
@@ -141,6 +140,7 @@ const MyNode = ({
 													type='key'
 													contributors={nodeData.contributors}
 													okr={okr}
+													hideList={true}
 												/>
 											</div>
 										)
@@ -153,7 +153,7 @@ const MyNode = ({
 												<Icon
 													key={'add_btn2_contributor'}
 													size='small'
-													className='add-btn2'
+													className='add-btn2 node-bottom-arrow'
 													onClick={(e) =>
 														openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)
 													}
@@ -165,7 +165,7 @@ const MyNode = ({
 											<Fragment>
 												<Icon
 													size='small'
-													className='add-btn2'
+													className='add-btn2 node-bottom-arrow'
 													onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
 												>
 													<AddIconSvg />
@@ -206,6 +206,7 @@ const MyNode = ({
 									updateObjectiveSlider={updateObjectiveSlider}
 									listOkrStatusResult={props.listOkrStatusResult}
 									currentUser={currentUserObjective}
+									isScoreLocked={alignResult && alignResult.isScoreLocked}
 									{...props}
 								/>
 							)}

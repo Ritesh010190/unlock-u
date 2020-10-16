@@ -116,43 +116,50 @@ class Tree extends React.Component {
 		try {
 			if (targetNode && targetNode.type !== 'kr') {
 				nodes.push(targetNode);
-
-				while (targetNode.parent) {
-					targetNode = targetNode.parent;
-					nodes.push(targetNode);
+				if (targetNode.source !== 0 && !targetNode.parentItem) {
+					while (targetNode.parent) {
+						targetNode = targetNode.parent;
+						nodes.push(targetNode);
+					}
 				}
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
-				if (matches[0] && matches[0].currentUser) {
-					const parentNode = g.selectAll('.parentNodes')[0];
-					const parentLinks = g.selectAll('.parentLinks')[0];
-
-					if (parentNode[0].childNodes && parentLinks[0].childNodes) {
-						parentNode[0].childNodes.forEach((el) => {
-							if (el && el.querySelector('.oc-node')) {
-								el.querySelector('.oc-node').classList.add('highlight-node');
-							}
-						});
-						parentLinks[0].childNodes.forEach((el) => {
-							if (el && el.querySelector('.linkBase')) {
-								el.querySelector('.linkBase').style.stroke = 'red';
-							}
-						});
-					}
-				}
-
 				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
 				const filterLinks = link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')));
+
 				filterNode.forEach((el) => {
 					if (el && el.querySelector('.oc-node')) {
 						el.querySelector('.oc-node').classList.add('highlight-node');
 					}
 				});
-				filterLinks.forEach((el) => {
-					if (el) {
-						el.querySelector('.linkBase').style.stroke = 'red';
-					}
-				});
+
+				if (matches[0].source !== 0 && !matches[0].parentItem) {
+					g.selectAll('.node')[0]
+						.filter(
+							(d) =>
+								d?.getAttribute('source-id') == matches[0].rootNode && d?.getAttribute('class').includes('parentNode')
+						)
+						.forEach((el) => {
+							if (el && el.querySelector('.oc-node')) {
+								el.querySelector('.oc-node').classList.add('highlight-node');
+							}
+						});
+					g.selectAll('.link')[0]
+						.filter(
+							(d) =>
+								d?.getAttribute('source-id') == matches[0].rootNode && d?.getAttribute('class').includes('parentLink')
+						)
+						.forEach((el) => {
+							if (el) {
+								el.querySelector('.linkBase').style.stroke = 'red';
+							}
+						});
+					filterLinks.forEach((el) => {
+						if (el) {
+							el.querySelector('.linkBase').style.stroke = 'red';
+						}
+					});
+				}
 			}
 		} catch (error) {
 			console.log(error);
@@ -302,17 +309,21 @@ class Tree extends React.Component {
 	 */
 	static collapseNode(node, type) {
 		if (type === 'parent') {
-			node.parentOpen = false;
-			// if (node._children && node._children.length > 0) {
-			// 	node._children.forEach((child) => {
-			// 		Tree.collapseNode(child);
-			// 	});
-			// }
-		} else {
-			node._collapsed = true;
+			node._collapsed = node.childOpen || node.showKr ? false : true;
 			if (node._children && node._children.length > 0) {
 				node._children.forEach((child) => {
-					Tree.collapseNode(child);
+					if (child.parentItem) {
+						Tree.collapseNode(child, 'parent');
+					}
+				});
+			}
+		} else {
+			node._collapsed = node.parentOpen ? false : true;
+			if (node._children && node._children.length > 0) {
+				node._children.forEach((child) => {
+					if (!child.parentItem) {
+						Tree.collapseNode(child, 'children');
+					}
 				});
 			}
 		}
@@ -376,26 +387,29 @@ class Tree extends React.Component {
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
-				if (type === 'children') {
-					targetNode.highlight = false;
-				}
-				Tree.expandNode(targetNode, type);
+				targetNode.highlight = false;
 
+				Tree.expandNode(targetNode, type);
+				setTimeout(() => {
+					this.zoomFit(0.65, 500, 80);
+				}, 811);
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 			} else {
-				if (type === 'children') {
+				Tree.collapseNode(targetNode, type);
+				setTimeout(() => {
+					this.zoomFit(0.85, 500, 80);
+				}, 811);
+				if (targetNode.childOpen && type === 'children') {
+					targetNode.highlight = true;
+				} else if (targetNode.childOpen && type === 'parent') {
 					targetNode.highlight = true;
 				}
-				Tree.collapseNode(targetNode, type);
 			}
 			// Lock node toggling while transition takes place
 			this.setState({ data, isTransitioning: false }, () => this.handleOnClickCb(targetNode, evt, type));
 			// Await transitionDuration + 10 ms before unlocking node toggling again
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
-			setTimeout(() => {
-				this.zoomFit(0.5, 500, 80);
-			}, 1500);
 		}
 	};
 
@@ -549,39 +563,20 @@ class Tree extends React.Component {
 
 		//	if (depthFactor) {
 		nodes.forEach((node) => {
-			if (node.parentNode) {
-				if (node.position === 1) {
-					node.y = node.position * (0 * -1.0);
-					node.depth = 0;
+			if (node.parentItem) {
+				if (node.depth > 2) {
+					node.y = node.depth * (100 * -1.0);
+					node.x = node.parent ? node.parent.x : node.x;
 				} else {
-					node.y = (node.position - 1) * (250 * -1.5);
-					node.depth = node.position - 1;
+					node.y = node.depth * (0 * -1.0);
+					node.x = node.parent ? node.parent.x : node.x;
 				}
-			} else if (node.parentOpen) {
-				node.y = 1 * (250 * 1.5);
-				node.depth = 1;
+			} else if (node.parent && node.parent.parentItem && node.type === 'kr') {
+				node.y = 1 * (230 * 1.5);
 			} else {
-				if (node.parent && node.parent.position && node.type === 'kr') {
-					node.y = 1 * (250 * 1.5);
-				} else if (node.type === 'kr') {
-					const nodeItem = nodes.find((item) => item.rootNode === node.objectiveId);
-					console.log(nodeItem);
-					if (nodeItem && nodeItem.parentOpen) {
-						node.y = (nodeItem.depth - 1) * (250 * 1.5);
-					} else {
-						const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
-						node.y = parentDepth * (250 * 1.5);
-					}
-				} else {
-					const parentDepth = node.parent ? node.parent.depth + 1 : node.depth;
-					node.depth = parentDepth;
-					node.y = parentDepth * (250 * 1.5);
-				}
+				node.y = node.depth * (230 * 1.5);
 			}
 		});
-
-		console.log(nodes);
-		//	}
 
 		const links = tree.links(nodes);
 		return { nodes, links };
@@ -627,8 +622,7 @@ class Tree extends React.Component {
 			midY = bounds.y + height / 2;
 		if (width === 0 || height === 0) return; // nothing to fit
 		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
-
+		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 230 / 2];
 		svg.transition().call(
 			behavior
 				.zoom()

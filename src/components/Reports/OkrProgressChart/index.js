@@ -92,7 +92,6 @@ const OkrProgressChart = (props) => {
 	};
 
 	const handlePeopleRequestOneOnOne = (e, type, objective, currentUser) => {
-		console.log(currentUser, '===');
 		e.preventDefault();
 		e.stopPropagation();
 		const typeId = type === 'okr' ? 1 : 2;

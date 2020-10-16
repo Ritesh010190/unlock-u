@@ -33,11 +33,9 @@ const OkrProgressView = (props) => {
 		}
 	};
 	const handleToggle = (e, currentTarget) => {
-		console.log(e, currentTarget, contributorDetails);
 		handleClick(e);
 	};
 	const changeRoute = (e, option, type) => {
-		console.log(e, option);
 		e.preventDefault();
 		e.stopPropagation();
 		setLocalStorageItem('currentUser', JSON.stringify(option));
