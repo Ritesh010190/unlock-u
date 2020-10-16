@@ -128,6 +128,7 @@ const MyNode = ({
 												type='list'
 												contributors={nodeData.contributors}
 												okr={nodeData}
+												hideList={true}
 											/>
 										</div>
 									) : (
@@ -139,6 +140,7 @@ const MyNode = ({
 													type='key'
 													contributors={nodeData.contributors}
 													okr={okr}
+													hideList={true}
 												/>
 											</div>
 										)

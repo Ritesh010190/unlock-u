@@ -40,6 +40,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 				</foreignObject>
 				{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) && (
 					<g
+						className='node-bottom-arrow'
 						fill='none'
 						transform={`translate(${x},${y})`}
 						width={48}
