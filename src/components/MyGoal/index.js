@@ -30,6 +30,7 @@ import NoDataFound from '../Common/NoDataFound';
 import GoalList from '../Common/GoalList';
 import GoalKeys from '../Common/GoalKeys';
 import Dashboard from '../Dashboard';
+import MainHeaderView from './MainHeaderView';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,7 +53,7 @@ export default function MyGoal(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
 	const [previousClicked, setPreviousClicked] = useState(0);
-
+	
 	useEffect(() => {
 		return () => {
 			try {
@@ -621,32 +622,42 @@ export default function MyGoal(props) {
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
 							/>
-							<div className='okr-listing-top'>
-								<div className='okr-listing-head'>
-									<List component='ul'>
-										<ListItem className='okr-col1'>
-											<Typography>Objective(s)</Typography>
-										</ListItem>
-										<ListItem className='okr-col2'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-												Contributor(s)
-												<SortIcon />
-											</Typography>
-										</ListItem>
-										<ListItem className='okr-col3'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
-												Due date
-												<SortIcon />
-											</Typography>
-										</ListItem>
-										<ListItem className='okr-col4'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
-												Progress
-												<SortIcon />
-											</Typography>
-										</ListItem>
-									</List>
-								</div>
+							<MainHeaderView
+								{...props}
+								isDashboard={isDashboard}
+								currentUser={currentUser}
+								filterList={filterList}
+								clearAllFilter={clearAllFilter}
+								uncheckFilterCondition={uncheckFilterCondition}
+								filterCondition={filterCondition}
+								filterList={filterList}
+								expandAllObjective={expandAllObjective}
+								expandAll={expandAll}
+							/>
+							<div className='okr-listing-head'>
+								<List component='ul'>
+									<ListItem className='okr-col1'>
+										<Typography>Objective(s)</Typography>
+									</ListItem>
+									<ListItem className='okr-col2'>
+										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
+											Contributor(s)
+											<SortIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='okr-col3'>
+										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
+											Due date
+											<SortIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='okr-col4'>
+										<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
+											Progress
+											<SortIcon />
+										</Typography>
+									</ListItem>
+								</List>
 							</div>
 						</Fragment>
 					)}

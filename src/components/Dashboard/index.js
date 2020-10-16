@@ -73,9 +73,9 @@ export default function Dashboard(props) {
 							<Typography variant='body2'>
 								Objective(s)<span className='point'>{details.objectiveCount}</span>
 							</Typography>
-							<Typography variant='body2' className=''>
+							{/* <Typography variant='body2' className=''>
 								Key Result(s)<span className='point'>{details.keyResultCount}</span>
-							</Typography>
+							</Typography> */}
 						</div>
 					</div>
 				);
