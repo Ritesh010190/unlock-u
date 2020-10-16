@@ -328,7 +328,7 @@ const BubbleChart = ({
 			<HighchartsReact
 				highcharts={Highcharts}
 				options={
-					showSecondLevelContributors
+					showSecondLevelContributors && showDetails
 						? bubbleChartDetailsOptions
 						: showDetails
 						? bubbleChartDetailsOptions
