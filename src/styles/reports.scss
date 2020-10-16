@@ -267,6 +267,9 @@
 }
 .bubble-wrapper {
 	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 	.bubble-label-1,
 	.bubble-label-2 {
 		font-family: $fontFamily;
@@ -274,6 +277,7 @@
 	}
 	.bubble-label-1 {
 		font-size: $heading4textSize;
+		margin-bottom: 2px;
 	}
 	.bubble-label-2 {
 		font-size: 10px;
