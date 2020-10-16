@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment } from 'react';
 import { Typography, Grid, Button } from '@material-ui/core';
+import { GoToButton } from '../../config/svg/Action';
 import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
 
@@ -122,10 +123,13 @@ export default function Dashboard(props) {
 				)}
 			</div>
 			<div className='dashboard-my-goals'>
-				<div className='my-gaol-title'>
+				<div className='my-goal-title'>
 					<Typography variant='h4' className='home-title'>
 						My Goals
 					</Typography>
+					{/* <Button className='go-to-link'>
+						<GoToButton/>
+					</Button> */}
 					{isClicked > 0 && (
 						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
 							Clear Filter
