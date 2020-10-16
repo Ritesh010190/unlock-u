@@ -120,20 +120,39 @@ const BubbleChart = ({
 		{
 			series: [
 				{
-					data: [
-						...data.map((bubble) => ({
-							x: bubble.axis,
-							y: bubble.score,
-							z: bubble.contributorsCount,
-							objectiveDetails: bubble.objectiveDetails,
-						})),
-					],
+					data: data.reduce(
+						(acc, bubble) => [
+							...acc,
+							{
+								x: bubble.axis,
+								y: bubble.score,
+								z: bubble.contributorsCount,
+								objectiveDetails: bubble.objectiveDetails,
+							},
+						],
+						[
+							// sets maximum bubble size
+							{
+								x: -999,
+								y: -999,
+								z: 8,
+								objectiveDetails: { secondLevelContributors: [], contributors: [] },
+							},
+							// sets minimum bubble size
+							{
+								x: -999,
+								y: -999,
+								z: 1,
+								objectiveDetails: { contributors: [], secondLevelContributors: [] },
+							},
+						]
+					),
 				},
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '20%',
-					maxSize: '60%',
+					minSize: '22%',
+					maxSize: '58%',
 					dataLabels: {
 						color: '#39a3fa',
 					},
