@@ -41,7 +41,7 @@ const BubbleChart = ({
 		},
 
 		xAxis: {
-			categories: ['On Track', 'Lagging', 'At Risk'],
+			categories: ['At Risk', 'Lagging', 'On Track'],
 			tickmarkPlacement: 'between',
 			min: 0,
 			max: 2,
@@ -52,7 +52,7 @@ const BubbleChart = ({
 			lineColor: 'lightgray',
 			plotBands: [
 				{
-					color: 'rgba(96,169,23,0.05)',
+					color: 'rgba(255,0,0,0.05)',
 					from: -1,
 					to: 0.5,
 				},
@@ -62,7 +62,7 @@ const BubbleChart = ({
 					to: 1.5,
 				},
 				{
-					color: 'rgba(255,0,0,0.05)',
+					color: 'rgba(96,169,23,0.05)',
 					from: 1.5,
 					to: 3,
 				},
@@ -96,12 +96,12 @@ const BubbleChart = ({
 							y2: '0%',
 						},
 						stops: [
-							['0%', '#60A917'],
-							['32.5%', '#60A917'],
-							['34%', '#FF9401'],
-							['67%', '#FF9401'],
-							['67%', '#FF0000'],
-							['100%', '#FF0000'],
+							['0%', '#FF0000'],
+							['33.3%', '#FF0000'],
+							['33.3%', '#FF9401'],
+							['66.6%', '#FF9401'],
+							['66.6%', '#60A917'],
+							['100%', '#60A917'],
 						],
 					},
 					from: -20,
