@@ -218,25 +218,44 @@ const BubbleChart = ({
 		{
 			series: [
 				{
-					data: [
-						...data.map((bubble) => ({
-							x: bubble.axis,
-							y: bubble.score,
-							z: bubble.contributorsCount,
-							objectiveDetails: bubble.objectiveDetails,
-							contributorsName: bubble.contributorsName,
-							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
-							dataLabels: {
-								align: 'center',
-								shape: null,
+					data: data.reduce(
+						(acc, bubble) => [
+							...acc,
+							{
+								x: bubble.axis,
+								y: bubble.score,
+								z: bubble.contributorsCount,
+								objectiveDetails: bubble.objectiveDetails,
+								contributorsName: bubble.contributorsName,
+								secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
 							},
-						})),
-					],
+						],
+						[
+							// sets maximum bubble size
+							{
+								x: -999,
+								y: -999,
+								z: 8,
+								objectiveDetails: { secondLevelContributors: [], contributors: [] },
+								contributorsName: [],
+								secondLevelContributors: [],
+							},
+							// sets minimum bubble size
+							{
+								x: -999,
+								y: -999,
+								z: 1,
+								objectiveDetails: { secondLevelContributors: [], contributors: [] },
+								contributorsName: '',
+								secondLevelContributors: [],
+							},
+						]
+					),
 				},
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '40%',
+					minSize: '30%',
 					maxSize: '60%',
 
 					dataLabels: {
