@@ -123,26 +123,13 @@ class Tree extends React.Component {
 				}
 				const node = g.selectAll('.node')[0];
 				const link = g.selectAll('.link')[0];
-				if (matches[0]) {
-					const parentNode = g.selectAll('.parentNode')[0];
-					const parentLinks = g.selectAll('.parentLink')[0];
 
-					if (parentNode && parentLinks) {
-						parentNode.forEach((el) => {
-							if (el && el.querySelector('.oc-node')) {
-								el.querySelector('.oc-node').classList.add('highlight-node');
-							}
-						});
-						parentLinks.forEach((el) => {
-							if (el && el.querySelector('.linkBase')) {
-								el.querySelector('.linkBase').style.stroke = 'red';
-							}
-						});
-					}
-				}
-
-				const filterNode = node.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('id')));
-				const filterLinks = link.filter((d) => nodes.find((item) => item?.id === d?.getAttribute('target')));
+				const filterNode = node.filter((d) =>
+					nodes.find((item) => item?.id === d?.getAttribute('id') || item.parentItem)
+				);
+				const filterLinks = link.filter((d) =>
+					nodes.find((item) => item?.id === d?.getAttribute('target') || item.parentItem)
+				);
 				filterNode.forEach((el) => {
 					if (el && el.querySelector('.oc-node')) {
 						el.querySelector('.oc-node').classList.add('highlight-node');
