@@ -431,7 +431,7 @@ export default function AlignmentMap(props) {
 		}
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
-			if (!obj.parentNode) {
+			if (!obj.parentItem) {
 				let dataForKeyResult = [];
 				dataForKeyResult = [...data];
 				const updated = dataForKeyResult.map(function iter(item) {
@@ -468,7 +468,7 @@ export default function AlignmentMap(props) {
 				setCallZoom(true);
 			} else {
 				obj.showKr = true;
-				obj.children = [...obj.myGoalsDetails].map((keys) => {
+				obj._children = [...obj.myGoalsDetails].map((keys) => {
 					keys.type = 'kr';
 					keys.dueCycle = obj.dueCycle;
 					keys.isCurrent = obj.isCurrent;
@@ -476,6 +476,7 @@ export default function AlignmentMap(props) {
 					keys._collapsed = false;
 					return keys;
 				});
+				obj.children = obj._children;
 				setData([{ ...obj }]);
 				setCallZoom(true);
 			}
@@ -485,7 +486,7 @@ export default function AlignmentMap(props) {
 			obj.highlight = false;
 			const original = clone(prevData);
 			const goalKeyIds = original.map(function iter(items) {
-				if (items.goalObjectiveId === obj.goalObjectiveId && !obj.parentNode) {
+				if (items.goalObjectiveId === obj.goalObjectiveId && !obj.parentItem) {
 					items.childOpen = false;
 					if (items.parentOpen && items._children) {
 						items.children = items._children.filter((item) => item.parentItem);
