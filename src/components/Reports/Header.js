@@ -11,7 +11,7 @@ const Header = (props) => {
 				</div>
 			</div>
 			<div className='global-head-action'>
-				<Button className="refresh-btn" onClick={props.callApis}><RefreshIcon /></Button>
+				<Button className="download-btn" onClick={props.callApis}><RefreshIcon /></Button>
 				{/* <Button className='download-btn'>
 					<DownloadIcon />
 				</Button> */}
