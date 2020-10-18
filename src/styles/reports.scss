@@ -299,3 +299,16 @@
 		height: 20px;
 	}
 }
+.global-head-action{
+	.refresh-btn{
+		min-width: auto;
+		max-width: 40px;
+		width: 40px;
+		height: 40px;
+		background: $backgroundColor1;
+		@include border-radius(100%);
+		border: 1px solid $color2Light4;
+		@include flex;
+		align-items: center;
+	}
+}
