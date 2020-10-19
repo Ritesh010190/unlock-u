@@ -639,15 +639,17 @@ export const AddObjective = (props) => {
 													/>
 												</MuiPickersUtilsProvider>
 											</div>
-											<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-												<AssignContributor
-													{...props}
-													goal={goal}
-													onSelectedUser={onSelectedUser}
-													removeUser={removeUser}
-													addKey={addKey}
-												/>
-											</FormControl>
+											{ !goal.isPrivate && 
+												<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+													<AssignContributor
+														{...props}
+														goal={goal}
+														onSelectedUser={onSelectedUser}
+														removeUser={removeUser}
+														addKey={addKey}
+													/>
+												</FormControl>
+											}
 											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
