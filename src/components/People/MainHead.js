@@ -38,7 +38,14 @@ export default function MainHead(props) {
 						</Button> */}
 						<div className='fit-screen-action'>
 							<Tooltip title={'Zoom to Fit'} arrow>
-								<Button className='fit-to-screen-icon' onClick={() => zoomFit(0.6, 500, 50)}>
+								<Button
+									className='fit-to-screen-icon'
+									onClick={() =>
+										setTimeout(() => {
+											zoomFit(0.65, 500, 80);
+										}, 501)
+									}
+								>
 									<FitToScreenIcon />
 								</Button>
 							</Tooltip>

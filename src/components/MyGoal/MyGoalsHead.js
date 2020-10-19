@@ -29,7 +29,7 @@ const OkrItemLists = (props) => {
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
 				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
-					<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
+					<ListItem className="align-to-colleague" onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 						<ListItemAvatar>
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
@@ -46,7 +46,7 @@ const OkrItemLists = (props) => {
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
-					<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
+					<ListItem className="set-new-goal" onClick={(e) => props.openDrawer(e, 'createObjective')}>
 						<ListItemAvatar>
 							<SetGoalIcon />
 						</ListItemAvatar>
