@@ -138,7 +138,7 @@ const Reports = (props) => {
 						<Box display='flex'>
 							<Box className='graph-full-container'>
 								<Box className='graph-title' display='flex' justifyContent='space-between'>
-									<Typography variant='h4'>OKRs to focus</Typography>
+									<Typography variant='h4'>OKRs to Focus</Typography>
 								</Box>
 								<OKRChart ref={chartOneRef} okrDetail={okrDetail} getUserDetails={getUserDetails} {...props} />
 							</Box>
@@ -199,7 +199,7 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>KRs with most activity this week</Typography>
+								<Typography variant='h4'>KRs With Most Activity This Week</Typography>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
