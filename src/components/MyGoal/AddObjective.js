@@ -334,34 +334,39 @@ export const AddObjective = (props) => {
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 	};
 
-	const updateKeyDetail = (value, name, keyToRemove) => {
-		const updatedList = goal.myGoalsDetails.map((item) => {
-			if (item.goalKeyId === addKey.id) {
-				item[name] = value;
-			}
-			return item;
-		});
-		if (name === 'contributors') {
-			if (keyToRemove) {
-				const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
-					detail.contributors.find((item) => item === keyToRemove)
-				);
-				if (!ifExistInMyGoal) {
+	const updateKeyDetail = (value, name, keyToRemove, deleteKr) => {
+		if (deleteKr) {
+			const updatedList = goal.myGoalsDetails.filter((item) => item.keyId !== deleteKr.keyId);
+			setGoal({ ...goal, myGoalsDetails: updatedList });
+		} else {
+			const updatedList = goal.myGoalsDetails.map((item) => {
+				if (item.goalKeyId === addKey.id) {
+					item[name] = value;
+				}
+				return item;
+			});
+			if (name === 'contributors') {
+				if (keyToRemove) {
+					const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
+						detail.contributors.find((item) => item === keyToRemove)
+					);
+					if (!ifExistInMyGoal) {
+						setGoal({
+							...goal,
+							contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+							myGoalsDetails: updatedList,
+						});
+					}
+				} else {
 					setGoal({
 						...goal,
-						contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+						contributors: [...new Set([...goal.contributors, ...value])],
 						myGoalsDetails: updatedList,
 					});
 				}
 			} else {
-				setGoal({
-					...goal,
-					contributors: [...new Set([...goal.contributors, ...value])],
-					myGoalsDetails: updatedList,
-				});
+				setGoal({ ...goal, myGoalsDetails: updatedList });
 			}
-		} else {
-			setGoal({ ...goal, myGoalsDetails: updatedList });
 		}
 		setIsUpdate(true);
 	};

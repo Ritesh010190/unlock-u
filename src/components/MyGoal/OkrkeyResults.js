@@ -14,7 +14,7 @@ import {
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { AddIconSvg, EditIcon, DeleteIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/utils';
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
@@ -22,8 +22,7 @@ import AssignContributor from './AssignContributor';
 
 const AddKeyResult = forwardRef((props, ref) => {
 	const { enqueueSnackbar } = useSnackbar();
-
-	const { addKey, setIsKeyResultAdded, setCheckUpdate } = props;
+	const { addKey, setIsKeyResultAdded, setCheckUpdate, editKr, deleteKr } = props;
 	const [checked, setChecked] = useState(false);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 	const handleDateChange = (date) => {
@@ -56,6 +55,28 @@ const AddKeyResult = forwardRef((props, ref) => {
 			addKeysForm(true);
 		},
 	}));
+
+	const updateKeyResult = (key, type) => {
+		if (type === 1) {
+			const keyDetail = goal.myGoalsDetails.find((item) => item.keyId === key.keyId);
+			setKeyDetail(keyDetail);
+			props.updateKeyDetail('', '', '', key);
+		} else if (type === 2) {
+			setKeyDetail({
+				keyId: 0,
+				goalKeyId: 0,
+				keyDescription: '',
+				score: 0,
+				dueDate: formatDate(goal.endDate),
+				contributors: [...goal.contributors],
+				importedType: 0,
+				importedId: 0,
+				keyAdded: true,
+				selectedUser: [...goal.selectedUser],
+			});
+			props.updateKeyDetail('', '', '', key);
+		}
+	};
 
 	const addKeysForm = async (isKeyAdded) => {
 		if (keyDetail.keyDescription.trim() === '') {
@@ -166,9 +187,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 		return (
 			<Fragment>
 				{!goal.isPrivate && (
-				<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-					<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
-				</FormControl>
+					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+						<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
+					</FormControl>
 				)}
 				<div className='due-date'>
 					<DatePicker
@@ -201,14 +222,14 @@ const AddKeyResult = forwardRef((props, ref) => {
 			{addKey.type === 'assignOkr' && (
 				<Fragment>
 					{!goal.isPrivate && (
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<AssignContributor
-							{...props}
-							goal={goal}
-							onSelectedUser={props.onSelectedUserOkr}
-							removeUser={props.removeUser}
-						/>
-					</FormControl>
+						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+							<AssignContributor
+								{...props}
+								goal={goal}
+								onSelectedUser={props.onSelectedUserOkr}
+								removeUser={props.removeUser}
+							/>
+						</FormControl>
 					)}
 					<div className='due-date'>
 						<DatePicker
@@ -224,7 +245,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				<Fragment>
 					<div className='okr-keys-cycle'>
 						<Button
-							disabled={addKey.type === 'editKey'  || addKey.type === 'assignKr'}
+							disabled={addKey.type === 'editKey' || addKey.type === 'assignKr'}
 							variant='contained'
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
@@ -248,6 +269,16 @@ const AddKeyResult = forwardRef((props, ref) => {
 										<Typography>{item.keyDescription}</Typography>
 										<Box display='flex' alignItems='center' mb={2}>
 											{getContributorAndDueDate(item)}
+											{addKey.type === 'addObjective' && (
+												<Fragment>
+													<Button className='delete-btn' onClick={() => updateKeyResult(item, 1)}>
+														<EditIcon />
+													</Button>
+													<Button className='edit-btn' onClick={() => updateKeyResult(item, 2)}>
+														<DeleteIcon />
+													</Button>
+												</Fragment>
+											)}
 										</Box>
 									</ListItem>
 								))}
@@ -263,7 +294,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 								</ListItem>
 							</Fragment>
 						)}
-						
+
 						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
 							<ListItem>
 								{addKey.type !== 'assignKr' && (
