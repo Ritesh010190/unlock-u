@@ -213,6 +213,28 @@ export const toAlignTree = (flat) => {
 	return result;
 };
 
+export const toAlignGoalTree = (flat) => {
+	const result = [];
+	flat.forEach((node) => {
+		node._collapsed = false;
+		node.type = 'okr';
+		if (node.importedId === 0) return result.push(node);
+
+		// Insert node as child of parent in flat array
+		const parentIndex = flat.findIndex((el) => el.goalObjectiveId === node.importedId);
+		console.log(flat[parentIndex]);
+		if (flat[parentIndex]) {
+			if (!flat[parentIndex].children) {
+				return (flat[parentIndex].children = [node]);
+			}
+
+			flat[parentIndex].children.push(node);
+		}
+	});
+
+	return result;
+};
+
 export const isValidEmail = (email) => {
 	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
 };

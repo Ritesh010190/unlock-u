@@ -100,7 +100,7 @@ class Tree extends React.Component {
 	 */
 	setInitialTreeDepth(nodeSet, initialDepth) {
 		nodeSet.forEach((n) => {
-			n._collapsed = n.depth >= initialDepth;
+			n._collapsed = n.alignLevel >= initialDepth;
 		});
 	}
 
@@ -287,7 +287,7 @@ class Tree extends React.Component {
 	 * @return
 	 */
 	findNodesAtDepth(depth, nodeSet, accumulator) {
-		accumulator = accumulator.concat(nodeSet.filter((node) => node.depth === depth));
+		accumulator = accumulator.concat(nodeSet.filter((node) => node.alignLevel === depth));
 
 		nodeSet.forEach((node) => {
 			if (node._children && node._children.length > 0) {
@@ -307,6 +307,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	static collapseNode(node, type) {
+		node.id = uuid();
 		if (type === 'parent') {
 			node._collapsed = node.childOpen || node.showKr ? false : true;
 			if (node._children && node._children.length > 0) {
@@ -337,6 +338,8 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	static expandNode(node, type) {
+		node.id = uuid();
+
 		if (type === 'parent') {
 			node.parentOpen = true;
 		}
@@ -352,7 +355,9 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	collapseNeighborNodes(targetNode, nodeSet) {
-		const neighbors = this.findNodesAtDepth(targetNode.depth, nodeSet, []).filter((node) => node.id !== targetNode.id);
+		const neighbors = this.findNodesAtDepth(targetNode.alignLevel, nodeSet, []).filter(
+			(node) => node.id !== targetNode.id
+		);
 		neighbors.forEach((neighbor) => Tree.collapseNode(neighbor));
 	}
 
@@ -377,11 +382,11 @@ class Tree extends React.Component {
 		// evt.persist();
 		this.setState({ isTransitioning: false });
 		//if (targetNode.showKr === false) {
-		if (type === 'parent') {
-			this.props.getChildOrParent(targetNode, type, targetNode.parentOpen);
-		} else if (type === 'children') {
-			this.props.getChildOrParent(targetNode, type, targetNode.childOpen);
-		}
+		// if (type === 'parent') {
+		// 	this.props.getChildOrParent(targetNode, type, targetNode.parentOpen);
+		// } else if (type === 'children') {
+		// 	this.props.getChildOrParent(targetNode, type, targetNode.childOpen);
+		// }
 		//}
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
@@ -552,6 +557,7 @@ class Tree extends React.Component {
 			.separation((a, b) => (a.parent.id === b.parent.id ? separation.siblings : separation.nonSiblings))
 			.children((d) => (d._collapsed ? null : d._children));
 		const rootNode = this.state.data[0];
+		console.log(tree, '---');
 		let nodes = tree.nodes(rootNode);
 
 		// set `initialDepth` on first render if specified
@@ -560,23 +566,12 @@ class Tree extends React.Component {
 			nodes = tree.nodes(rootNode);
 		}
 
-		//	if (depthFactor) {
+		/*	if (depthFactor) {
 		nodes.forEach((node) => {
-			if (node.parentItem) {
-				if (node.depth > 2) {
-					node.y = node.depth * (100 * -1.0);
-					node.x = node.parent ? node.parent.x : node.x;
-				} else {
-					node.y = node.depth * (0 * -1.0);
-					node.x = node.parent ? node.parent.x : node.x;
-				}
-			} else if (node.parent && node.parent.parentItem && node.type === 'kr') {
-				node.y = 1 * (230 * 1.5);
-			} else {
-				node.y = node.depth * (230 * 1.5);
-			}
+			node.y = node.alignLevel * 350;
+			node.depth = node.alignLevel;
 		});
-
+*/
 		const links = tree.links(nodes);
 		return { nodes, links };
 	}
@@ -639,6 +634,7 @@ class Tree extends React.Component {
 
 	render() {
 		const { nodes, links } = this.generateTree();
+
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const {
 			nodeSvgShape,

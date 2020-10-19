@@ -4,7 +4,7 @@ import { useSnackbar } from 'notistack';
 import clone from 'clone';
 import { Typography, Button, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, findById, toAlignTree } from '../../config/utils';
+import { getQuarterStartEnd, findById, toAlignTree, toAlignGoalTree } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { CancelIcon } from '../../config/svg/Action';
@@ -192,28 +192,32 @@ export default function AlignmentMap(props) {
 	};
 
 	const updateAlignmentList = (arr) => {
-		const list = arr.map((item) => {
-			if (item.employeeId === userDetail.employeeId) {
-				item.isCurrent = true;
-			} else {
-				item.isCurrent = false;
-			}
-			if (item.isAssigned && item.contributors.length > 0) {
-				item.isChild = true;
-			}
-			if (item.importedId !== 0) {
-				item.isParent = true;
-			}
+		// const list = arr.map((item) => {
+		// 	if (item.employeeId === userDetail.employeeId) {
+		// 		item.isCurrent = true;
+		// 	} else {
+		// 		item.isCurrent = false;
+		// 	}
+		// 	if (item.isAssigned && item.contributors.length > 0) {
+		// 		item.isChild = true;
+		// 	}
+		// 	if (item.importedId !== 0) {
+		// 		item.isParent = true;
+		// 	}
 
-			item.type = 'okr';
+		// 	item.type = 'okr';
 
-			return item;
-		});
-		setData(list);
-		if (prevData.length > 0) {
-			prevData = [...clone(data)];
-		}
-		setTransitionDuration(50);
+		// 	return item;
+		// });
+		const tree = toAlignGoalTree(arr);
+		console.log(tree);
+
+		setData(tree);
+		// setData(list);
+		// if (prevData.length > 0) {
+		// 	prevData = [...clone(data)];
+		// }
+		// setTransitionDuration(50);
 	};
 
 	const getChildOrParent = async (item, type, isExpand) => {
