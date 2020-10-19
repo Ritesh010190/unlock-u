@@ -104,12 +104,18 @@ export const AddObjective = (props) => {
 	useEffect(() => {
 		if (addKey.open) {
 			const { objective } = props;
+			delete objective.parent;
+			delete objective.children;
+			delete objective._children;
 			const cloned = clone(objective);
 			delete cloned.parent;
 			delete cloned.children;
 			delete cloned._children;
 			const { myGoalsDetails, goalObjectiveId } = cloned;
 			const updated = myGoalsDetails.map((item) => {
+				delete item.parent;
+				delete item.children;
+				delete item._children;
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
 				newItems.contributors = [...item.contributors.map((data) => data.employeeId)];
@@ -209,8 +215,10 @@ export const AddObjective = (props) => {
 	};
 
 	const submitEditRequest = (e) => {
-		if (e) {e.preventDefault();}
-		
+		if (e) {
+			e.preventDefault();
+		}
+
 		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
 		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false) {
@@ -257,7 +265,12 @@ export const AddObjective = (props) => {
 			}
 			return false;
 		} else if (checkOkrEndDate && checkForValidOkrEndDate()) {
-			setModalProps({ open: true, type: 'checkOkrEndDate', message: 'As the edited objective end date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?'});
+			setModalProps({
+				open: true,
+				type: 'checkOkrEndDate',
+				message:
+					'As the edited objective end date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?',
+			});
 			return false;
 		}
 
@@ -276,7 +289,7 @@ export const AddObjective = (props) => {
 			console.log(data ? true : false);
 			return data ? true : false;
 		}
-	}
+	};
 
 	const checkObjAttribute = () => {
 		if (goal.objectiveName === '') {
@@ -361,11 +374,14 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	useEffect((e) => {
-		if (!checkOkrEndDate) {
-			submitEditRequest(e);
-		}
-	}, [checkOkrEndDate]);
+	useEffect(
+		(e) => {
+			if (!checkOkrEndDate) {
+				submitEditRequest(e);
+			}
+		},
+		[checkOkrEndDate]
+	);
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
@@ -475,14 +491,14 @@ export const AddObjective = (props) => {
 
 	const assignContributorSubmitRef = useRef(null);
 	useEffect(() => {
-		if (addKey.type === 'assignOkr' || addKey.type === 'assignKr'){
+		if (addKey.type === 'assignOkr' || addKey.type === 'assignKr') {
 			setTimeout(() => {
-				if (assignContributorSubmitRef.current){
+				if (assignContributorSubmitRef.current) {
 					assignContributorSubmitRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
 				}
 			}, 500);
 		}
-	}, [addKey])
+	}, [addKey]);
 
 	return (
 		<Fragment>
@@ -508,7 +524,7 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 								<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
-								<MenuItem value={'alignObjective'}>{'Align to a Colleague\'s Goal'}</MenuItem>
+								<MenuItem value={'alignObjective'}>{"Align to a Colleague's Goal"}</MenuItem>
 								{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>}
 							</Select>
 						)}
@@ -639,7 +655,7 @@ export const AddObjective = (props) => {
 													/>
 												</MuiPickersUtilsProvider>
 											</div>
-											{ !goal.isPrivate && 
+											{!goal.isPrivate && (
 												<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 													<AssignContributor
 														{...props}
@@ -649,7 +665,7 @@ export const AddObjective = (props) => {
 														addKey={addKey}
 													/>
 												</FormControl>
-											}
+											)}
 											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
@@ -726,7 +742,7 @@ export const AddObjective = (props) => {
 					</div>
 				</div>
 			</Drawer>
-			
+
 			{modalProps.open && (
 				<AlertDialog
 					module='myGoal'
