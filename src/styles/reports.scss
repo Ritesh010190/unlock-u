@@ -42,6 +42,9 @@
 			background: $backgroundColor1;
 			padding: 2em;
 			@include border-radius(0.5em);
+			.highcharts-data-label-hidden {
+				opacity: 1 !important;
+			}
 			.graph-actions {
 				@include flex;
 				justify-content: flex-end;
@@ -97,7 +100,7 @@
 		width: 100%;
 	}
 	.okr-report-header {
-		background: $backgroundColor9;
+		background: $backgroundColor10;
 		@include flex;
 		justify-content: space-between;
 		padding: 1.4em 2em 5.6em;
