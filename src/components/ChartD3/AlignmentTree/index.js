@@ -307,7 +307,6 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	static collapseNode(node, type) {
-		node.id = uuid();
 		if (type === 'parent') {
 			node._collapsed = node.childOpen || node.showKr ? false : true;
 			if (node._children && node._children.length > 0) {
@@ -339,7 +338,7 @@ class Tree extends React.Component {
 	 */
 	static expandNode(node, type) {
 		node.id = uuid();
-
+		console.log(node);
 		if (type === 'parent') {
 			node.parentOpen = true;
 		}
@@ -548,6 +547,7 @@ class Tree extends React.Component {
 	 *
 	 * @return {object} Object containing `nodes` and `links`.
 	 */
+
 	generateTree() {
 		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
 
@@ -557,21 +557,21 @@ class Tree extends React.Component {
 			.separation((a, b) => (a.parent.id === b.parent.id ? separation.siblings : separation.nonSiblings))
 			.children((d) => (d._collapsed ? null : d._children));
 		const rootNode = this.state.data[0];
-		console.log(tree, '---');
+		console.log(rootNode);
 		let nodes = tree.nodes(rootNode);
-
+		//	console.log(nodes, '---');
 		// set `initialDepth` on first render if specified
 		if (useCollapseData === false && initialDepth !== undefined && this.internalState.initialRender) {
 			this.setInitialTreeDepth(nodes, initialDepth);
 			nodes = tree.nodes(rootNode);
 		}
 
-		/*	if (depthFactor) {
+		//	if (depthFactor) {
 		nodes.forEach((node) => {
 			node.y = node.alignLevel * 350;
-			node.depth = node.alignLevel;
+			//	node.depth = node.alignLevel;
 		});
-*/
+
 		const links = tree.links(nodes);
 		return { nodes, links };
 	}

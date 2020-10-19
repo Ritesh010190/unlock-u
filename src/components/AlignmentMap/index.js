@@ -192,6 +192,7 @@ export default function AlignmentMap(props) {
 	};
 
 	const updateAlignmentList = (arr) => {
+		const minAlignLevel = arr[0].alignLevel;
 		// const list = arr.map((item) => {
 		// 	if (item.employeeId === userDetail.employeeId) {
 		// 		item.isCurrent = true;
@@ -209,10 +210,32 @@ export default function AlignmentMap(props) {
 
 		// 	return item;
 		// });
-		const tree = toAlignGoalTree(arr);
-		console.log(tree);
+		const tree = clone(toAlignGoalTree(arr));
+		if (minAlignLevel < 0) {
+			const addParentNode = clone(tree).filter((item) => item.alignLevel > minAlignLevel);
+			const updatedList = addParentNode.map((item) => {
+				const diff = Math.abs(minAlignLevel) - Math.abs(item.alignLevel);
 
-		setData(tree);
+				if (diff > 0) {
+					const parent = [...Array(diff)].map((i, index) => {
+						const d = { name: 'parent', id: index + 1, parentId: index };
+						if (index === diff - 1) {
+							d.children = [{ ...item }];
+						}
+						return d;
+					});
+					const pTree = toAlignTree(parent);
+					item.parent = { ...pTree[0] };
+				}
+				return item.parent;
+			});
+			console.log(updatedList, tree);
+			setData([...tree.filter((item) => item.alignLevel <= minAlignLevel), ...updatedList]);
+		} else {
+			setData(tree);
+		}
+		console.log(data);
+
 		// setData(list);
 		// if (prevData.length > 0) {
 		// 	prevData = [...clone(data)];
