@@ -52,6 +52,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 				<g>
 					{chartType === 'alignment' && nodeData.isParent && !nodeData.parentNode && (
 						<g
+							className='node-bottom-arrow'
 							id={nodeData.goalObjectiveId + '_parent'}
 							fill='none'
 							transform={`translate(${x + 48},20) rotate(180)`}
@@ -83,9 +84,9 @@ export default class ForeignObjectElement extends React.PureComponent {
 											width='48'
 											height='48'
 											filterUnits='userSpaceOnUse'
-											color-interpolation-filters='sRGB'
+											colorInterpolationFilters='sRGB'
 										>
-											<feFlood flood-opacity='0' result='BackgroundImageFix' />
+											<feFlood floodOpacity='0' result='BackgroundImageFix' />
 											<feColorMatrix
 												in='SourceAlpha'
 												type='matrix'
@@ -124,9 +125,9 @@ export default class ForeignObjectElement extends React.PureComponent {
 											width='48'
 											height='48'
 											filterUnits='userSpaceOnUse'
-											color-interpolation-filters='sRGB'
+											colorInterpolationFilters='sRGB'
 										>
-											<feFlood flood-opacity='0' result='BackgroundImageFix' />
+											<feFlood floodOpacity='0' result='BackgroundImageFix' />
 											<feColorMatrix
 												in='SourceAlpha'
 												type='matrix'
@@ -179,6 +180,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 						!nodeData.parentNode &&
 						!nodeData.showKr && (
 							<g
+								className='node-bottom-arrow'
 								id={nodeData.goalObjectiveId + '_child'}
 								fill='none'
 								transform={`translate(${x},${y - 15})`}
@@ -210,9 +212,9 @@ export default class ForeignObjectElement extends React.PureComponent {
 												width='48'
 												height='48'
 												filterUnits='userSpaceOnUse'
-												color-interpolation-filters='sRGB'
+												colorInterpolationFilters='sRGB'
 											>
-												<feFlood flood-opacity='0' result='BackgroundImageFix' />
+												<feFlood floodOpacity='0' result='BackgroundImageFix' />
 												<feColorMatrix
 													in='SourceAlpha'
 													type='matrix'
@@ -251,9 +253,9 @@ export default class ForeignObjectElement extends React.PureComponent {
 												width='48'
 												height='48'
 												filterUnits='userSpaceOnUse'
-												color-interpolation-filters='sRGB'
+												colorInterpolationFilters='sRGB'
 											>
-												<feFlood flood-opacity='0' result='BackgroundImageFix' />
+												<feFlood floodOpacity='0' result='BackgroundImageFix' />
 												<feColorMatrix
 													in='SourceAlpha'
 													type='matrix'

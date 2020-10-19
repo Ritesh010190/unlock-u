@@ -154,7 +154,7 @@ $csspieheight: 64px;
 .notStarted {
 	.csspie:before,
 	.csspie:after {
-		background-color: $color2;
+		background-color: $backgroundColor9;
 	}
 }
 
@@ -252,7 +252,9 @@ $csspieheight: 64px;
 			border: 1px solid $color2Light4;
 			@include flex;
 			align-items: center;
+			&:hover{
+				background: $color1Light1;
+			}
 		}
 	}
 }
-
