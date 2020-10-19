@@ -508,7 +508,7 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 								<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
-								<MenuItem value={'alignObjective'}>{'Align to Someones Goal'}</MenuItem>
+								<MenuItem value={'alignObjective'}>{'Align to a Colleague\'s Goal'}</MenuItem>
 								{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>}
 							</Select>
 						)}
@@ -639,15 +639,17 @@ export const AddObjective = (props) => {
 													/>
 												</MuiPickersUtilsProvider>
 											</div>
-											<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-												<AssignContributor
-													{...props}
-													goal={goal}
-													onSelectedUser={onSelectedUser}
-													removeUser={removeUser}
-													addKey={addKey}
-												/>
-											</FormControl>
+											{ !goal.isPrivate && 
+												<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+													<AssignContributor
+														{...props}
+														goal={goal}
+														onSelectedUser={onSelectedUser}
+														removeUser={removeUser}
+														addKey={addKey}
+													/>
+												</FormControl>
+											}
 											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
