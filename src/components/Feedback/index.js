@@ -87,14 +87,16 @@ const FeedbackMenu = (props) => {
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 									!currentUser &&
-									!isLocked &&
+									!isLocked && 
+									!objective.isPrivate &&
 									type === 'kr' ? (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, objId)}>
 											Assign to
 										</MenuItem>
 									) : (
 										!currentUser &&
-										!isLocked && (
+										!isLocked && 
+										!objective.isPrivate && (
 											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, objId)}>
 												Assign to
 											</MenuItem>
