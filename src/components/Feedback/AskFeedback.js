@@ -47,7 +47,7 @@ export default function AskFeedback(props) {
 
 	const [formData, setFormData] = useState({
 		message:
-			'Thanks for reaching out for a feedback. I really appreciate the effort you have been continuously putting to make your goals successful. There are minor areas of improvement which can further improve your overall goal success...',
+			'Happy to see you value my insights, here is what I think ',
 		submit: false,
 	});
 
@@ -56,7 +56,7 @@ export default function AskFeedback(props) {
 			setFormData({
 				...formData,
 				message:
-					'I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!',
+					'I would really appreciate if you take a few minutes and share your constructive feedback about this OKR. Thanks in advance!',
 			});
 		} else if (requestOneOnOne) {
 			setFormData({

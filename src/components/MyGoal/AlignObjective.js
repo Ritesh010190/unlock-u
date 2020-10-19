@@ -182,7 +182,7 @@ export const AlignObjective = (props) => {
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<FormControl className='feedback-employee-search' variant='outlined'>
 										<InputLabel shrink for='ask-feedback-from' margin={10}>
-											Search Objectives <Tooltip title={'Navigate to the objectives of employees in your organization with whom you would like to align your OKRs.'}><TipsIcon /></Tooltip>
+											Whose goal(s) do you wish to align to? <Tooltip title={'Navigate to the objectives of employees in your organization with whom you would like to align your OKRs.'}><TipsIcon /></Tooltip>
 										</InputLabel>
 										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
 									</FormControl>
