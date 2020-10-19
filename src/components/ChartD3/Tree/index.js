@@ -207,7 +207,9 @@ class Tree extends React.Component {
 		}
 
 		if (this.props.isSearch) {
-			this.zoomFit(0.85, 10);
+			setTimeout(() => this.zoomFit(0.75, 500), 505);
+		} else if (this.props.searchClear) {
+			setTimeout(() => this.zoomFit(0.75, 500), 505);
 		}
 
 		if (typeof this.props.onUpdate === 'function') {
@@ -289,37 +291,40 @@ class Tree extends React.Component {
 	};
 
 	zoomFit = (paddingPercent, transitionDuration) => {
-		const { scaleExtent } = this.props;
-		const { rd3tSvgClassName, rd3tGClassName } = this.state;
-		const svg = select(`.${rd3tSvgClassName}`);
-		const root = select(`.${rd3tGClassName}`);
-		if (root && root.node()) {
-			var bounds = root.node().getBBox();
-			var parent = root.node().parentElement;
-			var fullWidth = parent.clientWidth,
-				fullHeight = parent.clientHeight;
-			var width = bounds.width,
-				height = bounds.height;
-			var midX = bounds.x + width / 2,
-				midY = bounds.y + height / 2;
-			if (width === 0 || height === 0) return; // nothing to fit
-			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 152];
+		let top = 152;
+		try {
+			const { scaleExtent } = this.props;
+			const { rd3tSvgClassName, rd3tGClassName } = this.state;
+			const svg = select(`.${rd3tSvgClassName}`);
+			const root = select(`.${rd3tGClassName}`);
+			if (root && root.node()) {
+				var bounds = root.node().getBBox();
+				var parent = root.node().parentElement;
+				var fullWidth = parent.clientWidth,
+					fullHeight = parent.clientHeight;
+				var width = bounds.width,
+					height = bounds.height;
+				var midX = bounds.x + width / 2,
+					midY = bounds.y + height / 2;
+				if (width === 0 || height === 0) return; // nothing to fit
+				var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+				var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
 
-			svg.transition().call(
-				behavior
-					.zoom()
-					.scaleExtent([scaleExtent.min, scaleExtent.max])
-					.on('zoom', () => {
-						this.state.d3.scale = scale;
-						this.state.d3.translate = { x: translate[0], y: translate[1] };
-						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-						this.bindZoomListener(this.props);
-					})
-					.translate(translate)
-					.scale(scale).event
-			);
-		}
+				svg.transition().call(
+					behavior
+						.zoom()
+						.scaleExtent([scaleExtent.min, scaleExtent.max])
+						.on('zoom', () => {
+							this.state.d3.scale = scale;
+							this.state.d3.translate = { x: translate[0], y: translate[1] };
+							root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+							this.bindZoomListener(this.props);
+						})
+						.translate(translate)
+						.scale(scale).event
+				);
+			}
+		} catch (e) {}
 	};
 
 	/**
@@ -819,15 +824,11 @@ class Tree extends React.Component {
 					)
 				)}
 				<Fragment>
-					{(drawerProps.createType === 'addOrg' ||
--						drawerProps.createType === 'addParent') && (
+					{(drawerProps.createType === 'addOrg' || -drawerProps.createType === 'addParent') && (
 						<CreateOrganization
 							{...this.props}
 							{...drawerProps}
-							open={
-								drawerProps.createType === 'addOrg' ||
-								drawerProps.createType === 'addParent' 
-							}
+							open={drawerProps.createType === 'addOrg' || drawerProps.createType === 'addParent'}
 							closeSlider={this.closeDrawer}
 						/>
 					)}
@@ -835,9 +836,7 @@ class Tree extends React.Component {
 						<CreateOrganization
 							{...this.props}
 							{...drawerProps}
-							open={
-								drawerProps.createType === 'editOrg'
-							}
+							open={drawerProps.createType === 'editOrg'}
 							closeSlider={this.closeDrawer}
 						/>
 					)}
