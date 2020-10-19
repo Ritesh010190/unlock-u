@@ -282,12 +282,10 @@ export function find(array, name) {
 			return true;
 		}
 	});
-	console.log(result);
 	return result;
 }
 
 const nestedFind = (pred) => (xs) => {
-	console.log(xs);
 	if (xs.children) {
 		return xs.children.reduce(
 			(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x._children ? x._children : [])),
