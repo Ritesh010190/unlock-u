@@ -508,7 +508,7 @@ export const AddObjective = (props) => {
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 								<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
-								<MenuItem value={'alignObjective'}>{'Align to Someones Goal'}</MenuItem>
+								<MenuItem value={'alignObjective'}>{'Align to a Colleague\'s Goal'}</MenuItem>
 								{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>}
 							</Select>
 						)}
