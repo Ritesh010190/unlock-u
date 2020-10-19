@@ -93,6 +93,9 @@
 				border-radius: 0 0 6px 6px;
 				padding-top: 3em;
 				position: relative;
+				.highcharts-label, .highcharts-series {
+					cursor: pointer;
+				}
 			}
 		}
 	}
@@ -145,6 +148,7 @@
 		padding: 2em 1.5em 1em;
 		border-radius: 6px;
 		position: relative;
+		cursor: default;
 		ul {
 			padding: 0;
 			display: flex;
