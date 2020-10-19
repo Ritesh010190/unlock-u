@@ -2,7 +2,8 @@
 @import '../styles/reset.scss';
 
 $color1: #39a3fa;
-$color1Light1:#BBE7FF;
+$color1Light1: rgba(57,163,250,0.15);
+$color1Light2:#BBE7FF;
 
 $color2: #a1abb9;
 $color2Light1: rgba(161, 171, 185, 0.5);
@@ -419,7 +420,7 @@ body {
 		@include border-radius(100%);
 		border: 1px solid $color2Light4;
 		&:hover {
-			background: $backgroundColor1;
+			background: $color1Light1;
 		}
 	}
 	.add-btn2 {
@@ -1383,6 +1384,9 @@ body {
 		display: flex;
 		align-items: center;
 		margin-left: 0.75em;
+		&:hover{
+			background: $color1Light1;
+		}
 	}
 }
 
@@ -1415,6 +1419,9 @@ body {
 	.download-btn {
 		margin-right: 0.75em;
 		margin-left: 0;
+		&:hover{
+			background: $color1Light1;
+		}
 	}
 	.search-btn {
 		margin-right: 0.75em;
