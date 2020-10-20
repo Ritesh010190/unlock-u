@@ -67,7 +67,7 @@ export default function OkrProgress(props) {
 					/>
 				</Fragment>
 			)}
-			{/* <Typography variant="body2">{okrProgress}</Typography> */}
+			{/* <Typography variant="body2">Updated: Few days ago</Typography> */}
 		</div>
 	);
 }
