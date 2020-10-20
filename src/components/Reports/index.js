@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useEffect, useRef } from 'react';
-import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles } from '@material-ui/core';
+import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles, Tooltip, Icon } from '@material-ui/core';
 import Header from './Header';
 import OkrProgressChart from './OkrProgressChart/index';
 import WeeklyKRChart from './WeeklyKRChart/index';
@@ -9,6 +9,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { getQuarterStartEnd } from '../../config/utils';
 import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
 import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
+import { TipsIcon } from '../../config/svg/CommonSvg';
 import OKRChart from './OKRChart';
 import '../../styles/reports.scss';
 
@@ -137,8 +138,9 @@ const Reports = (props) => {
 					{!isFullScreen && (
 						<Box display='flex'>
 							<Box className='graph-full-container'>
-								<Box className='graph-title' display='flex' justifyContent='space-between'>
+								<Box className='graph-title' display='flex'>
 									<Typography variant='h4'>OKRs to Focus</Typography>
+									<Tooltip title={'Navigate to the objectives of employees in your organization with whom you would like to align your OKRs.'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
 								</Box>
 								<OKRChart ref={chartOneRef} okrDetail={okrDetail} getUserDetails={getUserDetails} {...props} />
 							</Box>
