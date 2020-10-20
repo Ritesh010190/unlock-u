@@ -179,7 +179,7 @@ export default function MyUserHead(props) {
 										<UnLockIconUser />
 									</Button>
 								) : (
-									<Tooltip title={doNotUnlock ? `User is already unlocked` : `Select User`} arrow>
+									<Tooltip title={(doNotUnlock && checkedUser.length > 0) ? `User is already unlocked` : `No user selected`} arrow>
 										<Button className='user-lock-btn disabled'>
 											<UnLockIconUser />
 										</Button>
@@ -201,7 +201,7 @@ export default function MyUserHead(props) {
 										<DeleteIcon />
 									</Button>
 								) : (
-									<Tooltip title={`Select User`} arrow>
+									<Tooltip title={`No user selected`} arrow>
 										<Button className='delete-btn disabled'>
 											<DeleteIcon />
 										</Button>

@@ -147,6 +147,7 @@ const MyNode = ({
 									)}
 
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+										!nodeData.isPrivate &&
 										!currentUserObjective &&
 										(type === 'okr' ? (
 											<Fragment>
@@ -162,6 +163,7 @@ const MyNode = ({
 												</Icon>
 											</Fragment>
 										) : (
+											!nodeData.isPrivate && (
 											<Fragment>
 												<Icon
 													size='small'
@@ -171,6 +173,7 @@ const MyNode = ({
 													<AddIconSvg />
 												</Icon>
 											</Fragment>
+											)
 										))}
 								</Fragment>
 							)}
