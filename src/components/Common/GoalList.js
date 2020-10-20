@@ -10,7 +10,7 @@ export default function GoalList(props) {
 	return (
 		<ListItem className='okr-col1 okr-drag-info'>
 			<div className='okr-objective'>
-				<DragIndicator />
+				{/* <DragIndicator /> */}
 				<Typography variant='body2' component='span'>
 					{props.type === 2 ? '' : ''}
 				</Typography>

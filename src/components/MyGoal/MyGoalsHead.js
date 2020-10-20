@@ -29,16 +29,16 @@ const OkrItemLists = (props) => {
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
 				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
-					<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
+					<ListItem className="align-to-colleague" onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 						<ListItemAvatar>
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary="Align to a Colleague's Goal"
+							primary="Contribute To A Colleague's Goal"
 							// secondary={
 							// 	<Fragment>
 							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Align to a Colleague's Goal
+							// 			Contribute To A Colleague's Goal
 							// 		</Typography>
 							// 	</Fragment>
 							// }
@@ -46,16 +46,16 @@ const OkrItemLists = (props) => {
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
-					<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
+					<ListItem className="set-new-goal" onClick={(e) => props.openDrawer(e, 'createObjective')}>
 						<ListItemAvatar>
 							<SetGoalIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Set a New Goal'
+							primary='Create A New Goal'
 							// secondary={
 							// 	<Fragment>
 							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Set a New Goal
+							// 			Create A New Goal
 							// 		</Typography>
 							// 	</Fragment>
 							// }

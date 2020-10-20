@@ -274,8 +274,8 @@ export default function MyGoal(props) {
 			if (findKrLength === 1) {
 				message =
 					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
-				idToDelete = objective.goalObjectiveId;
-				type = 'okr';
+				//idToDelete = objective.goalObjectiveId;
+				//type = 'okr';
 			}
 		}
 		setModalProps({
@@ -635,7 +635,7 @@ export default function MyGoal(props) {
 								expandAllObjective={expandAllObjective}
 								expandAll={expandAll}
 							/>
-							<div className="okr-listing-top">
+							<div className='okr-listing-top'>
 								<div className='okr-listing-head'>
 									<List component='ul'>
 										<ListItem className='okr-col1'>
@@ -693,7 +693,8 @@ export default function MyGoal(props) {
 													/>
 													{!props.listOkrResult.isLocked &&
 														isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
-														!currentUser && (
+														!currentUser &&
+														!okr.isPrivate && (
 															<Button
 																className='add-btn2'
 																onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
@@ -743,6 +744,7 @@ export default function MyGoal(props) {
 														<div className='contributors'>
 															<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
 															{!props.listOkrResult.isLocked &&
+																!okr.isPrivate &&
 																isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 																!currentUser && (
 																	<Button
