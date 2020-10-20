@@ -331,7 +331,7 @@ export default function Users(props) {
 				openDrawer(e, type);
 			}
 		} else {
-			setModalProps({ open: true, message: 'Select Users', type: 'general' });
+			setModalProps({ open: true, message: 'No user selected', type: 'general' });
 		}
 	};
 	const deleteSelectedUser = async () => {
@@ -352,7 +352,7 @@ export default function Users(props) {
 				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			}
 		} else {
-			setModalProps({ open: true, message: 'Select Users', type: 'general' });
+			setModalProps({ open: true, message: 'No user selected', type: 'general' });
 		}
 	};
 	const lockSelectedUser = async () => {
@@ -370,7 +370,7 @@ export default function Users(props) {
 				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			}
 		} else {
-			setModalProps({ open: true, message: 'Select Users', type: 'general' });
+			setModalProps({ open: true, message: 'No user selected', type: 'general' });
 		}
 	};
 	/*========= Select User with checkbox End ========*/
