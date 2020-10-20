@@ -1,17 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect, forwardRef, useImperativeHandle } from 'react';
-import {
-	Typography,
-	List,
-	ListItem,
-	ListItemText,
-	FormControl,
-	TextField,
-	Button,
-	Collapse,
-	Link,
-	Box,
-} from '@material-ui/core';
+import { Typography, List, ListItem, FormControl, TextField, Button, Collapse, Link, Box } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { AddIconSvg, EditIcon, DeleteIcon } from '../../config/svg/CommonSvg';
@@ -22,7 +11,7 @@ import AssignContributor from './AssignContributor';
 
 const AddKeyResult = forwardRef((props, ref) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { addKey, setIsKeyResultAdded, setCheckUpdate, editKr, deleteKr } = props;
+	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr } = props;
 	const [checked, setChecked] = useState(false);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 	const handleDateChange = (date) => {
@@ -45,6 +34,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		}
 
 		return () => {
+			setIsDeleteKr(false);
 			setChecked(false);
 			setErrorObj({ validKey: true, validDueDate: true });
 		};
@@ -56,12 +46,26 @@ const AddKeyResult = forwardRef((props, ref) => {
 		},
 	}));
 
-	const updateKeyResult = (key, type) => {
+	const updateKeyResult = async (key, type) => {
+		setIsDeleteKr(false);
+		console.log(goal, key);
+		const keyToRemove = key.goalKeyId && key.goalKeyId > 0 ? 'goalKeyId' : 'keyId';
 		if (type === 1) {
-			const keyDetail = goal.myGoalsDetails.find((item) => item.keyId === key.keyId);
+			setIsKeyResultAdded(false);
+			setCheckUpdate(false);
+			const keyDetail = goal.myGoalsDetails.find((item) => item[keyToRemove] === key[keyToRemove]);
 			setKeyDetail(keyDetail);
-			props.updateKeyDetail('', '', '', key);
+			props.updateKeyDetail('', '', keyToRemove, key, type);
 		} else if (type === 2) {
+			setIsDeleteKr(true);
+			if (keyToRemove === 'goalKeyId') {
+				const data = `goalType=2&goalId=${key.goalKeyId}&employeeId=${goal.employeeId}`;
+				const resp = await props.deleteObjective(data);
+				if (resp.status !== 200) {
+					enqueueSnackbar('Error while removing Key Result', { variant: 'error', autoHideDuration: 3000 });
+				}
+			}
+			setIsKeyResultAdded(false);
 			setKeyDetail({
 				keyId: 0,
 				goalKeyId: 0,
@@ -74,7 +78,8 @@ const AddKeyResult = forwardRef((props, ref) => {
 				keyAdded: true,
 				selectedUser: [...goal.selectedUser],
 			});
-			props.updateKeyDetail('', '', '', key);
+			props.updateKeyDetail('', '', keyToRemove, key, type);
+			enqueueSnackbar('Key Result removed successfully', { variant: 'success', autoHideDuration: 3000 });
 		}
 	};
 
@@ -84,7 +89,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		} else if (!keyDetail.dueDate || keyDetail.dueDate === 'Invalid date') {
 			setErrorObj({ validKey: true, validDueDate: false });
 		} else {
-			await props.addKeyDetail(keyDetail);
+			await props.addKeyDetail({ ...keyDetail, highlight: true });
 			setIsKeyResultAdded(isKeyAdded);
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
 			setKeyDetail({
@@ -149,8 +154,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 
 	const handleKeyChange = (e) => {
 		const value = e.target.value;
-		setKeyDetail({ ...keyDetail, keyId: keyDetail.keyId + 1, keyDescription: value });
+		setKeyDetail({ ...keyDetail, keyId: createUUID(), keyDescription: value });
 		setCheckUpdate(true);
+		setIsDeleteKr(false);
 		if (addKey.type === 'editKey') {
 			props.updateKeyDetail(value, 'keyDescription');
 		}
@@ -265,11 +271,11 @@ const AddKeyResult = forwardRef((props, ref) => {
 								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails &&
 								goal.myGoalsDetails.map((item) => (
-									<ListItem key={`${item.keyId}_${createUUID()}`}>
+									<ListItem key={`${item.keyId}_${createUUID()}`} className={item.highlight ? 'newly-highlighted' : ''}>
 										<Typography>{item.keyDescription}</Typography>
 										<Box display='flex' alignItems='center' mb={2}>
 											{getContributorAndDueDate(item)}
-											{addKey.type === 'addObjective' && (
+											{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
 												<Fragment>
 													<Button className='delete-btn' onClick={() => updateKeyResult(item, 1)}>
 														<EditIcon />

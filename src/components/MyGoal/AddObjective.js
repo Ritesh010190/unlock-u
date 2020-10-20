@@ -69,6 +69,7 @@ export const AddObjective = (props) => {
 	const [isUpdate, setIsUpdate] = useState(false);
 	const [isKeyResultAdded, setIsKeyResultAdded] = useState(false);
 	const [checkUpdate, setCheckUpdate] = useState(false);
+	const [isDeleteKr, setIsDeleteKr] = useState(false);
 	const [checkOkrEndDate, setCheckOkrEndDate] = useState(true);
 
 	const childRef = useRef();
@@ -218,10 +219,9 @@ export const AddObjective = (props) => {
 		if (e) {
 			e.preventDefault();
 		}
-
 		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
-		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false) {
+		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false && isDeleteKr === false) {
 			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
@@ -257,7 +257,7 @@ export const AddObjective = (props) => {
 			goal.myGoalsDetails.length === 0 ||
 			goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)
 		) {
-			if (!showKeyResult) {
+			if (!showKeyResult || isDeleteKr) {
 				enqueueSnackbar('You need to add at least 1 key result.', {
 					variant: 'error',
 					autoHideDuration: 3000,
@@ -332,11 +332,18 @@ export const AddObjective = (props) => {
 		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
 		const updatedKeyDetail = [...goal.myGoalsDetails, detail];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
+		if (detail.highlight) {
+			setTimeout(() => {
+				const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
+				setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
+			}, 3000);
+		}
 	};
 
-	const updateKeyDetail = (value, name, keyToRemove, deleteKr) => {
+	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type) => {
 		if (deleteKr) {
-			const updatedList = goal.myGoalsDetails.filter((item) => item.keyId !== deleteKr.keyId);
+			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
+			console.log(updatedList, keyToRemove, deleteKr);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
 		} else {
 			const updatedList = goal.myGoalsDetails.map((item) => {
@@ -367,8 +374,8 @@ export const AddObjective = (props) => {
 			} else {
 				setGoal({ ...goal, myGoalsDetails: updatedList });
 			}
+			setIsUpdate(true);
 		}
-		setIsUpdate(true);
 	};
 
 	const handleDrawerConfirmation = () => {
@@ -695,6 +702,7 @@ export const AddObjective = (props) => {
 												ref={childRef}
 												setIsKeyResultAdded={setIsKeyResultAdded}
 												setCheckUpdate={setCheckUpdate}
+												setIsDeleteKr={setIsDeleteKr}
 											/>
 										</Fragment>
 									)}
