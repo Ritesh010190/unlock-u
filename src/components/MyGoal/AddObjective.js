@@ -526,7 +526,7 @@ export const AddObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Set a New Goal'}</Typography>}
+						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create A New Goal'}</Typography>}
 						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
 						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
@@ -535,8 +535,8 @@ export const AddObjective = (props) => {
 						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-								<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
-								<MenuItem value={'alignObjective'}>{"Align to a Colleague's Goal"}</MenuItem>
+								<MenuItem value={'createObjective'}>{'Create A New Goal'}</MenuItem>
+								<MenuItem value={'alignObjective'}>{"Contribute To A Colleague's Goal"}</MenuItem>
 								{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>}
 							</Select>
 						)}
