@@ -216,8 +216,8 @@ export const ImportObjective = (props) => {
 							}}
 						>
 							<MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>
-							<MenuItem value={'alignObjective'}>{'Align to a Colleague\'s Goal'}</MenuItem>
-							<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{'Contribute To A Colleague\'s Goal'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Create A New Goal'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}

@@ -165,9 +165,11 @@ const AddKeyResult = forwardRef((props, ref) => {
 	const KeyContributor = () => {
 		return (
 			<Fragment>
+				{!goal.isPrivate && (
 				<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 					<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
 				</FormControl>
+				)}
 				<div className='due-date'>
 					<DatePicker
 						value={keyDetail.dueDate}
@@ -198,6 +200,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 			</div>
 			{addKey.type === 'assignOkr' && (
 				<Fragment>
+					{!goal.isPrivate && (
 					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 						<AssignContributor
 							{...props}
@@ -206,6 +209,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 							removeUser={props.removeUser}
 						/>
 					</FormControl>
+					)}
 					<div className='due-date'>
 						<DatePicker
 							value={goal.endDate}

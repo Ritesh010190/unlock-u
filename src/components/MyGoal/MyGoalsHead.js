@@ -34,11 +34,11 @@ const OkrItemLists = (props) => {
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary="Align to a Colleague's Goal"
+							primary="Contribute To A Colleague's Goal"
 							// secondary={
 							// 	<Fragment>
 							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Align to a Colleague's Goal
+							// 			Contribute To A Colleague's Goal
 							// 		</Typography>
 							// 	</Fragment>
 							// }
@@ -51,11 +51,11 @@ const OkrItemLists = (props) => {
 							<SetGoalIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Set a New Goal'
+							primary='Create A New Goal'
 							// secondary={
 							// 	<Fragment>
 							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Set a New Goal
+							// 			Create A New Goal
 							// 		</Typography>
 							// 	</Fragment>
 							// }
