@@ -160,7 +160,7 @@ export const AlignObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{"Align to a Colleague's Goal"}</Typography>
+						<Typography variant='h4'>{"Contribute To A Colleague's Goal"}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -170,9 +170,9 @@ export const AlignObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'alignObjective'}>{"Align to a Colleague's Goal"}</MenuItem>
+							<MenuItem value={'alignObjective'}>{"Contribute To A Colleague's Goal"}</MenuItem>
 							{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From Previous Cycle'}</MenuItem>}
-							<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Create A New Goal'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
