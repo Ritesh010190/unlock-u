@@ -47,7 +47,7 @@ export default function AskFeedback(props) {
 
 	const [formData, setFormData] = useState({
 		message:
-			type === 'okr' ? 
+			(type === 'okr' || feedbackOnTypeId === 1) ? 
 				'Let me share my insights for your OKR, here is what I think '
 				: 'Let me share my insights for your KR, here is what I think ',
 		submit: false,
@@ -58,7 +58,7 @@ export default function AskFeedback(props) {
 			setFormData({
 				...formData,
 				message:
-					type === 'okr' ? 
+					(type === 'okr' || feedbackOnTypeId === 1) ? 
 						'I would really appreciate if you take a few minutes and share your constructive feedback about this OKR. Thanks in advance!'
 						: 'I would really appreciate if you take a few minutes and share your constructive feedback about this KR. Thanks in advance!',
 			});
