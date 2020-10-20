@@ -693,7 +693,8 @@ export default function MyGoal(props) {
 													/>
 													{!props.listOkrResult.isLocked &&
 														isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
-														!currentUser && (
+														!currentUser &&
+														!okr.isPrivate && (
 															<Button
 																className='add-btn2'
 																onClick={(e) => openAddKeyResult(e, true, okr, 'assignOkr', 'okr', okr.goalObjectiveId)}
@@ -743,6 +744,7 @@ export default function MyGoal(props) {
 														<div className='contributors'>
 															<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
 															{!props.listOkrResult.isLocked &&
+																!okr.isPrivate &&
 																isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 																!currentUser && (
 																	<Button
