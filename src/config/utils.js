@@ -221,6 +221,7 @@ export const toAlignGoalTree = (flat) => {
 			node.parentItem = true;
 			node['_collapsed'] = false;
 		} else if (node.alignLevel === 0) {
+			node.rootNode = true;
 			node['_collapsed'] = false;
 		} else if (node.alignLevel > 0) {
 			node['_collapsed'] = true;

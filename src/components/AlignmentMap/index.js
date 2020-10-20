@@ -20,7 +20,6 @@ export default function AlignmentMap(props) {
 	const {
 		alignResult,
 		getAlignmentList,
-		getAlignmentObjectivesList,
 		resetAlignment,
 		addGoalsStatus,
 		resetFeedback,
@@ -49,7 +48,7 @@ export default function AlignmentMap(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-	const [transitionDuration, setTransitionDuration] = useState(0);
+	//const [transitionDuration, setTransitionDuration] = useState(0);
 	const [callZoom, setCallZoom] = useState(false);
 	const treeRef = useRef();
 
@@ -498,14 +497,13 @@ export default function AlignmentMap(props) {
 								shape: 'none',
 							}}
 							nodeSize={{ x: 300, y: 450 }}
-							separation={{ siblings: 1.1, nonSiblings: 1.1 }}
+							separation={{ siblings: 1.1, nonSiblings: 1.2 }}
 							styles={{
 								links: {
 									stroke: '#39A3FA',
 									strokeWidth: 2,
 								},
 							}}
-							transitionDuration={transitionDuration}
 							alignResult={alignResult}
 							handleDeleteObjective={handleDeleteObjective}
 							openAddKeyResult={openAddKeyResult}
