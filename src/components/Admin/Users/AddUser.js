@@ -149,7 +149,6 @@ export const AddUser = (props) => {
 	const handleChange = (e, name) => {
 		e.preventDefault();
 		const { target } = e;
-
 		if (name === 'firstName' && !checkWordCounter(target.value)) {
 			return false;
 		} else if (name === 'lastName' && !checkWordCounter(target.value)) {
@@ -291,7 +290,7 @@ export const AddUser = (props) => {
 												className='users-fields-col2 designation'
 												disableClearable
 												options={designationList && designationList.map((option) => option)}
-												onChange={(newValue) => {
+												onChange={(e, newValue) => {
 													setFormData({ ...formData, designation: newValue });
 												}}
 												renderInput={(params) => (
