@@ -338,7 +338,6 @@ class Tree extends React.Component {
 	 */
 	static expandNode(node, type) {
 		node.id = uuid();
-		console.log(node);
 		if (type === 'parent') {
 			node.parentOpen = true;
 		}
@@ -378,15 +377,8 @@ class Tree extends React.Component {
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
 		// Persist the SyntheticEvent for downstream handling by users.
-		// evt.persist();
+		evt.persist();
 		this.setState({ isTransitioning: false });
-		//if (targetNode.showKr === false) {
-		// if (type === 'parent') {
-		// 	this.props.getChildOrParent(targetNode, type, targetNode.parentOpen);
-		// } else if (type === 'children') {
-		// 	this.props.getChildOrParent(targetNode, type, targetNode.childOpen);
-		// }
-		//}
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (targetNode._collapsed) {
@@ -568,7 +560,11 @@ class Tree extends React.Component {
 
 		//	if (depthFactor) {
 		nodes.forEach((node) => {
-			node.y = node.alignLevel * 350;
+			if (node.type === 'kr') {
+				node.y = (node.alignLevel + 1) * 350;
+			} else {
+				node.y = node.alignLevel * 350;
+			}
 			//	node.depth = node.alignLevel;
 		});
 

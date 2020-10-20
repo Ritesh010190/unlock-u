@@ -193,29 +193,13 @@ export default function AlignmentMap(props) {
 
 	const updateAlignmentList = (arr) => {
 		const minAlignLevel = arr[0].alignLevel;
-		// const list = arr.map((item) => {
-		// 	if (item.employeeId === userDetail.employeeId) {
-		// 		item.isCurrent = true;
-		// 	} else {
-		// 		item.isCurrent = false;
-		// 	}
-		// 	if (item.isAssigned && item.contributors.length > 0) {
-		// 		item.isChild = true;
-		// 	}
-		// 	if (item.importedId !== 0) {
-		// 		item.isParent = true;
-		// 	}
 
-		// 	item.type = 'okr';
-
-		// 	return item;
-		// });
 		const tree = clone(toAlignGoalTree(arr));
+		console.log(tree);
 		if (minAlignLevel < 0) {
 			const addParentNode = clone(tree).filter((item) => item.alignLevel > minAlignLevel);
 			const updatedList = addParentNode.map((item) => {
 				const diff = Math.abs(minAlignLevel) - Math.abs(item.alignLevel);
-
 				if (diff > 0) {
 					const parent = [...Array(diff)].map((i, index) => {
 						const d = { name: 'parent', id: index + 1, parentId: index };
@@ -224,127 +208,17 @@ export default function AlignmentMap(props) {
 						}
 						return d;
 					});
-					const pTree = toAlignTree(parent);
-					item.parent = { ...pTree[0] };
+					const pTree = clone(toAlignTree(parent));
+					item = { ...pTree[0] };
 				}
-				return item.parent;
+				return item;
 			});
 			console.log(updatedList, tree);
 			setData([...tree.filter((item) => item.alignLevel <= minAlignLevel), ...updatedList]);
 		} else {
 			setData(tree);
 		}
-		console.log(data);
-
-		// setData(list);
-		// if (prevData.length > 0) {
-		// 	prevData = [...clone(data)];
-		// }
-		// setTransitionDuration(50);
-	};
-
-	const getChildOrParent = async (item, type, isExpand) => {
-		//
-		removeLocalStorageItem('originalData');
-		if (!isExpand) {
-			// item.children = [];
-			let isAligned = false;
-			let objId = item.goalObjectiveId;
-
-			if (item.importedId !== 0 && type === 'parent') {
-				objId = item.importedId;
-				isAligned = true;
-			}
-			const param = `objId=${objId}&cycle=${cycleId}&orgId=${
-				userDetail && userDetail.organisationId
-			}&year=${selectedYear}&isAligned=${isAligned}`;
-			const response = await getAlignmentObjectivesList(param, type);
-			if (item.relationship === '000' || item.employeeId === userDetail.employeeId) {
-				item.rootNode = item.goalObjectiveId;
-			}
-			if (response.data && response.data.entity) {
-				const list = response.data.entity.map((ele) => {
-					ele.type = 'okr';
-					ele.rootNode = item.rootNode;
-					if (type === 'parent') {
-						ele.parentItem = true;
-					} else {
-						ele.parentItem = false;
-					}
-					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
-						ele.isChild = true;
-						ele.isParent = false;
-						ele._collapsed = false;
-					} else if (isAligned && ele.importedId !== 0 && type === 'parent') {
-						ele.isChild = false;
-						ele.isParent = true;
-						ele._collapsed = false;
-					}
-					return ele;
-				});
-				if (item.isAssigned && type === 'children') {
-					if ((item.children || item._children) && item._children.length > 0) {
-						const index = Math.round((list.length - 1) / 2);
-						const parentNodeItem = item._children.filter((item) => item.parentItem);
-						list.splice(index, 0, { ...parentNodeItem[0] });
-						item.children = [...list];
-					} else {
-						item.children = [...list];
-					}
-
-					item.showKr = false;
-					item.childOpen = true;
-					item._collapsed = false;
-					updateAlignmentList(data, item, list, type);
-				}
-				if (item.importedId !== 0 && type === 'parent') {
-					if (list && list.length > 0) {
-						item.parentOpen = true;
-						item._collapsed = false;
-						const revList = list;
-						const parentTree = revList.length > 1 ? toAlignTree(revList) : revList;
-						if ((item.children || item._children) && item._children.length > 0) {
-							let childNodeItem = [];
-							if (item.showKr) {
-								childNodeItem = item._children ? item._children.filter((items) => items.type === 'kr') : [];
-							} else {
-								childNodeItem = item._children.filter((item) => !item.parentItem);
-							}
-							const index = Math.round((childNodeItem.length - 1) / 2);
-							childNodeItem.splice(index, 0, { ...parentTree[0] });
-							item.children = [...childNodeItem];
-						} else {
-							item.children = [...parentTree];
-						}
-
-						updateAlignmentList(data, item, list, type);
-					}
-				}
-				setCallZoom(true);
-			}
-		} else {
-			if (type === 'parent') {
-				item.parentOpen = false;
-				if (item._children) {
-					if (item.showKr) {
-						item._children = item._children.filter((item) => item.type === 'kr');
-						item.children = item._children;
-					} else {
-						item._children = item._children.filter((item) => !item.parentItem);
-						item.children = item._children;
-					}
-				}
-			} else if (type === 'children') {
-				item.childOpen = false;
-				item.showKr = false;
-				if (item._children) {
-					item._children = item._children.filter((item) => item.parentItem);
-					item.children = item._children;
-				}
-			}
-			updateAlignmentList(data, item, []);
-			setCallZoom(true);
-		}
+		console.log(data, '------>');
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({
@@ -632,8 +506,6 @@ export default function AlignmentMap(props) {
 								},
 							}}
 							transitionDuration={transitionDuration}
-							initialDepth={1}
-							getChildOrParent={getChildOrParent}
 							alignResult={alignResult}
 							handleDeleteObjective={handleDeleteObjective}
 							openAddKeyResult={openAddKeyResult}
