@@ -561,7 +561,11 @@ class Tree extends React.Component {
 		//	if (depthFactor) {
 		nodes.forEach((node) => {
 			if (node.type === 'kr') {
-				node.y = (node.alignLevel + 1) * 350;
+				if (node.parent && node.parent.parentItem) {
+					node.y = node.parent.depth * 80;
+				} else {
+					node.y = node.depth * 140;
+				}
 			} else {
 				node.y = node.alignLevel * 350;
 			}
