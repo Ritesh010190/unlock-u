@@ -193,10 +193,10 @@ export default function AlignmentMap(props) {
 	const updateAlignmentList = (arr) => {
 		const minAlignLevel = arr[0].alignLevel;
 
-		const tree = clone(toAlignGoalTree(arr));
+		const tree = toAlignGoalTree(arr);
 		console.log(tree);
 		if (minAlignLevel < 0) {
-			const addParentNode = clone(tree).filter((item) => item.alignLevel > minAlignLevel);
+			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
 			const updatedList = addParentNode.map((item) => {
 				const diff = Math.abs(minAlignLevel) - Math.abs(item.alignLevel);
 				if (diff > 0) {
@@ -207,7 +207,7 @@ export default function AlignmentMap(props) {
 						}
 						return d;
 					});
-					const pTree = clone(toAlignTree(parent));
+					const pTree = toAlignTree(parent);
 					item = { ...pTree[0] };
 				}
 				return item;
@@ -486,6 +486,8 @@ export default function AlignmentMap(props) {
 				{data && data.length > 0 ? (
 					<Fragment>
 						<AlignmentTree
+							initialDepth={1}
+							useCollapseData={false}
 							data={[{ name: 'parent', children: [...data] }]}
 							allowForeignObjects
 							nodeLabelComponent={{
@@ -511,7 +513,6 @@ export default function AlignmentMap(props) {
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
-							useCollapseData={true}
 							pathFunc={'diagonal'}
 							resetFeedback={props.resetFeedback}
 							locateMe={locateMe}

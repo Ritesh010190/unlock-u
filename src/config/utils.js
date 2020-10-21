@@ -227,13 +227,15 @@ export const toAlignGoalTree = (flat) => {
 			node['_collapsed'] = true;
 		}
 
-		if (node.importedId === 0) {
-			return result.push(node);
-		}
+		if (node.importedId === 0) return result.push(node);
 
 		// Insert node as child of parent in flat array
 		const parentIndex = flat.findIndex((el) => el.goalObjectiveId === node.importedId);
 		if (flat[parentIndex]) {
+			if (flat[parentIndex].alignLevel >= 0) {
+				node['_collapsed'] = true;
+			}
+
 			if (!flat[parentIndex].children) {
 				return (flat[parentIndex].children = [node]);
 			}

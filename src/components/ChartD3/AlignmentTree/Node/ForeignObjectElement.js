@@ -34,7 +34,8 @@ export default class ForeignObjectElement extends React.PureComponent {
 						!nodeData.parentItem &&
 						nodeData.rootNode &&
 						nodeData.importedId > 0 &&
-						nodeData.isAssigned && (
+						nodeData.isAssigned &&
+						nodeData.name !== 'parent' && (
 							<g
 								className='node-bottom-arrow'
 								id={nodeData.goalObjectiveId + '_parent'}
@@ -162,7 +163,8 @@ export default class ForeignObjectElement extends React.PureComponent {
 					</g>
 					{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) &&
 						!nodeData.parentItem &&
-						!nodeData.showKr && (
+						!nodeData.showKr &&
+						nodeData.name !== 'parent' && (
 							<g
 								className='node-bottom-arrow'
 								id={nodeData.goalObjectiveId + '_child'}
@@ -170,11 +172,11 @@ export default class ForeignObjectElement extends React.PureComponent {
 								transform={`translate(${x},${y - 15})`}
 								width={48}
 								height={48}
-								onClick={!nodeData.currentUser ? (event) => handleOnClick(event, 'children') : ''}
-								opacity={chartType === 'people' && nodeData.currentUser ? 0 : 1}
+								onClick={(event) => handleOnClick(event, 'children')}
+								opacity={1}
 							>
 								{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
-								{!nodeData['_collapsed'] && Boolean(nodeData.childOpen) ? (
+								{!nodeData['_collapsed'] ? (
 									<svg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'>
 										<g filter='url(#filter0_d)'>
 											<path

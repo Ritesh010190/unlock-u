@@ -118,7 +118,7 @@ class Tree extends React.Component {
 	 */
 	setInitialTreeDepth(nodeSet, initialDepth) {
 		nodeSet.forEach((n) => {
-			n._collapsed = n.depth >= initialDepth;
+			n._collapsed = n.alignLevel >= 0;
 		});
 	}
 
@@ -299,6 +299,7 @@ class Tree extends React.Component {
 	static assignInternalProperties(data) {
 		// Wrap the root node into an array for recursive transformations if it wasn't in one already.
 		const d = Array.isArray(data) ? data : [data];
+		console.log(data);
 		return d.map((node) => {
 			node.id = uuid();
 			// If the node's `_collapsed` state wasn't defined by the data set -> default to `false`.
@@ -369,6 +370,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	static collapseNode(node) {
+		console.log(node, 'collapse');
 		node._collapsed = true;
 		if (node._children && node._children.length > 0) {
 			node._children.forEach((child) => {
@@ -416,6 +418,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleNodeToggle = (nodeId, evt) => {
+		console.log(nodeId);
 		const data = clone(this.state.data);
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
@@ -574,7 +577,7 @@ class Tree extends React.Component {
 	 * @return {object} Object containing `nodes` and `links`.
 	 */
 	generateTree() {
-		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
+		const { useCollapseData, initialDepth, separation, nodeSize, orientation } = this.props;
 
 		const tree = layout
 			.tree()
@@ -585,15 +588,13 @@ class Tree extends React.Component {
 		let nodes = tree.nodes(rootNode).filter(function (d) {
 			return !d.hide;
 		});
-
-		// set `initialDepth` on first render if specified
 		if (useCollapseData === false && initialDepth !== undefined && this.internalState.initialRender) {
+			console.log('here');
 			this.setInitialTreeDepth(nodes, initialDepth);
 			nodes = tree.nodes(rootNode).filter(function (d) {
 				return !d.hide;
 			});
 		}
-
 		//if (depthFactor) {
 		nodes.forEach((node) => {
 			node.y = node.alignLevel * 350;
@@ -702,7 +703,7 @@ class Tree extends React.Component {
 												: styles.links
 										}
 										nodeSize={nodeSize}
-										linkSize={linkData.source.showKr ? 220 : linkData.source.parentNode ? 220 : 205}
+										linkSize={linkData.source.showKr ? 220 : linkData.source.parentItem ? 220 : 205}
 										type={linkData.target.showKr ? 'topLink' : ''}
 									/>
 								))}
