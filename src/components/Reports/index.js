@@ -140,7 +140,7 @@ const Reports = (props) => {
 							<Box className='graph-full-container'>
 								<Box className='graph-title' display='flex'>
 									<Typography variant='h4'>OKRs to Focus</Typography>
-									<Tooltip title={'Navigate to the objectives of employees in your organization with whom you would like to align your OKRs.'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+									<Tooltip title={'A 360 degree hawk eye view of your personal and contributor\'s OKRs spread across the level of business criticality'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
 								</Box>
 								<OKRChart ref={chartOneRef} okrDetail={okrDetail} getUserDetails={getUserDetails} {...props} />
 							</Box>
@@ -158,6 +158,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title'>
 								<Typography variant='h4'>Team Performance</Typography>
+								<Tooltip title={'A distribution of your contributor\'s progression score with respect to the organizational minimum OKR cut off & the current running OKR average'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -202,6 +203,7 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title'>
 								<Typography variant='h4'>KRs With Most Activity This Week</Typography>
+								<Tooltip title={'A summary of the updates made on the KRs by you and your contributors of the goals in the decreasing order'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -246,7 +248,10 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
+								<Box display='flex' alignItems='center'>
 								<Typography variant='h4'>KR Weekly Progression</Typography>
+								<Tooltip title={'A fortnightly distribution of your KR progress during the course of the quarter defining your progress rate throughout the goal life cycle'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+								</Box>
 								<Button
 									aria-controls='simple-menu'
 									aria-haspopup='true'
