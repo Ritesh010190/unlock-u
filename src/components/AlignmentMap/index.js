@@ -368,14 +368,13 @@ export default function AlignmentMap(props) {
 				setCallZoom(true);
 			} else {
 				obj.showKr = true;
-				obj._children = [...obj.myGoalsDetails].map((keys) => {
+				obj.children = [...obj.myGoalsDetails].map((keys) => {
 					keys.type = 'kr';
 					keys.dueCycle = obj.dueCycle;
 					keys.isCurrent = obj.isCurrent;
 					keys.objectiveId = obj.goalObjectiveId;
 					return keys;
 				});
-				obj.children = obj._children;
 				setData([{ ...obj }]);
 				setCallZoom(true);
 			}
