@@ -156,7 +156,7 @@
 					left: 5em;
 					height: 100%;
 					width: 0.1em;
-					background: #e1f1fe;
+					background: $color1Light2;
 					border-radius: 0.25em;
 				}
 				ul {
@@ -174,7 +174,7 @@
 								width: 0.75em;
 								height: 0.75em;
 								@include border-radius(1em);
-								background: $backgroundColor3;
+								background: $color1Light2;
 							}
 						}
 					}

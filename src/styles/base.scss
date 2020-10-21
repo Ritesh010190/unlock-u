@@ -290,7 +290,7 @@ body {
 		line-height: 1.75em;
 		padding: 0 0.75em 0 1em;
 		color: $color1;
-		background: $color1Light1;
+		background: $color1Light2;
 		font-size: $textSize2;
 		font-weight: 500;
 		box-shadow: none;
@@ -429,11 +429,11 @@ body {
 		min-width: auto;
 		width: 30px;
 		height: 30px;
-		background: $backgroundColor3;
+		background: $color1Light2;
 		@include border-radius(100%);
 		box-shadow: none;
 		&:hover {
-			background: $backgroundColor3;
+			background: $color1Light2;
 		}
 		svg {
 			width: 12px;
@@ -717,6 +717,7 @@ body {
 	justify-content: flex-end;
 	align-items: flex-start;
 	padding: 2.5em 3% 0;
+	margin-bottom: 2.2em;
 }
 .no-data-header {
 	@include flex;
