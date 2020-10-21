@@ -34,20 +34,18 @@ const MyNode = ({
 		okr = nodeData.parent;
 	}
 
-	if (!nodeData.isCurrent) {
-		if (type === 'okr') {
-			currentUserObjective = {
-				employeeId: nodeData.employeeId,
-				firstName: nodeData.firstName,
-				lastName: nodeData.lastName,
-			};
-		} else if (type === 'kr' && okr && okr.rootNode !== okr.goalObjectiveId) {
-			currentUserObjective = {
-				employeeId: okr.employeeId,
-				firstName: okr.firstName,
-				lastName: okr.lastName,
-			};
-		}
+	if (!nodeData.rootNode && type !== 'kr') {
+		currentUserObjective = {
+			employeeId: nodeData.employeeId,
+			firstName: nodeData.firstName,
+			lastName: nodeData.lastName,
+		};
+	} else if (type === 'kr' && okr && !okr.rootNode) {
+		currentUserObjective = {
+			employeeId: okr.employeeId,
+			firstName: okr.firstName,
+			lastName: okr.lastName,
+		};
 	}
 
 	return (
@@ -92,11 +90,6 @@ const MyNode = ({
 						titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
 					/>
 					<CardContent>
-						{/** 
-					<Typography variant='body2'>{nodeData.objectiveName} </Typography>
-					Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''
-				**/}
-
 						<div className='alignment-okr-obj'>
 							<Box style={Styles.twoLine}>
 								{type === 'okr' ? (

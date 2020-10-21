@@ -4,7 +4,6 @@ import { useSnackbar } from 'notistack';
 import clone from 'clone';
 import { Typography, Button, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, findById, toAlignTree, toAlignGoalTree } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { CancelIcon } from '../../config/svg/Action';
@@ -12,6 +11,7 @@ import AlignmentTree from '../ChartD3/AlignmentTree';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import MyNode from './Node';
 import AlertDialog from '../Common/Dialog';
+import { getQuarterStartEnd, findById, toAlignTree, toAlignGoalTree } from '../../config/utils';
 import '../../styles/alignment.scss';
 
 export let prevData = [];
@@ -192,13 +192,14 @@ export default function AlignmentMap(props) {
 	};
 
 	const updateAlignmentList = (arr) => {
+		//	debugger;
 		const minAlignLevel = arr[0].alignLevel;
 
 		const tree = toAlignGoalTree(arr);
 		console.log(tree);
 		if (minAlignLevel < 0) {
 			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
-			const updatedList = addParentNode.map((item) => {
+			const updatedList = addParentNode.map((item, indexVal) => {
 				const diff = Math.abs(minAlignLevel) - Math.abs(item.alignLevel);
 				if (diff > 0) {
 					const parent = [...Array(diff)].map((i, index) => {
@@ -340,6 +341,7 @@ export default function AlignmentMap(props) {
 					if (item.goalObjectiveId === obj.goalObjectiveId) {
 						item.showKr = true;
 						item.highlight = true;
+						item._collapsed = false;
 						item.okrChildren = clone(item.children);
 						item.children = [...item.myGoalsDetails].map((keys) => {
 							keys.type = 'kr';
@@ -360,7 +362,12 @@ export default function AlignmentMap(props) {
 							item.children = item.okrChildren;
 						}
 					}
-					Array.isArray(item.children) && item.children.map(iter);
+					console.log(item.children);
+					if (Array.isArray(item.children)) {
+						item.children.map(iter);
+					} else {
+						Array.isArray(item._children) && item._children.map(iter);
+					}
 					return item;
 				});
 				console.log(updated);
@@ -382,6 +389,7 @@ export default function AlignmentMap(props) {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			obj.showKr = false;
 			obj.highlight = false;
+			obj._collapsed = true;
 			const original = clone(prevData);
 			setData(original);
 			prevData = [];
@@ -390,7 +398,7 @@ export default function AlignmentMap(props) {
 	};
 
 	const updateObjectiveSlider = (newOkr, id, value) => {
-		const updatedList = data.map((okr) => {
+		const updatedList = data.map(function iter(okr) {
 			if (okr.goalObjectiveId === newOkr.goalObjectiveId) {
 				let progressKeys = 0;
 				okr.myGoalsDetails.map((kr) => {
@@ -401,6 +409,9 @@ export default function AlignmentMap(props) {
 					return kr;
 				});
 				okr.score = progressKeys / okr.myGoalsDetails.length;
+			}
+			if (Array.isArray(okr.children)) {
+				okr.children.map(iter);
 			}
 			return okr;
 		});
@@ -470,7 +481,7 @@ export default function AlignmentMap(props) {
 					<Fragment>
 						<AlignmentTree
 							initialDepth={1}
-							useCollapseData={false}
+							useCollapseData={true}
 							data={[{ name: 'parent', children: [...data] }]}
 							allowForeignObjects
 							nodeLabelComponent={{

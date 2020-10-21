@@ -117,6 +117,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	setInitialTreeDepth(nodeSet, initialDepth) {
+		console.log(nodeSet, '----++++++');
 		nodeSet.forEach((n) => {
 			n._collapsed = n.alignLevel >= 0;
 		});
@@ -438,7 +439,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleNodeToggle = (nodeId, evt, type) => {
-		console.log(nodeId);
+		console.log(nodeId, '----------');
 		const data = clone(this.state.data);
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
@@ -475,7 +476,7 @@ class Tree extends React.Component {
 				this.zoomFit(0.6, 500, 80);
 			}, 550);
 		} else {
-			this.handleOnClickCb(targetNode, evt);
+			///this.handleOnClickCb(targetNode, evt);
 		}
 	};
 
@@ -489,6 +490,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleOnClickCb = (targetNode, evt) => {
+		console.log(targetNode, 'targetNode--------');
 		const { onClick } = this.props;
 		if (onClick && typeof onClick === 'function') {
 			onClick(clone(targetNode), evt);
@@ -642,7 +644,7 @@ class Tree extends React.Component {
 			}
 		});
 		//}
-
+		console.log(nodes, '--->');
 		const links = tree.links(nodes);
 		return { nodes, links };
 	}
