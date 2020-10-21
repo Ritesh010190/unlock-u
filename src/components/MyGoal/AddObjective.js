@@ -20,7 +20,7 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { AddIconSvg,CalenderIcon } from '../../config/svg/CommonSvg';
 import { TopArrowIcon, DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -621,6 +621,7 @@ export const AddObjective = (props) => {
 														label='Start Date'
 														value={goal.startDate ? goal.startDate : new Date()}
 														onChange={(e) => handleDateChange(e, 'startDate')}
+														keyboardIcon={<CalenderIcon/>}
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
@@ -642,6 +643,7 @@ export const AddObjective = (props) => {
 														label='End Date'
 														value={goal.endDate ? goal.endDate : cycleEndDate}
 														onChange={(e) => handleDateChange(e, 'endDate')}
+														keyboardIcon={<CalenderIcon/>}
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
