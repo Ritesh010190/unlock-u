@@ -48,7 +48,7 @@ export default function AlignmentMap(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-	//const [transitionDuration, setTransitionDuration] = useState(0);
+	const [transitionDuration, setTransitionDuration] = useState(750);
 	const [callZoom, setCallZoom] = useState(false);
 	const treeRef = useRef();
 
@@ -145,6 +145,7 @@ export default function AlignmentMap(props) {
 						alignResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === state.objective?.goalObjectiveId)
 					);
 				} else {
+					updateStatus();
 					updateAlignmentList(alignResult.myGoalOkrResponses);
 				}
 			}
@@ -217,7 +218,6 @@ export default function AlignmentMap(props) {
 		} else {
 			setData(tree);
 		}
-		console.log(data, '------>');
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({
@@ -324,6 +324,8 @@ export default function AlignmentMap(props) {
 	};
 
 	const handleChange = (e, obj) => {
+		console.log(obj, '-------');
+		setTransitionDuration(0);
 		e.preventDefault();
 
 		if (prevData.length === 0) {
@@ -361,9 +363,10 @@ export default function AlignmentMap(props) {
 							item._collapsed = true;
 						}
 					}
-					Array.isArray(item._children) && item._children.map(iter);
+					Array.isArray(item.children) && item.children.map(iter);
 					return item;
 				});
+				console.log(updated);
 				setData(updated);
 				setCallZoom(true);
 			} else {
@@ -387,7 +390,7 @@ export default function AlignmentMap(props) {
 			const original = clone(prevData);
 			const goalKeyIds = original.map(function iter(items) {
 				if (items.goalObjectiveId === obj.goalObjectiveId && !obj.parentItem) {
-					items.childOpen = false;
+					items._collapsed = true;
 					if (items.parentOpen && items._children) {
 						items.children = items._children.filter((item) => item.parentItem);
 					} else {
@@ -518,6 +521,7 @@ export default function AlignmentMap(props) {
 							locateMe={locateMe}
 							currentUser={currentUser}
 							callZoom={callZoom}
+							transitionDuration={transitionDuration}
 							{...props}
 						/>
 					</Fragment>
