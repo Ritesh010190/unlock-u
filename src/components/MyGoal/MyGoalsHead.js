@@ -202,7 +202,12 @@ export default function MyGoalHead(props) {
 							filterList={props.filterList}
 						/>
 					) : alignmentMap ? (
-						<AlignmentHead alignResult={listOkrResult} />
+						<Fragment>
+							<AlignmentHead alignResult={listOkrResult} />
+							<div className='alignment-top-text'>
+								<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+							</div>
+						</Fragment>
 					) : (
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}
