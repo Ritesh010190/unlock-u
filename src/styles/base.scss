@@ -1052,6 +1052,12 @@ body {
 						padding: 0.5em 0;
 					}
 				}
+				.MuiButtonBase-root{
+					svg{
+						width: 20px;
+						height:20px;
+					}
+				}
 			}
 			.objective-attribute {
 				@include flex;
