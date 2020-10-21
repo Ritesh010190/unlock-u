@@ -631,10 +631,8 @@ class Tree extends React.Component {
 			if (node.type === 'okr') {
 				node.y = node.alignLevel * 350;
 			} else {
-				if (node.parent && node.parent.parentItem) {
-					node.y = 1 * (50 * 1.5);
-				} else {
-					node.y = node.depth * 90;
+				if (node.parent) {
+					node.y = (node.parent.alignLevel + 1) * 350;
 				}
 			}
 		});
@@ -733,7 +731,7 @@ class Tree extends React.Component {
 												: styles.links
 										}
 										nodeSize={nodeSize}
-										linkSize={linkData.source.showKr ? 255 : linkData.source.parentItem ? 220 : 205}
+										linkSize={linkData.source.showKr ? 205 : linkData.source.parentItem ? 220 : 205}
 										type={linkData.target.showKr ? 'topLink' : ''}
 									/>
 								))}
