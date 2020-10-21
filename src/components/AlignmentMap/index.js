@@ -340,8 +340,7 @@ export default function AlignmentMap(props) {
 					if (item.goalObjectiveId === obj.goalObjectiveId) {
 						item.showKr = true;
 						item.highlight = true;
-						item._collapsed = false;
-
+						item.okrChildren = clone(item.children);
 						item.children = [...item.myGoalsDetails].map((keys) => {
 							keys.type = 'kr';
 							keys.dueCycle = obj.dueCycle;
@@ -358,9 +357,7 @@ export default function AlignmentMap(props) {
 					} else {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
 							item.showKr = false;
-							item.children = [];
-							item._children = [];
-							item._collapsed = true;
+							item.children = item.okrChildren;
 						}
 					}
 					Array.isArray(item.children) && item.children.map(iter);
@@ -376,7 +373,6 @@ export default function AlignmentMap(props) {
 					keys.dueCycle = obj.dueCycle;
 					keys.isCurrent = obj.isCurrent;
 					keys.objectiveId = obj.goalObjectiveId;
-					keys._collapsed = false;
 					return keys;
 				});
 				obj.children = obj._children;
@@ -388,22 +384,7 @@ export default function AlignmentMap(props) {
 			obj.showKr = false;
 			obj.highlight = false;
 			const original = clone(prevData);
-			const goalKeyIds = original.map(function iter(items) {
-				if (items.goalObjectiveId === obj.goalObjectiveId && !obj.parentItem) {
-					items._collapsed = true;
-					if (items.parentOpen && items._children) {
-						items.children = items._children.filter((item) => item.parentItem);
-					} else {
-						items.children = [];
-						items._children = [];
-					}
-					items.showKr = false;
-					items.highlight = false;
-				}
-				Array.isArray(items.children) && items.children.map(iter);
-				return items;
-			});
-			setData(goalKeyIds);
+			setData(original);
 			prevData = [];
 			setCallZoom(true);
 		}
