@@ -705,15 +705,6 @@ class Tree extends React.Component {
 						</Button>
 					</Tooltip>
 				</div>
-				<div className='alignment-top-text'>
-					{this.props.currentUser ? (
-						<Typography variant='body1'>
-							See how {`${getFullName(this.props.currentUser)}`} is aligned with organization's objectives
-						</Typography>
-					) : (
-						<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
-					)}
-				</div>
 				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>
 						<NodeWrapper

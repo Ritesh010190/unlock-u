@@ -205,7 +205,13 @@ export default function MyGoalHead(props) {
 						<Fragment>
 							<AlignmentHead alignResult={listOkrResult} />
 							<div className='alignment-top-text'>
-								<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+								{currentUser ? (
+									<Typography variant='body1'>
+										See how {`${getFullName(currentUser)}`} is aligned with organization's objectives
+									</Typography>
+								) : (
+									<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+								)}
 							</div>
 						</Fragment>
 					) : (
