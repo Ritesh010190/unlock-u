@@ -945,18 +945,7 @@ body {
 			.align-colleague-label{
 				@include flex;
 				padding-bottom: .5em;
-				.allign-tooltip{
-					padding:0;
-					font-size: 1em;
-					margin: 0.15em 0 0 0.35em;
-					svg {
-						width: 100%;
-						height:100%;
-						path {
-							fill: #AF0CD9;
-						}
-					}
-				}
+				
 			}
 			.feedback-employee-search {
 				width: 100%;
@@ -1443,7 +1432,7 @@ body {
 .screenlock-message {
     display: none;
 }
-@media only screen and (max-width: 1239px){
+@media only screen and (max-width: 1023px){
 	.screenlock-message {
 		position: fixed;
 		background: #fafafa;
@@ -1474,5 +1463,20 @@ body {
 	.MuiInputAdornment-positionEnd {
 		position: absolute;
     	right: -1em;
+	}
+}
+
+.allign-tooltip{
+	width:15px!important;
+	height:15px!important;
+	padding:0;
+	font-size: 1em!important;
+	margin-left: 0.35em;
+	svg {
+		width: 100%;
+		height:100%;
+		path {
+			fill: #AF0CD9;
+		}
 	}
 }
