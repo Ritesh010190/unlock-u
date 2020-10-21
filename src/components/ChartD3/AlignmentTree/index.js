@@ -299,7 +299,6 @@ class Tree extends React.Component {
 	static assignInternalProperties(data) {
 		// Wrap the root node into an array for recursive transformations if it wasn't in one already.
 		const d = Array.isArray(data) ? data : [data];
-		console.log(data);
 		return d.map((node) => {
 			node.id = uuid();
 			// If the node's `_collapsed` state wasn't defined by the data set -> default to `false`.
@@ -445,7 +444,6 @@ class Tree extends React.Component {
 		evt.persist();
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
-			console.log(targetNode.parent.hide, targetNode._collapsed);
 			if (type === 'parent') {
 				if (!targetNode.parentOpen) {
 					console.log('--------if');
@@ -453,20 +451,15 @@ class Tree extends React.Component {
 					Tree.expandNode(targetNode, type);
 					this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 				} else {
-					console.log('--------else');
-
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 				}
 			} else {
 				if (targetNode._collapsed) {
-					console.log('--------if');
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
 				} else {
-					console.log('--------else');
-
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 				}
@@ -628,7 +621,6 @@ class Tree extends React.Component {
 			return !d.hide;
 		});
 		if (useCollapseData === false && initialDepth !== undefined && this.internalState.initialRender) {
-			console.log('here');
 			this.setInitialTreeDepth(nodes, initialDepth);
 			nodes = tree.nodes(rootNode).filter(function (d) {
 				return !d.hide;
