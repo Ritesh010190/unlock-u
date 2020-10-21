@@ -129,7 +129,8 @@ export const AlignObjective = (props) => {
 	}, [alignGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		if (selected && selected.length > 0) {
+		const dataToBeSave = findValues();
+		if (dataToBeSave && dataToBeSave.length > 0) {
 			setModalOpen(true);
 		} else {
 			resetData();
