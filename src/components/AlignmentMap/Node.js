@@ -164,15 +164,15 @@ const MyNode = ({
 											</Fragment>
 										) : (
 											!nodeData.isPrivate && (
-											<Fragment>
-												<Icon
-													size='small'
-													className='add-btn2 node-bottom-arrow'
-													onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
-												>
-													<AddIconSvg />
-												</Icon>
-											</Fragment>
+												<Fragment>
+													<Icon
+														size='small'
+														className='add-btn2 node-bottom-arrow'
+														onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
+													>
+														<AddIconSvg />
+													</Icon>
+												</Fragment>
 											)
 										))}
 								</Fragment>

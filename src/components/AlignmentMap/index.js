@@ -185,7 +185,7 @@ export default function AlignmentMap(props) {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
 				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-				y: -300,
+				y: 20,
 			});
 		} catch (e) {}
 	};
@@ -520,27 +520,6 @@ export default function AlignmentMap(props) {
 							callZoom={callZoom}
 							{...props}
 						/>
-						{/**
-							<Chart
-								{...props}
-								isChildrenCollapsed={true}
-								datasource={data}
-								chartClass='myChart'
-								draggable={false}
-								NodeTemplate={MyNode}
-								pan={true}
-								zoom={true}
-								getChildOrParent={getChildOrParent}
-								alignResult={alignResult}
-								resetFeedback={props.resetFeedback}
-								handleDeleteObjective={handleDeleteObjective}
-								openAddKeyResult={openAddKeyResult}
-								handleChange={handleChange}
-								checked={checked}
-								updateObjectiveSlider={updateObjectiveSlider}
-								getObjectiveByObjectiveId={getObjectiveByObjectiveId}
-							/>
-						 */}
 					</Fragment>
 				) : (
 					dataFound && (

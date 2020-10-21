@@ -81,7 +81,7 @@ class Tree extends React.Component {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 		setTimeout(() => {
-			this.zoomFit(0.65, 500, 80);
+			//	this.zoomFit(0.65, 500, 80);
 		}, 501);
 	}
 
@@ -369,13 +369,22 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	static collapseNode(node) {
-		console.log(node, 'collapse');
-		node._collapsed = true;
-		if (node._children && node._children.length > 0) {
-			node._children.forEach((child) => {
-				Tree.collapseNode(child);
-			});
+	static collapseNode(node, type) {
+		if (type === 'parent') {
+			if (node.rootNode) {
+				node.parentOpen = false;
+			}
+			node.hide = node.rootNode ? false : true;
+			if (node.parent) {
+				Tree.collapseNode(node.parent, type);
+			}
+		} else {
+			node._collapsed = true;
+			if (node._children && node._children.length > 0) {
+				node._children.forEach((child) => {
+					Tree.collapseNode(child, type);
+				});
+			}
 		}
 	}
 
@@ -387,8 +396,18 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	static expandNode(node) {
-		node._collapsed = false;
+	static expandNode(node, type) {
+		if (type === 'parent') {
+			if (node.rootNode) {
+				node.parentOpen = true;
+			}
+			node.hide = false;
+			if (node.parent) {
+				Tree.expandNode(node.parent, type);
+			}
+		} else {
+			node._collapsed = false;
+		}
 	}
 
 	/**
@@ -417,7 +436,7 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	handleNodeToggle = (nodeId, evt) => {
+	handleNodeToggle = (nodeId, evt, type) => {
 		console.log(nodeId);
 		const data = clone(this.state.data);
 		const matches = this.findNodesById(nodeId, data, []);
@@ -426,11 +445,31 @@ class Tree extends React.Component {
 		evt.persist();
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
-			if (targetNode._collapsed) {
-				Tree.expandNode(targetNode);
-				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
+			console.log(targetNode.parent.hide, targetNode._collapsed);
+			if (type === 'parent') {
+				if (!targetNode.parentOpen) {
+					console.log('--------if');
+					targetNode.highlight = true;
+					Tree.expandNode(targetNode, type);
+					this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
+				} else {
+					console.log('--------else');
+
+					Tree.collapseNode(targetNode, type);
+					targetNode.highlight = false;
+				}
 			} else {
-				Tree.collapseNode(targetNode);
+				if (targetNode._collapsed) {
+					console.log('--------if');
+					targetNode.highlight = true;
+					Tree.expandNode(targetNode, type);
+					this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
+				} else {
+					console.log('--------else');
+
+					Tree.collapseNode(targetNode, type);
+					targetNode.highlight = false;
+				}
 			}
 			// Lock node toggling while transition takes place
 			this.setState({ data, isTransitioning: true }, () => this.handleOnClickCb(targetNode, evt));
