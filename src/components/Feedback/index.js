@@ -43,8 +43,6 @@ const FeedbackMenu = (props) => {
 
 	const { currentUser, userDetail, type, objId, objective, isLocked, alignment, isAnyFeedback } = props;
 
-	console.log(objective);
-
 	return (
 		<Fragment>
 			{alignment ? (
