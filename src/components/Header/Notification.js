@@ -20,7 +20,6 @@ import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { SystemAlert } from '../Common/SystemAlert';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
@@ -127,8 +126,7 @@ export default function Notification(props) {
 		if (type === 1) {
 			props.deleteNotification(notificationId);
 			setModalOpen(false);
-			// (false);
-			fetchNotifications();
+			//fetch notification is done from interceptor
 		}
 		setModalOpen(false);
 		setNotificationId(0);
@@ -187,7 +185,7 @@ export default function Notification(props) {
 			}
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {
-					fetchNotifications();
+					//fetch notification is done from interceptor
 				}
 			});
 		} catch (err) {}
@@ -207,7 +205,7 @@ export default function Notification(props) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
-					fetchNotifications();
+					//fetch notification is done from interceptor
 				}
 			}
 		} catch (err) {}

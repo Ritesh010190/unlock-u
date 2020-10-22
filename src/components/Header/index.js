@@ -10,6 +10,7 @@ import AdminNavigation from './AdminNavigation';
 import MainNavigation from './MainNavigation';
 import MyAccount from './MyAccount';
 import Notification from './Notification';
+import AdminNotification from './AdminNotification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import '../../styles/header.scss';
@@ -141,7 +142,12 @@ export default function Header(props) {
 							</nav>
 							<div className='header-right'>
 								<TenureNavigation {...props} handleToggle={handleToggle} />
-								<Notification {...props} />
+								{getLocalStorageItem('LoginAs') === 'admin' ? (
+									<AdminNotification {...props} />
+								) : (
+									<Notification {...props} />
+								)}
+								
 								<MyAccount
 									{...props}
 									profileOpen={profileOpen}

@@ -13,7 +13,6 @@ export default class ForeignObjectElement extends React.PureComponent {
 			handleOnClick,
 			handleToggle,
 			handleDeleteOrganization,
-			chartType,
 			alignResult,
 			resetFeedback,
 			handleDeleteObjective,
@@ -22,35 +21,17 @@ export default class ForeignObjectElement extends React.PureComponent {
 			checked,
 			updateObjectiveSlider,
 			getObjectiveByObjectiveId,
+			zoomFit,
 		} = this.props;
 		//console.log(nodeData);
-		const x =
-			chartType === 'people'
-				? nodeSize.x / 2 - 25
-				: chartType === 'alignment'
-				? nodeSize.x / 2 - 25
-				: nodeSize.x / 2 - 24;
-		const y =
-			chartType === 'alignment'
-				? nodeSize.y / 2
-				: nodeData.parentId === 0
-				? nodeSize.y / 2 + 30
-				: chartType === 'people'
-				? nodeSize.y / 2 - 24
-				: nodeSize.y / 2 - 35;
-		const height =
-			chartType === 'alignment'
-				? nodeSize.y - BASE_MARGIN
-				: nodeData.name === 'parent'
-				? 0
-				: nodeData.parentId === 0
-				? nodeSize.y - BASE_MARGIN
-				: nodeSize.y / 2 + 10;
-		//	console.log('=========>', nodeData);
+		const x = nodeSize.x / 2 - 25;
+		const y = nodeSize.y / 2;
+		const height = nodeData.name === 'parent' ? 0 : nodeSize.y - BASE_MARGIN;
+		//	console.log(nodeData, '----------');
 		return (
 			<Fragment>
 				<g>
-					{chartType === 'alignment' && nodeData.isParent && !nodeData.parentNode && (
+					{!nodeData.parentItem && nodeData.rootNode && nodeData.importedId > 0 && nodeData.name !== 'parent' && (
 						<g
 							className='node-bottom-arrow'
 							id={nodeData.goalObjectiveId + '_parent'}
@@ -62,7 +43,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 							opacity={1}
 						>
 							{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
-							{!nodeData['_collapsed'] && Boolean(nodeData.parentOpen) ? (
+							{Boolean(nodeData.parentOpen) ? (
 								<svg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'>
 									<g filter='url(#filter0_d)'>
 										<path
@@ -173,12 +154,15 @@ export default class ForeignObjectElement extends React.PureComponent {
 								checked,
 								updateObjectiveSlider,
 								getObjectiveByObjectiveId,
+								zoomFit,
 							})}
 						</foreignObject>
 					</g>
-					{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) &&
-						!nodeData.parentNode &&
-						!nodeData.showKr && (
+					{nodeData['_children'] &&
+						nodeData['_children'].length > 0 &&
+						!nodeData.parentItem &&
+						!nodeData.showKr &&
+						nodeData.name !== 'parent' && (
 							<g
 								className='node-bottom-arrow'
 								id={nodeData.goalObjectiveId + '_child'}
@@ -186,11 +170,11 @@ export default class ForeignObjectElement extends React.PureComponent {
 								transform={`translate(${x},${y - 15})`}
 								width={48}
 								height={48}
-								onClick={!nodeData.currentUser ? (event) => handleOnClick(event, 'children') : ''}
-								opacity={chartType === 'people' && nodeData.currentUser ? 0 : 1}
+								onClick={(event) => handleOnClick(event, 'children')}
+								opacity={1}
 							>
 								{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
-								{!nodeData['_collapsed'] && Boolean(nodeData.childOpen) ? (
+								{!nodeData['_collapsed'] ? (
 									<svg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'>
 										<g filter='url(#filter0_d)'>
 											<path

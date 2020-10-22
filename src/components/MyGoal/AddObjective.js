@@ -20,13 +20,13 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { AddIconSvg,CalenderIcon } from '../../config/svg/CommonSvg';
-import { TopArrowIcon, DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { AddIconSvg, CalenderIcon } from '../../config/svg/CommonSvg';
+import { TopArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd, getFullName, getCircularReplacer } from '../../config/utils';
+import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
@@ -70,7 +70,7 @@ export const AddObjective = (props) => {
 	const [isKeyResultAdded, setIsKeyResultAdded] = useState(false);
 	const [checkUpdate, setCheckUpdate] = useState(false);
 	const [checkOkrEndDate, setCheckOkrEndDate] = useState(true);
-
+	const [checkContributorRemove, setCheckContributorRemove] = useState(false);
 	const childRef = useRef();
 	useEffect(() => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
@@ -107,6 +107,7 @@ export const AddObjective = (props) => {
 			delete objective.parent;
 			delete objective.children;
 			delete objective._children;
+			delete objective._children_okr;
 			const cloned = clone(objective);
 			delete cloned.parent;
 			delete cloned.children;
@@ -116,6 +117,7 @@ export const AddObjective = (props) => {
 				delete item.parent;
 				delete item.children;
 				delete item._children;
+				delete objective._children_okr;
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
 				newItems.contributors = [...item.contributors.map((data) => data.employeeId)];
@@ -165,6 +167,7 @@ export const AddObjective = (props) => {
 		setShowKeyResult(() => false);
 		setGoal(() => staticData);
 		setIsUpdate(false);
+		setCheckContributorRemove(false);
 	};
 
 	const deleteJsonKey = (data) => {
@@ -286,7 +289,6 @@ export const AddObjective = (props) => {
 					return false;
 				}
 			});
-			console.log(data ? true : false);
 			return data ? true : false;
 		}
 	};
@@ -370,7 +372,9 @@ export const AddObjective = (props) => {
 		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
 			setModalProps({ open: true, type: '', message: 'You have unsaved items. Are you sure you want cancel it?' });
 		} else {
-			handleDrawerClose('', addGoalsStatus);
+			const status = checkContributorRemove ? 'success' : addGoalsStatus;
+
+			handleDrawerClose('', status);
 		}
 	};
 
@@ -387,7 +391,9 @@ export const AddObjective = (props) => {
 		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
 			setCheckOkrEndDate(false);
 		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate') {
-			handleDrawerClose('', addGoalsStatus);
+			const status = checkContributorRemove ? 'success' : addGoalsStatus;
+
+			handleDrawerClose('', status);
 		}
 		setModalProps({ open: false, type: '', message: '' });
 	};
@@ -440,6 +446,7 @@ export const AddObjective = (props) => {
 			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
+				setCheckContributorRemove(true);
 				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
@@ -621,7 +628,7 @@ export const AddObjective = (props) => {
 														label='Start Date'
 														value={goal.startDate ? goal.startDate : new Date()}
 														onChange={(e) => handleDateChange(e, 'startDate')}
-														keyboardIcon={<CalenderIcon/>}
+														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
@@ -643,7 +650,7 @@ export const AddObjective = (props) => {
 														label='End Date'
 														value={goal.endDate ? goal.endDate : cycleEndDate}
 														onChange={(e) => handleDateChange(e, 'endDate')}
-														keyboardIcon={<CalenderIcon/>}
+														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
@@ -692,6 +699,7 @@ export const AddObjective = (props) => {
 												ref={childRef}
 												setIsKeyResultAdded={setIsKeyResultAdded}
 												setCheckUpdate={setCheckUpdate}
+												setCheckContributorRemove={setCheckContributorRemove}
 											/>
 										</Fragment>
 									)}
