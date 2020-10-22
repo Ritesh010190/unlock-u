@@ -180,18 +180,6 @@ export default function ViewFeedback(props) {
 												: 'comments-zoom-out animate animate-fadeIn'
 										}
 									>
-										
-										{feedback.requestRemark && (
-											<Fragment>
-												<Box display='flex' justifyContent='space-between'>
-													<Typography variant='body2'>
-														Requested By: {userDetail.firstName} {userDetail.lastName}
-													</Typography>
-													<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
-												</Box>
-												<Typography>{feedback.requestRemark}</Typography>
-											</Fragment>
-										)}
 										<Box display='flex' justifyContent='space-between'>
 											<Typography variant='body2'>
 												Given By: {feedback.firstName} {feedback.lastName}
@@ -208,23 +196,23 @@ export default function ViewFeedback(props) {
 										}
 									>
 										<List className='comments-list'>
-											{feedback.requestRemark && (
+											{feedback.askByRequestRemark && (
 												<ListItem alignItems='flex-start'>
 													<ListItemAvatar>
-														{userDetail.imagePath ? (
-															<Avatar src={userDetail.imagePath} />
+														{feedback.askByImagePath ? (
+															<Avatar src={feedback.askByImagePath} />
 														) : (
-															<Avatar>{getUserName(userDetail)}</Avatar>
+															<Avatar>{getUserName({firstName: feedback.askByFirstName, lastName: feedback.askByLastName})}</Avatar>
 														)}
 													</ListItemAvatar>
 													<ListItemText
-														primary={`Requested By: ${userDetail.firstName} ${userDetail.lastName}`}
+														primary={`Requested By: ${feedback.askByFirstName} ${feedback.askByLastName}`}
 														secondary={
 															<Fragment>
 																<Typography component='small' variant='body2'>
-																	{getTime(feedback.createdOn)}
+																	{getTime(feedback.askByCreatedOn)}
 																</Typography>
-																<Typography component='span'>{feedback.requestRemark}</Typography>
+																<Typography component='span'>{feedback.askByRequestRemark}</Typography>
 															</Fragment>
 														}
 													/>
