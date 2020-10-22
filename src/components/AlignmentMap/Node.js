@@ -85,6 +85,7 @@ const MyNode = ({
 									handleDeleteObjective={handleDeleteObjective}
 									openAddKeyResult={openAddKeyResult}
 									alignment={true}
+									isAnyFeedback={nodeData.isAnyFeedback}
 									{...props}
 								/>
 							</div>

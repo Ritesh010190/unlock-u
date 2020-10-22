@@ -41,7 +41,9 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, objId, objective, isLocked, alignment } = props;
+	const { currentUser, userDetail, type, objId, objective, isLocked, alignment, isAnyFeedback } = props;
+
+	console.log(objective);
 
 	return (
 		<Fragment>
@@ -119,9 +121,9 @@ const FeedbackMenu = (props) => {
 										userDetail.employeeId !== currentUser.employeeId && (
 											<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 										)}
-									{isModulePermission(2, 'Feedback', 'View Feedback') &&
-										Boolean(objective.isAnyFeedback) &&
-										!currentUser && <MenuItem onClick={props.handleViewFeedback}>Read Feedback</MenuItem>}
+									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && Boolean(isAnyFeedback) && (
+										<MenuItem onClick={props.handleViewFeedback}>Read Feedback</MenuItem>
+									)}
 									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
 										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
 									) : (
