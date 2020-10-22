@@ -11,8 +11,11 @@ axios.interceptors.request.use((req) => {
 		) {
 			setTimeout(() => {
 				const data = `employeeId=${userDetail.employeeId}`;
-				store.dispatch(fetchNotification(data));
-				store.dispatch(fetchNotificationForAdmin(data));
+				if (getLocalStorageItem('LoginAs') === 'admin'){
+					store.dispatch(fetchNotificationForAdmin(data));
+				} else {
+					store.dispatch(fetchNotification(data));
+				}
 			}, 2000);
 		}
 		return req;
