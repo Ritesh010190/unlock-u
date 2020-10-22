@@ -11,10 +11,6 @@ import { isModulePermission, getMonthDate } from '../../config/utils';
 import { Styles } from '../../config/constant';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-const propTypes = {
-	nodeData: PropTypes.object.isRequired,
-};
-
 const MyNode = ({
 	nodeData,
 	alignResult,
@@ -64,7 +60,7 @@ const MyNode = ({
 		>
 			<div
 				className={
-					nodeData.isChild && !nodeData.childOpen
+					nodeData._children && nodeData._children.length > 0 && nodeData._collapsed
 						? 'child-card oc-node'
 						: nodeData.highlight
 						? 'oc-node highlight-node-default'
@@ -233,7 +229,5 @@ const MyNode = ({
 		</div>
 	);
 };
-
-MyNode.propTypes = propTypes;
 
 export default MyNode;

@@ -418,7 +418,6 @@ class Tree extends React.Component {
 		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
-		console.log(targetNode);
 		// Persist the SyntheticEvent for downstream handling by users.
 		evt.persist();
 
@@ -427,20 +426,26 @@ class Tree extends React.Component {
 				if (!targetNode.parentOpen) {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
-					setTimeout(() => this.zoomFit(0.6, 750), 755);
-					this.props.updatePrevData(this.state.data[0].children);
+					setTimeout(() => {
+						this.zoomFit(0.6, 750);
+						this.props.updatePrevData(this.state.data[0].children);
+					}, 755);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
-					setTimeout(() => this.zoomFit(0.95, 750), 755);
-					this.props.updatePrevData(this.state.data[0].children);
+					setTimeout(() => {
+						this.zoomFit(0.95, 750);
+						this.props.updatePrevData(this.state.data[0].children);
+					}, 755);
 				}
 			} else {
 				if (targetNode._collapsed) {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
-					setTimeout(() => this.zoomFit(0.6, 750), 775);
-					this.props.updatePrevData(this.state.data[0].children);
+					setTimeout(() => {
+						this.zoomFit(0.6, 750);
+						this.props.updatePrevData(this.state.data[0].children);
+					}, 775);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
@@ -449,7 +454,9 @@ class Tree extends React.Component {
 				}
 			}
 			// Lock node toggling while transition takes place
-			this.setState({ data, isTransitioning: true }, () => this.handleOnClickCb(targetNode, evt));
+			this.setState({ data: clone(this.state.data), isTransitioning: true }, () =>
+				this.handleOnClickCb(targetNode, evt)
+			);
 			// Await transitionDuration + 10 ms before unlocking node toggling again
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
