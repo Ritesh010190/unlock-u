@@ -3,6 +3,7 @@ import { TextField } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { getLocalStorageItem } from '../../services/StorageService';
+import { CalenderIcon} from '../../config/svg/CommonSvg';
 
 export default function DatePicker(props) {
 	const { value, handleDateChange, name, minDate, maxDate, error, helperText, format } = props;
@@ -22,6 +23,7 @@ export default function DatePicker(props) {
 				label='Due Date'
 				value={value ? value : null}
 				onChange={(e) => handleDateChange(e, name)}
+				keyboardIcon={<CalenderIcon/>}
 				KeyboardButtonProps={{
 					'aria-label': 'change date',
 				}}

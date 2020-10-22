@@ -81,6 +81,7 @@ export default function Notification(props) {
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
 			enqueueSnackbar(`Notification Deleted Successfully`, { variant: 'success', autoHideDuration: 5000 });
+			resetNotification();
 		}
 	}, [deleteNotificationSuccess]);
 

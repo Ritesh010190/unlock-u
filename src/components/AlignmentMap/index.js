@@ -347,7 +347,7 @@ export default function AlignmentMap(props) {
 			if (findKrLength === 1) {
 				message =
 					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
-				idToDelete = objective.goalObjectiveId;
+				// idToDelete = objective.goalObjectiveId;
 			}
 		}
 		setModalProps({
@@ -582,11 +582,10 @@ export default function AlignmentMap(props) {
 				/>
 			)}
 
-			<div className='alignment-map-area'>
+			<div className='alignment-map-area' ref={treeRef}>
 				{data && data.length > 0 ? (
 					<Fragment>
 						<AlignmentTree
-							ref={treeRef}
 							data={[{ name: 'parent', children: [...data] }]}
 							allowForeignObjects
 							nodeLabelComponent={{

@@ -19,6 +19,7 @@ import {
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import {CalenderIcon} from '../../../config/svg/CommonSvg';
 import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
@@ -362,6 +363,7 @@ export default function CreateOrganization(props) {
 												format='MMMM d, yyyy'
 												id='start-date'
 												label='Start Date'
+												keyboardIcon={<CalenderIcon/>}
 												KeyboardButtonProps={{
 													'aria-label': 'change date',
 												}}

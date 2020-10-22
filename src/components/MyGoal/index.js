@@ -274,8 +274,8 @@ export default function MyGoal(props) {
 			if (findKrLength === 1) {
 				message =
 					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
-				idToDelete = objective.goalObjectiveId;
-				type = 'okr';
+				//idToDelete = objective.goalObjectiveId;
+				//type = 'okr';
 			}
 		}
 		setModalProps({
@@ -635,7 +635,7 @@ export default function MyGoal(props) {
 								expandAllObjective={expandAllObjective}
 								expandAll={expandAll}
 							/>
-							<div className="okr-listing-top">
+							<div className='okr-listing-top'>
 								<div className='okr-listing-head'>
 									<List component='ul'>
 										<ListItem className='okr-col1'>
@@ -765,6 +765,7 @@ export default function MyGoal(props) {
 																type='kr'
 																id={item.goalKeyId}
 																okr={okr}
+																okrKeyDetail={item}
 																value={item.score}
 																updateObjectiveSlider={updateObjectiveSlider}
 																{...props}
