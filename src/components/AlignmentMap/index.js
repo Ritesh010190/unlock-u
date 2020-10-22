@@ -192,7 +192,6 @@ export default function AlignmentMap(props) {
 	};
 
 	const updateAlignmentList = (arr) => {
-		//	debugger;
 		const minAlignLevel = arr[0].alignLevel;
 
 		const tree = toAlignGoalTree(arr);

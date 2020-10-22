@@ -91,7 +91,6 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	setInitialTreeDepth(nodeSet, initialDepth) {
-		debugger;
 		nodeSet.forEach((n) => {
 			n._collapsed = n.alignLevel >= 0;
 		});
@@ -346,7 +345,6 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	static collapseNode(node, type) {
-		debugger;
 		if (type === 'parent') {
 			if (node.rootNode) {
 				node.parentOpen = false;
