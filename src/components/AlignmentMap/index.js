@@ -137,19 +137,12 @@ export default function AlignmentMap(props) {
 	};
 
 	useEffect(() => {
-		const { state } = history?.location;
 		if (alignStatus === 'success') {
 			updateAlignmentStatus();
 
 			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
-				if (state && state.objective) {
-					updateAlignmentList(
-						alignResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === state.objective?.goalObjectiveId)
-					);
-				} else {
-					updateStatus();
-					updateAlignmentList(alignResult.myGoalOkrResponses);
-				}
+				updateStatus();
+				updateAlignmentList(alignResult.myGoalOkrResponses);
 			}
 
 			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length === 0) {
@@ -196,8 +189,9 @@ export default function AlignmentMap(props) {
 	const updateAlignmentList = (arr) => {
 		//console.log(arr, '----');
 		const minAlignLevel = arr[0].alignLevel;
+		const { state } = history?.location;
 
-		const tree = toAlignGoalTree(arr);
+		const tree = toAlignGoalTree(arr, state);
 		if (minAlignLevel < 0) {
 			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
 			const updatedList = addParentNode.map((item, indexVal) => {
@@ -330,8 +324,9 @@ export default function AlignmentMap(props) {
 	};
 
 	const handleChange = (e, obj) => {
-		setTransitionDuration(0);
 		e.preventDefault();
+
+		setTransitionDuration(0);
 
 		if (prevData.length === 0) {
 			updatePrevData(data);
@@ -357,6 +352,7 @@ export default function AlignmentMap(props) {
 							keys._collapsed = false;
 							return keys;
 						});
+						item._children = item.children;
 					} else {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
 							console.log(item, '=======>else', item._children_okr);
@@ -368,6 +364,8 @@ export default function AlignmentMap(props) {
 					}
 					if (Array.isArray(item.children)) {
 						item.children.map(iter);
+					} else {
+						item._children && item._children.map(iter);
 					}
 					return item;
 				});
@@ -390,7 +388,9 @@ export default function AlignmentMap(props) {
 			const original = clone(prevData).map(function iter(item) {
 				if (item.goalObjectiveId === obj.goalObjectiveId) {
 					console.log(item);
-					item._collapsed = true;
+					if (!obj.parentItem) {
+						item._collapsed = true;
+					}
 					item.children = item._children_okr ? item._children_okr : [];
 					item._children = item.children;
 				}
@@ -481,6 +481,7 @@ export default function AlignmentMap(props) {
 					userDetail={userDetail}
 					listOkrResult={alignResult}
 					alignmentMap={true}
+					setTransitionDuration={setTransitionDuration}
 				/>
 			)}
 
