@@ -148,6 +148,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		if (addKey.type !== 'addObjective') {
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
+				props.setCheckContributorRemove(true);
 				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
