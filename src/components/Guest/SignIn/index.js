@@ -10,6 +10,8 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../services/Stor
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
+import Checkbox from '@material-ui/core/Checkbox';
+import FormControlLabel from '@material-ui/core/FormControlLabel';
 
 export default function Login(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -125,13 +127,13 @@ export default function Login(props) {
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>
-				<div className='inner login-screen'>
+				<div className='inner login-screen left-login-panel'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>Welcome</Typography>
 						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl>
+							<FormControl error={isFormSubmit && !formData.userName}>
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
@@ -147,7 +149,12 @@ export default function Login(props) {
 									<FormHelperText>{`Email is not valid`}</FormHelperText>
 								)}
 							</FormControl>
-							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
+							<FormControl
+								variant='outlined'
+								style={{ width: '100%' }}
+								className='pass-txtbox'
+								error={isFormSubmit && !formData.password}
+							>
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
@@ -169,8 +176,17 @@ export default function Login(props) {
 									<FormHelperText>{`Password is not valid`}</FormHelperText>
 								)}
 							</FormControl>
-							<div className='forget-pass'>
-								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
+							<div className='login-inner-info'>
+								<FormControlLabel
+									value='end'
+									control={<Checkbox color='primary' />}
+									label='Remember Me?'
+									labelPlacement='end'
+									className='remember-me'
+								/>
+								<div className='forget-pass'>
+									<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
+								</div>
 							</div>
 							<Button type='submit' className='btn1 login-btn'>
 								Log In

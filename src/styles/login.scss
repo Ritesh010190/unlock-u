@@ -135,7 +135,6 @@
                     justify-content: flex-end;
                     font-size: 12px;
                     line-height: 1.125em;
-                    display: flex;
                     margin-top: 1em;
                     @include flex;
                     a {
@@ -302,5 +301,32 @@
         }
 
         
+    }
+}
+
+
+.login-inner-info {
+    @include flex;
+    justify-content: space-between;
+}
+
+.remember-me {
+    margin-top: 1em;
+    span {
+        font-size: $textSize2 !important;
+        color: $color9 !important;
+    }
+}
+
+@media screen and (min-width: 1600px){
+    .login-screen {
+        .left-login-panel {
+            @include flex;
+            align-items: center;
+        }
+
+        .img-inner-wrapper {
+            width: 30em;
+        }
     }
 }
