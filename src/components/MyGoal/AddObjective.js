@@ -441,6 +441,7 @@ export const AddObjective = (props) => {
 			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
+				callUpdateList();
 				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
@@ -454,6 +455,10 @@ export const AddObjective = (props) => {
 		} else {
 			setShowKeyResult(!showKeyResult);
 		}
+	};
+
+	const callUpdateList = () => {
+		props.fetchOkr(false);
 	};
 
 	const checkForNewChanges = () => {
@@ -693,6 +698,7 @@ export const AddObjective = (props) => {
 												ref={childRef}
 												setIsKeyResultAdded={setIsKeyResultAdded}
 												setCheckUpdate={setCheckUpdate}
+												callUpdateList={callUpdateList}
 											/>
 										</Fragment>
 									)}

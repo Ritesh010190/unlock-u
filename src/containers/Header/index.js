@@ -2,6 +2,7 @@ import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import {
 	fetchNotification,
+	fetchNotificationForAdmin,
 	readAlerts,
 	deleteNotification,
 	readSingleNotification,
@@ -65,6 +66,10 @@ const mapStateToProps = (state) => {
 		listNotificationResult: state.notificationReducer.listNotificationResult,
 		listNotificationSuccess: state.notificationReducer.listNotificationSuccess,
 		listNotificationError: state.notificationReducer.listNotificationError,
+		listNotificationForAdminPending: state.notificationReducer.listNotificationForAdminPending,
+		listNotificationForAdminResult: state.notificationReducer.listNotificationForAdminResult,
+		listNotificationForAdminSuccess: state.notificationReducer.listNotificationForAdminSuccess,
+		listNotificationForAdminError: state.notificationReducer.listNotificationForAdminError,
 		readNotificationSuccess: state.notificationReducer.readNotificationSuccess,
 		deleteNotificationSuccess: state.notificationReducer.deleteNotificationSuccess,
 		giveFeedbackStatus: state.feedbackReducer.giveFeedbackStatus,
@@ -84,6 +89,7 @@ const mapDispatchToProps = (dispatch) =>
 		{
 			searchEmployee,
 			fetchNotification,
+			fetchNotificationForAdmin,
 			deleteNotification,
 			searchCompleted,
 			searchFailed,
