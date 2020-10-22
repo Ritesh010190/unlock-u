@@ -180,6 +180,18 @@ export default function ViewFeedback(props) {
 												: 'comments-zoom-out animate animate-fadeIn'
 										}
 									>
+										
+										{feedback.requestRemark && (
+											<Fragment>
+												<Box display='flex' justifyContent='space-between'>
+													<Typography variant='body2'>
+														Requested By: {userDetail.firstName} {userDetail.lastName}
+													</Typography>
+													<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
+												</Box>
+												<Typography>{feedback.requestRemark}</Typography>
+											</Fragment>
+										)}
 										<Box display='flex' justifyContent='space-between'>
 											<Typography variant='body2'>
 												Given By: {feedback.firstName} {feedback.lastName}
@@ -196,6 +208,28 @@ export default function ViewFeedback(props) {
 										}
 									>
 										<List className='comments-list'>
+											{feedback.requestRemark && (
+												<ListItem alignItems='flex-start'>
+													<ListItemAvatar>
+														{userDetail.imagePath ? (
+															<Avatar src={userDetail.imagePath} />
+														) : (
+															<Avatar>{getUserName(userDetail)}</Avatar>
+														)}
+													</ListItemAvatar>
+													<ListItemText
+														primary={`Requested By: ${userDetail.firstName} ${userDetail.lastName}`}
+														secondary={
+															<Fragment>
+																<Typography component='small' variant='body2'>
+																	{getTime(feedback.createdOn)}
+																</Typography>
+																<Typography component='span'>{feedback.requestRemark}</Typography>
+															</Fragment>
+														}
+													/>
+												</ListItem>
+											)}
 											<ListItem alignItems='flex-start'>
 												<ListItemAvatar>
 													{feedback.imagePath ? (
