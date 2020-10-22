@@ -765,6 +765,7 @@ export default function MyGoal(props) {
 																type='kr'
 																id={item.goalKeyId}
 																okr={okr}
+																okrKeyDetail={item}
 																value={item.score}
 																updateObjectiveSlider={updateObjectiveSlider}
 																{...props}
