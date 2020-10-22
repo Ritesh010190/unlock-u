@@ -126,8 +126,7 @@ export default function AdminNotification(props) {
 		if (type === 1) {
 			props.deleteNotification(notificationId);
 			setModalOpen(false);
-			// (false);
-			fetchAdminNotifications();
+			//fetch notification is done from interceptor
 		}
 		setModalOpen(false);
 		setNotificationId(0);
@@ -186,7 +185,7 @@ export default function AdminNotification(props) {
 			}
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {
-					fetchAdminNotifications();
+					//fetch notification is done from interceptor
 				}
 			});
 		} catch (err) {}
@@ -206,7 +205,7 @@ export default function AdminNotification(props) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
-					fetchAdminNotifications();
+					//fetch notification is done from interceptor
 				}
 			}
 		} catch (err) {}
