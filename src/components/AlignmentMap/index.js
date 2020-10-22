@@ -481,6 +481,7 @@ export default function AlignmentMap(props) {
 					userDetail={userDetail}
 					listOkrResult={alignResult}
 					alignmentMap={true}
+					setTransitionDuration={setTransitionDuration}
 				/>
 			)}
 

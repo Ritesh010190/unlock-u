@@ -134,6 +134,9 @@ export default function MyGoalHead(props) {
 	};
 
 	const openDrawer = (e, type) => {
+		if (props.alignmentMap) {
+			props.setTransitionDuration(0);
+		}
 		closePopup();
 		props.updateStatus();
 
@@ -168,6 +171,9 @@ export default function MyGoalHead(props) {
 	};
 
 	const handleDrawerClose = (e, status) => {
+		if (props.alignmentMap) {
+			props.setTransitionDuration(750);
+		}
 		props.openAddKeyResult(e, false, '', '');
 
 		if (status === 'success') {
