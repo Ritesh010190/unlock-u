@@ -427,7 +427,7 @@ class Tree extends React.Component {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
-						this.zoomFit(0.6, 750);
+						this.zoomFit(0.65, 750);
 						this.props.updatePrevData(this.state.data[0].children);
 					}, 755);
 				} else {
@@ -443,7 +443,7 @@ class Tree extends React.Component {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
-						this.zoomFit(0.6, 750);
+						this.zoomFit(0.65, 750);
 						this.props.updatePrevData(this.state.data[0].children);
 					}, 775);
 				} else {
@@ -619,6 +619,7 @@ class Tree extends React.Component {
 			}
 		});
 		//}
+		// console.log(nodes);
 		const links = tree.links(nodes);
 		return { nodes, links };
 	}
