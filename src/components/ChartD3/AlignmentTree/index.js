@@ -285,6 +285,9 @@ class Tree extends React.Component {
 			if (node.children && node.children.length > 0) {
 				node.children = Tree.assignInternalProperties(node.children);
 				node._children = node.children;
+				if (node.type === 'okr') {
+					node._children_okr = node.children;
+				}
 			}
 			return node;
 		});
@@ -636,6 +639,10 @@ class Tree extends React.Component {
 		};
 	}
 
+	locateMe = () => {
+		this.props.locateMe();
+	};
+
 	render() {
 		const { nodes, links } = this.generateTree();
 
@@ -662,7 +669,7 @@ class Tree extends React.Component {
 			<Fragment>
 				<div className='fit-screen-action'>
 					<Tooltip title={'Locate Me'} arrow>
-						<Button className='recenter-icon' onClick={() => this.props.locateMe()}>
+						<Button className='recenter-icon' onClick={() => this.locateMe()}>
 							<ReCenterIcon />
 						</Button>
 					</Tooltip>

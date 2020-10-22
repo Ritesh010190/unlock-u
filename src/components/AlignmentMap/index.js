@@ -31,6 +31,7 @@ export default function AlignmentMap(props) {
 		getOkrStatusList,
 		alignStatus,
 		updateStatus,
+		updateAlignmentStatus,
 	} = props;
 
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -138,6 +139,8 @@ export default function AlignmentMap(props) {
 	useEffect(() => {
 		const { state } = history?.location;
 		if (alignStatus === 'success') {
+			updateAlignmentStatus();
+
 			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
 				if (state && state.objective) {
 					updateAlignmentList(
@@ -337,16 +340,12 @@ export default function AlignmentMap(props) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
 			if (!obj.parentItem) {
 				let dataForKeyResult = [];
-				dataForKeyResult = clone([...data]);
+				dataForKeyResult = [...data];
 				const updated = dataForKeyResult.map(function iter(item) {
 					if (item.goalObjectiveId === obj.goalObjectiveId) {
 						item.showKr = true;
 						item.highlight = true;
 						item._collapsed = false;
-						//item.okrChildren = clone(item.children);
-						if (item.children) {
-							item.okrChildren = clone(item.children);
-						}
 						item.children = [...item.myGoalsDetails].map((keys) => {
 							keys.type = 'kr';
 							keys.dueCycle = obj.dueCycle;
@@ -356,10 +355,14 @@ export default function AlignmentMap(props) {
 							return keys;
 						});
 					} else {
-						if (item._children && item._children.findIndex((el) => el.goalKeyId) > -1) {
+						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
 							item.showKr = false;
 							// item._collapsed = true;
-							item.children = item.okrChildren;
+							if (item.type === 'okr') {
+								item.children = item._children_okr;
+							} else {
+								item.children = null;
+							}
 						}
 					}
 					if (Array.isArray(item.children)) {
@@ -383,7 +386,6 @@ export default function AlignmentMap(props) {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			obj.showKr = false;
 			obj.highlight = false;
-			////obj._collapsed = true;
 			const original = clone(prevData);
 			setData(original);
 			prevData = [];
@@ -454,7 +456,7 @@ export default function AlignmentMap(props) {
 					</DialogContent>
 				</Dialog>
 			)}
-			{alignStatus === 'success' && (
+			{alignResult && alignResult.myGoalOkrResponses && (
 				<MyGoalHead
 					{...props}
 					isDeleteApiCalled={modalProps.isDeleteApiCalled}
