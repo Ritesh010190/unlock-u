@@ -41,7 +41,9 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, objId, objective, isLocked, alignment } = props;
+	const { currentUser, userDetail, type, objId, objective, isLocked, alignment, isAnyFeedback } = props;
+
+	console.log(objective);
 
 	return (
 		<Fragment>
@@ -87,7 +89,7 @@ const FeedbackMenu = (props) => {
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 									!currentUser &&
-									!isLocked && 
+									!isLocked &&
 									!objective.isPrivate &&
 									type === 'kr' ? (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, objId)}>
@@ -95,7 +97,7 @@ const FeedbackMenu = (props) => {
 										</MenuItem>
 									) : (
 										!currentUser &&
-										!isLocked && 
+										!isLocked &&
 										!objective.isPrivate && (
 											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, objId)}>
 												Assign to
@@ -119,7 +121,7 @@ const FeedbackMenu = (props) => {
 										userDetail.employeeId !== currentUser.employeeId && (
 											<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 										)}
-									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && (
+									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && Boolean(isAnyFeedback) && (
 										<MenuItem onClick={props.handleViewFeedback}>Read Feedback</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (

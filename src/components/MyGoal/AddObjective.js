@@ -20,7 +20,7 @@ import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
-import { AddIconSvg,CalenderIcon } from '../../config/svg/CommonSvg';
+import { AddIconSvg, CalenderIcon } from '../../config/svg/CommonSvg';
 import { TopArrowIcon, DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
@@ -107,6 +107,7 @@ export const AddObjective = (props) => {
 			delete objective.parent;
 			delete objective.children;
 			delete objective._children;
+			delete objective._children_okr;
 			const cloned = clone(objective);
 			delete cloned.parent;
 			delete cloned.children;
@@ -116,6 +117,7 @@ export const AddObjective = (props) => {
 				delete item.parent;
 				delete item.children;
 				delete item._children;
+				delete objective._children_okr;
 				const newItems = { ...item };
 				newItems.selectedUser = [...item.contributors];
 				newItems.contributors = [...item.contributors.map((data) => data.employeeId)];
@@ -286,7 +288,6 @@ export const AddObjective = (props) => {
 					return false;
 				}
 			});
-			console.log(data ? true : false);
 			return data ? true : false;
 		}
 	};
@@ -621,7 +622,7 @@ export const AddObjective = (props) => {
 														label='Start Date'
 														value={goal.startDate ? goal.startDate : new Date()}
 														onChange={(e) => handleDateChange(e, 'startDate')}
-														keyboardIcon={<CalenderIcon/>}
+														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}
@@ -643,7 +644,7 @@ export const AddObjective = (props) => {
 														label='End Date'
 														value={goal.endDate ? goal.endDate : cycleEndDate}
 														onChange={(e) => handleDateChange(e, 'endDate')}
-														keyboardIcon={<CalenderIcon/>}
+														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
 															'aria-label': 'change date',
 														}}

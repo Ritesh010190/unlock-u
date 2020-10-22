@@ -4,7 +4,6 @@ import { useSnackbar } from 'notistack';
 import clone from 'clone';
 import { Typography, Button, Dialog, DialogContent, DialogContentText } from '@material-ui/core';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, findById, toAlignTree } from '../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { AlignmentImage } from '../../config/svg/AlignmentSvg';
 import { CancelIcon } from '../../config/svg/Action';
@@ -12,6 +11,7 @@ import AlignmentTree from '../ChartD3/AlignmentTree';
 import MyGoalHead from '../MyGoal/MyGoalsHead';
 import MyNode from './Node';
 import AlertDialog from '../Common/Dialog';
+import { getQuarterStartEnd, findById, toAlignTree, toAlignGoalTree } from '../../config/utils';
 import '../../styles/alignment.scss';
 
 export let prevData = [];
@@ -20,7 +20,6 @@ export default function AlignmentMap(props) {
 	const {
 		alignResult,
 		getAlignmentList,
-		getAlignmentObjectivesList,
 		resetAlignment,
 		addGoalsStatus,
 		resetFeedback,
@@ -32,6 +31,7 @@ export default function AlignmentMap(props) {
 		getOkrStatusList,
 		alignStatus,
 		updateStatus,
+		updateAlignmentStatus,
 	} = props;
 
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -49,8 +49,7 @@ export default function AlignmentMap(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-	const [transitionDuration, setTransitionDuration] = useState(0);
-	const [callZoom, setCallZoom] = useState(false);
+	const [transitionDuration, setTransitionDuration] = useState(750);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -140,12 +139,15 @@ export default function AlignmentMap(props) {
 	useEffect(() => {
 		const { state } = history?.location;
 		if (alignStatus === 'success') {
+			updateAlignmentStatus();
+
 			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
 				if (state && state.objective) {
 					updateAlignmentList(
 						alignResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === state.objective?.goalObjectiveId)
 					);
 				} else {
+					updateStatus();
 					updateAlignmentList(alignResult.myGoalOkrResponses);
 				}
 			}
@@ -186,137 +188,36 @@ export default function AlignmentMap(props) {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
 				x: dimensions && dimensions.width ? dimensions.width / 2 - 150 : 500,
-				y: -300,
+				y: 20,
 			});
 		} catch (e) {}
 	};
 
 	const updateAlignmentList = (arr) => {
-		const list = arr.map((item) => {
-			if (item.employeeId === userDetail.employeeId) {
-				item.isCurrent = true;
-			} else {
-				item.isCurrent = false;
-			}
-			if (item.isAssigned && item.contributors.length > 0) {
-				item.isChild = true;
-			}
-			if (item.importedId !== 0) {
-				item.isParent = true;
-			}
+		//console.log(arr, '----');
+		const minAlignLevel = arr[0].alignLevel;
 
-			item.type = 'okr';
-
-			return item;
-		});
-		setData(list);
-		if (prevData.length > 0) {
-			prevData = [...clone(data)];
-		}
-		setTransitionDuration(50);
-	};
-
-	const getChildOrParent = async (item, type, isExpand) => {
-		//
-		removeLocalStorageItem('originalData');
-		if (!isExpand) {
-			// item.children = [];
-			let isAligned = false;
-			let objId = item.goalObjectiveId;
-
-			if (item.importedId !== 0 && type === 'parent') {
-				objId = item.importedId;
-				isAligned = true;
-			}
-			const param = `objId=${objId}&cycle=${cycleId}&orgId=${
-				userDetail && userDetail.organisationId
-			}&year=${selectedYear}&isAligned=${isAligned}`;
-			const response = await getAlignmentObjectivesList(param, type);
-			if (item.relationship === '000' || item.employeeId === userDetail.employeeId) {
-				item.rootNode = item.goalObjectiveId;
-			}
-			if (response.data && response.data.entity) {
-				const list = response.data.entity.map((ele) => {
-					ele.type = 'okr';
-					ele.rootNode = item.rootNode;
-					if (type === 'parent') {
-						ele.parentItem = true;
-					} else {
-						ele.parentItem = false;
-					}
-					if (ele.isAssigned && ele.contributors.length > 0 && type !== 'parent') {
-						ele.isChild = true;
-						ele.isParent = false;
-						ele._collapsed = false;
-					} else if (isAligned && ele.importedId !== 0 && type === 'parent') {
-						ele.isChild = false;
-						ele.isParent = true;
-						ele._collapsed = false;
-					}
-					return ele;
-				});
-				if (item.isAssigned && type === 'children') {
-					if ((item.children || item._children) && item._children.length > 0) {
-						const index = Math.round((list.length - 1) / 2);
-						const parentNodeItem = item._children.filter((item) => item.parentItem);
-						list.splice(index, 0, { ...parentNodeItem[0] });
-						item.children = [...list];
-					} else {
-						item.children = [...list];
-					}
-
-					item.showKr = false;
-					item.childOpen = true;
-					item._collapsed = false;
-					updateAlignmentList(data, item, list, type);
-				}
-				if (item.importedId !== 0 && type === 'parent') {
-					if (list && list.length > 0) {
-						item.parentOpen = true;
-						item._collapsed = false;
-						const revList = list;
-						const parentTree = revList.length > 1 ? toAlignTree(revList) : revList;
-						if ((item.children || item._children) && item._children.length > 0) {
-							let childNodeItem = [];
-							if (item.showKr) {
-								childNodeItem = item._children ? item._children.filter((items) => items.type === 'kr') : [];
-							} else {
-								childNodeItem = item._children.filter((item) => !item.parentItem);
-							}
-							const index = Math.round((childNodeItem.length - 1) / 2);
-							childNodeItem.splice(index, 0, { ...parentTree[0] });
-							item.children = [...childNodeItem];
-						} else {
-							item.children = [...parentTree];
+		const tree = toAlignGoalTree(arr);
+		if (minAlignLevel < 0) {
+			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
+			const updatedList = addParentNode.map((item, indexVal) => {
+				const diff = Math.abs(minAlignLevel) - Math.abs(item.alignLevel);
+				if (diff > 0) {
+					const parent = [...Array(diff)].map((i, index) => {
+						const d = { name: 'parent', id: index + 1, parentId: index };
+						if (index === diff - 1) {
+							d.children = [{ ...item }];
 						}
-
-						updateAlignmentList(data, item, list, type);
-					}
+						return d;
+					});
+					const pTree = toAlignTree(parent);
+					item = { ...pTree[0] };
 				}
-				setCallZoom(true);
-			}
+				return item;
+			});
+			setData([...tree.filter((item) => item.alignLevel <= minAlignLevel), ...updatedList]);
 		} else {
-			if (type === 'parent') {
-				item.parentOpen = false;
-				if (item._children) {
-					if (item.showKr) {
-						item._children = item._children.filter((item) => item.type === 'kr');
-						item.children = item._children;
-					} else {
-						item._children = item._children.filter((item) => !item.parentItem);
-						item.children = item._children;
-					}
-				}
-			} else if (type === 'children') {
-				item.childOpen = false;
-				item.showKr = false;
-				if (item._children) {
-					item._children = item._children.filter((item) => item.parentItem);
-					item.children = item._children;
-				}
-			}
-			updateAlignmentList(data, item, []);
-			setCallZoom(true);
+			setData(tree);
 		}
 	};
 
@@ -327,11 +228,12 @@ export default function AlignmentMap(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		setCallZoom(false);
+		setTransitionDuration(0);
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
 	const sendUnlockRequest = () => {
+		setTransitionDuration(0);
 		setModalProps({
 			open: true,
 			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
@@ -423,11 +325,16 @@ export default function AlignmentMap(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
+	const updatePrevData = (data) => {
+		prevData = clone([...data]);
+	};
+
 	const handleChange = (e, obj) => {
+		setTransitionDuration(0);
 		e.preventDefault();
 
 		if (prevData.length === 0) {
-			prevData = [...clone(data)];
+			updatePrevData(data);
 		}
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
@@ -436,10 +343,12 @@ export default function AlignmentMap(props) {
 				dataForKeyResult = [...data];
 				const updated = dataForKeyResult.map(function iter(item) {
 					if (item.goalObjectiveId === obj.goalObjectiveId) {
+						if (item.parent) {
+							item.parent._collapsed = false;
+						}
 						item.showKr = true;
 						item.highlight = true;
 						item._collapsed = false;
-
 						item.children = [...item.myGoalsDetails].map((keys) => {
 							keys.type = 'kr';
 							keys.dueCycle = obj.dueCycle;
@@ -448,66 +357,56 @@ export default function AlignmentMap(props) {
 							keys._collapsed = false;
 							return keys;
 						});
-						if (item.parentOpen) {
-							const index = Math.round((item.myGoalsDetails.length - 1) / 2);
-							const parentNodeItem = item._children.filter((item) => item.parentItem);
-							item.children.splice(index, 0, { ...parentNodeItem[0] });
-						}
 					} else {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
+							console.log(item, '=======>else', item._children_okr);
 							item.showKr = false;
-							item.children = [];
-							item._children = [];
 							item._collapsed = true;
+							item.children = item._children_okr ? item._children_okr : [];
+							item._children = item.children;
 						}
 					}
-					Array.isArray(item._children) && item._children.map(iter);
+					if (Array.isArray(item.children)) {
+						item.children.map(iter);
+					}
 					return item;
 				});
 				setData(updated);
-				setCallZoom(true);
 			} else {
 				obj.showKr = true;
-				obj._children = [...obj.myGoalsDetails].map((keys) => {
+				obj.children = [...obj.myGoalsDetails].map((keys) => {
 					keys.type = 'kr';
 					keys.dueCycle = obj.dueCycle;
 					keys.isCurrent = obj.isCurrent;
 					keys.objectiveId = obj.goalObjectiveId;
-					keys._collapsed = false;
 					return keys;
 				});
-				obj.children = obj._children;
 				setData([{ ...obj }]);
-				setCallZoom(true);
 			}
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			obj.showKr = false;
 			obj.highlight = false;
-			const original = clone(prevData);
-			const goalKeyIds = original.map(function iter(items) {
-				if (items.goalObjectiveId === obj.goalObjectiveId && !obj.parentItem) {
-					items.childOpen = false;
-					if (items.parentOpen && items._children) {
-						items.children = items._children.filter((item) => item.parentItem);
-					} else {
-						items.children = [];
-						items._children = [];
-					}
-					items.showKr = false;
-					items.highlight = false;
+			const original = clone(prevData).map(function iter(item) {
+				if (item.goalObjectiveId === obj.goalObjectiveId) {
+					console.log(item);
+					item._collapsed = true;
+					item.children = item._children_okr ? item._children_okr : [];
+					item._children = item.children;
 				}
-				Array.isArray(items.children) && items.children.map(iter);
-				return items;
+
+				if (Array.isArray(item.children)) {
+					item.children.map(iter);
+				}
+				return item;
 			});
-			setData(goalKeyIds);
+			setData(original);
 			prevData = [];
-			setCallZoom(true);
 		}
 	};
 
 	const updateObjectiveSlider = (newOkr, id, value) => {
-		const updatedList = data.map((okr) => {
+		const updatedList = data.map(function iter(okr) {
 			if (okr.goalObjectiveId === newOkr.goalObjectiveId) {
 				let progressKeys = 0;
 				okr.myGoalsDetails.map((kr) => {
@@ -519,12 +418,16 @@ export default function AlignmentMap(props) {
 				});
 				okr.score = progressKeys / okr.myGoalsDetails.length;
 			}
+			if (Array.isArray(okr.children)) {
+				okr.children.map(iter);
+			}
 			return okr;
 		});
 		setData(updatedList);
 	};
 
 	const locateMe = () => {
+		setTransitionDuration(0);
 		let dataForKeyResult = [];
 		const user = JSON.parse(getLocalStorageItem('userDetail'));
 		dataForKeyResult = [...data];
@@ -535,7 +438,6 @@ export default function AlignmentMap(props) {
 				item.locateMe = false;
 			}
 			Array.isArray(item.children) && item.children.map(iter);
-			Array.isArray(item._parent) && item._parent.map(iter);
 			return item;
 		});
 
@@ -567,7 +469,7 @@ export default function AlignmentMap(props) {
 					</DialogContent>
 				</Dialog>
 			)}
-			{alignStatus === 'success' && (
+			{alignResult && alignResult.myGoalOkrResponses && (
 				<MyGoalHead
 					{...props}
 					isDeleteApiCalled={modalProps.isDeleteApiCalled}
@@ -586,6 +488,8 @@ export default function AlignmentMap(props) {
 				{data && data.length > 0 ? (
 					<Fragment>
 						<AlignmentTree
+							initialDepth={1}
+							useCollapseData={true}
 							data={[{ name: 'parent', children: [...data] }]}
 							allowForeignObjects
 							nodeLabelComponent={{
@@ -597,16 +501,13 @@ export default function AlignmentMap(props) {
 								shape: 'none',
 							}}
 							nodeSize={{ x: 300, y: 450 }}
-							separation={{ siblings: 1.1, nonSiblings: 1.1 }}
+							separation={{ siblings: 1.1, nonSiblings: 1.2 }}
 							styles={{
 								links: {
 									stroke: '#39A3FA',
 									strokeWidth: 2,
 								},
 							}}
-							transitionDuration={transitionDuration}
-							initialDepth={1}
-							getChildOrParent={getChildOrParent}
 							alignResult={alignResult}
 							handleDeleteObjective={handleDeleteObjective}
 							openAddKeyResult={openAddKeyResult}
@@ -614,35 +515,14 @@ export default function AlignmentMap(props) {
 							checked={checked}
 							updateObjectiveSlider={updateObjectiveSlider}
 							getObjectiveByObjectiveId={getObjectiveByObjectiveId}
-							useCollapseData={true}
 							pathFunc={'diagonal'}
 							resetFeedback={props.resetFeedback}
 							locateMe={locateMe}
 							currentUser={currentUser}
-							callZoom={callZoom}
+							transitionDuration={transitionDuration}
+							updatePrevData={updatePrevData}
 							{...props}
 						/>
-						{/**
-							<Chart
-								{...props}
-								isChildrenCollapsed={true}
-								datasource={data}
-								chartClass='myChart'
-								draggable={false}
-								NodeTemplate={MyNode}
-								pan={true}
-								zoom={true}
-								getChildOrParent={getChildOrParent}
-								alignResult={alignResult}
-								resetFeedback={props.resetFeedback}
-								handleDeleteObjective={handleDeleteObjective}
-								openAddKeyResult={openAddKeyResult}
-								handleChange={handleChange}
-								checked={checked}
-								updateObjectiveSlider={updateObjectiveSlider}
-								getObjectiveByObjectiveId={getObjectiveByObjectiveId}
-							/>
-						 */}
 					</Fragment>
 				) : (
 					dataFound && (
