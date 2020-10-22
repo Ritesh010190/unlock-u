@@ -185,7 +185,7 @@ export const AlignObjective = (props) => {
 										<Typography>Whose goal(s) do you wish to align to?</Typography>
 										<Tooltip
 											title={
-												'Navigate to the objectives of employees in your organization with whom you would like to align your OKRs.'
+												'Search the objectives of employees in your organization with whom you would like to align your OKRs.'
 											}
 										>
 											<Icon className='allign-tooltip'>
