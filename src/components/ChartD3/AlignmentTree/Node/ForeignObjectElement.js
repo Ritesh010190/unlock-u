@@ -22,6 +22,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 			checked,
 			updateObjectiveSlider,
 			getObjectiveByObjectiveId,
+			zoomFit,
 		} = this.props;
 		//console.log(nodeData);
 		const x = nodeSize.x / 2 - 25;
@@ -158,6 +159,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 								checked,
 								updateObjectiveSlider,
 								getObjectiveByObjectiveId,
+								zoomFit,
 							})}
 						</foreignObject>
 					</g>

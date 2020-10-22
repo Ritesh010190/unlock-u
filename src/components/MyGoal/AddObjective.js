@@ -286,7 +286,6 @@ export const AddObjective = (props) => {
 					return false;
 				}
 			});
-			console.log(data ? true : false);
 			return data ? true : false;
 		}
 	};

@@ -196,7 +196,6 @@ export default function AlignmentMap(props) {
 		const minAlignLevel = arr[0].alignLevel;
 
 		const tree = toAlignGoalTree(arr);
-		console.log(tree);
 		if (minAlignLevel < 0) {
 			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
 			const updatedList = addParentNode.map((item, indexVal) => {
@@ -214,7 +213,6 @@ export default function AlignmentMap(props) {
 				}
 				return item;
 			});
-			console.log(updatedList, tree);
 			setData([...tree.filter((item) => item.alignLevel <= minAlignLevel), ...updatedList]);
 		} else {
 			setData(tree);
@@ -324,13 +322,12 @@ export default function AlignmentMap(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const handleChange = (e, obj) => {
-		console.log(obj, '-------');
+	const handleChange = (e, obj, zoomFit) => {
 		setTransitionDuration(0);
 		e.preventDefault();
 
 		if (prevData.length === 0) {
-			prevData = [...clone(data)];
+			prevData = clone([...data]);
 		}
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
@@ -359,10 +356,10 @@ export default function AlignmentMap(props) {
 					} else {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
 							item.showKr = false;
+							item._collapsed = false;
 							item.children = item.okrChildren;
 						}
 					}
-					console.log(item.children);
 					if (Array.isArray(item.children)) {
 						item.children.map(iter);
 					} else {
@@ -370,11 +367,11 @@ export default function AlignmentMap(props) {
 					}
 					return item;
 				});
-				console.log(updated);
 				setData(updated);
 				setCallZoom(true);
 			} else {
 				obj.showKr = true;
+				obj.hide = false;
 				obj.children = [...obj.myGoalsDetails].map((keys) => {
 					keys.type = 'kr';
 					keys.dueCycle = obj.dueCycle;
@@ -389,7 +386,7 @@ export default function AlignmentMap(props) {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			obj.showKr = false;
 			obj.highlight = false;
-			obj._collapsed = true;
+			////obj._collapsed = true;
 			const original = clone(prevData);
 			setData(original);
 			prevData = [];
@@ -429,7 +426,6 @@ export default function AlignmentMap(props) {
 				item.locateMe = false;
 			}
 			Array.isArray(item.children) && item.children.map(iter);
-			Array.isArray(item._parent) && item._parent.map(iter);
 			return item;
 		});
 

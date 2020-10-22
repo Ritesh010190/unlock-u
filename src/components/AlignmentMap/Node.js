@@ -23,6 +23,7 @@ const MyNode = ({
 	handleChange,
 	checked,
 	updateObjectiveSlider,
+	zoomFit,
 	...props
 }) => {
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
@@ -33,6 +34,11 @@ const MyNode = ({
 	if (type === 'kr') {
 		okr = nodeData.parent;
 	}
+
+	const handleKeyResultChange = (e, obj) => {
+		handleChange(e, obj, zoomFit);
+		setTimeout(() => zoomFit(0.65, 100, 80), 600);
+	};
 
 	if (!nodeData.rootNode && type !== 'kr') {
 		currentUserObjective = {
@@ -214,7 +220,7 @@ const MyNode = ({
 								<Button
 									variant='contained'
 									className={nodeData.showKr ? 'btn3 btn-collapsed' : 'btn3'}
-									onClick={(e) => handleChange(e, nodeData)}
+									onClick={(e) => handleKeyResultChange(e, nodeData)}
 								>
 									{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} Keys Result(s)`}
 									<RightArrowIcon />

@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { polyfill } from 'react-lifecycles-compat';
-import { Typography, Button, Tooltip } from '@material-ui/core';
+import { Button, Tooltip } from '@material-ui/core';
 import T from 'prop-types';
 import { layout, select, behavior, event } from 'd3';
 import clone from 'clone';
@@ -12,48 +12,22 @@ import NodeWrapper from './NodeWrapper';
 import Node from './Node';
 import Link from './Link';
 import './style.css';
-import { getFullName } from '../../../config/utils';
+export let prevData = [];
 
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
 		dataRef: this.props.data,
-		data: Tree.assignInternalProperties(clone(this.props.data)),
+		data: Tree.assignInternalProperties(this.props.data),
 		d3: Tree.calculateD3Geometry(this.props),
 		rd3tSvgClassName: `_${uuid()}`,
 		rd3tGClassName: `_${uuid()}`,
-		open: false,
-		anchorEl: null,
-		currentOrg: {},
 	};
 
 	internalState = {
 		initialRender: true,
 		targetNode: null,
 		isTransitioning: false,
-	};
-
-	handleToggle = (event, targetVal, currentItem) => {
-		event.preventDefault();
-		event.stopPropagation();
-		const currentItemData = clone(currentItem);
-		const { employeeId, imagePath, firstName, lastName } = currentItemData;
-		this.setState({
-			...this.state,
-			open: !this.state.open,
-			anchorEl: targetVal,
-			currentOrg: { employeeId, imagePath, firstName, lastName },
-			isTransitioning: false,
-		});
-	};
-
-	handleClose = (event) => {
-		this.setState({
-			...this.state,
-			open: false,
-			anchorEl: null,
-			currentOrg: {},
-		});
 	};
 
 	static getDerivedStateFromProps(nextProps, prevState) {
@@ -117,7 +91,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	setInitialTreeDepth(nodeSet, initialDepth) {
-		console.log(nodeSet, '----++++++');
+		debugger;
 		nodeSet.forEach((n) => {
 			n._collapsed = n.alignLevel >= 0;
 		});
@@ -132,7 +106,7 @@ class Tree extends React.Component {
 
 		let nodes = [];
 		try {
-			if (targetNode) {
+			if (targetNode && matches[0].type !== 'kr') {
 				nodes.push(targetNode);
 
 				while (targetNode.parent) {
@@ -372,6 +346,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	static collapseNode(node, type) {
+		debugger;
 		if (type === 'parent') {
 			if (node.rootNode) {
 				node.parentOpen = false;
@@ -439,8 +414,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleNodeToggle = (nodeId, evt, type) => {
-		console.log(nodeId, '----------');
-		const data = clone(this.state.data);
+		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
 		// Persist the SyntheticEvent for downstream handling by users.
@@ -449,7 +423,6 @@ class Tree extends React.Component {
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (type === 'parent') {
 				if (!targetNode.parentOpen) {
-					console.log('--------if');
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
@@ -490,7 +463,6 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleOnClickCb = (targetNode, evt) => {
-		console.log(targetNode, 'targetNode--------');
 		const { onClick } = this.props;
 		if (onClick && typeof onClick === 'function') {
 			onClick(clone(targetNode), evt);
@@ -625,10 +597,10 @@ class Tree extends React.Component {
 			return !d.hide;
 		});
 		if (useCollapseData === false && initialDepth !== undefined && this.internalState.initialRender) {
-			this.setInitialTreeDepth(nodes, initialDepth);
-			nodes = tree.nodes(rootNode).filter(function (d) {
-				return !d.hide;
-			});
+			//this.setInitialTreeDepth(nodes, initialDepth);
+			// nodes = tree.nodes(rootNode).filter(function (d) {
+			// 	return !d.hide;
+			// });
 		}
 		//if (depthFactor) {
 		nodes.forEach((node) => {
@@ -644,7 +616,6 @@ class Tree extends React.Component {
 			}
 		});
 		//}
-		console.log(nodes, '--->');
 		const links = tree.links(nodes);
 		return { nodes, links };
 	}
@@ -774,6 +745,7 @@ class Tree extends React.Component {
 										updateObjectiveSlider={this.props.updateObjectiveSlider}
 										getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
 										resetFeedback={this.props.resetFeedback}
+										zoomFit={this.zoomFit}
 									/>
 								))}
 							</g>
