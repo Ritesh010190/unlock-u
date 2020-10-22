@@ -1,10 +1,9 @@
 @import '../styles/base.scss';
 
 .okr-listing-top {
-  padding: 0.5em 3%;
+  padding: 0.5em 0;
 }
 .okr-listing-head {
-  margin-right: 8px;
   .MuiTypography-body1 {
     font-size: $textSize1;
     display: inline-block;
@@ -83,7 +82,10 @@
 					width: 23%;
 					@include flex;
 					align-items: center;
-					justify-content: space-between;
+          justify-content: space-between;
+          .feedback-menu{
+            padding-right: 0.5em;
+          }
 				}
 				.okr-keys {
 					margin-top: 0.25em;
@@ -108,7 +110,6 @@
 		.okr-listing-content {			
 			padding: 0;			
       margin-bottom: 1em;
-      background-color: $backgroundColor1;
 			cursor: pointer;
 			&.okr-no-listing {
 				background-color: rgba(255, 255, 255, 0.3);
@@ -117,6 +118,7 @@
         padding:1.5em 0;
         position: relative;
         @include transition;
+        background-color: $backgroundColor1;
         transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
         transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
         transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
@@ -398,7 +400,9 @@
 }
 
 .newly-highlighted {
-  background-color: #fff5ef !important;
+  .okr-listing-inner{
+    background-color: #fff5ef !important;
+  }
 }
 .okr-filter {
   width: 260px;

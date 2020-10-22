@@ -11,7 +11,7 @@ import People from '../containers/People';
 import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
-import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../services/StorageService';
 import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, LOGIN_INITIATOR_URL } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
@@ -28,6 +28,7 @@ export default function AppRoutes(props) {
 	);
 	const switchUser = (e, type) => {
 		e.preventDefault();
+		removeLocalStorageItem('currentUser');
 		if (type === 'admin') {
 			setLocalStorageItem('LoginAs', 'admin');
 			setLoginAs('admin');
@@ -83,12 +84,7 @@ export default function AppRoutes(props) {
 
 	/** render router only when user is loggedIn */
 	const PrivateRoute = ({ component: Component, ...rest }) => (
-		<Route
-			{...rest}
-			render={(props) =>
-				getLocalStorageItem('userDetail') ? <Component {...props} /> : ''
-			}
-		/>
+		<Route {...rest} render={(props) => (getLocalStorageItem('userDetail') ? <Component {...props} /> : '')} />
 	);
 
 	const SignInComponent = () => <SignIn {...props} />;

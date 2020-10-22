@@ -147,6 +147,7 @@ export default class Node extends React.Component {
 							getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
 							resetFeedback={this.props.resetFeedback}
 							alignResult={this.props.alignResult}
+							zoomFit={this.props.zoomFit}
 							{...nodeLabelComponent}
 						/>
 					) : (
