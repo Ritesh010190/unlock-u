@@ -30,7 +30,7 @@ const BubbleChart = ({
 			Math,
 			data.map((i) => i.score)
 		);
-		return max + 47.5;
+		return max + 50;
 	};
 
 	const getMinYAxis = () => {
@@ -40,7 +40,7 @@ const BubbleChart = ({
 			Math,
 			data.map((i) => i.score)
 		);
-		return min - 50;
+		return min - 53.5;
 	};
 
 	const bottomLineAxis = () => {
@@ -160,7 +160,7 @@ const BubbleChart = ({
 							{
 								x: -999,
 								y: -999,
-								z: 15,
+								z: 8,
 								objectiveDetails: { secondLevelContributors: [], contributors: [] },
 							},
 							// sets minimum bubble size
@@ -178,7 +178,7 @@ const BubbleChart = ({
 			plotOptions: {
 				bubble: {
 					minSize: '22%',
-					maxSize: '55%',
+					maxSize: '52%',
 					dataLabels: {
 						color: '#39a3fa',
 					},
