@@ -173,6 +173,8 @@ export default function MyGoalHead(props) {
 		if (status === 'success') {
 			props.fetchOkr();
 			props.updateStatus();
+		} else {
+			props.fetchOkr(false);
 		}
 		setDrawer({
 			alignObjective: false,
