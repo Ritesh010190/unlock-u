@@ -8,7 +8,7 @@ body {
 
 		.MuiDrawer-paper {
 			top: $headerHeight;
-			width: 253px;
+			width: 280px;
 			height: calc(100vh - #{$headerHeight});
 			box-shadow: 1px 4px 12px rgba(174, 174, 174, 0.2);
 
@@ -50,6 +50,23 @@ body {
 							width: 18px;
 							height: 18px;
 							margin-right: 0.5em;
+						}
+					}
+					&.disable-link{
+						a{
+							cursor: default;
+							pointer-events: none;
+							.MuiTypography-body1{
+								color: $color2;
+							}
+							svg{
+								path{
+									fill: $color2;
+								}
+							}
+						}
+						&:hover{
+							background-color: $color5;
 						}
 					}
 				}

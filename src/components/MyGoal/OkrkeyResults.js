@@ -170,7 +170,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 					<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
 				</FormControl>
 				)}
-				<div className='due-date'>
+				<div className='due-date calender-date'>
 					<DatePicker
 						value={keyDetail.dueDate}
 						handleDateChange={handleDateChange}
@@ -210,7 +210,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 						/>
 					</FormControl>
 					)}
-					<div className='due-date'>
+					<div className='due-date calender-date'>
 						<DatePicker
 							value={goal.endDate}
 							handleDateChange={props.handleDateChange}
