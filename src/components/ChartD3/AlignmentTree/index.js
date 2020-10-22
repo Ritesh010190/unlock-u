@@ -38,7 +38,7 @@ class Tree extends React.Component {
 			derivedState = {
 				// eslint-disable-next-line react/no-unused-state
 				dataRef: nextProps.data,
-				data: Tree.assignInternalProperties(clone(nextProps.data)),
+				data: Tree.assignInternalProperties(nextProps.data),
 			};
 		}
 
@@ -445,6 +445,7 @@ class Tree extends React.Component {
 			this.internalState.targetNode = targetNode;
 			setTimeout(() => {
 				this.zoomFit(0.6, 500, 80);
+				this.props.updatePrevData(this.state.data[0].children);
 			}, 550);
 		} else {
 			///this.handleOnClickCb(targetNode, evt);
@@ -463,7 +464,6 @@ class Tree extends React.Component {
 	handleOnClickCb = (targetNode, evt) => {
 		const { onClick } = this.props;
 		if (onClick && typeof onClick === 'function') {
-			onClick(clone(targetNode), evt);
 		}
 	};
 
@@ -583,7 +583,7 @@ class Tree extends React.Component {
 	 * @return {object} Object containing `nodes` and `links`.
 	 */
 	generateTree() {
-		const { useCollapseData, initialDepth, separation, nodeSize, orientation } = this.props;
+		const { separation, nodeSize, orientation } = this.props;
 
 		const tree = layout
 			.tree()
@@ -594,17 +594,9 @@ class Tree extends React.Component {
 		let nodes = tree.nodes(rootNode).filter(function (d) {
 			return !d.hide;
 		});
-		if (useCollapseData === false && initialDepth !== undefined && this.internalState.initialRender) {
-			//this.setInitialTreeDepth(nodes, initialDepth);
-			// nodes = tree.nodes(rootNode).filter(function (d) {
-			// 	return !d.hide;
-			// });
-		}
+
 		//if (depthFactor) {
 		nodes.forEach((node) => {
-			if (node.parentItem) {
-				node.x = node.x + 10;
-			}
 			if (node.type === 'okr') {
 				node.y = node.alignLevel * 350;
 			} else {

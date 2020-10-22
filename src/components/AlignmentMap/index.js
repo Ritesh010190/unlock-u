@@ -49,7 +49,6 @@ export default function AlignmentMap(props) {
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 	const [transitionDuration, setTransitionDuration] = useState(750);
-	const [callZoom, setCallZoom] = useState(false);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -192,6 +191,7 @@ export default function AlignmentMap(props) {
 	};
 
 	const updateAlignmentList = (arr) => {
+		console.log(arr, '----');
 		const minAlignLevel = arr[0].alignLevel;
 
 		const tree = toAlignGoalTree(arr);
@@ -225,7 +225,6 @@ export default function AlignmentMap(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
-		setCallZoom(false);
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
@@ -321,24 +320,31 @@ export default function AlignmentMap(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const handleChange = (e, obj, zoomFit) => {
+	const updatePrevData = (data) => {
+		prevData = clone([...data]);
+	};
+
+	const handleChange = (e, obj) => {
 		setTransitionDuration(0);
 		e.preventDefault();
 
 		if (prevData.length === 0) {
-			prevData = clone([...data]);
+			updatePrevData(data);
 		}
 		if (checked.id !== obj.goalObjectiveId) {
 			setChecked({ isOpen: true, nodeData: obj, id: obj.goalObjectiveId });
 			if (!obj.parentItem) {
 				let dataForKeyResult = [];
-				dataForKeyResult = [...data];
+				dataForKeyResult = clone([...data]);
 				const updated = dataForKeyResult.map(function iter(item) {
 					if (item.goalObjectiveId === obj.goalObjectiveId) {
 						item.showKr = true;
 						item.highlight = true;
 						item._collapsed = false;
-						item.okrChildren = clone(item.children);
+						//item.okrChildren = clone(item.children);
+						if (item.children) {
+							item.okrChildren = clone(item.children);
+						}
 						item.children = [...item.myGoalsDetails].map((keys) => {
 							keys.type = 'kr';
 							keys.dueCycle = obj.dueCycle;
@@ -347,30 +353,21 @@ export default function AlignmentMap(props) {
 							keys._collapsed = false;
 							return keys;
 						});
-						if (item.parentOpen) {
-							const index = Math.round((item.myGoalsDetails.length - 1) / 2);
-							const parentNodeItem = item._children.filter((item) => item.parentItem);
-							item.children.splice(index, 0, { ...parentNodeItem[0] });
-						}
 					} else {
-						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
+						if (item._children && item._children.findIndex((el) => el.goalKeyId) > -1) {
 							item.showKr = false;
-							item._collapsed = false;
+							// item._collapsed = true;
 							item.children = item.okrChildren;
 						}
 					}
 					if (Array.isArray(item.children)) {
 						item.children.map(iter);
-					} else {
-						Array.isArray(item._children) && item._children.map(iter);
 					}
 					return item;
 				});
 				setData(updated);
-				setCallZoom(true);
 			} else {
 				obj.showKr = true;
-				obj.hide = false;
 				obj.children = [...obj.myGoalsDetails].map((keys) => {
 					keys.type = 'kr';
 					keys.dueCycle = obj.dueCycle;
@@ -379,7 +376,6 @@ export default function AlignmentMap(props) {
 					return keys;
 				});
 				setData([{ ...obj }]);
-				setCallZoom(true);
 			}
 		} else {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
@@ -389,7 +385,6 @@ export default function AlignmentMap(props) {
 			const original = clone(prevData);
 			setData(original);
 			prevData = [];
-			setCallZoom(true);
 		}
 	};
 
@@ -415,6 +410,7 @@ export default function AlignmentMap(props) {
 	};
 
 	const locateMe = () => {
+		setTransitionDuration(0);
 		let dataForKeyResult = [];
 		const user = JSON.parse(getLocalStorageItem('userDetail'));
 		dataForKeyResult = [...data];
@@ -506,8 +502,8 @@ export default function AlignmentMap(props) {
 							resetFeedback={props.resetFeedback}
 							locateMe={locateMe}
 							currentUser={currentUser}
-							callZoom={callZoom}
 							transitionDuration={transitionDuration}
+							updatePrevData={updatePrevData}
 							{...props}
 						/>
 					</Fragment>

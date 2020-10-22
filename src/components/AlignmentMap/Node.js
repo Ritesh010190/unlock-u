@@ -37,7 +37,7 @@ const MyNode = ({
 
 	const handleKeyResultChange = (e, obj) => {
 		handleChange(e, obj, zoomFit);
-		setTimeout(() => zoomFit(0.65, 100, 80), 600);
+		setTimeout(() => zoomFit(0.65, 100, 80), 520);
 	};
 
 	if (!nodeData.rootNode && type !== 'kr') {

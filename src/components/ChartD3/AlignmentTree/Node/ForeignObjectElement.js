@@ -163,7 +163,8 @@ export default class ForeignObjectElement extends React.PureComponent {
 							})}
 						</foreignObject>
 					</g>
-					{((nodeData['_children'] && nodeData['_children'].length > 0) || nodeData.isChild) &&
+					{nodeData['_children'] &&
+						nodeData['_children'].length > 0 &&
 						!nodeData.parentItem &&
 						!nodeData.showKr &&
 						nodeData.name !== 'parent' && (
