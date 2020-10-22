@@ -28,6 +28,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 		const x = nodeSize.x / 2 - 25;
 		const y = nodeSize.y / 2;
 		const height = nodeData.name === 'parent' ? 0 : nodeSize.y - BASE_MARGIN;
+		console.log(nodeData, '----------');
 		return (
 			<Fragment>
 				<g>
@@ -48,7 +49,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 								opacity={1}
 							>
 								{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
-								{!nodeData['_collapsed'] && Boolean(nodeData.parentOpen) ? (
+								{Boolean(nodeData.parentOpen) ? (
 									<svg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'>
 										<g filter='url(#filter0_d)'>
 											<path

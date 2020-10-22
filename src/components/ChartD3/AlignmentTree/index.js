@@ -54,9 +54,9 @@ class Tree extends React.Component {
 	componentDidMount() {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
-		setTimeout(() => {
-			//	this.zoomFit(0.65, 500, 80);
-		}, 501);
+		//setTimeout(() => {
+		//	this.zoomFit(0.65, 500, 80);
+		//}, 501);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -200,8 +200,8 @@ class Tree extends React.Component {
 			var midX = bounds.x + width / 2,
 				midY = bounds.y + height / 2;
 			if (width === 0 || height === 0) return; // nothing to fit
-			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
+			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight) + 0.025;
+			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 100];
 
 			svg.transition().call(
 				behavior
@@ -412,9 +412,10 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleNodeToggle = (nodeId, evt, type) => {
-		const data = this.state.data;
+		const data = clone(this.state.data);
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
+		console.log(targetNode);
 		// Persist the SyntheticEvent for downstream handling by users.
 		evt.persist();
 
@@ -448,7 +449,7 @@ class Tree extends React.Component {
 				this.props.updatePrevData(this.state.data[0].children);
 			}, 550);
 		} else {
-			///this.handleOnClickCb(targetNode, evt);
+			this.handleOnClickCb(targetNode, evt);
 		}
 	};
 

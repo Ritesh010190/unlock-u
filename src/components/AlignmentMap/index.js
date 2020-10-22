@@ -225,10 +225,12 @@ export default function AlignmentMap(props) {
 	});
 
 	const openAddKeyResult = (e, open, okr, type, okrType, id) => {
+		setTransitionDuration(0);
 		setOpenKeyResult({ open, objective: { ...okr }, type, okrType, id });
 	};
 
 	const sendUnlockRequest = () => {
+		setTransitionDuration(0);
 		setModalProps({
 			open: true,
 			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
