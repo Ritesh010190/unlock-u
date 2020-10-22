@@ -352,6 +352,7 @@ export default function AlignmentMap(props) {
 							keys._collapsed = false;
 							return keys;
 						});
+						item._children = item.children;
 					} else {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
 							console.log(item, '=======>else', item._children_okr);
@@ -363,6 +364,8 @@ export default function AlignmentMap(props) {
 					}
 					if (Array.isArray(item.children)) {
 						item.children.map(iter);
+					} else {
+						item._children && item._children.map(iter);
 					}
 					return item;
 				});
