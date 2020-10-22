@@ -137,19 +137,12 @@ export default function AlignmentMap(props) {
 	};
 
 	useEffect(() => {
-		const { state } = history?.location;
 		if (alignStatus === 'success') {
 			updateAlignmentStatus();
 
 			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0) {
-				if (state && state.objective) {
-					updateAlignmentList(
-						alignResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === state.objective?.goalObjectiveId)
-					);
-				} else {
-					updateStatus();
-					updateAlignmentList(alignResult.myGoalOkrResponses);
-				}
+				updateStatus();
+				updateAlignmentList(alignResult.myGoalOkrResponses);
 			}
 
 			if (alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length === 0) {
@@ -196,8 +189,9 @@ export default function AlignmentMap(props) {
 	const updateAlignmentList = (arr) => {
 		//console.log(arr, '----');
 		const minAlignLevel = arr[0].alignLevel;
+		const { state } = history?.location;
 
-		const tree = toAlignGoalTree(arr);
+		const tree = toAlignGoalTree(arr, state);
 		if (minAlignLevel < 0) {
 			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
 			const updatedList = addParentNode.map((item, indexVal) => {

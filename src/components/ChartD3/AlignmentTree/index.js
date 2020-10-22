@@ -619,7 +619,6 @@ class Tree extends React.Component {
 			}
 		});
 		//}
-		// console.log(nodes);
 		const links = tree.links(nodes);
 		return { nodes, links };
 	}

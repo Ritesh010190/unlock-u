@@ -60,7 +60,9 @@ const MyNode = ({
 			<div
 				className={
 					nodeData._children && nodeData._children.length > 0 && nodeData._collapsed
-						? 'child-card oc-node'
+						? nodeData.highlight
+							? 'child-card oc-node highlight-node-default'
+							: 'child-card oc-node'
 						: nodeData.highlight
 						? 'oc-node highlight-node-default'
 						: 'oc-node'
