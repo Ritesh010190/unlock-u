@@ -49,3 +49,9 @@ export const resetAlignment = () => {
 		type: actionTypes.RESET_ALIGNMENT,
 	};
 };
+
+export const updateAlignmentStatus = () => {
+	return {
+		type: actionTypes.UPDATE_ALIGNMENT,
+	};
+};

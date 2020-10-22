@@ -732,6 +732,7 @@ export default function MyGoal(props) {
 														handleDeleteObjective={handleDeleteObjective}
 														openAddKeyResult={openAddKeyResult}
 														isLocked={props.listOkrResult.isLocked}
+														isAnyFeedback={okr.isAnyFeedback}
 													/>
 												</div>
 											</ListItem>
@@ -780,6 +781,7 @@ export default function MyGoal(props) {
 																objId={item.goalKeyId}
 																objective={okr}
 																{...props}
+																isAnyFeedback={item.isAnyFeedback}
 																currentUser={currentUser}
 																userDetail={userDetail}
 																handleDeleteObjective={handleDeleteObjective}

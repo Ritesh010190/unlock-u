@@ -148,6 +148,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		if (addKey.type !== 'addObjective') {
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
+				props.callUpdateList();
 				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
@@ -166,9 +167,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 		return (
 			<Fragment>
 				{!goal.isPrivate && (
-				<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-					<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
-				</FormControl>
+					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+						<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
+					</FormControl>
 				)}
 				<div className='due-date'>
 					<DatePicker
@@ -201,14 +202,14 @@ const AddKeyResult = forwardRef((props, ref) => {
 			{addKey.type === 'assignOkr' && (
 				<Fragment>
 					{!goal.isPrivate && (
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<AssignContributor
-							{...props}
-							goal={goal}
-							onSelectedUser={props.onSelectedUserOkr}
-							removeUser={props.removeUser}
-						/>
-					</FormControl>
+						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+							<AssignContributor
+								{...props}
+								goal={goal}
+								onSelectedUser={props.onSelectedUserOkr}
+								removeUser={props.removeUser}
+							/>
+						</FormControl>
 					)}
 					<div className='due-date'>
 						<DatePicker
@@ -224,7 +225,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				<Fragment>
 					<div className='okr-keys-cycle'>
 						<Button
-							disabled={addKey.type === 'editKey'  || addKey.type === 'assignKr'}
+							disabled={addKey.type === 'editKey' || addKey.type === 'assignKr'}
 							variant='contained'
 							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 							onClick={handleChange}
@@ -263,7 +264,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 								</ListItem>
 							</Fragment>
 						)}
-						
+
 						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
 							<ListItem>
 								{addKey.type !== 'assignKr' && (

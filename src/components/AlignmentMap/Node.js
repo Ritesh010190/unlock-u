@@ -11,10 +11,6 @@ import { isModulePermission, getMonthDate } from '../../config/utils';
 import { Styles } from '../../config/constant';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-const propTypes = {
-	nodeData: PropTypes.object.isRequired,
-};
-
 const MyNode = ({
 	nodeData,
 	alignResult,
@@ -23,6 +19,7 @@ const MyNode = ({
 	handleChange,
 	checked,
 	updateObjectiveSlider,
+	zoomFit,
 	...props
 }) => {
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
@@ -34,20 +31,23 @@ const MyNode = ({
 		okr = nodeData.parent;
 	}
 
-	if (!nodeData.isCurrent) {
-		if (type === 'okr') {
-			currentUserObjective = {
-				employeeId: nodeData.employeeId,
-				firstName: nodeData.firstName,
-				lastName: nodeData.lastName,
-			};
-		} else if (type === 'kr' && okr && okr.rootNode !== okr.goalObjectiveId) {
-			currentUserObjective = {
-				employeeId: okr.employeeId,
-				firstName: okr.firstName,
-				lastName: okr.lastName,
-			};
-		}
+	const handleKeyResultChange = (e, obj) => {
+		handleChange(e, obj, zoomFit);
+		setTimeout(() => zoomFit(0.65, 100, 80), 520);
+	};
+
+	if (!nodeData.rootNode && type !== 'kr') {
+		currentUserObjective = {
+			employeeId: nodeData.employeeId,
+			firstName: nodeData.firstName,
+			lastName: nodeData.lastName,
+		};
+	} else if (type === 'kr' && okr && !okr.rootNode) {
+		currentUserObjective = {
+			employeeId: okr.employeeId,
+			firstName: okr.firstName,
+			lastName: okr.lastName,
+		};
 	}
 
 	return (
@@ -60,7 +60,7 @@ const MyNode = ({
 		>
 			<div
 				className={
-					nodeData.isChild && !nodeData.childOpen
+					nodeData._children && nodeData._children.length > 0 && nodeData._collapsed
 						? 'child-card oc-node'
 						: nodeData.highlight
 						? 'oc-node highlight-node-default'
@@ -85,6 +85,7 @@ const MyNode = ({
 									handleDeleteObjective={handleDeleteObjective}
 									openAddKeyResult={openAddKeyResult}
 									alignment={true}
+									isAnyFeedback={nodeData.isAnyFeedback}
 									{...props}
 								/>
 							</div>
@@ -92,11 +93,6 @@ const MyNode = ({
 						titleTypographyProps={{ variant: 'caption', textalign: 'left' }}
 					/>
 					<CardContent>
-						{/** 
-					<Typography variant='body2'>{nodeData.objectiveName} </Typography>
-					Boolean(nodeData.objectiveDescription) ? `: ${nodeData.objectiveDescription}` : ''
-				**/}
-
 						<div className='alignment-okr-obj'>
 							<Box style={Styles.twoLine}>
 								{type === 'okr' ? (
@@ -164,15 +160,15 @@ const MyNode = ({
 											</Fragment>
 										) : (
 											!nodeData.isPrivate && (
-											<Fragment>
-												<Icon
-													size='small'
-													className='add-btn2 node-bottom-arrow'
-													onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
-												>
-													<AddIconSvg />
-												</Icon>
-											</Fragment>
+												<Fragment>
+													<Icon
+														size='small'
+														className='add-btn2 node-bottom-arrow'
+														onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
+													>
+														<AddIconSvg />
+													</Icon>
+												</Fragment>
 											)
 										))}
 								</Fragment>
@@ -221,7 +217,7 @@ const MyNode = ({
 								<Button
 									variant='contained'
 									className={nodeData.showKr ? 'btn3 btn-collapsed' : 'btn3'}
-									onClick={(e) => handleChange(e, nodeData)}
+									onClick={(e) => handleKeyResultChange(e, nodeData)}
 								>
 									{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} Keys Result(s)`}
 									<RightArrowIcon />
@@ -234,7 +230,5 @@ const MyNode = ({
 		</div>
 	);
 };
-
-MyNode.propTypes = propTypes;
 
 export default MyNode;
