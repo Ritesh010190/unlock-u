@@ -28,7 +28,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 		const x = nodeSize.x / 2 - 25;
 		const y = nodeSize.y / 2;
 		const height = nodeData.name === 'parent' ? 0 : nodeSize.y - BASE_MARGIN;
-		console.log(nodeData, '----------');
+		//	console.log(nodeData, '----------');
 		return (
 			<Fragment>
 				<g>

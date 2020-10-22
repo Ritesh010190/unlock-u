@@ -285,7 +285,7 @@ class Tree extends React.Component {
 			if (node.children && node.children.length > 0) {
 				node.children = Tree.assignInternalProperties(node.children);
 				node._children = node.children;
-				if (node.type === 'okr') {
+				if (node.type === 'okr' && !node.showKr) {
 					node._children_okr = node.children;
 				}
 			}
@@ -415,7 +415,7 @@ class Tree extends React.Component {
 	 * @return {void}
 	 */
 	handleNodeToggle = (nodeId, evt, type) => {
-		const data = clone(this.state.data);
+		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
 		console.log(targetNode);
@@ -465,9 +465,10 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
-	handleOnClickCb = (targetNode, evt) => {
+	handleOnClickCb = (targetNode, evt, type) => {
 		const { onClick } = this.props;
 		if (onClick && typeof onClick === 'function') {
+			onClick(clone(targetNode), evt, type);
 		}
 	};
 

@@ -343,6 +343,9 @@ export default function AlignmentMap(props) {
 				dataForKeyResult = [...data];
 				const updated = dataForKeyResult.map(function iter(item) {
 					if (item.goalObjectiveId === obj.goalObjectiveId) {
+						if (item.parent) {
+							item.parent._collapsed = false;
+						}
 						item.showKr = true;
 						item.highlight = true;
 						item._collapsed = false;
@@ -356,13 +359,11 @@ export default function AlignmentMap(props) {
 						});
 					} else {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
+							console.log(item, '=======>else', item._children_okr);
 							item.showKr = false;
-							// item._collapsed = true;
-							if (item.type === 'okr') {
-								item.children = item._children_okr;
-							} else {
-								item.children = null;
-							}
+							item._collapsed = true;
+							item.children = item._children_okr ? item._children_okr : [];
+							item._children = item.children;
 						}
 					}
 					if (Array.isArray(item.children)) {
@@ -386,7 +387,19 @@ export default function AlignmentMap(props) {
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			obj.showKr = false;
 			obj.highlight = false;
-			const original = clone(prevData);
+			const original = clone(prevData).map(function iter(item) {
+				if (item.goalObjectiveId === obj.goalObjectiveId) {
+					console.log(item);
+					item._collapsed = true;
+					item.children = item._children_okr ? item._children_okr : [];
+					item._children = item.children;
+				}
+
+				if (Array.isArray(item.children)) {
+					item.children.map(iter);
+				}
+				return item;
+			});
 			setData(original);
 			prevData = [];
 		}
