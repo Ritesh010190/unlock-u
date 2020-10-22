@@ -24,27 +24,25 @@ const BubbleChart = ({
 	}, [showSecondLevelContributors]);
 
 	const getMaxYAxis = () => {
-		console.log(data);
 		if (data.length === 0) return 100;
 		const max = Math.max.apply(
 			Math,
 			data.map((i) => i.score)
 		);
-		return max + 50;
+		return Math.round(max + 50 <= 100 ? 100 : max + 50);
 	};
 
 	const getMinYAxis = () => {
-		console.log(data);
 		if (data.length === 0) return 0;
 		const min = Math.min.apply(
 			Math,
 			data.map((i) => i.score)
 		);
-		return min - 53.5;
+		return Math.round(min - 53 >= 0 ? 0 : min - 53);
 	};
 
 	const bottomLineAxis = () => {
-		const min = getMinYAxis() === 0 ? -1.5 : getMinYAxis();
+		const min = getMinYAxis() === 0 ? -1 : getMinYAxis();
 		return [min, min + 3]; // start and end of bottom line
 	};
 
