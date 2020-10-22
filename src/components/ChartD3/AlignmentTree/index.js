@@ -200,7 +200,7 @@ class Tree extends React.Component {
 			var midX = bounds.x + width / 2,
 				midY = bounds.y + height / 2;
 			if (width === 0 || height === 0) return; // nothing to fit
-			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight) + 0.025;
+			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
 			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 100];
 
 			svg.transition().call(
@@ -419,7 +419,7 @@ class Tree extends React.Component {
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
 		// Persist the SyntheticEvent for downstream handling by users.
-		evt.persist();
+		//evt.persist();
 
 		if (this.props.collapsible && !this.state.isTransitioning) {
 			if (type === 'parent') {
@@ -716,7 +716,7 @@ class Tree extends React.Component {
 												: styles.links
 										}
 										nodeSize={nodeSize}
-										linkSize={linkData.source.showKr ? 205 : linkData.source.parentItem ? 220 : 205}
+										linkSize={linkData.source.showKr ? 220 : linkData.source.parentItem ? 220 : 205}
 										type={linkData.target.showKr ? 'topLink' : ''}
 									/>
 								))}

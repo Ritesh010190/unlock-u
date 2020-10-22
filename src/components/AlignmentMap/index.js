@@ -330,8 +330,9 @@ export default function AlignmentMap(props) {
 	};
 
 	const handleChange = (e, obj) => {
-		setTransitionDuration(0);
 		e.preventDefault();
+
+		setTransitionDuration(0);
 
 		if (prevData.length === 0) {
 			updatePrevData(data);
@@ -390,7 +391,9 @@ export default function AlignmentMap(props) {
 			const original = clone(prevData).map(function iter(item) {
 				if (item.goalObjectiveId === obj.goalObjectiveId) {
 					console.log(item);
-					item._collapsed = true;
+					if (!obj.parentItem) {
+						item._collapsed = true;
+					}
 					item.children = item._children_okr ? item._children_okr : [];
 					item._children = item.children;
 				}

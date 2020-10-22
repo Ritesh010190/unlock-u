@@ -13,7 +13,6 @@ export default class ForeignObjectElement extends React.PureComponent {
 			handleOnClick,
 			handleToggle,
 			handleDeleteOrganization,
-			chartType,
 			alignResult,
 			resetFeedback,
 			handleDeleteObjective,
@@ -32,8 +31,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 		return (
 			<Fragment>
 				<g>
-					{chartType === 'alignment' &&
-						!nodeData.parentItem &&
+					{!nodeData.parentItem &&
 						nodeData.rootNode &&
 						nodeData.importedId > 0 &&
 						nodeData.isAssigned &&

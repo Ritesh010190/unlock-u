@@ -1,5 +1,4 @@
 import React, { Fragment } from 'react';
-import PropTypes from 'prop-types';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { Typography, Card, CardContent, CardActions, Button, CardHeader, Icon, Box, Tooltip } from '@material-ui/core';
@@ -194,20 +193,22 @@ const MyNode = ({
 									{...props}
 								/>
 							) : (
-								<OkrProgress
-									key={'pr_kr'}
-									type={type}
-									id={nodeData.goalKeyId}
-									goalKeyId={nodeData.goalKeyId}
-									okr={okr}
-									value={nodeData.score}
-									dueDate={nodeData.dueDate}
-									updateObjectiveSlider={updateObjectiveSlider}
-									listOkrStatusResult={props.listOkrStatusResult}
-									currentUser={currentUserObjective}
-									isScoreLocked={alignResult && alignResult.isScoreLocked}
-									{...props}
-								/>
+								type === 'kr' && (
+									<OkrProgress
+										key={'pr_kr'}
+										type={'okr'}
+										id={nodeData.goalKeyId}
+										goalKeyId={nodeData.goalKeyId}
+										okr={okr}
+										value={nodeData.score}
+										dueDate={nodeData.dueDate}
+										updateObjectiveSlider={updateObjectiveSlider}
+										listOkrStatusResult={props.listOkrStatusResult}
+										currentUser={currentUserObjective}
+										isScoreLocked={alignResult && alignResult.isScoreLocked}
+										{...props}
+									/>
+								)
 							)}
 						</div>
 					</CardContent>
