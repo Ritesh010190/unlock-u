@@ -33,16 +33,7 @@ const OkrItemLists = (props) => {
 						<ListItemAvatar>
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
-						<ListItemText
-							primary="Contribute To A Colleague's Goal"
-							// secondary={
-							// 	<Fragment>
-							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Contribute To A Colleague's Goal
-							// 		</Typography>
-							// 	</Fragment>
-							// }
-						/>
+						<ListItemText primary="Contribute To A Colleague's Goal" />
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
@@ -50,16 +41,7 @@ const OkrItemLists = (props) => {
 						<ListItemAvatar>
 							<SetGoalIcon />
 						</ListItemAvatar>
-						<ListItemText
-							primary='Create A New Goal'
-							// secondary={
-							// 	<Fragment>
-							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Create A New Goal
-							// 		</Typography>
-							// 	</Fragment>
-							// }
-						/>
+						<ListItemText primary='Create A New Goal' />
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && IS_VISIBLE && (
@@ -67,16 +49,7 @@ const OkrItemLists = (props) => {
 						<ListItemAvatar>
 							<ImportFromObjectiveIcon />
 						</ListItemAvatar>
-						<ListItemText
-							primary='Import a Goal From Previous Cycle'
-							// secondary={
-							// 	<Fragment>
-							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Import a Goal From Previous Cycle
-							// 		</Typography>
-							// 	</Fragment>
-							// }
-						/>
+						<ListItemText primary='Import a Goal From Previous Cycle' />
 					</ListItem>
 				)}
 			</List>
