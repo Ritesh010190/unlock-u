@@ -30,7 +30,7 @@ const BubbleChart = ({
 			Math,
 			data.map((i) => i.score)
 		);
-		return max + 47;
+		return max + 47.5;
 	};
 
 	const getMinYAxis = () => {
