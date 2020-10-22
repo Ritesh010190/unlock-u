@@ -10,7 +10,7 @@ import '../../styles/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 
 const GlobalSearch = (props) => {
-	const { module, defaultValue, getUserById } = props;
+	const { module, defaultValue, getUserById, defaultFocus, placeHolderText } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
 	const ref = React.createRef();
@@ -42,6 +42,12 @@ const GlobalSearch = (props) => {
 			});
 		}
 	}, [defaultValue]);
+
+	useEffect(() => {
+		if (defaultFocus) {
+			ref.current.focus();
+		}
+	}, [defaultFocus])
 
 	useEffect(() => {
 		if (ref.current && ref.current.getInput().value !== '') {
@@ -239,7 +245,7 @@ const GlobalSearch = (props) => {
 					onChange={_handleOnChange}
 					onSearch={_handleSearch}
 					onInputChange={_handleInputChange}
-					placeholder='Search People'
+					placeholder={ placeHolderText ? placeHolderText : 'Search People'}
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}

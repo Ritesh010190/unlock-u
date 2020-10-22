@@ -41,7 +41,7 @@ const BubbleChart = ({
 		},
 
 		xAxis: {
-			categories: ['On Track', 'Lagging', 'At Risk'],
+			categories: ['At Risk', 'Lagging', 'On Track'],
 			tickmarkPlacement: 'between',
 			min: 0,
 			max: 2,
@@ -52,7 +52,7 @@ const BubbleChart = ({
 			lineColor: 'lightgray',
 			plotBands: [
 				{
-					color: 'rgba(96,169,23,0.05)',
+					color: 'rgba(255,0,0,0.05)',
 					from: -1,
 					to: 0.5,
 				},
@@ -62,7 +62,7 @@ const BubbleChart = ({
 					to: 1.5,
 				},
 				{
-					color: 'rgba(255,0,0,0.05)',
+					color: 'rgba(96,169,23,0.05)',
 					from: 1.5,
 					to: 3,
 				},
@@ -96,12 +96,12 @@ const BubbleChart = ({
 							y2: '0%',
 						},
 						stops: [
-							['0%', '#60A917'],
-							['32.5%', '#60A917'],
-							['34%', '#FF9401'],
-							['67%', '#FF9401'],
-							['67%', '#FF0000'],
-							['100%', '#FF0000'],
+							['0%', '#FF0000'],
+							['33.3%', '#FF0000'],
+							['33.3%', '#FF9401'],
+							['66.6%', '#FF9401'],
+							['66.6%', '#60A917'],
+							['100%', '#60A917'],
 						],
 					},
 					from: -20,
@@ -120,20 +120,39 @@ const BubbleChart = ({
 		{
 			series: [
 				{
-					data: [
-						...data.map((bubble) => ({
-							x: bubble.axis,
-							y: bubble.score,
-							z: bubble.contributorsCount,
-							objectiveDetails: bubble.objectiveDetails,
-						})),
-					],
+					data: data.reduce(
+						(acc, bubble) => [
+							...acc,
+							{
+								x: bubble.axis,
+								y: bubble.score,
+								z: bubble.contributorsCount,
+								objectiveDetails: bubble.objectiveDetails,
+							},
+						],
+						[
+							// sets maximum bubble size
+							{
+								x: -999,
+								y: -999,
+								z: 8,
+								objectiveDetails: { secondLevelContributors: [], contributors: [] },
+							},
+							// sets minimum bubble size
+							{
+								x: -999,
+								y: -999,
+								z: 1,
+								objectiveDetails: { contributors: [], secondLevelContributors: [] },
+							},
+						]
+					),
 				},
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '20%',
-					maxSize: '60%',
+					minSize: '22%',
+					maxSize: '58%',
 					dataLabels: {
 						color: '#39a3fa',
 					},
@@ -199,25 +218,44 @@ const BubbleChart = ({
 		{
 			series: [
 				{
-					data: [
-						...data.map((bubble) => ({
-							x: bubble.axis,
-							y: bubble.score,
-							z: bubble.contributorsCount,
-							objectiveDetails: bubble.objectiveDetails,
-							contributorsName: bubble.contributorsName,
-							secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
-							dataLabels: {
-								align: 'center',
-								shape: null,
+					data: data.reduce(
+						(acc, bubble) => [
+							...acc,
+							{
+								x: bubble.axis,
+								y: bubble.score,
+								z: bubble.contributorsCount,
+								objectiveDetails: bubble.objectiveDetails,
+								contributorsName: bubble.contributorsName,
+								secondLevelContributors: bubble.objectiveDetails.secondLevelContributors,
 							},
-						})),
-					],
+						],
+						[
+							// sets maximum bubble size
+							{
+								x: -999,
+								y: -999,
+								z: 8,
+								objectiveDetails: { secondLevelContributors: [], contributors: [] },
+								contributorsName: [],
+								secondLevelContributors: [],
+							},
+							// sets minimum bubble size
+							{
+								x: -999,
+								y: -999,
+								z: 1,
+								objectiveDetails: { secondLevelContributors: [], contributors: [] },
+								contributorsName: '',
+								secondLevelContributors: [],
+							},
+						]
+					),
 				},
 			],
 			plotOptions: {
 				bubble: {
-					minSize: '40%',
+					minSize: '30%',
 					maxSize: '60%',
 
 					dataLabels: {
@@ -290,7 +328,7 @@ const BubbleChart = ({
 			<HighchartsReact
 				highcharts={Highcharts}
 				options={
-					showSecondLevelContributors
+					showSecondLevelContributors && showDetails
 						? bubbleChartDetailsOptions
 						: showDetails
 						? bubbleChartDetailsOptions

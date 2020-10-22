@@ -3,7 +3,6 @@ import React, { useState, useEffect, Fragment } from 'react';
 import { ButtonGroup, Button, Typography, Box } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
-import './styles.scss';
 import ChartHeader from './ChartHeader';
 
 export const getStatusAxis = (statusData) => {
@@ -19,7 +18,7 @@ export const getStatusAxis = (statusData) => {
 	return statusData.map((status) => {
 		let value = 0;
 		if (repeated[status] > 0) {
-			if (status === statusName.onTrack) {
+			if (status === statusName.atRisk) {
 				value = (1 / (repeated[status] + 1)) * counted[status] - 0.5;
 				counted[status] = counted[status] - 1;
 			}
@@ -27,7 +26,7 @@ export const getStatusAxis = (statusData) => {
 				value = 1 + (1 / (repeated[status] + 1)) * counted[status] - 0.5;
 				counted[status] = counted[status] - 1;
 			}
-			if (status === statusName.atRisk) {
+			if (status === statusName.onTrack) {
 				value = 2 + (1 / (repeated[status] + 1)) * counted[status] - 0.5;
 				counted[status] = counted[status] - 1;
 			}

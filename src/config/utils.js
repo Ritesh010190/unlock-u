@@ -144,7 +144,7 @@ export const getOkrProgressDetails = (props) => {
 			color = '#ff2200'; //red
 			okrProgress = 'atRisk';
 		} else if (deviation < 20) {
-			color = '#008000'; //green
+			color = '#60A917'; //green
 			okrProgress = 'onTrack';
 		}
 	}
@@ -186,6 +186,28 @@ export const toTree = (flat, type) => {
 		}
 
 		flat[parentIndex].children.push(node);
+	});
+
+	return result;
+};
+
+export const toAlignTree = (flat) => {
+	const result = [];
+	flat.forEach((node) => {
+		node.parentNode = true;
+		node._collapsed = false;
+
+		if (node.source !== 0) return result.push(node);
+
+		// Insert node as child of parent in flat array
+		const parentIndex = flat.findIndex((el) => el.source === node.goalObjectiveId);
+		if (flat[parentIndex]) {
+			if (!flat[parentIndex].children) {
+				return (flat[parentIndex].children = [node]);
+			}
+
+			flat[parentIndex].children.push(node);
+		}
 	});
 
 	return result;
@@ -260,16 +282,18 @@ export function find(array, name) {
 			return true;
 		}
 	});
-	console.log(result);
 	return result;
 }
 
-const nestedFind = (pred) => (xs) =>
-	xs.reduce(
-		(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x.children ? x.children : [])),
-		undefined
-	);
-
+const nestedFind = (pred) => (xs) => {
+	if (xs.children) {
+		return xs.children.reduce(
+			(res, x) => (res ? res : pred(x) ? x : nestedFind(pred)(x.parent ? x.parent : x._children ? x._children : [])),
+			undefined
+		);
+	}
+	return undefined;
+};
 export const findById = (id) => nestedFind(({ goalObjectiveId }) => goalObjectiveId === id);
 
 export const scaleBasedOnWindow = (elm, type) => {
@@ -302,4 +326,17 @@ export const isCurrentCycle = () => {
 export const isCurrentQuarterDate = () => {
 	const quarterEndDate = getLocalStorageItem('cycleEndDate');
 	return moment(new Date(quarterEndDate)).isSameOrBefore(new Date());
+};
+
+export const getCircularReplacer = () => {
+	const seen = new WeakSet();
+	return (key, value) => {
+		if (typeof value === 'object' && value !== null) {
+			if (seen.has(value)) {
+				return;
+			}
+			seen.add(value);
+		}
+		return value;
+	};
 };

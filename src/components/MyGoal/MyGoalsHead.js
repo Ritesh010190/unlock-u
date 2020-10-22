@@ -29,36 +29,36 @@ const OkrItemLists = (props) => {
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
 				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
-					<ListItem onClick={(e) => props.openDrawer(e, 'alignObjective')}>
+					<ListItem className='align-to-colleague' onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 						<ListItemAvatar>
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary="Align to a Colleague's Goal"
-							secondary={
-								<Fragment>
-									<Typography component='span' variant='body2' color='textPrimary'>
-										Align to a Colleague's Goal
-									</Typography>
-								</Fragment>
-							}
+							primary="Contribute To A Colleague's Goal"
+							// secondary={
+							// 	<Fragment>
+							// 		<Typography component='span' variant='body2' color='textPrimary'>
+							// 			Contribute To A Colleague's Goal
+							// 		</Typography>
+							// 	</Fragment>
+							// }
 						/>
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
-					<ListItem onClick={(e) => props.openDrawer(e, 'createObjective')}>
+					<ListItem className='set-new-goal' onClick={(e) => props.openDrawer(e, 'createObjective')}>
 						<ListItemAvatar>
 							<SetGoalIcon />
 						</ListItemAvatar>
 						<ListItemText
-							primary='Set a New Goal'
-							secondary={
-								<Fragment>
-									<Typography component='span' variant='body2' color='textPrimary'>
-										Set a New Goal
-									</Typography>
-								</Fragment>
-							}
+							primary='Create A New Goal'
+							// secondary={
+							// 	<Fragment>
+							// 		<Typography component='span' variant='body2' color='textPrimary'>
+							// 			Create A New Goal
+							// 		</Typography>
+							// 	</Fragment>
+							// }
 						/>
 					</ListItem>
 				)}
@@ -69,13 +69,13 @@ const OkrItemLists = (props) => {
 						</ListItemAvatar>
 						<ListItemText
 							primary='Import a Goal From Previous Cycle'
-							secondary={
-								<Fragment>
-									<Typography component='span' variant='body2' color='textPrimary'>
-										Import a Goal From Previous Cycle
-									</Typography>
-								</Fragment>
-							}
+							// secondary={
+							// 	<Fragment>
+							// 		<Typography component='span' variant='body2' color='textPrimary'>
+							// 			Import a Goal From Previous Cycle
+							// 		</Typography>
+							// 	</Fragment>
+							// }
 						/>
 					</ListItem>
 				)}
@@ -193,6 +193,7 @@ export default function MyGoalHead(props) {
 					!alignmentMap ? (
 						<MainHeaderView
 							{...props}
+							isDashboard={isDashboard}
 							currentUser={currentUser}
 							listOkrResult={listOkrResult}
 							clearAllFilter={props.clearAllFilter}
@@ -220,6 +221,7 @@ export default function MyGoalHead(props) {
 
 					<div className='global-head-action'>
 						{listOkrResult &&
+							!alignmentMap &&
 							listOkrResult.myGoalOkrResponses &&
 							listOkrResult.myGoalOkrResponses.length > 0 &&
 							!currentUser && (
@@ -272,31 +274,38 @@ export default function MyGoalHead(props) {
 				</div>
 			)}
 
-			<CommonAlign
-				fetchOkr={props.fetchOkr}
-				openDrawer={openDrawer}
-				handleDrawerClose={handleDrawerClose}
-				open={drawer.alignObjective}
-				{...props}
-				isAlign={true}
-			/>
-			<AddObjective
-				fetchOkr={props.fetchOkr}
-				handleDrawerClose={handleDrawerClose}
-				addKey={openKeyResult}
-				openDrawer={openDrawer}
-				objective={openKeyResult.objective}
-				open={drawer.createObjective}
-				{...props}
-			/>
-			<CommonAlign
-				fetchOkr={props.fetchOkr}
-				openDrawer={openDrawer}
-				handleDrawerClose={handleDrawerClose}
-				{...props}
-				open={drawer.importObjective}
-				isAlign={false}
-			/>
+			{drawer.alignObjective && (
+				<CommonAlign
+					fetchOkr={props.fetchOkr}
+					openDrawer={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					open={drawer.alignObjective}
+					{...props}
+					isAlign={true}
+				/>
+			)}
+			{drawer.createObjective && (
+				<AddObjective
+					fetchOkr={props.fetchOkr}
+					handleDrawerClose={handleDrawerClose}
+					addKey={openKeyResult}
+					openDrawer={openDrawer}
+					objective={openKeyResult.objective}
+					open={drawer.createObjective}
+					{...props}
+				/>
+			)}
+
+			{drawer.importObjective && (
+				<CommonAlign
+					fetchOkr={props.fetchOkr}
+					openDrawer={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					open={drawer.importObjective}
+					isAlign={false}
+					{...props}
+				/>
+			)}
 		</Fragment>
 	);
 }

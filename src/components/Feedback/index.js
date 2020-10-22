@@ -1,6 +1,16 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { Fragment, useState, useRef, useEffect } from 'react';
-import { Drawer, IconButton, Popper, Grow, Paper, ClickAwayListener, MenuList, MenuItem } from '@material-ui/core';
+import {
+	Drawer,
+	IconButton,
+	Popper,
+	Grow,
+	Paper,
+	ClickAwayListener,
+	MenuList,
+	MenuItem,
+	Icon,
+} from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/CommonSvg';
 import AskFeedback from '../Feedback/AskFeedback';
 import ViewFeedback from '../Feedback/ViewFeedback';
@@ -35,14 +45,27 @@ const FeedbackMenu = (props) => {
 
 	return (
 		<Fragment>
-			<IconButton
-				ref={anchorRef}
-				aria-controls={open ? 'menu-list-grow' : undefined}
-				aria-haspopup='true'
-				onClick={handleToggle}
-			>
-				<KebabIcon />
-			</IconButton>
+			{alignment ? (
+				<Icon
+					className='card-menu-icon'
+					ref={anchorRef}
+					aria-controls={open ? 'menu-list-grow' : undefined}
+					aria-haspopup='true'
+					onClick={handleToggle}
+				>
+					<KebabIcon />
+				</Icon>
+			) : (
+				<IconButton
+					className='card-menu-icon'
+					ref={anchorRef}
+					aria-controls={open ? 'menu-list-grow' : undefined}
+					aria-haspopup='true'
+					onClick={handleToggle}
+				>
+					<KebabIcon />
+				</IconButton>
+			)}
 			<Popper className='popper-menu-list' open={open} anchorEl={anchorRef.current} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
@@ -64,14 +87,16 @@ const FeedbackMenu = (props) => {
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 									!currentUser &&
-									!isLocked &&
+									!isLocked && 
+									!objective.isPrivate &&
 									type === 'kr' ? (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, objId)}>
 											Assign to
 										</MenuItem>
 									) : (
 										!currentUser &&
-										!isLocked && (
+										!isLocked && 
+										!objective.isPrivate && (
 											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, objId)}>
 												Assign to
 											</MenuItem>

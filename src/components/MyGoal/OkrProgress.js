@@ -1,9 +1,9 @@
 import React, { useState, Fragment } from 'react';
 import { Slider, Typography } from '@material-ui/core';
-import { getOkrProgressDetails, isCurrentQuarterDate } from '../../config/utils';
+import { getOkrProgressDetails, getTime } from '../../config/utils';
 
 export default function OkrProgress(props) {
-	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser } = props;
+	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser, isScoreLocked, okrKeyDetail } = props;
 
 	const [sliderValue, setSliderValue] = useState(props.value);
 	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
@@ -12,7 +12,6 @@ export default function OkrProgress(props) {
 	if (props.type === 'kr' && !id) {
 		goalKey = props.goalKeyId;
 	}
-
 	const handleSliderChange = (event, newValue, okr, id) => {
 		updateObjectiveSlider(okr, id, newValue, okrProgress);
 
@@ -51,6 +50,9 @@ export default function OkrProgress(props) {
 						disabled
 						style={{ color }}
 					/>
+					{ okr.goalProgressTime && (
+						<Typography variant="body2">Updated: {getTime(okr.goalProgressTime)}</Typography>
+					)}
 				</Fragment>
 			) : (
 				<Fragment>
@@ -64,11 +66,13 @@ export default function OkrProgress(props) {
 						marks={false}
 						step={10}
 						style={{ color }}
-						disabled={currentUser || isCurrentQuarterDate() ? true : false}
+						disabled={currentUser || Boolean(isScoreLocked) ? true : false}
 					/>
+					{ okrKeyDetail && okrKeyDetail.keyProgressTime && (
+						<Typography variant="body2">Updated: {getTime(okrKeyDetail.keyProgressTime)}</Typography>
+					)}
 				</Fragment>
 			)}
-			{/* <Typography variant="body2">{okrProgress}</Typography> */}
 		</div>
 	);
 }

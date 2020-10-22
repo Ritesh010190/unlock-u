@@ -12,7 +12,6 @@ $csspieheight: 64px;
 
 .my-progress {
 	.home-title {
-		font-weight: 300;
 		padding-bottom: 1.5em;
 	}
 }
@@ -154,7 +153,7 @@ $csspieheight: 64px;
 .notStarted {
 	.csspie:before,
 	.csspie:after {
-		background-color: $color2;
+		background-color: $backgroundColor9;
 	}
 }
 
@@ -234,18 +233,27 @@ $csspieheight: 64px;
 }
 
 .dashboard-my-goals {
-	.my-gaol-title {
+	.my-goal-title {
 		@include flex;
 		align-items: center;
 		padding-bottom: 1em;
 		.home-title {
 			margin-right: 0.5em;
 		}
-	}
-}
-.unlock-me-wrapper {
-	.okr-listing-head {
-		margin-right: 0;
-		margin-bottom:0.5em;
+		.go-to-link{
+			margin-right: 0.5em;
+			min-width: auto;
+			max-width: 32px;
+			width: 32px;
+			height: 32px;
+			background: $backgroundColor1;
+			@include border-radius(100%);
+			border: 1px solid $color2Light4;
+			@include flex;
+			align-items: center;
+			&:hover{
+				background: $color1Light1;
+			}
+		}
 	}
 }

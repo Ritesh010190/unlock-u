@@ -19,6 +19,7 @@ import {
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
+import {CalenderIcon} from '../../../config/svg/CommonSvg';
 import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
@@ -352,7 +353,7 @@ export default function CreateOrganization(props) {
 											)}
 										</FormControl>
 									)}
-									<div className='due-date'>
+									<div className='due-date calender-date'>
 										<FormLabel required>When does the current cycle start?</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
@@ -362,6 +363,7 @@ export default function CreateOrganization(props) {
 												format='MMMM d, yyyy'
 												id='start-date'
 												label='Start Date'
+												keyboardIcon={<CalenderIcon/>}
 												KeyboardButtonProps={{
 													'aria-label': 'change date',
 												}}
@@ -369,7 +371,7 @@ export default function CreateOrganization(props) {
 												value={orgData.cycleStartDate}
 												onChange={(e) => handleDateChange(e)}
 												inputProps={{ readOnly: true }}
-												disabled={createType === 'editOrg'}//&& currentItem && currentItem.parentId !== 0
+												disabled={createType === 'editOrg'} //&& currentItem && currentItem.parentId !== 0
 											/>
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (
@@ -431,7 +433,7 @@ export default function CreateOrganization(props) {
 											}
 											label='Private'
 										/>
-										<Typography variant='body2'>Select if you don't want this obj. to be visible to all.</Typography>
+										<Typography variant='body2'>Select if you don't want this objective to be visible to all.</Typography>
 									</FormControl>
 									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (

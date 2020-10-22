@@ -5,7 +5,6 @@ import {
 	IconButton,
 	Typography,
 	FormControl,
-	InputLabel,
 	Button,
 	Select,
 	MenuItem,
@@ -16,6 +15,7 @@ import {
 	Collapse,
 	Tooltip,
 	Box,
+	Icon,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../Common/GlobalSearch';
@@ -129,7 +129,8 @@ export const AlignObjective = (props) => {
 	}, [alignGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		if (selected && selected.length > 0) {
+		const dataToBeSave = findValues();
+		if (dataToBeSave && dataToBeSave.length > 0) {
 			setModalOpen(true);
 		} else {
 			resetData();
@@ -160,7 +161,7 @@ export const AlignObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{"Align to a Colleague's Goal"}</Typography>
+						<Typography variant='h4'>{"Contribute To A Colleague's Goal"}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -170,9 +171,9 @@ export const AlignObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'alignObjective'}>{"Align to a Colleague's Goal"}</MenuItem>
+							<MenuItem value={'alignObjective'}>{"Contribute To A Colleague's Goal"}</MenuItem>
 							{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From Previous Cycle'}</MenuItem>}
-							<MenuItem value={'createObjective'}>{'Set a New Goal'}</MenuItem>
+							<MenuItem value={'createObjective'}>{'Create A New Goal'}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
@@ -180,11 +181,20 @@ export const AlignObjective = (props) => {
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
+									<div className='align-colleague-label'>
+										<Typography>Whose goal(s) do you wish to align to?</Typography>
+										<Tooltip
+											title={
+												'Search the objectives of employees in your organization with whom you would like to align your OKRs.'
+											}
+										>
+											<Icon className='allign-tooltip'>
+												<TipsIcon />
+											</Icon>
+										</Tooltip>
+									</div>
 									<FormControl className='feedback-employee-search' variant='outlined'>
-										<InputLabel shrink for='ask-feedback-from' margin={10}>
-											Search Objectives <TipsIcon />
-										</InputLabel>
-										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} placeHolderText={'Search Contributor'} {...props} />
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (
@@ -339,7 +349,10 @@ export const AlignObjective = (props) => {
 													{'OOPS!'}
 												</Typography>
 												<Typography variant='h3'>{'No record found'}</Typography>
-												<Typography>It seems your colleague is yet to create his goals. <br/>Once it is created, you would be able to align to them.</Typography>
+												<Typography>
+													It seems your colleague is yet to create his goals. <br />
+													Once it is created, you would be able to align to them.
+												</Typography>
 												<img alt={'No Record Found'} src={noFound} />
 											</div>
 										</Fragment>

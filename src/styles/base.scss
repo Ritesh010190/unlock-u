@@ -2,7 +2,8 @@
 @import '../styles/reset.scss';
 
 $color1: #39a3fa;
-$color1Light1:#BBE7FF;
+$color1Light1: rgba(57,163,250,0.15);
+$color1Light2:#BBE7FF;
 
 $color2: #a1abb9;
 $color2Light1: rgba(161, 171, 185, 0.5);
@@ -16,14 +17,17 @@ $color5: #E3E6EA;
 $color6: #ff9e9e;
 $color7: #d049ff;
 $color8: #d0d5dc;
+$color9: #626262;
 $backgroundColor1: #ffffff;
 $backgroundColor2: #eef5ff;
 $backgroundColor3: #e1f1fe;
 $backgroundColor4: #ffe3e3;
 $backgroundColor5: #eeeeee;
-$backgroundColor6: #fa0000;
-$backgroundColor7: #ff9401;
+$backgroundColor6: #FF0000;
+$backgroundColor7: #FF9401;
 $backgroundColor8: #60a917;
+$backgroundColor9: #DAE0EA;
+$backgroundColor10: rgba(249,250,251,0.5);
 $fontFamily: 'Roboto', sans-serif;
 $fontWeight: normal;
 $fullWidth: 100%;
@@ -286,7 +290,7 @@ body {
 		line-height: 1.75em;
 		padding: 0 0.75em 0 1em;
 		color: $color1;
-		background: $color1Light1;
+		background: $color1Light2;
 		font-size: $textSize2;
 		font-weight: 500;
 		box-shadow: none;
@@ -418,18 +422,18 @@ body {
 		@include border-radius(100%);
 		border: 1px solid $color2Light4;
 		&:hover {
-			background: $backgroundColor1;
+			background: $color1Light1;
 		}
 	}
 	.add-btn2 {
 		min-width: auto;
 		width: 30px;
 		height: 30px;
-		background: $backgroundColor3;
+		background: $color1Light2;
 		@include border-radius(100%);
 		box-shadow: none;
 		&:hover {
-			background: $backgroundColor3;
+			background: $color1Light2;
 		}
 		svg {
 			width: 12px;
@@ -448,7 +452,6 @@ body {
 		}
 	}
 	.clear-filter-btn {
-		filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
 		color: $color1;
 		font-weight: 300;
 		font-size: 12px;
@@ -458,6 +461,10 @@ body {
 		height: 32px;
 		padding-left: 13px;
 		padding-right: 13px;
+		filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
+		&:hover{
+			background-color: $backgroundColor1;
+		}
 	}
 	.MuiAvatar-colorDefault {
 		background: $backgroundColor4;
@@ -501,12 +508,12 @@ body {
 			&.custom-snackbar-success {
 				background-color: #ddffeb;
 				background-image: url(../images/success-icon.svg);
-				color: #3dd37a;
+				color:$backgroundColor8;
 				.cancel-btn {
-					background: #c8f3da;
+					background:rgba(96,169,23,0.1);
 					svg {
 						path {
-							fill: #3dd37a;
+							fill: $backgroundColor8;
 						}
 					}
 				}
@@ -520,7 +527,20 @@ body {
 					background: rgba(249, 209, 200, 0.8);
 					svg {
 						path {
-							fill: #f56160;
+							fill: #FF0000;
+						}
+					}
+				}
+			}
+			&.custom-snackbar-info {
+				background-color: #E0F7FA;
+				background-image: url(../images/alert-info-icon.svg);
+				color: $color1;
+				.cancel-btn {
+					background: rgba(57,163,250,0.1);
+					svg {
+						path {
+							fill: $color1;
 						}
 					}
 				}
@@ -697,6 +717,7 @@ body {
 	justify-content: flex-end;
 	align-items: flex-start;
 	padding: 2.5em 3% 0;
+	margin-bottom: 2.2em;
 }
 .no-data-header {
 	@include flex;
@@ -922,14 +943,14 @@ body {
 			padding: 1em 0;
 		}
 		.okr-form-fields {
+			.align-colleague-label{
+				@include flex;
+				padding-bottom: .5em;
+				
+			}
 			.feedback-employee-search {
 				width: 100%;
 				padding-bottom: 3em;
-				svg {
-					path {
-						fill: #AF0CD9;
-					}
-				}
 			}
 			.MuiFormControl-root {
 				padding-bottom: 3em;
@@ -1024,12 +1045,18 @@ body {
 			}
 			.due-date {
 				.MuiFormControl-root {
-					margin-right: 4em;
+					margin-right: 5em;
 					&.end-date {
 						margin-right: 0;
 					}
 					input {
 						padding: 0.5em 0;
+					}
+				}
+				.MuiButtonBase-root{
+					svg{
+						width: 20px;
+						height:20px;
 					}
 				}
 			}
@@ -1303,7 +1330,7 @@ body {
 .scroll-drag-info {
 	position: fixed;
 	bottom: 2em;
-	right: 2em;
+	right: 4%;
 	z-index: 9;
 	text-align: right;
 	padding-right: 2.5em;
@@ -1353,7 +1380,7 @@ body {
 .fit-screen-action {
 	@include flex;
 	justify-content: flex-end;
-	padding: 0 3%;
+	margin-left: 0.75em;
 
 	button {
 		min-width: auto;
@@ -1366,6 +1393,9 @@ body {
 		display: flex;
 		align-items: center;
 		margin-left: 0.75em;
+		&:hover{
+			background: $color1Light1;
+		}
 	}
 }
 
@@ -1398,8 +1428,62 @@ body {
 	.download-btn {
 		margin-right: 0.75em;
 		margin-left: 0;
+		&:hover{
+			background: $color1Light1;
+		}
 	}
 	.search-btn {
 		margin-right: 0.75em;
+	}
+}
+.screenlock-message {
+    display: none;
+}
+@media only screen and (max-width: 1023px){
+	.screenlock-message {
+		position: fixed;
+		background: #fafafa;
+		width: 100%;
+		height: 100%;
+		top: 0;
+		left: 0;
+		z-index: 999999;
+		@include flex;
+		align-items: center;
+		justify-content: center;
+		padding: 5em;
+		flex-direction: column;
+		p{
+			font-weight: 500;
+			font-size: 1.75em;
+			padding-bottom: .5em;
+		}
+	}
+}
+
+@media (min-width: 1400px) {
+	.welcome-content {
+		margin-top: 140px;
+	}
+}
+.calender-date {
+	.MuiInputAdornment-positionEnd {
+		position: absolute;
+    	right: -1em;
+	}
+}
+
+.allign-tooltip{
+	width:15px!important;
+	height:15px!important;
+	padding:0;
+	font-size: 1em!important;
+	margin-left: 0.35em;
+	svg {
+		width: 100%;
+		height:100%;
+		path {
+			fill: #AF0CD9;
+		}
 	}
 }

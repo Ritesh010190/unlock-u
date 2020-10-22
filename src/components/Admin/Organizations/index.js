@@ -15,7 +15,7 @@ export default function Organizations(props) {
 	const [orgData, setOrgData] = useState([]);
 	const [organizationList, setOrganizationList] = useState([]);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-
+	const [searchClear, setSearchClear] = useState(false);
 	useEffect(() => {
 		showLoader(true);
 		props.getMasterData();
@@ -24,9 +24,11 @@ export default function Organizations(props) {
 
 	const [isSearch, setIsSearch] = useState(false);
 	const filterSearchValue = (text) => {
+		setSearchClear(false);
 		if (text === '') {
 			fetchOrganization();
 			setIsSearch(false);
+			setSearchClear(true);
 		} else {
 			const dataToSearch = listOrgResult ? listOrgResult : [];
 			const result = find(dataToSearch, text);
@@ -40,6 +42,7 @@ export default function Organizations(props) {
 	};
 
 	const fetchOrganization = (currentItem) => {
+		setSearchClear(false);
 		getOrgList()
 			.then((response) => {
 				if (response.status === 200) {
@@ -113,6 +116,7 @@ export default function Organizations(props) {
 					orgData={orgData}
 					isSearch={isSearch}
 					translate={translate}
+					searchClear={searchClear}
 					{...props}
 				/>
 			</div>

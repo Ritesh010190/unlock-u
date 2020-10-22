@@ -13,7 +13,9 @@ import {
 	dashboardMyGoalAPI,
 	checkAlignStatusAPI,
 	downloadPdfAPI,
-	fetchQuarterReportAPI, fetchStatusReportAPI, fetchProgressReportAPI
+	fetchQuarterReportAPI,
+	fetchStatusReportAPI,
+	fetchProgressReportAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -204,7 +206,8 @@ export const editMyGoals = (data) => {
 					dispatch(editGoalsFailed('failed'));
 				}
 			})
-			.catch(() => {
+			.catch((e) => {
+				console.log('error---->', e);
 				dispatch(editGoalsFailed('failed'));
 			});
 	};

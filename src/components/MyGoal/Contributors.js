@@ -7,12 +7,15 @@ import { Fragment } from 'react';
 import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function Contributors(props) {
-	const { type, contributors, okr } = props;
-	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const { type, contributors, okr, hideList } = props;
 	return (
 		<Fragment>
 			<div
-				className={contributors && contributors.length === 0 ? 'contributors-avatar-group no-contributors' : 'contributors-avatar-group'}
+				className={
+					contributors && contributors.length === 0
+						? 'contributors-avatar-group no-contributors'
+						: 'contributors-avatar-group'
+				}
 			>
 				{type === 'list' &&
 					okr && [
@@ -50,7 +53,7 @@ export default function Contributors(props) {
 						])}
 					</AvatarGroup>
 				)}
-				{okr && <ContributorsList okr={okr} contributors={okr && contributors ? contributors : []} />}
+				{okr && !hideList && <ContributorsList okr={okr} contributors={okr && contributors ? contributors : []} />}
 			</div>
 		</Fragment>
 	);

@@ -38,11 +38,11 @@ const OrganizationChart = (props) => {
 					)}
 					<CardContent>
 						{nodeData.headImage ? (
-							<div className="map-user-avatar">
+							<div className='map-user-avatar'>
 								<img alt={nodeData.organisationHead} src={nodeData.headImage ? nodeData.headImage : null} />
 							</div>
 						) : (
-							<div className="map-user-avatar">
+							<div className='map-user-avatar'>
 								<Typography>{getUserName({ fullName: nodeData.organisationHead })}</Typography>
 							</div>
 						)}
@@ -51,7 +51,7 @@ const OrganizationChart = (props) => {
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
 					<CardActions>
-						<div className="map-delete-icon" onClick={(e) => handleDeleteOrganization(e, nodeData)}>
+						<div className='map-delete-icon' onClick={(e) => handleDeleteOrganization(e, nodeData)}>
 							<DeleteIcon />
 						</div>
 					</CardActions>

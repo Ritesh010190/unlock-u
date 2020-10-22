@@ -96,7 +96,7 @@
                         min-width: 11em;
                         height: 40px;
                         margin-bottom: 1.25em;
-                        margin-top: 2em;
+                        margin-top: 1em;
 
                     }
                     &.domain-form {
@@ -131,12 +131,12 @@
                     }
                 }
                 .forget-pass {
-                    border-top: 1px solid rgba(161, 171, 185, 0.5);
                     padding: 0.9em;
-                    justify-content: space-between;
-                    font-size: $textSize2;
+                    justify-content: flex-end;
+                    font-size: 12px;
                     line-height: 1.125em;
-                    margin-bottom: 2.8em;
+                    display: flex;
+                    margin-top: 1em;
                     @include flex;
                     a {
                         color: $color1;

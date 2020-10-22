@@ -1,10 +1,9 @@
 @import '../styles/base.scss';
 
 .okr-listing-top {
-  padding: 0.5em 3%;
+  padding: 0.5em 0;
 }
 .okr-listing-head {
-  margin-right: 8px;
   .MuiTypography-body1 {
     font-size: $textSize1;
     display: inline-block;
@@ -83,7 +82,10 @@
 					width: 23%;
 					@include flex;
 					align-items: center;
-					justify-content: space-between;
+          justify-content: space-between;
+          .feedback-menu{
+            padding-right: 0.5em;
+          }
 				}
 				.okr-keys {
 					margin-top: 0.25em;
@@ -105,26 +107,30 @@
 				}
 			}
 		}
-		.okr-listing-content {
-			background-color: $backgroundColor1;
-			padding: 1.5em 0;
-			border-radius: 6px;
-			margin-bottom: 1em;
-			@include transition;
+		.okr-listing-content {			
+			padding: 0;			
+      margin-bottom: 1em;
 			cursor: pointer;
-			position: relative;
-			transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
-			transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-			z-index: 1;
-			&:hover {
-				box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
-				transform: scale(1.02);
-				z-index: 2;
-			}
 			&.okr-no-listing {
 				background-color: rgba(255, 255, 255, 0.3);
-			}
+      }
+      .okr-listing-inner{
+        padding:1.5em 0;
+        position: relative;
+        @include transition;
+        background-color: $backgroundColor1;
+        transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+        transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
+        transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
+        z-index: 1;
+        border-radius: 6px;
+        &:hover,
+        &.active-okr-list {
+            box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
+            transform: scale(1.02);
+            z-index: 2;
+        }
+      }
 			ul {
 				li {
 					&.okr-col1 {
@@ -152,7 +158,7 @@
 					left: 5em;
 					height: 100%;
 					width: 0.1em;
-					background: #e1f1fe;
+					background: $color1Light2;
 					border-radius: 0.25em;
 				}
 				ul {
@@ -170,7 +176,7 @@
 								width: 0.75em;
 								height: 0.75em;
 								@include border-radius(1em);
-								background: $backgroundColor3;
+								background: $color1Light2;
 							}
 						}
 					}
@@ -394,7 +400,9 @@
 }
 
 .newly-highlighted {
-  background-color: #fff5ef !important;
+  .okr-listing-inner{
+    background-color: #fff5ef !important;
+  }
 }
 .okr-filter {
   width: 260px;
