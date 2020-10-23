@@ -123,6 +123,29 @@ export default function ViewFeedback(props) {
 		event.stopPropagation();
 	};
 
+	const givenByDetail = (feedback) => {
+		return <ListItem alignItems='flex-start'>
+			<ListItemAvatar>
+				{feedback.imagePath ? (
+					<Avatar src={feedback.imagePath} />
+				) : (
+					<Avatar>{getUserName(feedback)}</Avatar>
+				)}
+			</ListItemAvatar>
+			<ListItemText
+				primary={`${feedback.firstName} ${feedback.lastName}`}
+				secondary={
+					<Fragment>
+						<Typography component='small' variant='body2'>
+							{getTime(feedback.createdOn)}
+						</Typography>
+						<Typography component='span'>{feedback.feedbackDetail}</Typography>
+					</Fragment>
+				}
+			/>
+		</ListItem>
+	}
+
 	return (
 		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
@@ -196,27 +219,34 @@ export default function ViewFeedback(props) {
 										}
 									>
 										<List className='comments-list'>
-											<ListItem alignItems='flex-start'>
-												<ListItemAvatar>
-													{feedback.imagePath ? (
-														<Avatar src={feedback.imagePath} />
-													) : (
-														<Avatar>{getUserName(feedback)}</Avatar>
-													)}
-												</ListItemAvatar>
-												<ListItemText
-													primary={`${feedback.firstName} ${feedback.lastName}`}
-													secondary={
-														<Fragment>
-															<Typography component='small' variant='body2'>
-																{getTime(feedback.createdOn)}
-															</Typography>
-															<Typography component='span'>{feedback.feedbackDetail}</Typography>
-														</Fragment>
-													}
-												/>
-											</ListItem>
+											{feedback.askByRequestRemark && (
+												<ListItem alignItems='flex-start'>
+													<ListItemAvatar>
+														{feedback.askByImagePath ? (
+															<Avatar src={feedback.askByImagePath} />
+														) : (
+															<Avatar>{getUserName({firstName: feedback.askByFirstName, lastName: feedback.askByLastName})}</Avatar>
+														)}
+													</ListItemAvatar>
+													<ListItemText
+														primary={`Requested By: ${feedback.askByFirstName} ${feedback.askByLastName}`}
+														secondary={
+															<Fragment>
+																<Typography component='small' variant='body2'>
+																	{getTime(feedback.askByCreatedOn)}
+																</Typography>
+																<Typography component='span'>{feedback.askByRequestRemark}</Typography>
+															</Fragment>
+														}
+													/>
+												</ListItem>
+											)}
+											
+											{ givenByDetail(feedback) }
+											
+											
 											<List className='comments-sub-list'>
+												
 												{feedback.feedbackComments.map((comment) => (
 													<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
 														<ListItemAvatar>
