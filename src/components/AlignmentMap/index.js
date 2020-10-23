@@ -49,7 +49,7 @@ export default function AlignmentMap(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-	const [transitionDuration, setTransitionDuration] = useState(750);
+	const [transitionDuration, setTransitionDuration] = useState(0);
 	const treeRef = useRef();
 
 	useEffect(() => {
