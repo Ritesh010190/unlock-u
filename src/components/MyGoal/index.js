@@ -406,7 +406,9 @@ export default function MyGoal(props) {
 		score: [],
 		type: [],
 	});
+	const [clearDashboardFilter, setClearDashboardFilter] = useState(false);
 	const filterList = (event, type, obj) => {
+		setClearDashboardFilter(true);
 		event.stopPropagation();
 		if (event.target.checked) {
 			if (type === 'score') {
@@ -619,9 +621,12 @@ export default function MyGoal(props) {
 						<Fragment>
 							<Dashboard
 								{...props}
+								setClearDashboardFilter={setClearDashboardFilter}
+								clearDashboardFilter={clearDashboardFilter}
 								listOkrResult={dashboardDetails}
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
+								clearAllFilter={clearAllFilter}
 							/>
 							<MainHeaderView
 								{...props}
@@ -631,7 +636,6 @@ export default function MyGoal(props) {
 								clearAllFilter={clearAllFilter}
 								uncheckFilterCondition={uncheckFilterCondition}
 								filterCondition={filterCondition}
-								filterList={filterList}
 								expandAllObjective={expandAllObjective}
 								expandAll={expandAll}
 							/>
@@ -732,6 +736,7 @@ export default function MyGoal(props) {
 														handleDeleteObjective={handleDeleteObjective}
 														openAddKeyResult={openAddKeyResult}
 														isLocked={props.listOkrResult.isLocked}
+														isAnyFeedback={okr.isAnyFeedback}
 													/>
 												</div>
 											</ListItem>
@@ -765,6 +770,7 @@ export default function MyGoal(props) {
 																type='kr'
 																id={item.goalKeyId}
 																okr={okr}
+																okrKeyDetail={item}
 																value={item.score}
 																updateObjectiveSlider={updateObjectiveSlider}
 																{...props}
@@ -779,6 +785,7 @@ export default function MyGoal(props) {
 																objId={item.goalKeyId}
 																objective={okr}
 																{...props}
+																isAnyFeedback={item.isAnyFeedback}
 																currentUser={currentUser}
 																userDetail={userDetail}
 																handleDeleteObjective={handleDeleteObjective}

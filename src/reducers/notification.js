@@ -5,6 +5,10 @@ const INITIAL_STATE = {
 	listNotificationSuccess: false,
 	listNotificationResult: [],
 	listNotificationError: '',
+	listNotificationForAdminPending: false,
+	listNotificationForAdminSuccess: false,
+	listNotificationForAdminResult: [],
+	listNotificationForAdminError: '',
 	readNotificationSuccess: false,
 	deleteNotificationSuccess: false,
 };
@@ -31,7 +35,26 @@ export default function notificationReducer(state = INITIAL_STATE, action) {
 				listNotificationSuccess: false,
 				listNotificationError: action.error,
 			};
-
+		case actionTypes.FETCH_NOTIFICATION_ADMIN_PENDING:
+			return {
+				...state,
+				listNotificationForAdminPending: true,
+				listNotificationForAdminSuccess: false,
+			};
+		case actionTypes.FETCH_NOTIFICATION_ADMIN_SUCCESS:
+			return {
+				...state,
+				listNotificationForAdminPending: false,
+				listNotificationForAdminSuccess: true,
+				listNotificationForAdminResult: action.payload.entity,
+			};
+		case actionTypes.FETCH_NOTIFICATION_ADMIN_FAILED:
+			return {
+				...state,
+				listNotificationForAdminPending: false,
+				listNotificationForAdminSuccess: false,
+				listNotificationForAdminError: action.error,
+			};
 		case actionTypes.READ_NOTIFICATION_PENDING:
 			return {
 				...state,

@@ -13,7 +13,6 @@ const FeedbackChart = (props) => {
 	}, [chartData]);
 
 	const getFeedbackReportDetails = async () => {
-		console.log(chartData, '===============');
 		if (chartData.status === 'fulfilled') {
 			const mostFeedbackReportData = chartData.value;
 
@@ -72,9 +71,7 @@ const FeedbackChart = (props) => {
 				cursor: 'pointer',
 				point: {
 					events: {
-						click: function () {
-							console.log('Category: ' + this.category + ', value: ' + this.y);
-						},
+						click: function () {},
 					},
 				},
 			},
