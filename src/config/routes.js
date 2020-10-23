@@ -105,7 +105,7 @@ export default function AppRoutes(props) {
 				<Route path='/' exact component={Dashboard} />
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
-				<PrivateRoute path='/alignment-map' exact component={AlignmentMap} />
+				<PrivateRoute path='/goal-map' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
 				<PrivateRoute path='/organization' exact component={Organization} />
 				<PrivateRoute path='/roles' exact component={Roles} />
