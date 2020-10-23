@@ -406,7 +406,9 @@ export default function MyGoal(props) {
 		score: [],
 		type: [],
 	});
+	const [clearDashboardFilter, setClearDashboardFilter] = useState(false);
 	const filterList = (event, type, obj) => {
+		setClearDashboardFilter(true);
 		event.stopPropagation();
 		if (event.target.checked) {
 			if (type === 'score') {
@@ -619,9 +621,12 @@ export default function MyGoal(props) {
 						<Fragment>
 							<Dashboard
 								{...props}
+								setClearDashboardFilter={setClearDashboardFilter}
+								clearDashboardFilter={clearDashboardFilter}
 								listOkrResult={dashboardDetails}
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
+								clearAllFilter={clearAllFilter}
 							/>
 							<MainHeaderView
 								{...props}
@@ -631,7 +636,6 @@ export default function MyGoal(props) {
 								clearAllFilter={clearAllFilter}
 								uncheckFilterCondition={uncheckFilterCondition}
 								filterCondition={filterCondition}
-								filterList={filterList}
 								expandAllObjective={expandAllObjective}
 								expandAll={expandAll}
 							/>
