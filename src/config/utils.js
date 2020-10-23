@@ -211,10 +211,16 @@ export const toAlignTree = (flat) => {
 	return result;
 };
 
-export const toAlignGoalTree = (flat) => {
+export const toAlignGoalTree = (flat, state) => {
 	const result = [];
 	flat.forEach((node) => {
 		node.type = 'okr';
+
+		if (state && state.objective && state.objective.goalObjectiveId === node.goalObjectiveId) {
+			node.highlight = true;
+			node['_collapsed'] = true;
+		}
+		//if (state && !state.objective) {
 		if (node.alignLevel < 0) {
 			node.hide = true;
 			node.parentItem = true;
@@ -224,16 +230,12 @@ export const toAlignGoalTree = (flat) => {
 		} else if (node.alignLevel > 0) {
 			node['_collapsed'] = true;
 		}
-
+		//}
 		if (node.importedId === 0) return result.push(node);
 
 		// Insert node as child of parent in flat array
 		const parentIndex = flat.findIndex((el) => el.goalObjectiveId === node.importedId);
 		if (flat[parentIndex]) {
-			if (flat[parentIndex].alignLevel >= 0) {
-				//	node['_collapsed'] = true;
-			}
-
 			if (!flat[parentIndex].children) {
 				return (flat[parentIndex].children = [node]);
 			}
