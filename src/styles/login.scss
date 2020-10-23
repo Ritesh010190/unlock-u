@@ -326,7 +326,9 @@
         }
 
         .img-inner-wrapper {
-            width: 30em;
+            img {
+                width: 30em;
+            }
         }
     }
 }

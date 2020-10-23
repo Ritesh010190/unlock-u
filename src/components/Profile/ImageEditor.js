@@ -164,7 +164,7 @@ export const ImageEditor = (props) => {
 						/>
 					</div>
 					<Box>
-						<IconButton size='small' className="deleteIcon" onClick={() => setModalOpen(true)}>
+						<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
 							<DeleteIcon />
 						</IconButton>
 					</Box>
@@ -197,7 +197,6 @@ export const ImageEditor = (props) => {
 							value={typeof sliderValue === 'number' ? sliderValue : 1}
 							onChange={handleSliderChange}
 							aria-labelledby='input-slider'
-							
 						/>
 					</Box>
 					<Box width={'100%'} p={2}>

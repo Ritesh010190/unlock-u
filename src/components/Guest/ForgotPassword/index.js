@@ -9,8 +9,11 @@ import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { SECRET_LOGIN } from '../../../config/app-url';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 export default function ForgotPassword(props) {
+	AOS.init();
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -64,13 +67,13 @@ export default function ForgotPassword(props) {
 		<Fragment>
 			<section className='sign-in-area'>
 				<div className='login-screen'>
-					<div className='inner'>
+					<div className='inner' data-aos='fade-in' data-aos-delay='50' data-aos-duration='2000'>
 						<div className='img-inner-wrapper'>
 							<img src={RecoverImg} className='img1' alt='' />
 						</div>
 					</div>
 					<div className='inner login-screen'>
-						<div className='login-inner-wrapper '>
+						<div className='login-inner-wrapper ' data-aos='fade-in' data-aos-delay='50' data-aos-duration='2500'>
 							<img src={Logo} className='logo' alt='' />
 							<Typography variant='h5'>Recover your password</Typography>
 							<Typography>

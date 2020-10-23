@@ -12,8 +12,11 @@ import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import Checkbox from '@material-ui/core/Checkbox';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 export default function Login(props) {
+	AOS.init();
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -122,13 +125,13 @@ export default function Login(props) {
 	return (
 		<section className='sign-in-area'>
 			<div className='login-screen'>
-				<div className='inner'>
+				<div className='inner' data-aos='fade-in'>
 					<div className='img-inner-wrapper'>
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>
 				<div className='inner login-screen left-login-panel'>
-					<div className='login-inner-wrapper'>
+					<div className='login-inner-wrapper ' data-aos='fade-in' data-aos-delay='50' data-aos-duration='1500'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>Welcome</Typography>
 						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
