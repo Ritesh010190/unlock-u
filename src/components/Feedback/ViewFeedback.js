@@ -123,6 +123,29 @@ export default function ViewFeedback(props) {
 		event.stopPropagation();
 	};
 
+	const givenByDetail = (feedback) => {
+		return <ListItem alignItems='flex-start'>
+			<ListItemAvatar>
+				{feedback.imagePath ? (
+					<Avatar src={feedback.imagePath} />
+				) : (
+					<Avatar>{getUserName(feedback)}</Avatar>
+				)}
+			</ListItemAvatar>
+			<ListItemText
+				primary={`${feedback.firstName} ${feedback.lastName}`}
+				secondary={
+					<Fragment>
+						<Typography component='small' variant='body2'>
+							{getTime(feedback.createdOn)}
+						</Typography>
+						<Typography component='span'>{feedback.feedbackDetail}</Typography>
+					</Fragment>
+				}
+			/>
+		</ListItem>
+	}
+
 	return (
 		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
@@ -218,27 +241,12 @@ export default function ViewFeedback(props) {
 													/>
 												</ListItem>
 											)}
-											<ListItem alignItems='flex-start'>
-												<ListItemAvatar>
-													{feedback.imagePath ? (
-														<Avatar src={feedback.imagePath} />
-													) : (
-														<Avatar>{getUserName(feedback)}</Avatar>
-													)}
-												</ListItemAvatar>
-												<ListItemText
-													primary={`${feedback.firstName} ${feedback.lastName}`}
-													secondary={
-														<Fragment>
-															<Typography component='small' variant='body2'>
-																{getTime(feedback.createdOn)}
-															</Typography>
-															<Typography component='span'>{feedback.feedbackDetail}</Typography>
-														</Fragment>
-													}
-												/>
-											</ListItem>
+											
+											{ givenByDetail(feedback) }
+											
+											
 											<List className='comments-sub-list'>
+												
 												{feedback.feedbackComments.map((comment) => (
 													<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
 														<ListItemAvatar>
