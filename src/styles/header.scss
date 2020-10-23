@@ -55,7 +55,6 @@ body {
 					&.disable-link{
 						a{
 							cursor: default;
-							pointer-events: none;
 							.MuiTypography-body1{
 								color: $color2;
 							}
@@ -96,6 +95,22 @@ body {
 					}
 					&:hover {
 						background: $color1Light1;
+					}
+					&.disable-link{
+						a{
+							cursor: default;
+							.MuiTypography-body1{
+								color: $color2;
+							}
+							svg{
+								path{
+									fill: $color2;
+								}
+							}
+						}
+						&:hover{
+							background-color: $color5;
+						}
 					}
 				}
 			}
