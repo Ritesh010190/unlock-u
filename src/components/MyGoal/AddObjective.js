@@ -21,12 +21,12 @@ import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import { AddIconSvg, CalenderIcon } from '../../config/svg/CommonSvg';
-import { TopArrowIcon, DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { TopArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd, getFullName, getCircularReplacer } from '../../config/utils';
+import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
@@ -70,7 +70,7 @@ export const AddObjective = (props) => {
 	const [isKeyResultAdded, setIsKeyResultAdded] = useState(false);
 	const [checkUpdate, setCheckUpdate] = useState(false);
 	const [checkOkrEndDate, setCheckOkrEndDate] = useState(true);
-
+	const [checkContributorRemove, setCheckContributorRemove] = useState(false);
 	const childRef = useRef();
 	useEffect(() => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
@@ -167,6 +167,7 @@ export const AddObjective = (props) => {
 		setShowKeyResult(() => false);
 		setGoal(() => staticData);
 		setIsUpdate(false);
+		setCheckContributorRemove(false);
 	};
 
 	const deleteJsonKey = (data) => {
@@ -371,7 +372,9 @@ export const AddObjective = (props) => {
 		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
 			setModalProps({ open: true, type: '', message: 'You have unsaved items. Are you sure you want cancel it?' });
 		} else {
-			handleDrawerClose('', addGoalsStatus);
+			const status = checkContributorRemove ? 'success' : addGoalsStatus;
+
+			handleDrawerClose('', status);
 		}
 	};
 
@@ -388,7 +391,9 @@ export const AddObjective = (props) => {
 		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
 			setCheckOkrEndDate(false);
 		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate') {
-			handleDrawerClose('', addGoalsStatus);
+			const status = checkContributorRemove ? 'success' : addGoalsStatus;
+
+			handleDrawerClose('', status);
 		}
 		setModalProps({ open: false, type: '', message: '' });
 	};
@@ -441,7 +446,7 @@ export const AddObjective = (props) => {
 			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
-				callUpdateList();
+				setCheckContributorRemove(true);
 				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
@@ -455,10 +460,6 @@ export const AddObjective = (props) => {
 		} else {
 			setShowKeyResult(!showKeyResult);
 		}
-	};
-
-	const callUpdateList = () => {
-		props.fetchOkr(false);
 	};
 
 	const checkForNewChanges = () => {
@@ -698,7 +699,7 @@ export const AddObjective = (props) => {
 												ref={childRef}
 												setIsKeyResultAdded={setIsKeyResultAdded}
 												setCheckUpdate={setCheckUpdate}
-												callUpdateList={callUpdateList}
+												setCheckContributorRemove={setCheckContributorRemove}
 											/>
 										</Fragment>
 									)}

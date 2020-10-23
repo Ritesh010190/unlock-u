@@ -148,7 +148,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		if (addKey.type !== 'addObjective') {
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
-				props.callUpdateList();
+				props.setCheckContributorRemove(true);
 				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else {
 				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
@@ -171,7 +171,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 						<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
 					</FormControl>
 				)}
-				<div className='due-date'>
+				<div className='due-date calender-date'>
 					<DatePicker
 						value={keyDetail.dueDate}
 						handleDateChange={handleDateChange}
@@ -211,7 +211,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 							/>
 						</FormControl>
 					)}
-					<div className='due-date'>
+					<div className='due-date calender-date'>
 						<DatePicker
 							value={goal.endDate}
 							handleDateChange={props.handleDateChange}

@@ -1,5 +1,4 @@
 import React, { Fragment } from 'react';
-import PropTypes from 'prop-types';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { Typography, Card, CardContent, CardActions, Button, CardHeader, Icon, Box, Tooltip } from '@material-ui/core';
@@ -33,7 +32,7 @@ const MyNode = ({
 
 	const handleKeyResultChange = (e, obj) => {
 		handleChange(e, obj, zoomFit);
-		setTimeout(() => zoomFit(0.65, 100, 80), 520);
+		setTimeout(() => zoomFit(0.65, 500, 80), 550);
 	};
 
 	if (!nodeData.rootNode && type !== 'kr') {
@@ -61,7 +60,9 @@ const MyNode = ({
 			<div
 				className={
 					nodeData._children && nodeData._children.length > 0 && nodeData._collapsed
-						? 'child-card oc-node'
+						? nodeData.highlight
+							? 'child-card oc-node highlight-node-default'
+							: 'child-card oc-node'
 						: nodeData.highlight
 						? 'oc-node highlight-node-default'
 						: 'oc-node'
@@ -194,20 +195,22 @@ const MyNode = ({
 									{...props}
 								/>
 							) : (
-								<OkrProgress
-									key={'pr_kr'}
-									type={type}
-									id={nodeData.goalKeyId}
-									goalKeyId={nodeData.goalKeyId}
-									okr={okr}
-									value={nodeData.score}
-									dueDate={nodeData.dueDate}
-									updateObjectiveSlider={updateObjectiveSlider}
-									listOkrStatusResult={props.listOkrStatusResult}
-									currentUser={currentUserObjective}
-									isScoreLocked={alignResult && alignResult.isScoreLocked}
-									{...props}
-								/>
+								type === 'kr' && (
+									<OkrProgress
+										key={'pr_kr'}
+										type={'okr'}
+										id={nodeData.goalKeyId}
+										goalKeyId={nodeData.goalKeyId}
+										okr={okr}
+										value={nodeData.score}
+										dueDate={nodeData.dueDate}
+										updateObjectiveSlider={updateObjectiveSlider}
+										listOkrStatusResult={props.listOkrStatusResult}
+										currentUser={currentUserObjective}
+										isScoreLocked={alignResult && alignResult.isScoreLocked}
+										{...props}
+									/>
+								)
 							)}
 						</div>
 					</CardContent>
