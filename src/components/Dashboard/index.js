@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
 import { Typography, Button } from '@material-ui/core';
 import { GoToButton } from '../../config/svg/Action';
 import { PieChart } from 'react-minimal-pie-chart';
@@ -10,14 +10,20 @@ import { removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 
 export default function Dashboard(props) {
-	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler, resetOkr, updateRoute } = props;
+	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler, resetOkr, updateRoute, clearAllFilter } = props;
 	const { okrStatusDetails } = listOkrStatusResult;
 	const [selected, setSelected] = React.useState(-1);
 	const [chartData, setChartData] = React.useState([]);
 	const [isClicked, setIsClicked] = React.useState(0);
 	const history = useHistory();
 
-	React.useEffect(() => {
+	useEffect(() => {
+		if (props.clearDashboardFilter) {
+			clearFilter();
+		}
+	}, [props.clearDashboardFilter]);
+
+	useEffect(() => {
 		if (listOkrResult) {
 			const details =
 				Boolean(okrStatusDetails) &&
@@ -36,15 +42,22 @@ export default function Dashboard(props) {
 		}
 	}, [listOkrResult, listOkrStatusResult]);
 
+
+
 	const clearFilter = () => {
 		setIsClicked(0);
 		setSelected(-1);
 		filterMyGoalsHandler({});
+		if (!props.clearDashboardFilter) {
+			clearAllFilter();
+		}
 	};
 	const progressListItemClick = (item) => {
 		setIsClicked(item.id);
 		setSelected(item.id - 1);
 		filterMyGoalsHandler(item);
+		clearAllFilter();
+		props.setClearDashboardFilter(false);
 	};
 
 	const renderProgressPoint = () => {
