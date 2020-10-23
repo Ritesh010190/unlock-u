@@ -485,7 +485,7 @@ export default function AlignmentMap(props) {
 				/>
 			)}
 
-			<div className='alignment-map-area' ref={treeRef}>
+			<div className='goal-map-area' ref={treeRef}>
 				{data && data.length > 0 ? (
 					<Fragment>
 						<AlignmentTree

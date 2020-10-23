@@ -1,6 +1,6 @@
 @import '../styles/base.scss';
 
-.alignment-map-wrapper {
+.goal-map-wrapper {
   .welcome-content {
     svg {
       margin-bottom: 2em;
@@ -15,7 +15,7 @@
   }
 }
 
-.alignment-map-area {
+.goal-map-area {
   .fit-screen-action {
     @include flex;
     justify-content: flex-end;
