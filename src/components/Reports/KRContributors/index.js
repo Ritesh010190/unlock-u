@@ -113,7 +113,7 @@ const KRContributors = (props) => {
 					{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 
 					{contributorList && contributorList.length > 0 && (
-						<List>
+						<List className="kr-contributors-list" id="custom-scroll">
 							{contributorList.map((item) => (
 								<ListItem key={item.id}>
 									<ListItemAvatar>

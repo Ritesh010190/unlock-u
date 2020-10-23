@@ -45,6 +45,7 @@ export const BulkUserUpload = (props) => {
 		const fSize = file.size;
 		const size = Math.round(fSize / 1024);
 		const fileType = file.type;
+		console.log('fileType', fileType)
 		const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
 		if (size >= 1024) {
 			enqueueSnackbar(`File size should below 1MB.`, { variant: 'error', autoHideDuration: 5000 });

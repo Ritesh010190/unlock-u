@@ -23,6 +23,29 @@ const BubbleChart = ({
 		}
 	}, [showSecondLevelContributors]);
 
+	const getMaxYAxis = () => {
+		if (data.length === 0) return 100;
+		const max = Math.max.apply(
+			Math,
+			data.map((i) => i.score)
+		);
+		return Math.round(max + 50 <= 100 ? 100 : max + 50);
+	};
+
+	const getMinYAxis = () => {
+		if (data.length === 0) return 0;
+		const min = Math.min.apply(
+			Math,
+			data.map((i) => i.score)
+		);
+		return Math.round(min - 53 >= 0 ? 0 : min - 53);
+	};
+
+	const bottomLineAxis = () => {
+		const min = getMinYAxis() === 0 ? -1 : getMinYAxis();
+		return [min, min + 3]; // start and end of bottom line
+	};
+
 	const baseChartOptions = {
 		chart: {
 			type: 'bubble',
@@ -75,8 +98,8 @@ const BubbleChart = ({
 		yAxis: {
 			startOnTick: false,
 			endOnTick: false,
-			max: 150,
-			min: -20,
+			max: getMaxYAxis(),
+			min: getMinYAxis(),
 			title: {
 				enabled: false,
 			},
@@ -85,7 +108,7 @@ const BubbleChart = ({
 			},
 			tickInterval: 10,
 			showLastLabel: false,
-			showFirsLabel: false,
+			showFirstLabel: false,
 			plotBands: [
 				{
 					color: {
@@ -104,8 +127,8 @@ const BubbleChart = ({
 							['100%', '#60A917'],
 						],
 					},
-					from: -20,
-					to: -16,
+					from: bottomLineAxis()[0],
+					to: bottomLineAxis()[1],
 				},
 			],
 		},
@@ -147,12 +170,13 @@ const BubbleChart = ({
 							},
 						]
 					),
+					clip: false,
 				},
 			],
 			plotOptions: {
 				bubble: {
 					minSize: '22%',
-					maxSize: '58%',
+					maxSize: '52%',
 					dataLabels: {
 						color: '#39a3fa',
 					},
@@ -251,6 +275,7 @@ const BubbleChart = ({
 							},
 						]
 					),
+					clip: false,
 				},
 			],
 			plotOptions: {

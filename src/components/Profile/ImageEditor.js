@@ -90,6 +90,7 @@ export const ImageEditor = (props) => {
 		formData.append('file', file, name);
 
 		const resp = await props.updateProfilePic(formData);
+		console.log('upload photo response =====>', resp);
 		if (resp.data.status === 200) {
 			setUploadingPic(false);
 			props.setFormDataUpdated(false);

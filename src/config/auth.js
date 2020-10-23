@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { getLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
-import { fetchNotification } from '../action/notification';
+import { fetchNotification,fetchNotificationForAdmin } from '../action/notification';
 
 axios.interceptors.request.use((req) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
@@ -11,7 +11,11 @@ axios.interceptors.request.use((req) => {
 		) {
 			setTimeout(() => {
 				const data = `employeeId=${userDetail.employeeId}`;
-				store.dispatch(fetchNotification(data))
+				if (getLocalStorageItem('LoginAs') === 'admin'){
+					store.dispatch(fetchNotificationForAdmin(data));
+				} else {
+					store.dispatch(fetchNotification(data));
+				}
 			}, 2000);
 		}
 		return req;
