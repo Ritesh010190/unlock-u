@@ -55,7 +55,7 @@ export default function DrawerList(props) {
 						</Link>
 					</Tooltip>
 				</MenuItem>
-				<MenuItem className='settings-link'>
+				<MenuItem className='settings-link' disabled>
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<SettingsIcon />
