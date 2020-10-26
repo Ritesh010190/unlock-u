@@ -48,7 +48,6 @@ const MyNode = ({
 			lastName: okr.lastName,
 		};
 	}
-	console.log(nodeData);
 	return (
 		<div
 			className={
