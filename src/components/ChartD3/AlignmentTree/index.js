@@ -201,6 +201,9 @@ class Tree extends React.Component {
 				midY = bounds.y + height / 2;
 			if (width === 0 || height === 0) return; // nothing to fit
 			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+			if (scale > 1) {
+				scale = 1;
+			}
 			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 100];
 
 			svg.transition().call(
