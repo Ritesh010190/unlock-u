@@ -711,8 +711,8 @@ export const AddObjective = (props) => {
 												ref={childRef}
 												setIsKeyResultAdded={setIsKeyResultAdded}
 												setCheckUpdate={setCheckUpdate}
-												setIsDeleteKr={setIsDeleteKr}
 												setCheckContributorRemove={setCheckContributorRemove}
+												setIsDeleteKr={setIsDeleteKr}
 											/>
 										</Fragment>
 									)}
