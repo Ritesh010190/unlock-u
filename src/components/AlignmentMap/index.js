@@ -48,7 +48,7 @@ export default function AlignmentMap(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-	const [transitionDuration, setTransitionDuration] = useState(0);
+	const [transitionDuration, setTransitionDuration] = useState(100);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -312,6 +312,7 @@ export default function AlignmentMap(props) {
 
 	const updatePrevData = (data) => {
 		prevData = clone([...data]);
+		setData(data);
 	};
 
 	const handleChange = (e, obj) => {
@@ -513,6 +514,7 @@ export default function AlignmentMap(props) {
 							currentUser={currentUser}
 							transitionDuration={transitionDuration}
 							updatePrevData={updatePrevData}
+							setTransitionDuration={setTransitionDuration}
 							{...props}
 						/>
 					</Fragment>
