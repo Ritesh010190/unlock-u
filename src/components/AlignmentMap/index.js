@@ -26,7 +26,6 @@ export default function AlignmentMap(props) {
 		askFeedbackStatus,
 		giveFeedbackStatus,
 		commentFeedbackStatus,
-		feedbackOneOnOneStatus,
 		resetOkr,
 		getOkrStatusList,
 		alignStatus,
@@ -49,7 +48,7 @@ export default function AlignmentMap(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-	const [transitionDuration, setTransitionDuration] = useState(750);
+	const [transitionDuration, setTransitionDuration] = useState(0);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -69,14 +68,6 @@ export default function AlignmentMap(props) {
 			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
-	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {

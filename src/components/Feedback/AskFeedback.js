@@ -47,8 +47,8 @@ export default function AskFeedback(props) {
 
 	const [formData, setFormData] = useState({
 		message:
-			(type === 'okr' || feedbackOnTypeId === 1) ? 
-				'Let me share my insights for your OKR, here is what I think '
+			type === 'okr' || feedbackOnTypeId === 1
+				? 'Let me share my insights for your OKR, here is what I think '
 				: 'Let me share my insights for your KR, here is what I think ',
 		submit: false,
 	});
@@ -58,8 +58,8 @@ export default function AskFeedback(props) {
 			setFormData({
 				...formData,
 				message:
-					(type === 'okr' || feedbackOnTypeId === 1) ? 
-						'I would really appreciate if you take a few minutes and share your constructive feedback about this OKR. Thanks in advance!'
+					type === 'okr' || feedbackOnTypeId === 1
+						? 'I would really appreciate if you take a few minutes and share your constructive feedback about this OKR. Thanks in advance!'
 						: 'I would really appreciate if you take a few minutes and share your constructive feedback about this KR. Thanks in advance!',
 			});
 		} else if (requestOneOnOne) {
@@ -243,7 +243,7 @@ export default function AskFeedback(props) {
 						</div>
 						<div className='okr-drawer-form-area okr-new-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
-								{(isAskFeedback || requestOneOnOne) ? (
+								{isAskFeedback || requestOneOnOne ? (
 									<Fragment>
 										<FormControl className='feedback-employee-search' variant='outlined'>
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
@@ -277,7 +277,7 @@ export default function AskFeedback(props) {
 									</Fragment>
 								) : (
 									<Fragment>
-										{ (objective.askByRequestRemark && objective.askByCreatedOn ) ? (
+										{objective.askByRequestRemark && objective.askByCreatedOn ? (
 											//=== if giving feedback when someone asked and redirected from notification
 											<div className={`feedback-comments active`}>
 												<div className={'comments-zoom-out '}>
@@ -342,7 +342,9 @@ export default function AskFeedback(props) {
 																	onChange={setMessageValue}
 																	error={formData.submit && formData.message.trim() === ''}
 																	helperText={
-																		formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''
+																		formData.submit && formData.message.trim() === ''
+																			? 'Please enter valid message'
+																			: ''
 																	}
 																/>
 															}
