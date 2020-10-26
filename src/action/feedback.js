@@ -6,6 +6,7 @@ import {
 	commentFeedbackAPI,
 	redirectFeedbackAPI,
 } from '../services/FeedbackService';
+import { useSnackbar } from 'notistack';
 import * as actionTypes from './actionTypes';
 
 export const fetchFeedback = (data) => {
@@ -87,19 +88,8 @@ const request1To1Failed = (error) => ({
 });
 
 export const requestOneToOneFeedback = (data) => {
-	return (dispatch) => {
-		dispatch(request1To1Pending());
-		return feedback1To1API(data)
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(request1To1Success(response.data));
-				} else {
-					dispatch(request1To1Failed('error'));
-				}
-			})
-			.catch((error) => {
-				dispatch(request1To1Failed(error));
-			});
+	return () => {
+		return feedback1To1API(data);
 	};
 };
 

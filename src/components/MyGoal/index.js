@@ -41,7 +41,6 @@ export default function MyGoal(props) {
 		askFeedbackStatus,
 		giveFeedbackStatus,
 		commentFeedbackStatus,
-		feedbackOneOnOneStatus,
 		isDashboard,
 	} = props;
 
@@ -69,14 +68,6 @@ export default function MyGoal(props) {
 			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
-	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {

@@ -26,7 +26,6 @@ export default function AlignmentMap(props) {
 		askFeedbackStatus,
 		giveFeedbackStatus,
 		commentFeedbackStatus,
-		feedbackOneOnOneStatus,
 		resetOkr,
 		getOkrStatusList,
 		alignStatus,
@@ -69,14 +68,6 @@ export default function AlignmentMap(props) {
 			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
-	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
