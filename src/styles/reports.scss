@@ -259,6 +259,8 @@
 		}
 		.MuiList-root {
 			padding-bottom: 0;
+			max-height: 150px;
+			overflow-y: auto;
 			.MuiListItem-root {
 				padding: 0.35em 0;
 			}

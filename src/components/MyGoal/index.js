@@ -41,7 +41,6 @@ export default function MyGoal(props) {
 		askFeedbackStatus,
 		giveFeedbackStatus,
 		commentFeedbackStatus,
-		feedbackOneOnOneStatus,
 		isDashboard,
 	} = props;
 
@@ -69,14 +68,6 @@ export default function MyGoal(props) {
 			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
-	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
@@ -274,8 +265,8 @@ export default function MyGoal(props) {
 			if (findKrLength === 1) {
 				message =
 					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
-				idToDelete = objective.goalObjectiveId;
-				type = 'okr';
+				//idToDelete = objective.goalObjectiveId;
+				//type = 'okr';
 			}
 		}
 		setModalProps({
@@ -406,7 +397,9 @@ export default function MyGoal(props) {
 		score: [],
 		type: [],
 	});
+	const [clearDashboardFilter, setClearDashboardFilter] = useState(false);
 	const filterList = (event, type, obj) => {
+		setClearDashboardFilter(true);
 		event.stopPropagation();
 		if (event.target.checked) {
 			if (type === 'score') {
@@ -430,9 +423,8 @@ export default function MyGoal(props) {
 			filterGoalList();
 		} else {
 			uncheckFilterCondition(type, obj);
+			filterGoalList();
 		}
-
-		filterGoalList();
 	};
 
 	const uncheckFilterCondition = (type, obj) => {
@@ -619,9 +611,12 @@ export default function MyGoal(props) {
 						<Fragment>
 							<Dashboard
 								{...props}
+								setClearDashboardFilter={setClearDashboardFilter}
+								clearDashboardFilter={clearDashboardFilter}
 								listOkrResult={dashboardDetails}
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
+								updateCheckedOption={updateCheckedOption}
 							/>
 							<MainHeaderView
 								{...props}
@@ -631,11 +626,10 @@ export default function MyGoal(props) {
 								clearAllFilter={clearAllFilter}
 								uncheckFilterCondition={uncheckFilterCondition}
 								filterCondition={filterCondition}
-								filterList={filterList}
 								expandAllObjective={expandAllObjective}
 								expandAll={expandAll}
 							/>
-							<div className="okr-listing-top">
+							<div className='okr-listing-top'>
 								<div className='okr-listing-head'>
 									<List component='ul'>
 										<ListItem className='okr-col1'>
@@ -732,6 +726,7 @@ export default function MyGoal(props) {
 														handleDeleteObjective={handleDeleteObjective}
 														openAddKeyResult={openAddKeyResult}
 														isLocked={props.listOkrResult.isLocked}
+														isAnyFeedback={okr.isAnyFeedback}
 													/>
 												</div>
 											</ListItem>
@@ -765,6 +760,7 @@ export default function MyGoal(props) {
 																type='kr'
 																id={item.goalKeyId}
 																okr={okr}
+																okrKeyDetail={item}
 																value={item.score}
 																updateObjectiveSlider={updateObjectiveSlider}
 																{...props}
@@ -779,6 +775,7 @@ export default function MyGoal(props) {
 																objId={item.goalKeyId}
 																objective={okr}
 																{...props}
+																isAnyFeedback={item.isAnyFeedback}
 																currentUser={currentUser}
 																userDetail={userDetail}
 																handleDeleteObjective={handleDeleteObjective}
