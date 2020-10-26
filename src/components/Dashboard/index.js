@@ -10,7 +10,7 @@ import { removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 
 export default function Dashboard(props) {
-	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler, resetOkr, updateRoute, clearAllFilter } = props;
+	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler, resetOkr, updateRoute, updateCheckedOption } = props;
 	const { okrStatusDetails } = listOkrStatusResult;
 	const [selected, setSelected] = React.useState(-1);
 	const [chartData, setChartData] = React.useState([]);
@@ -47,16 +47,17 @@ export default function Dashboard(props) {
 	const clearFilter = () => {
 		setIsClicked(0);
 		setSelected(-1);
-		filterMyGoalsHandler({});
 		if (!props.clearDashboardFilter) {
-			clearAllFilter();
+			filterMyGoalsHandler({});
 		}
 	};
 	const progressListItemClick = (item) => {
+		//==== reset my goal filter ====//
+			updateCheckedOption(false);
+		//==============================//
 		setIsClicked(item.id);
 		setSelected(item.id - 1);
 		filterMyGoalsHandler(item);
-		clearAllFilter();
 		props.setClearDashboardFilter(false);
 	};
 
