@@ -347,7 +347,6 @@ export default function AlignmentMap(props) {
 						item._children = item.children;
 					} else {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
-							console.log(item, '=======>else', item._children_okr);
 							item.showKr = false;
 							item._collapsed = true;
 							item.children = item._children_okr ? item._children_okr : [];
@@ -374,25 +373,29 @@ export default function AlignmentMap(props) {
 				setData([{ ...obj }]);
 			}
 		} else {
-			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 			obj.showKr = false;
 			obj.highlight = false;
+
 			const original = clone(prevData).map(function iter(item) {
 				if (item.goalObjectiveId === obj.goalObjectiveId) {
-					console.log(item);
+					item.showKr = false;
 					if (!obj.parentItem) {
-						item._collapsed = true;
+						item._collapsed = obj._collapsed;
 					}
-					item.children = item._children_okr ? item._children_okr : [];
+					item.children = [...obj._children_okr] ? [...obj._children_okr] : [];
 					item._children = item.children;
 				}
 
 				if (Array.isArray(item.children)) {
 					item.children.map(iter);
+				} else {
+					item._children && item._children.map(iter);
 				}
 				return item;
 			});
 			setData(original);
+			setChecked({ isOpen: false, nodeData: {}, id: 0 });
+
 			prevData = [];
 		}
 	};
