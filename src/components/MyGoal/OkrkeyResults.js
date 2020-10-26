@@ -55,7 +55,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 			setCheckUpdate(false);
 			const keyDetail = goal.myGoalsDetails.find((item) => item[keyToRemove] === key[keyToRemove]);
 			setKeyDetail(keyDetail);
-			props.updateKeyDetail('', '', keyToRemove, key, type);
+			//props.updateKeyDetail('', '', keyToRemove, key, type);
 		} else if (type === 2) {
 			setIsDeleteKr(true);
 			if (keyToRemove === 'goalKeyId') {

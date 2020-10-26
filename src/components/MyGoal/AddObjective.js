@@ -390,14 +390,12 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	useEffect(
-		(e) => {
+	useEffect((e) => {
 			if (!checkOkrEndDate) {
 				submitEditRequest(e);
 			}
-		},
-		[checkOkrEndDate]
-	);
+	},[checkOkrEndDate]);
+
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
 		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
@@ -687,7 +685,7 @@ export const AddObjective = (props) => {
 													/>
 												</FormControl>
 											)}
-											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
+											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} {...props}/>}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>

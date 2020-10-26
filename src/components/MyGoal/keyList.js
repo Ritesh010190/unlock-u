@@ -1,12 +1,12 @@
 import React, { Fragment, useState } from 'react';
-import { List, ListItem, ListItemText, Button, Collapse, Link, Box, Typography } from '@material-ui/core';
+import { List, ListItem, Button, Collapse, Link, Box, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { AddIconSvg, EditIcon, DeleteIcon } from '../../config/svg/CommonSvg';
 import Contributors from './Contributors';
-import { getMonthDate } from '../../config/utils';
+import { getMonthDate, createUUID } from '../../config/utils';
 
 export default function KeyList(props) {
-	const { goal, setShowKeyResult } = props;
+	const { goal, setShowKeyResult, addKey, updateKeyResult} = props;
 	const [checked, setChecked] = useState(false);
 	const handleChange = (e) => {
 		if (e) e.stopPropagation();
@@ -31,8 +31,21 @@ export default function KeyList(props) {
 					<Collapse in={checked}>
 						{goal.myGoalsDetails &&
 							goal.myGoalsDetails.map((item) => (
-								<ListItem key={`kr_list${item.goalKeyId}`}>
-									<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
+								<ListItem key={`${item.goalKeyId}_${createUUID()}`} className={item.highlight ? 'newly-highlighted' : ''}>
+									<Typography>{item.keyDescription}</Typography>
+									<Box display='flex' alignItems='center' mb={2}>
+										{getContributorAndDueDate(item)}
+										{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
+											<Fragment>
+												<Button className='delete-btn' onClick={() => updateKeyResult(item, 1)}>
+													<EditIcon />
+												</Button>
+												<Button className='edit-btn' onClick={() => updateKeyResult(item, 2)}>
+													<DeleteIcon />
+												</Button>
+											</Fragment>
+										)}
+									</Box>
 								</ListItem>
 							))}
 					</Collapse>
