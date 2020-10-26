@@ -204,6 +204,10 @@ class Tree extends React.Component {
 			if (scale > 1) {
 				scale = 1;
 			}
+
+			// if (scale < 0.5) {
+			// 	scale = 0.5;
+			// }
 			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 100];
 
 			svg.transition().call(
@@ -431,14 +435,14 @@ class Tree extends React.Component {
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
 						this.zoomFit(0.65, 750);
-						this.props.updatePrevData(this.state.data[0].children);
+						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 755);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 					setTimeout(() => {
 						this.zoomFit(0.95, 750);
-						this.props.updatePrevData(this.state.data[0].children);
+						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 755);
 				}
 			} else {
@@ -447,13 +451,13 @@ class Tree extends React.Component {
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
 						this.zoomFit(0.65, 750);
-						this.props.updatePrevData(this.state.data[0].children);
+						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 775);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 					setTimeout(() => this.zoomFit(0.95, 750), 775);
-					this.props.updatePrevData(this.state.data[0].children);
+					this.props.updatePrevData(this.state.data[0].children, targetNode);
 				}
 			}
 			// Lock node toggling while transition takes place
@@ -756,6 +760,7 @@ class Tree extends React.Component {
 										getObjectiveByObjectiveId={this.props.getObjectiveByObjectiveId}
 										resetFeedback={this.props.resetFeedback}
 										zoomFit={this.zoomFit}
+										setTransitionDuration={this.props.setTransitionDuration}
 									/>
 								))}
 							</g>

@@ -148,6 +148,7 @@ export default class Node extends React.Component {
 							resetFeedback={this.props.resetFeedback}
 							alignResult={this.props.alignResult}
 							zoomFit={this.props.zoomFit}
+							setTransitionDuration={this.props.setTransitionDuration}
 							{...nodeLabelComponent}
 						/>
 					) : (
