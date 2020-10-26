@@ -29,37 +29,19 @@ const OkrItemLists = (props) => {
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
 				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
-					<ListItem className="align-to-colleague" onClick={(e) => props.openDrawer(e, 'alignObjective')}>
+					<ListItem className='align-to-colleague' onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 						<ListItemAvatar>
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
-						<ListItemText
-							primary="Contribute To A Colleague's Goal"
-							// secondary={
-							// 	<Fragment>
-							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Contribute To A Colleague's Goal
-							// 		</Typography>
-							// 	</Fragment>
-							// }
-						/>
+						<ListItemText primary="Contribute To A Colleague's Goal" />
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
-					<ListItem className="set-new-goal" onClick={(e) => props.openDrawer(e, 'createObjective')}>
+					<ListItem className='set-new-goal' onClick={(e) => props.openDrawer(e, 'createObjective')}>
 						<ListItemAvatar>
 							<SetGoalIcon />
 						</ListItemAvatar>
-						<ListItemText
-							primary='Create A New Goal'
-							// secondary={
-							// 	<Fragment>
-							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Create A New Goal
-							// 		</Typography>
-							// 	</Fragment>
-							// }
-						/>
+						<ListItemText primary='Create A New Goal' />
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && IS_VISIBLE && (
@@ -67,16 +49,7 @@ const OkrItemLists = (props) => {
 						<ListItemAvatar>
 							<ImportFromObjectiveIcon />
 						</ListItemAvatar>
-						<ListItemText
-							primary='Import a Goal From Previous Cycle'
-							// secondary={
-							// 	<Fragment>
-							// 		<Typography component='span' variant='body2' color='textPrimary'>
-							// 			Import a Goal From Previous Cycle
-							// 		</Typography>
-							// 	</Fragment>
-							// }
-						/>
+						<ListItemText primary='Import a Goal From Previous Cycle' />
 					</ListItem>
 				)}
 			</List>
@@ -134,6 +107,9 @@ export default function MyGoalHead(props) {
 	};
 
 	const openDrawer = (e, type) => {
+		if (props.alignmentMap) {
+			props.setTransitionDuration(0);
+		}
 		closePopup();
 		props.updateStatus();
 
@@ -168,6 +144,9 @@ export default function MyGoalHead(props) {
 	};
 
 	const handleDrawerClose = (e, status) => {
+		if (props.alignmentMap) {
+			props.setTransitionDuration(750);
+		}
 		props.openAddKeyResult(e, false, '', '');
 
 		if (status === 'success') {
@@ -202,7 +181,18 @@ export default function MyGoalHead(props) {
 							filterList={props.filterList}
 						/>
 					) : alignmentMap ? (
-						<AlignmentHead alignResult={listOkrResult} />
+						<Fragment>
+							<AlignmentHead alignResult={listOkrResult} />
+							<div className='alignment-top-text'>
+								{currentUser ? (
+									<Typography variant='body1'>
+										See how {`${getFullName(currentUser)}`} is aligned with organization's objectives
+									</Typography>
+								) : (
+									<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+								)}
+							</div>
+						</Fragment>
 					) : (
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
 					)}

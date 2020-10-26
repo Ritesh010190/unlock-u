@@ -13,6 +13,7 @@ import {
 	Avatar,
 	Box,
 } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { getTime, getUserName } from '../../config/utils';
@@ -20,12 +21,15 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 
 export default function ViewFeedback(props) {
+	const { enqueueSnackbar } = useSnackbar();
+
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { objective, type, objId } = props;
 	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
 	const [checked, setChecked] = useState(false);
 	const [loader, setLoader] = useState(true);
 	const [showCommentForm, setShowCommentForm] = useState(false);
+	const [feedbackData, setFeedbackData] = useState([]);
 	const [feedbackDetailId, setFeedbackDetailId] = useState(
 		props.feedbackDetailId > 0 ? parseInt(props.feedbackDetailId) : 0
 	);
@@ -68,7 +72,27 @@ export default function ViewFeedback(props) {
 			feedbackDetailId: feedbackDetailId,
 			parentCommentId: 0,
 		};
-		props.commentFeedback(commentData);
+		props
+			.commentFeedback(commentData)
+			.then((response) => {
+				if (response && response.status === 200) {
+					setShowCommentForm(false);
+					resetFormData();
+					//=== fetch latest comment
+					let data = `${feedbackOnTypeId}/${typeOnId}`;
+					fetchFeedback(data);
+					enqueueSnackbar('Comment added successfully', {
+						variant: 'success',
+						autoHideDuration: 3000,
+					});
+				}
+			})
+			.catch((err) => {
+				enqueueSnackbar('Error while adding comment', {
+					variant: 'error',
+					autoHideDuration: 3000,
+				});
+			});
 	};
 
 	const handleChange = (e) => {
@@ -78,29 +102,23 @@ export default function ViewFeedback(props) {
 
 	useEffect(() => {
 		let data = `${feedbackOnTypeId}/${typeOnId}`;
-		props.fetchFeedback(data);
+		fetchFeedback(data);
 	}, []);
 
-	useEffect(() => {
-		if (props.commentFeedbackStatus === 'success' || props.commentFeedbackStatus === 'error') {
-			setLoader(false);
-
-			if (props.commentFeedbackStatus === 'success') {
-				props.setFormDataUpdated(false);
-				setShowCommentForm(false);
-				resetFormData();
-				//=== fetch latest comment
-				let data = `${feedbackOnTypeId}/${typeOnId}`;
-				props.fetchFeedback(data);
-			}
-		}
-	}, [props.commentFeedbackStatus]);
-
-	useEffect(() => {
-		if (props.fetchFeedbackSuccess) {
-			setLoader(false);
-		}
-	}, [props.fetchFeedbackSuccess]);
+	const fetchFeedback = (data) => {
+		props
+			.fetchFeedback(data)
+			.then((response) => {
+				if (response.status === 200 && response.data.entity) {
+					setLoader(false);
+					setFeedbackData(response.data.entity);
+				}
+			})
+			.catch((err) => {
+				setLoader(false);
+				console.error(err);
+			});
+	};
 
 	const handleAnimation = (e, fdId) => {
 		e.stopPropagation();
@@ -121,6 +139,27 @@ export default function ViewFeedback(props) {
 	const handleEvent = (event) => {
 		event.preventDefault();
 		event.stopPropagation();
+	};
+
+	const givenByDetail = (feedback) => {
+		return (
+			<ListItem alignItems='flex-start'>
+				<ListItemAvatar>
+					{feedback.imagePath ? <Avatar src={feedback.imagePath} /> : <Avatar>{getUserName(feedback)}</Avatar>}
+				</ListItemAvatar>
+				<ListItemText
+					primary={`${feedback.firstName} ${feedback.lastName}`}
+					secondary={
+						<Fragment>
+							<Typography component='small' variant='body2'>
+								{getTime(feedback.createdOn)}
+							</Typography>
+							<Typography component='span'>{feedback.feedbackDetail}</Typography>
+						</Fragment>
+					}
+				/>
+			</ListItem>
+		);
 	};
 
 	return (
@@ -164,8 +203,8 @@ export default function ViewFeedback(props) {
 						)}
 					</div>
 					<div className='feedback-comments-area view-feedback-area'>
-						{props.fetchFeedbackResult.feedbackResponses && props.fetchFeedbackResult.feedbackResponses.length > 0 ? (
-							props.fetchFeedbackResult.feedbackResponses.map((feedback) => (
+						{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
+							feedbackData.feedbackResponses.map((feedback) => (
 								<div
 									className={
 										feedbackDetailId === feedback.feedbackDetailId ? 'feedback-comments active' : 'feedback-comments'
@@ -196,26 +235,33 @@ export default function ViewFeedback(props) {
 										}
 									>
 										<List className='comments-list'>
-											<ListItem alignItems='flex-start'>
-												<ListItemAvatar>
-													{feedback.imagePath ? (
-														<Avatar src={feedback.imagePath} />
-													) : (
-														<Avatar>{getUserName(feedback)}</Avatar>
-													)}
-												</ListItemAvatar>
-												<ListItemText
-													primary={`${feedback.firstName} ${feedback.lastName}`}
-													secondary={
-														<Fragment>
-															<Typography component='small' variant='body2'>
-																{getTime(feedback.createdOn)}
-															</Typography>
-															<Typography component='span'>{feedback.feedbackDetail}</Typography>
-														</Fragment>
-													}
-												/>
-											</ListItem>
+											{feedback.askByRequestRemark && (
+												<ListItem alignItems='flex-start'>
+													<ListItemAvatar>
+														{feedback.askByImagePath ? (
+															<Avatar src={feedback.askByImagePath} />
+														) : (
+															<Avatar>
+																{getUserName({ firstName: feedback.askByFirstName, lastName: feedback.askByLastName })}
+															</Avatar>
+														)}
+													</ListItemAvatar>
+													<ListItemText
+														primary={`Requested By: ${feedback.askByFirstName} ${feedback.askByLastName}`}
+														secondary={
+															<Fragment>
+																<Typography component='small' variant='body2'>
+																	{getTime(feedback.askByCreatedOn)}
+																</Typography>
+																<Typography component='span'>{feedback.askByRequestRemark}</Typography>
+															</Fragment>
+														}
+													/>
+												</ListItem>
+											)}
+
+											{givenByDetail(feedback)}
+
 											<List className='comments-sub-list'>
 												{feedback.feedbackComments.map((comment) => (
 													<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>

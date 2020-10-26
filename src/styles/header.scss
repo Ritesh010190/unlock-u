@@ -8,7 +8,7 @@ body {
 
 		.MuiDrawer-paper {
 			top: $headerHeight;
-			width: 253px;
+			width: 280px;
 			height: calc(100vh - #{$headerHeight});
 			box-shadow: 1px 4px 12px rgba(174, 174, 174, 0.2);
 
@@ -52,6 +52,22 @@ body {
 							margin-right: 0.5em;
 						}
 					}
+					&.disable-link{
+						a{
+							cursor: default;
+							.MuiTypography-body1{
+								color: $color2;
+							}
+							svg{
+								path{
+									fill: $color2;
+								}
+							}
+						}
+						&:hover{
+							background-color: $color5;
+						}
+					}
 				}
 			}
 			.drawer-bottom-links {
@@ -79,6 +95,22 @@ body {
 					}
 					&:hover {
 						background: $color1Light1;
+					}
+					&.disable-link{
+						a{
+							cursor: default;
+							.MuiTypography-body1{
+								color: $color2;
+							}
+							svg{
+								path{
+									fill: $color2;
+								}
+							}
+						}
+						&:hover{
+							background-color: $color5;
+						}
 					}
 				}
 			}

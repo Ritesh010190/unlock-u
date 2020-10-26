@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { ALIGNMENT_MAP } from '../../config/app-url';
 import { isModulePermission, isPermission } from '../../config/utils';
 import '../../styles/feedback.scss';
+import { useSnackbar } from 'notistack';
 
 const FeedbackMenu = (props) => {
 	const [open, setOpen] = useState(false);
@@ -41,7 +42,7 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, objId, objective, isLocked, alignment } = props;
+	const { currentUser, userDetail, type, objId, objective, isLocked, alignment, isAnyFeedback } = props;
 
 	return (
 		<Fragment>
@@ -87,7 +88,7 @@ const FeedbackMenu = (props) => {
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 									!currentUser &&
-									!isLocked && 
+									!isLocked &&
 									!objective.isPrivate &&
 									type === 'kr' ? (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, objId)}>
@@ -95,7 +96,7 @@ const FeedbackMenu = (props) => {
 										</MenuItem>
 									) : (
 										!currentUser &&
-										!isLocked && 
+										!isLocked &&
 										!objective.isPrivate && (
 											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, objId)}>
 												Assign to
@@ -119,7 +120,7 @@ const FeedbackMenu = (props) => {
 										userDetail.employeeId !== currentUser.employeeId && (
 											<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
 										)}
-									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && (
+									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && Boolean(isAnyFeedback) && (
 										<MenuItem onClick={props.handleViewFeedback}>Read Feedback</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
@@ -152,6 +153,7 @@ const FeedbackMenu = (props) => {
 };
 
 export default function Feedback(props) {
+	const { enqueueSnackbar } = useSnackbar();
 	const [openAskFeedback, setOpenAskFeedback] = useState(false);
 	const [openGiveFeedback, setOpenGiveFeedback] = useState(false);
 	const [openRequestOneOnOne, setOpenRequestOneOnOne] = useState(false);
@@ -167,7 +169,6 @@ export default function Feedback(props) {
 		askFeedbackStatus,
 		giveFeedbackStatus,
 		handleDeleteObjective,
-		feedbackOneOnOneStatus,
 		objective,
 		isLocked,
 		feedbackRedirection,
@@ -180,12 +181,8 @@ export default function Feedback(props) {
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {
 			handleFeedbackClose();
-		} else if (feedbackOneOnOneStatus === 'success') {
-			if (feedbackDetail.type !== 1) {
-				handleFeedbackClose();
-			}
 		}
-	}, [giveFeedbackStatus, askFeedbackStatus, feedbackOneOnOneStatus]);
+	}, [giveFeedbackStatus, askFeedbackStatus]);
 
 	useEffect(() => {
 		if (showGiveFeedback && parseInt(showGiveFeedback) === 1) {
@@ -304,7 +301,30 @@ export default function Feedback(props) {
 					: 'Thank you for the feedback. Can I request you for a 1:1?',
 			};
 			setModalOpen(false);
-			props.requestOneToOneFeedback(data);
+			props
+				.requestOneToOneFeedback(data)
+				.then((response) => {
+					if (feedbackDetail.type !== 1) {
+						handleFeedbackClose();
+					}
+					if (response.status === 200) {
+						enqueueSnackbar('Request 1:1 has been raised successfully', {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					} else {
+						enqueueSnackbar('Error while raising Request 1:1', {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				})
+				.catch((error) => {
+					enqueueSnackbar('Error while raising Request 1:1', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				});
 		}
 		setModalOpen(false);
 	};

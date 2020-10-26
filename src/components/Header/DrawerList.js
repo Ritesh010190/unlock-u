@@ -31,7 +31,7 @@ export default function DrawerList(props) {
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
-				<MenuItem>
+				<MenuItem className="disable-link">
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<UnlockOkrIcon />
@@ -39,7 +39,7 @@ export default function DrawerList(props) {
 						</Link>
 					</Tooltip>
 				</MenuItem>
-				<MenuItem>
+				<MenuItem className="disable-link">
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<LearningIcon />
@@ -47,7 +47,7 @@ export default function DrawerList(props) {
 						</Link>
 					</Tooltip>
 				</MenuItem>
-				<MenuItem>
+				<MenuItem className="disable-link">
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<MarketPlaceIcon />
@@ -55,7 +55,7 @@ export default function DrawerList(props) {
 						</Link>
 					</Tooltip>
 				</MenuItem>
-				<MenuItem className='settings-link'>
+				<MenuItem className='settings-link disable-link'>
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<SettingsIcon />
@@ -73,7 +73,7 @@ export default function DrawerList(props) {
 						<Typography>Share your opinion</Typography>
 					</Link>
 				</MenuItem>
-				<MenuItem>
+				<MenuItem className="disable-link">
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<JourneyIcon />
@@ -81,7 +81,7 @@ export default function DrawerList(props) {
 						</Link>
 					</Tooltip>
 				</MenuItem>
-				<MenuItem>
+				<MenuItem className="disable-link">
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<HelpIcon />

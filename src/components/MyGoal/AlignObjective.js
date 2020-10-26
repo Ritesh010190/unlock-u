@@ -129,7 +129,8 @@ export const AlignObjective = (props) => {
 	}, [alignGoalsStatus]);
 
 	const handleDrawerConfirmation = () => {
-		if (selected && selected.length > 0) {
+		const dataToBeSave = findValues();
+		if (dataToBeSave && dataToBeSave.length > 0) {
 			setModalOpen(true);
 		} else {
 			resetData();
@@ -180,12 +181,20 @@ export const AlignObjective = (props) => {
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
-									<div className="align-colleague-label">
+									<div className='align-colleague-label'>
 										<Typography>Whose goal(s) do you wish to align to?</Typography>
-										<Tooltip title={'Navigate to the objectives of employees in your organization with whom you would like to align your OKRs.'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+										<Tooltip
+											title={
+												'Search the objectives of employees in your organization with whom you would like to align your OKRs.'
+											}
+										>
+											<Icon className='allign-tooltip'>
+												<TipsIcon />
+											</Icon>
+										</Tooltip>
 									</div>
 									<FormControl className='feedback-employee-search' variant='outlined'>
-										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} placeHolderText={'Search For Contributor'} {...props} />
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (
@@ -340,7 +349,10 @@ export const AlignObjective = (props) => {
 													{'OOPS!'}
 												</Typography>
 												<Typography variant='h3'>{'No record found'}</Typography>
-												<Typography>It seems your colleague is yet to create his goals. <br/>Once it is created, you would be able to align to them.</Typography>
+												<Typography>
+													It seems your colleague is yet to create his goals. <br />
+													Once it is created, you would be able to align to them.
+												</Typography>
 												<img alt={'No Record Found'} src={noFound} />
 											</div>
 										</Fragment>

@@ -1,6 +1,7 @@
 import * as actionTypes from './actionTypes';
 import {
 	fetchNotificationAPI,
+	fetchNotificationForAdminAPI,
 	readAlertsAPI,
 	deleteNotificationAPI,
 	readSingleNotificationAPI,
@@ -27,6 +28,31 @@ export const fetchNotification = (data) => {
 			})
 			.catch((error) => {
 				dispatch(fetchNotificationFailed(error));
+			});
+	};
+};
+
+
+const fetchNotificationForAdminPending = () => ({
+	type: actionTypes.FETCH_NOTIFICATION_ADMIN_PENDING,
+});
+const fetchNotificationForAdminCompleted = (payload) => ({
+	type: actionTypes.FETCH_NOTIFICATION_ADMIN_SUCCESS,
+	payload,
+});
+const fetchNotificationForAdminFailed = (error) => ({
+	type: actionTypes.FETCH_NOTIFICATION_ADMIN_FAILED,
+	error,
+});
+export const fetchNotificationForAdmin = (data) => {
+	return (dispatch) => {
+		dispatch(fetchNotificationForAdminPending());
+		return fetchNotificationForAdminAPI(data)
+			.then((response) => {
+				dispatch(fetchNotificationForAdminCompleted(response.data));
+			})
+			.catch((error) => {
+				dispatch(fetchNotificationForAdminFailed(error));
 			});
 	};
 };
