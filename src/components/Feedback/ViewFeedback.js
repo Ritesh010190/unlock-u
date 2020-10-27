@@ -203,6 +203,8 @@ export default function ViewFeedback(props) {
 						)}
 					</div>
 					<div className='feedback-comments-area view-feedback-area'>
+						{console.log('feedbackData.feedbackResponses', feedbackData.feedbackResponses)}
+						{console.log('props.fetchFeedbackSuccess', props.fetchFeedbackSuccess)}
 						{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
 							feedbackData.feedbackResponses.map((feedback) => (
 								<div
