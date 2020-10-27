@@ -41,7 +41,6 @@ export default function MyGoal(props) {
 		askFeedbackStatus,
 		giveFeedbackStatus,
 		commentFeedbackStatus,
-		feedbackOneOnOneStatus,
 		isDashboard,
 	} = props;
 
@@ -69,14 +68,6 @@ export default function MyGoal(props) {
 			} catch (err) {}
 		};
 	}, [askFeedbackStatus]);
-
-	useEffect(() => {
-		return () => {
-			try {
-				resetFeedback();
-			} catch (err) {}
-		};
-	}, [feedbackOneOnOneStatus]);
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
@@ -432,9 +423,8 @@ export default function MyGoal(props) {
 			filterGoalList();
 		} else {
 			uncheckFilterCondition(type, obj);
+			filterGoalList();
 		}
-
-		filterGoalList();
 	};
 
 	const uncheckFilterCondition = (type, obj) => {
@@ -626,7 +616,7 @@ export default function MyGoal(props) {
 								listOkrResult={dashboardDetails}
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
-								clearAllFilter={clearAllFilter}
+								updateCheckedOption={updateCheckedOption}
 							/>
 							<MainHeaderView
 								{...props}

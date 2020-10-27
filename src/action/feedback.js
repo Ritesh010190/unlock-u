@@ -6,32 +6,12 @@ import {
 	commentFeedbackAPI,
 	redirectFeedbackAPI,
 } from '../services/FeedbackService';
+import { useSnackbar } from 'notistack';
 import * as actionTypes from './actionTypes';
 
-const fetchFeedbackPending = () => ({
-	type: actionTypes.FETCH_FEEDBACK_PENDING,
-});
-
-const fetchFeedbackCompleted = (payload) => ({
-	type: actionTypes.FETCH_FEEDBACK_SUCCESS,
-	payload,
-});
-
-const fetchFeedbackFailed = (error) => ({
-	type: actionTypes.FETCH_FEEDBACK_FAILED,
-	error,
-});
-
 export const fetchFeedback = (data) => {
-	return (dispatch) => {
-		dispatch(fetchFeedbackPending());
-		return fetchFeedbackAPI(data)
-			.then((response) => {
-				dispatch(fetchFeedbackCompleted(response.data));
-			})
-			.catch((error) => {
-				dispatch(fetchFeedbackFailed(error));
-			});
+	return () => {
+		return fetchFeedbackAPI(data);
 	};
 };
 
@@ -108,50 +88,14 @@ const request1To1Failed = (error) => ({
 });
 
 export const requestOneToOneFeedback = (data) => {
-	return (dispatch) => {
-		dispatch(request1To1Pending());
-		return feedback1To1API(data)
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(request1To1Success(response.data));
-				} else {
-					dispatch(request1To1Failed('error'));
-				}
-			})
-			.catch((error) => {
-				dispatch(request1To1Failed(error));
-			});
+	return () => {
+		return feedback1To1API(data);
 	};
 };
 
-const commentFeedbackPending = () => ({
-	type: actionTypes.COMMENT_FEEDBACK_PENDING,
-});
-
-const commentFeedbackSuccess = (payload) => ({
-	type: actionTypes.COMMENT_FEEDBACK_SUCCESS,
-	payload,
-});
-
-const commentFeedbackFailed = (error) => ({
-	type: actionTypes.COMMENT_FEEDBACK_FAILED,
-	error,
-});
-
 export const commentFeedback = (data) => {
-	return (dispatch) => {
-		dispatch(commentFeedbackPending());
-		return commentFeedbackAPI(data)
-			.then((response) => {
-				if (response.status === 200) {
-					dispatch(commentFeedbackSuccess(response.data));
-				} else {
-					dispatch(commentFeedbackFailed('error'));
-				}
-			})
-			.catch((error) => {
-				dispatch(commentFeedbackFailed(error));
-			});
+	return () => {
+		return commentFeedbackAPI(data);
 	};
 };
 

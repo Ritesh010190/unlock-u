@@ -12,7 +12,7 @@ const OkrProgressChart = (props) => {
 
 	let userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
-	const { chartData, feedbackOneOnOneStatus, showLoader } = props;
+	const { chartData, showLoader } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [highestSeries, setHighestSeries] = useState([]);
 	const [lowestSeries, setLowestSeries] = useState([]);
@@ -24,14 +24,6 @@ const OkrProgressChart = (props) => {
 	useEffect(() => {
 		getReportDetails();
 	}, [chartData]);
-
-	useEffect(() => {
-		return () => {
-			try {
-				props.resetFeedback();
-			} catch (err) {}
-		};
-	}, [feedbackOneOnOneStatus]);
 
 	const [score, setScore] = useState({});
 
@@ -117,7 +109,27 @@ const OkrProgressChart = (props) => {
 					: 'Thank you for the feedback. Can I request you for a 1:1?',
 			};
 			setModalOpen(false);
-			props.requestOneToOneFeedback(data);
+			props
+				.requestOneToOneFeedback(data)
+				.then((response) => {
+					if (response.status === 200) {
+						enqueueSnackbar('Request 1:1 has been raised successfully', {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					} else {
+						enqueueSnackbar('Error while raising Request 1:1', {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				})
+				.catch((error) => {
+					enqueueSnackbar('Error while raising Request 1:1', {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				});
 		}
 		setModalOpen(false);
 	};
