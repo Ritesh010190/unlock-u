@@ -46,16 +46,23 @@ const AddKeyResult = forwardRef((props, ref) => {
 		},
 	}));
 
+	const [editKrId, setEditKrId] = useState(false);
 	const updateKeyResult = async (key, type) => {
 		setIsDeleteKr(false);
 		console.log(goal, key);
 		const keyToRemove = key.goalKeyId && key.goalKeyId > 0 ? 'goalKeyId' : 'keyId';
 		if (type === 1) {
+			
 			setIsKeyResultAdded(false);
 			setCheckUpdate(false);
 			const keyDetail = goal.myGoalsDetails.find((item) => item[keyToRemove] === key[keyToRemove]);
+			// console.log('keyToRemove', keyToRemove)
+			// console.log('key', key);
+			// console.log('key[keyToRemove]', key[keyToRemove])
+			// console.log('keyDetail===>',keyDetail)
 			setKeyDetail(keyDetail);
-			//props.updateKeyDetail('', '', keyToRemove, key, type);
+
+			props.updateKeyDetail('', '', keyToRemove, key, type);
 		} else if (type === 2) {
 			setIsDeleteKr(true);
 			if (keyToRemove === 'goalKeyId') {
