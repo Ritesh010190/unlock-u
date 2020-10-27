@@ -14,6 +14,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr } = props;
 	const [checked, setChecked] = useState(false);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
+
 	const handleDateChange = (date) => {
 		setErrorObj(() => ({ validKey: true, validDueDate: true }));
 		setKeyDetail({ ...keyDetail, dueDate: formatDate(date) });
@@ -52,16 +53,10 @@ const AddKeyResult = forwardRef((props, ref) => {
 		console.log(goal, key);
 		const keyToRemove = key.goalKeyId && key.goalKeyId > 0 ? 'goalKeyId' : 'keyId';
 		if (type === 1) {
-			
 			setIsKeyResultAdded(false);
 			setCheckUpdate(false);
 			const keyDetail = goal.myGoalsDetails.find((item) => item[keyToRemove] === key[keyToRemove]);
-			// console.log('keyToRemove', keyToRemove)
-			// console.log('key', key);
-			// console.log('key[keyToRemove]', key[keyToRemove])
-			// console.log('keyDetail===>',keyDetail)
 			setKeyDetail(keyDetail);
-
 			props.updateKeyDetail('', '', keyToRemove, key, type);
 		} else if (type === 2) {
 			setIsDeleteKr(true);
@@ -129,7 +124,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 	});
 
 	const onSelectedUser = async (selected) => {
-		// const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		const isExistInKey =
 			keyDetail.selectedUser && keyDetail.selectedUser.find((user) => user.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExistInKey) {
@@ -278,24 +272,32 @@ const AddKeyResult = forwardRef((props, ref) => {
 							{addKey.type !== 'editKey' &&
 								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails &&
-								goal.myGoalsDetails.map((item) => (
-									<ListItem key={`${item.keyId}_${createUUID()}`} className={item.highlight ? 'newly-highlighted' : ''}>
-										<Typography>{item.keyDescription}</Typography>
-										<Box display='flex' alignItems='center' mb={2}>
-											{getContributorAndDueDate(item)}
-											{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
-												<Fragment>
-													<Button className='delete-btn' onClick={() => updateKeyResult(item, 1)}>
-														<EditIcon />
-													</Button>
-													<Button className='edit-btn' onClick={() => updateKeyResult(item, 2)}>
-														<DeleteIcon />
-													</Button>
-												</Fragment>
-											)}
-										</Box>
-									</ListItem>
-								))}
+								goal.myGoalsDetails.map(
+									(item) =>
+										!item.isEdit && (
+											<ListItem
+												key={`${item.keyId}_${createUUID()}`}
+												className={item.highlight ? 'newly-highlighted' : ''}
+											>
+												<Typography>{item.keyDescription}</Typography>
+												<Box display='flex' alignItems='center' mb={2}>
+													{getContributorAndDueDate(item)}
+													{(addKey.type === 'addObjective' ||
+														addKey.type === 'addKey' ||
+														addKey.type === 'editOkr') && (
+														<Fragment>
+															<Button className='delete-btn' onClick={() => updateKeyResult(item, 1)}>
+																<EditIcon />
+															</Button>
+															<Button className='edit-btn' onClick={() => updateKeyResult(item, 2)}>
+																<DeleteIcon />
+															</Button>
+														</Fragment>
+													)}
+												</Box>
+											</ListItem>
+										)
+								)}
 						</Collapse>
 						{addKey.type === 'assignKr' && (
 							<Fragment>

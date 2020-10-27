@@ -6,7 +6,7 @@ import Contributors from './Contributors';
 import { getMonthDate, createUUID } from '../../config/utils';
 
 export default function KeyList(props) {
-	const { goal, setShowKeyResult, addKey, updateKeyResult} = props;
+	const { goal, setShowKeyResult, addKey, updateKeyResult } = props;
 	const [checked, setChecked] = useState(false);
 	const handleChange = (e) => {
 		if (e) e.stopPropagation();
@@ -31,7 +31,10 @@ export default function KeyList(props) {
 					<Collapse in={checked}>
 						{goal.myGoalsDetails &&
 							goal.myGoalsDetails.map((item) => (
-								<ListItem key={`${item.goalKeyId}_${createUUID()}`} className={item.highlight ? 'newly-highlighted' : ''}>
+								<ListItem
+									key={`${item.goalKeyId}_${createUUID()}`}
+									className={item.highlight ? 'newly-highlighted' : ''}
+								>
 									<Typography>{item.keyDescription}</Typography>
 									<Box display='flex' alignItems='center' mb={2}>
 										{getContributorAndDueDate(item)}

@@ -347,8 +347,13 @@ export const AddObjective = (props) => {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
 		} else if (deleteKr && type === 1) {
-			// const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
-			// setGoal({ ...goal, myGoalsDetails: updatedList });
+			const updatedList = goal.myGoalsDetails.map((item) => {
+				if (item[keyToRemove] === deleteKr[keyToRemove]) {
+					item.isEdit = true;
+				}
+				return item;
+			});
+			setGoal({ ...goal, myGoalsDetails: updatedList });
 		} else {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item.goalKeyId === addKey.id) {
@@ -392,11 +397,14 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	useEffect((e) => {
+	useEffect(
+		(e) => {
 			if (!checkOkrEndDate) {
 				submitEditRequest(e);
 			}
-	},[checkOkrEndDate]);
+		},
+		[checkOkrEndDate]
+	);
 
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
@@ -687,7 +695,9 @@ export const AddObjective = (props) => {
 													/>
 												</FormControl>
 											)}
-											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} {...props}/>}
+											{addKey.type === 'editOkr' && (
+												<KeyList goal={goal} setShowKeyResult={setShowKeyResult} {...props} />
+											)}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>
