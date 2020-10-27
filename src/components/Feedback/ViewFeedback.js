@@ -101,6 +101,7 @@ export default function ViewFeedback(props) {
 	};
 
 	useEffect(() => {
+		setLoader(true);
 		let data = `${feedbackOnTypeId}/${typeOnId}`;
 		fetchFeedback(data);
 	}, []);
@@ -362,7 +363,7 @@ export default function ViewFeedback(props) {
 									</div>
 								</div>
 							))
-						) : props.fetchFeedbackSuccess ? (
+						) : !loader ? (
 							<Typography>No Feedback Available</Typography>
 						) : (
 							<Typography></Typography>
