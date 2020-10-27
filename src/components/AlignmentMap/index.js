@@ -382,7 +382,7 @@ export default function AlignmentMap(props) {
 					if (!obj.parentItem) {
 						item._collapsed = obj._collapsed;
 					}
-					item.children = [...obj._children_okr] ? [...obj._children_okr] : [];
+					item.children = obj._children_okr ? [...obj._children_okr] : [];
 					item._children = item.children;
 				}
 
