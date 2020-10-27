@@ -194,7 +194,12 @@ export const AlignObjective = (props) => {
 										</Tooltip>
 									</div>
 									<FormControl className='feedback-employee-search' variant='outlined'>
-										<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} placeHolderText={'Search For Contributor'} {...props} />
+										<GlobalSearch
+											module={'feedback'}
+											onSelectedUser={onSelectedUser}
+											placeHolderText={'Search Colleague'}
+											{...props}
+										/>
 									</FormControl>
 									{goalList && goalList.length > 0 ? (
 										goalList.map((okr) => (

@@ -19,6 +19,7 @@ const MyNode = ({
 	checked,
 	updateObjectiveSlider,
 	zoomFit,
+	setTransitionDuration,
 	...props
 }) => {
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
@@ -48,7 +49,6 @@ const MyNode = ({
 			lastName: okr.lastName,
 		};
 	}
-	console.log(nodeData);
 	return (
 		<div
 			className={
@@ -88,6 +88,7 @@ const MyNode = ({
 										openAddKeyResult={openAddKeyResult}
 										alignment={true}
 										isAnyFeedback={nodeData.isAnyFeedback}
+										setTransitionDuration={setTransitionDuration}
 										{...props}
 									/>
 								</div>
