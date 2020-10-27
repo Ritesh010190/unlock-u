@@ -75,7 +75,7 @@ export const ImageEditor = (props) => {
 		setUploadingPic(true);
 		try {
 			if (avatarEditorRef && avatarEditorRef.current) {
-				const imageBase64 = avatarEditorRef.current.getImage().toDataURL();
+				const imageBase64 = avatarEditorRef.current.getImageScaledToCanvas().toDataURL();
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file);
 			}
@@ -165,7 +165,7 @@ export const ImageEditor = (props) => {
 						/>
 					</div>
 					<Box>
-						<IconButton size='small' className="deleteIcon" onClick={() => setModalOpen(true)}>
+						<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
 							<DeleteIcon />
 						</IconButton>
 					</Box>
@@ -181,7 +181,7 @@ export const ImageEditor = (props) => {
 							borderRadius={250}
 							scale={sliderValue}
 							rotate={straightenValue}
-							disableBoundaryChecks={true}
+							disableBoundaryChecks={false}
 							disableHiDPIScaling={true}
 							crossOrigin={''}
 							className='image-section'
@@ -198,7 +198,6 @@ export const ImageEditor = (props) => {
 							value={typeof sliderValue === 'number' ? sliderValue : 1}
 							onChange={handleSliderChange}
 							aria-labelledby='input-slider'
-							
 						/>
 					</Box>
 					<Box width={'100%'} p={2}>
