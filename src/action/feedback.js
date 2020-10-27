@@ -6,7 +6,6 @@ import {
 	commentFeedbackAPI,
 	redirectFeedbackAPI,
 } from '../services/FeedbackService';
-import { useSnackbar } from 'notistack';
 import * as actionTypes from './actionTypes';
 
 export const fetchFeedback = (data) => {
@@ -72,20 +71,6 @@ export const askFeedback = (data) => {
 			});
 	};
 };
-
-const request1To1Pending = () => ({
-	type: actionTypes.FEEDBACK_1_TO_1_PENDING,
-});
-
-const request1To1Success = (payload) => ({
-	type: actionTypes.FEEDBACK_1_TO_1_SUCCESS,
-	payload,
-});
-
-const request1To1Failed = (error) => ({
-	type: actionTypes.FEEDBACK_1_TO_1_FAILED,
-	error,
-});
 
 export const requestOneToOneFeedback = (data) => {
 	return () => {
