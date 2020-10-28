@@ -150,7 +150,7 @@ export default function AskFeedback(props) {
 				let feedTypeId = feedbackOnTypeId;
 				let feedbackOnId =
 					type === 'okr' || objective.feedbackOnTypeId === 1 ? objective.goalObjectiveId : getSelectedKR();
-				let raisedForId = currentUser ? userDetail.employeeId : 0;
+				let raisedForId = currentUser ? currentUser.employeeId : 0;
 
 				if (keyDetails) {
 					feedTypeId = objective.feedbackOnTypeId;
