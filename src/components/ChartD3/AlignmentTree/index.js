@@ -54,9 +54,9 @@ class Tree extends React.Component {
 	componentDidMount() {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
-		//setTimeout(() => {
-		//	this.zoomFit(0.65, 500, 80);
-		//}, 501);
+		setTimeout(() => {
+			this.zoomFit(0.65, 500, 80);
+		}, 101);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -68,7 +68,7 @@ class Tree extends React.Component {
 			this.props.zoom !== prevProps.zoom ||
 			this.props.transitionDuration !== prevProps.transitionDuration
 		) {
-			this.bindZoomListener(this.props);
+			this.zoomFit(0.65, 500, 80); //this.bindZoomListener(this.props);
 		}
 
 		if (typeof this.props.onUpdate === 'function') {
@@ -441,7 +441,7 @@ class Tree extends React.Component {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 					setTimeout(() => {
-						this.zoomFit(0.95, 750);
+						this.zoomFit(0.65, 750);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 755);
 				}
@@ -456,7 +456,7 @@ class Tree extends React.Component {
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
-					setTimeout(() => this.zoomFit(0.95, 750), 775);
+					setTimeout(() => this.zoomFit(0.65, 750), 775);
 					this.props.updatePrevData(this.state.data[0].children, targetNode);
 				}
 			}
@@ -465,7 +465,7 @@ class Tree extends React.Component {
 				this.handleOnClickCb(targetNode, evt)
 			);
 			// Await transitionDuration + 10 ms before unlocking node toggling again
-			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
+			setTimeout(() => this.setState({ isTransitioning: false }), 750 + 10);
 			this.internalState.targetNode = targetNode;
 		} else {
 			this.handleOnClickCb(targetNode, evt);

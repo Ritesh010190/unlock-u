@@ -98,6 +98,7 @@ export default function AlignmentMap(props) {
 	}, [addGoalsStatus]);
 
 	useEffect(() => {
+		prevData = [];
 		setData([]);
 		setOpenKeyResult({
 			open: false,
