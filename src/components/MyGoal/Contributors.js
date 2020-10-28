@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { Avatar } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { getUserName, createUUID } from '../../config/utils';
@@ -8,14 +8,28 @@ import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function Contributors(props) {
 	const { type, contributors, okr, hideList } = props;
+	const [anchorEl, setAnchorEl] = useState(null);
+
+  const handlePopoverOpen = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handlePopoverClose = () => {
+    setAnchorEl(null);
+  };
+  const open = Boolean(anchorEl);
 	return (
 		<Fragment>
 			<div
+				aria-owns={open ? 'mouse-over-popover' : undefined}
+				aria-haspopup="true"
 				className={
 					contributors && contributors.length === 0
 						? 'contributors-avatar-group no-contributors'
 						: 'contributors-avatar-group'
 				}
+				onMouseEnter={handlePopoverOpen}
+				onMouseLeave={handlePopoverClose}
 			>
 				{type === 'list' &&
 					okr && [

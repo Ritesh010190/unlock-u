@@ -1,10 +1,22 @@
 import React from 'react';
-import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText } from '@material-ui/core';
+import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText,Popover } from '@material-ui/core';
 import { getUserName, createUUID } from '../../config/utils';
+import { makeStyles } from '@material-ui/core/styles';
+
+const useStyles = makeStyles((theme) => ({
+	popover: {
+	  pointerEvents: 'none',
+	},
+	paper: {
+	  padding: theme.spacing(1),
+	},
+  }));
 
 const ContributorsList = (props) => {
-	const { okr, contributors } = props;
+	const { okr, contributors,anchorEl,handlePopoverClose,open} = props;
 	const { firstName, lastName, imagePath } = okr;
+	const classes = useStyles();
+
 
 	const renderContributors = contributors.map(
 		(item) =>
@@ -27,6 +39,25 @@ const ContributorsList = (props) => {
 	);
 
 	return (
+		<Popover
+        id="mouse-over-popover"
+        open={open}
+        anchorEl={anchorEl}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'left',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'left',
+        }}
+        onClose={handlePopoverClose}
+		disableRestoreFocus
+		className={classes.popover}
+        classes={{
+          paper: classes.paper,
+        }}
+      >
 		<div className='contributor-details'>
 			<div className='contributor-parent'>
 				<List>
@@ -49,6 +80,7 @@ const ContributorsList = (props) => {
 				</div>
 			)}
 		</div>
+		</Popover>
 	);
 };
 
