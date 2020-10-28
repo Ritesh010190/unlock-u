@@ -332,7 +332,7 @@ export const AddObjective = (props) => {
 
 	const addKeyDetail = (detail) => {
 		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
-		const updatedKeyDetail = [...goal.myGoalsDetails, detail];
+		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, isEdit: false }];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 		if (detail.highlight) {
 			setTimeout(() => {

@@ -19,7 +19,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		setErrorObj(() => ({ validKey: true, validDueDate: true }));
 		setKeyDetail({ ...keyDetail, dueDate: formatDate(date) });
 		setCheckUpdate(true);
-		if (addKey.type === 'editKey') {
+		if (addKey.type === 'editKey' || keyDetail.isEdit) {
 			props.updateKeyDetail(formatDate(date), 'dueDate');
 		}
 	};
@@ -47,7 +47,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 		},
 	}));
 
-	const [editKrId, setEditKrId] = useState(false);
 	const updateKeyResult = async (key, type) => {
 		setIsDeleteKr(false);
 		console.log(goal, key);
@@ -56,7 +55,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 			setIsKeyResultAdded(false);
 			setCheckUpdate(false);
 			const keyDetail = goal.myGoalsDetails.find((item) => item[keyToRemove] === key[keyToRemove]);
-			setKeyDetail(keyDetail);
+			setKeyDetail({ ...keyDetail, isEdit: true });
 			props.updateKeyDetail('', '', keyToRemove, key, type);
 		} else if (type === 2) {
 			setIsDeleteKr(true);
@@ -141,7 +140,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 					selectedUser: allUser,
 					contributors: allUserIds,
 				}));
-				if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
+				if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
 					props.updateKeyDetail(allUserIds, 'contributors');
 				}
 			} else {
@@ -158,7 +157,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		setKeyDetail({ ...keyDetail, keyId: createUUID(), keyDescription: value });
 		setCheckUpdate(true);
 		setIsDeleteKr(false);
-		if (addKey.type === 'editKey') {
+		if (addKey.type === 'editKey' || keyDetail.isEdit) {
 			props.updateKeyDetail(value, 'keyDescription');
 		}
 	};
@@ -169,7 +168,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 			.filter((item) => item.employeeId !== employeeId)
 			.map((item) => item.employeeId);
 		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
-		if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
+		if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
 			props.updateKeyDetail([...userIds], 'contributors', employeeId);
 		}
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}`;
