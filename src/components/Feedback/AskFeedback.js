@@ -48,8 +48,8 @@ export default function AskFeedback(props) {
 	const [formData, setFormData] = useState({
 		message:
 			type === 'okr' || feedbackOnTypeId === 1
-				? 'Let me share my insights for your OKR, here is what I think '
-				: 'Let me share my insights for your KR, here is what I think ',
+				? 'Let me share my insights for your OKR, here is what I think'
+				: 'Let me share my insights for your KR, here is what I think',
 		submit: false,
 	});
 
@@ -263,6 +263,7 @@ export default function AskFeedback(props) {
 												id='standard-multiline-static'
 												label='Message'
 												multiline
+												autoFocus
 												rows={4}
 												placeholder='Type your message here'
 												value={formData.message}
@@ -334,6 +335,7 @@ export default function AskFeedback(props) {
 																<TextField
 																	id='standard-multiline-static'
 																	label=''
+																	autoFocus
 																	multiline
 																	rows={4}
 																	placeholder='Type your message here'
@@ -359,6 +361,7 @@ export default function AskFeedback(props) {
 													id='standard-multiline-static'
 													label='Message'
 													multiline
+													autoFocus
 													rows={4}
 													placeholder='Type your message here'
 													value={formData.message}
