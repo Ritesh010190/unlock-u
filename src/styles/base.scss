@@ -1487,3 +1487,20 @@ body {
 		}
 	}
 }
+
+
+.unlock-me-wrapper {
+	overflow: unset;
+	.inner-wrapper {
+		overflow: unset;
+	}
+}
+
+.scrolled{
+	position: sticky;
+	top: 4em;
+	left: 0;
+	background-color: $backgroundColor2;
+	width: 100%;
+	z-index: 999;
+  }

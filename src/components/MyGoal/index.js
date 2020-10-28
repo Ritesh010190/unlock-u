@@ -33,6 +33,25 @@ import Dashboard from '../Dashboard';
 import MainHeaderView from './MainHeaderView';
 
 export default function MyGoal(props) {
+	const [scrolled, setScrolled] = React.useState(false);
+
+	const handleScroll = () => {
+		const offset = window.scrollY;
+		if (offset > 50) {
+			setScrolled(true);
+		} else {
+			setScrolled(false);
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll);
+	});
+
+	let x = ['navbar'];
+	if (scrolled) {
+		x.push('scrolled');
+	}
+
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		addGoalsStatus,
@@ -540,6 +559,7 @@ export default function MyGoal(props) {
 					</DialogContent>
 				</Dialog>
 			)}
+			<div className={x.join(" ")}>
 			<MyGoalHead
 				{...props}
 				isDeleteApiCalled={modalProps.isDeleteApiCalled}
@@ -555,7 +575,9 @@ export default function MyGoal(props) {
 				clearAllFilter={clearAllFilter}
 				isDashboard={isDashboard}
 				userDetail={userDetail}
+				
 			/>
+			</div>
 			{currentUser && (
 				<div className='top-heading-area'>
 					{/* <SearchView /> <Typography variant='h2'>
