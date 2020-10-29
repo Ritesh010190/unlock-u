@@ -15,7 +15,7 @@ import {
 import Profile from '../Profile';
 import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getUserName, isPermission } from '../../config/utils';
+import { getUserName, isPermission, isModulePermission } from '../../config/utils';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 
 export default function MyAccount(props) {
@@ -70,7 +70,7 @@ export default function MyAccount(props) {
 						<Paper className=''>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList id='menu-list-grow'>
-									{isPermission(3, 'People') && (
+									{isModulePermission(6, 'Profile', 'Edit Profile') && (
 										<MenuItem className='profile-btn' onClick={handleClose}>
 											<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
 												<ProfileIcon />

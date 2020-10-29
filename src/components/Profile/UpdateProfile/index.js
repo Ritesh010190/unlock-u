@@ -6,7 +6,7 @@ import { SkypeIcon } from '../../../config/svg/GlobalSvg';
 import { LinkedInIcon } from '../../../config/svg/GlobalSvg';
 import { Pencil } from '../../../config/svg/ProfileSvg';
 import Camera from '../../../images/camera.svg';
-import { getUserName } from '../../../config/utils';
+import { getUserName, isModulePermission } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
 import 'react-phone-number-input/style.css';
@@ -92,7 +92,7 @@ export default function UpdateProfile(props) {
 		if (value && value.length >= 15) {
 			return false;
 		} else {
-			setFormData({ ...formData, ['phoneNumber']: value });
+			setFormData({ ...formData, phoneNumber: value });
 		}
 		props.setFormDataUpdated(true);
 	};
@@ -170,10 +170,12 @@ export default function UpdateProfile(props) {
 					<Typography className='title' variant='h3'>
 						Contact Details
 					</Typography>
-					<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
-						<Pencil />
-						<span className='underlined-text'>Add/Edit Details</span>
-					</div>
+					{isModulePermission(6, 'Profile', 'Edit Profile') && (
+						<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
+							<Pencil />
+							<span className='underlined-text'>Add/Edit Details</span>
+						</div>
+					)}
 				</div>
 				<div className='users-fields'>
 					<div className='users-fields-col2'>
@@ -254,14 +256,16 @@ export default function UpdateProfile(props) {
 						onChange={(e) => handleChange(e, 'linkedInUrl')}
 					/>
 				</div>
-				<div className='okr-form-action'>
-					<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-						{'Save & Exit'}
-					</Button>
-					<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
-						{'Cancel'}
-					</Button>
-				</div>
+				{isModulePermission(6, 'Profile', 'Edit Profile') && (
+					<div className='okr-form-action'>
+						<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
+							{'Save & Exit'}
+						</Button>
+						<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
+							{'Cancel'}
+						</Button>
+					</div>
+				)}
 			</form>
 		</Fragment>
 	);

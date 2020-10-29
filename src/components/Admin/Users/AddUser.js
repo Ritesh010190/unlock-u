@@ -109,8 +109,41 @@ export const AddUser = (props) => {
 		data = deleteJsonKey(data);
 		if (checkValidation()) {
 			setLoader(true);
-			setCheckSaveType(type);
-			props.addUsers(data);
+			props
+				.addUsers(data)
+				.then((response) => {
+					if (response.data && response.data.status === 200) {
+						setLoader(false);
+
+						if (type === 2) {
+							handleDrawerClose('', 'success');
+						} else if (type === 1) {
+							//this for to show success message imediately
+							handleDrawerClose('', 'success', 1);
+						}
+						if (props.isOrganization) {
+							props.fetchOrganization();
+						}
+						resetData();
+					} else {
+						const responseAPI = addUsersError;
+						const keys = Object.keys(responseAPI);
+						let messages = keys.map((item) => responseAPI[item]);
+						if (messages === '') {
+							messages = 'Some error occured while adding user';
+						}
+						enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+					}
+				})
+				.catch(() => {
+					const responseAPI = addUsersError;
+					const keys = Object.keys(responseAPI);
+					let messages = keys.map((item) => responseAPI[item]);
+					if (messages === '') {
+						messages = 'Some error occured while adding user';
+					}
+					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+				});
 		}
 	};
 
@@ -121,26 +154,10 @@ export const AddUser = (props) => {
 
 	useEffect(() => {
 		if (addUsersStatus === 'success') {
-			setLoader(false);
-			if (checkSaveType === 2) {
-				handleDrawerClose('', addUsersStatus);
-			} else if (checkSaveType === 1) {
-				//this for to show success message imediately
-				handleDrawerClose('', addUsersStatus, 1);
-			}
-
-			if (addUsersStatus === 'success') {
-				resetData();
-			} else {
-				updateStatus();
-			}
 		} else if (addUsersStatus === 'error') {
 			setLoader(false);
 			//==== show server message ====//
-			const responseAPI = addUsersError;
-			const keys = Object.keys(responseAPI);
-			const messages = keys.map((item) => responseAPI[item]);
-			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+
 			updateStatus();
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -181,6 +198,7 @@ export const AddUser = (props) => {
 
 		return true;
 	};
+
 
 	return (
 		<Fragment>
@@ -275,7 +293,7 @@ export const AddUser = (props) => {
 												onChange={(e) => handleChange(e, 'emailId')}
 												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={
-													isFormSubmit && !isValidEmail(formData.emailId)
+													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
 														? 'Email Id is not valid'
 														: isFormSubmit && formData.emailId === ''
 														? 'Please enter Email Id'

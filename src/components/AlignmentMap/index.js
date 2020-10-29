@@ -48,7 +48,7 @@ export default function AlignmentMap(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
-	const [transitionDuration, setTransitionDuration] = useState(100);
+	const [transitionDuration, setTransitionDuration] = useState(10);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -350,6 +350,7 @@ export default function AlignmentMap(props) {
 						if (item.showKr || (item._children && item._children.findIndex((el) => el.goalKeyId) > -1)) {
 							item.showKr = false;
 							item._collapsed = true;
+							item.highlight = false;
 							item.children = item._children_okr ? item._children_okr : [];
 							item._children = item.children;
 						}
@@ -385,6 +386,14 @@ export default function AlignmentMap(props) {
 					}
 					item.children = obj._children_okr ? [...obj._children_okr] : [];
 					item._children = item.children;
+				} else {
+					if (item._children && item._children.findIndex((el) => el.goalKeyId) > -1) {
+						item.showKr = false;
+						item._collapsed = true;
+						item.highlight = false;
+						item.children = item._children_okr ? item._children_okr : [];
+						item._children = item.children;
+					}
 				}
 
 				if (Array.isArray(item.children)) {
@@ -394,6 +403,7 @@ export default function AlignmentMap(props) {
 				}
 				return item;
 			});
+			console.log(original);
 			setData(original);
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 
@@ -498,7 +508,7 @@ export default function AlignmentMap(props) {
 								shape: 'none',
 							}}
 							nodeSize={{ x: 300, y: 450 }}
-							separation={{ siblings: 1.1, nonSiblings: 1.2 }}
+							separation={{ siblings: 1.1, nonSiblings: 1.1 }}
 							styles={{
 								links: {
 									stroke: '#39A3FA',
