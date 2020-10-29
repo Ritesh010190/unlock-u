@@ -55,8 +55,8 @@ const AddKeyResult = forwardRef((props, ref) => {
 			setIsKeyResultAdded(false);
 			setCheckUpdate(false);
 			const keyDetail = goal.myGoalsDetails.find((item) => item[keyToRemove] === key[keyToRemove]);
-			setKeyDetail({ ...keyDetail, isEdit: true });
-			props.updateKeyDetail('', '', keyToRemove, key, type);
+			setKeyDetail({ ...keyDetail, isEdit: true, keyToRemove });
+			props.updateKeyDetail('', '', keyToRemove, key, type, true);
 		} else if (type === 2) {
 			setIsDeleteKr(true);
 			if (keyToRemove === 'goalKeyId') {
@@ -90,7 +90,11 @@ const AddKeyResult = forwardRef((props, ref) => {
 		} else if (!keyDetail.dueDate || keyDetail.dueDate === 'Invalid date') {
 			setErrorObj({ validKey: true, validDueDate: false });
 		} else {
-			await props.addKeyDetail({ ...keyDetail, highlight: true });
+			if (keyDetail.isEdit) {
+				await props.updateKeyDetail('', '', keyDetail.keyToRemove, keyDetail, 1, false);
+			} else {
+				await props.addKeyDetail({ ...keyDetail, highlight: true });
+			}
 			setIsKeyResultAdded(isKeyAdded);
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
 			setKeyDetail({
@@ -152,6 +156,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		}
 	};
 
+	/** on input value change */
 	const handleKeyChange = (e) => {
 		const value = e.target.value;
 		setKeyDetail({ ...keyDetail, keyId: createUUID(), keyDescription: value });

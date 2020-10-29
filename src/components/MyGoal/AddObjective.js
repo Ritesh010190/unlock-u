@@ -342,14 +342,14 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type) => {
+	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit) => {
 		if (deleteKr && type === 2) {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
 		} else if (deleteKr && type === 1) {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item[keyToRemove] === deleteKr[keyToRemove]) {
-					item.isEdit = true;
+					item.isEdit = isEdit;
 				}
 				return item;
 			});
