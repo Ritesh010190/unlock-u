@@ -8,6 +8,7 @@ import '../../styles/profile.scss';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { ImageEditor } from './ImageEditor';
+import { isModulePermission } from '../../config/utils';
 
 export default function Profile(props) {
 	const { open, setProfileOpen, userData } = props;
@@ -69,7 +70,7 @@ export default function Profile(props) {
 				</IconButton>
 
 				{loader && <LinearLoader />}
-				{isImageEditor ? (
+				{isImageEditor && isModulePermission(6, 'Profile', 'Edit Profile') ? (
 					<div className='okr-drawer-area'>
 						<ImageEditor
 							{...props}
@@ -92,9 +93,10 @@ export default function Profile(props) {
 								className='drawer-tabs'
 								centered
 							>
-								{PROFILE_TABS_LABELS.map((label) => (
-									<Tab key={label} label={label} />
-								))}
+								<Tab key={'UpdateProfile'} label={'Update Profile'} />
+								{isModulePermission(6, 'Profile', 'Edit Profile') && (
+									<Tab key={'ChangePassword'} label={'Change Password'} />
+								)}
 							</Tabs>
 						</div>
 						<div className='okr-drawer-content' id='custom-scroll'>
