@@ -351,7 +351,7 @@ export default function CreateChild(props) {
 										<GlobalSearch
 											onSelectedUser={onSelectedUser}
 											{...props}
-											module='feedback'
+											module='organization'
 											defaultValue={createType === 'editChild' ? orgData.leaderId : ''}
 										/>
 									</FormControl>

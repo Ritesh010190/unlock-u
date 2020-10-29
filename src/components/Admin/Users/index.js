@@ -276,7 +276,9 @@ export default function Users(props) {
 	const [checkedAll, setCheckedAll] = useState(false);
 	const [doNotUnlock, setDoNotUnlock] = useState(false);
 	const handleChecked = (e, user) => {
-		if (user.lockStatus === -1) { setDoNotUnlock(true); }
+		if (user.lockStatus === -1) {
+			setDoNotUnlock(true);
+		}
 
 		if (e.target.checked) {
 			setCheckedUser([

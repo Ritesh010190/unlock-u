@@ -308,6 +308,9 @@ class Tree extends React.Component {
 					midY = bounds.y + height / 2;
 				if (width === 0 || height === 0) return; // nothing to fit
 				var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+				if (scale > 1) {
+					scale = 1;
+				}
 				var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
 
 				svg.transition().call(
@@ -824,7 +827,7 @@ class Tree extends React.Component {
 					)
 				)}
 				<Fragment>
-					{(drawerProps.createType === 'addOrg' || -drawerProps.createType === 'addParent') && (
+					{(drawerProps.createType === 'addOrg' || drawerProps.createType === 'addParent') && (
 						<CreateOrganization
 							{...this.props}
 							{...drawerProps}
@@ -870,6 +873,7 @@ class Tree extends React.Component {
 							fetchDesignation={this.fetchDesignation}
 							showBulkUpload={false}
 							open={drawerProps.createType === 'addUser'}
+							isOrganization={true}
 							{...this.props}
 						/>
 					)}
@@ -916,7 +920,7 @@ Tree.defaultProps = {
 	orientation: 'horizontal',
 	translate: { x: 500, y: -370 },
 	pathFunc: 'diagonal',
-	transitionDuration: 700,
+	transitionDuration: 10,
 	depthFactor: undefined,
 	collapsible: true,
 	useCollapseData: false,
