@@ -255,10 +255,10 @@ export default function AlignmentMap(props) {
 					let message = 'okr';
 					if (modalProps.type === 'okr') {
 						message = 'Objective';
-						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail && userDetail.employeeId}`;
+						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail && userDetail.employeeId}&status=1`;
 					} else {
 						message = 'Key Result';
-						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail && userDetail.employeeId}`;
+						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail && userDetail.employeeId}&status=1`;
 					}
 					setModalProps({ open: false, message: '' });
 					const response = await props.deleteObjective(data);
