@@ -37,7 +37,7 @@ export default function MyGoal(props) {
 
 	const handleScroll = () => {
 		const offset = window.scrollY;
-		if (offset > 50) {
+		if (offset > 0) {
 			setScrolled(true);
 		} else {
 			setScrolled(false);
@@ -559,24 +559,23 @@ export default function MyGoal(props) {
 					</DialogContent>
 				</Dialog>
 			)}
-			<div className={x.join(" ")}>
-			<MyGoalHead
-				{...props}
-				isDeleteApiCalled={modalProps.isDeleteApiCalled}
-				expandAllObjective={expandAllObjective}
-				openKeyResult={openKeyResult}
-				openAddKeyResult={openAddKeyResult}
-				fetchOkr={fetchOkr}
-				expandAll={expandAll}
-				filterList={filterList}
-				sendUnlockRequest={sendUnlockRequest}
-				filterCondition={filterCondition}
-				uncheckFilterCondition={uncheckFilterCondition}
-				clearAllFilter={clearAllFilter}
-				isDashboard={isDashboard}
-				userDetail={userDetail}
-				
-			/>
+			<div className={x.join(' ')}>
+				<MyGoalHead
+					{...props}
+					isDeleteApiCalled={modalProps.isDeleteApiCalled}
+					expandAllObjective={expandAllObjective}
+					openKeyResult={openKeyResult}
+					openAddKeyResult={openAddKeyResult}
+					fetchOkr={fetchOkr}
+					expandAll={expandAll}
+					filterList={filterList}
+					sendUnlockRequest={sendUnlockRequest}
+					filterCondition={filterCondition}
+					uncheckFilterCondition={uncheckFilterCondition}
+					clearAllFilter={clearAllFilter}
+					isDashboard={isDashboard}
+					userDetail={userDetail}
+				/>
 			</div>
 			{currentUser && (
 				<div className='top-heading-area'>
