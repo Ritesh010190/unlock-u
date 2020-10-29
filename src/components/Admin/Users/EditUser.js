@@ -86,7 +86,8 @@ export const EditUser = (props) => {
 			formData.firstName === '' ||
 			formData.lastName === '' ||
 			formData.emailId === '' ||
-			!isValidEmail(formData.emailId)
+			!isValidEmail(formData.emailId) ||
+			formData.designation === ''
 		) {
 			return false;
 		}
@@ -274,7 +275,7 @@ export const EditUser = (props) => {
 												onChange={(e) => handleChange(e, 'emailId')}
 												error={isFormSubmit && formData.emailId === ''}
 												helperText={
-													isFormSubmit && !isValidEmail(formData.emailId)
+													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
 														? 'Email Id is not valid'
 														: isFormSubmit && formData.emailId === ''
 														? 'Please enter Email Id'
@@ -295,10 +296,14 @@ export const EditUser = (props) => {
 												options={designationList.map((option) => option)}
 												renderInput={(params) => (
 													<TextField
+														required
 														{...params}
 														label='Designation'
 														margin='normal'
 														onChange={(e) => handleChange(e, 'designation')}
+														value={formData.designation}
+														error={isFormSubmit && formData.designation === ''}
+														helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
 													/>
 												)}
 											/>
