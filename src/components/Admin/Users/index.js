@@ -347,7 +347,6 @@ export default function Users(props) {
 				return item.employeeId;
 			});
 			setIsApiCalled(true);
-
 			const response = await props.deleteUsers(deleteData);
 			if (response.data.status === 200) {
 				fetchUsers(searchTextArray, 1, pageSize);
@@ -467,10 +466,10 @@ export default function Users(props) {
 																	typeof checkedUser.find((item) => item.employeeId === user.employeeId) !== 'undefined'
 																}
 																value={user.employeeId}
-																disabled={isApiCalled}
 															/>
 														}
 														label=''
+														disabled={isApiCalled}
 													/>
 												</Tooltip>
 											) : (
