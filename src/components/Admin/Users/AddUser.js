@@ -199,7 +199,6 @@ export const AddUser = (props) => {
 		return true;
 	};
 
-
 	return (
 		<Fragment>
 			<Drawer
