@@ -199,6 +199,7 @@ export const AddUser = (props) => {
 		return true;
 	};
 
+
 	return (
 		<Fragment>
 			<Drawer
@@ -292,7 +293,7 @@ export const AddUser = (props) => {
 												onChange={(e) => handleChange(e, 'emailId')}
 												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={
-													isFormSubmit && !isValidEmail(formData.emailId)
+													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
 														? 'Email Id is not valid'
 														: isFormSubmit && formData.emailId === ''
 														? 'Please enter Email Id'

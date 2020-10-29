@@ -275,7 +275,7 @@ export const EditUser = (props) => {
 												onChange={(e) => handleChange(e, 'emailId')}
 												error={isFormSubmit && formData.emailId === ''}
 												helperText={
-													isFormSubmit && !isValidEmail(formData.emailId)
+													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
 														? 'Email Id is not valid'
 														: isFormSubmit && formData.emailId === ''
 														? 'Please enter Email Id'
