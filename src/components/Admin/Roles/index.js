@@ -14,10 +14,10 @@ export default function Organization(props) {
 
 	useEffect(() => {
 		fetchRoles();
+		props.getMasterData('');
 	}, [props.history.location]);
 
 	const fetchRoles = () => {
-		props.getMasterData('');
 		props.getRolesList('');
 	};
 
@@ -29,6 +29,7 @@ export default function Organization(props) {
 
 	const handleDrawerClose = (e, status, type = 0) => {
 		if (status === 'success') {
+			props.updateStatus();
 			if (drawer.editRole) {
 				enqueueSnackbar('Role Updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.createRole) {
@@ -37,7 +38,6 @@ export default function Organization(props) {
 				enqueueSnackbar('Role assigned successfully', { variant: 'success', autoHideDuration: 3000 });
 			}
 			fetchRoles();
-			props.updateStatus();
 		}
 
 		if (type !== 1) {
@@ -53,8 +53,10 @@ export default function Organization(props) {
 		let newStatus = !roleDetail.status;
 		const response = await props.changeRoleStatus(`roleId=${roleDetail.roleId}&isActive=${newStatus}`);
 		if (response.data.status === 200) {
-			enqueueSnackbar('Status Updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			fetchRoles();
+			setTimeout(() =>{
+				enqueueSnackbar('Status Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			}, 500);
 		}
 	};
 
@@ -63,8 +65,10 @@ export default function Organization(props) {
 			`roleId=${roleDetail.roleId}&permissionId=${roleDetail.permissionId}&isChecked=${checked}`
 		);
 		if (response.data.status === 200) {
-			enqueueSnackbar('Permission Updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			fetchRoles();
+			setTimeout(() =>{
+				enqueueSnackbar('Permission Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			}, 500);
 		}
 	};
 
