@@ -53,8 +53,10 @@ export default function Organization(props) {
 		let newStatus = !roleDetail.status;
 		const response = await props.changeRoleStatus(`roleId=${roleDetail.roleId}&isActive=${newStatus}`);
 		if (response.data.status === 200) {
-			enqueueSnackbar('Status Updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			fetchRoles();
+			setTimeout(() =>{
+				enqueueSnackbar('Status Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			}, 500);
 		}
 	};
 
@@ -63,8 +65,10 @@ export default function Organization(props) {
 			`roleId=${roleDetail.roleId}&permissionId=${roleDetail.permissionId}&isChecked=${checked}`
 		);
 		if (response.data.status === 200) {
-			enqueueSnackbar('Permission Updated successfully', { variant: 'success', autoHideDuration: 3000 });
 			fetchRoles();
+			setTimeout(() =>{
+				enqueueSnackbar('Permission Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			}, 500);
 		}
 	};
 
