@@ -1,12 +1,11 @@
 import React, { Fragment } from 'react';
 import { Card, CardHeader, Avatar, IconButton, CardContent, Typography, Menu, MenuItem } from '@material-ui/core';
 import { KebabIcon } from '../../../config/svg/CommonSvg';
-import { getUserName, getFullName } from '../../../config/utils';
+import { getUserName, getFullName, isModulePermission } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../../config/app-url';
-import { setLocalStorageItem, getLocalStorageItem } from '../../../services/StorageService';
+import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
-import AlertDialog from '../../Common/Dialog';
 
 const OkrProgressView = (props) => {
 	const { contributorDetails, handleMenuClickHandler, isProgress, handlePeopleRequestOneOnOne } = props;
@@ -77,9 +76,13 @@ const OkrProgressView = (props) => {
 								<KebabIcon />
 							</IconButton>
 							<Menu id='menu-list-grow' anchorEl={anchorEl} keepMounted open={open} onClose={handleClose}>
-								<MenuItem onClick={(e) => handleMenuClick(e, 1)}>View Goals Map</MenuItem>
+								{isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
+									<MenuItem onClick={(e) => handleMenuClick(e, 1)}>View Goals Map</MenuItem>
+								)}
 								<MenuItem onClick={(e) => handleMenuClick(e, 2)}>View Profile</MenuItem>
-								<MenuItem onClick={(e) => handleMenuClick(e, 3)}>Request 1:1</MenuItem>
+								{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && (
+									<MenuItem onClick={(e) => handleMenuClick(e, 3)}>Request 1:1</MenuItem>
+								)}
 							</Menu>
 						</Fragment>
 					}
