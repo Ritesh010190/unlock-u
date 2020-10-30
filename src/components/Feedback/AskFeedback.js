@@ -388,9 +388,6 @@ export default function AskFeedback(props) {
 									<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
 										Cancel
 									</Button>
-									{/** <Button className='request-btn btn4' color='primary'>
-								Request 1:1
-							</Button> **/}
 								</div>
 							</form>
 						</div>
