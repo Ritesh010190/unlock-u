@@ -190,7 +190,7 @@ export default function AskFeedback(props) {
 	const callbackRef = useCallback(inputElement => {
 		setTimeout(()=> {
 			if (inputElement) {
-				inputElement.focus();
+				//inputElement.focus();
 		  	}
 		}, 2000)
 	}, []);
