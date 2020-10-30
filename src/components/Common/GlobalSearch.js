@@ -8,6 +8,7 @@ import noRecordFound from '../../images/search-placeholder.svg';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
+import { isModulePermission } from '../../config/utils';
 
 const GlobalSearch = (props) => {
 	const { module, defaultValue, getUserById, defaultFocus, placeHolderText } = props;
@@ -47,7 +48,7 @@ const GlobalSearch = (props) => {
 		if (defaultFocus) {
 			ref.current.focus();
 		}
-	}, [defaultFocus])
+	}, [defaultFocus]);
 
 	useEffect(() => {
 		if (ref.current && ref.current.getInput().value !== '') {
@@ -184,7 +185,11 @@ const GlobalSearch = (props) => {
 
 	const handleClickAway = (e) => {
 		try {
-			if ((props.module !== 'feedback' && props.module !== 'organization') || props.module === 'myGoal' || initial.selected.length === 0) {
+			if (
+				(props.module !== 'feedback' && props.module !== 'organization') ||
+				props.module === 'myGoal' ||
+				initial.selected.length === 0
+			) {
 				ref.current.blur();
 				ref.current.clear();
 				setInitial({
@@ -199,7 +204,7 @@ const GlobalSearch = (props) => {
 	};
 
 	const changeRoute = (e, type, option) => {
-		if(module !== 'global') {
+		if (module !== 'global') {
 			return false;
 		}
 		e.preventDefault();
@@ -245,7 +250,7 @@ const GlobalSearch = (props) => {
 					onChange={_handleOnChange}
 					onSearch={_handleSearch}
 					onInputChange={_handleInputChange}
-					placeholder={ placeHolderText ? placeHolderText : 'Search People'}
+					placeholder={placeHolderText ? placeHolderText : 'Search People'}
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
@@ -268,13 +273,14 @@ const GlobalSearch = (props) => {
 												{option.designation}
 											</Typography>
 										</div>
-										
+
 										{module === 'global' && (
 											<div className='search-action'>
-												{' '}
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
-													{'Goals Map'}
-												</Button>{' '}
+												{isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
+													<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
+														{'Goals Map'}
+													</Button>
+												)}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
 													{'Goals'}
 												</Button>

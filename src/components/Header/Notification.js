@@ -205,6 +205,7 @@ export default function Notification(props) {
 				const data = `employeeId=${userDetail.employeeId}`;
 				const resp = await props.readAlerts(data);
 				if (resp) {
+					fetchNotifications();
 					//fetch notification is done from interceptor
 				}
 			}
