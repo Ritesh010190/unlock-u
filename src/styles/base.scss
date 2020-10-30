@@ -1194,57 +1194,19 @@ body {
 			}
 		}
 	}
-	.contributor-details {
-		position: absolute;
-		left: 0;
-		top: 100%;
-		width: 260px;
-		max-height: 296px;
-		background: $backgroundColor1;
-		z-index: 3;
-		box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
-		border-radius: 0.5em;
-		overflow: hidden;
-		opacity: 0;
-		visibility: hidden;
-		-webkit-transform: translateY(1em);
-		transform: translateY(1em);
-		transition: 0.5s all cubic-bezier(0.785, 0.135, 0.15, 0.86);
-		ul {
-			display: block;
-			padding: 0;
-			li {
-				display: flex;
-				padding: 0.75em 0.5em 0.75em 1em;
-			}
-		}
-		.contributor-parent {
-			box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
-		}
-		.contributor-child {
-			margin: 1em 0.5em 0 1em;
-			max-height: 210px;
-			overflow-y: auto;
-			ul {
-				li {
-					padding: 0.5em 0;
-				}
-			}
-		}
-	}
 	.contributors-avatar-group {
 		@include flex;
 		> .contributor-owner,
 		> .MuiAvatar-colorDefault {
 			margin-right: 0.5em;
 		}
-		&:hover {
-			.contributor-details {
-				opacity: 1;
-				visibility: visible;
-				transform: translateY(0);
-			}
-		}
+		// &:hover {
+		// 	.contributor-details {
+		// 		opacity: 1;
+		// 		visibility: visible;
+		// 		transform: translateY(0);
+		// 	}
+		// }
 		&.no-contributors {
 			.contributor-list {
 				margin: 0;
@@ -1484,6 +1446,39 @@ body {
 		height:100%;
 		path {
 			fill: #AF0CD9;
+		}
+	}
+}
+.contributor-details {
+	&.MuiList-padding{
+		padding:0;
+	}
+	width: 260px;
+	max-height: 296px;
+	background: $backgroundColor1;
+	z-index: 99999;
+	box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+	border-radius: 0.5em;
+	overflow: hidden;
+	ul {
+		display: block;
+		padding: 0;
+		li {
+			display: flex;
+			padding: 0.75em 0.5em 0.75em 1em;
+		}
+	}
+	.contributor-parent {
+		box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
+	}
+	.contributor-child {
+		margin: 1em 0.5em 0 1em;
+		max-height: 210px;
+		overflow-y: auto;
+		ul {
+			li {
+				padding: 0.5em 0;
+			}
 		}
 	}
 }
