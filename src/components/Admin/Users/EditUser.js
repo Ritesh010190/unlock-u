@@ -10,6 +10,7 @@ import {
 	Button,
 	Select,
 	MenuItem,
+	FormHelperText,
 } from '@material-ui/core';
 import _ from 'lodash';
 import LinearLoader from '../../Common/Loader';
@@ -89,6 +90,8 @@ export const EditUser = (props) => {
 			!isValidEmail(formData.emailId) ||
 			formData.designation === ''
 		) {
+			return false;
+		} else if (formData.reportingTo === userDetail.employeeId) {
 			return false;
 		}
 		return true;
@@ -358,6 +361,9 @@ export const EditUser = (props) => {
 													module='feedback'
 													defaultValue={formData.reportingTo}
 												/>
+												{formData.reportingTo === userDetail.employeeId &&
+													<FormHelperText>You cannot assigned to yourself.</FormHelperText>
+												}
 											</FormControl>
 										</div>
 
