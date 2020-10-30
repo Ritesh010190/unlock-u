@@ -27,6 +27,8 @@ export default function Users(props) {
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalProps, setModalProps] = useState({ open: false, message: '', type: '' });
+	const [isApiCalled, setIsApiCalled] = useState(false);
+
 	const handleCloseModal = async (e, type) => {
 		e.preventDefault();
 		if (type === 1) {
@@ -82,6 +84,9 @@ export default function Users(props) {
 	useEffect(() => {
 		if (props.listUsersSuccess) {
 			setUserList(props.listUsersResult.records);
+			setIsApiCalled(false);
+			setCheckedAll(false);
+			setCheckedUser([]);
 		}
 	}, [props.listUsersSuccess]);
 
@@ -276,7 +281,9 @@ export default function Users(props) {
 	const [checkedAll, setCheckedAll] = useState(false);
 	const [doNotUnlock, setDoNotUnlock] = useState(false);
 	const handleChecked = (e, user) => {
-		if (user.lockStatus === -1) { setDoNotUnlock(true); }
+		if (user.lockStatus === -1) {
+			setDoNotUnlock(true);
+		}
 
 		if (e.target.checked) {
 			setCheckedUser([
@@ -339,12 +346,11 @@ export default function Users(props) {
 			const deleteData = checkedUser.map((item) => {
 				return item.employeeId;
 			});
+			setIsApiCalled(true);
 			const response = await props.deleteUsers(deleteData);
 			if (response.data.status === 200) {
-				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
-				setCheckedAll(false);
-				setCheckedUser([]);
 				fetchUsers(searchTextArray, 1, pageSize);
+				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
 			} else if (response.data.status === 400) {
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
@@ -463,6 +469,7 @@ export default function Users(props) {
 															/>
 														}
 														label=''
+														disabled={isApiCalled}
 													/>
 												</Tooltip>
 											) : (
