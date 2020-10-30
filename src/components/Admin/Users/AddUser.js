@@ -399,7 +399,7 @@ export const AddUser = (props) => {
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}
 													{...props}
-													module='feedback'
+													module='addUser'
 													defaultValue={formData.reportingTo}
 												/>
 											</FormControl>
