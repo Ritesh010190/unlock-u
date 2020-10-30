@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-restricted-globals */
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import {
 	Typography,
 	List,
@@ -187,6 +187,14 @@ export default function AskFeedback(props) {
 		event.stopPropagation();
 	};
 
+	const callbackRef = useCallback(inputElement => {
+		setTimeout(()=> {
+			if (inputElement) {
+				//inputElement.focus();
+		  	}
+		}, 2000)
+	}, []);
+
 	return (
 		<Fragment>
 			<div className='okr-drawer-area' onClick={handleEvent}>
@@ -260,12 +268,12 @@ export default function AskFeedback(props) {
 										</FormControl>
 										<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
 											<TextField
-												id='standard-multiline-static'
 												label='Message'
 												multiline
 												rows={4}
 												placeholder='Type your message here'
 												value={formData.message}
+												autoFocus
 												onFocus={handleEvent}
 												onChange={setMessageValue}
 												error={formData.submit && formData.message.trim() === ''}
@@ -332,13 +340,13 @@ export default function AskFeedback(props) {
 															className='feedback-field'
 															secondary={
 																<TextField
-																	id='standard-multiline-static'
 																	label=''
 																	multiline
 																	rows={4}
 																	placeholder='Type your message here'
 																	value={formData.message}
-																	onFocus={handleEvent}
+																	inputRef={callbackRef}
+																	// onFocus={handleEvent}
 																	onChange={setMessageValue}
 																	error={formData.submit && formData.message.trim() === ''}
 																	helperText={
@@ -356,13 +364,13 @@ export default function AskFeedback(props) {
 											//=== if giving feedback directly by going to others goal
 											<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
 												<TextField
-													id='standard-multiline-static'
 													label='Message'
 													multiline
 													rows={4}
 													placeholder='Type your message here'
 													value={formData.message}
-													onFocus={handleEvent}
+													inputRef={callbackRef}
+													// onFocus={handleEvent}
 													onChange={setMessageValue}
 													error={formData.submit && formData.message.trim() === ''}
 													helperText={
