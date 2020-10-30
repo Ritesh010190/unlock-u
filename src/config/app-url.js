@@ -10,5 +10,5 @@ export const SECRET_LOGIN = '/secretlogin';
 export const LOGIN_INITIATOR_URL = SECRET_LOGIN;
 	// process.env.NODE_ENV === 'development' ? `${SECRET_LOGIN}` : 'https://passport.compunnel.com';
 export const INSIGHT = '/insight';
-export const ADMIN_ROUTES = ['organization', 'roles', 'users'];
-export const USER_ROUTES = ['unlock-me', 'my-goal', 'people', 'people-view', 'goal-map', 'insight'];
+export const ADMIN_ROUTES = ['organization', 'roles', 'users', 'forbidden'];
+export const USER_ROUTES = ['unlock-me', 'my-goal', 'people', 'people-view', 'goal-map', 'insight', 'forbidden'];
