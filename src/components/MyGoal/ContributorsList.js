@@ -46,7 +46,7 @@ const ContributorsList = (props) => {
 			}}
 			anchorEl={anchorEl}
 			transition
-			placement='bottom-end'
+			placement='bottom-start'
 		>
 			{({ TransitionProps}) => (
 				<Grow {...TransitionProps}>
