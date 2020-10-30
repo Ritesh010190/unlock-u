@@ -16,7 +16,7 @@ import {
 import { useSnackbar } from 'notistack';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
-import { getTime, getUserName } from '../../config/utils';
+import { getTime, getUserName, isModulePermission } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
 
@@ -340,22 +340,24 @@ export default function ViewFeedback(props) {
 														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
 															Reply
 														</Button>
-														<Button
-															className='request-btn btn4'
-															color='primary'
-															onClick={(e) =>
-																props.handleRequestOnToOne(
-																	e,
-																	REQUEST_TYPE_FEEDBACK,
-																	feedback.feedbackDetailId,
-																	feedback.employeeId,
-																	'',
-																	1
-																)
-															}
-														>
-															Request 1:1
-														</Button>
+														{isModulePermission(2, 'Feedback', 'Feedback Request 1:1') && (
+															<Button
+																className='request-btn btn4'
+																color='primary'
+																onClick={(e) =>
+																	props.handleRequestOnToOne(
+																		e,
+																		REQUEST_TYPE_FEEDBACK,
+																		feedback.feedbackDetailId,
+																		feedback.employeeId,
+																		'',
+																		1
+																	)
+																}
+															>
+																Request 1:1
+															</Button>
+														)}
 													</div>
 												)}
 											</List>
