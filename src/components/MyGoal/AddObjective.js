@@ -332,7 +332,7 @@ export const AddObjective = (props) => {
 
 	const addKeyDetail = (detail) => {
 		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
-		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, isEdit: false }];
+		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail }];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 		if (detail.highlight) {
 			setTimeout(() => {
@@ -343,6 +343,7 @@ export const AddObjective = (props) => {
 	};
 
 	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit) => {
+		console.log(value, name, keyToRemove, deleteKr, type, isEdit);
 		if (deleteKr && type === 2) {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
@@ -350,6 +351,10 @@ export const AddObjective = (props) => {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item[keyToRemove] === deleteKr[keyToRemove]) {
 					item.isEdit = isEdit;
+					item.keyDescription = deleteKr.keyDescription;
+					item.dueDate = deleteKr.dueDate;
+					item.contributors = deleteKr.contributors;
+					item.selectedUser = deleteKr.selectedUser;
 				}
 				return item;
 			});
@@ -388,12 +393,21 @@ export const AddObjective = (props) => {
 	};
 
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
-			setModalProps({ open: true, type: '', message: 'You have unsaved items. Are you sure you want cancel it?' });
+		if (goal.goalObjectiveId && (!goal.myGoalsDetails || goal.myGoalsDetails.length === 0)) {
+			setModalProps({
+				open: true,
+				type: 2,
+				message:
+					'Please add at least one Key Result to this objective. Otherwise objective will be deleted. Are you still want to cancel it?',
+			});
 		} else {
-			const status = checkContributorRemove ? 'success' : addGoalsStatus;
+			if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
+				setModalProps({ open: true, type: '', message: 'You have unsaved items. Are you sure you want cancel it?' });
+			} else {
+				const status = checkContributorRemove ? 'success' : addGoalsStatus;
 
-			handleDrawerClose('', status);
+				handleDrawerClose('', status);
+			}
 		}
 	};
 
@@ -406,14 +420,29 @@ export const AddObjective = (props) => {
 		[checkOkrEndDate]
 	);
 
-	const handleCloseModal = (e, type) => {
+	const handleCloseModal = async (e, type) => {
 		e.preventDefault();
 		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
 			setCheckOkrEndDate(false);
-		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate') {
+		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate' && modalProps.type !== 2) {
 			const status = checkContributorRemove ? 'success' : addGoalsStatus;
 
 			handleDrawerClose('', status);
+		} else if (type === 1 && modalProps.type === 2) {
+			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${userDetail.employeeId}&status=1`;
+			const response = await props.deleteObjective(data);
+			if (response.data.status === 200) {
+				enqueueSnackbar(`Objective deleted successfully`, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			} else {
+				enqueueSnackbar(`Problem while deleting Objective`, {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+			handleDrawerClose('', 'success');
 		}
 		setModalProps({ open: false, type: '', message: '' });
 	};

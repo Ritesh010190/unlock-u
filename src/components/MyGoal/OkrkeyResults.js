@@ -52,11 +52,11 @@ const AddKeyResult = forwardRef((props, ref) => {
 		console.log(goal, key);
 		const keyToRemove = key.goalKeyId && key.goalKeyId > 0 ? 'goalKeyId' : 'keyId';
 		if (type === 1) {
-			setIsKeyResultAdded(false);
-			setCheckUpdate(false);
 			const keyDetail = goal.myGoalsDetails.find((item) => item[keyToRemove] === key[keyToRemove]);
 			setKeyDetail({ ...keyDetail, isEdit: true, keyToRemove });
 			props.updateKeyDetail('', '', keyToRemove, key, type, true);
+			setIsKeyResultAdded(false);
+			setCheckUpdate(false);
 		} else if (type === 2) {
 			setIsDeleteKr(true);
 			if (keyToRemove === 'goalKeyId') {
@@ -159,7 +159,11 @@ const AddKeyResult = forwardRef((props, ref) => {
 	/** on input value change */
 	const handleKeyChange = (e) => {
 		const value = e.target.value;
-		setKeyDetail({ ...keyDetail, keyId: createUUID(), keyDescription: value });
+		setKeyDetail({
+			...keyDetail,
+			keyId: !keyDetail.keyId || keyDetail.keyId === 0 ? createUUID() : keyDetail.keyId,
+			keyDescription: value,
+		});
 		setCheckUpdate(true);
 		setIsDeleteKr(false);
 		if (addKey.type === 'editKey' || keyDetail.isEdit) {
@@ -176,7 +180,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
 			props.updateKeyDetail([...userIds], 'contributors', employeeId);
 		}
-		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}`;
+		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}&status=0`;
 		if (addKey.type !== 'addObjective') {
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
@@ -290,10 +294,18 @@ const AddKeyResult = forwardRef((props, ref) => {
 														addKey.type === 'addKey' ||
 														addKey.type === 'editOkr') && (
 														<Fragment>
-															<Button className='delete-btn' onClick={() => updateKeyResult(item, 1)}>
+															<Button
+																disabled={item.highlight}
+																className='delete-btn'
+																onClick={() => updateKeyResult(item, 1)}
+															>
 																<EditIcon />
 															</Button>
-															<Button className='edit-btn' onClick={() => updateKeyResult(item, 2)}>
+															<Button
+																disabled={item.highlight}
+																className='edit-btn'
+																onClick={() => updateKeyResult(item, 2)}
+															>
 																<DeleteIcon />
 															</Button>
 														</Fragment>

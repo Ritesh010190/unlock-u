@@ -38,16 +38,6 @@ export default function KeyList(props) {
 									<Typography>{item.keyDescription}</Typography>
 									<Box display='flex' alignItems='center' mb={2}>
 										{getContributorAndDueDate(item)}
-										{/* {(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
-											<Fragment>
-												<Button className='delete-btn' onClick={() => updateKeyResult(item, 1)}>
-													<EditIcon />
-												</Button>
-												<Button className='edit-btn' onClick={() => updateKeyResult(item, 2)}>
-													<DeleteIcon />
-												</Button>
-											</Fragment>
-										)} */}
 									</Box>
 								</ListItem>
 							))}
