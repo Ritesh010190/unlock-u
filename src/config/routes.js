@@ -19,6 +19,7 @@ import Reports from '../containers/Reports';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
+import Forbidden from '../containers/Forbidden';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -103,6 +104,7 @@ export default function AppRoutes(props) {
 
 			<RenderRoute>
 				<Route path='/' exact component={Dashboard} />
+				<PrivateRoute path='/forbidden' exact component={Forbidden} />
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/goal-map' exact component={AlignmentMap} />
