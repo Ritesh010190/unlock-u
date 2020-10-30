@@ -162,7 +162,7 @@ const MyNode = ({
 													</Icon>
 												</Fragment>
 											) : (
-												!nodeData.isPrivate && (
+												Boolean(!okr.isPrivate) && (
 													<Fragment>
 														<Icon
 															size='small'
