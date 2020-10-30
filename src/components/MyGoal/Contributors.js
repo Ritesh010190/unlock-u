@@ -9,15 +9,18 @@ import { getLocalStorageItem } from '../../services/StorageService';
 export default function Contributors(props) {
 	const { type, contributors, okr, hideList } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
+	const [open, setOpen] = useState(false);
 
   const handlePopoverOpen = (event) => {
-    setAnchorEl(event.currentTarget);
+	setOpen(true);
+	setAnchorEl(event.currentTarget)
   };
 
   const handlePopoverClose = () => {
+	setOpen(false);
     setAnchorEl(null);
   };
-  const open = Boolean(anchorEl);
+  
 	return (
 		<Fragment>
 			<div
@@ -28,7 +31,7 @@ export default function Contributors(props) {
 						? 'contributors-avatar-group no-contributors'
 						: 'contributors-avatar-group'
 				}
-				onMouseEnter={handlePopoverOpen}
+				onMouseOver={handlePopoverOpen}
 				onMouseLeave={handlePopoverClose}
 			>
 				{type === 'list' &&
@@ -67,7 +70,7 @@ export default function Contributors(props) {
 						])}
 					</AvatarGroup>
 				)}
-				{okr && !hideList && <ContributorsList okr={okr} contributors={okr && contributors ? contributors : []} />}
+				{okr && <ContributorsList okr={okr} open={open} setOpen={setOpen} anchorEl={anchorEl} setAnchorEl={setAnchorEl} contributors={okr && contributors ? contributors : []} />}
 			</div>
 		</Fragment>
 	);

@@ -1,10 +1,20 @@
 import React from 'react';
-import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText,Popper, Grow, ClickAwayListener} from '@material-ui/core';
+import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText,Popper, Grow, ClickAwayListener, MenuList} from '@material-ui/core';
 import { getUserName, createUUID } from '../../config/utils';
 
 const ContributorsList = (props) => {
-	const { okr, contributors,anchorEl,handlePopoverClose,open} = props;
+	const { okr, contributors,anchorEl,open,setOpen,setAnchorEl} = props;
 	const { firstName, lastName, imagePath } = okr;
+	const handleClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
+	const handleListKeyDown = (event) => {
+		if (event.key === "Tab") {
+			event.preventDefault();
+			setOpen(false);
+		}
+	};
 
 	const renderContributors = contributors.map(
 		(item) =>
@@ -38,10 +48,14 @@ const ContributorsList = (props) => {
 			transition
 			placement='bottom-end'
 		>
-			{({ TransitionProps }) => (
+			{({ TransitionProps}) => (
 				<Grow {...TransitionProps}>
-					<ClickAwayListener mouseEvent=''>
-						<div className='contributor-details'>
+					<ClickAwayListener onClickAway={handleClose}>
+						<MenuList 
+							className='contributor-details'
+							autoFocusItem={open}
+                    		onKeyDown={handleListKeyDown}
+						>
 							<div className='contributor-parent'>
 								<List>
 									<ListItem>
@@ -62,7 +76,7 @@ const ContributorsList = (props) => {
 									<List>{renderContributors}</List>
 								</div>
 							)}
-						</div>
+						</MenuList>
 					</ClickAwayListener>
 				</Grow>
 			)}
