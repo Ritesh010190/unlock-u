@@ -1,8 +1,23 @@
 import * as actionTypes from './actionTypes';
-import { getUsersListAPI, addUsersAPI, editUsersAPI, uploadUserAPI, downloadUserSampleAPI,
-	getSearchUsersListAPI, deleteUsersAPI, unlockUsersAPI, changeUsersRoleAPI, 
-	changeUsersReportingToAPI, changeUsersOrganizationAPI, getDesignationAPI, getProfileAPI,
-	updateProfileAPI, updateProfilePicAPI, updateProfilePasswordAPI, deleteProfilePicAPI } from '../services/UsersService';
+import {
+	getUsersListAPI,
+	addUsersAPI,
+	editUsersAPI,
+	uploadUserAPI,
+	downloadUserSampleAPI,
+	getSearchUsersListAPI,
+	deleteUsersAPI,
+	unlockUsersAPI,
+	changeUsersRoleAPI,
+	changeUsersReportingToAPI,
+	changeUsersOrganizationAPI,
+	getDesignationAPI,
+	getProfileAPI,
+	updateProfileAPI,
+	updateProfilePicAPI,
+	updateProfilePasswordAPI,
+	deleteProfilePicAPI,
+} from '../services/UsersService';
 import { showLoader } from './common';
 
 const fetchUsersPending = () => ({
@@ -38,7 +53,6 @@ export const getUsersList = (data, queryString) => {
 	};
 };
 
-
 const searchUsersPending = () => ({
 	type: actionTypes.SEARCH_USERS_PENDING,
 });
@@ -72,32 +86,9 @@ export const getSearchUsersList = (data) => {
 	};
 };
 
-const addUsersPending = () => ({
-	type: actionTypes.ADD_USERS_PENDING,
-});
-const addUsersCompleted = (payload) => ({
-	type: actionTypes.ADD_USERS_SUCCESS,
-	payload,
-});
-const addUsersFailed = (error) => ({
-	type: actionTypes.ADD_USERS_FAILED,
-	error,
-});
-
 export const addUsers = (data) => {
-	return (dispatch) => {
-		dispatch(addUsersPending());
-		return addUsersAPI(data)
-			.then((response) => {
-				if (response.data.status === 200) {
-					dispatch(addUsersCompleted(response.data));
-				} else {
-					dispatch(addUsersFailed(response.data));
-				}
-			})
-			.catch(() => {
-				dispatch(addUsersFailed('failed'));
-			});
+	return () => {
+		return addUsersAPI(data);
 	};
 };
 
