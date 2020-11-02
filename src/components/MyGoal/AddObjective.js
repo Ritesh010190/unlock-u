@@ -676,7 +676,7 @@ export const AddObjective = (props) => {
 												</FormControl>
 											)}
 											{addKey.type === 'editOkr' && (
-												<KeyList type='okr' goal={goal} setShowKeyResult={setShowKeyResult} />
+												<KeyList addKey={addKey} type='okr' goal={goal} setShowKeyResult={setShowKeyResult} />
 											)}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>

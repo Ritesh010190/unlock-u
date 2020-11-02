@@ -30,7 +30,6 @@ export default function KeyList(props) {
 		removeUser,
 		errorObj,
 		handleKeyChange,
-		addKeysForm,
 	} = props;
 	const [checked, setChecked] = useState(false);
 	const handleChange = (e) => {
@@ -38,6 +37,10 @@ export default function KeyList(props) {
 		setChecked((prev) => !prev);
 	};
 
+	const addKeysForm = () => {
+		setChecked(true);
+		props.addKeysForm();
+	};
 	const getContributorAndDueDate = (item) => (
 		<Box display='flex' alignItems='center'>
 			<Contributors type='edit' contributors={item.selectedUser} />

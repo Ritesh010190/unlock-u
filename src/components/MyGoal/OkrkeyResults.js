@@ -79,7 +79,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 				keyAdded: true,
 				selectedUser: [...goal.selectedUser],
 			});
-			setChecked(true);
 		}
 	};
 
@@ -156,13 +155,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 			}
 		}
 	};
-
-	const getContributorAndDueDate = (item) => (
-		<Fragment>
-			<Contributors type='add' contributors={item.selectedUser} />
-			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
-		</Fragment>
-	);
 
 	return (
 		<Fragment>
