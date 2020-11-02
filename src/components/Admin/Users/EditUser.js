@@ -358,7 +358,7 @@ export const EditUser = (props) => {
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}
 													{...props}
-													module='feedback'
+													module='addUser'
 													defaultValue={formData.reportingTo}
 												/>
 												{formData.reportingTo === userDetail.employeeId &&
