@@ -876,6 +876,7 @@ body {
 					}
 				}
 				@include flex;
+				align-items: center;
 				.MuiTypography-body2 {
 					margin-left: 1em;
 				}
@@ -946,6 +947,9 @@ body {
 					height: 2.5em;
 					@include border-radius(100%);
 				}
+			}
+			.newly-highlighted {
+				background-color: #fff5ef !important;
 			}
 		}
 		.okr-drawer-form-area {
