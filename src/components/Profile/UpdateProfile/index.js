@@ -1,4 +1,5 @@
 import React, { useState, Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment, InputLabel } from '@material-ui/core';
 import { DeskPhone } from '../../../config/svg/GlobalSvg';
 import { TwitterIcon } from '../../../config/svg/GlobalSvg';
@@ -32,7 +33,6 @@ export default function UpdateProfile(props) {
 		objectives,
 		keyResults,
 		score,
-		t,
 		setProfileDetail,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
@@ -46,6 +46,7 @@ export default function UpdateProfile(props) {
 		countryStdCode: countryStdCode,
 	};
 	const [formData, setFormData] = useState(initialData);
+	const { t } = useTranslation();
 
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
@@ -155,23 +156,23 @@ export default function UpdateProfile(props) {
 					</div>
 				</div>
 				<div className='title-wrapper'>
-					<Typography variant='h3'>General Details</Typography>
+					<Typography variant='h3'>{t('generalDetails')}</Typography>
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label='First Name' defaultValue={firstName} />
-					<TextField className='users-fields-col2' disabled={true} label='Last Name' defaultValue={lastName} />
+					<TextField className='users-fields-col2' disabled={true} label={t('firstName')} defaultValue={firstName} />
+					<TextField className='users-fields-col2' disabled={true} label={t('lastName')} defaultValue={lastName} />
 				</div>
 				<div className='users-fields'>
 					<TextField className='users-fields-col2' disabled={true} label='Employee ID' defaultValue={employeeCode} />
 					<TextField className='users-fields-col2' disabled={true} label='Email' defaultValue={emailId} />
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label='Designation' defaultValue={designation} />
-					<TextField className='users-fields-col2' disabled={true} label='Role' defaultValue={role} />
+					<TextField className='users-fields-col2' disabled={true} label={t('designation')} defaultValue={designation} />
+					<TextField className='users-fields-col2' disabled={true} label={t('role')} defaultValue={role} />
 				</div>
 				<div className='details-wrapper'>
 					<Typography className='title' variant='h3'>
-						Contact Details
+						{t('contactDetails')}
 					</Typography>
 					{isModulePermission(6, 'Profile', 'Edit Profile') && (
 						<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
@@ -262,10 +263,10 @@ export default function UpdateProfile(props) {
 				{isModulePermission(6, 'Profile', 'Edit Profile') && (
 					<div className='okr-form-action'>
 						<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-							{'Save & Exit'}
+							{t('saveAndExitBtn')}
 						</Button>
 						<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
-							{'Cancel'}
+						{t('cancelBtn')}
 						</Button>
 					</div>
 				)}
