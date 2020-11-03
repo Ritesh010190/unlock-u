@@ -36,6 +36,7 @@ export const AddUser = (props) => {
 		designationList,
 		open,
 		currentItem,
+		t,
 	} = props;
 
 	const [loader, setLoader] = useState(false);
@@ -215,11 +216,11 @@ export const AddUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Add Users'}</Typography>
+						<Typography variant='h4'>{t('addUserLabel')}</Typography>
 						{props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
 								<UploadIcon />
-								{'Bulk User Upload'}
+								{t('bulkUserUploadLabel')}
 							</Link>
 						)}
 					</div>
@@ -438,7 +439,7 @@ export const AddUser = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

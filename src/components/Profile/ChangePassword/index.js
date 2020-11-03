@@ -6,6 +6,7 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { LockIconLine } from '../../../config/svg/CommonSvg';
 
 export default function ChangePassword(props) {
+	const { t } = props;
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [showOldPassword, setShowOldPassword] = useState(false);
 	const [showNewPassword, setShowNewPassword] = useState(false);
@@ -30,7 +31,7 @@ export default function ChangePassword(props) {
 			props.setModalProps({
 				open: true,
 				type: 'closeDrawer',
-				message: 'You have unsaved items. Are you sure you want cancel it?',
+				message: t('unSavedItemAlert'),
 				module: 'profile',
 			});
 		} else {

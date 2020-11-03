@@ -43,6 +43,7 @@ export const ImportObjective = (props) => {
 		setGoalList,
 		findAllCheckedValues,
 		open,
+		t,
 	} = props;
 	const [okrLink, setOkrLink] = useState('importObjective');
 	const { employeeId, organisationId } = JSON.parse(getLocalStorageItem('userDetail'));
@@ -399,7 +400,7 @@ export const ImportObjective = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='mygoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

@@ -18,7 +18,7 @@ import { useSnackbar } from 'notistack';
 
 export const ChangeOrganization = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { changeUsersOrganization, organizationList, handleDrawerClose, checkedUser, open } = props;
+	const { changeUsersOrganization, organizationList, handleDrawerClose, checkedUser, open, t } = props;
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -157,7 +157,7 @@ export const ChangeOrganization = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

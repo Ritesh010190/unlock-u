@@ -44,6 +44,7 @@ export const AlignObjective = (props) => {
 		updateExpandOption,
 		findAllCheckedValues,
 		setGoalList,
+		t,
 	} = props;
 	const [okrLink, setOkrLink] = useState('alignObjective');
 	const [modalOpen, setModalOpen] = useState(false);
@@ -396,7 +397,7 @@ export const AlignObjective = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='mygoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

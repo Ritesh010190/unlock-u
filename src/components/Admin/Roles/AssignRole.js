@@ -8,7 +8,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import AssignUser from './AssignUser';
 
 export const AssignRole = (props) => {
-	const { assignRolesStatus, handleDrawerClose, roleDetail, open } = props;
+	const { assignRolesStatus, handleDrawerClose, roleDetail, open, t } = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -196,7 +196,7 @@ export const AssignRole = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

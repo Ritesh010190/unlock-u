@@ -176,6 +176,7 @@ export default function Feedback(props) {
 		notificationBy,
 		resetNotificationData,
 		alignment,
+		t,
 	} = props;
 
 	useEffect(() => {
@@ -350,8 +351,6 @@ export default function Feedback(props) {
 		setWarningModalOpen(false);
 	};
 
-	const { t } = useTranslation();
-
 	return (
 		<Fragment>
 			{!feedbackRedirection && (
@@ -466,7 +465,7 @@ export default function Feedback(props) {
 			{modalWaringOpen && (
 				<AlertDialog
 					module='mygoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleWaringCloseModal}
 					modalOpen={modalWaringOpen}
 				/>

@@ -141,7 +141,7 @@ export default function Login(props) {
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>Welcome</Typography>
-						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
+						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
 							<FormControl>
 								<Input

@@ -52,6 +52,7 @@ export default function CreateChild(props) {
 		getOrganization,
 		changeUsersOrganization,
 		open,
+		t,
 	} = props;
 	const defaultValue = {
 		childOrganisationId: 0,
@@ -403,7 +404,7 @@ export default function CreateChild(props) {
 			{modalOpen && (
 				<AlertDialog
 					module='organization'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

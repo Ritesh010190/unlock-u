@@ -32,7 +32,7 @@ export default function UpdateProfile(props) {
 		objectives,
 		keyResults,
 		score,
-		team,
+		t,
 		setProfileDetail,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,7 +52,7 @@ export default function UpdateProfile(props) {
 			props.setModalProps({
 				open: true,
 				type: 'closeDrawer',
-				message: 'You have unsaved items. Are you sure you want cancel it?',
+				message: t('unSavedItemAlert'),
 				module: 'profile',
 			});
 		} else {
