@@ -243,12 +243,23 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const callUpdateKey = (item, type) => {
-		setShowKeyResult(true);
-		setTimeout(() => {
-			console.log(childRef);
-			childRef.current.callUpdateKeyDetail(item, type);
-		}, 100);
+	const callUpdateKey = async (item, type) => {
+		if (type === 1) {
+			setShowKeyResult(true);
+			setTimeout(() => {
+				console.log(childRef);
+				childRef.current.callUpdateKeyDetail(item, type);
+			}, 100);
+		} else {
+			const data = `goalType=2&goalId=${item.goalKeyId}&employeeId=${goal.employeeId}`;
+			const resp = await props.deleteObjective(data);
+			if (resp.status !== 200) {
+				enqueueSnackbar('Error while removing Key Result', { variant: 'error', autoHideDuration: 3000 });
+			} else {
+				updateKeyDetail('', '', 'goalKeyId', item, type);
+				enqueueSnackbar('Key Result removed successfully', { variant: 'success', autoHideDuration: 3000 });
+			}
+		}
 	};
 
 	const checkValidation = () => {
@@ -744,7 +755,13 @@ export const AddObjective = (props) => {
 												</FormControl>
 											)}
 											{addKey.type === 'editOkr' && (
-												<KeyList addKey={addKey} type='okr' goal={goal} callUpdateKey={callUpdateKey} />
+												<KeyList
+													addKey={addKey}
+													type='okr'
+													goal={goal}
+													callUpdateKey={callUpdateKey}
+													setShowKeyResult={setShowKeyResult}
+												/>
 											)}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
