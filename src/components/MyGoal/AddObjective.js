@@ -243,6 +243,14 @@ export const AddObjective = (props) => {
 		}
 	};
 
+	const callUpdateKey = (item, type) => {
+		setShowKeyResult(true);
+		setTimeout(() => {
+			console.log(childRef);
+			childRef.current.callUpdateKeyDetail(item, type);
+		}, 100);
+	};
+
 	const checkValidation = () => {
 		if (goal.objectiveName === '') {
 			enqueueSnackbar('Please enter Objective Name', { variant: 'error', autoHideDuration: 3000 });
@@ -736,7 +744,7 @@ export const AddObjective = (props) => {
 												</FormControl>
 											)}
 											{addKey.type === 'editOkr' && (
-												<KeyList addKey={addKey} type='okr' goal={goal} setShowKeyResult={setShowKeyResult} />
+												<KeyList addKey={addKey} type='okr' goal={goal} callUpdateKey={callUpdateKey} />
 											)}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
