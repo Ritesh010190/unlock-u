@@ -31,5 +31,13 @@
   "saveChangesBtn": "Save Changes",
   "saveAndExitBtn": "Save & Exit",
   "cancelBtn": "Cancel",
-  "editDetails": "Add/Edit Details"
+  "editDetails": "Add/Edit Details",
+  "resetPassword": "Reset Password",
+  "oldPassword": "Old Password",
+  "newPassword": "New Password",
+  "confirmPassword": "Confirm Password",
+  "changePassword": "Change Password",
+  "updateProfile": "Update Profile",
+  "showBtn": "Show",
+  "hideBtn": "Hide"
 }
