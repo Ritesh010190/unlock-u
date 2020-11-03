@@ -33,24 +33,46 @@ import Dashboard from '../Dashboard';
 import MainHeaderView from './MainHeaderView';
 
 export default function MyGoal(props) {
-	const [scrolled, setScrolled] = React.useState(false);
+	// const [scrolled, setScrolled] = React.useState(false);
 
-	const handleScroll = () => {
-		const offset = window.scrollY;
-		if (offset > 0) {
-			setScrolled(true);
-		} else {
-			setScrolled(false);
-		}
-	};
+	// const handleScroll = () => {
+	// 	const offset = window.scrollY;
+	// 	if (offset > 0) {
+	// 		setScrolled(true);
+	// 	} else {
+	// 		setScrolled(false);
+	// 	}
+	// };
+	// useEffect(() => {
+	// 	window.addEventListener('scroll', handleScroll);
+	// });
+
+	// let x = ['navbar'];
+	// if (scrolled) {
+	// 	x.push('scrolled');
+	// }
+
+	const [headerText, setHeaderText] = useState(false);
 	useEffect(() => {
-		window.addEventListener('scroll', handleScroll);
-	});
-
-	let x = ['navbar'];
-	if (scrolled) {
-		x.push('scrolled');
-	}
+		const header = document.getElementById('myHeader');
+		const sticky = header.offsetTop;
+		const scrollCallBack = window.addEventListener('scroll', () => {
+			if (window.pageYOffset > sticky) {
+				header.classList.add('sticky');
+				// if (headerText !== fixedText) {
+				//   setHeaderText(fixedText);
+				// }
+			} else {
+				header.classList.remove('sticky');
+				// if (headerText !== whenNotFixed) {
+				//   setHeaderText(whenNotFixed);
+				// }
+			}
+		});
+		return () => {
+			window.removeEventListener('scroll', scrollCallBack);
+		};
+	}, []);
 
 	const { enqueueSnackbar } = useSnackbar();
 	const {
@@ -559,7 +581,7 @@ export default function MyGoal(props) {
 					</DialogContent>
 				</Dialog>
 			)}
-			<div className={x.join(' ')}>
+			<div id="myHeader">
 				<MyGoalHead
 					{...props}
 					isDeleteApiCalled={modalProps.isDeleteApiCalled}
