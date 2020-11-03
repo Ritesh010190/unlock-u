@@ -8,6 +8,7 @@ import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/
 import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
 import AssignContributor from './AssignContributor';
+import KeyList from './keyList';
 
 const AddKeyResult = forwardRef((props, ref) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -109,7 +110,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 				keyAdded: true,
 				selectedUser: [...goal.selectedUser],
 			});
-			setChecked(true);
 		}
 	};
 
@@ -192,36 +192,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 		}
 	};
 
-	const getContributorAndDueDate = (item) => (
-		<Fragment>
-			<Contributors type='add' contributors={item.selectedUser} />
-			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
-		</Fragment>
-	);
-
-	const KeyContributor = () => {
-		return (
-			<Fragment>
-				{!goal.isPrivate && (
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
-					</FormControl>
-				)}
-				<div className='due-date calender-date'>
-					<DatePicker
-						value={keyDetail.dueDate}
-						handleDateChange={handleDateChange}
-						format='MMMM d'
-						name={'endDate'}
-						maxDate={goal.endDate}
-						error={!errorObj.validDueDate}
-						helperText={!errorObj.validDueDate ? 'Please enter due date' : ''}
-					/>
-				</div>
-			</Fragment>
-		);
-	};
-
 	return (
 		<Fragment>
 			<div className='okr-objective'>
@@ -257,110 +227,18 @@ const AddKeyResult = forwardRef((props, ref) => {
 					</div>
 				</Fragment>
 			)}
-			<div className='okr-keys'>
-				<Fragment>
-					<div className='okr-keys-cycle'>
-						<Button
-							disabled={addKey.type === 'editKey' || addKey.type === 'assignKr'}
-							variant='contained'
-							className={checked ? 'btn3 btn-collapsed' : 'btn3'}
-							onClick={handleChange}
-						>
-							{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
-						</Button>
-						{addKey.type !== 'assignOkr' && (
-							<Typography variant='body2'>
-								{getMonthDate(goal.endDate)} {goal.dueCycle ? `Cycle: ${goal.dueCycle}` : ''}
-							</Typography>
-						)}
-					</div>
-
-					<List>
-						<Collapse className='okr-key-content' in={checked}>
-							{addKey.type !== 'editKey' &&
-								addKey.type !== 'assignKr' &&
-								goal.myGoalsDetails &&
-								goal.myGoalsDetails.map(
-									(item) =>
-										!item.isEdit && (
-											<ListItem
-												key={`${item.keyId}_${createUUID()}`}
-												className={item.highlight ? 'newly-highlighted' : ''}
-											>
-												<Typography>{item.keyDescription}</Typography>
-												<Box display='flex' alignItems='center' mb={2}>
-													{getContributorAndDueDate(item)}
-													{(addKey.type === 'addObjective' ||
-														addKey.type === 'addKey' ||
-														addKey.type === 'editOkr') && (
-														<Fragment>
-															<Button
-																disabled={item.highlight}
-																className='delete-btn'
-																onClick={() => updateKeyResult(item, 1)}
-															>
-																<EditIcon />
-															</Button>
-															<Button
-																disabled={item.highlight}
-																className='edit-btn'
-																onClick={() => updateKeyResult(item, 2)}
-															>
-																<DeleteIcon />
-															</Button>
-														</Fragment>
-													)}
-												</Box>
-											</ListItem>
-										)
-								)}
-						</Collapse>
-						{addKey.type === 'assignKr' && (
-							<Fragment>
-								<ListItem key={keyDetail.goalKeyId}>
-									<Typography>{keyDetail.keyDescription}</Typography>
-									<Box display='flex' alignItems='center' mb={2}>
-										{getContributorAndDueDate(keyDetail)}
-									</Box>
-									<KeyContributor />
-								</ListItem>
-							</Fragment>
-						)}
-
-						{addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' && (
-							<ListItem>
-								{addKey.type !== 'assignKr' && (
-									<TextField
-										className='key-result-name'
-										id='kr-name'
-										placeholder='Type Key Result Name...'
-										fullWidth
-										InputLabelProps={{
-											shrink: true,
-										}}
-										value={keyDetail.keyDescription}
-										onChange={(e) => handleKeyChange(e)}
-										error={keyDetail.keyDescription === '' && !errorObj.validKey}
-										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''}
-									/>
-								)}
-								<KeyContributor />
-							</ListItem>
-						)}
-
-						{(addKey.type === 'addObjective' || addKey.type === 'editOkr' || addKey.type === 'addKey') && (
-							<ListItem>
-								<div className='add-kr-btn'>
-									<Button className='add-btn2' onClick={() => addKeysForm(false)}>
-										<AddIconSvg />
-									</Button>
-									<Link onClick={() => addKeysForm(false)}>Add Key Result</Link>
-								</div>
-							</ListItem>
-						)}
-					</List>
-				</Fragment>
-			</div>
+			<KeyList
+				type='kr'
+				goal={goal}
+				addKey={addKey}
+				keyDetail={keyDetail}
+				handleDateChange={handleDateChange}
+				onSelectedUser={onSelectedUser}
+				removeUser={removeUser}
+				errorObj={errorObj}
+				handleKeyChange={handleKeyChange}
+				addKeysForm={addKeysForm}
+			/>
 		</Fragment>
 	);
 });

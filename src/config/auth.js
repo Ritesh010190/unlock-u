@@ -31,6 +31,8 @@ const showErrorDialog = (error) => {
 	if (error && error.status === 401 && loginRequired) {
 		localStorage.clear();
 		window.location.reload();
+	} else if (error && error.status === 403 && loginRequired) {
+		window.location = '/forbidden';
 	}
 };
 

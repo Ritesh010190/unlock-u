@@ -166,7 +166,7 @@ const GlobalSearch = (props) => {
 					selected: [],
 				});
 			}
-		} else if (props.module === 'alignObjective' || props.module == 'organization') {
+		} else if (props.module === 'alignObjective' || props.module === 'organization' || props.module === 'addUser') {
 			props.onSelectedUser(selected);
 			setInitial({ ...initial, selected });
 		} else {
@@ -186,7 +186,7 @@ const GlobalSearch = (props) => {
 	const handleClickAway = (e) => {
 		try {
 			if (
-				(props.module !== 'feedback' && props.module !== 'organization') ||
+				(props.module !== 'feedback' && props.module !== 'organization' && props.module !== 'addUser') ||
 				props.module === 'myGoal' ||
 				initial.selected.length === 0
 			) {
