@@ -12,6 +12,7 @@ import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 
 export default function Login(props) {
+	const { t } = props;
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -146,6 +147,7 @@ export default function Login(props) {
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
+									placeholder={t('emailPlaceholder')}
 									onChange={handleChange('userName')}
 									endAdornment={
 										<InputAdornment position='end'>
@@ -162,6 +164,7 @@ export default function Login(props) {
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
+									placeholder={t('passwordPlaceholder')}
 									onChange={handleChange('password')}
 									endAdornment={
 										<InputAdornment position='end'>
