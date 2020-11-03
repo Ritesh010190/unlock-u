@@ -47,6 +47,20 @@ export default function KeyList(props) {
 		<Box display='flex' alignItems='center'>
 			<Contributors type='edit' contributors={item.selectedUser} />
 			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
+			{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
+				<Fragment>
+					<Button disabled={item.highlight} className='delete-btn' onClick={() => updateKeyResult(item, 2)}>
+						<DeleteIcon />
+					</Button>
+					<Button
+						disabled={item.highlight}
+						className='edit-btn'
+						onClick={() => updateKeyResult(item, 1)}
+					>
+						<EditIcon />
+					</Button>
+				</Fragment>
+			)}
 		</Box>
 	);
 
@@ -98,20 +112,6 @@ export default function KeyList(props) {
 								goal.myGoalsDetails.map((item) => (
 									<ListItem className={item.highlight ? 'newly-highlighted' : ''} key={`kr_list${item.goalKeyId}`}>
 										<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
-										{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
-											<Fragment>
-												<Button
-													disabled={item.highlight}
-													className='delete-btn'
-													onClick={() => updateKeyResult(item, 1)}
-												>
-													<EditIcon />
-												</Button>
-												<Button disabled={item.highlight} className='edit-btn' onClick={() => updateKeyResult(item, 2)}>
-													<DeleteIcon />
-												</Button>
-											</Fragment>
-										)}
 									</ListItem>
 								))}
 						</Collapse>
@@ -135,7 +135,7 @@ export default function KeyList(props) {
 										<Typography>{item.keyDescription}</Typography>
 										<Box display='flex' alignItems='center' mb={2}>
 											{getContributorAndDueDate(item)}
-											{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
+											{/* {(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
 												<Fragment>
 													<Button
 														disabled={item.highlight}
@@ -152,7 +152,7 @@ export default function KeyList(props) {
 														<DeleteIcon />
 													</Button>
 												</Fragment>
-											)}
+											)} */}
 										</Box>
 									</ListItem>
 								))}
