@@ -31,6 +31,7 @@ export default function KeyList(props) {
 		errorObj,
 		handleKeyChange,
 		updateKeyResult,
+		callUpdateKey,
 	} = props;
 	const [checked, setChecked] = useState(false);
 
@@ -100,14 +101,10 @@ export default function KeyList(props) {
 										<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
 										{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
 											<Fragment>
-												<Button
-													disabled={item.highlight}
-													className='delete-btn'
-													onClick={() => updateKeyResult(item, 1)}
-												>
+												<Button disabled={item.highlight} className='delete-btn' onClick={() => callUpdateKey(item, 1)}>
 													<EditIcon />
 												</Button>
-												<Button disabled={item.highlight} className='edit-btn' onClick={() => updateKeyResult(item, 2)}>
+												<Button disabled={item.highlight} className='edit-btn' onClick={() => callUpdateKey(item, 2)}>
 													<DeleteIcon />
 												</Button>
 											</Fragment>

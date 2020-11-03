@@ -1,11 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, Fragment, useEffect, forwardRef, useImperativeHandle } from 'react';
-import { Typography, List, ListItem, FormControl, TextField, Button, Collapse, Link, Box } from '@material-ui/core';
+import { Typography, FormControl } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
-import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { AddIconSvg, EditIcon, DeleteIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/utils';
-import Contributors from './Contributors';
 import DatePicker from '../Common/DatePicker';
 import AssignContributor from './AssignContributor';
 import KeyList from './keyList';
@@ -13,7 +10,6 @@ import KeyList from './keyList';
 const AddKeyResult = forwardRef((props, ref) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr } = props;
-	const [checked, setChecked] = useState(false);
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 
 	const handleDateChange = (date) => {
@@ -25,10 +21,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 		}
 	};
 
-	const handleChange = () => {
-		setChecked((prev) => !prev);
-	};
-
 	useEffect(() => {
 		if (addKey.type === 'editKey' || addKey.type === 'assignKr') {
 			const keyDetail = goal.myGoalsDetails.find((item) => item.goalKeyId === addKey.id);
@@ -37,7 +29,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 
 		return () => {
 			setIsDeleteKr(false);
-			setChecked(false);
 			setErrorObj({ validKey: true, validDueDate: true });
 		};
 	}, [addKey]);
@@ -46,11 +37,13 @@ const AddKeyResult = forwardRef((props, ref) => {
 		callAddKeyForm() {
 			addKeysForm(true);
 		},
+		callUpdateKeyDetail(item, type) {
+			updateKeyResult(item, type);
+		},
 	}));
 
 	const updateKeyResult = async (key, type) => {
 		setIsDeleteKr(false);
-		console.log(goal, key);
 		const keyToRemove = key.goalKeyId && key.goalKeyId > 0 ? 'goalKeyId' : 'keyId';
 		if (type === 1) {
 			const keyDetail = goal.myGoalsDetails.find((item) => item[keyToRemove] === key[keyToRemove]);
@@ -85,6 +78,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		}
 	};
 
+	/** add keys */
 	const addKeysForm = async (isKeyAdded) => {
 		if (keyDetail.keyDescription.trim() === '') {
 			setErrorObj({ validDueDate: true, validKey: false });
@@ -126,6 +120,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		selectedUser: [...goal.selectedUser],
 	});
 
+	/** add contributor */
 	const onSelectedUser = async (selected) => {
 		const isExistInKey =
 			keyDetail.selectedUser && keyDetail.selectedUser.find((user) => user.employeeId === selected[0].employeeId);
@@ -171,16 +166,21 @@ const AddKeyResult = forwardRef((props, ref) => {
 		}
 	};
 
+	/** remove contributor function */
 	const removeUser = async ({ employeeId }) => {
 		const user = keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = keyDetail.selectedUser
 			.filter((item) => item.employeeId !== employeeId)
 			.map((item) => item.employeeId);
+
 		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
+
 		if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
 			props.updateKeyDetail([...userIds], 'contributors', employeeId);
 		}
+
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}&status=0`;
+
 		if (addKey.type !== 'addObjective') {
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
@@ -238,6 +238,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				errorObj={errorObj}
 				handleKeyChange={handleKeyChange}
 				addKeysForm={addKeysForm}
+				updateKeyResult={updateKeyResult}
 			/>
 		</Fragment>
 	);
