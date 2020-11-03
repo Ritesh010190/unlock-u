@@ -96,7 +96,7 @@ export default function KeyList(props) {
 						<Collapse in={checked}>
 							{goal.myGoalsDetails &&
 								goal.myGoalsDetails.map((item) => (
-									<ListItem key={`kr_list${item.goalKeyId}`}>
+									<ListItem className={item.highlight ? 'newly-highlighted' : ''} key={`kr_list${item.goalKeyId}`}>
 										<ListItemText primary={item.keyDescription} secondary={getContributorAndDueDate(item)} />
 										{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
 											<Fragment>
@@ -131,7 +131,7 @@ export default function KeyList(props) {
 								addKey.type !== 'assignKr' &&
 								goal.myGoalsDetails &&
 								goal.myGoalsDetails.map((item) => (
-									<ListItem key={`${item.keyId}_${createUUID()}`}>
+									<ListItem className={item.highlight ? 'newly-highlighted' : ''} key={`${item.keyId}_${createUUID()}`}>
 										<Typography>{item.keyDescription}</Typography>
 										<Box display='flex' alignItems='center' mb={2}>
 											{getContributorAndDueDate(item)}
