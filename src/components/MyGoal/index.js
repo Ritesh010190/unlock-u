@@ -37,7 +37,7 @@ export default function MyGoal(props) {
 
 	const handleScroll = () => {
 		const offset = window.scrollY;
-		if (offset > 150) {
+		if (offset > 180) {
 			setScrolled(true);
 		} else {
 			setScrolled(false);
