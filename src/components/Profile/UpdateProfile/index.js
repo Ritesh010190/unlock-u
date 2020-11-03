@@ -163,7 +163,7 @@ export default function UpdateProfile(props) {
 					<TextField className='users-fields-col2' disabled={true} label={t('lastName')} defaultValue={lastName} />
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label='Employee ID' defaultValue={employeeCode} />
+					<TextField className='users-fields-col2' disabled={true} label={t('employeeID')} defaultValue={employeeCode} />
 					<TextField className='users-fields-col2' disabled={true} label='Email' defaultValue={emailId} />
 				</div>
 				<div className='users-fields'>
@@ -177,17 +177,17 @@ export default function UpdateProfile(props) {
 					{isModulePermission(6, 'Profile', 'Edit Profile') && (
 						<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
 							<Pencil />
-							<span className='underlined-text'>Add/Edit Details</span>
+					<span className='underlined-text'>{t('editDetails')}</span>
 						</div>
 					)}
 				</div>
 				<div className='users-fields'>
 					<div className='users-fields-col2'>
-						<InputLabel shrink>Phone Number</InputLabel>
+						<InputLabel shrink>{t('phoneNumber')}</InputLabel>
 						<PhoneInput
 							international
 							limitMaxLength={true}
-							placeholder='Phone Number'
+							placeholder={t('phoneNumber')}
 							value={formData.phoneNumber}
 							onChange={(value) => changePhoneNumber(value)}
 							disabled={isReadOnlyMode}
@@ -205,7 +205,7 @@ export default function UpdateProfile(props) {
 						}}
 						disabled={isReadOnlyMode}
 						placeholder='Add your number'
-						label='Desk Phone'
+						label={t('deskPhoneNumber')}
 						value={formData.deskPhoneNumber}
 						onChange={(e) => handleChange(e, 'deskPhoneNumber')}
 					/>

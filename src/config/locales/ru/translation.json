@@ -10,8 +10,12 @@
   "lastName": "Фамилия",
   "role": "Роль",
   "designation": "Должность",
+  "phoneNumber": "Мобильный номер",
+  "deskPhoneNumber": "Стационарный номер",
+  "employeeID": "ID работника",
   "successfullyUpdatedPassword": "Пароль успешно обновлен",
   "saveChangesBtn": "Сохранить изменения",
   "saveAndExitBtn": "Сохранить и выйти",
-  "cancelBtn": "Отменить"
+  "cancelBtn": "Отменить",
+  "editDetails": "Редактировать"
 }
