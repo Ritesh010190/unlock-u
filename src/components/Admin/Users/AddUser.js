@@ -35,11 +35,12 @@ export const AddUser = (props) => {
 		openDrawer,
 		designationList,
 		open,
+		currentItem,
 	} = props;
+
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
-	const [checkSaveType, setCheckSaveType] = useState(1);
 	const staticData = {
 		firstName: '',
 		lastName: '',
@@ -47,7 +48,7 @@ export const AddUser = (props) => {
 		emailId: '',
 		designation: '',
 		roleId: 3,
-		organizationId: 0,
+		organizationId: currentItem && currentItem.organisationId ? currentItem.organisationId : 0,
 		reportingTo: 0,
 		selectedUser: [],
 	};
@@ -198,7 +199,6 @@ export const AddUser = (props) => {
 
 		return true;
 	};
-
 
 	return (
 		<Fragment>
@@ -399,7 +399,7 @@ export const AddUser = (props) => {
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}
 													{...props}
-													module='feedback'
+													module='addUser'
 													defaultValue={formData.reportingTo}
 												/>
 											</FormControl>
