@@ -938,6 +938,15 @@ body {
 					}
 				}
 			}
+			.keys-action{
+				margin-left:0.75em;
+				button{
+					min-width: auto;
+					width: 2.5em;
+					height: 2.5em;
+					@include border-radius(100%);
+				}
+			}
 		}
 		.okr-drawer-form-area {
 			padding: 1em 0;

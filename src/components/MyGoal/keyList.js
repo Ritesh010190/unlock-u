@@ -48,7 +48,7 @@ export default function KeyList(props) {
 			<Contributors type='edit' contributors={item.selectedUser} />
 			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 			{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
-				<Fragment>
+				<div className="keys-action">
 					<Button disabled={item.highlight} className='delete-btn' onClick={() => updateKeyResult(item, 2)}>
 						<DeleteIcon />
 					</Button>
@@ -59,7 +59,7 @@ export default function KeyList(props) {
 					>
 						<EditIcon />
 					</Button>
-				</Fragment>
+				</div>
 			)}
 		</Box>
 	);
