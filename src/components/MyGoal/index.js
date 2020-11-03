@@ -325,6 +325,11 @@ export default function MyGoal(props) {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
+					} else if (response.data.status === 300) {
+						enqueueSnackbar(`Seems like you have already made a request.`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
 					} else {
 						enqueueSnackbar(`Problem while raising Unlock request`, {
 							variant: 'error',
