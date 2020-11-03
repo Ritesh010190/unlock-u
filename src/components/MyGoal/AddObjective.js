@@ -16,7 +16,6 @@ import {
 	Checkbox,
 } from '@material-ui/core';
 import clone from 'clone';
-import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';

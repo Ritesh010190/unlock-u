@@ -17,7 +17,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		setKeyDetail({ ...keyDetail, dueDate: formatDate(date) });
 		setCheckUpdate(true);
 		if (addKey.type === 'editKey' || keyDetail.isEdit) {
-			props.updateKeyDetail(formatDate(date), 'dueDate');
+			props.updateKeyDetail(formatDate(date), 'dueDate', keyDetail.keyToRemove, keyDetail, 1, true);
 		}
 	};
 
@@ -140,7 +140,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 					contributors: allUserIds,
 				}));
 				if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
-					props.updateKeyDetail(allUserIds, 'contributors');
+					props.updateKeyDetail(allUserIds, 'contributors', keyDetail.keyToRemove, keyDetail, 1, true);
 				}
 			} else {
 				enqueueSnackbar(`${getFullName(selected[0])} is already aligned with this Key Result`, {
@@ -162,7 +162,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		setCheckUpdate(true);
 		setIsDeleteKr(false);
 		if (addKey.type === 'editKey' || keyDetail.isEdit) {
-			props.updateKeyDetail(value, 'keyDescription');
+			props.updateKeyDetail(value, 'keyDescription', keyDetail.keyToRemove, keyDetail, 1, true);
 		}
 	};
 
@@ -176,7 +176,11 @@ const AddKeyResult = forwardRef((props, ref) => {
 		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
 
 		if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
-			props.updateKeyDetail([...userIds], 'contributors', employeeId);
+			if (keyDetail.isEdit) {
+				props.updateKeyDetail([...userIds], 'contributors', keyDetail.keyToRemove, keyDetail, 1, true);
+			} else {
+				props.updateKeyDetail([...userIds], 'contributors', employeeId);
+			}
 		}
 
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}&status=0`;
