@@ -27,10 +27,13 @@ import { CancelIcon } from '../../../config/svg/Action';
 import AlertDialog from '../../Common/Dialog';
 import { getMonthFirstDate } from '../../../config/utils';
 import Tree from '../../ChartD3/Tree';
+import { useTranslation } from 'react-i18next';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization, open } = props;
+	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, 
+		updateOrganization, open} = props;
+	const { t } = useTranslation();
 	const defaultValue = {
 		organisationName: '',
 		organisationLeader: 0,
@@ -471,7 +474,7 @@ export default function CreateOrganization(props) {
 			{modalOpen && (
 				<AlertDialog
 					module='organization'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>
