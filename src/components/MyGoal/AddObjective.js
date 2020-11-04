@@ -367,7 +367,7 @@ export const AddObjective = (props) => {
 			setTimeout(() => {
 				const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
 				setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
-			}, 3000);
+			}, 3000000);
 		}
 	};
 
