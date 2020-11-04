@@ -9,9 +9,11 @@ import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import { ImageEditor } from './ImageEditor';
 import { isModulePermission } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export default function Profile(props) {
 	const { open, setProfileOpen, userData } = props;
+	const { t } = useTranslation();
 	const [value, setValue] = useState(0);
 	const [loader, setLoader] = useState(false);
 	const [profileDetail, setProfileDetail] = useState({});
@@ -43,7 +45,7 @@ export default function Profile(props) {
 			setModalProps({
 				open: true,
 				type: 'closeDrawer',
-				message: 'You have unsaved items. Are you sure you want cancel it?',
+				message: t('unSavedItemAlert'),
 				module: 'profile',
 			});
 		} else {

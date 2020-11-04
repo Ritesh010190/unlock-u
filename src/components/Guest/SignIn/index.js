@@ -12,6 +12,7 @@ import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 
 export default function Login(props) {
+	const { t } = props;
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -79,6 +80,17 @@ export default function Login(props) {
 			setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
 			setLocalStorageItem('isAbleToDesign', false);
 
+			//==== Gainsight identify ===========//
+				window.aptrinsic('identify',
+				{
+					'id': props.entity.employeeCode,             
+					'email': props.entity.emailId,
+					'signupDate': new Date(),
+					'firstName': props.entity.firstName,
+					'lastName': props.entity.lastName,
+				}); 
+			//===================================//
+
 			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');
 				props.history.push('/organization');
@@ -129,12 +141,13 @@ export default function Login(props) {
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>Welcome</Typography>
-						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
+						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
 							<FormControl>
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
+									placeholder={t('emailPlaceholder')}
 									onChange={handleChange('userName')}
 									endAdornment={
 										<InputAdornment position='end'>
@@ -151,6 +164,7 @@ export default function Login(props) {
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
+									placeholder={t('passwordPlaceholder')}
 									onChange={handleChange('password')}
 									endAdornment={
 										<InputAdornment position='end'>

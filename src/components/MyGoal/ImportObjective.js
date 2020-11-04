@@ -26,6 +26,7 @@ import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import LoadSkeleton from '../Common/LoadSkeleton';
 import noFound from '../../images/no-found.svg';
+import { useTranslation } from 'react-i18next';
 
 export const ImportObjective = (props) => {
 	const {
@@ -44,6 +45,7 @@ export const ImportObjective = (props) => {
 		findAllCheckedValues,
 		open,
 	} = props;
+	const { t } = useTranslation();
 	const [okrLink, setOkrLink] = useState('importObjective');
 	const { employeeId, organisationId } = JSON.parse(getLocalStorageItem('userDetail'));
 	const [modalOpen, setModalOpen] = useState(false);
@@ -399,7 +401,7 @@ export const ImportObjective = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='mygoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>
