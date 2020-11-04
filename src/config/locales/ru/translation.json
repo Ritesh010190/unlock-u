@@ -17,5 +17,13 @@
   "saveChangesBtn": "Сохранить изменения",
   "saveAndExitBtn": "Сохранить и выйти",
   "cancelBtn": "Отменить",
-  "editDetails": "Редактировать"
+  "editDetails": "Редактировать",
+  "resetPassword": "Обновить пароль",
+  "oldPassword": "Текущий пароль",
+  "newPassword": "Новый пароль",
+  "confirmPassword": "Повторите новый пароль",
+  "changePassword": "Изменить пароль",
+  "updateProfile": "Обновить профиль",
+  "showBtn": "Показать",
+  "hideBtn": "Скрыть"
 }

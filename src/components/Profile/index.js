@@ -1,9 +1,9 @@
 import React, { useState, useEffect, Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconButton, Drawer, Tab, Tabs } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
-import { PROFILE_TABS_LABELS } from '../../config/constant';
 import '../../styles/profile.scss';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
@@ -13,13 +13,13 @@ import { useTranslation } from 'react-i18next';
 
 export default function Profile(props) {
 	const { open, setProfileOpen, userData } = props;
-	const { t } = useTranslation();
 	const [value, setValue] = useState(0);
 	const [loader, setLoader] = useState(false);
 	const [profileDetail, setProfileDetail] = useState({});
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [isImageEditor, setIsImageEditor] = useState(false);
+	const { t } = useTranslation();
 
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
@@ -95,9 +95,9 @@ export default function Profile(props) {
 								className='drawer-tabs'
 								centered
 							>
-								<Tab key={'UpdateProfile'} label={'Update Profile'} />
+								<Tab key={'UpdateProfile'} label={t('updateProfile')} />
 								{isModulePermission(6, 'Profile', 'Edit Profile') && (
-									<Tab key={'ChangePassword'} label={'Change Password'} />
+									<Tab key={'ChangePassword'} label={t('changePassword')} />
 								)}
 							</Tabs>
 						</div>

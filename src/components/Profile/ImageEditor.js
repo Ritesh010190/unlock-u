@@ -6,6 +6,7 @@ import { useSnackbar } from 'notistack';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import AlertDialog from '../Common/Dialog';
+import { useTranslation } from 'react-i18next';
 
 export const ImageEditor = (props) => {
 	const { showImageEditor, setProfileDetail } = props;
@@ -19,6 +20,7 @@ export const ImageEditor = (props) => {
 	const [uploadingPic, setUploadingPic] = useState(false);
 	const avatarEditorRef = useRef();
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 
 	const uploadImage = (event) => {
 		props.setFormDataUpdated(true);
@@ -220,10 +222,10 @@ export const ImageEditor = (props) => {
 			<Box className='image-edit-action'>
 				<div className='okr-form-action'>
 					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
-						{'Save & Exit'}
+						{t('saveAndExitBtn')}
 					</Button>
 					<Button className='cancel-btn btn2' color='primary' onClick={props.handleDrawerConfirmation}>
-						{'Cancel'}
+						{t('cancelBtn')}
 					</Button>
 				</div>
 			</Box>

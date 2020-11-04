@@ -8,9 +8,11 @@ import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 import '../../../styles/users.scss';
 import { AddIconFilled, DeleteIconWhite } from '../../../config/svg/Action';
+import { useTranslation } from 'react-i18next';
 
 export const BulkUserUpload = (props) => {
 	const { uploadUser, handleDrawerClose, openDrawer, open } = props;
+	const { t } = useTranslation();
 	const preventDefault = (event) => event.preventDefault();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
@@ -240,7 +242,7 @@ export const BulkUserUpload = (props) => {
 										})
 									}
 								>
-									{'Save & Add Another'}
+									{t('saveAndAddBtn')}
 								</Button>
 								<Button
 									disabled={uploadFileData.fileName ? false : true}
@@ -248,7 +250,7 @@ export const BulkUserUpload = (props) => {
 									color='primary'
 									onClick={(e) => submitRequest(e, 2)}
 								>
-									{'Save & Exit'}
+									{t('saveAndExitBtn')}
 								</Button>
 							</div>
 							<Typography className='note-content'>
