@@ -369,16 +369,16 @@ export const AddObjective = (props) => {
 			setTimeout(() => {
 				const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
 				setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
-			}, 3000000);
+			}, 2000);
 		}
 	};
 
 	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit) => {
 		console.log(value, name, keyToRemove, deleteKr, type, isEdit);
-		if (deleteKr && type === 2) {
+		if (keyToRemove && deleteKr && type === 2) {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
-		} else if (deleteKr && type === 1) {
+		} else if (keyToRemove && deleteKr && type === 1) {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item[keyToRemove] === deleteKr[keyToRemove]) {
 					item.isEdit = isEdit;
