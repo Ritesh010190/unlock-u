@@ -20,6 +20,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import Autocomplete from '@material-ui/lab/Autocomplete';
+import { useTranslation } from 'react-i18next';
 
 export const EditUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -33,8 +34,8 @@ export const EditUser = (props) => {
 		userDetail,
 		designationList,
 		open,
-		t,
 	} = props;
+	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -375,10 +376,10 @@ export const EditUser = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-												{'Cancel'}
+												{t('cancelBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>

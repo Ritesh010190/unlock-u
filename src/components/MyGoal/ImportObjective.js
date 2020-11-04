@@ -26,6 +26,7 @@ import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
 import LoadSkeleton from '../Common/LoadSkeleton';
 import noFound from '../../images/no-found.svg';
+import { useTranslation } from 'react-i18next';
 
 export const ImportObjective = (props) => {
 	const {
@@ -43,8 +44,8 @@ export const ImportObjective = (props) => {
 		setGoalList,
 		findAllCheckedValues,
 		open,
-		t,
 	} = props;
+	const { t } = useTranslation();
 	const [okrLink, setOkrLink] = useState('importObjective');
 	const { employeeId, organisationId } = JSON.parse(getLocalStorageItem('userDetail'));
 	const [modalOpen, setModalOpen] = useState(false);
@@ -379,7 +380,7 @@ export const ImportObjective = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={addGoalsStatus === 'pending' || !goalList.find((item) => item.checked)}
@@ -387,7 +388,7 @@ export const ImportObjective = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 									)}

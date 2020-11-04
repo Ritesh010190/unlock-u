@@ -22,6 +22,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { UploadIcon } from '../../../config/svg/Action';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -36,8 +37,8 @@ export const AddUser = (props) => {
 		designationList,
 		open,
 		currentItem,
-		t,
 	} = props;
+	const { t } = useTranslation();
 
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -413,7 +414,7 @@ export const AddUser = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={props.addUsersStatus === 'pending'}
@@ -421,7 +422,7 @@ export const AddUser = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>

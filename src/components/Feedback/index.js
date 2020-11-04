@@ -176,8 +176,8 @@ export default function Feedback(props) {
 		notificationBy,
 		resetNotificationData,
 		alignment,
-		t,
 	} = props;
+	const { t } = useTranslation();
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success' || askFeedbackStatus === 'success') {

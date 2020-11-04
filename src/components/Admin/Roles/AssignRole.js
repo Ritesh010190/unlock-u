@@ -6,9 +6,11 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import AssignUser from './AssignUser';
+import { useTranslation } from 'react-i18next';
 
 export const AssignRole = (props) => {
-	const { assignRolesStatus, handleDrawerClose, roleDetail, open, t } = props;
+	const { assignRolesStatus, handleDrawerClose, roleDetail, open } = props;
+	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -170,7 +172,7 @@ export const AssignRole = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={props.assignRolesStatus === 'pending'}
@@ -178,7 +180,7 @@ export const AssignRole = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>

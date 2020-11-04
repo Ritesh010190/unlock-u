@@ -15,10 +15,12 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { useSnackbar } from 'notistack';
+import { useTranslation } from 'react-i18next';
 
 export const ChangeRole = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { changeUsersRole, handleDrawerClose, roleList, checkedUser, open, t } = props;
+	const { changeUsersRole, handleDrawerClose, roleList, checkedUser, open} = props;
+	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -141,10 +143,10 @@ export const ChangeRole = (props) => {
 
 										<div className='okr-form-action'>
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-												{'Cancel'}
+												{t('cancelBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>

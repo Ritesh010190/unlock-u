@@ -27,11 +27,13 @@ import { CancelIcon } from '../../../config/svg/Action';
 import AlertDialog from '../../Common/Dialog';
 import { getMonthFirstDate } from '../../../config/utils';
 import Tree from '../../ChartD3/Tree';
+import { useTranslation } from 'react-i18next';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, 
-		updateOrganization, open, t } = props;
+		updateOrganization, open} = props;
+	const { t } = useTranslation();
 	const defaultValue = {
 		organisationName: '',
 		organisationLeader: 0,
@@ -440,10 +442,10 @@ export default function CreateOrganization(props) {
 										{createType !== 'editOrg' && (
 											<Fragment>
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-													{'Save & Add Another'}
+													{t('saveAndAddBtn')}
 												</Button>
 												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-													{'Save & Exit'}
+													{t('saveAndExitBtn')}
 												</Button>
 											</Fragment>
 										)}
@@ -455,10 +457,10 @@ export default function CreateOrganization(props) {
 													color='primary'
 													onClick={(e) => submitRequest(e, 2)}
 												>
-													{'Save & Exit'}
+													{t('saveAndExitBtn')}
 												</Button>
 												<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-													{'Cancel'}
+													{t('cancelBtn')}
 												</Button>
 											</Fragment>
 										)}

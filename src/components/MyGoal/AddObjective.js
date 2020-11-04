@@ -30,9 +30,11 @@ import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils'
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose, t } = props;
+	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose} = props;
+	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
@@ -730,7 +732,7 @@ export const AddObjective = (props) => {
 													color='primary'
 													onClick={submitEditRequest}
 												>
-													{'Save & Exit'}
+													{t('saveAndExitBtn')}
 												</Button>
 												<Button
 													disabled={editGoalsStatus === 'pending'}
@@ -738,7 +740,7 @@ export const AddObjective = (props) => {
 													color='primary'
 													onClick={() => handleDrawerConfirmation()}
 												>
-													{'Cancel'}
+													{t('cancelBtn')}
 												</Button>
 											</Fragment>
 										) : (
@@ -749,7 +751,7 @@ export const AddObjective = (props) => {
 													color='primary'
 													onClick={(e) => submitRequest(e, 1)}
 												>
-													{'Save & Add Another'}
+													{t('saveAndAddBtn')}
 												</Button>
 												<Button
 													disabled={addGoalsStatus === 'pending'}
@@ -757,7 +759,7 @@ export const AddObjective = (props) => {
 													color='primary'
 													onClick={(e) => submitRequest(e, 2)}
 												>
-													{'Save & Exit'}
+													{t('saveAndExitBtn')}
 												</Button>
 											</Fragment>
 										)}
