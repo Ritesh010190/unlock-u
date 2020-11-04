@@ -30,9 +30,11 @@ import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils'
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
+	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose} = props;
+	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
@@ -384,7 +386,7 @@ export const AddObjective = (props) => {
 			setModalProps({ 
 				open: true, 
 				type: '', 
-				message: 'You have unsaved items. Are you sure you want cancel it?',
+				message: t('unSavedItemAlert'),
 				isCancel: false 
 			});
 		} else {

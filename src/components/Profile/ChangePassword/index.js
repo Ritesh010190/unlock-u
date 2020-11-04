@@ -1,4 +1,5 @@
 import React, { useState, Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, FormHelperText, Link } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
@@ -24,13 +25,14 @@ export default function ChangePassword(props) {
 		disabled: userDetail.ssoLogin ? userDetail.ssoLogin : false,
 	};
 	const [formData, setFormData] = useState(initialData);
+	const { t } = useTranslation();
 
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(formData) !== JSON.stringify(initialData)) {
 			props.setModalProps({
 				open: true,
 				type: 'closeDrawer',
-				message: 'You have unsaved items. Are you sure you want cancel it?',
+				message: t('unSavedItemAlert'),
 				module: 'profile',
 			});
 		} else {
@@ -103,7 +105,7 @@ export default function ChangePassword(props) {
 			let resp = await props.updateProfilePassword(data);
 			if (resp.data.status === 200) {
 				props.setLoader(false);
-				enqueueSnackbar(`Password updated successfully`, { variant: 'success', autoHideDuration: 5000 });
+				enqueueSnackbar(t('successfullyUpdatedPassword'), { variant: 'success', autoHideDuration: 5000 });
 				props.setProfileOpen(false);
 				/*=== Logout User =====*/
 				props.logoutAction();
@@ -231,12 +233,12 @@ export default function ChangePassword(props) {
 							<Button className='submitBtn btn1 save-btn' color='primary' 
 								onClick={() => setModalOpen(true)}
 								disabled={formData.disabled}>
-								{'Save Changes'}
+								{t('saveChangesBtn')}
 							</Button>
 							<Button className='cancel-btn btn2' color='primary' 
 								onClick={handleDrawerConfirmation}
 								disabled={formData.disabled}>
-								{'Cancel'}
+								{t('cancelBtn')}
 							</Button>
 						</div>
 					</div>
