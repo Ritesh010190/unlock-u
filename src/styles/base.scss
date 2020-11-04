@@ -1457,32 +1457,35 @@ body {
 		overflow: unset;
 	}
 	.MuiAppBar-positionFixed {
-		position: unset;
+		// position: unset;
 	}
 	.main-wrapper {
-		margin-top: 0;
+		// margin-top: 0;
+		// overflow: unset;
 	}
 }
 
+.global-header {
+	transition: all 0.4s ease-in-out;
+}
+.navbar {
+	transition: all 0.4s ease;
+}
 .scrolled{
-	position: sticky;
-	top: 0;
+	position: fixed;
+	top: 4.5em;
 	left: 0;
 	background-color: $backgroundColor2;
 	width: 100%;
 	z-index: 999;
-	transition: all 0.5s ease;
-  	animation: smoothScroll 1s ease;
+	
+	.global-header {
+		padding: 1em 2% 0.5em;
+		margin-bottom: 0;
+	}
+  	
 }
-@keyframes smoothScroll {
-  0% {
-	transform: translateY(-142px);
-  }
 
-  100% {
-	transform: translateY(0px);
-  }
-}
 
 
   
