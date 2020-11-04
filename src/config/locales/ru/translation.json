@@ -2,5 +2,20 @@
   "title": "OKR sistema",
 
   "emailPlaceholder": "Email",
-  "passwordPlaceholder": "Password ru"
+  "passwordPlaceholder": "Password ru",
+
+  "generalDetails": "Основная информация",
+  "contactDetails": "Контактные данные",
+  "firstName": "Имя",
+  "lastName": "Фамилия",
+  "role": "Роль",
+  "designation": "Должность",
+  "phoneNumber": "Мобильный номер",
+  "deskPhoneNumber": "Стационарный номер",
+  "employeeID": "ID работника",
+  "successfullyUpdatedPassword": "Пароль успешно обновлен",
+  "saveChangesBtn": "Сохранить изменения",
+  "saveAndExitBtn": "Сохранить и выйти",
+  "cancelBtn": "Отменить",
+  "editDetails": "Редактировать"
 }

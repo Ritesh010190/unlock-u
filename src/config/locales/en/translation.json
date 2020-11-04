@@ -16,6 +16,20 @@
 
 
   "addUserLabel": "Add Users",
-  "bulkUserUploadLabel": "Bulk User Upload"
+  "bulkUserUploadLabel": "Bulk User Upload",
 
+  "generalDetails": "General Details",
+  "contactDetails": "Contact Details",
+  "firstName": "First Name",
+  "lastName": "Last Name",
+  "role": "Role",
+  "designation": "Designation",
+  "phoneNumber": "Phone Number",
+  "deskPhoneNumber": "Desk Phone",
+  "employeeID": "Employee ID",
+  "successfullyUpdatedPassword": "Password updated successfully",
+  "saveChangesBtn": "Save Changes",
+  "saveAndExitBtn": "Save & Exit",
+  "cancelBtn": "Cancel",
+  "editDetails": "Add/Edit Details"
 }
