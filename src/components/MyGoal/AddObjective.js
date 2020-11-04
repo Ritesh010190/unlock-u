@@ -760,6 +760,7 @@ export const AddObjective = (props) => {
 													goal={goal}
 													callUpdateKey={callUpdateKey}
 													setShowKeyResult={setShowKeyResult}
+													{...props}
 												/>
 											)}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (

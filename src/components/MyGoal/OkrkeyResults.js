@@ -243,6 +243,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				handleKeyChange={handleKeyChange}
 				addKeysForm={addKeysForm}
 				updateKeyResult={updateKeyResult}
+				{...props}
 			/>
 		</Fragment>
 	);
