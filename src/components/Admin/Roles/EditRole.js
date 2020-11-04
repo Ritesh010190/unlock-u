@@ -17,10 +17,11 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import AssignUser from './AssignUser';
+import { useTranslation } from 'react-i18next';
 
 export const EditRole = (props) => {
-	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus, open } = props;
-
+	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus, open} = props;
+	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -291,7 +292,7 @@ export const EditRole = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

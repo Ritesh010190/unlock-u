@@ -8,6 +8,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import Tree from '../../ChartD3/Tree';
+import { useTranslation } from 'react-i18next';
 
 const customStyles = {
 	option: (provided, state) => ({
@@ -43,6 +44,7 @@ const customStyles = {
 };
 export default function CreateChild(props) {
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 	const {
 		currentItem,
 		closeSlider,
@@ -403,7 +405,7 @@ export default function CreateChild(props) {
 			{modalOpen && (
 				<AlertDialog
 					module='organization'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>
