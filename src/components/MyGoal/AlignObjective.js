@@ -29,6 +29,7 @@ import AlertDialog from '../Common/Dialog';
 import noFound from '../../images/no-found.svg';
 import LoadSkeleton from '../Common/LoadSkeleton';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -44,8 +45,8 @@ export const AlignObjective = (props) => {
 		updateExpandOption,
 		findAllCheckedValues,
 		setGoalList,
-		t,
 	} = props;
+	const { t } = useTranslation();
 	const [okrLink, setOkrLink] = useState('alignObjective');
 	const [modalOpen, setModalOpen] = useState(false);
 	const [loader, setLoader] = useState(false);

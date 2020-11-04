@@ -17,9 +17,11 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import AssignUser from './AssignUser';
+import { useTranslation } from 'react-i18next';
 
 export const AddRole = (props) => {
-	const { addRolesStatus, addRolesError, handleDrawerClose, updateStatus, open, t} = props;
+	const { addRolesStatus, addRolesError, handleDrawerClose, updateStatus, open} = props;
+	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);

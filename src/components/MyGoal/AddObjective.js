@@ -30,9 +30,11 @@ import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils'
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose, t } = props;
+	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose} = props;
+	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;

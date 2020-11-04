@@ -27,11 +27,13 @@ import { CancelIcon } from '../../../config/svg/Action';
 import AlertDialog from '../../Common/Dialog';
 import { getMonthFirstDate } from '../../../config/utils';
 import Tree from '../../ChartD3/Tree';
+import { useTranslation } from 'react-i18next';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, 
-		updateOrganization, open, t } = props;
+		updateOrganization, open} = props;
+	const { t } = useTranslation();
 	const defaultValue = {
 		organisationName: '',
 		organisationLeader: 0,
