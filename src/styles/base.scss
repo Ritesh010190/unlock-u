@@ -913,6 +913,7 @@ body {
 					width: 1px;
 					background: $backgroundColor3;
 					border-radius: 0.25em;
+					z-index:1;
 				}
 				li {
 					position: relative;
@@ -950,6 +951,8 @@ body {
 			}
 			.newly-highlighted {
 				background-color: #fff5ef !important;
+				border:1px solid #D0CC9E;
+				@include border-radius(6px);
 			}
 		}
 		.okr-drawer-form-area {

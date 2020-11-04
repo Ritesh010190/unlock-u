@@ -78,32 +78,44 @@ const AddKeyResult = forwardRef((props, ref) => {
 		}
 	};
 
-	/** add keys */
-	const addKeysForm = async (isKeyAdded) => {
+	const checkValidations = () => {
 		if (keyDetail.keyDescription.trim() === '') {
 			setErrorObj({ validDueDate: true, validKey: false });
+			return false;
 		} else if (!keyDetail.dueDate || keyDetail.dueDate === 'Invalid date') {
 			setErrorObj({ validKey: true, validDueDate: false });
-		} else {
-			if (keyDetail.isEdit) {
-				await props.updateKeyDetail('', '', keyDetail.keyToRemove, keyDetail, 1, false);
-			} else {
-				await props.addKeyDetail({ ...keyDetail, highlight: true });
-			}
-			setIsKeyResultAdded(isKeyAdded);
+			return false;
+		}
+		return true;
+	};
+
+	/** add keys */
+	const addKeysForm = async (isKeyAdded) => {
+		if (keyDetail.keyDescription.trim() === '' && goal.myGoalsDetails && goal.myGoalsDetails.length > 0) {
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
-			setKeyDetail({
-				keyId: 0,
-				goalKeyId: 0,
-				keyDescription: '',
-				score: 0,
-				dueDate: formatDate(goal.endDate),
-				contributors: [...goal.contributors],
-				importedType: 0,
-				importedId: 0,
-				keyAdded: true,
-				selectedUser: [...goal.selectedUser],
-			});
+			setIsKeyResultAdded(true);
+		} else {
+			if (checkValidations()) {
+				if (keyDetail.isEdit) {
+					await props.updateKeyDetail('', '', keyDetail.keyToRemove, keyDetail, 1, false);
+				} else {
+					await props.addKeyDetail({ ...keyDetail, highlight: true });
+				}
+				setIsKeyResultAdded(isKeyAdded);
+				setErrorObj(() => ({ validKey: true, validDueDate: true }));
+				setKeyDetail({
+					keyId: 0,
+					goalKeyId: 0,
+					keyDescription: '',
+					score: 0,
+					dueDate: formatDate(goal.endDate),
+					contributors: [...goal.contributors],
+					importedType: 0,
+					importedId: 0,
+					keyAdded: true,
+					selectedUser: [...goal.selectedUser],
+				});
+			}
 		}
 	};
 
