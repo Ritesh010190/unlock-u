@@ -321,11 +321,11 @@ export default function MyGoal(props) {
 					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
-						enqueueSnackbar(`Unlock request raised successfully`, {
-							variant: 'success',
-							autoHideDuration: 5000,
-						});
-					} else {
+						enqueueSnackbar(response.data.messageList.unlockStatus, {
+                            variant: 'success',
+                            autoHideDuration: 5000,
+                        });
+                    } else {
 						enqueueSnackbar(`Problem while raising Unlock request`, {
 							variant: 'error',
 							autoHideDuration: 5000,

@@ -59,6 +59,7 @@ export default function ViewFeedback(props) {
 		if (type === 2) {
 			setShowCommentForm(false);
 			resetFormData();
+			props.setFormDataUpdated(false);
 		} else {
 			if (formData.message.trim() !== '') {
 				submitFeedbackComment();
@@ -85,6 +86,7 @@ export default function ViewFeedback(props) {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
+					props.setFormDataUpdated(false);
 				}
 			})
 			.catch((err) => {
