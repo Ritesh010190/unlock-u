@@ -143,10 +143,10 @@ export const ChangeRole = (props) => {
 
 										<div className='okr-form-action'>
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-												{'Cancel'}
+												{t('cancelBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>

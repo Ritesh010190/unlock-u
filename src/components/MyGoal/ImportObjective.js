@@ -380,7 +380,7 @@ export const ImportObjective = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={addGoalsStatus === 'pending' || !goalList.find((item) => item.checked)}
@@ -388,7 +388,7 @@ export const ImportObjective = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 									)}

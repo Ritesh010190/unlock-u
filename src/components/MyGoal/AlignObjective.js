@@ -377,7 +377,7 @@ export const AlignObjective = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={alignGoalsStatus === 'pending'}
@@ -385,7 +385,7 @@ export const AlignObjective = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 									)}

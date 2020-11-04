@@ -414,7 +414,7 @@ export const AddUser = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={props.addUsersStatus === 'pending'}
@@ -422,7 +422,7 @@ export const AddUser = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>

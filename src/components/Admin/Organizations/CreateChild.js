@@ -379,19 +379,19 @@ export default function CreateChild(props) {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-												{'Cancel'}
+												{t('cancelBtn')}
 											</Button>
 										</div>
 									) : (
 										<div class='okr-form-action'>
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 									)}

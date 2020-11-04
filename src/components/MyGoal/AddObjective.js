@@ -732,7 +732,7 @@ export const AddObjective = (props) => {
 													color='primary'
 													onClick={submitEditRequest}
 												>
-													{'Save & Exit'}
+													{t('saveAndExitBtn')}
 												</Button>
 												<Button
 													disabled={editGoalsStatus === 'pending'}
@@ -740,7 +740,7 @@ export const AddObjective = (props) => {
 													color='primary'
 													onClick={() => handleDrawerConfirmation()}
 												>
-													{'Cancel'}
+													{t('cancelBtn')}
 												</Button>
 											</Fragment>
 										) : (
@@ -751,7 +751,7 @@ export const AddObjective = (props) => {
 													color='primary'
 													onClick={(e) => submitRequest(e, 1)}
 												>
-													{'Save & Add Another'}
+													{t('saveAndAddBtn')}
 												</Button>
 												<Button
 													disabled={addGoalsStatus === 'pending'}
@@ -759,7 +759,7 @@ export const AddObjective = (props) => {
 													color='primary'
 													onClick={(e) => submitRequest(e, 2)}
 												>
-													{'Save & Exit'}
+													{t('saveAndExitBtn')}
 												</Button>
 											</Fragment>
 										)}
