@@ -25,5 +25,9 @@
   "changePassword": "Изменить пароль",
   "updateProfile": "Обновить профиль",
   "showBtn": "Показать",
-  "hideBtn": "Скрыть"
+  "hideBtn": "Скрыть",
+
+  "organizations": "Организации",
+  "roles": "Роли",
+  "users": "Пользователи"
 }

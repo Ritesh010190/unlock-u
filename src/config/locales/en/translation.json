@@ -46,5 +46,9 @@
   "updateProfile": "Update Profile",
   "showBtn": "Show",
   "hideBtn": "Hide",
-  "editDetails": "Add/Edit Details"
+  "editDetails": "Add/Edit Details",
+
+  "organizations": "Organizations",
+  "roles": "Roles",
+  "users": "Users"
 }
