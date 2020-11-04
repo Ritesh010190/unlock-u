@@ -6,10 +6,12 @@ import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
+import { useTranslation } from 'react-i18next';
 
 export const ChangeReportingTo = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const { changeUsersReportingTo, handleDrawerClose, checkedUser, open } = props;
+	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -140,7 +142,7 @@ export const ChangeReportingTo = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

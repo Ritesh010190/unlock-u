@@ -16,7 +16,6 @@ import {
 	Checkbox,
 } from '@material-ui/core';
 import clone from 'clone';
-import _ from 'lodash';
 import { useSnackbar } from 'notistack';
 import DateFnsUtils from '@date-io/date-fns';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -30,9 +29,11 @@ import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils'
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 export const AddObjective = (props) => {
 	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
+	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
@@ -69,6 +70,7 @@ export const AddObjective = (props) => {
 	const [isUpdate, setIsUpdate] = useState(false);
 	const [isKeyResultAdded, setIsKeyResultAdded] = useState(false);
 	const [checkUpdate, setCheckUpdate] = useState(false);
+	const [isDeleteKr, setIsDeleteKr] = useState(false);
 	const [checkOkrEndDate, setCheckOkrEndDate] = useState(true);
 	const [checkContributorRemove, setCheckContributorRemove] = useState(false);
 	const childRef = useRef();
@@ -221,10 +223,9 @@ export const AddObjective = (props) => {
 		if (e) {
 			e.preventDefault();
 		}
-
 		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
-		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false) {
+		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false && isDeleteKr === false) {
 			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
@@ -240,6 +241,25 @@ export const AddObjective = (props) => {
 			data = deleteJsonKey(data);
 			data[0].source = data[0].source && data[0].source > 0 ? data[0].source : data[0].goalObjectiveId;
 			props.editMyGoals(data);
+		}
+	};
+
+	const callUpdateKey = async (item, type) => {
+		if (type === 1) {
+			setShowKeyResult(true);
+			setTimeout(() => {
+				console.log(childRef);
+				childRef.current.callUpdateKeyDetail(item, type);
+			}, 100);
+		} else {
+			const data = `goalType=2&goalId=${item.goalKeyId}&employeeId=${goal.employeeId}`;
+			const resp = await props.deleteObjective(data);
+			if (resp.status !== 200) {
+				enqueueSnackbar('Error while removing Key Result', { variant: 'error', autoHideDuration: 3000 });
+			} else {
+				updateKeyDetail('', '', 'goalKeyId', item, type);
+				enqueueSnackbar('Key Result removed successfully', { variant: 'success', autoHideDuration: 3000 });
+			}
 		}
 	};
 
@@ -260,7 +280,7 @@ export const AddObjective = (props) => {
 			goal.myGoalsDetails.length === 0 ||
 			goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)
 		) {
-			if (!showKeyResult) {
+			if (!showKeyResult || isDeleteKr) {
 				enqueueSnackbar('You need to add at least 1 key result.', {
 					variant: 'error',
 					autoHideDuration: 3000,
@@ -273,7 +293,7 @@ export const AddObjective = (props) => {
 				type: 'checkOkrEndDate',
 				message:
 					'As the edited objective end date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?',
-				isCancel: false
+				isCancel: false,
 			});
 			return false;
 		}
@@ -322,7 +342,7 @@ export const AddObjective = (props) => {
 				type: 'checkOkrIsPrivate',
 				message:
 					'You have some contributor assigned to this goal, If you want to change this goal as private goal. you need to remove all the contributor first.',
-				isCancel: true
+				isCancel: true,
 			});
 		} else {
 			setGoal(() => ({ ...goal, isPrivate: event.target.checked }));
@@ -343,54 +363,82 @@ export const AddObjective = (props) => {
 
 	const addKeyDetail = (detail) => {
 		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
-		const updatedKeyDetail = [...goal.myGoalsDetails, detail];
+		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail }];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
+		if (detail.highlight) {
+			setTimeout(() => {
+				const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
+				setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
+			}, 2000);
+		}
 	};
 
-	const updateKeyDetail = (value, name, keyToRemove) => {
-		const updatedList = goal.myGoalsDetails.map((item) => {
-			if (item.goalKeyId === addKey.id) {
-				item[name] = value;
-			}
-			return item;
-		});
-		if (name === 'contributors') {
-			if (keyToRemove) {
-				const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
-					detail.contributors.find((item) => item === keyToRemove)
-				);
-				if (!ifExistInMyGoal) {
+	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit) => {
+		console.log(value, name, keyToRemove, deleteKr, type, isEdit);
+		if (keyToRemove && deleteKr && type === 2) {
+			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
+			setGoal({ ...goal, myGoalsDetails: updatedList });
+		} else if (keyToRemove && deleteKr && type === 1) {
+			const updatedList = goal.myGoalsDetails.map((item) => {
+				if (item[keyToRemove] === deleteKr[keyToRemove]) {
+					item.isEdit = isEdit;
+					item.keyDescription = deleteKr.keyDescription;
+					item.dueDate = deleteKr.dueDate;
+					item.contributors = deleteKr.contributors;
+					item.selectedUser = deleteKr.selectedUser;
+				}
+				return item;
+			});
+			setGoal({ ...goal, myGoalsDetails: updatedList });
+		} else {
+			const updatedList = goal.myGoalsDetails.map((item) => {
+				if (item.goalKeyId === addKey.id) {
+					item[name] = value;
+				}
+				return item;
+			});
+			if (name === 'contributors') {
+				if (keyToRemove) {
+					const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
+						detail.contributors.find((item) => item === keyToRemove)
+					);
+					if (!ifExistInMyGoal) {
+						setGoal({
+							...goal,
+							contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+							myGoalsDetails: updatedList,
+						});
+					}
+				} else {
 					setGoal({
 						...goal,
-						contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+						contributors: [...new Set([...goal.contributors, ...value])],
 						myGoalsDetails: updatedList,
 					});
 				}
 			} else {
-				setGoal({
-					...goal,
-					contributors: [...new Set([...goal.contributors, ...value])],
-					myGoalsDetails: updatedList,
-				});
+				setGoal({ ...goal, myGoalsDetails: updatedList });
 			}
-		} else {
-			setGoal({ ...goal, myGoalsDetails: updatedList });
+			setIsUpdate(true);
 		}
-		setIsUpdate(true);
 	};
 
 	const handleDrawerConfirmation = () => {
-		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
-			setModalProps({ 
-				open: true, 
-				type: '', 
-				message: 'You have unsaved items. Are you sure you want cancel it?',
-				isCancel: false 
+		if (goal.goalObjectiveId && (!goal.myGoalsDetails || goal.myGoalsDetails.length === 0)) {
+			setModalProps({
+				open: true,
+				type: 2,
+				message:
+					'Please add at least one Key Result to this objective. Otherwise objective will be deleted. Are you still want to cancel it?',
 			});
 		} else {
-			const status = checkContributorRemove ? 'success' : addGoalsStatus;
+			if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
+				setModalProps({ open: true, type: '', message: t('unSavedItemAlert'), isCancel: false });
+			} else {
+				const status = checkContributorRemove ? 'success' : addGoalsStatus;
 
-			handleDrawerClose('', status);
+				handleDrawerClose('', status);
+			}
 		}
 	};
 
@@ -402,14 +450,30 @@ export const AddObjective = (props) => {
 		},
 		[checkOkrEndDate]
 	);
-	const handleCloseModal = (e, type) => {
+
+	const handleCloseModal = async (e, type) => {
 		e.preventDefault();
 		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
 			setCheckOkrEndDate(false);
-		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate') {
+		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate' && modalProps.type !== 2) {
 			const status = checkContributorRemove ? 'success' : addGoalsStatus;
 
 			handleDrawerClose('', status);
+		} else if (type === 1 && modalProps.type === 2) {
+			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${userDetail.employeeId}&status=1`;
+			const response = await props.deleteObjective(data);
+			if (response.data.status === 200) {
+				enqueueSnackbar(`Objective deleted successfully`, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			} else {
+				enqueueSnackbar(`Problem while deleting Objective`, {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+			handleDrawerClose('', 'success');
 		}
 		setModalProps({ open: false, type: '', message: '', isCancel: false });
 	};
@@ -691,7 +755,16 @@ export const AddObjective = (props) => {
 													/>
 												</FormControl>
 											)}
-											{addKey.type === 'editOkr' && <KeyList goal={goal} setShowKeyResult={setShowKeyResult} />}
+											{addKey.type === 'editOkr' && (
+												<KeyList
+													addKey={addKey}
+													type='okr'
+													goal={goal}
+													callUpdateKey={callUpdateKey}
+													setShowKeyResult={setShowKeyResult}
+													{...props}
+												/>
+											)}
 											{(addKey.type === 'addObjective' || addKey.type === 'addKey') && (
 												<div className='add-kr-btn' role='button' onClick={showAddKeyResult}>
 													<Button className='add-btn2'>
@@ -716,6 +789,7 @@ export const AddObjective = (props) => {
 												setIsKeyResultAdded={setIsKeyResultAdded}
 												setCheckUpdate={setCheckUpdate}
 												setCheckContributorRemove={setCheckContributorRemove}
+												setIsDeleteKr={setIsDeleteKr}
 											/>
 										</Fragment>
 									)}

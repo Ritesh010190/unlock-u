@@ -20,6 +20,7 @@ import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import Autocomplete from '@material-ui/lab/Autocomplete';
+import { useTranslation } from 'react-i18next';
 
 export const EditUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -34,6 +35,7 @@ export const EditUser = (props) => {
 		designationList,
 		open,
 	} = props;
+	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -395,7 +397,7 @@ export const EditUser = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>
