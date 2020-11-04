@@ -29,6 +29,7 @@ import AlertDialog from '../Common/Dialog';
 import noFound from '../../images/no-found.svg';
 import LoadSkeleton from '../Common/LoadSkeleton';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 export const AlignObjective = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -45,6 +46,7 @@ export const AlignObjective = (props) => {
 		findAllCheckedValues,
 		setGoalList,
 	} = props;
+	const { t } = useTranslation();
 	const [okrLink, setOkrLink] = useState('alignObjective');
 	const [modalOpen, setModalOpen] = useState(false);
 	const [loader, setLoader] = useState(false);
@@ -402,7 +404,7 @@ export const AlignObjective = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='mygoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

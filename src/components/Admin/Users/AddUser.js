@@ -22,6 +22,7 @@ import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { UploadIcon } from '../../../config/svg/Action';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { isValidEmail } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -37,6 +38,7 @@ export const AddUser = (props) => {
 		open,
 		currentItem,
 	} = props;
+	const { t } = useTranslation();
 
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -215,11 +217,11 @@ export const AddUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Add Users'}</Typography>
+						<Typography variant='h4'>{t('addUserLabel')}</Typography>
 						{props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
 								<UploadIcon />
-								{'Bulk User Upload'}
+								{t('bulkUserUploadLabel')}
 							</Link>
 						)}
 					</div>
@@ -438,7 +440,7 @@ export const AddUser = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='myGoal'
-					message={'You have unsaved items. Are you sure you want cancel it?'}
+					message={t('unSavedItemAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>
