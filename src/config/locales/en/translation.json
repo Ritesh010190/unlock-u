@@ -103,5 +103,7 @@
   "feedbackRequest": "Feedback has been requested successfully",
   "feedbackRequestError": "Error while requesting feedback",
   "deleteNotification": "Notification Deleted Successfully",
-  "noNotification": "No New Notification"
+  "noNotification": "No New Notification",
+
+  "notStardedCycle": "Your organization cycle duration hasn't started."
 }

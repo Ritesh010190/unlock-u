@@ -107,5 +107,7 @@
   "feedbackRequest": "Отзыв был успешно запрошен",
   "feedbackRequestError": "Ошибка при запросе отзыва",
   "deleteNotification": "Уведомление успешно удалено",
-  "noNotification": "Нет новых уведомлений"
+  "noNotification": "Нет новых уведомлений",
+
+  "notStardedCycle": "Продолжительность вашего цикла организации еще не началась."
 }
