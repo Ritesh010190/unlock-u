@@ -222,6 +222,9 @@
   "thankyouFeedback":"Thank you for the feedback. Can I request you for a 1:1?",
   "requestRaisedSuccessfully":"Request 1:1 has been raised successfully",
   "errorRaisingRequest":"Error while raising Request 1:1",
+  "clearFilterLabel": "Clear Filter",
+  "myProgressLabel": "My Progress",
+  "objectivesLabel": "Objective(s)",
 
   "organizations": "Organizations",
   "roles": "Roles",
