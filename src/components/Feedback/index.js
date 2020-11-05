@@ -43,7 +43,7 @@ const FeedbackMenu = (props) => {
 	};
 
 	const { currentUser, userDetail, type, objId, objective, isLocked, alignment, isAnyFeedback } = props;
-
+	const { t } = useTranslation();
 	return (
 		<Fragment>
 			{alignment ? (
@@ -78,12 +78,12 @@ const FeedbackMenu = (props) => {
 											key={`menu_1}`}
 											onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, objId)}
 										>
-											Edit Objective
+											{t('editObjective')}
 										</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'Edit KR') && !currentUser && type === 'kr' && !isLocked && (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, objId)}>
-											Edit Key Result
+											{t('editKeyResult')}
 										</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
@@ -92,14 +92,14 @@ const FeedbackMenu = (props) => {
 									!objective.isPrivate &&
 									type === 'kr' ? (
 										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignKr', type, objId)}>
-											Assign to
+											{t('assignTo')}
 										</MenuItem>
 									) : (
 										!currentUser &&
 										!isLocked &&
 										!objective.isPrivate && (
 											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'assignOkr', type, objId)}>
-												Assign to
+												{t('assignTo')}
 											</MenuItem>
 										)
 									)}
@@ -108,23 +108,23 @@ const FeedbackMenu = (props) => {
 											key={`menu_2}`}
 											onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, objId)}
 										>
-											Add Key Result
+											{t('addKeyResult')}
 										</MenuItem>
 									)}
 
 									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
-										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>Request Feedback</MenuItem>
+										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>{t('menuItemRequestFeedback')}</MenuItem>
 									)}
 									{isModulePermission(2, 'Feedback', 'Give Feedback') &&
 										currentUser &&
 										userDetail.employeeId !== currentUser.employeeId && (
-											<MenuItem onClick={props.handleGiveFeedback}>Give Feedback</MenuItem>
+											<MenuItem onClick={props.handleGiveFeedback}>{t('menuItemGiveFeedback')}</MenuItem>
 										)}
 									{isModulePermission(2, 'Feedback', 'View Feedback') && !currentUser && Boolean(isAnyFeedback) && (
-										<MenuItem onClick={props.handleViewFeedback}>Read Feedback</MenuItem>
+										<MenuItem onClick={props.handleViewFeedback}>{t('menuItemReadFeedback')}</MenuItem>
 									)}
 									{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && !currentUser ? (
-										<MenuItem onClick={props.handleRequestOneOnOne}>Request 1:1</MenuItem>
+										<MenuItem onClick={props.handleRequestOneOnOne}>{t('viewrequestOnetoOne')}</MenuItem>
 									) : (
 										isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') &&
 										currentUser &&
@@ -132,15 +132,15 @@ const FeedbackMenu = (props) => {
 											<MenuItem
 												onClick={(e) => props.handlePeopleRequestOneOnOne(e, type, objId, objective, currentUser)}
 											>
-												Request 1:1
+												{t('viewrequestOnetoOne')}
 											</MenuItem>
 										)
 									)}
 									{isPermission(4, 'AlignmentMap') && !alignment && (
-										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>View Goals map</MenuItem>
+										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>{t('viewGoalsmap')}</MenuItem>
 									)}
 									{!currentUser && !isLocked && (
-										<MenuItem onClick={() => props.handleDeleteObjective(objId, type, objective)}>Delete</MenuItem>
+										<MenuItem onClick={() => props.handleDeleteObjective(objId, type, objective)}>{t('delete')}</MenuItem>
 									)}
 								</MenuList>
 							</ClickAwayListener>

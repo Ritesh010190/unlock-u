@@ -20,9 +20,11 @@ import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 import { createUUID, getTime, getUserName } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export default function AskFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const { t } = useTranslation();
 	const {
 		notificationBy,
 		isAskFeedback,
@@ -48,8 +50,8 @@ export default function AskFeedback(props) {
 	const [formData, setFormData] = useState({
 		message:
 			type === 'okr' || feedbackOnTypeId === 1
-				? 'Let me share my insights for your OKR, here is what I think '
-				: 'Let me share my insights for your KR, here is what I think ',
+				? t('giveFeedbackOkr')
+				: t('giveFeedbackKr'),
 		submit: false,
 	});
 
@@ -59,13 +61,13 @@ export default function AskFeedback(props) {
 				...formData,
 				message:
 					type === 'okr' || feedbackOnTypeId === 1
-						? 'I would really appreciate if you take a few minutes and share your constructive feedback about this OKR. Thanks in advance!'
-						: 'I would really appreciate if you take a few minutes and share your constructive feedback about this KR. Thanks in advance!',
+						? t('askFeedbackOkr')
+						: t('askFeedbackKr'),
 			});
 		} else if (requestOneOnOne) {
 			setFormData({
 				...formData,
-				message: 'I would appreciate your time for 1 to 1.',
+				message: t('appreciateTimeOnetoOne'),
 			});
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -200,9 +202,9 @@ export default function AskFeedback(props) {
 			<div className='okr-drawer-area' onClick={handleEvent}>
 				<div className='drawer-head'>
 					{!requestOneOnOne ? (
-						<Typography variant='h4'>{isAskFeedback ? 'Request feedback' : 'Give Feedback'}</Typography>
+						<Typography variant='h4'>{isAskFeedback ? t('requestFeedback') : t('giveFeedback')}</Typography>
 					) : (
-						<Typography variant='h4'>{'Request 1 to 1'}</Typography>
+						<Typography variant='h4'>{t('requestOnetoOne')}</Typography>
 					)}
 				</div>
 				{loader && (
@@ -255,12 +257,12 @@ export default function AskFeedback(props) {
 									<Fragment>
 										<FormControl className='feedback-employee-search' variant='outlined'>
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-												{isAskFeedback ? 'Who are you asking feedback from?' : 'With whom you want to set 1 to 1?'}
+												{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 											</InputLabel>
 											<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
 											{!formData.selectedUser && formData.submit ? (
 												<Typography variant='caption' color='error'>
-													{'Please select employee'}
+													{t('selectEmployee')}
 												</Typography>
 											) : (
 												''
@@ -271,14 +273,14 @@ export default function AskFeedback(props) {
 												label='Message'
 												multiline
 												rows={4}
-												placeholder='Type your message here'
+												placeholder={t('typeMessageHere')}
 												value={formData.message}
 												autoFocus
 												onFocus={handleEvent}
 												onChange={setMessageValue}
 												error={formData.submit && formData.message.trim() === ''}
 												helperText={
-													formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''
+													formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
 												}
 											/>
 										</FormControl>
@@ -343,7 +345,7 @@ export default function AskFeedback(props) {
 																	label=''
 																	multiline
 																	rows={4}
-																	placeholder='Type your message here'
+																	placeholder={t('typeMessageHere')}
 																	value={formData.message}
 																	inputRef={callbackRef}
 																	// onFocus={handleEvent}
@@ -351,7 +353,7 @@ export default function AskFeedback(props) {
 																	error={formData.submit && formData.message.trim() === ''}
 																	helperText={
 																		formData.submit && formData.message.trim() === ''
-																			? 'Please enter valid message'
+																			? t('enterValidMessage')
 																			: ''
 																	}
 																/>
@@ -367,14 +369,14 @@ export default function AskFeedback(props) {
 													label='Message'
 													multiline
 													rows={4}
-													placeholder='Type your message here'
+													placeholder={t('typeMessageHere')}
 													value={formData.message}
 													inputRef={callbackRef}
 													// onFocus={handleEvent}
 													onChange={setMessageValue}
 													error={formData.submit && formData.message.trim() === ''}
 													helperText={
-														formData.submit && formData.message.trim() === '' ? 'Please enter valid message' : ''
+														formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
 													}
 												/>
 											</FormControl>
@@ -383,10 +385,10 @@ export default function AskFeedback(props) {
 								)}
 								<div className='okr-form-action feedback-action'>
 									<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
-										Send
+										{t('send')}
 									</Button>
 									<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-										Cancel
+										{t('cancel')}
 									</Button>
 								</div>
 							</form>
