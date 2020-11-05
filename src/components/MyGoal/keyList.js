@@ -28,6 +28,7 @@ export default function KeyList(props) {
 		handleDateChange,
 		onSelectedUser,
 		removeUser,
+		removeKrUser,
 		errorObj,
 		handleKeyChange,
 		updateKeyResult,
@@ -78,7 +79,16 @@ export default function KeyList(props) {
 			<Fragment>
 				{!goal.isPrivate && (
 					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
+						{type === 'okr' ? (
+							<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
+						) : (
+							<AssignContributor
+								{...props}
+								goal={keyDetail}
+								onSelectedUser={onSelectedUser}
+								removeUser={removeKrUser}
+							/>
+						)}
 					</FormControl>
 				)}
 				<div className='due-date calender-date'>

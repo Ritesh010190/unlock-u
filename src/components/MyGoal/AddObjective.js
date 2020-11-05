@@ -373,12 +373,13 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit) => {
-		console.log(value, name, keyToRemove, deleteKr, type, isEdit);
+	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit, employeeId) => {
+		console.log(value, name, keyToRemove, deleteKr, type, isEdit, employeeId);
+		debugger;
 		if (keyToRemove && deleteKr && type === 2) {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
-		} else if (keyToRemove && deleteKr && type === 1) {
+		} else if (keyToRemove && !employeeId && deleteKr && type === 1) {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item[keyToRemove] === deleteKr[keyToRemove]) {
 					item.isEdit = isEdit;
@@ -386,6 +387,8 @@ export const AddObjective = (props) => {
 					item.dueDate = deleteKr.dueDate;
 					item.contributors = deleteKr.contributors;
 					item.selectedUser = deleteKr.selectedUser;
+				} else {
+					item.isEdit = false;
 				}
 				return item;
 			});
@@ -398,14 +401,14 @@ export const AddObjective = (props) => {
 				return item;
 			});
 			if (name === 'contributors') {
-				if (keyToRemove) {
+				if (employeeId) {
 					const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
-						detail.contributors.find((item) => item === keyToRemove)
+						detail.contributors.find((item) => item === employeeId)
 					);
 					if (!ifExistInMyGoal) {
 						setGoal({
 							...goal,
-							contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+							contributors: [...new Set([...goal.contributors.filter((item) => item !== employeeId)])],
 							myGoalsDetails: updatedList,
 						});
 					}
@@ -536,6 +539,11 @@ export const AddObjective = (props) => {
 
 	const handleObjectiveAttribute = () => {
 		if (addKey.type === 'addObjective' || addKey.type === 'editOkr') {
+			const updatedList = goal.myGoalsDetails.map((item) => {
+				item.isEdit = false;
+				return item;
+			});
+			setGoal({ ...goal, myGoalsDetails: updatedList });
 			setShowKeyResult(false);
 		} else {
 			setShowKeyResult(!showKeyResult);
@@ -762,6 +770,8 @@ export const AddObjective = (props) => {
 													goal={goal}
 													callUpdateKey={callUpdateKey}
 													setShowKeyResult={setShowKeyResult}
+													onSelectedUser={onSelectedUser}
+													removeUser={removeUser}
 													{...props}
 												/>
 											)}
