@@ -17,6 +17,11 @@
   "showBtn": "Show",
   "hideBtn": "Hide",
 
+  "profile": "Profile",
+  "switchUser": "Switch to User",
+  "switchAdmin": "Switch to Admin",
+  "logout": "Logout",
+
   "nameLabel": "Name",
   "firstNameLabel": "First Name",
   "lastNameLabel": "Last Name",
