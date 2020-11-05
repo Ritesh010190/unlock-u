@@ -290,6 +290,10 @@ export const AddObjective = (props) => {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
+			} else {
+				if (childRef && childRef.current) {
+					childRef.current.validations();
+				}
 			}
 			return false;
 		} else if (checkOkrEndDate && checkForValidOkrEndDate()) {
@@ -378,23 +382,27 @@ export const AddObjective = (props) => {
 
 	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit, employeeId) => {
 		console.log(value, name, keyToRemove, deleteKr, type, isEdit, employeeId);
-		debugger;
 		if (keyToRemove && deleteKr && type === 2) {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
-		} else if (keyToRemove && !employeeId && deleteKr && type === 1) {
+		} else if (keyToRemove && deleteKr && type === 1) {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item[keyToRemove] === deleteKr[keyToRemove]) {
 					item.isEdit = isEdit;
-					item.keyDescription = deleteKr.keyDescription;
-					item.dueDate = deleteKr.dueDate;
-					item.contributors = deleteKr.contributors;
-					item.selectedUser = deleteKr.selectedUser;
+					if (name === '') {
+						item.keyDescription = deleteKr.keyDescription;
+						item.dueDate = deleteKr.dueDate;
+						item.contributors = deleteKr.contributors;
+						item.selectedUser = deleteKr.selectedUser;
+					} else {
+						item[name] = value;
+					}
 				} else {
 					item.isEdit = false;
 				}
 				return item;
 			});
+			setIsUpdate(true);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
 		} else {
 			const updatedList = goal.myGoalsDetails.map((item) => {

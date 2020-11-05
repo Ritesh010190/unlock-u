@@ -40,6 +40,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 		callUpdateKeyDetail(item, type) {
 			updateKeyResult(item, type);
 		},
+		validations() {
+			checkValidations();
+		},
 	}));
 
 	const updateKeyResult = async (key, type) => {
