@@ -93,7 +93,7 @@ export const ChangeOrganization = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Change Organization'}</Typography>
+						<Typography variant='h4'>{t('Change Organization')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 
@@ -132,7 +132,7 @@ export const ChangeOrganization = (props) => {
 														))}
 												</Select>
 												{isFormSubmit && formData.newOrganisationId === 0 && (
-													<FormHelperText>Please select organization</FormHelperText>
+													<FormHelperText>{t('organizationRequired')}</FormHelperText>
 												)}
 											</FormControl>
 										</div>
@@ -146,7 +146,7 @@ export const ChangeOrganization = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+												<strong>Note:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

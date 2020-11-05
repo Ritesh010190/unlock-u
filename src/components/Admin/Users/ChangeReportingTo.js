@@ -94,7 +94,7 @@ export const ChangeReportingTo = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Change Reporting'}</Typography>
+						<Typography variant='h4'>{t('changeReportingLabel')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 
@@ -106,7 +106,7 @@ export const ChangeReportingTo = (props) => {
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-													Reporting To
+													{t('reportingToLabel')}
 												</InputLabel>
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}
@@ -115,7 +115,7 @@ export const ChangeReportingTo = (props) => {
 													defaultValue={formData.newReportingToId}
 												/>
 												{isFormSubmit && formData.newReportingToId === 0 && (
-													<FormHelperText>Please select reporting</FormHelperText>
+													<FormHelperText>{t('reportingToRequired')}</FormHelperText>
 												)}
 											</FormControl>
 										</div>
@@ -129,7 +129,7 @@ export const ChangeReportingTo = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+												<strong>Note:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

@@ -340,9 +340,7 @@ export const AddObjective = (props) => {
 			setModalProps({
 				open: true,
 				type: 'checkOkrIsPrivate',
-				message:
-					'You have some contributor assigned to this goal, If you want to change this goal as private goal. you need to remove all the contributor first.',
-				isCancel: true,
+				message: t('changeToPrivateOkrAlert')
 			});
 		} else {
 			setGoal(() => ({ ...goal, isPrivate: event.target.checked }));
@@ -453,7 +451,9 @@ export const AddObjective = (props) => {
 
 	const handleCloseModal = async (e, type) => {
 		e.preventDefault();
-		if (type === 1 && modalProps.type === 'checkOkrEndDate') {
+		if (type === 1 && modalProps.type === 'checkOkrIsPrivate') {
+			setGoal(() => ({ ...goal, isPrivate: true }));
+		} else if (type === 1 && modalProps.type === 'checkOkrEndDate') {
 			setCheckOkrEndDate(false);
 		} else if (type === 1 && modalProps.type !== 'checkOkrEndDate' && modalProps.type !== 2) {
 			const status = checkContributorRemove ? 'success' : addGoalsStatus;
@@ -846,7 +846,6 @@ export const AddObjective = (props) => {
 			{modalProps.open && (
 				<AlertDialog
 					module='myGoal'
-					isCancel={modalProps.isCancel}
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
