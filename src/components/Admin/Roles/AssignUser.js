@@ -3,13 +3,15 @@ import { InputLabel, List, ListItem, Button, Avatar, Typography } from '@materia
 import GlobalSearch from '../../Common/GlobalSearch';
 import { getUserName } from '../../../config/utils';
 import { CancelIcon } from '../../../config/svg/Action';
+import { useTranslation } from 'react-i18next';
 
 export default function AssignUser(props) {
 	const { formData, onSelectedUser, removeUser } = props;
+	const { t } = useTranslation();
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>
-				{'Assign User'}
+				{t('assignUser')}
 			</InputLabel>
 			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
 
