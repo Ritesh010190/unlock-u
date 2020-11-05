@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import { Logo } from '../../config/svg/GlobalSvg';
@@ -14,9 +14,10 @@ import Notification from './Notification';
 import AdminNotification from './AdminNotification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
-import '../../styles/header.scss';
+import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { HOME, ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../config/app-url';
+import '../../styles/header.scss';
 
 export default function Header(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -25,6 +26,7 @@ export default function Header(props) {
 	const [profileOpen, setProfileOpen] = useState(false);
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [open, setOpen] = useState(false);
+	const { t } = useTranslation();
 
 	if (!userDetail) {
 		localStorage.clear();
@@ -55,11 +57,11 @@ export default function Header(props) {
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been given successfully', {
+			enqueueSnackbar(t('givenFeedback'), {
 				variant: 'success',
 			});
 		} else if (giveFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while giving feedback', { variant: 'error' });
+			enqueueSnackbar(t('givingFeedbackError'), { variant: 'error' });
 		}
 
 		return () => {
@@ -71,12 +73,12 @@ export default function Header(props) {
 
 	useEffect(() => {
 		if (askFeedbackStatus === 'success') {
-			enqueueSnackbar('Feedback has been requested successfully', {
+			enqueueSnackbar(t('feedbackRequest'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (askFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while requesting feedback', {
+			enqueueSnackbar(t('feedbackRequestError'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});

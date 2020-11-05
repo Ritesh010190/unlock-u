@@ -96,5 +96,10 @@
   "settings": "Settings",
   "shareOpinion": "Share your opinion",
   "productTour": "Product Tour",
-  "helpCenter": "Help Center"
+  "helpCenter": "Help Center",
+
+  "givenFeedback": "Feedback has been given successfully",
+  "givingFeedbackError": "Error while giving feedback",
+  "feedbackRequest": "Feedback has been requested successfully",
+  "feedbackRequestError": "Error while requesting feedback"
 }
