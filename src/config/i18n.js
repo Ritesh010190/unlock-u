@@ -13,8 +13,8 @@ const resources = {
 };
 
 i18n.use(initReactI18next).init({
-	lng: 'en',
-	fallbackLng: 'en',
+	lng: 'ru',
+	fallbackLng: 'ru',
 	nsSeparator: false,
 	keySeparator: false,
 	// TODO: Break this out into a provider
