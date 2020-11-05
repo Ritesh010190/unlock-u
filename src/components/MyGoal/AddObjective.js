@@ -30,9 +30,11 @@ import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils'
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 export const AddObjective = (props) => {
-	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
+	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose} = props;
+	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
@@ -63,7 +65,7 @@ export const AddObjective = (props) => {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [showKeyResult, setShowKeyResult] = useState(false);
 	const [loader, setLoader] = useState(false);
-	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '' });
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', isCancel: false });
 	const [checkSaveType, setCheckSaveType] = useState(1);
 	const { enqueueSnackbar } = useSnackbar();
 	const [isUpdate, setIsUpdate] = useState(false);
@@ -273,6 +275,7 @@ export const AddObjective = (props) => {
 				type: 'checkOkrEndDate',
 				message:
 					'As the edited objective end date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?',
+				isCancel: false
 			});
 			return false;
 		}
@@ -315,7 +318,17 @@ export const AddObjective = (props) => {
 	};
 
 	const handleCheckChange = (event) => {
-		setGoal(() => ({ ...goal, isPrivate: event.target.checked }));
+		if (goal.goalObjectiveId && goal.contributors.length > 0 && event.target.checked) {
+			setModalProps({
+				open: true,
+				type: 'checkOkrIsPrivate',
+				message:
+					'You have some contributor assigned to this goal, If you want to change this goal as private goal. you need to remove all the contributor first.',
+				isCancel: true
+			});
+		} else {
+			setGoal(() => ({ ...goal, isPrivate: event.target.checked }));
+		}
 	};
 
 	const showAddKeyResult = (showKey) => {
@@ -370,7 +383,12 @@ export const AddObjective = (props) => {
 
 	const handleDrawerConfirmation = () => {
 		if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
-			setModalProps({ open: true, type: '', message: 'You have unsaved items. Are you sure you want cancel it?' });
+			setModalProps({ 
+				open: true, 
+				type: '', 
+				message: t('unSavedItemAlert'),
+				isCancel: false 
+			});
 		} else {
 			const status = checkContributorRemove ? 'success' : addGoalsStatus;
 
@@ -395,7 +413,7 @@ export const AddObjective = (props) => {
 
 			handleDrawerClose('', status);
 		}
-		setModalProps({ open: false, type: '', message: '' });
+		setModalProps({ open: false, type: '', message: '', isCancel: false });
 	};
 
 	const onSelectedUser = async (selected) => {
@@ -756,6 +774,7 @@ export const AddObjective = (props) => {
 			{modalProps.open && (
 				<AlertDialog
 					module='myGoal'
+					isCancel={modalProps.isCancel}
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}

@@ -32,6 +32,17 @@ export default function SsoLogin(props) {
                 setLocalStorageItem('userDetail', JSON.stringify(resp.data.entity));
                 setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.tokenId));
                 setLocalStorageItem('isAbleToDesign', false);
+                
+                //==== Gainsight identify ===========//
+                    window.aptrinsic('identify',
+                    {
+                        'id': resp.data.entity.employeeCode,             
+                        'email': resp.data.entity.emailId,
+                        'signupDate': new Date(),
+                        'firstName': resp.data.entity.firstName,
+                        'lastName': resp.data.entity.lastName,
+                    }); 
+                //===================================//
 
                 //==== Gainsight identify ===========//
                 window.aptrinsic('identify',
