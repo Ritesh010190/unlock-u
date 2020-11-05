@@ -93,7 +93,7 @@ export const ChangeRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Change Role'}</Typography>
+						<Typography variant='h4'>{t('changeRoleLabel')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 
@@ -136,7 +136,7 @@ export const ChangeRole = (props) => {
 														))}
 												</Select>
 												{isFormSubmit && formData.newRoleId === 0 && (
-													<FormHelperText>Please select role</FormHelperText>
+													<FormHelperText>{t('roleRequired')}</FormHelperText>
 												)}
 											</FormControl>
 										</div>
@@ -151,7 +151,7 @@ export const ChangeRole = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+												<strong>Note:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>
