@@ -1490,30 +1490,30 @@ body {
 	.global-header {
 		position: fixed;
 		z-index: 999;
-		width: 100%;
+		width: 98%;
 		background-color: $backgroundColor2;
 		transition: 0.5s ease;
-		top: 4em;
+		top: 4.5em;
+	}
+	&.scrolled{
+		position: sticky;
+		top: 4.5em;
+		left: 0;
+		background-color: $backgroundColor2;
+		width: 100%;
+		z-index: 999;
+		.global-header {
+			padding: 1.5em 3% 0;
+		}
+	
 	}
 }
-
 .unlock-me-wrapper {
 	.inner-wrapper {
 		margin-top: 16em;
 	}
 }
-.scrolled{
-	position: sticky;
-	top: 4.5em;
-	left: 0;
-	background-color: $backgroundColor2;
-	width: 100%;
-	z-index: 999;
-	.global-header {
-		padding: 1em 2% 0;
-	}
 
-}
 
 
 
