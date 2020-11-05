@@ -127,7 +127,7 @@ export default function ChangePassword(props) {
 				<form className='reset-password-forminfo'>
 					<div className='title-wrapper'>
 						<Typography className='title' variant='h3'>
-							Reset Password
+							{t('resetPassword')}
 						</Typography>
 						{formData.disabled &&
 							<Typography variant='body2'>
@@ -137,7 +137,7 @@ export default function ChangePassword(props) {
 					</div>
 					<div className='input-group-wrapper'>
 						<InputLabel htmlFor='profile-oldpassword' className='first-lbl'>
-							Old Password
+							{t('oldPassword')}
 						</InputLabel>
 						<Input
 							fullWidth={true}
@@ -156,14 +156,14 @@ export default function ChangePassword(props) {
 										aria-label='toggle password visibility'
 										onClick={() => setShowOldPassword(!showOldPassword)}
 									>
-										{showOldPassword ? <Link>Hide</Link> : <Link>Show</Link>}
+										{showOldPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
 								</InputAdornment>
 							}
 							disabled={formData.disabled}
 						/>
 
-						<InputLabel htmlFor='profile-newpassword'>New Password</InputLabel>
+						<InputLabel htmlFor='profile-newpassword'>{t('newPassword')}</InputLabel>
 						<Input
 							fullWidth={true}
 							id='profile-newpassword'
@@ -181,7 +181,7 @@ export default function ChangePassword(props) {
 										aria-label='toggle password visibility'
 										onClick={() => setShowNewPassword(!showNewPassword)}
 									>
-										{showNewPassword ? <Link>Hide</Link> : <Link>Show</Link>}
+										{showNewPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
 								</InputAdornment>
 							}
@@ -191,7 +191,7 @@ export default function ChangePassword(props) {
 							<FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
 						)}
 
-						<InputLabel htmlFor='profile-confirmpassword'>Confirm Password</InputLabel>
+						<InputLabel htmlFor='profile-confirmpassword'>{t('confirmPassword')}</InputLabel>
 						<Input
 							className={
 								formData.newPassword === formData.confirmPassword && formData.newPassword && formData.confirmPassword
@@ -218,7 +218,7 @@ export default function ChangePassword(props) {
 										aria-label='toggle password visibility'
 										onClick={() => setShowConfirmPassword(!showConfirmPassword)}
 									>
-										{showConfirmPassword ? <Link>Hide</Link> : <Link>Show</Link>}
+										{showConfirmPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
 								</InputAdornment>
 							}

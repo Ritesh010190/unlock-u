@@ -77,6 +77,14 @@
   "contactDetails": "Contact Details",
 
   "successfullyUpdatedPassword": "Password updated successfully",
+  "resetPassword": "Reset Password",
+  "oldPassword": "Old Password",
+  "newPassword": "New Password",
+  "confirmPassword": "Confirm Password",
+  "changePassword": "Change Password",
+  "updateProfile": "Update Profile",
+  "showBtn": "Show",
+  "hideBtn": "Hide",
   "editDetails": "Add/Edit Details"
 
   
