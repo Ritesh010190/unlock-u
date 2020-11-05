@@ -101,5 +101,7 @@
   "givenFeedback": "Feedback has been given successfully",
   "givingFeedbackError": "Error while giving feedback",
   "feedbackRequest": "Feedback has been requested successfully",
-  "feedbackRequestError": "Error while requesting feedback"
+  "feedbackRequestError": "Error while requesting feedback",
+  "deleteNotification": "Notification Deleted Successfully",
+  "noNotification": "No New Notification"
 }

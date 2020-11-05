@@ -105,5 +105,7 @@
   "givenFeedback": "Отзыв был успешно отправлен",
   "givingFeedbackError": "Ошибка при отправке отзыва",
   "feedbackRequest": "Отзыв был успешно запрошен",
-  "feedbackRequestError": "Ошибка при запросе отзыва"
+  "feedbackRequestError": "Ошибка при запросе отзыва",
+  "deleteNotification": "Уведомление успешно удалено",
+  "noNotification": "Нет новых уведомлений"
 }
