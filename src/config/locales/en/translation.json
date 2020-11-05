@@ -122,5 +122,26 @@
   "delete":"Delete",
   "thankyouFeedback":"Thank you for the feedback. Can I request you for a 1:1?",
   "requestRaisedSuccessfully":"Request 1:1 has been raised successfully",
-  "errorRaisingRequest":"Error while raising Request 1:1"
+  "errorRaisingRequest":"Error while raising Request 1:1",
+  
+  "organizations": "Organizations",
+  "roles": "Roles",
+  "users": "Users",
+
+  "aboutUnlockOKR": "About UnlockOKR",
+  "learning": "Learning",
+  "marketplace": "Marketplace",
+  "settings": "Settings",
+  "shareOpinion": "Share your opinion",
+  "productTour": "Product Tour",
+  "helpCenter": "Help Center",
+
+  "givenFeedback": "Feedback has been given successfully",
+  "givingFeedbackError": "Error while giving feedback",
+  "feedbackRequest": "Feedback has been requested successfully",
+  "feedbackRequestError": "Error while requesting feedback",
+  "deleteNotification": "Notification Deleted Successfully",
+  "noNotification": "No New Notification",
+
+  "notStardedCycle": "Your organization cycle duration hasn't started."
 }
