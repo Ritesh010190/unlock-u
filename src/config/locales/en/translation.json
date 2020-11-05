@@ -122,5 +122,14 @@
   "delete":"Delete",
   "thankyouFeedback":"Thank you for the feedback. Can I request you for a 1:1?",
   "requestRaisedSuccessfully":"Request 1:1 has been raised successfully",
-  "errorRaisingRequest":"Error while raising Request 1:1"
+  "errorRaisingRequest":"Error while raising Request 1:1",
+
+  "scrollToZoomInOut":"Scroll to zoom In/Out",
+  "dragToMoveViewLeftRight":"Drag to move view Left/Right",
+  "people":"People",
+  "objectives":"Objectives",
+  "zoomToFit":"Zoom to Fit",
+  "viewObjectives":"View Objective(s)",
+  "executionOfYourGoals":"A good team keeps you steady in execution of your goals!",
+  "relationshipYourGoals":"Assign and align your OKRs to your team to see your contributor and their relationship with your goals."
 }
