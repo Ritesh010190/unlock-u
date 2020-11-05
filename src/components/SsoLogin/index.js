@@ -33,6 +33,22 @@ export default function SsoLogin(props) {
                 setLocalStorageItem('tokenId', JSON.stringify(resp.data.entity.tokenId));
                 setLocalStorageItem('isAbleToDesign', false);
 
+                //==== Gainsight identify ===========//
+                window.aptrinsic('identify',
+                {
+                    'id': resp.data.entity.employeeCode,             
+                    'email': resp.data.entity.emailId,
+                    'signupDate': new Date(),
+                    'firstName': resp.data.entity.firstName,
+                    'lastName': resp.data.entity.lastName,
+                },
+                {
+                    //Account Fields
+                    "id":"Compunnel",
+                    "name":"Compunnel Technology India Pvt. Ltd.",
+                    "Program": ""
+                }); 
+                //===================================//
                 if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
                     setLocalStorageItem('LoginAs', 'admin');
                     props.history.push('/organization');

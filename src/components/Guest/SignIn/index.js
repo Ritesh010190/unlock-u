@@ -79,6 +79,22 @@ export default function Login(props) {
 			setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
 			setLocalStorageItem('isAbleToDesign', false);
 
+			//==== Gainsight identify ===========//
+			window.aptrinsic('identify',
+			{
+				'id': props.entity.employeeCode,             
+				'email': props.entity.emailId,
+				'signupDate': new Date(),
+				'firstName': props.entity.firstName,
+				'lastName': props.entity.lastName,
+			},
+			{
+				//Account Fields
+				"id":"Compunnel QA",
+				"name":"Compunnel Technology India Pvt. Ltd.",
+				"Program": ""
+			}); 
+		//===================================//
 			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');
 				props.history.push('/organization');
