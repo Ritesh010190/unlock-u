@@ -1485,14 +1485,14 @@ body {
 	}
 }
 .navbar {
-	transition: 0.5s ease-in-out;
+	transition: 0.3s ease-in-out;
 	position: relative;
 	.global-header {
 		position: fixed;
 		z-index: 999;
 		width: 98%;
 		background-color: $backgroundColor2;
-		transition: 0.5s ease;
+		transition: 0.3s ease;
 		top: 4.5em;
 	}
 	&.scrolled{
