@@ -153,6 +153,7 @@
   "deleteNotification": "Notification Deleted Successfully",
   "noNotification": "No New Notification",
   "noAlerts": "No New Alerts",
+  "unreadMessages": "You have {{unreadCount}} unread messages",
 
   "notStardedCycle": "Your organization cycle duration hasn't started."
 }

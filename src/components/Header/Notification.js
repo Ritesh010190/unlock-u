@@ -136,7 +136,7 @@ export default function Notification(props) {
 	const getUnreadCount = (count) => {
 		if (props.listNotificationResult) {
 			const unreadCount = props?.listNotificationResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
-			return `You have ${unreadCount} unread messages`;
+			return t('unreadMessages', { unreadCount: unreadCount });
 		}
 
 		return '';
