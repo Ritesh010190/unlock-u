@@ -22,6 +22,11 @@
   "switchAdmin": "Switch to Admin",
   "logout": "Logout",
 
+  "myGoals": "My Goals",
+  "goalsMap": "Goals Map",
+  "peopleMap": "People Map",
+  "insights": "Insights",
+
   "nameLabel": "Name",
   "firstNameLabel": "First Name",
   "lastNameLabel": "Last Name",
