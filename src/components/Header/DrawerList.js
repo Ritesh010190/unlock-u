@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
 import {
 	UnlockOkrIcon,
@@ -15,6 +16,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const { t } = useTranslation();
 
 	const handleMenuClick = (e) => {
 		e.preventDefault();
@@ -34,8 +36,7 @@ export default function DrawerList(props) {
 				<MenuItem className="disable-link">
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
-							<UnlockOkrIcon />
-							<Typography>About UnlockOKR</Typography>
+							<UnlockOkrIcon /><Typography>{t('aboutUnlockOKR')}</Typography>
 						</Link>
 					</Tooltip>
 				</MenuItem>
