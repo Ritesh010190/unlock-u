@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import { Avatar } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { getUserName, createUUID } from '../../config/utils';
@@ -11,21 +11,21 @@ export default function Contributors(props) {
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState(false);
 
-  const handlePopoverOpen = (event) => {
-	setOpen(true);
-	setAnchorEl(event.currentTarget)
-  };
+	const handlePopoverOpen = (event) => {
+		setOpen(true);
+		setAnchorEl(event.currentTarget);
+	};
 
-  const handlePopoverClose = () => {
-	setOpen(false);
-    setAnchorEl(null);
-  };
-  
+	const handlePopoverClose = () => {
+		setOpen(false);
+		setAnchorEl(null);
+	};
+
 	return (
 		<Fragment>
 			<div
 				aria-owns={open ? 'mouse-over-popover' : undefined}
-				aria-haspopup="true"
+				aria-haspopup='true'
 				className={
 					contributors && contributors.length === 0
 						? 'contributors-avatar-group no-contributors'
@@ -55,7 +55,7 @@ export default function Contributors(props) {
 									<Avatar
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
 										key={`contributor${item.employeeId}_${createUUID()}`}
-										alt={`${item.firstName} ${okr.lastName}`}
+										alt={`${item.firstName} ${item.lastName}`}
 										src={item.imagePath}
 									/>
 								) : (
@@ -70,7 +70,16 @@ export default function Contributors(props) {
 						])}
 					</AvatarGroup>
 				)}
-				{okr && <ContributorsList okr={okr} open={open} setOpen={setOpen} anchorEl={anchorEl} setAnchorEl={setAnchorEl} contributors={okr && contributors ? contributors : []} />}
+				{okr && (
+					<ContributorsList
+						okr={okr}
+						open={open}
+						setOpen={setOpen}
+						anchorEl={anchorEl}
+						setAnchorEl={setAnchorEl}
+						contributors={okr && contributors ? contributors : []}
+					/>
+				)}
 			</div>
 		</Fragment>
 	);
