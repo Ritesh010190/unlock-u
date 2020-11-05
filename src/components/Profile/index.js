@@ -1,5 +1,4 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { useTranslation } from 'react-i18next';
 import { IconButton, Drawer, Tab, Tabs } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import ChangePassword from './ChangePassword';
