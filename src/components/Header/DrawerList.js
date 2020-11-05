@@ -36,7 +36,8 @@ export default function DrawerList(props) {
 				<MenuItem className="disable-link">
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
-							<UnlockOkrIcon /><Typography>{t('aboutUnlockOKR')}</Typography>
+							<UnlockOkrIcon />
+							<Typography>{t('aboutUnlockOKR')}</Typography>
 						</Link>
 					</Tooltip>
 				</MenuItem>
@@ -71,7 +72,7 @@ export default function DrawerList(props) {
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
-	<Typography>{t('shareOpinion')}</Typography>
+						<Typography>{t('shareOpinion')}</Typography>
 					</Link>
 				</MenuItem>
 				<MenuItem className="disable-link">
