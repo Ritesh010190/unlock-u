@@ -116,7 +116,7 @@
   "passwordInvalid": "Некорректный пароль",
   "roleRequired": "Пожалуйста, выберете роль",
   "parentOrganizationLabel": "Материнская организация",
-  "organizationLabel": "Организация",
+  "organizationLabel": "Организации",
   "organizationRequired": "Пожалуйста, выберете организацию",
   "reportingToLabel": "Отчет для",
   "reportingToRequired": "Пожалуйста, выберете для кого отчет",
