@@ -802,6 +802,10 @@ body {
 			}
 			&.expand-btn{
 				min-width: 90px;
+				svg{
+					width:10px;
+					height: 10px;
+				}
 			}
 		}
 		.filter-btn {
@@ -1480,30 +1484,37 @@ body {
 		// overflow: unset;
 	}
 }
-
-.global-header {
-	transition: all 0.4s ease-in-out;
-}
 .navbar {
-	width: 100%;
-	position: fixed;
-	z-index:1;
-	transition: all 0.3s ease;
-}
-.scrolled{
-	position: fixed;
-	top: 4.5em;
-	left: 0;
-	background-color: $backgroundColor2;
-	width: 100%;
-	z-index: 999;
-	padding: 0 1%;
+	transition: 0.5s ease-in-out;
+	position: relative;
 	.global-header {
-		padding: 1em 3% 0.5em;
-		margin-bottom: 0;
+		position: fixed;
+		z-index: 999;
+		width: 98%;
+		background-color: $backgroundColor2;
+		transition: 0.5s ease;
+		top: 4.5em;
 	}
-  	
+	&.scrolled{
+		position: sticky;
+		top: 4.5em;
+		left: 0;
+		background-color: $backgroundColor2;
+		width: 100%;
+		z-index: 999;
+		.global-header {
+			padding: 1.5em 3% 0;
+		}
+	
+	}
 }
+.unlock-me-wrapper {
+	.inner-wrapper {
+		margin-top: 16em;
+	}
+}
+
+
 
 
 

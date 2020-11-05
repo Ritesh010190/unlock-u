@@ -31,5 +31,7 @@
   "saveChangesBtn": "Save Changes",
   "saveAndExitBtn": "Save & Exit",
   "cancelBtn": "Cancel",
-  "editDetails": "Add/Edit Details"
+  "editDetails": "Add/Edit Details",
+
+  "changeToPrivateOkrAlert": "You have some contributors assigned to this goal. If you still plan to change the visibility scope of this OKR to private then your contributors will be removed from this OKRs and will have no access to assist you. Do you still want to proceed?"
 }

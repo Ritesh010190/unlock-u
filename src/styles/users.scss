@@ -86,7 +86,7 @@
 	background-color: #ffffff;
 	padding: 1em 0;
 	border-radius: 6px;
-	margin-bottom: 0.25em;
+	margin-bottom: 0.75em;
 	position: relative;
 	transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 	transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
@@ -134,8 +134,7 @@
 	}
 	&:hover {
 		box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
-		transform: scale(1.02);
-		z-index: 2;
+		transform: translateY(-4px);
 	}
 }
 .user-listing-head,
