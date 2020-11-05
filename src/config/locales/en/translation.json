@@ -79,13 +79,10 @@
   "noUserSelected": "No user selected",
   "noUserFound": "No Users Found",
   "updateHimself": "Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.",
-  
-
-  "generalDetails": "General Details",
-  "contactDetails": "Contact Details",
-
   "successfullyUpdatedPassword": "Password updated successfully",
   "editDetails": "Add/Edit Details",
+  "changeToPrivateOkrAlert": "You have some contributors assigned to this goal. If you still plan to change the visibility scope of this OKR to private then your contributors will be removed from this OKRs and will have no access to assist you. Do you still want to proceed?",
 
-  "changeToPrivateOkrAlert": "You have some contributors assigned to this goal. If you still plan to change the visibility scope of this OKR to private then your contributors will be removed from this OKRs and will have no access to assist you. Do you still want to proceed?"
+  "generalDetails": "General Details",
+  "contactDetails": "Contact Details"
 }
