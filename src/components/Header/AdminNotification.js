@@ -136,7 +136,7 @@ export default function AdminNotification(props) {
 	const getUnreadCount = (count) => {
 		if (props.listNotificationForAdminResult) {
 			const unreadCount = props?.listNotificationForAdminResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
-			return `You have ${unreadCount} unread messages`;
+			return t('unreadMessages', { unreadCount: unreadCount });
 		}
 
 		return '';

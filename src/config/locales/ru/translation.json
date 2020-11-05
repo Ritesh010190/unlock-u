@@ -28,6 +28,53 @@
   "roles": "Роли",
   "users": "Пользователи",
 
+  "myGoals": "Мои Цели",
+  "goalsMap": "Карта Целей",
+  "peopleMap": "Карта пользователя",
+  "insights": "Статистика",
+
+  "profile": "Профиль",
+  "switchUser": "Переключиться на пользователя",
+  "switchAdmin": "Переключиться на администратора",
+  "logout": "Выйти",
+
+  "askFeedbackOkr":"Буду очень признателен, если вы уделите несколько минут и поделитесь своим конструктивным мнением об этом OKR. Заранее спасибо!",
+  "askFeedbackKr": "Буду очень признателен, если вы уделите несколько минут и поделитесь своими конструктивными отзывами об этом KR. Заранее спасибо!",
+  "appreciateTimeOnetoOne": "Буду признателен, если вы уделите время на 1:1.",
+  "requestFeedback":"Запросить отзыв",
+  "requestOnetoOne":"Запросить 1:1",
+  "askFeedbackFromWho":"От кого вам нужен отзыв?",
+  "withWhomOnetoOne":"С кем вы хотите установить 1:1?",
+  "selectEmployee": "Пожалуйста, выберите сотрудника",
+  "enterValidMessage":"Пожалуйста, введите корректное сообщение",
+  "typeMessageHere":"Введите ваше сообщение здесь",
+  "send": "Отправить",
+  "cancel": "Отменить",
+
+  "giveFeedbackOkr": "Позвольте мне поделиться своими мыслями о ваших OKR, вот что я думаю",
+  "giveFeedbackKr": "Позвольте мне поделиться своими мыслями о вашем KR, вот что я думаю",
+  "giveFeedback": "Оставить отзыв",
+
+  "receivedReadFeedback": "Полученные/прочитать отзыв",
+  "noFeedbackAvailable": "Нет отзывов",
+  "commentAddedSuccess": "Комментарий успешно добавлен",
+  "errorAddingComment": "Ошибка при добавлении комментария",
+  "viewrequestOnetoOne": "Запросить 1:1",
+  "reply": "Ответить",
+
+  "editObjective": "Изменить цель",
+  "editKeyResult": "Изменить ключевой результат",
+  "assignTo": "Назначить",
+  "addKeyResult": "Добавить ключевой результат",
+  "menuItemRequestFeedback": "Запросить отзыв",
+  "menuItemGiveFeedback": "оставить отзыв",
+  "menuItemReadFeedback": "Прочитать отзыв",
+  "viewGoalsmap": "Посмотреть Карту Целей",
+  "delete": "Удалить",
+  "thankyouFeedback": "Спасибо за ваш отзыв! Можно пригласить вас на 1:1?",
+  "requestRaisedSuccessfully": "Запрос на 1:1 успешно подан",
+  "errorRaisingRequest": "Ошибка при отправке запроса на 1:1",
+
   "aboutUnlockOKR": "Об UnlockOKR",
   "learning": "Обучение",
   "marketplace": "Торговая площадка",
@@ -108,6 +155,8 @@
   "feedbackRequestError": "Ошибка при запросе отзыва",
   "deleteNotification": "Уведомление успешно удалено",
   "noNotification": "Нет новых уведомлений",
+  "noAlerts": "Нет новый предупреждений",
+  "unreadMessages": "У вас {{unreadCount}} непрочитанных сообщений",
 
   "notStardedCycle": "Продолжительность вашего цикла организации еще не началась."
 }

@@ -18,6 +18,16 @@
   "hideBtn": "Hide",
   "editLabel": "Edit",
 
+  "profile": "Profile",
+  "switchUser": "Switch to User",
+  "switchAdmin": "Switch to Admin",
+  "logout": "Logout",
+
+  "myGoals": "My Goals",
+  "goalsMap": "Goals Map",
+  "peopleMap": "People Map",
+  "insights": "Insights",
+
   "nameLabel": "Name",
   "firstNameLabel": "First Name",
   "lastNameLabel": "Last Name",
@@ -165,6 +175,8 @@
   "feedbackRequestError": "Error while requesting feedback",
   "deleteNotification": "Notification Deleted Successfully",
   "noNotification": "No New Notification",
+  "noAlerts": "No New Alerts",
+  "unreadMessages": "You have {{unreadCount}} unread messages",
 
   "notStardedCycle": "Your organization cycle duration hasn't started."
 }
