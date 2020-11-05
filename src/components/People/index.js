@@ -120,10 +120,10 @@ export default function People(props) {
 												<div align='center'>
 													<PeopleImage />
 													<Typography variant='h2'>
-														A good team keeps you steady in execution of your goals!
+														{t('executionOfYourGoals')}
 													</Typography>
 													<Typography>
-													    Assign and align your OKRs to your team to see your contributor and their relationship with your goals.
+													    {t('relationshipYourGoals')}
 													</Typography>
 												</div>
 											</div>
