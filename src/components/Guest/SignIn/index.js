@@ -88,6 +88,12 @@ export default function Login(props) {
 					'signupDate': new Date(),
 					'firstName': props.entity.firstName,
 					'lastName': props.entity.lastName,
+				},
+				{
+					//Account Fields
+					"id":"Compunnel DEV",
+					"name":"Compunnel Technology India Pvt. Ltd.",
+					"Program": ""
 				}); 
 			//===================================//
 
