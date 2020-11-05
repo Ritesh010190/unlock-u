@@ -143,7 +143,7 @@ export const AssignRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Assign Role'}</Typography>
+						<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
 					</div>
 
 					{loader && <LinearLoader data={props.assignRolesStatus === 'success'} />}
@@ -161,7 +161,7 @@ export const AssignRole = (props) => {
 												removeUser={removeUser}
 											/>
 											{isFormSubmit && formData.assignUsers.length === 0 && (
-												<span style={{ color: '#f44336' }}>Select Users</span>
+												<span style={{ color: '#f44336' }}>{t('selectUser')}</span>
 											)}
 										</FormControl>
 

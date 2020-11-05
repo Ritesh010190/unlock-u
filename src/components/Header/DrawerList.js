@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
 import {
 	UnlockOkrIcon,
@@ -15,6 +16,7 @@ import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const { t } = useTranslation();
 
 	const handleMenuClick = (e) => {
 		e.preventDefault();
@@ -35,7 +37,7 @@ export default function DrawerList(props) {
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<UnlockOkrIcon />
-							<Typography>About UnlockOKR</Typography>
+							<Typography>{t('aboutUnlockOKR')}</Typography>
 						</Link>
 					</Tooltip>
 				</MenuItem>
@@ -43,7 +45,7 @@ export default function DrawerList(props) {
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<LearningIcon />
-							<Typography>Learning</Typography>
+							<Typography>{t('learning')}</Typography>
 						</Link>
 					</Tooltip>
 				</MenuItem>
@@ -51,7 +53,7 @@ export default function DrawerList(props) {
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<MarketPlaceIcon />
-							<Typography>Marketplace</Typography>
+							<Typography>{t('marketplace')}</Typography>
 						</Link>
 					</Tooltip>
 				</MenuItem>
@@ -59,7 +61,7 @@ export default function DrawerList(props) {
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<SettingsIcon />
-							<Typography>Settings</Typography>
+							<Typography>{t('settings')}</Typography>
 						</Link>
 					</Tooltip>
 				</MenuItem>
@@ -70,14 +72,14 @@ export default function DrawerList(props) {
 				<MenuItem>
 					<Link onClick={(e) => openJiraIssueCollector(e)}>
 						<OpinionIcon />
-						<Typography>Share your opinion</Typography>
+						<Typography>{t('shareOpinion')}</Typography>
 					</Link>
 				</MenuItem>
 				<MenuItem className="disable-link">
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<JourneyIcon />
-							<Typography>Product Tour</Typography>
+							<Typography>{t('productTour')}</Typography>
 						</Link>
 					</Tooltip>
 				</MenuItem>
@@ -85,7 +87,7 @@ export default function DrawerList(props) {
 					<Tooltip title={'coming soon'} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<HelpIcon />
-							<Typography>Help Center</Typography>
+							<Typography>{t('helpCenter')}</Typography>
 						</Link>
 					</Tooltip>
 				</MenuItem>

@@ -16,6 +16,17 @@
   "updateProfile": "Update Profile",
   "showBtn": "Show",
   "hideBtn": "Hide",
+  "editLabel": "Edit",
+
+  "profile": "Profile",
+  "switchUser": "Switch to User",
+  "switchAdmin": "Switch to Admin",
+  "logout": "Logout",
+
+  "myGoals": "My Goals",
+  "goalsMap": "Goals Map",
+  "peopleMap": "People Map",
+  "insights": "Insights",
 
   "nameLabel": "Name",
   "firstNameLabel": "First Name",
@@ -32,7 +43,12 @@
   "passwordRequired": "Password is required",
   "passwordInvalid": "Password is not valid",
   "roleLabel": "Role",
+  "rolePlaceholder": "Type Roles Name...",
+  "roleNameLabel": "Role Name",
+  "roleNameRequired": "Please enter Role name",
   "roleRequired": "Please select role",
+  "roleDescLabel": "Roles Description",
+  "roleDescPlaceholder": "Type your description here...",
   "parentOrganizationLabel": "Parent Organisation",
   "organizationLabel": "Organization",
   "organizationRequired": "Please select organization",
@@ -48,6 +64,9 @@
   "employeeIDLabel": "Employee ID",
   "employeeIDPlaceholder": "Type Employee ID...",
   "employeeIDRequired": "Please enter Employee Code",
+  "statusLabel": "Status",
+  "activeLabel": "Active",
+  "inactiveLabel": "Inactive",
 
   "requestAccount": "Don't have an account? Request an UnlockOKR ID",
   "notificationDeleteMessage": "Are you sure, you want to delete this notification?",
@@ -82,6 +101,20 @@
   "successfullyUpdatedPassword": "Password updated successfully",
   "editDetails": "Add/Edit Details",
   "changeToPrivateOkrAlert": "You have some contributors assigned to this goal. If you still plan to change the visibility scope of this OKR to private then your contributors will be removed from this OKRs and will have no access to assist you. Do you still want to proceed?",
+
+  "createRoleLabel": "Create Role",
+  "assignRoleLabel": "Assign Role",
+  "selectUser": "Select Users",
+  "assignUser": "Assign User",
+  "editRoleLabel": "Edit Role",
+  "activateUserAlert": "Are you sure you want to activate the user?",
+  "inactivateUserAlert": "Are you sure you want to in-activate the user?",
+  "roleUpdatedSuccess": "Role Updated successfully",
+  "roleCreatedSuccess": "Role Created successfully",
+  "roleAssignedSuccess": "Role assigned successfully",
+  "statusUpdatedSuccess": "Status Updated successfully",
+  "permissionUpdatedSuccess": "Permission Updated successfully",
+  "noRoleLabel": "No Roles",
 
   "generalDetails": "General Details",
   "contactDetails": "Contact Details",
@@ -124,6 +157,29 @@
   "requestRaisedSuccessfully":"Request 1:1 has been raised successfully",
   "errorRaisingRequest":"Error while raising Request 1:1",
 
+  "organizations": "Organizations",
+  "roles": "Roles",
+  "users": "Users",
+
+  "aboutUnlockOKR": "About UnlockOKR",
+  "learning": "Learning",
+  "marketplace": "Marketplace",
+  "settings": "Settings",
+  "shareOpinion": "Share your opinion",
+  "productTour": "Product Tour",
+  "helpCenter": "Help Center",
+
+  "givenFeedback": "Feedback has been given successfully",
+  "givingFeedbackError": "Error while giving feedback",
+  "feedbackRequest": "Feedback has been requested successfully",
+  "feedbackRequestError": "Error while requesting feedback",
+  "deleteNotification": "Notification Deleted Successfully",
+  "noNotification": "No New Notification",
+  "noAlerts": "No New Alerts",
+  "unreadMessages": "You have {{unreadCount}} unread messages",
+
+  "notStardedCycle": "Your organization cycle duration hasn't started.",
+
   "scrollToZoomInOut":"Scroll to zoom In/Out",
   "dragToMoveViewLeftRight":"Drag to move view Left/Right",
   "people":"People",
@@ -132,4 +188,5 @@
   "viewObjectives":"View Objective(s)",
   "executionOfYourGoals":"A good team keeps you steady in execution of your goals!",
   "relationshipYourGoals":"Assign and align your OKRs to your team to see your contributor and their relationship with your goals."
+
 }
