@@ -134,7 +134,12 @@ export const AddObjective = (props) => {
 				contributors: [...cloned.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: [...updated],
 			});
-			if (addKey.type === 'addKey' || addKey.type === 'editKey' || addKey.type === 'assignKr') {
+			if (
+				addKey.type === 'addKey' ||
+				addKey.type === 'editKey' ||
+				addKey.type === 'assignKr' ||
+				addKey.type === 'assignOkr'
+			) {
 				setLocalStorageItem('currentKey', goalObjectiveId);
 				setIsKeyResultAdded(false);
 				setShowKeyResult(true);
@@ -340,7 +345,7 @@ export const AddObjective = (props) => {
 			setModalProps({
 				open: true,
 				type: 'checkOkrIsPrivate',
-				message: t('changeToPrivateOkrAlert')
+				message: t('changeToPrivateOkrAlert'),
 			});
 		} else {
 			setGoal(() => ({ ...goal, isPrivate: event.target.checked }));
