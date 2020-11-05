@@ -1480,27 +1480,38 @@ body {
 		// overflow: unset;
 	}
 }
-
-.global-header {
-	transition: all 0.4s ease-in-out;
-}
 .navbar {
-	transition: all 0.3s ease;
+	transition: 0.5s ease-in-out;
+	position: relative;
+	.global-header {
+		position: fixed;
+		z-index: 999;
+		width: 100%;
+		background-color: $backgroundColor2;
+		transition: 0.5s ease;
+		top: 4em;
+	}
+}
+
+.unlock-me-wrapper {
+	.inner-wrapper {
+		margin-top: 14em;
+	}
 }
 .scrolled{
-	position: fixed;
+	position: sticky;
 	top: 4.5em;
 	left: 0;
 	background-color: $backgroundColor2;
 	width: 100%;
 	z-index: 999;
-	padding: 0 1%;
 	.global-header {
-		padding: 1em 3% 0.5em;
-		margin-bottom: 0;
+		padding: 1em 2% 0;
+		// font-size: 20em;
 	}
-  	
+
 }
+
 
 
 
