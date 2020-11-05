@@ -52,5 +52,11 @@
   "roles": "Roles",
   "users": "Users",
 
-  "aboutUnlockOKR": "About UnlockOKR"
+  "aboutUnlockOKR": "About UnlockOKR",
+  "learning": "Learning",
+  "marketplace": "Marketplace",
+  "settings": "Settings",
+  "shareOpinion": "Share your opinion",
+  "productTour": "Product Tour",
+  "helpCenter": "Help Center"
 }

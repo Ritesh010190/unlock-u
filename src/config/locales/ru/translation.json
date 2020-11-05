@@ -31,5 +31,11 @@
   "roles": "Роли",
   "users": "Пользователи",
 
-  "aboutUnlockOKR": "О UnlockOKR"
+  "aboutUnlockOKR": "Об UnlockOKR",
+  "learning": "Обучение",
+  "marketplace": "Торговая площадка",
+  "settings": "Настройки",
+  "shareOpinion": "Поделитесь своим мнением",
+  "productTour": "Обзор продукта",
+  "helpCenter": "Центр помощи"
 }
