@@ -125,7 +125,7 @@ export const ChangeRole = (props) => {
 													}}
 												>
 													<MenuItem disabled value='0'>
-														<em>Select from the list</em>
+														<em>{t('selectFromList')}</em>
 													</MenuItem>
 													{roleList &&
 														roleList.length > 0 &&

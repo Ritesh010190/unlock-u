@@ -114,7 +114,7 @@ export default function CreateChild(props) {
 				})
 				.catch((err) => {
 					setLoader(false);
-					enqueueSnackbar(`Some Error occurred while getting organization `, {
+					enqueueSnackbar(t('fetchOrganizationFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -196,14 +196,14 @@ export default function CreateChild(props) {
 							autoHideDuration: 5000,
 						});
 					} else {
-						enqueueSnackbar(createType === 'editChild' ? 'Child updated successfully' : 'Child added successfully', {
+						enqueueSnackbar(createType === 'editChild' ? t('childUpdatedSuccess') : t('childAddedSuccess'), {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
 					}
 				} else {
 					setLoader(false);
-					enqueueSnackbar('Some error occurred while saving Child ', {
+					enqueueSnackbar(t('saveChildFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -211,7 +211,7 @@ export default function CreateChild(props) {
 			} catch (err) {
 				console.log(err);
 				setLoader(false);
-				enqueueSnackbar('Some error occurred while saving Child ', {
+				enqueueSnackbar(t('saveChildFail'), {
 					variant: 'error',
 					autoHideDuration: 5000,
 				});
@@ -309,8 +309,8 @@ export default function CreateChild(props) {
 									<TextField
 										className='add-child-name'
 										id='add-child-name'
-										label='Name'
-										placeholder='Type Name...'
+										label={t('nameLabel')}
+										placeholder={t('namePlaceholder')}
 										fullWidth
 										disabled
 										InputLabelProps={{
@@ -323,21 +323,21 @@ export default function CreateChild(props) {
 										required
 										className='child-name'
 										id='child-name'
-										label='Child Name'
-										placeholder='Type Child Name...'
+										label={t('childNameLabel')}
+										placeholder={t('childNamePlaceholder')}
 										fullWidth
 										InputLabelProps={{
 											shrink: true,
 										}}
 										value={orgData.childOrganisationName}
 										error={formError.childOrganisationName}
-										helperText={formError.childOrganisationName && `Please enter Child Name.`}
+										helperText={formError.childOrganisationName && t('childNameRequired')}
 										onChange={(e) => handleChange(e, 'childOrganisationName')}
 									/>
 									<TextField
 										className='child-desc'
 										id='child-desc'
-										label='Description'
+										label={t('descriptionLabel')}
 										placeholder=''
 										fullWidth
 										InputLabelProps={{
@@ -359,13 +359,13 @@ export default function CreateChild(props) {
 									</FormControl>
 									<div className='users-fields'>
 										<FormControl variant='outlined' style={{ width: '100%' }}>
-											<InputLabel id='add-user-label'>Add User(s)</InputLabel>
+											<InputLabel id='add-user-label'>{t('addUsers')}</InputLabel>
 											<Select
 												isMulti
 												closeMenuOnSelect={false}
 												options={userList}
 												value={orgData.employeeList}
-												placeholder={'Select from the list'}
+												placeholder={t('selectFromList')}
 												onChange={onChange}
 												styles={customStyles}
 											/>
