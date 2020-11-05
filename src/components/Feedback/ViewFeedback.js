@@ -83,7 +83,7 @@ export default function ViewFeedback(props) {
 					//=== fetch latest comment
 					let data = `${feedbackOnTypeId}/${typeOnId}`;
 					fetchFeedback(data);
-					enqueueSnackbar('Comment added successfully', {
+					enqueueSnackbar(t('commentAddedSuccess'), {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
@@ -91,7 +91,7 @@ export default function ViewFeedback(props) {
 				}
 			})
 			.catch((err) => {
-				enqueueSnackbar('Error while adding comment', {
+				enqueueSnackbar(t('errorAddingComment'), {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
