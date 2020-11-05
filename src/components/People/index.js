@@ -136,8 +136,8 @@ export default function People(props) {
 							peopleViewResult.peopleAlignmentResponse &&
 							peopleViewResult.peopleAlignmentResponse.length > 0 && (
 								<div className='scroll-drag-info'>
-									<Typography variant='body2'>{t('scrollToZoomInOut')}</Typography>
-									<Typography variant='body2'>{t('dragToMoveViewLeftRight')}</Typography>
+									<Typography variant='body2'>{t('scrollZoomLabel')}</Typography>
+									<Typography variant='body2'>{t('dragToMoveView')}</Typography>
 								</div>
 							)}
 					</div>

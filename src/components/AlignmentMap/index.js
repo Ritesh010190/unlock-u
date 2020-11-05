@@ -13,10 +13,12 @@ import MyNode from './Node';
 import AlertDialog from '../Common/Dialog';
 import { getQuarterStartEnd, findById, toAlignTree, toAlignGoalTree } from '../../config/utils';
 import '../../styles/alignment.scss';
+import { useTranslation } from 'react-i18next';
 
 export let prevData = [];
 export default function AlignmentMap(props) {
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 	const {
 		alignResult,
 		getAlignmentList,
@@ -547,8 +549,8 @@ export default function AlignmentMap(props) {
 				)}
 				{data && data.length > 0 && (
 					<div className='scroll-drag-info'>
-						<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-						<Typography variant='body2'>Drag to move view Left/Right</Typography>
+						<Typography variant='body2'>{t('scrollZoomLabel')}</Typography>
+						<Typography variant='body2'>{t('dragToMoveView')}</Typography>
 					</div>
 				)}
 			</div>
