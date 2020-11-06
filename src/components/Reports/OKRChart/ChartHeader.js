@@ -5,9 +5,13 @@ import AvatarGroup from '@material-ui/lab/AvatarGroup';
 import { getMonthDate } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
 import ArrowBackIcon from '@material-ui/icons/ArrowBack';
-const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
+import { useTranslation } from 'react-i18next';
 
+
+const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
+const { t } = useTranslation();
 const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedButton }) => (
+	
 	<div className='graph-header'>
 		{objectiveDetails && (
 			<div className='okr-listing-content'>
@@ -20,7 +24,7 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 							className='arrow-back'
 						/>
 						<Typography onClick={() => setShowDetails(false)} variant='body2'>
-							Back
+							{t('back')}
 						</Typography>
 					</div>
 				)}

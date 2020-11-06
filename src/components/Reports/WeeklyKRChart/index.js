@@ -3,6 +3,7 @@ import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import KRContributors from '../KRContributors';
+import { useTranslation } from 'react-i18next';
 
 const WeeklyKRChart = (props) => {
 	const { chartData } = props;
@@ -48,7 +49,7 @@ const WeeklyKRChart = (props) => {
 		event.preventDefault();
 		setAnchorEl(null);
 	};
-
+	const { t } = useTranslation();
 	const basicColumnChartData = {
 		chart: {
 			type: 'column',

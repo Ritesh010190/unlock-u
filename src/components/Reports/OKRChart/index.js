@@ -4,6 +4,7 @@ import { ButtonGroup, Button, Typography, Box } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import ChartHeader from './ChartHeader';
+import { useTranslation } from 'react-i18next';
 
 export const getStatusAxis = (statusData) => {
 	const statusName = { lagging: 'lagging', atRisk: 'atRisk', onTrack: 'onTrack', notStarted: 'notStarted' };
@@ -14,7 +15,7 @@ export const getStatusAxis = (statusData) => {
 	});
 
 	const counted = Object.assign({}, repeated);
-
+    
 	return statusData.map((status) => {
 		let value = 0;
 		if (repeated[status] > 0) {
@@ -133,17 +134,17 @@ const OKRChart = (props) => {
 
 		setDetails(detailsData);
 	};
-
+	const { t } = useTranslation();
 	return (
 		<Fragment>
 			<Box className='okr-report-header'>
-				<Typography>{selectedButton === 0 ? 'Objectives' : 'Key Result'}</Typography>
+				<Typography>{selectedButton === 0 ? t('objectives') : t('KeyResults')}</Typography>
 				<ButtonGroup size='large' color='primary' aria-label='button group' className='okr-filter-group'>
-					<Button className={selectedButton === 0 ? 'contained-button' : ''} onClick={() => getReportDetail('okr')}>
-						Objectives
+					<Button className={selectedButton === 0 ? 'contained-button' : ''} onClick={() => getReportDetail('okr')}>					   
+						{t('objectives')}
 					</Button>
 					<Button className={selectedButton === 1 ? 'contained-button' : ''} onClick={() => getReportDetail('kr')}>
-						Key Results
+						{t('keyResultTab')}
 					</Button>
 				</ButtonGroup>
 			</Box>
