@@ -3,6 +3,7 @@ import HighchartsReact from 'highcharts-react-official';
 import Highcharts from 'highcharts';
 import HC_more from 'highcharts/highcharts-more';
 import { getUserName, getFullName } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 HC_more(Highcharts);
 
@@ -137,7 +138,7 @@ const BubbleChart = ({
 			enabled: false,
 		},
 	};
-
+	const { t } = useTranslation();
 	// level 1
 	const bubbleChartOptions = Object.assign(
 		{
@@ -225,9 +226,10 @@ const BubbleChart = ({
 							textOutline: 0,
 						},
 						formatter: function () {
+							
 							return `<div class="bubble-wrapper">
-							<p class="bubble-label-1">${this.point.y ? this.point.y : 0}%</p>
-							<p class="bubble-label-2">${this.point.z ? this.point.z : 0} Contributors</p>
+							<p class="bubble-label-1">${this.point.y ? this.point.y : 0} ${t('percentage')}</p>
+							<p class="bubble-label-2">${this.point.z ? this.point.z : 0} ${t('contributors')}</p>
 							<div/>`;
 						},
 					},
@@ -236,7 +238,7 @@ const BubbleChart = ({
 		},
 		baseChartOptions
 	);
-
+	
 	// level 2
 	const bubbleChartDetailsOptions = Object.assign(
 		{
