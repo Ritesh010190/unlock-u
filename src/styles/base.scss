@@ -610,7 +610,7 @@ body {
 
 .main-wrapper {
 	max-width: 98%;
-	margin: 4.5em auto 3em;
+	margin: 16em auto 3em;
 }
 
 .top-heading-area {
@@ -716,8 +716,6 @@ body {
 @mixin global-header {
 	justify-content: flex-end;
 	align-items: flex-start;
-	padding: 2.5em 3% 0;
-	margin-bottom: 2.2em;
 }
 .no-data-header {
 	@include flex;
@@ -1485,42 +1483,21 @@ body {
 	}
 }
 .navbar {
-	transition: 0.4s ease-in-out;
-	position: relative;
-	.global-header {
-		position: fixed;
-		z-index: 999;
-		width: 98%;
-		background-color: $backgroundColor2;
-		transition: 0.4s ease;
-		top: 4.5em;
-	}
-	&.scrolled{
-		position: sticky;
-		top: 4.5em;
-		left: 0;
-		background-color: $backgroundColor2;
-		width: 100%;
-		z-index: 999;
-		.global-header {
-			padding: 1.5em 3% 0;
-		}
-	
+	padding: 2.5em 4% 1.5em;
+	position: fixed;
+	top: 4.5em;
+	left: 0;
+	width:100%;
+	z-index: 9;
+	transition: all ease-in-out 0.3s;
+	*{
+		transition: all ease-in-out 0.3s;
+	}	
+	&.scrolled{		
+		padding: 1.5em 4% 1em;
+		background: $backgroundColor1;
 	}
 }
-.unlock-me-wrapper {
-	.inner-wrapper {
-		margin-top: 16em;
-	}
-}
-
-
-
-
-
-  
-
-
 
 .contributor-details {
 	&.MuiList-padding{
