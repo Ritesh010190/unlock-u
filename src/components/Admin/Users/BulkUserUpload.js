@@ -176,7 +176,7 @@ export const BulkUserUpload = (props) => {
 							</div>
 							<div className='upload-file' onClick={handleBtnClick}>
 								<div className='upload-file-inner'>
-									<img src={UploadIcon} alt='' className='upload-img' />
+									<img src={UploadIcon} alt='Upload File' className='upload-img' />
 									<Typography variant='h4'>
 										<Link href='#' onClick={preventDefault}>
 											Browse file
