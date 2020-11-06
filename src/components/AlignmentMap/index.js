@@ -17,8 +17,8 @@ import { useTranslation } from 'react-i18next';
 
 export let prevData = [];
 export default function AlignmentMap(props) {
-	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const {
 		alignResult,
 		getAlignmentList,
@@ -73,7 +73,7 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar(t('commentAddedSuccess'), {
+			enqueueSnackbar('commentAddedSuccess', {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
@@ -87,12 +87,12 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
-			enqueueSnackbar(t('goalAddedSuccessfully'), {
+			enqueueSnackbar(t('goalAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (addGoalsStatus === 'error') {
-			enqueueSnackbar(t('errorwhileAddingGoal'), {
+			enqueueSnackbar(t('goalAddedFail'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -113,7 +113,7 @@ export default function AlignmentMap(props) {
 		if (cycleId !== 0) {
 			getAlignmentData();
 		} else {
-			enqueueSnackbar('Organizational cycle Id is incorrect', {
+			enqueueSnackbar(t('orgCycleInvalid'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -224,7 +224,7 @@ export default function AlignmentMap(props) {
 		setTransitionDuration(0);
 		setModalProps({
 			open: true,
-			message: t('objectivesYourManager'),
+			message: t('request4Editing'),
 			unlockRequest: true,
 		});
 	};
@@ -235,8 +235,7 @@ export default function AlignmentMap(props) {
 		if (type === 'kr') {
 			const findKrLength = objective.myGoalsDetails.length;
 			if (findKrLength === 1) {
-				message =
-					t('keyAlignedObjective');
+				message = t('onlyKrMsg');
 				// idToDelete = objective.goalObjectiveId;
 			}
 		}
@@ -292,18 +291,18 @@ export default function AlignmentMap(props) {
 					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
-						enqueueSnackbar(`Unlock request raised successfully`, {
+						enqueueSnackbar(t('unlockRequestRaised'), {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
 					} else {
-						enqueueSnackbar(`Problem while raising Unlock request`, {
+						enqueueSnackbar(t('unlockRequestFail'), {
 							variant: 'error',
 							autoHideDuration: 5000,
 						});
 					}
 				} catch (err) {
-					enqueueSnackbar(`Problem while raising Unlock request`, {
+					enqueueSnackbar(t('unlockRequestFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -469,7 +468,7 @@ export default function AlignmentMap(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Goals Map ` : ''}
+							{currentUser ? t('watchingGoal', {"name": `${currentUser.firstName} ${currentUser.lastName}`}): ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
@@ -540,8 +539,8 @@ export default function AlignmentMap(props) {
 							<div className='welcome-content'>
 								<div align='center'>
 									<AlignmentImage />
-					                <Typography variant='h2'>{t('objectiveLongWay')}</Typography>
-				                	<Typography>{t('seeFocusedGoalMap')}</Typography>
+									<Typography variant='h2'>{t('noDataAlignmentPrimary')}</Typography>
+									<Typography>{t('noDataAlignmentSecondary')}</Typography>
 								</div>
 							</div>
 						</div>

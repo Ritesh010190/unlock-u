@@ -23,8 +23,10 @@ import AlignmentHead from '../AlignmentMap/AlignmentHead';
 import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 const OkrItemLists = (props) => {
+	const { t } = useTranslation();
 	return (
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
@@ -33,7 +35,7 @@ const OkrItemLists = (props) => {
 						<ListItemAvatar>
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
-						<ListItemText primary="Contribute To A Colleague's Goal" />
+						<ListItemText primary={t('contributeToColleague')} />
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
@@ -41,7 +43,7 @@ const OkrItemLists = (props) => {
 						<ListItemAvatar>
 							<SetGoalIcon />
 						</ListItemAvatar>
-						<ListItemText primary='Create A New Goal' />
+						<ListItemText primary={t('createGoalLabel')} />
 					</ListItem>
 				)}
 				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && IS_VISIBLE && (
@@ -49,7 +51,7 @@ const OkrItemLists = (props) => {
 						<ListItemAvatar>
 							<ImportFromObjectiveIcon />
 						</ListItemAvatar>
-						<ListItemText primary='Import a Goal From Previous Cycle' />
+						<ListItemText primary={t('importGoalLabel')} />
 					</ListItem>
 				)}
 			</List>
@@ -59,6 +61,7 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
+	const { t } = useTranslation();
 	const {
 		alignmentMap,
 		listOkrResult,
@@ -186,10 +189,10 @@ export default function MyGoalHead(props) {
 							<div className='alignment-top-text'>
 								{currentUser ? (
 									<Typography variant='body1'>
-										See how {`${getFullName(currentUser)}`} is aligned with organization's objectives
+										{t('seeAlignedToUser', {'name': getFullName(currentUser)})}
 									</Typography>
 								) : (
-									<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+									<Typography variant='body1'>{t('seeAlignedToYou')}</Typography>
 								)}
 							</div>
 						</Fragment>
@@ -203,8 +206,7 @@ export default function MyGoalHead(props) {
 								{userDetail.firstName}
 							</Typography>
 							<Typography variant='subtitle1'>
-								Have a nice day at work. All your defined goals are organized here.
-								<br /> Time to achieve them!
+								{t('haveaNiceDay')} <br /> {t('timeToAchieve')}
 							</Typography>
 						</div>
 					)}
