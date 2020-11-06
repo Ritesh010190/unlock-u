@@ -293,6 +293,10 @@ export const AddObjective = (props) => {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
+			} else {
+				if (childRef && childRef.current) {
+					childRef.current.validations();
+				}
 			}
 			return false;
 		} else if (checkOkrEndDate && checkForValidOkrEndDate()) {
@@ -379,8 +383,8 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit) => {
-		console.log(value, name, keyToRemove, deleteKr, type, isEdit);
+	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit, employeeId) => {
+		console.log(value, name, keyToRemove, deleteKr, type, isEdit, employeeId);
 		if (keyToRemove && deleteKr && type === 2) {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
@@ -388,13 +392,20 @@ export const AddObjective = (props) => {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item[keyToRemove] === deleteKr[keyToRemove]) {
 					item.isEdit = isEdit;
-					item.keyDescription = deleteKr.keyDescription;
-					item.dueDate = deleteKr.dueDate;
-					item.contributors = deleteKr.contributors;
-					item.selectedUser = deleteKr.selectedUser;
+					if (name === '') {
+						item.keyDescription = deleteKr.keyDescription;
+						item.dueDate = deleteKr.dueDate;
+						item.contributors = deleteKr.contributors;
+						item.selectedUser = deleteKr.selectedUser;
+					} else {
+						item[name] = value;
+					}
+				} else {
+					item.isEdit = false;
 				}
 				return item;
 			});
+			setIsUpdate(true);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
 		} else {
 			const updatedList = goal.myGoalsDetails.map((item) => {
@@ -404,14 +415,14 @@ export const AddObjective = (props) => {
 				return item;
 			});
 			if (name === 'contributors') {
-				if (keyToRemove) {
+				if (employeeId) {
 					const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
-						detail.contributors.find((item) => item === keyToRemove)
+						detail.contributors.find((item) => item === employeeId)
 					);
 					if (!ifExistInMyGoal) {
 						setGoal({
 							...goal,
-							contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+							contributors: [...new Set([...goal.contributors.filter((item) => item !== employeeId)])],
 							myGoalsDetails: updatedList,
 						});
 					}
@@ -544,6 +555,11 @@ export const AddObjective = (props) => {
 
 	const handleObjectiveAttribute = () => {
 		if (addKey.type === 'addObjective' || addKey.type === 'editOkr') {
+			const updatedList = goal.myGoalsDetails.map((item) => {
+				item.isEdit = false;
+				return item;
+			});
+			setGoal({ ...goal, myGoalsDetails: updatedList });
 			setShowKeyResult(false);
 		} else {
 			setShowKeyResult(!showKeyResult);
@@ -776,6 +792,8 @@ export const AddObjective = (props) => {
 													goal={goal}
 													callUpdateKey={callUpdateKey}
 													setShowKeyResult={setShowKeyResult}
+													onSelectedUser={onSelectedUser}
+													removeUser={removeUser}
 													{...props}
 												/>
 											)}
