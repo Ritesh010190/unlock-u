@@ -9,9 +9,10 @@ import { useTranslation } from 'react-i18next';
 
 
 const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstName.charAt(0)}`;
-const { t } = useTranslation();
-const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedButton }) => (
-	
+
+const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedButton }) =>{
+	const { t } = useTranslation();
+	return (	
 	<div className='graph-header'>
 		{objectiveDetails && (
 			<div className='okr-listing-content'>
@@ -77,5 +78,5 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 		)}
 	</div>
 );
-
+};
 export default ChartHeader;
