@@ -6,6 +6,7 @@ import HighchartsReact from 'highcharts-react-official';
 import OkrProgressView from './OkrProgressView';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import AlertDialog from '../../Common/Dialog';
+import { useTranslation } from 'react-i18next';
 
 const OkrProgressChart = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
@@ -93,7 +94,7 @@ const OkrProgressChart = (props) => {
 		setFeedbackDetail({ typeId, id, employeeId, type: 1 });
 		setModalOpen(true);
 	};
-
+    const { t } = useTranslation();
 	/** request 1:1 api calling */
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
