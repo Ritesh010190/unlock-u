@@ -83,7 +83,7 @@ export const AlignObjective = (props) => {
 			setCheckSaveType(type);
 			props.alignMyGoals(dataToBeSave);
 		} else {
-			enqueueSnackbar('Select atleast one objective', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar(t('selectObjective'), { variant: 'error', autoHideDuration: 3000 });
 		}
 	};
 
@@ -124,9 +124,9 @@ export const AlignObjective = (props) => {
 				const data = `empId=${empId}&cycle=${cycleId}&year=${selectedYear}`;
 				props.getAlignObjective(data);
 			}
-			enqueueSnackbar('Goal aligned successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar(t('goalAlignSuccess'), { variant: 'success', autoHideDuration: 3000 });
 		} else if (alignGoalsStatus === 'error') {
-			enqueueSnackbar('Error while aligning Goal', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar(t('goalAlignFail'), { variant: 'error', autoHideDuration: 3000 });
 		}
 	}, [alignGoalsStatus]);
 
@@ -163,7 +163,7 @@ export const AlignObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{"Contribute To A Colleague's Goal"}</Typography>
+						<Typography variant='h4'>{t('contributeToColleague')}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -173,9 +173,9 @@ export const AlignObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'alignObjective'}>{"Contribute To A Colleague's Goal"}</MenuItem>
-							{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From Previous Cycle'}</MenuItem>}
-							<MenuItem value={'createObjective'}>{'Create A New Goal'}</MenuItem>
+							<MenuItem value={'alignObjective'}>{t('contributeToColleague')}</MenuItem>
+							{IS_VISIBLE && <MenuItem value={'importObjective'}>{t('importGoalLabel')}</MenuItem>}
+							<MenuItem value={'createObjective'}>{t('createGoalLabel')}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
@@ -184,11 +184,9 @@ export const AlignObjective = (props) => {
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<div className='align-colleague-label'>
-										<Typography>Whose goal(s) do you wish to align to?</Typography>
+										<Typography>{t('goalAlignToLabel')}</Typography>
 										<Tooltip
-											title={
-												'Search the objectives of employees in your organization with whom you would like to align your OKRs.'
-											}
+											title={t('searchEmpToAlignLabel')}
 										>
 											<Icon className='allign-tooltip'>
 												<TipsIcon />
@@ -199,7 +197,7 @@ export const AlignObjective = (props) => {
 										<GlobalSearch
 											module={'feedback'}
 											onSelectedUser={onSelectedUser}
-											placeHolderText={'Search Colleague'}
+											placeHolderText={t('searchColleague')}
 											{...props}
 										/>
 									</FormControl>
@@ -209,7 +207,7 @@ export const AlignObjective = (props) => {
 												<List component='ul' className=''>
 													<ListItem className='import-okr-col1'>
 														<Tooltip
-															title={okr.isObjectiveDisabled ? 'You are already aligned with this Objective' : ''}
+															title={okr.isObjectiveDisabled ? t('alreadyAlignToOkr') : ''}
 															placement='bottom-start'
 														>
 															<FormControlLabel
@@ -257,7 +255,7 @@ export const AlignObjective = (props) => {
 																			className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																			onClick={(e) => handleChange(e, okr)}
 																		>
-																			{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
+																			{`${okr.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
 																		</Button>
 																		<Typography variant='body2'>
 																			{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}

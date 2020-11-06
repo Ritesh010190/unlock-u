@@ -17,8 +17,10 @@ import Contributors from './Contributors';
 import { getMonthDate, createUUID } from '../../config/utils';
 import AssignContributor from './AssignContributor';
 import DatePicker from '../Common/DatePicker';
+import { useTranslation } from 'react-i18next';
 
 export default function KeyList(props) {
+	const { t } = useTranslation();
 	const {
 		goal,
 		setShowKeyResult,
@@ -106,7 +108,7 @@ export default function KeyList(props) {
 						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 						onClick={handleChange}
 					>
-						{`${goal.myGoalsDetails && goal.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
+						{`${goal.myGoalsDetails && goal.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
 					</Button>
 					{type === 'kr' && addKey.type !== 'assignOkr' && (
 						<Typography variant='body2'>
@@ -132,7 +134,7 @@ export default function KeyList(props) {
 								<Button className='add-btn2' onClick={() => setShowKeyResult(true)}>
 									<AddIconSvg />
 								</Button>
-								<Link onClick={() => setShowKeyResult(true)}>Add Key Result</Link>
+								<Link onClick={() => setShowKeyResult(true)}>{t('addKeyResult')}</Link>
 							</div>
 						</ListItem>
 					</List>
@@ -196,7 +198,7 @@ export default function KeyList(props) {
 									<Button className='add-btn2' onClick={() => addKeysForm(false)}>
 										<AddIconSvg />
 									</Button>
-									<Link onClick={() => addKeysForm(false)}>Add Key Result</Link>
+									<Link onClick={() => addKeysForm(false)}>{t('addKeyResult')}</Link>
 								</div>
 							</ListItem>
 						)}

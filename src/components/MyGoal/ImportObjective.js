@@ -207,7 +207,7 @@ export const ImportObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Import a Goal From Previous Cycle'}</Typography>
+						<Typography variant='h4'>{t('importGoalLabel')}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -217,9 +217,9 @@ export const ImportObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>
-							<MenuItem value={'alignObjective'}>{"Contribute To A Colleague's Goal"}</MenuItem>
-							<MenuItem value={'createObjective'}>{'Create A New Goal'}</MenuItem>
+							<MenuItem value={'importObjective'}>{t('importGoalLabel')}</MenuItem>
+							<MenuItem value={'alignObjective'}>{t('contributeToColleague')}</MenuItem>
+							<MenuItem value={'createObjective'}>{t('createGoalLabel')}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
@@ -282,7 +282,7 @@ export const ImportObjective = (props) => {
 																					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																					onClick={(e) => handleChange(e, okr)}
 																				>
-																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
+																					{`${okr.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
 																				</Button>
 																				<Typography variant='body2'>
 																					{getMonthDate(okr.dueDate)}, Session: {okr.dueCycle}

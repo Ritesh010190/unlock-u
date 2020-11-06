@@ -24,7 +24,7 @@ export default function OkrDetails(props) {
 						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 						onClick={(e) => handleChange(e)}
 					>
-						{`${props.okr.okrDetailsList && props.okr.okrDetailsList.length} Keys Result(s)`} <RightArrowIcon />
+						{`${props.okr.okrDetailsList && props.okr.okrDetailsList.length} ${t('keyResults')}`} <RightArrowIcon />
 					</Button>
 					<Collapse in={checked}>
 						<List>

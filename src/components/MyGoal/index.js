@@ -31,9 +31,11 @@ import GoalList from '../Common/GoalList';
 import GoalKeys from '../Common/GoalKeys';
 import Dashboard from '../Dashboard';
 import MainHeaderView from './MainHeaderView';
+import { useTranslation } from 'react-i18next';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 	const {
 		addGoalsStatus,
 		getOkrStatusList,
@@ -791,7 +793,7 @@ export default function MyGoal(props) {
 													<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
 														<AddIconSvg />
 													</Button>
-													<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
+													<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>{t('addKeyResult')}</Link>
 												</div>
 											)}
 										</Collapse>
