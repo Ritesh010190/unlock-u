@@ -367,5 +367,13 @@
   "topKRWeek":"Top {{krweek}} Key Results",
   "numberofFeedback":"Number of Feedback",
   "total":"Total:",
-  "objective":"objective"
+  "objective":"objective",
+
+  "goalAddedSuccessfully":"Goal added successfully",
+  "errorwhileAddingGoal":"Error while adding Goal",
+  "objectivesYourManager":"Are you sure you want to send a request for editing the objectives to your Manager?",
+  "keyAlignedObjective":"Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective",
+   "objectiveLongWay":"A good objective alignment goes a long way!",
+   "seeFocusedGoalMap":"Start adding contributors to see your focused goal map",
+   "unlockRequest":"Problem while raising Unlock request"
 }
