@@ -14,6 +14,7 @@ const WeeklyKRChart = (props) => {
 
 	useEffect(() => {
 		getReportDetails();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [chartData]);
 
 	const getReportDetails = async () => {

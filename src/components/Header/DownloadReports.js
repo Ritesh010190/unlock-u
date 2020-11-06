@@ -18,6 +18,7 @@ export default function DownloadReports(props) {
 			quarterReport(data);
 			progressReport(data);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const [statusReportData, setStatusReportData] = useState([]);

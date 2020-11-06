@@ -314,15 +314,14 @@ export default function Users(props) {
 				}
 			});
 			//====== get all userId in the page
-			let newList = newUserList.map((user) => {
-				if (typeof checkedUser.find((item) => item.employeeId === user.employeeId) === 'undefined') {
-					return {
+			let newList = newUserList.map(
+				(user) =>
+					typeof checkedUser.find((item) => item.employeeId === user.employeeId) === 'undefined' && {
 						employeeId: user.employeeId,
 						year: user.currentCycleYear,
 						cycle: user.currentCycleId,
-					};
-				}
-			});
+					}
+			);
 			newList = newList.concat(checkedUser);
 			setCheckedUser(newList);
 		} else {
@@ -423,7 +422,7 @@ export default function Users(props) {
 						</ListItem>
 						<ListItem className='user-col3'>
 							<Typography onClick={(e) => sortUserList(e, 'reportingToFirstName')}>
-								{t('reportingToLabel')}  <SortIcon />
+								{t('reportingToLabel')} <SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
@@ -457,10 +456,7 @@ export default function Users(props) {
 									<List component='ul'>
 										<ListItem className='user-col1'>
 											{loginUser && loginUser.employeeId === user.employeeId ? (
-												<Tooltip
-													title={t('updateHimself')}
-													arrow
-												>
+												<Tooltip title={t('updateHimself')} arrow>
 													<FormControlLabel
 														control={
 															<Checkbox

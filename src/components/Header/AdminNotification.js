@@ -135,7 +135,8 @@ export default function AdminNotification(props) {
 	/** get unread message */
 	const getUnreadCount = (count) => {
 		if (props.listNotificationForAdminResult) {
-			const unreadCount = props?.listNotificationForAdminResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
+			const unreadCount =
+				props?.listNotificationForAdminResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
 			return t('unreadMessages', { unreadCount: unreadCount });
 		}
 
@@ -237,7 +238,8 @@ export default function AdminNotification(props) {
 		<div className='notification-area'>
 			<IconButton
 				className={
-					props?.listNotificationForAdminResult?.length || props?.listNotificationForAdminResult?.totalUnreadNotifications > 0
+					props?.listNotificationForAdminResult?.length ||
+					props?.listNotificationForAdminResult?.totalUnreadNotifications > 0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -278,7 +280,8 @@ export default function AdminNotification(props) {
 								{props?.listNotificationForAdminResult?.getMessage && (
 									<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
 								)}
-								{props?.listNotificationForAdminResult?.getMessage && props?.listNotificationForAdminResult?.getMessage?.length > 0 ? (
+								{props?.listNotificationForAdminResult?.getMessage &&
+								props?.listNotificationForAdminResult?.getMessage?.length > 0 ? (
 									props.listNotificationForAdminResult.getMessage.map((item) => (
 										<ListItem
 											key={item.id}
@@ -313,7 +316,8 @@ export default function AdminNotification(props) {
 								{props?.listNotificationForAdminResult?.getSystem && (
 									<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
 								)}
-								{props?.listNotificationForAdminResult?.getSystem && props?.listNotificationForAdminResult?.getSystem?.length > 0 ? (
+								{props?.listNotificationForAdminResult?.getSystem &&
+								props?.listNotificationForAdminResult?.getSystem?.length > 0 ? (
 									props.listNotificationForAdminResult.getSystem.map((item) => (
 										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
 											<Avatar>!</Avatar>

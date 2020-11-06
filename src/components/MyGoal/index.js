@@ -469,6 +469,7 @@ export default function MyGoal(props) {
 					} else if (privateItem.objectiveId === 2) {
 						return item.isPrivate === true;
 					}
+					return false;
 				});
 				if (typeof privateObject === 'undefined') {
 					return false;
@@ -534,7 +535,7 @@ export default function MyGoal(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? t('watchingObjective', {"name": `${currentUser.firstName} ${currentUser.lastName}`}) : ''}
+							{currentUser ? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` }) : ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>

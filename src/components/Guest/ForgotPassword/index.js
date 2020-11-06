@@ -61,6 +61,7 @@ export default function ForgotPassword(props) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.forgotPasswordStatus]);
 
 	return (
@@ -76,9 +77,7 @@ export default function ForgotPassword(props) {
 						<div className='login-inner-wrapper '>
 							<img src={Logo} className='logo' alt='' />
 							<Typography variant='h5'>{t('recoverPassword')}</Typography>
-							<Typography>
-								{t('emailRecoverPassword')}
-							</Typography>
+							<Typography>{t('emailRecoverPassword')}</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
 								<FormControl>
 									<Input

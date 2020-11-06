@@ -69,6 +69,7 @@ export default function Header(props) {
 				resetFeedback();
 			} catch (err) {}
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [giveFeedbackStatus]);
 
 	useEffect(() => {
@@ -89,6 +90,7 @@ export default function Header(props) {
 				resetFeedback();
 			} catch (err) {}
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [askFeedbackStatus]);
 
 	return (

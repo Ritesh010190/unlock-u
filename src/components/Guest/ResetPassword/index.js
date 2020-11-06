@@ -106,6 +106,7 @@ export default function ResetPassword(props) {
 			enqueueSnackbar(`Request token is not valid`, { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.resetPasswordStatus]);
 
 	return (
@@ -128,7 +129,6 @@ export default function ResetPassword(props) {
 										{t('expiredToken')}
 										<Link onClick={() => generateMail()}> {t('clickHere')} </Link>
 										{t('generateNew')}
-}
 									</Typography>
 								)}
 								<FormControl
@@ -153,9 +153,7 @@ export default function ResetPassword(props) {
 										}
 									/>
 									{!formData.isPasswordValid && (
-										<FormHelperText className='pass-error'>
-											{t('strongPassword')}
-										</FormHelperText>
+										<FormHelperText className='pass-error'>{t('strongPassword')}</FormHelperText>
 									)}
 								</FormControl>
 								<FormControl

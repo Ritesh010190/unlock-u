@@ -23,6 +23,7 @@ export default function SsoLogin(props) {
 		} else {
 			window.location = LOGIN_INITIATOR_URL;
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [history, props.location.search]);
 
 	const ssoLogin = async (data) => {
