@@ -73,7 +73,7 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('commentAddedSuccess', {
+			enqueueSnackbar(t('commentAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
@@ -253,12 +253,12 @@ export default function AlignmentMap(props) {
 			if (modalProps.isDeleteApiCalled) {
 				try {
 					let data = '';
-					let message = 'okr';
+					let message = t('okr');
 					if (modalProps.type === 'okr') {
-						message = 'Objective';
+						message = t('objective');
 						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail && userDetail.employeeId}&status=1`;
 					} else {
-						message = 'Key Result';
+						message = t('keyResultTab');
 						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail && userDetail.employeeId}&status=1`;
 					}
 					setModalProps({ open: false, message: '' });
@@ -276,7 +276,7 @@ export default function AlignmentMap(props) {
 						});
 					}
 				} catch (err) {
-					enqueueSnackbar(`Some error occurred`, {
+					enqueueSnackbar(t('someErrorOccurred'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});

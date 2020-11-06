@@ -372,5 +372,7 @@
   "keyAlignedObjective":"Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective",
    "objectiveLongWay":"A good objective alignment goes a long way!",
    "seeFocusedGoalMap":"Start adding contributors to see your focused goal map",
-   "unlockRequest":"Problem while raising Unlock request"
+   "unlockRequest":"Problem while raising Unlock request",
+   "okr":"okr",
+   "someErrorOccurred":"Some error occurred"
 }
