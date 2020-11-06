@@ -226,7 +226,7 @@ export default function AskFeedback(props) {
 										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 										onClick={(e) => handleChange(e)}
 									>
-										{`${keysDetail ? keysDetail.length : 0} Keys Result(s)`}
+										{`${keysDetail ? keysDetail.length : 0} ${t('keyResults')}`}
 										<RightArrowIcon />
 									</Button>
 									<Collapse in={checked}>

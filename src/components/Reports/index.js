@@ -129,6 +129,7 @@ const Reports = (props) => {
 		setWeeklyKrKey(-1);
 	};
 	const { t } = useTranslation();
+	const krweek = `${KRWeek}`;
 	return (
 		<Fragment>
 			<Box>
@@ -259,7 +260,7 @@ const Reports = (props) => {
 									onClick={handleClick}
 									style={{ backgroundColor: '#fff' }}
 								>
-									{showAllKR ? t('allKeyResults') : `Top ${KRWeek} Key Results`}
+									{showAllKR ? t('allKeyResults') : t('topKRWeek', { krweek: krweek })}
 									<ExpandMoreOutlinedIcon />
 								</Button>
 								<Menu

@@ -183,7 +183,7 @@ export default function ViewFeedback(props) {
 						{type === 'okr' || feedbackOnTypeId === 1 ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${keysDetail.length} Keys Result(s)`} <RightArrowIcon />
+									{`${keysDetail.length} ${t('keyResults')}`} <RightArrowIcon />
 								</Button>
 								<Collapse in={checked}>
 									<List>

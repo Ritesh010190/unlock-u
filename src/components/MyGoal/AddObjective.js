@@ -91,14 +91,14 @@ export const AddObjective = (props) => {
 
 	useEffect(() => {
 		if (editGoalsStatus === 'success') {
-			enqueueSnackbar('Goal updated successfully', { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar(t('goalUpdatedSuccess'), { variant: 'success', autoHideDuration: 5000 });
 			props.updateStatus();
 			props.handleDrawerClose('', editGoalsStatus);
 			setLoader(false);
 			resetData();
 		} else if (editGoalsStatus === 'error') {
 			setLoader(false);
-			enqueueSnackbar('Error while updating Goal', { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar(t('errorOnGoalUpdate'), { variant: 'error', autoHideDuration: 5000 });
 			props.updateStatus();
 		}
 	}, [editGoalsStatus]);
@@ -260,44 +260,47 @@ export const AddObjective = (props) => {
 			const data = `goalType=2&goalId=${item.goalKeyId}&employeeId=${goal.employeeId}`;
 			const resp = await props.deleteObjective(data);
 			if (resp.status !== 200) {
-				enqueueSnackbar('Error while removing Key Result', { variant: 'error', autoHideDuration: 3000 });
+				enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
 			} else {
 				updateKeyDetail('', '', 'goalKeyId', item, type);
-				enqueueSnackbar('Key Result removed successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}
 		}
 	};
 
 	const checkValidation = () => {
 		if (goal.objectiveName === '') {
-			enqueueSnackbar('Please enter Objective Name', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar(t('objectiveRequired'), { variant: 'error', autoHideDuration: 3000 });
 			return false;
 		} else if (goal.objectiveName.length > 250) {
-			enqueueSnackbar('Objective Name should be less than 250', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar(t('objectiveMaxLengthMsg'), { variant: 'error', autoHideDuration: 3000 });
 			return false;
 		} else if (!goal.startDate) {
-			enqueueSnackbar('Please enter Start Date', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar(t('startDateRequired'), { variant: 'error', autoHideDuration: 3000 });
 			return false;
 		} else if (!goal.endDate) {
-			enqueueSnackbar('Please enter End Date', { variant: 'error', autoHideDuration: 3000 });
+			enqueueSnackbar(t('endDateRequired'), { variant: 'error', autoHideDuration: 3000 });
 			return false;
 		} else if (
 			goal.myGoalsDetails.length === 0 ||
 			goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)
 		) {
 			if (!showKeyResult || isDeleteKr) {
-				enqueueSnackbar('You need to add at least 1 key result.', {
+				enqueueSnackbar(t('atleast1KrMsg'), {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
+			} else {
+				if (childRef && childRef.current) {
+					childRef.current.validations();
+				}
 			}
 			return false;
 		} else if (checkOkrEndDate && checkForValidOkrEndDate()) {
 			setModalProps({
 				open: true,
 				type: 'checkOkrEndDate',
-				message:
-					'As the edited objective end date is lesser than your key result(s) , the due date of the corresponding key result(s) shall be updated accordingly. Do you wish to continue?',
+				message: t('krEndDateLessMsg'),
 				isCancel: false,
 			});
 			return false;
@@ -376,8 +379,8 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit) => {
-		console.log(value, name, keyToRemove, deleteKr, type, isEdit);
+	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit, employeeId) => {
+		console.log(value, name, keyToRemove, deleteKr, type, isEdit, employeeId);
 		if (keyToRemove && deleteKr && type === 2) {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
@@ -385,13 +388,20 @@ export const AddObjective = (props) => {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item[keyToRemove] === deleteKr[keyToRemove]) {
 					item.isEdit = isEdit;
-					item.keyDescription = deleteKr.keyDescription;
-					item.dueDate = deleteKr.dueDate;
-					item.contributors = deleteKr.contributors;
-					item.selectedUser = deleteKr.selectedUser;
+					if (name === '') {
+						item.keyDescription = deleteKr.keyDescription;
+						item.dueDate = deleteKr.dueDate;
+						item.contributors = deleteKr.contributors;
+						item.selectedUser = deleteKr.selectedUser;
+					} else {
+						item[name] = value;
+					}
+				} else {
+					item.isEdit = false;
 				}
 				return item;
 			});
+			setIsUpdate(true);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
 		} else {
 			const updatedList = goal.myGoalsDetails.map((item) => {
@@ -401,14 +411,14 @@ export const AddObjective = (props) => {
 				return item;
 			});
 			if (name === 'contributors') {
-				if (keyToRemove) {
+				if (employeeId) {
 					const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
-						detail.contributors.find((item) => item === keyToRemove)
+						detail.contributors.find((item) => item === employeeId)
 					);
 					if (!ifExistInMyGoal) {
 						setGoal({
 							...goal,
-							contributors: [...new Set([...goal.contributors.filter((item) => item !== keyToRemove)])],
+							contributors: [...new Set([...goal.contributors.filter((item) => item !== employeeId)])],
 							myGoalsDetails: updatedList,
 						});
 					}
@@ -431,8 +441,7 @@ export const AddObjective = (props) => {
 			setModalProps({
 				open: true,
 				type: 2,
-				message:
-					'Please add at least one Key Result to this objective. Otherwise objective will be deleted. Are you still want to cancel it?',
+				message: t('add1KrMsg'),
 			});
 		} else {
 			if (JSON.stringify(goal) !== JSON.stringify(staticData) && !checkForNewChanges()) {
@@ -468,12 +477,12 @@ export const AddObjective = (props) => {
 			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${userDetail.employeeId}&status=1`;
 			const response = await props.deleteObjective(data);
 			if (response.data.status === 200) {
-				enqueueSnackbar(`Objective deleted successfully`, {
+				enqueueSnackbar(t('okrDeletedSuccess'), {
 					variant: 'success',
 					autoHideDuration: 5000,
 				});
 			} else {
-				enqueueSnackbar(`Problem while deleting Objective`, {
+				enqueueSnackbar(t('OkrDeletedFail'), {
 					variant: 'error',
 					autoHideDuration: 5000,
 				});
@@ -505,7 +514,7 @@ export const AddObjective = (props) => {
 					}),
 				}));
 			} else {
-				enqueueSnackbar(`${getFullName(selected[0])} is already aligned with this Objective`, {
+				enqueueSnackbar(`${getFullName(selected[0])} ${t('alreadyAlign')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
@@ -532,15 +541,20 @@ export const AddObjective = (props) => {
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
 				setCheckContributorRemove(true);
-				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('contributorDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else {
-				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+				enqueueSnackbar(t('contributorDeletedFail'), { variant: 'error', autoHideDuration: 3000 });
 			}
 		}
 	};
 
 	const handleObjectiveAttribute = () => {
 		if (addKey.type === 'addObjective' || addKey.type === 'editOkr') {
+			const updatedList = goal.myGoalsDetails.map((item) => {
+				item.isEdit = false;
+				return item;
+			});
+			setGoal({ ...goal, myGoalsDetails: updatedList });
 			setShowKeyResult(false);
 		} else {
 			setShowKeyResult(!showKeyResult);
@@ -606,18 +620,18 @@ export const AddObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{addKey.type === 'addObjective' && <Typography variant='h4'>{'Create A New Goal'}</Typography>}
-						{addKey.type === 'addKey' && <Typography variant='h4'>{'Add Key Result'}</Typography>}
-						{addKey.type === 'editKey' && <Typography variant='h4'>{'Edit Key Result'}</Typography>}
+						{addKey.type === 'addObjective' && <Typography variant='h4'>{t('createGoalLabel')}</Typography>}
+						{addKey.type === 'addKey' && <Typography variant='h4'>{t('addKeyResult')}</Typography>}
+						{addKey.type === 'editKey' && <Typography variant='h4'>{t('editKeyResult')}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
-							<Typography variant='h4'>{'Assign Contributor(s)'}</Typography>
+							<Typography variant='h4'>{t('assignContributor')}</Typography>
 						)}
-						{addKey.type === 'editOkr' && <Typography variant='h4'>{'Edit Objective'}</Typography>}
+						{addKey.type === 'editOkr' && <Typography variant='h4'>{t('editObjective')}</Typography>}
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-								<MenuItem value={'createObjective'}>{'Create A New Goal'}</MenuItem>
-								<MenuItem value={'alignObjective'}>{"Contribute To A Colleague's Goal"}</MenuItem>
-								{IS_VISIBLE && <MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>}
+								<MenuItem value={'createObjective'}>{t('createGoalLabel')}</MenuItem>
+								<MenuItem value={'alignObjective'}>{t('contributeToColleague')}</MenuItem>
+								{IS_VISIBLE && <MenuItem value={'importObjective'}>{t('importGoalLabel')}</MenuItem>}
 							</Select>
 						)}
 					</div>
@@ -634,7 +648,7 @@ export const AddObjective = (props) => {
 										>
 											{showKeyResult && addKey.type !== 'assignOkr' && addKey.type !== 'assignKr' ? (
 												<Typography>
-													<TopArrowIcon /> {`Goal's Detail`}
+													<TopArrowIcon /> {t('goalsDetails')}
 												</Typography>
 											) : (
 												''
@@ -647,8 +661,8 @@ export const AddObjective = (props) => {
 												<TextField
 													className='objective-name'
 													id='obj-name'
-													label='Objective Name'
-													placeholder='Type Objective Name...'
+													label={t('objectiveLabel')}
+													placeholder={t('objectivePlaceholder')}
 													fullWidth
 													InputLabelProps={{
 														shrink: true,
@@ -672,7 +686,7 @@ export const AddObjective = (props) => {
 															label='Private'
 														/>
 														<Typography variant='body2'>
-															Select if you don't want this objective to be visible to all.
+															{t('privateOrgLabel')}
 														</Typography>
 													</div>
 												)}
@@ -694,7 +708,7 @@ export const AddObjective = (props) => {
 											/>
 											<FormControl className='objective-cycle' variant='outlined' style={{ width: '100%' }}>
 												<InputLabel shrink htmlFor='obj-cycle'>
-													Objective Cycle
+													{t('objectiveCycleLabel')}
 												</InputLabel>
 												<ButtonGroup color='primary' aria-label='outlined primary button group'>
 													<Button className='active-cycle' disabled>
@@ -720,9 +734,9 @@ export const AddObjective = (props) => {
 														disablePast
 														maxDate={cycleEndDate}
 														minDate={new Date()}
-														invalidDateMessage={'Please enter valid Start Date'}
+														invalidDateMessage={t('startDateInvalid')}
 														minDateMessage={
-															addKey.type === 'addObjective' ? 'Start Date should not be before current Date' : ''
+															addKey.type === 'addObjective' ? t('startDateBeforeCurrent') : ''
 														}
 													/>
 													<KeyboardDatePicker
@@ -741,11 +755,11 @@ export const AddObjective = (props) => {
 														}}
 														minDate={goal.startDate}
 														maxDate={cycleEndDate}
-														invalidDateMessage={'Please enter valid End Date'}
+														invalidDateMessage={t('endDateInvalid')}
 														minDateMessage={
-															addKey.type === 'addObjective' ? 'End Date should not be before Start Date' : ''
+															addKey.type === 'addObjective' ? t('endDateBeforeCurrent') : ''
 														}
-														maxDateMessage={'End Date should not be after Cycle End Date'}
+														maxDateMessage={t('endDateAfterCycleDate')}
 													/>
 												</MuiPickersUtilsProvider>
 											</div>
@@ -767,6 +781,8 @@ export const AddObjective = (props) => {
 													goal={goal}
 													callUpdateKey={callUpdateKey}
 													setShowKeyResult={setShowKeyResult}
+													onSelectedUser={onSelectedUser}
+													removeUser={removeUser}
 													{...props}
 												/>
 											)}
@@ -775,7 +791,7 @@ export const AddObjective = (props) => {
 													<Button className='add-btn2'>
 														<AddIconSvg />
 													</Button>
-													<Link>Add Key Result</Link>
+													<Link>{t('addKeyResult')}</Link>
 												</div>
 											)}
 										</Fragment>
