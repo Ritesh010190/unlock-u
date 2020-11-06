@@ -54,7 +54,7 @@ export default function Contributors(props) {
 									<Avatar
 										className={contributors.length <= 3 ? 'removeBlue' : ''}
 										key={`contributor${item.employeeId}_${createUUID()}`}
-										alt={`${item.firstName} ${okr.lastName}`}
+										alt={`${item.firstName} ${item.lastName}`}
 										src={item.imagePath}
 									/>
 								) : (
