@@ -377,5 +377,9 @@
    "seeFocusedGoalMap":"Start adding contributors to see your focused goal map",
    "unlockRequest":"Problem while raising Unlock request",
    "okr":"okr",
-   "someErrorOccurred":"Some error occurred"
+   "someErrorOccurred":"Some error occurred",
+   "deleteConfirmationforAlignment": "Are you sure you want to delete the {{type}}?",
+   "deletedMessage": "{{message}} deleted successfully",
+   "deletedMessageFail": "Problem while deleting {{message}}"
+
 }

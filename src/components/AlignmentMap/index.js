@@ -231,7 +231,7 @@ export default function AlignmentMap(props) {
 
 	const handleDeleteObjective = (id, type, objective) => {
 		let idToDelete = id;
-		let message = `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`;
+		let message = t('deleteConfirmationforAlignment', {"type": `${type === 'okr' ? 'Objective' : 'Key Result'}`});
 		if (type === 'kr') {
 			const findKrLength = objective.myGoalsDetails.length;
 			if (findKrLength === 1) {
@@ -264,13 +264,13 @@ export default function AlignmentMap(props) {
 					setModalProps({ open: false, message: '' });
 					const response = await props.deleteObjective(data);
 					if (response.data.status === 200) {
-						enqueueSnackbar(`${message} deleted successfully`, {
+						enqueueSnackbar(t('deletedMessage', {'message': `${message}`}), {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
 						getAlignmentData();
 					} else {
-						enqueueSnackbar(`Problem while deleting ${message}`, {
+						enqueueSnackbar(t('deletedMessageFail', {'message': `${message}`}), {
 							variant: 'error',
 							autoHideDuration: 5000,
 						});
