@@ -73,12 +73,12 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', {
+			enqueueSnackbar(t('commentAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', {
+			enqueueSnackbar(t('errorAddingComment'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -87,12 +87,12 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
-			enqueueSnackbar('Goal added successfully', {
+			enqueueSnackbar(t('goalAddedSuccessfully'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (addGoalsStatus === 'error') {
-			enqueueSnackbar('Error while adding Goal', {
+			enqueueSnackbar(t('errorwhileAddingGoal'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -150,7 +150,7 @@ export default function AlignmentMap(props) {
 				}, 3000);
 			}
 		} else if (alignStatus === 'error') {
-			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
+			enqueueSnackbar(t('internalServerError'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -224,7 +224,7 @@ export default function AlignmentMap(props) {
 		setTransitionDuration(0);
 		setModalProps({
 			open: true,
-			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
+			message: t('objectivesYourManager'),
 			unlockRequest: true,
 		});
 	};
@@ -236,7 +236,7 @@ export default function AlignmentMap(props) {
 			const findKrLength = objective.myGoalsDetails.length;
 			if (findKrLength === 1) {
 				message =
-					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
+					t('keyAlignedObjective');
 				// idToDelete = objective.goalObjectiveId;
 			}
 		}
@@ -540,8 +540,8 @@ export default function AlignmentMap(props) {
 							<div className='welcome-content'>
 								<div align='center'>
 									<AlignmentImage />
-									<Typography variant='h2'>A good objective alignment goes a long way!</Typography>
-									<Typography>Start adding contributors to see your focused goal map</Typography>
+					                <Typography variant='h2'>{t('objectiveLongWay')}</Typography>
+				                	<Typography>{t('seeFocusedGoalMap')}</Typography>
 								</div>
 							</div>
 						</div>
