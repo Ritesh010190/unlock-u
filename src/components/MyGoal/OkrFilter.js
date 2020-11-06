@@ -14,8 +14,10 @@ import {
 } from '@material-ui/core';
 import { CancelIcon } from '../../config/svg/Action';
 import { FilterIcon } from '../../config/svg/CommonSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function OkrFilter(props) {
+	const { t } = useTranslation();
 	const [openFilter, setOpenFilter] = useState(false);
 	const [anchorEl, setAnchorEl] = React.useState(null);
 	const anchorRef = useRef(null);
@@ -94,7 +96,7 @@ export default function OkrFilter(props) {
 								<Fragment>
 									{props.filterCondition.type && props.filterCondition.type.length > 0 && (
 										<div className='okr-type-filter'>
-											<Typography variant='body2'>By Type:</Typography>
+											<Typography variant='body2'>{t('byTypeLabel')}:</Typography>
 											<List>
 												{props.filterCondition.type.map((item) => (
 													<ListItem key={`typeChk${item.objectiveId}`}>
@@ -115,7 +117,7 @@ export default function OkrFilter(props) {
 										</div>
 									)}
 									<div className='okr-progress-filter'>
-										<Typography variant='body2'>By Progress:</Typography>
+										<Typography variant='body2'>{t('byProgressLabel')}:</Typography>
 										<List>
 											{props.filterCondition.score.map((item) => (
 												<ListItem key={`progressChk${item.id}`} className={item.code}>

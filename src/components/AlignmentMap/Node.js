@@ -131,16 +131,17 @@ const MyNode = ({
 												/>
 											</div>
 										) : (
-											!nodeData.isPrivate && (
-												<Fragment>
-													<Icon
-														size='small'
-														className='add-btn2 node-bottom-arrow'
-														onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
-													>
-														<AddIconSvg />
-													</Icon>
-												</Fragment>
+											nodeData.contributors &&
+											nodeData.contributors.length > 0 && (
+												<div className='contributors'>
+													<Contributors
+														key={'contributor_kr'}
+														type='key'
+														contributors={nodeData.contributors}
+														okr={okr}
+														hideList={true}
+													/>
+												</div>
 											)
 										)}
 

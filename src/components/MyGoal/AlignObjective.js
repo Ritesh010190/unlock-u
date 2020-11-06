@@ -286,7 +286,7 @@ export const AlignObjective = (props) => {
 																<List>
 																	<ListItem className='import-okr-col1' key={`krDesc${item.goalKeyId}`}>
 																		<Tooltip
-																			title={item.isKeyDisabled ? 'You are already aligned with this Key Result' : ''}
+																			title={item.isKeyDisabled ? t('alreadyAlignedToKr') : ''}
 																			placement='bottom-start'
 																		>
 																			<FormControlLabel
@@ -353,12 +353,11 @@ export const AlignObjective = (props) => {
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}
 												</Typography>
-												<Typography variant='h3'>{'No record found'}</Typography>
+												<Typography variant='h3'>{t('noRecord')}</Typography>
 												<Typography>
-													It seems your colleague is yet to create his goals. <br />
-													Once it is created, you would be able to align to them.
+													{t('noRecordAlign1')} <br /> {t('noRecordAlign2')}
 												</Typography>
-												<img alt={'No Record Found'} src={noFound} />
+												<img alt={t('noRecord')} src={noFound} />
 											</div>
 										</Fragment>
 									) : loader ? (

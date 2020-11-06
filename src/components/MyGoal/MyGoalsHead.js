@@ -61,6 +61,7 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
+	const { t } = useTranslation();
 	const {
 		alignmentMap,
 		listOkrResult,
@@ -188,10 +189,10 @@ export default function MyGoalHead(props) {
 							<div className='alignment-top-text'>
 								{currentUser ? (
 									<Typography variant='body1'>
-										See how {`${getFullName(currentUser)}`} is aligned with organization's objectives
+										{t('seeAlignedToUser', {'name': getFullName(currentUser)})}
 									</Typography>
 								) : (
-									<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+									<Typography variant='body1'>{t('seeAlignedToYou')}</Typography>
 								)}
 							</div>
 						</Fragment>
@@ -205,8 +206,7 @@ export default function MyGoalHead(props) {
 								{userDetail.firstName}
 							</Typography>
 							<Typography variant='subtitle1'>
-								Have a nice day at work. All your defined goals are organized here.
-								<br /> Time to achieve them!
+								{t('haveaNiceDay')} <br /> {t('timeToAchieve')}
 							</Typography>
 						</div>
 					)}

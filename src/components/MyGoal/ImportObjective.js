@@ -311,7 +311,7 @@ export const ImportObjective = (props) => {
 																	<List key={`previous${kr.goalKeyId}`}>
 																		<ListItem className='import-okr-col1'>
 																			<Tooltip
-																				title={kr.isKeyDisabled ? 'You have already imported this Key Result' : ''}
+																				title={kr.isKeyDisabled ? t('alreadyImported') : ''}
 																				placement='bottom-start'
 																			>
 																				<FormControlLabel
@@ -363,9 +363,9 @@ export const ImportObjective = (props) => {
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}
 												</Typography>
-												<Typography variant='h3'>{'No record found'}</Typography>
-												<Typography>It seems you need to harum quidem rerum facils</Typography>
-												<img alt={'No Record Found'} src={noFound} />
+												<Typography variant='h3'>{t('noRecord')}</Typography>
+												<Typography>{t('noRecordImport')}</Typography>
+												<img alt={t('noRecord')} src={noFound} />
 											</div>
 										</Fragment>
 									) : (

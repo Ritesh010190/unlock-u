@@ -17,8 +17,8 @@ import { useTranslation } from 'react-i18next';
 
 export let prevData = [];
 export default function AlignmentMap(props) {
-	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const {
 		alignResult,
 		getAlignmentList,
@@ -73,12 +73,12 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', {
+			enqueueSnackbar('commentAddedSuccess', {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', {
+			enqueueSnackbar(t('errorAddingComment'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -87,12 +87,12 @@ export default function AlignmentMap(props) {
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
-			enqueueSnackbar('Goal added successfully', {
+			enqueueSnackbar(t('goalAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (addGoalsStatus === 'error') {
-			enqueueSnackbar('Error while adding Goal', {
+			enqueueSnackbar(t('goalAddedFail'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -113,7 +113,7 @@ export default function AlignmentMap(props) {
 		if (cycleId !== 0) {
 			getAlignmentData();
 		} else {
-			enqueueSnackbar('Organizational cycle Id is incorrect', {
+			enqueueSnackbar(t('orgCycleInvalid'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -150,7 +150,7 @@ export default function AlignmentMap(props) {
 				}, 3000);
 			}
 		} else if (alignStatus === 'error') {
-			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
+			enqueueSnackbar(t('internalServerError'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -224,7 +224,7 @@ export default function AlignmentMap(props) {
 		setTransitionDuration(0);
 		setModalProps({
 			open: true,
-			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
+			message: t('request4Editing'),
 			unlockRequest: true,
 		});
 	};
@@ -235,8 +235,7 @@ export default function AlignmentMap(props) {
 		if (type === 'kr') {
 			const findKrLength = objective.myGoalsDetails.length;
 			if (findKrLength === 1) {
-				message =
-					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
+				message = t('onlyKrMsg');
 				// idToDelete = objective.goalObjectiveId;
 			}
 		}
@@ -292,18 +291,18 @@ export default function AlignmentMap(props) {
 					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
-						enqueueSnackbar(`Unlock request raised successfully`, {
+						enqueueSnackbar(t('unlockRequestRaised'), {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
 					} else {
-						enqueueSnackbar(`Problem while raising Unlock request`, {
+						enqueueSnackbar(t('unlockRequestFail'), {
 							variant: 'error',
 							autoHideDuration: 5000,
 						});
 					}
 				} catch (err) {
-					enqueueSnackbar(`Problem while raising Unlock request`, {
+					enqueueSnackbar(t('unlockRequestFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -469,7 +468,7 @@ export default function AlignmentMap(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Goals Map ` : ''}
+							{currentUser ? t('watchingGoal', {"name": `${currentUser.firstName} ${currentUser.lastName}`}): ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
@@ -540,8 +539,8 @@ export default function AlignmentMap(props) {
 							<div className='welcome-content'>
 								<div align='center'>
 									<AlignmentImage />
-									<Typography variant='h2'>A good objective alignment goes a long way!</Typography>
-									<Typography>Start adding contributors to see your focused goal map</Typography>
+									<Typography variant='h2'>{t('noDataAlignmentPrimary')}</Typography>
+									<Typography>{t('noDataAlignmentSecondary')}</Typography>
 								</div>
 							</div>
 						</div>

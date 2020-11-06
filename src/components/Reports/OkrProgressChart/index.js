@@ -107,26 +107,26 @@ const OkrProgressChart = (props) => {
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message
 					? feedbackDetail.message
-					: 'Thank you for the feedback. Can I request you for a 1:1?',
+					: t('requestOneOnOneText'),
 			};
 			setModalOpen(false);
 			props
 				.requestOneToOneFeedback(data)
 				.then((response) => {
 					if (response.status === 200) {
-						enqueueSnackbar('Request 1:1 has been raised successfully', {
+						enqueueSnackbar(t('requestRaisedSuccessfully'), {
 							variant: 'success',
 							autoHideDuration: 3000,
 						});
 					} else {
-						enqueueSnackbar('Error while raising Request 1:1', {
+						enqueueSnackbar(t('errorRaisingRequest'), {
 							variant: 'error',
 							autoHideDuration: 3000,
 						});
 					}
 				})
 				.catch((error) => {
-					enqueueSnackbar('Error while raising Request 1:1', {
+					enqueueSnackbar(t('errorRaisingRequest'), {
 						variant: 'error',
 						autoHideDuration: 3000,
 					});
@@ -167,7 +167,7 @@ const OkrProgressChart = (props) => {
 			min: 0,
 			labels: {
 				formatter: function () {
-					return this.value + `${this.value ? '%' : ''}`;
+					return this.value + `${this.value ? `${t('percentage')}` : ''}`;
 				},
 			},
 			// gridLineColor: "#CB00FF", // #e6e6e6 // High -- #BF3002
@@ -284,7 +284,7 @@ const OkrProgressChart = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='oneToOne'
-					message={'Are you sure you want to send a request for setting up a 1:1?'}
+					message={t('requestOnToOneMsg')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

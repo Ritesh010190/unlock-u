@@ -256,7 +256,7 @@ const WeeklyKRGrowthChart = (props) => {
 			max: 120,
 			labels: {
 				formatter: function () {
-					return this.value + `${this.value ? '%' : ''}`;
+					return this.value + `${this.value ? `${t('percentage')}` : ''}`;
 				},
 			},
 			lineWidth: 1,

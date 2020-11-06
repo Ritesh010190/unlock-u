@@ -3,6 +3,7 @@ import { CssBaseline } from '@material-ui/core';
 import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import { getFullName } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 const FeedbackChart = (props) => {
 	const { chartData } = props;
@@ -34,6 +35,7 @@ const FeedbackChart = (props) => {
 	const oneOnOneRequested = chartDetails ? chartDetails.map((item) => item.oneOnOneRequested) : [];
 	const requested = chartDetails ? chartDetails.map((item) => item.requested) : [];
 	const shared = chartDetails ? chartDetails.map((item) => item.shared) : [];
+	const { t } = useTranslation();
 	const columnWithGroupedChartData = {
 		chart: {
 			type: 'column',
@@ -51,14 +53,14 @@ const FeedbackChart = (props) => {
 			allowDecimals: false,
 			min: 0,
 			title: {
-				text: 'Number of Feedback',
+				text: `${t('numberofFeedback')}`,
 			},
 			lineWidth: 1,
 		},
 		tooltip: {
 			formatter: function () {
 				return (
-					'<b>' + this.x + '</b><br/>' + this.series.name + ': ' + this.y + '<br/>' + 'Total: ' + this.point.stackTotal
+					'<b>' + this.x + '</b><br/>' + this.series.name + ': ' + this.y + '<br/>' + `${t('total')}  `+ this.point.stackTotal
 				);
 			},
 		},

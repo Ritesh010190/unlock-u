@@ -73,12 +73,12 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', {
+			enqueueSnackbar(t('commentAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', {
+			enqueueSnackbar(t('errorAddingComment'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -87,12 +87,12 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
-			enqueueSnackbar('Goal added successfully', {
+			enqueueSnackbar(t('goalAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (addGoalsStatus === 'error') {
-			enqueueSnackbar('Error while adding Goal', {
+			enqueueSnackbar(t('goalAddedFail'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -534,7 +534,7 @@ export default function MyGoal(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Objectives ` : ''}
+							{currentUser ? t('watchingObjective', {"name": `${currentUser.firstName} ${currentUser.lastName}`}) : ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
