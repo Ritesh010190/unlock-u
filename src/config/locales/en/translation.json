@@ -263,5 +263,9 @@
   "forbiddenPrimaryMsg": "we have a problem!",
   "forbiddenSecondaryMsg": "Oops! It seems the page you are looking for has either been deleted or temporarily unavailable.",
 
-  "globalSearchNoRecord": "No record found"
+  "globalSearchNoRecord": "No record found",
+  "noRecord": "No record found",
+  "keyResults": "Keys Result(s)",
+  "noOkr": "Nothing to see! Now why don't you spend this time to progress your KRs?",
+  "allDone": "All done here"
 }
