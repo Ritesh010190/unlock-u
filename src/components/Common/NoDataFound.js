@@ -3,8 +3,10 @@ import { List, ListItem, Typography, Button, Avatar } from '@material-ui/core';
 import { AvatarGroup } from '@material-ui/lab';
 import { Skeleton } from '@material-ui/lab';
 import noFound from '../../images/no-found.svg';
+import { useTranslation } from 'react-i18next';
 
 export default function NoDataFound(props) {
+	const { t } = useTranslation();
 	return (
 		<Fragment>
 			{props.loader ? (
@@ -71,9 +73,9 @@ export default function NoDataFound(props) {
 					<Typography variant='h1' component='h2'>
 						{'OOPS!'}
 					</Typography>
-					<Typography variant='h3'>{'All done here'}</Typography>
-					<Typography>Nothing to see! Now why don't you spend this time to progress your KRs?</Typography>
-					<img alt={'No Record Found'} src={noFound} />
+					<Typography variant='h3'>{t('allDone')}</Typography>
+					<Typography>{t('noOkr')}</Typography>
+					<img alt={t('noRecord')} src={noFound} />
 				</div>
 			)}
 		</Fragment>
