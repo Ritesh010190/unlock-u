@@ -38,7 +38,7 @@ const ContributorsList = (props) => {
 
 	return (
 		<Popper
-			className=''
+			className='contributor-details'
 			open={open}
 			anchorOrigin={{
 				vertical: 'bottom',
@@ -52,7 +52,7 @@ const ContributorsList = (props) => {
 				<Grow {...TransitionProps}>
 					<ClickAwayListener onClickAway={handleClose}>
 						<MenuList 
-							className='contributor-details'
+							className=''
 							autoFocusItem={open}
                     		onKeyDown={handleListKeyDown}
 						>
