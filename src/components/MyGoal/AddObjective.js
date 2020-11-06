@@ -91,14 +91,14 @@ export const AddObjective = (props) => {
 
 	useEffect(() => {
 		if (editGoalsStatus === 'success') {
-			enqueueSnackbar('Goal updated successfully', { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar(t('goalUpdatedSuccess'), { variant: 'success', autoHideDuration: 5000 });
 			props.updateStatus();
 			props.handleDrawerClose('', editGoalsStatus);
 			setLoader(false);
 			resetData();
 		} else if (editGoalsStatus === 'error') {
 			setLoader(false);
-			enqueueSnackbar('Error while updating Goal', { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar(t('errorOnGoalUpdate'), { variant: 'error', autoHideDuration: 5000 });
 			props.updateStatus();
 		}
 	}, [editGoalsStatus]);
@@ -260,10 +260,10 @@ export const AddObjective = (props) => {
 			const data = `goalType=2&goalId=${item.goalKeyId}&employeeId=${goal.employeeId}`;
 			const resp = await props.deleteObjective(data);
 			if (resp.status !== 200) {
-				enqueueSnackbar('Error while removing Key Result', { variant: 'error', autoHideDuration: 3000 });
+				enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
 			} else {
 				updateKeyDetail('', '', 'goalKeyId', item, type);
-				enqueueSnackbar('Key Result removed successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}
 		}
 	};
