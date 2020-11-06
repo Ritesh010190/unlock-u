@@ -231,7 +231,7 @@
 .my-goal-actions {
   max-width: 350px;
   width: 100%;
-  z-index: 9;
+  z-index: 999;
   .MuiPaper-root {
     margin-top: 0.5em;
     @include border-radius(6px);
