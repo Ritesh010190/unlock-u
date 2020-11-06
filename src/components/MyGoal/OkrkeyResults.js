@@ -40,6 +40,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 		callUpdateKeyDetail(item, type) {
 			updateKeyResult(item, type);
 		},
+		validations() {
+			checkValidations();
+		},
 	}));
 
 	const updateKeyResult = async (key, type) => {
@@ -179,7 +182,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 	};
 
 	/** remove contributor function */
-	const removeUser = async ({ employeeId }) => {
+	const removeKrUser = async ({ employeeId }) => {
 		const user = keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = keyDetail.selectedUser
 			.filter((item) => item.employeeId !== employeeId)
@@ -188,11 +191,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
 
 		if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
-			if (keyDetail.isEdit) {
-				props.updateKeyDetail([...userIds], 'contributors', keyDetail.keyToRemove, keyDetail, 1, true);
-			} else {
-				props.updateKeyDetail([...userIds], 'contributors', employeeId);
-			}
+			props.updateKeyDetail([...userIds], 'contributors', keyDetail.keyToRemove, keyDetail, 1, true, employeeId);
 		}
 
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}&status=0`;
@@ -250,7 +249,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				keyDetail={keyDetail}
 				handleDateChange={handleDateChange}
 				onSelectedUser={onSelectedUser}
-				removeUser={removeUser}
+				removeKrUser={removeKrUser}
 				errorObj={errorObj}
 				handleKeyChange={handleKeyChange}
 				addKeysForm={addKeysForm}

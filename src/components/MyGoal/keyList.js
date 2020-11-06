@@ -10,6 +10,7 @@ import {
 	Typography,
 	FormControl,
 	TextField,
+	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { AddIconSvg, EditIcon, DeleteIcon } from '../../config/svg/CommonSvg';
@@ -28,6 +29,7 @@ export default function KeyList(props) {
 		handleDateChange,
 		onSelectedUser,
 		removeUser,
+		removeKrUser,
 		errorObj,
 		handleKeyChange,
 		updateKeyResult,
@@ -40,9 +42,9 @@ export default function KeyList(props) {
 		setChecked((prev) => !prev);
 	};
 
-	const addKeysForm = () => {
+	const addKeysForm = (key) => {
 		setChecked(true);
-		props.addKeysForm();
+		props.addKeysForm(key);
 	};
 
 	/** get update key detail */
@@ -61,7 +63,11 @@ export default function KeyList(props) {
 			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 			{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
 				<div className='keys-action'>
-					<Button disabled={item.highlight} className='delete-btn' onClick={() => getKeyUpdateDetail(item, 2)}>
+					<Button
+						disabled={item.highlight || (addKey.type === 'editOkr' && goal.myGoalsDetails.length === 1)}
+						className='delete-btn'
+						onClick={() => getKeyUpdateDetail(item, 2)}
+					>
 						<DeleteIcon />
 					</Button>
 					<Button disabled={item.highlight} className='edit-btn' onClick={() => getKeyUpdateDetail(item, 1)}>
@@ -78,7 +84,16 @@ export default function KeyList(props) {
 			<Fragment>
 				{!goal.isPrivate && (
 					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
+						{type === 'okr' ? (
+							<AssignContributor {...props} goal={keyDetail} onSelectedUser={onSelectedUser} removeUser={removeUser} />
+						) : (
+							<AssignContributor
+								{...props}
+								goal={keyDetail}
+								onSelectedUser={onSelectedUser}
+								removeUser={removeKrUser}
+							/>
+						)}
 					</FormControl>
 				)}
 				<div className='due-date calender-date'>
