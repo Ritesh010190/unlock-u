@@ -52,7 +52,7 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 							<Typography className='okr-date'>{getMonthDate(objectiveDetails.endDate)}</Typography>
 						)}
 						<Typography className='okr-cycle' variant='body2'>
-							{objectiveDetails.dueCycle ? `Cycle: ${objectiveDetails.dueCycle}` : ''}
+							{objectiveDetails.dueCycle ? `${t('cycle')}: ${objectiveDetails.dueCycle}` : ''}
 						</Typography>
 					</ListItem>
 					<ListItem className='okr-col4'>
@@ -68,7 +68,7 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 							)}
 							{objectiveDetails.updatedOn && (
 								<Typography variant='body2' className='okr-update'>
-									{objectiveDetails.updatedOn ? `Updated on ${getMonthDate(objectiveDetails.updatedOn)}` : ''}
+									{objectiveDetails.updatedOn ? `${t('updatedOn')} ${getMonthDate(objectiveDetails.updatedOn)}` : ''}
 								</Typography>
 							)}
 						</Box>

@@ -66,7 +66,7 @@ const WeeklyKRChart = (props) => {
 		xAxis: {
 			crosshair: false,
 			title: {
-				text: 'Top 6 KR with most updates in a week',
+				text: `${t('mosttop6KR')}`,
 			},
 			visible: false,
 		},

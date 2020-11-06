@@ -293,5 +293,11 @@
   "ViewProfile":"View Profile",
   "krScore":"KR score",
   "singleKR":"Single KR",
-  "multipleKRs":"Multiple KRs"
+  "multipleKRs":"Multiple KRs",
+  "cycle":"Cycle",
+  "updatedOn":"Updated on",
+  "topKRWeek":"Top {{krweek}} Key Results",
+  "numberofFeedback":"Number of Feedback",
+  "total":"Total:",
+  "objective":"objective"
 }
