@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import '../../../styles/login.scss';
-import './style.scss';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
@@ -10,6 +8,8 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../services/Stor
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
+import '../../../styles/login.scss';
+import './style.scss';
 
 export default function Login(props) {
 	const { t } = props;
@@ -146,7 +146,7 @@ export default function Login(props) {
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
-						<Typography variant='h5'>Welcome</Typography>
+						<Typography variant='h5'>{t('welcome')}</Typography>
 						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
 							<FormControl>
@@ -186,19 +186,19 @@ export default function Login(props) {
 								/>
 								{isFormSubmit && !formData.password && <FormHelperText>{`Password is required`}</FormHelperText>}
 								{isFormSubmit && formData.password && !formData.isPasswordValid && (
-									<FormHelperText>{`Password is not valid`}</FormHelperText>
+									<FormHelperText>{t('passwordInvalid')}</FormHelperText>
 								)}
 							</FormControl>
 							<div className='forget-pass'>
-								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
+								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>{t('forgotPassword')}</Link>
 							</div>
 							<Button type='submit' className='btn1 login-btn'>
-								Log In
+								{t('logIn')}
 							</Button>
 						</form>
 						<div className='footer-content'>
-							&copy; {currentYear} Infopro Learning, Inc. All rights reserved.
-							<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> Privacy Policy</Link>
+							&copy; {currentYear} {t('infoproRights')}
+							<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> {t('privacyPolicy')}</Link>
 						</div>
 					</div>
 				</div>

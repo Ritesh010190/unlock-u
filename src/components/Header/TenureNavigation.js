@@ -1,5 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
+import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
 	MobileStepper,
 	Typography,
@@ -14,7 +16,6 @@ import {
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { MY_GOAL, HOME } from '../../config/app-url';
-import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
@@ -66,6 +67,7 @@ const TenureStepper = (props) => {
 
 export default function TenureNavigation(props) {
 	const { getCycleDetails, getOrganizationObjective } = props;
+	const { t } = useTranslation();
 
 	const history = useHistory();
 	const [organizationCycle, setOrganizationCycle] = useState([]);
@@ -83,7 +85,7 @@ export default function TenureNavigation(props) {
 		if (getLocalStorageItem('LoginAs') === 'user') {
 			setModalProps({
 				open: true,
-				message: `Your organization cycle duration hasn't started.`,
+				message: t('notStardedCycle'),
 			});
 		}
 	};

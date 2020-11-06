@@ -277,7 +277,7 @@ export function OkrKeyResult(props) {
 	return (
 		<View style={styles.list_bottom}>
 			{props.data &&
-				props.data.map((a, idx) => {
+				props.data.map((a) => {
 					return (
 						<View style={styles.list_content} key={createUUID()}>
 							<Text style={styles.key_title}>{a.keyDesc}</Text>

@@ -3,10 +3,11 @@ import { Typography, Button, ListItem, Tooltip, Box } from '@material-ui/core';
 import { Styles, MaxLength } from '../../config/constant';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DragIndicator } from '../../config/svg/CommonSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function GoalList(props) {
 	const { okr, handleChange } = props;
-
+	const { t } = useTranslation();
 	return (
 		<ListItem className='okr-col1 okr-drag-info'>
 			<div className='okr-objective'>
@@ -22,7 +23,7 @@ export default function GoalList(props) {
 			</div>
 			<div className='okr-keys rightarrow'>
 				<Button variant='contained' className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}>
-					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
+					{`${okr.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
 				</Button>
 			</div>
 		</ListItem>

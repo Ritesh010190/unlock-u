@@ -207,7 +207,7 @@ export const ImportObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Import a Goal From Previous Cycle'}</Typography>
+						<Typography variant='h4'>{t('importGoalLabel')}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -217,9 +217,9 @@ export const ImportObjective = (props) => {
 								id: 'category-name',
 							}}
 						>
-							<MenuItem value={'importObjective'}>{'Import a Goal From previous Cycle'}</MenuItem>
-							<MenuItem value={'alignObjective'}>{"Contribute To A Colleague's Goal"}</MenuItem>
-							<MenuItem value={'createObjective'}>{'Create A New Goal'}</MenuItem>
+							<MenuItem value={'importObjective'}>{t('importGoalLabel')}</MenuItem>
+							<MenuItem value={'alignObjective'}>{t('contributeToColleague')}</MenuItem>
+							<MenuItem value={'createObjective'}>{t('createGoalLabel')}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
@@ -282,7 +282,7 @@ export const ImportObjective = (props) => {
 																					className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}
 																					onClick={(e) => handleChange(e, okr)}
 																				>
-																					{`${okr.myGoalsDetails.length} Keys Result(s)`} <RightArrowIcon />
+																					{`${okr.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
 																				</Button>
 																				<Typography variant='body2'>
 																					{getMonthDate(okr.dueDate)}, Session: {okr.dueCycle}
@@ -311,7 +311,7 @@ export const ImportObjective = (props) => {
 																	<List key={`previous${kr.goalKeyId}`}>
 																		<ListItem className='import-okr-col1'>
 																			<Tooltip
-																				title={kr.isKeyDisabled ? 'You have already imported this Key Result' : ''}
+																				title={kr.isKeyDisabled ? t('alreadyImported') : ''}
 																				placement='bottom-start'
 																			>
 																				<FormControlLabel
@@ -363,9 +363,9 @@ export const ImportObjective = (props) => {
 												<Typography variant='h1' component='h2'>
 													{'OOPS!'}
 												</Typography>
-												<Typography variant='h3'>{'No record found'}</Typography>
-												<Typography>It seems you need to harum quidem rerum facils</Typography>
-												<img alt={'No Record Found'} src={noFound} />
+												<Typography variant='h3'>{t('noRecord')}</Typography>
+												<Typography>{t('noRecordImport')}</Typography>
+												<img alt={t('noRecord')} src={noFound} />
 											</div>
 										</Fragment>
 									) : (
@@ -380,7 +380,7 @@ export const ImportObjective = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={addGoalsStatus === 'pending' || !goalList.find((item) => item.checked)}
@@ -388,7 +388,7 @@ export const ImportObjective = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 									)}
