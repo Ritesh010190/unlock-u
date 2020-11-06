@@ -45,7 +45,7 @@ export default function OrgHeader(props) {
 					{/* <Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button> */}
-					<Button className='add-btn' color='primary' onClick={() => props.openDrawer('addOrg', 'Create Organization')}>
+					<Button className='add-btn' color='primary' onClick={() => props.openDrawer('addOrg', t('createOrganization'))}>
 						<AddIconSvg />
 					</Button>
 					<div className='fit-screen-action'>

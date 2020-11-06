@@ -252,7 +252,7 @@ const GlobalSearch = (props) => {
 					onChange={_handleOnChange}
 					onSearch={_handleSearch}
 					onInputChange={_handleInputChange}
-					placeholder={placeHolderText ? placeHolderText : 'Search People'}
+					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
