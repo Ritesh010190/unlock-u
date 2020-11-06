@@ -20,7 +20,7 @@ import { getQuarterStartEnd } from '../../../config/utils';
 
 export default function CustomDomain(props) {
 	let { currentYear } = getQuarterStartEnd();
-	const [formData, setFormData] = React.useState({
+	const [formData, setFormData] = useState({
 		url: '',
 		password: '',
 		username: '',

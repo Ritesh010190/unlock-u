@@ -21,7 +21,6 @@ import { ChangeRole } from './ChangeRole';
 import { ChangeOrganization } from './ChangeOrganization';
 import { ChangeReportingTo } from './ChangeReportingTo';
 import { BulkUserUpload } from './BulkUserUpload';
-import { JsonToExcel } from 'react-json-excel';
 import AlertDialog from '../../Common/Dialog';
 import { UnLockIconUser } from '../../../config/svg/Action';
 import { AddIconSvg, SearchIcon, EditIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
@@ -91,24 +90,24 @@ export default function MyUserHead(props) {
 	};
 
 	/*============ Download User List ================*/
-	const className = 'download-btn',
-		filename = 'UserList',
-		fields = {
-			firstName: 'First Name',
-			lastName: 'Last Name',
-			emailId: 'Email Id',
-			roleName: 'Role Name',
-			organisationName: 'Organisation Name',
-			employeeCode: 'Employee Code',
-			designation: 'Designation',
-			reportingToFirstName: 'Reporting To FirstName',
-			reportingToLastName: 'Reporting To LastName',
-			reportingToDesignation: 'Reporting To Designation',
-		},
-		style = {
-			padding: '5px',
-		},
-		text = '';
+	// const className = 'download-btn',
+	// 	filename = 'UserList',
+	// 	fields = {
+	// 		firstName: 'First Name',
+	// 		lastName: 'Last Name',
+	// 		emailId: 'Email Id',
+	// 		roleName: 'Role Name',
+	// 		organisationName: 'Organisation Name',
+	// 		employeeCode: 'Employee Code',
+	// 		designation: 'Designation',
+	// 		reportingToFirstName: 'Reporting To FirstName',
+	// 		reportingToLastName: 'Reporting To LastName',
+	// 		reportingToDesignation: 'Reporting To Designation',
+	// 	},
+	// 	style = {
+	// 		padding: '5px',
+	// 	},
+	// 	text = '';
 	/*============ Download User List End ============*/
 
 	/*==== Delete User Popup ======*/
@@ -179,7 +178,10 @@ export default function MyUserHead(props) {
 										<UnLockIconUser />
 									</Button>
 								) : (
-									<Tooltip title={(doNotUnlock && checkedUser.length > 0) ? `User is already unlocked` : `No user selected`} arrow>
+									<Tooltip
+										title={doNotUnlock && checkedUser.length > 0 ? `User is already unlocked` : `No user selected`}
+										arrow
+									>
 										<Button className='user-lock-btn disabled'>
 											<UnLockIconUser />
 										</Button>
@@ -264,7 +266,7 @@ export default function MyUserHead(props) {
 					)}
 				</div>
 			</div>
-			
+
 			{drawer.createUser && (
 				<AddUser
 					fetchUsers={props.fetchUsers}

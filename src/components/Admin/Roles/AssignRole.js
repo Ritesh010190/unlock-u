@@ -105,7 +105,7 @@ export const AssignRole = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.assignUsers.length == 0) {
+		if (formData.assignUsers.length === 0) {
 			return false;
 		}
 		return true;

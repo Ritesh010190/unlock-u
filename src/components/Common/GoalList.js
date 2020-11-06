@@ -1,11 +1,10 @@
 import React from 'react';
 import { Typography, Button, ListItem, Tooltip, Box } from '@material-ui/core';
-import { Styles, MaxLength } from '../../config/constant';
+import { Styles } from '../../config/constant';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { DragIndicator } from '../../config/svg/CommonSvg';
 
 export default function GoalList(props) {
-	const { okr, handleChange } = props;
+	const { okr } = props;
 
 	return (
 		<ListItem className='okr-col1 okr-drag-info'>

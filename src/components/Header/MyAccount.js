@@ -15,7 +15,7 @@ import {
 import Profile from '../Profile';
 import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getUserName, isPermission, isModulePermission } from '../../config/utils';
+import { getUserName, isModulePermission } from '../../config/utils';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 
 export default function MyAccount(props) {

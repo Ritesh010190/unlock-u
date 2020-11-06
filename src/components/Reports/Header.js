@@ -1,5 +1,5 @@
-import React, { Fragment, useRef } from 'react';
-import { Link, Typography, Button } from '@material-ui/core';
+import React from 'react';
+import { Typography, Button } from '@material-ui/core';
 import { RefreshIcon } from '../../config/svg/CommonSvg';
 
 const Header = (props) => {
@@ -11,7 +11,9 @@ const Header = (props) => {
 				</div>
 			</div>
 			<div className='global-head-action'>
-				<Button className="download-btn" onClick={props.callApis}><RefreshIcon /></Button>
+				<Button className='download-btn' onClick={props.callApis}>
+					<RefreshIcon />
+				</Button>
 				{/* <Button className='download-btn'>
 					<DownloadIcon />
 				</Button> */}

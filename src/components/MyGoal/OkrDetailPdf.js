@@ -1,8 +1,6 @@
 import React, { Fragment } from 'react';
 import { Page, Text, View, Image, Document, StyleSheet } from '@react-pdf/renderer';
-//import moment from "moment";
 import OKR_LOGO from '../../images/Unlock-OKR-Logo.png';
-import USER_IMAGE from '../../images/pdf-user.png';
 import { getQuarterStartEnd, createUUID } from '../../config/utils';
 
 const styles = StyleSheet.create({

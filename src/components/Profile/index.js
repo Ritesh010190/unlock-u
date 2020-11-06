@@ -3,7 +3,6 @@ import { IconButton, Drawer, Tab, Tabs } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import ChangePassword from './ChangePassword';
 import UpdateProfile from './UpdateProfile';
-import { PROFILE_TABS_LABELS } from '../../config/constant';
 import '../../styles/profile.scss';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';

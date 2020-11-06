@@ -1,13 +1,12 @@
 import React, { Fragment, useState } from 'react';
 import { Button, Typography, InputBase } from '@material-ui/core';
-import { JsonToExcel } from 'react-json-excel';
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
 import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 
 export default function MyRoleHead(props) {
-	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;
+	const { openDrawer, handleDrawerClose, drawer, handleSearch } = props;
 
 	const [searchValue, setSearchValue] = useState('');
 	const handleChange = (e) => {
@@ -20,18 +19,18 @@ export default function MyRoleHead(props) {
 		}
 	};
 	/*============ Download User List ================*/
-	const className = 'download-btn',
-		filename = 'RoleList',
-		fields = {
-			roleName: 'Role Name',
-			roleDescription: 'Role Description',
-			status: 'Status',
-			totalAssignedUsers: 'Total Assigned Users',
-		},
-		style = {
-			padding: '5px',
-		},
-		text = '';
+	// const className = 'download-btn',
+	// 	filename = 'RoleList',
+	// 	fields = {
+	// 		roleName: 'Role Name',
+	// 		roleDescription: 'Role Description',
+	// 		status: 'Status',
+	// 		totalAssignedUsers: 'Total Assigned Users',
+	// 	},
+	// 	style = {
+	// 		padding: '5px',
+	// 	},
+	// 	text = '';
 	/*============ Download User List End ============*/
 	return (
 		<Fragment>

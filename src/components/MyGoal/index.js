@@ -51,7 +51,7 @@ export default function MyGoal(props) {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
-	const [previousClicked, setPreviousClicked] = useState(0);
+	// const [previousClicked, setPreviousClicked] = useState(0);
 
 	useEffect(() => {
 		return () => {
@@ -322,10 +322,10 @@ export default function MyGoal(props) {
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
 						enqueueSnackbar(response.data.messageList.unlockStatus, {
-                            variant: 'success',
-                            autoHideDuration: 5000,
-                        });
-                    } else {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
 						enqueueSnackbar(`Problem while raising Unlock request`, {
 							variant: 'error',
 							autoHideDuration: 5000,
@@ -513,10 +513,10 @@ export default function MyGoal(props) {
 		const { id } = item;
 		const originList = [...dashboardDetails.myGoalOkrResponses];
 		if (!id) {
-			setPreviousClicked(0);
+			// setPreviousClicked(0);
 			setMyGoalList(originList);
 		} else {
-			setPreviousClicked(id);
+			// setPreviousClicked(id);
 			setMyGoalList(originList.filter((list) => list.progress === id));
 		}
 	};

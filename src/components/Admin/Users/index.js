@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment, useState, useEffect, useRef } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Typography,
 	List,
@@ -92,6 +92,7 @@ export default function Users(props) {
 
 	const closePopup = () => {
 		setAnchorEl(null);
+		console.log(anchorEl);
 	};
 
 	const handleDrawerClose = (e, status, type = 0) => {
