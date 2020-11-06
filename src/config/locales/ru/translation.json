@@ -219,6 +219,9 @@
   "statusLabel": "Статус",
   "activeLabel": "Активный",
   "inactiveLabel": "Не активный",
+  "createOrganization": "Создать организацию",
+  "searchPeople": "Поиск пользователей",
+  "chooseFiles": "Выберете файлы",
 
   "successfullyUpdatedPassword": "Пароль успешно обновлен",
   "createRoleLabel": "Создать роль",

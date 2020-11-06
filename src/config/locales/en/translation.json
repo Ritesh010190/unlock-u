@@ -107,6 +107,9 @@
   "statusLabel": "Status",
   "activeLabel": "Active",
   "inactiveLabel": "Inactive",
+  "createOrganization": "Create Organization",
+  "searchPeople": "Search People",
+  "chooseFiles": "Choose Files",
 
   "requestAccount": "Don't have an account? Request an UnlockOKR ID",
   "notificationDeleteMessage": "Are you sure, you want to delete this notification?",

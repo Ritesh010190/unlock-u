@@ -325,7 +325,7 @@ export default function CreateOrganization(props) {
 										<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
 											<FormLabel>{t('uploadLogoLabel')}</FormLabel>
 											<div className='upload-logo'>
-												<button className='file-btn'>Choose Files</button>
+												<button className='file-btn'>{t('chooseFiles')}</button>
 												<input type='file' onChange={handleFileChange} />
 												{orgData.imagePath ? (
 													<List className='file-path-wrapper'>
