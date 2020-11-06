@@ -12,6 +12,7 @@ import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
 import { TipsIcon } from '../../config/svg/CommonSvg';
 import OKRChart from './OKRChart';
 import '../../styles/reports.scss';
+import { useTranslation } from 'react-i18next';
 
 const useStyle = makeStyles((theme) => ({
 	fullScreen: {
@@ -127,7 +128,8 @@ const Reports = (props) => {
 		setChartIndex(0);
 		setWeeklyKrKey(-1);
 	};
-
+	const { t } = useTranslation();
+	const krweek = `${KRWeek}`;
 	return (
 		<Fragment>
 			<Box>
@@ -139,8 +141,8 @@ const Reports = (props) => {
 						<Box display='flex'>
 							<Box className='graph-full-container'>
 								<Box className='graph-title' display='flex'>
-									<Typography variant='h4'>OKRs to Focus</Typography>
-									<Tooltip title={'A 360 degree hawk eye view of your personal and contributor\'s OKRs spread across the level of business criticality'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+					                <Typography variant='h4'>{t('okrstoFocus')}</Typography>
+									<Tooltip title={t('okrstoFocusTooltip')}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
 								</Box>
 								<OKRChart ref={chartOneRef} okrDetail={okrDetail} getUserDetails={getUserDetails} {...props} />
 							</Box>
@@ -157,8 +159,8 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>Team Performance</Typography>
-								<Tooltip title={'A distribution of your contributor\'s progression score with respect to the organizational minimum OKR cut off & the current running OKR average'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+						        <Typography variant='h4'>{t('teamPerformance')}</Typography>
+								<Tooltip title={t('teamPerformanceTooltip')}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -185,9 +187,9 @@ const Reports = (props) => {
 									/>
 								</Box>
 								<Box className='min-threshold-content' display='flex' justifyContent='center'>
-									<Typography variant='body2'>Minimum Organizational Threshold</Typography>
+									<Typography variant='body2'>{t('organizationalThreshold')}</Typography>
 									<Typography variant='body2' className='avg-org-txt' style={{ color: '#BF3002 ' }}>
-										Average Organizational Score
+										{t('organizationalScore')}
 									</Typography>
 								</Box>
 							</Box>
@@ -202,8 +204,8 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-								<Typography variant='h4'>KRs With Most Activity This Week</Typography>
-								<Tooltip title={'A summary of the updates made on the KRs by you and your contributors of the goals in the decreasing order'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+						        <Typography variant='h4'>{t('mostActivityKrs')}</Typography>
+								<Tooltip title={t('mostActivityKrsTooltip')}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -230,7 +232,7 @@ const Reports = (props) => {
 									/>
 									<Box display='flex' justifyContent='center'>
 										<Typography variant='body2' style={{ color: '#292929' }}>
-											Top 6 KR with most updates in a week
+											{t('mosttop6KR')}
 										</Typography>
 									</Box>
 								</Box>
@@ -249,8 +251,8 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
 								<Box display='flex' alignItems='center'>
-								<Typography variant='h4'>KR Weekly Progression</Typography>
-								<Tooltip title={'A fortnightly distribution of your KR progress during the course of the quarter defining your progress rate throughout the goal life cycle'}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+						        <Typography variant='h4'>{t('weeklyProgressionKR')}</Typography>
+								<Tooltip title={t('weeklyProgressKRTooltip')}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
 								</Box>
 								<Button
 									aria-controls='simple-menu'
@@ -258,7 +260,7 @@ const Reports = (props) => {
 									onClick={handleClick}
 									style={{ backgroundColor: '#fff' }}
 								>
-									{showAllKR ? 'All Key Results' : `Top ${KRWeek} Key Results`}
+									{showAllKR ? t('allKeyResults') : t('topKRWeek', { krweek: krweek })}
 									<ExpandMoreOutlinedIcon />
 								</Button>
 								<Menu
@@ -268,15 +270,15 @@ const Reports = (props) => {
 									open={Boolean(anchorEl)}
 									onClose={(e) => handleClose(e, '')}
 								>
-									<MenuItem onClick={(e) => handleClose(e, 3)}>Top 3 Key Results</MenuItem>
-									<MenuItem onClick={(e) => handleClose(e, 6)}>Top 6 Key Results</MenuItem>
-									<MenuItem onClick={(e) => handleClose(e, 10)}>Top 10 Key Results</MenuItem>
+									<MenuItem onClick={(e) => handleClose(e, 3)}>{t('top3KeyResults')}</MenuItem>
+									<MenuItem onClick={(e) => handleClose(e, 6)}>{t('top6KeyResults')}</MenuItem>
+									<MenuItem onClick={(e) => handleClose(e, 10)}>{t('top10KeyResults')}</MenuItem>
 									<MenuItem
 										onClick={(e) => {
 											handleClose(e, getAllKRCount(chartData), true);
 										}}
 									>
-										All Key Results
+										{t('allKeyResults')}
 									</MenuItem>
 								</Menu>
 							</Box>

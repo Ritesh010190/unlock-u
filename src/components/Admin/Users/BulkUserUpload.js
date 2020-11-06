@@ -8,9 +8,11 @@ import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 import '../../../styles/users.scss';
 import { AddIconFilled, DeleteIconWhite } from '../../../config/svg/Action';
+import { useTranslation } from 'react-i18next';
 
 export const BulkUserUpload = (props) => {
 	const { uploadUser, handleDrawerClose, openDrawer, open } = props;
+	const { t } = useTranslation();
 	const preventDefault = (event) => event.preventDefault();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
@@ -47,9 +49,9 @@ export const BulkUserUpload = (props) => {
 		const fileType = file.type;
 		const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
 		if (size >= 1024) {
-			enqueueSnackbar(`File size should below 1MB.`, { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
 		} else if (!format.includes(fileType.toLowerCase())) {
-			enqueueSnackbar(`File type should be .xlsx or .csv`, { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar(t('fileType4BulkUpload'), { variant: 'error', autoHideDuration: 5000 });
 		} else {
 			setUploadFileData({ ...uploadFileData, filePath: file, fileName: file.name, fileUploaded: true });
 		}
@@ -89,7 +91,7 @@ export const BulkUserUpload = (props) => {
 				const fileUploadDetails = await uploadFileHandler();
 
 				if (fileUploadDetails.status === 200) {
-					enqueueSnackbar(`File uploaded successfully`, { variant: 'success', autoHideDuration: 5000 });
+					enqueueSnackbar(t('fileUploaded'), { variant: 'success', autoHideDuration: 5000 });
 					if (fileUploadDetails.entity && fileUploadDetails.entity.bulkErrors.length > 0) {
 						// do nothing
 					} else {
@@ -110,7 +112,7 @@ export const BulkUserUpload = (props) => {
 				}
 			} catch (err) {
 				setLoader(false);
-				enqueueSnackbar(`Error while uploading file `, { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(t('errorUploadingFile'), { variant: 'error', autoHideDuration: 5000 });
 			}
 		} else {
 			setLoader(false);
@@ -125,7 +127,7 @@ export const BulkUserUpload = (props) => {
 				open: true,
 				module: 'user',
 				type: 'closeDrawer',
-				message: 'You have unsaved items! Are you sure you want cancel it?',
+				message: t('unSavedItemAlert'),
 			});
 		} else {
 			handleDrawerClose('', '');
@@ -236,11 +238,11 @@ export const BulkUserUpload = (props) => {
 											open: true,
 											module: 'saveAndAdd',
 											type: 'saveAndAdd',
-											message: 'Hurray!! You are about to add Users. Clicking on yes will add it to the system.',
+											message: t('bulkUserUpload'),
 										})
 									}
 								>
-									{'Save & Add Another'}
+									{t('saveAndAddBtn')}
 								</Button>
 								<Button
 									disabled={uploadFileData.fileName ? false : true}
@@ -248,11 +250,11 @@ export const BulkUserUpload = (props) => {
 									color='primary'
 									onClick={(e) => submitRequest(e, 2)}
 								>
-									{'Save & Exit'}
+									{t('saveAndExitBtn')}
 								</Button>
 							</div>
 							<Typography className='note-content'>
-								<span className='bold'>Note:</span> Email notification will be sent to the user(s) once-created!
+								<span className='bold'>Note:</span> {t('bulkUploadEmailNotify')}
 							</Typography>
 						</div>
 					</div>

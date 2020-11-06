@@ -6,8 +6,10 @@ import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/
 import DatePicker from '../Common/DatePicker';
 import AssignContributor from './AssignContributor';
 import KeyList from './keyList';
+import { useTranslation } from 'react-i18next';
 
 const AddKeyResult = forwardRef((props, ref) => {
+	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr } = props;
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
@@ -60,7 +62,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				const data = `goalType=2&goalId=${key.goalKeyId}&employeeId=${goal.employeeId}`;
 				const resp = await props.deleteObjective(data);
 				if (resp.status !== 200) {
-					enqueueSnackbar('Error while removing Key Result', { variant: 'error', autoHideDuration: 3000 });
+					enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
 				}
 			}
 			setIsKeyResultAdded(false);
@@ -77,7 +79,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				selectedUser: [...goal.selectedUser],
 			});
 			props.updateKeyDetail('', '', keyToRemove, key, type);
-			enqueueSnackbar('Key Result removed successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 		}
 	};
 
@@ -200,9 +202,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
 				props.setCheckContributorRemove(true);
-				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('contributorDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else {
-				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+				enqueueSnackbar(t('contributorDeletedFail'), { variant: 'error', autoHideDuration: 3000 });
 			}
 		}
 	};

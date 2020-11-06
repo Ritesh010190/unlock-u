@@ -1,9 +1,11 @@
 import React from 'react';
 import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText,Popper, Grow, ClickAwayListener, MenuList} from '@material-ui/core';
 import { getUserName, createUUID } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 const ContributorsList = (props) => {
 	const { okr, contributors,anchorEl,open,setOpen,setAnchorEl} = props;
+	const { t } = useTranslation();
 	const { firstName, lastName, imagePath } = okr;
 	const handleClose = () => {
 		setOpen(false);
@@ -72,7 +74,7 @@ const ContributorsList = (props) => {
 							</div>
 							{contributors?.length > 0 && (
 								<div className='contributor-child' id='custom-scroll'>
-									<Typography variant='body2'>Contributor(s)</Typography>
+									<Typography variant='body2'>{t('contributorsLabel')}</Typography>
 									<List>{renderContributors}</List>
 								</div>
 							)}

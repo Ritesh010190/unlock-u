@@ -1,5 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
+import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
 	MobileStepper,
 	Typography,
@@ -14,7 +16,6 @@ import {
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { MY_GOAL, HOME } from '../../config/app-url';
-import { useHistory } from 'react-router-dom';
 import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
@@ -66,6 +67,7 @@ const TenureStepper = (props) => {
 
 export default function TenureNavigation(props) {
 	const { getCycleDetails, getOrganizationObjective } = props;
+	const { t } = useTranslation();
 
 	const history = useHistory();
 	const [organizationCycle, setOrganizationCycle] = useState([]);
@@ -83,7 +85,7 @@ export default function TenureNavigation(props) {
 		if (getLocalStorageItem('LoginAs') === 'user') {
 			setModalProps({
 				open: true,
-				message: `Your organization cycle duration hasn't started.`,
+				message: t('notStardedCycle'),
 			});
 		}
 	};
@@ -97,40 +99,40 @@ export default function TenureNavigation(props) {
 
 	useEffect(() => {
 		if (userDetail) {
-			if (!getLocalStorageItem('cycleDetail')) {
-				getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
-					if (resp.status === 200) {
-						try {
-							if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
-								setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
-								setOrganizationCycle(resp.data.entity);
-								setStepperDetail(resp.data.entity);
-								if (getLocalStorageItem('LoginAs') === 'user') {
-									history.push(HOME);
-								}
-								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
-									if (resp.data.entity) {
-										let isPrivate = false;
-										const privateObj = response.data.entity.objectiveDetails.find(
-											(item) => item.objectiveName === 'Private'
-										);
-										if (privateObj) {
-											isPrivate = privateObj.isActive;
-										}
-										setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
-									}
-								});
-							} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
-								showErrorPopup();
+			//if (!getLocalStorageItem('cycleDetail')) {
+			getCycleDetails(`organisationId=${userDetail.organisationId}`).then((resp) => {
+				if (resp.status === 200) {
+					try {
+						if (resp.data.entity && resp.data.entity.cycleStart === 'Active') {
+							setLocalStorageItem('cycleDetail', JSON.stringify(resp.data.entity));
+							setOrganizationCycle(resp.data.entity);
+							setStepperDetail(resp.data.entity);
+							if (getLocalStorageItem('LoginAs') === 'user') {
+								history.push(HOME);
 							}
-						} catch (err) {}
-					}
-				});
-			} else {
-				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
-				setOrganizationCycle(cycleDetails);
-				setStepperDetail(cycleDetails);
-			}
+							getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
+								if (resp.data.entity) {
+									let isPrivate = false;
+									const privateObj = response.data.entity.objectiveDetails.find(
+										(item) => item.objectiveName === 'Private'
+									);
+									if (privateObj) {
+										isPrivate = privateObj.isActive;
+									}
+									setLocalStorageItem('isPrivate', JSON.stringify(isPrivate));
+								}
+							});
+						} else if (resp.data.entity && resp.data.entity.cycleStart === 'InActive') {
+							showErrorPopup();
+						}
+					} catch (err) {}
+				}
+			});
+			// } else {
+			// 	const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
+			// 	setOrganizationCycle(cycleDetails);
+			// 	setStepperDetail(cycleDetails);
+			// }
 		}
 	}, []);
 

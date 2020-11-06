@@ -2,23 +2,24 @@ import React, { Fragment } from 'react';
 import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
 import { LockIcon } from '../../config/svg/CommonSvg';
 import { FitToScreenIcon } from '../../config/svg/ActionSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function MainHead(props) {
 	const { peopleViewResult, zoomFit } = props;
 	const { objectiveCount, isLock } = peopleViewResult || { objectiveCount: 0, isLock: true };
-
+    const { t } = useTranslation();
 	return (
 		<div className='global-header'>
 			{peopleViewResult && (
 				<Fragment>
 					<div className='global-head-info'>
 						<div className='global-head-title'>
-							<Typography variant='h2'>People</Typography>
+			                <Typography variant='h2'>{t('people')}</Typography>
 							<List>
 								<ListItem>
 									<ListItemText>
 										<Typography>
-											Objectives <span>{objectiveCount || 0} </span>
+											{t('objectives')} <span>{objectiveCount || 0} </span>
 										</Typography>
 									</ListItemText>
 								</ListItem>
@@ -37,7 +38,7 @@ export default function MainHead(props) {
 							<DownloadIcon />
 						</Button> */}
 						<div className='fit-screen-action'>
-							<Tooltip title={'Zoom to Fit'} arrow>
+							<Tooltip title={t('zoomToFit')} arrow>
 								<Button
 									className='fit-to-screen-icon'
 									onClick={() =>

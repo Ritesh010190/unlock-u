@@ -2,9 +2,11 @@ import React, { Fragment, useState } from 'react';
 import { Button, Typography, InputBase, Tooltip } from '@material-ui/core';
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function OrgHeader(props) {
 	const { filterSearchValue } = props;
+	const { t } = useTranslation();
 	const [searchValue, setSearchValue] = useState('');
 	const handleChange = (e) => {
 		filterSearchValue(e.target.value);
@@ -23,7 +25,7 @@ export default function OrgHeader(props) {
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
-							<Typography variant='h2'>Organizations</Typography>
+							<Typography variant='h2'>{t('organizationLabel')}</Typography>
 						</div>
 					</Fragment>
 				</div>
@@ -43,7 +45,7 @@ export default function OrgHeader(props) {
 					{/* <Button className='download-btn' color='primary'>
 						<DownloadIcon />
 					</Button> */}
-					<Button className='add-btn' color='primary' onClick={() => props.openDrawer('addOrg', 'Create Organization')}>
+					<Button className='add-btn' color='primary' onClick={() => props.openDrawer('addOrg', t('createOrganization'))}>
 						<AddIconSvg />
 					</Button>
 					<div className='fit-screen-action'>

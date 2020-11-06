@@ -1,6 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import '../../../styles/login.scss';
-import '../SignIn/style.scss';
+import { useTranslation } from 'react-i18next';
 import {
 	Typography,
 	FormControl,
@@ -17,6 +16,8 @@ import LoginImage from '../../../images/login-bg.svg';
 import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
+import '../../../styles/login.scss';
+import '../SignIn/style.scss';
 
 export default function CustomDomain(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -29,6 +30,8 @@ export default function CustomDomain(props) {
 		isUrlValid: false,
 		messageList: {},
 	});
+	const { t } = useTranslation();
+
 	const handleChange = (prop) => (event) => {
 		const value = event.target.value;
 		if (prop === 'url') {
@@ -74,8 +77,8 @@ export default function CustomDomain(props) {
 					<div className='inner login-screen'>
 						<div className='login-inner-wrapper custom-domain-content custom-login'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>Use Custom Domain</Typography>
-							<Typography>To go to your company's login page, enter the custom domain name.</Typography>
+							<Typography variant='h5'>{t('useCustomDomain')}</Typography>
+							<Typography>{t('companyCustomDomain')}</Typography>
 							<form className='login-inner-form domain-form ' onSubmit={submitForm}>
 								<FormControl>
 									<Input
@@ -97,7 +100,7 @@ export default function CustomDomain(props) {
 								<Typography className='info-domain'>https://domain.unlockokr.com</Typography>
 
 								<Button className='btn1 login-btn' disabled={!formData.formValid}>
-									Continue
+									{t('continue')}
 								</Button>
 								<Link to='/login'>Back</Link>
 								<div className='custom-login-form'>
@@ -143,7 +146,7 @@ export default function CustomDomain(props) {
 							</form>
 
 							<div className='footer-content'>
-								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. <Link>Privacy Policy</Link>
+								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
 							</div>
 						</div>
 					</div>

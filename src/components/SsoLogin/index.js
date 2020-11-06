@@ -2,8 +2,10 @@ import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
 import { setLocalStorageItem } from '../../services/StorageService';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { useTranslation } from 'react-i18next';
 
 export default function SsoLogin(props) {
+	const { t } = useTranslation();
 	let history = useHistory();
 	useEffect(() => {
 		localStorage.clear();
@@ -58,5 +60,5 @@ export default function SsoLogin(props) {
 		}
 	};
 
-	return <Fragment>The OKR platform has a new look now! You will be redirected now to experience Unlock OKR!</Fragment>;
+	return <Fragment>{t('ssoLoginRedirectingMsg')}</Fragment>;
 }

@@ -79,7 +79,7 @@ export default function Notification(props) {
 
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
-			enqueueSnackbar(`Notification Deleted Successfully`, { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
 			resetNotification();
 		}
 	}, [deleteNotificationSuccess]);
@@ -136,7 +136,7 @@ export default function Notification(props) {
 	const getUnreadCount = (count) => {
 		if (props.listNotificationResult) {
 			const unreadCount = props?.listNotificationResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
-			return `You have ${unreadCount} unread messages`;
+			return t('unreadMessages', { unreadCount: unreadCount });
 		}
 
 		return '';
@@ -303,7 +303,7 @@ export default function Notification(props) {
 								) : (
 									<ListItem className='no-notification'>
 										<ListItemText>
-											<Typography component='p'>{'No New Notification'}</Typography>
+											<Typography component='p'>{t('noNotification')}</Typography>
 										</ListItemText>
 									</ListItem>
 								)}
@@ -326,7 +326,7 @@ export default function Notification(props) {
 								) : (
 									<ListItem className='no-notification'>
 										<ListItemText>
-											<Typography component='p'>{'No New Alerts'}</Typography>
+											<Typography component='p'>{t('noAlerts')}</Typography>
 										</ListItemText>
 									</ListItem>
 								)}

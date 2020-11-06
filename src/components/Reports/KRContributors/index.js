@@ -18,6 +18,7 @@ import { USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 import './styles.scss';
+import { useTranslation } from 'react-i18next';
 
 const KRContributors = (props) => {
 	const {
@@ -51,7 +52,7 @@ const KRContributors = (props) => {
 		history.push(USER_VIEW);
 		props.updateRoute(USER_VIEW);
 	};
-
+	const { t } = useTranslation();
 	return (
 		<Fragment>
 			<Popover
@@ -86,7 +87,7 @@ const KRContributors = (props) => {
 									</div>
 								)}
 							</div>
-							<Typography variant='subtitle2'>{`${selectedObjective + 1}/${objectivesCount} objective`}</Typography>
+							<Typography variant='subtitle2'>{`${selectedObjective + 1}/${objectivesCount} ${t('objective')}`}</Typography>
 							<div className='contributor-pagination-arrow-wrapper'>
 								{selectedObjective < objectivesCount - 1 && (
 									<div
@@ -138,7 +139,7 @@ const KRContributors = (props) => {
 											)
 										}
 									/>
-									<ListItemSecondaryAction>{isWeekly ? `${item.score}%` : item.krUpdates}</ListItemSecondaryAction>
+									<ListItemSecondaryAction>{isWeekly ? `${item.score}${t('percentage')}` : item.krUpdates}</ListItemSecondaryAction>
 								</ListItem>
 							))}
 						</List>

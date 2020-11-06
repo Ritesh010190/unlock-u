@@ -2,27 +2,29 @@ import React, { Fragment } from 'react';
 import { ListItemText, ListItem, List, Link, Typography } from '@material-ui/core';
 import { DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrFilter from './OkrFilter';
+import { useTranslation } from 'react-i18next';
 
 export default function MainHeaderView(props) {
 	const { listOkrResult, isDashboard } = props;
+	const { t } = useTranslation();
 	return (
 		<div className='global-head-info'>
 			<Fragment>
 				{!isDashboard && (
 					<div className='global-head-title'>
-						<Typography variant='h2'>My Goals</Typography>
+						<Typography variant='h2'>{t('myGoals')}</Typography>
 						<List className=''>
 							<ListItem>
 								<ListItemText>
 									<Typography>
-										Objectives <span>{listOkrResult.okrCount}</span>
+										{t('objectives')} <span>{listOkrResult.okrCount}</span>
 									</Typography>
 								</ListItemText>
 							</ListItem>
 							<ListItem>
 								<ListItemText>
 									<Typography>
-										Key Results <span>{listOkrResult.keyCount}</span>
+										{t('KeyResults')} <span>{listOkrResult.keyCount}</span>
 									</Typography>
 								</ListItemText>
 							</ListItem>
@@ -33,11 +35,11 @@ export default function MainHeaderView(props) {
 					<Link className='expand-btn' onClick={props.expandAllObjective}>
 						{props.expandAll ? (
 							<Typography>
-								<RightArrowIcon /> Expand All
+								<RightArrowIcon /> {t('expendAllLabel')}
 							</Typography>
 						) : (
 							<Typography>
-								<DownArrowIcon /> Collapse All
+								<DownArrowIcon /> {t('collapseAllLabel')}
 							</Typography>
 						)}
 					</Link>

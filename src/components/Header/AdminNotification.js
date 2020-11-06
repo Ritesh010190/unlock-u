@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
 import {
 	Badge,
 	Box,
@@ -19,7 +20,6 @@ import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
-import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
@@ -79,7 +79,7 @@ export default function AdminNotification(props) {
 
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
-			enqueueSnackbar(`Notification Deleted Successfully`, { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
 			resetNotification();
 		}
 	}, [deleteNotificationSuccess]);
@@ -136,7 +136,7 @@ export default function AdminNotification(props) {
 	const getUnreadCount = (count) => {
 		if (props.listNotificationForAdminResult) {
 			const unreadCount = props?.listNotificationForAdminResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
-			return `You have ${unreadCount} unread messages`;
+			return t('unreadMessages', { unreadCount: unreadCount });
 		}
 
 		return '';
@@ -302,7 +302,7 @@ export default function AdminNotification(props) {
 								) : (
 									<ListItem className='no-notification'>
 										<ListItemText>
-											<Typography component='p'>{'No New Notification'}</Typography>
+											<Typography component='p'>{t('noNotification')}</Typography>
 										</ListItemText>
 									</ListItem>
 								)}
