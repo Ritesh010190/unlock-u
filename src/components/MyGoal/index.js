@@ -31,6 +31,7 @@ import GoalList from '../Common/GoalList';
 import GoalKeys from '../Common/GoalKeys';
 import Dashboard from '../Dashboard';
 import MainHeaderView from './MainHeaderView';
+import { useTranslation } from 'react-i18next';
 
 export default function MyGoal(props) {
 	const [scrolled, setScrolled] = React.useState(false);
@@ -53,6 +54,7 @@ export default function MyGoal(props) {
 	}
 
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 	const {
 		addGoalsStatus,
 		getOkrStatusList,
@@ -90,12 +92,12 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', {
+			enqueueSnackbar(t('commentAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', {
+			enqueueSnackbar(t('errorAddingComment'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -104,12 +106,12 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
-			enqueueSnackbar('Goal added successfully', {
+			enqueueSnackbar(t('goalAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (addGoalsStatus === 'error') {
-			enqueueSnackbar('Error while adding Goal', {
+			enqueueSnackbar(t('goalAddedFail'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -551,7 +553,7 @@ export default function MyGoal(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Objectives ` : ''}
+							{currentUser ? t('watchingObjective', {"name": `${currentUser.firstName} ${currentUser.lastName}`}) : ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
@@ -812,7 +814,7 @@ export default function MyGoal(props) {
 													<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
 														<AddIconSvg />
 													</Button>
-													<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
+													<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>{t('addKeyResult')}</Link>
 												</div>
 											)}
 										</Collapse>

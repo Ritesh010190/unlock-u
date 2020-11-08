@@ -20,7 +20,11 @@ export default class Link extends React.PureComponent {
 	}
 
 	applyOpacity(opacity, transitionDuration, done = () => {}) {
-		if (this.props.linkData.source.name === 'parent') {
+		if (
+			this.props.linkData.source.name === 'parent' ||
+			this.props.linkData.target.hide ||
+			this.props.linkData.source.hide
+		) {
 			opacity = 0;
 		}
 		if (transitionDuration === 0) {
@@ -160,7 +164,13 @@ export default class Link extends React.PureComponent {
 					onMouseOut={this.handleOnMouseOut}
 					data-source-id={this.props.linkData.source.id}
 					data-target-id={this.props.linkData.target.id}
-					opacity={this.props.linkData.source.name === 'parent' ? 0 : 1}
+					opacity={
+						this.props.linkData.source.name === 'parent' ||
+						this.props.linkData.target.hide ||
+						this.props.linkData.source.hide
+							? 0
+							: 1
+					}
 				/>
 			</g>
 		);

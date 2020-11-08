@@ -93,7 +93,7 @@ export const ChangeRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Change Role'}</Typography>
+						<Typography variant='h4'>{t('changeRoleLabel')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 
@@ -125,7 +125,7 @@ export const ChangeRole = (props) => {
 													}}
 												>
 													<MenuItem disabled value='0'>
-														<em>Select from the list</em>
+														<em>{t('selectFromList')}</em>
 													</MenuItem>
 													{roleList &&
 														roleList.length > 0 &&
@@ -136,22 +136,22 @@ export const ChangeRole = (props) => {
 														))}
 												</Select>
 												{isFormSubmit && formData.newRoleId === 0 && (
-													<FormHelperText>Please select role</FormHelperText>
+													<FormHelperText>{t('roleRequired')}</FormHelperText>
 												)}
 											</FormControl>
 										</div>
 
 										<div className='okr-form-action'>
 											<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 2)}>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 											<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-												{'Cancel'}
+												{t('cancelBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+												<strong>Note:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

@@ -8,6 +8,7 @@ import Feedback from '../Feedback';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { isModulePermission, getMonthDate } from '../../config/utils';
 import { Styles } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 const MyNode = ({
@@ -26,6 +27,7 @@ const MyNode = ({
 	let currentUserObjective = currentUser;
 	const { type } = nodeData;
 	let okr;
+	const { t } = useTranslation();
 
 	if (type === 'kr') {
 		okr = nodeData.parent;
@@ -226,7 +228,7 @@ const MyNode = ({
 										className={nodeData.showKr ? 'btn3 btn-collapsed' : 'btn3'}
 										onClick={(e) => handleKeyResultChange(e, nodeData)}
 									>
-										{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} Keys Result(s)`}
+										{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} ${t('keyResults')}`}
 										<RightArrowIcon />
 									</Button>
 								</div>

@@ -87,7 +87,7 @@ export default function CreateOrganization(props) {
 				})
 				.catch((error) => {
 					setLoader(false);
-					enqueueSnackbar(`Error while getting organization `, { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(t('fetchOrganizationFail'), { variant: 'error', autoHideDuration: 5000 });
 				});
 		}
 		return () => {
@@ -138,7 +138,7 @@ export default function CreateOrganization(props) {
 						const logoDetails = await uploadLogoHandler();
 						data.imagePath = logoDetails;
 					} catch (err) {
-						enqueueSnackbar(`Error while uploading logo `, { variant: 'error', autoHideDuration: 5000 });
+						enqueueSnackbar(t('uploadingLogoError'), { variant: 'error', autoHideDuration: 5000 });
 					}
 				}
 				data.cycleDuration = parseInt(data.cycleDuration);
@@ -166,7 +166,7 @@ export default function CreateOrganization(props) {
 				if (resp.status === 200) {
 					Tree.updateData(props);
 					setLoader(false);
-					let message = 'Organization added successfully';
+					let message = t('orgAddedSuccess');
 					if (resp.data.status === 400) {
 						const responseAPI = resp.data.messageList;
 						const keys = Object.keys(responseAPI);
@@ -176,16 +176,16 @@ export default function CreateOrganization(props) {
 						if (createType === 'addOrg') {
 							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
 						} else if (createType === 'addParent') {
-							message = 'Parent added successfully';
+							message = t('orgParentAddedSuccess');
 							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
 						} else if (createType === 'editOrg') {
-							message = 'Organization updated successfully';
+							message = t('orgUpdatedSuccess');
 							enqueueSnackbar(`${message} `, { variant: 'success', autoHideDuration: 5000 });
 						}
 					}
 				} else {
 					setLoader(false);
-					enqueueSnackbar('Some error occurred while saving organization ', {
+					enqueueSnackbar(t('saveOrgFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -193,8 +193,7 @@ export default function CreateOrganization(props) {
 			} catch (err) {
 				console.log(err);
 				setLoader(false);
-
-				enqueueSnackbar('Some error occurred while saving organization ', { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(t('saveOrgFail'), { variant: 'error', autoHideDuration: 5000 });
 			}
 		} else {
 			setLoader(false);
@@ -300,20 +299,20 @@ export default function CreateOrganization(props) {
 										required
 										className='org-name'
 										id='org-name'
-										label='Organization Name'
-										placeholder='Type Organization Name...'
+										label={t('orgNameLabel')}
+										placeholder={t('orgNamePlaceholder')}
 										fullWidth
 										InputLabelProps={{
 											shrink: true,
 										}}
 										error={formError.organisationName}
-										helperText={formError.organisationName && `Please enter Organization Name.`}
+										helperText={formError.organisationName && t('orgNameRequired')}
 										value={orgData.organisationName}
 										onChange={(e) => handleChange(e, 'organisationName')}
 									/>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
 										<InputLabel shrink htmlFor='obj-cycle'>
-											Leader
+											{t('leaderLable')}
 										</InputLabel>
 										<GlobalSearch
 											onSelectedUser={onSelectedUser}
@@ -324,9 +323,9 @@ export default function CreateOrganization(props) {
 									</FormControl>
 									{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (
 										<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
-											<FormLabel>Upload Logo</FormLabel>
+											<FormLabel>{t('uploadLogoLabel')}</FormLabel>
 											<div className='upload-logo'>
-												<button className='file-btn'>Choose Files</button>
+												<button className='file-btn'>{t('chooseFiles')}</button>
 												<input type='file' onChange={handleFileChange} />
 												{orgData.imagePath ? (
 													<List className='file-path-wrapper'>
@@ -343,21 +342,21 @@ export default function CreateOrganization(props) {
 													''
 												)}
 											</div>
-											<Typography variant='body2'>Note: File size should below 1mb and .png/.jpg/.svg</Typography>
+												<Typography variant='body2'>Note: {t('orgFileTypeMsg')}</Typography>
 											{formError.fileSize && (
 												<Typography color='error' variant='body2' style={{ color: 'red' }}>
-													File size should below 1mb.
+													{t('fileSize1MB')}
 												</Typography>
 											)}
 											{formError.fileType && (
 												<Typography color='error' variant='body2' style={{ color: 'red' }}>
-													File type should be .png/.jpg/.svg.
+													{t('fileType4OrgLogo')}
 												</Typography>
 											)}
 										</FormControl>
 									)}
 									<div className='due-date calender-date'>
-										<FormLabel required>When does the current cycle start?</FormLabel>
+										<FormLabel required>{t('orgCycleStart')}</FormLabel>
 										<MuiPickersUtilsProvider utils={DateFnsUtils}>
 											<KeyboardDatePicker
 												disableToolbar
@@ -365,7 +364,7 @@ export default function CreateOrganization(props) {
 												variant='inline'
 												format='MMMM d, yyyy'
 												id='start-date'
-												label='Start Date'
+												label={t('startDateLabel')}
 												keyboardIcon={<CalenderIcon/>}
 												KeyboardButtonProps={{
 													'aria-label': 'change date',
@@ -379,12 +378,12 @@ export default function CreateOrganization(props) {
 										</MuiPickersUtilsProvider>
 										{formError.cycleStartDate && (
 											<Typography color='error' variant='body1' style={{ color: 'red' }}>
-												Please enter Start Date.
+												{t('startDateRequired')}
 											</Typography>
 										)}
 									</div>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel required>How long is the cycle?</FormLabel>
+										<FormLabel required>{t('cycleLabel')}</FormLabel>
 										<RadioGroup
 											row
 											aria-label='cycleDuration'
@@ -396,35 +395,35 @@ export default function CreateOrganization(props) {
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'1'}
 												control={<Radio />}
-												label='Quarter'
+												label={t('quarterLabel')}
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'2'}
 												control={<Radio />}
-												label='Half Year'
+												label={t('halfYearLabel')}
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'3'}
 												control={<Radio />}
-												label='Year'
+												label={t('yearLabel')}
 											/>
 											<FormControlLabel
 												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
 												value={'4'}
 												control={<Radio />}
-												label='3 Years'
+												label={t('3YearLabel')}
 											/>
 										</RadioGroup>
 										{formError.cycleDuration && (
 											<Typography color='error' variant='body1' style={{ color: 'red' }}>
-												Please select Cycle Duration.
+												{t('cycleRequired')}
 											</Typography>
 										)}
 									</FormControl>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel>Objective Type</FormLabel>
+										<FormLabel>{t('objectiveTypeLabel')}</FormLabel>
 										<FormControlLabel
 											control={
 												<Checkbox
@@ -434,18 +433,18 @@ export default function CreateOrganization(props) {
 													onChange={(e) => handleChange(e, 'isPrivate')}
 												/>
 											}
-											label='Private'
+											label={t('privateLabel')}
 										/>
-										<Typography variant='body2'>Select if you don't want this objective to be visible to all.</Typography>
+										<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
 									</FormControl>
 									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (
 											<Fragment>
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-													{'Save & Add Another'}
+													{t('saveAndAddBtn')}
 												</Button>
 												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-													{'Save & Exit'}
+													{t('saveAndExitBtn')}
 												</Button>
 											</Fragment>
 										)}
@@ -457,10 +456,10 @@ export default function CreateOrganization(props) {
 													color='primary'
 													onClick={(e) => submitRequest(e, 2)}
 												>
-													{'Save & Exit'}
+													{t('saveAndExitBtn')}
 												</Button>
 												<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-													{'Cancel'}
+													{t('cancelBtn')}
 												</Button>
 											</Fragment>
 										)}

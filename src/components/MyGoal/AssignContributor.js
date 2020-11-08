@@ -3,10 +3,11 @@ import { InputLabel, List, ListItem, Button, Avatar, Typography } from '@materia
 import GlobalSearch from '../Common/GlobalSearch';
 import { getUserName } from '../../config/utils';
 import { CancelIcon } from '../../config/svg/Action';
+import { useTranslation } from 'react-i18next';
 
 export default function AssignContributor(props) {
 	const { goal, onSelectedUser, removeUser, addKey } = props;
-	
+	const { t } = useTranslation();
 	const [defaultFocus, setDefaultFocus] = useState(false);
 	useEffect(() => {
 		if (addKey.type === 'assignOkr' || addKey.type === 'assignKr') {
@@ -17,7 +18,7 @@ export default function AssignContributor(props) {
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>
-				{'Assign Contributor(s)'}
+				{t('assignContributor')}
 			</InputLabel>
 			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} defaultFocus={defaultFocus}/>
 			<div className='contributors-chip'>

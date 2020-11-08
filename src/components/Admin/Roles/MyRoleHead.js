@@ -5,9 +5,11 @@ import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
 import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function MyRoleHead(props) {
 	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;
+	const { t } = useTranslation();
 
 	const [searchValue, setSearchValue] = useState('');
 	const handleChange = (e) => {
@@ -39,7 +41,7 @@ export default function MyRoleHead(props) {
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
-							<Typography variant='h2'>Roles</Typography>
+							<Typography variant='h2'>{t('roles')}</Typography>
 						</div>
 						<div className='global-head-link'></div>
 					</Fragment>

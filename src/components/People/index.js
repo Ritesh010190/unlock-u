@@ -7,6 +7,7 @@ import '../../styles/people.scss';
 import '../../styles/customTree.scss';
 import { PeopleImage } from '../../config/svg/PeopleSvg';
 import MainHead from './MainHead';
+import { useTranslation } from 'react-i18next';
 
 export default function People(props) {
 	const { getPeopleViewList, peopleViewStatus, peopleViewResult, resetPeople } = props;
@@ -17,6 +18,7 @@ export default function People(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const treeRef = useRef();
 	const ref = React.createRef();
+	const { t } = useTranslation();
 
 	useEffect(() => {
 		//
@@ -118,10 +120,10 @@ export default function People(props) {
 												<div align='center'>
 													<PeopleImage />
 													<Typography variant='h2'>
-														A good team keeps you steady in execution of your goals!
+														{t('executionOfYourGoals')}
 													</Typography>
 													<Typography>
-													    Assign and align your OKRs to your team to see your contributor and their relationship with your goals.
+													    {t('relationshipYourGoals')}
 													</Typography>
 												</div>
 											</div>
@@ -134,8 +136,8 @@ export default function People(props) {
 							peopleViewResult.peopleAlignmentResponse &&
 							peopleViewResult.peopleAlignmentResponse.length > 0 && (
 								<div className='scroll-drag-info'>
-									<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-									<Typography variant='body2'>Drag to move view Left/Right</Typography>
+									<Typography variant='body2'>{t('scrollZoomLabel')}</Typography>
+									<Typography variant='body2'>{t('dragToMoveView')}</Typography>
 								</div>
 							)}
 					</div>

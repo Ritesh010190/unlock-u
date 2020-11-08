@@ -7,9 +7,11 @@ import { toTree, find } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import OrgHeader from './OrgHeader';
 import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function OrganizationList(props) {
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 	const {
 		getOrgList,
 		history,
@@ -33,15 +35,14 @@ export default function OrganizationList(props) {
 		let message = '';
 		if (organisation.children && organisation.children.length > 0) {
 			isCancel = true;
-			message = 'You have child organization, you can not delete this organization. First Delete the child.';
+			message = t('deleteOrg4ChildAlert');
 		} else if (organisation.parentId !== 0 && organisation.employeeCount > 0) {
-			message = 'If you will delete this Organization, All the users will be moved to parent organization';
+			message = t('deleteParentOrgAlert');
 		} else if (organisation.parentId === 0 && organisation.employeeCount > 0) {
 			isCancel = true;
-			message =
-				'Go and change the organization of all the user aligned to this organization first otherwise all the user aligned to organization will be deleted on the deletion of this organization.';
+			message = t('deleteOrg4UserAlert');
 		} else {
-			message = `Are you sure you want to delete this organization? This action can not be undone!`;
+			message = t('deleteOrgAlert');
 		}
 
 		setModalProps({
@@ -91,12 +92,12 @@ export default function OrganizationList(props) {
 				const response = await props.deleteOrganization(data);
 				if (response.data.status === 200) {
 					fetchOrganization();
-					enqueueSnackbar(`Organization deleted successfully`, { variant: 'success', autoHideDuration: 5000 });
+					enqueueSnackbar(t('orgDeleteSuccess'), { variant: 'success', autoHideDuration: 5000 });
 				} else {
-					enqueueSnackbar(`Problem while deleting Organization`, { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(t('orgDeleteFail'), { variant: 'error', autoHideDuration: 5000 });
 				}
 			} catch (err) {
-				enqueueSnackbar(`Some error occurred`, { variant: 'error', autoHideDuration: 5000 });
+				enqueueSnackbar(t('orgDeleteFail'), { variant: 'error', autoHideDuration: 5000 });
 			}
 		}
 		setModalProps({ open: false, message: '' });

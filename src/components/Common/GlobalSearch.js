@@ -9,9 +9,11 @@ import { ALIGNMENT_MAP, USER_VIEW } from '../../config/app-url';
 import '../../styles/globalSearch.scss';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import { isModulePermission } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 const GlobalSearch = (props) => {
 	const { module, defaultValue, getUserById, defaultFocus, placeHolderText } = props;
+	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
 	const ref = React.createRef();
@@ -98,9 +100,9 @@ const GlobalSearch = (props) => {
 					<Typography variant='h1' component='h2'>
 						{'OOPS!'}
 					</Typography>
-					<Typography variant='h3'>{'No record found'}</Typography>
+					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
-					<img alt={'No Record Found'} src={noRecordFound} />
+					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
 				</div>
 			</div>
 		);
@@ -250,7 +252,7 @@ const GlobalSearch = (props) => {
 					onChange={_handleOnChange}
 					onSearch={_handleSearch}
 					onInputChange={_handleInputChange}
-					placeholder={placeHolderText ? placeHolderText : 'Search People'}
+					placeholder={placeHolderText ? placeHolderText : t('searchPeople')}
 					emptyLabel={<NoRecordFound text={''} />}
 					selected={initial.selected}
 					labelKey={(option) => `${option.firstName} ${option.lastName}`}
@@ -278,11 +280,11 @@ const GlobalSearch = (props) => {
 											<div className='search-action'>
 												{isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
 													<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 1, option)}>
-														{'Goals Map'}
+														{t('goalsMap')}
 													</Button>
 												)}
 												<Button className='submitBtn btn1' color='primary' onClick={(e) => changeRoute(e, 2, option)}>
-													{'Goals'}
+													{t('goals')}
 												</Button>
 											</div>
 										)}

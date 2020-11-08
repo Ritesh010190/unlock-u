@@ -159,16 +159,16 @@ export default function UpdateProfile(props) {
 					<Typography variant='h3'>{t('generalDetails')}</Typography>
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('firstName')} defaultValue={firstName} />
-					<TextField className='users-fields-col2' disabled={true} label={t('lastName')} defaultValue={lastName} />
+					<TextField className='users-fields-col2' disabled={true} label={t('firstNameLabel')} defaultValue={firstName} />
+					<TextField className='users-fields-col2' disabled={true} label={t('lastNameLabel')} defaultValue={lastName} />
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('employeeID')} defaultValue={employeeCode} />
-					<TextField className='users-fields-col2' disabled={true} label='Email' defaultValue={emailId} />
+					<TextField className='users-fields-col2' disabled={true} label={t('employeeIDLabel')} defaultValue={employeeCode} />
+					<TextField className='users-fields-col2' disabled={true} label={t('emailLabel')} defaultValue={emailId} />
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('designation')} defaultValue={designation} />
-					<TextField className='users-fields-col2' disabled={true} label={t('role')} defaultValue={role} />
+					<TextField className='users-fields-col2' disabled={true} label={t('designationLabel')} defaultValue={designation} />
+					<TextField className='users-fields-col2' disabled={true} label={t('roleLabel')} defaultValue={role} />
 				</div>
 				<div className='details-wrapper'>
 					<Typography className='title' variant='h3'>
@@ -183,11 +183,11 @@ export default function UpdateProfile(props) {
 				</div>
 				<div className='users-fields'>
 					<div className='users-fields-col2'>
-						<InputLabel shrink>{t('phoneNumber')}</InputLabel>
+						<InputLabel shrink>{t('phoneNumberLabel')}</InputLabel>
 						<PhoneInput
 							international
 							limitMaxLength={true}
-							placeholder={t('phoneNumber')}
+							placeholder={t('phoneNumberPlaceholder')}
 							value={formData.phoneNumber}
 							onChange={(value) => changePhoneNumber(value)}
 							disabled={isReadOnlyMode}
@@ -204,8 +204,8 @@ export default function UpdateProfile(props) {
 							),
 						}}
 						disabled={isReadOnlyMode}
-						placeholder='Add your number'
-						label={t('deskPhoneNumber')}
+						placeholder={t('deskPhoneNumberPlaceholder')}
+						label={t('deskPhoneNumberLabel')}
 						value={formData.deskPhoneNumber}
 						onChange={(e) => handleChange(e, 'deskPhoneNumber')}
 					/>
