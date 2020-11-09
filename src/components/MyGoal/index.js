@@ -34,7 +34,6 @@ import MainHeaderView from './MainHeaderView';
 import { useTranslation } from 'react-i18next';
 
 export default function MyGoal(props) {
-	
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const {
@@ -143,14 +142,14 @@ export default function MyGoal(props) {
 					}, 3000);
 				}
 
-				if (getLocalStorageItem('highlightGoal')){
+				if (getLocalStorageItem('highlightGoal')) {
 					setTimeout(() => {
-						var element = document.getElementById("myGoal"+getLocalStorageItem('highlightGoal'));
-						element.scrollIntoView({behavior: "smooth", block: "end", inline: "nearest"});
+						var element = document.getElementById('myGoal' + getLocalStorageItem('highlightGoal'));
+						element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 					}, 2000);
 					setTimeout(() => {
 						removeLocalStorageItem('highlightGoal');
-					}, 7000)
+					}, 7000);
 				}
 			}
 		} else if (props.listOkrSuccess === 'error') {
@@ -299,10 +298,10 @@ export default function MyGoal(props) {
 					let message = 'okr';
 					if (modalProps.type === 'okr') {
 						message = 'Objective';
-						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
+						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}&status=1`;
 					} else {
 						message = 'Key Result';
-						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
+						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}&status=1`;
 					}
 					setModalProps({ open: false, message: '' });
 					const response = await props.deleteObjective(data);
@@ -680,8 +679,8 @@ export default function MyGoal(props) {
 							myGoalList.map((okr) => (
 								<div
 									className={
-										((maxObjectiveId && okr.goalObjectiveId > maxObjectiveId)
-										|| getLocalStorageItem('highlightGoal') == okr.goalObjectiveId)
+										(maxObjectiveId && okr.goalObjectiveId > maxObjectiveId) ||
+										getLocalStorageItem('highlightGoal') == okr.goalObjectiveId
 											? 'newly-highlighted okr-listing-content'
 											: 'okr-listing-content'
 									}
