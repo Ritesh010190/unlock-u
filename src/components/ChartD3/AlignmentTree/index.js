@@ -215,7 +215,9 @@ class Tree extends React.Component {
 					.zoom()
 					.scaleExtent([scaleExtent.min, scaleExtent.max])
 					.on('zoom', () => {
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.scale = scale;
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.translate = { x: translate[0], y: translate[1] };
 						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
 						this.bindZoomListener(this.props);
@@ -259,7 +261,9 @@ class Tree extends React.Component {
 								translate: { x: event.translate[0], y: event.translate[1] },
 							});
 						}
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.scale = event.scale;
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords

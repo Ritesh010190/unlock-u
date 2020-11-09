@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Typography, List, ListItem, ListItemText, Button, Tooltip } from '@material-ui/core';
 import { LockIcon } from '../../config/svg/CommonSvg';
 import { FitToScreenIcon } from '../../config/svg/ActionSvg';
@@ -7,9 +7,28 @@ import { useTranslation } from 'react-i18next';
 export default function MainHead(props) {
 	const { peopleViewResult, zoomFit } = props;
 	const { objectiveCount, isLock } = peopleViewResult || { objectiveCount: 0, isLock: true };
-    const { t } = useTranslation();
+	const { t } = useTranslation();
+	const [scrolled, setScrolled] = useState(false);
+
+	const handleScroll = () => {
+		const offset = window.scrollY;
+		if (offset > 0) {
+			setScrolled(true);
+		} else {
+			setScrolled(false);
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll);
+	});
+
+	let x = ['navbar'];
+	if (scrolled) {
+		x.push('scrolled');
+	}
 	return (
-		<div className='global-header'>
+		<div className={x.join(' ')}>
+			<div className='global-header'>
 			{peopleViewResult && (
 				<Fragment>
 					<div className='global-head-info'>
@@ -59,6 +78,7 @@ export default function MainHead(props) {
 					</div>
 				</Fragment>
 			)}
+		</div>
 		</div>
 	);
 }

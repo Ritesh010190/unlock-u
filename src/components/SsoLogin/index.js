@@ -5,25 +5,26 @@ import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 
 export default function SsoLogin(props) {
-    const { t } = useTranslation();
-    let history = useHistory();
-    useEffect(() => {
-        localStorage.clear();
-        let queryString = props.location.search.split('&appid=');
-        let appId = queryString[1] ? queryString[1] : '';
-        let qsessionId = queryString[0].split('?sessionid=');
-        let sessionId = qsessionId[1] ? qsessionId[1] : '';
+	const { t } = useTranslation();
+	let history = useHistory();
+	useEffect(() => {
+		localStorage.clear();
+		let queryString = props.location.search.split('&appid=');
+		let appId = queryString[1] ? queryString[1] : '';
+		let qsessionId = queryString[0].split('?sessionid=');
+		let sessionId = qsessionId[1] ? qsessionId[1] : '';
 
-        if (sessionId && appId) {
-            let data = {
-                sessionId: sessionId,
-                appId: appId
-            }
-           ssoLogin(data);
-        } else {
-            window.location = LOGIN_INITIATOR_URL;
+		if (sessionId && appId) {
+			let data = {
+				sessionId: sessionId,
+				appId: appId,
+			};
+			ssoLogin(data);
+		} else {
+			window.location = LOGIN_INITIATOR_URL;
 		}
-    }, [history, props.location.search]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [history, props.location.search]);
 
     const ssoLogin = async (data) => {
         try {
@@ -50,25 +51,21 @@ export default function SsoLogin(props) {
                 }); 
                 //===================================//
 
-                if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
-                    setLocalStorageItem('LoginAs', 'admin');
-                    props.history.push('/organization');
-                } else {
-                    setLocalStorageItem('LoginAs', 'user');
-                    props.history.push('/unlock-me');
-                }
-                window.location.reload();
-            }else {
-                window.location = LOGIN_INITIATOR_URL;
-            }
-        } catch (err) {
-            window.location = LOGIN_INITIATOR_URL;
-        }
-    }
+				if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
+					setLocalStorageItem('LoginAs', 'admin');
+					props.history.push('/organization');
+				} else {
+					setLocalStorageItem('LoginAs', 'user');
+					props.history.push('/unlock-me');
+				}
+				window.location.reload();
+			} else {
+				window.location = LOGIN_INITIATOR_URL;
+			}
+		} catch (err) {
+			window.location = LOGIN_INITIATOR_URL;
+		}
+	};
 
-    return (
-        <Fragment>
-            {t('ssoLoginRedirectingMsg')}
-        </Fragment>
-    );
+	return <Fragment>{t('ssoLoginRedirectingMsg')}</Fragment>;
 }

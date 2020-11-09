@@ -2,7 +2,6 @@ import React, { Fragment } from 'react';
 import {
 	Popover,
 	Typography,
-	makeStyles,
 	Box,
 	Link,
 	List,
@@ -114,7 +113,7 @@ const KRContributors = (props) => {
 					{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 
 					{contributorList && contributorList.length > 0 && (
-						<List className="kr-contributors-list" id="custom-scroll">
+						<List className='kr-contributors-list' id='custom-scroll'>
 							{contributorList.map((item) => (
 								<ListItem key={item.id}>
 									<ListItemAvatar>

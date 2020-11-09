@@ -36,6 +36,7 @@ const WeeklyKRGrowthChart = (props) => {
 
 	useEffect(() => {
 		getWeeklyKrReportDetails();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [chartData]);
 
 	const getKRDetails = (id, details, weekKeys) => {

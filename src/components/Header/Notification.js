@@ -20,9 +20,11 @@ import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
+import { HOME } from '../../config/app-url';
+import { useHistory } from 'react-router-dom';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -53,6 +55,7 @@ function a11yProps(index) {
 }
 
 export default function Notification(props) {
+	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [openNotification, setOpenNotification] = useState(false);
 	const [value, setValue] = useState(0);
@@ -182,6 +185,12 @@ export default function Notification(props) {
 						handleNotificationClose();
 					}
 				}
+			} else  {
+				const itemArray = item.url.split('/');
+				const goalId = itemArray[1] ? itemArray[1].trim() : 0;
+				setLocalStorageItem('highlightGoal', goalId);
+				handleNotificationClose();
+				history.push(HOME);
 			}
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {

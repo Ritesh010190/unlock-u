@@ -1,5 +1,4 @@
 import { ssoLoginAPI } from '../services/SigninService';
-import * as actionTypes from './actionTypes';
 
 // const ssoLoginPending = () => ({
 // 	type: actionTypes.SSO_LOGIN_PENDING,

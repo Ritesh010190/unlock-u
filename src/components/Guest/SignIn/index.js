@@ -112,6 +112,7 @@ export default function Login(props) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.signInStatus]);
 
 	const submitForm = (e) => {

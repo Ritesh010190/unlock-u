@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment, useState, useEffect, useRef } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Typography,
 	List,
@@ -94,6 +94,7 @@ export default function Users(props) {
 
 	const closePopup = () => {
 		setAnchorEl(null);
+		console.log(anchorEl);
 	};
 
 	const handleDrawerClose = (e, status, type = 0) => {
@@ -313,15 +314,14 @@ export default function Users(props) {
 				}
 			});
 			//====== get all userId in the page
-			let newList = newUserList.map((user) => {
-				if (typeof checkedUser.find((item) => item.employeeId === user.employeeId) === 'undefined') {
-					return {
+			let newList = newUserList.map(
+				(user) =>
+					typeof checkedUser.find((item) => item.employeeId === user.employeeId) === 'undefined' && {
 						employeeId: user.employeeId,
 						year: user.currentCycleYear,
 						cycle: user.currentCycleId,
-					};
-				}
-			});
+					}
+			);
 			newList = newList.concat(checkedUser);
 			setCheckedUser(newList);
 		} else {
@@ -417,17 +417,17 @@ export default function Users(props) {
 						</ListItem>
 						<ListItem className='user-col2'>
 							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>
-								{t('employeeIDLabel')} <SortIcon />
+								Emp ID<SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
 							<Typography onClick={(e) => sortUserList(e, 'reportingToFirstName')}>
-								{t('reportingToLabel')}  <SortIcon />
+								{t('reportingToLabel')} <SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
 							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>
-								{t('organizationLabel')}Organisation <SortIcon />
+								{t('organizationLabel')} <SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col5'>
@@ -456,10 +456,7 @@ export default function Users(props) {
 									<List component='ul'>
 										<ListItem className='user-col1'>
 											{loginUser && loginUser.employeeId === user.employeeId ? (
-												<Tooltip
-													title={t('updateHimself')}
-													arrow
-												>
+												<Tooltip title={t('updateHimself')} arrow>
 													<FormControlLabel
 														control={
 															<Checkbox
