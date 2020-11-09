@@ -1,6 +1,8 @@
 @import '../styles/base.scss';
 
 .goal-map-wrapper {
+  max-height: 100vh;
+  overflow: hidden;
   .welcome-content {
     svg {
       margin-bottom: 2em;

@@ -589,6 +589,7 @@ body {
 
 .wrapper {
 	padding-bottom: 3em;
+	min-height:100vh;
 	&.user-wrapper {
 		background-color: #eef5ff;
 		background-image: url(../images/userpage-bg.svg);
