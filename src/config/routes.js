@@ -1,5 +1,5 @@
 import React, { Fragment, useState } from 'react';
-import { Route, Redirect, useHistory } from 'react-router';
+import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
 import SignIn from '../containers/Guest/SignIn';
 import ForgotPassword from '../containers/Guest/ForgotPassword';
@@ -12,7 +12,7 @@ import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, LOGIN_INITIATOR_URL } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';

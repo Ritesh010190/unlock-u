@@ -54,7 +54,7 @@ export default function MyGoal(props) {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
-	const [previousClicked, setPreviousClicked] = useState(0);
+	// const [previousClicked, setPreviousClicked] = useState(0);
 
 	useEffect(() => {
 		return () => {
@@ -141,6 +141,16 @@ export default function MyGoal(props) {
 					setTimeout(() => {
 						setOpenDialog(false);
 					}, 3000);
+				}
+
+				if (getLocalStorageItem('highlightGoal')){
+					setTimeout(() => {
+						var element = document.getElementById("myGoal"+getLocalStorageItem('highlightGoal'));
+						element.scrollIntoView({behavior: "smooth", block: "end", inline: "nearest"});
+					}, 2000);
+					setTimeout(() => {
+						removeLocalStorageItem('highlightGoal');
+					}, 7000)
 				}
 			}
 		} else if (props.listOkrSuccess === 'error') {
@@ -325,10 +335,10 @@ export default function MyGoal(props) {
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
 						enqueueSnackbar(response.data.messageList.unlockStatus, {
-                            variant: 'success',
-                            autoHideDuration: 5000,
-                        });
-                    } else {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
 						enqueueSnackbar(`Problem while raising Unlock request`, {
 							variant: 'error',
 							autoHideDuration: 5000,
@@ -470,6 +480,7 @@ export default function MyGoal(props) {
 					} else if (privateItem.objectiveId === 2) {
 						return item.isPrivate === true;
 					}
+					return false;
 				});
 				if (typeof privateObject === 'undefined') {
 					return false;
@@ -516,10 +527,10 @@ export default function MyGoal(props) {
 		const { id } = item;
 		const originList = [...dashboardDetails.myGoalOkrResponses];
 		if (!id) {
-			setPreviousClicked(0);
+			// setPreviousClicked(0);
 			setMyGoalList(originList);
 		} else {
-			setPreviousClicked(id);
+			// setPreviousClicked(id);
 			setMyGoalList(originList.filter((list) => list.progress === id));
 		}
 	};
@@ -535,7 +546,7 @@ export default function MyGoal(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? t('watchingObjective', {"name": `${currentUser.firstName} ${currentUser.lastName}`}) : ''}
+							{currentUser ? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` }) : ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
@@ -669,11 +680,13 @@ export default function MyGoal(props) {
 							myGoalList.map((okr) => (
 								<div
 									className={
-										maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+										((maxObjectiveId && okr.goalObjectiveId > maxObjectiveId)
+										|| getLocalStorageItem('highlightGoal') == okr.goalObjectiveId)
 											? 'newly-highlighted okr-listing-content'
 											: 'okr-listing-content'
 									}
 									key={`okr${okr.goalObjectiveId}`}
+									id={`myGoal${okr.goalObjectiveId}`}
 									onClick={(e) => handleChange(e, okr)}
 								>
 									<div className={okr.expand ? 'okr-listing-inner active-okr-list' : 'okr-listing-inner'}>

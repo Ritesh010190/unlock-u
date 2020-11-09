@@ -315,6 +315,7 @@ export function find(array, name) {
 			a._children = children;
 			return true;
 		}
+		return false;
 	});
 	return result;
 }

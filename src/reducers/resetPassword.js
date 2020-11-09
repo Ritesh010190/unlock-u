@@ -41,8 +41,8 @@ export default function resetPasswordReducer(state = INITIAL_STATE, action) {
 				pending: false,
 				messageList: [],
 				error: {},
-			}
-		};
+			};
+		}
 		default:
 			return state;
 	}

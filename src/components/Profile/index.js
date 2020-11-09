@@ -37,6 +37,7 @@ export default function Profile(props) {
 				setLoader(false);
 			}
 		});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const handleDrawerConfirmation = (event) => {

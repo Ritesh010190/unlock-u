@@ -13,6 +13,7 @@ export default function AdminNavigation(props) {
 	useEffect(() => {
 		const path = location && location.pathname ? location.pathname : '';
 		updateRoute(path);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	/** update current route */

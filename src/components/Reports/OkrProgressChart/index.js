@@ -24,6 +24,7 @@ const OkrProgressChart = (props) => {
 	const [feedbackDetail, setFeedbackDetail] = React.useState({ id: 0, employeeId: 0 });
 	useEffect(() => {
 		getReportDetails();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [chartData]);
 
 	const [score, setScore] = useState({});
@@ -94,7 +95,7 @@ const OkrProgressChart = (props) => {
 		setFeedbackDetail({ typeId, id, employeeId, type: 1 });
 		setModalOpen(true);
 	};
-    const { t } = useTranslation();
+	const { t } = useTranslation();
 	/** request 1:1 api calling */
 	const handleCloseModal = (e, type) => {
 		e.preventDefault();
@@ -105,9 +106,7 @@ const OkrProgressChart = (props) => {
 				requestType: feedbackDetail.typeId,
 				requestedTo: feedbackDetail.employeeId,
 				requestedFrom: userDetail.employeeId,
-				onetoOneRemark: feedbackDetail.message
-					? feedbackDetail.message
-					: t('requestOneOnOneText'),
+				onetoOneRemark: feedbackDetail.message ? feedbackDetail.message : t('requestOneOnOneText'),
 			};
 			setModalOpen(false);
 			props

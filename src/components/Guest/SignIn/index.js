@@ -81,14 +81,13 @@ export default function Login(props) {
 			setLocalStorageItem('isAbleToDesign', false);
 
 			//==== Gainsight identify ===========//
-				window.aptrinsic('identify',
-				{
-					'id': props.entity.employeeCode,             
-					'email': props.entity.emailId,
-					'signupDate': new Date(),
-					'firstName': props.entity.firstName,
-					'lastName': props.entity.lastName,
-				}); 
+			window.aptrinsic('identify', {
+				id: props.entity.employeeCode,
+				email: props.entity.emailId,
+				signupDate: new Date(),
+				firstName: props.entity.firstName,
+				lastName: props.entity.lastName,
+			});
 			//===================================//
 
 			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
@@ -106,6 +105,7 @@ export default function Login(props) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.signInStatus]);
 
 	const submitForm = (e) => {
