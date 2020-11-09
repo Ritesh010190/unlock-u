@@ -588,12 +588,9 @@ body {
 }
 
 .wrapper {
-	min-height: 100vh;
-	max-height: 100vh;
 	padding-bottom: 3em;
-	overflow: hidden;
-	background-color: #eef5ff;
 	&.user-wrapper {
+		background-color: #eef5ff;
 		background-image: url(../images/userpage-bg.svg);
 		background-repeat: no-repeat;
 		background-size: cover;
@@ -610,7 +607,7 @@ body {
 
 .main-wrapper {
 	max-width: 98%;
-	margin: 16em auto 3em;
+	margin: 14em auto 3em;
 }
 
 .top-heading-area {
@@ -743,7 +740,7 @@ body {
 	@include flex;
 	@include global-header;
 	justify-content: space-between;
-	min-height: 7em;
+	min-height: 5em;
 }
 .global-head-info {
 	flex: 1;
@@ -1468,20 +1465,6 @@ body {
 	}
 }
 
-
-.unlock-me-wrapper {
-	overflow: unset;
-	.inner-wrapper {
-		overflow: unset;
-	}
-	.MuiAppBar-positionFixed {
-		// position: unset;
-	}
-	.main-wrapper {
-		// margin-top: 0;
-		// overflow: unset;
-	}
-}
 .navbar {
 	padding: 2.5em 4% 1.5em;
 	position: fixed;
@@ -1489,13 +1472,16 @@ body {
 	left: 0;
 	width:100%;
 	z-index: 9;
-	transition: all ease-in-out 0.3s;
+	transition: all .3s ease-in-out;
 	*{
-		transition: all ease-in-out 0.3s;
+		transition: all .3s ease-in-out;
 	}	
 	&.scrolled{		
-		padding: 1.5em 4% 1em;
-		background: $backgroundColor1;
+		padding: 1.5em 4% 0;
+		background: -moz-linear-gradient(top,  rgba(238,245,255,1) 76%, rgba(238,245,255,0.99) 77%, rgba(238,245,255,0.7) 100%); 
+		background: -webkit-linear-gradient(top,  rgba(238,245,255,1) 76%,rgba(238,245,255,0.99) 77%,rgba(238,245,255,0.7) 100%); 
+		background: linear-gradient(to bottom,  rgba(238,245,255,1) 76%,rgba(238,245,255,0.99) 77%,rgba(238,245,255,0.7) 100%); 
+		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eef5ff', endColorstr='#b3eef5ff',GradientType=0 );
 	}
 }
 

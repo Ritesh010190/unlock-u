@@ -6,12 +6,20 @@
       margin-bottom: 2em;
     }
   }
-  .global-header {
-    padding-top: 1.5em;
-    align-items: center;
+  .main-wrapper{
+    margin: 12em auto 3em;
   }
   .rd3t-tree-container {
     padding-top: 0;
+  }
+  .navbar{
+    padding: 1.5em 4% 1.5em;
+    &.scrolled{
+      padding: 1em 4% 0;
+    }
+    .global-header{
+      align-items: center;
+    }
   }
 }
 

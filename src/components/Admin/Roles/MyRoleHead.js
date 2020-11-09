@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import { Button, Typography, InputBase } from '@material-ui/core';
 import { JsonToExcel } from 'react-json-excel';
 import { AddRole } from './AddRole';
@@ -35,8 +35,26 @@ export default function MyRoleHead(props) {
 		},
 		text = '';
 	/*============ Download User List End ============*/
+	const [scrolled, setScrolled] = useState(false);
+
+	const handleScroll = () => {
+		const offset = window.scrollY;
+		if (offset > 0) {
+			setScrolled(true);
+		} else {
+			setScrolled(false);
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll);
+	});
+
+	let x = ['navbar'];
+	if (scrolled) {
+		x.push('scrolled');
+	}
 	return (
-		<Fragment>
+		<div className={x.join(' ')}>
 			<div className='global-header'>
 				<div className='global-head-info'>
 					<Fragment>
@@ -106,6 +124,6 @@ export default function MyRoleHead(props) {
 					{...props}
 				/>
 			)}
-		</Fragment>
+		</div>
 	);
 }

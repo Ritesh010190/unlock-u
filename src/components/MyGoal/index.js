@@ -34,25 +34,7 @@ import MainHeaderView from './MainHeaderView';
 import { useTranslation } from 'react-i18next';
 
 export default function MyGoal(props) {
-	const [scrolled, setScrolled] = React.useState(false);
-
-	const handleScroll = () => {
-		const offset = window.scrollY;
-		if (offset > 0) {
-			setScrolled(true);
-		} else {
-			setScrolled(false);
-		}
-	};
-	useEffect(() => {
-		window.addEventListener('scroll', handleScroll);
-	});
-
-	let x = ['navbar'];
-	if (scrolled) {
-		x.push('scrolled');
-	}
-
+	
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const {
@@ -561,24 +543,22 @@ export default function MyGoal(props) {
 					</DialogContent>
 				</Dialog>
 			)}
-			<div className={x.join(' ')}>
-				<MyGoalHead
-					{...props}
-					isDeleteApiCalled={modalProps.isDeleteApiCalled}
-					expandAllObjective={expandAllObjective}
-					openKeyResult={openKeyResult}
-					openAddKeyResult={openAddKeyResult}
-					fetchOkr={fetchOkr}
-					expandAll={expandAll}
-					filterList={filterList}
-					sendUnlockRequest={sendUnlockRequest}
-					filterCondition={filterCondition}
-					uncheckFilterCondition={uncheckFilterCondition}
-					clearAllFilter={clearAllFilter}
-					isDashboard={isDashboard}
-					userDetail={userDetail}
-				/>
-			</div>
+			<MyGoalHead
+				{...props}
+				isDeleteApiCalled={modalProps.isDeleteApiCalled}
+				expandAllObjective={expandAllObjective}
+				openKeyResult={openKeyResult}
+				openAddKeyResult={openAddKeyResult}
+				fetchOkr={fetchOkr}
+				expandAll={expandAll}
+				filterList={filterList}
+				sendUnlockRequest={sendUnlockRequest}
+				filterCondition={filterCondition}
+				uncheckFilterCondition={uncheckFilterCondition}
+				clearAllFilter={clearAllFilter}
+				isDashboard={isDashboard}
+				userDetail={userDetail}
+			/>
 			{currentUser && (
 				<div className='top-heading-area'>
 					{/* <SearchView /> <Typography variant='h2'>

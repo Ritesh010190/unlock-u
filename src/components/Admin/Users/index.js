@@ -417,7 +417,7 @@ export default function Users(props) {
 						</ListItem>
 						<ListItem className='user-col2'>
 							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>
-								{t('employeeIDLabel')} <SortIcon />
+								Emp ID<SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
@@ -427,7 +427,7 @@ export default function Users(props) {
 						</ListItem>
 						<ListItem className='user-col4'>
 							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>
-								{t('organizationLabel')}Organisation <SortIcon />
+								{t('organizationLabel')} <SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col5'>

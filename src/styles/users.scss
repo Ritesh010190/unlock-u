@@ -1,10 +1,6 @@
 @import '../styles/base.scss';
 
 .users-wrapper {
-	.inner-wrapper {
-		max-height: calc(100vh - 250px);
-		min-height: calc(100vh - 250px);
-	}
 	.global-head-action {
 		justify-content: flex-end;
 	}

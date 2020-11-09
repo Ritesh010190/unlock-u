@@ -1,4 +1,12 @@
 @import '../styles/base.scss';
+.unlock-me-wrapper{
+  .main-wrapper{
+    margin: 16em auto 3em;
+  }
+  .global-header{
+    min-height: 7em;
+  }
+}
 
 .okr-listing-top {
   padding: 0.5em 0;
@@ -44,9 +52,6 @@
   }
 }
 .inner-wrapper {
-	max-height: calc(100vh - 250px);
-	min-height: calc(100vh - 250px);
-	overflow-y: auto;
 	padding: 0 3% 3em;
 	.welcome-content {
 		@include flex;
