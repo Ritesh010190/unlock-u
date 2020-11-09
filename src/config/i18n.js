@@ -10,7 +10,7 @@ const resources = {
 	},
 	ru: {
 		translation: Russian,
-	}
+	},
 };
 
 i18n.use(initReactI18next).init({

@@ -10,7 +10,6 @@ import {
 	Typography,
 	FormControl,
 	TextField,
-	Tooltip,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { AddIconSvg, EditIcon, DeleteIcon } from '../../config/svg/CommonSvg';

@@ -19,7 +19,6 @@ const INITIAL_STATE = {
 	assignRolesStatus: '',
 };
 
-
 export default function rolesReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
 		case actionTypes.FETCH_ROLES_PENDING:
@@ -33,7 +32,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				...state,
 				listRolesPending: false,
 				listRolesSuccess: true,
-				listRolesResult: action.payload.entityList
+				listRolesResult: action.payload.entityList,
 			};
 		case actionTypes.FETCH_ROLES_FAILED:
 			return {
@@ -66,7 +65,7 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				addRolesSuccess: false,
 				addRolesStatus: 'error',
 			};
-		
+
 		case actionTypes.EDIT_ROLES_PENDING:
 			return {
 				...state,
@@ -135,8 +134,8 @@ export default function rolesReducer(state = INITIAL_STATE, action) {
 				assignRolesPending: false,
 				assignRolesError: {},
 				assignRolesStatus: '',
-			}
-		};
+			};
+		}
 		default:
 			return state;
 	}
