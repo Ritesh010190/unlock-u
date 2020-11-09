@@ -15,7 +15,6 @@ const INITIAL_STATE = {
 	editUsersStatus: '',
 };
 
-
 export default function usersReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
 		case actionTypes.FETCH_USERS_PENDING:
@@ -29,7 +28,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				...state,
 				listUsersPending: false,
 				listUsersSuccess: true,
-				listUsersResult: action.payload.entity
+				listUsersResult: action.payload.entity,
 			};
 		case actionTypes.FETCH_USERS_FAILED:
 			return {
@@ -38,7 +37,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				listUsersSuccess: false,
 				listUsersError: action.error,
 			};
-		
+
 		case actionTypes.SEARCH_USERS_PENDING:
 			return {
 				...state,
@@ -50,7 +49,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				...state,
 				listUsersPending: false,
 				listUsersSuccess: true,
-				listUsersResult: action.payload.entity
+				listUsersResult: action.payload.entity,
 			};
 		case actionTypes.SEARCH_USERS_FAILED:
 			return {
@@ -108,7 +107,7 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				editUsersSuccess: false,
 				editUsersStatus: 'error',
 			};
-		
+
 		case actionTypes.UPDATE_STATUS: {
 			return {
 				...state,
@@ -124,8 +123,8 @@ export default function usersReducer(state = INITIAL_STATE, action) {
 				editUsersPending: false,
 				editUsersSuccess: false,
 				editUsersStatus: '',
-			}
-		};
+			};
+		}
 		default:
 			return state;
 	}

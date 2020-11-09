@@ -21,7 +21,6 @@ import { ChangeRole } from './ChangeRole';
 import { ChangeOrganization } from './ChangeOrganization';
 import { ChangeReportingTo } from './ChangeReportingTo';
 import { BulkUserUpload } from './BulkUserUpload';
-import { JsonToExcel } from 'react-json-excel';
 import AlertDialog from '../../Common/Dialog';
 import { UnLockIconUser } from '../../../config/svg/Action';
 import { AddIconSvg, SearchIcon, EditIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
@@ -92,27 +91,6 @@ export default function MyUserHead(props) {
 		setOpenUserAction((prev) => !prev);
 	};
 
-	/*============ Download User List ================*/
-	const className = 'download-btn',
-		filename = 'UserList',
-		fields = {
-			firstName: 'First Name',
-			lastName: 'Last Name',
-			emailId: 'Email Id',
-			roleName: 'Role Name',
-			organisationName: 'Organisation Name',
-			employeeCode: 'Employee Code',
-			designation: 'Designation',
-			reportingToFirstName: 'Reporting To FirstName',
-			reportingToLastName: 'Reporting To LastName',
-			reportingToDesignation: 'Reporting To Designation',
-		},
-		style = {
-			padding: '5px',
-		},
-		text = '';
-	/*============ Download User List End ============*/
-
 	/*==== Delete User Popup ======*/
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '' });
 	const handleCloseModal = (e, type) => {
@@ -173,9 +151,15 @@ export default function MyUserHead(props) {
 											<ClickAwayListener onClickAway={handleActionListClose}>
 												<Paper>
 													<MenuList autoFocusItem={openUserAction} id='user-action-list-grow'>
-														<MenuItem onClick={(e) => checkUserSelected(e, 'changeRole')}>{t('changeRoleLabel')}</MenuItem>
-														<MenuItem onClick={(e) => checkUserSelected(e, 'changeOrg')}>{t('changeOrganizationLabel')}</MenuItem>
-														<MenuItem onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>{t('changeReportingLabel')}</MenuItem>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeRole')}>
+															{t('changeRoleLabel')}
+														</MenuItem>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeOrg')}>
+															{t('changeOrganizationLabel')}
+														</MenuItem>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>
+															{t('changeReportingLabel')}
+														</MenuItem>
 													</MenuList>
 												</Paper>
 											</ClickAwayListener>
@@ -191,14 +175,17 @@ export default function MyUserHead(props) {
 											setModalProps({
 												open: true,
 												type: 'lockMultipleUser',
-												message: t('confirmUnlock')
+												message: t('confirmUnlock'),
 											})
 										}
 									>
 										<UnLockIconUser />
 									</Button>
 								) : (
-									<Tooltip title={(doNotUnlock && checkedUser.length > 0) ? t('userAlreadyUnlocked') : t('noUserSelected')} arrow>
+									<Tooltip
+										title={doNotUnlock && checkedUser.length > 0 ? t('userAlreadyUnlocked') : t('noUserSelected')}
+										arrow
+									>
 										<Button className='user-lock-btn disabled'>
 											<UnLockIconUser />
 										</Button>
@@ -283,7 +270,7 @@ export default function MyUserHead(props) {
 					)}
 				</div>
 			</div>
-			
+
 			{drawer.createUser && (
 				<AddUser
 					fetchUsers={props.fetchUsers}

@@ -22,6 +22,7 @@ const BubbleChart = ({
 		if (showSecondLevelContributors === false) {
 			getOKRDetails(contributorDetail);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showSecondLevelContributors]);
 
 	const getMaxYAxis = () => {
@@ -226,7 +227,6 @@ const BubbleChart = ({
 							textOutline: 0,
 						},
 						formatter: function () {
-							
 							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y ? this.point.y : 0} ${t('percentage')}</p>
 							<p class="bubble-label-2">${this.point.z ? this.point.z : 0} ${t('contributors')}</p>
@@ -238,7 +238,7 @@ const BubbleChart = ({
 		},
 		baseChartOptions
 	);
-	
+
 	// level 2
 	const bubbleChartDetailsOptions = Object.assign(
 		{

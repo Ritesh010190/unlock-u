@@ -47,7 +47,6 @@ export const BulkUserUpload = (props) => {
 		const fSize = file.size;
 		const size = Math.round(fSize / 1024);
 		const fileType = file.type;
-		console.log('fileType', fileType)
 		const format = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
 		if (size >= 1024) {
 			enqueueSnackbar(t('fileSize1MB'), { variant: 'error', autoHideDuration: 5000 });
@@ -168,6 +167,7 @@ export const BulkUserUpload = (props) => {
 									<em>Need help!</em> Download the
 									<a
 										target='_blank'
+										rel='noopener noreferrer'
 										href='https://d1c4w4cknd36sb.cloudfront.net/SampleFile/BulkUploadEmployeeTemplate.csv'
 									>
 										template
@@ -176,7 +176,7 @@ export const BulkUserUpload = (props) => {
 							</div>
 							<div className='upload-file' onClick={handleBtnClick}>
 								<div className='upload-file-inner'>
-									<img src={UploadIcon} className='upload-img' />
+									<img src={UploadIcon} alt='Upload File' className='upload-img' />
 									<Typography variant='h4'>
 										<Link href='#' onClick={preventDefault}>
 											Browse file

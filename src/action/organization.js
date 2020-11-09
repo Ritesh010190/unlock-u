@@ -12,7 +12,7 @@ import {
 	updateChildAPI,
 } from '../services/OrgService';
 
-const fetchOrgPending = () => ({
+export const fetchOrgPending = () => ({
 	type: actionTypes.FETCH_ORG_PENDING,
 });
 export const fetchOrgCompleted = (payload) => ({

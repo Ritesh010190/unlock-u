@@ -40,8 +40,8 @@ export default function signReducer(state = INITIAL_STATE, action) {
 				pending: false,
 				messageList: [],
 				error: {},
-			}
-		};
+			};
+		}
 		case actionTypes.LOGOUT:
 			return {
 				...INITIAL_STATE,

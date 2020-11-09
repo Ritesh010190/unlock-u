@@ -1,6 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Button, Typography, InputBase } from '@material-ui/core';
-import { JsonToExcel } from 'react-json-excel';
 import { AddRole } from './AddRole';
 import { AssignRole } from './AssignRole';
 import { EditRole } from './EditRole';
@@ -8,7 +7,7 @@ import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 
 export default function MyRoleHead(props) {
-	const { openDrawer, handleDrawerClose, drawer, handleSearch, roleList } = props;
+	const { openDrawer, handleDrawerClose, drawer, handleSearch } = props;
 	const { t } = useTranslation();
 
 	const [searchValue, setSearchValue] = useState('');
