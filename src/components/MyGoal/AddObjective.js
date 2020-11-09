@@ -569,12 +569,19 @@ export const AddObjective = (props) => {
 
 	const handleObjectiveAttribute = () => {
 		if (addKey.type === 'addObjective' || addKey.type === 'editOkr') {
-			const updatedList = goal.myGoalsDetails.map((item) => {
-				item.isEdit = false;
-				return item;
-			});
-			setGoal({ ...goal, myGoalsDetails: updatedList });
-			setShowKeyResult(false);
+			if (goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)) {
+				if (childRef && childRef.current) {
+					childRef.current.validations();
+				}
+			} else {
+				const updatedList = goal.myGoalsDetails.map((item) => {
+					item.isEdit = false;
+					return item;
+				});
+				setGoal({ ...goal, myGoalsDetails: updatedList });
+
+				setShowKeyResult(false);
+			}
 		} else {
 			setShowKeyResult(!showKeyResult);
 		}
