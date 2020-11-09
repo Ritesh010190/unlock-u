@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useRef, useState, useEffect } from 'react';
 import {
 	Button,
 	Typography,
@@ -106,8 +106,27 @@ export default function MyUserHead(props) {
 	};
 	/*=== Delete User Popup End ===*/
 
+	const [scrolled, setScrolled] = useState(false);
+
+	const handleScroll = () => {
+		const offset = window.scrollY;
+		if (offset > 0) {
+			setScrolled(true);
+		} else {
+			setScrolled(false);
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll);
+	});
+
+	let x = ['navbar'];
+	if (scrolled) {
+		x.push('scrolled');
+	}
+
 	return (
-		<Fragment>
+		<div className={x.join(' ')}>
 			<div className='global-header'>
 				<div className='global-head-info'>
 					<Fragment>
@@ -330,6 +349,6 @@ export default function MyUserHead(props) {
 					modalOpen={modalProps.open}
 				/>
 			)}
-		</Fragment>
+		</div>
 	);
 }

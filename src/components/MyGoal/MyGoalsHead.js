@@ -163,8 +163,27 @@ export default function MyGoalHead(props) {
 		});
 	};
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+
+	const [scrolled, setScrolled] = useState(false);
+
+	const handleScroll = () => {
+		const offset = window.scrollY;
+		if (offset > 0) {
+			setScrolled(true);
+		} else {
+			setScrolled(false);
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll);
+	});
+
+	let x = ['navbar'];
+	if (scrolled) {
+		x.push('scrolled');
+	}
 	return (
-		<Fragment>
+		<div className={x.join(' ')}>
 			{listOkrSuccess === 'success' && (
 				<div className={getClass()}>
 					{listOkrResult &&
@@ -298,6 +317,6 @@ export default function MyGoalHead(props) {
 					{...props}
 				/>
 			)}
-		</Fragment>
+		</div>
 	);
 }

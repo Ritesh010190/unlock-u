@@ -34,6 +34,7 @@ import MainHeaderView from './MainHeaderView';
 import { useTranslation } from 'react-i18next';
 
 export default function MyGoal(props) {
+	
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const {
@@ -298,10 +299,10 @@ export default function MyGoal(props) {
 					let message = 'okr';
 					if (modalProps.type === 'okr') {
 						message = 'Objective';
-						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}&status=1`;
+						data = `goalType=1&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
 					} else {
 						message = 'Key Result';
-						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}&status=1`;
+						data = `goalType=2&goalId=${modalProps.id}&employeeId=${userDetail.employeeId}`;
 					}
 					setModalProps({ open: false, message: '' });
 					const response = await props.deleteObjective(data);
