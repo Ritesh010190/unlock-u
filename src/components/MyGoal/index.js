@@ -141,6 +141,16 @@ export default function MyGoal(props) {
 						setOpenDialog(false);
 					}, 3000);
 				}
+
+				if (getLocalStorageItem('highlightGoal')){
+					setTimeout(() => {
+						var element = document.getElementById("myGoal"+getLocalStorageItem('highlightGoal'));
+						element.scrollIntoView({behavior: "smooth", block: "end", inline: "nearest"});
+					}, 2000);
+					setTimeout(() => {
+						removeLocalStorageItem('highlightGoal');
+					}, 7000)
+				}
 			}
 		} else if (props.listOkrSuccess === 'error') {
 			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
@@ -669,11 +679,13 @@ export default function MyGoal(props) {
 							myGoalList.map((okr) => (
 								<div
 									className={
-										maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+										((maxObjectiveId && okr.goalObjectiveId > maxObjectiveId)
+										|| getLocalStorageItem('highlightGoal') == okr.goalObjectiveId)
 											? 'newly-highlighted okr-listing-content'
 											: 'okr-listing-content'
 									}
 									key={`okr${okr.goalObjectiveId}`}
+									id={`myGoal${okr.goalObjectiveId}`}
 									onClick={(e) => handleChange(e, okr)}
 								>
 									<div className={okr.expand ? 'okr-listing-inner active-okr-list' : 'okr-listing-inner'}>
