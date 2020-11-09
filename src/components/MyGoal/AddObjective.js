@@ -374,6 +374,22 @@ export const AddObjective = (props) => {
 		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail }];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 		if (detail.highlight) {
+			try {
+				props.updateGoalDetails(goal).then((resp) => {
+					if (resp.status === 200) {
+						const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+						props.getDashboardUpdatedDetails(data).then((response) => {
+							if (response && response.status === 200 && response.data && response.data.entity) {
+								if (response.data.entity.myGoalOkrResponses) {
+									const respData = response.data.entity.myGoalOkrResponses;
+									const filterData = respData.filter((item) => item.goalObjectiveId === goal.goalObjectiveId);
+									setGoal(filterData);
+								}
+							}
+						});
+					}
+				});
+			} catch (e) {}
 			setTimeout(() => {
 				const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
 				setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
