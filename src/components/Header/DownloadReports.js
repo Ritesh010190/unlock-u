@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { MenuItem, MenuList } from '@material-ui/core';
 import { JsonToExcel } from 'react-json-excel';
 import { getQuarterStartEnd } from '../../config/utils';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import { DownloadIcon } from '../../config/svg/CommonSvg';
 
 export default function DownloadReports(props) {
@@ -18,6 +18,7 @@ export default function DownloadReports(props) {
 			quarterReport(data);
 			progressReport(data);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const [statusReportData, setStatusReportData] = useState([]);

@@ -4,10 +4,9 @@ import { AvatarGroup } from '@material-ui/lab';
 import { getUserName, createUUID } from '../../config/utils';
 import ContributorsList from './ContributorsList';
 import { Fragment } from 'react';
-import { getLocalStorageItem } from '../../services/StorageService';
 
 export default function Contributors(props) {
-	const { type, contributors, okr, hideList } = props;
+	const { type, contributors, okr } = props;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [open, setOpen] = useState(false);
 

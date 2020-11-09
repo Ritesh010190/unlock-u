@@ -1,26 +1,27 @@
 import axios from 'axios';
 import { getLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
-import { fetchNotification,fetchNotificationForAdmin } from '../action/notification';
+import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
 
 axios.interceptors.request.use((req) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-		if (loginRequired && userDetail && 
-				(req && req.method === 'post' || req.method === 'put' || req.method === 'delete')
-		) {
-			setTimeout(() => {
-				const data = `employeeId=${userDetail.employeeId}`;
-				if (getLocalStorageItem('LoginAs') === 'admin'){
-					store.dispatch(fetchNotificationForAdmin(data));
-				} else {
-					store.dispatch(fetchNotification(data));
-				}
-			}, 2000);
-		}
-		return req;
-   	}
-);
+	if (
+		loginRequired &&
+		userDetail &&
+		((req && req.method === 'post') || req.method === 'put' || req.method === 'delete')
+	) {
+		setTimeout(() => {
+			const data = `employeeId=${userDetail.employeeId}`;
+			if (getLocalStorageItem('LoginAs') === 'admin') {
+				store.dispatch(fetchNotificationForAdmin(data));
+			} else {
+				store.dispatch(fetchNotification(data));
+			}
+		}, 2000);
+	}
+	return req;
+});
 axios.interceptors.response.use(null, (error) => {
 	showErrorDialog(error.response);
 	return Promise.reject(error);
