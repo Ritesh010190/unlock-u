@@ -515,10 +515,12 @@ export default function MyGoal(props) {
 		});
 	};
 
-	const sendUnlockRequest = () => {
+	const sendUnlockRequest = (isUnLockRequested) => {
 		setModalProps({
 			open: true,
-			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
+			message: isUnLockRequested
+				? `Seems like you have already made a request. Are you sure you want to send a request for editing the objectives to your Manager?`
+				: `Are you sure you want to send a request for editing the objectives to your Manager?`,
 			unlockRequest: true,
 		});
 	};
