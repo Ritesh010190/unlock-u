@@ -29,12 +29,9 @@ import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils'
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import { useTranslation } from 'react-i18next';
 
 export const AddObjective = (props) => {
-	AOS.init();
 	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -662,13 +659,7 @@ export const AddObjective = (props) => {
 						)}
 					</div>
 					{loader && <LinearLoader data={props.addGoalStatus === 'success'} />}
-					<div
-						className='okr-drawer-content'
-						id='custom-scroll'
-						data-aos='fade-in'
-						data-aos-duration='1500'
-						data-aos-anchor-placement='top-center'
-					>
+					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
