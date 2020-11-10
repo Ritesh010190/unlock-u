@@ -256,7 +256,6 @@ export const AddObjective = (props) => {
 		if (type === 1) {
 			setShowKeyResult(true);
 			setTimeout(() => {
-				console.log(childRef);
 				childRef.current.callUpdateKeyDetail(item, type);
 			}, 100);
 		} else {
@@ -383,7 +382,6 @@ export const AddObjective = (props) => {
 	};
 
 	const updateKeyDetail = (value, name, keyToRemove, deleteKr, type, isEdit, employeeId) => {
-		console.log(value, name, keyToRemove, deleteKr, type, isEdit, employeeId);
 		if (keyToRemove && deleteKr && type === 2) {
 			const updatedList = goal.myGoalsDetails.filter((item) => item[keyToRemove] !== deleteKr[keyToRemove]);
 			setGoal({ ...goal, myGoalsDetails: updatedList });
@@ -405,7 +403,25 @@ export const AddObjective = (props) => {
 				return item;
 			});
 			setIsUpdate(true);
-			setGoal({ ...goal, myGoalsDetails: updatedList });
+			if (name === 'contributors') {
+				if (employeeId) {
+					const ifExistInMyGoal = goal.myGoalsDetails.find((detail) =>
+						detail.contributors.find((item) => item === employeeId)
+					);
+					if (!ifExistInMyGoal) {
+						setGoal({
+							...goal,
+							contributors: [...new Set([...goal.contributors.filter((item) => item !== employeeId)])],
+							myGoalsDetails: updatedList,
+						});
+					}
+				}
+			} else {
+				setGoal({
+					...goal,
+					myGoalsDetails: updatedList,
+				});
+			}
 		} else {
 			const updatedList = goal.myGoalsDetails.map((item) => {
 				if (item.goalKeyId === addKey.id) {
@@ -553,12 +569,19 @@ export const AddObjective = (props) => {
 
 	const handleObjectiveAttribute = () => {
 		if (addKey.type === 'addObjective' || addKey.type === 'editOkr') {
-			const updatedList = goal.myGoalsDetails.map((item) => {
-				item.isEdit = false;
-				return item;
-			});
-			setGoal({ ...goal, myGoalsDetails: updatedList });
-			setShowKeyResult(false);
+			if (goal.myGoalsDetails.find((item) => item.keyDescription === '' || !item.dueDate)) {
+				if (childRef && childRef.current) {
+					childRef.current.validations();
+				}
+			} else {
+				const updatedList = goal.myGoalsDetails.map((item) => {
+					item.isEdit = false;
+					return item;
+				});
+				setGoal({ ...goal, myGoalsDetails: updatedList });
+
+				setShowKeyResult(false);
+			}
 		} else {
 			setShowKeyResult(!showKeyResult);
 		}
@@ -694,9 +717,7 @@ export const AddObjective = (props) => {
 															}
 															label='Private'
 														/>
-														<Typography variant='body2'>
-															{t('privateOrgLabel')}
-														</Typography>
+														<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
 													</div>
 												)}
 											</div>
@@ -744,9 +765,7 @@ export const AddObjective = (props) => {
 														maxDate={cycleEndDate}
 														minDate={new Date()}
 														invalidDateMessage={t('startDateInvalid')}
-														minDateMessage={
-															addKey.type === 'addObjective' ? t('startDateBeforeCurrent') : ''
-														}
+														minDateMessage={addKey.type === 'addObjective' ? t('startDateBeforeCurrent') : ''}
 													/>
 													<KeyboardDatePicker
 														disablePast
@@ -765,9 +784,7 @@ export const AddObjective = (props) => {
 														minDate={goal.startDate}
 														maxDate={cycleEndDate}
 														invalidDateMessage={t('endDateInvalid')}
-														minDateMessage={
-															addKey.type === 'addObjective' ? t('endDateBeforeCurrent') : ''
-														}
+														minDateMessage={addKey.type === 'addObjective' ? t('endDateBeforeCurrent') : ''}
 														maxDateMessage={t('endDateAfterCycleDate')}
 													/>
 												</MuiPickersUtilsProvider>
