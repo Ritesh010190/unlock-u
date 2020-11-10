@@ -45,7 +45,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 						transform={`translate(${x},${y})`}
 						width={48}
 						height={48}
-						onClick={!nodeData.currentUser && handleOnClick}
+						onClick={!nodeData.currentUser ? handleOnClick : undefined}
 						opacity={chartType === 'people' && nodeData.currentUser ? 0 : 1}
 					>
 						{/* <circle r='9' fill='#39A3FA' stroke='white' /> */}
