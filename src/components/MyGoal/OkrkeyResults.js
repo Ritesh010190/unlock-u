@@ -37,7 +37,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 
 	useImperativeHandle(ref, () => ({
 		callAddKeyForm() {
-			addKeysForm(true);
+			addKeysForm(true, 1);
 		},
 		callUpdateKeyDetail(item, type) {
 			updateKeyResult(item, type);
@@ -95,7 +95,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 	};
 
 	/** add keys */
-	const addKeysForm = async (isKeyAdded) => {
+	const addKeysForm = async (isKeyAdded, type) => {
 		if (keyDetail.keyDescription.trim() === '' && goal.myGoalsDetails && goal.myGoalsDetails.length > 0) {
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
 			setIsKeyResultAdded(true);
@@ -104,7 +104,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				if (keyDetail.isEdit) {
 					await props.updateKeyDetail('', '', keyDetail.keyToRemove, keyDetail, 1, false);
 				} else {
-					await props.addKeyDetail({ ...keyDetail, highlight: true });
+					await props.addKeyDetail({ ...keyDetail, highlight: true }, type);
 				}
 				setIsKeyResultAdded(isKeyAdded);
 				setErrorObj(() => ({ validKey: true, validDueDate: true }));

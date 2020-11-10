@@ -46,7 +46,7 @@ export default function KeyList(props) {
 
 	const addKeysForm = (key) => {
 		setChecked(true);
-		props.addKeysForm(key);
+		props.addKeysForm(key, 2);
 	};
 
 	/** get update key detail */
