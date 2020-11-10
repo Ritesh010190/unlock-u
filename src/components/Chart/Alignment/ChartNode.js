@@ -44,6 +44,7 @@ const ChartNode = ({
 	const [isChildrenCollapsed, setIsChildrenCollapsed] = useState(childrenCollapsed);
 	const [topEdgeExpanded, setTopEdgeExpanded] = useState(false);
 	const [bottomEdgeExpanded, setBottomEdgeExpanded] = useState(false);
+	console.log('Working...');
 
 	const nodeClass = ['oc-node', isChildrenCollapsed ? 'isChildrenCollapsed' : '', className]
 		.filter((item) => item)
