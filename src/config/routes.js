@@ -11,7 +11,7 @@ import People from '../containers/People';
 import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
-import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem, clearLocalStorage } from '../services/StorageService';
 import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
@@ -71,15 +71,22 @@ export default function AppRoutes(props) {
 	const checkForAuthorization = (url) => {
 		if (getLocalStorageItem('LoginAs') === 'user') {
 			if (USER_ROUTES.findIndex((item) => item === url) === -1) {
-				localStorage.clear();
+				clearLocalStorage();
 				history.push('/');
 			}
 		} else if (getLocalStorageItem('LoginAs') === 'admin') {
 			if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
-				localStorage.clear();
+				clearLocalStorage();
 				history.push('/');
 			}
-		}
+		} else {
+			//==== if user is accessing page
+			//==== user is not autorized then  
+			if (USER_ROUTES.findIndex((item) => item === url) > -1 || 
+				ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
+					setLocalStorageItem('redirectUrl', url);
+			}
+		}	
 	};
 
 	/** render router only when user is loggedIn */

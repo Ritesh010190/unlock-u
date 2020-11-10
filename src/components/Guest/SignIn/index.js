@@ -4,7 +4,7 @@ import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
 import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
@@ -91,13 +91,25 @@ export default function Login(props) {
 			//===================================//
 
 			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
-				setLocalStorageItem('LoginAs', 'admin');
-				props.history.push('/organization');
+				//=== if user is admin but redirect url is set
+				//=== then user will redirect to that url
+				if ( getLocalStorageItem('redirectUrl') ) {
+					setLocalStorageItem('LoginAs', 'user');
+					props.history.push('/'+getLocalStorageItem('redirectUrl'));
+				} else {
+					setLocalStorageItem('LoginAs', 'admin');
+					props.history.push('/organization');
+				}
 			} else {
 				setLocalStorageItem('LoginAs', 'user');
-				props.history.push('/unlock-me');
+				if ( getLocalStorageItem('redirectUrl') ) {
+					props.history.push('/'+getLocalStorageItem('redirectUrl'));
+				} else {
+					props.history.push('/unlock-me');
+				}
 			}
 			window.location.reload();
+			removeLocalStorageItem('redirectUrl')
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);

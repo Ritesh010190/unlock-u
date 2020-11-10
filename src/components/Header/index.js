@@ -15,7 +15,7 @@ import AdminNotification from './AdminNotification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { HOME, ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/header.scss';
 
@@ -29,7 +29,11 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	if (!userDetail) {
-		localStorage.clear();
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		clearLocalStorage();
+		if (redirectUrl) {
+			setLocalStorageItem('redirectUrl', redirectUrl)
+		} 
 		window.location = LOGIN_INITIATOR_URL;
 	}
 

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, FormHelperText, Link } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
 import { LockIconLine } from '../../../config/svg/CommonSvg';
 
 export default function ChangePassword(props) {
@@ -109,7 +109,7 @@ export default function ChangePassword(props) {
 				props.setProfileOpen(false);
 				/*=== Logout User =====*/
 				props.logoutAction();
-				localStorage.clear();
+				clearLocalStorage();
 				window.location.reload();
 			} else {
 				props.setLoader(false);
