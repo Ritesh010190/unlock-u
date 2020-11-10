@@ -14,6 +14,7 @@ import { Button } from '@material-ui/core';
 const customHistory = createBrowserHistory(); //This maintains custom history
 const notiStackRef = React.createRef();
 const onClickDismiss = (key) => () => {
+	console.log(key);
 	notiStackRef.current.closeSnackbar(key);
 };
 
