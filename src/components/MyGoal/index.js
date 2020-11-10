@@ -271,12 +271,13 @@ export default function MyGoal(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleDeleteObjective = (id, type, objective) => {
 		let idToDelete = id;
-		let message = `Are you sure you want to delete the ${type === 'okr' ? 'Goal' : 'Key Result'}?`;
+		let message = t('deleteConfirmationforAlignment', {
+			type: `${type === 'okr' ? t('objective') : t('keyResultTab')}`,
+		});
 		if (type === 'kr') {
 			const findKrLength = objective.myGoalsDetails.length;
 			if (findKrLength === 1) {
-				message =
-					'Its the only key result aligned to this goal, if you delete this. Goal will also be deleted. Are you still want to delete this goal';
+				message = t('keyAlignedObjective');
 				//idToDelete = objective.goalObjectiveId;
 				//type = 'okr';
 			}
