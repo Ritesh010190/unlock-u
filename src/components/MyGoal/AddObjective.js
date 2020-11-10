@@ -366,13 +366,13 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const addKeyDetail = (detail) => {
+	const addKeyDetail = (detail, type) => {
 		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
 		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail }];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 		if (detail.highlight) {
 			try {
-				if (addKey && (addKey.type === 'editOkr' || addKey.type === 'addKey')) {
+				if (type === 2 && addKey && (addKey.type === 'editOkr' || addKey.type === 'addKey')) {
 					let dataToSave = [{ ...goal, contributors, myGoalsDetails: updatedKeyDetail }];
 					dataToSave = deleteJsonKey(dataToSave);
 					props.updateGoalDetails(dataToSave).then((resp) => {
