@@ -185,7 +185,7 @@ export default function Notification(props) {
 						handleNotificationClose();
 					}
 				}
-			} else  {
+			} else if (item.url && item.url.includes('Contributors')) {
 				const itemArray = item.url.split('/');
 				const goalId = itemArray[1] ? itemArray[1].trim() : 0;
 				setLocalStorageItem('highlightGoal', goalId);
