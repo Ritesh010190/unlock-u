@@ -680,7 +680,8 @@ export default function MyGoal(props) {
 								<div
 									className={
 										(maxObjectiveId && okr.goalObjectiveId > maxObjectiveId) ||
-										getLocalStorageItem('highlightGoal') == okr.goalObjectiveId
+										(getLocalStorageItem('highlightGoal') &&
+											parseInt(getLocalStorageItem('highlightGoal')) === parseInt(okr.goalObjectiveId))
 											? 'newly-highlighted okr-listing-content'
 											: 'okr-listing-content'
 									}

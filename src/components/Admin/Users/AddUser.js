@@ -327,7 +327,9 @@ export const AddUser = (props) => {
 											/>
 
 											<FormControl className='users-fields-col2 role-name'>
-												<InputLabel id='role-select-label' required>{t('roleLabel')}</InputLabel>
+												<InputLabel id='role-select-label' required>
+													{t('roleLabel')}
+												</InputLabel>
 												<Select
 													labelId='role-select-label'
 													id='role-select'
@@ -358,7 +360,9 @@ export const AddUser = (props) => {
 
 										<div className='users-fields'>
 											<FormControl className='org-select' style={{ width: '100%' }}>
-												<InputLabel id='org-select-label' required>{t('organizationLabel')}</InputLabel>
+												<InputLabel id='org-select-label' required>
+													{t('organizationLabel')}
+												</InputLabel>
 												<Select
 													required
 													labelId='org-select-label'

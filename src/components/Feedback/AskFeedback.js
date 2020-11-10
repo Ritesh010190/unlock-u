@@ -48,10 +48,7 @@ export default function AskFeedback(props) {
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
 	const [formData, setFormData] = useState({
-		message:
-			type === 'okr' || feedbackOnTypeId === 1
-				? t('giveFeedbackOkr')
-				: t('giveFeedbackKr'),
+		message: type === 'okr' || feedbackOnTypeId === 1 ? t('giveFeedbackOkr') : t('giveFeedbackKr'),
 		submit: false,
 	});
 
@@ -59,10 +56,7 @@ export default function AskFeedback(props) {
 		if (isAskFeedback) {
 			setFormData({
 				...formData,
-				message:
-					type === 'okr' || feedbackOnTypeId === 1
-						? t('askFeedbackOkr')
-						: t('askFeedbackKr'),
+				message: type === 'okr' || feedbackOnTypeId === 1 ? t('askFeedbackOkr') : t('askFeedbackKr'),
 			});
 		} else if (requestOneOnOne) {
 			setFormData({
@@ -189,12 +183,12 @@ export default function AskFeedback(props) {
 		event.stopPropagation();
 	};
 
-	const callbackRef = useCallback(inputElement => {
-		setTimeout(()=> {
+	const callbackRef = useCallback((inputElement) => {
+		setTimeout(() => {
 			if (inputElement) {
 				//inputElement.focus();
-		  	}
-		}, 2000)
+			}
+		}, 2000);
 	}, []);
 
 	return (
@@ -279,9 +273,7 @@ export default function AskFeedback(props) {
 												onFocus={handleEvent}
 												onChange={setMessageValue}
 												error={formData.submit && formData.message.trim() === ''}
-												helperText={
-													formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
-												}
+												helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
 											/>
 										</FormControl>
 									</Fragment>
@@ -352,9 +344,7 @@ export default function AskFeedback(props) {
 																	onChange={setMessageValue}
 																	error={formData.submit && formData.message.trim() === ''}
 																	helperText={
-																		formData.submit && formData.message.trim() === ''
-																			? t('enterValidMessage')
-																			: ''
+																		formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
 																	}
 																/>
 															}
@@ -375,9 +365,7 @@ export default function AskFeedback(props) {
 													// onFocus={handleEvent}
 													onChange={setMessageValue}
 													error={formData.submit && formData.message.trim() === ''}
-													helperText={
-														formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
-													}
+													helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
 												/>
 											</FormControl>
 										)}

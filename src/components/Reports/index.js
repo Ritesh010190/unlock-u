@@ -133,7 +133,7 @@ const Reports = (props) => {
 	return (
 		<Fragment>
 			<Box>
-				<Header callApis={callApis}/>
+				<Header callApis={callApis} />
 			</Box>
 			<div className='inner-wrapper' id='custom-scroll'>
 				<div className='reports-graph-container'>
@@ -141,8 +141,12 @@ const Reports = (props) => {
 						<Box display='flex'>
 							<Box className='graph-full-container'>
 								<Box className='graph-title' display='flex'>
-					                <Typography variant='h4'>{t('okrstoFocus')}</Typography>
-									<Tooltip title={t('okrstoFocusTooltip')}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+									<Typography variant='h4'>{t('okrstoFocus')}</Typography>
+									<Tooltip title={t('okrstoFocusTooltip')}>
+										<Icon className='allign-tooltip'>
+											<TipsIcon />
+										</Icon>
+									</Tooltip>
 								</Box>
 								<OKRChart ref={chartOneRef} okrDetail={okrDetail} getUserDetails={getUserDetails} {...props} />
 							</Box>
@@ -159,8 +163,12 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-						        <Typography variant='h4'>{t('teamPerformance')}</Typography>
-								<Tooltip title={t('teamPerformanceTooltip')}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+								<Typography variant='h4'>{t('teamPerformance')}</Typography>
+								<Tooltip title={t('teamPerformanceTooltip')}>
+									<Icon className='allign-tooltip'>
+										<TipsIcon />
+									</Icon>
+								</Tooltip>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -204,8 +212,12 @@ const Reports = (props) => {
 							}
 						>
 							<Box className='graph-title'>
-						        <Typography variant='h4'>{t('mostActivityKrs')}</Typography>
-								<Tooltip title={t('mostActivityKrsTooltip')}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+								<Typography variant='h4'>{t('mostActivityKrs')}</Typography>
+								<Tooltip title={t('mostActivityKrsTooltip')}>
+									<Icon className='allign-tooltip'>
+										<TipsIcon />
+									</Icon>
+								</Tooltip>
 							</Box>
 							<Box className='graph-chart'>
 								<Box className='graph-actions'>
@@ -251,8 +263,12 @@ const Reports = (props) => {
 						>
 							<Box className='graph-title' display='flex' justifyContent='space-between'>
 								<Box display='flex' alignItems='center'>
-						        <Typography variant='h4'>{t('weeklyProgressionKR')}</Typography>
-								<Tooltip title={t('weeklyProgressKRTooltip')}><Icon className="allign-tooltip"><TipsIcon /></Icon></Tooltip>
+									<Typography variant='h4'>{t('weeklyProgressionKR')}</Typography>
+									<Tooltip title={t('weeklyProgressKRTooltip')}>
+										<Icon className='allign-tooltip'>
+											<TipsIcon />
+										</Icon>
+									</Tooltip>
 								</Box>
 								<Button
 									aria-controls='simple-menu'

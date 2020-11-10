@@ -191,9 +191,7 @@ export const AlignObjective = (props) => {
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<div className='align-colleague-label'>
 										<Typography>{t('goalAlignToLabel')}</Typography>
-										<Tooltip
-											title={t('searchEmpToAlignLabel')}
-										>
+										<Tooltip title={t('searchEmpToAlignLabel')}>
 											<Icon className='allign-tooltip'>
 												<TipsIcon />
 											</Icon>

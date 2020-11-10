@@ -50,9 +50,7 @@ export default function OkrProgress(props) {
 						disabled
 						style={{ color }}
 					/>
-					{ okr.goalProgressTime && (
-						<Typography variant="body2">Updated: {getTime(okr.goalProgressTime)}</Typography>
-					)}
+					{okr.goalProgressTime && <Typography variant='body2'>Updated: {getTime(okr.goalProgressTime)}</Typography>}
 				</Fragment>
 			) : (
 				<Fragment>
@@ -68,8 +66,8 @@ export default function OkrProgress(props) {
 						style={{ color }}
 						disabled={currentUser || Boolean(isScoreLocked) ? true : false}
 					/>
-					{ okrKeyDetail && okrKeyDetail.keyProgressTime && (
-						<Typography variant="body2">Updated: {getTime(okrKeyDetail.keyProgressTime)}</Typography>
+					{okrKeyDetail && okrKeyDetail.keyProgressTime && (
+						<Typography variant='body2'>Updated: {getTime(okrKeyDetail.keyProgressTime)}</Typography>
 					)}
 				</Fragment>
 			)}

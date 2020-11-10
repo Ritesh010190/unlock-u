@@ -62,16 +62,15 @@ describe('Feedback Action', () => {
 		});
 	});
 
-
 	describe('Give Feedback Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
-	
+
 		afterEach(function () {
 			moxios.uninstall();
 		});
-	
+
 		it('Give Feedback with success', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -82,12 +81,12 @@ describe('Feedback Action', () => {
 					},
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.GIVE_FEEDBACK_PENDING },
 				{ type: actionTypes.GIVE_FEEDBACK_SUCCESS, payload: { data: [] } },
 			];
-	
+
 			const store = mockStore({ data: [] });
 			const formData = {
 				feedbackDetailId: 0,
@@ -96,7 +95,7 @@ describe('Feedback Action', () => {
 				feedbackRequestId: 0,
 				feedbackOnTypeId: 1,
 				feedbackOnId: 1234,
-				sharedRemark: "Unit Testing",
+				sharedRemark: 'Unit Testing',
 				status: 3,
 			};
 			return store.dispatch(actions.giveFeedback(formData)).then((resp) => {
@@ -104,7 +103,7 @@ describe('Feedback Action', () => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		}, 3000);
-	
+
 		it('Give Feedback with failure', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -113,7 +112,7 @@ describe('Feedback Action', () => {
 					response: 'Error',
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.GIVE_FEEDBACK_PENDING },
 				{
@@ -121,7 +120,7 @@ describe('Feedback Action', () => {
 					error: new Error('Request failed with status code 400'),
 				},
 			];
-	
+
 			const store = mockStore({ error: '' });
 			const formData = {
 				feedbackDetailId: null,
@@ -143,11 +142,11 @@ describe('Feedback Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
-	
+
 		afterEach(function () {
 			moxios.uninstall();
 		});
-	
+
 		it('ASK Feedback with success', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -158,12 +157,12 @@ describe('Feedback Action', () => {
 					},
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.ASK_FEEDBACK_PENDING },
 				{ type: actionTypes.ASK_FEEDBACK_SUCCESS, payload: { data: [] } },
 			];
-	
+
 			const store = mockStore({ data: [] });
 			const formData = {
 				raisedTypeId: 1,
@@ -171,14 +170,14 @@ describe('Feedback Action', () => {
 				feedbackById: 398,
 				feedbackOnTypeId: 1234,
 				feedbackOnId: 1234,
-				requestRemark: "Unit Testing",
+				requestRemark: 'Unit Testing',
 			};
 			return store.dispatch(actions.askFeedback(formData)).then((resp) => {
 				// return of async actions
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		}, 3000);
-	
+
 		it('ASK Feedback with failure', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -187,7 +186,7 @@ describe('Feedback Action', () => {
 					response: 'Error',
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.ASK_FEEDBACK_PENDING },
 				{
@@ -195,7 +194,7 @@ describe('Feedback Action', () => {
 					error: new Error('Request failed with status code 400'),
 				},
 			];
-	
+
 			const store = mockStore({ error: '' });
 			const formData = {
 				raisedTypeId: null,
@@ -209,18 +208,17 @@ describe('Feedback Action', () => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		});
-	}); 
-	
-	
+	});
+
 	describe('Request OneToOne Feedback Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
-	
+
 		afterEach(function () {
 			moxios.uninstall();
 		});
-	
+
 		it('Request OneToOne Feedback with success', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -231,12 +229,12 @@ describe('Feedback Action', () => {
 					},
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.FEEDBACK_1_TO_1_PENDING },
 				{ type: actionTypes.FEEDBACK_1_TO_1_SUCCESS, payload: { data: [] } },
 			];
-	
+
 			const store = mockStore({ data: [] });
 			const formData = {
 				requestId: 1234,
@@ -250,7 +248,7 @@ describe('Feedback Action', () => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		}, 3000);
-	
+
 		it('Request OneToOne Feedback with failure', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -259,7 +257,7 @@ describe('Feedback Action', () => {
 					response: 'Error',
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.FEEDBACK_1_TO_1_PENDING },
 				{
@@ -267,7 +265,7 @@ describe('Feedback Action', () => {
 					error: new Error('Request failed with status code 400'),
 				},
 			];
-	
+
 			const store = mockStore({ error: '' });
 			const formData = {
 				requestId: null,
@@ -280,17 +278,17 @@ describe('Feedback Action', () => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		});
-	}); 
+	});
 
 	describe('Comment Feedback Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
-	
+
 		afterEach(function () {
 			moxios.uninstall();
 		});
-	
+
 		it('Comment Feedback with success', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -301,12 +299,12 @@ describe('Feedback Action', () => {
 					},
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.COMMENT_FEEDBACK_PENDING },
 				{ type: actionTypes.COMMENT_FEEDBACK_SUCCESS, payload: { data: [] } },
 			];
-	
+
 			const store = mockStore({ data: [] });
 			const formData = {
 				comments: 'Unit Testing',
@@ -318,7 +316,7 @@ describe('Feedback Action', () => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		}, 3000);
-	
+
 		it('Comment Feedback with failure', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -327,7 +325,7 @@ describe('Feedback Action', () => {
 					response: 'Error',
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.COMMENT_FEEDBACK_PENDING },
 				{
@@ -335,7 +333,7 @@ describe('Feedback Action', () => {
 					error: new Error('Request failed with status code 400'),
 				},
 			];
-	
+
 			const store = mockStore({ error: '' });
 			const formData = {
 				comments: null,
@@ -346,6 +344,5 @@ describe('Feedback Action', () => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		});
-	}); 
-
+	});
 });

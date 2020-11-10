@@ -29,12 +29,18 @@ export default function OrganizationMenu(props) {
 						<Paper>
 							<MenuList autoFocusItem={open} id='menu-list-grow'>
 								{currentOrg.parentId === 0 ? (
-									<MenuItem onClick={() => openOrgDrawer('editOrg', 'Edit Organization', currentOrg)}>{t('editLabel')}</MenuItem>
+									<MenuItem onClick={() => openOrgDrawer('editOrg', 'Edit Organization', currentOrg)}>
+										{t('editLabel')}
+									</MenuItem>
 								) : (
-									<MenuItem onClick={() => openOrgDrawer('editChild', 'Edit Child', currentOrg)}>{t('editLabel')}</MenuItem>
+									<MenuItem onClick={() => openOrgDrawer('editChild', 'Edit Child', currentOrg)}>
+										{t('editLabel')}
+									</MenuItem>
 								)}
 								{/** <MenuItem onClick={() => openOrgDrawer('addParent', 'Add Parent', currentOrg)}>Add Parent</MenuItem> **/}
-								<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>{t('addChildLabel')}</MenuItem>
+								<MenuItem onClick={() => openOrgDrawer('addChild', 'Add Child', currentOrg)}>
+									{t('addChildLabel')}
+								</MenuItem>
 								<MenuItem onClick={() => openOrgDrawer('addUser', 'Add User', currentOrg)}>{t('addUsers')}</MenuItem>
 							</MenuList>
 						</Paper>

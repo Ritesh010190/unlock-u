@@ -66,16 +66,15 @@ describe('User List Action', () => {
 		});
 	});
 
-
 	describe('Add User Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
-	
+
 		afterEach(function () {
 			moxios.uninstall();
 		});
-	
+
 		// it('Add Users with success', () => {
 		// 	moxios.wait(() => {
 		// 		const request = moxios.requests.mostRecent();
@@ -86,12 +85,12 @@ describe('User List Action', () => {
 		// 			},
 		// 		});
 		// 	});
-	
+
 		// 	const expectedActions = [
 		// 		{ type: actionTypes.ADD_USERS_PENDING },
 		// 		{ type: actionTypes.ADD_USERS_SUCCESS, payload: { data: [] } },
 		// 	];
-	
+
 		// 	const store = mockStore({ data: [] });
 		// 	const formData = {
 		// 		firstName: 'Rahul',
@@ -108,7 +107,7 @@ describe('User List Action', () => {
 		// 		expect(store.getActions()).toEqual(expectedActions);
 		// 	});
 		// }, 3000);
-	
+
 		it('Add Users with failure', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -117,7 +116,7 @@ describe('User List Action', () => {
 					response: 'Error',
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.ADD_USERS_PENDING },
 				{
@@ -125,7 +124,7 @@ describe('User List Action', () => {
 					error: 'failed',
 				},
 			];
-	
+
 			const store = mockStore({ error: '' });
 			const formData = {
 				firstName: null,
@@ -136,23 +135,22 @@ describe('User List Action', () => {
 				roleId: null,
 				organizationId: null,
 				reportingTo: null,
-			}
+			};
 			return store.dispatch(actions.addUsers(formData)).then(() => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		});
-	});	
-
+	});
 
 	describe('Edit User Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
-	
+
 		afterEach(function () {
 			moxios.uninstall();
 		});
-	
+
 		// it('Edit Users with success', () => {
 		// 	moxios.wait(() => {
 		// 		const request = moxios.requests.mostRecent();
@@ -163,12 +161,12 @@ describe('User List Action', () => {
 		// 			},
 		// 		});
 		// 	});
-	
+
 		// 	const expectedActions = [
 		// 		{ type: actionTypes.EDIT_USERS_PENDING },
 		// 		{ type: actionTypes.EDIT_USERS_SUCCESS, payload: { data: [] } },
 		// 	];
-	
+
 		// 	const store = mockStore({ data: [] });
 		// 	const formData = {
 		// 		employeeId: null,
@@ -186,7 +184,7 @@ describe('User List Action', () => {
 		// 		expect(store.getActions()).toEqual(expectedActions);
 		// 	});
 		// }, 3000);
-	
+
 		it('Edit Users with failure', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -195,7 +193,7 @@ describe('User List Action', () => {
 					response: 'Error',
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.EDIT_USERS_PENDING },
 				{
@@ -203,7 +201,7 @@ describe('User List Action', () => {
 					error: 'failed',
 				},
 			];
-	
+
 			const store = mockStore({ error: '' });
 			const formData = {
 				employeeId: null,
@@ -215,10 +213,10 @@ describe('User List Action', () => {
 				roleId: null,
 				organizationId: null,
 				reportingTo: null,
-			}
+			};
 			return store.dispatch(actions.editUsers(formData)).then(() => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		});
-	});	
+	});
 });

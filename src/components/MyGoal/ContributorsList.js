@@ -1,10 +1,21 @@
 import React from 'react';
-import { Typography, Avatar, List, ListItem, ListItemAvatar, ListItemText,Popper, Grow, ClickAwayListener, MenuList} from '@material-ui/core';
+import {
+	Typography,
+	Avatar,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+	Popper,
+	Grow,
+	ClickAwayListener,
+	MenuList,
+} from '@material-ui/core';
 import { getUserName, createUUID } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 
 const ContributorsList = (props) => {
-	const { okr, contributors,anchorEl,open,setOpen,setAnchorEl} = props;
+	const { okr, contributors, anchorEl, open, setOpen, setAnchorEl } = props;
 	const { t } = useTranslation();
 	const { firstName, lastName, imagePath } = okr;
 	const handleClose = () => {
@@ -12,7 +23,7 @@ const ContributorsList = (props) => {
 		setAnchorEl(null);
 	};
 	const handleListKeyDown = (event) => {
-		if (event.key === "Tab") {
+		if (event.key === 'Tab') {
 			event.preventDefault();
 			setOpen(false);
 		}
@@ -50,14 +61,10 @@ const ContributorsList = (props) => {
 			transition
 			placement='bottom-start'
 		>
-			{({ TransitionProps}) => (
+			{({ TransitionProps }) => (
 				<Grow {...TransitionProps}>
 					<ClickAwayListener onClickAway={handleClose}>
-						<MenuList 
-							className=''
-							autoFocusItem={open}
-                    		onKeyDown={handleListKeyDown}
-						>
+						<MenuList className='' autoFocusItem={open} onKeyDown={handleListKeyDown}>
 							<div className='contributor-parent'>
 								<List>
 									<ListItem>
@@ -68,7 +75,10 @@ const ContributorsList = (props) => {
 												<Avatar>{getUserName(okr)}</Avatar>
 											)}
 										</ListItemAvatar>
-										<ListItemText primary={`${firstName} ${lastName}`} secondary={okr.designation ? okr.designation : ''} />
+										<ListItemText
+											primary={`${firstName} ${lastName}`}
+											secondary={okr.designation ? okr.designation : ''}
+										/>
 									</ListItem>
 								</List>
 							</div>

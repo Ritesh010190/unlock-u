@@ -1,6 +1,15 @@
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, FormHelperText, Link } from '@material-ui/core';
+import {
+	InputLabel,
+	Input,
+	InputAdornment,
+	IconButton,
+	Typography,
+	Button,
+	FormHelperText,
+	Link,
+} from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -129,11 +138,11 @@ export default function ChangePassword(props) {
 						<Typography className='title' variant='h3'>
 							{t('resetPassword')}
 						</Typography>
-						{formData.disabled &&
+						{formData.disabled && (
 							<Typography variant='body2'>
 								You can't make modifications to this section as your credentials are created outside this application.
 							</Typography>
-						}
+						)}
 					</div>
 					<div className='input-group-wrapper'>
 						<InputLabel htmlFor='profile-oldpassword' className='first-lbl'>
@@ -230,14 +239,20 @@ export default function ChangePassword(props) {
 						{/* </FormControl> */}
 
 						<div className='okr-form-action password-btn-action'>
-							<Button className='submitBtn btn1 save-btn' color='primary' 
+							<Button
+								className='submitBtn btn1 save-btn'
+								color='primary'
 								onClick={() => setModalOpen(true)}
-								disabled={formData.disabled}>
+								disabled={formData.disabled}
+							>
 								{t('saveChangesBtn')}
 							</Button>
-							<Button className='cancel-btn btn2' color='primary' 
+							<Button
+								className='cancel-btn btn2'
+								color='primary'
 								onClick={handleDrawerConfirmation}
-								disabled={formData.disabled}>
+								disabled={formData.disabled}
+							>
 								{t('cancelBtn')}
 							</Button>
 						</div>

@@ -87,7 +87,9 @@ const KRContributors = (props) => {
 									</div>
 								)}
 							</div>
-							<Typography variant='subtitle2'>{`${selectedObjective + 1}/${objectivesCount} ${t('objective')}`}</Typography>
+							<Typography variant='subtitle2'>{`${selectedObjective + 1}/${objectivesCount} ${t(
+								'objective'
+							)}`}</Typography>
 							<div className='contributor-pagination-arrow-wrapper'>
 								{selectedObjective < objectivesCount - 1 && (
 									<div
@@ -139,7 +141,9 @@ const KRContributors = (props) => {
 											)
 										}
 									/>
-									<ListItemSecondaryAction>{isWeekly ? `${item.score}${t('percentage')}` : item.krUpdates}</ListItemSecondaryAction>
+									<ListItemSecondaryAction>
+										{isWeekly ? `${item.score}${t('percentage')}` : item.krUpdates}
+									</ListItemSecondaryAction>
 								</ListItem>
 							))}
 						</List>

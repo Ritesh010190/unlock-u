@@ -50,7 +50,7 @@ function _transformToHierarchy(links, attributeFields) {
 		child.id = uuid();
 		child.parent = parent.name || null;
 
-    parent._collapsed = child._collapsed = false; // eslint-disable-line
+		parent._collapsed = child._collapsed = false; // eslint-disable-line
 		// NOTE We assign to a custom `_children` field instead of D3's reserved
 		// `children` to avoid update anomalies when collapsing/re-expanding nodes.
 		parent._children ? parent._children.push(child) : (parent._children = [child]);

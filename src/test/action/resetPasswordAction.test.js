@@ -15,7 +15,7 @@ describe('Forgot Password Action', () => {
 	afterEach(function () {
 		moxios.uninstall();
 	});
-	
+
 	it('Reset Password with success', () => {
 		moxios.wait(() => {
 			const request = moxios.requests.mostRecent();
