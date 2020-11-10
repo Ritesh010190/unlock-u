@@ -702,7 +702,7 @@ export const AddObjective = (props) => {
 													value={goal.objectiveName}
 													onChange={(e) => handleChange(e, 'objectiveName')}
 													error={isFormSubmit && goal.objectiveName === ''}
-													helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
+													helperText={isFormSubmit && goal.objectiveName === '' ? t('enterObjective') : ''}
 												/>
 												{isPrivateObjective && Boolean(isPrivateObjective) === true && (
 													<div className='objective-label'>
@@ -725,7 +725,7 @@ export const AddObjective = (props) => {
 												className='objective-description'
 												id='obj-description'
 												name='obj-description'
-												label='Objective Description'
+												label={t('objectiveDescLabel')}
 												placeholder='Type your description here...'
 												value={goal.objectiveDescription}
 												onChange={(e) => handleChange(e, 'objectiveDescription')}
