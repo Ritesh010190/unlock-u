@@ -375,40 +375,42 @@ export const AddObjective = (props) => {
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 		if (detail.highlight) {
 			try {
-				let dataToSave = [{ ...goal, contributors, myGoalsDetails: updatedKeyDetail }];
-				dataToSave = deleteJsonKey(dataToSave);
-				props.updateGoalDetails(dataToSave).then((resp) => {
-					if (resp.status === 200) {
-						const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-						props.getDashboardUpdatedDetails(data).then((response) => {
-							if (response && response.status === 200 && response.data && response.data.entity) {
-								if (response.data.entity.myGoalOkrResponses) {
-									const respData = response.data.entity.myGoalOkrResponses;
-									const filterData = respData.filter((item) => item.goalObjectiveId === goal.goalObjectiveId);
+				if (addKey && (addKey.type === 'editOkr' || addKey.type === 'addKey')) {
+					let dataToSave = [{ ...goal, contributors, myGoalsDetails: updatedKeyDetail }];
+					dataToSave = deleteJsonKey(dataToSave);
+					props.updateGoalDetails(dataToSave).then((resp) => {
+						if (resp.status === 200) {
+							const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+							props.getDashboardUpdatedDetails(data).then((response) => {
+								if (response && response.status === 200 && response.data && response.data.entity) {
+									if (response.data.entity.myGoalOkrResponses) {
+										const respData = response.data.entity.myGoalOkrResponses;
+										const filterData = respData.filter((item) => item.goalObjectiveId === goal.goalObjectiveId);
 
-									if (filterData && filterData.length > 0) {
-										const cloned = filterData[0];
-										const updated = cloned.myGoalsDetails.map((item) => {
-											const newItems = { ...item };
-											newItems.selectedUser = [...item.contributors];
-											newItems.contributors = [...item.contributors.map((data) => data.employeeId)];
-											return newItems;
-										});
+										if (filterData && filterData.length > 0) {
+											const cloned = filterData[0];
+											const updated = cloned.myGoalsDetails.map((item) => {
+												const newItems = { ...item };
+												newItems.selectedUser = [...item.contributors];
+												newItems.contributors = [...item.contributors.map((data) => data.employeeId)];
+												return newItems;
+											});
 
-										setGoal({
-											...cloned,
-											objectiveCycleId: cycleId,
-											year: currentYear,
-											selectedUser: cloned.contributors,
-											contributors: [...cloned.contributors.map((item) => item.employeeId)],
-											myGoalsDetails: [...updated],
-										});
+											setGoal({
+												...cloned,
+												objectiveCycleId: cycleId,
+												year: currentYear,
+												selectedUser: cloned.contributors,
+												contributors: [...cloned.contributors.map((item) => item.employeeId)],
+												myGoalsDetails: [...updated],
+											});
+										}
 									}
 								}
-							}
-						});
-					}
-				});
+							});
+						}
+					});
+				}
 			} catch (e) {}
 			setTimeout(() => {
 				const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
