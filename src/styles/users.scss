@@ -35,6 +35,12 @@
 					}
 				}
 			}
+			&.user-lock-btn {
+				svg {
+					width: 1.2em;
+					height: 1.2em;
+				}
+			}
 			&.delete-btn {
 				svg {
 					path {

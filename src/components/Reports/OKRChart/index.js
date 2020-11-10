@@ -15,7 +15,7 @@ export const getStatusAxis = (statusData) => {
 	});
 
 	const counted = Object.assign({}, repeated);
-    
+
 	return statusData.map((status) => {
 		let value = 0;
 		if (repeated[status] > 0) {
@@ -140,7 +140,7 @@ const OKRChart = (props) => {
 			<Box className='okr-report-header'>
 				<Typography>{selectedButton === 0 ? t('objectives') : t('KeyResults')}</Typography>
 				<ButtonGroup size='large' color='primary' aria-label='button group' className='okr-filter-group'>
-					<Button className={selectedButton === 0 ? 'contained-button' : ''} onClick={() => getReportDetail('okr')}>					   
+					<Button className={selectedButton === 0 ? 'contained-button' : ''} onClick={() => getReportDetail('okr')}>
 						{t('objectives')}
 					</Button>
 					<Button className={selectedButton === 1 ? 'contained-button' : ''} onClick={() => getReportDetail('kr')}>
