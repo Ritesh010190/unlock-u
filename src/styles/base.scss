@@ -2,8 +2,8 @@
 @import '../styles/reset.scss';
 
 $color1: #39a3fa;
-$color1Light1: rgba(57,163,250,0.15);
-$color1Light2:#BBE7FF;
+$color1Light1: rgba(57, 163, 250, 0.15);
+$color1Light2: #bbe7ff;
 
 $color2: #a1abb9;
 $color2Light1: rgba(161, 171, 185, 0.5);
@@ -13,7 +13,7 @@ $color2Light4: rgba(161, 171, 185, 0.4);
 
 $color3: #292929;
 $color4: #ffe55a;
-$color5: #E3E6EA;
+$color5: #e3e6ea;
 $color6: #ff9e9e;
 $color7: #d049ff;
 $color8: #d0d5dc;
@@ -23,11 +23,11 @@ $backgroundColor2: #eef5ff;
 $backgroundColor3: #e1f1fe;
 $backgroundColor4: #ffe3e3;
 $backgroundColor5: #eeeeee;
-$backgroundColor6: #FF0000;
-$backgroundColor7: #FF9401;
+$backgroundColor6: #ff0000;
+$backgroundColor7: #ff9401;
 $backgroundColor8: #60a917;
-$backgroundColor9: #DAE0EA;
-$backgroundColor10: rgba(249,250,251,0.5);
+$backgroundColor9: #dae0ea;
+$backgroundColor10: rgba(249, 250, 251, 0.5);
 $fontFamily: 'Roboto', sans-serif;
 $fontWeight: normal;
 $fullWidth: 100%;
@@ -260,7 +260,7 @@ body {
 		}
 		&.Mui-disabled {
 			background-color: $color5;
-			color:$color2;
+			color: $color2;
 		}
 	}
 	.btn2 {
@@ -351,7 +351,7 @@ body {
 			transition: 0.5s all;
 
 			path {
-				stroke : #ffffff;
+				stroke: #ffffff;
 			}
 		}
 		&.active {
@@ -462,7 +462,7 @@ body {
 		padding-left: 13px;
 		padding-right: 13px;
 		filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
-		&:hover{
+		&:hover {
 			background-color: $backgroundColor1;
 		}
 	}
@@ -508,9 +508,9 @@ body {
 			&.custom-snackbar-success {
 				background-color: #ddffeb;
 				background-image: url(../images/success-icon.svg);
-				color:$backgroundColor8;
+				color: $backgroundColor8;
 				.cancel-btn {
-					background:rgba(96,169,23,0.1);
+					background: rgba(96, 169, 23, 0.1);
 					svg {
 						path {
 							fill: $backgroundColor8;
@@ -527,17 +527,17 @@ body {
 					background: rgba(249, 209, 200, 0.8);
 					svg {
 						path {
-							fill: #FF0000;
+							fill: #ff0000;
 						}
 					}
 				}
 			}
 			&.custom-snackbar-info {
-				background-color: #E0F7FA;
+				background-color: #e0f7fa;
 				background-image: url(../images/alert-info-icon.svg);
 				color: $color1;
 				.cancel-btn {
-					background: rgba(57,163,250,0.1);
+					background: rgba(57, 163, 250, 0.1);
 					svg {
 						path {
 							fill: $color1;
@@ -589,7 +589,7 @@ body {
 
 .wrapper {
 	padding-bottom: 3em;
-	min-height:100vh;
+	min-height: 100vh;
 	&.user-wrapper {
 		background-color: #eef5ff;
 		background-image: url(../images/userpage-bg.svg);
@@ -598,10 +598,13 @@ body {
 	}
 	&.admin-wrapper {
 		background: #fffbe9;
-	  }
+	}
 	.building-img {
+		position: fixed;
+		width: 100%;
+		height: 100vh;
 		background-image: url(../images/admin-wrapper-bg.svg);
-		background-position: center 5em;
+		background-position: center 8em;
 		background-repeat: no-repeat;
 	}
 }
@@ -610,6 +613,8 @@ body {
 	max-width: 98%;
 	margin: 0 auto;
 	padding: 14em 0 3em;
+	position: relative;
+	z-index: 1;
 }
 
 .top-heading-area {
@@ -797,10 +802,10 @@ body {
 					transform: rotate(180deg);
 				}
 			}
-			&.expand-btn{
+			&.expand-btn {
 				min-width: 90px;
-				svg{
-					width:10px;
+				svg {
+					width: 10px;
 					height: 10px;
 				}
 			}
@@ -832,7 +837,7 @@ body {
 	@include flex;
 	align-items: center;
 	justify-content: flex-end;
-	flex:1;
+	flex: 1;
 	button {
 		margin-left: 0.75em;
 	}
@@ -914,7 +919,7 @@ body {
 					width: 1px;
 					background: $backgroundColor3;
 					border-radius: 0.25em;
-					z-index:1;
+					z-index: 1;
 				}
 				li {
 					position: relative;
@@ -941,9 +946,9 @@ body {
 					}
 				}
 			}
-			.keys-action{
-				margin-left:0.75em;
-				button{
+			.keys-action {
+				margin-left: 0.75em;
+				button {
 					min-width: auto;
 					width: 2.5em;
 					height: 2.5em;
@@ -952,7 +957,7 @@ body {
 			}
 			.newly-highlighted {
 				background-color: #fff5ef !important;
-				border:1px solid #D0CC9E;
+				border: 1px solid #d0cc9e;
 				@include border-radius(6px);
 			}
 		}
@@ -960,10 +965,9 @@ body {
 			padding: 1em 0;
 		}
 		.okr-form-fields {
-			.align-colleague-label{
+			.align-colleague-label {
 				@include flex;
-				padding-bottom: .5em;
-				
+				padding-bottom: 0.5em;
 			}
 			.feedback-employee-search {
 				width: 100%;
@@ -1070,10 +1074,10 @@ body {
 						padding: 0.5em 0;
 					}
 				}
-				.MuiButtonBase-root{
-					svg{
+				.MuiButtonBase-root {
+					svg {
 						width: 20px;
-						height:20px;
+						height: 20px;
 					}
 				}
 			}
@@ -1372,7 +1376,7 @@ body {
 		display: flex;
 		align-items: center;
 		margin-left: 0.75em;
-		&:hover{
+		&:hover {
 			background: $color1Light1;
 		}
 	}
@@ -1407,7 +1411,7 @@ body {
 	.download-btn {
 		margin-right: 0.75em;
 		margin-left: 0;
-		&:hover{
+		&:hover {
 			background: $color1Light1;
 		}
 	}
@@ -1416,9 +1420,9 @@ body {
 	}
 }
 .screenlock-message {
-    display: none;
+	display: none;
 }
-@media only screen and (max-width: 1023px){
+@media only screen and (max-width: 1023px) {
 	.screenlock-message {
 		position: fixed;
 		background: #fafafa;
@@ -1432,10 +1436,10 @@ body {
 		justify-content: center;
 		padding: 5em;
 		flex-direction: column;
-		p{
+		p {
 			font-weight: 500;
 			font-size: 1.75em;
-			padding-bottom: .5em;
+			padding-bottom: 0.5em;
 		}
 	}
 }
@@ -1448,21 +1452,21 @@ body {
 .calender-date {
 	.MuiInputAdornment-positionEnd {
 		position: absolute;
-    	right: -1em;
+		right: -1em;
 	}
 }
 
-.allign-tooltip{
-	width:15px!important;
-	height:15px!important;
-	padding:0;
-	font-size: 1em!important;
+.allign-tooltip {
+	width: 15px !important;
+	height: 15px !important;
+	padding: 0;
+	font-size: 1em !important;
 	margin-left: 0.35em;
 	svg {
 		width: 100%;
-		height:100%;
+		height: 100%;
 		path {
-			fill: #AF0CD9;
+			fill: #af0cd9;
 		}
 	}
 }
@@ -1472,33 +1476,72 @@ body {
 	position: fixed;
 	top: 4.5em;
 	left: 0;
-	width:100%;
+	width: 100%;
 	z-index: 9;
-	transition: all .3s ease-in-out;
-	*{
-		transition: all .3s ease-in-out;
-	}	
-	&.scrolled{		
+	transition: all 0.3s ease-in-out;
+	* {
+		transition: all 0.3s ease-in-out;
+	}
+	&.scrolled {
 		padding: 1.5em 4% 0;
-		background: -moz-linear-gradient(top,  rgba(238,245,255,1) 76%, rgba(238,245,255,0.99) 77%, rgba(238,245,255,0.7) 100%); 
-		background: -webkit-linear-gradient(top,  rgba(238,245,255,1) 76%,rgba(238,245,255,0.99) 77%,rgba(238,245,255,0.7) 100%); 
-		background: linear-gradient(to bottom,  rgba(238,245,255,1) 76%,rgba(238,245,255,0.99) 77%,rgba(238,245,255,0.7) 100%); 
+		background: -moz-linear-gradient(
+			top,
+			rgba(238, 245, 255, 1) 76%,
+			rgba(238, 245, 255, 0.99) 77%,
+			rgba(238, 245, 255, 0.7) 100%
+		);
+		background: -webkit-linear-gradient(
+			top,
+			rgba(238, 245, 255, 1) 76%,
+			rgba(238, 245, 255, 0.99) 77%,
+			rgba(238, 245, 255, 0.7) 100%
+		);
+		background: linear-gradient(
+			to bottom,
+			rgba(238, 245, 255, 1) 76%,
+			rgba(238, 245, 255, 0.99) 77%,
+			rgba(238, 245, 255, 0.7) 100%
+		);
 		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eef5ff', endColorstr='#b3eef5ff',GradientType=0 );
+		.global-head-info {
+			.MuiTypography-h2 {
+				font-size: $heading3textSize;
+				font-weight: 400;
+			}
+			.MuiTypography-subtitle1 {
+				font-size: $textSize1;
+			}
+		}
 	}
 }
-.admin-wrapper{
-	.navbar{
-		&.scrolled{
-			background: -moz-linear-gradient(top,  rgba(255,251,233,1) 76%, rgba(255,251,233,0.99) 77%, rgba(255,251,233,0.7) 100%); 
-			background: -webkit-linear-gradient(top,  rgba(255,251,233,1) 76%,rgba(255,251,233,0.99) 77%,rgba(255,251,233,0.7) 100%); 
-			background: linear-gradient(to bottom,  rgba(255,251,233,1) 76%,rgba(255,251,233,0.99) 77%,rgba(255,251,233,0.7) 100%); 
+.admin-wrapper {
+	.navbar {
+		&.scrolled {
+			background: -moz-linear-gradient(
+				top,
+				rgba(255, 251, 233, 1) 76%,
+				rgba(255, 251, 233, 0.99) 77%,
+				rgba(255, 251, 233, 0.7) 100%
+			);
+			background: -webkit-linear-gradient(
+				top,
+				rgba(255, 251, 233, 1) 76%,
+				rgba(255, 251, 233, 0.99) 77%,
+				rgba(255, 251, 233, 0.7) 100%
+			);
+			background: linear-gradient(
+				to bottom,
+				rgba(255, 251, 233, 1) 76%,
+				rgba(255, 251, 233, 0.99) 77%,
+				rgba(255, 251, 233, 0.7) 100%
+			);
 			filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eef5ff', endColorstr='#b3eef5ff',GradientType=0 );
 		}
 	}
 }
 .contributor-details {
-	&.MuiList-padding{
-		padding:0;
+	&.MuiList-padding {
+		padding: 0;
 	}
 	width: 260px;
 	max-height: 296px;
@@ -1525,6 +1568,15 @@ body {
 		ul {
 			li {
 				padding: 0.5em 0;
+			}
+		}
+	}
+}
+.wrapper {
+	.navbar {
+		&.scrolled {
+			.global-header {
+				min-height: 4em;
 			}
 		}
 	}

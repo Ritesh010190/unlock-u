@@ -683,7 +683,7 @@ class Tree extends React.Component {
 		return (
 			<Fragment>
 				<MainHead peopleViewResult={this.props.peopleViewResult} zoomFit={this.zoomFit} />
-				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
+				<div className={`rd3t-tree-container ${zoomable ? '' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>
 						<NodeWrapper
 							transitionDuration={transitionDuration}
