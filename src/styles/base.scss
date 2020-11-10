@@ -589,7 +589,6 @@ body {
 
 .wrapper {
 	padding-bottom: 3em;
-	min-height: 100vh;
 	&.user-wrapper {
 		background-color: #eef5ff;
 		background-image: url(../images/userpage-bg.svg);
@@ -600,11 +599,8 @@ body {
 		background: #fffbe9;
 	}
 	.building-img {
-		position: fixed;
-		width: 100%;
-		height: 100vh;
 		background-image: url(../images/admin-wrapper-bg.svg);
-		background-position: center 8em;
+		background-position: center 5em;
 		background-repeat: no-repeat;
 	}
 }
@@ -613,8 +609,6 @@ body {
 	max-width: 98%;
 	margin: 0 auto;
 	padding: 14em 0 3em;
-	position: relative;
-	z-index: 1;
 }
 
 .top-heading-area {
@@ -1503,15 +1497,6 @@ body {
 			rgba(238, 245, 255, 0.7) 100%
 		);
 		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eef5ff', endColorstr='#b3eef5ff',GradientType=0 );
-		.global-head-info {
-			.MuiTypography-h2 {
-				font-size: $heading3textSize;
-				font-weight: 400;
-			}
-			.MuiTypography-subtitle1 {
-				font-size: $textSize1;
-			}
-		}
 	}
 }
 .admin-wrapper {
@@ -1568,15 +1553,6 @@ body {
 		ul {
 			li {
 				padding: 0.5em 0;
-			}
-		}
-	}
-}
-.wrapper {
-	.navbar {
-		&.scrolled {
-			.global-header {
-				min-height: 4em;
 			}
 		}
 	}
