@@ -53,6 +53,7 @@ export default function MyGoal(props) {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
+	const [highlightGoalId, setHighlightGoalId] = useState(0);
 	// const [previousClicked, setPreviousClicked] = useState(0);
 
 	useEffect(() => {
@@ -143,11 +144,16 @@ export default function MyGoal(props) {
 				}
 
 				if (getLocalStorageItem('highlightGoal')) {
+					setHighlightGoalId(parseInt(getLocalStorageItem('highlightGoal')));
 					setTimeout(() => {
 						var element = document.getElementById('myGoal' + getLocalStorageItem('highlightGoal'));
-						element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+						console.log(element, 'myGoal' + getLocalStorageItem('highlightGoal'));
+						if (element) {
+							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+						}
 					}, 2000);
 					setTimeout(() => {
+						setHighlightGoalId(0);
 						removeLocalStorageItem('highlightGoal');
 					}, 7000);
 				}
@@ -680,8 +686,7 @@ export default function MyGoal(props) {
 							myGoalList.map((okr) => (
 								<div
 									className={
-										(maxObjectiveId && okr.goalObjectiveId > maxObjectiveId) ||
-										getLocalStorageItem('highlightGoal') == okr.goalObjectiveId
+										(maxObjectiveId && okr.goalObjectiveId > maxObjectiveId) || highlightGoalId === okr.goalObjectiveId
 											? 'newly-highlighted okr-listing-content'
 											: 'okr-listing-content'
 									}
