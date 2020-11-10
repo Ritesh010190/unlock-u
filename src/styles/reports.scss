@@ -1,6 +1,12 @@
 @import '../styles/globalVariable.scss';
 @import '../styles/base.scss';
 
+.insight-wrapper {
+	.main-wrapper {
+		padding: 11em 0 3em;
+	}
+}
+
 .reports-graph-container {
 	.avatar-chart {
 		width: 40px;
@@ -93,7 +99,8 @@
 				border-radius: 0 0 6px 6px;
 				padding-top: 3em;
 				position: relative;
-				.highcharts-label, .highcharts-series {
+				.highcharts-label,
+				.highcharts-series {
 					cursor: pointer;
 				}
 			}
@@ -174,7 +181,6 @@
 						line-height: 20px;
 						letter-spacing: 0px;
 						text-align: left;
-
 					}
 					.okr-cycle {
 						font-weight: 300;
