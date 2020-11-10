@@ -358,12 +358,19 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
+	static checkForParentNode = (node) => {
+		if (node.source === 0 && node.children && node.children.find((item) => item.parentItem && !item.hide)) {
+			return true;
+		}
+		return false;
+	};
+
 	static collapseNode(node, type) {
 		if (type === 'parent') {
 			if (node.rootNode) {
 				node.parentOpen = false;
 			}
-			node.hide = node.rootNode ? false : true;
+			node.hide = node.rootNode || Tree.checkForParentNode(node) ? false : true;
 			if (node.parent) {
 				Tree.collapseNode(node.parent, type);
 			}

@@ -207,9 +207,7 @@ export default function MyGoalHead(props) {
 							<AlignmentHead alignResult={listOkrResult} />
 							<div className='alignment-top-text'>
 								{currentUser ? (
-									<Typography variant='body1'>
-										{t('seeAlignedToUser', {'name': getFullName(currentUser)})}
-									</Typography>
+									<Typography variant='body1'>{t('seeAlignedToUser', { name: getFullName(currentUser) })}</Typography>
 								) : (
 									<Typography variant='body1'>{t('seeAlignedToYou')}</Typography>
 								)}

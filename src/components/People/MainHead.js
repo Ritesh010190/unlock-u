@@ -29,56 +29,56 @@ export default function MainHead(props) {
 	return (
 		<div className={x.join(' ')}>
 			<div className='global-header'>
-			{peopleViewResult && (
-				<Fragment>
-					<div className='global-head-info'>
-						<div className='global-head-title'>
-			                <Typography variant='h2'>{t('people')}</Typography>
-							<List>
-								<ListItem>
-									<ListItemText>
-										<Typography>
-											{t('objectives')} <span>{objectiveCount || 0} </span>
-										</Typography>
-									</ListItemText>
-								</ListItem>
-							</List>
-						</div>
-						{/** <ButtonGroup aria-label='split button'>
+				{peopleViewResult && (
+					<Fragment>
+						<div className='global-head-info'>
+							<div className='global-head-title'>
+								<Typography variant='h2'>{t('people')}</Typography>
+								<List>
+									<ListItem>
+										<ListItemText>
+											<Typography>
+												{t('objectives')} <span>{objectiveCount || 0} </span>
+											</Typography>
+										</ListItemText>
+									</ListItem>
+								</List>
+							</div>
+							{/** <ButtonGroup aria-label='split button'>
 							{isModulePermission(3, 'People', 'My Connection view') && (
 								<Button className='connections-btn' disabled>
 									My Connections
 								</Button>
 							)}
 						</ButtonGroup> **/}
-					</div>
-					<div className='global-head-action'>
-						{/* <Button className='download-btn'>
+						</div>
+						<div className='global-head-action'>
+							{/* <Button className='download-btn'>
 							<DownloadIcon />
 						</Button> */}
-						<div className='fit-screen-action'>
-							<Tooltip title={t('zoomToFit')} arrow>
-								<Button
-									className='fit-to-screen-icon'
-									onClick={() =>
-										setTimeout(() => {
-											zoomFit(0.65, 500, 80);
-										}, 501)
-									}
-								>
-									<FitToScreenIcon />
+							<div className='fit-screen-action'>
+								<Tooltip title={t('zoomToFit')} arrow>
+									<Button
+										className='fit-to-screen-icon'
+										onClick={() =>
+											setTimeout(() => {
+												zoomFit(0.65, 500, 80);
+											}, 501)
+										}
+									>
+										<FitToScreenIcon />
+									</Button>
+								</Tooltip>
+							</div>
+							{isLock && (
+								<Button className='lock-btn lockPurple' disabled>
+									<LockIcon />
 								</Button>
-							</Tooltip>
+							)}
 						</div>
-						{isLock && (
-							<Button className='lock-btn lockPurple' disabled>
-								<LockIcon />
-							</Button>
-						)}
-					</div>
-				</Fragment>
-			)}
-		</div>
+					</Fragment>
+				)}
+			</div>
 		</div>
 	);
 }

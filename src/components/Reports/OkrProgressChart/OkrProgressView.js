@@ -111,7 +111,7 @@ const OkrProgressView = (props) => {
 					)}
 					<div className='people-okrs'>
 						{' '}
-					{contributorDetails.objCount || 0} {t('objectives')}, {contributorDetails.krCount || 0} {t('KeyResults')}{' '}
+						{contributorDetails.objCount || 0} {t('objectives')}, {contributorDetails.krCount || 0} {t('KeyResults')}{' '}
 					</div>
 				</CardContent>
 			</Card>

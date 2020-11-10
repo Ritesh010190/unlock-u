@@ -417,7 +417,8 @@ export default function Users(props) {
 						</ListItem>
 						<ListItem className='user-col2'>
 							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>
-								Emp ID<SortIcon />
+								Emp ID
+								<SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
@@ -542,7 +543,7 @@ export default function Users(props) {
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
 												<Tooltip title={`User is already unlocked`} arrow>
-													<Button>
+													<Button className='unlock-purple-btn'>
 														<UnLockIconUser />
 													</Button>
 												</Tooltip>
@@ -562,7 +563,7 @@ export default function Users(props) {
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
 												<Tooltip title={t('userAlreadyUnlocked')} arrow>
-													<Button>
+													<Button className='unlock-purple-btn'>
 														<UnLockIconUser />
 													</Button>
 												</Tooltip>
