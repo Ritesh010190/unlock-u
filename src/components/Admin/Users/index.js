@@ -543,7 +543,7 @@ export default function Users(props) {
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
 												<Tooltip title={`User is already unlocked`} arrow>
-													<Button>
+													<Button className='unlock-purple-btn'>
 														<UnLockIconUser />
 													</Button>
 												</Tooltip>

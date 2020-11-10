@@ -130,6 +130,13 @@
 					width: 2.25em;
 					height: 2.25em;
 					@include border-radius(100%);
+					&.unlock-purple-btn {
+						svg {
+							path {
+								fill: #cb00ff;
+							}
+						}
+					}
 				}
 			}
 		}
