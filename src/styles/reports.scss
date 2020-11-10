@@ -43,7 +43,7 @@
 			padding: 2em;
 			@include border-radius(0.5em);
 			.highcharts-data-label-hidden {
-				opacity: 1 !important;
+				//opacity: 1 !important;
 			}
 			.graph-actions {
 				@include flex;

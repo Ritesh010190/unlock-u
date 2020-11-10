@@ -297,6 +297,12 @@ export const updateStatus = () => ({
 	type: actionTypes.UPDATE_GOAL_STATUS,
 });
 
+export const updateGoalDetails = (data) => {
+	return () => {
+		return updateGoalsAPI(data);
+	};
+};
+
 export const getDashboardUpdatedDetails = (data) => {
 	return () => {
 		return dashboardMyGoalAPI(data);
