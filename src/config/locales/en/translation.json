@@ -321,7 +321,7 @@
 	"goalAddedFail": "Error while adding Goal",
 	"orgCycleInvalid": "Organizational cycle Id is incorrect",
 	"request4Editing": "Are you sure you want to send a request for editing the goals to your Manager?",
-	"request4AlreadyRaised": "Seems like you have already made a request. Are you sure you want to send a request for editing the objectives to your Manager?",
+	"request4AlreadyRaised": "You have already raised an unlock request sometime back. Would you still want to proceed?",
 	"onlyKrMsg": "Its the only key result aligned to this goal, if you delete this. Goal will also be deleted. Are you still want to delete this goal",
 	"unlockRequestRaised": "Unlock request raised successfully",
 	"unlockRequestFail": "Problem while raising Unlock request",
