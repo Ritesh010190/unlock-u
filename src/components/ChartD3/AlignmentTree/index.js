@@ -55,7 +55,7 @@ class Tree extends React.Component {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 		setTimeout(() => {
-			this.zoomFit(0.65, 500, 80);
+			this.zoomFit(0.95, 500, 80);
 		}, 101);
 	}
 
