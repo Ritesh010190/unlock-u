@@ -410,34 +410,45 @@ export default function Users(props) {
 								control={<Checkbox checked={checkedAll} onChange={(e) => handleAllChecked(e)} />}
 								label=''
 							/>
-							<Typography onClick={(e) => sortUserList(e, 'firstName')}>
-								{t('nameLabel')} <SortIcon />
+							<Typography className={`sortTitle ${sortOrder}`} onClick={(e) => sortUserList(e, 'firstName')}>
+								<span className='sortable-label'>
+									{t('nameLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col2'>
-							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>
-								Emp ID
-								<SortIcon />
+							<Typography className={`sortTitle ${sortOrder}`} onClick={(e) => sortUserList(e, 'employeeCode')}>
+								<span className='sortable-label'>
+									{t('empID')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
-							<Typography onClick={(e) => sortUserList(e, 'reportingToFirstName')}>
-								{t('reportingToLabel')} <SortIcon />
+							<Typography className={`sortTitle ${sortOrder}`} onClick={(e) => sortUserList(e, 'reportingToFirstName')}>
+								<span className='sortable-label'>
+									{t('reportingToLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
-							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>
-								{t('organizationLabel')} <SortIcon />
+							<Typography className={`sortTitle ${sortOrder}`} onClick={(e) => sortUserList(e, 'organisationName')}>
+								<span className='sortable-label'>
+									{t('organizationLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col5'>
-							<Typography onClick={(e) => sortUserList(e, 'headOrganisationName')}>
-								{t('parentOrganizationLabel')} <SortIcon />
+							<Typography className={`sortTitle ${sortOrder}`} onClick={(e) => sortUserList(e, 'headOrganisationName')}>
+								<span className='sortable-label'>
+									{t('parentOrganizationLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col6'>
-							<Typography onClick={(e) => sortUserList(e, 'roleName')}>
-								{t('roleLabel')} <SortIcon />
+							<Typography className={`sortTitle ${sortOrder}`} onClick={(e) => sortUserList(e, 'roleName')}>
+								<span className='sortable-label'>
+									{t('roleLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
