@@ -578,19 +578,7 @@ export default function MyGoal(props) {
 				isDashboard={isDashboard}
 				userDetail={userDetail}
 			/>
-			{currentUser &&
-				{
-					/* <div className='top-heading-area'>
-					<SearchView /> <Typography variant='h2'>
-						{
-							<Fragment>
-								{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
-								{currentUser && <Link onClick={goBack}>Go Back</Link>}
-							</Fragment>
-						}
-					</Typography> 
-				</div>*/
-				}}
+
 			{props.listOkrResult &&
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
