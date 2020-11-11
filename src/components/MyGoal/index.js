@@ -518,9 +518,7 @@ export default function MyGoal(props) {
 	const sendUnlockRequest = (isUnLockRequested) => {
 		setModalProps({
 			open: true,
-			message: isUnLockRequested
-				? `Seems like you have already made a request. Are you sure you want to send a request for editing the objectives to your Manager?`
-				: `Are you sure you want to send a request for editing the objectives to your Manager?`,
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
 			unlockRequest: true,
 		});
 	};
