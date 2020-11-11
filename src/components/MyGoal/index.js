@@ -147,7 +147,6 @@ export default function MyGoal(props) {
 					setHighlightGoalId(parseInt(getLocalStorageItem('highlightGoal')));
 					setTimeout(() => {
 						var element = document.getElementById('myGoal' + getLocalStorageItem('highlightGoal'));
-						console.log(element, 'myGoal' + getLocalStorageItem('highlightGoal'));
 						if (element) {
 							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 						}
