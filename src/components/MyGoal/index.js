@@ -182,10 +182,13 @@ export default function MyGoal(props) {
 			props.getDashboardDetail(data, isLoader);
 		}
 	};
+
+	/** dashboard */
 	const [dashboardDetails, setDashboardDetails] = useState();
 	useEffect(() => {
 		setDashboardDetails(props.listOkrResult);
 	}, [props.listOkrResult]);
+
 	const fetchDashboardUpdatedDetails = () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props
