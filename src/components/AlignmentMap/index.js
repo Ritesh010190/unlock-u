@@ -231,7 +231,9 @@ export default function AlignmentMap(props) {
 
 	const handleDeleteObjective = (id, type, objective) => {
 		let idToDelete = id;
-		let message = t('deleteConfirmationforAlignment', {"type": `${type === 'okr' ? 'Objective' : 'Key Result'}`});
+		let message = t('deleteConfirmationforAlignment', {
+			type: `${type === 'okr' ? t('objective') : t('keyResultTab')}`,
+		});
 		if (type === 'kr') {
 			const findKrLength = objective.myGoalsDetails.length;
 			if (findKrLength === 1) {
@@ -264,13 +266,13 @@ export default function AlignmentMap(props) {
 					setModalProps({ open: false, message: '' });
 					const response = await props.deleteObjective(data);
 					if (response.data.status === 200) {
-						enqueueSnackbar(t('deletedMessage', {'message': `${message}`}), {
+						enqueueSnackbar(t('deletedMessage', { message: `${message}` }), {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
 						getAlignmentData();
 					} else {
-						enqueueSnackbar(t('deletedMessageFail', {'message': `${message}`}), {
+						enqueueSnackbar(t('deletedMessageFail', { message: `${message}` }), {
 							variant: 'error',
 							autoHideDuration: 5000,
 						});
@@ -468,7 +470,7 @@ export default function AlignmentMap(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? t('watchingGoal', {"name": `${currentUser.firstName} ${currentUser.lastName}`}): ''}
+							{currentUser ? t('watchingGoal', { name: `${currentUser.firstName} ${currentUser.lastName}` }) : ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
