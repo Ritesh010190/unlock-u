@@ -67,7 +67,7 @@ export const CancelIconSvg = () => (
 );
 
 export const SortIcon = () => (
-	<svg width='13' height='14' viewBox='0 0 21 31' fill='none' xmlns='http://www.w3.org/2000/svg'>
+	<svg width='13' height='13' viewBox='0 0 21 31' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
 			fill-rule='evenodd'
 			clip-rule='evenodd'
