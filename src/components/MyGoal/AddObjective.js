@@ -755,7 +755,7 @@ export const AddObjective = (props) => {
 												id='obj-description'
 												name='obj-description'
 												label={t('objectiveDescLabel')}
-												placeholder='Type your description here...'
+												placeholder={t('roleDescPlaceholder')}
 												value={goal.objectiveDescription}
 												onChange={(e) => handleChange(e, 'objectiveDescription')}
 												multiline
