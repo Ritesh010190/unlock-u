@@ -73,7 +73,7 @@ const FeedbackMenu = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
-									{isModulePermission(1, 'MyGoal', 'Edit Objective') && !currentUser && type === 'okr' && !isLocked && (
+									{isModulePermission(1, 'MyGoal', 'Edit Goal') && !currentUser && type === 'okr' && !isLocked && (
 										<MenuItem
 											key={`menu_1}`}
 											onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, objId)}

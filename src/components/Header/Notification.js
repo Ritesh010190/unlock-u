@@ -191,6 +191,7 @@ export default function Notification(props) {
 				setLocalStorageItem('highlightGoal', goalId);
 				handleNotificationClose();
 				history.push(HOME);
+				props.updateRoute(HOME);
 			}
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {

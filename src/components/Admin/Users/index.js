@@ -94,7 +94,6 @@ export default function Users(props) {
 
 	const closePopup = () => {
 		setAnchorEl(null);
-		console.log(anchorEl);
 	};
 
 	const handleDrawerClose = (e, status, type = 0) => {

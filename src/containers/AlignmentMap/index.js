@@ -30,6 +30,8 @@ import {
 	getOkrStatusList,
 	getEmployeeViewGoals,
 	checkAlignStatus,
+	updateGoalDetails,
+	getDashboardUpdatedDetails,
 } from '../../action/myGoal';
 import { searchEmployee } from '../../action/search';
 
@@ -101,6 +103,8 @@ const mapDispatchToProps = (dispatch) =>
 			updatePrevRoute,
 			checkAlignStatus,
 			updateAlignmentStatus,
+			updateGoalDetails,
+			getDashboardUpdatedDetails,
 		},
 		dispatch
 	);
