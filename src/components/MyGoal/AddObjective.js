@@ -267,6 +267,23 @@ export const AddObjective = (props) => {
 		}
 	};
 
+	const checkObjectiveValidation = () => {
+		if (goal.objectiveName === '') {
+			enqueueSnackbar(t('objectiveRequired'), { variant: 'error', autoHideDuration: 3000 });
+			return false;
+		} else if (goal.objectiveName.length > 250) {
+			enqueueSnackbar(t('objectiveMaxLengthMsg'), { variant: 'error', autoHideDuration: 3000 });
+			return false;
+		} else if (!goal.startDate) {
+			enqueueSnackbar(t('startDateRequired'), { variant: 'error', autoHideDuration: 3000 });
+			return false;
+		} else if (!goal.endDate) {
+			enqueueSnackbar(t('endDateRequired'), { variant: 'error', autoHideDuration: 3000 });
+			return false;
+		}
+		return true;
+	};
+
 	const checkValidation = () => {
 		if (goal.objectiveName === '') {
 			enqueueSnackbar(t('objectiveRequired'), { variant: 'error', autoHideDuration: 3000 });
@@ -355,13 +372,7 @@ export const AddObjective = (props) => {
 	};
 
 	const showAddKeyResult = (showKey) => {
-		if (
-			goal.objectiveName &&
-			goal.startDate &&
-			goal.startDate !== 'Invalid date' &&
-			goal.endDate &&
-			goal.endDate !== 'Invalid date'
-		) {
+		if (checkObjectiveValidation()) {
 			setShowKeyResult(true);
 		}
 	};
