@@ -592,20 +592,29 @@ export default function MyGoal(props) {
 									<Typography>{t('objectivesLabel')}</Typography>
 								</ListItem>
 								<ListItem className='okr-col2'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-										{t('contributorsLabel')}
+									<Typography
+										className={`sorting-txt sortTitle ${sortOrder}`}
+										onClick={(e) => sortGoalList(e, 'noOfContributor')}
+									>
+										<span className='sortable-label'>{t('contributorsLabel')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col3'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
-										{t('dueDate')}
+									<Typography
+										className={`sorting-txt sortTitle ${sortOrder}`}
+										onClick={(e) => sortGoalList(e, 'dueDate')}
+									>
+										<span className='sortable-label'>{t('dueDate')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col4'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
-										t({'progress'})
+									<Typography
+										className={`sorting-txt sortTitle ${sortOrder}`}
+										onClick={(e) => sortGoalList(e, 'score')}
+									>
+										<span className='sortable-label'>{t('progress')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
@@ -647,20 +656,29 @@ export default function MyGoal(props) {
 											<Typography>{t('objectivesLabel')}</Typography>
 										</ListItem>
 										<ListItem className='okr-col2'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-												{t('contributorsLabel')}
+											<Typography
+												className={`sorting-txt sortTitle ${sortOrder}`}
+												onClick={(e) => sortGoalList(e, 'noOfContributor')}
+											>
+												<span className='sortable-label'>{t('contributorsLabel')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>
 										<ListItem className='okr-col3'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
-												{t('dueDate')}
+											<Typography
+												className={`sorting-txt sortTitle ${sortOrder}`}
+												onClick={(e) => sortGoalList(e, 'dueDate')}
+											>
+												<span className='sortable-label'>{t('dueDate')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>
 										<ListItem className='okr-col4'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
-												{t('progress')}
+											<Typography
+												className={`sorting-txt sortTitle ${sortOrder}`}
+												onClick={(e) => sortGoalList(e, 'score')}
+											>
+												<span className='sortable-label'>{t('progress')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>
