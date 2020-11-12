@@ -16,7 +16,7 @@ import {
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { MY_GOAL, HOME } from '../../config/app-url';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
@@ -108,7 +108,12 @@ export default function TenureNavigation(props) {
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
 								if (getLocalStorageItem('LoginAs') === 'user') {
-									history.push(HOME);
+									if (getLocalStorageItem('redirectUrl')) {
+										props.history.push('/' + getLocalStorageItem('redirectUrl'));
+									} else {
+										history.push(HOME);
+									}
+									removeLocalStorageItem('redirectUrl');
 								}
 								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
 									if (resp.data.entity) {
@@ -132,6 +137,8 @@ export default function TenureNavigation(props) {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
+
+				removeLocalStorageItem('redirectUrl');
 			}
 		}
 	}, []);
@@ -207,13 +214,18 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
-		if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
-			history.push(MY_GOAL);
-			props.updateRoute(MY_GOAL);
+		if (getLocalStorageItem('redirectUrl')) {
+			props.history.push('/' + getLocalStorageItem('redirectUrl'));
 		} else {
-			history.push(HOME);
-			props.updateRoute(HOME);
+			if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
+				history.push(MY_GOAL);
+				props.updateRoute(MY_GOAL);
+			} else {
+				history.push(HOME);
+				props.updateRoute(HOME);
+			}
 		}
+
 		props.handleToggle(2);
 	};
 

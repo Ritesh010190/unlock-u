@@ -93,23 +93,22 @@ export default function Login(props) {
 			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				//=== if user is admin but redirect url is set
 				//=== then user will redirect to that url
-				if ( getLocalStorageItem('redirectUrl') ) {
+				if (getLocalStorageItem('redirectUrl')) {
 					setLocalStorageItem('LoginAs', 'user');
-					props.history.push('/'+getLocalStorageItem('redirectUrl'));
+					props.history.push('/' + getLocalStorageItem('redirectUrl'));
 				} else {
 					setLocalStorageItem('LoginAs', 'admin');
 					props.history.push('/organization');
 				}
 			} else {
 				setLocalStorageItem('LoginAs', 'user');
-				if ( getLocalStorageItem('redirectUrl') ) {
-					props.history.push('/'+getLocalStorageItem('redirectUrl'));
+				if (getLocalStorageItem('redirectUrl')) {
+					props.history.push('/' + getLocalStorageItem('redirectUrl'));
 				} else {
 					props.history.push('/unlock-me');
 				}
 			}
 			window.location.reload();
-			removeLocalStorageItem('redirectUrl')
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);
