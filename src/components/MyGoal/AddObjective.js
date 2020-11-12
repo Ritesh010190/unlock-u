@@ -265,8 +265,9 @@ export const AddObjective = (props) => {
 				enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
 			} else {
 				getAndUpdateObjective();
-				setDeleteKr(false);
-				updateKeyDetail('', '', 'goalKeyId', item, type);
+				setIsUpdate(true);
+
+				// updateKeyDetail('', '', 'goalKeyId', item, type);
 				enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}
 		}
@@ -409,6 +410,7 @@ export const AddObjective = (props) => {
 						myGoalsDetails: [...updated],
 					});
 				}
+				setDeleteKr(false);
 			}
 		} catch (e) {
 			console.log(e);
@@ -425,7 +427,6 @@ export const AddObjective = (props) => {
 					let dataToSave = [{ ...goal, contributors, myGoalsDetails: updatedKeyDetail }];
 					dataToSave = deleteJsonKey(dataToSave);
 					props.updateGoalDetails(dataToSave).then((resp) => {
-						console.log(resp);
 						if (resp.status === 200) {
 							getAndUpdateObjective();
 						}
@@ -602,6 +603,7 @@ export const AddObjective = (props) => {
 	};
 
 	const removeUser = async ({ employeeId }) => {
+		setIsUpdate(true);
 		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const goalDetails = goal.myGoalsDetails.map((item) => {
@@ -863,6 +865,7 @@ export const AddObjective = (props) => {
 													onSelectedUser={onSelectedUser}
 													removeUser={removeUser}
 													deleteKr={deleteKr}
+													setIsUpdate={setIsUpdate}
 													{...props}
 												/>
 											)}
@@ -894,6 +897,7 @@ export const AddObjective = (props) => {
 												getAndUpdateObjective={getAndUpdateObjective}
 												setDeleteKr={setDeleteKr}
 												deleteKr={deleteKr}
+												setIsUpdate={setIsUpdate}
 											/>
 										</Fragment>
 									)}

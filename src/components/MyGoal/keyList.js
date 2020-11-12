@@ -36,6 +36,7 @@ export default function KeyList(props) {
 		handleKeyChange,
 		updateKeyResult,
 		callUpdateKey,
+		setIsUpdate,
 	} = props;
 	const [checked, setChecked] = useState(false);
 
@@ -46,6 +47,7 @@ export default function KeyList(props) {
 
 	const addKeysForm = (key) => {
 		setChecked(true);
+		setIsUpdate(false);
 		props.addKeysForm(key, 2);
 	};
 
@@ -57,7 +59,6 @@ export default function KeyList(props) {
 			updateKeyResult(item, key);
 		}
 	};
-	console.log(props.deleteKr);
 	/** contributor detail and due date */
 	const getContributorAndDueDate = (item) => (
 		<Box display='flex' alignItems='center'>

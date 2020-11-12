@@ -60,15 +60,16 @@ const AddKeyResult = forwardRef((props, ref) => {
 			setIsDeleteKr(true);
 			if (keyToRemove === 'goalKeyId') {
 				setDeleteKr(true);
+				props.setIsUpdate(true);
+
 				const data = `goalType=2&goalId=${key.goalKeyId}&employeeId=${goal.employeeId}`;
 				const resp = await props.deleteObjective(data);
 				if (resp.status !== 200) {
 					enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
 				} else if (resp.status === 200) {
-					props.updateKeyDetail('', '', keyToRemove, key, type);
-					enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 					props.getAndUpdateObjective();
-					setDeleteKr(false);
+					//props.updateKeyDetail('', '', keyToRemove, key, type);
+					enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 				}
 			} else {
 				props.updateKeyDetail('', '', keyToRemove, key, type);
@@ -103,7 +104,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 
 	/** add keys */
 	const addKeysForm = async (isKeyAdded, type) => {
-		if (keyDetail.keyDescription.trim() === '' && goal.myGoalsDetails && goal.myGoalsDetails.length > 0) {
+		if (type === 1 && keyDetail.keyDescription.trim() === '' && goal.myGoalsDetails && goal.myGoalsDetails.length > 0) {
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
 			setIsKeyResultAdded(true);
 		} else {
@@ -264,6 +265,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				addKeysForm={addKeysForm}
 				updateKeyResult={updateKeyResult}
 				deleteKr={deleteKr}
+				setIsUpdate={props.setIsUpdate}
 				{...props}
 			/>
 		</Fragment>
