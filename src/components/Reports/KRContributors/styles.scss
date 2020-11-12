@@ -1,39 +1,40 @@
 @import '../../../styles/base.scss';
 
-
 .chart-contributors-list {
-    .okr-progress {
-        display: flex;
-        flex-direction: column;
-        margin-top: 7px;
-        margin-bottom: 10px;
+	.okr-progress {
+		display: flex;
+		flex-direction: column;
+		margin-top: 7px;
+		margin-bottom: 10px;
 
-        .MuiTypography-root.MuiTypography-body1 {
-            color: $color3;
-        }
-    }
+		.MuiTypography-root.MuiTypography-body1 {
+			color: $color3;
+		}
+	}
 
-    .objective-name {
-        font-size: 13px;
-    }
+	.objective-name {
+		padding-bottom: 0.5em;
+		font-size: 13px;
+		font-weight: 300;
+	}
 
-    .contributor-pagination-wrapper {
-        width: 100%;
-        display: flex;
-        justify-content: space-around;
-        user-select: none;
+	.contributor-pagination-wrapper {
+		width: 100%;
+		display: flex;
+		justify-content: space-around;
+		user-select: none;
 
-        .contributor-pagination-arrow-wrapper {
-            width: 5px;
+		.contributor-pagination-arrow-wrapper {
+			width: 5px;
 
-            .contributor-pagination-arrow {
-                cursor: pointer;
-            }
-        }
+			.contributor-pagination-arrow {
+				cursor: pointer;
+			}
+		}
 
-        .MuiTypography-subtitle2 {
-            font-size: 0.85rem;
-            font-weight: 300;
-        }
-    }
+		.MuiTypography-subtitle2 {
+			font-size: 0.85rem;
+			font-weight: 300;
+		}
+	}
 }
