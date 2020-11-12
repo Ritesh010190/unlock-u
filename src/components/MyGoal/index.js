@@ -127,26 +127,17 @@ export default function MyGoal(props) {
 				if (getLocalStorageItem('highlightGoal')) {
 					const highlightGoalId = parseInt(getLocalStorageItem('highlightGoal'));
 					setHighlightGoalId(highlightGoalId);
-					const isGoalExist =
-						Boolean(props.listOkrResult.myGoalOkrResponses) &&
-						props.listOkrResult.myGoalOkrResponses.length &&
-						props.listOkrResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === highlightGoalId);
-
-					if (isGoalExist.length > 0) {
-						setTimeout(() => {
-							var element = document.getElementById('myGoal' + getLocalStorageItem('highlightGoal'));
-							if (element) {
-								element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-							}
-						}, 2000);
-						setTimeout(() => {
-							setHighlightGoalId(0);
-							removeLocalStorageItem('highlightGoal');
-						}, 7000);
-					} else {
+					
+					setTimeout(() => {
+						var element = document.getElementById('myGoal' + highlightGoalId);
+						if (element) {
+							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+						}
+					}, 2000);
+					setTimeout(() => {
+						setHighlightGoalId(0);
 						removeLocalStorageItem('highlightGoal');
-						window.location = '/forbidden';
-					}
+					}, 7000);
 				}
 
 				if (getLocalStorageItem('maxGoalObjectiveId')) {
