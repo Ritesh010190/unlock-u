@@ -376,10 +376,16 @@ export default function MyGoal(props) {
 	};
 
 	const [sortOrder, setSortOrder] = useState('asc');
+	const [sortingColumn, setSortingColumn] = useState('');
 	const sortGoalList = (e, column) => {
-		let list = _.orderBy(myGoalList, column, sortOrder);
+		let sortClass = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+		let list = _.orderBy(myGoalList, column, sortClass);
 		setMyGoalList(list);
-		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setSortOrder(sortClass);
+		setSortingColumn(column);
 	};
 
 	const updateObjectiveSlider = (newOkr, id, value) => {
@@ -604,20 +610,37 @@ export default function MyGoal(props) {
 									<Typography>{t('objectivesLabel')}</Typography>
 								</ListItem>
 								<ListItem className='okr-col2'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-										{t('contributorsLabel')}
+									<Typography
+										className={
+											sortingColumn === 'noOfContributor'
+												? `sorting-txt sortTitle ${sortOrder}`
+												: 'sorting-txt sortTitle asc'
+										}
+										onClick={(e) => sortGoalList(e, 'noOfContributor')}
+									>
+										<span className='sortable-label'>{t('contributorsLabel')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col3'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
-										{t('dueDate')}
+									<Typography
+										className={
+											sortingColumn === 'dueDate' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+										}
+										onClick={(e) => sortGoalList(e, 'dueDate')}
+									>
+										<span className='sortable-label'>{t('dueDate')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col4'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
-										t({'progress'})
+									<Typography
+										className={
+											sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+										}
+										onClick={(e) => sortGoalList(e, 'score')}
+									>
+										<span className='sortable-label'>{t('progress')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
@@ -659,20 +682,39 @@ export default function MyGoal(props) {
 											<Typography>{t('objectivesLabel')}</Typography>
 										</ListItem>
 										<ListItem className='okr-col2'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-												{t('contributorsLabel')}
+											<Typography
+												className={
+													sortingColumn === 'noOfContributor'
+														? `sorting-txt sortTitle ${sortOrder}`
+														: 'sorting-txt sortTitle asc'
+												}
+												onClick={(e) => sortGoalList(e, 'noOfContributor')}
+											>
+												<span className='sortable-label'>{t('contributorsLabel')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>
 										<ListItem className='okr-col3'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
-												{t('dueDate')}
+											<Typography
+												className={
+													sortingColumn === 'dueDate'
+														? `sorting-txt sortTitle ${sortOrder}`
+														: 'sorting-txt sortTitle asc'
+												}
+												onClick={(e) => sortGoalList(e, 'dueDate')}
+											>
+												<span className='sortable-label'>{t('dueDate')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>
 										<ListItem className='okr-col4'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
-												{t('progress')}
+											<Typography
+												className={
+													sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+												}
+												onClick={(e) => sortGoalList(e, 'score')}
+											>
+												<span className='sortable-label'>{t('progress')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>

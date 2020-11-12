@@ -386,7 +386,8 @@
 	 "dueDate":"Due date",
 	 "progress":"Progress",
 	 "percentScore":"% Score",
-	 "enterObjective":"Please enter Goal"
+   "enterObjective":"Please enter Goal",
+   "empID":"Emp ID"
   
   }
   
