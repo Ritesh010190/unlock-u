@@ -450,7 +450,14 @@ class Tree extends React.Component {
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
 			setTimeout(() => {
-				this.zoomFit(0.6, 500, 80);
+				if (
+					this.state.data[0] &&
+					this.state.data[0].peopleAlignmentResponse.filter((item) => item.alignLevel === 1).length > 8
+				) {
+					this.zoomFit(0.95, 500, 80);
+				} else {
+					this.zoomFit(0.65, 500, 80);
+				}
 			}, 550);
 		} else {
 			this.handleOnClickCb(targetNode, evt);

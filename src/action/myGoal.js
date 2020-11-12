@@ -16,6 +16,7 @@ import {
 	fetchQuarterReportAPI,
 	fetchStatusReportAPI,
 	fetchProgressReportAPI,
+	getGoalsDetailsAPI,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -300,6 +301,12 @@ export const updateStatus = () => ({
 export const updateGoalDetails = (data) => {
 	return () => {
 		return updateGoalsAPI(data);
+	};
+};
+
+export const getGoalsDetails = (data) => {
+	return () => {
+		return getGoalsDetailsAPI(data);
 	};
 };
 

@@ -31,6 +31,7 @@ export default function RoleList(props) {
 		updateRoleStatus,
 		sortRoleList,
 		updateRolePermission,
+		sortOrder,
 	} = props;
 	const { t } = useTranslation();
 
@@ -74,7 +75,7 @@ export default function RoleList(props) {
 					message: t('inactivateUserAlert'),
 				});
 			} else {
-				setModalProps({ open: true, roleDetail: roleDetail, message: t('activateUserAlert')});
+				setModalProps({ open: true, roleDetail: roleDetail, message: t('activateUserAlert') });
 			}
 		} else if (type === 'updatePermission') {
 			updateRolePermission(roleDetail, e.target.checked);
@@ -90,8 +91,10 @@ export default function RoleList(props) {
 			<div className='role-listing-head scrollbar'>
 				<div className='list-main-wrapper'>
 					<div className='list-inner-wrapper'>
-						<Typography variant='h4' onClick={(e) => sortRoleList(e, 'roleName')}>
-							{t('roleNameLabel')} <SortIcon />
+						<Typography variant='h4' className={`sortTitle ${sortOrder}`} onClick={(e) => sortRoleList(e, 'roleName')}>
+							<span className='sortable-label'>
+								{t('roleNameLabel')} <SortIcon />
+							</span>
 						</Typography>
 						<div className='list-wrapper'>
 							<List className=''>
@@ -127,7 +130,9 @@ export default function RoleList(props) {
 										<ClickAwayListener onClickAway={handleClose}>
 											<Paper>
 												<MenuList autoFocusItem={openMenu.open} id='role-list-grow'>
-													<MenuItem onClick={(e) => handleMenuClick(e, 'editRole', openMenu.role)}>{t('editLabel')}</MenuItem>
+													<MenuItem onClick={(e) => handleMenuClick(e, 'editRole', openMenu.role)}>
+														{t('editLabel')}
+													</MenuItem>
 													<MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', openMenu.role)}>
 														{t('assignUser')}
 													</MenuItem>

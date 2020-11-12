@@ -79,6 +79,7 @@ export default function People(props) {
 		};
 		return currentUser;
 	};
+
 	return (
 		<Fragment>
 			{!isLoading && (
@@ -119,12 +120,8 @@ export default function People(props) {
 											<div className='welcome-content'>
 												<div align='center'>
 													<PeopleImage />
-													<Typography variant='h2'>
-														{t('executionOfYourGoals')}
-													</Typography>
-													<Typography>
-													    {t('relationshipYourGoals')}
-													</Typography>
+													<Typography variant='h2'>{t('executionOfYourGoals')}</Typography>
+													<Typography>{t('relationshipYourGoals')}</Typography>
 												</div>
 											</div>
 										</div>
