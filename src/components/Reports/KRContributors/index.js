@@ -110,14 +110,14 @@ const KRContributors = (props) => {
 						)}
 						<Tooltip title={objectiveName} arrow>
 							<Typography color='secondary' className='objective-name' variant='body2'>
-								{objectiveName.substring(0, 40) || ''}
-								{objectiveName.length > 40 ? '...' : ''}
+								{objectiveName.substring(0, 60) || ''}
+								{objectiveName.length > 60 ? '...' : ''}
 							</Typography>
 						</Tooltip>
 						<Tooltip title={keyDescription} arrow>
 							<Typography color='primary' variant='body1'>
-								{keyDescription.substring(0, 80) || ''}
-								{keyDescription.length > 80 ? '...' : ''}
+								{keyDescription.substring(0, 100) || ''}
+								{keyDescription.length > 100 ? '...' : ''}
 							</Typography>
 						</Tooltip>
 					</Box>

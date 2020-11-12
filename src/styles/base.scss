@@ -589,6 +589,7 @@ body {
 
 .wrapper {
 	padding-bottom: 3em;
+	min-height: 100vh;
 	&.user-wrapper {
 		background-color: #eef5ff;
 		background-image: url(../images/userpage-bg.svg);
@@ -600,8 +601,11 @@ body {
 	}
 	.building-img {
 		background-image: url(../images/admin-wrapper-bg.svg);
-		background-position: center 5em;
+		background-position: center 8em;
 		background-repeat: no-repeat;
+		min-height: 100vh;
+		width: 100%;
+		position: fixed;
 	}
 }
 
@@ -609,6 +613,8 @@ body {
 	max-width: 98%;
 	margin: 0 auto;
 	padding: 14em 0 3em;
+	position: relative;
+	z-index: 1;
 }
 
 .top-heading-area {
