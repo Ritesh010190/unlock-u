@@ -1,6 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import '../../../styles/login.scss';
-import '../SignIn/style.scss';
+import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import { ProfileIcon } from '../../../config/svg/ProfileSvg';
@@ -9,6 +8,8 @@ import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { SECRET_LOGIN } from '../../../config/app-url';
+import '../../../styles/login.scss';
+import '../SignIn/style.scss';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -20,6 +21,8 @@ export default function ForgotPassword(props) {
 		isEmailValid: false,
 		messageList: {},
 	});
+	const { t } = useTranslation();
+
 	const handleChange = (prop) => (event) => {
 		setIsFormSubmit(false);
 		const value = event.target.value;
@@ -58,6 +61,7 @@ export default function ForgotPassword(props) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.forgotPasswordStatus]);
 
 	return (
@@ -72,10 +76,8 @@ export default function ForgotPassword(props) {
 					<div className='inner login-screen'>
 						<div className='login-inner-wrapper '>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>Recover your password</Typography>
-							<Typography>
-								Please enter your email address and we'll send you a reset link in your registerd email id
-							</Typography>
+							<Typography variant='h5'>{t('recoverPassword')}</Typography>
+							<Typography>{t('emailRecoverPassword')}</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
 								<FormControl>
 									<Input
@@ -97,17 +99,17 @@ export default function ForgotPassword(props) {
 								</FormControl>
 
 								<Button type='submit' className='btn1 login-btn'>
-									Send
+									{t('send')}
 								</Button>
 							</form>
 							<div className='signup-content reset-link'>
 								<Typography>
-									Or Back to <Link to='/'>Login</Link>{' '}
+									{t('backTo')} <Link to='/'>{t('login')}</Link>{' '}
 								</Typography>
 							</div>
 
 							<div className='footer-content'>
-								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. <Link>Privacy Policy</Link>
+								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
 							</div>
 						</div>
 					</div>

@@ -3,10 +3,12 @@ import { Avatar, Typography, Link, List, ListItem, Modal, Backdrop, Fade } from 
 import { BackArrow } from '../../config/svg/GlobalSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export default function SearchView(props) {
 	const { currentUser, listOkrResult, listOkrStatusResult } = props;
 	const { okrStatusDetails } = listOkrStatusResult;
+	const { t } = useTranslation();
 
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
@@ -44,7 +46,7 @@ export default function SearchView(props) {
 									<Link onClick={goBack}>
 										<BackArrow /> Back
 									</Link>{' '}
-									You are watching {currentUser.firstName}'s Objectives.
+									{t('watchingObjective', { name: currentUser.firstName })}
 								</Typography>
 							</div>
 							<div className='view-profile-user'>
@@ -55,9 +57,15 @@ export default function SearchView(props) {
 								</List>
 							</div>
 							<List className='view-profiles-okrs'>
-								<ListItem>{listOkrResult.avgScore}% Score</ListItem>
-								<ListItem>{listOkrResult.okrCount} Objectives</ListItem>
-								<ListItem>{listOkrResult.keyCount} Key Results</ListItem>
+								<ListItem>
+									{listOkrResult.avgScore} {t('percentScore')}
+								</ListItem>
+								<ListItem>
+									{listOkrResult.okrCount} {t('objectives')}
+								</ListItem>
+								<ListItem>
+									{listOkrResult.keyCount} {t('KeyResults')}
+								</ListItem>
 							</List>
 							<List className='view-profile-progress'>
 								{okrStatusDetails &&

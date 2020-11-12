@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment, useState, useEffect, useRef } from 'react';
+import React, { Fragment, useState, useEffect } from 'react';
 import {
 	Typography,
 	List,
@@ -22,10 +22,12 @@ import { EditIcon, LockIcon, SortIcon } from '../../../config/svg/CommonSvg';
 import _ from 'lodash';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { LockIconPurple } from '../../../config/svg/Action';
+import { useTranslation } from 'react-i18next';
 
 export default function Users(props) {
 	const loginUser = JSON.parse(getLocalStorageItem('userDetail'));
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 	const [modalProps, setModalProps] = useState({ open: false, message: '', type: '' });
 	const [isApiCalled, setIsApiCalled] = useState(false);
 
@@ -97,17 +99,17 @@ export default function Users(props) {
 	const handleDrawerClose = (e, status, type = 0) => {
 		if (status === 'success') {
 			if (drawer.editUser) {
-				enqueueSnackbar('User updated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('editUserSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.createUser) {
-				enqueueSnackbar('User created successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('createUserSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeRole) {
-				enqueueSnackbar('User(s) role updated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('changeRoleSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeOrg) {
-				enqueueSnackbar('User(s) organization updated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('changeOrganizationSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.changeReportingTo) {
-				enqueueSnackbar('User(s) Reporting To updated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('changeReportingSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.bulkUpload) {
-				enqueueSnackbar('Bulk users are uploaded successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('BulkUserSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}
 		}
 
@@ -137,7 +139,7 @@ export default function Users(props) {
 			openDrawer(e, type, userDetail);
 		} else if (type === 'unlockOkr') {
 			setUserDetail(userDetail);
-			setModalProps({ open: true, message: 'Are you sure you want to unlock user?', type: 'unlockOkr' });
+			setModalProps({ open: true, message: t('confirmUnlock'), type: 'unlockOkr' });
 		}
 	};
 
@@ -269,10 +271,16 @@ export default function Users(props) {
 
 	/*========= Sorting ============*/
 	const [sortOrder, setSortOrder] = useState('asc');
+	const [sortingColumn, setSortingColumn] = useState('');
 	const sortUserList = (e, column) => {
-		let list = _.orderBy(userList, column, sortOrder);
+		let sortClass = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+		let list = _.orderBy(userList, column, sortClass);
 		setUserList(list);
-		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setSortOrder(sortClass);
+		setSortingColumn(column);
 	};
 	/*========= Sorting End ============*/
 
@@ -311,15 +319,14 @@ export default function Users(props) {
 				}
 			});
 			//====== get all userId in the page
-			let newList = newUserList.map((user) => {
-				if (typeof checkedUser.find((item) => item.employeeId === user.employeeId) === 'undefined') {
-					return {
+			let newList = newUserList.map(
+				(user) =>
+					typeof checkedUser.find((item) => item.employeeId === user.employeeId) === 'undefined' && {
 						employeeId: user.employeeId,
 						year: user.currentCycleYear,
 						cycle: user.currentCycleId,
-					};
-				}
-			});
+					}
+			);
 			newList = newList.concat(checkedUser);
 			setCheckedUser(newList);
 		} else {
@@ -338,7 +345,7 @@ export default function Users(props) {
 				openDrawer(e, type);
 			}
 		} else {
-			setModalProps({ open: true, message: 'No user selected', type: 'general' });
+			setModalProps({ open: true, message: t('noUserSelected'), type: 'general' });
 		}
 	};
 	const deleteSelectedUser = async () => {
@@ -350,7 +357,7 @@ export default function Users(props) {
 			const response = await props.deleteUsers(deleteData);
 			if (response.data.status === 200) {
 				fetchUsers(searchTextArray, 1, pageSize);
-				enqueueSnackbar('User Deleted successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('userDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else if (response.data.status === 400) {
 				const responseAPI = response.data.messageList;
 				const keys = Object.keys(responseAPI);
@@ -358,14 +365,14 @@ export default function Users(props) {
 				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			}
 		} else {
-			setModalProps({ open: true, message: 'No user selected', type: 'general' });
+			setModalProps({ open: true, message: t('noUserSelected'), type: 'general' });
 		}
 	};
 	const lockSelectedUser = async () => {
 		if (checkedUser.length > 0) {
 			const response = await props.unlockUsers(checkedUser);
 			if (response.data.status === 200) {
-				enqueueSnackbar('User unlocked successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('userUnlockedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 				setCheckedAll(false);
 				setCheckedUser([]);
 				fetchUsers(searchTextArray, 1, pageSize);
@@ -376,7 +383,7 @@ export default function Users(props) {
 				enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 3000 });
 			}
 		} else {
-			setModalProps({ open: true, message: 'No user selected', type: 'general' });
+			setModalProps({ open: true, message: t('noUserSelected'), type: 'general' });
 		}
 	};
 	/*========= Select User with checkbox End ========*/
@@ -409,33 +416,63 @@ export default function Users(props) {
 								control={<Checkbox checked={checkedAll} onChange={(e) => handleAllChecked(e)} />}
 								label=''
 							/>
-							<Typography onClick={(e) => sortUserList(e, 'firstName')}>
-								Name <SortIcon />
+							<Typography
+								className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								onClick={(e) => sortUserList(e, 'firstName')}
+							>
+								<span className='sortable-label'>
+									{t('nameLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col2'>
-							<Typography onClick={(e) => sortUserList(e, 'employeeCode')}>
-								EMP ID <SortIcon />
+							<Typography
+								className={sortingColumn === 'employeeCode' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								onClick={(e) => sortUserList(e, 'employeeCode')}
+							>
+								<span className='sortable-label'>
+									{t('empID')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
-							<Typography onClick={(e) => sortUserList(e, 'reportingToFirstName')}>
-								Reporting <SortIcon />
+							<Typography
+								className={sortingColumn === 'reportingToFirstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
+							>
+								<span className='sortable-label'>
+									{t('reportingToLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
-							<Typography onClick={(e) => sortUserList(e, 'organisationName')}>
-								Organisation <SortIcon />
+							<Typography
+								className={sortingColumn === 'organisationName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								onClick={(e) => sortUserList(e, 'organisationName')}
+							>
+								<span className='sortable-label'>
+									{t('organizationLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col5'>
-							<Typography onClick={(e) => sortUserList(e, 'headOrganisationName')}>
-								Parent Organisation <SortIcon />
+							<Typography
+								className={sortingColumn === 'headOrganisationName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								onClick={(e) => sortUserList(e, 'headOrganisationName')}
+							>
+								<span className='sortable-label'>
+									{t('parentOrganizationLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col6'>
-							<Typography onClick={(e) => sortUserList(e, 'roleName')}>
-								Role <SortIcon />
+							<Typography
+								className={sortingColumn === 'roleName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
+								onClick={(e) => sortUserList(e, 'roleName')}
+							>
+								<span className='sortable-label'>
+									{t('roleLabel')} <SortIcon />
+								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
@@ -454,10 +491,7 @@ export default function Users(props) {
 									<List component='ul'>
 										<ListItem className='user-col1'>
 											{loginUser && loginUser.employeeId === user.employeeId ? (
-												<Tooltip
-													title={`Since you are currently logged in to the system therefore for any changes to your profile, you can explore the edit option.`}
-													arrow
-												>
+												<Tooltip title={t('updateHimself')} arrow>
 													<FormControlLabel
 														control={
 															<Checkbox
@@ -543,7 +577,7 @@ export default function Users(props) {
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
 												<Tooltip title={`User is already unlocked`} arrow>
-													<Button>
+													<Button className='unlock-purple-btn'>
 														<UnLockIconUser />
 													</Button>
 												</Tooltip>
@@ -562,8 +596,8 @@ export default function Users(props) {
 											)}
 											{user && user.lockStatus === 2 && (
 												//lockStatus = 2 - user request Approved or manually unlocked - We are using unlock purple ICON
-												<Tooltip title={`User is already unlocked`} arrow>
-													<Button>
+												<Tooltip title={t('userAlreadyUnlocked')} arrow>
+													<Button className='unlock-purple-btn'>
 														<UnLockIconUser />
 													</Button>
 												</Tooltip>
@@ -586,7 +620,7 @@ export default function Users(props) {
 					<div className='welcome-content'>
 						<div align='center'>
 							<UserImage />
-							<Typography variant='h2'>No Users Found</Typography>
+							<Typography variant='h2'>{t('noUserFound')}</Typography>
 						</div>
 					</div>
 				) : (

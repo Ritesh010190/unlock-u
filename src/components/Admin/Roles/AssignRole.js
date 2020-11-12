@@ -105,7 +105,7 @@ export const AssignRole = (props) => {
 	};
 
 	const checkValidation = () => {
-		if (formData.assignUsers.length == 0) {
+		if (formData.assignUsers.length === 0) {
 			return false;
 		}
 		return true;
@@ -143,7 +143,7 @@ export const AssignRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Assign Role'}</Typography>
+						<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
 					</div>
 
 					{loader && <LinearLoader data={props.assignRolesStatus === 'success'} />}
@@ -161,7 +161,7 @@ export const AssignRole = (props) => {
 												removeUser={removeUser}
 											/>
 											{isFormSubmit && formData.assignUsers.length === 0 && (
-												<span style={{ color: '#f44336' }}>Select Users</span>
+												<span style={{ color: '#f44336' }}>{t('selectUser')}</span>
 											)}
 										</FormControl>
 
@@ -172,7 +172,7 @@ export const AssignRole = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={props.assignRolesStatus === 'pending'}
@@ -180,12 +180,12 @@ export const AssignRole = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+												<strong>Note:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

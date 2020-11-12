@@ -6,6 +6,7 @@ import Tree from '../../ChartD3/index';
 import { toTree, find } from '../../../config/utils';
 import '../../../styles/organization.scss';
 import '../../../styles/customTree.scss';
+import { useTranslation } from 'react-i18next';
 
 export default function Organizations(props) {
 	const treeRef = useRef(null);
@@ -16,6 +17,8 @@ export default function Organizations(props) {
 	const [organizationList, setOrganizationList] = useState([]);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 	const [searchClear, setSearchClear] = useState(false);
+	const { t } = useTranslation();
+
 	useEffect(() => {
 		showLoader(true);
 		props.getMasterData();
@@ -123,8 +126,8 @@ export default function Organizations(props) {
 
 			{orgData && orgData.length > 0 && (
 				<div className='scroll-drag-info'>
-					<Typography variant='body2'>Scroll to zoom In/Out</Typography>
-					<Typography variant='body2'>Drag to move view Left/Right</Typography>
+					<Typography variant='body2'>{t('scrollZoomLabel')}</Typography>
+					<Typography variant='body2'>{t('dragToMoveView')}</Typography>
 				</div>
 			)}
 		</Fragment>

@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
 import {
 	Badge,
 	Box,
@@ -19,7 +20,6 @@ import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
-import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
@@ -79,7 +79,7 @@ export default function AdminNotification(props) {
 
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
-			enqueueSnackbar(`Notification Deleted Successfully`, { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
 			resetNotification();
 		}
 	}, [deleteNotificationSuccess]);
@@ -135,8 +135,9 @@ export default function AdminNotification(props) {
 	/** get unread message */
 	const getUnreadCount = (count) => {
 		if (props.listNotificationForAdminResult) {
-			const unreadCount = props?.listNotificationForAdminResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
-			return `You have ${unreadCount} unread messages`;
+			const unreadCount =
+				props?.listNotificationForAdminResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
+			return t('unreadMessages', { unreadCount: unreadCount });
 		}
 
 		return '';
@@ -237,7 +238,8 @@ export default function AdminNotification(props) {
 		<div className='notification-area'>
 			<IconButton
 				className={
-					props?.listNotificationForAdminResult?.length || props?.listNotificationForAdminResult?.totalUnreadNotifications > 0
+					props?.listNotificationForAdminResult?.length ||
+					props?.listNotificationForAdminResult?.totalUnreadNotifications > 0
 						? 'notification-btn notification-btn-alert'
 						: 'notification-btn'
 				}
@@ -278,7 +280,8 @@ export default function AdminNotification(props) {
 								{props?.listNotificationForAdminResult?.getMessage && (
 									<Typography className='unread-message-count'>{getUnreadCount(0)}</Typography>
 								)}
-								{props?.listNotificationForAdminResult?.getMessage && props?.listNotificationForAdminResult?.getMessage?.length > 0 ? (
+								{props?.listNotificationForAdminResult?.getMessage &&
+								props?.listNotificationForAdminResult?.getMessage?.length > 0 ? (
 									props.listNotificationForAdminResult.getMessage.map((item) => (
 										<ListItem
 											key={item.id}
@@ -302,7 +305,7 @@ export default function AdminNotification(props) {
 								) : (
 									<ListItem className='no-notification'>
 										<ListItemText>
-											<Typography component='p'>{'No New Notification'}</Typography>
+											<Typography component='p'>{t('noNotification')}</Typography>
 										</ListItemText>
 									</ListItem>
 								)}
@@ -313,7 +316,8 @@ export default function AdminNotification(props) {
 								{props?.listNotificationForAdminResult?.getSystem && (
 									<Typography className='unread-message-count'>{getUnreadCount(1)}</Typography>
 								)}
-								{props?.listNotificationForAdminResult?.getSystem && props?.listNotificationForAdminResult?.getSystem?.length > 0 ? (
+								{props?.listNotificationForAdminResult?.getSystem &&
+								props?.listNotificationForAdminResult?.getSystem?.length > 0 ? (
 									props.listNotificationForAdminResult.getSystem.map((item) => (
 										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
 											<Avatar>!</Avatar>

@@ -31,9 +31,11 @@ import GoalList from '../Common/GoalList';
 import GoalKeys from '../Common/GoalKeys';
 import Dashboard from '../Dashboard';
 import MainHeaderView from './MainHeaderView';
+import { useTranslation } from 'react-i18next';
 
 export default function MyGoal(props) {
 	const { enqueueSnackbar } = useSnackbar();
+	const { t } = useTranslation();
 	const {
 		addGoalsStatus,
 		getOkrStatusList,
@@ -51,7 +53,8 @@ export default function MyGoal(props) {
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
-	const [previousClicked, setPreviousClicked] = useState(0);
+	const [highlightGoalId, setHighlightGoalId] = useState(0);
+	// const [previousClicked, setPreviousClicked] = useState(0);
 
 	useEffect(() => {
 		return () => {
@@ -71,12 +74,12 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (commentFeedbackStatus === 'success') {
-			enqueueSnackbar('Comment added successfully', {
+			enqueueSnackbar(t('commentAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (commentFeedbackStatus === 'error') {
-			enqueueSnackbar('Error while adding comment', {
+			enqueueSnackbar(t('errorAddingComment'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -85,12 +88,12 @@ export default function MyGoal(props) {
 
 	useEffect(() => {
 		if (addGoalsStatus === 'success') {
-			enqueueSnackbar('Goal added successfully', {
+			enqueueSnackbar(t('goalAddedSuccess'), {
 				variant: 'success',
 				autoHideDuration: 3000,
 			});
 		} else if (addGoalsStatus === 'error') {
-			enqueueSnackbar('Error while adding Goal', {
+			enqueueSnackbar(t('goalAddedFail'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -120,6 +123,32 @@ export default function MyGoal(props) {
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
 			if (props.listOkrResult) {
+				//==== check is highlightGoal is set and goal is exits in the list
+				if (getLocalStorageItem('highlightGoal')) {
+					const highlightGoalId = parseInt(getLocalStorageItem('highlightGoal'));
+					setHighlightGoalId(highlightGoalId);
+					const isGoalExist =
+						Boolean(props.listOkrResult.myGoalOkrResponses) &&
+						props.listOkrResult.myGoalOkrResponses.length &&
+						props.listOkrResult.myGoalOkrResponses.filter((item) => item.goalObjectiveId === highlightGoalId);
+
+					if (isGoalExist.length > 0) {
+						setTimeout(() => {
+							var element = document.getElementById('myGoal' + getLocalStorageItem('highlightGoal'));
+							if (element) {
+								element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+							}
+						}, 2000);
+						setTimeout(() => {
+							setHighlightGoalId(0);
+							removeLocalStorageItem('highlightGoal');
+						}, 7000);
+					} else {
+						removeLocalStorageItem('highlightGoal');
+						window.location = '/forbidden';
+					}
+				}
+
 				if (getLocalStorageItem('maxGoalObjectiveId')) {
 					setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
 					setTimeout(() => {
@@ -170,10 +199,13 @@ export default function MyGoal(props) {
 			props.getDashboardDetail(data, isLoader);
 		}
 	};
+
+	/** dashboard */
 	const [dashboardDetails, setDashboardDetails] = useState();
 	useEffect(() => {
 		setDashboardDetails(props.listOkrResult);
 	}, [props.listOkrResult]);
+
 	const fetchDashboardUpdatedDetails = () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props
@@ -259,12 +291,13 @@ export default function MyGoal(props) {
 	const [modalProps, setModalProps] = useState({ open: false, message: '' });
 	const handleDeleteObjective = (id, type, objective) => {
 		let idToDelete = id;
-		let message = `Are you sure you want to delete the ${type === 'okr' ? 'Objective' : 'Key Result'}?`;
+		let message = t('deleteConfirmationforAlignment', {
+			type: `${type === 'okr' ? t('objective') : t('keyResultTab')}`,
+		});
 		if (type === 'kr') {
 			const findKrLength = objective.myGoalsDetails.length;
 			if (findKrLength === 1) {
-				message =
-					'Its the only key result aligned to this objective, if you delete this. Objective will also be deleted. Are you still want to delete this objective';
+				message = t('keyAlignedObjective');
 				//idToDelete = objective.goalObjectiveId;
 				//type = 'okr';
 			}
@@ -322,10 +355,10 @@ export default function MyGoal(props) {
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
 						enqueueSnackbar(response.data.messageList.unlockStatus, {
-                            variant: 'success',
-                            autoHideDuration: 5000,
-                        });
-                    } else {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
 						enqueueSnackbar(`Problem while raising Unlock request`, {
 							variant: 'error',
 							autoHideDuration: 5000,
@@ -343,10 +376,16 @@ export default function MyGoal(props) {
 	};
 
 	const [sortOrder, setSortOrder] = useState('asc');
+	const [sortingColumn, setSortingColumn] = useState('');
 	const sortGoalList = (e, column) => {
-		let list = _.orderBy(myGoalList, column, sortOrder);
+		let sortClass = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+		let list = _.orderBy(myGoalList, column, sortClass);
 		setMyGoalList(list);
-		setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+		setSortOrder(sortClass);
+		setSortingColumn(column);
 	};
 
 	const updateObjectiveSlider = (newOkr, id, value) => {
@@ -467,6 +506,7 @@ export default function MyGoal(props) {
 					} else if (privateItem.objectiveId === 2) {
 						return item.isPrivate === true;
 					}
+					return false;
 				});
 				if (typeof privateObject === 'undefined') {
 					return false;
@@ -502,10 +542,10 @@ export default function MyGoal(props) {
 		});
 	};
 
-	const sendUnlockRequest = () => {
+	const sendUnlockRequest = (isUnLockRequested) => {
 		setModalProps({
 			open: true,
-			message: `Are you sure you want to send a request for editing the objectives to your Manager?`,
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
 			unlockRequest: true,
 		});
 	};
@@ -513,10 +553,10 @@ export default function MyGoal(props) {
 		const { id } = item;
 		const originList = [...dashboardDetails.myGoalOkrResponses];
 		if (!id) {
-			setPreviousClicked(0);
+			// setPreviousClicked(0);
 			setMyGoalList(originList);
 		} else {
-			setPreviousClicked(id);
+			// setPreviousClicked(id);
 			setMyGoalList(originList.filter((list) => list.progress === id));
 		}
 	};
@@ -532,7 +572,7 @@ export default function MyGoal(props) {
 				>
 					<DialogContent>
 						<DialogContentText>
-							{currentUser ? `You are watching ${currentUser.firstName} ${currentUser.lastName}'s Objectives ` : ''}
+							{currentUser ? t('watchingObjective', { name: `${currentUser.firstName} ${currentUser.lastName}` }) : ''}
 							<Button autoFocus onClick={handleDialogClose} color='primary'>
 								<CancelIcon />
 							</Button>
@@ -556,18 +596,7 @@ export default function MyGoal(props) {
 				isDashboard={isDashboard}
 				userDetail={userDetail}
 			/>
-			{currentUser && (
-				<div className='top-heading-area'>
-					{/* <SearchView /> <Typography variant='h2'>
-						{
-							<Fragment>
-								{currentUser ? ` - Viewing ${currentUser.firstName} ${currentUser.lastName}'s OKR ` : ''}
-								{currentUser && <Link onClick={goBack}>Go Back</Link>}
-							</Fragment>
-						}
-					</Typography> */}
-				</div>
-			)}
+
 			{props.listOkrResult &&
 				props.listOkrResult.myGoalOkrResponses &&
 				props.listOkrResult.myGoalOkrResponses.length > 0 &&
@@ -578,23 +607,40 @@ export default function MyGoal(props) {
 						<div className='okr-listing-head'>
 							<List component='ul'>
 								<ListItem className='okr-col1'>
-									<Typography>Objective(s)</Typography>
+									<Typography>{t('objectivesLabel')}</Typography>
 								</ListItem>
 								<ListItem className='okr-col2'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-										Contributor(s)
+									<Typography
+										className={
+											sortingColumn === 'noOfContributor'
+												? `sorting-txt sortTitle ${sortOrder}`
+												: 'sorting-txt sortTitle asc'
+										}
+										onClick={(e) => sortGoalList(e, 'noOfContributor')}
+									>
+										<span className='sortable-label'>{t('contributorsLabel')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col3'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
-										Due date
+									<Typography
+										className={
+											sortingColumn === 'dueDate' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+										}
+										onClick={(e) => sortGoalList(e, 'dueDate')}
+									>
+										<span className='sortable-label'>{t('dueDate')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
 								<ListItem className='okr-col4'>
-									<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
-										Progress
+									<Typography
+										className={
+											sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+										}
+										onClick={(e) => sortGoalList(e, 'score')}
+									>
+										<span className='sortable-label'>{t('progress')}</span>
 										<SortIcon />
 									</Typography>
 								</ListItem>
@@ -633,23 +679,42 @@ export default function MyGoal(props) {
 								<div className='okr-listing-head'>
 									<List component='ul'>
 										<ListItem className='okr-col1'>
-											<Typography>Objective(s)</Typography>
+											<Typography>{t('objectivesLabel')}</Typography>
 										</ListItem>
 										<ListItem className='okr-col2'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'noOfContributor')}>
-												Contributor(s)
+											<Typography
+												className={
+													sortingColumn === 'noOfContributor'
+														? `sorting-txt sortTitle ${sortOrder}`
+														: 'sorting-txt sortTitle asc'
+												}
+												onClick={(e) => sortGoalList(e, 'noOfContributor')}
+											>
+												<span className='sortable-label'>{t('contributorsLabel')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>
 										<ListItem className='okr-col3'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'dueDate')}>
-												Due date
+											<Typography
+												className={
+													sortingColumn === 'dueDate'
+														? `sorting-txt sortTitle ${sortOrder}`
+														: 'sorting-txt sortTitle asc'
+												}
+												onClick={(e) => sortGoalList(e, 'dueDate')}
+											>
+												<span className='sortable-label'>{t('dueDate')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>
 										<ListItem className='okr-col4'>
-											<Typography className='sorting-txt' onClick={(e) => sortGoalList(e, 'score')}>
-												Progress
+											<Typography
+												className={
+													sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+												}
+												onClick={(e) => sortGoalList(e, 'score')}
+											>
+												<span className='sortable-label'>{t('progress')}</span>
 												<SortIcon />
 											</Typography>
 										</ListItem>
@@ -666,11 +731,12 @@ export default function MyGoal(props) {
 							myGoalList.map((okr) => (
 								<div
 									className={
-										maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+										(maxObjectiveId && okr.goalObjectiveId > maxObjectiveId) || highlightGoalId === okr.goalObjectiveId
 											? 'newly-highlighted okr-listing-content'
 											: 'okr-listing-content'
 									}
 									key={`okr${okr.goalObjectiveId}`}
+									id={`myGoal${okr.goalObjectiveId}`}
 									onClick={(e) => handleChange(e, okr)}
 								>
 									<div className={okr.expand ? 'okr-listing-inner active-okr-list' : 'okr-listing-inner'}>
@@ -791,7 +857,7 @@ export default function MyGoal(props) {
 													<Button className='add-btn2' onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>
 														<AddIconSvg />
 													</Button>
-													<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>Add Key Result</Link>
+													<Link onClick={(e) => openAddKeyResult(e, true, okr, 'addKey')}>{t('addKeyResult')}</Link>
 												</div>
 											)}
 										</Collapse>

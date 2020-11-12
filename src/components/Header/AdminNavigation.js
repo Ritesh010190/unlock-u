@@ -1,16 +1,19 @@
 import React, { useEffect } from 'react';
-import { MenuList, MenuItem, Link } from '@material-ui/core';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { MenuList, MenuItem, Link } from '@material-ui/core';
 import { ORGANIZATIONS, ROLES, USERS } from '../../config/app-url';
 import { removeLocalStorageItem } from '../../services/StorageService';
 
 export default function AdminNavigation(props) {
 	const { currentRoute, updateRoute, location } = props;
 	const history = useHistory();
+	const { t } = useTranslation();
 
 	useEffect(() => {
 		const path = location && location.pathname ? location.pathname : '';
 		updateRoute(path);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	/** update current route */
@@ -27,13 +30,13 @@ export default function AdminNavigation(props) {
 				className={currentRoute === ORGANIZATIONS ? 'active' : ''}
 				onClick={(e) => updateCurrentRoute(e, ORGANIZATIONS)}
 			>
-				<Link>Organizations</Link>
+				<Link>{t('organizations')}</Link>
 			</MenuItem>
 			<MenuItem className={currentRoute === ROLES ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, ROLES)}>
-				<Link>Roles</Link>
+				<Link>{t('roles')}</Link>
 			</MenuItem>
 			<MenuItem className={currentRoute === USERS ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, USERS)}>
-				<Link>Users</Link>
+				<Link>{t('users')}</Link>
 			</MenuItem>
 		</MenuList>
 	);

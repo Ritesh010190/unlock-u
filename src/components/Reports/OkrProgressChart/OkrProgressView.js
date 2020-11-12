@@ -6,6 +6,7 @@ import OkrProgress from '../../MyGoal/OkrProgress';
 import { ALIGNMENT_MAP, USER_VIEW } from '../../../config/app-url';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const OkrProgressView = (props) => {
 	const { contributorDetails, handleMenuClickHandler, isProgress, handlePeopleRequestOneOnOne } = props;
@@ -49,7 +50,7 @@ const OkrProgressView = (props) => {
 			props.updateRoute(USER_VIEW);
 		}
 	};
-
+	const { t } = useTranslation();
 	return (
 		<Fragment>
 			<Card className='custom-node-card'>
@@ -77,11 +78,11 @@ const OkrProgressView = (props) => {
 							</IconButton>
 							<Menu id='menu-list-grow' anchorEl={anchorEl} keepMounted open={open} onClose={handleClose}>
 								{isModulePermission(4, 'AlignmentMap', 'View Other Person Alignment Map') && (
-									<MenuItem onClick={(e) => handleMenuClick(e, 1)}>View Goals Map</MenuItem>
+									<MenuItem onClick={(e) => handleMenuClick(e, 1)}>{t('viewGoalsMap')}</MenuItem>
 								)}
-								<MenuItem onClick={(e) => handleMenuClick(e, 2)}>View Profile</MenuItem>
+								<MenuItem onClick={(e) => handleMenuClick(e, 2)}>{t('ViewProfile')}</MenuItem>
 								{isModulePermission(1, 'MyGoal', 'MyGoal Request 1:1') && (
-									<MenuItem onClick={(e) => handleMenuClick(e, 3)}>Request 1:1</MenuItem>
+									<MenuItem onClick={(e) => handleMenuClick(e, 3)}>{t('viewrequestOnetoOne')}</MenuItem>
 								)}
 							</Menu>
 						</Fragment>
@@ -110,7 +111,7 @@ const OkrProgressView = (props) => {
 					)}
 					<div className='people-okrs'>
 						{' '}
-						{contributorDetails.objCount || 0} Objectives, {contributorDetails.krCount || 0} Key Results{' '}
+						{contributorDetails.objCount || 0} {t('objectives')}, {contributorDetails.krCount || 0} {t('KeyResults')}{' '}
 					</div>
 				</CardContent>
 			</Card>

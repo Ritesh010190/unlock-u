@@ -133,7 +133,7 @@ export const AddUser = (props) => {
 						const keys = Object.keys(responseAPI);
 						let messages = keys.map((item) => responseAPI[item]);
 						if (messages === '') {
-							messages = 'Some error occured while adding user';
+							messages = t('errorWhileAddingUser');
 						}
 						enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					}
@@ -143,7 +143,7 @@ export const AddUser = (props) => {
 					const keys = Object.keys(responseAPI);
 					let messages = keys.map((item) => responseAPI[item]);
 					if (messages === '') {
-						messages = 'Some error occured while adding user';
+						messages = t('errorWhileAddingUser');
 					}
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 				});
@@ -237,8 +237,8 @@ export const AddUser = (props) => {
 												required
 												className='users-fields-col2 first-name'
 												id='first-name'
-												label='First Name'
-												placeholder='Type First Name...'
+												label={t('firstNameLabel')}
+												placeholder={t('firstNamePlaceholder')}
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
@@ -246,14 +246,14 @@ export const AddUser = (props) => {
 												value={formData.firstName}
 												onChange={(e) => handleChange(e, 'firstName')}
 												error={isFormSubmit && formData.firstName === ''}
-												helperText={isFormSubmit && formData.firstName === '' ? 'Please enter First Name' : ''}
+												helperText={isFormSubmit && formData.firstName === '' ? t('firstNameRequired') : ''}
 											/>
 											<TextField
 												required
 												className='users-fields-col2 last-name'
 												id='last-name'
-												label='Last Name'
-												placeholder='Type Last Name...'
+												label={t('lastNameLabel')}
+												placeholder={t('lastNamePlaceholder')}
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
@@ -261,7 +261,7 @@ export const AddUser = (props) => {
 												value={formData.lastName}
 												onChange={(e) => handleChange(e, 'lastName')}
 												error={isFormSubmit && formData.lastName === ''}
-												helperText={isFormSubmit && formData.lastName === '' ? 'Please enter Last Name' : ''}
+												helperText={isFormSubmit && formData.lastName === '' ? t('lastNameRequired') : ''}
 											/>
 										</div>
 
@@ -270,8 +270,8 @@ export const AddUser = (props) => {
 												required
 												className='users-fields-col2 employee-code'
 												id='employee-code'
-												label='Employee Id'
-												placeholder='Type Employee Id...'
+												label={t('employeeIDLabel')}
+												placeholder={t('employeeIDPlaceholder')}
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
@@ -279,14 +279,14 @@ export const AddUser = (props) => {
 												value={formData.employeeCode}
 												onChange={(e) => handleChange(e, 'employeeCode')}
 												error={isFormSubmit && formData.employeeCode === ''}
-												helperText={isFormSubmit && formData.employeeCode === '' ? 'Please enter Employee Code' : ''}
+												helperText={isFormSubmit && formData.employeeCode === '' ? t('employeeIDRequired') : ''}
 											/>
 											<TextField
 												required
 												className='users-fields-col2 email-id'
 												id='email-id'
-												label='Email Id'
-												placeholder='Type Email Id...'
+												label={t('emailLabel')}
+												placeholder={t('emailPlaceholder')}
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
@@ -296,9 +296,9 @@ export const AddUser = (props) => {
 												error={isFormSubmit && (formData.emailId === '' || !isValidEmail(formData.emailId))}
 												helperText={
 													isFormSubmit && formData.emailId !== '' && !isValidEmail(formData.emailId)
-														? 'Email Id is not valid'
+														? t('emailInvalid')
 														: isFormSubmit && formData.emailId === ''
-														? 'Please enter Email Id'
+														? t('emailRequired')
 														: ''
 												}
 											/>
@@ -317,19 +317,17 @@ export const AddUser = (props) => {
 													<TextField
 														{...params}
 														required
-														label='Designation'
+														label={t('designationLabel')}
 														onChange={(e) => handleChange(e, 'designation')}
 														value={formData.designation}
 														error={isFormSubmit && formData.designation === ''}
-														helperText={isFormSubmit && formData.designation === '' ? 'Please enter designation' : ''}
+														helperText={isFormSubmit && formData.designation === '' ? t('designationRequired') : ''}
 													/>
 												)}
 											/>
 
 											<FormControl className='users-fields-col2 role-name'>
-												<InputLabel id='role-select-label' required>
-													Role
-												</InputLabel>
+												<InputLabel id='role-select-label' required>{t('roleLabel')}</InputLabel>
 												<Select
 													labelId='role-select-label'
 													id='role-select'
@@ -360,9 +358,7 @@ export const AddUser = (props) => {
 
 										<div className='users-fields'>
 											<FormControl className='org-select' style={{ width: '100%' }}>
-												<InputLabel id='org-select-label' required>
-													Organization
-												</InputLabel>
+												<InputLabel id='org-select-label' required>{t('organizationLabel')}</InputLabel>
 												<Select
 													required
 													labelId='org-select-label'
@@ -389,14 +385,14 @@ export const AddUser = (props) => {
 														))}
 												</Select>
 												{isFormSubmit && formData.organizationId === 0 && (
-													<FormHelperText>Please select organization</FormHelperText>
+													<FormHelperText>{t('organizationRequired')}</FormHelperText>
 												)}
 											</FormControl>
 										</div>
 										<div className='users-fields'>
 											<FormControl className='feedback-employee-search' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from'>
-													Reporting To
+													{t('reportingToLabel')}
 												</InputLabel>
 												<GlobalSearch
 													onSelectedUser={onSelectedUser}
@@ -414,7 +410,7 @@ export const AddUser = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={props.addUsersStatus === 'pending'}
@@ -422,12 +418,12 @@ export const AddUser = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+												<strong>Note:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

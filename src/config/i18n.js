@@ -2,6 +2,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import English from './locales/en/translation.json';
 import Russian from './locales/ru/translation.json';
+import { getLocalStorageItem } from '../services/StorageService';
 
 const resources = {
 	en: {
@@ -9,11 +10,11 @@ const resources = {
 	},
 	ru: {
 		translation: Russian,
-	}
+	},
 };
 
 i18n.use(initReactI18next).init({
-	lng: 'en',
+	lng: getLocalStorageItem('language') ? getLocalStorageItem('language') : 'en',
 	fallbackLng: 'en',
 	nsSeparator: false,
 	keySeparator: false,

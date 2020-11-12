@@ -4,14 +4,23 @@ import { Typography, Button } from '@material-ui/core';
 import { GoToButton } from '../../config/svg/Action';
 import { PieChart } from 'react-minimal-pie-chart';
 import '../../styles/dashboard.scss';
-import {isModulePermission } from '../../config/utils';
+import { isModulePermission } from '../../config/utils';
 import { MY_GOAL } from '../../config/app-url';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function Dashboard(props) {
-	const { listOkrResult, listOkrStatusResult, filterMyGoalsHandler, resetOkr, updateRoute, updateCheckedOption } = props;
+	const {
+		listOkrResult,
+		listOkrStatusResult,
+		filterMyGoalsHandler,
+		resetOkr,
+		updateRoute,
+		updateCheckedOption,
+	} = props;
 	const { okrStatusDetails } = listOkrStatusResult;
+	const { t } = useTranslation();
 	const [selected, setSelected] = React.useState(-1);
 	const [chartData, setChartData] = React.useState([]);
 	const [isClicked, setIsClicked] = React.useState(0);
@@ -42,8 +51,6 @@ export default function Dashboard(props) {
 		}
 	}, [listOkrResult, listOkrStatusResult]);
 
-
-
 	const clearFilter = () => {
 		setIsClicked(0);
 		setSelected(-1);
@@ -53,7 +60,7 @@ export default function Dashboard(props) {
 	};
 	const progressListItemClick = (item) => {
 		//==== reset my goal filter ====//
-			updateCheckedOption(false);
+		updateCheckedOption(false);
 		//==============================//
 		setIsClicked(item.id);
 		setSelected(item.id - 1);
@@ -76,13 +83,11 @@ export default function Dashboard(props) {
 						onClick={() => progressListItemClick(item)}
 					>
 						<div className='progress-card-content'>
-							<div className="progress-title">
+							<div className='progress-title'>
 								<Typography variant='h4' className=''>
 									{item.statusName}
 								</Typography>
-								<Typography variant="body2">
-									{item.description}
-								</Typography>
+								<Typography variant='body2'>{item.description}</Typography>
 							</div>
 							<div className={`pie-wrapper ${item.code}`}>
 								<div className='csspie' data-value={dataValue}></div>
@@ -90,7 +95,8 @@ export default function Dashboard(props) {
 						</div>
 						<div className='okr-details'>
 							<Typography variant='body2'>
-								Objective(s)<span className='point'>{details.objectiveCount}</span>
+								{t('objectivesLabel')}
+								<span className='point'>{details.objectiveCount}</span>
 							</Typography>
 							{/* <Typography variant='body2' className=''>
 								Key Result(s)<span className='point'>{details.keyResultCount}</span>
@@ -117,7 +123,7 @@ export default function Dashboard(props) {
 					<Fragment>
 						{chartData && (
 							<Typography variant='h4' className='home-title'>
-								My Progress
+								{t('myProgressLabel')}
 							</Typography>
 						)}
 						<div className='okr-progress-area'>
@@ -152,16 +158,16 @@ export default function Dashboard(props) {
 			<div className='dashboard-my-goals'>
 				<div className='my-goal-title'>
 					<Typography variant='h4' className='home-title'>
-						My Goals
+						{t('myGoals')}
 					</Typography>
 					{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
-					<Button className='go-to-link' onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
-						<GoToButton/>
-					</Button>
+						<Button className='go-to-link' onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
+							<GoToButton />
+						</Button>
 					)}
 					{isClicked > 0 && (
 						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
-							Clear Filter
+							{t('clearFilterLabel')}
 						</Button>
 					)}
 				</div>

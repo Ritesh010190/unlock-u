@@ -20,9 +20,11 @@ import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
+import { HOME } from '../../config/app-url';
+import { useHistory } from 'react-router-dom';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -53,6 +55,7 @@ function a11yProps(index) {
 }
 
 export default function Notification(props) {
+	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [openNotification, setOpenNotification] = useState(false);
 	const [value, setValue] = useState(0);
@@ -79,7 +82,7 @@ export default function Notification(props) {
 
 	useEffect(() => {
 		if (deleteNotificationSuccess) {
-			enqueueSnackbar(`Notification Deleted Successfully`, { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar(t('deleteNotification'), { variant: 'success', autoHideDuration: 5000 });
 			resetNotification();
 		}
 	}, [deleteNotificationSuccess]);
@@ -136,7 +139,7 @@ export default function Notification(props) {
 	const getUnreadCount = (count) => {
 		if (props.listNotificationResult) {
 			const unreadCount = props?.listNotificationResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
-			return `You have ${unreadCount} unread messages`;
+			return t('unreadMessages', { unreadCount: unreadCount });
 		}
 
 		return '';
@@ -182,6 +185,13 @@ export default function Notification(props) {
 						handleNotificationClose();
 					}
 				}
+			} else if (item.url && item.url.includes('Contributors')) {
+				const itemArray = item.url.split('/');
+				const goalId = itemArray[1] ? itemArray[1].trim() : 0;
+				setLocalStorageItem('highlightGoal', goalId);
+				handleNotificationClose();
+				history.push(HOME);
+				props.updateRoute(HOME);
 			}
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {
@@ -303,7 +313,7 @@ export default function Notification(props) {
 								) : (
 									<ListItem className='no-notification'>
 										<ListItemText>
-											<Typography component='p'>{'No New Notification'}</Typography>
+											<Typography component='p'>{t('noNotification')}</Typography>
 										</ListItemText>
 									</ListItem>
 								)}
@@ -326,7 +336,7 @@ export default function Notification(props) {
 								) : (
 									<ListItem className='no-notification'>
 										<ListItemText>
-											<Typography component='p'>{'No New Alerts'}</Typography>
+											<Typography component='p'>{t('noAlerts')}</Typography>
 										</ListItemText>
 									</ListItem>
 								)}

@@ -55,7 +55,7 @@ class Tree extends React.Component {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 		setTimeout(() => {
-			this.zoomFit(0.65, 500, 80);
+			this.zoomFit(0.95, 500, 80);
 		}, 101);
 	}
 
@@ -215,7 +215,9 @@ class Tree extends React.Component {
 					.zoom()
 					.scaleExtent([scaleExtent.min, scaleExtent.max])
 					.on('zoom', () => {
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.scale = scale;
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.translate = { x: translate[0], y: translate[1] };
 						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
 						this.bindZoomListener(this.props);
@@ -259,7 +261,9 @@ class Tree extends React.Component {
 								translate: { x: event.translate[0], y: event.translate[1] },
 							});
 						}
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.scale = event.scale;
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords
@@ -354,12 +358,19 @@ class Tree extends React.Component {
 	 *
 	 * @return {void}
 	 */
+	static checkForParentNode = (node) => {
+		if (node.source === 0 && node.children && node.children.find((item) => item.parentItem && !item.hide)) {
+			return true;
+		}
+		return false;
+	};
+
 	static collapseNode(node, type) {
 		if (type === 'parent') {
 			if (node.rootNode) {
 				node.parentOpen = false;
 			}
-			node.hide = node.rootNode ? false : true;
+			node.hide = node.rootNode || Tree.checkForParentNode(node) ? false : true;
 			if (node.parent) {
 				Tree.collapseNode(node.parent, type);
 			}

@@ -1,10 +1,11 @@
 import React, { Fragment } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@material-ui/core';
 import { AlertUnsavedIcon, AlertDeleteIcon, OneToOneIcon, AlertSavedIcon } from '../../config/svg/GlobalSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function AlertDialog(props) {
 	const { message, handleCloseModal, modalOpen, module, isCancel } = props;
-
+	const { t } = useTranslation();
 	return (
 		<Dialog
 			className='default-dialog'
@@ -30,15 +31,15 @@ export default function AlertDialog(props) {
 				{!isCancel ? (
 					<Fragment>
 						<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
-							{module === 'changePassword' ? `Proceed` : `Yes`}
+							{module === 'changePassword' ? t('proceedBtn') : t('yesLabel')}
 						</Button>
 						<Button className='cancel-btn btn2' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-							{module === 'changePassword' ? `Cancel` : `No`}
+							{module === 'changePassword' ? t('cancelBtn') : t('noLabel')}
 						</Button>
 					</Fragment>
 				) : (
 					<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
-						Ok
+						{t('okLabel')}
 					</Button>
 				)}
 			</DialogActions>

@@ -12,7 +12,7 @@ import {
 	ClickAwayListener,
 } from '@material-ui/core';
 import { AlignObjectiveIcon, SetGoalIcon, ImportFromObjectiveIcon } from '../../config/svg/MyGoalSvg';
-import { DownloadIcon, AddIconSvg, LockIcon } from '../../config/svg/CommonSvg';
+import { AddIconSvg, LockIcon } from '../../config/svg/CommonSvg';
 import { AddObjective } from './AddObjective';
 import { setLocalStorageItem, getLocalStorageItem } from '../../services/StorageService';
 import CommonAlign from './CommonAlign';
@@ -23,33 +23,35 @@ import AlignmentHead from '../AlignmentMap/AlignmentHead';
 import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
 import { IS_VISIBLE } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 const OkrItemLists = (props) => {
+	const { t } = useTranslation();
 	return (
 		<ClickAwayListener onClickAway={() => props.closePopup()}>
 			<List>
-				{isModulePermission(1, 'MyGoal', 'Align To Objective') && (
+				{isModulePermission(1, 'MyGoal', 'Align To Goal') && (
 					<ListItem className='align-to-colleague' onClick={(e) => props.openDrawer(e, 'alignObjective')}>
 						<ListItemAvatar>
 							<AlignObjectiveIcon />
 						</ListItemAvatar>
-						<ListItemText primary="Contribute To A Colleague's Goal" />
+						<ListItemText primary={t('contributeToColleague')} />
 					</ListItem>
 				)}
-				{isModulePermission(1, 'MyGoal', 'Create Objective') && (
+				{isModulePermission(1, 'MyGoal', 'Create Goal') && (
 					<ListItem className='set-new-goal' onClick={(e) => props.openDrawer(e, 'createObjective')}>
 						<ListItemAvatar>
 							<SetGoalIcon />
 						</ListItemAvatar>
-						<ListItemText primary='Create A New Goal' />
+						<ListItemText primary={t('createGoalLabel')} />
 					</ListItem>
 				)}
-				{isModulePermission(1, 'MyGoal', 'Import Previous Objective') && IS_VISIBLE && (
+				{isModulePermission(1, 'MyGoal', 'Import Previous Goal') && IS_VISIBLE && (
 					<ListItem onClick={(e) => props.openDrawer(e, 'importObjective')}>
 						<ListItemAvatar>
 							<ImportFromObjectiveIcon />
 						</ListItemAvatar>
-						<ListItemText primary='Import a Goal From Previous Cycle' />
+						<ListItemText primary={t('importGoalLabel')} />
 					</ListItem>
 				)}
 			</List>
@@ -59,6 +61,7 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
+	const { t } = useTranslation();
 	const {
 		alignmentMap,
 		listOkrResult,
@@ -160,8 +163,27 @@ export default function MyGoalHead(props) {
 		});
 	};
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+
+	const [scrolled, setScrolled] = useState(false);
+
+	const handleScroll = () => {
+		const offset = window.scrollY;
+		if (offset > 0) {
+			setScrolled(true);
+		} else {
+			setScrolled(false);
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll);
+	});
+
+	let x = ['navbar'];
+	if (scrolled) {
+		x.push('scrolled');
+	}
 	return (
-		<Fragment>
+		<div className={x.join(' ')}>
 			{listOkrSuccess === 'success' && (
 				<div className={getClass()}>
 					{listOkrResult &&
@@ -185,11 +207,9 @@ export default function MyGoalHead(props) {
 							<AlignmentHead alignResult={listOkrResult} />
 							<div className='alignment-top-text'>
 								{currentUser ? (
-									<Typography variant='body1'>
-										See how {`${getFullName(currentUser)}`} is aligned with organization's objectives
-									</Typography>
+									<Typography variant='body1'>{t('seeAlignedToUser', { name: getFullName(currentUser) })}</Typography>
 								) : (
-									<Typography variant='body1'>See how you are aligned to your organization's objectives</Typography>
+									<Typography variant='body1'>{t('seeAlignedToYou')}</Typography>
 								)}
 							</div>
 						</Fragment>
@@ -203,8 +223,7 @@ export default function MyGoalHead(props) {
 								{userDetail.firstName}
 							</Typography>
 							<Typography variant='subtitle1'>
-								Have a nice day at work. All your defined goals are organized here.
-								<br /> Time to achieve them!
+								{t('haveaNiceDay')} <br /> {t('timeToAchieve')}
 							</Typography>
 						</div>
 					)}
@@ -227,7 +246,7 @@ export default function MyGoalHead(props) {
 							<Button
 								disabled={currentUser ? true : false}
 								className='download-btn lockPurple'
-								onClick={sendUnlockRequest}
+								onClick={() => sendUnlockRequest(listOkrResult.isUnLockRequested)}
 							>
 								<LockIcon />
 							</Button>
@@ -296,6 +315,6 @@ export default function MyGoalHead(props) {
 					{...props}
 				/>
 			)}
-		</Fragment>
+		</div>
 	);
 }

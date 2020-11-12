@@ -1,8 +1,6 @@
 import React, { Fragment } from 'react';
 import { Page, Text, View, Image, Document, StyleSheet } from '@react-pdf/renderer';
-//import moment from "moment";
 import OKR_LOGO from '../../images/Unlock-OKR-Logo.png';
-import USER_IMAGE from '../../images/pdf-user.png';
 import { getQuarterStartEnd, createUUID } from '../../config/utils';
 
 const styles = StyleSheet.create({
@@ -277,7 +275,7 @@ export function OkrKeyResult(props) {
 	return (
 		<View style={styles.list_bottom}>
 			{props.data &&
-				props.data.map((a, idx) => {
+				props.data.map((a) => {
 					return (
 						<View style={styles.list_content} key={createUUID()}>
 							<Text style={styles.key_title}>{a.keyDesc}</Text>

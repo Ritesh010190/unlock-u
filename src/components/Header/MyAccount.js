@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
 	Avatar,
 	ClickAwayListener,
@@ -15,7 +16,7 @@ import {
 import Profile from '../Profile';
 import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getUserName, isPermission, isModulePermission } from '../../config/utils';
+import { getUserName, isModulePermission } from '../../config/utils';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 
 export default function MyAccount(props) {
@@ -23,6 +24,8 @@ export default function MyAccount(props) {
 	const [open, setOpen] = useState(false);
 	const { profileOpen, setProfileOpen } = props;
 	const anchorRef = useRef(null);
+	const { t } = useTranslation();
+
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
 	};
@@ -74,7 +77,7 @@ export default function MyAccount(props) {
 										<MenuItem className='profile-btn' onClick={handleClose}>
 											<MaterialLink underline='none' to={'#'} onClick={() => setProfileOpen(true)}>
 												<ProfileIcon />
-												<Typography>Profile</Typography>
+												<Typography>{t('profile')}</Typography>
 											</MaterialLink>
 										</MenuItem>
 									)}
@@ -84,20 +87,20 @@ export default function MyAccount(props) {
 											<MenuItem className='user-btn' onClick={handleClose}>
 												<Link to={'#'} onClick={(e) => props.switchUser(e, 'user')}>
 													<SwitchToAdmin />
-													<Typography>Switch to User</Typography>
+													<Typography>{t('switchUser')}</Typography>
 												</Link>
 											</MenuItem>
 										) : (
 											<MenuItem className='admin-btn' onClick={handleClose}>
 												<Link to={'#'} onClick={(e) => props.switchUser(e, 'admin')}>
 													<SwitchToAdmin />
-													<Typography>Switch to Admin</Typography>
+													<Typography>{t('switchAdmin')}</Typography>
 												</Link>
 											</MenuItem>
 										))}
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogoutIcon />
-										<Typography>Logout</Typography>
+										<Typography>{t('logout')}</Typography>
 									</MenuItem>
 								</MenuList>
 							</ClickAwayListener>

@@ -4,6 +4,7 @@ import * as Highcharts from 'highcharts';
 import HighchartsReact from 'highcharts-react-official';
 import KRContributors from '../KRContributors';
 import './styles.scss';
+import { useTranslation } from 'react-i18next';
 
 const WeeklyKRGrowthChart = (props) => {
 	const { KRWeek: KRTop, chartData } = props;
@@ -35,6 +36,7 @@ const WeeklyKRGrowthChart = (props) => {
 
 	useEffect(() => {
 		getWeeklyKrReportDetails();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [chartData]);
 
 	const getKRDetails = (id, details, weekKeys) => {
@@ -228,7 +230,7 @@ const WeeklyKRGrowthChart = (props) => {
 		setSelectedObjective(0);
 		setAnchorEl(null);
 	};
-
+	const { t } = useTranslation();
 	const splineChartData = {
 		chart: {
 			type: 'spline',
@@ -248,14 +250,14 @@ const WeeklyKRGrowthChart = (props) => {
 		},
 		yAxis: {
 			title: {
-				text: 'KR score',
+				text: `${t('krScore')}`,
 			},
 			categories: ['', '20', '40', '60', '80', '100', '120'],
 			minTickInterval: 20,
 			max: 120,
 			labels: {
 				formatter: function () {
-					return this.value + `${this.value ? '%' : ''}`;
+					return this.value + `${this.value ? `${t('percentage')}` : ''}`;
 				},
 			},
 			lineWidth: 1,
@@ -299,13 +301,13 @@ const WeeklyKRGrowthChart = (props) => {
 				<div className='chart-description'>
 					<span class='chart-description-dot big'></span>
 					<Typography className='chart-description-subtitle' variant='body2'>
-						{'Multiple KRs'}
+						{t('multipleKRs')}
 					</Typography>
 				</div>
 				<div className='chart-description'>
 					<span class='chart-description-dot small'></span>
 					<Typography className='chart-description-subtitle' variant='body2'>
-						{'Single KR'}
+						{t('singleKR')}
 					</Typography>
 				</div>
 			</div>

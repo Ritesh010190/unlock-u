@@ -1,6 +1,5 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import '../../../styles/login.scss';
-import '../SignIn/style.scss';
+import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
@@ -9,10 +8,14 @@ import CatWalkImage from '../../../images/login5_catwalk.svg';
 import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
+import '../../../styles/login.scss';
+import '../SignIn/style.scss';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
 	const [isTokenExpire, setIsTokenExpire] = useState(false);
+	const { t } = useTranslation();
+
 	useEffect(() => {
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
@@ -24,6 +27,7 @@ export default function ResetPassword(props) {
 
 	const { enqueueSnackbar } = useSnackbar();
 	let { currentYear } = getQuarterStartEnd();
+
 	const handleClickShowPassword = () => {
 		setFormData({ ...formData, showPassword: !formData.showPassword });
 	};
@@ -102,6 +106,7 @@ export default function ResetPassword(props) {
 			enqueueSnackbar(`Request token is not valid`, { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.resetPasswordStatus]);
 
 	return (
@@ -116,14 +121,14 @@ export default function ResetPassword(props) {
 					<div className='inner login-screen'>
 						<div className='login-inner-wrapper reset-inner-form'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>Create password</Typography>
-							<Typography>Please enter a new password. </Typography>
+							<Typography variant='h5'>{t('createPassword')}</Typography>
+							<Typography>{t('enterNewPassword')}</Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
 								{isTokenExpire && (
 									<Typography>
-										Your token is expired
-										<Link onClick={() => generateMail()}> click here </Link>
-										to generate new.
+										{t('expiredToken')}
+										<Link onClick={() => generateMail()}> {t('clickHere')} </Link>
+										{t('generateNew')}
 									</Typography>
 								)}
 								<FormControl
@@ -148,7 +153,7 @@ export default function ResetPassword(props) {
 										}
 									/>
 									{!formData.isPasswordValid && (
-										<FormHelperText className='pass-error'>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
+										<FormHelperText className='pass-error'>{t('strongPassword')}</FormHelperText>
 									)}
 								</FormControl>
 								<FormControl
@@ -173,17 +178,17 @@ export default function ResetPassword(props) {
 										}
 									/>
 									{isFormSubmit && !formData.isRePasswordValid && (
-										<FormHelperText>{`Password and confirm password does not match`}</FormHelperText>
+										<FormHelperText>{t('passwordNotMatch')}</FormHelperText>
 									)}
 								</FormControl>
 
 								<Button type='submit' className='btn1 login-btn'>
-									Create
+									{t('create')}
 								</Button>
 							</form>
 
 							<div className='footer-content'>
-								&copy; {currentYear} Infopro Learning, Inc. All rights reserved. <Link>Privacy Policy</Link>
+								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
 							</div>
 						</div>
 					</div>

@@ -80,10 +80,18 @@ class Tree extends React.Component {
 	componentDidMount() {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
-
-		setTimeout(() => {
-			this.zoomFit(0.65, 500, 80);
-		}, 101);
+		try {
+			setTimeout(() => {
+				let scale = 0.65;
+				if (
+					this.state.data[0] &&
+					this.state.data[0].peopleAlignmentResponse.filter((item) => item.alignLevel === 1).length > 8
+				) {
+					scale = 0.95;
+				}
+				this.zoomFit(scale, 500, 80);
+			}, 101);
+		} catch (e) {}
 	}
 
 	componentDidUpdate(prevProps) {
@@ -213,35 +221,39 @@ class Tree extends React.Component {
 	};
 
 	zoomFit = (paddingPercent, transitionDuration, top) => {
-		const { scaleExtent } = this.props;
-		const { rd3tSvgClassName, rd3tGClassName } = this.state;
-		const svg = select(`.${rd3tSvgClassName}`);
-		const root = select(`.${rd3tGClassName}`);
-		var bounds = root.node().getBBox();
-		var parent = root.node().parentElement;
-		var fullWidth = parent.clientWidth,
-			fullHeight = parent.clientHeight;
-		var width = bounds.width,
-			height = bounds.height;
-		var midX = bounds.x + width / 2,
-			midY = bounds.y + height / 2;
-		if (width === 0 || height === 0) return; // nothing to fit
-		var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-		var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
+		try {
+			const { scaleExtent } = this.props;
+			const { rd3tSvgClassName, rd3tGClassName } = this.state;
+			const svg = select(`.${rd3tSvgClassName}`);
+			const root = select(`.${rd3tGClassName}`);
+			var bounds = root.node().getBBox();
+			var parent = root.node().parentElement;
+			var fullWidth = parent.clientWidth,
+				fullHeight = parent.clientHeight;
+			var width = bounds.width,
+				height = bounds.height;
+			var midX = bounds.x + width / 2,
+				midY = bounds.y + height / 2;
+			if (width === 0 || height === 0) return; // nothing to fit
+			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
 
-		svg.transition().call(
-			behavior
-				.zoom()
-				.scaleExtent([scaleExtent.min, scaleExtent.max])
-				.on('zoom', () => {
-					this.state.d3.scale = scale;
-					this.state.d3.translate = { x: translate[0], y: translate[1] };
-					root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-					this.bindZoomListener(this.props);
-				})
-				.translate(translate)
-				.scale(scale).event
-		);
+			svg.transition().call(
+				behavior
+					.zoom()
+					.scaleExtent([scaleExtent.min, scaleExtent.max])
+					.on('zoom', () => {
+						// eslint-disable-next-line react/no-direct-mutation-state
+						this.state.d3.scale = scale;
+						// eslint-disable-next-line react/no-direct-mutation-state
+						this.state.d3.translate = { x: translate[0], y: translate[1] };
+						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+						this.bindZoomListener(this.props);
+					})
+					.translate(translate)
+					.scale(scale).event
+			);
+		} catch (e) {}
 	};
 
 	/**
@@ -277,7 +289,9 @@ class Tree extends React.Component {
 								translate: { x: event.translate[0], y: event.translate[1] },
 							});
 						}
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.scale = event.scale;
+						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords
@@ -436,7 +450,14 @@ class Tree extends React.Component {
 			setTimeout(() => this.setState({ isTransitioning: false }), this.props.transitionDuration + 10);
 			this.internalState.targetNode = targetNode;
 			setTimeout(() => {
-				this.zoomFit(0.6, 500, 80);
+				if (
+					this.state.data[0] &&
+					this.state.data[0].peopleAlignmentResponse.filter((item) => item.alignLevel === 1).length > 8
+				) {
+					this.zoomFit(0.95, 500, 80);
+				} else {
+					this.zoomFit(0.65, 500, 80);
+				}
 			}, 550);
 		} else {
 			this.handleOnClickCb(targetNode, evt);
@@ -575,7 +596,7 @@ class Tree extends React.Component {
 	 * @return {object} Object containing `nodes` and `links`.
 	 */
 	generateTree() {
-		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
+		const { initialDepth, useCollapseData, separation, nodeSize, orientation } = this.props;
 
 		const tree = layout
 			.tree()
@@ -602,7 +623,7 @@ class Tree extends React.Component {
 	}
 
 	generateParentTree() {
-		const { initialDepth, useCollapseData, depthFactor, separation, nodeSize, orientation } = this.props;
+		const { initialDepth, useCollapseData, separation, nodeSize, orientation } = this.props;
 
 		const tree = layout
 			.tree()
@@ -677,7 +698,7 @@ class Tree extends React.Component {
 		return (
 			<Fragment>
 				<MainHead peopleViewResult={this.props.peopleViewResult} zoomFit={this.zoomFit} />
-				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
+				<div className={`rd3t-tree-container ${zoomable ? '' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>
 						<NodeWrapper
 							transitionDuration={transitionDuration}

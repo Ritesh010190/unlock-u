@@ -21,6 +21,7 @@ import {
 } from '@material-ui/core';
 import { SortIcon, KebabIcon } from '../../../config/svg/CommonSvg';
 import AlertDialog from '../../Common/Dialog';
+import { useTranslation } from 'react-i18next';
 
 export default function RoleList(props) {
 	const {
@@ -30,7 +31,9 @@ export default function RoleList(props) {
 		updateRoleStatus,
 		sortRoleList,
 		updateRolePermission,
+		sortOrder,
 	} = props;
+	const { t } = useTranslation();
 
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [openMenu, setOpenMenu] = useState({ open: false, role: {} });
@@ -69,10 +72,10 @@ export default function RoleList(props) {
 				setModalProps({
 					open: true,
 					roleDetail: roleDetail,
-					message: 'Are you sure you want to in-activate the user?',
+					message: t('inactivateUserAlert'),
 				});
 			} else {
-				setModalProps({ open: true, roleDetail: roleDetail, message: 'Are you sure you want to activate the user?' });
+				setModalProps({ open: true, roleDetail: roleDetail, message: t('activateUserAlert') });
 			}
 		} else if (type === 'updatePermission') {
 			updateRolePermission(roleDetail, e.target.checked);
@@ -88,8 +91,10 @@ export default function RoleList(props) {
 			<div className='role-listing-head scrollbar'>
 				<div className='list-main-wrapper'>
 					<div className='list-inner-wrapper'>
-						<Typography variant='h4' onClick={(e) => sortRoleList(e, 'roleName')}>
-							Role Name <SortIcon />
+						<Typography variant='h4' className={`sortTitle ${sortOrder}`} onClick={(e) => sortRoleList(e, 'roleName')}>
+							<span className='sortable-label'>
+								{t('roleNameLabel')} <SortIcon />
+							</span>
 						</Typography>
 						<div className='list-wrapper'>
 							<List className=''>
@@ -125,13 +130,15 @@ export default function RoleList(props) {
 										<ClickAwayListener onClickAway={handleClose}>
 											<Paper>
 												<MenuList autoFocusItem={openMenu.open} id='role-list-grow'>
-													<MenuItem onClick={(e) => handleMenuClick(e, 'editRole', openMenu.role)}>Edit</MenuItem>
+													<MenuItem onClick={(e) => handleMenuClick(e, 'editRole', openMenu.role)}>
+														{t('editLabel')}
+													</MenuItem>
 													<MenuItem onClick={(e) => handleMenuClick(e, 'assignRole', openMenu.role)}>
-														Assign User(s)
+														{t('assignUser')}
 													</MenuItem>
 													{openMenu.role.roleId !== 3 && (
 														<MenuItem onClick={(e) => handleMenuClick(e, 'updateStatus', openMenu.role)}>
-															{openMenu.role.status ? `Inactive` : `Active`}
+															{openMenu.role.status ? t('inactiveLabel') : t('activeLabel')}
 														</MenuItem>
 													)}
 												</MenuList>

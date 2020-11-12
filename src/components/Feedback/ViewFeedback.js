@@ -19,10 +19,11 @@ import LinearLoader from '../Common/Loader';
 import { getTime, getUserName, isModulePermission } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { REQUEST_TYPE_FEEDBACK } from '../../config/constant';
+import { useTranslation } from 'react-i18next';
 
 export default function ViewFeedback(props) {
 	const { enqueueSnackbar } = useSnackbar();
-
+    const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { objective, type, objId } = props;
 	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
@@ -82,7 +83,7 @@ export default function ViewFeedback(props) {
 					//=== fetch latest comment
 					let data = `${feedbackOnTypeId}/${typeOnId}`;
 					fetchFeedback(data);
-					enqueueSnackbar('Comment added successfully', {
+					enqueueSnackbar(t('commentAddedSuccess'), {
 						variant: 'success',
 						autoHideDuration: 3000,
 					});
@@ -90,7 +91,7 @@ export default function ViewFeedback(props) {
 				}
 			})
 			.catch((err) => {
-				enqueueSnackbar('Error while adding comment', {
+				enqueueSnackbar(t('errorAddingComment'), {
 					variant: 'error',
 					autoHideDuration: 3000,
 				});
@@ -168,7 +169,7 @@ export default function ViewFeedback(props) {
 	return (
 		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
-				<Typography variant='h4'>Received/Read Feedback</Typography>
+				<Typography variant='h4'>{t('receivedReadFeedback')}</Typography>
 			</div>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
@@ -182,7 +183,7 @@ export default function ViewFeedback(props) {
 						{type === 'okr' || feedbackOnTypeId === 1 ? (
 							<Fragment>
 								<Button variant='contained' className={checked ? 'btn3 btn-collapsed' : 'btn3'} onClick={handleChange}>
-									{`${keysDetail.length} Keys Result(s)`} <RightArrowIcon />
+									{`${keysDetail.length} ${t('keyResults')}`} <RightArrowIcon />
 								</Button>
 								<Collapse in={checked}>
 									<List>
@@ -313,13 +314,13 @@ export default function ViewFeedback(props) {
 																			style={{ width: '100%' }}
 																		>
 																			<TextField
-																				placeholder='Type your message here'
+																				placeholder={t('typeMessageHere')}
 																				inputProps={{ 'aria-label': 'feedback comments' }}
 																				onChange={setMessageValue}
 																				error={formData.submit && formData.message.trim() === ''}
 																				helperText={
 																					formData.submit && formData.message.trim() === ''
-																						? 'Please enter valid message'
+																						? t('enterValidMessage')
 																						: ''
 																				}
 																			/>
@@ -330,17 +331,17 @@ export default function ViewFeedback(props) {
 														</ListItem>
 														<div className='okr-form-action'>
 															<Button className='submitBtn btn1' type='submit' color='primary'>
-																Send
+															  {t('send')}
 															</Button>
 															<Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>
-																Cancel
+															  {t('cancel')}
 															</Button>
 														</div>
 													</form>
 												) : (
 													<div className='okr-form-action'>
 														<Button className='submitBtn btn1' onClick={(e) => showForm(e)}>
-															Reply
+															{t('reply')}
 														</Button>
 														{isModulePermission(2, 'Feedback', 'Feedback Request 1:1') && (
 															<Button
@@ -357,7 +358,7 @@ export default function ViewFeedback(props) {
 																	)
 																}
 															>
-																Request 1:1
+																{t('viewrequestOnetoOne')}
 															</Button>
 														)}
 													</div>
@@ -368,7 +369,7 @@ export default function ViewFeedback(props) {
 								</div>
 							))
 						) : !loader ? (
-							<Typography>No Feedback Available</Typography>
+						<Typography>{t('noFeedbackAvailable')}</Typography>
 						) : (
 							<Typography></Typography>
 						)}

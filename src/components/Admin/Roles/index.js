@@ -6,11 +6,13 @@ import { Typography } from '@material-ui/core';
 import MyRoleHead from './MyRoleHead';
 import RoleList from './RoleList';
 import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
+import { useTranslation } from 'react-i18next';
 
 export default function Organization(props) {
 	const [roleDetail, setRoleDetail] = useState({});
 	const { enqueueSnackbar } = useSnackbar();
 	const [filteredList, setFilteredList] = useState([]);
+	const { t } = useTranslation();
 
 	useEffect(() => {
 		fetchRoles();
@@ -31,11 +33,11 @@ export default function Organization(props) {
 		if (status === 'success') {
 			props.updateStatus();
 			if (drawer.editRole) {
-				enqueueSnackbar('Role Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('roleUpdatedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.createRole) {
-				enqueueSnackbar('Role Created successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('roleCreatedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else if (drawer.assignRole) {
-				enqueueSnackbar('Role assigned successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('roleAssignedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}
 			fetchRoles();
 		}
@@ -54,8 +56,8 @@ export default function Organization(props) {
 		const response = await props.changeRoleStatus(`roleId=${roleDetail.roleId}&isActive=${newStatus}`);
 		if (response.data.status === 200) {
 			fetchRoles();
-			setTimeout(() =>{
-				enqueueSnackbar('Status Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			setTimeout(() => {
+				enqueueSnackbar(t('statusUpdatedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}, 500);
 		}
 	};
@@ -66,8 +68,8 @@ export default function Organization(props) {
 		);
 		if (response.data.status === 200) {
 			fetchRoles();
-			setTimeout(() =>{
-				enqueueSnackbar('Permission Updated successfully', { variant: 'success', autoHideDuration: 3000 });
+			setTimeout(() => {
+				enqueueSnackbar(t('permissionUpdatedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}, 500);
 		}
 	};
@@ -151,13 +153,14 @@ export default function Organization(props) {
 					updateRoleStatus={updateRoleStatus}
 					updateRolePermission={updateRolePermission}
 					sortRoleList={sortRoleList}
+					sortOrder={sortOrder}
 					{...props}
 				/>
 			) : props.listMasterDataSuccess && props.listRolesSuccess ? (
 				<div className='welcome-content'>
 					<div align='center'>
 						<RoleImage />
-						<Typography variant='h2'>No Roles</Typography>
+						<Typography variant='h2'>{t('noRoleLabel')}</Typography>
 					</div>
 				</div>
 			) : (

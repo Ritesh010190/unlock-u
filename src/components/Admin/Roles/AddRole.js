@@ -191,7 +191,7 @@ export const AddRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Create Role'}</Typography>
+						<Typography variant='h4'>{t('createRoleLabel')}</Typography>
 					</div>
 
 					{loader && <LinearLoader data={props.addRolesStatus === 'success'} />}
@@ -206,8 +206,8 @@ export const AddRole = (props) => {
 												required
 												className='roles-name'
 												id='obj-name'
-												label='Roles Name'
-												placeholder='Type Roles Name...'
+												label={t('roleNameLabel')}
+												placeholder={t('rolePlaceholder')}
 												fullWidth
 												InputLabelProps={{
 													shrink: true,
@@ -215,15 +215,15 @@ export const AddRole = (props) => {
 												value={formData.roleName}
 												onChange={(e) => handleChange(e, 'roleName')}
 												error={isFormSubmit && formData.roleName === ''}
-												helperText={isFormSubmit && formData.roleName === '' ? 'Please enter Role name' : ''}
+												helperText={isFormSubmit && formData.roleName === '' ? t('roleNameRequired') : ''}
 											/>
 										</div>
 										<TextField
 											className='roles-description'
 											id='roles-description'
 											name='roles-description'
-											label='Roles Description'
-											placeholder='Type your description here...'
+											label={t('roleDescLabel')}
+											placeholder={t('roleDescPlaceholder')}
 											value={formData.roleDescription}
 											onChange={(e) => handleChange(e, 'roleDescription')}
 											multiline
@@ -244,14 +244,14 @@ export const AddRole = (props) => {
 										</FormControl>
 										<FormControl className='role-status' variant='outlined' style={{ width: '100%' }}>
 											<Typography>
-												Status <em>*</em>
+												{t('statusLabel')} <em>*</em>
 											</Typography>
 											<List component='ul'>
-												<ListItem>Inactive</ListItem>
+												<ListItem>{t('inactiveLabel')}</ListItem>
 												<ListItem>
 													<Switch checked={formData.status} onChange={handleSwitch} />
 												</ListItem>
-												<ListItem>Active</ListItem>
+												<ListItem>{t('activeLabel')}</ListItem>
 											</List>
 										</FormControl>
 										<div className='okr-form-action'>
@@ -261,7 +261,7 @@ export const AddRole = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 1)}
 											>
-												{'Save & Add Another'}
+												{t('saveAndAddBtn')}
 											</Button>
 											<Button
 												disabled={props.addRolesStatus === 'pending'}
@@ -269,12 +269,12 @@ export const AddRole = (props) => {
 												color='primary'
 												onClick={(e) => submitRequest(e, 2)}
 											>
-												{'Save & Exit'}
+												{t('saveAndExitBtn')}
 											</Button>
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> Email notification will be sent to the user(s) once assigned!
+												<strong>Note:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

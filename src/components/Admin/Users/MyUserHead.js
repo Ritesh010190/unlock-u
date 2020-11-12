@@ -1,4 +1,4 @@
-import React, { Fragment, useRef, useState } from 'react';
+import React, { Fragment, useRef, useState, useEffect } from 'react';
 import {
 	Button,
 	Typography,
@@ -21,13 +21,14 @@ import { ChangeRole } from './ChangeRole';
 import { ChangeOrganization } from './ChangeOrganization';
 import { ChangeReportingTo } from './ChangeReportingTo';
 import { BulkUserUpload } from './BulkUserUpload';
-import { JsonToExcel } from 'react-json-excel';
 import AlertDialog from '../../Common/Dialog';
 import { UnLockIconUser } from '../../../config/svg/Action';
 import { AddIconSvg, SearchIcon, EditIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { DownArrowIcon } from '../../../config/svg/ArrowSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function MyUserHead(props) {
+	const { t } = useTranslation();
 	const {
 		openDrawer,
 		handleDrawerClose,
@@ -90,27 +91,6 @@ export default function MyUserHead(props) {
 		setOpenUserAction((prev) => !prev);
 	};
 
-	/*============ Download User List ================*/
-	const className = 'download-btn',
-		filename = 'UserList',
-		fields = {
-			firstName: 'First Name',
-			lastName: 'Last Name',
-			emailId: 'Email Id',
-			roleName: 'Role Name',
-			organisationName: 'Organisation Name',
-			employeeCode: 'Employee Code',
-			designation: 'Designation',
-			reportingToFirstName: 'Reporting To FirstName',
-			reportingToLastName: 'Reporting To LastName',
-			reportingToDesignation: 'Reporting To Designation',
-		},
-		style = {
-			padding: '5px',
-		},
-		text = '';
-	/*============ Download User List End ============*/
-
 	/*==== Delete User Popup ======*/
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '' });
 	const handleCloseModal = (e, type) => {
@@ -126,13 +106,32 @@ export default function MyUserHead(props) {
 	};
 	/*=== Delete User Popup End ===*/
 
+	const [scrolled, setScrolled] = useState(false);
+
+	const handleScroll = () => {
+		const offset = window.scrollY;
+		if (offset > 0) {
+			setScrolled(true);
+		} else {
+			setScrolled(false);
+		}
+	};
+	useEffect(() => {
+		window.addEventListener('scroll', handleScroll);
+	});
+
+	let x = ['navbar'];
+	if (scrolled) {
+		x.push('scrolled');
+	}
+
 	return (
-		<Fragment>
+		<div className={x.join(' ')}>
 			<div className='global-header'>
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
-							<Typography variant='h2'>Users</Typography>
+							<Typography variant='h2'>{t('users')}</Typography>
 						</div>
 						<div className='user-list-actions'>
 							<div className='user-action-dropdown'>
@@ -152,10 +151,14 @@ export default function MyUserHead(props) {
 											<ClickAwayListener onClickAway={handleActionListClose}>
 												<Paper>
 													<MenuList autoFocusItem={openUserAction} id='user-action-list-grow'>
-														<MenuItem onClick={(e) => checkUserSelected(e, 'changeRole')}>Change Role</MenuItem>
-														<MenuItem onClick={(e) => checkUserSelected(e, 'changeOrg')}>Change Organization</MenuItem>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeRole')}>
+															{t('changeRoleLabel')}
+														</MenuItem>
+														<MenuItem onClick={(e) => checkUserSelected(e, 'changeOrg')}>
+															{t('changeOrganizationLabel')}
+														</MenuItem>
 														<MenuItem onClick={(e) => checkUserSelected(e, 'changeReportingTo')}>
-															Change Reporting
+															{t('changeReportingLabel')}
 														</MenuItem>
 													</MenuList>
 												</Paper>
@@ -172,14 +175,17 @@ export default function MyUserHead(props) {
 											setModalProps({
 												open: true,
 												type: 'lockMultipleUser',
-												message: 'Are you sure you want to unlock user(s)?',
+												message: t('confirmUnlock'),
 											})
 										}
 									>
 										<UnLockIconUser />
 									</Button>
 								) : (
-									<Tooltip title={(doNotUnlock && checkedUser.length > 0) ? `User is already unlocked` : `No user selected`} arrow>
+									<Tooltip
+										title={doNotUnlock && checkedUser.length > 0 ? t('userAlreadyUnlocked') : t('noUserSelected')}
+										arrow
+									>
 										<Button className='user-lock-btn disabled'>
 											<UnLockIconUser />
 										</Button>
@@ -194,14 +200,14 @@ export default function MyUserHead(props) {
 											setModalProps({
 												open: true,
 												type: 'deleteUser',
-												message: 'Are you sure you want to delete user(s)?',
+												message: t('confirmDeleteUser'),
 											})
 										}
 									>
 										<DeleteIcon />
 									</Button>
 								) : (
-									<Tooltip title={`No user selected`} arrow>
+									<Tooltip title={t('noUserSelected')} arrow>
 										<Button className='delete-btn disabled'>
 											<DeleteIcon />
 										</Button>
@@ -264,7 +270,7 @@ export default function MyUserHead(props) {
 					)}
 				</div>
 			</div>
-			
+
 			{drawer.createUser && (
 				<AddUser
 					fetchUsers={props.fetchUsers}
@@ -343,6 +349,6 @@ export default function MyUserHead(props) {
 					modalOpen={modalProps.open}
 				/>
 			)}
-		</Fragment>
+		</div>
 	);
 }

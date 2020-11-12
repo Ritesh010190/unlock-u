@@ -6,8 +6,10 @@ import { getMonthDate, formatDate, createUUID, getFullName } from '../../config/
 import DatePicker from '../Common/DatePicker';
 import AssignContributor from './AssignContributor';
 import KeyList from './keyList';
+import { useTranslation } from 'react-i18next';
 
 const AddKeyResult = forwardRef((props, ref) => {
+	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr } = props;
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
@@ -35,10 +37,13 @@ const AddKeyResult = forwardRef((props, ref) => {
 
 	useImperativeHandle(ref, () => ({
 		callAddKeyForm() {
-			addKeysForm(true);
+			addKeysForm(true, 1);
 		},
 		callUpdateKeyDetail(item, type) {
 			updateKeyResult(item, type);
+		},
+		validations() {
+			checkValidations();
 		},
 	}));
 
@@ -57,7 +62,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				const data = `goalType=2&goalId=${key.goalKeyId}&employeeId=${goal.employeeId}`;
 				const resp = await props.deleteObjective(data);
 				if (resp.status !== 200) {
-					enqueueSnackbar('Error while removing Key Result', { variant: 'error', autoHideDuration: 3000 });
+					enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
 				}
 			}
 			setIsKeyResultAdded(false);
@@ -74,7 +79,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				selectedUser: [...goal.selectedUser],
 			});
 			props.updateKeyDetail('', '', keyToRemove, key, type);
-			enqueueSnackbar('Key Result removed successfully', { variant: 'success', autoHideDuration: 3000 });
+			enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 		}
 	};
 
@@ -90,7 +95,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 	};
 
 	/** add keys */
-	const addKeysForm = async (isKeyAdded) => {
+	const addKeysForm = async (isKeyAdded, type) => {
 		if (keyDetail.keyDescription.trim() === '' && goal.myGoalsDetails && goal.myGoalsDetails.length > 0) {
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
 			setIsKeyResultAdded(true);
@@ -99,7 +104,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				if (keyDetail.isEdit) {
 					await props.updateKeyDetail('', '', keyDetail.keyToRemove, keyDetail, 1, false);
 				} else {
-					await props.addKeyDetail({ ...keyDetail, highlight: true });
+					await props.addKeyDetail({ ...keyDetail, highlight: true }, type);
 				}
 				setIsKeyResultAdded(isKeyAdded);
 				setErrorObj(() => ({ validKey: true, validDueDate: true }));
@@ -179,7 +184,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 	};
 
 	/** remove contributor function */
-	const removeUser = async ({ employeeId }) => {
+	const removeKrUser = async ({ employeeId }) => {
 		const user = keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = keyDetail.selectedUser
 			.filter((item) => item.employeeId !== employeeId)
@@ -188,11 +193,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
 
 		if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
-			if (keyDetail.isEdit) {
-				props.updateKeyDetail([...userIds], 'contributors', keyDetail.keyToRemove, keyDetail, 1, true);
-			} else {
-				props.updateKeyDetail([...userIds], 'contributors', employeeId);
-			}
+			props.updateKeyDetail([...userIds], 'contributors', keyDetail.keyToRemove, keyDetail, 1, true, employeeId);
 		}
 
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}&status=0`;
@@ -201,9 +202,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 			const resp = await props.deleteContributor(data);
 			if (resp.status === 200) {
 				props.setCheckContributorRemove(true);
-				enqueueSnackbar('contributor removed successfully', { variant: 'success', autoHideDuration: 3000 });
+				enqueueSnackbar(t('contributorDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			} else {
-				enqueueSnackbar('Error while removing contributor', { variant: 'error', autoHideDuration: 3000 });
+				enqueueSnackbar(t('contributorDeletedFail'), { variant: 'error', autoHideDuration: 3000 });
 			}
 		}
 	};
@@ -250,7 +251,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				keyDetail={keyDetail}
 				handleDateChange={handleDateChange}
 				onSelectedUser={onSelectedUser}
-				removeUser={removeUser}
+				removeKrUser={removeKrUser}
 				errorObj={errorObj}
 				handleKeyChange={handleKeyChange}
 				addKeysForm={addKeysForm}

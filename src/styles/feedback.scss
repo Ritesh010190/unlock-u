@@ -62,6 +62,7 @@
       &.comments-sub-list{
         li {
           padding-left: 4em;
+          font-size: 14px;
         }
       }
       li{
@@ -130,6 +131,12 @@
     .MuiTextField-root {
       width: 100%;
     }
+  }
+}
+.feedback-msg {
+  textarea {
+     font-size: $textSize1;
+  padding-left: 0 !important;
   }
 }
 .key-result {
