@@ -10,6 +10,7 @@ import {
 	ListItemSecondaryAction,
 	ListItemText,
 	Avatar,
+	Tooltip,
 } from '@material-ui/core';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
@@ -19,6 +20,7 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 import './styles.scss';
 import { useTranslation } from 'react-i18next';
+import { Styles } from '../../../config/constant';
 
 const KRContributors = (props) => {
 	const {
@@ -29,6 +31,7 @@ const KRContributors = (props) => {
 		dueDate,
 		score,
 		isProgress,
+		objectiveDescription,
 		objectiveName,
 		keyDescription,
 		isWeekly,
@@ -105,10 +108,12 @@ const KRContributors = (props) => {
 						) : (
 							''
 						)}
-
-						<Typography color='secondary' className='objective-name' variant='body2'>
-							{objectiveName || ''}
-						</Typography>
+						<Tooltip title={objectiveDescription} arrow>
+							<Typography color='secondary' className='objective-name' variant='body2'>
+								{objectiveName.substring(0, 100) || ''}
+								{objectiveName.length > 100 ? "..." : ""}
+							</Typography>
+						</Tooltip>
 						<Typography color='primary' variant='body1'>
 							{keyDescription || ''}
 						</Typography>
