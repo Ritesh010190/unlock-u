@@ -108,12 +108,9 @@ export default function TenureNavigation(props) {
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
 								if (getLocalStorageItem('LoginAs') === 'user') {
-									if (getLocalStorageItem('redirectUrl')) {
-										props.history.push('/' + getLocalStorageItem('redirectUrl'));
-									} else {
-										history.push(HOME);
-									}
-									removeLocalStorageItem('redirectUrl');
+									//== redirect to Url 
+									//== if set else redirect to HOME
+									redirectToUrl();
 								}
 								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
 									if (resp.data.entity) {
@@ -137,11 +134,24 @@ export default function TenureNavigation(props) {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
-
-				removeLocalStorageItem('redirectUrl');
 			}
 		}
 	}, []);
+
+	const redirectToUrl = () => {
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			redirectUrl = JSON.parse(redirectUrl);
+			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+				//further redirect will happen in header/Notification.jd
+			} else {
+				history.push(redirectUrl.url);
+				removeLocalStorageItem('redirectUrl');
+			}
+		} else {
+			history.push(HOME);
+		}
+	};
 
 	const setYearAndQuarter = (data) => {
 		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
@@ -214,16 +224,13 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
-		if (getLocalStorageItem('redirectUrl')) {
-			props.history.push('/' + getLocalStorageItem('redirectUrl'));
+
+		if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
+			history.push(MY_GOAL);
+			props.updateRoute(MY_GOAL);
 		} else {
-			if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
-				history.push(MY_GOAL);
-				props.updateRoute(MY_GOAL);
-			} else {
-				history.push(HOME);
-				props.updateRoute(HOME);
-			}
+			history.push(HOME);
+			props.updateRoute(HOME);
 		}
 
 		props.handleToggle(2);

@@ -90,23 +90,31 @@ export default function Login(props) {
 			});
 			//===================================//
 
-			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
+			let redirectUrl = getLocalStorageItem('redirectUrl');
+			if (Boolean(redirectUrl)) {
+				setLocalStorageItem('LoginAs', 'user');
 				//=== if user is admin but redirect url is set
 				//=== then user will redirect to that url
-				if (getLocalStorageItem('redirectUrl')) {
-					setLocalStorageItem('LoginAs', 'user');
-					props.history.push('/' + getLocalStorageItem('redirectUrl'));
+				redirectUrl = JSON.parse(redirectUrl);
+				if (redirectUrl.url && redirectUrl.url.includes('/')) {
+					//== if Contributors is set in the redirect url
+					if (redirectUrl.url.includes('Contributors')) {
+						const itemArray = redirectUrl.url.split('/');
+						const goalId = itemArray[1] ? itemArray[1] : 0;
+						setLocalStorageItem('highlightGoal', goalId);
+						alert('Contributors');
+						removeLocalStorageItem('redirectUrl');
+					}
+					props.history.push('/unlock-me');
 				} else {
-					setLocalStorageItem('LoginAs', 'admin');
-					props.history.push('/organization');
+					history.push(redirectUrl.url);
 				}
+			} else if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
+				setLocalStorageItem('LoginAs', 'admin');
+				props.history.push('/organization');
 			} else {
 				setLocalStorageItem('LoginAs', 'user');
-				if (getLocalStorageItem('redirectUrl')) {
-					props.history.push('/' + getLocalStorageItem('redirectUrl'));
-				} else {
-					props.history.push('/unlock-me');
-				}
+				props.history.push('/unlock-me');
 			}
 			window.location.reload();
 		} else if (props.signInStatus === 400) {
