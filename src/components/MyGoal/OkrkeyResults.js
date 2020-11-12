@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 const AddKeyResult = forwardRef((props, ref) => {
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr } = props;
+	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr, setDeleteKr, deleteKr } = props;
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 
 	const handleDateChange = (date) => {
@@ -59,11 +59,20 @@ const AddKeyResult = forwardRef((props, ref) => {
 		} else if (type === 2) {
 			setIsDeleteKr(true);
 			if (keyToRemove === 'goalKeyId') {
+				setDeleteKr(true);
 				const data = `goalType=2&goalId=${key.goalKeyId}&employeeId=${goal.employeeId}`;
 				const resp = await props.deleteObjective(data);
 				if (resp.status !== 200) {
 					enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
+				} else if (resp.status === 200) {
+					props.updateKeyDetail('', '', keyToRemove, key, type);
+					enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
+					props.getAndUpdateObjective();
+					setDeleteKr(false);
 				}
+			} else {
+				props.updateKeyDetail('', '', keyToRemove, key, type);
+				enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}
 			setIsKeyResultAdded(false);
 			setKeyDetail({
@@ -78,8 +87,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 				keyAdded: true,
 				selectedUser: [...goal.selectedUser],
 			});
-			props.updateKeyDetail('', '', keyToRemove, key, type);
-			enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 		}
 	};
 
@@ -256,6 +263,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				handleKeyChange={handleKeyChange}
 				addKeysForm={addKeysForm}
 				updateKeyResult={updateKeyResult}
+				deleteKr={deleteKr}
 				{...props}
 			/>
 		</Fragment>

@@ -57,7 +57,7 @@ export default function KeyList(props) {
 			updateKeyResult(item, key);
 		}
 	};
-
+	console.log(props.deleteKr);
 	/** contributor detail and due date */
 	const getContributorAndDueDate = (item) => (
 		<Box display='flex' alignItems='center'>
@@ -75,7 +75,9 @@ export default function KeyList(props) {
 					>
 						<span>
 							<Button
-								disabled={item.highlight || (addKey.type === 'editOkr' && goal.myGoalsDetails.length === 1)}
+								disabled={
+									item.highlight || props.deleteKr || (addKey.type === 'editOkr' && goal.myGoalsDetails.length === 1)
+								}
 								className='delete-btn'
 								onClick={() => getKeyUpdateDetail(item, 2)}
 							>
@@ -221,10 +223,19 @@ export default function KeyList(props) {
 						{(addKey.type === 'addObjective' || addKey.type === 'editOkr' || addKey.type === 'addKey') && (
 							<ListItem>
 								<div className='add-kr-btn'>
-									<Button className='add-btn2' onClick={() => addKeysForm(false)}>
+									<Button
+										className='add-btn2'
+										disabled={goal.myGoalsDetails.findIndex((item) => item.highlight === true) > -1}
+										onClick={() => addKeysForm(false)}
+									>
 										<AddIconSvg />
 									</Button>
-									<Link onClick={() => addKeysForm(false)}>{t('addKeyResult')}</Link>
+									<Link
+										disabled={goal.myGoalsDetails.findIndex((item) => item.highlight === true) > -1}
+										onClick={() => addKeysForm(false)}
+									>
+										{t('addKeyResult')}
+									</Link>
 								</div>
 							</ListItem>
 						)}
