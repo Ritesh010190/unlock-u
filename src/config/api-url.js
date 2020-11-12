@@ -72,6 +72,7 @@ export const PROGRESS_REPORT = `${OkrManagement}/Report/ProgressReport`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;
+export const MY_GOAL_DETAIL = `${OkrManagement}/Dashboard/GetGoalDetail`;
 
 /** ---------- alignment --------------- */
 export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentGoalMap`;
