@@ -144,6 +144,9 @@ export default function TenureNavigation(props) {
 			redirectUrl = JSON.parse(redirectUrl);
 			if (redirectUrl.url && redirectUrl.url.includes('/')) {
 				//further redirect will happen in header/Notification.jd
+				if (redirectUrl.url.includes('Feedback')) {
+					history.push(HOME);
+				}
 			} else {
 				history.push(redirectUrl.url);
 				removeLocalStorageItem('redirectUrl');
