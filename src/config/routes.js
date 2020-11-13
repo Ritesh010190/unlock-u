@@ -92,9 +92,15 @@ export default function AppRoutes(props) {
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
 		//==== if redirect url is set and user is not logged in
-		if (!getLocalStorageItem('userDetail') && props.location.search) {
+		if (props.location.search) {
 			let redirectUrl = props.location.search.split('=');
-			if (Boolean(redirectUrl) && Boolean(redirectUrl[1])) {
+			if (
+				Boolean(redirectUrl) &&
+				Boolean(redirectUrl[0]) &&
+				redirectUrl[0] === '?redirectUrl' &&
+				Boolean(redirectUrl[1])
+			) {
+				clearLocalStorage();
 				setRedirectDetails(redirectUrl[1]);
 			}
 		}

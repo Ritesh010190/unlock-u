@@ -102,7 +102,6 @@ export default function Login(props) {
 						const itemArray = redirectUrl.url.split('/');
 						const goalId = itemArray[1] ? itemArray[1] : 0;
 						setLocalStorageItem('highlightGoal', goalId);
-						alert('Contributors');
 						removeLocalStorageItem('redirectUrl');
 					}
 					props.history.push('/unlock-me');
