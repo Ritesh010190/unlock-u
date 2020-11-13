@@ -66,7 +66,6 @@ export default function AppRoutes(props) {
 					notificationsBy: notificationsBy,
 				})
 			);
-		} else if (urlType === 'comment') {
 		} else if (urlType === 'contributor') {
 			const goalId = Boolean(urlItem[1]) ? urlItem[1] : 0;
 			setLocalStorageItem(
@@ -91,7 +90,7 @@ export default function AppRoutes(props) {
 	/** render route with header */
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
-		//==== if redirect url is set and user is not logged in
+		//==== if redirect url is set 
 		if (props.location.search) {
 			let redirectUrl = props.location.search.split('=');
 			if (
