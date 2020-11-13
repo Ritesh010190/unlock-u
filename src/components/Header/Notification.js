@@ -17,10 +17,10 @@ import {
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
-import { getTime, getUserName } from '../../config/utils';
+import { getQuarterStartEnd, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
 import { HOME } from '../../config/app-url';
@@ -188,10 +188,17 @@ export default function Notification(props) {
 			} else if (item.url && item.url.includes('Contributors')) {
 				const itemArray = item.url.split('/');
 				const goalId = itemArray[1] ? itemArray[1].trim() : 0;
-				setLocalStorageItem('highlightGoal', goalId);
-				handleNotificationClose();
-				history.push(HOME);
-				props.updateRoute(HOME);
+				let { currentYear } = getQuarterStartEnd();
+				const year = getLocalStorageItem('year') || currentYear;
+				const cycleId = getLocalStorageItem('cycleId') || 0;
+				const goalDetail = await props.getGoalsDetails(`goalObjectiveId=${goalId}&cycle=${cycleId}&year=${year}`);
+				if (goalDetail.status === 200) {
+					removeLocalStorageItem('currentUser');
+					setLocalStorageItem('highlightGoal', goalId);
+					handleNotificationClose();
+					history.push(HOME);
+					props.updateRoute(HOME);
+				}
 			}
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {

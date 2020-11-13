@@ -79,6 +79,7 @@ export default function People(props) {
 		};
 		return currentUser;
 	};
+
 	return (
 		<Fragment>
 			{!isLoading && (

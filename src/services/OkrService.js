@@ -17,6 +17,7 @@ import {
 	QUARTER_REPORT,
 	STATUS_REPORT,
 	PROGRESS_REPORT,
+	MY_GOAL_DETAIL,
 } from '../config/api-url';
 
 export const getObjectiveListApi = (data) => getRequest(`${OKR_LISTING}?${data}`, data);
@@ -34,6 +35,7 @@ export const unlockRequestAPI = (data) => postRequest(`${UNLOCK_REQUEST}`, data)
 export const getOkrStatusListApi = (data) => getRequest(`${OKR_STATUS}?${data}`, data);
 
 export const dashboardMyGoalAPI = (data) => getRequest(`${DASHBOARD_LIST}?${data}`, data);
+export const getGoalsDetailsAPI = (data) => getRequest(`${MY_GOAL_DETAIL}?${data}`, data);
 
 export const alignmentMapAPI = (data) => getRequest(`${ALIGNMENT_LIST}?${data}`, data);
 export const getChildByObjective = (data) => getRequest(`${ALIGNMENT_DETAIL_LIST}?${data}`, data);
