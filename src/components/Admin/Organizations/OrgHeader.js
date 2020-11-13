@@ -14,9 +14,9 @@ export default function OrgHeader(props) {
 	};
 
 	const searchClicked = (e) => {
-		if (e.key === 'Enter') {
-			setSearchValue('');
-		}
+		// if (e.key === 'Enter') {
+		// 	setSearchValue('');
+		// }
 	};
 
 	const [scrolled, setScrolled] = useState(false);
@@ -39,43 +39,47 @@ export default function OrgHeader(props) {
 	}
 
 	return (
-			<div className={x.join(' ')}>
-				<div className='global-header'>
-					<div className='global-head-info'>
-						<Fragment>
-							<div className='global-head-title'>
-								<Typography variant='h2'>{t('organizationLabel')}</Typography>
-							</div>
-						</Fragment>
-					</div>
-					<div className='global-head-action'>
-						<div className='search-btn'>
-							<div className='search-icon'>
-								<SearchIcon />
-							</div>
-							<InputBase
-								placeholder='Search…'
-								value={searchValue}
-								onChange={(e) => handleChange(e)}
-								onKeyDown={(e) => searchClicked(e)}
-								inputProps={{ 'aria-label': 'search' }}
-							/>
+		<div className={x.join(' ')}>
+			<div className='global-header'>
+				<div className='global-head-info'>
+					<Fragment>
+						<div className='global-head-title'>
+							<Typography variant='h2'>{t('organizationLabel')}</Typography>
 						</div>
-						{/* <Button className='download-btn' color='primary'>
+					</Fragment>
+				</div>
+				<div className='global-head-action'>
+					<div className='search-btn'>
+						<div className='search-icon'>
+							<SearchIcon />
+						</div>
+						<InputBase
+							placeholder='Search…'
+							value={searchValue}
+							onChange={(e) => handleChange(e)}
+							onKeyDown={(e) => searchClicked(e)}
+							inputProps={{ 'aria-label': 'search' }}
+						/>
+					</div>
+					{/* <Button className='download-btn' color='primary'>
 							<DownloadIcon />
 						</Button> */}
-						<Button className='add-btn' color='primary' onClick={() => props.openDrawer('addOrg', t('createOrganization'))}>
-							<AddIconSvg />
-						</Button>
-						<div className='fit-screen-action'>
-							<Tooltip title={'Zoom to Fit'} arrow>
-								<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.75, 500)}>
-									<FitToScreenIcon />
-								</Button>
-							</Tooltip>
-						</div>
+					<Button
+						className='add-btn'
+						color='primary'
+						onClick={() => props.openDrawer('addOrg', t('createOrganization'))}
+					>
+						<AddIconSvg />
+					</Button>
+					<div className='fit-screen-action'>
+						<Tooltip title={'Zoom to Fit'} arrow>
+							<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.75, 500)}>
+								<FitToScreenIcon />
+							</Button>
+						</Tooltip>
 					</div>
 				</div>
 			</div>
+		</div>
 	);
 }
