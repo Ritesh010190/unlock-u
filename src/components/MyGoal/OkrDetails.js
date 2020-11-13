@@ -1,8 +1,10 @@
 import React, { useState, Fragment } from 'react';
 import { List, ListItem, Button, Typography, Collapse, ListItemText } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { useTranslation } from 'react-i18next';
 
 export default function OkrDetails(props) {
+	const { t } = useTranslation();
 	const [checked, setChecked] = useState(false);
 	const handleChange = (e) => {
 		//e.stopPropagation();
