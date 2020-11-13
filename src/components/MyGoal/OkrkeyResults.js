@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 const AddKeyResult = forwardRef((props, ref) => {
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr } = props;
+	const { addKey, setIsKeyResultAdded, setCheckUpdate, setIsDeleteKr, setDeleteKr, deleteKr } = props;
 	const [errorObj, setErrorObj] = useState({ validKey: true, validDueDate: true });
 
 	const handleDateChange = (date) => {
@@ -59,11 +59,21 @@ const AddKeyResult = forwardRef((props, ref) => {
 		} else if (type === 2) {
 			setIsDeleteKr(true);
 			if (keyToRemove === 'goalKeyId') {
+				setDeleteKr(true);
+				props.setIsUpdate(true);
+
 				const data = `goalType=2&goalId=${key.goalKeyId}&employeeId=${goal.employeeId}`;
 				const resp = await props.deleteObjective(data);
 				if (resp.status !== 200) {
 					enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
+				} else if (resp.status === 200) {
+					props.getAndUpdateObjective();
+					//props.updateKeyDetail('', '', keyToRemove, key, type);
+					enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 				}
+			} else {
+				props.updateKeyDetail('', '', keyToRemove, key, type);
+				enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}
 			setIsKeyResultAdded(false);
 			setKeyDetail({
@@ -78,8 +88,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 				keyAdded: true,
 				selectedUser: [...goal.selectedUser],
 			});
-			props.updateKeyDetail('', '', keyToRemove, key, type);
-			enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 		}
 	};
 
@@ -96,7 +104,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 
 	/** add keys */
 	const addKeysForm = async (isKeyAdded, type) => {
-		if (keyDetail.keyDescription.trim() === '' && goal.myGoalsDetails && goal.myGoalsDetails.length > 0) {
+		if (type === 1 && keyDetail.keyDescription.trim() === '' && goal.myGoalsDetails && goal.myGoalsDetails.length > 0) {
 			setErrorObj(() => ({ validKey: true, validDueDate: true }));
 			setIsKeyResultAdded(true);
 		} else {
@@ -256,6 +264,8 @@ const AddKeyResult = forwardRef((props, ref) => {
 				handleKeyChange={handleKeyChange}
 				addKeysForm={addKeysForm}
 				updateKeyResult={updateKeyResult}
+				deleteKr={deleteKr}
+				setIsUpdate={props.setIsUpdate}
 				{...props}
 			/>
 		</Fragment>

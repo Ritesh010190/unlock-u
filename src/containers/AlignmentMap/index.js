@@ -31,7 +31,7 @@ import {
 	getEmployeeViewGoals,
 	checkAlignStatus,
 	updateGoalDetails,
-	getDashboardUpdatedDetails,
+	getGoalsDetails,
 } from '../../action/myGoal';
 import { searchEmployee } from '../../action/search';
 
@@ -104,7 +104,7 @@ const mapDispatchToProps = (dispatch) =>
 			checkAlignStatus,
 			updateAlignmentStatus,
 			updateGoalDetails,
-			getDashboardUpdatedDetails,
+			getGoalsDetails,
 		},
 		dispatch
 	);
