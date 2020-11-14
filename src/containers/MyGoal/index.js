@@ -19,6 +19,7 @@ import {
 	checkAlignStatus,
 	downloadPdf,
 	updateGoalDetails,
+	getGoalsDetails,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -101,6 +102,7 @@ const mapDispatchToProps = (dispatch) =>
 			checkAlignStatus,
 			downloadPdf,
 			updateGoalDetails,
+			getGoalsDetails,
 		},
 		dispatch
 	);
