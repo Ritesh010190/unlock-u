@@ -108,7 +108,7 @@ export default function TenureNavigation(props) {
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
 								if (getLocalStorageItem('LoginAs') === 'user') {
-									//== redirect to Url 
+									//== redirect to Url
 									//== if set else redirect to HOME
 									redirectToUrl();
 								}
@@ -134,6 +134,9 @@ export default function TenureNavigation(props) {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
+				if (getLocalStorageItem('redirectUrl')) {
+					redirectToUrl();
+				}
 			}
 		}
 	}, []);
@@ -145,6 +148,13 @@ export default function TenureNavigation(props) {
 			if (redirectUrl.url && redirectUrl.url.includes('/')) {
 				//further redirect will happen in header/Notification.jd
 				if (redirectUrl.url.includes('Feedback')) {
+					history.push(HOME);
+				} else if (redirectUrl.url && redirectUrl.url.includes('Contributors')) {
+					setLocalStorageItem('LoginAs', 'user');
+					const itemArray = redirectUrl.url.split('/');
+					const goalId = itemArray[1] ? itemArray[1] : 0;
+					setLocalStorageItem('highlightGoal', goalId);
+					//removeLocalStorageItem('redirectUrl');
 					history.push(HOME);
 				}
 			} else {
