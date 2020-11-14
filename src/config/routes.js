@@ -99,7 +99,7 @@ export default function AppRoutes(props) {
 				redirectUrl[0] === '?redirectUrl' &&
 				Boolean(redirectUrl[1])
 			) {
-				clearLocalStorage();
+				//clearLocalStorage();
 				setRedirectDetails(redirectUrl[1]);
 			}
 		}
@@ -125,15 +125,20 @@ export default function AppRoutes(props) {
 	};
 
 	const checkForAuthorization = (url) => {
-		if (getLocalStorageItem('LoginAs') === 'user') {
-			if (USER_ROUTES.findIndex((item) => item === url) === -1) {
-				clearLocalStorage();
-				history.push('/');
-			}
-		} else if (getLocalStorageItem('LoginAs') === 'admin') {
-			if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
-				clearLocalStorage();
-				history.push('/');
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			//=== do not check 
+		} else {
+			if (getLocalStorageItem('LoginAs') === 'user') {
+				if (USER_ROUTES.findIndex((item) => item === url) === -1) {
+					clearLocalStorage();
+					history.push('/');
+				}
+			} else if (getLocalStorageItem('LoginAs') === 'admin') {
+				if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
+					clearLocalStorage();
+					history.push('/');
+				}
 			}
 		}
 	};

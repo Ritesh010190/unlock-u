@@ -30,7 +30,7 @@ axios.interceptors.response.use(null, (error) => {
 const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	if (error && error.status === 401 && loginRequired) {
-		clearLocalStorage()
+		clearLocalStorage();
 		window.location.reload();
 	} else if (error && error.status === 403 && loginRequired) {
 		window.location = '/forbidden';

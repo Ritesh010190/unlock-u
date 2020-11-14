@@ -257,7 +257,7 @@ const getUserDetails = () => {
 		const userDetails = JSON.parse(userDetail);
 		return userDetails;
 	} else {
-		clearLocalStorage()
+		clearLocalStorage();
 		window.location.reload();
 	}
 };
