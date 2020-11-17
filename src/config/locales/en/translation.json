@@ -192,8 +192,8 @@
 	"contactDetails": "Contact Details",
   
 	
-	"askFeedbackOkr":"I would really appreciate if you take a few minutes and share your constructive feedback about this OKR. Thanks in advance!",
-	"askFeedbackKr":"I would really appreciate if you take a few minutes and share your constructive feedback about this KR. Thanks in advance!",
+	"askFeedbackOkr":"I would really appreciate if you take a few minutes and share your constructive feedback on this OKR. Thanks in advance!",
+	"askFeedbackKr":"I would really appreciate if you take a few minutes and share your constructive feedback on this KR. Thanks in advance!",
 	"appreciateTimeOnetoOne":"I would appreciate your time for 1 to 1.",
 	"requestFeedback":"Request feedback",
 	"requestOnetoOne":"Request 1 to 1",
@@ -387,7 +387,8 @@
 	 "progress":"Progress",
 	 "percentScore":"% Score",
    "enterObjective":"Please enter Goal",
-   "empID":"Emp ID"
+   "empID":"Emp ID",
+   "privateGoalLabel":"Please select this only if you want to enable, \"Private Goals\" feature."
   
   }
   
