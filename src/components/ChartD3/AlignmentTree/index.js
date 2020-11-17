@@ -55,7 +55,7 @@ class Tree extends React.Component {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 		setTimeout(() => {
-			this.zoomFit(0.95, 500, 80);
+			this.zoomFit(0.95, 500, 80, undefined, 1);
 		}, 101);
 	}
 
@@ -185,7 +185,7 @@ class Tree extends React.Component {
 		}
 	};
 
-	zoomFit = (paddingPercent, transitionDuration, top) => {
+	zoomFit = (paddingPercent, transitionDuration, top, node, type) => {
 		try {
 			const { scaleExtent } = this.props;
 			const { rd3tSvgClassName, rd3tGClassName } = this.state;
@@ -200,15 +200,20 @@ class Tree extends React.Component {
 			var midX = bounds.x + width / 2,
 				midY = bounds.y + height / 2;
 			if (width === 0 || height === 0) return; // nothing to fit
-			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-			if (scale > 1) {
-				scale = 1;
-			}
 
-			// if (scale < 0.5) {
-			// 	scale = 0.5;
+			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+			// if (scale > 1) {
+			// 	scale = 1;
 			// }
-			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 100];
+
+			// if (scale < 0.6 && type === 1) {
+			// 	scale = 0.6;
+			// 	node.x = bounds.width / 2 - 150;
+			// }
+			let x = fullWidth / 2 - scale * midX;
+			let y = fullHeight / 2 - scale * midY;
+			console.log(x, node.x, node.y);
+			var translate = [Math.abs(node.x), y - 100];
 
 			svg.transition().call(
 				behavior
@@ -445,14 +450,14 @@ class Tree extends React.Component {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
-						this.zoomFit(0.65, 750);
+						this.zoomFit(0.65, 750, 100, targetNode, 1);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 755);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 					setTimeout(() => {
-						this.zoomFit(0.65, 750);
+						this.zoomFit(0.65, 750, 100, targetNode, 1);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 755);
 				}
@@ -461,13 +466,13 @@ class Tree extends React.Component {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
-						this.zoomFit(0.65, 750);
+						this.zoomFit(0.65, 750, 100, targetNode, 1);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 775);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
-					setTimeout(() => this.zoomFit(0.65, 750), 775);
+					setTimeout(() => this.zoomFit(0.65, 750, 100, targetNode, 1), 775);
 					this.props.updatePrevData(this.state.data[0].children, targetNode);
 				}
 			}
