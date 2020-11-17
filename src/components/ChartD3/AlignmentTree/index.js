@@ -212,8 +212,28 @@ class Tree extends React.Component {
 			// }
 			let x = fullWidth / 2 - scale * midX;
 			let y = fullHeight / 2 - scale * midY;
-			console.log(x, node.x, node.y);
-			var translate = [Math.abs(node.x), y - 100];
+			let xx = x;
+			let yy = y;
+			if (type === 1) {
+				scale = 0.5;
+				xx = -node.x;
+				xx = xx * scale + fullWidth / 2;
+				// xx = Math.abs(node.x);
+				// if (node.x < 0) {
+				// 	xx = fullWidth > xx ? fullWidth - xx / 2 : xx - fullWidth / 2;
+				// } else {
+				// 	xx = -(fullWidth - xx);
+				// }
+
+				// if (node.x > x) {
+				// 	xx = xx + x / 2;
+				// } else {
+				// 	xx = xx - x / 2;
+				// }
+				// yy = -node.y;
+			}
+			console.log(node.x, xx, fullWidth);
+			var translate = [xx, yy - 150];
 
 			svg.transition().call(
 				behavior
