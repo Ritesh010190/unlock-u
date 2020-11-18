@@ -90,7 +90,7 @@ export default function AppRoutes(props) {
 	/** render route with header */
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
-		//==== if redirect url is set 
+		//==== if redirect url is set
 		if (props.location.search) {
 			let redirectUrl = props.location.search.split('=');
 			if (
@@ -100,7 +100,8 @@ export default function AppRoutes(props) {
 				Boolean(redirectUrl[1])
 			) {
 				//clearLocalStorage();
-				setRedirectDetails(redirectUrl[1]);
+				//commented for now
+				//setRedirectDetails(redirectUrl[1]);
 			}
 		}
 		url = url.replace('/', '');
@@ -127,7 +128,7 @@ export default function AppRoutes(props) {
 	const checkForAuthorization = (url) => {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
 		if (Boolean(redirectUrl)) {
-			//=== do not check 
+			//=== do not check
 		} else {
 			if (getLocalStorageItem('LoginAs') === 'user') {
 				if (USER_ROUTES.findIndex((item) => item === url) === -1) {
