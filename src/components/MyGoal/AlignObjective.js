@@ -179,13 +179,7 @@ export const AlignObjective = (props) => {
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.listAlignOkrSuccess === 'success'} />}
-					<div
-						className='okr-drawer-content'
-						id='custom-scroll'
-						data-aos='fade-in'
-						data-aos-duration='1500'
-						data-aos-anchor-placement='top-center'
-					>
+					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>

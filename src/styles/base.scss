@@ -600,12 +600,12 @@ body {
 		background: #fffbe9;
 	}
 	.building-img {
-		position: fixed;
-		width: 100%;
-		height: 100vh;
 		background-image: url(../images/admin-wrapper-bg.svg);
 		background-position: center 8em;
 		background-repeat: no-repeat;
+		min-height: 100vh;
+		width: 100%;
+		position: fixed;
 	}
 }
 
@@ -1503,15 +1503,6 @@ body {
 			rgba(238, 245, 255, 0.7) 100%
 		);
 		filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#eef5ff', endColorstr='#b3eef5ff',GradientType=0 );
-		.global-head-info {
-			.MuiTypography-h2 {
-				font-size: $heading3textSize;
-				font-weight: 400;
-			}
-			.MuiTypography-subtitle1 {
-				font-size: $textSize1;
-			}
-		}
 	}
 }
 .admin-wrapper {
@@ -1568,15 +1559,6 @@ body {
 		ul {
 			li {
 				padding: 0.5em 0;
-			}
-		}
-	}
-}
-.wrapper {
-	.navbar {
-		&.scrolled {
-			.global-header {
-				min-height: 4em;
 			}
 		}
 	}

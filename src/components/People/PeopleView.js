@@ -2,9 +2,11 @@ import React, { Fragment } from 'react';
 import { Card, CardHeader, Avatar, IconButton, CardContent, Typography } from '@material-ui/core';
 import { KebabIcon } from '../../config/svg/CommonSvg';
 import { getUserName, getFullName } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export default function PeopleView({ nodeData, handleToggle }) {
 	const item = nodeData;
+	const { t } = useTranslation();
 	return (
 		<div className='edit-chart-wrapper'>
 			<div className='oc-node'>
@@ -58,7 +60,7 @@ export default function PeopleView({ nodeData, handleToggle }) {
 						<CardContent>
 							<div className='people-okrs'>
 								{' '}
-								{item.objectiveCount} Objectives, {item.keyResultCount} Key Results{' '}
+								{item.objectiveCount} {t('objectives')}, {item.keyResultCount} {t('KeyResults')}{' '}
 							</div>
 						</CardContent>
 					</Card>

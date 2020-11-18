@@ -57,9 +57,15 @@ export default function SearchView(props) {
 								</List>
 							</div>
 							<List className='view-profiles-okrs'>
-								<ListItem>{listOkrResult.avgScore}% Score</ListItem>
-								<ListItem>{listOkrResult.okrCount} Objectives</ListItem>
-								<ListItem>{listOkrResult.keyCount} Key Results</ListItem>
+								<ListItem>
+									{listOkrResult.avgScore} {t('percentScore')}
+								</ListItem>
+								<ListItem>
+									{listOkrResult.okrCount} {t('objectives')}
+								</ListItem>
+								<ListItem>
+									{listOkrResult.keyCount} {t('KeyResults')}
+								</ListItem>
 							</List>
 							<List className='view-profile-progress'>
 								{okrStatusDetails &&

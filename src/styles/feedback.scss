@@ -133,6 +133,12 @@
     }
   }
 }
+.feedback-msg {
+  textarea {
+     font-size: $textSize1;
+  padding-left: 0 !important;
+  }
+}
 .key-result {
   padding-bottom: 0.5em !important;
 }

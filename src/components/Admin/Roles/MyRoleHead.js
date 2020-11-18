@@ -17,7 +17,7 @@ export default function MyRoleHead(props) {
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
-			setSearchValue('');
+			//setSearchValue('');
 		}
 	};
 

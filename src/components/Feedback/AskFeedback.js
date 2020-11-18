@@ -317,7 +317,7 @@ export default function AskFeedback(props) {
 												</div>
 
 												<FormControl
-													className='feedback-message feedback-item'
+													className='feedback-message feedback-item feedback-msg'
 													variant='outlined'
 													style={{ width: '100%' }}
 												>

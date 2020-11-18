@@ -17,10 +17,10 @@ import {
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
-import { getTime, getUserName } from '../../config/utils';
+import { getQuarterStartEnd, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
 import { HOME } from '../../config/app-url';
@@ -78,6 +78,17 @@ export default function Notification(props) {
 		};
 	}, []);
 
+	const redirectToUrl = () => {
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			redirectUrl = JSON.parse(redirectUrl);
+			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+				readNotifications('', redirectUrl);
+				removeLocalStorageItem('redirectUrl');
+			}
+		}
+	};
+
 	/** delete notification tracking */
 
 	useEffect(() => {
@@ -92,6 +103,10 @@ export default function Notification(props) {
 		if (userDetail && userDetail.employeeId) {
 			const data = `employeeId=${userDetail.employeeId}`;
 			props.fetchNotification(data);
+
+			setTimeout(() => {
+				redirectToUrl();
+			}, 1000);
 		}
 	};
 
@@ -141,7 +156,6 @@ export default function Notification(props) {
 			const unreadCount = props?.listNotificationResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
 			return t('unreadMessages', { unreadCount: unreadCount });
 		}
-
 		return '';
 	};
 
@@ -154,7 +168,10 @@ export default function Notification(props) {
 
 	/** read single notification */
 	const readNotifications = async (e, item) => {
-		e.preventDefault();
+		if (Boolean(e)) {
+			e.preventDefault();
+		}
+
 		try {
 			if (item.url && item.url.includes('Feedback')) {
 				const itemArray = item.url.split('/');
@@ -188,15 +205,26 @@ export default function Notification(props) {
 			} else if (item.url && item.url.includes('Contributors')) {
 				const itemArray = item.url.split('/');
 				const goalId = itemArray[1] ? itemArray[1].trim() : 0;
-				setLocalStorageItem('highlightGoal', goalId);
-				handleNotificationClose();
-				history.push(HOME);
-			}
-			props.readSingleNotification(item.id).then((resp) => {
-				if (resp) {
-					//fetch notification is done from interceptor
+				let { currentYear } = getQuarterStartEnd();
+				const year = getLocalStorageItem('year') || currentYear;
+				const cycleId = getLocalStorageItem('cycleId') || 0;
+				const goalDetail = await props.getGoalsDetails(`goalObjectiveId=${goalId}&cycle=${cycleId}&year=${year}`);
+				if (goalDetail.status === 200) {
+					removeLocalStorageItem('currentUser');
+					setLocalStorageItem('highlightGoal', goalId);
+					handleNotificationClose();
+					history.push(HOME);
+					props.updateRoute(HOME);
 				}
-			});
+			}
+
+			if (e === '') {
+				props.readSingleNotification(item.id).then((resp) => {
+					if (resp) {
+						//fetch notification is done from interceptor
+					}
+				});
+			}
 		} catch (err) {}
 	};
 

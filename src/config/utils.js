@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -257,7 +257,7 @@ const getUserDetails = () => {
 		const userDetails = JSON.parse(userDetail);
 		return userDetails;
 	} else {
-		localStorage.clear();
+		clearLocalStorage();
 		window.location.reload();
 	}
 };
@@ -301,7 +301,7 @@ export const isModulePermission = (moduleId, moduleName, permissionName) => {
 export function find(array, name) {
 	const result = array.filter(function search(a) {
 		let children;
-		if (a.organisationName.toLowerCase().startsWith(name.toLowerCase())) {
+		if (a.organisationName.toLowerCase().includes(name.toLowerCase())) {
 			a._collapsed = false;
 			a.highlight = true;
 			return true;

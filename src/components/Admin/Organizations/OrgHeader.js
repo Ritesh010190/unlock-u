@@ -14,9 +14,9 @@ export default function OrgHeader(props) {
 	};
 
 	const searchClicked = (e) => {
-		if (e.key === 'Enter') {
-			setSearchValue('');
-		}
+		// if (e.key === 'Enter') {
+		// 	setSearchValue('');
+		// }
 	};
 
 	const [scrolled, setScrolled] = useState(false);

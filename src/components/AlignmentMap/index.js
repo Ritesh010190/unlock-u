@@ -231,7 +231,9 @@ export default function AlignmentMap(props) {
 
 	const handleDeleteObjective = (id, type, objective) => {
 		let idToDelete = id;
-		let message = t('deleteConfirmationforAlignment', { type: `${type === 'okr' ? 'Objective' : 'Key Result'}` });
+		let message = t('deleteConfirmationforAlignment', {
+			type: `${type === 'okr' ? t('objective') : t('keyResultTab')}`,
+		});
 		if (type === 'kr') {
 			const findKrLength = objective.myGoalsDetails.length;
 			if (findKrLength === 1) {

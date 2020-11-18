@@ -31,6 +31,7 @@ export default function RoleList(props) {
 		updateRoleStatus,
 		sortRoleList,
 		updateRolePermission,
+		sortOrder,
 	} = props;
 	const { t } = useTranslation();
 
@@ -90,8 +91,10 @@ export default function RoleList(props) {
 			<div className='role-listing-head scrollbar'>
 				<div className='list-main-wrapper'>
 					<div className='list-inner-wrapper'>
-						<Typography variant='h4' onClick={(e) => sortRoleList(e, 'roleName')}>
-							{t('roleNameLabel')} <SortIcon />
+						<Typography variant='h4' className={`sortTitle ${sortOrder}`} onClick={(e) => sortRoleList(e, 'roleName')}>
+							<span className='sortable-label'>
+								{t('roleNameLabel')} <SortIcon />
+							</span>
 						</Typography>
 						<div className='list-wrapper'>
 							<List className=''>

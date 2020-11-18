@@ -153,6 +153,7 @@ export default function Organization(props) {
 					updateRoleStatus={updateRoleStatus}
 					updateRolePermission={updateRolePermission}
 					sortRoleList={sortRoleList}
+					sortOrder={sortOrder}
 					{...props}
 				/>
 			) : props.listMasterDataSuccess && props.listRolesSuccess ? (

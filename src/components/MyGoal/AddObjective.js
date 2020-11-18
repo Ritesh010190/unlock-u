@@ -29,12 +29,9 @@ import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils'
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import { useTranslation } from 'react-i18next';
 
 export const AddObjective = (props) => {
-	AOS.init();
 	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -76,6 +73,7 @@ export const AddObjective = (props) => {
 	const [isDeleteKr, setIsDeleteKr] = useState(false);
 	const [checkOkrEndDate, setCheckOkrEndDate] = useState(true);
 	const [checkContributorRemove, setCheckContributorRemove] = useState(false);
+	const [deleteKr, setDeleteKr] = useState(false);
 	const childRef = useRef();
 	useEffect(() => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
@@ -191,7 +189,7 @@ export const AddObjective = (props) => {
 	};
 
 	useEffect(() => {
-		if (isKeyResultAdded && showKeyResult) {
+		if (isKeyResultAdded && showKeyResult && isFormSubmit) {
 			if (checkValidation()) {
 				setIsFormSubmit(true);
 				let data = [{ ...goal }];
@@ -259,15 +257,37 @@ export const AddObjective = (props) => {
 				childRef.current.callUpdateKeyDetail(item, type);
 			}, 100);
 		} else {
+			setDeleteKr(true);
+
 			const data = `goalType=2&goalId=${item.goalKeyId}&employeeId=${goal.employeeId}`;
 			const resp = await props.deleteObjective(data);
 			if (resp.status !== 200) {
 				enqueueSnackbar(t('errorOnRemovingKr'), { variant: 'error', autoHideDuration: 3000 });
 			} else {
-				updateKeyDetail('', '', 'goalKeyId', item, type);
+				getAndUpdateObjective();
+				setIsUpdate(true);
+
+				// updateKeyDetail('', '', 'goalKeyId', item, type);
 				enqueueSnackbar(t('krRemovedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 			}
 		}
+	};
+
+	const checkObjectiveValidation = () => {
+		if (goal.objectiveName === '') {
+			enqueueSnackbar(t('objectiveRequired'), { variant: 'error', autoHideDuration: 3000 });
+			return false;
+		} else if (goal.objectiveName.length > 250) {
+			enqueueSnackbar(t('objectiveMaxLengthMsg'), { variant: 'error', autoHideDuration: 3000 });
+			return false;
+		} else if (!goal.startDate) {
+			enqueueSnackbar(t('startDateRequired'), { variant: 'error', autoHideDuration: 3000 });
+			return false;
+		} else if (!goal.endDate) {
+			enqueueSnackbar(t('endDateRequired'), { variant: 'error', autoHideDuration: 3000 });
+			return false;
+		}
+		return true;
 	};
 
 	const checkValidation = () => {
@@ -358,26 +378,66 @@ export const AddObjective = (props) => {
 	};
 
 	const showAddKeyResult = (showKey) => {
-		if (
-			goal.objectiveName &&
-			goal.startDate &&
-			goal.startDate !== 'Invalid date' &&
-			goal.endDate &&
-			goal.endDate !== 'Invalid date'
-		) {
+		if (checkObjectiveValidation()) {
 			setShowKeyResult(true);
 		}
 	};
 
-	const addKeyDetail = (detail) => {
+	const getAndUpdateObjective = async () => {
+		const data = `goalObjectiveId=${goal.goalObjectiveId}&cycle=${cycleId}&year=${selectedYear}`;
+		try {
+			const response = await props.getGoalsDetails(data);
+			if (response && response.status === 200 && response.data && response.data.entity) {
+				if (response.data.entity) {
+					const respData = response.data.entity;
+
+					const cloned = respData;
+					const updated = cloned.myGoalsDetails.map((item) => {
+						const newItems = { ...item };
+						newItems.highlight = false;
+						newItems.selectedUser = [...item.contributors];
+						newItems.contributors = [...item.contributors.map((data) => data.employeeId)];
+
+						return newItems;
+					});
+
+					setGoal({
+						...cloned,
+						objectiveCycleId: cycleId,
+						year: currentYear,
+						selectedUser: cloned.contributors,
+						contributors: [...cloned.contributors.map((item) => item.employeeId)],
+						myGoalsDetails: [...updated],
+					});
+				}
+				setDeleteKr(false);
+			}
+		} catch (e) {
+			console.log(e);
+		}
+	};
+
+	const addKeyDetail = (detail, type) => {
 		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
 		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail }];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
 		if (detail.highlight) {
-			setTimeout(() => {
-				const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
-				setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
-			}, 2000);
+			try {
+				if (type === 2 && addKey && (addKey.type === 'editOkr' || addKey.type === 'addKey')) {
+					let dataToSave = [{ ...goal, contributors, myGoalsDetails: updatedKeyDetail }];
+					dataToSave = deleteJsonKey(dataToSave);
+					props.updateGoalDetails(dataToSave).then((resp) => {
+						if (resp.status === 200) {
+							getAndUpdateObjective();
+						}
+					});
+				} else {
+					setTimeout(() => {
+						const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
+						setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
+					}, 3000);
+				}
+			} catch (e) {}
 		}
 	};
 
@@ -543,6 +603,7 @@ export const AddObjective = (props) => {
 	};
 
 	const removeUser = async ({ employeeId }) => {
+		setIsUpdate(true);
 		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const goalDetails = goal.myGoalsDetails.map((item) => {
@@ -662,13 +723,7 @@ export const AddObjective = (props) => {
 						)}
 					</div>
 					{loader && <LinearLoader data={props.addGoalStatus === 'success'} />}
-					<div
-						className='okr-drawer-content'
-						id='custom-scroll'
-						data-aos='fade-in'
-						data-aos-duration='1500'
-						data-aos-anchor-placement='top-center'
-					>
+					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								<form className='okr-form-fields' noValidate autoComplete='off'>
@@ -702,7 +757,7 @@ export const AddObjective = (props) => {
 													value={goal.objectiveName}
 													onChange={(e) => handleChange(e, 'objectiveName')}
 													error={isFormSubmit && goal.objectiveName === ''}
-													helperText={isFormSubmit && goal.objectiveName === '' ? 'Please enter objective' : ''}
+													helperText={isFormSubmit && goal.objectiveName === '' ? t('enterObjective') : ''}
 												/>
 												{isPrivateObjective && Boolean(isPrivateObjective) === true && (
 													<div className='objective-label'>
@@ -725,8 +780,8 @@ export const AddObjective = (props) => {
 												className='objective-description'
 												id='obj-description'
 												name='obj-description'
-												label='Objective Description'
-												placeholder='Type your description here...'
+												label={t('objectiveDescLabel')}
+												placeholder={t('roleDescPlaceholder')}
 												value={goal.objectiveDescription}
 												onChange={(e) => handleChange(e, 'objectiveDescription')}
 												multiline
@@ -809,6 +864,8 @@ export const AddObjective = (props) => {
 													setShowKeyResult={setShowKeyResult}
 													onSelectedUser={onSelectedUser}
 													removeUser={removeUser}
+													deleteKr={deleteKr}
+													setIsUpdate={setIsUpdate}
 													{...props}
 												/>
 											)}
@@ -837,6 +894,10 @@ export const AddObjective = (props) => {
 												setCheckUpdate={setCheckUpdate}
 												setCheckContributorRemove={setCheckContributorRemove}
 												setIsDeleteKr={setIsDeleteKr}
+												getAndUpdateObjective={getAndUpdateObjective}
+												setDeleteKr={setDeleteKr}
+												deleteKr={deleteKr}
+												setIsUpdate={setIsUpdate}
 											/>
 										</Fragment>
 									)}

@@ -1,6 +1,15 @@
 @import '../styles/globalVariable.scss';
 @import '../styles/base.scss';
 
+.insight-wrapper {
+	.main-wrapper {
+		padding: 11em 0 3em;
+		.global-header {
+			min-height: 3em;
+		}
+	}
+}
+
 .reports-graph-container {
 	.avatar-chart {
 		width: 40px;
@@ -42,9 +51,6 @@
 			background: $backgroundColor1;
 			padding: 2em;
 			@include border-radius(0.5em);
-			.highcharts-data-label-hidden {
-				opacity: 1 !important;
-			}
 			.graph-actions {
 				@include flex;
 				justify-content: flex-end;
@@ -93,7 +99,8 @@
 				border-radius: 0 0 6px 6px;
 				padding-top: 3em;
 				position: relative;
-				.highcharts-label, .highcharts-series {
+				.highcharts-label,
+				.highcharts-series {
 					cursor: pointer;
 				}
 			}
@@ -174,7 +181,6 @@
 						line-height: 20px;
 						letter-spacing: 0px;
 						text-align: left;
-
 					}
 					.okr-cycle {
 						font-weight: 300;
@@ -230,10 +236,31 @@
 	.MuiPaper-root {
 		position: relative;
 		width: 20em;
-		padding: 1.5em 1.5em 1em 1.5em;
+		padding: 1.5em 0.75em 1em 1.5em;
 		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
 		@include border-radius(6px);
-		overflow: unset;
+		.chart-contributors-list-inner {
+			padding-right: 0.75em;
+			min-height: 230px;
+			max-height: 230px;
+			overflow-y: auto;
+			@include flex;
+			flex-direction: column;
+			justify-content: space-between;
+			&::-webkit-scrollbar-track {
+				background-color: #eef2f4;
+				border-radius: 6px;
+			}
+			&::-webkit-scrollbar {
+				width: 8px;
+				background-color: #eef2f4;
+				border-radius: 30px;
+			}
+			&::-webkit-scrollbar-thumb {
+				background-color: #c4c4c4;
+				border-radius: 30px;
+			}
+		}
 		// &::before{
 		//     border-radius: 3px;
 		//     width: 1em;
@@ -259,10 +286,21 @@
 		}
 		.MuiList-root {
 			padding-bottom: 0;
-			max-height: 150px;
-			overflow-y: auto;
 			.MuiListItem-root {
 				padding: 0.35em 0;
+			}
+			&.kr-contributors-list {
+				.MuiListItem-container {
+					padding-right: 2.5em;
+					.MuiListItemSecondaryAction-root {
+						right: 0;
+					}
+				}
+				.MuiListItemText-root {
+					a {
+						text-transform: capitalize;
+					}
+				}
 			}
 		}
 	}
