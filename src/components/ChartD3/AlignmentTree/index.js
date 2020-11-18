@@ -13,7 +13,7 @@ import Node from './Node';
 import Link from './Link';
 import './style.css';
 export let prevData = [];
-
+export let defaultScale = 0;
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
@@ -202,6 +202,7 @@ class Tree extends React.Component {
 			if (width === 0 || height === 0) return; // nothing to fit
 
 			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
+
 			// if (scale > 1) {
 			// 	scale = 1;
 			// }
@@ -210,6 +211,7 @@ class Tree extends React.Component {
 			// 	scale = 0.6;
 			// 	node.x = bounds.width / 2 - 150;
 			// }
+
 			let x = fullWidth / 2 - scale * midX;
 			let y = fullHeight / 2 - scale * midY;
 			let xx = x;
@@ -217,22 +219,15 @@ class Tree extends React.Component {
 			if (type === 1) {
 				scale = 0.5;
 				xx = -node.x;
+				yy = -node.y;
 				xx = xx * scale + fullWidth / 2;
-				// xx = Math.abs(node.x);
-				// if (node.x < 0) {
-				// 	xx = fullWidth > xx ? fullWidth - xx / 2 : xx - fullWidth / 2;
-				// } else {
-				// 	xx = -(fullWidth - xx);
-				// }
-
-				// if (node.x > x) {
-				// 	xx = xx + x / 2;
-				// } else {
-				// 	xx = xx - x / 2;
-				// }
-				// yy = -node.y;
+				yy = yy * scale + fullHeight / 2;
+				xx = xx - 50;
+				if (!node.parentOpen) {
+					yy = yy - 100;
+				}
 			}
-			console.log(node.x, xx, fullWidth);
+			console.log(node);
 			var translate = [xx, yy - 150];
 
 			svg.transition().call(
@@ -250,7 +245,9 @@ class Tree extends React.Component {
 					.translate(translate)
 					.scale(scale).event
 			);
-		} catch (e) {}
+		} catch (e) {
+			console.log(e);
+		}
 	};
 
 	/**
