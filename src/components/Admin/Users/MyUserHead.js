@@ -56,7 +56,9 @@ export default function MyUserHead(props) {
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
-			handleSearch(e.target.value);
+			if (e.target.value && e.target.value.trim() !== '') {
+				handleSearch(e.target.value);
+			}
 			setSearchValue('');
 		}
 	};

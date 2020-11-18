@@ -10,6 +10,7 @@ import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
 import '../SignIn/style.scss';
+import { clearLocalStorage } from '../../../services/StorageService';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -20,7 +21,7 @@ export default function ResetPassword(props) {
 		let queryString = props.location.search.split('?id=');
 		let id = queryString[1] ? queryString[1] : '';
 		if (id !== '') {
-			localStorage.clear();
+			clearLocalStorage();
 			localStorage.setItem('tokenId', JSON.stringify(id));
 		}
 	}, [props.location.search]);
@@ -96,7 +97,7 @@ export default function ResetPassword(props) {
 		const keys = Object.keys(responseAPI);
 		const messages = keys.map((item) => responseAPI[item]);
 		if (props.resetPasswordStatus === 200) {
-			localStorage.clear();
+			clearLocalStorage();
 			enqueueSnackbar(`${messages} `, { variant: 'success', autoHideDuration: 5000 });
 			props.history.push(SECRET_LOGIN);
 		} else if (props.resetPasswordStatus === 400) {

@@ -16,7 +16,7 @@ import {
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
 import { MY_GOAL, HOME } from '../../config/app-url';
-import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
@@ -108,7 +108,9 @@ export default function TenureNavigation(props) {
 								setOrganizationCycle(resp.data.entity);
 								setStepperDetail(resp.data.entity);
 								if (getLocalStorageItem('LoginAs') === 'user') {
-									history.push(HOME);
+									//== redirect to Url
+									//== if set else redirect to HOME
+									redirectToUrl();
 								}
 								getOrganizationObjective(`organisationId=${userDetail.organisationId}`).then((response) => {
 									if (resp.data.entity) {
@@ -132,9 +134,37 @@ export default function TenureNavigation(props) {
 				const cycleDetails = JSON.parse(getLocalStorageItem('cycleDetail'));
 				setOrganizationCycle(cycleDetails);
 				setStepperDetail(cycleDetails);
+				if (getLocalStorageItem('redirectUrl')) {
+					redirectToUrl();
+				}
 			}
 		}
 	}, []);
+
+	const redirectToUrl = () => {
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			redirectUrl = JSON.parse(redirectUrl);
+			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+				//further redirect will happen in header/Notification.jd
+				if (redirectUrl.url.includes('Feedback')) {
+					history.push(HOME);
+				} else if (redirectUrl.url && redirectUrl.url.includes('Contributors')) {
+					setLocalStorageItem('LoginAs', 'user');
+					const itemArray = redirectUrl.url.split('/');
+					const goalId = itemArray[1] ? itemArray[1] : 0;
+					setLocalStorageItem('highlightGoal', goalId);
+					//removeLocalStorageItem('redirectUrl');
+					history.push(HOME);
+				}
+			} else {
+				history.push(redirectUrl.url);
+				removeLocalStorageItem('redirectUrl');
+			}
+		} else {
+			history.push(HOME);
+		}
+	};
 
 	const setYearAndQuarter = (data) => {
 		const cycleDetails = data.cycleDetails.find((item) => item.isCurrentYear);
@@ -207,6 +237,7 @@ export default function TenureNavigation(props) {
 		setLocalStorageItem('cycleId', quarterData.organisationCycleId);
 		setLocalStorageItem('cycleEndDate', quarterData.endDate);
 		setLocalStorageItem('cycleStartDate', quarterData.startDate);
+
 		if (isModulePermission(1, 'MyGoal', 'View MyGoal')) {
 			history.push(MY_GOAL);
 			props.updateRoute(MY_GOAL);
@@ -214,6 +245,7 @@ export default function TenureNavigation(props) {
 			history.push(HOME);
 			props.updateRoute(HOME);
 		}
+
 		props.handleToggle(2);
 	};
 

@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -257,7 +257,7 @@ const getUserDetails = () => {
 		const userDetails = JSON.parse(userDetail);
 		return userDetails;
 	} else {
-		localStorage.clear();
+		clearLocalStorage();
 		window.location.reload();
 	}
 };

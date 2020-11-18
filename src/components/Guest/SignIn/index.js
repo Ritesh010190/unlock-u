@@ -4,7 +4,7 @@ import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
 import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
-import { getLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
@@ -81,22 +81,43 @@ export default function Login(props) {
 			setLocalStorageItem('isAbleToDesign', false);
 
 			//==== Gainsight identify ===========//
-				window.aptrinsic('identify',
+			window.aptrinsic(
+				'identify',
 				{
-					'id': props.entity.employeeCode,             
-					'email': props.entity.emailId,
-					'signupDate': new Date(),
-					'firstName': props.entity.firstName,
-					'lastName': props.entity.lastName,
+					id: props.entity.employeeCode,
+					email: props.entity.emailId,
+					signupDate: new Date(),
+					firstName: props.entity.firstName,
+					lastName: props.entity.lastName,
 				},
 				{
 					//Account Fields
-					"id":"Compunnel QA",
-					"name":"Compunnel Technology India Pvt. Ltd.",
-					"Program": ""
-				}); 
+					id: 'Compunnel QA',
+					name: 'Compunnel Technology India Pvt. Ltd.',
+					Program: '',
+				}
+			);
 			//===================================//
-			if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
+
+			let redirectUrl = getLocalStorageItem('redirectUrl');
+			if (Boolean(redirectUrl)) {
+				setLocalStorageItem('LoginAs', 'user');
+				//=== if user is admin but redirect url is set
+				//=== then user will redirect to that url
+				redirectUrl = JSON.parse(redirectUrl);
+				if (redirectUrl.url && redirectUrl.url.includes('/')) {
+					//== if Contributors is set in the redirect url
+					if (redirectUrl.url.includes('Contributors')) {
+						const itemArray = redirectUrl.url.split('/');
+						const goalId = itemArray[1] ? itemArray[1] : 0;
+						setLocalStorageItem('highlightGoal', goalId);
+						removeLocalStorageItem('redirectUrl');
+					}
+					props.history.push('/unlock-me');
+				} else {
+					history.push(redirectUrl.url);
+				}
+			} else if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');
 				props.history.push('/organization');
 			} else {

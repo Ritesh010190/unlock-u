@@ -11,7 +11,12 @@ import People from '../containers/People';
 import Organization from '../containers/Admin/Organization';
 import Roles from '../containers/Admin/Roles';
 import Users from '../containers/Admin/Users';
-import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../services/StorageService';
+import {
+	getLocalStorageItem,
+	setLocalStorageItem,
+	removeLocalStorageItem,
+	clearLocalStorage,
+} from '../services/StorageService';
 import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
@@ -20,6 +25,7 @@ import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
+import { toLower } from 'lodash';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -44,9 +50,60 @@ export default function AppRoutes(props) {
 		}
 	};
 
+	const setRedirectDetails = (url) => {
+		//==== if user is accessing page
+		//==== user is not autorized then
+		const urlItem = url.split('/');
+		const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
+		if (urlType === 'feedback') {
+			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
+			const notificationsBy = Boolean(urlItem[3]) ? urlItem[3] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `Feedback/${type}/${id}`,
+					notificationsBy: notificationsBy,
+				})
+			);
+		} else if (urlType === 'contributor') {
+			const goalId = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `Contributors/${goalId}`,
+				})
+			);
+		} else {
+			//==== if user is accessing page and url is exist
+			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: url,
+					})
+				);
+			}
+		}
+	};
+
 	/** render route with header */
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
+		//==== if redirect url is set
+		if (props.location.search) {
+			let redirectUrl = props.location.search.split('=');
+			if (
+				Boolean(redirectUrl) &&
+				Boolean(redirectUrl[0]) &&
+				redirectUrl[0] === '?redirectUrl' &&
+				Boolean(redirectUrl[1])
+			) {
+				//clearLocalStorage();
+				//commented for now
+				//setRedirectDetails(redirectUrl[1]);
+			}
+		}
 		url = url.replace('/', '');
 		checkForAuthorization(url);
 		return (
@@ -69,15 +126,20 @@ export default function AppRoutes(props) {
 	};
 
 	const checkForAuthorization = (url) => {
-		if (getLocalStorageItem('LoginAs') === 'user') {
-			if (USER_ROUTES.findIndex((item) => item === url) === -1) {
-				localStorage.clear();
-				history.push('/');
-			}
-		} else if (getLocalStorageItem('LoginAs') === 'admin') {
-			if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
-				localStorage.clear();
-				history.push('/');
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			//=== do not check
+		} else {
+			if (getLocalStorageItem('LoginAs') === 'user') {
+				if (USER_ROUTES.findIndex((item) => item === url) === -1) {
+					clearLocalStorage();
+					history.push('/');
+				}
+			} else if (getLocalStorageItem('LoginAs') === 'admin') {
+				if (ADMIN_ROUTES.findIndex((item) => item === url) === -1) {
+					clearLocalStorage();
+					history.push('/');
+				}
 			}
 		}
 	};

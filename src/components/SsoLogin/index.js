@@ -1,6 +1,6 @@
 import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
-import { setLocalStorageItem } from '../../services/StorageService';
+import { clearLocalStorage, setLocalStorageItem } from '../../services/StorageService';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 
@@ -8,7 +8,7 @@ export default function SsoLogin(props) {
 	const { t } = useTranslation();
 	let history = useHistory();
 	useEffect(() => {
-		localStorage.clear();
+		clearLocalStorage();
 		let queryString = props.location.search.split('&appid=');
 		let appId = queryString[1] ? queryString[1] : '';
 		let qsessionId = queryString[0].split('?sessionid=');
