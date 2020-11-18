@@ -101,7 +101,7 @@ export default function AppRoutes(props) {
 			) {
 				//clearLocalStorage();
 				//commented for now
-				//setRedirectDetails(redirectUrl[1]);
+				setRedirectDetails(redirectUrl[1]);
 			}
 		}
 		url = url.replace('/', '');
