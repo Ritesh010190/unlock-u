@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -257,7 +257,7 @@ const getUserDetails = () => {
 		const userDetails = JSON.parse(userDetail);
 		return userDetails;
 	} else {
-		localStorage.clear();
+		clearLocalStorage();
 		window.location.reload();
 	}
 };
@@ -374,4 +374,14 @@ export const getCircularReplacer = () => {
 		}
 		return value;
 	};
+};
+
+export const getParameterByName = (name, url) => {
+	if (!Boolean(name)) return null;
+	name = name.replace(/[\\[\]]/g, '\\$&');
+	const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+		results = regex.exec(url);
+	if (!results) return null;
+	if (!results[2]) return '';
+	return decodeURIComponent(results[2].replace(/\+/g, ' '));
 };

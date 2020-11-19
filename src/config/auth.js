@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getLocalStorageItem } from '../services/StorageService';
+import { clearLocalStorage, getLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
 import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
 
@@ -30,7 +30,7 @@ axios.interceptors.response.use(null, (error) => {
 const showErrorDialog = (error) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
 	if (error && error.status === 401 && loginRequired) {
-		localStorage.clear();
+		clearLocalStorage();
 		window.location.reload();
 	} else if (error && error.status === 403 && loginRequired) {
 		window.location = '/forbidden';

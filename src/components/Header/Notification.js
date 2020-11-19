@@ -78,6 +78,17 @@ export default function Notification(props) {
 		};
 	}, []);
 
+	const redirectToUrl = () => {
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			redirectUrl = JSON.parse(redirectUrl);
+			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+				readNotifications('', redirectUrl);
+				removeLocalStorageItem('redirectUrl');
+			}
+		}
+	};
+
 	/** delete notification tracking */
 
 	useEffect(() => {
@@ -92,6 +103,10 @@ export default function Notification(props) {
 		if (userDetail && userDetail.employeeId) {
 			const data = `employeeId=${userDetail.employeeId}`;
 			props.fetchNotification(data);
+
+			setTimeout(() => {
+				redirectToUrl();
+			}, 1000);
 		}
 	};
 
@@ -141,7 +156,6 @@ export default function Notification(props) {
 			const unreadCount = props?.listNotificationResult?.unreadNotifications[count]?.countUnreadNotifications || 0;
 			return t('unreadMessages', { unreadCount: unreadCount });
 		}
-
 		return '';
 	};
 
@@ -154,7 +168,10 @@ export default function Notification(props) {
 
 	/** read single notification */
 	const readNotifications = async (e, item) => {
-		e.preventDefault();
+		if (Boolean(e)) {
+			e.preventDefault();
+		}
+
 		try {
 			if (item.url && item.url.includes('Feedback')) {
 				const itemArray = item.url.split('/');
@@ -200,11 +217,14 @@ export default function Notification(props) {
 					props.updateRoute(HOME);
 				}
 			}
-			props.readSingleNotification(item.id).then((resp) => {
-				if (resp) {
-					//fetch notification is done from interceptor
-				}
-			});
+
+			if (e === '') {
+				props.readSingleNotification(item.id).then((resp) => {
+					if (resp) {
+						//fetch notification is done from interceptor
+					}
+				});
+			}
 		} catch (err) {}
 	};
 

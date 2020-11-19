@@ -4,7 +4,7 @@ import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { sigInAction, updateStatus } from '../../../action/signin';
 import SignIn from '../../../components/Guest/SignIn';
-import { updateRoute, showLoader, updatePage } from '../../../action/common';
+import { updateRoute, showLoader, updatePage, getCycleDetails } from '../../../action/common';
 
 const mapStateToProps = (state) => {
 	return {
@@ -23,6 +23,7 @@ const mapDispatchToProps = (dispatch) =>
 			showLoader,
 			updatePage,
 			updateStatus,
+			getCycleDetails,
 		},
 		dispatch
 	);
