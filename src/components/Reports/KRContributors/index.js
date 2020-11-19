@@ -10,7 +10,6 @@ import {
 	ListItemSecondaryAction,
 	ListItemText,
 	Avatar,
-	Tooltip,
 } from '@material-ui/core';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
@@ -20,7 +19,6 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 import './styles.scss';
 import { useTranslation } from 'react-i18next';
-import { Styles } from '../../../config/constant';
 
 const KRContributors = (props) => {
 	const {
@@ -109,26 +107,20 @@ const KRContributors = (props) => {
 							''
 						)}
 						<Box>
-							<Tooltip title={objectiveName} arrow>
-								<Typography color='secondary' className='objective-name' variant='body2' component='span'>
-									{objectiveName.substring(0, 60) || ''}
-									{objectiveName.length > 60 ? '...' : ''}
-								</Typography>
-							</Tooltip>
+							<Typography color='secondary' className='objective-name' variant='body2'>
+								{objectiveName || ''}
+							</Typography>
 						</Box>
 						<Box>
-							<Tooltip title={keyDescription} arrow>
-								<Typography color='primary' variant='body1' component='span'>
-									{keyDescription.substring(0, 100) || ''}
-									{keyDescription.length > 100 ? '...' : ''}
-								</Typography>
-							</Tooltip>
+							<Typography color='primary' variant='body1'>
+								{keyDescription || ''}
+							</Typography>
 						</Box>
 					</Box>
 					<Box>
 						{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 
-						{contributorList && contributorList.length > 0 ? (
+						{contributorList && contributorList.length > 0 && (
 							<List className='kr-contributors-list' id='custom-scroll'>
 								{contributorList.map((item) => (
 									<ListItem key={item.id}>
@@ -161,8 +153,6 @@ const KRContributors = (props) => {
 									</ListItem>
 								))}
 							</List>
-						) : (
-							<Typography>No Contributor(s) added</Typography>
 						)}
 					</Box>
 				</Box>
