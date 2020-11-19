@@ -574,7 +574,8 @@ export const AddObjective = (props) => {
 	const onSelectedUser = async (selected) => {
 		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
-			const sourceId = goal.source && goal.source > 0 ? goal.source : 0;
+			const goalId = goal.goalObjectiveId ? goal.goalObjectiveId : 0;
+			const sourceId = goal.source && goal.source > 0 ? goal.source : goalId;
 			const apiData = `sourceType=1&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
 			const resp = await props.checkAlignStatus(apiData);
 			const { entity } = resp.data;
