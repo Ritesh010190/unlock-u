@@ -108,18 +108,22 @@ const KRContributors = (props) => {
 						) : (
 							''
 						)}
-						<Tooltip title={objectiveName} arrow>
-							<Typography color='secondary' className='objective-name' variant='body2'>
-								{objectiveName.substring(0, 60) || ''}
-								{objectiveName.length > 60 ? '...' : ''}
-							</Typography>
-						</Tooltip>
-						<Tooltip title={keyDescription} arrow>
-							<Typography color='primary' variant='body1'>
-								{keyDescription.substring(0, 100) || ''}
-								{keyDescription.length > 100 ? '...' : ''}
-							</Typography>
-						</Tooltip>
+						<Box>
+							<Tooltip title={objectiveName} arrow>
+								<Typography color='secondary' className='objective-name' variant='body2' component='span'>
+									{objectiveName.substring(0, 60) || ''}
+									{objectiveName.length > 60 ? '...' : ''}
+								</Typography>
+							</Tooltip>
+						</Box>
+						<Box>
+							<Tooltip title={keyDescription} arrow>
+								<Typography color='primary' variant='body1' component='span'>
+									{keyDescription.substring(0, 100) || ''}
+									{keyDescription.length > 100 ? '...' : ''}
+								</Typography>
+							</Tooltip>
+						</Box>
 					</Box>
 					<Box>
 						{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
