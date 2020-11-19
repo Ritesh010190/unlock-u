@@ -96,19 +96,23 @@ export default function AppRoutes(props) {
 			const windowUrl = window.location.href;
 			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
 			const empId = getParameterByName('empId', windowUrl);
-			if (Boolean(empId) && Boolean(userDetail) && userDetail.empId === empId) {
-				if (
-					Boolean(redirectUrl) &&
-					Boolean(redirectUrl[0]) &&
-					redirectUrl[0] === '?redirectUrl' &&
-					Boolean(redirectUrl[1])
-				) {
-					//clearLocalStorage();
-					//commented for now
-					setRedirectDetails(redirectUrl[1]);
-				} else {
-					clearLocalStorage();
-				}
+			if (
+				Boolean(redirectUrl) &&
+				Boolean(empId) &&
+				Boolean(userDetail) &&
+				parseInt(userDetail.employeeId) === parseInt(empId)
+			) {
+				setRedirectDetails(redirectUrl);
+			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
+				setRedirectDetails(redirectUrl);
+			} else if (
+				Boolean(redirectUrl) &&
+				Boolean(userDetail) &&
+				Boolean(empId) &&
+				parseInt(userDetail.employeeId) !== parseInt(empId)
+			) {
+				clearLocalStorage();
+				setRedirectDetails(redirectUrl);
 			} else {
 				clearLocalStorage();
 			}
