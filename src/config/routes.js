@@ -26,6 +26,7 @@ import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
+import { getParameterByName } from './utils';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -92,16 +93,28 @@ export default function AppRoutes(props) {
 		let url = props.location.pathname;
 		//==== if redirect url is set
 		if (props.location.search) {
-			let redirectUrl = props.location.search.split('=');
+			const windowUrl = window.location.href;
+			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
+			const empId = getParameterByName('empId', windowUrl);
 			if (
 				Boolean(redirectUrl) &&
-				Boolean(redirectUrl[0]) &&
-				redirectUrl[0] === '?redirectUrl' &&
-				Boolean(redirectUrl[1])
+				Boolean(empId) &&
+				Boolean(userDetail) &&
+				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				//clearLocalStorage();
-				//commented for now
-				setRedirectDetails(redirectUrl[1]);
+				setRedirectDetails(redirectUrl);
+			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
+				setRedirectDetails(redirectUrl);
+			} else if (
+				Boolean(redirectUrl) &&
+				Boolean(userDetail) &&
+				Boolean(empId) &&
+				parseInt(userDetail.employeeId) !== parseInt(empId)
+			) {
+				clearLocalStorage();
+				setRedirectDetails(redirectUrl);
+			} else {
+				clearLocalStorage();
 			}
 		}
 		url = url.replace('/', '');
