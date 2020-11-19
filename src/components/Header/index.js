@@ -29,7 +29,7 @@ export default function Header(props) {
 	const { t } = useTranslation();
 
 	if (!userDetail) {
-		//==== if clearing storage then 
+		//==== if clearing storage then
 		//==== save redirect Url before clearing storage
 		let redirectUrl = getLocalStorageItem('redirectUrl');
 		clearLocalStorage();
