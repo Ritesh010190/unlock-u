@@ -87,21 +87,38 @@ export default function AppRoutes(props) {
 		}
 	};
 
+	function getParameterByName(name, url) {
+		name = name.replace(/[\[\]]/g, '\\$&');
+		var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+			results = regex.exec(url);
+		if (!results) return null;
+		if (!results[2]) return '';
+		return decodeURIComponent(results[2].replace(/\+/g, ' '));
+	}
+
 	/** render route with header */
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
 		//==== if redirect url is set
 		if (props.location.search) {
-			let redirectUrl = props.location.search.split('=');
-			if (
-				Boolean(redirectUrl) &&
-				Boolean(redirectUrl[0]) &&
-				redirectUrl[0] === '?redirectUrl' &&
-				Boolean(redirectUrl[1])
-			) {
-				//clearLocalStorage();
-				//commented for now
-				setRedirectDetails(redirectUrl[1]);
+			const url = window.location.href;
+			let redirectUrl = getParameterByName('redirectUrl', url);
+			let empId = getParameterByName('empId', url);
+			if (Boolean(empId) && userDetail && userDetail.empId === empId) {
+				if (
+					Boolean(redirectUrl) &&
+					Boolean(redirectUrl[0]) &&
+					redirectUrl[0] === '?redirectUrl' &&
+					Boolean(redirectUrl[1])
+				) {
+					//clearLocalStorage();
+					//commented for now
+					setRedirectDetails(redirectUrl[1]);
+				} else {
+					clearLocalStorage();
+				}
+			} else {
+				clearLocalStorage();
 			}
 		}
 		url = url.replace('/', '');
