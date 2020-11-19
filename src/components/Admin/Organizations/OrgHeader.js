@@ -44,7 +44,7 @@ export default function OrgHeader(props) {
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
-							<Typography variant='h2'>{t('organizationLabel')}</Typography>
+							<Typography variant='h2'>{t('organizationLabels')}</Typography>
 						</div>
 					</Fragment>
 				</div>
