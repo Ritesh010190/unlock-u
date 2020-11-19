@@ -155,7 +155,7 @@ export default function TenureNavigation(props) {
 					const goalId = itemArray[1] ? itemArray[1] : 0;
 					setLocalStorageItem('highlightGoal', goalId);
 					//removeLocalStorageItem('redirectUrl');
-					//history.push(HOME);
+					history.push(HOME);
 				}
 			} else {
 				history.push(redirectUrl.url);
