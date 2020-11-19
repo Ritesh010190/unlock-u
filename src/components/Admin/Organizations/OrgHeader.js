@@ -71,14 +71,14 @@ export default function OrgHeader(props) {
 					>
 						<AddIconSvg />
 					</Button>
-					<div className='fit-screen-action'>
-						<Tooltip title={'Zoom to Fit'} arrow>
-							<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.75, 500)}>
-								<FitToScreenIcon />
-							</Button>
-						</Tooltip>
-					</div>
 				</div>
+			</div>
+			<div className='fit-screen-action'>
+				<Tooltip title={'Zoom to Fit'} arrow>
+					<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.75, 500)}>
+						<FitToScreenIcon />
+					</Button>
+				</Tooltip>
 			</div>
 		</div>
 	);
