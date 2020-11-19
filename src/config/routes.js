@@ -51,7 +51,7 @@ export default function AppRoutes(props) {
 		}
 	};
 
-	const setRedirectDetails = (url) => {
+	const setRedirectDetails = (url, empId) => {
 		//==== if user is accessing page
 		//==== user is not autorized then
 		const urlItem = url.split('/');
@@ -67,6 +67,7 @@ export default function AppRoutes(props) {
 					notificationsBy: notificationsBy,
 				})
 			);
+			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'contributor') {
 			const goalId = Boolean(urlItem[1]) ? urlItem[1] : 0;
 			setLocalStorageItem(
@@ -75,6 +76,7 @@ export default function AppRoutes(props) {
 					url: `Contributors/${goalId}`,
 				})
 			);
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -84,6 +86,7 @@ export default function AppRoutes(props) {
 						url: url,
 					})
 				);
+				setLocalStorageItem('empId', empId);
 			}
 		}
 	};
@@ -96,15 +99,16 @@ export default function AppRoutes(props) {
 			const windowUrl = window.location.href;
 			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
 			const empId = getParameterByName('empId', windowUrl);
+
 			if (
 				Boolean(redirectUrl) &&
 				Boolean(empId) &&
 				Boolean(userDetail) &&
 				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				setRedirectDetails(redirectUrl);
+				setRedirectDetails(redirectUrl, empId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
-				setRedirectDetails(redirectUrl);
+				setRedirectDetails(redirectUrl, empId);
 			} else if (
 				Boolean(redirectUrl) &&
 				Boolean(userDetail) &&
@@ -112,7 +116,8 @@ export default function AppRoutes(props) {
 				parseInt(userDetail.employeeId) !== parseInt(empId)
 			) {
 				clearLocalStorage();
-				setRedirectDetails(redirectUrl);
+
+				setRedirectDetails(redirectUrl, empId);
 			} else {
 				clearLocalStorage();
 			}
