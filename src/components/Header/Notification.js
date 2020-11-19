@@ -171,7 +171,7 @@ export default function Notification(props) {
 		if (Boolean(e)) {
 			e.preventDefault();
 		}
-		
+
 		try {
 			if (item.url && item.url.includes('Feedback')) {
 				const itemArray = item.url.split('/');
