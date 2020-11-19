@@ -26,6 +26,7 @@ import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
+import { getParameterByName } from './utils';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -87,24 +88,15 @@ export default function AppRoutes(props) {
 		}
 	};
 
-	function getParameterByName(name, url) {
-		name = name.replace(/[\[\]]/g, '\\$&');
-		var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
-			results = regex.exec(url);
-		if (!results) return null;
-		if (!results[2]) return '';
-		return decodeURIComponent(results[2].replace(/\+/g, ' '));
-	}
-
 	/** render route with header */
 	const RenderRoute = (props) => {
 		let url = props.location.pathname;
 		//==== if redirect url is set
 		if (props.location.search) {
-			const url = window.location.href;
-			let redirectUrl = getParameterByName('redirectUrl', url);
-			let empId = getParameterByName('empId', url);
-			if (Boolean(empId) && userDetail && userDetail.empId === empId) {
+			const windowUrl = window.location.href;
+			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
+			const empId = getParameterByName('empId', windowUrl);
+			if (Boolean(empId) && Boolean(userDetail) && userDetail.empId === empId) {
 				if (
 					Boolean(redirectUrl) &&
 					Boolean(redirectUrl[0]) &&
