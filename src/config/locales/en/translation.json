@@ -61,6 +61,7 @@
 	"roleDescPlaceholder": "Type your description here...",
 	"parentOrganizationLabel": "Parent Organisation",
 	"organizationLabel": "Organization",
+	"organizationLabels": "Organizations",
 	"organizationRequired": "Please select organization",
 	"reportingToLabel": "Reporting To",
 	"reportingToRequired": "Please select reporting",
