@@ -7,7 +7,7 @@ export const ORGANIZATIONS = '/organization';
 export const ROLES = 'roles';
 export const USERS = 'users';
 export const SECRET_LOGIN = '/secretlogin';
-export const LOGIN_INITIATOR_URL = SECRET_LOGIN;
+export const LOGIN_INITIATOR_URL = 'https://passportqa.compunnel.com';
 // process.env.NODE_ENV === 'development' ? `${SECRET_LOGIN}` : 'https://passport.compunnel.com';
 export const INSIGHT = '/insight';
 export const ADMIN_ROUTES = ['organization', 'roles', 'users', 'forbidden'];
