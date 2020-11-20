@@ -50,6 +50,13 @@ export default function SsoLogin(props) {
 				});
 				//===================================//
 				let redirectUrl = getLocalStorageItem('redirectUrl');
+				let empId = getLocalStorageItem('empId');
+
+				if (empId && parseInt(empId) !== resp.data.entity.employeeId) {
+					removeLocalStorageItem('redirectUrl');
+					removeLocalStorageItem('empId');
+				}
+
 				if (Boolean(redirectUrl)) {
 					setLocalStorageItem('LoginAs', 'user');
 					//=== if user is admin but redirect url is set
@@ -67,6 +74,7 @@ export default function SsoLogin(props) {
 					} else {
 						history.push(redirectUrl.url);
 					}
+					removeLocalStorageItem('empId');
 				} else if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
 					setLocalStorageItem('LoginAs', 'admin');
 					props.history.push('/organization');
@@ -74,7 +82,7 @@ export default function SsoLogin(props) {
 					setLocalStorageItem('LoginAs', 'user');
 					props.history.push('/unlock-me');
 				}
-				window.location.reload();
+				//window.location.reload();
 			} else {
 				window.location = LOGIN_INITIATOR_URL;
 			}

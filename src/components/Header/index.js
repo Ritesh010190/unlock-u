@@ -32,9 +32,13 @@ export default function Header(props) {
 		//==== if clearing storage then
 		//==== save redirect Url before clearing storage
 		let redirectUrl = getLocalStorageItem('redirectUrl');
+		let empId = getLocalStorageItem('empId');
 		clearLocalStorage();
 		if (redirectUrl) {
 			setLocalStorageItem('redirectUrl', redirectUrl);
+		}
+		if (empId) {
+			setLocalStorageItem('empId', empId);
 		}
 		window.location = LOGIN_INITIATOR_URL;
 	}
