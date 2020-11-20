@@ -98,7 +98,12 @@ export default function Login(props) {
 				}
 			);
 			//===================================//
+			let empId = getLocalStorageItem('empId');
 
+			if (empId && parseInt(empId) !== props.entity.employeeId) {
+				removeLocalStorageItem('redirectUrl');
+				removeLocalStorageItem('empId');
+			}
 			let redirectUrl = getLocalStorageItem('redirectUrl');
 			if (Boolean(redirectUrl)) {
 				setLocalStorageItem('LoginAs', 'user');
@@ -117,6 +122,7 @@ export default function Login(props) {
 				} else {
 					history.push(redirectUrl.url);
 				}
+				removeLocalStorageItem('empId');
 			} else if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');
 				props.history.push('/organization');
@@ -124,7 +130,7 @@ export default function Login(props) {
 				setLocalStorageItem('LoginAs', 'user');
 				props.history.push('/unlock-me');
 			}
-			window.location.reload();
+			//window.location.reload();
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);

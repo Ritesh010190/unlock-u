@@ -26,6 +26,7 @@ import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
+import { getParameterByName } from './utils';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -50,7 +51,7 @@ export default function AppRoutes(props) {
 		}
 	};
 
-	const setRedirectDetails = (url) => {
+	const setRedirectDetails = (url, empId) => {
 		//==== if user is accessing page
 		//==== user is not autorized then
 		const urlItem = url.split('/');
@@ -66,6 +67,7 @@ export default function AppRoutes(props) {
 					notificationsBy: notificationsBy,
 				})
 			);
+			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'contributor') {
 			const goalId = Boolean(urlItem[1]) ? urlItem[1] : 0;
 			setLocalStorageItem(
@@ -74,6 +76,7 @@ export default function AppRoutes(props) {
 					url: `Contributors/${goalId}`,
 				})
 			);
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -83,6 +86,7 @@ export default function AppRoutes(props) {
 						url: url,
 					})
 				);
+				setLocalStorageItem('empId', empId);
 			}
 		}
 	};
@@ -92,16 +96,30 @@ export default function AppRoutes(props) {
 		let url = props.location.pathname;
 		//==== if redirect url is set
 		if (props.location.search) {
-			let redirectUrl = props.location.search.split('=');
+			const windowUrl = window.location.href;
+			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
+			const empId = getParameterByName('empId', windowUrl);
+
 			if (
 				Boolean(redirectUrl) &&
-				Boolean(redirectUrl[0]) &&
-				redirectUrl[0] === '?redirectUrl' &&
-				Boolean(redirectUrl[1])
+				Boolean(empId) &&
+				Boolean(userDetail) &&
+				parseInt(userDetail.employeeId) === parseInt(empId)
 			) {
-				//clearLocalStorage();
-				//commented for now
-				//setRedirectDetails(redirectUrl[1]);
+				setRedirectDetails(redirectUrl, empId);
+			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
+				setRedirectDetails(redirectUrl, empId);
+			} else if (
+				Boolean(redirectUrl) &&
+				Boolean(userDetail) &&
+				Boolean(empId) &&
+				parseInt(userDetail.employeeId) !== parseInt(empId)
+			) {
+				clearLocalStorage();
+
+				setRedirectDetails(redirectUrl, empId);
+			} else {
+				clearLocalStorage();
 			}
 		}
 		url = url.replace('/', '');

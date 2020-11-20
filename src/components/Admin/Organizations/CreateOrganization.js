@@ -19,7 +19,7 @@ import {
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import {CalenderIcon} from '../../../config/svg/CommonSvg';
+import { CalenderIcon } from '../../../config/svg/CommonSvg';
 import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
@@ -31,8 +31,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, 
-		updateOrganization, open} = props;
+	const { createType, currentItem, closeSlider, header, getOrganization, uploadLogo, updateOrganization, open } = props;
 	const { t } = useTranslation();
 	const defaultValue = {
 		organisationName: '',
@@ -342,7 +341,7 @@ export default function CreateOrganization(props) {
 													''
 												)}
 											</div>
-												<Typography variant='body2'>Note: {t('orgFileTypeMsg')}</Typography>
+											<Typography variant='body2'>Note: {t('orgFileTypeMsg')}</Typography>
 											{formError.fileSize && (
 												<Typography color='error' variant='body2' style={{ color: 'red' }}>
 													{t('fileSize1MB')}
@@ -365,7 +364,7 @@ export default function CreateOrganization(props) {
 												format='MMMM d, yyyy'
 												id='start-date'
 												label={t('startDateLabel')}
-												keyboardIcon={<CalenderIcon/>}
+												keyboardIcon={<CalenderIcon />}
 												KeyboardButtonProps={{
 													'aria-label': 'change date',
 												}}
@@ -435,7 +434,7 @@ export default function CreateOrganization(props) {
 											}
 											label={t('privateLabel')}
 										/>
-										<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
+										<Typography variant='body2'>{t('privateGoalLabel')}</Typography>
 									</FormControl>
 									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (

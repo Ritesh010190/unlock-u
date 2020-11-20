@@ -148,6 +148,8 @@ const MyNode = ({
 										)}
 
 										{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+											alignResult &&
+											!alignResult.isLocked &&
 											!nodeData.isPrivate &&
 											!currentUserObjective &&
 											(type === 'okr' ? (
@@ -164,7 +166,9 @@ const MyNode = ({
 													</Icon>
 												</Fragment>
 											) : (
-												Boolean(!okr.isPrivate) && (
+												Boolean(!okr.isPrivate) &&
+												alignResult &&
+												!alignResult.isLocked && (
 													<Fragment>
 														<Icon
 															size='small'
