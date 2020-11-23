@@ -190,7 +190,7 @@ export const ImageEditor = (props) => {
 						/>
 					</Box>
 				</Box>
-				<Box display='flex' alignItems='center' justifyContent='space-between'>
+				<Box display='flex' alignItems='center' justifyContent='space-between' className='image-setting'>
 					<Box width={'100%'} p={2}>
 						<Typography>Zoom</Typography>
 						<Slider
