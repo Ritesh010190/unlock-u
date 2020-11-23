@@ -127,7 +127,7 @@ export default function MyGoal(props) {
 				if (getLocalStorageItem('highlightGoal')) {
 					const highlightGoalId = parseInt(getLocalStorageItem('highlightGoal'));
 					setHighlightGoalId(highlightGoalId);
-					
+
 					setTimeout(() => {
 						var element = document.getElementById('myGoal' + highlightGoalId);
 						if (element) {
@@ -137,6 +137,7 @@ export default function MyGoal(props) {
 					setTimeout(() => {
 						setHighlightGoalId(0);
 						removeLocalStorageItem('highlightGoal');
+						removeLocalStorageItem('goalType');
 					}, 7000);
 				}
 
@@ -552,6 +553,18 @@ export default function MyGoal(props) {
 		}
 	};
 
+	const highlightKeyResult = (item) => {
+		if (
+			getLocalStorageItem('goalType') &&
+			getLocalStorageItem('goalType') === '2' &&
+			item.goalKeyId === highlightGoalId
+		) {
+			return 'newly-highlighted';
+		} else {
+			return '';
+		}
+	};
+
 	return (
 		<Fragment>
 			{currentUser && (
@@ -788,11 +801,14 @@ export default function MyGoal(props) {
 												</div>
 											</ListItem>
 										</List>
-										<Collapse className='okr-keys-listing' in={okr.expand}>
+										<Collapse
+											className='okr-keys-listing'
+											in={okr.expand || (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2')}
+										>
 											{okr.myGoalsDetails.map((item) => (
 												<List key={`krDesc${item.goalKeyId}`}>
 													<GoalKeys item={item} {...props} />
-													<ListItem className='okr-col2'>
+													<ListItem className={`okr-col2 ${highlightKeyResult(item)}`}>
 														<div className='contributors'>
 															<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
 															{!props.listOkrResult.isLocked &&
