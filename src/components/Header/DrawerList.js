@@ -32,7 +32,7 @@ import Logo from '../../images/okr-logo.svg'
   
 	return (
 	  <Dialog onClose={handleClose} aria-labelledby="simple-dialog-title" open={open} className="about-main-wrapper">
-		  <div className="close-icon-right">
+		  <div className="close-icon-right" onClose={handleClose}>
 				<CloseIcon />
 			</div>
 		<div className="about-us-wrapper">
