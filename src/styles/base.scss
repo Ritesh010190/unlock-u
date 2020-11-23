@@ -18,6 +18,7 @@ $color6: #ff9e9e;
 $color7: #d049ff;
 $color8: #d0d5dc;
 $color9: #626262;
+$color9Light1: rgba(98, 98, 98, 0.8);
 $backgroundColor1: #ffffff;
 $backgroundColor2: #eef5ff;
 $backgroundColor3: #e1f1fe;
@@ -66,26 +67,40 @@ $textSize3: 16px;
 
 input {
 	font-family: $fontFamily;
+	&.MuiInputBase-input.Mui-disabled {
+		color: $color9Light1;
+		opacity: 1;
+	}
 }
 
+input.MuiInputBase-input::-webkit-input-placeholder,
 input::-webkit-input-placeholder {
-	color: $color2;
+	color: $color9Light1;
+	opacity: 1;
 }
 
-::-moz-placeholder {
-	color: $color2;
+input.MuiInputBase-input::-moz-placeholder,
+input::-moz-placeholder {
+	color: $color9Light1;
+	opacity: 1;
 }
 
-:-ms-input-placeholder {
-	color: $color2;
+input.MuiInputBase-input:-ms-input-placeholder,
+input:-ms-input-placeholder {
+	color: $color9Light1;
+	opacity: 1;
 }
 
-::-webkit-input-placeholder {
-	color: $color2;
+input.MuiInputBase-input::-webkit-input-placeholder,
+input::-webkit-input-placeholder {
+	color: $color9Light1;
+	opacity: 1;
 }
 
-::placeholder {
-	color: $color2;
+input.MuiInputBase-input::placeholder,
+input::placeholder {
+	color: $color9Light1;
+	opacity: 1;
 }
 
 .MuiBadge-badge {

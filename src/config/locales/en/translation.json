@@ -389,7 +389,9 @@
 	 "percentScore":"% Score",
    "enterObjective":"Please enter Goal",
    "empID":"Emp ID",
-   "privateGoalLabel":"Please select this only if you want to enable, \"Private Goals\" feature."
-  
+   "privateGoalLabel":"Please select this only if you want to enable, \"Private Goals\" feature.",
+   "skypePlaceholder":"Paste Skype user id.",
+   "linkdenPlaceholder":"Paste your profile URL",
+   "twitterPlaceholder":"Paste Twitter handler"
   }
   
