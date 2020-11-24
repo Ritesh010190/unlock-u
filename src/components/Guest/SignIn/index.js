@@ -157,7 +157,7 @@ export default function Login(props) {
 	return (
 		<section className='sign-in-area'>
 			<div className='login-screen'>
-				<div className='inner'>
+				<div className='inner' data-aos='fade-in'>
 					<div className='img-inner-wrapper'>
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
@@ -185,7 +185,12 @@ export default function Login(props) {
 									<FormHelperText>{`Email is not valid`}</FormHelperText>
 								)}
 							</FormControl>
-							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox' error={isFormSubmit && !formData.password}>
+							<FormControl
+								variant='outlined'
+								style={{ width: '100%' }}
+								className='pass-txtbox'
+								error={isFormSubmit && !formData.password}
+							>
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
