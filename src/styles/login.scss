@@ -11,9 +11,11 @@
     .inner {
         flex: 0 0 50%;
 
-        &.login-screen {
+        &.login-form-area {
             background: $backgroundColor1;
-            padding: 5.3em 7.5em 1.563em;
+            padding: 1.5em 7.5em;
+            @include flex;
+            align-items: center;
 
 
             .login-inner-wrapper {
@@ -346,11 +348,6 @@
 
 @media screen and (min-width: 1600px){
     .login-screen {
-        .left-login-panel {
-            @include flex;
-            align-items: center;
-        }
-
         .img-inner-wrapper {
             img {
                 width: 30em;

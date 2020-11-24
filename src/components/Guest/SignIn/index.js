@@ -158,12 +158,12 @@ export default function Login(props) {
 	return (
 		<section className='sign-in-area'>
 			<div className='login-screen'>
-				<div className='inner' data-aos='fade-in'>
+				<div className='inner'>
 					<div className='img-inner-wrapper'>
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>
-				<div className='inner login-screen left-login-panel'>
+				<div className='inner login-screen login-form-area'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>{t('welcome')}</Typography>
