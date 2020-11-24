@@ -149,6 +149,7 @@ export default function TenureNavigation(props) {
 			if (redirectUrl.url && redirectUrl.url.includes('/')) {
 				//further redirect will happen in header/Notification.jd
 				if (redirectUrl.url.includes('Feedback')) {
+					setLocalStorageItem('LoginAs', 'user');
 					history.push(HOME);
 				} else if (redirectUrl.url && redirectUrl.url.includes('Contributors')) {
 					setLocalStorageItem('LoginAs', 'user');
