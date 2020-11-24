@@ -429,6 +429,14 @@ export default function MyGoal(props) {
 		type: [],
 	});
 	const [clearDashboardFilter, setClearDashboardFilter] = useState(false);
+	const [isClicked, setIsClicked] = React.useState(0);
+	const [filterCleared, setFilterCleared] = React.useState(false);
+	const clearFilter = () => {
+		setFilterCleared(true);
+		if (!clearDashboardFilter) {
+			filterMyGoalsHandler({});
+		}
+	};
 	const filterList = (event, type, obj) => {
 		setClearDashboardFilter(true);
 		event.stopPropagation();
@@ -680,6 +688,10 @@ export default function MyGoal(props) {
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
 								updateCheckedOption={updateCheckedOption}
+								onSliceClick={(item) => {
+									setIsClicked(item.id);
+								}}
+								filterCleared={filterCleared}
 							/>
 							<MainHeaderView
 								{...props}
@@ -691,6 +703,8 @@ export default function MyGoal(props) {
 								filterCondition={filterCondition}
 								expandAllObjective={expandAllObjective}
 								expandAll={expandAll}
+								clearFilter={clearFilter}
+								isClicked={isClicked}
 							/>
 							<div className='okr-listing-top'>
 								<div className='okr-listing-head'>
