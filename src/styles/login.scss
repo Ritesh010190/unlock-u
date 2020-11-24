@@ -135,7 +135,7 @@
                     justify-content: flex-end;
                     font-size: 12px;
                     line-height: 1.125em;
-                    margin-top: 0.8em;
+                    margin-top: 1.2em;
                     @include flex;
                     a {
                         color: $color1;
@@ -308,13 +308,10 @@
 
 
 .remember-me {
-    margin-top: 0.4em;
+    margin-top: 0em;
     span {
         font-size: $textSize2 !important;
         color: $color9 !important;
-    }
-    .forget-pass {
-        margin-top: 0;
     }
 }
 
