@@ -10,6 +10,7 @@ import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
 import './style.scss';
+import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 
 export default function Login(props) {
 	const { t } = props;
@@ -30,10 +31,10 @@ export default function Login(props) {
 	if (userDetail) {
 		if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
 			setLocalStorageItem('LoginAs', 'admin');
-			props.history.push('/organization');
+			props.history.push(ORGANIZATIONS);
 		} else {
 			setLocalStorageItem('LoginAs', 'user');
-			props.history.push('/unlock-me');
+			props.history.push(HOME);
 		}
 	}
 
@@ -109,17 +110,17 @@ export default function Login(props) {
 						setLocalStorageItem('highlightGoal', goalId);
 						removeLocalStorageItem('redirectUrl');
 					}
-					props.history.push('/unlock-me');
+					props.history.push(HOME);
 				} else {
 					history.push(redirectUrl.url);
 				}
 				removeLocalStorageItem('empId');
 			} else if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');
-				props.history.push('/organization');
+				props.history.push(ORGANIZATIONS);
 			} else {
 				setLocalStorageItem('LoginAs', 'user');
-				props.history.push('/unlock-me');
+				props.history.push(HOME);
 			}
 			//window.location.reload();
 		} else if (props.signInStatus === 400) {
