@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
+import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText, FormControlLabel, Checkbox } from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
 import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
@@ -9,6 +9,7 @@ import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
+
 import './style.scss';
 
 export default function Login(props) {
@@ -161,13 +162,13 @@ export default function Login(props) {
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>
-				<div className='inner login-screen'>
+				<div className='inner login-screen left-login-panel'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>{t('welcome')}</Typography>
 						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl>
+							<FormControl error={isFormSubmit && !formData.userName}>
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
@@ -184,7 +185,7 @@ export default function Login(props) {
 									<FormHelperText>{`Email is not valid`}</FormHelperText>
 								)}
 							</FormControl>
-							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
+							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox' error={isFormSubmit && !formData.password}>
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
@@ -207,8 +208,17 @@ export default function Login(props) {
 									<FormHelperText>{t('passwordInvalid')}</FormHelperText>
 								)}
 							</FormControl>
-							<div className='forget-pass'>
-								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>{t('forgotPassword')}</Link>
+							<div className='login-inner-info'>
+								<FormControlLabel
+									value='end'
+									control={<Checkbox color='primary' />}
+									label='Remember Me?'
+									labelPlacement='end'
+									className='remember-me'
+								/>
+								<div className='forget-pass'>
+									<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
+								</div>
 							</div>
 							<Button type='submit' className='btn1 login-btn'>
 								{t('logIn')}
