@@ -1,12 +1,7 @@
 import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
-import {
-	clearLocalStorage,
-	setLocalStorageItem,
-	getLocalStorageItem,
-	removeLocalStorageItem,
-} from '../../services/StorageService';
-import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 
 export default function SsoLogin(props) {
@@ -70,17 +65,17 @@ export default function SsoLogin(props) {
 							setLocalStorageItem('highlightGoal', goalId);
 							removeLocalStorageItem('redirectUrl');
 						}
-						props.history.push('/unlock-me');
+						props.history.push(HOME);
 					} else {
 						history.push(redirectUrl.url);
 					}
 					removeLocalStorageItem('empId');
 				} else if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
 					setLocalStorageItem('LoginAs', 'admin');
-					props.history.push('/organization');
+					props.history.push(ORGANIZATIONS);
 				} else {
 					setLocalStorageItem('LoginAs', 'user');
-					props.history.push('/unlock-me');
+					props.history.push(HOME);
 				}
 				//window.location.reload();
 			} else {

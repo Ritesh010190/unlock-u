@@ -18,6 +18,7 @@ import {
 	getCycleDetails,
 	getOrganizationObjective,
 	updatePrevRoute,
+	getUserById,
 } from '../../action/common';
 import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
@@ -120,6 +121,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchStatusReport,
 			fetchQuarterReport,
 			getGoalsDetails,
+			getUserById,
 		},
 		dispatch
 	);

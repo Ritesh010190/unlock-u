@@ -196,6 +196,27 @@
 							}
 						}
 					}
+					&.newly-highlighted {
+						li {
+							&.okr-col1 {
+								&::before {
+									background: $color1;
+									animation: 3s linear 1s infinite normal none running ripple;
+								}
+								&::after {
+									content: '';
+									position: absolute;
+									left: 4.675em;
+									top: 0.65em;
+									width: 0.75em;
+									height: 0.75em;
+									@include border-radius(1em);
+									background: $color1;
+									animation: 3s linear 2s infinite normal none running ripple;
+								}
+							}
+						}
+					}
 				}
 				.add-kr-btn {
 					padding-left: 4em;
