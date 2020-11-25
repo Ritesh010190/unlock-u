@@ -30,7 +30,7 @@
   .fit-screen-action {
     @include flex;
     justify-content: flex-end;
-    margin: 0 3% 0 0.75em;
+    margin: 0 0 0 0.75em;
 
     button {
       min-width: auto;
@@ -50,7 +50,7 @@
   }
 
   .alignment-top-text {
-    padding: 0 3%;
+    padding: 0 0 0 85px;
     text-align: center;
   }
 
