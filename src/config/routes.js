@@ -27,6 +27,7 @@ import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
+import Organizations from '../components/Admin/Organizations';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -90,6 +91,15 @@ export default function AppRoutes(props) {
 				})
 			);
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'organization') {
+			const parentId = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			const orgId = Boolean(urlItem[2]) ? urlItem[2] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `Organization/${parentId}/${orgId}`,
+				})
+			);
 		} else if (urlType === 'comments') {
 			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
 			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
