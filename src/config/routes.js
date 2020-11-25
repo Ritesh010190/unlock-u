@@ -17,7 +17,7 @@ import {
 	removeLocalStorageItem,
 	clearLocalStorage,
 } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, USER_VIEW } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -60,13 +60,26 @@ export default function AppRoutes(props) {
 			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
 			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
 			const notificationsBy = Boolean(urlItem[3]) ? urlItem[3] : 0;
-			setLocalStorageItem(
-				'redirectUrl',
-				JSON.stringify({
-					url: `Feedback/${type}/${id}`,
-					notificationsBy: notificationsBy,
-				})
-			);
+			if (type && type === '3') {
+				const employeeId = Boolean(urlItem[4]) ? urlItem[4] : 0;
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: USER_VIEW,
+						objectiveId: id,
+						goalType: notificationsBy,
+						employeeId: employeeId,
+					})
+				);
+			} else {
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: `Feedback/${type}/${id}`,
+						notificationsBy: notificationsBy,
+					})
+				);
+			}
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'contributor') {
 			const goalId = Boolean(urlItem[1]) ? urlItem[1] : 0;
@@ -74,6 +87,17 @@ export default function AppRoutes(props) {
 				'redirectUrl',
 				JSON.stringify({
 					url: `Contributors/${goalId}`,
+				})
+			);
+			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'comments') {
+			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
+			const feedbackDetailId = Boolean(urlItem[3]) ? urlItem[3] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `Comments/${type}/${id}/${feedbackDetailId}`,
 				})
 			);
 			setLocalStorageItem('empId', empId);
