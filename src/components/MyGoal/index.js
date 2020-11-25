@@ -134,11 +134,20 @@ export default function MyGoal(props) {
 							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 						}
 					}, 2000);
-					setTimeout(() => {
-						//setHighlightGoalId(0);
-						//removeLocalStorageItem('highlightGoal');
-						//removeLocalStorageItem('goalType');
-					}, 7000);
+
+					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
+						setTimeout(() => {
+							setHighlightGoalId(0);
+							removeLocalStorageItem('highlightGoal');
+							removeLocalStorageItem('goalType');
+						}, 20000);
+					} else {
+						setTimeout(() => {
+							setHighlightGoalId(0);
+							removeLocalStorageItem('highlightGoal');
+							removeLocalStorageItem('goalType');
+						}, 7000);
+					}
 				}
 
 				if (getLocalStorageItem('maxGoalObjectiveId')) {
