@@ -151,7 +151,10 @@ export default function TenureNavigation(props) {
 				if (redirectUrl.url.includes('Feedback')) {
 					setLocalStorageItem('LoginAs', 'user');
 					history.push(HOME);
-				} else if (redirectUrl.url && redirectUrl.url.includes('Contributors')) {
+				} else if (redirectUrl.url.includes('Comments')) {
+					setLocalStorageItem('LoginAs', 'user');
+					history.push(HOME);
+				} else if (redirectUrl.url.includes('Contributors')) {
 					setLocalStorageItem('LoginAs', 'user');
 					const itemArray = redirectUrl.url.split('/');
 					const goalId = itemArray[1] ? itemArray[1] : 0;

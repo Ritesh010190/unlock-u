@@ -90,6 +90,17 @@ export default function AppRoutes(props) {
 				})
 			);
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'comments') {
+			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
+			const feedbackDetailId = Boolean(urlItem[3]) ? urlItem[3] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `Comments/${type}/${id}/${feedbackDetailId}`,
+				})
+			);
+			setLocalStorageItem('empId', empId);
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
