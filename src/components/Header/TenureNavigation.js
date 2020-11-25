@@ -156,7 +156,7 @@ export default function TenureNavigation(props) {
 					const itemArray = redirectUrl.url.split('/');
 					const goalId = itemArray[1] ? itemArray[1] : 0;
 					setLocalStorageItem('highlightGoal', goalId);
-					//removeLocalStorageItem('redirectUrl');
+					removeLocalStorageItem('redirectUrl');
 					history.push(HOME);
 				}
 			} else if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
