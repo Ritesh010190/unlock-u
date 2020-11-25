@@ -64,6 +64,23 @@ $textSize3: 16px;
 	-o-transition: all ease-in-out 0.25s;
 }
 
+@-webkit-keyframes ripple {
+	0% {
+		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
+	}
+	100% {
+		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
+	}
+}
+@keyframes ripple {
+	0% {
+		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
+	}
+	100% {
+		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
+	}
+}
+
 input {
 	font-family: $fontFamily;
 }
