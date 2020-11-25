@@ -272,7 +272,7 @@ export default function AskFeedback(props) {
 							? objective.feedbackProvideDetails.map((feedback) => (
 									<div className='feedback-comments-area view-feedback-area'>
 										<div className='feedback-comments'>
-											<div className='comments-zoom-out animate animate-fadeOut'>
+											<div className='comments-zoom-out'>
 												<Box display='flex' justifyContent='space-between'>
 													<Typography variant='body2'>
 														Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
@@ -323,7 +323,7 @@ export default function AskFeedback(props) {
 										{objective.askByRequestRemark && objective.askByCreatedOn ? (
 											//=== if giving feedback when someone asked and redirected from notification
 											<div className={`feedback-comments active`}>
-												<div className={'comments-zoom-out animate animate-fadeOut'}>
+												<div className={'comments-zoom-out'}>
 													<List className='comments-list'>
 														<ListItem alignItems='flex-start'>
 															<ListItemAvatar>
