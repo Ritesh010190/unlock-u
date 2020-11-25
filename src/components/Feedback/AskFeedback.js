@@ -13,6 +13,7 @@ import {
 	Collapse,
 	Avatar,
 	ListItemAvatar,
+	Box,
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -267,94 +268,16 @@ export default function AskFeedback(props) {
 							)}
 						</div>
 
-						{/* <div className='feedback-comments-area view-feedback-area'>
-							{feedbackData.feedbackResponses && feedbackData.feedbackResponses.length > 0 ? (
-								feedbackData.feedbackResponses.map((feedback) => (
-									<div
-										className={
-											feedbackDetailId === feedback.feedbackDetailId ? 'feedback-comments active' : 'feedback-comments'
-										}
-										key={`feedback${feedback.feedbackDetailId}`}
-										onClick={(e) => handleAnimation(e, feedback.feedbackDetailId)}
-									>
-										<div
-											className={
-												feedbackDetailId === feedback.feedbackDetailId
-													? 'comments-zoom-out animate animate-fadeOut'
-													: 'comments-zoom-out animate animate-fadeIn'
-											}
-										>
+						<div className='feedback-comments-area view-feedback-area'>
+							{objective.feedbackProvideDetails && objective.feedbackProvideDetails.length > 0 ? (
+								objective.feedbackProvideDetails.map((feedback) => (
+									<div className='feedback-comments'>
+										<div>
 											<Box display='flex' justifyContent='space-between'>
-												<Typography variant='body2'>
-													Given By: {feedback.firstName} {feedback.lastName}
-												</Typography>
-												<Typography variant='body2'>{getTime(feedback.createdOn)}</Typography>
+												<Typography variant='body2'>Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}</Typography>
+												<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
 											</Box>
-											<Typography>{feedback.feedbackDetail}</Typography>
-										</div>
-										<div
-											className={
-												feedbackDetailId === feedback.feedbackDetailId
-													? 'comments-zoom-in animate animate-fadeIn'
-													: 'comments-zoom-in animate animate-fadeOut'
-											}
-										>
-											<List className='comments-list'>
-												{feedback.askByRequestRemark && (
-													<ListItem alignItems='flex-start'>
-														<ListItemAvatar>
-															{feedback.askByImagePath ? (
-																<Avatar src={feedback.askByImagePath} />
-															) : (
-																<Avatar>
-																	{getUserName({
-																		firstName: feedback.askByFirstName,
-																		lastName: feedback.askByLastName,
-																	})}
-																</Avatar>
-															)}
-														</ListItemAvatar>
-														<ListItemText
-															primary={`Requested By: ${feedback.askByFirstName} ${feedback.askByLastName}`}
-															secondary={
-																<Fragment>
-																	<Typography component='small' variant='body2'>
-																		{getTime(feedback.askByCreatedOn)}
-																	</Typography>
-																	<Typography component='span'>{feedback.askByRequestRemark}</Typography>
-																</Fragment>
-															}
-														/>
-													</ListItem>
-												)}
-
-												{givenByDetail(feedback)}
-
-												<List className='comments-sub-list'>
-													{feedback.feedbackComments.map((comment) => (
-														<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
-															<ListItemAvatar>
-																{comment.imagePath ? (
-																	<Avatar src={comment.imagePath} />
-																) : (
-																	<Avatar>{getUserName(comment)}</Avatar>
-																)}
-															</ListItemAvatar>
-															<ListItemText
-																primary={`${comment.firstName} ${comment.lastName}`}
-																secondary={
-																	<Fragment>
-																		<Typography component='small' variant='body2'>
-																			{getTime(comment.createdOn)}
-																		</Typography>
-																		<Typography component='span'>{comment.comment}</Typography>
-																	</Fragment>
-																}
-															/>
-														</ListItem>
-													))}
-												</List>
-											</List>
+											<Typography>{feedback.sharedRemark}</Typography>
 										</div>
 									</div>
 								))
@@ -364,7 +287,7 @@ export default function AskFeedback(props) {
 								<Typography></Typography>
 							)}
 						</div>
-						 */}
+
 						<div className='okr-drawer-form-area okr-new-form-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
 								{isAskFeedback || requestOneOnOne ? (
