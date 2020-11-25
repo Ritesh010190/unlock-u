@@ -1425,6 +1425,9 @@ body {
 .global-head-action {
 	button {
 		margin-left: 0;
+		&:last-child {
+			margin-right: 0;
+		}
 	}
 	.download-btn {
 		margin-right: 0.75em;
