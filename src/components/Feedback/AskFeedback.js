@@ -354,44 +354,49 @@ export default function AskFeedback(props) {
 																}
 															/>
 														</ListItem>
-													</List>
-												</div>
-
-												<FormControl
-													className='feedback-message feedback-item feedback-msg'
-													variant='outlined'
-													style={{ width: '100%' }}
-												>
-													<ListItem alignItems='flex-start'>
-														<ListItemAvatar>
-															{userDetail.imagePath ? (
-																<Avatar src={userDetail.imagePath} />
-															) : (
-																<Avatar>{getUserName(userDetail)}</Avatar>
-															)}
-														</ListItemAvatar>
-														<ListItemText
-															primary={`${userDetail.firstName} ${userDetail.lastName}`}
-															className='feedback-field'
-															secondary={
-																<TextField
-																	label=''
-																	multiline
-																	rows={4}
-																	placeholder={t('typeMessageHere')}
-																	value={formData.message}
-																	inputRef={callbackRef}
-																	// onFocus={handleEvent}
-																	onChange={setMessageValue}
-																	error={formData.submit && formData.message.trim() === ''}
-																	helperText={
-																		formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
+														<List className='comments-sub-list'>
+															<ListItem alignItems='flex-start'>
+																<ListItemAvatar>
+																	{userDetail.imagePath ? (
+																		<Avatar src={userDetail.imagePath} />
+																	) : (
+																		<Avatar>{getUserName(userDetail)}</Avatar>
+																	)}
+																</ListItemAvatar>
+																<ListItemText
+																	primary={`${userDetail.firstName} ${userDetail.lastName}`}
+																	className='feedback-field'
+																	secondary={
+																		<Fragment>
+																			<FormControl
+																				className='feedback-message'
+																				variant='outlined'
+																				style={{ width: '100%' }}
+																			>
+																				<TextField
+																					label=''
+																					multiline
+																					rows={4}
+																					placeholder={t('typeMessageHere')}
+																					value={formData.message}
+																					inputRef={callbackRef}
+																					// onFocus={handleEvent}
+																					onChange={setMessageValue}
+																					error={formData.submit && formData.message.trim() === ''}
+																					helperText={
+																						formData.submit && formData.message.trim() === ''
+																							? t('enterValidMessage')
+																							: ''
+																					}
+																				/>
+																			</FormControl>
+																		</Fragment>
 																	}
 																/>
-															}
-														/>
-													</ListItem>
-												</FormControl>
+															</ListItem>
+														</List>
+													</List>
+												</div>
 											</div>
 										) : (
 											//=== if giving feedback directly by going to others goal
