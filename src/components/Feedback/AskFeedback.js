@@ -274,7 +274,9 @@ export default function AskFeedback(props) {
 									<div className='feedback-comments'>
 										<div>
 											<Box display='flex' justifyContent='space-between'>
-												<Typography variant='body2'>Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}</Typography>
+												<Typography variant='body2'>
+													Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
+												</Typography>
 												<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
 											</Box>
 											<Typography>{feedback.sharedRemark}</Typography>
