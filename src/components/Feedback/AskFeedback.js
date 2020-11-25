@@ -268,29 +268,25 @@ export default function AskFeedback(props) {
 							)}
 						</div>
 
-						<div className='feedback-comments-area view-feedback-area'>
-							{objective.feedbackProvideDetails && objective.feedbackProvideDetails.length > 0 ? (
-								objective.feedbackProvideDetails.map((feedback) => (
-									<div className='feedback-comments'>
-										<div>
-											<Box display='flex' justifyContent='space-between'>
-												<Typography variant='body2'>
-													Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
-												</Typography>
-												<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
-											</Box>
-											<Typography>{feedback.sharedRemark}</Typography>
+						{objective.feedbackProvideDetails && objective.feedbackProvideDetails.length > 0
+							? objective.feedbackProvideDetails.map((feedback) => (
+									<div className='feedback-comments-area view-feedback-area'>
+										<div className='feedback-comments'>
+											<div className='comments-zoom-out animate animate-fadeOut'>
+												<Box display='flex' justifyContent='space-between'>
+													<Typography variant='body2'>
+														Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
+													</Typography>
+													<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
+												</Box>
+												<Typography>{feedback.sharedRemark}</Typography>
+											</div>
 										</div>
 									</div>
-								))
-							) : !loader ? (
-								<Typography>{t('noFeedbackAvailable')}</Typography>
-							) : (
-								<Typography></Typography>
-							)}
-						</div>
+							  ))
+							: ''}
 
-						<div className='okr-drawer-form-area okr-new-form-area'>
+						<div className='feedback-comments-area view-feedback-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
 								{isAskFeedback || requestOneOnOne ? (
 									<Fragment>
@@ -327,8 +323,8 @@ export default function AskFeedback(props) {
 										{objective.askByRequestRemark && objective.askByCreatedOn ? (
 											//=== if giving feedback when someone asked and redirected from notification
 											<div className={`feedback-comments active`}>
-												<div className={'comments-zoom-out '}>
-													<List className='comments-sub-list'>
+												<div className={'comments-zoom-out animate animate-fadeOut'}>
+													<List className='comments-list'>
 														<ListItem alignItems='flex-start'>
 															<ListItemAvatar>
 																{objective.askByImagePath ? (
