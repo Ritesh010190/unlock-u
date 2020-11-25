@@ -163,7 +163,7 @@ export default function Login(props) {
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>
-				<div className='inner login-screen login-form-area'>
+				<div className='inner login-form-area'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>{t('welcome')}</Typography>
@@ -214,17 +214,8 @@ export default function Login(props) {
 									<FormHelperText>{t('passwordInvalid')}</FormHelperText>
 								)}
 							</FormControl>
-							<div className='login-inner-info'>
-								<FormControlLabel
-									value='end'
-									control={<Checkbox color='primary' />}
-									label='Remember Me?'
-									labelPlacement='end'
-									className='remember-me'
-								/>
-								<div className='forget-pass'>
-									<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
-								</div>
+							<div className='forget-pass'>
+								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
 							</div>
 							<Button type='submit' className='btn1 login-btn'>
 								{t('logIn')}
