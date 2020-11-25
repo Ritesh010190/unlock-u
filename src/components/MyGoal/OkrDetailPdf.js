@@ -13,10 +13,11 @@ import { getQuarterStartEnd, createUUID } from '../../config/utils';
 const styles = StyleSheet.create({
 	page: {
 		backgroundColor: '#eef5ff',
+		paddingBottom: 35,
 	},
 	page_wrap: {
 		paddingTop: 0,
-		paddingBottom: 60,
+		//	paddingBottom: 60,
 		paddingHorizontal: 0,
 		paddingLeft: 30,
 		paddingRight: 30,
@@ -160,8 +161,8 @@ const styles = StyleSheet.create({
 		//borderColor: '#DADADA',
 		borderRadius: 5,
 		marginBottom: 20,
-		paddingTop: 20,
-		paddingBottom: 0,
+		paddingTop: 0,
+		paddingBottom: 20,
 		paddingRight: 20,
 		paddingLeft: 20,
 	},
@@ -170,13 +171,16 @@ const styles = StyleSheet.create({
 		display: 'flex',
 		flexDirection: 'row',
 		justifyContent: 'space-between',
-		alignItems: 'center',
+		alignItems: 'flex-start',
 		//	borderBottom: 1,
 		//borderStyle: 'solid',
 		//borderColor: '#DADADA',
 		//backgroundColor: '#e2e2f5',
 		fontSize: 16,
 		color: '#626262',
+		paddingTop: 20,
+		//paddingLeft: 20,
+		//paddingRight: 20,
 	},
 	button: {
 		backgroundColor: '#6a00ff',
@@ -188,14 +192,13 @@ const styles = StyleSheet.create({
 		borderRadius: 5,
 		fontSize: 12,
 	},
-	list_bottom: {
+	list_bottom: {},
+	list_key_result: {
 		paddingLeft: 20,
 		paddingRight: 0,
-		//borderLeftWidth: 1,
-		//borderLeftColor: '#626262',
-		//borderLeftStyle: 'solid',
-	},
-	list_key_result: {
+		borderLeftWidth: 1,
+		borderLeftColor: '#E1F1FE',
+		borderLeftStyle: 'solid',
 		paddingBottom: 20,
 		display: 'flex',
 		flexDirection: 'row',
@@ -361,6 +364,7 @@ const styles = StyleSheet.create({
 		backgroundColor: '#F1F2F4',
 		marginRight: 13,
 		marginBottom: 15,
+		minHeight: 20,
 	},
 	con_image: {
 		width: 30,
@@ -375,6 +379,28 @@ const styles = StyleSheet.create({
 		fontSize: 14,
 		fontWeight: 400,
 		color: '#626262',
+		display: 'block',
+	},
+	pageNumber: {
+		position: 'absolute',
+		bottom: 0,
+		left: 0,
+		right: 0,
+		textAlign: 'center',
+		color: '#848484',
+		fontSize: 12,
+		paddingTop: 10,
+		paddingBottom: 10,
+	},
+	dots: {
+		position: 'absolute',
+		top: 0,
+		left: -5,
+		right: 0,
+		width: 10,
+		height: 10,
+		borderRadius: 10,
+		backgroundColor: '#E1F1FE',
 	},
 });
 
@@ -460,28 +486,34 @@ export function OkrDetailPdf(props) {
 
 							<View style={styles.pdf_content}>
 								<View style={styles.okr_details}>
-									<View wrap={false} style={styles.okr_details_head}>
+									{/*<View style={styles.okr_details_head}>
 										<Text style={styles.text2}>
 											Organizational OKRs{' '}
 											{userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
 										</Text>
 										<Text style={styles.button}>Score {userData.averageOrganisationalScore}%</Text>
-									</View>
+								</View>*/}
 
 									<OkrObjective data={userData.organisationalMyGoals} />
 								</View>
 								<View style={styles.okr_details}>
-									<View wrap={false} style={styles.okr_details_head}>
+									{/*	<View style={styles.okr_details_head}>
 										<Text style={styles.text2}>
 											Private OKRs {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
 										</Text>
 										<Text style={styles.button}>Score {userData.averagePrivateScore}%</Text>
-									</View>
+								</View>*/}
 
 									<OkrObjective data={userData.privateMyGoals} />
 								</View>
 							</View>
 						</View>
+
+						<Text
+							style={styles.pageNumber}
+							render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+							fixed
+						/>
 					</Page>
 				</Document>
 			)}
@@ -495,7 +527,7 @@ export function OkrObjective(props) {
 			{props.data &&
 				props.data.map((a, idx) => {
 					return (
-						<View wrap={false} style={styles.okr_details_list} key={createUUID()}>
+						<View style={styles.okr_details_list} key={createUUID()}>
 							<View style={styles.list_top}>
 								<Text style={styles.obj_title}>{a.okrObjective}</Text>
 								<Text style={styles.obj_score}>{a.objAvgScore}%</Text>
@@ -513,7 +545,8 @@ export function OkrKeyResult(props) {
 			{props.data &&
 				props.data.map((a) => {
 					return (
-						<View wrap={false} style={styles.list_key_result}>
+						<View style={styles.list_key_result}>
+							<Text style={styles.dots}></Text>
 							<View style={styles.key_result_left}>
 								<View style={styles.list_content} key={createUUID()}>
 									<Text style={styles.key_title}>{a.keyDesc}</Text>
