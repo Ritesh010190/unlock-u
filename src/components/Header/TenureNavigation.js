@@ -175,7 +175,7 @@ export default function TenureNavigation(props) {
 					}
 					setLocalStorageItem('goalType', redirectUrl.goalType);
 					setLocalStorageItem('highlightGoal', goalId);
-					//removeLocalStorageItem('redirectUrl');
+					removeLocalStorageItem('redirectUrl');
 					history.push(USER_VIEW);
 				}
 			} else {

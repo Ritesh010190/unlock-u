@@ -134,7 +134,17 @@ export default function AppRoutes(props) {
 			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
 			const empId = getParameterByName('empId', windowUrl);
 
+			const urlItem = redirectUrl.split('/');
+			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
 			if (
+				urlType === 'organization' &&
+				Boolean(userDetail) &&
+				userDetail.loggedInAs &&
+				userDetail.loggedInAs === 'Admin'
+			) {
+				//=== in case of admin redirection to organization
+				setRedirectDetails(redirectUrl, empId);
+			} else if (
 				Boolean(redirectUrl) &&
 				Boolean(empId) &&
 				Boolean(userDetail) &&
