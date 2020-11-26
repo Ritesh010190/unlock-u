@@ -322,7 +322,11 @@ export default function AskFeedback(props) {
 									<Fragment>
 										{objective.askByRequestRemark && objective.askByCreatedOn ? (
 											//=== if giving feedback when someone asked and redirected from notification
-											<div className={`feedback-comments active`}>
+											<div
+												className={
+													objective.feedbackProvideDetails.length > 1 ? `feedback-comments active` : `feedback-comments`
+												}
+											>
 												<div className={'comments-zoom-out'}>
 													<List className='comments-list'>
 														<ListItem alignItems='flex-start'>
@@ -368,28 +372,24 @@ export default function AskFeedback(props) {
 																	className='feedback-field'
 																	secondary={
 																		<Fragment>
-																			<FormControl
-																				className='feedback-message'
-																				variant='outlined'
+																			<TextField
 																				style={{ width: '100%' }}
-																			>
-																				<TextField
-																					label=''
-																					multiline
-																					rows={4}
-																					placeholder={t('typeMessageHere')}
-																					value={formData.message}
-																					inputRef={callbackRef}
-																					// onFocus={handleEvent}
-																					onChange={setMessageValue}
-																					error={formData.submit && formData.message.trim() === ''}
-																					helperText={
-																						formData.submit && formData.message.trim() === ''
-																							? t('enterValidMessage')
-																							: ''
-																					}
-																				/>
-																			</FormControl>
+																				className='feedback-message'
+																				label=''
+																				multiline
+																				rows={4}
+																				placeholder={t('typeMessageHere')}
+																				value={formData.message}
+																				inputRef={callbackRef}
+																				// onFocus={handleEvent}
+																				onChange={setMessageValue}
+																				error={formData.submit && formData.message.trim() === ''}
+																				helperText={
+																					formData.submit && formData.message.trim() === ''
+																						? t('enterValidMessage')
+																						: ''
+																				}
+																			/>
 																		</Fragment>
 																	}
 																/>
