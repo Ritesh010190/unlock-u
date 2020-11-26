@@ -13,6 +13,7 @@ import {
 	Collapse,
 	Avatar,
 	ListItemAvatar,
+	Box,
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -48,10 +49,7 @@ export default function AskFeedback(props) {
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
 	const [formData, setFormData] = useState({
-		message:
-			type === 'okr' || feedbackOnTypeId === 1
-				? t('giveFeedbackOkr')
-				: t('giveFeedbackKr'),
+		message: type === 'okr' || feedbackOnTypeId === 1 ? t('giveFeedbackOkr') : t('giveFeedbackKr'),
 		submit: false,
 	});
 
@@ -59,10 +57,7 @@ export default function AskFeedback(props) {
 		if (isAskFeedback) {
 			setFormData({
 				...formData,
-				message:
-					type === 'okr' || feedbackOnTypeId === 1
-						? t('askFeedbackOkr')
-						: t('askFeedbackKr'),
+				message: type === 'okr' || feedbackOnTypeId === 1 ? t('askFeedbackOkr') : t('askFeedbackKr'),
 			});
 		} else if (requestOneOnOne) {
 			setFormData({
@@ -189,13 +184,34 @@ export default function AskFeedback(props) {
 		event.stopPropagation();
 	};
 
-	const callbackRef = useCallback(inputElement => {
-		setTimeout(()=> {
+	const callbackRef = useCallback((inputElement) => {
+		setTimeout(() => {
 			if (inputElement) {
 				//inputElement.focus();
-		  	}
-		}, 2000)
+			}
+		}, 2000);
 	}, []);
+
+	const givenByDetail = (feedback) => {
+		return (
+			<ListItem alignItems='flex-start'>
+				<ListItemAvatar>
+					{feedback.imagePath ? <Avatar src={feedback.imagePath} /> : <Avatar>{getUserName(feedback)}</Avatar>}
+				</ListItemAvatar>
+				<ListItemText
+					primary={`${feedback.firstName} ${feedback.lastName}`}
+					secondary={
+						<Fragment>
+							<Typography component='small' variant='body2'>
+								{getTime(feedback.createdOn)}
+							</Typography>
+							<Typography component='span'>{feedback.feedbackDetail}</Typography>
+						</Fragment>
+					}
+				/>
+			</ListItem>
+		);
+	};
 
 	return (
 		<Fragment>
@@ -251,7 +267,26 @@ export default function AskFeedback(props) {
 								</List>
 							)}
 						</div>
-						<div className='okr-drawer-form-area okr-new-form-area'>
+
+						{objective.feedbackProvideDetails && objective.feedbackProvideDetails.length > 0
+							? objective.feedbackProvideDetails.map((feedback) => (
+									<div className='feedback-comments-area view-feedback-area'>
+										<div className='feedback-comments'>
+											<div className='comments-zoom-out'>
+												<Box display='flex' justifyContent='space-between'>
+													<Typography variant='body2'>
+														Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
+													</Typography>
+													<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
+												</Box>
+												<Typography>{feedback.sharedRemark}</Typography>
+											</div>
+										</div>
+									</div>
+							  ))
+							: ''}
+
+						<div className='feedback-comments-area view-feedback-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
 								{isAskFeedback || requestOneOnOne ? (
 									<Fragment>
@@ -279,9 +314,7 @@ export default function AskFeedback(props) {
 												onFocus={handleEvent}
 												onChange={setMessageValue}
 												error={formData.submit && formData.message.trim() === ''}
-												helperText={
-													formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
-												}
+												helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
 											/>
 										</FormControl>
 									</Fragment>
@@ -289,9 +322,13 @@ export default function AskFeedback(props) {
 									<Fragment>
 										{objective.askByRequestRemark && objective.askByCreatedOn ? (
 											//=== if giving feedback when someone asked and redirected from notification
-											<div className={`feedback-comments active`}>
-												<div className={'comments-zoom-out '}>
-													<List className='comments-sub-list'>
+											<div
+												className={
+													objective.feedbackProvideDetails.length > 1 ? `feedback-comments active` : `feedback-comments`
+												}
+											>
+												<div className={'comments-zoom-out'}>
+													<List className='comments-list'>
 														<ListItem alignItems='flex-start'>
 															<ListItemAvatar>
 																{objective.askByImagePath ? (
@@ -321,46 +358,45 @@ export default function AskFeedback(props) {
 																}
 															/>
 														</ListItem>
-													</List>
-												</div>
-
-												<FormControl
-													className='feedback-message feedback-item feedback-msg'
-													variant='outlined'
-													style={{ width: '100%' }}
-												>
-													<ListItem alignItems='flex-start'>
-														<ListItemAvatar>
-															{userDetail.imagePath ? (
-																<Avatar src={userDetail.imagePath} />
-															) : (
-																<Avatar>{getUserName(userDetail)}</Avatar>
-															)}
-														</ListItemAvatar>
-														<ListItemText
-															primary={`${userDetail.firstName} ${userDetail.lastName}`}
-															className='feedback-field'
-															secondary={
-																<TextField
-																	label=''
-																	multiline
-																	rows={4}
-																	placeholder={t('typeMessageHere')}
-																	value={formData.message}
-																	inputRef={callbackRef}
-																	// onFocus={handleEvent}
-																	onChange={setMessageValue}
-																	error={formData.submit && formData.message.trim() === ''}
-																	helperText={
-																		formData.submit && formData.message.trim() === ''
-																			? t('enterValidMessage')
-																			: ''
+														<List className='comments-sub-list'>
+															<ListItem alignItems='flex-start'>
+																<ListItemAvatar>
+																	{userDetail.imagePath ? (
+																		<Avatar src={userDetail.imagePath} />
+																	) : (
+																		<Avatar>{getUserName(userDetail)}</Avatar>
+																	)}
+																</ListItemAvatar>
+																<ListItemText
+																	primary={`${userDetail.firstName} ${userDetail.lastName}`}
+																	className='feedback-field'
+																	secondary={
+																		<Fragment>
+																			<TextField
+																				style={{ width: '100%' }}
+																				className='feedback-message'
+																				label=''
+																				multiline
+																				rows={4}
+																				placeholder={t('typeMessageHere')}
+																				value={formData.message}
+																				inputRef={callbackRef}
+																				// onFocus={handleEvent}
+																				onChange={setMessageValue}
+																				error={formData.submit && formData.message.trim() === ''}
+																				helperText={
+																					formData.submit && formData.message.trim() === ''
+																						? t('enterValidMessage')
+																						: ''
+																				}
+																			/>
+																		</Fragment>
 																	}
 																/>
-															}
-														/>
-													</ListItem>
-												</FormControl>
+															</ListItem>
+														</List>
+													</List>
+												</div>
 											</div>
 										) : (
 											//=== if giving feedback directly by going to others goal
@@ -375,9 +411,7 @@ export default function AskFeedback(props) {
 													// onFocus={handleEvent}
 													onChange={setMessageValue}
 													error={formData.submit && formData.message.trim() === ''}
-													helperText={
-														formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
-													}
+													helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
 												/>
 											</FormControl>
 										)}

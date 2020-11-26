@@ -23,7 +23,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function ViewFeedback(props) {
 	const { enqueueSnackbar } = useSnackbar();
-    const { t } = useTranslation();
+	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const { objective, type, objId } = props;
 	const { objectiveName, myGoalsDetails, keyDetails } = objective || { objectiveName: '', myGoalsDetails: [] };
@@ -331,10 +331,10 @@ export default function ViewFeedback(props) {
 														</ListItem>
 														<div className='okr-form-action'>
 															<Button className='submitBtn btn1' type='submit' color='primary'>
-															  {t('send')}
+																{t('send')}
 															</Button>
 															<Button className='cancel-btn btn2' onClick={(e) => submitComment(e, 2)} color='primary'>
-															  {t('cancel')}
+																{t('cancel')}
 															</Button>
 														</div>
 													</form>
@@ -369,7 +369,7 @@ export default function ViewFeedback(props) {
 								</div>
 							))
 						) : !loader ? (
-						<Typography>{t('noFeedbackAvailable')}</Typography>
+							<Typography>{t('noFeedbackAvailable')}</Typography>
 						) : (
 							<Typography></Typography>
 						)}
