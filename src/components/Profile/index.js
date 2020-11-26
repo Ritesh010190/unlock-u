@@ -67,10 +67,6 @@ export default function Profile(props) {
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				<IconButton className='drawer-close-btn' onClick={() => handleDrawerConfirmation()}>
-					<RightArrowIcon />
-				</IconButton>
-
 				{loader && <LinearLoader />}
 				{isImageEditor && isModulePermission(6, 'Profile', 'Edit Profile') ? (
 					<div className='okr-drawer-area'>
@@ -85,53 +81,59 @@ export default function Profile(props) {
 						/>
 					</div>
 				) : (
-					<div className='okr-drawer-area'>
-						<div className='drawer-head'>
-							<Tabs
-								value={value}
-								onChange={(e, value) => setValue(value)}
-								TabIndicatorProps={{ style: { background: '#39A3FA' } }}
-								textColor='primary'
-								className='drawer-tabs'
-								centered
-							>
-								<Tab key={'UpdateProfile'} label={t('updateProfile')} />
-								{isModulePermission(6, 'Profile', 'Edit Profile') && (
-									<Tab key={'ChangePassword'} label={t('changePassword')} />
-								)}
-							</Tabs>
-						</div>
-						<div className='okr-drawer-content' id='custom-scroll'>
-							<div className='okr-drawer-content-inner'>
-								<div className='okr-drawer-form-area'>
-									{value === 0 ? (
-										profileDetail &&
-										profileDetail.firstName && (
-											<UpdateProfile
+					<Fragment>
+						<IconButton className='drawer-close-btn' onClick={() => handleDrawerConfirmation()}>
+							<RightArrowIcon />
+						</IconButton>
+
+						<div className='okr-drawer-area'>
+							<div className='drawer-head'>
+								<Tabs
+									value={value}
+									onChange={(e, value) => setValue(value)}
+									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									textColor='primary'
+									className='drawer-tabs'
+									centered
+								>
+									<Tab key={'UpdateProfile'} label={t('updateProfile')} />
+									{isModulePermission(6, 'Profile', 'Edit Profile') && (
+										<Tab key={'ChangePassword'} label={t('changePassword')} />
+									)}
+								</Tabs>
+							</div>
+							<div className='okr-drawer-content' id='custom-scroll'>
+								<div className='okr-drawer-content-inner'>
+									<div className='okr-drawer-form-area'>
+										{value === 0 ? (
+											profileDetail &&
+											profileDetail.firstName && (
+												<UpdateProfile
+													{...props}
+													{...profileDetail}
+													setProfileOpen={setProfileOpen}
+													userData={userData}
+													setLoader={setLoader}
+													setModalProps={setModalProps}
+													setFormDataUpdated={setFormDataUpdated}
+													setProfileDetail={setProfileDetail}
+													showImageEditor={showImageEditor}
+												/>
+											)
+										) : (
+											<ChangePassword
 												{...props}
-												{...profileDetail}
 												setProfileOpen={setProfileOpen}
-												userData={userData}
 												setLoader={setLoader}
 												setModalProps={setModalProps}
 												setFormDataUpdated={setFormDataUpdated}
-												setProfileDetail={setProfileDetail}
-												showImageEditor={showImageEditor}
 											/>
-										)
-									) : (
-										<ChangePassword
-											{...props}
-											setProfileOpen={setProfileOpen}
-											setLoader={setLoader}
-											setModalProps={setModalProps}
-											setFormDataUpdated={setFormDataUpdated}
-										/>
-									)}
+										)}
+									</div>
 								</div>
 							</div>
 						</div>
-					</div>
+					</Fragment>
 				)}
 			</Drawer>
 
