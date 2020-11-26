@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
 		textAlign: 'right',
 	},
 	key_due_date: {
-		fontSize: 10,
+		fontSize: 12,
 		fontFamily: 'Roboto',
 		color: '#626262',
 		textAlign: 'left',
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
 		fontSize: 14,
 		fontFamily: 'Roboto',
 		color: '#292929',
-		marginTop: -3,
+		marginTop: -2,
 	},
 	obj_score: {
 		width: 30,
@@ -464,8 +464,8 @@ const styles = StyleSheet.create({
 	},
 	contributors_summary_image: { width: 50, height: 50, borderRadius: 50 },
 	contributors_summary_text: {
-		paddingTop: 8,
-		paddingBottom: 8,
+		paddingTop: 0,
+		paddingBottom: 0,
 		paddingLeft: 10,
 		paddingRight: 0,
 		fontSize: 14,
@@ -473,7 +473,7 @@ const styles = StyleSheet.create({
 		fontWeight: 400,
 		color: '#626262',
 		display: 'flex',
-		alignItems: 'center',
+		alignItems: 'flex-start',
 		flexDirection: 'row',
 		justifyContent: 'flex-start',
 		flexBasis: 110,
