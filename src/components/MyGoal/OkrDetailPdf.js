@@ -449,7 +449,7 @@ const styles = StyleSheet.create({
 	},
 	okr_contributors_summary_wrap: {
 		display: 'flex',
-		justifyContent: 'flex-start',
+		justifyContent: 'space-between',
 		flexDirection: 'row',
 		alignItems: 'flex-start',
 		flexWrap: 'wrap',
@@ -459,8 +459,10 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 		flexDirection: 'row',
 		justifyContent: 'flex-start',
-		marginRight: 5,
+		//marginRight: 5,
 		marginBottom: 20,
+		width: 150,
+		flexBasis: 150,
 	},
 	contributors_summary_image: { width: 50, height: 50, borderRadius: 50 },
 	contributors_summary_text: {
@@ -476,7 +478,7 @@ const styles = StyleSheet.create({
 		alignItems: 'flex-start',
 		flexDirection: 'row',
 		justifyContent: 'flex-start',
-		flexBasis: 110,
+		flexBasis: 100,
 	},
 });
 
@@ -587,27 +589,27 @@ export function OkrDetailPdf(props) {
 								</View>
 								<View style={styles.okr_contributors_summary}>
 									<View style={styles.okr_contributors_summary_wrap}>
-										<View style={styles.contributors_summary_tile}>
+										<View wrap={false} style={styles.contributors_summary_tile}>
 											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
-											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal Sundeep</Text>
 										</View>
-										<View style={styles.contributors_summary_tile}>
+										<View wrap={false} style={styles.contributors_summary_tile}>
 											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
 											<Text style={styles.contributors_summary_text}>Natalie Thomas</Text>
 										</View>
-										<View style={styles.contributors_summary_tile}>
+										<View wrap={false} style={styles.contributors_summary_tile}>
 											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
 											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
 										</View>
-										<View style={styles.contributors_summary_tile}>
+										<View wrap={false} style={styles.contributors_summary_tile}>
 											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
 											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
 										</View>
-										<View style={styles.contributors_summary_tile}>
+										<View wrap={false} style={styles.contributors_summary_tile}>
 											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
 											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
 										</View>
-										<View style={styles.contributors_summary_tile}>
+										<View wrap={false} style={styles.contributors_summary_tile}>
 											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
 											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
 										</View>
@@ -663,6 +665,86 @@ export function OkrKeyResult(props) {
 									<View style={styles.list_tile}>
 										<Image style={styles.con_image} source={OKR_Profile_Pic} />
 										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Natalie Thomas</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Natalie Thomas</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Natalie Thomas</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Natalie Thomas</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Natalie Thomas</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Natalie Thomas</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Natalie Thomas</Text>
+									</View>
+									<View style={styles.list_tile}>
+										<Image style={styles.con_image} source={OKR_Profile_Pic} />
+										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
 									</View>
 									<View style={styles.list_tile}>
 										<Image style={styles.con_image} source={OKR_Profile_Pic} />
