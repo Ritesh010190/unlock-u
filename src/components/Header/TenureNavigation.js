@@ -15,7 +15,7 @@ import {
 	ListItemText,
 } from '@material-ui/core';
 import { LeftArrowIcon, RightArrowIcon } from '../../config/svg/GlobalSvg';
-import { MY_GOAL, HOME, PEOPLE, USER_VIEW } from '../../config/app-url';
+import { MY_GOAL, HOME, USER_VIEW, ORGANIZATIONS } from '../../config/app-url';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { Fragment } from 'react';
 import AlertDialog from '../Common/Dialog';
@@ -145,7 +145,6 @@ export default function TenureNavigation(props) {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
 		if (Boolean(redirectUrl)) {
 			redirectUrl = JSON.parse(redirectUrl);
-
 			if (redirectUrl.url && redirectUrl.url.includes('/')) {
 				//further redirect will happen in header/Notification.jd
 				if (redirectUrl.url.includes('Feedback')) {
@@ -161,6 +160,9 @@ export default function TenureNavigation(props) {
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
 					history.push(HOME);
+				} else if (redirectUrl.url.includes('Organization')) {
+					setLocalStorageItem('LoginAs', 'admin');
+					history.push(ORGANIZATIONS);
 				}
 			} else if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
 				setLocalStorageItem('LoginAs', 'user');
@@ -173,7 +175,7 @@ export default function TenureNavigation(props) {
 					}
 					setLocalStorageItem('goalType', redirectUrl.goalType);
 					setLocalStorageItem('highlightGoal', goalId);
-					//removeLocalStorageItem('redirectUrl');
+					removeLocalStorageItem('redirectUrl');
 					history.push(USER_VIEW);
 				}
 			} else {
