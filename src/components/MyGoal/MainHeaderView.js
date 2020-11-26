@@ -1,11 +1,11 @@
 import React, { Fragment } from 'react';
-import { ListItemText, ListItem, List, Link, Typography } from '@material-ui/core';
+import { ListItemText, ListItem, List, Link, Typography, Button } from '@material-ui/core';
 import { DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrFilter from './OkrFilter';
 import { useTranslation } from 'react-i18next';
 
 export default function MainHeaderView(props) {
-	const { listOkrResult, isDashboard } = props;
+	const { listOkrResult, isDashboard, clearFilter, isClicked } = props;
 	const { t } = useTranslation();
 	return (
 		<div className='global-head-info'>
@@ -50,6 +50,11 @@ export default function MainHeaderView(props) {
 						filterCondition={props.filterCondition}
 						filterList={props.filterList}
 					/>
+					{isClicked > 0 && (
+						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
+							{t('clearFilterLabel')}
+						</Button>
+					)}
 				</div>
 			</Fragment>
 		</div>
