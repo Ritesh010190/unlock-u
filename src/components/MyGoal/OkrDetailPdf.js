@@ -3,13 +3,22 @@ import { Page, Text, View, Image, Document, StyleSheet, Font } from '@react-pdf/
 import OKR_LOGO from '../../images/Unlock-OKR-Logo.png';
 import OKR_Profile_Pic from '../../images/dummy_profile_pic.jpg';
 import { getQuarterStartEnd, createUUID } from '../../config/utils';
-
+import OKR_FontReg from '../../fonts/Roboto-Regular.ttf';
+import OKR_FontLight from '../../fonts/Roboto-Light.ttf';
+import OKR_FontBold from '../../fonts/Roboto-Bold.ttf';
+import OKR_FontMedium from '../../fonts/Roboto-Medium.ttf';
 //Font.register({ family: 'Roboto', src: 'https://fonts.googleapis.com/css2?family=Roboto&display=swap' });
 
-//Font.register({
-//	family: 'Roboto',
-//	src: 'https://github.com/google/fonts/raw/master/apache/roboto/static/Roboto-Regular.ttf',
-//});
+Font.register({
+	family: 'Roboto',
+	format: 'truetype',
+	fonts: [
+		{ src: OKR_FontReg }, // font-style: normal, font-weight: normal
+		{ src: OKR_FontLight, fontWeight: 300 },
+		{ src: OKR_FontBold, fontWeight: 700 },
+		{ src: OKR_FontMedium, fontWeight: 500 },
+	],
+});
 const styles = StyleSheet.create({
 	page: {
 		backgroundColor: '#eef5ff',
@@ -17,7 +26,6 @@ const styles = StyleSheet.create({
 	},
 	page_wrap: {
 		paddingTop: 0,
-		//	paddingBottom: 60,
 		paddingHorizontal: 0,
 		paddingLeft: 30,
 		paddingRight: 30,
@@ -32,7 +40,7 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 	},
 	text1: {
-		fontSize: 10,
+		fontSize: 12,
 		fontWeight: 300,
 		color: '#626262',
 		borderRightWidth: 1,
@@ -40,19 +48,22 @@ const styles = StyleSheet.create({
 		borderRightStyle: 'solid',
 		paddingRight: 5,
 		marginRight: 5,
-		//fontFamily: 'Roboto',
+		fontFamily: 'Roboto',
 	},
 	text2: {
 		fontWeight: 'semibold',
 		fontSize: 14,
+		fontFamily: 'Roboto',
 	},
 	text3: {
 		fontWeight: 'semiBold',
 		fontSize: 13,
+		fontFamily: 'Roboto',
 	},
 	text_last: {
 		fontSize: 10,
 		fontWeight: 300,
+		fontFamily: 'Roboto',
 		color: '#626262',
 		borderRightWidth: 0,
 	},
@@ -63,7 +74,6 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 	},
 	header: {
-		//backgroundColor: '#F4F4F4',
 		paddingTop: 0,
 		paddingBottom: 10,
 		paddingLeft: 0,
@@ -79,21 +89,17 @@ const styles = StyleSheet.create({
 	},
 	okr_logo: {
 		width: 122,
-		//height: 28,
 	},
 	okr_period: {
 		display: 'flex',
 		justifyContent: 'flex-end',
 		fontSize: 18,
-		fontWeight: 'bold',
+		fontWeight: 700,
+		fontFamily: 'Roboto',
 		color: '#292929',
 	},
 	header_bottom: {
 		paddingBottom: 20,
-		//display: 'flex',
-		//flexDirection: 'row',
-		//justifyContent: 'space-between',
-		//alignItems: 'center',
 	},
 	profile_details: {
 		display: 'flex',
@@ -108,8 +114,9 @@ const styles = StyleSheet.create({
 		marginRight: 25,
 	},
 	user_name: {
-		fontWeight: 'normal',
+		fontWeight: 400,
 		fontSize: 18,
+		fontFamily: 'Roboto',
 		color: '#626262',
 		paddingBottom: 3,
 	},
@@ -126,10 +133,9 @@ const styles = StyleSheet.create({
 		fontWeight: 'bold',
 		fontSize: 28,
 		color: '#6A00FF',
+		fontFamily: 'Roboto',
 	},
 	sub_header: {
-		//padding: 16,
-		//backgroundColor: '#FFFFFF',
 		display: 'flex',
 		flexDirection: 'row',
 		justifyContent: 'space-between',
@@ -140,12 +146,10 @@ const styles = StyleSheet.create({
 		fontSize: 24,
 		color: '#292929',
 		fontWeight: 300,
-	},
-	pdf_content: {
-		//padding: 16,
+		fontFamily: 'Roboto',
 	},
 	okr_details: {
-		paddingBottom: 10,
+		paddingBottom: 0,
 	},
 	okr_details_head: {
 		paddingBottom: 10,
@@ -156,9 +160,7 @@ const styles = StyleSheet.create({
 	},
 	okr_details_list: {
 		backgroundColor: '#FFFFFF',
-		//borderWidth: 1,
-		//borderStyle: 'solid',
-		//borderColor: '#DADADA',
+
 		borderRadius: 5,
 		marginBottom: 20,
 		paddingTop: 0,
@@ -166,21 +168,18 @@ const styles = StyleSheet.create({
 		paddingRight: 20,
 		paddingLeft: 20,
 	},
+
 	list_top: {
 		paddingBottom: 20,
 		display: 'flex',
 		flexDirection: 'row',
 		justifyContent: 'space-between',
 		alignItems: 'flex-start',
-		//	borderBottom: 1,
-		//borderStyle: 'solid',
-		//borderColor: '#DADADA',
-		//backgroundColor: '#e2e2f5',
+
 		fontSize: 16,
+		fontFamily: 'Roboto',
 		color: '#626262',
 		paddingTop: 20,
-		//paddingLeft: 20,
-		//paddingRight: 20,
 	},
 	button: {
 		backgroundColor: '#6a00ff',
@@ -191,6 +190,7 @@ const styles = StyleSheet.create({
 		paddingTop: 5,
 		borderRadius: 5,
 		fontSize: 12,
+		fontFamily: 'Roboto',
 	},
 	list_bottom: {},
 	list_key_result: {
@@ -199,23 +199,28 @@ const styles = StyleSheet.create({
 		borderLeftWidth: 1,
 		borderLeftColor: '#E1F1FE',
 		borderLeftStyle: 'solid',
-		paddingBottom: 20,
+		paddingBottom: 0,
 		display: 'flex',
 		flexDirection: 'row',
 		justifyContent: 'space-between',
 		alignItems: 'flex-start',
+		paddingTop: 0,
 	},
 	key_result_left: {
 		width: '85%',
+		alignItems: 'flex-start',
 	},
 	key_result_right: {
-		width: '15%',
+		width: 30,
+		textAlign: 'right',
 	},
 	key_due_date: {
 		fontSize: 10,
+		fontFamily: 'Roboto',
 		color: '#626262',
-		textAlign: 'right',
-		paddingTop: 10,
+		textAlign: 'left',
+		paddingTop: 2,
+		opacity: 0.6,
 	},
 	list_content: {
 		paddingTop: 0,
@@ -223,29 +228,52 @@ const styles = StyleSheet.create({
 	},
 	obj_title: {
 		maxWidth: '80%',
-		fontWeight: 'semiBold',
-		fontSize: 13,
+		fontWeight: 700,
+		fontSize: 14,
+		fontFamily: 'Roboto',
+		color: '#292929',
 	},
 	key_title: {
 		maxWidth: '80%',
-		fontSize: 12,
-		color: '#626262',
+		fontSize: 14,
+		fontFamily: 'Roboto',
+		color: '#292929',
+		marginTop: -3,
 	},
 	obj_score: {
-		width: 60,
-		fontSize: 12,
-		fontWeight: 'semibold',
-		display: 'flex',
-		justifyContent: 'flex-end',
-		textAlign: 'right',
+		width: 30,
+		height: 30,
+		borderRadius: 30,
+		backgroundColor: '#ffe4cc',
+		fontSize: 10,
+		fontFamily: 'Roboto',
+		fontWeight: 500,
+
+		textAlign: 'center',
+		paddingTop: 10,
+		paddingBottom: 5,
+		paddingLeft: 0,
+		paddingRight: 0,
+		color: '#D95105',
 	},
 	key_score: {
-		//width: 60,
-		fontSize: 12,
-		//display: 'flex',
-		//justifyContent: 'flex-end',
-		textAlign: 'right',
-		color: '#626262',
+		width: 30,
+		height: 30,
+		borderRadius: 30,
+		backgroundColor: '#ffe4cc',
+		fontSize: 10,
+		fontFamily: 'Roboto',
+		fontWeight: 500,
+		display: 'flex',
+		justifyContent: 'center',
+		textAlign: 'center',
+		alignItems: 'center',
+		alignSelf: 'center',
+		paddingTop: 10,
+		paddingBottom: 5,
+		paddingLeft: 2,
+		paddingRight: 2,
+		color: '#D95105',
 	},
 	view_profiles_okrs: {
 		display: 'flex',
@@ -257,14 +285,15 @@ const styles = StyleSheet.create({
 	},
 	textokr: {
 		marginRight: 10,
-		backgroundColor: '#ffffff',
+		backgroundColor: '#f8fbff',
 		paddingLeft: 10,
 		paddingRight: 10,
 		paddingTop: 7,
 		paddingBottom: 7,
 		borderRadius: 50,
-		fontSize: 13,
-		fontWeight: 300,
+		fontSize: 14,
+		fontFamily: 'Roboto',
+		fontWeight: 400,
 		color: '#626262',
 	},
 	view_profile_progress: {
@@ -280,7 +309,7 @@ const styles = StyleSheet.create({
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
 		alignItems: 'center',
-		marginRight: 20,
+		marginRight: 17,
 	},
 	textRiskCount: {
 		width: 25,
@@ -289,9 +318,10 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 		justifyContent: 'flex-start',
 		borderRadius: 50,
-		fontWeight: 500,
+		fontWeight: 400,
 		marginRight: 10,
 		fontSize: 10,
+		fontFamily: 'Roboto',
 		color: '#FA0000',
 		backgroundColor: '#FFBBBB',
 		textAlign: 'center',
@@ -304,9 +334,10 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 		justifyContent: 'flex-start',
 		borderRadius: 50,
-		fontWeight: 500,
+		fontWeight: 400,
 		marginRight: 10,
 		fontSize: 10,
+		fontFamily: 'Roboto',
 		color: '#D95105',
 		backgroundColor: '#FFCA99',
 		textAlign: 'center',
@@ -319,11 +350,12 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 		justifyContent: 'flex-start',
 		borderRadius: 50,
-		fontWeight: 500,
+		fontWeight: 400,
 		marginRight: 10,
 		fontSize: 10,
-		color: '#62626',
-		backgroundColor: '#A1ABB9',
+		fontFamily: 'Roboto',
+		color: '#626262',
+		backgroundColor: '#d7dfea',
 		textAlign: 'center',
 		paddingTop: 7,
 	},
@@ -334,16 +366,18 @@ const styles = StyleSheet.create({
 		alignItems: 'center',
 		justifyContent: 'flex-start',
 		borderRadius: 50,
-		fontWeight: 500,
+		fontWeight: 400,
 		marginRight: 10,
 		fontSize: 10,
+		fontFamily: 'Roboto',
 		color: '#01A871',
-		backgroundColor: '#09CC8C',
+		backgroundColor: '#a9e9dd',
 		textAlign: 'center',
 		paddingTop: 7,
 	},
 	textProgress: {
 		fontSize: 10,
+		fontFamily: 'Roboto',
 		fontWeight: 400,
 		color: '#626262',
 	},
@@ -363,7 +397,7 @@ const styles = StyleSheet.create({
 		borderRadius: 50,
 		backgroundColor: '#F1F2F4',
 		marginRight: 13,
-		marginBottom: 15,
+		marginBottom: 12,
 		minHeight: 20,
 	},
 	con_image: {
@@ -377,6 +411,7 @@ const styles = StyleSheet.create({
 		paddingRight: 10,
 		paddingLeft: 10,
 		fontSize: 14,
+		fontFamily: 'Roboto',
 		fontWeight: 400,
 		color: '#626262',
 		display: 'block',
@@ -389,6 +424,7 @@ const styles = StyleSheet.create({
 		textAlign: 'center',
 		color: '#848484',
 		fontSize: 12,
+		fontFamily: 'Roboto',
 		paddingTop: 10,
 		paddingBottom: 10,
 	},
@@ -401,6 +437,46 @@ const styles = StyleSheet.create({
 		height: 10,
 		borderRadius: 10,
 		backgroundColor: '#E1F1FE',
+	},
+	okr_contributors_summary: {
+		backgroundColor: '#FFFFFF',
+
+		borderRadius: 5,
+		paddingTop: 30,
+		paddingBottom: 10,
+		paddingRight: 20,
+		paddingLeft: 20,
+	},
+	okr_contributors_summary_wrap: {
+		display: 'flex',
+		justifyContent: 'flex-start',
+		flexDirection: 'row',
+		alignItems: 'flex-start',
+		flexWrap: 'wrap',
+	},
+	contributors_summary_tile: {
+		display: 'flex',
+		alignItems: 'center',
+		flexDirection: 'row',
+		justifyContent: 'flex-start',
+		marginRight: 5,
+		marginBottom: 20,
+	},
+	contributors_summary_image: { width: 50, height: 50, borderRadius: 50 },
+	contributors_summary_text: {
+		paddingTop: 8,
+		paddingBottom: 8,
+		paddingLeft: 10,
+		paddingRight: 0,
+		fontSize: 14,
+		fontFamily: 'Roboto',
+		fontWeight: 400,
+		color: '#626262',
+		display: 'flex',
+		alignItems: 'center',
+		flexDirection: 'row',
+		justifyContent: 'flex-start',
+		flexBasis: 110,
 	},
 });
 
@@ -506,6 +582,37 @@ export function OkrDetailPdf(props) {
 
 									<OkrObjective data={userData.privateMyGoals} />
 								</View>
+								<View style={styles.sub_header}>
+									<Text style={styles.sub_header_text2}>Contributors</Text>
+								</View>
+								<View style={styles.okr_contributors_summary}>
+									<View style={styles.okr_contributors_summary_wrap}>
+										<View style={styles.contributors_summary_tile}>
+											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
+										</View>
+										<View style={styles.contributors_summary_tile}>
+											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+											<Text style={styles.contributors_summary_text}>Natalie Thomas</Text>
+										</View>
+										<View style={styles.contributors_summary_tile}>
+											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
+										</View>
+										<View style={styles.contributors_summary_tile}>
+											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
+										</View>
+										<View style={styles.contributors_summary_tile}>
+											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
+										</View>
+										<View style={styles.contributors_summary_tile}>
+											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
+										</View>
+									</View>
+								</View>
 							</View>
 						</View>
 
@@ -528,7 +635,7 @@ export function OkrObjective(props) {
 				props.data.map((a, idx) => {
 					return (
 						<View style={styles.okr_details_list} key={createUUID()}>
-							<View style={styles.list_top}>
+							<View wrap={false} style={styles.list_top}>
 								<Text style={styles.obj_title}>{a.okrObjective}</Text>
 								<Text style={styles.obj_score}>{a.objAvgScore}%</Text>
 							</View>
@@ -546,15 +653,16 @@ export function OkrKeyResult(props) {
 				props.data.map((a) => {
 					return (
 						<View style={styles.list_key_result}>
-							<Text style={styles.dots}></Text>
+							<Text wrap={false} style={styles.dots}></Text>
 							<View style={styles.key_result_left}>
 								<View style={styles.list_content} key={createUUID()}>
 									<Text style={styles.key_title}>{a.keyDesc}</Text>
+									<Text style={styles.key_due_date}>Due Date: Jul 20</Text>
 								</View>
 								<View style={styles.con_list}>
 									<View style={styles.list_tile}>
 										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
+										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
 									</View>
 									<View style={styles.list_tile}>
 										<Image style={styles.con_image} source={OKR_Profile_Pic} />
@@ -566,9 +674,8 @@ export function OkrKeyResult(props) {
 									</View>
 								</View>
 							</View>
-							<View style={styles.key_result_right} key={createUUID()}>
+							<View wrap={false} style={styles.key_result_right} key={createUUID()}>
 								<Text style={styles.key_score}>{a.score}%</Text>
-								<Text style={styles.key_due_date}>Due Date: Jul 20</Text>
 							</View>
 						</View>
 					);
