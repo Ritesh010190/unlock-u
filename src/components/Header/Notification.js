@@ -218,7 +218,7 @@ export default function Notification(props) {
 				}
 			}
 
-			if (e === '') {
+			if (Boolean(item.id) && item.id) {
 				props.readSingleNotification(item.id).then((resp) => {
 					if (resp) {
 						//fetch notification is done from interceptor
