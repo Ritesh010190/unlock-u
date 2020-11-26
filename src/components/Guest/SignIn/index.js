@@ -10,6 +10,7 @@ import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
 import './style.scss';
+import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 
 export default function Login(props) {
 	const { t } = props;
@@ -30,10 +31,10 @@ export default function Login(props) {
 	if (userDetail) {
 		if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
 			setLocalStorageItem('LoginAs', 'admin');
-			props.history.push('/organization');
+			props.history.push(ORGANIZATIONS);
 		} else {
 			setLocalStorageItem('LoginAs', 'user');
-			props.history.push('/unlock-me');
+			props.history.push(HOME);
 		}
 	}
 
@@ -89,37 +90,48 @@ export default function Login(props) {
 				lastName: props.entity.lastName,
 			});
 			//===================================//
-			let empId = getLocalStorageItem('empId');
 
-			if (empId && parseInt(empId) !== props.entity.employeeId) {
-				removeLocalStorageItem('redirectUrl');
-				removeLocalStorageItem('empId');
-			}
 			let redirectUrl = getLocalStorageItem('redirectUrl');
 			if (Boolean(redirectUrl)) {
-				setLocalStorageItem('LoginAs', 'user');
-				//=== if user is admin but redirect url is set
-				//=== then user will redirect to that url
 				redirectUrl = JSON.parse(redirectUrl);
 				if (redirectUrl.url && redirectUrl.url.includes('/')) {
-					//== if Contributors is set in the redirect url
-					if (redirectUrl.url.includes('Contributors')) {
-						const itemArray = redirectUrl.url.split('/');
-						const goalId = itemArray[1] ? itemArray[1] : 0;
-						setLocalStorageItem('highlightGoal', goalId);
-						removeLocalStorageItem('redirectUrl');
+					if (
+						redirectUrl.url.includes('Organization') &&
+						props.entity.loggedInAs &&
+						props.entity.loggedInAs === 'Admin'
+					) {
+						setLocalStorageItem('LoginAs', 'admin');
+						props.history.push(ORGANIZATIONS);
+					} else {
+						//== if redirect url is set and redirection
+						//== is not for login user
+						let empId = getLocalStorageItem('empId');
+						if (empId && parseInt(empId) !== props.entity.employeeId) {
+							removeLocalStorageItem('redirectUrl');
+							removeLocalStorageItem('empId');
+						}
+
+						setLocalStorageItem('LoginAs', 'user');
+
+						//== if Contributors is set in the redirect url
+						if (redirectUrl.url.includes('Contributors')) {
+							const itemArray = redirectUrl.url.split('/');
+							const goalId = itemArray[1] ? itemArray[1] : 0;
+							setLocalStorageItem('highlightGoal', goalId);
+							removeLocalStorageItem('redirectUrl');
+						}
+						props.history.push(HOME);
 					}
-					props.history.push('/unlock-me');
 				} else {
 					history.push(redirectUrl.url);
 				}
 				removeLocalStorageItem('empId');
 			} else if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');
-				props.history.push('/organization');
+				props.history.push(ORGANIZATIONS);
 			} else {
 				setLocalStorageItem('LoginAs', 'user');
-				props.history.push('/unlock-me');
+				props.history.push(HOME);
 			}
 			//window.location.reload();
 		} else if (props.signInStatus === 400) {
