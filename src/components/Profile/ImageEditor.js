@@ -92,7 +92,6 @@ export const ImageEditor = (props) => {
 		formData.append('file', file, name);
 
 		const resp = await props.updateProfilePic(formData);
-		console.log('upload photo response =====>', resp);
 		if (resp.data.status === 200) {
 			setUploadingPic(false);
 			props.setFormDataUpdated(false);
@@ -167,9 +166,15 @@ export const ImageEditor = (props) => {
 						/>
 					</div>
 					<Box>
-						<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
-							<DeleteIcon />
-						</IconButton>
+						{Boolean(imagePath) ? (
+							<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
+								<DeleteIcon />
+							</IconButton>
+						) : (
+							<IconButton size='small' className='deleteIcon'>
+								<DeleteIcon />
+							</IconButton>
+						)}
 					</Box>
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='center'>
@@ -224,7 +229,7 @@ export const ImageEditor = (props) => {
 					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
 						{t('saveAndExitBtn')}
 					</Button>
-					<Button className='cancel-btn btn2' color='primary' onClick={props.handleDrawerConfirmation}>
+					<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor({}, false)}>
 						{t('cancelBtn')}
 					</Button>
 				</div>
