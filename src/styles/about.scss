@@ -1,9 +1,7 @@
 @import '../styles/base.scss';
 
 .about-main-wrapper {
-    .MuiDialog-paper {
-        margin-top: 8em;
-    }
+    z-index: 9999 !important;
     .about-us-wrapper {
         padding: 0 1.563em 0.6em;
         width: 26em;
@@ -12,7 +10,7 @@
             padding-bottom: 8.9em;
             margin-top: -0.5em;
             img {
-                width: 60%;
+                width: 55%;
             }
         }
         .inner {
