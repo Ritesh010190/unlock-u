@@ -20,7 +20,7 @@ import Logo from '../../images/okr-logo.svg';
 import { getQuarterStartEnd } from '../../config/utils';
 
 function SimpleDialog(props) {
-	const { openAboutUs, aboutUsOpen } = props;
+	const { openAboutUs, aboutUsOpen, handleMenuClick } = props;
 	const { t } = useTranslation();
 	let { currentYear } = getQuarterStartEnd();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -42,7 +42,7 @@ function SimpleDialog(props) {
 				<div className='inner'>
 					<div className='about-info'>
 						<p>Version: {userDetail.version}</p>
-						<p>Product ID: {userDetail.productID}</p>
+						{/* <p>Product ID: {userDetail.productID}</p> */}
 						<p>License: {userDetail.license}</p>
 						<p>Belongs to: {userDetail.belongsTo}</p>
 						<p>
@@ -50,13 +50,11 @@ function SimpleDialog(props) {
 							&copy; {currentYear} {t('infoproRights')}{' '}
 						</p>
 						<p>
-							<a href='#' target='_blank'>
-								{t('licenseTerms')}
-							</a>{' '}
-							|{' '}
+							{/* <Link onClick={(e) => handleMenuClick(e)}>{t('licenseTerms')}</Link>{' '} */}
+							{/* |{' '}
 							<a href='' target='_blank'>
 								{t('thirdPartyNotice')}
-							</a>
+							</a> */}
 						</p>
 					</div>
 					<div className='warning-info'>{t('warningAboutUs')}</div>
@@ -150,7 +148,7 @@ export default function DrawerList(props) {
 					</Tooltip>
 				</MenuItem>
 			</MenuList>
-			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} />
+			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</Fragment>
 	);
 }
