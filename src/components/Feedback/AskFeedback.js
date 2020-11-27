@@ -309,7 +309,7 @@ export default function AskFeedback(props) {
 													objective.feedbackProvideDetails.length > 1 ? `feedback-comments active` : `feedback-comments`
 												}
 											>
-												<div className={'comments-zoom-in'}>
+												<div className={'comments-zoom-in animate-fadeIn'}>
 													<List className='comments-list'>
 														<ListItem alignItems='flex-start'>
 															<ListItemAvatar>
