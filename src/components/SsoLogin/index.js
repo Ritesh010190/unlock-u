@@ -45,29 +45,39 @@ export default function SsoLogin(props) {
 				});
 				//===================================//
 				let redirectUrl = getLocalStorageItem('redirectUrl');
-				let empId = getLocalStorageItem('empId');
-
-				if (empId && parseInt(empId) !== resp.data.entity.employeeId) {
-					removeLocalStorageItem('redirectUrl');
-					removeLocalStorageItem('empId');
-				}
-
 				if (Boolean(redirectUrl)) {
-					setLocalStorageItem('LoginAs', 'user');
-					//=== if user is admin but redirect url is set
-					//=== then user will redirect to that url
 					redirectUrl = JSON.parse(redirectUrl);
 					if (redirectUrl.url && redirectUrl.url.includes('/')) {
-						//== if Contributors is set in the redirect url
-						if (redirectUrl.url.includes('Contributors')) {
-							const itemArray = redirectUrl.url.split('/');
-							const goalId = itemArray[1] ? itemArray[1] : 0;
-							setLocalStorageItem('highlightGoal', goalId);
-							removeLocalStorageItem('redirectUrl');
+						if (
+							redirectUrl.url.includes('Organization') &&
+							resp.data.entity.loggedInAs &&
+							resp.data.entity.loggedInAs === 'Admin'
+						) {
+							setLocalStorageItem('LoginAs', 'admin');
+							props.history.push(ORGANIZATIONS);
+						} else {
+							//== if redirect url is set and redirection
+							//== is not for login user
+							let empId = getLocalStorageItem('empId');
+							if (empId && parseInt(empId) !== resp.data.entity.employeeId) {
+								removeLocalStorageItem('redirectUrl');
+								removeLocalStorageItem('empId');
+							}
+
+							setLocalStorageItem('LoginAs', 'user');
+
+							//== if Contributors is set in the redirect url
+							if (redirectUrl.url.includes('Contributors')) {
+								const itemArray = redirectUrl.url.split('/');
+								const goalId = itemArray[1] ? itemArray[1] : 0;
+								setLocalStorageItem('highlightGoal', goalId);
+								removeLocalStorageItem('redirectUrl');
+							}
+							props.history.push(HOME);
 						}
-						props.history.push(HOME);
 					} else {
-						history.push(redirectUrl.url);
+						setLocalStorageItem('LoginAs', 'user');
+						props.history.push(redirectUrl.url);
 					}
 					removeLocalStorageItem('empId');
 				} else if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
@@ -77,7 +87,6 @@ export default function SsoLogin(props) {
 					setLocalStorageItem('LoginAs', 'user');
 					props.history.push(HOME);
 				}
-				//window.location.reload();
 			} else {
 				window.location = LOGIN_INITIATOR_URL;
 			}
