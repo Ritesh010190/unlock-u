@@ -1,83 +1,79 @@
 @import 'base.scss';
 .not-found-area {
-    background: url('../images/not-found-img.svg') center center no-repeat;
-    height: 100vh;
-    .inner-area-wrapper {
-        height: 100%;
-        align-items: center;
-        display: flex;
-        justify-content: center;
-        .inner {
-                text-align: center;
-                h1 {
-                    color: $color1;
-                    font-size: $heading1textSize;
-                    font-weight: 900;
-                    margin-bottom: 0.5em;
-                }
-                p {
-                    color: $color3;
-                    max-width: 22.125em;
-                    margin: 0 auto;
-                    font-size: $textSize3;
-                    margin-bottom: 1.625em;
-                }
-                .btn-group {
-                    .btn1 {
-                        box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
-                        margin-right: 2em;
-                        padding: 0 2em;
-                    }
-                    a {
-                        color: $color1;
-                        text-decoration: underline;
-                    }
-                }
-        }
-    }
+	background: url('../images/not-found-img.svg') center center no-repeat;
+	height: 100vh;
+	.inner-area-wrapper {
+		height: 100%;
+		align-items: center;
+		display: flex;
+		justify-content: center;
+		.inner {
+			text-align: center;
+			h1 {
+				color: $color1;
+				font-size: $heading1textSize;
+				font-weight: 900;
+				margin-bottom: 0.5em;
+			}
+			p {
+				color: $color3;
+				max-width: 22.125em;
+				margin: 0 auto;
+				font-size: $textSize3;
+				margin-bottom: 1.625em;
+			}
+			.btn-group {
+				.btn1 {
+					box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+					margin-right: 2em;
+					padding: 0 2em;
+				}
+				a {
+					color: $color1;
+					text-decoration: underline;
+				}
+			}
+		}
+	}
 }
 
-
 .coming-soon-area {
+	background: url('../images/coming-soon.svg') center center no-repeat;
 
-    background: url('../images/coming-soon.svg') center center no-repeat;
+	height: 100vh;
 
-    height: 100vh;
+	.inner-wrapper-area {
+		display: flex;
 
-    .inner-wrapper-area {
+		align-items: center;
 
-        display: flex;
+		height: 100vh;
 
-        align-items: center;
+		padding: 0 5em;
 
-        height: 100vh;
+		.inner-info {
+			max-width: 24.063em;
 
-        padding: 0 5em;
+			img {
+				margin-bottom: 2.063em;
+			}
 
-        .inner-info {
+			h1 {
+				font-size: $heading1textSize;
 
-            max-width: 24.063em;
+				color: $color1;
 
-            img {
+				font-weight: 900;
 
-                margin-bottom: 2.063em;
-
-            }
-
-            h1 {
-
-                font-size: $heading1textSize;
-
-                color: $color1;
-
-                font-weight: 900;
-
-                line-height: 42px;
-
-            }
-
-        }
-
-    }
-
+				line-height: 42px;
+			}
+		}
+	}
+}
+/**error main warapper css**/
+.forbidden-wrapper {
+	.main-wrapper {
+		padding-top: 4.6em;
+		max-width: 100%;
+	}
 }

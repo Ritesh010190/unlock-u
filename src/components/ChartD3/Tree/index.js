@@ -16,10 +16,11 @@ import CreateChild from '../../Admin/Organizations/CreateChild';
 import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
-import { Typography } from '@material-ui/core';
+import { Button, Tooltip, Typography } from '@material-ui/core';
 import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
 import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 
 class Tree extends React.Component {
 	state = {
@@ -782,6 +783,15 @@ class Tree extends React.Component {
 					filterSearchValue={filterSearchValue}
 					zoomFit={this.zoomFit}
 				/>
+				<div className='global-header-info'>
+					<div className='fit-screen-action'>
+						<Tooltip title={'Zoom to Fit'} arrow>
+							<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.75, 500)}>
+								<FitToScreenIcon />
+							</Button>
+						</Tooltip>
+					</div>
+				</div>
 				{orgData && orgData.length > 0 ? (
 					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 						<svg className={rd3tSvgClassName} width='100%' height='100%'>

@@ -73,7 +73,7 @@ export default function ForgotPassword(props) {
 							<img src={RecoverImg} className='img1' alt='' />
 						</div>
 					</div>
-					<div className='inner login-screen'>
+					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper '>
 							<img src={Logo} className='logo' alt='' />
 							<Typography variant='h5'>{t('recoverPassword')}</Typography>
