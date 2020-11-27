@@ -131,7 +131,9 @@ export default function Login(props) {
 						props.history.push(HOME);
 					}
 				} else {
-					history.push(redirectUrl.url);
+					setLocalStorageItem('LoginAs', 'user');
+					removeLocalStorageItem('redirectUrl');
+					props.history.push(redirectUrl.url);
 				}
 				removeLocalStorageItem('empId');
 			} else if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
