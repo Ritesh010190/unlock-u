@@ -77,7 +77,6 @@ export default function SsoLogin(props) {
 						}
 					} else {
 						setLocalStorageItem('LoginAs', 'user');
-						removeLocalStorageItem('redirectUrl');
 						props.history.push(redirectUrl.url);
 					}
 					removeLocalStorageItem('empId');
