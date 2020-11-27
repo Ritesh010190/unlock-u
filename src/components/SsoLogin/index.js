@@ -76,7 +76,9 @@ export default function SsoLogin(props) {
 							props.history.push(HOME);
 						}
 					} else {
-						history.push(redirectUrl.url);
+						setLocalStorageItem('LoginAs', 'user');
+						removeLocalStorageItem('redirectUrl');
+						props.history.push(redirectUrl.url);
 					}
 					removeLocalStorageItem('empId');
 				} else if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
