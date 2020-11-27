@@ -270,13 +270,20 @@
 				padding: 0.35em 0;
 			}
 			&.kr-contributors-list {
+				margin-right: -1em;
+				padding-right: 10px;
 				.MuiListItem-container {
-					padding-right: 2.5em;
+					padding-right: 2.6em;
 					.MuiListItemSecondaryAction-root {
 						right: 0;
 					}
 				}
 				.MuiListItemText-root {
+					.MuiListItemText-primary {
+						text-overflow: ellipsis;
+						overflow: hidden;
+						white-space: nowrap;
+					}
 					a {
 						text-transform: capitalize;
 					}
