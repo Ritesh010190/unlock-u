@@ -137,7 +137,7 @@ const OKRChart = (props) => {
 	const { t } = useTranslation();
 	return (
 		<Fragment>
-			<Box className='okr-report-header'>
+			{/*<Box className='okr-report-header'>
 				<Typography>{selectedButton === 0 ? t('objectives') : t('KeyResults')}</Typography>
 				<ButtonGroup size='large' color='primary' aria-label='button group' className='okr-filter-group'>
 					<Button className={selectedButton === 0 ? 'contained-button' : ''} onClick={() => getReportDetail('okr')}>
@@ -147,25 +147,27 @@ const OKRChart = (props) => {
 						{t('keyResultTab')}
 					</Button>
 				</ButtonGroup>
-			</Box>
-
-			<ChartHeader
-				selectedButton={selectedButton}
-				setShowDetails={setShowDetails}
-				showDetails={showDetails}
-				objectiveDetails={hoverDetail}
-			/>
-			<Box className='graph-chart graph-okr-chart'>
-				<BubbleChart
-					data={showDetails ? details : chartData}
-					showDetails={showDetails}
+	</Box>*/}
+			<Box>
+				<ChartHeader
+					selectedButton={selectedButton}
 					setShowDetails={setShowDetails}
-					getOKRDetails={getOKRDetails}
-					getDetailOnMouseHover={getDetailOnMouseHover}
-					storeDataBeforeHover={storeDataBeforeHover}
-					contributorDetail={contributorDetail}
+					showDetails={showDetails}
+					objectiveDetails={hoverDetail}
+					getReportDetail={getReportDetail}
 				/>
-				<div className='okr-label-bg'></div>
+				<Box className='graph-chart graph-okr-chart'>
+					<BubbleChart
+						data={showDetails ? details : chartData}
+						showDetails={showDetails}
+						setShowDetails={setShowDetails}
+						getOKRDetails={getOKRDetails}
+						getDetailOnMouseHover={getDetailOnMouseHover}
+						storeDataBeforeHover={storeDataBeforeHover}
+						contributorDetail={contributorDetail}
+					/>
+					<div className='okr-label-bg'></div>
+				</Box>
 			</Box>
 		</Fragment>
 	);
