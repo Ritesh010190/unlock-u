@@ -132,7 +132,6 @@ export default function Login(props) {
 					}
 				} else {
 					setLocalStorageItem('LoginAs', 'user');
-					removeLocalStorageItem('redirectUrl');
 					props.history.push(redirectUrl.url);
 				}
 				removeLocalStorageItem('empId');
