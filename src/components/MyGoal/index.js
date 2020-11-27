@@ -137,7 +137,6 @@ export default function MyGoal(props) {
 
 					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
 						setTimeout(() => {
-							setHighlightGoalId(0);
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 						}, 20000);
