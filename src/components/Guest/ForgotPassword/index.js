@@ -79,7 +79,7 @@ export default function ForgotPassword(props) {
 							<Typography variant='h5'>{t('recoverPassword')}</Typography>
 							<Typography>{t('emailRecoverPassword')}</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl>
+								<FormControl error={isFormSubmit && !formData.emailId}>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder='Email Id'
