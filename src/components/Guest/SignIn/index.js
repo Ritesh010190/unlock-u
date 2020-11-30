@@ -1,5 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText, FormControlLabel, Checkbox } from '@material-ui/core';
+import {
+	Typography,
+	FormControl,
+	Input,
+	InputAdornment,
+	IconButton,
+	Button,
+	FormHelperText,
+	FormControlLabel,
+	Checkbox,
+} from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
 import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
