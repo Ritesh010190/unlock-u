@@ -4,6 +4,7 @@ import { BackArrow } from '../../config/svg/GlobalSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { HOME } from '../../config/app-url';
 
 export default function SearchView(props) {
 	const { currentUser, listOkrResult, listOkrStatusResult } = props;
@@ -12,8 +13,13 @@ export default function SearchView(props) {
 
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
-		props.history.push(props.prevRoute);
-		props.updateRoute(props.prevRoute);
+		if (props.prevRoute) {
+			props.history.push(props.prevRoute);
+			props.updateRoute(props.prevRoute);
+		} else {
+			props.history.push(HOME);
+			props.updateRoute(HOME);
+		}
 	};
 
 	const [openAvatar, setOpenAvatar] = useState(false);

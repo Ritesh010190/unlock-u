@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
@@ -11,11 +11,62 @@ import {
 	JourneyIcon,
 	HelpIcon,
 } from '../../config/svg/DrawerSvg';
+import { CloseIcon } from '../../config/svg/GlobalSvg';
 import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../services/StorageService';
+import Dialog from '@material-ui/core/Dialog';
+import '../../styles/about.scss';
+import Logo from '../../images/okr-logo.svg';
+import { getQuarterStartEnd } from '../../config/utils';
+
+function SimpleDialog(props) {
+	const { openAboutUs, aboutUsOpen, handleMenuClick } = props;
+	const { t } = useTranslation();
+	let { currentYear } = getQuarterStartEnd();
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
+	return (
+		<Dialog
+			onClose={(e) => openAboutUs(e, false)}
+			aria-labelledby='simple-dialog-title'
+			open={aboutUsOpen}
+			className='about-main-wrapper'
+		>
+			<Link className='close-icon-right' onClick={(e) => openAboutUs(e, false)}>
+				<CloseIcon />
+			</Link>
+			<div className='about-us-wrapper'>
+				<div className='logo-img'>
+					<img src={Logo} alt='Logo' />
+				</div>
+				<div className='inner'>
+					<div className='about-info'>
+						<p>Version: {userDetail.version}</p>
+						{/* <p>Product ID: {userDetail.productID}</p> */}
+						<p>License: {userDetail.license}</p>
+						<p>Belongs to: {userDetail.belongsTo}</p>
+						<p>
+							{' '}
+							&copy; {currentYear} {t('infoproRights')}{' '}
+						</p>
+						<p>
+							{/* <Link onClick={(e) => handleMenuClick(e)}>{t('licenseTerms')}</Link>{' '} */}
+							{/* |{' '}
+							<a href='' target='_blank'>
+								{t('thirdPartyNotice')}
+							</a> */}
+						</p>
+					</div>
+					<div className='warning-info'>{t('warningAboutUs')}</div>
+				</div>
+			</div>
+		</Dialog>
+	);
+}
 
 export default function DrawerList(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+	const [aboutUsOpen, setAboutUsOpen] = useState(false);
 	const { t } = useTranslation();
 
 	const handleMenuClick = (e) => {
@@ -30,16 +81,21 @@ export default function DrawerList(props) {
 		props.handleToggle(2);
 		window.showCollectorDialog(e);
 	};
+
+	const openAboutUs = (e, value) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAboutUsOpen(value);
+	};
+
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
-				<MenuItem className='disable-link'>
-					<Tooltip title={'coming soon'} arrow>
-						<Link onClick={(e) => handleMenuClick(e)}>
-							<UnlockOkrIcon />
-							<Typography>{t('aboutUnlockOKR')}</Typography>
-						</Link>
-					</Tooltip>
+				<MenuItem>
+					<Link onClick={(e) => openAboutUs(e, true)}>
+						<UnlockOkrIcon />
+						<Typography>{t('aboutUnlockOKR')}</Typography>
+					</Link>
 				</MenuItem>
 				<MenuItem className='disable-link'>
 					<Tooltip title={'coming soon'} arrow>
@@ -92,6 +148,7 @@ export default function DrawerList(props) {
 					</Tooltip>
 				</MenuItem>
 			</MenuList>
+			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</Fragment>
 	);
 }

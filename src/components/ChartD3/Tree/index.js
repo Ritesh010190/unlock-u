@@ -16,9 +16,11 @@ import CreateChild from '../../Admin/Organizations/CreateChild';
 import { AddUser } from '../../Admin/Users/AddUser';
 import OrgHeader from '../../Admin/Organizations/OrgHeader';
 import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
-import { Typography } from '@material-ui/core';
+import { Button, Tooltip, Typography } from '@material-ui/core';
 import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 
 class Tree extends React.Component {
 	state = {
@@ -189,6 +191,9 @@ class Tree extends React.Component {
 	componentDidMount() {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
+		setTimeout(() => {
+			this.redirectToUrl();
+		}, 2000);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -222,6 +227,27 @@ class Tree extends React.Component {
 		// Reset the last target node after we've flushed it to `onUpdate`.
 		this.internalState.targetNode = null;
 	}
+
+	redirectToUrl = () => {
+		let redirectUrl = getLocalStorageItem('redirectUrl');
+		if (Boolean(redirectUrl)) {
+			redirectUrl = JSON.parse(redirectUrl);
+
+			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+				if (redirectUrl.url.includes('Organization')) {
+					const itemArray = redirectUrl.url.split('/');
+					const parentId = itemArray[1] ? itemArray[1] : 0;
+					const orgId = itemArray[2] ? itemArray[2] : 0;
+					if (Boolean(parentId) && parentId > 0) {
+						this.openDrawer('editChild', 'Edit Child', { parentId: parentId, organisationId: orgId });
+					} else {
+						this.openDrawer('editOrg', 'Edit Organization', { parentId: 0, organisationId: orgId });
+					}
+					//removeLocalStorageItem('redirectUrl');
+				}
+			}
+		}
+	};
 
 	/**
 	 * setInitialTreeDepth - Description
@@ -757,6 +783,15 @@ class Tree extends React.Component {
 					filterSearchValue={filterSearchValue}
 					zoomFit={this.zoomFit}
 				/>
+				<div className='global-header-info'>
+					<div className='fit-screen-action'>
+						<Tooltip title={'Zoom to Fit'} arrow>
+							<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.75, 500)}>
+								<FitToScreenIcon />
+							</Button>
+						</Tooltip>
+					</div>
+				</div>
 				{orgData && orgData.length > 0 ? (
 					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 						<svg className={rd3tSvgClassName} width='100%' height='100%'>

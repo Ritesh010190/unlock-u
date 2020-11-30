@@ -434,7 +434,7 @@ export default function CreateOrganization(props) {
 											}
 											label={t('privateLabel')}
 										/>
-										<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
+										<Typography variant='body2'>{t('privateGoalLabel')}</Typography>
 									</FormControl>
 									<div className='okr-form-action'>
 										{createType !== 'editOrg' && (

@@ -1,11 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { MenuItem, Popper, Grow, Paper, ClickAwayListener, MenuList } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 
 export default function OrganizationMenu(props) {
 	const { open, handleClose, anchorEl, currentOrg, openDrawer } = props;
 	const { t } = useTranslation();
-
 	const openOrgDrawer = (type, header, item) => {
 		handleClose();
 		openDrawer(type, header, item);

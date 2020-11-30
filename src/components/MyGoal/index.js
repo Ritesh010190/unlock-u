@@ -134,10 +134,19 @@ export default function MyGoal(props) {
 							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 						}
 					}, 2000);
-					setTimeout(() => {
-						setHighlightGoalId(0);
-						removeLocalStorageItem('highlightGoal');
-					}, 7000);
+
+					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
+						setTimeout(() => {
+							removeLocalStorageItem('highlightGoal');
+							removeLocalStorageItem('goalType');
+						}, 20000);
+					} else {
+						setTimeout(() => {
+							setHighlightGoalId(0);
+							removeLocalStorageItem('highlightGoal');
+							removeLocalStorageItem('goalType');
+						}, 7000);
+					}
 				}
 
 				if (getLocalStorageItem('maxGoalObjectiveId')) {
@@ -428,6 +437,14 @@ export default function MyGoal(props) {
 		type: [],
 	});
 	const [clearDashboardFilter, setClearDashboardFilter] = useState(false);
+	const [isClicked, setIsClicked] = React.useState(0);
+	const [filterCleared, setFilterCleared] = React.useState(false);
+	const clearFilter = () => {
+		setFilterCleared(true);
+		if (!clearDashboardFilter) {
+			filterMyGoalsHandler({});
+		}
+	};
 	const filterList = (event, type, obj) => {
 		setClearDashboardFilter(true);
 		event.stopPropagation();
@@ -552,6 +569,31 @@ export default function MyGoal(props) {
 		}
 	};
 
+	const highlightKeyResult = (item) => {
+		if (
+			getLocalStorageItem('goalType') &&
+			getLocalStorageItem('goalType') === '2' &&
+			item.goalKeyId === highlightGoalId
+		) {
+			return 'newly-highlighted';
+		} else {
+			return '';
+		}
+	};
+
+	const expendKeyResult = (goal) => {
+		if (
+			getLocalStorageItem('goalType') &&
+			getLocalStorageItem('goalType') === '2' &&
+			goal.myGoalsDetails.length > 0 &&
+			goal.myGoalsDetails.find((item) => item.goalKeyId === highlightGoalId)
+		) {
+			return true;
+		} else {
+			return false;
+		}
+	};
+
 	return (
 		<Fragment>
 			{currentUser && (
@@ -654,6 +696,10 @@ export default function MyGoal(props) {
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
 								updateCheckedOption={updateCheckedOption}
+								onSliceClick={(item) => {
+									setIsClicked(item.id);
+								}}
+								filterCleared={filterCleared}
 							/>
 							<MainHeaderView
 								{...props}
@@ -665,6 +711,8 @@ export default function MyGoal(props) {
 								filterCondition={filterCondition}
 								expandAllObjective={expandAllObjective}
 								expandAll={expandAll}
+								clearFilter={clearFilter}
+								isClicked={isClicked}
 							/>
 							<div className='okr-listing-top'>
 								<div className='okr-listing-head'>
@@ -788,11 +836,15 @@ export default function MyGoal(props) {
 												</div>
 											</ListItem>
 										</List>
-										<Collapse className='okr-keys-listing' in={okr.expand}>
+										<Collapse className='okr-keys-listing' in={okr.expand || expendKeyResult(okr)}>
 											{okr.myGoalsDetails.map((item) => (
-												<List key={`krDesc${item.goalKeyId}`}>
+												<List
+													key={`krDesc${item.goalKeyId}`}
+													className={highlightKeyResult(item)}
+													id={`myGoal${item.goalKeyId}`}
+												>
 													<GoalKeys item={item} {...props} />
-													<ListItem className='okr-col2'>
+													<ListItem className={`okr-col2`}>
 														<div className='contributors'>
 															<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
 															{!props.listOkrResult.isLocked &&
