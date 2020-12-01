@@ -1,6 +1,6 @@
 {
   "name": "okr-portal",
-  "version": "0.1.2",
+  "version": "2.5.0",
   "private": true,
   "devDependencies": {
     "enzyme": "^3.11.0",
