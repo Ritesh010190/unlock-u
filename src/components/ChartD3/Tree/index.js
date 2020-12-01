@@ -19,7 +19,7 @@ import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Button, Tooltip, Typography } from '@material-ui/core';
 import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 
 class Tree extends React.Component {

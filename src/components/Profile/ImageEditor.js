@@ -189,8 +189,8 @@ export const ImageEditor = (props) => {
 							scale={sliderValue}
 							rotate={straightenValue}
 							disableBoundaryChecks={false}
-							disableHiDPIScaling={true}
-							crossOrigin={''}
+							disableHiDPIScaling={false}
+							crossOrigin={'anonymous'}
 							className='image-section'
 						/>
 					</Box>
