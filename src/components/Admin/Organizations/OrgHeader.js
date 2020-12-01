@@ -1,6 +1,6 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Button, Typography, InputBase, Tooltip } from '@material-ui/core';
-import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
+import { Button, Typography, InputBase } from '@material-ui/core';
+// import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 

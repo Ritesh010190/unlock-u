@@ -18,7 +18,7 @@ import { setLocalStorageItem, getLocalStorageItem } from '../../services/Storage
 import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
-import { getFullName, isModulePermission, isCurrentCycle } from '../../config/utils';
+import { isModulePermission, isCurrentCycle } from '../../config/utils';
 import AlignmentHead from '../AlignmentMap/AlignmentHead';
 import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
