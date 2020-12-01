@@ -29,7 +29,6 @@ const KRContributors = (props) => {
 		dueDate,
 		score,
 		isProgress,
-		objectiveDescription,
 		objectiveName,
 		keyDescription,
 		isWeekly,

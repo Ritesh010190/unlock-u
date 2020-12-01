@@ -1,12 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { Fragment, useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Button, Menu, MenuItem, IconButton, makeStyles, Tooltip, Icon } from '@material-ui/core';
 import Header from './Header';
 import OkrProgressChart from './OkrProgressChart/index';
 import WeeklyKRChart from './WeeklyKRChart/index';
 import WeeklyKRGrowthChart from './WeeklyKRGrowthChart/index';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd } from '../../config/utils';
+import { getQuarterStartEnd, createUUID } from '../../config/utils';
 import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
 import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
 import { TipsIcon } from '../../config/svg/CommonSvg';
@@ -131,7 +131,7 @@ const Reports = (props) => {
 	const { t } = useTranslation();
 	const krweek = `${KRWeek}`;
 	return (
-		<Fragment>
+		<div key={createUUID()}>
 			<Box>
 				<Header callApis={callApis} />
 			</Box>
@@ -327,7 +327,7 @@ const Reports = (props) => {
 					</Box>
 				</div>
 			</div>
-		</Fragment>
+		</div>
 	);
 };
 

@@ -20,7 +20,22 @@ export default function MyRoleHead(props) {
 			//setSearchValue('');
 		}
 	};
-
+	/*============ Download User List ================*/
+	/*
+	const className = 'download-btn',
+		filename = 'RoleList',
+		fields = {
+			roleName: 'Role Name',
+			roleDescription: 'Role Description',
+			status: 'Status',
+			totalAssignedUsers: 'Total Assigned Users',
+		},
+		style = {
+			padding: '5px',
+		},
+		text = '';
+	*/
+	/*============ Download User List End ============*/
 	const [scrolled, setScrolled] = useState(false);
 
 	const handleScroll = () => {
