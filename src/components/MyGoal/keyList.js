@@ -28,7 +28,7 @@ export default function KeyList(props) {
 		addKey,
 		type,
 		keyDetail,
-		handleDateChange,
+		handleKeyDateChange,
 		onSelectedUser,
 		removeUser,
 		removeKrUser,
@@ -115,7 +115,7 @@ export default function KeyList(props) {
 				<div className='due-date calender-date'>
 					<DatePicker
 						value={keyDetail.dueDate}
-						handleDateChange={handleDateChange}
+						handleDateChange={handleKeyDateChange}
 						format='MMMM d'
 						name={'endDate'}
 						maxDate={goal.endDate}
