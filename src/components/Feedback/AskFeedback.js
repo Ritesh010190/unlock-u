@@ -191,7 +191,7 @@ export default function AskFeedback(props) {
 			}
 		}, 2000);
 	}, []);
-
+	/* ---- Not in Use --- Commented code 
 	const givenByDetail = (feedback) => {
 		return (
 			<ListItem alignItems='flex-start'>
@@ -212,7 +212,7 @@ export default function AskFeedback(props) {
 			</ListItem>
 		);
 	};
-
+	*/
 	return (
 		<Fragment>
 			<div className='okr-drawer-area' onClick={handleEvent}>
