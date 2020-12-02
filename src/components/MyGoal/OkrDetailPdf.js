@@ -501,49 +501,46 @@ export function OkrDetailPdf(props) {
 							<View style={styles.header}>
 								<View style={styles.header_bottom}>
 									<View style={styles.profile_details}>
-										<View>
-											<Image style={styles.user_image} source={OKR_Profile_Pic} />
-										</View>
-
-										{/* {userData.imagePath && userData.imagePath !== null && userData.imagePath.trim() !== '' ?
-                                        <Image
-                                            style={styles.user_image}
-                                            source={`data:image/png;base64, ${userData.imagePath.trim()}`}
-                                        />
-                                        :
-                                        <Image
-                                            style={styles.user_image}
-                                            source={USER_IMAGE}
-                                        />
-                                    } */}
+										{userData.imagePath && userData.imagePath !== null && userData.imagePath.trim() !== '' ? (
+											<View>
+												<Image
+													style={styles.user_image}
+													source={`data:image/png;base64, ${userData.imagePath.trim()}`}
+												/>
+											</View>
+										) : (
+											<View>
+												<Image style={styles.user_image} source={OKR_Profile_Pic} />
+											</View>
+										)}
 										<View style={styles.profile_info}>
 											<Text style={styles.user_name}>{userData.name}</Text>
 											<View style={styles.users_info}>
-												<Text style={styles.text1}>Designation</Text>
-												<Text style={styles.text1}>Department</Text>
-												<Text style={styles.text_last}>Team</Text>
+												{Boolean(userData.designation) && <Text style={styles.text1}>{userData.designation}</Text>}
+												{Boolean(userData.department) && <Text style={styles.text1}>{userData.department}</Text>}
+												{Boolean(userData.team) && <Text style={styles.text_last}>{userData.team}</Text>}
 											</View>
 											<View style={styles.view_profiles_okrs}>
-												<Text style={styles.textokr}>32% Score</Text>
-												<Text style={styles.textokr}>5 Goals</Text>
-												<Text style={styles.textokr}>5 Key Results</Text>
+												<Text style={styles.textokr}>{userData.averageScore}% Score</Text>
+												<Text style={styles.textokr}>{userData.okrCount} Goals</Text>
+												<Text style={styles.textokr}>{userData.keyCount} Key Results</Text>
 											</View>
 											<View style={styles.view_profile_progress}>
 												<View style={styles.view_progress_list}>
-													<Text style={styles.textRiskCount}>3</Text>
-													<Text style={styles.textProgress}>At Risk</Text>
-												</View>
-												<View style={styles.view_progress_list}>
-													<Text style={styles.textTrackCount}>3</Text>
-													<Text style={styles.textProgress}>On Track</Text>
-												</View>
-												<View style={styles.view_progress_list}>
-													<Text style={styles.textNotStartedCount}>14</Text>
+													<Text style={styles.textNotStartedCount}>{userData.notStarted}</Text>
 													<Text style={styles.textProgress}>Not Started</Text>
 												</View>
 												<View style={styles.view_progress_list}>
-													<Text style={styles.textCompletedCount}>100</Text>
-													<Text style={styles.textProgress}>Completed</Text>
+													<Text style={styles.textRiskCount}>{userData.atRisk}</Text>
+													<Text style={styles.textProgress}>At Risk</Text>
+												</View>
+												<View style={styles.view_progress_list}>
+													<Text style={styles.textCompletedCount}>{userData.lagging}</Text>
+													<Text style={styles.textProgress}>Lagging</Text>
+												</View>
+												<View style={styles.view_progress_list}>
+													<Text style={styles.textTrackCount}>{userData.onTrack}</Text>
+													<Text style={styles.textProgress}>On Track</Text>
 												</View>
 											</View>
 
@@ -588,32 +585,7 @@ export function OkrDetailPdf(props) {
 									<Text style={styles.sub_header_text2}>Contributors</Text>
 								</View>
 								<View style={styles.okr_contributors_summary}>
-									<View style={styles.okr_contributors_summary_wrap}>
-										<View wrap={false} style={styles.contributors_summary_tile}>
-											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
-											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal Sundeep</Text>
-										</View>
-										<View wrap={false} style={styles.contributors_summary_tile}>
-											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
-											<Text style={styles.contributors_summary_text}>Natalie Thomas</Text>
-										</View>
-										<View wrap={false} style={styles.contributors_summary_tile}>
-											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
-											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
-										</View>
-										<View wrap={false} style={styles.contributors_summary_tile}>
-											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
-											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
-										</View>
-										<View wrap={false} style={styles.contributors_summary_tile}>
-											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
-											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
-										</View>
-										<View wrap={false} style={styles.contributors_summary_tile}>
-											<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
-											<Text style={styles.contributors_summary_text}>Sundeep Singh Pardal</Text>
-										</View>
-									</View>
+									<OkrContributor data={userData.pdfUniqueContributorsResponses} />
 								</View>
 							</View>
 						</View>
@@ -759,6 +731,31 @@ export function OkrKeyResult(props) {
 							<View wrap={false} style={styles.key_result_right} key={createUUID()}>
 								<Text style={styles.key_score}>{a.score}%</Text>
 							</View>
+						</View>
+					);
+				})}
+		</View>
+	);
+}
+
+export function OkrContributor(props) {
+	return (
+		<View style={styles.okr_contributors_summary_wrap}>
+			{props.data &&
+				props.data.map((a, idx) => {
+					return (
+						<View wrap={false} style={styles.contributors_summary_tile} key={createUUID()}>>
+							{Boolean(a.imagePath) && a.imagePath.trim() !== '' ? (
+								<Image
+									style={styles.contributors_summary_image}
+									source={`data:image/png;base64, ${a.imagePath.trim()}`}
+								/>
+							) : (
+								<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+							)}
+							<Text style={styles.contributors_summary_text}>
+								{a.firstName} {a.lastName}
+							</Text>
 						</View>
 					);
 				})}
