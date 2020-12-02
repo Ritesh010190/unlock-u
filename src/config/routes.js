@@ -27,7 +27,7 @@ import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
-import Organizations from '../components/Admin/Organizations';
+// import Organizations from '../components/Admin/Organizations';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
