@@ -20,6 +20,7 @@ export default function Dashboard(props) {
 		updateCheckedOption,
 		onSliceClick,
 		filterCleared,
+		isParentClicked,
 	} = props;
 	const { okrStatusDetails } = listOkrStatusResult;
 	const { t } = useTranslation();
@@ -29,11 +30,11 @@ export default function Dashboard(props) {
 	const history = useHistory();
 
 	useEffect(() => {
-		if (filterCleared) {
+		if (filterCleared && !isParentClicked) {
 			setIsClicked(0);
 			setSelected(-1);
 		}
-	}, [filterCleared]);
+	}, [filterCleared, isParentClicked]);
 	useEffect(() => {
 		if (props.clearDashboardFilter) {
 			clearFilter();

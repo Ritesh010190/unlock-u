@@ -451,6 +451,7 @@ export default function MyGoal(props) {
 	const [isClicked, setIsClicked] = React.useState(0);
 	const [filterCleared, setFilterCleared] = React.useState(false);
 	const clearFilter = () => {
+		setIsClicked(0);
 		setFilterCleared(true);
 		if (!clearDashboardFilter) {
 			filterMyGoalsHandler({});
@@ -711,6 +712,7 @@ export default function MyGoal(props) {
 									setIsClicked(item.id);
 								}}
 								filterCleared={filterCleared}
+								isParentClicked={isClicked}
 							/>
 							<MainHeaderView
 								{...props}
