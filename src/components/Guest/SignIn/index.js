@@ -12,6 +12,8 @@ import '../../../styles/login.scss';
 
 import './style.scss';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
+import { IS_CLIENT } from '../../../config/constant';
+import { ClientLogo } from '../../../images/client-logo.png';
 
 export default function Login(props) {
 	const { t } = props;
@@ -172,6 +174,7 @@ export default function Login(props) {
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
+						{IS_CLIENT && <img src={ClientLogo} className='client-logo' alt='' />}
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>

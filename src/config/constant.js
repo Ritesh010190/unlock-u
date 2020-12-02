@@ -28,3 +28,4 @@ export const Styles = {
 	},
 };
 export const IS_VISIBLE = false;
+export const IS_CLIENT = true;

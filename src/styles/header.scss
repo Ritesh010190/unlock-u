@@ -52,19 +52,19 @@ body {
 							margin-right: 0.5em;
 						}
 					}
-					&.disable-link{
-						a{
+					&.disable-link {
+						a {
 							cursor: default;
-							.MuiTypography-body1{
+							.MuiTypography-body1 {
 								color: $color2;
 							}
-							svg{
-								path{
+							svg {
+								path {
 									fill: $color2;
 								}
 							}
 						}
-						&:hover{
+						&:hover {
 							background-color: $color5;
 						}
 					}
@@ -96,19 +96,19 @@ body {
 					&:hover {
 						background: $color1Light1;
 					}
-					&.disable-link{
-						a{
+					&.disable-link {
+						a {
 							cursor: default;
-							.MuiTypography-body1{
+							.MuiTypography-body1 {
 								color: $color2;
 							}
-							svg{
-								path{
+							svg {
+								path {
 									fill: $color2;
 								}
 							}
 						}
-						&:hover{
+						&:hover {
 							background-color: $color5;
 						}
 					}
@@ -220,6 +220,10 @@ body {
 			.profile-btn {
 				padding: 0;
 			}
+		}
+		.client-logo {
+			max-width: 100px;
+			margin-right: 1em;
 		}
 	}
 }
@@ -506,4 +510,3 @@ body {
 		border-radius: 0 !important;
 	}
 }
-

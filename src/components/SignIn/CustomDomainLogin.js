@@ -15,6 +15,7 @@ import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
 import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
+import { IS_CLIENT } from '../../config/constant';
 
 function CustomDomainLogin() {
 	const [values, setValues] = React.useState({
