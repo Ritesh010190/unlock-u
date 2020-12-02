@@ -1,5 +1,5 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { Button, Box, Slider, IconButton, Typography } from '@material-ui/core';
+import { Button, Box, Slider, IconButton, Typography, Icon } from '@material-ui/core';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useSnackbar } from 'notistack';
@@ -131,6 +131,10 @@ export const ImageEditor = (props) => {
 						setIsImageUpload(true);
 						setImage(null);
 						showImageEditor({}, false);
+						enqueueSnackbar(`Profile image has been deleted successfully`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
 					}
 				})
 				.catch(() => {});
@@ -170,10 +174,27 @@ export const ImageEditor = (props) => {
 							<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
 								<DeleteIcon />
 							</IconButton>
-						) : (
-							<IconButton size='small' className='deleteIcon'>
+						) : image ? (
+							<IconButton
+								size='small'
+								className='deleteIcon'
+								onClick={() => {
+									if (image) {
+										setImage(null);
+										setIsImageUpload(true);
+										enqueueSnackbar(`Profile image has been deleted successfully`, {
+											variant: 'success',
+											autoHideDuration: 5000,
+										});
+									}
+								}}
+							>
 								<DeleteIcon />
 							</IconButton>
+						) : (
+							<Icon size='small' className='deleteIcon'>
+								<DeleteIcon />
+							</Icon>
 						)}
 					</Box>
 				</Box>
