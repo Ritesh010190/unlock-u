@@ -12,7 +12,7 @@ import '../../../styles/login.scss';
 import '../SignIn/style.scss';
 import { clearLocalStorage } from '../../../services/StorageService';
 import { IS_CLIENT } from '../../../config/constant';
-import { ClientLogo } from '../../../images/client-logo.png';
+import ClientLogo from '../../../images/client-logo.png';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);

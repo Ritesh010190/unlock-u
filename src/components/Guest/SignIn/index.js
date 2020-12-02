@@ -13,7 +13,7 @@ import '../../../styles/login.scss';
 import './style.scss';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 import { IS_CLIENT } from '../../../config/constant';
-import { ClientLogo } from '../../../images/client-logo.png';
+import ClientLogo from '../../../images/client-logo.png';
 
 export default function Login(props) {
 	const { t } = props;

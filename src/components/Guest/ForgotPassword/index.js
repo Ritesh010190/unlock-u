@@ -11,7 +11,7 @@ import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
 import '../SignIn/style.scss';
 import { IS_CLIENT } from '../../../config/constant';
-import { ClientLogo } from '../../../images/client-logo.png';
+import ClientLogo from '../../../images/client-logo.png';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();

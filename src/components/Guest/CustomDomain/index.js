@@ -19,7 +19,7 @@ import { getQuarterStartEnd } from '../../../config/utils';
 import '../../../styles/login.scss';
 import '../SignIn/style.scss';
 import { IS_CLIENT } from '../../../config/constant';
-import { ClientLogo } from '../../../images/client-logo.png';
+import ClientLogo from '../../../images/client-logo.png';
 
 export default function CustomDomain(props) {
 	let { currentYear } = getQuarterStartEnd();
