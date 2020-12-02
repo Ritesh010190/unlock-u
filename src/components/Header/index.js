@@ -15,7 +15,12 @@ import AdminNotification from './AdminNotification';
 import TenureNavigation from './TenureNavigation';
 import LinearLoader from '../Common/Loader';
 import { AppBar, Toolbar, IconButton, Drawer } from '@material-ui/core';
-import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
+import {
+	clearLocalStorage,
+	getLocalStorageItem,
+	setLocalStorageItem,
+	removeLocalStorageItem,
+} from '../../services/StorageService';
 import { HOME, ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/header.scss';
 
@@ -55,6 +60,7 @@ export default function Header(props) {
 	};
 
 	const navigateToHomePage = () => {
+		removeLocalStorageItem('currentUser');
 		props.resetOkr();
 		if (getLocalStorageItem('LoginAs') === 'user') {
 			history.push(HOME);
