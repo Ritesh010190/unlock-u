@@ -242,6 +242,7 @@ export default function MyGoal(props) {
 				item.okrProgress = okrProgress;
 				return item;
 			});
+		console.log(goalList);
 		setOriginalGoalList(goalList);
 
 		return goalList;
@@ -274,7 +275,8 @@ export default function MyGoal(props) {
 
 	const expandAllObjective = () => {
 		setExpandAll((prev) => !prev);
-		updateExpandOption(expandAll);
+		const goalListUpdated = updateExpandOption(expandAll);
+		setMyGoalList(goalListUpdated);
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({
@@ -393,6 +395,7 @@ export default function MyGoal(props) {
 			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
 		}));
 		list = _.orderBy(list, column, sortClass);
+		console.log('list', list);
 		setMyGoalList(list);
 		setSortOrder(sortClass);
 		setSortingColumn(column);
