@@ -148,7 +148,7 @@ const OKRChart = (props) => {
 					</Button>
 				</ButtonGroup>
 	</Box>*/}
-			<Box>
+			<Box className='graph-chart-wrap'>
 				<ChartHeader
 					selectedButton={selectedButton}
 					setShowDetails={setShowDetails}

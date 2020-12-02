@@ -229,7 +229,7 @@ const BubbleChart = ({
 						formatter: function () {
 							return `<div class="bubble-wrapper">
 							<p class="bubble-label-1">${this.point.y ? this.point.y : 0} ${t('percentage')}</p>
-							<p class="bubble-label-2">${this.point.z ? this.point.z : 0} ${t('contributors')}</p>
+							<p class="bubble-label-2"><span>${this.point.z ? this.point.z : 0}</span></p>
 							<div/>`;
 						},
 					},

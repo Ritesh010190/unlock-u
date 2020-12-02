@@ -54,6 +54,7 @@ const WeeklyKRChart = (props) => {
 	const basicColumnChartData = {
 		chart: {
 			type: 'column',
+			height: 340,
 		},
 		title: {
 			text: '',
