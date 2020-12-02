@@ -3,7 +3,7 @@ import { ListItemText, ListItem, List, Typography, Link } from '@material-ui/cor
 import { useTranslation } from 'react-i18next';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { BackArrow } from '../../config/svg/GlobalSvg';
-import { HOME } from '../../config/app-url';
+import { HOME, USER_VIEW } from '../../config/app-url';
 import { Fragment } from 'react';
 
 export default function AlignmentHead(props) {
@@ -11,7 +11,7 @@ export default function AlignmentHead(props) {
 	console.log(props);
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
-		if (props.prevRoute) {
+		if (props.prevRoute && props.prevRoute !== USER_VIEW) {
 			props.history.push(props.prevRoute);
 			props.updateRoute(props.prevRoute);
 		} else {
