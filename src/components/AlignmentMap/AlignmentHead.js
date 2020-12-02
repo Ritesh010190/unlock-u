@@ -2,8 +2,13 @@ import React from 'react';
 import { ListItemText, ListItem, List, Typography, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { removeLocalStorageItem } from '../../services/StorageService';
+import { BackArrow } from '../../config/svg/GlobalSvg';
+import { HOME } from '../../config/app-url';
+import { Fragment } from 'react';
 
-export default function AlignmentHead({ alignResult, props }) {
+export default function AlignmentHead(props) {
+	const { alignResult, currentUser } = props;
+	console.log(props);
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
 		if (props.prevRoute) {
@@ -17,16 +22,20 @@ export default function AlignmentHead({ alignResult, props }) {
 	const { t } = useTranslation();
 	return (
 		<div className='global-head-info'>
-			{alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 && (
-				<div className='global-head-title'>
+			<Fragment>
+				{currentUser && (
 					<div className='back-to-main'>
 						<Typography>
 							<Link onClick={goBack}>
 								<BackArrow /> Back
 							</Link>{' '}
-							{t('watchingObjective', { name: currentUser.firstName })}
 						</Typography>
 					</div>
+				)}
+			</Fragment>
+
+			{alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 && (
+				<div className='global-head-title'>
 					<Typography variant='h2'>{t('goalsMap')}</Typography>
 					<List className=''>
 						<ListItem>
