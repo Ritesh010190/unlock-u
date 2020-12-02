@@ -7,7 +7,6 @@ import {
 	ListItemAvatar,
 	ListItemText,
 	Popper,
-	Grow,
 	ClickAwayListener,
 	MenuList,
 } from '@material-ui/core';

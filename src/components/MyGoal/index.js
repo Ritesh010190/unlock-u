@@ -137,7 +137,6 @@ export default function MyGoal(props) {
 
 					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
 						setTimeout(() => {
-							setHighlightGoalId(0);
 							removeLocalStorageItem('highlightGoal');
 							removeLocalStorageItem('goalType');
 						}, 20000);
@@ -225,6 +224,11 @@ export default function MyGoal(props) {
 		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
+				item.myGoalsDetails = item.myGoalsDetails.map((subItem) => ({
+					...subItem,
+					noOfContributor: subItem.contributors.length + 1,
+				}));
+
 				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
 				} else {
@@ -270,7 +274,8 @@ export default function MyGoal(props) {
 
 	const expandAllObjective = () => {
 		setExpandAll((prev) => !prev);
-		updateExpandOption(expandAll);
+		const goalListUpdated = updateExpandOption(expandAll);
+		setMyGoalList(goalListUpdated);
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({
@@ -383,7 +388,12 @@ export default function MyGoal(props) {
 		if (column === sortingColumn) {
 			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
 		}
-		let list = _.orderBy(myGoalList, column, sortClass);
+
+		let list = myGoalList.map((subArray) => ({
+			...subArray,
+			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
+		}));
+		list = _.orderBy(list, column, sortClass);
 		setMyGoalList(list);
 		setSortOrder(sortClass);
 		setSortingColumn(column);

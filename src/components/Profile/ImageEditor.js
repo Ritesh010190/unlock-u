@@ -1,5 +1,5 @@
 import React, { Fragment, useRef, useState } from 'react';
-import { Button, Box, Slider, IconButton, Typography } from '@material-ui/core';
+import { Button, Box, Slider, IconButton, Typography, Icon } from '@material-ui/core';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import AvatarEditor from 'react-avatar-editor';
 import { useSnackbar } from 'notistack';
@@ -92,7 +92,6 @@ export const ImageEditor = (props) => {
 		formData.append('file', file, name);
 
 		const resp = await props.updateProfilePic(formData);
-		console.log('upload photo response =====>', resp);
 		if (resp.data.status === 200) {
 			setUploadingPic(false);
 			props.setFormDataUpdated(false);
@@ -132,6 +131,10 @@ export const ImageEditor = (props) => {
 						setIsImageUpload(true);
 						setImage(null);
 						showImageEditor({}, false);
+						enqueueSnackbar(`Profile image has been deleted successfully`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
 					}
 				})
 				.catch(() => {});
@@ -167,9 +170,32 @@ export const ImageEditor = (props) => {
 						/>
 					</div>
 					<Box>
-						<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
-							<DeleteIcon />
-						</IconButton>
+						{Boolean(imagePath) ? (
+							<IconButton size='small' className='deleteIcon' onClick={() => setModalOpen(true)}>
+								<DeleteIcon />
+							</IconButton>
+						) : image ? (
+							<IconButton
+								size='small'
+								className='deleteIcon'
+								onClick={() => {
+									if (image) {
+										setImage(null);
+										setIsImageUpload(true);
+										enqueueSnackbar(`Profile image has been deleted successfully`, {
+											variant: 'success',
+											autoHideDuration: 5000,
+										});
+									}
+								}}
+							>
+								<DeleteIcon />
+							</IconButton>
+						) : (
+							<Icon size='small' className='deleteIcon'>
+								<DeleteIcon />
+							</Icon>
+						)}
 					</Box>
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='center'>
@@ -184,13 +210,13 @@ export const ImageEditor = (props) => {
 							scale={sliderValue}
 							rotate={straightenValue}
 							disableBoundaryChecks={false}
-							disableHiDPIScaling={true}
-							crossOrigin={''}
+							disableHiDPIScaling={false}
+							crossOrigin={'anonymous'}
 							className='image-section'
 						/>
 					</Box>
 				</Box>
-				<Box display='flex' alignItems='center' justifyContent='space-between'>
+				<Box display='flex' alignItems='center' justifyContent='space-between' className='image-setting'>
 					<Box width={'100%'} p={2}>
 						<Typography>Zoom</Typography>
 						<Slider
@@ -224,7 +250,7 @@ export const ImageEditor = (props) => {
 					<Button className='submitBtn btn1' color='primary' onClick={onClickSave} disabled={uploadingPic}>
 						{t('saveAndExitBtn')}
 					</Button>
-					<Button className='cancel-btn btn2' color='primary' onClick={props.handleDrawerConfirmation}>
+					<Button className='cancel-btn btn2' color='primary' onClick={() => showImageEditor({}, false)}>
 						{t('cancelBtn')}
 					</Button>
 				</div>

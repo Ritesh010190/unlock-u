@@ -178,9 +178,13 @@ export default function TenureNavigation(props) {
 					removeLocalStorageItem('redirectUrl');
 					history.push(USER_VIEW);
 				}
-			} else {
-				history.push(redirectUrl.url);
+			} else if (redirectUrl.url && redirectUrl.url.includes('unlock-me')) {
+				setLocalStorageItem('LoginAs', 'user');
 				removeLocalStorageItem('redirectUrl');
+				history.push(HOME);
+			} else {
+				removeLocalStorageItem('redirectUrl');
+				history.push(redirectUrl.url);
 			}
 		} else {
 			history.push(HOME);

@@ -1,43 +1,41 @@
 @import '../styles/base.scss';
 
 .about-main-wrapper {
-    .MuiDialog-paper {
-        margin-top: 8em;
-    }
-    .about-us-wrapper {
-        padding: 0 1.563em 0.6em;
-        width: 26em;
-        
-        .logo-img {
-            padding-bottom: 8.9em;
-            margin-top: -0.5em;
-            img {
-                width: 60%;
-            }
-        }
-        .inner {
-            .about-info {
-                font-size: $textSize1;
-                line-height: 22px;
-                color: $color9;
-                padding-bottom: 1.8em;
-                p {
-                    a {
-                        text-decoration: underline;
-                        color: $color1;
-                    }
-                }
-            }
-            .warning-info {
-                font-size: $textSize2;
-                line-height: 18px;
-                color: $color9;
-            }
-        }
-    }
-    .close-icon-right {
-        padding: 0.6em 0.6em 0;
-        display: flex;
-        justify-content: flex-end;
-    }
+	z-index: 9999 !important;
+	.about-us-wrapper {
+		padding: 0 1.863em 1.3em;
+		width: 27.143em;
+		background: url('../images/about-bg.png') no-repeat 0 bottom;
+		.logo-img {
+			padding-bottom: 8.9em;
+			margin-top: -0.5em;
+			img {
+				width: 55%;
+			}
+		}
+		.inner {
+			.about-info {
+				font-size: $textSize1;
+				line-height: 22px;
+				color: $color9;
+				padding-bottom: 1.8em;
+				p {
+					a {
+						text-decoration: underline;
+						color: $color1;
+					}
+				}
+			}
+			.warning-info {
+				font-size: $textSize2;
+				line-height: 18px;
+				color: $color9;
+			}
+		}
+	}
+	.close-icon-right {
+		padding: 0.6em 0.6em 0;
+		display: flex;
+		justify-content: flex-end;
+	}
 }
