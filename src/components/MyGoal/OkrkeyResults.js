@@ -150,7 +150,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 		const isExistInKey =
 			keyDetail.selectedUser && keyDetail.selectedUser.find((user) => user.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExistInKey) {
-			const sourceId = keyDetail.source && keyDetail.source > 0 ? keyDetail.source : 0;
+			const KeyId = keyDetail.goalKeyId ? keyDetail.goalKeyId : 0;
+			const sourceId = keyDetail.source && keyDetail.source > 0 ? keyDetail.source : KeyId;
+
 			const apiData = `sourceType=2&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
 			const resp = await props.checkAlignStatus(apiData);
 			const { entity } = resp.data;
@@ -257,7 +259,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				goal={goal}
 				addKey={addKey}
 				keyDetail={keyDetail}
-				handleDateChange={handleDateChange}
+				handleKeyDateChange={handleDateChange}
 				onSelectedUser={onSelectedUser}
 				removeKrUser={removeKrUser}
 				errorObj={errorObj}

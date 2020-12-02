@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { polyfill } from 'react-lifecycles-compat';
-import { Button, Tooltip } from '@material-ui/core';
+import { Button, Tooltip, Typography } from '@material-ui/core';
 import T from 'prop-types';
 import { layout, select, behavior, event } from 'd3';
 import clone from 'clone';
@@ -12,6 +12,7 @@ import NodeWrapper from './NodeWrapper';
 import Node from './Node';
 import Link from './Link';
 import './style.css';
+import { getFullName } from '../../../config/utils';
 export let prevData = [];
 export let defaultScale = 0;
 class Tree extends React.Component {
@@ -716,17 +717,28 @@ class Tree extends React.Component {
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
 			<Fragment>
-				<div className='fit-screen-action'>
-					<Tooltip title={'Locate Me'} arrow>
-						<Button className='recenter-icon' onClick={() => this.locateMe()}>
-							<ReCenterIcon />
-						</Button>
-					</Tooltip>
-					<Tooltip title={'Zoom to Fit'} arrow>
-						<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.6, 0, 80)}>
-							<FitToScreenIcon />
-						</Button>
-					</Tooltip>
+				<div className="global-header-info">
+					<Fragment>
+						<div className='alignment-top-text'>
+							{this.props.currentUser ? (
+								<Typography variant='body1'>{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}</Typography>
+							) : (
+								<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
+							)}
+						</div>
+					</Fragment>
+					<div className='fit-screen-action'>
+						<Tooltip title={'Locate Me'} arrow>
+							<Button className='recenter-icon' onClick={() => this.locateMe()}>
+								<ReCenterIcon />
+							</Button>
+						</Tooltip>
+						<Tooltip title={'Zoom to Fit'} arrow>
+							<Button className='fit-to-screen-icon' onClick={() => this.zoomFit(0.6, 0, 80)}>
+								<FitToScreenIcon />
+							</Button>
+						</Tooltip>
+					</div>
 				</div>
 				<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
 					<svg className={rd3tSvgClassName} width='100%' height='100%'>

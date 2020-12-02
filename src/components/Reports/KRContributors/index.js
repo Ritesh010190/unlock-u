@@ -10,7 +10,6 @@ import {
 	ListItemSecondaryAction,
 	ListItemText,
 	Avatar,
-	Tooltip,
 } from '@material-ui/core';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
@@ -20,7 +19,6 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 import { useHistory } from 'react-router-dom';
 import './styles.scss';
 import { useTranslation } from 'react-i18next';
-import { Styles } from '../../../config/constant';
 
 const KRContributors = (props) => {
 	const {
@@ -31,7 +29,6 @@ const KRContributors = (props) => {
 		dueDate,
 		score,
 		isProgress,
-		objectiveDescription,
 		objectiveName,
 		keyDescription,
 		isWeekly,
@@ -108,23 +105,21 @@ const KRContributors = (props) => {
 						) : (
 							''
 						)}
-						<Tooltip title={objectiveName} arrow>
+						<Box>
 							<Typography color='secondary' className='objective-name' variant='body2'>
-								{objectiveName.substring(0, 60) || ''}
-								{objectiveName.length > 60 ? '...' : ''}
+								{objectiveName || ''}
 							</Typography>
-						</Tooltip>
-						<Tooltip title={keyDescription} arrow>
+						</Box>
+						<Box>
 							<Typography color='primary' variant='body1'>
-								{keyDescription.substring(0, 100) || ''}
-								{keyDescription.length > 100 ? '...' : ''}
+								{keyDescription || ''}
 							</Typography>
-						</Tooltip>
+						</Box>
 					</Box>
 					<Box>
 						{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 
-						{contributorList && contributorList.length > 0 ? (
+						{contributorList && contributorList.length > 0 && (
 							<List className='kr-contributors-list' id='custom-scroll'>
 								{contributorList.map((item) => (
 									<ListItem key={item.id}>
@@ -157,8 +152,6 @@ const KRContributors = (props) => {
 									</ListItem>
 								))}
 							</List>
-						) : (
-							<Typography>No Contributor(s) added</Typography>
 						)}
 					</Box>
 				</Box>

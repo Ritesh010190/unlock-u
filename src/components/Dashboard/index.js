@@ -18,6 +18,9 @@ export default function Dashboard(props) {
 		resetOkr,
 		updateRoute,
 		updateCheckedOption,
+		onSliceClick,
+		filterCleared,
+		isParentClicked,
 	} = props;
 	const { okrStatusDetails } = listOkrStatusResult;
 	const { t } = useTranslation();
@@ -26,6 +29,12 @@ export default function Dashboard(props) {
 	const [isClicked, setIsClicked] = React.useState(0);
 	const history = useHistory();
 
+	useEffect(() => {
+		if (filterCleared && !isParentClicked) {
+			setIsClicked(0);
+			setSelected(-1);
+		}
+	}, [filterCleared, isParentClicked]);
 	useEffect(() => {
 		if (props.clearDashboardFilter) {
 			clearFilter();
@@ -54,6 +63,7 @@ export default function Dashboard(props) {
 	const clearFilter = () => {
 		setIsClicked(0);
 		setSelected(-1);
+		onSliceClick && onSliceClick(0);
 		if (!props.clearDashboardFilter) {
 			filterMyGoalsHandler({});
 		}
@@ -65,6 +75,7 @@ export default function Dashboard(props) {
 		setIsClicked(item.id);
 		setSelected(item.id - 1);
 		filterMyGoalsHandler(item);
+		onSliceClick && onSliceClick(item);
 		props.setClearDashboardFilter(false);
 	};
 
@@ -165,11 +176,14 @@ export default function Dashboard(props) {
 							<GoToButton />
 						</Button>
 					)}
-					{isClicked > 0 && (
+
+					{/* 
+					// Commented for - OP-1974
+					 {isClicked > 0 && (
 						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
 							{t('clearFilterLabel')}
 						</Button>
-					)}
+					)} */}
 				</div>
 			</div>
 		</Fragment>

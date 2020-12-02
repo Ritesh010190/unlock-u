@@ -1,6 +1,6 @@
 import React, { Fragment, useState, useEffect } from 'react';
-import { Button, Typography, InputBase, Tooltip } from '@material-ui/core';
-import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
+import { Button, Typography, InputBase } from '@material-ui/core';
+// import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 import { AddIconSvg, SearchIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 
@@ -44,7 +44,7 @@ export default function OrgHeader(props) {
 				<div className='global-head-info'>
 					<Fragment>
 						<div className='global-head-title'>
-							<Typography variant='h2'>{t('organizationLabel')}</Typography>
+							<Typography variant='h2'>{t('organizationLabels')}</Typography>
 						</div>
 					</Fragment>
 				</div>
@@ -71,13 +71,6 @@ export default function OrgHeader(props) {
 					>
 						<AddIconSvg />
 					</Button>
-					<div className='fit-screen-action'>
-						<Tooltip title={'Zoom to Fit'} arrow>
-							<Button className='fit-to-screen-icon' onClick={() => props.zoomFit(0.75, 500)}>
-								<FitToScreenIcon />
-							</Button>
-						</Tooltip>
-					</div>
 				</div>
 			</div>
 		</div>

@@ -24,7 +24,10 @@
 	"editLabel": "Edit",
 	"selectFromList": "Select from the list",
 	"infoproRights": "Infopro Learning, Inc. All rights reserved.",
+	"warningAboutUs": "Warning: This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in server civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law.",
 	"welcome": "Welcome",
+	"licenseTerms": "License Terms",
+	"thirdPartyNotice": "Third Party Notices",
   
 	"profile": "Profile",
 	"switchUser": "Switch to User",
@@ -61,6 +64,7 @@
 	"roleDescPlaceholder": "Type your description here...",
 	"parentOrganizationLabel": "Parent Organisation",
 	"organizationLabel": "Organization",
+	"organizationLabels": "Organizations",
 	"organizationRequired": "Please select organization",
 	"reportingToLabel": "Reporting To",
 	"reportingToRequired": "Please select reporting",
@@ -192,11 +196,11 @@
 	"contactDetails": "Contact Details",
   
 	
-	"askFeedbackOkr":"I would really appreciate if you take a few minutes and share your constructive feedback about this OKR. Thanks in advance!",
-	"askFeedbackKr":"I would really appreciate if you take a few minutes and share your constructive feedback about this KR. Thanks in advance!",
+	"askFeedbackOkr":"I would really appreciate if you take a few minutes and share your constructive feedback on this OKR. Thanks in advance!",
+	"askFeedbackKr":"I would really appreciate if you take a few minutes and share your constructive feedback on this KR. Thanks in advance!",
 	"appreciateTimeOnetoOne":"I would appreciate your time for 1 to 1.",
 	"requestFeedback":"Request feedback",
-	"requestOnetoOne":"Request 1 to 1",
+	"requestOnetoOne":"Request 1:1", 
 	"askFeedbackFromWho":"Who are you asking feedback from?",
 	"withWhomOnetoOne":"With whom you want to set 1 to 1?",
 	"selectEmployee":"Please select employee",
@@ -387,7 +391,8 @@
 	 "progress":"Progress",
 	 "percentScore":"% Score",
    "enterObjective":"Please enter Goal",
-   "empID":"Emp ID"
+   "empID":"Emp ID",
+   "privateGoalLabel":"Please select this only if you want to enable, \"Private Goals\" feature."
   
   }
   

@@ -1,14 +1,14 @@
 import React, { useEffect, Fragment } from 'react';
 import { useHistory } from 'react-router-dom';
-import { clearLocalStorage, setLocalStorageItem } from '../../services/StorageService';
-import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import { setLocalStorageItem, getLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
+import { HOME, LOGIN_INITIATOR_URL, ORGANIZATIONS } from '../../config/app-url';
 import { useTranslation } from 'react-i18next';
 
 export default function SsoLogin(props) {
 	const { t } = useTranslation();
 	let history = useHistory();
 	useEffect(() => {
-		clearLocalStorage();
+		//clearLocalStorage();
 		let queryString = props.location.search.split('&appid=');
 		let appId = queryString[1] ? queryString[1] : '';
 		let qsessionId = queryString[0].split('?sessionid=');
@@ -44,15 +44,49 @@ export default function SsoLogin(props) {
 					lastName: resp.data.entity.lastName,
 				});
 				//===================================//
+				let redirectUrl = getLocalStorageItem('redirectUrl');
+				if (Boolean(redirectUrl)) {
+					redirectUrl = JSON.parse(redirectUrl);
+					if (redirectUrl.url && redirectUrl.url.includes('/')) {
+						if (
+							redirectUrl.url.includes('Organization') &&
+							resp.data.entity.loggedInAs &&
+							resp.data.entity.loggedInAs === 'Admin'
+						) {
+							setLocalStorageItem('LoginAs', 'admin');
+							props.history.push(ORGANIZATIONS);
+						} else {
+							//== if redirect url is set and redirection
+							//== is not for login user
+							let empId = getLocalStorageItem('empId');
+							if (empId && parseInt(empId) !== resp.data.entity.employeeId) {
+								removeLocalStorageItem('redirectUrl');
+								removeLocalStorageItem('empId');
+							}
 
-				if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
+							setLocalStorageItem('LoginAs', 'user');
+
+							//== if Contributors is set in the redirect url
+							if (redirectUrl.url.includes('Contributors')) {
+								const itemArray = redirectUrl.url.split('/');
+								const goalId = itemArray[1] ? itemArray[1] : 0;
+								setLocalStorageItem('highlightGoal', goalId);
+								removeLocalStorageItem('redirectUrl');
+							}
+							props.history.push(HOME);
+						}
+					} else {
+						setLocalStorageItem('LoginAs', 'user');
+						props.history.push(redirectUrl.url);
+					}
+					removeLocalStorageItem('empId');
+				} else if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
 					setLocalStorageItem('LoginAs', 'admin');
-					props.history.push('/organization');
+					props.history.push(ORGANIZATIONS);
 				} else {
 					setLocalStorageItem('LoginAs', 'user');
-					props.history.push('/unlock-me');
+					props.history.push(HOME);
 				}
-				window.location.reload();
 			} else {
 				window.location = LOGIN_INITIATOR_URL;
 			}

@@ -9,7 +9,9 @@ import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
+
 import './style.scss';
+import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 
 export default function Login(props) {
 	const { t } = props;
@@ -30,10 +32,10 @@ export default function Login(props) {
 	if (userDetail) {
 		if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
 			setLocalStorageItem('LoginAs', 'admin');
-			props.history.push('/organization');
+			props.history.push(ORGANIZATIONS);
 		} else {
 			setLocalStorageItem('LoginAs', 'user');
-			props.history.push('/unlock-me');
+			props.history.push(HOME);
 		}
 	}
 
@@ -92,30 +94,48 @@ export default function Login(props) {
 
 			let redirectUrl = getLocalStorageItem('redirectUrl');
 			if (Boolean(redirectUrl)) {
-				setLocalStorageItem('LoginAs', 'user');
-				//=== if user is admin but redirect url is set
-				//=== then user will redirect to that url
 				redirectUrl = JSON.parse(redirectUrl);
 				if (redirectUrl.url && redirectUrl.url.includes('/')) {
-					//== if Contributors is set in the redirect url
-					if (redirectUrl.url.includes('Contributors')) {
-						const itemArray = redirectUrl.url.split('/');
-						const goalId = itemArray[1] ? itemArray[1] : 0;
-						setLocalStorageItem('highlightGoal', goalId);
-						removeLocalStorageItem('redirectUrl');
+					if (
+						redirectUrl.url.includes('Organization') &&
+						props.entity.loggedInAs &&
+						props.entity.loggedInAs === 'Admin'
+					) {
+						setLocalStorageItem('LoginAs', 'admin');
+						props.history.push(ORGANIZATIONS);
+					} else {
+						//== if redirect url is set and redirection
+						//== is not for login user
+						let empId = getLocalStorageItem('empId');
+						if (empId && parseInt(empId) !== props.entity.employeeId) {
+							removeLocalStorageItem('redirectUrl');
+							removeLocalStorageItem('empId');
+						}
+
+						setLocalStorageItem('LoginAs', 'user');
+
+						//== if Contributors is set in the redirect url
+						if (redirectUrl.url.includes('Contributors')) {
+							const itemArray = redirectUrl.url.split('/');
+							const goalId = itemArray[1] ? itemArray[1] : 0;
+							setLocalStorageItem('highlightGoal', goalId);
+							removeLocalStorageItem('redirectUrl');
+						}
+						props.history.push(HOME);
 					}
-					props.history.push('/unlock-me');
 				} else {
-					history.push(redirectUrl.url);
+					setLocalStorageItem('LoginAs', 'user');
+					props.history.push(redirectUrl.url);
 				}
+				removeLocalStorageItem('empId');
 			} else if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
 				setLocalStorageItem('LoginAs', 'admin');
-				props.history.push('/organization');
+				props.history.push(ORGANIZATIONS);
 			} else {
 				setLocalStorageItem('LoginAs', 'user');
-				props.history.push('/unlock-me');
+				props.history.push(HOME);
 			}
-			window.location.reload();
+			//window.location.reload();
 		} else if (props.signInStatus === 400) {
 			const responseAPI = props.messageList;
 			const keys = Object.keys(responseAPI);
@@ -155,13 +175,13 @@ export default function Login(props) {
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>
-				<div className='inner login-screen'>
+				<div className='inner login-form-area'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
 						<Typography variant='h5'>{t('welcome')}</Typography>
 						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl>
+							<FormControl error={isFormSubmit && !formData.userName}>
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
@@ -178,7 +198,12 @@ export default function Login(props) {
 									<FormHelperText>{`Email is not valid`}</FormHelperText>
 								)}
 							</FormControl>
-							<FormControl variant='outlined' style={{ width: '100%' }} className='pass-txtbox'>
+							<FormControl
+								variant='outlined'
+								style={{ width: '100%' }}
+								className='pass-txtbox'
+								error={isFormSubmit && !formData.password}
+							>
 								<Input
 									type={formData.showPassword ? 'text' : 'password'}
 									value={formData.password}
@@ -202,7 +227,7 @@ export default function Login(props) {
 								)}
 							</FormControl>
 							<div className='forget-pass'>
-								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>{t('forgotPassword')}</Link>
+								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
 							</div>
 							<Button type='submit' className='btn1 login-btn'>
 								{t('logIn')}

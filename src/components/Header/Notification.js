@@ -171,7 +171,7 @@ export default function Notification(props) {
 		if (Boolean(e)) {
 			e.preventDefault();
 		}
-		
+
 		try {
 			if (item.url && item.url.includes('Feedback')) {
 				const itemArray = item.url.split('/');
@@ -218,7 +218,7 @@ export default function Notification(props) {
 				}
 			}
 
-			if (e === '') {
+			if (Boolean(item.id) && item.id) {
 				props.readSingleNotification(item.id).then((resp) => {
 					if (resp) {
 						//fetch notification is done from interceptor

@@ -18,7 +18,7 @@ import { setLocalStorageItem, getLocalStorageItem } from '../../services/Storage
 import CommonAlign from './CommonAlign';
 import SearchView from './SearchView';
 import MainHeaderView from './MainHeaderView';
-import { getFullName, isModulePermission, isCurrentCycle } from '../../config/utils';
+import { isModulePermission, isCurrentCycle } from '../../config/utils';
 import AlignmentHead from '../AlignmentMap/AlignmentHead';
 import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
@@ -205,13 +205,13 @@ export default function MyGoalHead(props) {
 					) : alignmentMap ? (
 						<Fragment>
 							<AlignmentHead alignResult={listOkrResult} />
-							<div className='alignment-top-text'>
+							{/* <div className='alignment-top-text'>
 								{currentUser ? (
 									<Typography variant='body1'>{t('seeAlignedToUser', { name: getFullName(currentUser) })}</Typography>
 								) : (
 									<Typography variant='body1'>{t('seeAlignedToYou')}</Typography>
 								)}
-							</div>
+							</div> */}
 						</Fragment>
 					) : (
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
