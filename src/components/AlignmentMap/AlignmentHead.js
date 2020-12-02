@@ -25,7 +25,7 @@ export default function AlignmentHead(props) {
 			<Fragment>
 				{currentUser && (
 					<div className='back-to-main'>
-						<Typography>
+						<Typography variant='body2'>
 							<Link onClick={goBack}>
 								<BackArrow /> Back
 							</Link>{' '}
