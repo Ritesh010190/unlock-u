@@ -28,6 +28,7 @@ import AlertDialog from '../../Common/Dialog';
 import { getMonthFirstDate } from '../../../config/utils';
 import Tree from '../../ChartD3/Tree';
 import { useTranslation } from 'react-i18next';
+import LogoEditor from './LogoEditor';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -53,6 +54,9 @@ export default function CreateOrganization(props) {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [updateData, setUpdateData] = useState(defaultValue);
 	const [isUpdate, setIsUpdate] = useState(false);
+	const [isImageEditor, setIsImageEditor] = useState(false);
+	const [uploadedImage, setUploadedImage] = useState(defaultValue.imagePath);
+
 	useEffect(() => {
 		if (createType === 'editOrg') {
 			setLoader(true);
@@ -82,6 +86,7 @@ export default function CreateOrganization(props) {
 							leaderName,
 							logoName,
 						});
+						setUploadedImage(organisationLogo);
 					}
 				})
 				.catch((error) => {
@@ -111,7 +116,16 @@ export default function CreateOrganization(props) {
 	};
 
 	const checkForUpdate = () => {
-		const { organisationName, organisationLeader, cycleDurationId, isPrivate, leaderName, logoName } = updateData;
+		const {
+			organisationName,
+			organisationLeader,
+			cycleDurationId,
+			isPrivate,
+			leaderName,
+			logoName,
+			imagePath,
+		} = updateData;
+
 		if (
 			organisationName !== orgData.organisationName ||
 			organisationLeader !== orgData.organisationLeader ||
@@ -119,6 +133,7 @@ export default function CreateOrganization(props) {
 			leaderName !== orgData.leaderName ||
 			isPrivate !== orgData.isPrivate ||
 			cycleDurationId !== orgData.cycleDuration ||
+			imagePath !== orgData.imagePath ||
 			isUpdate
 		) {
 			return false;
@@ -229,11 +244,16 @@ export default function CreateOrganization(props) {
 		setOrgData({ ...orgData, cycleStartDate: date });
 	};
 
+	const updateOrgDataImagePath = (formData, imageBase64) => {
+		formData && setOrgData({ ...orgData, imagePath: formData, logoUploaded: true });
+		imageBase64 && setUploadedImage(imageBase64);
+	};
 	const uploadLogoHandler = async () => {
 		if (orgData.imagePath) {
-			const formData = new FormData();
-			formData.append('file', orgData.imagePath);
-			const response = await uploadLogo(formData);
+			// const formData = new FormData();
+			// formData.append('file', orgData.imagePath);
+			// const response = await uploadLogo(formData);
+			const response = await uploadLogo(orgData.imagePath);
 			if (Boolean(response) && response.data && response.data.entity) {
 				setOrgData({ ...orgData, imagePath: response.data.entity });
 				return response.data.entity;
@@ -241,10 +261,10 @@ export default function CreateOrganization(props) {
 		}
 	};
 
-	const handleFileChange = async (e) => {
+	const handleFileChange = async (e, files) => {
 		setIsUpdate(true);
 		setFormError({});
-		const file = e.target.files[0];
+		const file = files ? files : e.target.files[0];
 		const fSize = file.size;
 		const size = Math.round(fSize / 1024);
 		const fileType = file.type;
@@ -254,8 +274,10 @@ export default function CreateOrganization(props) {
 		} else if (!format.includes(fileType.toLowerCase())) {
 			setFormError({ fileType: true });
 		} else {
+			let fileData = { ...orgData, logoName: file.name, organisationLogo: file, logoUploaded: true };
+			fileData = files ? fileData : { ...orgData, imagePath: file };
 			setFormError({});
-			setOrgData({ ...orgData, imagePath: file, logoName: file.name, organisationLogo: file, logoUploaded: true });
+			setOrgData(fileData);
 		}
 	};
 
@@ -270,7 +292,11 @@ export default function CreateOrganization(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		setIsUpdate(true);
-		setOrgData({ ...orgData, imagePath: null, logoName: '', organisationLogo: '', logoUploaded: false });
+		setOrgData({ ...orgData, imagePath: '', logoName: '', organisationLogo: '' });
+	};
+
+	const showImageEditor = (_event, open) => {
+		setIsImageEditor(open);
 	};
 
 	return (
@@ -293,177 +319,198 @@ export default function CreateOrganization(props) {
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
-								<form className='okr-form-fields' noValidate autoComplete='off'>
-									<TextField
-										required
-										className='org-name'
-										id='org-name'
-										label={t('orgNameLabel')}
-										placeholder={t('orgNamePlaceholder')}
-										fullWidth
-										InputLabelProps={{
-											shrink: true,
-										}}
-										error={formError.organisationName}
-										helperText={formError.organisationName && t('orgNameRequired')}
-										value={orgData.organisationName}
-										onChange={(e) => handleChange(e, 'organisationName')}
-									/>
-									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<InputLabel shrink htmlFor='obj-cycle'>
-											{t('leaderLable')}
-										</InputLabel>
-										<GlobalSearch
-											onSelectedUser={onSelectedUser}
-											{...props}
-											module='organization'
-											defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
+								{isImageEditor ? (
+									<LogoEditor
+										{...props}
+										orgData={orgData}
+										handleFileChange={handleFileChange}
+										removeLogo={removeLogo}
+										showImageEditor={showImageEditor}
+										updateOrgDataImagePath={updateOrgDataImagePath}
+									></LogoEditor>
+								) : (
+									<form className='okr-form-fields' noValidate autoComplete='off'>
+										<TextField
+											required
+											className='org-name'
+											id='org-name'
+											label={t('orgNameLabel')}
+											placeholder={t('orgNamePlaceholder')}
+											fullWidth
+											InputLabelProps={{
+												shrink: true,
+											}}
+											error={formError.organisationName}
+											helperText={formError.organisationName && t('orgNameRequired')}
+											value={orgData.organisationName}
+											onChange={(e) => handleChange(e, 'organisationName')}
 										/>
-									</FormControl>
-									{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (
-										<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
-											<FormLabel>{t('uploadLogoLabel')}</FormLabel>
-											<div className='upload-logo'>
-												<button className='file-btn'>{t('chooseFiles')}</button>
-												<input type='file' onChange={handleFileChange} />
-												{orgData.imagePath ? (
-													<List className='file-path-wrapper'>
-														{orgData.logoName && (
-															<ListItem>
-																<Typography variant='body2'>{orgData.logoName ? orgData.logoName : ''}</Typography>
-																<Button className='cancel-btn' onClick={(e) => removeLogo(e)}>
-																	<CancelIcon />
-																</Button>
-															</ListItem>
+										<FormControl variant='outlined' style={{ width: '100%' }}>
+											<InputLabel shrink htmlFor='obj-cycle'>
+												{t('leaderLable')}
+											</InputLabel>
+											<GlobalSearch
+												onSelectedUser={onSelectedUser}
+												{...props}
+												module='organization'
+												defaultValue={createType === 'editOrg' ? orgData.organisationLeader : ''}
+											/>
+										</FormControl>
+										{((currentItem && currentItem.parentId === 0) || createType === 'addOrg') && (
+											<Fragment>
+												<FormControl className='upload-wrapper' variant='outlined' style={{ width: '100%' }}>
+													<FormLabel>{t('uploadLogoLabel')}</FormLabel>
+													<Button className='file-btn' onClick={(event) => showImageEditor(event, true)}>
+														{t('chooseFiles')}
+													</Button>
+													{/* <button className='file-btn'>{t('chooseFiles')}</button>
+													<input type='file' onChange={handleFileChange} /> */}
+													<div className='upload-logo'>
+														{orgData.imagePath ? (
+															<List className='file-path-wrapper'>
+																{orgData.logoName && (
+																	<ListItem>
+																		{uploadedImage ? (
+																			<img alt='Organization Logo' src={uploadedImage} width='40' height='40' />
+																		) : (
+																			''
+																		)}
+																		<Typography variant='body2'>{orgData.logoName ? orgData.logoName : ''}</Typography>
+																		<Button className='cancel-btn' onClick={(e) => removeLogo(e)}>
+																			<CancelIcon />
+																		</Button>
+																	</ListItem>
+																)}
+															</List>
+														) : (
+															''
 														)}
-													</List>
-												) : (
-													''
-												)}
-											</div>
-											<Typography variant='body2'>Note: {t('orgFileTypeMsg')}</Typography>
-											{formError.fileSize && (
-												<Typography color='error' variant='body2' style={{ color: 'red' }}>
-													{t('fileSize1MB')}
+													</div>
+													<Typography variant='body2'>Note: {t('orgFileTypeMsg')}</Typography>
+													{formError.fileSize && (
+														<Typography color='error' variant='body2' style={{ color: 'red' }}>
+															{t('fileSize1MB')}
+														</Typography>
+													)}
+													{formError.fileType && (
+														<Typography color='error' variant='body2' style={{ color: 'red' }}>
+															{t('fileType4OrgLogo')}
+														</Typography>
+													)}
+												</FormControl>
+											</Fragment>
+										)}
+										<div className='due-date calender-date'>
+											<FormLabel required>{t('orgCycleStart')}</FormLabel>
+											<MuiPickersUtilsProvider utils={DateFnsUtils}>
+												<KeyboardDatePicker
+													disableToolbar
+													autoOk
+													variant='inline'
+													format='MMMM d, yyyy'
+													id='start-date'
+													label={t('startDateLabel')}
+													keyboardIcon={<CalenderIcon />}
+													KeyboardButtonProps={{
+														'aria-label': 'change date',
+													}}
+													minDate={createType !== 'editOrg' ? getMonthFirstDate() : null}
+													value={orgData.cycleStartDate}
+													onChange={(e) => handleDateChange(e)}
+													inputProps={{ readOnly: true }}
+													disabled={createType === 'editOrg'} //&& currentItem && currentItem.parentId !== 0
+												/>
+											</MuiPickersUtilsProvider>
+											{formError.cycleStartDate && (
+												<Typography color='error' variant='body1' style={{ color: 'red' }}>
+													{t('startDateRequired')}
 												</Typography>
 											)}
-											{formError.fileType && (
-												<Typography color='error' variant='body2' style={{ color: 'red' }}>
-													{t('fileType4OrgLogo')}
+										</div>
+										<FormControl variant='outlined' style={{ width: '100%' }}>
+											<FormLabel required>{t('cycleLabel')}</FormLabel>
+											<RadioGroup
+												row
+												aria-label='cycleDuration'
+												name='cycleDuration'
+												value={`${orgData.cycleDuration}`}
+												onChange={(e) => handleChange(e, 'cycleDuration')}
+											>
+												<FormControlLabel
+													disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
+													value={'1'}
+													control={<Radio />}
+													label={t('quarterLabel')}
+												/>
+												<FormControlLabel
+													disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
+													value={'2'}
+													control={<Radio />}
+													label={t('halfYearLabel')}
+												/>
+												<FormControlLabel
+													disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
+													value={'3'}
+													control={<Radio />}
+													label={t('yearLabel')}
+												/>
+												<FormControlLabel
+													disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
+													value={'4'}
+													control={<Radio />}
+													label={t('3YearLabel')}
+												/>
+											</RadioGroup>
+											{formError.cycleDuration && (
+												<Typography color='error' variant='body1' style={{ color: 'red' }}>
+													{t('cycleRequired')}
 												</Typography>
 											)}
 										</FormControl>
-									)}
-									<div className='due-date calender-date'>
-										<FormLabel required>{t('orgCycleStart')}</FormLabel>
-										<MuiPickersUtilsProvider utils={DateFnsUtils}>
-											<KeyboardDatePicker
-												disableToolbar
-												autoOk
-												variant='inline'
-												format='MMMM d, yyyy'
-												id='start-date'
-												label={t('startDateLabel')}
-												keyboardIcon={<CalenderIcon />}
-												KeyboardButtonProps={{
-													'aria-label': 'change date',
-												}}
-												minDate={createType !== 'editOrg' ? getMonthFirstDate() : null}
-												value={orgData.cycleStartDate}
-												onChange={(e) => handleDateChange(e)}
-												inputProps={{ readOnly: true }}
-												disabled={createType === 'editOrg'} //&& currentItem && currentItem.parentId !== 0
-											/>
-										</MuiPickersUtilsProvider>
-										{formError.cycleStartDate && (
-											<Typography color='error' variant='body1' style={{ color: 'red' }}>
-												{t('startDateRequired')}
-											</Typography>
-										)}
-									</div>
-									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel required>{t('cycleLabel')}</FormLabel>
-										<RadioGroup
-											row
-											aria-label='cycleDuration'
-											name='cycleDuration'
-											value={`${orgData.cycleDuration}`}
-											onChange={(e) => handleChange(e, 'cycleDuration')}
-										>
+										<FormControl variant='outlined' style={{ width: '100%' }}>
+											<FormLabel>{t('objectiveTypeLabel')}</FormLabel>
 											<FormControlLabel
-												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
-												value={'1'}
-												control={<Radio />}
-												label={t('quarterLabel')}
+												control={
+													<Checkbox
+														id='private'
+														checked={orgData.isPrivate ? true : false}
+														color='primary'
+														onChange={(e) => handleChange(e, 'isPrivate')}
+													/>
+												}
+												label={t('privateLabel')}
 											/>
-											<FormControlLabel
-												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
-												value={'2'}
-												control={<Radio />}
-												label={t('halfYearLabel')}
-											/>
-											<FormControlLabel
-												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
-												value={'3'}
-												control={<Radio />}
-												label={t('yearLabel')}
-											/>
-											<FormControlLabel
-												disabled={createType === 'editOrg' && currentItem && currentItem.parentId !== 0}
-												value={'4'}
-												control={<Radio />}
-												label={t('3YearLabel')}
-											/>
-										</RadioGroup>
-										{formError.cycleDuration && (
-											<Typography color='error' variant='body1' style={{ color: 'red' }}>
-												{t('cycleRequired')}
-											</Typography>
-										)}
-									</FormControl>
-									<FormControl variant='outlined' style={{ width: '100%' }}>
-										<FormLabel>{t('objectiveTypeLabel')}</FormLabel>
-										<FormControlLabel
-											control={
-												<Checkbox
-													id='private'
-													checked={orgData.isPrivate ? true : false}
-													color='primary'
-													onChange={(e) => handleChange(e, 'isPrivate')}
-												/>
-											}
-											label={t('privateLabel')}
-										/>
-										<Typography variant='body2'>{t('privateGoalLabel')}</Typography>
-									</FormControl>
-									<div className='okr-form-action'>
-										{createType !== 'editOrg' && (
-											<Fragment>
-												<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
-													{t('saveAndAddBtn')}
-												</Button>
-												<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
-													{t('saveAndExitBtn')}
-												</Button>
-											</Fragment>
-										)}
-										{createType === 'editOrg' && (
-											<Fragment>
-												<Button
-													disabled={checkForUpdate()}
-													className='submitBtn btn1'
-													color='primary'
-													onClick={(e) => submitRequest(e, 2)}
-												>
-													{t('saveAndExitBtn')}
-												</Button>
-												<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
-													{t('cancelBtn')}
-												</Button>
-											</Fragment>
-										)}
-									</div>
-								</form>
+											<Typography variant='body2'>{t('privateGoalLabel')}</Typography>
+										</FormControl>
+										<div className='okr-form-action'>
+											{createType !== 'editOrg' && (
+												<Fragment>
+													<Button className='submitBtn btn1' color='primary' onClick={(e) => submitRequest(e, 1)}>
+														{t('saveAndAddBtn')}
+													</Button>
+													<Button className='btn5' color='primary' onClick={(e) => submitRequest(e, 2)}>
+														{t('saveAndExitBtn')}
+													</Button>
+												</Fragment>
+											)}
+											{createType === 'editOrg' && (
+												<Fragment>
+													<Button
+														disabled={checkForUpdate()}
+														className='submitBtn btn1'
+														color='primary'
+														onClick={(e) => submitRequest(e, 2)}
+													>
+														{t('saveAndExitBtn')}
+													</Button>
+													<Button className='btn5' color='primary' onClick={handleDrawerConfirmation}>
+														{t('cancelBtn')}
+													</Button>
+												</Fragment>
+											)}
+										</div>
+									</form>
+								)}
 							</div>
 						</div>
 					</div>
