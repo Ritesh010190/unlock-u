@@ -242,7 +242,6 @@ export default function MyGoal(props) {
 				item.okrProgress = okrProgress;
 				return item;
 			});
-		console.log(goalList);
 		setOriginalGoalList(goalList);
 
 		return goalList;
@@ -395,7 +394,6 @@ export default function MyGoal(props) {
 			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
 		}));
 		list = _.orderBy(list, column, sortClass);
-		console.log('list', list);
 		setMyGoalList(list);
 		setSortOrder(sortClass);
 		setSortingColumn(column);
