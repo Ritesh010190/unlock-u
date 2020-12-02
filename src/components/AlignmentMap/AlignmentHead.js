@@ -1,13 +1,32 @@
 import React from 'react';
-import { ListItemText, ListItem, List, Typography } from '@material-ui/core';
+import { ListItemText, ListItem, List, Typography, Link } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
+import { removeLocalStorageItem } from '../../services/StorageService';
 
-export default function AlignmentHead({ alignResult }) {
+export default function AlignmentHead({ alignResult, props }) {
+	const goBack = () => {
+		removeLocalStorageItem('currentUser');
+		if (props.prevRoute) {
+			props.history.push(props.prevRoute);
+			props.updateRoute(props.prevRoute);
+		} else {
+			props.history.push(HOME);
+			props.updateRoute(HOME);
+		}
+	};
 	const { t } = useTranslation();
 	return (
 		<div className='global-head-info'>
 			{alignResult && alignResult.myGoalOkrResponses && alignResult.myGoalOkrResponses.length > 0 && (
 				<div className='global-head-title'>
+					<div className='back-to-main'>
+						<Typography>
+							<Link onClick={goBack}>
+								<BackArrow /> Back
+							</Link>{' '}
+							{t('watchingObjective', { name: currentUser.firstName })}
+						</Typography>
+					</div>
 					<Typography variant='h2'>{t('goalsMap')}</Typography>
 					<List className=''>
 						<ListItem>
