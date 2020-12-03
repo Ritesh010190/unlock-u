@@ -274,7 +274,8 @@ export default function MyGoal(props) {
 
 	const expandAllObjective = () => {
 		setExpandAll((prev) => !prev);
-		updateExpandOption(expandAll);
+		const goalListUpdated = updateExpandOption(expandAll);
+		setMyGoalList(goalListUpdated);
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({

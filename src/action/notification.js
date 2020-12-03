@@ -32,7 +32,6 @@ export const fetchNotification = (data) => {
 	};
 };
 
-
 const fetchNotificationForAdminPending = () => ({
 	type: actionTypes.FETCH_NOTIFICATION_ADMIN_PENDING,
 });
