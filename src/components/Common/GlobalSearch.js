@@ -224,6 +224,8 @@ const GlobalSearch = (props) => {
 		} catch (err) {}
 		if (type === 1) {
 			props.resetAlignment();
+			props.resetOkr();
+			props.updatePrevRoute(props.currentRoute);
 			history.push(ALIGNMENT_MAP);
 			props.updateRoute(ALIGNMENT_MAP);
 			ref.current.clear();
