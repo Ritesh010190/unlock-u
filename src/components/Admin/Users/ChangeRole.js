@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 export const ChangeRole = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { changeUsersRole, handleDrawerClose, roleList, checkedUser, open} = props;
+	const { changeUsersRole, handleDrawerClose, roleList, checkedUser, open } = props;
 	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);

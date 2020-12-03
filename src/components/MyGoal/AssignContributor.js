@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState} from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { InputLabel, List, ListItem, Button, Avatar, Typography } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getUserName } from '../../config/utils';
@@ -13,14 +13,14 @@ export default function AssignContributor(props) {
 		if (addKey.type === 'assignOkr' || addKey.type === 'assignKr') {
 			setDefaultFocus(true);
 		}
-	}, [addKey])
+	}, [addKey]);
 
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>
 				{t('assignContributor')}
 			</InputLabel>
-			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} defaultFocus={defaultFocus}/>
+			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} defaultFocus={defaultFocus} />
 			<div className='contributors-chip'>
 				<List>
 					{goal &&

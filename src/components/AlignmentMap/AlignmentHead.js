@@ -8,7 +8,6 @@ import { Fragment } from 'react';
 
 export default function AlignmentHead(props) {
 	const { alignResult, currentUser } = props;
-	console.log(props);
 	const goBack = () => {
 		removeLocalStorageItem('currentUser');
 		if (props.prevRoute && props.prevRoute !== USER_VIEW) {
