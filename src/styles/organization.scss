@@ -23,7 +23,7 @@
 		}
 	}
 	.rd3t-tree-container.rd3t-grabbable {
-		padding-top: 25px;
+		padding-top: 10px;
 	}
 }
 .create-org-area {
@@ -97,3 +97,39 @@
 	}
 }
 /**organization header css start here**/
+.organization-logo-wrapper {
+	padding-bottom:0.5em;
+	position: relative;
+	.org-logo {
+		@include flex;
+		align-items: center;
+		justify-content: center;
+		width: 100px;
+		height: 100px;
+		background: $backgroundColor4;		
+		overflow: hidden;
+		position: relative;
+		flex-shrink: 0;
+		border-radius: 50%;	
+	}
+	.no-org-image{
+		svg{
+			path{
+				fill: $color6;
+			}
+		}
+	}
+	.camera-icon {
+		position: absolute;
+		left: 65px;
+		width: 38px;
+		top: 65px;
+		height: 38px;
+		img {
+			cursor: pointer;
+		}
+	}
+	.upload-image-file-input {
+		display: none;
+	}
+}

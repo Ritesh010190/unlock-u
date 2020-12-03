@@ -205,7 +205,7 @@
 	"orgNamePlaceholder": "Введите название организации...",
 	"orgNameRequired": "Пожалуйста, введите название организации.",
 	"leaderLable": "Руководитель",
-	"uploadLogoLabel": "Загрузить логотип",
+	"uploadLogoLabel": "Логотип организации",
 	"startDateLabel": "Дата начала",
 	"startDateRequired": "Пожалуйста, введите дату начала.",
 	"cycleLabel": "Как долго длится цикл?",
