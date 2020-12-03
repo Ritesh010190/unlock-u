@@ -23,8 +23,8 @@ import {
 } from '../../services/StorageService';
 import { HOME, ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/header.scss';
-import ClientLogo from '../../../images/client-logo.png';
 import { IS_CLIENT } from '../../config/constant';
+import ClientLogo from '../../images/client-logo.png';
 
 export default function Header(props) {
 	const { enqueueSnackbar } = useSnackbar();
