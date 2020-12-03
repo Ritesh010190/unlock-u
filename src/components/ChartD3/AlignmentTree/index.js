@@ -218,9 +218,10 @@ class Tree extends React.Component {
 			let xx = x;
 			let yy = y;
 			if (type === 1) {
-				scale = 0.5;
+				scale = 0.55;
 				xx = -node.x;
 				yy = -node.y;
+				console.log(xx);
 				xx = xx * scale + fullWidth / 2;
 				yy = yy * scale + fullHeight / 2;
 				xx = xx - 50;
@@ -228,24 +229,27 @@ class Tree extends React.Component {
 					yy = yy - 100;
 				}
 			}
-			console.log(node);
+			console.log(xx, fullWidth);
 			var translate = [xx, yy - 150];
 
-			svg.transition().call(
-				behavior
-					.zoom()
-					.scaleExtent([scaleExtent.min, scaleExtent.max])
-					.on('zoom', () => {
-						// eslint-disable-next-line react/no-direct-mutation-state
-						this.state.d3.scale = scale;
-						// eslint-disable-next-line react/no-direct-mutation-state
-						this.state.d3.translate = { x: translate[0], y: translate[1] };
-						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-						this.bindZoomListener(this.props);
-					})
-					.translate(translate)
-					.scale(scale).event
-			);
+			svg
+				.transition()
+				.duration(500)
+				.call(
+					behavior
+						.zoom()
+						.scaleExtent([scaleExtent.min, scaleExtent.max])
+						.on('zoom', () => {
+							// eslint-disable-next-line react/no-direct-mutation-state
+							this.state.d3.scale = scale;
+							// eslint-disable-next-line react/no-direct-mutation-state
+							this.state.d3.translate = { x: translate[0], y: translate[1] };
+							root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+							this.bindZoomListener(this.props);
+						})
+						.translate(translate)
+						.scale(scale).event
+				);
 		} catch (e) {
 			console.log(e);
 		}
@@ -470,14 +474,14 @@ class Tree extends React.Component {
 					setTimeout(() => {
 						this.zoomFit(0.65, 750, 100, targetNode, 1);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
-					}, 755);
+					}, 550);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 					setTimeout(() => {
 						this.zoomFit(0.65, 750, 100, targetNode, 1);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
-					}, 755);
+					}, 550);
 				}
 			} else {
 				if (targetNode._collapsed) {
@@ -486,11 +490,11 @@ class Tree extends React.Component {
 					setTimeout(() => {
 						this.zoomFit(0.65, 750, 100, targetNode, 1);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
-					}, 775);
+					}, 550);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
-					setTimeout(() => this.zoomFit(0.65, 750, 100, targetNode, 1), 775);
+					setTimeout(() => this.zoomFit(0.65, 750, 100, targetNode, 1), 550);
 					this.props.updatePrevData(this.state.data[0].children, targetNode);
 				}
 			}
@@ -717,11 +721,13 @@ class Tree extends React.Component {
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
 			<Fragment>
-				<div className="global-header-info">
+				<div className='global-header-info'>
 					<Fragment>
 						<div className='alignment-top-text'>
 							{this.props.currentUser ? (
-								<Typography variant='body1'>{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}</Typography>
+								<Typography variant='body1'>
+									{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}
+								</Typography>
 							) : (
 								<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
 							)}
