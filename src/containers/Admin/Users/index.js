@@ -7,19 +7,19 @@ import {
 	editUsers,
 	updateStatus,
 	deleteUsers,
-	unlockUsers, getDesignation,
+	unlockUsers,
+	getDesignation,
 	changeUsersRole,
 	changeUsersReportingTo,
 	changeUsersOrganization,
-	uploadUser, downloadUserSample
+	uploadUser,
+	downloadUserSample,
 } from '../../../action/users';
 import { bindActionCreators } from 'redux';
 import { withRouter } from 'react-router-dom';
 import { searchEmployee } from '../../../action/search';
 import { updatePage, updateRoute, getMasterData, getUserById } from '../../../action/common';
-import {
-	getOrgList,
-} from '../../../action/organization';
+import { getOrgList } from '../../../action/organization';
 
 const mapStateToProps = (state) => {
 	return {
@@ -64,13 +64,11 @@ const mapDispatchToProps = (dispatch) =>
 			changeUsersRole,
 			changeUsersReportingTo,
 			changeUsersOrganization,
-			uploadUser, getDesignation,
+			uploadUser,
+			getDesignation,
 			downloadUserSample,
 		},
 		dispatch
 	);
 
 export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Users));
-
-
-

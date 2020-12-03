@@ -6,7 +6,6 @@ import {
 	Input,
 	InputAdornment,
 	IconButton,
-	FormGroup,
 	FormControlLabel,
 	Checkbox,
 	Button,
@@ -41,12 +40,12 @@ function CustomDomainLogin() {
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
-						<img src={LoginImage} className='img1' />
+						<img src={LoginImage} alt='Login' className='img1' />
 					</div>
 				</div>
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper custom-login'>
-						<img src={Logo} className='logo' />
+						<img src={Logo} alt='Logo' className='logo' />
 						<Typography variant='h5'>Welcome</Typography>
 						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
 						<form className='login-inner-form custom-login-form'>
