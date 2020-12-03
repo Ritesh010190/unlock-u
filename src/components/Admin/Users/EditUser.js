@@ -366,9 +366,9 @@ export const EditUser = (props) => {
 													module='addUser'
 													defaultValue={formData.reportingTo}
 												/>
-												{formData.reportingTo === userDetail.employeeId &&
+												{formData.reportingTo === userDetail.employeeId && (
 													<FormHelperText>{t('assignYourselfInvalid')}</FormHelperText>
-												}
+												)}
 											</FormControl>
 										</div>
 

@@ -532,7 +532,7 @@ export default function AlignmentMap(props) {
 							transitionDuration={transitionDuration}
 							updatePrevData={updatePrevData}
 							setTransitionDuration={setTransitionDuration}
-							t ={t}
+							t={t}
 							{...props}
 						/>
 					</Fragment>

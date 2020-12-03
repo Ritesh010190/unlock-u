@@ -695,11 +695,13 @@ class Tree extends React.Component {
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
 			<Fragment>
-				<div className="global-header-info">
+				<div className='global-header-info'>
 					<Fragment>
 						<div className='alignment-top-text'>
 							{this.props.currentUser ? (
-								<Typography variant='body1'>{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}</Typography>
+								<Typography variant='body1'>
+									{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}
+								</Typography>
 							) : (
 								<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
 							)}

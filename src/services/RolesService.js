@@ -14,4 +14,3 @@ export const editRolesAPI = (data) => putRequest(`${EDIT_ROLES}`, data);
 export const assignRolesAPI = (data) => postRequest(`${ASSIGN_ROLES}`, data);
 export const changeRoleStatusAPI = (data) => putRequest(`${UPDATE_ROLES_STATUS}?${data}`, data);
 export const changeRolePermissionAPI = (data) => putRequest(`${UPDATE_ROLES_PERMISSION}?${data}`, data);
-

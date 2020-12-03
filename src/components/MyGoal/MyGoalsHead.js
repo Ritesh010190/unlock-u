@@ -204,14 +204,7 @@ export default function MyGoalHead(props) {
 						/>
 					) : alignmentMap ? (
 						<Fragment>
-							<AlignmentHead alignResult={listOkrResult} />
-							{/* <div className='alignment-top-text'>
-								{currentUser ? (
-									<Typography variant='body1'>{t('seeAlignedToUser', { name: getFullName(currentUser) })}</Typography>
-								) : (
-									<Typography variant='body1'>{t('seeAlignedToYou')}</Typography>
-								)}
-							</div> */}
+							<AlignmentHead alignResult={listOkrResult} {...props} currentUser={currentUser} />
 						</Fragment>
 					) : (
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
