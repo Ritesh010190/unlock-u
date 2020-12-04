@@ -501,18 +501,7 @@ export function OkrDetailPdf(props) {
 							<View style={styles.header}>
 								<View style={styles.header_bottom}>
 									<View style={styles.profile_details}>
-										{userData.imagePath && userData.imagePath !== null && userData.imagePath.trim() !== '' ? (
-											<View>
-												<Image
-													style={styles.user_image}
-													source={`data:image/png;base64, ${userData.imagePath.trim()}`}
-												/>
-											</View>
-										) : (
-											<View>
-												<Image style={styles.user_image} source={OKR_Profile_Pic} />
-											</View>
-										)}
+										<Image style={styles.user_image} source={OKR_Profile_Pic} />
 										<View style={styles.profile_info}>
 											<Text style={styles.user_name}>{userData.name}</Text>
 											<View style={styles.users_info}>
@@ -543,16 +532,8 @@ export function OkrDetailPdf(props) {
 													<Text style={styles.textProgress}>On Track</Text>
 												</View>
 											</View>
-
-											{/*<Text style={styles.text1}>Empl ID: {userData.employeeCode}</Text>
-											   <Text style={styles.text1}>{userData.organizationName}</Text>
-								               <Text style={styles.text1}>{userData.emailId}</Text>*/}
 										</View>
 									</View>
-									{/* <View style={styles.okr_avg_score}>
-										<Text style={styles.avg_score}>{userData.averageScore}%</Text>
-										<Text style={styles.text1}>Out of 10</Text> 
-									</View>*/}
 								</View>
 							</View>
 							<View style={styles.sub_header}>
@@ -561,25 +542,7 @@ export function OkrDetailPdf(props) {
 
 							<View style={styles.pdf_content}>
 								<View style={styles.okr_details}>
-									{/*<View style={styles.okr_details_head}>
-										<Text style={styles.text2}>
-											Organizational OKRs{' '}
-											{userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
-										</Text>
-										<Text style={styles.button}>Score {userData.averageOrganisationalScore}%</Text>
-								</View>*/}
-
-									<OkrObjective data={userData.organisationalMyGoals} />
-								</View>
-								<View style={styles.okr_details}>
-									{/*	<View style={styles.okr_details_head}>
-										<Text style={styles.text2}>
-											Private OKRs {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
-										</Text>
-										<Text style={styles.button}>Score {userData.averagePrivateScore}%</Text>
-								</View>*/}
-
-									<OkrObjective data={userData.privateMyGoals} />
+									<OkrObjective data={userData.pdfOkrResponses} />
 								</View>
 								<View style={styles.sub_header}>
 									<Text style={styles.sub_header_text2}>Contributors</Text>
@@ -606,14 +569,14 @@ export function OkrObjective(props) {
 	return (
 		<View>
 			{props.data &&
-				props.data.map((a, idx) => {
+				props.data.map((a) => {
 					return (
 						<View style={styles.okr_details_list} key={createUUID()}>
 							<View wrap={false} style={styles.list_top}>
-								<Text style={styles.obj_title}>{a.okrObjective}</Text>
-								<Text style={styles.obj_score}>{a.objAvgScore}%</Text>
+								<Text style={styles.obj_title}>{a.objectiveName}</Text>
+								<Text style={styles.obj_score}>{a.score}%</Text>
 							</View>
-							<OkrKeyResult data={a.scoreKeys} />
+							<OkrKeyResult data={a.pdfGoalKeyResponses} />
 						</View>
 					);
 				})}
@@ -624,112 +587,31 @@ export function OkrKeyResult(props) {
 	return (
 		<View style={styles.list_bottom}>
 			{props.data &&
-				props.data.map((a) => {
+				props.data.map((kr) => {
 					return (
-						<View style={styles.list_key_result}>
+						<View style={styles.list_key_result} key={createUUID()}>
 							<Text wrap={false} style={styles.dots}></Text>
 							<View style={styles.key_result_left}>
 								<View style={styles.list_content} key={createUUID()}>
-									<Text style={styles.key_title}>{a.keyDesc}</Text>
-									<Text style={styles.key_due_date}>Due Date: Jul 20</Text>
+									<Text style={styles.key_title}>{kr.keyDescription}</Text>
+									<Text style={styles.key_due_date}>Due Date: {kr.dueDate}</Text>
 								</View>
 								<View style={styles.con_list}>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Natalie Thomas</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Natalie Thomas</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Natalie Thomas</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Natalie Thomas</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Natalie Thomas</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Natalie Thomas</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Natalie Thomas</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Natalie Thomas</Text>
-									</View>
-									<View style={styles.list_tile}>
-										<Image style={styles.con_image} source={OKR_Profile_Pic} />
-										<Text style={styles.con_text}>Sundeep Singh Pardal</Text>
-									</View>
+									{kr.contributors &&
+										kr.contributors.map((con) => {
+											return (
+												<View style={styles.list_tile} key={createUUID()}>
+													<Image style={styles.con_image} source={OKR_Profile_Pic} />
+													<Text style={styles.con_text}>
+														{con.firstName} {con.lastName}
+													</Text>
+												</View>
+											);
+										})}
 								</View>
 							</View>
-							<View wrap={false} style={styles.key_result_right} key={createUUID()}>
-								<Text style={styles.key_score}>{a.score}%</Text>
+							<View wrap={false} style={styles.key_result_right}>
+								<Text style={styles.key_score}>{kr.score}%</Text>
 							</View>
 						</View>
 					);
@@ -744,15 +626,16 @@ export function OkrContributor(props) {
 			{props.data &&
 				props.data.map((a, idx) => {
 					return (
-						<View wrap={false} style={styles.contributors_summary_tile} key={createUUID()}>>
-							{Boolean(a.imagePath) && a.imagePath.trim() !== '' ? (
+						<View wrap={false} style={styles.contributors_summary_tile} key={createUUID()}>
+							{/* {Boolean(a.imagePath) && a.imagePath.trim() !== '' ? (
 								<Image
 									style={styles.contributors_summary_image}
 									source={`data:image/png;base64, ${a.imagePath.trim()}`}
 								/>
-							) : (
-								<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
-							)}
+							) : ( 
+							)}  */}
+							<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+
 							<Text style={styles.contributors_summary_text}>
 								{a.firstName} {a.lastName}
 							</Text>
