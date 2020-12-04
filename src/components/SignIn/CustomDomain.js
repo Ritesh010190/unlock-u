@@ -1,52 +1,23 @@
 import React from 'react';
 import '../../styles/login.scss';
-import {
-	Typography,
-	FormControl,
-	Input,
-	InputAdornment,
-	IconButton,
-	FormGroup,
-	FormControlLabel,
-	Checkbox,
-	Button,
-} from '@material-ui/core';
+import { Typography, FormControl, Input, InputAdornment, Button } from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
 import { ProfileIcon } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 
 function CustomDomain() {
-	const [values, setValues] = React.useState({
-		amount: '',
-		password: '',
-		weight: '',
-		weightRange: '',
-		showPassword: false,
-	});
-	const handleChange = (prop) => (event) => {
-		setValues({ ...values, [prop]: event.target.value });
-	};
-
-	const handleClickShowPassword = () => {
-		setValues({ ...values, showPassword: !values.showPassword });
-	};
-
-	const handleMouseDownPassword = (event) => {
-		event.preventDefault();
-	};
-
 	return (
 		<section className='sign-in-area'>
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
-						<img src={LoginImage} className='img1' />
+						<img src={LoginImage} alt='Login' className='img1' />
 					</div>
 				</div>
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper custom-domain-content'>
-						<img src={Logo} className='logo' />
+						<img src={Logo} alt='Logo' className='logo' />
 						<Typography variant='h5'>Use Custom Domain</Typography>
 						<Typography>To go to your company's login page, enter the custom domain name.</Typography>
 						<form className='login-inner-form domain-form'>

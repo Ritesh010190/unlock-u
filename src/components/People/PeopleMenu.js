@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 export default function PeopleMenu(props) {
 	const { open, handleClose, anchorEl, currentData } = props;
 	const history = useHistory();
-    const { t } = useTranslation();
+	const { t } = useTranslation();
 	const openProfile = (item) => {
 		setLocalStorageItem('currentUser', JSON.stringify(currentData));
 		props.updatePrevRoute(props.currentRoute);
@@ -35,7 +35,7 @@ export default function PeopleMenu(props) {
 					<ClickAwayListener onClickAway={handleClose}>
 						<Paper>
 							<MenuList autoFocusItem={open} id='menu-list-grow'>
-			                 <MenuItem onClick={() => openProfile(currentData)}>{t('viewObjectives')}</MenuItem>
+								<MenuItem onClick={() => openProfile(currentData)}>{t('viewObjectives')}</MenuItem>
 							</MenuList>
 						</Paper>
 					</ClickAwayListener>

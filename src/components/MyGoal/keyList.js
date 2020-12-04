@@ -62,7 +62,9 @@ export default function KeyList(props) {
 	/** contributor detail and due date */
 	const getContributorAndDueDate = (item) => (
 		<Box display='flex' alignItems='center'>
-			<Contributors type='edit' contributors={item.selectedUser} />
+			<div className='contributors'>
+				<Contributors type='edit' okr={goal} contributors={item.selectedUser} />
+			</div>
 			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 			{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
 				<div className='keys-action'>

@@ -475,6 +475,12 @@ export const AddObjective = (props) => {
 							myGoalsDetails: updatedList,
 						});
 					}
+				} else {
+					setGoal({
+						...goal,
+						contributors: [...new Set([...goal.contributors, ...value])],
+						myGoalsDetails: updatedList,
+					});
 				}
 			} else {
 				setGoal({
