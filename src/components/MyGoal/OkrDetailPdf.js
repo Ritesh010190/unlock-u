@@ -501,7 +501,15 @@ export function OkrDetailPdf(props) {
 							<View style={styles.header}>
 								<View style={styles.header_bottom}>
 									<View style={styles.profile_details}>
-										<Image style={styles.user_image} source={OKR_Profile_Pic} />
+										{Boolean(userData.imagePath) && userData.imagePath.trim() !== '' ? (
+											<Image
+												style={styles.contributors_summary_image}
+												source={{ uri: userData.imagePath, method: 'GET', headers: {}, body: '' }}
+											/>
+										) : (
+											<Image style={styles.user_image} source={OKR_Profile_Pic} />
+										)}
+
 										<View style={styles.profile_info}>
 											<Text style={styles.user_name}>{userData.name}</Text>
 											<View style={styles.users_info}>
