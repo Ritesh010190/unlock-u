@@ -20,7 +20,7 @@ import AssignUser from './AssignUser';
 import { useTranslation } from 'react-i18next';
 
 export const EditRole = (props) => {
-	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus, open} = props;
+	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus, open } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);

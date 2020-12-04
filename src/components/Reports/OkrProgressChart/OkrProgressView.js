@@ -41,6 +41,7 @@ const OkrProgressView = (props) => {
 		setLocalStorageItem('currentUser', JSON.stringify(option));
 		if (type === 1) {
 			props.resetAlignment();
+			props.updatePrevRoute(props.currentRoute);
 			history.push(ALIGNMENT_MAP);
 			props.updateRoute(ALIGNMENT_MAP);
 		} else if (type === 2) {

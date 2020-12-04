@@ -87,7 +87,7 @@ describe('Alignment List Action', () => {
 	// 		});
 	// 		expect(actions.getAlignmentObjectivesList({}, 'parent')).toEqual({});
 	// 	});
-		
+
 	// 	it('should get Organization Objective for child', () => {
 	// 		moxios.wait(() => {
 	// 			const request = moxios.requests.mostRecent();
