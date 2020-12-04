@@ -13,17 +13,15 @@ import {
 	Radio,
 	RadioGroup,
 	FormLabel,
-	List,
-	ListItem,
 } from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CalenderIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
-import LinearLoader from '../../Common/Loader';
+// import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
-import { CancelIcon } from '../../../config/svg/Action';
+// import { CancelIcon } from '../../../config/svg/Action';
 import AlertDialog from '../../Common/Dialog';
 import { getMonthFirstDate } from '../../../config/utils';
 import Tree from '../../ChartD3/Tree';
@@ -49,6 +47,7 @@ export default function CreateOrganization(props) {
 		logoName: '',
 		organisationLogo: '',
 	};
+	// eslint-disable-next-line no-unused-vars
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState(defaultValue);
 	const [formError, setFormError] = useState({});
@@ -56,7 +55,7 @@ export default function CreateOrganization(props) {
 	const [updateData, setUpdateData] = useState(defaultValue);
 	const [isUpdate, setIsUpdate] = useState(false);
 	const [isImageEditor, setIsImageEditor] = useState(false);
-	const [uploadedImage, setUploadedImage] = useState(defaultValue.imagePath);
+	const [uploadedImage, setUploadedImage] = useState(defaultValue.imagePath || '');
 
 	useEffect(() => {
 		if (createType === 'editOrg') {
@@ -87,7 +86,7 @@ export default function CreateOrganization(props) {
 							leaderName,
 							logoName,
 						});
-						setUploadedImage(organisationLogo);
+						setUploadedImage(organisationLogo || '');
 					}
 				})
 				.catch((error) => {
@@ -154,6 +153,10 @@ export default function CreateOrganization(props) {
 						data.imagePath = logoDetails;
 					} catch (err) {
 						enqueueSnackbar(t('uploadingLogoError'), { variant: 'error', autoHideDuration: 5000 });
+					}
+				} else {
+					if (!uploadedImage) {
+						data.imagePath = '';
 					}
 				}
 				data.cycleDuration = parseInt(data.cycleDuration);
@@ -246,8 +249,13 @@ export default function CreateOrganization(props) {
 	};
 
 	const updateOrgDataImagePath = (formData, imageBase64) => {
-		formData && setOrgData({ ...orgData, imagePath: formData, logoUploaded: true });
-		imageBase64 && setUploadedImage(imageBase64);
+		if (formData && imageBase64) {
+			formData && setOrgData({ ...orgData, imagePath: formData, logoUploaded: true });
+			imageBase64 && setUploadedImage(imageBase64);
+		} else {
+			setOrgData({ ...orgData, imagePath: '', logoUploaded: false });
+			setUploadedImage('');
+		}
 	};
 	const uploadLogoHandler = async () => {
 		if (orgData.imagePath) {
@@ -294,6 +302,7 @@ export default function CreateOrganization(props) {
 		e.stopPropagation();
 		setIsUpdate(true);
 		setOrgData({ ...orgData, imagePath: '', logoName: '', organisationLogo: '' });
+		setUploadedImage('');
 	};
 
 	const showImageEditor = (_event, open) => {

@@ -76,10 +76,12 @@ const LogoEditor = (props) => {
 	const onClickSave = () => {
 		setUploadingPic(true);
 		try {
-			if (avatarEditorRef && avatarEditorRef.current) {
+			if (image && avatarEditorRef && avatarEditorRef.current) {
 				const imageBase64 = avatarEditorRef.current.getImageScaledToCanvas().toDataURL();
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file, imageBase64);
+			} else {
+				updateImage('', '');
 			}
 		} catch (err) {
 			setUploadingPic(false);
@@ -87,10 +89,14 @@ const LogoEditor = (props) => {
 		}
 	};
 	const updateImage = async (file, imageBase64) => {
-		const formData = new FormData();
-		const name = imageName ? imageName : `${Math.random(0, 10)}.png`;
-		formData.append('file', file, name);
-		updateOrgDataImagePath(formData, imageBase64);
+		if (file && imageBase64) {
+			const formData = new FormData();
+			const name = imageName ? imageName : `${Math.random(0, 10)}.png`;
+			formData.append('file', file, name);
+			updateOrgDataImagePath(formData, imageBase64);
+		} else {
+			updateOrgDataImagePath('', '');
+		}
 		showImageEditor({}, false);
 	};
 
