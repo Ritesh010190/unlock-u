@@ -186,7 +186,7 @@ class Tree extends React.Component {
 		}
 	};
 
-	zoomFit = (paddingPercent, transitionDuration, top, node, type) => {
+	zoomFit = (paddingPercent, transitionDuration, top, node, type, nodeType) => {
 		try {
 			const { scaleExtent } = this.props;
 			const { rd3tSvgClassName, rd3tGClassName } = this.state;
@@ -224,17 +224,17 @@ class Tree extends React.Component {
 				console.log(xx);
 				xx = xx * scale + fullWidth / 2;
 				yy = yy * scale + fullHeight / 2;
-				xx = xx - 50;
-				if (!node.parentOpen) {
-					yy = yy - 100;
+				// xx = xx - 50;
+				if (nodeType !== 'parent') {
+					yy = yy - 150;
 				}
 			}
 			console.log(xx, fullWidth);
-			var translate = [xx, yy - 150];
+			var translate = [xx, yy - 100];
 
 			svg
 				.transition()
-				.duration(500)
+				.duration(5000)
 				.call(
 					behavior
 						.zoom()
@@ -472,14 +472,14 @@ class Tree extends React.Component {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
-						this.zoomFit(0.65, 750, 100, targetNode, 1);
+						this.zoomFit(0.65, 750, 100, targetNode, 1, type);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 550);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 					setTimeout(() => {
-						this.zoomFit(0.65, 750, 100, targetNode, 1);
+						this.zoomFit(0.65, 750, 100, targetNode, 1, type);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 550);
 				}
@@ -488,13 +488,13 @@ class Tree extends React.Component {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
-						this.zoomFit(0.65, 750, 100, targetNode, 1);
+						this.zoomFit(0.65, 750, 100, targetNode, 1, type);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
 					}, 550);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
-					setTimeout(() => this.zoomFit(0.65, 750, 100, targetNode, 1), 550);
+					setTimeout(() => this.zoomFit(0.65, 750, 100, targetNode, 1, type), 550);
 					this.props.updatePrevData(this.state.data[0].children, targetNode);
 				}
 			}
