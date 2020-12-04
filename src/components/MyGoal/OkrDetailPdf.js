@@ -43,10 +43,18 @@ const styles = StyleSheet.create({
 		fontSize: 12,
 		fontWeight: 300,
 		color: '#626262',
-		borderRightWidth: 1,
-		borderRightColor: '#626262',
-		borderRightStyle: 'solid',
 		paddingRight: 5,
+		//marginRight: 5,
+		fontFamily: 'Roboto',
+	},
+	text_middle: {
+		borderLeftWidth: 1,
+		borderLeftColor: '#626262',
+		borderLeftStyle: 'solid',
+		fontSize: 12,
+		fontWeight: 300,
+		color: '#626262',
+		paddingLeft: 6,
 		marginRight: 5,
 		fontFamily: 'Roboto',
 	},
@@ -61,11 +69,15 @@ const styles = StyleSheet.create({
 		fontFamily: 'Roboto',
 	},
 	text_last: {
-		fontSize: 10,
+		fontSize: 12,
 		fontWeight: 300,
 		fontFamily: 'Roboto',
 		color: '#626262',
 		borderRightWidth: 0,
+		borderLeftWidth: 1,
+		borderLeftColor: '#626262',
+		borderLeftStyle: 'solid',
+		paddingLeft: 6,
 	},
 	flex_content: {
 		display: 'flex',
@@ -89,6 +101,7 @@ const styles = StyleSheet.create({
 	},
 	okr_logo: {
 		width: 122,
+		//height: 32,
 	},
 	okr_period: {
 		display: 'flex',
@@ -506,8 +519,8 @@ export function OkrDetailPdf(props) {
 											<Text style={styles.user_name}>{userData.name}</Text>
 											<View style={styles.users_info}>
 												{Boolean(userData.designation) && <Text style={styles.text1}>{userData.designation}</Text>}
-												{Boolean(userData.department) && <Text style={styles.text1}>{userData.department}</Text>}
-												{Boolean(userData.team) && <Text style={styles.text_last}>{userData.team}</Text>}
+												{Boolean(userData.department) && <Text style={styles.text_middle}>{userData.department}</Text>}
+												{Boolean(userData.team) && <Text style={styles.text_last}>zxzx{userData.team}</Text>}
 											</View>
 											<View style={styles.view_profiles_okrs}>
 												<Text style={styles.textokr}>{userData.averageScore}% Score</Text>
@@ -574,7 +587,13 @@ export function OkrObjective(props) {
 						<View style={styles.okr_details_list} key={createUUID()}>
 							<View wrap={false} style={styles.list_top}>
 								<Text style={styles.obj_title}>{a.objectiveName}</Text>
-								<Text style={[styles.obj_score, { color: '#ffffff', backgroundColor: '#01A871' }]}>{a.score}%</Text>
+								{/*	//Lagging:{ backgroundColor:'#ffe4cc',color:'#D95105'}
+								//At Risk bg:{ backgroundColor: '#ffdddd', color: '#FA0000' }
+								//On Track:{ backgroundColor:'#d4f4ee',color:'#23A57A'}
+								//Not started:{ backgroundColor:'#d7dfea',color:'#626262'}
+								
+					          */}
+								<Text style={[styles.obj_score, { color: '#23A57A', backgroundColor: '#d4f4ee' }]}>{a.score}%</Text>
 							</View>
 							<OkrKeyResult data={a.pdfGoalKeyResponses} />
 						</View>
