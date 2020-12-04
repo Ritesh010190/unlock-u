@@ -47,7 +47,7 @@ export function OkrDetailPdf(props) {
 								<View style={styles.header_bottom}>
 									<View style={styles.profile_details}>
 										{Boolean(userData.imagePath) && userData.imagePath.trim() !== '' ? (
-											<Image style={styles.contributors_summary_image} source={getSource(userData.imagePath, 1)} />
+											<Image style={styles.user_image} source={getSource(userData.imagePath, 1)} />
 										) : (
 											<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
 										)}
@@ -147,7 +147,7 @@ export function OkrKeyResult(props) {
 		<View style={styles.list_bottom}>
 			{props.data &&
 				props.data.map((kr) => {
-					const { okrProgress } = getOkrProgressDetails({ value: kr.score, dueDate: kr.endDate });
+					const { okrProgress } = getOkrProgressDetails({ value: kr.score, dueDate: kr.dueDate });
 					let okrColor = { backgroundColor: '#d7dfea', color: '#626262' };
 					if (okrProgress === 'atRisk') {
 						okrColor = { backgroundColor: '#ffdddd', color: '#FA0000' };
