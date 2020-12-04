@@ -327,22 +327,6 @@ const styles = StyleSheet.create({
 		textAlign: 'center',
 		paddingTop: 7,
 	},
-	textTrackCount: {
-		width: 25,
-		height: 25,
-		display: 'flex',
-		alignItems: 'center',
-		justifyContent: 'flex-start',
-		borderRadius: 50,
-		fontWeight: 400,
-		marginRight: 10,
-		fontSize: 10,
-		fontFamily: 'Roboto',
-		color: '#D95105',
-		backgroundColor: '#FFCA99',
-		textAlign: 'center',
-		paddingTop: 7,
-	},
 	textNotStartedCount: {
 		width: 25,
 		height: 25,
@@ -359,7 +343,23 @@ const styles = StyleSheet.create({
 		textAlign: 'center',
 		paddingTop: 7,
 	},
-	textCompletedCount: {
+	textLaggingCount: {
+		width: 25,
+		height: 25,
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'flex-start',
+		borderRadius: 50,
+		fontWeight: 400,
+		marginRight: 10,
+		fontSize: 10,
+		fontFamily: 'Roboto',
+		color: '#D95105',
+		backgroundColor: '#FFCA99',
+		textAlign: 'center',
+		paddingTop: 7,
+	},
+	textTrackCount: {
 		width: 25,
 		height: 25,
 		display: 'flex',
@@ -524,7 +524,7 @@ export function OkrDetailPdf(props) {
 													<Text style={styles.textProgress}>At Risk</Text>
 												</View>
 												<View style={styles.view_progress_list}>
-													<Text style={styles.textCompletedCount}>{userData.lagging}</Text>
+													<Text style={styles.textLaggingCount}>{userData.lagging}</Text>
 													<Text style={styles.textProgress}>Lagging</Text>
 												</View>
 												<View style={styles.view_progress_list}>
@@ -574,7 +574,7 @@ export function OkrObjective(props) {
 						<View style={styles.okr_details_list} key={createUUID()}>
 							<View wrap={false} style={styles.list_top}>
 								<Text style={styles.obj_title}>{a.objectiveName}</Text>
-								<Text style={styles.obj_score}>{a.score}%</Text>
+								<Text style={[styles.obj_score, { color: '#ffffff', backgroundColor: '#01A871' }]}>{a.score}%</Text>
 							</View>
 							<OkrKeyResult data={a.pdfGoalKeyResponses} />
 						</View>
