@@ -482,6 +482,14 @@ const styles = StyleSheet.create({
 	},
 });
 
+const getSource = (imagePath, type) =>
+	type === 1
+		? {
+				uri: imagePath,
+				method: 'GET',
+		  }
+		: imagePath;
+
 export function OkrDetailPdf(props) {
 	const userData = props.data;
 	let { quarter, currentYear } = getQuarterStartEnd();
@@ -493,7 +501,7 @@ export function OkrDetailPdf(props) {
 					<Page size='A4' style={styles.page} wrap>
 						<View style={styles.page_wrap}>
 							<View fixed style={styles.header_top}>
-								<Image style={styles.okr_logo} source={OKR_LOGO} />
+								<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
 								<Text style={styles.okr_period}>
 									OKR {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
 								</Text>
@@ -502,12 +510,9 @@ export function OkrDetailPdf(props) {
 								<View style={styles.header_bottom}>
 									<View style={styles.profile_details}>
 										{Boolean(userData.imagePath) && userData.imagePath.trim() !== '' ? (
-											<Image
-												style={styles.contributors_summary_image}
-												source={{ uri: userData.imagePath, method: 'GET', headers: {}, body: '' }}
-											/>
+											<Image style={styles.contributors_summary_image} source={getSource(userData.imagePath, 1)} />
 										) : (
-											<Image style={styles.user_image} source={OKR_Profile_Pic} />
+											<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
 										)}
 
 										<View style={styles.profile_info}>
@@ -609,7 +614,11 @@ export function OkrKeyResult(props) {
 										kr.contributors.map((con) => {
 											return (
 												<View style={styles.list_tile} key={createUUID()}>
-													<Image style={styles.con_image} source={OKR_Profile_Pic} />
+													{Boolean(con.imagePath) && con.imagePath.trim() !== '' ? (
+														<Image style={styles.con_image} source={getSource(con.imagePath, 1)} />
+													) : (
+														<Image style={styles.con_image} source={getSource(OKR_Profile_Pic, 0)} />
+													)}
 													<Text style={styles.con_text}>
 														{con.firstName} {con.lastName}
 													</Text>
@@ -635,14 +644,11 @@ export function OkrContributor(props) {
 				props.data.map((a, idx) => {
 					return (
 						<View wrap={false} style={styles.contributors_summary_tile} key={createUUID()}>
-							{/* {Boolean(a.imagePath) && a.imagePath.trim() !== '' ? (
-								<Image
-									style={styles.contributors_summary_image}
-									source={`data:image/png;base64, ${a.imagePath.trim()}`}
-								/>
-							) : ( 
-							)}  */}
-							<Image style={styles.contributors_summary_image} source={OKR_Profile_Pic} />
+							{Boolean(a.imagePath) && a.imagePath.trim() !== '' ? (
+								<Image style={styles.contributors_summary_image} source={getSource(a.imagePath, 1)} />
+							) : (
+								<Image style={styles.contributors_summary_image} source={getSource(OKR_Profile_Pic, 0)} />
+							)}
 
 							<Text style={styles.contributors_summary_text}>
 								{a.firstName} {a.lastName}
