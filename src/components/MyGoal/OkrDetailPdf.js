@@ -1,13 +1,14 @@
 import React, { Fragment } from 'react';
 import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import OKR_LOGO from '../../images/Unlock-OKR-Logo.png';
-import OKR_Profile_Pic from '../../images/dummy_profile_pic.jpg';
+import OKR_Profile_Pic from '../../images/pdf-user.png';
 import { getQuarterStartEnd, createUUID, getOkrProgressDetails, getMonthDate } from '../../config/utils';
 import OKR_FontReg from '../../fonts/Roboto-Regular.ttf';
 import OKR_FontLight from '../../fonts/Roboto-Light.ttf';
 import OKR_FontBold from '../../fonts/Roboto-Bold.ttf';
 import OKR_FontMedium from '../../fonts/Roboto-Medium.ttf';
 import { styles } from './OkrDetailPdfStyle';
+
 Font.register({
 	family: 'Roboto',
 	format: 'truetype',
