@@ -79,14 +79,14 @@ export default function CreateOrganization(props) {
 						setOrgData({
 							organisationName,
 							organisationLeader,
-							imagePath: organisationLogo,
+							imagePath: Boolean(organisationLogo) && organisationLogo !== 'string' ? organisationLogo : '',
 							cycleStartDate: new Date(cycleStartDate),
 							cycleDuration: cycleDurationId,
 							isPrivate,
 							leaderName,
 							logoName,
 						});
-						setUploadedImage(organisationLogo || '');
+						setUploadedImage(Boolean(organisationLogo) && organisationLogo !== 'string' ? organisationLogo : '');
 					}
 				})
 				.catch((error) => {
