@@ -382,5 +382,30 @@
 	"topKRWeek": "Топ {{krweek}} ключевых значений",
 	"numberofFeedback": "Количество отзывов",
 	"total": "Всего:",
-	"objective": "цель"
+	"objective": "цель",
+
+	"goalAddedSuccessfully": "Goal added successfully",
+	"errorwhileAddingGoal": "Error while adding Goal",
+	"objectivesYourManager": "Are you sure you want to send a request for editing the goals to your Manager?",
+	"keyAlignedObjective": "Its the only key result aligned to this goal, if you delete this. Goal will also be deleted. Are you still want to delete this goal",
+	"objectiveLongWay": "A good goal alignment goes a long way!",
+	"seeFocusedGoalMap": "Start adding contributors to see your focused goal map",
+	"unlockRequest": "Problem while raising Unlock request",
+	"okr": "okr",
+	"someErrorOccurred": "Some error occurred",
+	"deleteConfirmationforAlignment": "Are you sure you want to delete the {{type}}?",
+	"deletedMessage": "{{message}} deleted successfully",
+	"deletedMessageFail": "Problem while deleting {{message}}",
+
+	"dueDate": "Due date",
+	"progress": "Progress",
+	"percentScore": "% Score",
+	"enterObjective": "Please enter Goal",
+	"empID": "Emp ID",
+	"privateGoalLabel": "Please select this only if you want to enable, \"Private Goals\" feature.",
+
+	"usersGoalNoDataMsg1": "No data could be fetched for this request.",
+	"usersGoalNoDataMsg2": "It appears that the user is yet to create their goals.",
+	"myGoalNoDataMsg1": "Setting goal is the first step towards success",
+	"myGoalNoDataMsg2": "Start Aligning to Organizational Objectives"
 }

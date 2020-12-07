@@ -926,11 +926,19 @@ export default function MyGoal(props) {
 					</div>
 				) : props.listOkrSuccess === 'success' ? (
 					<div className='welcome-content'>
-						<div align='center'>
-							<WelcomeImage />
-							<Typography variant='h2'>Setting goal is the first step towards success</Typography>
-							<Typography>Start Aligning to Organizational Objectives</Typography>
-						</div>
+						{currentUser ? (
+							<div align='center'>
+								<WelcomeImage />
+								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+							</div>
+						) : (
+							<div align='center'>
+								<WelcomeImage />
+								<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+								<Typography>{t('myGoalNoDataMsg2')}</Typography>
+							</div>
+						)}
 					</div>
 				) : (
 					<Typography></Typography>
