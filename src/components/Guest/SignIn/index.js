@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
@@ -14,7 +15,7 @@ import './style.scss';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 
 export default function Login(props) {
-	const { t } = props;
+	const { t } = useTranslation();
 	let { currentYear } = getQuarterStartEnd();
 	const { enqueueSnackbar } = useSnackbar();
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
