@@ -41,7 +41,7 @@ export function OkrDetailPdf(props) {
 							<View fixed style={styles.header_top}>
 								<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
 								<Text style={styles.okr_period}>
-									OKR {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
+									{userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
 								</Text>
 							</View>
 							<View style={styles.header}>
@@ -58,7 +58,7 @@ export function OkrDetailPdf(props) {
 											<View style={styles.users_info}>
 												{Boolean(userData.designation) && <Text style={styles.text1}>{userData.designation}</Text>}
 												{Boolean(userData.department) && <Text style={styles.text_middle}>{userData.department}</Text>}
-												{Boolean(userData.team) && <Text style={styles.text_last}>zxzx{userData.team}</Text>}
+												{Boolean(userData.team) && <Text style={styles.text_last}>{userData.team}</Text>}
 											</View>
 											<View style={styles.view_profiles_okrs}>
 												<Text style={styles.textokr}>{userData.averageScore}% Score</Text>
