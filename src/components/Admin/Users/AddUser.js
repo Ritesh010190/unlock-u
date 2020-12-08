@@ -131,7 +131,7 @@ export const AddUser = (props) => {
 						const responseAPI =
 							Boolean(response) && response.data && response.data.messageList ? response.data.messageList : '';
 						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
-						let messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+						let messages = Boolean(keys) ? keys.length && keys.map((item) => responseAPI[item]) : '';
 						if (messages === '') {
 							messages = t('errorWhileAddingUser');
 						}
@@ -141,7 +141,7 @@ export const AddUser = (props) => {
 				.catch((error) => {
 					const responseAPI = Boolean(error) && error.data && error.data.messageList ? error.data.messageList : '';
 					const keys = Boolean(responseAPI) && Object.keys(responseAPI);
-					let messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+					let messages = Boolean(keys) ? keys.length && keys.map((item) => responseAPI[item]) : '';
 					if (messages === '') {
 						messages = t('errorWhileAddingUser');
 					}
