@@ -41,7 +41,7 @@ export function OkrDetailPdf(props) {
 							<View fixed style={styles.header_top}>
 								<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
 								<Text style={styles.okr_period}>
-									{userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
+									{userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' - ' + currentYear}
 								</Text>
 							</View>
 							<View style={styles.header}>
