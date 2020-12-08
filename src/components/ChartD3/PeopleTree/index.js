@@ -90,7 +90,7 @@ class Tree extends React.Component {
 					scale = 0.95;
 				}
 				this.zoomFit(scale, 500, 80);
-			}, 101);
+			}, 250);
 		} catch (e) {}
 	}
 
@@ -222,6 +222,12 @@ class Tree extends React.Component {
 
 	zoomFit = (paddingPercent, transitionDuration, top) => {
 		try {
+			if (
+				this.state.data[0] &&
+				this.state.data[0].peopleAlignmentResponse.filter((item) => item.alignLevel === 1).length > 8
+			) {
+				paddingPercent = 0.95;
+			}
 			const { scaleExtent } = this.props;
 			const { rd3tSvgClassName, rd3tGClassName } = this.state;
 			const svg = select(`.${rd3tSvgClassName}`);
@@ -238,21 +244,25 @@ class Tree extends React.Component {
 			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
 			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
 
-			svg.transition().call(
-				behavior
-					.zoom()
-					.scaleExtent([scaleExtent.min, scaleExtent.max])
-					.on('zoom', () => {
-						// eslint-disable-next-line react/no-direct-mutation-state
-						this.state.d3.scale = scale;
-						// eslint-disable-next-line react/no-direct-mutation-state
-						this.state.d3.translate = { x: translate[0], y: translate[1] };
-						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-						this.bindZoomListener(this.props);
-					})
-					.translate(translate)
-					.scale(scale).event
-			);
+			svg
+				.transition()
+				.duration(2000)
+				.call(
+					behavior
+						.zoom()
+
+						.scaleExtent([scaleExtent.min, scaleExtent.max])
+						.on('zoom', () => {
+							// eslint-disable-next-line react/no-direct-mutation-state
+							this.state.d3.scale = scale;
+							// eslint-disable-next-line react/no-direct-mutation-state
+							this.state.d3.translate = { x: translate[0], y: translate[1] };
+							root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+							this.bindZoomListener(this.props);
+						})
+						.translate(translate)
+						.scale(scale).event
+				);
 		} catch (e) {}
 	};
 
@@ -724,22 +734,23 @@ class Tree extends React.Component {
 								))}
 							</g>
 							<g className='parentLinks'>
-								{linksParent.map((linkData) => (
-									<Link
-										key={uuid()}
-										orientation={orientation}
-										pathFunc={pathFunc}
-										linkData={linkData}
-										onClick={this.handleOnLinkClickCb}
-										onMouseOver={this.handleOnLinkMouseOverCb}
-										onMouseOut={this.handleOnLinkMouseOutCb}
-										transitionDuration={transitionDuration}
-										styles={styles.links}
-										nodeSize={nodeSize}
-										linkSize={290}
-										type={'topLink'}
-									/>
-								))}
+								{linksParent &&
+									linksParent.map((linkData) => (
+										<Link
+											key={uuid()}
+											orientation={orientation}
+											pathFunc={pathFunc}
+											linkData={linkData}
+											onClick={this.handleOnLinkClickCb}
+											onMouseOver={this.handleOnLinkMouseOverCb}
+											onMouseOut={this.handleOnLinkMouseOutCb}
+											transitionDuration={transitionDuration}
+											styles={styles.links}
+											nodeSize={nodeSize}
+											linkSize={290}
+											type={'topLink'}
+										/>
+									))}
 							</g>
 							<g className='nodes'>
 								{nodes.map((nodeData) => (
@@ -770,33 +781,34 @@ class Tree extends React.Component {
 								))}
 							</g>
 							<g className='parentNodes'>
-								{nodesParent.map((nodeData) => (
-									<Node
-										key={nodeData.id}
-										nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
-										nodeLabelComponent={{
-											render: <PeopleView />,
-										}}
-										nodeSize={nodeSize}
-										orientation={orientation}
-										transitionDuration={transitionDuration}
-										nodeData={nodeData}
-										name={nodeData.name}
-										attributes={nodeData.attributes}
-										onClick={this.handleNodeToggle}
-										onMouseOver={this.handleOnMouseOverCb}
-										onMouseOut={this.handleOnMouseOutCb}
-										textLayout={nodeData.textLayout || textLayout}
-										circleRadius={circleRadius}
-										subscriptions={subscriptions}
-										allowForeignObjects={allowForeignObjects}
-										styles={styles.nodes}
-										handleToggle={this.handleToggle}
-										handleDeleteOrganization={this.handleDeleteOrganization}
-										chartType='people'
-										type={'topNode'}
-									/>
-								))}
+								{nodesParent &&
+									nodesParent.map((nodeData) => (
+										<Node
+											key={nodeData.id}
+											nodeSvgShape={{ ...nodeSvgShape, ...nodeData.nodeSvgShape }}
+											nodeLabelComponent={{
+												render: <PeopleView />,
+											}}
+											nodeSize={nodeSize}
+											orientation={orientation}
+											transitionDuration={transitionDuration}
+											nodeData={nodeData}
+											name={nodeData.name}
+											attributes={nodeData.attributes}
+											onClick={this.handleNodeToggle}
+											onMouseOver={this.handleOnMouseOverCb}
+											onMouseOut={this.handleOnMouseOutCb}
+											textLayout={nodeData.textLayout || textLayout}
+											circleRadius={circleRadius}
+											subscriptions={subscriptions}
+											allowForeignObjects={allowForeignObjects}
+											styles={styles.nodes}
+											handleToggle={this.handleToggle}
+											handleDeleteOrganization={this.handleDeleteOrganization}
+											chartType='people'
+											type={'topNode'}
+										/>
+									))}
 							</g>
 						</NodeWrapper>
 					</svg>
