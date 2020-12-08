@@ -25,8 +25,8 @@
 	"hideBtn": "Скрыть",
 	"infoproRights": "Infopro Learning, Inc. Все права защищены.",
 	"warningAboutUs": "Warning: This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in server civil and criminal penalties, and will be prosecuted to the maxmium extent possible under the law.",
-	"welcome": "Добро пожаловать",
-	"licenseTerms": "License Terms",
+  "welcome": "Добро пожаловать",
+  "licenseTerms": "License Terms",
 	"thirdPartyNotice": "Third Party Notices",
 
 	"organizations": "Организации",
@@ -407,6 +407,5 @@
 	"usersGoalNoDataMsg1": "No data could be fetched for this request.",
 	"usersGoalNoDataMsg2": "It appears that the user is yet to create their goals.",
 	"myGoalNoDataMsg1": "Setting goal is the first step towards success",
-	"myGoalNoDataMsg2": "Start Aligning to Organizational Objectives",
-	"UploadPhoto": "Загрузить фото"
+	"myGoalNoDataMsg2": "Start Aligning to Organizational Objectives"
 }

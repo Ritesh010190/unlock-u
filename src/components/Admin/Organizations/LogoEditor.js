@@ -123,7 +123,7 @@ const LogoEditor = (props) => {
 				<Box className='upload-action'>
 					<div className='upload-button'>
 						<label htmlFor='file-input-for-editor' className='upload-image-label'>
-							{t('UploadPhoto')}
+							{t('chooseFiles')}
 						</label>
 						<input
 							className='upload-image-file-input'
