@@ -396,6 +396,6 @@
 	"usersGoalNoDataMsg1": "No data could be fetched for this request.",
 	"usersGoalNoDataMsg2": "It appears that the user is yet to create their goals.",
 	"myGoalNoDataMsg1": "Setting goal is the first step towards success",
-	"myGoalNoDataMsg2": "Start Aligning to Organizational Objectives",
+	"myGoalNoDataMsg2": "Start Aligning to Organizational Goals",
 	"UploadPhoto": "Upload Logo"
 }

@@ -88,7 +88,7 @@ export function OkrDetailPdf(props) {
 								</View>
 							</View>
 							<View style={styles.sub_header}>
-								<Text style={styles.sub_header_text2}>Objectives & Key Results</Text>
+								<Text style={styles.sub_header_text2}>Goals & Key Results</Text>
 							</View>
 
 							<View style={styles.pdf_content}>
