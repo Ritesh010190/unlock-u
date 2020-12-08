@@ -132,7 +132,7 @@ export const AddUser = (props) => {
 							Boolean(response) && response.data && response.data.messageList ? response.data.messageList : '';
 						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
 						let messages = Boolean(keys) ? keys.length && keys.map((item) => responseAPI[item]) : '';
-						if (messages === '') {
+						if (!Boolean(messages)) {
 							messages = t('errorWhileAddingUser');
 						}
 						enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
@@ -142,7 +142,7 @@ export const AddUser = (props) => {
 					const responseAPI = Boolean(error) && error.data && error.data.messageList ? error.data.messageList : '';
 					const keys = Boolean(responseAPI) && Object.keys(responseAPI);
 					let messages = Boolean(keys) ? keys.length && keys.map((item) => responseAPI[item]) : '';
-					if (messages === '') {
+					if (!Boolean(messages)) {
 						messages = t('errorWhileAddingUser');
 					}
 					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
