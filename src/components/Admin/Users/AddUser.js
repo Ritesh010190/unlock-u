@@ -28,7 +28,6 @@ export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		addUsersStatus,
-		addUsersError,
 		handleDrawerClose,
 		updateStatus,
 		organizationList,
@@ -129,19 +128,20 @@ export const AddUser = (props) => {
 						}
 						resetData();
 					} else {
-						const responseAPI = addUsersError;
-						const keys = Object.keys(responseAPI);
-						let messages = keys.map((item) => responseAPI[item]);
+						const responseAPI =
+							Boolean(response) && response.data && response.data.messageList ? response.data.messageList : '';
+						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+						let messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
 						if (messages === '') {
 							messages = t('errorWhileAddingUser');
 						}
 						enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 					}
 				})
-				.catch(() => {
-					const responseAPI = addUsersError;
-					const keys = Object.keys(responseAPI);
-					let messages = keys.map((item) => responseAPI[item]);
+				.catch((error) => {
+					const responseAPI = Boolean(error) && error.data && error.data.messageList ? error.data.messageList : '';
+					const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+					let messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
 					if (messages === '') {
 						messages = t('errorWhileAddingUser');
 					}
