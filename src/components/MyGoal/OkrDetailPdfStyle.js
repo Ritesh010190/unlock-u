@@ -223,7 +223,7 @@ export const styles = StyleSheet.create({
 	obj_title: {
 		maxWidth: '80%',
 		fontWeight: 700,
-		fontSize: 14,
+		fontSize: 16,
 		fontFamily: 'Roboto',
 		color: '#292929',
 	},
@@ -468,7 +468,7 @@ export const styles = StyleSheet.create({
 		fontFamily: 'Roboto',
 		fontWeight: 400,
 		color: '#626262',
-		display: 'flex',
+		display: 'flexGrow',
 		alignItems: 'flex-start',
 		flexDirection: 'row',
 		justifyContent: 'flex-start',
