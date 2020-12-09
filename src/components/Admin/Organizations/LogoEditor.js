@@ -32,7 +32,7 @@ const LogoEditor = (props) => {
 					enqueueSnackbar('Picture size should be less than 1MB', { variant: 'error', autoHideDuration: 5000 });
 					event.target.value = '';
 				} else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
-					enqueueSnackbar(`Invalid file type. It should be ${allowedExtensions.toString()}`, {
+					enqueueSnackbar(`Invalid file type. It should be .png/.jpg/.svg}`, {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
