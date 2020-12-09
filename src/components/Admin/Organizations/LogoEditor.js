@@ -13,7 +13,6 @@ const LogoEditor = (props) => {
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [modalOpen, setModalOpen] = useState(false);
-	// const [isImageUpload, setIsImageUpload] = useState(true);
 	const [image, setImage] = useState(orgData.imagePath);
 	const [imageName, setImageName] = useState('');
 	const [sliderValue, setSliderValue] = React.useState(1);
@@ -22,16 +21,15 @@ const LogoEditor = (props) => {
 	const avatarEditorRef = useRef();
 
 	const uploadImage = (event) => {
-		// setFormDataUpdated(true);
 		const file = event.target.files[0];
-		const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
+		const allowedExtensions = ['jpg', 'jpeg', 'png', 'svg'];
 		try {
 			if (file) {
 				const extension = file.name.split('.').slice(-1).pop();
 				const fSize = file.size;
-				const fileSize = Math.round(fSize / 1000);
-				if (fileSize > 5000) {
-					enqueueSnackbar('Picture size should be less than 5MB', { variant: 'error', autoHideDuration: 5000 });
+				const fileSize = Math.round(fSize / 1024);
+				if (fileSize > 1024) {
+					enqueueSnackbar('Picture size should be less than 1MB', { variant: 'error', autoHideDuration: 5000 });
 					event.target.value = '';
 				} else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
 					enqueueSnackbar(`Invalid file type. It should be ${allowedExtensions.toString()}`, {
@@ -43,7 +41,6 @@ const LogoEditor = (props) => {
 					handleFileChange(event, file);
 					setImageName(file.name);
 					setImage(file);
-					// setIsImageUpload(false);
 					event.target.value = '';
 				}
 			} else {
@@ -77,7 +74,7 @@ const LogoEditor = (props) => {
 		setUploadingPic(true);
 		try {
 			if (image && avatarEditorRef && avatarEditorRef.current) {
-				const imageBase64 = avatarEditorRef.current.getImageScaledToCanvas().toDataURL();
+				const imageBase64 = avatarEditorRef.current.getImageScaledToCanvas().toDataURL(image.type || 'image/png');
 				const file = DataURIToBlob(imageBase64);
 				updateImage(file, imageBase64);
 			} else {
@@ -91,7 +88,7 @@ const LogoEditor = (props) => {
 	const updateImage = async (file, imageBase64) => {
 		if (file && imageBase64) {
 			const formData = new FormData();
-			const name = imageName ? imageName : `${Math.random(0, 10)}.png`;
+			const name = imageName && !imageName.includes('svg') ? imageName : `${Math.random(0, 10)}.png`;
 			formData.append('file', file, name);
 			updateOrgDataImagePath(formData, imageBase64);
 		} else {
@@ -102,7 +99,6 @@ const LogoEditor = (props) => {
 
 	const onDeleteIconClick = (e) => {
 		setImage(null);
-		// setIsImageUpload(true);
 		removeLogo(e);
 		enqueueSnackbar(`Logo has been deleted successfully`, {
 			variant: 'success',
@@ -127,7 +123,7 @@ const LogoEditor = (props) => {
 						</label>
 						<input
 							className='upload-image-file-input'
-							accept='image/x-png,image/gif,image/jpeg'
+							accept='image/x-png,image/jpeg,image/jpg,image/svg+xml'
 							type='file'
 							id='file-input-for-editor'
 							onChange={uploadImage}
@@ -145,7 +141,6 @@ const LogoEditor = (props) => {
 								onClick={() => {
 									if (image) {
 										setImage(null);
-										// setIsImageUpload(true);
 										enqueueSnackbar(`Profile image has been deleted successfully`, {
 											variant: 'success',
 											autoHideDuration: 5000,

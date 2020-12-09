@@ -385,3 +385,12 @@ export const getParameterByName = (name, url) => {
 	if (!results[2]) return '';
 	return decodeURIComponent(results[2].replace(/\+/g, ' '));
 };
+
+export const getAPIErrorResponseMessages = (response, defaultMessage) => {
+	const keys = Boolean(response) && Object.keys(response);
+	let messages = Boolean(keys) ? keys.length && keys.map((item) => response[item]) : '';
+	if (!Boolean(messages)) {
+		messages = defaultMessage;
+	}
+	return messages;
+};
