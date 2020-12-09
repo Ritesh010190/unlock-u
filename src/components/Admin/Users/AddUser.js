@@ -21,14 +21,13 @@ import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { UploadIcon } from '../../../config/svg/Action';
 import GlobalSearch from '../../Common/GlobalSearch';
-import { isValidEmail } from '../../../config/utils';
+import { getAPIErrorResponseMessages, isValidEmail } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		addUsersStatus,
-		addUsersError,
 		handleDrawerClose,
 		updateStatus,
 		organizationList,
@@ -129,23 +128,20 @@ export const AddUser = (props) => {
 						}
 						resetData();
 					} else {
-						const responseAPI = addUsersError;
-						const keys = Object.keys(responseAPI);
-						let messages = keys.map((item) => responseAPI[item]);
-						if (messages === '') {
-							messages = t('errorWhileAddingUser');
-						}
-						enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+						const responseAPI =
+							Boolean(response) && response.data && response.data.messageList ? response.data.messageList : '';
+						enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
 					}
 				})
-				.catch(() => {
-					const responseAPI = addUsersError;
-					const keys = Object.keys(responseAPI);
-					let messages = keys.map((item) => responseAPI[item]);
-					if (messages === '') {
-						messages = t('errorWhileAddingUser');
-					}
-					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+				.catch((error) => {
+					const responseAPI = Boolean(error) && error.data && error.data.messageList ? error.data.messageList : '';
+					enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				});
 		}
 	};

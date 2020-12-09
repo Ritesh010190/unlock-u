@@ -150,7 +150,7 @@ export default function UpdateProfile(props) {
 						>{`${designation} | ${department}`}</Typography>
 						<div className='chip-wrapper'>
 							<Chip label={`${score}% Score`} />
-							<Chip label={`${objectives} Objectives`} />
+							<Chip label={`${objectives} Goals`} />
 							<Chip label={`${keyResults} Key Results`} />
 						</div>
 					</div>
