@@ -18,7 +18,7 @@ import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { CalenderIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
-// import LinearLoader from '../../Common/Loader';
+import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 // import { CancelIcon } from '../../../config/svg/Action';
@@ -47,7 +47,6 @@ export default function CreateOrganization(props) {
 		logoName: '',
 		organisationLogo: '',
 	};
-	// eslint-disable-next-line no-unused-vars
 	const [loader, setLoader] = useState(false);
 	const [orgData, setOrgData] = useState(defaultValue);
 	const [formError, setFormError] = useState({});
@@ -336,6 +335,7 @@ export default function CreateOrganization(props) {
 							<div className='drawer-head'>
 								<Typography variant='h4'>{header}</Typography>
 							</div>
+							{loader && <LinearLoader />}
 							<div className='okr-drawer-content' id='custom-scroll'>
 								<div className='okr-drawer-content-inner'>
 									<div className='okr-drawer-form-area'>
