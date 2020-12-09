@@ -1,0 +1,19 @@
+@import '../styles/base.scss';
+
+.personal-feedback-menu{
+    margin-top:0.25em;
+    .MuiListItemIcon-root{
+        min-width: auto;
+        margin-right:0.75em;
+    }
+    .MuiListItemText-root{
+        margin:0;
+    }
+    .MuiPaper-elevation1 {
+        ul{
+            li{
+            } 
+            
+        }
+    }
+}

@@ -1,9 +1,26 @@
 import React, { Fragment, useState } from 'react';
-import { Typography, Button, Popover, MenuList, MenuItem, ListItemIcon } from '@material-ui/core';
-import { FeedbackIcon, GiveFeedbackIcon, AskFeedbackIcon, OneOnOneRequestIcon } from '../../config/svg/FeedbackSvg';
+import {
+	Button,
+	MenuList,
+	MenuItem,
+	ListItemIcon,
+	Popper,
+	Grow,
+	Paper,
+	ClickAwayListener,
+	ListItemText,
+} from '@material-ui/core';
+import {
+	PersonalFeedbackIcon,
+	viewFeedback,
+	GiveFeedbackIcon,
+	AskFeedbackIcon,
+	RequestOneOnOneIcon,
+} from '../../config/svg/PersonalFeedbackSvg';
+import '../../styles/personalFeedback.scss';
 import { getLocalStorageItem } from '../../services/StorageService';
 
-const FeedbackPopup = (props) => {
+const PersonalFeedbackMenu = (props) => {
 	const { userDetail } = props;
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
@@ -23,47 +40,59 @@ const FeedbackPopup = (props) => {
 		<Fragment>
 			{currentUser && userDetail.employeeId !== currentUser.employeeId && (
 				<Fragment>
-					<Button onClick={handlePopoverOpen} className='download-btn'>
-						<FeedbackIcon />
+					<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
+						<PersonalFeedbackIcon />
 					</Button>
-					<Popover
+					<Popper
+						className='popper-menu-list personal-feedback-menu'
 						open={open}
 						anchorEl={anchorEl}
-						className='feedback-popup'
+						transition
 						anchorOrigin={{
 							vertical: 'bottom',
 							horizontal: 'right',
 						}}
-						transformOrigin={{
-							vertical: 'top',
-							horizontal: 'right',
-						}}
+						placement='bottom-end'
 					>
-						<MenuList>
-							<MenuItem>
-								<ListItemIcon>
-									<GiveFeedbackIcon fontSize='small' />
-								</ListItemIcon>
-								<Typography variant='inherit'>Give Feedback</Typography>
-							</MenuItem>
-							<MenuItem>
-								<ListItemIcon>
-									<AskFeedbackIcon fontSize='small' />
-								</ListItemIcon>
-								<Typography variant='inherit'>Ask Feedback</Typography>
-							</MenuItem>
-							<MenuItem>
-								<ListItemIcon>
-									<OneOnOneRequestIcon fontSize='small' />
-								</ListItemIcon>
-								<Typography variant='inherit'>Request 1:1</Typography>
-							</MenuItem>
-						</MenuList>
-					</Popover>
+						{({ TransitionProps }) => (
+							<Grow {...TransitionProps}>
+								<Paper>
+									<ClickAwayListener onClickAway={handlePopoverClose}>
+										<MenuList>
+											<MenuItem>
+												<ListItemIcon>
+													<viewFeedback />
+												</ListItemIcon>
+												<ListItemText primary='View Feedback' />
+											</MenuItem>
+											<MenuItem>
+												<ListItemIcon>
+													<GiveFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary='Give Feedback' />
+											</MenuItem>
+											<MenuItem>
+												<ListItemIcon>
+													<AskFeedbackIcon />
+												</ListItemIcon>
+												<ListItemText primary='Ask Feedback' />
+											</MenuItem>
+											<MenuItem>
+												<ListItemIcon>
+													<RequestOneOnOneIcon />
+												</ListItemIcon>
+												<ListItemText primary='Request 1:1' />
+											</MenuItem>
+										</MenuList>
+									</ClickAwayListener>
+								</Paper>
+							</Grow>
+						)}
+					</Popper>
 				</Fragment>
 			)}
 		</Fragment>
 	);
 };
 
-export default FeedbackPopup;
+export default PersonalFeedbackMenu;
