@@ -66,16 +66,15 @@ describe('Role List Action', () => {
 		});
 	});
 
-
 	describe('Add Role Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
-	
+
 		afterEach(function () {
 			moxios.uninstall();
 		});
-	
+
 		// it('Add Roles with success', () => {
 		// 	moxios.wait(() => {
 		// 		const request = moxios.requests.mostRecent();
@@ -86,12 +85,12 @@ describe('Role List Action', () => {
 		// 			},
 		// 		});
 		// 	});
-	
+
 		// 	const expectedActions = [
 		// 		{ type: actionTypes.ADD_ROLES_PENDING },
 		// 		{ type: actionTypes.ADD_ROLES_SUCCESS, payload: { data: [] } },
 		// 	];
-	
+
 		// 	const store = mockStore({ data: [] });
 		// 	const formData = {
 		// 		roleName: 'Test ROLE',
@@ -104,7 +103,7 @@ describe('Role List Action', () => {
 		// 		expect(store.getActions()).toEqual(expectedActions);
 		// 	});
 		// }, 3000);
-	
+
 		it('Add Roles with failure', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -113,7 +112,7 @@ describe('Role List Action', () => {
 					response: 'Error',
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.ADD_ROLES_PENDING },
 				{
@@ -121,30 +120,29 @@ describe('Role List Action', () => {
 					error: 'failed',
 				},
 			];
-	
+
 			const store = mockStore({ error: '' });
 			const formData = {
 				roleName: null,
 				roleDescription: null,
 				status: null,
 				assignUsers: [],
-			}
+			};
 			return store.dispatch(actions.addRoles(formData)).then(() => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		});
-	});	
-
+	});
 
 	describe('Edit Role Action', () => {
 		beforeEach(function () {
 			moxios.install();
 		});
-	
+
 		afterEach(function () {
 			moxios.uninstall();
 		});
-	
+
 		// it('Edit Roles with success', () => {
 		// 	moxios.wait(() => {
 		// 		const request = moxios.requests.mostRecent();
@@ -155,12 +153,12 @@ describe('Role List Action', () => {
 		// 			},
 		// 		});
 		// 	});
-	
+
 		// 	const expectedActions = [
 		// 		{ type: actionTypes.EDIT_ROLES_PENDING },
 		// 		{ type: actionTypes.EDIT_ROLES_SUCCESS, payload: { data: [] } },
 		// 	];
-	
+
 		// 	const store = mockStore({ data: [] });
 		// 	const formData = {
 		// 		roleId: 1234,
@@ -174,7 +172,7 @@ describe('Role List Action', () => {
 		// 		expect(store.getActions()).toEqual(expectedActions);
 		// 	});
 		// }, 3000);
-	
+
 		it('Edit Roles with failure', () => {
 			moxios.wait(() => {
 				const request = moxios.requests.mostRecent();
@@ -183,7 +181,7 @@ describe('Role List Action', () => {
 					response: 'Error',
 				});
 			});
-	
+
 			const expectedActions = [
 				{ type: actionTypes.EDIT_ROLES_PENDING },
 				{
@@ -191,7 +189,7 @@ describe('Role List Action', () => {
 					error: 'failed',
 				},
 			];
-	
+
 			const store = mockStore({ error: '' });
 			const formData = {
 				roleId: null,
@@ -199,10 +197,10 @@ describe('Role List Action', () => {
 				roleDescription: null,
 				status: null,
 				assignUsers: [],
-			}
+			};
 			return store.dispatch(actions.editRoles(formData)).then(() => {
 				expect(store.getActions()).toEqual(expectedActions);
 			});
 		});
-	});	
+	});
 });

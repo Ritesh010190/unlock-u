@@ -71,7 +71,6 @@ export const addRoles = (data) => {
 	};
 };
 
-
 const editRolesPending = () => ({
 	type: actionTypes.EDIT_ROLES_PENDING,
 });
@@ -100,7 +99,6 @@ export const editRoles = (data) => {
 			});
 	};
 };
-
 
 const assignRolesPending = () => ({
 	type: actionTypes.ASSIGN_ROLES_PENDING,

@@ -28,7 +28,6 @@ export const resetPasswordAction = (data) => {
 	};
 };
 
-
 export const updateStatus = () => ({
 	type: actionTypes.UPDATE_STATUS,
 });

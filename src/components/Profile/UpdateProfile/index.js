@@ -69,7 +69,7 @@ export default function UpdateProfile(props) {
 		e.preventDefault();
 		if (checkValidation()) {
 			//==== Track custom Event =======//
-				window.aptrinsic('track', 'Profile Update', formData); 
+			window.aptrinsic('track', 'Profile Update', formData);
 			//===============================//
 			props.setLoader(true);
 			let resp = await props.updateProfileDetail(formData);
@@ -150,7 +150,7 @@ export default function UpdateProfile(props) {
 						>{`${designation} | ${department}`}</Typography>
 						<div className='chip-wrapper'>
 							<Chip label={`${score}% Score`} />
-							<Chip label={`${objectives} Objectives`} />
+							<Chip label={`${objectives} Goals`} />
 							<Chip label={`${keyResults} Key Results`} />
 						</div>
 					</div>
@@ -159,15 +159,30 @@ export default function UpdateProfile(props) {
 					<Typography variant='h3'>{t('generalDetails')}</Typography>
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('firstNameLabel')} defaultValue={firstName} />
+					<TextField
+						className='users-fields-col2'
+						disabled={true}
+						label={t('firstNameLabel')}
+						defaultValue={firstName}
+					/>
 					<TextField className='users-fields-col2' disabled={true} label={t('lastNameLabel')} defaultValue={lastName} />
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('employeeIDLabel')} defaultValue={employeeCode} />
+					<TextField
+						className='users-fields-col2'
+						disabled={true}
+						label={t('employeeIDLabel')}
+						defaultValue={employeeCode}
+					/>
 					<TextField className='users-fields-col2' disabled={true} label={t('emailLabel')} defaultValue={emailId} />
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('designationLabel')} defaultValue={designation} />
+					<TextField
+						className='users-fields-col2'
+						disabled={true}
+						label={t('designationLabel')}
+						defaultValue={designation}
+					/>
 					<TextField className='users-fields-col2' disabled={true} label={t('roleLabel')} defaultValue={role} />
 				</div>
 				<div className='details-wrapper'>
@@ -177,7 +192,7 @@ export default function UpdateProfile(props) {
 					{isModulePermission(6, 'Profile', 'Edit Profile') && (
 						<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
 							<Pencil />
-					<span className='underlined-text'>{t('editDetails')}</span>
+							<span className='underlined-text'>{t('editDetails')}</span>
 						</div>
 					)}
 				</div>
@@ -266,7 +281,7 @@ export default function UpdateProfile(props) {
 							{t('saveAndExitBtn')}
 						</Button>
 						<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
-						{t('cancelBtn')}
+							{t('cancelBtn')}
 						</Button>
 					</div>
 				)}

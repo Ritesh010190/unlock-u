@@ -69,6 +69,7 @@ const mapStateToProps = (state) => {
 
 		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
 		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
+		prevRoute: state.commonReducer.prevRoute,
 	};
 };
 
