@@ -9,11 +9,17 @@
     .MuiListItemText-root{
         margin:0;
     }
-    .MuiPaper-elevation1 {
-        ul{
-            li{
-            } 
-            
+}
+.personal-feedback-menu{
+    &.popper-menu-list{
+        .MuiPaper-elevation1 {
+            overflow: hidden;
+            ul{
+                li{
+                    padding: 0.75em 1.25em;
+                } 
+                
+            }
         }
     }
 }
