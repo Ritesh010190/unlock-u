@@ -56,7 +56,7 @@ class Tree extends React.Component {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
 		setTimeout(() => {
-			this.zoomFit(0.95, 500, 80, undefined, 1);
+			// this.zoomFit(0.95, 500, 80, undefined, 1);
 		}, 101);
 	}
 
@@ -69,7 +69,7 @@ class Tree extends React.Component {
 			this.props.zoom !== prevProps.zoom ||
 			this.props.transitionDuration !== prevProps.transitionDuration
 		) {
-			this.zoomFit(0.65, 500, 80); //this.bindZoomListener(this.props);
+			// this.zoomFit(0.65, 500, 80); //this.bindZoomListener(this.props);
 		}
 
 		if (typeof this.props.onUpdate === 'function') {
@@ -221,7 +221,7 @@ class Tree extends React.Component {
 				scale = 0.55;
 				xx = -node.x;
 				yy = -node.y;
-				console.log(xx);
+				// console.log(xx);
 				xx = xx * scale + fullWidth / 2;
 				yy = yy * scale + fullHeight / 2;
 				// xx = xx - 50;
@@ -229,12 +229,12 @@ class Tree extends React.Component {
 					yy = yy - 150;
 				}
 			}
-			console.log(xx, fullWidth);
+			// console.log(xx, fullWidth, width, width - fullWidth);
 			var translate = [xx, yy - 100];
 
 			svg
 				.transition()
-				.duration(5000)
+				.duration(4000)
 				.call(
 					behavior
 						.zoom()
