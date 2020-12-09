@@ -43,21 +43,12 @@ class Tree extends React.Component {
 			};
 		}
 
-		const d3 = Tree.calculateD3Geometry(nextProps);
-		if (!deepEqual(d3, prevState.d3)) {
-			derivedState = derivedState || {};
-			derivedState.d3 = d3;
-		}
-
 		return derivedState;
 	}
 
 	componentDidMount() {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
-		setTimeout(() => {
-			// this.zoomFit(0.95, 500, 80, undefined, 1);
-		}, 101);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -69,7 +60,7 @@ class Tree extends React.Component {
 			this.props.zoom !== prevProps.zoom ||
 			this.props.transitionDuration !== prevProps.transitionDuration
 		) {
-			// this.zoomFit(0.65, 500, 80); //this.bindZoomListener(this.props);
+			this.bindZoomListener(this.props);
 		}
 
 		if (typeof this.props.onUpdate === 'function') {
@@ -175,7 +166,6 @@ class Tree extends React.Component {
 
 		const element1 = document.querySelectorAll('.linkBase');
 		if (element) {
-			// element1.classList.remove('highlight-node');
 			element.forEach((el) => {
 				el.classList.remove('highlight-node');
 			});
@@ -204,15 +194,6 @@ class Tree extends React.Component {
 
 			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
 
-			// if (scale > 1) {
-			// 	scale = 1;
-			// }
-
-			// if (scale < 0.6 && type === 1) {
-			// 	scale = 0.6;
-			// 	node.x = bounds.width / 2 - 150;
-			// }
-
 			let x = fullWidth / 2 - scale * midX;
 			let y = fullHeight / 2 - scale * midY;
 			let xx = x;
@@ -221,15 +202,12 @@ class Tree extends React.Component {
 				scale = 0.55;
 				xx = -node.x;
 				yy = -node.y;
-				// console.log(xx);
 				xx = xx * scale + fullWidth / 2;
 				yy = yy * scale + fullHeight / 2;
-				// xx = xx - 50;
 				if (nodeType !== 'parent') {
 					yy = yy - 150;
 				}
 			}
-			// console.log(xx, fullWidth, width, width - fullWidth);
 			var translate = [xx, yy - 100];
 
 			svg
