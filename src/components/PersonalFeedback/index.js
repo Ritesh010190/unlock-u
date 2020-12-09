@@ -18,15 +18,15 @@ import {
 	RequestOneOnOneIcon,
 } from '../../config/svg/PersonalFeedbackSvg';
 import '../../styles/personalFeedback.scss';
-import { getLocalStorageItem } from '../../services/StorageService';
+// import { getLocalStorageItem } from '../../services/StorageService';
 import AskPersonalFeedback from './AskPersonalFeedback';
 import GivePersonalFeedback from './GivePersonalFeedback';
 import ViewPersonalFeedback from './ViewPersonalFeedback';
 import RequestOneOnOne from './RequestOneOnOne';
 
 const PersonalFeedbackMenu = (props) => {
-	const { userDetail } = props;
-	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+	const { loggedInUser } = props;
+	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 
 	const [anchorEl, setAnchorEl] = useState(null);
 
@@ -80,59 +80,61 @@ const PersonalFeedbackMenu = (props) => {
 
 	return (
 		<Fragment>
-			{currentUser && userDetail.employeeId !== currentUser.employeeId && (
-				<Fragment>
-					<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
-						<PersonalFeedbackIcon />
-					</Button>
-					<Popper
-						className='popper-menu-list personal-feedback-menu'
-						open={open}
-						anchorEl={anchorEl}
-						transition
-						anchorOrigin={{
-							vertical: 'bottom',
-							horizontal: 'right',
-						}}
-						placement='bottom-end'
-					>
-						{({ TransitionProps }) => (
-							<Grow {...TransitionProps}>
-								<Paper>
-									<ClickAwayListener onClickAway={handlePopoverClose}>
-										<MenuList openDrawer={openDrawer}>
+			{/* {currentUser && userDetail.employeeId !== currentUser.employeeId && ( */}
+			<Fragment>
+				<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
+					<PersonalFeedbackIcon />
+				</Button>
+				<Popper
+					className='popper-menu-list personal-feedback-menu'
+					open={open}
+					anchorEl={anchorEl}
+					transition
+					anchorOrigin={{
+						vertical: 'bottom',
+						horizontal: 'right',
+					}}
+					placement='bottom-end'
+				>
+					{({ TransitionProps }) => (
+						<Grow {...TransitionProps}>
+							<Paper>
+								<ClickAwayListener onClickAway={handlePopoverClose}>
+									<MenuList openDrawer={openDrawer}>
+										{loggedInUser && (
 											<MenuItem onClick={(e) => openDrawer(e, 'viewPersonalFeedback')}>
 												<ListItemIcon>
 													<ViewFeedback />
 												</ListItemIcon>
 												<ListItemText primary='View Feedback' />
 											</MenuItem>
-											<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
-												<ListItemIcon>
-													<GiveFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary='Give Feedback' />
-											</MenuItem>
-											<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
-												<ListItemIcon>
-													<AskFeedbackIcon />
-												</ListItemIcon>
-												<ListItemText primary='Ask Feedback' />
-											</MenuItem>
-											<MenuItem onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
-												<ListItemIcon>
-													<RequestOneOnOneIcon />
-												</ListItemIcon>
-												<ListItemText primary='Request 1:1' />
-											</MenuItem>
-										</MenuList>
-									</ClickAwayListener>
-								</Paper>
-							</Grow>
-						)}
-					</Popper>
-				</Fragment>
-			)}
+										)}
+										<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
+											<ListItemIcon>
+												<GiveFeedbackIcon />
+											</ListItemIcon>
+											<ListItemText primary='Give Feedback' />
+										</MenuItem>
+										<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
+											<ListItemIcon>
+												<AskFeedbackIcon />
+											</ListItemIcon>
+											<ListItemText primary='Ask Feedback' />
+										</MenuItem>
+										<MenuItem onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
+											<ListItemIcon>
+												<RequestOneOnOneIcon />
+											</ListItemIcon>
+											<ListItemText primary='Request 1:1' />
+										</MenuItem>
+									</MenuList>
+								</ClickAwayListener>
+							</Paper>
+						</Grow>
+					)}
+				</Popper>
+			</Fragment>
+			{/* )} */}
 
 			{drawer.viewPersonalFeedback && (
 				<ViewPersonalFeedback openDrawer={openDrawer} setDrawer={setDrawer} open={drawer.viewPersonalFeedback} />
