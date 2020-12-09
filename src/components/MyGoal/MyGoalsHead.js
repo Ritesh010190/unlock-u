@@ -236,7 +236,7 @@ export default function MyGoalHead(props) {
 									userDetail={userDetail}
 								/>
 							)}
-						{currentUser && listOkrResult && !alignmentMap && <PersonalFeedbackMenu {...props} />}
+						{!currentUser && !alignmentMap && <PersonalFeedbackMenu {...props} loggedInUser={true} />}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
 								disabled={currentUser ? true : false}
@@ -257,7 +257,6 @@ export default function MyGoalHead(props) {
 								<AddIconSvg />
 							</Button>
 						)}
-
 						<Popper
 							className='my-goal-actions'
 							id={id}
