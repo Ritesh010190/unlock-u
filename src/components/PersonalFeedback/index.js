@@ -19,62 +19,70 @@ import {
 } from '../../config/svg/PersonalFeedbackSvg';
 import '../../styles/personalFeedback.scss';
 // import { getLocalStorageItem } from '../../services/StorageService';
-import AskPersonalFeedback from './AskPersonalFeedback';
-import GivePersonalFeedback from './GivePersonalFeedback';
-import ViewPersonalFeedback from './ViewPersonalFeedback';
-import RequestOneOnOne from './RequestOneOnOne';
+import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 
 const PersonalFeedbackMenu = (props) => {
 	const { loggedInUser } = props;
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
-
 	const [anchorEl, setAnchorEl] = useState(null);
-
-	const handlePopoverOpen = (event) => {
-		setAnchorEl(event.currentTarget);
-	};
-
-	const handlePopoverClose = () => {
-		setAnchorEl(null);
-	};
-
 	const open = Boolean(anchorEl);
-
 	const [drawer, setDrawer] = useState({
 		viewPersonalFeedback: false,
 		askPersonalFeedback: false,
 		givePersonalFeedback: false,
 		requestOneOnOne: false,
 	});
+
+	const handlePopoverOpen = (event) => {
+		setAnchorEl(event.currentTarget);
+	};
+	const handlePopoverClose = () => {
+		setAnchorEl(null);
+	};
 	const openDrawer = (e, type) => {
-		if (type === 'viewPersonalFeedback') {
-			setDrawer({
-				viewPersonalFeedback: true,
-				askPersonalFeedback: false,
-				givePersonalFeedback: false,
-				requestOneOnOne: false,
-			});
-		} else if (type === 'askPersonalFeedback') {
-			setDrawer({
-				viewPersonalFeedback: false,
-				askPersonalFeedback: true,
-				givePersonalFeedback: false,
-				requestOneOnOne: false,
-			});
-		} else if (type === 'givePersonalFeedback') {
-			setDrawer({
-				viewPersonalFeedback: false,
-				askPersonalFeedback: false,
-				givePersonalFeedback: true,
-				requestOneOnOne: false,
-			});
-		} else if (type === 'requestOneOnOne') {
-			setDrawer({
-				viewPersonalFeedback: false,
-				askPersonalFeedback: false,
-				givePersonalFeedback: false,
-				requestOneOnOne: true,
-			});
+		handlePopoverClose();
+
+		switch (type) {
+			case 'viewPersonalFeedback':
+				setDrawer({
+					viewPersonalFeedback: true,
+					askPersonalFeedback: false,
+					givePersonalFeedback: false,
+					requestOneOnOne: false,
+				});
+				break;
+			case 'askPersonalFeedback':
+				setDrawer({
+					viewPersonalFeedback: false,
+					askPersonalFeedback: true,
+					givePersonalFeedback: false,
+					requestOneOnOne: false,
+				});
+				break;
+			case 'givePersonalFeedback':
+				setDrawer({
+					viewPersonalFeedback: false,
+					askPersonalFeedback: false,
+					givePersonalFeedback: true,
+					requestOneOnOne: false,
+				});
+				break;
+			case 'requestOneOnOne':
+				setDrawer({
+					viewPersonalFeedback: false,
+					askPersonalFeedback: false,
+					givePersonalFeedback: false,
+					requestOneOnOne: true,
+				});
+				break;
+			default:
+				setDrawer({
+					viewPersonalFeedback: false,
+					askPersonalFeedback: false,
+					givePersonalFeedback: false,
+					requestOneOnOne: false,
+				});
+				break;
 		}
 	};
 
@@ -109,17 +117,17 @@ const PersonalFeedbackMenu = (props) => {
 												<ListItemText primary='View Feedback' />
 											</MenuItem>
 										)}
-										<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
-											<ListItemIcon>
-												<GiveFeedbackIcon />
-											</ListItemIcon>
-											<ListItemText primary='Give Feedback' />
-										</MenuItem>
 										<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
 											<ListItemIcon>
 												<AskFeedbackIcon />
 											</ListItemIcon>
 											<ListItemText primary='Ask Feedback' />
+										</MenuItem>
+										<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
+											<ListItemIcon>
+												<GiveFeedbackIcon />
+											</ListItemIcon>
+											<ListItemText primary='Give Feedback' />
 										</MenuItem>
 										<MenuItem onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
 											<ListItemIcon>
@@ -137,16 +145,40 @@ const PersonalFeedbackMenu = (props) => {
 			{/* )} */}
 
 			{drawer.viewPersonalFeedback && (
-				<ViewPersonalFeedback openDrawer={openDrawer} setDrawer={setDrawer} open={drawer.viewPersonalFeedback} />
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'viewPersonalFeedback'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.viewPersonalFeedback}
+				/>
 			)}
 			{drawer.askPersonalFeedback && (
-				<AskPersonalFeedback openDrawer={openDrawer} setDrawer={setDrawer} open={drawer.askPersonalFeedback} />
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'askPersonalFeedback'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.askPersonalFeedback}
+				/>
 			)}
 			{drawer.givePersonalFeedback && (
-				<GivePersonalFeedback openDrawer={openDrawer} setDrawer={setDrawer} open={drawer.givePersonalFeedback} />
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'givePersonalFeedback'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.givePersonalFeedback}
+				/>
 			)}
 			{drawer.requestOneOnOne && (
-				<RequestOneOnOne openDrawer={openDrawer} setDrawer={setDrawer} open={drawer.requestOneOnOne} />
+				<PersonalFeedbackDrawer
+					{...props}
+					type={'requestOneOnOne'}
+					openDrawer={openDrawer}
+					setDrawer={setDrawer}
+					open={drawer.requestOneOnOne}
+				/>
 			)}
 		</Fragment>
 	);

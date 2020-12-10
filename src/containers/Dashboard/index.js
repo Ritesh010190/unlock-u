@@ -34,6 +34,7 @@ import {
 	requestOneToOneFeedback,
 	commentFeedback,
 } from '../../action/feedback';
+import { requestOneToOnePersonalFeedback } from '../../action/personalFeedback';
 
 const mapStateToProps = (state) => {
 	return {
@@ -105,6 +106,7 @@ const mapDispatchToProps = (dispatch) =>
 			downloadPdf,
 			updateGoalDetails,
 			getGoalsDetails,
+			requestOneToOnePersonalFeedback,
 		},
 		dispatch
 	);

@@ -1,14 +1,186 @@
-import React, { Fragment, useState } from 'react';
-import { Drawer, IconButton } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import React, { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
+import { Button, FormControl, TextField } from '@material-ui/core';
+import AssignContributor from '../MyGoal/AssignContributor';
+import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 const RequestOneOnOne = (props) => {
+	const {
+		userDetail,
+		handleDrawerConfirmation,
+		setFormDataUpdated,
+		requestOneToOnePersonalFeedback,
+		handlePersonalFeedbackClose,
+	} = props;
+	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+	const [formData, setFormData] = useState({
+		message: t('appreciateTimeOnetoOne'),
+		submit: false,
+	});
+	const { currentYear } = getQuarterStartEnd();
+	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
+	const staticData = {
+		year: selectedYear,
+		objectiveId: 0,
+		goalObjectiveId: 0,
+		employeeId: userDetail ? userDetail.employeeId : '',
+		isPrivate: false,
+		objectiveName: '',
+		objectiveDescription: '',
+		objectiveCycleId: cycleId,
+		startDate: formatDate(new Date()),
+		endDate: formatDate(cycleEndDate),
+		importedType: 0,
+		importedId: 0,
+		contributors: [],
+		myGoalsDetails: [],
+		selectedUser: [],
+	};
+	const [goal, setGoal] = useState(staticData);
+	// const [isUpdate, setIsUpdate] = useState(false);
+	// const [checkContributorRemove, setCheckContributorRemove] = useState(false);
+
+	const setMessageValue = (event) => {
+		setFormDataUpdated(true);
+		event.preventDefault();
+		event.stopPropagation();
+		setFormData({ ...formData, message: event.target.value });
+	};
+	const submitRequest = (event, type) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 2) {
+			handleDrawerConfirmation(event);
+		} else {
+			setFormData({ ...formData, submit: true });
+
+			if (formData.message.trim() !== '') {
+				feedbackRequest(event);
+			}
+		}
+	};
+	const feedbackRequest = (event) => {
+		try {
+			const requestData = {
+				requestType: 4,
+				requestedTo: Boolean(goal) && goal.contributors && goal.contributors.length ? goal.contributors : [],
+				requestedFrom: userDetail ? userDetail.employeeId : '',
+				onetoOneRemark: formData.message,
+			};
+			console.log(formData, goal, requestData);
+			// requestOneToOnePersonalFeedback(requestData)
+			// 	.then((response) => {
+			// 		if (response && response.data && response.data.entity) {
+			// 			console.log(response);
+			// 			handlePersonalFeedbackClose(event);
+			// 		}
+			// 	})
+			// 	.catch((error) => {
+			// 		console.error(error);
+			// 	});
+		} catch (e) {
+			console.error(e);
+		}
+	};
+	const callbackRef = useCallback((inputElement) => {
+		setTimeout(() => {
+			if (inputElement) {
+				//inputElement.focus();
+			}
+		}, 2000);
+	}, []);
+
+	const onSelectedUser = async (selected) => {
+		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		if (selected.length > 0 && !isExist) {
+			const goalId = goal.goalObjectiveId ? goal.goalObjectiveId : 0;
+			const sourceId = goal.source && goal.source > 0 ? goal.source : goalId;
+			const apiData = `sourceType=1&sourceId=${sourceId}&employeeId=${selected[0].employeeId}`;
+			const resp = await props.checkAlignStatus(apiData);
+			const { entity } = resp.data;
+
+			if (!entity) {
+				const allUser = [...goal.selectedUser, { ...goal.selectedUser, ...selected[0] }];
+				const allUserIds = allUser.map((item) => item.employeeId);
+
+				setGoal(() => ({
+					...goal,
+					selectedUser: allUser,
+					contributors: allUserIds,
+					myGoalsDetails: goal.myGoalsDetails.map((item) => {
+						item.contributors = [...new Set([...item.contributors, ...allUserIds])];
+						return item;
+					}),
+				}));
+				setFormDataUpdated(true);
+			} else {
+				enqueueSnackbar(`${getFullName(selected[0])} ${t('alreadyAlign')}`, {
+					variant: 'info',
+					autoHideDuration: 3000,
+				});
+			}
+		}
+		// setIsUpdate(true);
+	};
+	const removeUser = async ({ employeeId }) => {
+		// setIsUpdate(true);
+		const user = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const goalDetails = goal.myGoalsDetails.map((item) => {
+			item.contributors = item.contributors.filter((item) => item !== employeeId);
+			return item;
+		});
+		setGoal({
+			...goal,
+			selectedUser: user,
+			contributors: [...userIds.map((item) => item.employeeId)],
+			myGoalsDetails: goalDetails,
+		});
+		if (goal.goalObjectiveId) {
+			const data = `goalType=1&goalId=${goal.goalObjectiveId}&employeeId=${employeeId}`;
+			const resp = await props.deleteContributor(data);
+			if (resp.status === 200) {
+				// setCheckContributorRemove(true);
+				enqueueSnackbar(t('contributorDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
+			} else {
+				enqueueSnackbar(t('contributorDeletedFail'), { variant: 'error', autoHideDuration: 3000 });
+			}
+		}
+	};
+
 	return (
-		<Drawer className='okr-drawer' anchor='right' open={props.open}>
-			<IconButton className='drawer-close-btn' onClick={() => props.setDrawer(false)}>
-				<RightArrowIcon />
-			</IconButton>
-		</Drawer>
+		<form className='okr-form-fields' noValidate autoComplete='off'>
+			<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+				<AssignContributor {...props} goal={goal} onSelectedUser={onSelectedUser} removeUser={removeUser} addKey={''} />
+			</FormControl>
+
+			<TextField
+				style={{ width: '100%' }}
+				className='feedback-message'
+				label='Message'
+				multiline
+				rows={4}
+				placeholder={t('typeMessageHere')}
+				value={formData.message}
+				inputRef={callbackRef}
+				onChange={setMessageValue}
+				error={formData.submit && formData.message.trim() === ''}
+				helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
+			/>
+			<div className='okr-form-action feedback-action'>
+				<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+					{t('send')}
+				</Button>
+				<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+					{t('cancel')}
+				</Button>
+			</div>
+		</form>
 	);
 };
 
