@@ -6,6 +6,7 @@ import {
 	FEEDBACK_1To1,
 	COMMENT_FEEDBACK,
 	REDIRECT_FEEDBACK,
+	PERSONAL_FEEDBACK_OneOnOne,
 } from '../config/api-url';
 
 export const fetchFeedbackAPI = (data) => getRequest(`${FETCH_FEEDBACK}/${data}`, data);
@@ -14,3 +15,7 @@ export const askFeedbackAPI = (data) => postRequest(`${ASK_FEEDBACK}`, data);
 export const feedback1To1API = (data) => postRequest(`${FEEDBACK_1To1}`, data);
 export const commentFeedbackAPI = (data) => postRequest(`${COMMENT_FEEDBACK}`, data);
 export const redirectFeedbackAPI = (data) => postRequest(`${REDIRECT_FEEDBACK}?${data}`, data);
+
+/** Personal Feedback API Start Here */
+export const requestOneToOnePersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_OneOnOne}`, data);
+/** Personal Feedback API End Here */

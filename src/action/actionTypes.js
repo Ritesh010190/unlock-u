@@ -176,3 +176,7 @@ export const FETCH_ALIGN_FAILED = 'FETCH_ALIGN_FAILED';
 export const RESET_ALIGNMENT = 'RESET_ALIGNMENT';
 export const UPDATE_ALIGNMENT = 'UPDATE_ALIGNMENT';
 /** ==================== ALIGN End ================================== */
+
+/** ==================== PERSONAL FEEDBACK ================================== */
+export const UPDATE_PERSONAL_FEEDBACK_ONE_ON_ONE = 'UPDATE_PERSONAL_FEEDBACK_ONE_ON_ONE';
+/** ==================== END PERSONAL FEEDBACK ================================== */
