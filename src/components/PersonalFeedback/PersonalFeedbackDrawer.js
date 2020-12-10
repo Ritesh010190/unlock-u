@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Drawer, IconButton, MenuItem, Select, Typography } from '@material-ui/core';
+import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import ViewPersonalFeedback from './ViewPersonalFeedback';
@@ -12,7 +12,7 @@ import AlertDialog from '../Common/Dialog';
 const PersonalFeedbackDrawer = (props) => {
 	const { type, openDrawer } = props;
 	const { t } = useTranslation();
-	const [modalWaringOpen, setWarningModalOpen] = useState(false);
+	const [modalWarningOpen, setWarningModalOpen] = useState(false);
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
 	const [loader, setLoader] = useState(false);
 
@@ -42,6 +42,7 @@ const PersonalFeedbackDrawer = (props) => {
 		openDrawer(e, 'none');
 	};
 
+	const [tabValue, setTabValue] = useState(0);
 	return (
 		<Fragment>
 			<Drawer
@@ -56,16 +57,28 @@ const PersonalFeedbackDrawer = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{type === 'viewPersonalFeedback' && <Typography variant='h4'>View Feedback</Typography>}
-						{type === 'givePersonalFeedback' && <Typography variant='h4'>Give Feedback</Typography>}
-						{type === 'askPersonalFeedback' && <Typography variant='h4'>Ask Feedback</Typography>}
-						{type === 'requestOneOnOne' && <Typography variant='h4'>Request 1:1</Typography>}
+						{type === 'viewPersonalFeedback' && <Typography variant='h4'>{t('viewFeedbackPF')}</Typography>}
+						{type === 'givePersonalFeedback' && <Typography variant='h4'>{t('giveFeedbackPF')}</Typography>}
+						{type === 'askPersonalFeedback' && (
+							<Tabs
+								value={tabValue}
+								onChange={(e, value) => setTabValue(value)}
+								TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+								textColor='primary'
+								className='drawer-tabs'
+								centered
+							>
+								<Tab key={'askPersonalFeedback'} label={t('askPF')} />
+								<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} />
+							</Tabs>
+						)}
+						{type === 'requestOneOnOne' && <Typography variant='h4'>{t('1to1FeedbackPF')}</Typography>}
 
 						<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-							<MenuItem value={'viewPersonalFeedback'}>View Feedback</MenuItem>
-							<MenuItem value={'givePersonalFeedback'}>Give Feedback</MenuItem>
-							<MenuItem value={'askPersonalFeedback'}>Ask Feedback</MenuItem>
-							<MenuItem value={'requestOneOnOne'}>Request 1:1</MenuItem>
+							<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
+							<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
+							<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
+							<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
 						</Select>
 					</div>
 					{loader && <LinearLoader data={props.addGoalStatus === 'success'} />}
@@ -73,7 +86,9 @@ const PersonalFeedbackDrawer = (props) => {
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								{type === 'viewPersonalFeedback' && <ViewPersonalFeedback {...props} setLoader={setLoader} />}
-								{type === 'askPersonalFeedback' && <AskPersonalFeedback {...props} setLoader={setLoader} />}
+								{type === 'askPersonalFeedback' && (
+									<AskPersonalFeedback {...props} tabValue={tabValue} setLoader={setLoader} />
+								)}
 								{type === 'givePersonalFeedback' && <GivePersonalFeedback {...props} setLoader={setLoader} />}
 								{type === 'requestOneOnOne' && <RequestOneOnOne {...props} setLoader={setLoader} />}
 							</div>
@@ -81,12 +96,12 @@ const PersonalFeedbackDrawer = (props) => {
 					</div>
 				</div>
 			</Drawer>
-			{modalWaringOpen && (
+			{modalWarningOpen && (
 				<AlertDialog
 					module='mygoal'
 					message={t('unSavedItemAlert')}
 					handleCloseModal={handleWaringCloseModal}
-					modalOpen={modalWaringOpen}
+					modalOpen={modalWarningOpen}
 				/>
 			)}
 		</Fragment>
