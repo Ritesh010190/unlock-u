@@ -165,9 +165,6 @@ export default function AskFeedback(props) {
 		}
 	};
 
-	// const onSelectedUser = (selected) => {
-	// 	setFormData({ ...formData, selectedUser: selected });
-	// };
 	const removeUser = async ({ employeeId }) => {
 		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
