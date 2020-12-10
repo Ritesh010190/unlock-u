@@ -56,7 +56,7 @@ const PersonalFeedbackDrawer = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{type === 'viewPersonalFeedback' && <Typography variant='h4'>View Feedback</Typography>}
+						{type === 'viewPersonalFeedback' && <Typography variant='h4'>View Personal Feedback</Typography>}
 						{type === 'givePersonalFeedback' && <Typography variant='h4'>Give Feedback</Typography>}
 						{type === 'askPersonalFeedback' && <Typography variant='h4'>Ask Feedback</Typography>}
 						{type === 'requestOneOnOne' && <Typography variant='h4'>Request 1:1</Typography>}
@@ -75,7 +75,15 @@ const PersonalFeedbackDrawer = (props) => {
 								{type === 'viewPersonalFeedback' && <ViewPersonalFeedback {...props} setLoader={setLoader} />}
 								{type === 'askPersonalFeedback' && <AskPersonalFeedback {...props} setLoader={setLoader} />}
 								{type === 'givePersonalFeedback' && <GivePersonalFeedback {...props} setLoader={setLoader} />}
-								{type === 'requestOneOnOne' && <RequestOneOnOne {...props} setLoader={setLoader} />}
+								{type === 'requestOneOnOne' && (
+									<RequestOneOnOne
+										{...props}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
+								)}
 							</div>
 						</div>
 					</div>
