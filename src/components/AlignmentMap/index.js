@@ -51,6 +51,7 @@ export default function AlignmentMap(props) {
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 	const [transitionDuration, setTransitionDuration] = useState(10);
+	const [showText, setShowText] = useState(true);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -321,7 +322,7 @@ export default function AlignmentMap(props) {
 
 	const handleChange = (e, obj) => {
 		e.preventDefault();
-
+		setShowText(false);
 		setTransitionDuration(0);
 
 		if (prevData.length === 0) {
@@ -532,6 +533,8 @@ export default function AlignmentMap(props) {
 							transitionDuration={transitionDuration}
 							updatePrevData={updatePrevData}
 							setTransitionDuration={setTransitionDuration}
+							showText={showText}
+							setShowText={setShowText}
 							t={t}
 							{...props}
 						/>

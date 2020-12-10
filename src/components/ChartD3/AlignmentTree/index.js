@@ -441,6 +441,8 @@ class Tree extends React.Component {
 		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
+		this.props.setShowText(false);
+
 		// Persist the SyntheticEvent for downstream handling by users.
 		//evt.persist();
 
@@ -702,12 +704,16 @@ class Tree extends React.Component {
 				<div className='global-header-info'>
 					<Fragment>
 						<div className='alignment-top-text'>
-							{this.props.currentUser ? (
-								<Typography variant='body1'>
-									{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}
-								</Typography>
-							) : (
-								<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
+							{this.props.showText && (
+								<Fragment>
+									{this.props.currentUser ? (
+										<Typography variant='body1'>
+											{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}
+										</Typography>
+									) : (
+										<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
+									)}
+								</Fragment>
 							)}
 						</div>
 					</Fragment>
