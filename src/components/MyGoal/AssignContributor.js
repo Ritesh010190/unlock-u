@@ -6,7 +6,7 @@ import { CancelIcon } from '../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 
 export default function AssignContributor(props) {
-	const { goal, onSelectedUser, removeUser, addKey } = props;
+	const { goal, onSelectedUser, removeUser, addKey, fieldLabel } = props;
 	const { t } = useTranslation();
 	const [defaultFocus, setDefaultFocus] = useState(false);
 	useEffect(() => {
@@ -18,7 +18,7 @@ export default function AssignContributor(props) {
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>
-				{t('assignContributor')}
+				{fieldLabel ? fieldLabel : t('assignContributor')}
 			</InputLabel>
 			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} defaultFocus={defaultFocus} />
 			<div className='contributors-chip'>
