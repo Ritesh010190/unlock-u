@@ -49,6 +49,7 @@ class Tree extends React.Component {
 	componentDidMount() {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
+		this.setState({ ...this.state, showText: true });
 	}
 
 	componentDidUpdate(prevProps) {
@@ -441,6 +442,7 @@ class Tree extends React.Component {
 		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
+		this.setState({ ...this.state, showText: false });
 		// Persist the SyntheticEvent for downstream handling by users.
 		//evt.persist();
 
@@ -702,12 +704,16 @@ class Tree extends React.Component {
 				<div className='global-header-info'>
 					<Fragment>
 						<div className='alignment-top-text'>
-							{this.props.currentUser ? (
-								<Typography variant='body1'>
-									{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}
-								</Typography>
-							) : (
-								<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
+							{this.state.showText && (
+								<Fragment>
+									{this.props.currentUser ? (
+										<Typography variant='body1'>
+											{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}
+										</Typography>
+									) : (
+										<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
+									)}
+								</Fragment>
 							)}
 						</div>
 					</Fragment>
