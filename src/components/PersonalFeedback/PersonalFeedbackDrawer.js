@@ -87,10 +87,25 @@ const PersonalFeedbackDrawer = (props) => {
 							<div className='okr-drawer-form-area'>
 								{type === 'viewPersonalFeedback' && <ViewPersonalFeedback {...props} setLoader={setLoader} />}
 								{type === 'askPersonalFeedback' && (
-									<AskPersonalFeedback {...props} tabValue={tabValue} setLoader={setLoader} />
+									<AskPersonalFeedback
+										{...props}
+										tabValue={tabValue}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
 								)}
 								{type === 'givePersonalFeedback' && <GivePersonalFeedback {...props} setLoader={setLoader} />}
-								{type === 'requestOneOnOne' && <RequestOneOnOne {...props} setLoader={setLoader} />}
+								{type === 'requestOneOnOne' && (
+									<RequestOneOnOne
+										{...props}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
+								)}
 							</div>
 						</div>
 					</div>
