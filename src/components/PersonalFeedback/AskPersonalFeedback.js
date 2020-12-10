@@ -1,14 +1,12 @@
-import React, { Fragment, useState } from 'react';
-import { Drawer, IconButton } from '@material-ui/core';
-import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import React from 'react';
 
 const AskPersonalFeedback = (props) => {
+	const { type } = props;
+
 	return (
-		<Drawer className='okr-drawer' anchor='right' open={props.open}>
-			<IconButton className='drawer-close-btn' onClick={() => props.setDrawer(false)}>
-				<RightArrowIcon />
-			</IconButton>
-		</Drawer>
+		<form className='okr-form-fields' noValidate autoComplete='off'>
+			<div className='objective-attribute'>{type}</div>
+		</form>
 	);
 };
 
