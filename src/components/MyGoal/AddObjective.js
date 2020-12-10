@@ -605,8 +605,8 @@ export const AddObjective = (props) => {
 					autoHideDuration: 3000,
 				});
 			}
+			setIsUpdate(true);
 		}
-		setIsUpdate(true);
 	};
 
 	const removeUser = async ({ employeeId }) => {
