@@ -399,10 +399,13 @@
 	"myGoalNoDataMsg2": "Start Aligning to Organizational Goals",
 	"UploadPhoto": "Upload Logo",
 
-	"askPF": "Ask Personal Feedback",
-	"askDetailsPF": "Asked",
+	"askPF": "Request Personal Feedback",
+	"askDetailsPF": "Requested",
 	"viewFeedbackPF": "View Feedback",
 	"giveFeedbackPF": "Give Feedback",
 	"askFeedbackPF": "Ask Feedback",
-	"1to1FeedbackPF": "Request 1:1"
+	"1to1FeedbackPF": "Request 1:1",
+	"askingForLabelPF": "Who are you requesting feedback from?",
+	"askingForMsgLabelPF": "Include a personalized message with your request",
+	"askingForMsgPF": "I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!"
 }
