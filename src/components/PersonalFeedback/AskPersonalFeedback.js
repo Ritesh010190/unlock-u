@@ -15,7 +15,7 @@ const AskPersonalFeedback = (props) => {
 	const [formData, setFormData] = useState({
 		message: t('appreciateTimeOnetoOne'),
 		submit: false,
-		selectedUser: []
+		selectedUser: [],
 	});
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
