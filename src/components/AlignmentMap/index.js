@@ -193,7 +193,6 @@ export default function AlignmentMap(props) {
 
 	const updateAlignmentList = (arr) => {
 		const minAlignLevel = getMinY(arr); //arr[0].alignLevel;
-		console.log(arr, '----', minAlignLevel);
 		const { state } = history?.location;
 
 		const tree = toAlignGoalTree(arr, state);
@@ -202,7 +201,6 @@ export default function AlignmentMap(props) {
 			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
 			const updatedList = addParentNode.map((item, indexVal) => {
 				const diff = Math.abs(minAlignLevel) - Math.abs(item.alignLevel);
-				console.log(diff, '----');
 				if (diff > 0) {
 					const parent = [...Array(diff)].map((i, index) => {
 						const d = { name: 'parent', id: index + 1, parentId: index };
@@ -419,7 +417,6 @@ export default function AlignmentMap(props) {
 				}
 				return item;
 			});
-			console.log(original);
 			setData(original);
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 
