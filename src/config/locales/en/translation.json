@@ -412,5 +412,11 @@
 	"givingForMsgPF": "It is really appreciable how good your work has been, I would like to share few actionable areas which should assist in your growth",
 	"askingForLabelPF": "Who are you requesting feedback from?",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
-	"askingForMsgPF": "I would really appreciate your feedback on how I can improve myself in future. Please take some time out from your schedule to share your thoughts for me. Thank you very much!"
+	"askingForMsgPF": "I would really appreciate your feedback on how I can improve myself in future. Please take some time out from your schedule to share your thoughts for me. Thank you very much!",
+	"askingForSuccess": "Asked feedback successfully",
+	"askingForFail": "Asked feedback Failed",
+	"requestOneOnOneForLabelPF": "With whom you want to set 1:1?",
+	"requestOneOnOneForTextPF": "Include a personalized message with your request",
+	"requestOneOnOneForSuccess": "Request 1:1 submitted successfully.",
+	"requestOneOnOneForFail": "Request 1:1 failed."
 }

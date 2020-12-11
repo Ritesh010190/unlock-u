@@ -13,6 +13,7 @@ const RequestOneOnOne = (props) => {
 		setFormDataUpdated,
 		requestOneToOnePersonalFeedback,
 		handlePersonalFeedbackClose,
+		setLoader,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -66,24 +67,35 @@ const RequestOneOnOne = (props) => {
 	};
 	const feedbackRequest = (event) => {
 		try {
+			setLoader(true);
 			const requestData = {
 				requestType: 4,
 				requestedTo: Boolean(goal) && goal.contributors && goal.contributors.length ? goal.contributors : [],
 				requestedFrom: userDetail ? userDetail.employeeId : '',
 				onetoOneRemark: formData.message,
 			};
-			console.log(formData, goal, requestData);
-			// requestOneToOnePersonalFeedback(requestData)
-			// 	.then((response) => {
-			// 		if (response && response.data && response.data.entity) {
-			// 			console.log(response);
-			// 			handlePersonalFeedbackClose(event);
-			// 		}
-			// 	})
-			// 	.catch((error) => {
-			// 		console.error(error);
-			// 	});
+			requestOneToOnePersonalFeedback(requestData)
+				.then((response) => {
+					if (response && response.data && response.data.status === 200) {
+						handlePersonalFeedbackClose(event);
+						enqueueSnackbar(`${t('requestOneOnOneForSuccess')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`${t('requestOneOnOneForFail')}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+					setLoader(false);
+				})
+				.catch((error) => {
+					setLoader(false);
+					console.error(error);
+				});
 		} catch (e) {
+			setLoader(false);
 			console.error(e);
 		}
 	};
@@ -156,13 +168,20 @@ const RequestOneOnOne = (props) => {
 	return (
 		<form className='okr-form-fields' noValidate autoComplete='off'>
 			<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-				<AssignContributor {...props} goal={goal} onSelectedUser={onSelectedUser} removeUser={removeUser} addKey={''} />
+				<AssignContributor
+					{...props}
+					goal={goal}
+					onSelectedUser={onSelectedUser}
+					removeUser={removeUser}
+					addKey={''}
+					fieldLabel={t('requestOneOnOneForLabelPF')}
+				/>
 			</FormControl>
 
 			<TextField
 				style={{ width: '100%' }}
 				className='feedback-message'
-				label='Message'
+				label={t('requestOneOnOneForTextPF')}
 				multiline
 				rows={4}
 				placeholder={t('typeMessageHere')}
