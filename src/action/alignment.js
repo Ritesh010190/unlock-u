@@ -1,5 +1,10 @@
 import * as actionTypes from './actionTypes';
-import { alignmentMapAPI, getChildByObjective, getAllParentByObjective } from '../services/OkrService';
+import {
+	alignmentMapAPI,
+	getChildByObjective,
+	getAllParentByObjective,
+	alignmentMapGraphAPI,
+} from '../services/OkrService';
 import { showLoader } from './common';
 
 const fetchAlignmentPending = () => ({
@@ -19,6 +24,27 @@ export const getAlignmentList = (data) => {
 		dispatch(showLoader(true));
 		dispatch(fetchAlignmentPending());
 		return alignmentMapAPI(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(fetchAlignmentCompleted(response.data));
+				} else {
+					dispatch(fetchAlignmentFailed('error'));
+				}
+
+				dispatch(showLoader(false));
+			})
+			.catch((error) => {
+				dispatch(fetchAlignmentFailed(error));
+				dispatch(showLoader(false));
+			});
+	};
+};
+
+export const getAlignmentGraphList = (data) => {
+	return (dispatch) => {
+		dispatch(showLoader(true));
+		dispatch(fetchAlignmentPending());
+		return alignmentMapGraphAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(fetchAlignmentCompleted(response.data));

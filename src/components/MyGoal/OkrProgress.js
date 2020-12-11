@@ -50,7 +50,9 @@ export default function OkrProgress(props) {
 						disabled
 						style={{ color }}
 					/>
-					{okr.goalProgressTime && <Typography variant='body2'>Updated: {getTime(okr.goalProgressTime)}</Typography>}
+					{okr.goalProgressTime && !props.isAlignment && (
+						<Typography variant='body2'>Updated: {getTime(okr.goalProgressTime)}</Typography>
+					)}
 				</Fragment>
 			) : (
 				<Fragment>

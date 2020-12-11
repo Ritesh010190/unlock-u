@@ -2,6 +2,7 @@ export const HOME = '/unlock-me';
 export const MY_GOAL = '/my-goal';
 export const PEOPLE = '/people';
 export const ALIGNMENT_MAP = '/goal-map';
+export const ALIGNMENT_MAP_POC = '/goal-map-poc';
 export const USER_VIEW = '/people-view';
 export const ORGANIZATIONS = '/organization';
 export const ROLES = 'roles';
@@ -11,4 +12,13 @@ export const LOGIN_INITIATOR_URL = SECRET_LOGIN;
 // process.env.NODE_ENV === 'development' ? `${SECRET_LOGIN}` : 'https://passport.compunnel.com';
 export const INSIGHT = '/insight';
 export const ADMIN_ROUTES = ['organization', 'roles', 'users', 'forbidden'];
-export const USER_ROUTES = ['unlock-me', 'my-goal', 'people', 'people-view', 'goal-map', 'insight', 'forbidden'];
+export const USER_ROUTES = [
+	'unlock-me',
+	'my-goal',
+	'people',
+	'people-view',
+	'goal-map',
+	'insight',
+	'forbidden',
+	'goal-map-poc',
+];
