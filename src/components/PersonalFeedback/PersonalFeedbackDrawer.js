@@ -103,6 +103,7 @@ const PersonalFeedbackDrawer = (props) => {
 									<AskPersonalFeedback
 										{...props}
 										tabValue={tabValue}
+										setTabValue={setTabValue}
 										setLoader={setLoader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
@@ -113,6 +114,7 @@ const PersonalFeedbackDrawer = (props) => {
 									<GivePersonalFeedback
 										{...props}
 										tabValue={tabValue}
+										setTabValue={setTabValue}
 										setLoader={setLoader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}

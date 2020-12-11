@@ -18,7 +18,7 @@ const GivePersonalFeedback = (props) => {
 		raisedForId: [],
 		feedbackById: userDetail ? userDetail.employeeId : '',
 		feedbackOnTypeId: 3,
-		requestRemark: t('askingForMsgPF'),
+		requestRemark: t('givingForMsgPF'),
 		selectedUser: [],
 		submit: false,
 	};
@@ -52,6 +52,8 @@ const GivePersonalFeedback = (props) => {
 				// 		variant: 'success',
 				// 		autoHideDuration: 5000,
 				// 	});
+				//   setTabValue(1);
+				//   setFormData(staticData);
 				// } else {
 				// 	enqueueSnackbar('Given feedback Failed', {
 				// 		variant: 'error',
@@ -127,7 +129,12 @@ const GivePersonalFeedback = (props) => {
 						helperText={formData.submit && formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
 					/>
 					<div className='okr-form-action feedback-action'>
-						<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+						<Button
+							className='submitBtn btn1'
+							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0}
+							onClick={(event) => submitRequest(event, 1)}
+							color='primary'
+						>
 							{t('send')}
 						</Button>
 						<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>

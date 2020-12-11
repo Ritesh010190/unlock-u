@@ -5,7 +5,7 @@ import { Button, FormControl, TextField, Typography } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
 
 const AskPersonalFeedback = (props) => {
-	const { type, tabValue, userDetail, handleDrawerConfirmation, setFormDataUpdated } = props;
+	const { type, tabValue, setTabValue, userDetail, handleDrawerConfirmation, setFormDataUpdated } = props;
 
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -52,6 +52,9 @@ const AskPersonalFeedback = (props) => {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
+					setTabValue(1);
+					setFormData(staticData);
+					fetchAskFeedback(false);
 				} else {
 					enqueueSnackbar('Asked feedback Failed', {
 						variant: 'error',
@@ -127,7 +130,12 @@ const AskPersonalFeedback = (props) => {
 						helperText={formData.submit && formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
 					/>
 					<div className='okr-form-action feedback-action'>
-						<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+						<Button
+							className='submitBtn btn1'
+							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0}
+							onClick={(event) => submitRequest(event, 1)}
+							color='primary'
+						>
 							{t('send')}
 						</Button>
 						<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
