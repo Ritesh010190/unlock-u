@@ -409,7 +409,8 @@
 	"1to1FeedbackPF": "Request 1:1",
 	"givingForLabelPF": "Who do you want to give feedback to?",
 	"givingForMsgLabelPF": "Include a personalized message",
+	"givingForMsgPF": "It is really appreciable how good your work has been, I would like to share few actionable areas which should assist in your growth",
 	"askingForLabelPF": "Who are you requesting feedback from?",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
-	"askingForMsgPF": "I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!"
+	"askingForMsgPF": "I would really appreciate your feedback on how I can improve myself in future. Please take some time out from your schedule to share your thoughts for me. Thank you very much!"
 }
