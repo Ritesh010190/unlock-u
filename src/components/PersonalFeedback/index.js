@@ -23,7 +23,8 @@ import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 
 const PersonalFeedbackMenu = (props) => {
 	const { loggedInUser } = props;
-	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+	const transitionFrom = loggedInUser ? 'right' : 'left';
+	//const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const open = Boolean(anchorEl);
 	const [drawer, setDrawer] = useState({
@@ -86,6 +87,7 @@ const PersonalFeedbackMenu = (props) => {
 		}
 	};
 
+	
 	return (
 		<Fragment>
 			{/* {currentUser && userDetail.employeeId !== currentUser.employeeId && ( */}
@@ -100,7 +102,7 @@ const PersonalFeedbackMenu = (props) => {
 					transition
 					anchorOrigin={{
 						vertical: 'bottom',
-						horizontal: 'right',
+						horizontal: transitionFrom,
 					}}
 					placement='bottom-end'
 				>
