@@ -7,6 +7,7 @@ import {
 	getAlignmentObjectivesList,
 	resetAlignment,
 	updateAlignmentStatus,
+	getAlignmentGraphList,
 } from '../../action/alignment';
 import {
 	resetFeedback,
@@ -106,6 +107,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateAlignmentStatus,
 			updateGoalDetails,
 			getGoalsDetails,
+			getAlignmentGraphList,
 		},
 		dispatch
 	);
