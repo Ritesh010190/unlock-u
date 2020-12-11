@@ -121,7 +121,7 @@ const PersonalFeedbackMenu = (props) => {
 											<ListItemIcon>
 												<AskFeedbackIcon />
 											</ListItemIcon>
-											<ListItemText primary='Ask Feedback' />
+											<ListItemText primary='Request Feedback' />
 										</MenuItem>
 										<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
 											<ListItemIcon>

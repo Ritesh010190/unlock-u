@@ -45,12 +45,12 @@ const AskPersonalFeedback = (props) => {
 				deleteJsonKey(formData);
 				const response = await props.askPersonalFeedback(formData);
 				if (response.data.status === 200) {
-					enqueueSnackbar('Asked feedback successfully', {
+					enqueueSnackbar('Requested feedback successfully', {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
 				} else {
-					enqueueSnackbar('Asked feedback Failed', {
+					enqueueSnackbar('Requested feedback Failed', {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
