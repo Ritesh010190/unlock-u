@@ -20,6 +20,7 @@ const PersonalFeedbackDrawer = (props) => {
 	const handleLinkChange = (event) => {
 		setFormDataUpdated(false);
 		openDrawer(event, event.target.value);
+		setTabValue(0);
 	};
 	/** open popup for warning */
 	const handleDrawerConfirmation = (event) => {
@@ -58,7 +59,19 @@ const PersonalFeedbackDrawer = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						{type === 'viewPersonalFeedback' && <Typography variant='h4'>{t('viewFeedbackPF')}</Typography>}
-						{type === 'givePersonalFeedback' && <Typography variant='h4'>{t('giveFeedbackPF')}</Typography>}
+						{type === 'givePersonalFeedback' && (
+							<Tabs
+								value={tabValue}
+								onChange={(e, value) => setTabValue(value)}
+								TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+								textColor='primary'
+								className='drawer-tabs'
+								centered
+							>
+								<Tab key={'givePersonalFeedback'} label={t('givePF')} />
+								<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
+							</Tabs>
+						)}
 						{type === 'askPersonalFeedback' && (
 							<Tabs
 								value={tabValue}
@@ -76,8 +89,8 @@ const PersonalFeedbackDrawer = (props) => {
 
 						<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 							<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
-							<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
 							<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
+							<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
 							<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
 						</Select>
 					</div>
@@ -96,7 +109,16 @@ const PersonalFeedbackDrawer = (props) => {
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
 									/>
 								)}
-								{type === 'givePersonalFeedback' && <GivePersonalFeedback {...props} setLoader={setLoader} />}
+								{type === 'givePersonalFeedback' && (
+									<GivePersonalFeedback
+										{...props}
+										tabValue={tabValue}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
+								)}
 								{type === 'requestOneOnOne' && (
 									<RequestOneOnOne
 										{...props}
