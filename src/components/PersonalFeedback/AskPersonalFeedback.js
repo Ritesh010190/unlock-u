@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Button, FormControl, TextField, Typography } from '@material-ui/core';
@@ -9,6 +9,9 @@ const AskPersonalFeedback = (props) => {
 
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
+	useEffect(() => {
+		fetchAskFeedback(false);
+	}, []);
 
 	const staticData = {
 		raisedTypeId: 1,
@@ -84,6 +87,13 @@ const AskPersonalFeedback = (props) => {
 		}
 	};
 
+	const [askPFList, setAskPFList] = useState([]);
+	const fetchAskFeedback = async (sort) => {
+		const response = await props.askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}`);
+		if (response.data.status === 200) {
+			setAskPFList(response.data.entityList);
+		}
+	};
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
@@ -126,7 +136,20 @@ const AskPersonalFeedback = (props) => {
 					</div>
 				</form>
 			) : (
-				<Typography>{type}</Typography>
+				<Fragment>
+					{askPFList && askPFList.length > 0 ? (
+						askPFList.map((data) => (
+							<ul>
+								<li>First Name: {data.firstName}</li>
+								<li>Last Name: {data.lastName}</li>
+								<li>Designation: {data.designation}</li>
+								<li>Status: {data.status}</li>
+							</ul>
+						))
+					) : (
+						<Typography></Typography>
+					)}
+				</Fragment>
 			)}
 		</Fragment>
 	);

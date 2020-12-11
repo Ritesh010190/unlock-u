@@ -21,5 +21,5 @@ export const redirectFeedbackAPI = (data) => postRequest(`${REDIRECT_FEEDBACK}?$
 /** Personal Feedback API Start Here */
 export const requestOneToOnePersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_OneOnOne}`, data);
 export const askPersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_ASK}`, data);
-export const askDetailsPersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_ASK_DETAIL}`, data);
+export const askDetailsPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_ASK_DETAIL}?${data}`, data);
 /** Personal Feedback API End Here */

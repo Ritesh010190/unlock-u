@@ -401,10 +401,14 @@
 
 	"askPF": "Request Personal Feedback",
 	"askDetailsPF": "Requested",
+	"givePF": "Give Personal Feedback",
+	"giveDetailsPF": "Given",
 	"viewFeedbackPF": "View Feedback",
 	"giveFeedbackPF": "Give Feedback",
 	"askFeedbackPF": "Ask Feedback",
 	"1to1FeedbackPF": "Request 1:1",
+	"givingForLabelPF": "Who do you want to give feedback to?",
+	"givingForMsgLabelPF": "Include a personalized message",
 	"askingForLabelPF": "Who are you requesting feedback from?",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
 	"askingForMsgPF": "I would really appreciate your feedback. Please take a few minutes to provide me your valuable feedback. Thank you very much!"
