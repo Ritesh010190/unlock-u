@@ -5,14 +5,17 @@ import { Button, FormControl, TextField, Typography } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
 
 const AskPersonalFeedback = (props) => {
-	const { type, tabValue, setTabValue, userDetail, handleDrawerConfirmation, setFormDataUpdated } = props;
-
+	const {
+		tabValue,
+		setTabValue,
+		userDetail,
+		handleDrawerConfirmation,
+		setFormDataUpdated,
+		askDetailsPersonalFeedback,
+		askPersonalFeedback,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	useEffect(() => {
-		fetchAskFeedback(false);
-	}, []);
-
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: [],
@@ -23,6 +26,12 @@ const AskPersonalFeedback = (props) => {
 		submit: false,
 	};
 	const [formData, setFormData] = useState(staticData);
+	const [askPFList, setAskPFList] = useState([]);
+
+	useEffect(() => {
+		fetchAskFeedback(false);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	const setMessageValue = (event) => {
 		setFormDataUpdated(true);
@@ -30,7 +39,6 @@ const AskPersonalFeedback = (props) => {
 		event.stopPropagation();
 		setFormData({ ...formData, requestRemark: event.target.value });
 	};
-
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
 		delete data['submit'];
@@ -46,9 +54,9 @@ const AskPersonalFeedback = (props) => {
 
 			if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
 				deleteJsonKey(formData);
-				const response = await props.askPersonalFeedback(formData);
+				const response = await askPersonalFeedback(formData);
 				if (response.data.status === 200) {
-					enqueueSnackbar('Asked feedback successfully', {
+					enqueueSnackbar(t('askingForSuccess'), {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
@@ -56,7 +64,7 @@ const AskPersonalFeedback = (props) => {
 					setFormData(staticData);
 					fetchAskFeedback(false);
 				} else {
-					enqueueSnackbar('Asked feedback Failed', {
+					enqueueSnackbar(t('askingForFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -64,7 +72,6 @@ const AskPersonalFeedback = (props) => {
 			}
 		}
 	};
-
 	const removeUser = async ({ employeeId }) => {
 		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
@@ -89,14 +96,13 @@ const AskPersonalFeedback = (props) => {
 			}));
 		}
 	};
-
-	const [askPFList, setAskPFList] = useState([]);
 	const fetchAskFeedback = async (sort) => {
-		const response = await props.askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}`);
+		const response = await askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}`);
 		if (response.data.status === 200) {
 			setAskPFList(response.data.entityList);
 		}
 	};
+
 	return (
 		<Fragment>
 			{tabValue === 0 ? (

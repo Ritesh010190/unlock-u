@@ -94,7 +94,7 @@ const PersonalFeedbackDrawer = (props) => {
 							<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
 						</Select>
 					</div>
-					{loader && <LinearLoader data={props.addGoalStatus === 'success'} />}
+					{loader && <LinearLoader data={true} />}
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>

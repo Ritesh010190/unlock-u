@@ -112,7 +112,7 @@ const FeedbackMenu = (props) => {
 										</MenuItem>
 									)}
 
-									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
+									{isModulePermission(2, 'Feedback', 'Request Feedback') && !currentUser && (
 										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>{t('menuItemRequestFeedback')}</MenuItem>
 									)}
 									{isModulePermission(2, 'Feedback', 'Give Feedback') &&
