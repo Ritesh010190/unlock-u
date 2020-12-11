@@ -1,15 +1,21 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Button, FormControl, TextField, Typography } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
 
 const AskPersonalFeedback = (props) => {
-	const { type, tabValue, userDetail, handleDrawerConfirmation, setFormDataUpdated } = props;
-
+	const {
+		tabValue,
+		setTabValue,
+		userDetail,
+		handleDrawerConfirmation,
+		setFormDataUpdated,
+		askDetailsPersonalFeedback,
+		askPersonalFeedback,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: [],
@@ -20,6 +26,12 @@ const AskPersonalFeedback = (props) => {
 		submit: false,
 	};
 	const [formData, setFormData] = useState(staticData);
+	const [askPFList, setAskPFList] = useState([]);
+
+	useEffect(() => {
+		fetchAskFeedback(false);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	const setMessageValue = (event) => {
 		setFormDataUpdated(true);
@@ -27,7 +39,6 @@ const AskPersonalFeedback = (props) => {
 		event.stopPropagation();
 		setFormData({ ...formData, requestRemark: event.target.value });
 	};
-
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
 		delete data['submit'];
@@ -43,14 +54,17 @@ const AskPersonalFeedback = (props) => {
 
 			if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
 				deleteJsonKey(formData);
-				const response = await props.askPersonalFeedback(formData);
+				const response = await askPersonalFeedback(formData);
 				if (response.data.status === 200) {
-					enqueueSnackbar('Requested feedback successfully', {
+					enqueueSnackbar(t('askingForSuccess'), {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
+					setTabValue(1);
+					setFormData(staticData);
+					fetchAskFeedback(false);
 				} else {
-					enqueueSnackbar('Requested feedback Failed', {
+					enqueueSnackbar(t('askingForFail'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -58,7 +72,6 @@ const AskPersonalFeedback = (props) => {
 			}
 		}
 	};
-
 	const removeUser = async ({ employeeId }) => {
 		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
@@ -81,6 +94,12 @@ const AskPersonalFeedback = (props) => {
 				selectedUser: allUser,
 				raisedForId: allUserIds,
 			}));
+		}
+	};
+	const fetchAskFeedback = async (sort) => {
+		const response = await askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}`);
+		if (response.data.status === 200) {
+			setAskPFList(response.data.entityList);
 		}
 	};
 
@@ -117,7 +136,12 @@ const AskPersonalFeedback = (props) => {
 						helperText={formData.submit && formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
 					/>
 					<div className='okr-form-action feedback-action'>
-						<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+						<Button
+							className='submitBtn btn1'
+							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0}
+							onClick={(event) => submitRequest(event, 1)}
+							color='primary'
+						>
 							{t('send')}
 						</Button>
 						<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
@@ -126,7 +150,20 @@ const AskPersonalFeedback = (props) => {
 					</div>
 				</form>
 			) : (
-				<Typography>{type}</Typography>
+				<Fragment>
+					{askPFList && askPFList.length > 0 ? (
+						askPFList.map((data) => (
+							<ul>
+								<li>First Name: {data.firstName}</li>
+								<li>Last Name: {data.lastName}</li>
+								<li>Designation: {data.designation}</li>
+								<li>Status: {data.status}</li>
+							</ul>
+						))
+					) : (
+						<Typography></Typography>
+					)}
+				</Fragment>
 			)}
 		</Fragment>
 	);

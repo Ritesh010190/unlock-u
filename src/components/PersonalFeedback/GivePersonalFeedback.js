@@ -1,12 +1,164 @@
-import React from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
+import { Button, FormControl, TextField, Typography } from '@material-ui/core';
+import AssignContributor from '../MyGoal/AssignContributor';
 
 const GivePersonalFeedback = (props) => {
-	const { type } = props;
+	const { type, tabValue, userDetail, handleDrawerConfirmation, setFormDataUpdated } = props;
 
+	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+	useEffect(() => {
+		fetchGiveFeedback(false);
+	}, []);
+
+	const staticData = {
+		raisedTypeId: 1,
+		raisedForId: [],
+		feedbackById: userDetail ? userDetail.employeeId : '',
+		feedbackOnTypeId: 3,
+		requestRemark: t('givingForMsgPF'),
+		selectedUser: [],
+		submit: false,
+	};
+	const [formData, setFormData] = useState(staticData);
+
+	const setMessageValue = (event) => {
+		setFormDataUpdated(true);
+		event.preventDefault();
+		event.stopPropagation();
+		setFormData({ ...formData, requestRemark: event.target.value });
+	};
+
+	const deleteJsonKey = (data) => {
+		delete data['selectedUser'];
+		delete data['submit'];
+		return data;
+	};
+	const submitRequest = async (event, type) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 2) {
+			handleDrawerConfirmation(event);
+		} else {
+			setFormData({ ...formData, submit: true });
+
+			if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
+				deleteJsonKey(formData);
+				// const response = await props.givePersonalFeedback(formData);
+				// if (response.data.status === 200) {
+				// 	enqueueSnackbar('Given feedback successfully', {
+				// 		variant: 'success',
+				// 		autoHideDuration: 5000,
+				// 	});
+				//   setTabValue(1);
+				//   setFormData(staticData);
+				// } else {
+				// 	enqueueSnackbar('Given feedback Failed', {
+				// 		variant: 'error',
+				// 		autoHideDuration: 5000,
+				// 	});
+				// }
+			}
+		}
+	};
+
+	const removeUser = async ({ employeeId }) => {
+		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
+
+		setFormData({
+			...formData,
+			selectedUser: user,
+			raisedForId: [...userIds.map((item) => item.employeeId)],
+		});
+	};
+	const onSelectedUser = async (selected) => {
+		const isExist =
+			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		if (selected.length > 0 && !isExist) {
+			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
+			const allUserIds = allUser.map((item) => item.employeeId);
+
+			setFormData(() => ({
+				...formData,
+				selectedUser: allUser,
+				raisedForId: allUserIds,
+			}));
+		}
+	};
+
+	const [givePFList, setGivePFList] = useState([]);
+	const fetchGiveFeedback = async (sort) => {
+		// const response = await props.giveDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}`);
+		// if (response.data.status === 200) {
+		// 	setGivePFList(response.data.entityList);
+		// }
+	};
 	return (
-		<form className='okr-form-fields' noValidate autoComplete='off'>
-			<div className='objective-attribute'>{type}</div>
-		</form>
+		<Fragment>
+			{tabValue === 0 ? (
+				<form className='okr-form-fields' noValidate autoComplete='off'>
+					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+						<AssignContributor
+							{...props}
+							goal={formData}
+							onSelectedUser={onSelectedUser}
+							removeUser={removeUser}
+							addKey={''}
+							fieldLabel={t('givingForLabelPF')}
+						/>
+						{formData.raisedForId.length === 0 && formData.submit && (
+							<Typography variant='caption' color='error'>
+								{t('selectEmployee')}
+							</Typography>
+						)}
+					</FormControl>
+
+					<TextField
+						style={{ width: '100%' }}
+						className='feedback-message'
+						label={t('givingForMsgLabelPF')}
+						multiline
+						rows={4}
+						placeholder={t('typeMessageHere')}
+						value={formData.requestRemark}
+						onChange={setMessageValue}
+						error={formData.submit && formData.requestRemark.trim() === ''}
+						helperText={formData.submit && formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
+					/>
+					<div className='okr-form-action feedback-action'>
+						<Button
+							className='submitBtn btn1'
+							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0}
+							onClick={(event) => submitRequest(event, 1)}
+							color='primary'
+						>
+							{t('send')}
+						</Button>
+						<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+							{t('cancel')}
+						</Button>
+					</div>
+				</form>
+			) : (
+				<Fragment>
+					{givePFList && givePFList.length > 0 ? (
+						givePFList.map((data) => (
+							<ul>
+								<li>First Name: {data.firstName}</li>
+								<li>Last Name: {data.lastName}</li>
+								<li>Designation: {data.designation}</li>
+								<li>Status: {data.status}</li>
+							</ul>
+						))
+					) : (
+						<Typography></Typography>
+					)}
+				</Fragment>
+			)}
+		</Fragment>
 	);
 };
 
