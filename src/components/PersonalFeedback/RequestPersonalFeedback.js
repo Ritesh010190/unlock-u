@@ -1,8 +1,12 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Button, FormControl, TextField, Typography } from '@material-ui/core';
+import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Tooltip } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
+import { SearchIcon } from '../../config/svg/CommonSvg';
+import { Link } from 'react-router-dom';
+import { getMonthDate } from '../../config/utils';
+import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 
 const AskPersonalFeedback = (props) => {
 	const {
@@ -151,14 +155,82 @@ const AskPersonalFeedback = (props) => {
 				</form>
 			) : (
 				<Fragment>
+					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+						<Box className='search-btn'>
+							<Box className='search-icon'>
+								<SearchIcon />
+							</Box>
+							<InputBase placeholder='Search…' inputProps={{ 'aria-label': 'search' }} />
+						</Box>
+						<Box className='sorting-action' display='flex'>
+							<Link className='active' href='#'>
+								Newest
+							</Link>
+							<Link href='#'>Oldest</Link>
+						</Box>
+					</Box>
+					<Box className='personal-feed-list' display='flex' alignItems='center' justifyContent='space-between'>
+						<Box className='personal-feed-col1' display='flex' alignItems='center'>
+							<Avatar>RS</Avatar>
+							<Box>
+								<Typography>Rahul Papnoi</Typography>
+								<Typography variant='body2'>Senior Software Engineer</Typography>
+							</Box>
+						</Box>
+						<Box className='personal-feed-col2'>
+							<Typography>Dec 10</Typography>
+							<Typography variant='body2'>Asked on</Typography>
+						</Box>
+						<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
+							<Tooltip title='Request 1:1' arrow>
+								<Button>
+									<RequestOneOnOneIcon2 />
+								</Button>
+							</Tooltip>
+							<Link>Received</Link>
+						</Box>
+					</Box>
 					{askPFList && askPFList.length > 0 ? (
 						askPFList.map((data) => (
-							<ul>
-								<li>First Name: {data.firstName}</li>
-								<li>Last Name: {data.lastName}</li>
-								<li>Designation: {data.designation}</li>
-								<li>Status: {data.status}</li>
-							</ul>
+							<Box className='personal-feed-list' display='flex' alignItems='center' justifyContent='space-between'>
+								<Box className='personal-feed-col1' display='flex' alignItems='center'>
+									{data.imagePath ? (
+										<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
+									) : (
+										<Avatar>
+											{data.firstName.charAt(0).toUpperCase()}
+											{data.lastName.charAt(0).toUpperCase()}
+										</Avatar>
+									)}
+									<Box>
+										<Typography>
+											{data.firstName} {data.lastName}
+										</Typography>
+										<Typography variant='body2'>{data.designation}</Typography>
+									</Box>
+								</Box>
+								<Box className='personal-feed-col2'>
+									<Typography>{getMonthDate(data.date)}</Typography>
+									<Typography variant='body2'>Asked on</Typography>
+								</Box>
+								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
+									<Tooltip title='Request 1:1' arrow>
+										<Button>
+											<RequestOneOnOneIcon2 />
+										</Button>
+									</Tooltip>
+									<Tooltip title='Cancel Request' arrow>
+										<Button>
+											<CancelRequest />
+										</Button>
+									</Tooltip>
+									<Tooltip title='Request feedback again' arrow>
+										<Button>
+											<RequestFeedbackAgain />
+										</Button>
+									</Tooltip>
+								</Box>
+							</Box>
 						))
 					) : (
 						<Typography></Typography>
