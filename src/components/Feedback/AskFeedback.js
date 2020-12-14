@@ -313,7 +313,7 @@ export default function AskFeedback(props) {
 														))}
 												</List>
 											</div>
-											{!formData.selectedUser && formData.submit ? (
+											{formData.selectedUser.length === 0 && formData.submit ? (
 												<Typography variant='caption' color='error'>
 													{t('selectEmployee')}
 												</Typography>
@@ -336,7 +336,12 @@ export default function AskFeedback(props) {
 											/>
 										</FormControl>
 										<div className='okr-form-action feedback-action'>
-											<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+											<Button
+												className='submitBtn btn1'
+												disabled={formData.selectedUser.length === 0 || formData.message.trim() === ''}
+												onClick={(event) => submitRequest(event, 1)}
+												color='primary'
+											>
 												{t('send')}
 											</Button>
 											<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
