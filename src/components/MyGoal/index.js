@@ -416,9 +416,9 @@ export default function MyGoal(props) {
 		});
 		setMyGoalList(updatedList);
 		updateOriginalGoalList(newOkr, id, value);
-		setTimeout(() => {
-			fetchDashboardUpdatedDetails();
-		}, 1000);
+		//setTimeout(() => {
+		fetchDashboardUpdatedDetails();
+		//}, 1000);
 	};
 	const updateOriginalGoalList = (newOkr, id, value) => {
 		const updatedList = originalGoalList.map((okr) => {
