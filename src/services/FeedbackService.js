@@ -9,6 +9,9 @@ import {
 	PERSONAL_FEEDBACK_OneOnOne,
 	PERSONAL_FEEDBACK_ASK,
 	PERSONAL_FEEDBACK_ASK_DETAIL,
+	PERSONAL_FEEDBACK_FETCH_GIVING_FEEDBACK,
+	PERSONAL_FEEDBACK_UPDATE_GIVING_FEEDBACK,
+	PERSONAL_FEEDBACK_CRITERIA_MASTER,
 } from '../config/api-url';
 
 export const fetchFeedbackAPI = (data) => getRequest(`${FETCH_FEEDBACK}/${data}`, data);
@@ -22,4 +25,8 @@ export const redirectFeedbackAPI = (data) => postRequest(`${REDIRECT_FEEDBACK}?$
 export const requestOneToOnePersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_OneOnOne}`, data);
 export const askPersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_ASK}`, data);
 export const askDetailsPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_ASK_DETAIL}?${data}`, data);
+export const giveDetailsPersonalFeedbackAPI = (data) =>
+	getRequest(`${PERSONAL_FEEDBACK_FETCH_GIVING_FEEDBACK}?${data}`, data);
+export const giveUpdatePersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_UPDATE_GIVING_FEEDBACK}`, data);
+export const getCriteriaMasterAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_CRITERIA_MASTER}?${data}`, data);
 /** Personal Feedback API End Here */
