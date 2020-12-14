@@ -532,8 +532,8 @@ const GivePersonalFeedback = (props) => {
 							<ul>
 								<li>First Name: {data.firstName}</li>
 								<li>Last Name: {data.lastName}</li>
-								<li>Designation: {data.designation}</li>
-								<li>Status: {data.status}</li>
+								<li>Date: {data.date}</li>
+								<li>Remark: {data.sharedRemark}</li>
 							</ul>
 						))
 					) : (
