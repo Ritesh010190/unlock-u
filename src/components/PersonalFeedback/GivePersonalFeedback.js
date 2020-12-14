@@ -156,6 +156,22 @@ const GivePersonalFeedback = (props) => {
 		return data;
 	};
 	const validatePraiseOrGO = () => {
+		// criteriaTypeId ---- 1 - praise 2 - growth
+		if (formData.criteriaTypeId === 1) {
+			const praiseCriteriaMasterDataLength =
+				Boolean(praiseCriteriaMaster) && praiseCriteriaMaster.criteriaList && praiseCriteriaMaster.criteriaList.length;
+			if (formData.criteriaFeedbackMappingRequests.length !== praiseCriteriaMasterDataLength) {
+				return false;
+			}
+		} else if (formData.criteriaTypeId === 2) {
+			const growthOpportunityDataLength =
+				Boolean(growthOpportunityCriteriaMaster) &&
+				growthOpportunityCriteriaMaster.criteriaList &&
+				growthOpportunityCriteriaMaster.criteriaList.length;
+			if (formData.criteriaFeedbackMappingRequests.length !== growthOpportunityDataLength) {
+				return false;
+			}
+		}
 		return true;
 	};
 
@@ -165,7 +181,6 @@ const GivePersonalFeedback = (props) => {
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
-			setLoader(true);
 			setFormData({
 				...formData,
 				submit: true,
@@ -177,25 +192,35 @@ const GivePersonalFeedback = (props) => {
 				formData.raisedForId !== 0 &&
 				validatePraiseOrGO()
 			) {
+				setLoader(true);
 				deleteJsonKey(formData);
 				console.log(formData);
-				const response = await giveUpdatePersonalFeedback(formData);
-				if (Boolean(response) && response.data && response.data.status === 200) {
-					setLoader(false);
-					enqueueSnackbar('Given feedback submitted successfully', {
-						variant: 'success',
-						autoHideDuration: 5000,
+				giveUpdatePersonalFeedback(formData)
+					.then((response) => {
+						if (Boolean(response) && response.data && response.data.status === 200) {
+							setLoader(false);
+							enqueueSnackbar('Given feedback submitted successfully', {
+								variant: 'success',
+								autoHideDuration: 5000,
+							});
+							setTabValue(1);
+							fetchGiveFeedback(false, '', 0);
+							setFormData(staticData);
+						} else {
+							setLoader(false);
+							enqueueSnackbar('Given feedback Failed', {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
+						}
+					})
+					.catch(() => {
+						setLoader(false);
+						enqueueSnackbar('Given feedback Failed', {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
 					});
-					setTabValue(1);
-					fetchGiveFeedback(false, '', 0);
-					setFormData(staticData);
-				} else {
-					setLoader(false);
-					enqueueSnackbar('Given feedback Failed', {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
-				}
 			}
 		}
 	};
@@ -358,6 +383,13 @@ const GivePersonalFeedback = (props) => {
 					icon={<FavoriteIcon fontSize='inherit' />}
 					onChange={onChangePraiseRating}
 				/>
+				{Boolean(formData) && formData.submit && !selectedValue ? (
+					<Typography variant='caption' color='error'>
+						{`Please select ${label}.`}
+					</Typography>
+				) : (
+					''
+				)}
 			</Box>
 		);
 	};
