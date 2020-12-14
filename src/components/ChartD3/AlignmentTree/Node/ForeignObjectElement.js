@@ -32,7 +32,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 		return (
 			<Fragment>
 				<g>
-					{!nodeData.parentItem && nodeData.rootNode && nodeData.importedId > 0 && nodeData.name !== 'parent' && (
+					{!nodeData.parentItem && nodeData.rootNode && nodeData.importedId !== null && nodeData.name !== 'parent' && (
 						<g
 							className='node-bottom-arrow'
 							id={nodeData.goalObjectiveId + '_parent'}

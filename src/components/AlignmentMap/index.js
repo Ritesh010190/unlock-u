@@ -14,6 +14,7 @@ import AlertDialog from '../Common/Dialog';
 import { getQuarterStartEnd, findById, toAlignTree, toAlignGoalTree } from '../../config/utils';
 import '../../styles/alignment.scss';
 import { useTranslation } from 'react-i18next';
+import { ALIGNMENT_MAP } from '../../config/app-url';
 
 export let prevData = [];
 export default function AlignmentMap(props) {
@@ -22,6 +23,7 @@ export default function AlignmentMap(props) {
 	const {
 		alignResult,
 		getAlignmentList,
+		getAlignmentGraphList,
 		resetAlignment,
 		addGoalsStatus,
 		resetFeedback,
@@ -168,10 +170,16 @@ export default function AlignmentMap(props) {
 		});
 		setChecked({});
 		removeLocalStorageItem('originalData');
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&orgId=${
-			userDetail && userDetail.organisationId
-		}&year=${selectedYear}`;
-		getAlignmentList(data);
+
+		if (history.location.pathname !== ALIGNMENT_MAP) {
+			const data = `emailId=kriti.malhotra@infoprolearning.com`;
+			getAlignmentGraphList(data);
+		} else {
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&orgId=${
+				userDetail && userDetail.organisationId
+			}&year=${selectedYear}`;
+			getAlignmentList(data);
+		}
 		try {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
@@ -181,12 +189,14 @@ export default function AlignmentMap(props) {
 		} catch (e) {}
 	};
 
+	const getMinY = (data) => data.reduce((min, p) => (p.alignLevel < min ? p.alignLevel : min), data[0].alignLevel);
+
 	const updateAlignmentList = (arr) => {
-		//console.log(arr, '----');
-		const minAlignLevel = arr[0].alignLevel;
+		const minAlignLevel = getMinY(arr); //arr[0].alignLevel;
 		const { state } = history?.location;
 
 		const tree = toAlignGoalTree(arr, state);
+
 		if (minAlignLevel < 0) {
 			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
 			const updatedList = addParentNode.map((item, indexVal) => {
@@ -407,7 +417,6 @@ export default function AlignmentMap(props) {
 				}
 				return item;
 			});
-			console.log(original);
 			setData(original);
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 
