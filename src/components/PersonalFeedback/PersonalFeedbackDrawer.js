@@ -4,7 +4,7 @@ import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography } from '@ma
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import ViewPersonalFeedback from './ViewPersonalFeedback';
-import AskPersonalFeedback from './RequestPersonalFeedback';
+import RequestPersonalFeedback from './RequestPersonalFeedback';
 import GivePersonalFeedback from './GivePersonalFeedback';
 import RequestOneOnOne from './RequestOneOnOne';
 import AlertDialog from '../Common/Dialog';
@@ -100,7 +100,7 @@ const PersonalFeedbackDrawer = (props) => {
 							<div className='okr-drawer-form-area'>
 								{type === 'viewPersonalFeedback' && <ViewPersonalFeedback {...props} setLoader={setLoader} />}
 								{type === 'askPersonalFeedback' && (
-									<AskPersonalFeedback
+									<RequestPersonalFeedback
 										{...props}
 										tabValue={tabValue}
 										setTabValue={setTabValue}
