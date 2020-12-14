@@ -12,7 +12,7 @@ export default function OkrProgress(props) {
 	if (props.type === 'kr' && !id) {
 		goalKey = props.goalKeyId;
 	}
-	const handleSliderChange = (event, newValue, okr, id) => {
+	const handleSliderChange = async (event, newValue, okr, id) => {
 		updateObjectiveSlider(okr, id, newValue, okrProgress);
 
 		if (listOkrStatusResult) {
@@ -31,7 +31,7 @@ export default function OkrProgress(props) {
 					goalKeyScore: Math.round(goalKeyDetail.score),
 					goalKeyProgress: goalKeyProgress.id,
 				};
-				props.updateKrProgress(data);
+				await props.updateKrProgress(data);
 			}
 		}
 	};
