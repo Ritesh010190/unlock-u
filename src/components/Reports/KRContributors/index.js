@@ -10,6 +10,7 @@ import {
 	ListItemSecondaryAction,
 	ListItemText,
 	Avatar,
+	Tooltip,
 } from '@material-ui/core';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
@@ -106,20 +107,26 @@ const KRContributors = (props) => {
 							''
 						)}
 						<Box>
-							<Typography color='secondary' className='objective-name' variant='body2'>
-								{objectiveName || ''}
-							</Typography>
+							<Tooltip title={objectiveName} arrow>
+								<Typography color='secondary' className='objective-name' variant='body2' component='span'>
+									{objectiveName.substring(0, 60) || ''}
+									{objectiveName.length > 60 ? '...' : ''}
+								</Typography>
+							</Tooltip>
 						</Box>
 						<Box>
-							<Typography color='primary' variant='body1'>
-								{keyDescription || ''}
-							</Typography>
+							<Tooltip title={keyDescription} arrow>
+								<Typography color='primary' variant='body1' component='span'>
+									{keyDescription.substring(0, 100) || ''}
+									{keyDescription.length > 100 ? '...' : ''}
+								</Typography>
+							</Tooltip>
 						</Box>
 					</Box>
 					<Box>
 						{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 
-						{contributorList && contributorList.length > 0 && (
+						{contributorList && contributorList.length > 0 ? (
 							<List className='kr-contributors-list' id='custom-scroll'>
 								{contributorList.map((item) => (
 									<ListItem key={item.id}>
@@ -152,6 +159,8 @@ const KRContributors = (props) => {
 									</ListItem>
 								))}
 							</List>
+						) : (
+							<Typography>No Contributor(s) added</Typography>
 						)}
 					</Box>
 				</Box>
