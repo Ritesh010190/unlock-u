@@ -319,6 +319,9 @@ class Tree extends React.Component {
 	zoomFit = (paddingPercent, transitionDuration) => {
 		let top = 245;
 		try {
+			if (this.state.data[0] && this.state.data[0].children && this.state.data[0].children.length > 8) {
+				paddingPercent = 0.95;
+			}
 			const { scaleExtent } = this.props;
 			const { rd3tSvgClassName, rd3tGClassName } = this.state;
 			const svg = select(`.${rd3tSvgClassName}`);
@@ -355,7 +358,9 @@ class Tree extends React.Component {
 						.scale(scale).event
 				);
 			}
-		} catch (e) {}
+		} catch (e) {
+			console.log(e);
+		}
 	};
 
 	/**
