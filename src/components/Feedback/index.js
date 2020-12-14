@@ -297,7 +297,7 @@ export default function Feedback(props) {
 			const data = {
 				requestId: feedbackDetail.id,
 				requestType: feedbackDetail.typeId,
-				requestedTo: feedbackDetail.employeeId,
+				requestedTo: [feedbackDetail.employeeId],
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message ? feedbackDetail.message : t('thankyouFeedback'),
 			};
