@@ -75,9 +75,10 @@ const GivePersonalFeedback = (props) => {
 	const [switchCheck, setSwitchCheck] = React.useState(false);
 	const staticData = {
 		raisedTypeId: 1,
-		raisedForId: [],
-		feedbackRequestId: 1, //userDetail ? userDetail.employeeId : '',
+		raisedForId: 0,
+		feedbackRequestId: 0, // 0 for default and id will be provided when redirected from Notifications
 		feedbackOnTypeId: 3,
+		feedbackOnId: 0,
 		sharedRemark: t('givingForMsgPF'),
 		status: 3,
 		criteriaTypeId: 1, //1 - praise 2 - growth
@@ -155,6 +156,22 @@ const GivePersonalFeedback = (props) => {
 		return data;
 	};
 	const validatePraiseOrGO = () => {
+		// criteriaTypeId ---- 1 - praise 2 - growth
+		if (formData.criteriaTypeId === 1) {
+			const praiseCriteriaMasterDataLength =
+				Boolean(praiseCriteriaMaster) && praiseCriteriaMaster.criteriaList && praiseCriteriaMaster.criteriaList.length;
+			if (formData.criteriaFeedbackMappingRequests.length !== praiseCriteriaMasterDataLength) {
+				return false;
+			}
+		} else if (formData.criteriaTypeId === 2) {
+			const growthOpportunityDataLength =
+				Boolean(growthOpportunityCriteriaMaster) &&
+				growthOpportunityCriteriaMaster.criteriaList &&
+				growthOpportunityCriteriaMaster.criteriaList.length;
+			if (formData.criteriaFeedbackMappingRequests.length !== growthOpportunityDataLength) {
+				return false;
+			}
+		}
 		return true;
 	};
 
@@ -164,7 +181,6 @@ const GivePersonalFeedback = (props) => {
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
-			setLoader(true);
 			setFormData({
 				...formData,
 				submit: true,
@@ -173,30 +189,38 @@ const GivePersonalFeedback = (props) => {
 				Boolean(formData) &&
 				formData.sharedRemark &&
 				formData.sharedRemark.trim() !== '' &&
-				formData.raisedForId.length > 0 &&
+				formData.raisedForId !== 0 &&
 				validatePraiseOrGO()
 			) {
+				setLoader(true);
 				deleteJsonKey(formData);
-				setTabValue(1);
 				console.log(formData);
-				fetchGiveFeedback(false, '', 0);
-				// const response = await giveUpdatePersonalFeedback(formData);
-				// if (Boolean(response) && response.data && response.data.status === 200) {
-				// 	setLoader(false);
-				// 	enqueueSnackbar('Given feedback submitted successfully', {
-				// 		variant: 'success',
-				// 		autoHideDuration: 5000,
-				// 	});
-				// 	setTabValue(1);
-				//  fetchGiveFeedback(false, '', 0);
-				// 	setFormData(staticData);
-				// } else {
-				// 	setLoader(false);
-				// 	enqueueSnackbar('Given feedback Failed', {
-				// 		variant: 'error',
-				// 		autoHideDuration: 5000,
-				// 	});
-				// }
+				giveUpdatePersonalFeedback(formData)
+					.then((response) => {
+						if (Boolean(response) && response.data && response.data.status === 200) {
+							setLoader(false);
+							enqueueSnackbar('Given feedback submitted successfully', {
+								variant: 'success',
+								autoHideDuration: 5000,
+							});
+							setTabValue(1);
+							fetchGiveFeedback(false, '', 0);
+							setFormData(staticData);
+						} else {
+							setLoader(false);
+							enqueueSnackbar('Given feedback Failed', {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
+						}
+					})
+					.catch(() => {
+						setLoader(false);
+						enqueueSnackbar('Given feedback Failed', {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					});
 			}
 		}
 	};
@@ -208,17 +232,20 @@ const GivePersonalFeedback = (props) => {
 			);
 		if (selected.length > 0 && !isExist) {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
-			const allUserIds = Boolean(allUser) && allUser.length ? allUser.map((item) => item.employeeId) : [];
+			const allUserIds = Boolean(allUser) && allUser.length && allUser[0].employeeId ? allUser[0].employeeId : 0;
+			//allUser.length ? allUser.map((item) => item.employeeId) : 0;
 			setFormData(() => ({
 				...formData,
 				selectedUser: allUser,
 				raisedForId: allUserIds,
+				feedbackOnId: allUserIds,
 			}));
 		} else {
 			setFormData(() => ({
 				...formData,
 				selectedUser: [],
-				raisedForId: [],
+				raisedForId: 0,
+				feedbackOnId: 0,
 			}));
 		}
 	};
@@ -356,6 +383,13 @@ const GivePersonalFeedback = (props) => {
 					icon={<FavoriteIcon fontSize='inherit' />}
 					onChange={onChangePraiseRating}
 				/>
+				{Boolean(formData) && formData.submit && !selectedValue ? (
+					<Typography variant='caption' color='error'>
+						{`Please select ${label}.`}
+					</Typography>
+				) : (
+					''
+				)}
 			</Box>
 		);
 	};
@@ -399,7 +433,7 @@ const GivePersonalFeedback = (props) => {
 							{t('givingForLabelPF')}
 						</InputLabel>
 						<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-						{Boolean(formData) && formData.raisedForId && formData.raisedForId.length === 0 && formData.submit ? (
+						{Boolean(formData) && formData.raisedForId && formData.raisedForId === 0 && formData.submit ? (
 							<Typography variant='caption' color='error'>
 								{t('selectEmployee')}
 							</Typography>
@@ -479,8 +513,7 @@ const GivePersonalFeedback = (props) => {
 						<Button
 							className='submitBtn btn1'
 							disabled={
-								(formData && formData.sharedRemark && formData.sharedRemark.trim() === '') ||
-								formData.raisedForId.length === 0
+								(formData && formData.sharedRemark && formData.sharedRemark.trim() === '') || formData.raisedForId === 0
 							}
 							onClick={(event) => submitRequest(event, 1)}
 							color='primary'
@@ -499,8 +532,8 @@ const GivePersonalFeedback = (props) => {
 							<ul>
 								<li>First Name: {data.firstName}</li>
 								<li>Last Name: {data.lastName}</li>
-								<li>Designation: {data.designation}</li>
-								<li>Status: {data.status}</li>
+								<li>Date: {data.date}</li>
+								<li>Remark: {data.sharedRemark}</li>
 							</ul>
 						))
 					) : (
