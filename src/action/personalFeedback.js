@@ -5,6 +5,9 @@ import {
 	giveDetailsPersonalFeedbackAPI,
 	giveUpdatePersonalFeedbackAPI,
 	getCriteriaMasterAPI,
+	requestAgainPersonalFeedbackAPI,
+	cancelRequestPersonalFeedbackAPI,
+	viewPersonalFeedbackAPI,
 } from '../services/FeedbackService';
 
 export const requestOneToOnePersonalFeedback = (data) => {
@@ -39,5 +42,23 @@ export const giveUpdatePersonalFeedback = (data) => {
 export const getCriteriaMaster = (data) => {
 	return () => {
 		return getCriteriaMasterAPI(data);
+	};
+};
+
+export const cancelRequestPersonalFeedback = (data) => {
+	return () => {
+		return cancelRequestPersonalFeedbackAPI(data);
+	};
+};
+
+export const requestAgainPersonalFeedback = (data) => {
+	return () => {
+		return requestAgainPersonalFeedbackAPI(data);
+	};
+};
+
+export const viewPersonalFeedback = (data) => {
+	return () => {
+		return viewPersonalFeedbackAPI(data);
 	};
 };

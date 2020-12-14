@@ -41,6 +41,9 @@ import {
 	giveDetailsPersonalFeedback,
 	giveUpdatePersonalFeedback,
 	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
 } from '../../action/personalFeedback';
 
 const mapStateToProps = (state) => {
@@ -118,6 +121,9 @@ const mapDispatchToProps = (dispatch) =>
 			giveDetailsPersonalFeedback,
 			giveUpdatePersonalFeedback,
 			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
 		},
 		dispatch
 	);
