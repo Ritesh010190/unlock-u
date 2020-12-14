@@ -1,4 +1,4 @@
-import { postRequest, getRequest } from '../config/auth';
+import { postRequest, getRequest, putRequest } from '../config/auth';
 import {
 	GIVE_FEEDBACK,
 	ASK_FEEDBACK,
@@ -27,6 +27,6 @@ export const askPersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK
 export const askDetailsPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_ASK_DETAIL}?${data}`, data);
 export const requestAgainPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_REQUEST_AGAIN}?${data}`, data);
 export const cancelRequestPersonalFeedbackAPI = (data) =>
-	getRequest(`${PERSONAL_FEEDBACK_CANCEL_REQUEST}?${data}`, data);
+	putRequest(`${PERSONAL_FEEDBACK_CANCEL_REQUEST}?${data}`, data);
 export const viewPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_VIEW}?${data}`, data);
 /** Personal Feedback API End Here */

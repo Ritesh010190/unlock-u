@@ -5,7 +5,7 @@ import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Too
 import AssignContributor from '../MyGoal/AssignContributor';
 import { SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getMonthDate } from '../../config/utils';
+import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 
 const AskPersonalFeedback = (props) => {
@@ -17,6 +17,9 @@ const AskPersonalFeedback = (props) => {
 		setFormDataUpdated,
 		askDetailsPersonalFeedback,
 		askPersonalFeedback,
+		requestOneToOnePersonalFeedback,
+		requestAgainPersonalFeedback,
+		cancelRequestPersonalFeedback,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -107,6 +110,33 @@ const AskPersonalFeedback = (props) => {
 		}
 	};
 
+	const requestOneOnOnePF = async (employeeId) => {
+		const requestData = {
+			requestType: 4,
+			requestedTo: [794],
+			requestedFrom: userDetail ? userDetail.employeeId : '',
+			onetoOneRemark: t('appreciateTimeOnetoOne'),
+		};
+		const response = await requestOneToOnePersonalFeedback(requestData);
+		if (response.data.status === 200) {
+			setAskPFList(response.data.entityList);
+		}
+	};
+
+	const requestAgainPF = async (feedbackRequestId) => {
+		const response = await requestAgainPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`);
+		if (response.data.status === 200) {
+			setAskPFList(response.data.entityList);
+		}
+	};
+
+	const cancelRequestPF = async (feedbackRequestId) => {
+		const response = await cancelRequestPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`);
+		if (response.data.status === 200) {
+			setAskPFList(response.data.entityList);
+		}
+	};
+
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
@@ -169,7 +199,7 @@ const AskPersonalFeedback = (props) => {
 							<Link href='#'>Oldest</Link>
 						</Box>
 					</Box>
-					<Box className='personal-feed-list' display='flex' alignItems='center' justifyContent='space-between'>
+					{/* <Box className='personal-feed-list' display='flex' alignItems='center' justifyContent='space-between'>
 						<Box className='personal-feed-col1' display='flex' alignItems='center'>
 							<Avatar>RS</Avatar>
 							<Box>
@@ -189,7 +219,7 @@ const AskPersonalFeedback = (props) => {
 							</Tooltip>
 							<Link>Received</Link>
 						</Box>
-					</Box>
+					</Box> */}
 					{askPFList && askPFList.length > 0 ? (
 						askPFList.map((data) => (
 							<Box className='personal-feed-list' display='flex' alignItems='center' justifyContent='space-between'>
@@ -197,10 +227,7 @@ const AskPersonalFeedback = (props) => {
 									{data.imagePath ? (
 										<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
 									) : (
-										<Avatar>
-											{data.firstName.charAt(0).toUpperCase()}
-											{data.lastName.charAt(0).toUpperCase()}
-										</Avatar>
+										<Avatar>{getUserName(data)}</Avatar>
 									)}
 									<Box>
 										<Typography>
@@ -215,20 +242,26 @@ const AskPersonalFeedback = (props) => {
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
 									<Tooltip title='Request 1:1' arrow>
-										<Button>
+										<Button onClick={() => requestOneOnOnePF()}>
 											<RequestOneOnOneIcon2 />
 										</Button>
 									</Tooltip>
-									<Tooltip title='Cancel Request' arrow>
-										<Button>
-											<CancelRequest />
-										</Button>
-									</Tooltip>
-									<Tooltip title='Request feedback again' arrow>
-										<Button>
-											<RequestFeedbackAgain />
-										</Button>
-									</Tooltip>
+									{data.status === 1 ? (
+										<Link>Received</Link>
+									) : (
+										<Typography>
+											<Tooltip title='Cancel Request' arrow>
+												<Button onClick={() => cancelRequestPF(data.feedbackRequestId)}>
+													<CancelRequest />
+												</Button>
+											</Tooltip>
+											<Tooltip title='Request feedback again' arrow>
+												<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
+													<RequestFeedbackAgain />
+												</Button>
+											</Tooltip>
+										</Typography>
+									)}
 								</Box>
 							</Box>
 						))
