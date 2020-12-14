@@ -66,6 +66,8 @@ const GivePersonalFeedback = (props) => {
 		giveDetailsPersonalFeedback,
 		giveUpdatePersonalFeedback,
 		getCriteriaMaster,
+		loggedInUser,
+		currentUser,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -75,10 +77,10 @@ const GivePersonalFeedback = (props) => {
 	const [switchCheck, setSwitchCheck] = React.useState(false);
 	const staticData = {
 		raisedTypeId: 1,
-		raisedForId: 0,
+		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
 		feedbackRequestId: 0, // 0 for default and id will be provided when redirected from Notifications
 		feedbackOnTypeId: 3,
-		feedbackOnId: 0,
+		feedbackOnId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
 		sharedRemark: t('givingForMsgPF'),
 		status: 3,
 		criteriaTypeId: 1, //1 - praise 2 - growth
@@ -208,7 +210,10 @@ const GivePersonalFeedback = (props) => {
 							setFormData(staticData);
 						} else {
 							setLoader(false);
-							enqueueSnackbar('Given feedback Failed', {
+							const responseAPI = Boolean(response) && response.data && response.data.messageList;
+							const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+							const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+							enqueueSnackbar(messages, {
 								variant: 'error',
 								autoHideDuration: 5000,
 							});
@@ -419,6 +424,13 @@ const GivePersonalFeedback = (props) => {
 						marks={marks}
 						onChange={(event, value) => onChangeGrowthOpportunityRating(event, value, name)}
 					/>
+					{Boolean(formData) && formData.submit && !selectedValue ? (
+						<Typography variant='caption' color='error'>
+							{`Please select ${label}.`}
+						</Typography>
+					) : (
+						''
+					)}
 				</Grid>
 			</Fragment>
 		);
@@ -428,19 +440,23 @@ const GivePersonalFeedback = (props) => {
 		<Fragment>
 			{tabValue === 0 ? (
 				<form className='okr-form-fields' noValidate autoComplete='off'>
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-							{t('givingForLabelPF')}
-						</InputLabel>
-						<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-						{Boolean(formData) && formData.raisedForId && formData.raisedForId === 0 && formData.submit ? (
-							<Typography variant='caption' color='error'>
-								{t('selectEmployee')}
-							</Typography>
-						) : (
-							''
-						)}
-					</FormControl>
+					{loggedInUser && !Boolean(currentUser) ? (
+						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+							<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+								{t('givingForLabelPF')}
+							</InputLabel>
+							<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+							{Boolean(formData) && formData.raisedForId && formData.raisedForId === 0 && formData.submit ? (
+								<Typography variant='caption' color='error'>
+									{t('selectEmployee')}
+								</Typography>
+							) : (
+								''
+							)}
+						</FormControl>
+					) : (
+						''
+					)}
 					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 							{t('givingForToggleLabelPF')}
