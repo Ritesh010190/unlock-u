@@ -9,6 +9,9 @@ import {
 	PERSONAL_FEEDBACK_OneOnOne,
 	PERSONAL_FEEDBACK_ASK,
 	PERSONAL_FEEDBACK_ASK_DETAIL,
+	PERSONAL_FEEDBACK_FETCH_GIVING_FEEDBACK,
+	PERSONAL_FEEDBACK_UPDATE_GIVING_FEEDBACK,
+	PERSONAL_FEEDBACK_CRITERIA_MASTER,
 	PERSONAL_FEEDBACK_REQUEST_AGAIN,
 	PERSONAL_FEEDBACK_CANCEL_REQUEST,
 	PERSONAL_FEEDBACK_VIEW,
@@ -25,6 +28,10 @@ export const redirectFeedbackAPI = (data) => postRequest(`${REDIRECT_FEEDBACK}?$
 export const requestOneToOnePersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_OneOnOne}`, data);
 export const askPersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_ASK}`, data);
 export const askDetailsPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_ASK_DETAIL}?${data}`, data);
+export const giveDetailsPersonalFeedbackAPI = (data) =>
+	getRequest(`${PERSONAL_FEEDBACK_FETCH_GIVING_FEEDBACK}?${data}`, data);
+export const giveUpdatePersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_UPDATE_GIVING_FEEDBACK}`, data);
+export const getCriteriaMasterAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_CRITERIA_MASTER}?${data}`, data);
 export const requestAgainPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_REQUEST_AGAIN}?${data}`, data);
 export const cancelRequestPersonalFeedbackAPI = (data) =>
 	putRequest(`${PERSONAL_FEEDBACK_CANCEL_REQUEST}?${data}`, data);

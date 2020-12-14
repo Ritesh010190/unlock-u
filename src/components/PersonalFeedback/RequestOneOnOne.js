@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Button, FormControl, TextField } from '@material-ui/core';
+import { Button, FormControl, TextField, Typography } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
 import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -18,7 +18,7 @@ const RequestOneOnOne = (props) => {
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [formData, setFormData] = useState({
-		message: t('appreciateTimeOnetoOne'),
+		message: t('requestOneOnOneForDefaultMessage'),
 		submit: false,
 	});
 	const { currentYear } = getQuarterStartEnd();
@@ -50,7 +50,7 @@ const RequestOneOnOne = (props) => {
 		setFormDataUpdated(true);
 		event.preventDefault();
 		event.stopPropagation();
-		setFormData({ ...formData, message: event.target.value });
+		setFormData({ ...formData, message: event.target.value, submit: true });
 	};
 	const submitRequest = (event, type) => {
 		event.preventDefault();
@@ -67,33 +67,37 @@ const RequestOneOnOne = (props) => {
 	};
 	const feedbackRequest = (event) => {
 		try {
-			setLoader(true);
-			const requestData = {
-				requestType: 4,
-				requestedTo: Boolean(goal) && goal.contributors && goal.contributors.length ? goal.contributors : [],
-				requestedFrom: userDetail ? userDetail.employeeId : '',
-				onetoOneRemark: formData.message,
-			};
-			requestOneToOnePersonalFeedback(requestData)
-				.then((response) => {
-					if (response && response.data && response.data.status === 200) {
-						handlePersonalFeedbackClose(event);
-						enqueueSnackbar(`${t('requestOneOnOneForSuccess')}`, {
-							variant: 'success',
-							autoHideDuration: 5000,
-						});
-					} else {
-						enqueueSnackbar(`${t('requestOneOnOneForFail')}`, {
-							variant: 'error',
-							autoHideDuration: 5000,
-						});
-					}
-					setLoader(false);
-				})
-				.catch((error) => {
-					setLoader(false);
-					console.error(error);
-				});
+			if (Boolean(goal) && goal.contributors && goal.contributors.length) {
+				setLoader(true);
+				const requestData = {
+					requestType: 4,
+					requestedTo: Boolean(goal) && goal.contributors && goal.contributors.length ? goal.contributors : [],
+					requestedFrom: userDetail ? userDetail.employeeId : '',
+					onetoOneRemark: formData.message,
+				};
+				requestOneToOnePersonalFeedback(requestData)
+					.then((response) => {
+						if (response && response.data && response.data.status === 200) {
+							handlePersonalFeedbackClose(event);
+							enqueueSnackbar(`${t('requestOneOnOneForSuccess')}`, {
+								variant: 'success',
+								autoHideDuration: 5000,
+							});
+						} else {
+							enqueueSnackbar(`${t('requestOneOnOneForFail')}`, {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
+						}
+						setLoader(false);
+					})
+					.catch((error) => {
+						setLoader(false);
+						console.error(error);
+					});
+			} else {
+				//
+			}
 		} catch (e) {
 			setLoader(false);
 			console.error(e);
@@ -176,6 +180,13 @@ const RequestOneOnOne = (props) => {
 					addKey={''}
 					fieldLabel={t('requestOneOnOneForLabelPF')}
 				/>
+				{Boolean(goal) && goal.contributors && goal.contributors.length === 0 && formData.submit ? (
+					<Typography variant='caption' color='error'>
+						{t('selectEmployee')}
+					</Typography>
+				) : (
+					''
+				)}
 			</FormControl>
 
 			<TextField

@@ -206,12 +206,17 @@ const RequestPersonalFeedback = (props) => {
 			cancelRequestPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`)
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
-						enqueueSnackbar(`${t('requestAgainForSuccess')}`, {
+						enqueueSnackbar(`${t('requestCancelForSuccess')}`, {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
+						setLoader(true);
+						fetchAskFeedback({
+							sort: sortFeedack,
+							search: searchFeedack,
+						});
 					} else {
-						enqueueSnackbar(`${t('requestAgainForFail')}`, {
+						enqueueSnackbar(`${t('requestCancelForFail')}`, {
 							variant: 'error',
 							autoHideDuration: 5000,
 						});
@@ -229,11 +234,6 @@ const RequestPersonalFeedback = (props) => {
 	};
 
 	/*=========== Search User ==============*/
-	const [activeInput, setActiveInput] = useState(false);
-	const handleSearchIcon = () => {
-		let newState = activeInput ? false : true;
-		setActiveInput(newState);
-	};
 	const handleChange = (e) => {
 		setSearchFeedack(e.target.value);
 	};
@@ -297,11 +297,11 @@ const RequestPersonalFeedback = (props) => {
 				<Fragment>
 					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
 						<Box className='search-btn'>
-							<Box className='search-icon' onClick={handleSearchIcon}>
+							<Box className='search-icon'>
 								<SearchIcon />
 							</Box>
 							<InputBase
-								className={activeInput ? 'activeInput' : ''}
+								className={searchFeedack.trim() ? 'Mui-focused' : ''}
 								placeholder='Search…'
 								value={searchFeedack}
 								inputProps={{ 'aria-label': 'search' }}
@@ -340,11 +340,13 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
 									<Tooltip title='Request 1:1' arrow>
-										<Button onClick={() => requestOneOnOnePF()}>
+										<Button onClick={() => requestOneOnOnePF(data.employeeId)}>
 											<RequestOneOnOneIcon2 />
 										</Button>
 									</Tooltip>
-									{data.status === 3 ? (
+									{data.status === 4 ? (
+										<Link>Cancelled</Link>
+									) : data.status === 3 ? (
 										<Link>Received</Link>
 									) : (
 										<Typography>
