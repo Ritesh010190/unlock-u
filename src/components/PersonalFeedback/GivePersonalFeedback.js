@@ -427,7 +427,7 @@ const GivePersonalFeedback = (props) => {
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
-				<form className='okr-form-fields' noValidate autoComplete='off'>
+				<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
 					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
 						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 							{t('givingForLabelPF')}
@@ -441,7 +441,7 @@ const GivePersonalFeedback = (props) => {
 							''
 						)}
 					</FormControl>
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+					<FormControl className='' variant='outlined' style={{ width: '100%' }}>
 						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 							{t('givingForToggleLabelPF')}
 						</InputLabel>
