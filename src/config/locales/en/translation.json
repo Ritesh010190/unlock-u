@@ -418,5 +418,7 @@
 	"requestOneOnOneForLabelPF": "With whom you want to set 1:1?",
 	"requestOneOnOneForTextPF": "Include a personalized message with your request",
 	"requestOneOnOneForSuccess": "Request 1:1 submitted successfully.",
-	"requestOneOnOneForFail": "Request 1:1 failed."
+	"requestOneOnOneForFail": "Request 1:1 failed.",
+	"requestAgainForSuccess": "Request again submitted successfully.",
+	"requestAgainForFail": "Request again failed."
 }
