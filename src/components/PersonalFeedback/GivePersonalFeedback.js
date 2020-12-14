@@ -73,9 +73,6 @@ const GivePersonalFeedback = (props) => {
 	const [praiseCriteriaMaster, setPraiseCriteriaMaster] = useState();
 	const [growthOpportunityCriteriaMaster, setGrowthOpportunityCriteriaMaster] = useState();
 	const [switchCheck, setSwitchCheck] = React.useState(false);
-	// const [feedbackPraiseGOData, setFeedbackPraiseGOData] = useState({
-	// 	criteriaFeedbackMappingRequests: [],
-	// });
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: [],
@@ -83,7 +80,7 @@ const GivePersonalFeedback = (props) => {
 		feedbackOnTypeId: 3,
 		sharedRemark: t('givingForMsgPF'),
 		status: 3,
-		feedbackType: 'Praise',
+		criteriaTypeId: 1, //1 - praise 2 - growth
 		criteriaFeedbackMappingRequests: [],
 		selectedUser: [],
 		submit: false,
@@ -134,13 +131,10 @@ const GivePersonalFeedback = (props) => {
 
 	const handleChange = (event) => {
 		setSwitchCheck(event.target.checked);
-		// setFeedbackPraiseGOData({
-		// 	criteriaFeedbackMappingRequests: [],
-		// });
 		setFormData({
 			...formData,
 			criteriaFeedbackMappingRequests: [],
-			feedbackType: event.target.checked ? 'Growth Opportunity' : 'Praise',
+			criteriaTypeId: event.target.checked ? 2 : 1,
 		});
 	};
 
@@ -173,7 +167,6 @@ const GivePersonalFeedback = (props) => {
 			setLoader(true);
 			setFormData({
 				...formData,
-				// criteriaFeedbackMappingRequests: feedbackPraiseGOData.criteriaFeedbackMappingRequests,
 				submit: true,
 			});
 			if (
@@ -207,15 +200,6 @@ const GivePersonalFeedback = (props) => {
 			}
 		}
 	};
-	// const removeUser = async ({ employeeId }) => {
-	// 	const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-	// 	const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-	// 	setFormData({
-	// 		...formData,
-	// 		selectedUser: user,
-	// 		raisedForId: [...userIds.map((item) => item.employeeId)],
-	// 	});
-	// };
 	const onSelectedUser = async (selected) => {
 		const isExist =
 			formData.selectedUser &&
@@ -259,14 +243,14 @@ const GivePersonalFeedback = (props) => {
 						getCriteriaMastersRespPraise.data &&
 						getCriteriaMastersRespPraise.data.status === 200
 					) {
-						setPraiseCriteriaMaster(getCriteriaMastersRespPraise.data.entityList[0]);
+						setPraiseCriteriaMaster(getCriteriaMastersRespPraise.data.entity || []);
 					}
 					if (
 						Boolean(getCriteriaMastersRespGrowthOpportunity) &&
 						getCriteriaMastersRespGrowthOpportunity.data &&
 						getCriteriaMastersRespGrowthOpportunity.data.status === 200
 					) {
-						setGrowthOpportunityCriteriaMaster(getCriteriaMastersRespGrowthOpportunity.data.entityList[0]);
+						setGrowthOpportunityCriteriaMaster(getCriteriaMastersRespGrowthOpportunity.data.entity || []);
 					}
 					if (Boolean(givingPFData) && givingPFData.data && givingPFData.data.status === 200) {
 						setGivePFList(givingPFData.data.entityList);
@@ -289,6 +273,37 @@ const GivePersonalFeedback = (props) => {
 			});
 		}
 	};
+	const updateUsersRating = (formData, praiseDetail, value) => {
+		const checkVals = formData.criteriaFeedbackMappingRequests;
+		if (Boolean(checkVals) && checkVals.length) {
+			const findExisting =
+				checkVals && checkVals.find((item) => item.criteriaMasterId === praiseDetail.criteriaMasterId);
+			return Boolean(findExisting)
+				? checkVals &&
+						checkVals.map((item) => {
+							if (item.criteriaMasterId === praiseDetail.criteriaMasterId) {
+								item.score = value;
+							}
+							return item;
+						})
+				: [
+						...formData.criteriaFeedbackMappingRequests,
+						{
+							criteriaMasterId: Boolean(praiseDetail) ? praiseDetail.criteriaMasterId : 0,
+							score: value,
+						},
+				  ];
+		} else {
+			return [
+				...formData.criteriaFeedbackMappingRequests,
+				{
+					criteriaMasterId: Boolean(praiseDetail) ? praiseDetail.criteriaMasterId : 0,
+					score: value,
+				},
+			];
+		}
+	};
+
 	const onChangePraiseRating = (event, value) => {
 		// switchCheck = false means Praise
 		let name = event.target.name;
@@ -299,25 +314,10 @@ const GivePersonalFeedback = (props) => {
 				? praiseCriteriaMaster.criteriaList.find((praise) => praise.criteriaName === name)
 				: '';
 		console.log(switchCheck, name, value, praiseDetail);
-		if (formData.feedbackType === 'Praise') {
-			// setFeedbackPraiseGOData({
-			// 	criteriaFeedbackMappingRequests: [
-			// 		...feedbackPraiseGOData.criteriaFeedbackMappingRequests,
-			// 		{
-			// 			criteriaMasterId: Boolean(praiseDetail) ? praiseDetail.criteriaMasterId : 0,
-			// 			score: value,
-			// 		},
-			// 	],
-			// });
+		if (formData.criteriaTypeId === 1) {
 			setFormData({
 				...formData,
-				criteriaFeedbackMappingRequests: [
-					...formData.criteriaFeedbackMappingRequests,
-					{
-						criteriaMasterId: Boolean(praiseDetail) ? praiseDetail.criteriaMasterId : 0,
-						score: value,
-					},
-				],
+				criteriaFeedbackMappingRequests: updateUsersRating(formData, praiseDetail, value),
 			});
 		}
 	};
@@ -332,25 +332,10 @@ const GivePersonalFeedback = (props) => {
 				? growthOpportunityCriteriaMaster.criteriaList.find((praise) => praise.criteriaName === name)
 				: '';
 		console.log(switchCheck, name, value, goDetail);
-		if (formData.feedbackType === 'Growth Opportunity') {
-			// setFeedbackPraiseGOData({
-			// 	criteriaFeedbackMappingRequests: [
-			// 		...feedbackPraiseGOData.criteriaFeedbackMappingRequests,
-			// 		{
-			// 			criteriaMasterId: Boolean(goDetail) ? goDetail.criteriaMasterId : 0,
-			// 			score: value,
-			// 		},
-			// 	],
-			// });
+		if (formData.criteriaTypeId === 2) {
 			setFormData({
 				...formData,
-				criteriaFeedbackMappingRequests: [
-					...formData.criteriaFeedbackMappingRequests,
-					{
-						criteriaMasterId: Boolean(goDetail) ? goDetail.criteriaMasterId : 0,
-						score: value,
-					},
-				],
+				criteriaFeedbackMappingRequests: updateUsersRating(formData, goDetail, value),
 			});
 		}
 	};

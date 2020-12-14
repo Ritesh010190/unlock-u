@@ -30,7 +30,7 @@ export const askPersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK
 export const askDetailsPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_ASK_DETAIL}?${data}`, data);
 export const giveDetailsPersonalFeedbackAPI = (data) =>
 	getRequest(`${PERSONAL_FEEDBACK_FETCH_GIVING_FEEDBACK}?${data}`, data);
-export const giveUpdatePersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_UPDATE_GIVING_FEEDBACK}`, data);
+export const giveUpdatePersonalFeedbackAPI = (data) => postRequest(`${PERSONAL_FEEDBACK_UPDATE_GIVING_FEEDBACK}`, data);
 export const getCriteriaMasterAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_CRITERIA_MASTER}?${data}`, data);
 export const requestAgainPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_REQUEST_AGAIN}?${data}`, data);
 export const cancelRequestPersonalFeedbackAPI = (data) =>
