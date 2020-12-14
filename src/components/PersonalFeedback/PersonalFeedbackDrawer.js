@@ -4,7 +4,7 @@ import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography } from '@ma
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import LinearLoader from '../Common/Loader';
 import ViewPersonalFeedback from './ViewPersonalFeedback';
-import AskPersonalFeedback from './AskPersonalFeedback';
+import AskPersonalFeedback from './RequestPersonalFeedback';
 import GivePersonalFeedback from './GivePersonalFeedback';
 import RequestOneOnOne from './RequestOneOnOne';
 import AlertDialog from '../Common/Dialog';
