@@ -261,6 +261,12 @@
 				background-color: #c4c4c4;
 				border-radius: 30px;
 			}
+			.contributor-pagination-wrapper {
+				width: 238px;
+			}
+			.objective-name {
+				display: block;
+			}
 		}
 		.MuiTypography-body1 {
 			color: $color3;
@@ -285,8 +291,8 @@
 					.MuiListItemSecondaryAction-root {
 						right: 0;
 					}
-					.MuiListItemAvatar-root{
-						min-width:50px;
+					.MuiListItemAvatar-root {
+						min-width: 50px;
 					}
 				}
 				.MuiListItemText-root {
