@@ -1,121 +1,498 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Button, FormControl, TextField, Typography } from '@material-ui/core';
-import AssignContributor from '../MyGoal/AssignContributor';
+
+import { Box, Button, FormControl, Grid, InputLabel, TextField, Typography } from '@material-ui/core';
+import { withStyles } from '@material-ui/core/styles';
+import Switch from '@material-ui/core/Switch';
+import FavoriteIcon from '@material-ui/icons/Favorite';
+import Slider from '@material-ui/core/Slider';
+
+// import AssignContributor from '../MyGoal/AssignContributor';
+import GlobalSearch from '../Common/GlobalSearch';
+import { Rating } from '@material-ui/lab';
+
+const AntSwitch = withStyles((theme) => ({
+	root: {
+		width: 28,
+		height: 16,
+		padding: 0,
+		display: 'flex',
+	},
+	switchBase: {
+		padding: 2,
+		color: theme.palette.grey[500],
+		'&$checked': {
+			transform: 'translateX(12px)',
+			color: theme.palette.common.white,
+			'& + $track': {
+				opacity: 1,
+				backgroundColor: theme.palette.primary.main,
+				borderColor: theme.palette.primary.main,
+			},
+		},
+	},
+	thumb: {
+		width: 12,
+		height: 12,
+		boxShadow: 'none',
+	},
+	track: {
+		border: `1px solid ${theme.palette.grey[500]}`,
+		borderRadius: 16 / 2,
+		opacity: 1,
+		backgroundColor: theme.palette.common.white,
+	},
+	checked: {},
+}))(Switch);
+const StyledRating = withStyles({
+	iconFilled: {
+		color: '#ff6d75',
+	},
+	iconHover: {
+		color: '#ff3d47',
+	},
+})(Rating);
 
 const GivePersonalFeedback = (props) => {
-	const { type, tabValue, userDetail, handleDrawerConfirmation, setFormDataUpdated } = props;
-
+	const {
+		tabValue,
+		setTabValue,
+		userDetail,
+		handleDrawerConfirmation,
+		setFormDataUpdated,
+		handlePersonalFeedbackClose,
+		setLoader,
+		giveDetailsPersonalFeedback,
+		giveUpdatePersonalFeedback,
+		getCriteriaMaster,
+	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	useEffect(() => {
-		fetchGiveFeedback(false);
-	}, []);
-
+	const [givePFList, setGivePFList] = useState([]);
+	const [praiseCriteriaMaster, setPraiseCriteriaMaster] = useState();
+	const [growthOpportunityCriteriaMaster, setGrowthOpportunityCriteriaMaster] = useState();
+	const [switchCheck, setSwitchCheck] = React.useState(false);
 	const staticData = {
 		raisedTypeId: 1,
-		raisedForId: [],
-		feedbackById: userDetail ? userDetail.employeeId : '',
+		raisedForId: 0,
+		feedbackRequestId: 0, // 0 for default and id will be provided when redirected from Notifications
 		feedbackOnTypeId: 3,
-		requestRemark: t('givingForMsgPF'),
+		feedbackOnId: 0,
+		sharedRemark: t('givingForMsgPF'),
+		status: 3,
+		criteriaTypeId: 1, //1 - praise 2 - growth
+		criteriaFeedbackMappingRequests: [],
 		selectedUser: [],
 		submit: false,
 	};
 	const [formData, setFormData] = useState(staticData);
+	const marks = [
+		{
+			value: 1,
+			label: '1',
+		},
+		{
+			value: 2,
+			label: '2',
+		},
+		{
+			value: 3,
+			label: '3',
+		},
+		{
+			value: 4,
+			label: '4',
+		},
+		{
+			value: 5,
+			label: '5',
+		},
+		{
+			value: 6,
+			label: '6',
+		},
+		{
+			value: 7,
+			label: '7',
+		},
+		{
+			value: 8,
+			label: '8',
+		},
+		{
+			value: 9,
+			label: '9',
+		},
+		{
+			value: 10,
+			label: '10',
+		},
+	];
+
+	const handleChange = (event) => {
+		setSwitchCheck(event.target.checked);
+		setFormData({
+			...formData,
+			criteriaFeedbackMappingRequests: [],
+			criteriaTypeId: event.target.checked ? 2 : 1,
+		});
+	};
+
+	useEffect(() => {
+		fetchGiveFeedback(false, '', 1);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	const setMessageValue = (event) => {
 		setFormDataUpdated(true);
 		event.preventDefault();
 		event.stopPropagation();
-		setFormData({ ...formData, requestRemark: event.target.value });
+		setFormData({ ...formData, sharedRemark: event.target.value, submit: true });
 	};
-
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
 		delete data['submit'];
 		return data;
 	};
+	const validatePraiseOrGO = () => {
+		// criteriaTypeId ---- 1 - praise 2 - growth
+		if (formData.criteriaTypeId === 1) {
+			const praiseCriteriaMasterDataLength =
+				Boolean(praiseCriteriaMaster) && praiseCriteriaMaster.criteriaList && praiseCriteriaMaster.criteriaList.length;
+			if (formData.criteriaFeedbackMappingRequests.length !== praiseCriteriaMasterDataLength) {
+				return false;
+			}
+		} else if (formData.criteriaTypeId === 2) {
+			const growthOpportunityDataLength =
+				Boolean(growthOpportunityCriteriaMaster) &&
+				growthOpportunityCriteriaMaster.criteriaList &&
+				growthOpportunityCriteriaMaster.criteriaList.length;
+			if (formData.criteriaFeedbackMappingRequests.length !== growthOpportunityDataLength) {
+				return false;
+			}
+		}
+		return true;
+	};
+
 	const submitRequest = async (event, type) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
-			setFormData({ ...formData, submit: true });
-
-			if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
+			setFormData({
+				...formData,
+				submit: true,
+			});
+			if (
+				Boolean(formData) &&
+				formData.sharedRemark &&
+				formData.sharedRemark.trim() !== '' &&
+				formData.raisedForId !== 0 &&
+				validatePraiseOrGO()
+			) {
+				setLoader(true);
 				deleteJsonKey(formData);
-				// const response = await props.givePersonalFeedback(formData);
-				// if (response.data.status === 200) {
-				// 	enqueueSnackbar('Given feedback successfully', {
-				// 		variant: 'success',
-				// 		autoHideDuration: 5000,
-				// 	});
-				//   setTabValue(1);
-				//   setFormData(staticData);
-				// } else {
-				// 	enqueueSnackbar('Given feedback Failed', {
-				// 		variant: 'error',
-				// 		autoHideDuration: 5000,
-				// 	});
-				// }
+				console.log(formData);
+				giveUpdatePersonalFeedback(formData)
+					.then((response) => {
+						if (Boolean(response) && response.data && response.data.status === 200) {
+							setLoader(false);
+							enqueueSnackbar('Given feedback submitted successfully', {
+								variant: 'success',
+								autoHideDuration: 5000,
+							});
+							setTabValue(1);
+							fetchGiveFeedback(false, '', 0);
+							setFormData(staticData);
+						} else {
+							setLoader(false);
+							enqueueSnackbar('Given feedback Failed', {
+								variant: 'error',
+								autoHideDuration: 5000,
+							});
+						}
+					})
+					.catch(() => {
+						setLoader(false);
+						enqueueSnackbar('Given feedback Failed', {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					});
 			}
 		}
 	};
-
-	const removeUser = async ({ employeeId }) => {
-		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-		const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
-
-		setFormData({
-			...formData,
-			selectedUser: user,
-			raisedForId: [...userIds.map((item) => item.employeeId)],
-		});
-	};
 	const onSelectedUser = async (selected) => {
 		const isExist =
-			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+			formData.selectedUser &&
+			formData.selectedUser.find(
+				(item) => item.employeeId === Boolean(selected) && selected.length && selected[0].employeeId
+			);
 		if (selected.length > 0 && !isExist) {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
-			const allUserIds = allUser.map((item) => item.employeeId);
-
+			const allUserIds = Boolean(allUser) && allUser.length && allUser[0].employeeId ? allUser[0].employeeId : 0;
+			//allUser.length ? allUser.map((item) => item.employeeId) : 0;
 			setFormData(() => ({
 				...formData,
 				selectedUser: allUser,
 				raisedForId: allUserIds,
+				feedbackOnId: allUserIds,
+			}));
+		} else {
+			setFormData(() => ({
+				...formData,
+				selectedUser: [],
+				raisedForId: 0,
+				feedbackOnId: 0,
 			}));
 		}
 	};
+	const fetchGiveFeedback = async (sort, searchName, type) => {
+		setLoader(true);
+		if (type === 1) {
+			Promise.allSettled([
+				getCriteriaMaster(`typeId=${1}`),
+				getCriteriaMaster(`typeId=${2}`),
+				giveDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${searchName}`),
+			]).then((response) => {
+				if (response) {
+					let getCriteriaMastersRespPraise =
+						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+					let getCriteriaMastersRespGrowthOpportunity =
+						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+					let givingPFData =
+						Boolean(response) && response.length && response[2] && response[2].value ? response[2].value : '';
 
-	const [givePFList, setGivePFList] = useState([]);
-	const fetchGiveFeedback = async (sort) => {
-		// const response = await props.giveDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}`);
-		// if (response.data.status === 200) {
-		// 	setGivePFList(response.data.entityList);
-		// }
+					if (
+						Boolean(getCriteriaMastersRespPraise) &&
+						getCriteriaMastersRespPraise.data &&
+						getCriteriaMastersRespPraise.data.status === 200
+					) {
+						setPraiseCriteriaMaster(getCriteriaMastersRespPraise.data.entity || []);
+					}
+					if (
+						Boolean(getCriteriaMastersRespGrowthOpportunity) &&
+						getCriteriaMastersRespGrowthOpportunity.data &&
+						getCriteriaMastersRespGrowthOpportunity.data.status === 200
+					) {
+						setGrowthOpportunityCriteriaMaster(getCriteriaMastersRespGrowthOpportunity.data.entity || []);
+					}
+					if (Boolean(givingPFData) && givingPFData.data && givingPFData.data.status === 200) {
+						setGivePFList(givingPFData.data.entityList);
+					} else {
+						setGivePFList([]);
+					}
+					setLoader(false);
+				}
+			});
+		} else {
+			giveDetailsPersonalFeedback(
+				`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${searchName}`
+			).then((response) => {
+				if (Boolean(response) && response.data && response.data.status === 200) {
+					setGivePFList(response.data.entityList);
+				} else {
+					setGivePFList([]);
+				}
+				setLoader(false);
+			});
+		}
 	};
+	const updateUsersRating = (formData, praiseDetail, value) => {
+		const checkVals = formData.criteriaFeedbackMappingRequests;
+		if (Boolean(checkVals) && checkVals.length) {
+			const findExisting =
+				checkVals && checkVals.find((item) => item.criteriaMasterId === praiseDetail.criteriaMasterId);
+			return Boolean(findExisting)
+				? checkVals &&
+						checkVals.map((item) => {
+							if (item.criteriaMasterId === praiseDetail.criteriaMasterId) {
+								item.score = value;
+							}
+							return item;
+						})
+				: [
+						...formData.criteriaFeedbackMappingRequests,
+						{
+							criteriaMasterId: Boolean(praiseDetail) ? praiseDetail.criteriaMasterId : 0,
+							score: value,
+						},
+				  ];
+		} else {
+			return [
+				...formData.criteriaFeedbackMappingRequests,
+				{
+					criteriaMasterId: Boolean(praiseDetail) ? praiseDetail.criteriaMasterId : 0,
+					score: value,
+				},
+			];
+		}
+	};
+
+	const onChangePraiseRating = (event, value) => {
+		// switchCheck = false means Praise
+		let name = event.target.name;
+		name = name.split('-');
+		name = Boolean(name) && name.length ? name[1] : '';
+		const praiseDetail =
+			Boolean(praiseCriteriaMaster) && praiseCriteriaMaster.criteriaList && praiseCriteriaMaster.criteriaList.length
+				? praiseCriteriaMaster.criteriaList.find((praise) => praise.criteriaName === name)
+				: '';
+		console.log(switchCheck, name, value, praiseDetail);
+		if (formData.criteriaTypeId === 1) {
+			setFormData({
+				...formData,
+				criteriaFeedbackMappingRequests: updateUsersRating(formData, praiseDetail, value),
+			});
+		}
+	};
+	const onChangeGrowthOpportunityRating = (_event, value, name) => {
+		// switchCheck = true means Growth Opportunity
+		name = name.split('-');
+		name = Boolean(name) && name.length ? name[1] : '';
+		const goDetail =
+			Boolean(growthOpportunityCriteriaMaster) &&
+			growthOpportunityCriteriaMaster.criteriaList &&
+			growthOpportunityCriteriaMaster.criteriaList.length
+				? growthOpportunityCriteriaMaster.criteriaList.find((praise) => praise.criteriaName === name)
+				: '';
+		console.log(switchCheck, name, value, goDetail);
+		if (formData.criteriaTypeId === 2) {
+			setFormData({
+				...formData,
+				criteriaFeedbackMappingRequests: updateUsersRating(formData, goDetail, value),
+			});
+		}
+	};
+	const FeedbackPraiseRatingComponent = ({ name, label, criteriaMasterId }) => {
+		const selectedValue = formData.criteriaFeedbackMappingRequests.find(
+			(item) => item.criteriaMasterId === criteriaMasterId
+		);
+		console.log(selectedValue);
+		return (
+			<Box component='fieldset' mb={3} borderColor='transparent'>
+				<Typography component='legend'>{label}</Typography>
+				<StyledRating
+					name={name}
+					defaultValue={0}
+					value={selectedValue ? selectedValue.score : 0}
+					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
+					precision={1}
+					icon={<FavoriteIcon fontSize='inherit' />}
+					onChange={onChangePraiseRating}
+				/>
+				{Boolean(formData) && formData.submit && !selectedValue ? (
+					<Typography variant='caption' color='error'>
+						{`Please select ${label}.`}
+					</Typography>
+				) : (
+					''
+				)}
+			</Box>
+		);
+	};
+	const FeedbackGrowthOpportunity = ({ name, label, criteriaMasterId }) => {
+		const selectedValue = formData.criteriaFeedbackMappingRequests.find(
+			(item) => item.criteriaMasterId === criteriaMasterId
+		);
+		console.log(selectedValue);
+		return (
+			<Fragment>
+				<Grid item xs={6}>
+					<Typography id={`${name}-slider-small-steps`} gutterBottom>
+						{label}
+					</Typography>
+				</Grid>
+				<Grid item xs={6}>
+					<Slider
+						defaultValue={1}
+						name={`${name}`}
+						// getAriaValueText={valuetext}
+						aria-labelledby={`${name}-slider-small-steps`}
+						step={1}
+						value={selectedValue ? selectedValue.score : 0}
+						min={1}
+						max={5}
+						valueLabelDisplay='off'
+						marks={marks}
+						onChange={(event, value) => onChangeGrowthOpportunityRating(event, value, name)}
+					/>
+				</Grid>
+			</Fragment>
+		);
+	};
+
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
 				<form className='okr-form-fields' noValidate autoComplete='off'>
 					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<AssignContributor
-							{...props}
-							goal={formData}
-							onSelectedUser={onSelectedUser}
-							removeUser={removeUser}
-							addKey={''}
-							fieldLabel={t('givingForLabelPF')}
-						/>
-						{formData.raisedForId.length === 0 && formData.submit && (
+						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+							{t('givingForLabelPF')}
+						</InputLabel>
+						<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+						{Boolean(formData) && formData.raisedForId && formData.raisedForId === 0 && formData.submit ? (
 							<Typography variant='caption' color='error'>
 								{t('selectEmployee')}
 							</Typography>
+						) : (
+							''
 						)}
 					</FormControl>
-
+					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+							{t('givingForToggleLabelPF')}
+						</InputLabel>
+						<Typography component='div'>
+							<Grid component='label' container alignItems='center' spacing={1}>
+								<Grid item>{t('givingForPraise')}</Grid>
+								<Grid item>
+									<AntSwitch checked={switchCheck} onChange={handleChange} />
+								</Grid>
+								<Grid item>{t('givingForGrowthOpportunity')}</Grid>
+							</Grid>
+						</Typography>
+					</FormControl>
+					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+							{t('givingForFeedbackLabelPF')}
+						</InputLabel>
+						{switchCheck ? (
+							<Grid container spacing={3}>
+								{Boolean(growthOpportunityCriteriaMaster) &&
+								growthOpportunityCriteriaMaster.criteriaList &&
+								growthOpportunityCriteriaMaster.criteriaList.length
+									? growthOpportunityCriteriaMaster.criteriaList.map((growthOpportunity) => (
+											<FeedbackGrowthOpportunity
+												name={`feedbackGO-${growthOpportunity.criteriaName}`}
+												label={`${growthOpportunity.criteriaName}`}
+												criteriaMasterId={growthOpportunity.criteriaMasterId}
+											/>
+									  ))
+									: ''}
+							</Grid>
+						) : (
+							<Grid container spacing={1}>
+								<Grid container item xs={12} spacing={3}>
+									{Boolean(praiseCriteriaMaster) &&
+									praiseCriteriaMaster.criteriaList &&
+									praiseCriteriaMaster.criteriaList.length
+										? praiseCriteriaMaster.criteriaList.map((praise, index) => (
+												<Grid item xs={6}>
+													<FeedbackPraiseRatingComponent
+														name={`feedbackPraise-${praise.criteriaName}`}
+														label={`${praise.criteriaName}`}
+														criteriaMasterId={praise.criteriaMasterId}
+													/>
+												</Grid>
+										  ))
+										: ''}
+								</Grid>
+							</Grid>
+						)}
+					</FormControl>
 					<TextField
 						style={{ width: '100%' }}
 						className='feedback-message'
@@ -123,15 +500,21 @@ const GivePersonalFeedback = (props) => {
 						multiline
 						rows={4}
 						placeholder={t('typeMessageHere')}
-						value={formData.requestRemark}
+						value={formData.sharedRemark}
 						onChange={setMessageValue}
-						error={formData.submit && formData.requestRemark.trim() === ''}
-						helperText={formData.submit && formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
+						error={formData && formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''}
+						helperText={
+							formData && formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
+								? t('enterValidMessage')
+								: ''
+						}
 					/>
 					<div className='okr-form-action feedback-action'>
 						<Button
 							className='submitBtn btn1'
-							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0}
+							disabled={
+								(formData && formData.sharedRemark && formData.sharedRemark.trim() === '') || formData.raisedForId === 0
+							}
 							onClick={(event) => submitRequest(event, 1)}
 							color='primary'
 						>
@@ -149,12 +532,12 @@ const GivePersonalFeedback = (props) => {
 							<ul>
 								<li>First Name: {data.firstName}</li>
 								<li>Last Name: {data.lastName}</li>
-								<li>Designation: {data.designation}</li>
-								<li>Status: {data.status}</li>
+								<li>Date: {data.date}</li>
+								<li>Remark: {data.sharedRemark}</li>
 							</ul>
 						))
 					) : (
-						<Typography></Typography>
+						<Typography>No record found!</Typography>
 					)}
 				</Fragment>
 			)}

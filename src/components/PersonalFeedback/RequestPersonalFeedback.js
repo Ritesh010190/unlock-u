@@ -8,11 +8,12 @@ import { Link } from 'react-router-dom';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 
-const AskPersonalFeedback = (props) => {
+const RequestPersonalFeedback = (props) => {
 	const {
 		tabValue,
 		setTabValue,
 		userDetail,
+		setLoader,
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		askDetailsPersonalFeedback,
@@ -34,9 +35,14 @@ const AskPersonalFeedback = (props) => {
 	};
 	const [formData, setFormData] = useState(staticData);
 	const [askPFList, setAskPFList] = useState([]);
+	const [sortFeedack, setSortFeedack] = useState(true);
+	const [searchFeedack, setSearchFeedack] = useState('');
 
 	useEffect(() => {
-		fetchAskFeedback(false);
+		fetchAskFeedback({
+			sort: sortFeedack,
+			search: searchFeedack,
+		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -51,12 +57,17 @@ const AskPersonalFeedback = (props) => {
 		delete data['submit'];
 		return data;
 	};
+
+	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 	const submitRequest = async (event, type) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
+			const maxFeedbackRequestId = Math.max(...askPFList.map((o) => o.feedbackRequestId), 0);
+			setMaxFeedbackRequestId(maxFeedbackRequestId);
+
 			setFormData({ ...formData, submit: true });
 
 			if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
@@ -69,7 +80,12 @@ const AskPersonalFeedback = (props) => {
 					});
 					setTabValue(1);
 					setFormData(staticData);
-					fetchAskFeedback(false);
+					setSortFeedack(true);
+					setSearchFeedack('');
+					fetchAskFeedback({
+						sort: true,
+						search: '',
+					});
 				} else {
 					enqueueSnackbar(t('askingForFail'), {
 						variant: 'error',
@@ -103,40 +119,141 @@ const AskPersonalFeedback = (props) => {
 			}));
 		}
 	};
-	const fetchAskFeedback = async (sort) => {
-		const response = await askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}`);
+
+	const sortAskFeedbackList = (e, sort) => {
+		setLoader(true);
+		e.preventDefault();
+		e.stopPropagation();
+		setSortFeedack(sort);
+		fetchAskFeedback({
+			sort: sort,
+			search: searchFeedack,
+		});
+	};
+
+	const fetchAskFeedback = async ({ sort, search }) => {
+		const response = await askDetailsPersonalFeedback(
+			`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
+		);
 		if (response.data.status === 200) {
 			setAskPFList(response.data.entityList);
+			setLoader(false);
+			setTimeout(() => {
+				setMaxFeedbackRequestId(0);
+			}, 5000);
 		}
 	};
 
-	const requestOneOnOnePF = async (employeeId) => {
-		const requestData = {
-			requestType: 4,
-			requestedTo: [794],
-			requestedFrom: userDetail ? userDetail.employeeId : '',
-			onetoOneRemark: t('appreciateTimeOnetoOne'),
-		};
-		const response = await requestOneToOnePersonalFeedback(requestData);
-		if (response.data.status === 200) {
-			setAskPFList(response.data.entityList);
+	const requestOneOnOnePF = (employeeId) => {
+		try {
+			setLoader(true);
+			const requestData = {
+				requestType: 4,
+				requestedTo: [employeeId],
+				requestedFrom: userDetail ? userDetail.employeeId : '',
+				onetoOneRemark: t('appreciateTimeOnetoOne'),
+			};
+			requestOneToOnePersonalFeedback(requestData)
+				.then((response) => {
+					if (response && response.data && response.data.status === 200) {
+						enqueueSnackbar(`${t('requestOneOnOneForSuccess')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`${t('requestOneOnOneForFail')}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+					setLoader(false);
+				})
+				.catch((error) => {
+					setLoader(false);
+					console.error(error);
+				});
+		} catch (e) {
+			setLoader(false);
+			console.error(e);
 		}
 	};
 
 	const requestAgainPF = async (feedbackRequestId) => {
-		const response = await requestAgainPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`);
-		if (response.data.status === 200) {
-			setAskPFList(response.data.entityList);
+		try {
+			setLoader(true);
+
+			requestAgainPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`)
+				.then((response) => {
+					if (response && response.data && response.data.status === 200) {
+						enqueueSnackbar(`${t('requestAgainForSuccess')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+					} else {
+						enqueueSnackbar(`${t('requestAgainForFail')}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+					setLoader(false);
+				})
+				.catch((error) => {
+					setLoader(false);
+					console.error(error);
+				});
+		} catch (e) {
+			setLoader(false);
+			console.error(e);
 		}
 	};
 
 	const cancelRequestPF = async (feedbackRequestId) => {
-		const response = await cancelRequestPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`);
-		if (response.data.status === 200) {
-			setAskPFList(response.data.entityList);
+		try {
+			setLoader(true);
+
+			cancelRequestPersonalFeedback(`feedbackRequestId=${feedbackRequestId}`)
+				.then((response) => {
+					if (response && response.data && response.data.status === 200) {
+						enqueueSnackbar(`${t('requestCancelForSuccess')}`, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+						setLoader(true);
+						fetchAskFeedback({
+							sort: sortFeedack,
+							search: searchFeedack,
+						});
+					} else {
+						enqueueSnackbar(`${t('requestCancelForFail')}`, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+					setLoader(false);
+				})
+				.catch((error) => {
+					setLoader(false);
+					console.error(error);
+				});
+		} catch (e) {
+			setLoader(false);
+			console.error(e);
 		}
 	};
 
+	/*=========== Search User ==============*/
+	const handleChange = (e) => {
+		setSearchFeedack(e.target.value);
+	};
+	const searchClicked = (e) => {
+		if (e.key === 'Enter') {
+			fetchAskFeedback({
+				sort: sortFeedack,
+				search: e.target.value.trim(),
+			});
+		}
+	};
+	/*=========== Search User end ==============*/
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
@@ -158,6 +275,7 @@ const AskPersonalFeedback = (props) => {
 					</FormControl>
 
 					<TextField
+						required
 						style={{ width: '100%' }}
 						className='feedback-message'
 						label={t('askingForMsgLabelPF')}
@@ -166,8 +284,8 @@ const AskPersonalFeedback = (props) => {
 						placeholder={t('typeMessageHere')}
 						value={formData.requestRemark}
 						onChange={setMessageValue}
-						error={formData.submit && formData.requestRemark.trim() === ''}
-						helperText={formData.submit && formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
+						error={formData.requestRemark.trim() === ''}
+						helperText={formData.requestRemark.trim() === '' ? t('enterValidMessage') : ''}
 					/>
 					<div className='okr-form-action feedback-action'>
 						<Button
@@ -190,39 +308,36 @@ const AskPersonalFeedback = (props) => {
 							<Box className='search-icon'>
 								<SearchIcon />
 							</Box>
-							<InputBase placeholder='Search…' inputProps={{ 'aria-label': 'search' }} />
+							<InputBase
+								className={searchFeedack.trim() ? 'Mui-focused' : ''}
+								placeholder='Search…'
+								value={searchFeedack}
+								inputProps={{ 'aria-label': 'search' }}
+								onChange={(e) => handleChange(e)}
+								onKeyDown={(e) => searchClicked(e)}
+							/>
 						</Box>
 						<Box className='sorting-action' display='flex'>
-							<Link className='active' href='#'>
+							<Link className={sortFeedack ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
 								Newest
 							</Link>
-							<Link href='#'>Oldest</Link>
+							<Link className={sortFeedack ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+								Oldest
+							</Link>
 						</Box>
 					</Box>
-					{/* <Box className='personal-feed-list' display='flex' alignItems='center' justifyContent='space-between'>
-						<Box className='personal-feed-col1' display='flex' alignItems='center'>
-							<Avatar>RS</Avatar>
-							<Box>
-								<Typography>Rahul Papnoi</Typography>
-								<Typography variant='body2'>Senior Software Engineer</Typography>
-							</Box>
-						</Box>
-						<Box className='personal-feed-col2'>
-							<Typography>Dec 10</Typography>
-							<Typography variant='body2'>Asked on</Typography>
-						</Box>
-						<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
-							<Tooltip title='Request 1:1' arrow>
-								<Button>
-									<RequestOneOnOneIcon2 />
-								</Button>
-							</Tooltip>
-							<Link>Received</Link>
-						</Box>
-					</Box> */}
 					{askPFList && askPFList.length > 0 ? (
 						askPFList.map((data) => (
-							<Box className='personal-feed-list' display='flex' alignItems='center' justifyContent='space-between'>
+							<Box
+								className={
+									maxFeedbackRequestId && data.feedbackRequestId > maxFeedbackRequestId
+										? 'newly-highlighted personal-feed-list'
+										: 'personal-feed-list'
+								}
+								display='flex'
+								alignItems='center'
+								justifyContent='space-between'
+							>
 								<Box className='personal-feed-col1' display='flex' alignItems='center'>
 									{data.imagePath ? (
 										<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
@@ -242,14 +357,16 @@ const AskPersonalFeedback = (props) => {
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
 									<Tooltip title='Request 1:1' arrow>
-										<Button onClick={() => requestOneOnOnePF()}>
+										<Button onClick={() => requestOneOnOnePF(data.employeeId)}>
 											<RequestOneOnOneIcon2 />
 										</Button>
 									</Tooltip>
-									{data.status === 1 ? (
-										<Link>Received</Link>
+									{data.status === 4 ? (
+										<Typography className='cancelled'>Cancelled</Typography>
+									) : data.status === 3 ? (
+										<Typography className='received'>Received</Typography>
 									) : (
-										<Typography>
+										<Fragment>
 											<Tooltip title='Cancel Request' arrow>
 												<Button onClick={() => cancelRequestPF(data.feedbackRequestId)}>
 													<CancelRequest />
@@ -260,13 +377,13 @@ const AskPersonalFeedback = (props) => {
 													<RequestFeedbackAgain />
 												</Button>
 											</Tooltip>
-										</Typography>
+										</Fragment>
 									)}
 								</Box>
 							</Box>
 						))
 					) : (
-						<Typography></Typography>
+						<Typography>No data found</Typography>
 					)}
 				</Fragment>
 			)}
@@ -274,4 +391,4 @@ const AskPersonalFeedback = (props) => {
 	);
 };
 
-export default AskPersonalFeedback;
+export default RequestPersonalFeedback;
