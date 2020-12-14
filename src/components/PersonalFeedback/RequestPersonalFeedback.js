@@ -57,12 +57,17 @@ const RequestPersonalFeedback = (props) => {
 		delete data['submit'];
 		return data;
 	};
+
+	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 	const submitRequest = async (event, type) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
+			const maxFeedbackRequestId = Math.max(...askPFList.map((o) => o.feedbackRequestId), 0);
+			setMaxFeedbackRequestId(maxFeedbackRequestId);
+
 			setFormData({ ...formData, submit: true });
 
 			if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
@@ -133,6 +138,9 @@ const RequestPersonalFeedback = (props) => {
 		if (response.data.status === 200) {
 			setAskPFList(response.data.entityList);
 			setLoader(false);
+			setTimeout(() => {
+				setMaxFeedbackRequestId(0);
+			}, 5000);
 		}
 	};
 
@@ -320,7 +328,16 @@ const RequestPersonalFeedback = (props) => {
 					</Box>
 					{askPFList && askPFList.length > 0 ? (
 						askPFList.map((data) => (
-							<Box className='personal-feed-list' display='flex' alignItems='center' justifyContent='space-between'>
+							<Box
+								className={
+									maxFeedbackRequestId && data.feedbackRequestId > maxFeedbackRequestId
+										? 'newly-highlighted personal-feed-list'
+										: 'personal-feed-list'
+								}
+								display='flex'
+								alignItems='center'
+								justifyContent='space-between'
+							>
 								<Box className='personal-feed-col1' display='flex' alignItems='center'>
 									{data.imagePath ? (
 										<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
@@ -345,11 +362,11 @@ const RequestPersonalFeedback = (props) => {
 										</Button>
 									</Tooltip>
 									{data.status === 4 ? (
-										<Link>Cancelled</Link>
+										<Typography className='cancelled'>Cancelled</Typography>
 									) : data.status === 3 ? (
-										<Link>Received</Link>
+										<Typography className='received'>Received</Typography>
 									) : (
-										<Typography>
+										<Fragment>
 											<Tooltip title='Cancel Request' arrow>
 												<Button onClick={() => cancelRequestPF(data.feedbackRequestId)}>
 													<CancelRequest />
@@ -360,7 +377,7 @@ const RequestPersonalFeedback = (props) => {
 													<RequestFeedbackAgain />
 												</Button>
 											</Tooltip>
-										</Typography>
+										</Fragment>
 									)}
 								</Box>
 							</Box>
