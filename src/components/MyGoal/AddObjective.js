@@ -599,13 +599,13 @@ export const AddObjective = (props) => {
 						return item;
 					}),
 				}));
+				setIsUpdate(true);
 			} else {
 				enqueueSnackbar(`${getFullName(selected[0])} ${t('alreadyAlign')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});
 			}
-			setIsUpdate(true);
 		}
 	};
 
