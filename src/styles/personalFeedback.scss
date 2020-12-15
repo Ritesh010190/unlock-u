@@ -241,5 +241,22 @@
 			margin-bottom: 0;
 		}
 	}
-}  
+}
+.feedback-comments-area {
+	.feedback-comments {
+		.MuiFormLabel-root {
+			position: static;
+			font-size: 14px;
+			transform: unset;
+			color: #292929;
+			padding-bottom: 0.5em;
+		}
+	}
+}
+.comments-sub-list{
+	.feedback-ratings-area{
+		padding-top:1em;
+	}
+}
+
 
