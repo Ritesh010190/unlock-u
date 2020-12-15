@@ -439,5 +439,9 @@
 	"requestAgainForFail": "Request again failed.",
 	"requestCancelForSuccess": "Request cancelled successfully.",
 	"requestCancelForFail": "Request cancelled failed.",
-	"requestOneOnOneForDefaultMessage": "I would really appreciate if you could take sometime for a one on one with me"
+	"requestOneOnOneForDefaultMessage": "I would really appreciate if you could take sometime for a one on one with me",
+
+	"skypePlaceholder": "Paste Skype user id.",
+	"linkdenPlaceholder": "Paste your profile URL",
+	"twitterPlaceholder": "Paste Twitter handler"
 }
