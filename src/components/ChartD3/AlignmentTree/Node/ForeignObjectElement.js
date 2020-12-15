@@ -25,6 +25,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 			setTransitionDuration,
 		} = this.props;
 		const pathName = window.location.pathname;
+		// delete this after poc code removed
 		const id = pathName === '/goal-map' ? nodeData.importedId !== 0 : nodeData.importedId !== null;
 		const x = nodeSize.x / 2 - 25;
 		const y = nodeSize.y / 2;
