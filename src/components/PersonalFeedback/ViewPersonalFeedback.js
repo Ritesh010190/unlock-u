@@ -1,7 +1,23 @@
-import { Box, InputBase, Typography } from '@material-ui/core';
+import {
+	Box,
+	InputBase,
+	Typography,
+	List,
+	ListItem,
+	ListItemText,
+	ListItemAvatar,
+	Button,
+	Avatar,
+	withStyles,
+	FormControl,
+	InputLabel,
+	TextField,
+} from '@material-ui/core';
+import { Rating } from '@material-ui/lab';
 import React, { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SearchIcon } from '../../config/svg/CommonSvg';
+import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { getMonthDate } from '../../config/utils';
 
 const ViewPersonalFeedback = (props) => {
@@ -52,7 +68,14 @@ const ViewPersonalFeedback = (props) => {
 		}
 	};
 	/*=========== Search User end ==============*/
-
+	const StyledRating = withStyles({
+		iconFilled: {
+			color: '#ff6d75',
+		},
+		iconHover: {
+			color: '#ff3d47',
+		},
+	})(Rating);
 	return (
 		<Fragment>
 			<form className='okr-form-fields' noValidate autoComplete='off'>
@@ -80,7 +103,7 @@ const ViewPersonalFeedback = (props) => {
 					</Box>
 				</Box>
 			</form>
-			<Box className='feedback-comments-area'>
+			<Box className='feedback-comments-area personal-comments-area'>
 				{viewPFList && viewPFList.length > 0 ? (
 					viewPFList.map((data) => (
 						<Box className='feedback-comments'>
@@ -98,6 +121,109 @@ const ViewPersonalFeedback = (props) => {
 				) : (
 					<Typography>No data Found</Typography>
 				)}
+				<Box className='feedback-comments active'>
+					<Box className='comments-zoom-in animate animate-fadeIn'>
+						<List className='comments-list'>
+							<ListItem alignItems='flex-start'>
+								<ListItemAvatar>
+									<Avatar src='' />
+								</ListItemAvatar>
+								<ListItemText
+									primary='test'
+									secondary={
+										<Fragment>
+											<Typography component='small' variant='body2'>
+												May 29,2020
+											</Typography>
+										</Fragment>
+									}
+								/>
+							</ListItem>
+						</List>
+						<Box className='feedback-ratings-area'>
+							<FormControl variant='outlined' style={{ width: '100%' }}>
+								<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+									Rated on:
+								</InputLabel>
+								<Box className='praise-area'>
+									<Box className='praise-rating'>
+										<Typography component='legend'>Attitude</Typography>
+										<StyledRating
+											name='teat'
+											defaultValue={0}
+											value=''
+											getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
+											precision={1}
+											icon={<PraiseFeedIcon fontSize='inherit' />}
+										/>
+									</Box>
+									<Box className='praise-rating'>
+										<Typography component='legend'>Intellect</Typography>
+										<StyledRating
+											name='teat'
+											defaultValue={0}
+											value=''
+											getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
+											precision={1}
+											icon={<PraiseFeedIcon fontSize='inherit' />}
+										/>
+									</Box>
+								</Box>
+							</FormControl>
+						</Box>
+
+						<List className='comments-sub-list'>
+							<ListItem alignItems='flex-start'>
+								<ListItemAvatar>
+									<Avatar src='' />
+								</ListItemAvatar>
+								<ListItemText
+									primary='name'
+									secondary={
+										<Fragment>
+											<Typography component='small' variant='body2'>
+												29 May,2020
+											</Typography>
+											<Typography component='span'>test</Typography>
+										</Fragment>
+									}
+								/>
+							</ListItem>
+
+							<form className='okr-form-fields' noValidate autoComplete='off'>
+								<ListItem alignItems='flex-start'>
+									<ListItemAvatar>
+										<Avatar src='test' />
+									</ListItemAvatar>
+									<ListItemText
+										primary={`${userDetail.firstName} ${userDetail.lastName}`}
+										secondary={
+											<Fragment>
+												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+													<TextField
+														placeholder='type Message Here'
+														inputProps={{ 'aria-label': 'feedback comments' }}
+														onChange=''
+														error=''
+														helperText=''
+													/>
+												</FormControl>
+											</Fragment>
+										}
+									/>
+								</ListItem>
+								<div className='okr-form-action'>
+									<Button className='submitBtn btn1' type='submit' color='primary'>
+										Send
+									</Button>
+									<Button className='cancel-btn btn2' color='primary'>
+										Cancel
+									</Button>
+								</div>
+							</form>
+						</List>
+					</Box>
+				</Box>
 			</Box>
 		</Fragment>
 	);
