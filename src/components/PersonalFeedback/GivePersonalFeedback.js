@@ -11,6 +11,10 @@ import {
 	TextField,
 	Typography,
 	Avatar,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
 } from '@material-ui/core';
 import { withStyles } from '@material-ui/core/styles';
 import Switch from '@material-ui/core/Switch';
@@ -636,58 +640,87 @@ const GivePersonalFeedback = (props) => {
 								>
 									{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
 										<Box className='comments-zoom-out'>
-											<Box className='comments-top' display='flex' justifyContent='space-between'>
-												{Boolean(data.imagePath) ? (
-													<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
-												) : (
-													<Avatar>{getUserName(data)}</Avatar>
-												)}
-												<Typography variant='body2'>
-													{data.firstName} {data.lastName}
-												</Typography>
-												<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
-											</Box>
-											<Box className='feedback-ratings-area'>
-												<FormControl variant='outlined' style={{ width: '100%' }}>
-													<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-														{`${t('giveForRatedOn')}:`}
-													</InputLabel>
-													{data.criteriaTypeId === 1 ? (
-														<Box className='praise-area'>
-															{Boolean(data.criteriaFeedbackMappingResponses) &&
-															data.criteriaFeedbackMappingResponses &&
-															data.criteriaFeedbackMappingResponses.length
-																? data.criteriaFeedbackMappingResponses.map((praise) => (
-																		<FeedbackPraiseRatingComponent
-																			name={`feedbackPraise-${praise.criteriaName}`}
-																			label={`${praise.criteriaName}`}
-																			criteriaMasterId={praise.criteriaMasterId}
-																			disable={true}
-																			defaultValue={praise.score}
-																		/>
-																  ))
-																: ''}
+											<List className='comments-list'>
+												<ListItem alignItems='flex-start'>
+													<ListItemAvatar>
+														{Boolean(data.imagePath) ? (
+															<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
+														) : (
+															<Avatar>{getUserName(data)}</Avatar>
+														)}
+													</ListItemAvatar>
+													<ListItemText
+														primary={`${data.firstName} ${data.lastName}`}
+														secondary={
+															<Fragment>
+																<Typography component='small' variant='body2'>
+																	{getMonthDate(data.date)}
+																</Typography>
+															</Fragment>
+														}
+													/>
+												</ListItem>
+												<List className='comments-sub-list'>
+													<ListItem>
+														<Box className='feedback-ratings-area'>
+															<FormControl variant='outlined' style={{ width: '100%' }}>
+																<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+																	{`${t('giveForRatedOn')}:`}
+																</InputLabel>
+																{data.criteriaTypeId === 1 ? (
+																	<Box className='praise-area'>
+																		{Boolean(data.criteriaFeedbackMappingResponses) &&
+																		data.criteriaFeedbackMappingResponses &&
+																		data.criteriaFeedbackMappingResponses.length
+																			? data.criteriaFeedbackMappingResponses.map((praise) => (
+																					<FeedbackPraiseRatingComponent
+																						name={`feedbackPraise-${praise.criteriaName}`}
+																						label={`${praise.criteriaName}`}
+																						criteriaMasterId={praise.criteriaMasterId}
+																						disable={true}
+																						defaultValue={praise.score}
+																					/>
+																			  ))
+																			: ''}
+																	</Box>
+																) : (
+																	<Box className='growth-opportuniy-area'>
+																		{Boolean(data.criteriaFeedbackMappingResponses) &&
+																		data.criteriaFeedbackMappingResponses &&
+																		data.criteriaFeedbackMappingResponses.length
+																			? data.criteriaFeedbackMappingResponses.map((growthOpportunity) => (
+																					<FeedbackGrowthOpportunity
+																						name={`feedbackGO-${growthOpportunity.criteriaName}`}
+																						label={`${growthOpportunity.criteriaName}`}
+																						criteriaMasterId={growthOpportunity.criteriaMasterId}
+																						disable={true}
+																						defaultValue={growthOpportunity.score}
+																					/>
+																			  ))
+																			: ''}
+																	</Box>
+																)}
+															</FormControl>
 														</Box>
-													) : (
-														<Box className='growth-opportuniy-area'>
-															{Boolean(data.criteriaFeedbackMappingResponses) &&
-															data.criteriaFeedbackMappingResponses &&
-															data.criteriaFeedbackMappingResponses.length
-																? data.criteriaFeedbackMappingResponses.map((growthOpportunity) => (
-																		<FeedbackGrowthOpportunity
-																			name={`feedbackGO-${growthOpportunity.criteriaName}`}
-																			label={`${growthOpportunity.criteriaName}`}
-																			criteriaMasterId={growthOpportunity.criteriaMasterId}
-																			disable={true}
-																			defaultValue={growthOpportunity.score}
-																		/>
-																  ))
-																: ''}
+													</ListItem>
+													<ListItem>
+														<Box className='feedback-message'>
+															<Typography>Comment</Typography>
+															<Typography>{data.sharedRemark}</Typography>
 														</Box>
-													)}
-												</FormControl>
-											</Box>
-											<Typography>{data.sharedRemark}</Typography>
+													</ListItem>
+													<ListItem>
+														<Box className='okr-form-action'>
+															<Button className='submitBtn btn1' type='submit' color='primary'>
+																{t('reply')}
+															</Button>
+															<Button className='request-btn btn4' color='primary'>
+																{t('viewrequestOnetoOne')}
+															</Button>
+														</Box>
+													</ListItem>
+												</List>
+											</List>
 										</Box>
 									) : (
 										<Box className='comments-zoom-out'>

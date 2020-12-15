@@ -1,4 +1,4 @@
-import { Box, InputBase, Typography } from '@material-ui/core';
+import { Avatar, Box, InputBase, List, ListItem, ListItemAvatar, ListItemText, Typography } from '@material-ui/core';
 import React, { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SearchIcon } from '../../config/svg/CommonSvg';
@@ -98,6 +98,45 @@ const ViewPersonalFeedback = (props) => {
 				) : (
 					<Typography>No data Found</Typography>
 				)}
+				<Box className='feedback-comments active'>
+					<Box className='comments-zoom-in animate animate-fadeIn'>
+						<List className='comments-list'>
+							<ListItem alignItems='flex-start'>
+								<ListItemAvatar>
+									<Avatar src='' />
+								</ListItemAvatar>
+								<ListItemText
+									primary='Rahul Papnoi'
+									secondary={
+										<Fragment>
+											<Typography component='small' variant='body2'>
+												May 29,2020
+											</Typography>
+										</Fragment>
+									}
+								/>
+							</ListItem>
+							<List className='comments-sub-list'>
+								<ListItem alignItems='flex-start'>
+									<ListItemAvatar>
+										<Avatar src='' />
+									</ListItemAvatar>
+									<ListItemText
+										primary='Smrita Gupta'
+										secondary={
+											<Fragment>
+												<Typography component='small' variant='body2'>
+													Few mins ago
+												</Typography>
+												<Typography component='span'>Tincidunt cursus ultrices volutpat vel ips</Typography>
+											</Fragment>
+										}
+									/>
+								</ListItem>
+							</List>
+						</List>
+					</Box>
+				</Box>
 			</Box>
 		</Fragment>
 	);
