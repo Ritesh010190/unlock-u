@@ -93,6 +93,7 @@ const GivePersonalFeedback = (props) => {
 		submit: false,
 	};
 	const [formData, setFormData] = useState(staticData);
+	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 	const marks = [
 		{
 			value: 0,
@@ -169,6 +170,8 @@ const GivePersonalFeedback = (props) => {
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
+			const maxFeedbackRequestId = 0;//Math.max(...givePFList.map((o) => o.feedbackRequestId), 0);
+			setMaxFeedbackRequestId(maxFeedbackRequestId);
 			setFormData({
 				...formData,
 				submit: true,
@@ -271,6 +274,9 @@ const GivePersonalFeedback = (props) => {
 					}
 					if (Boolean(givingPFData) && givingPFData.data && givingPFData.data.status === 200) {
 						setGivePFList(givingPFData.data.entityList);
+						setTimeout(() => {
+							setMaxFeedbackRequestId(0);
+						}, 5000);
 					} else {
 						setGivePFList([]);
 					}
@@ -593,7 +599,13 @@ const GivePersonalFeedback = (props) => {
 					</Box>
 					{givePFList && givePFList.length > 0 ? (
 						givePFList.map((data) => (
-							<Box className='feedback-comments-area'>
+							<Box
+								className={
+									maxFeedbackRequestId && data.feedbackRequestId > maxFeedbackRequestId
+										? 'newly-highlighted feedback-comments-area'
+										: 'personal-feed-list'
+								}
+							>
 								<Box className='feedback-comments'>
 									<Box className='comments-zoom-out'>
 										<Box className='comments-top' display='flex' justifyContent='space-between'>
