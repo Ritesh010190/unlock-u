@@ -7,6 +7,7 @@ import { SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
+import { getLocalStorageItem } from '../../services/StorageService';
 
 const RequestPersonalFeedback = (props) => {
 	const {
@@ -21,12 +22,14 @@ const RequestPersonalFeedback = (props) => {
 		requestOneToOnePersonalFeedback,
 		requestAgainPersonalFeedback,
 		cancelRequestPersonalFeedback,
+		loggedInUser,
+		currentUser,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const staticData = {
 		raisedTypeId: 1,
-		raisedForId: [],
+		raisedForId: loggedInUser ? [] : [Boolean(currentUser) && currentUser.employeeId],
 		feedbackById: userDetail ? userDetail.employeeId : '',
 		feedbackOnTypeId: 3,
 		requestRemark: t('askingForMsgPF'),
@@ -258,22 +261,23 @@ const RequestPersonalFeedback = (props) => {
 		<Fragment>
 			{tabValue === 0 ? (
 				<form className='okr-form-fields' noValidate autoComplete='off'>
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<AssignContributor
-							{...props}
-							goal={formData}
-							onSelectedUser={onSelectedUser}
-							removeUser={removeUser}
-							addKey={''}
-							fieldLabel={t('askingForLabelPF')}
-						/>
-						{formData.raisedForId.length === 0 && formData.submit && (
-							<Typography variant='caption' color='error'>
-								{t('selectEmployee')}
-							</Typography>
-						)}
-					</FormControl>
-
+					{loggedInUser && (
+						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+							<AssignContributor
+								{...props}
+								goal={formData}
+								onSelectedUser={onSelectedUser}
+								removeUser={removeUser}
+								addKey={''}
+								fieldLabel={t('askingForLabelPF')}
+							/>
+							{formData.raisedForId.length === 0 && formData.submit && (
+								<Typography variant='caption' color='error'>
+									{t('selectEmployee')}
+								</Typography>
+							)}
+						</FormControl>
+					)}
 					<TextField
 						required
 						style={{ width: '100%' }}
