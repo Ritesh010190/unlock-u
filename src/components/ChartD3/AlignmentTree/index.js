@@ -176,14 +176,26 @@ class Tree extends React.Component {
 		}
 	};
 
+	checkForNodeLength = (node) => {
+		const myGoalResp = node.myGoalOkrResponses;
+		if (
+			myGoalResp &&
+			myGoalResp.length > 0 &&
+			clone(myGoalResp).filter((item) => item.rootNode && item.parentOpen).length === 0 &&
+			myGoalResp.find((item) => item.children && item.children.length > 7 && !item._collapsed)
+		) {
+			return true;
+		}
+		return false;
+	};
+
 	zoomFit = (paddingPercent, transitionDuration, top, node, type, nodeType) => {
 		try {
-			console.log(this.state.data);
-
-			if (type !== 1 && this.state.data[0] && this.state.data[0].children && this.state.data[0].children.length > 8) {
+			if (type !== 1 && this.checkForNodeLength(this.props.alignResult)) {
 				paddingPercent = 0.95;
 				top = 150;
 			}
+
 			const { scaleExtent } = this.props;
 			const { rd3tSvgClassName, rd3tGClassName } = this.state;
 			const svg = select(`.${rd3tSvgClassName}`);
@@ -210,8 +222,8 @@ class Tree extends React.Component {
 				yy = -node.y;
 				xx = xx * scale + fullWidth / 2;
 				yy = yy * scale + fullHeight / 2;
-				if (nodeType !== 'parent') {
-					yy = yy - 150;
+				if (nodeType !== 'parent' || node.parentOpen === false) {
+					yy = yy - 180;
 				}
 			}
 			var translate = [xx, yy - top];

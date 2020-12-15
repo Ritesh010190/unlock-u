@@ -325,7 +325,13 @@ export default function AlignmentMap(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const updatePrevData = (data) => {
+	const updatePrevData = (data, node) => {
+		if (node) {
+			const resp = alignResult.myGoalOkrResponses.find((item) => item.goalObjectiveId === node.goalObjectiveId);
+			if (resp) {
+				resp.parentOpen = node.parentOpen;
+			}
+		}
 		prevData = clone([...data]);
 		setData(data);
 	};
