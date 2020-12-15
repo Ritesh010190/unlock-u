@@ -196,7 +196,7 @@ export default function UpdateProfile(props) {
 						</div>
 					)}
 				</div>
-				<div className='users-fields'>
+				<div className='users-fields profile-contact-details'>
 					<div className='users-fields-col2'>
 						<InputLabel shrink>{t('phoneNumberLabel')}</InputLabel>
 						<PhoneInput
@@ -225,7 +225,7 @@ export default function UpdateProfile(props) {
 						onChange={(e) => handleChange(e, 'deskPhoneNumber')}
 					/>
 				</div>
-				<div className='users-fields'>
+				<div className='users-fields profile-contact-details'>
 					<TextField
 						className='users-fields-col2'
 						disabled={isReadOnlyMode}
@@ -236,7 +236,7 @@ export default function UpdateProfile(props) {
 								</InputAdornment>
 							),
 						}}
-						placeholder='Paste your Skype login here'
+						placeholder={t('skypePlaceholder')}
 						label='Skype'
 						value={formData.skypeUrl}
 						onChange={(e) => handleChange(e, 'skypeUrl')}
@@ -251,13 +251,13 @@ export default function UpdateProfile(props) {
 								</InputAdornment>
 							),
 						}}
-						placeholder='Paste your URL here'
+						placeholder={t('twitterPlaceholder')}
 						label='Twitter'
 						value={formData.twitterUrl}
 						onChange={(e) => handleChange(e, 'twitterUrl')}
 					/>
 				</div>
-				<div className='users-fields'>
+				<div className='users-fields profile-contact-details'>
 					<TextField
 						className='users-fields-col2'
 						fullWidth={true}
@@ -269,7 +269,7 @@ export default function UpdateProfile(props) {
 								</InputAdornment>
 							),
 						}}
-						placeholder='Paste your URL here'
+						placeholder={t('linkdenPlaceholder')}
 						label='LinkedIn'
 						value={formData.linkedInUrl}
 						onChange={(e) => handleChange(e, 'linkedInUrl')}

@@ -398,6 +398,9 @@
 	"myGoalNoDataMsg1": "Setting goal is the first step towards success",
 	"myGoalNoDataMsg2": "Start Aligning to Organizational Goals",
 	"UploadPhoto": "Upload Logo",
+	"skypePlaceholder": "Paste Skype user id.",
+	"linkdenPlaceholder": "Paste your profile URL",
+	"twitterPlaceholder": "Paste Twitter handler",
 
 	"askPF": "Request Personal Feedback",
 	"askDetailsPF": "Requested",
