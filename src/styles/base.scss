@@ -12,6 +12,7 @@ $color2Light3: rgba(161, 171, 185, 0.2);
 $color2Light4: rgba(161, 171, 185, 0.4);
 
 $color3: #292929;
+$color3Light1: rgba(41, 41, 41, 0.8);
 $color4: #ffe55a;
 $color5: #e3e6ea;
 $color6: #ff9e9e;
@@ -83,26 +84,45 @@ $textSize3: 16px;
 
 input {
 	font-family: $fontFamily;
+	&.MuiInputBase-input.Mui-disabled {
+		color: $color3Light1;
+		opacity: 1;
+	}
 }
-
+input.MuiInputBase-input::-webkit-input-placeholder,
+textarea.MuiInputBase-input::-webkit-input-placeholder,
+input.rbt-input-main.form-control.rbt-input::-webkit-input-placeholder,
 input::-webkit-input-placeholder {
-	color: $color2;
+	color: $color3Light1;
+	opacity: 1;
 }
-
-::-moz-placeholder {
-	color: $color2;
+input.MuiInputBase-input::-moz-placeholder,
+textarea.MuiInputBase-input::-moz-placeholder,
+input.rbt-input-main.form-control.rbt-input::-moz-placeholder,
+input::-moz-placeholder {
+	color: $color3Light1;
+	opacity: 1;
 }
-
-:-ms-input-placeholder {
-	color: $color2;
+input.MuiInputBase-input:-ms-input-placeholder,
+textarea.MuiInputBase-input:-ms-input-placeholder,
+input.rbt-input-main.form-control.rbt-input:-ms-input-placeholder,
+input:-ms-input-placeholder {
+	color: $color3Light1;
+	opacity: 1;
 }
-
-::-webkit-input-placeholder {
-	color: $color2;
+input.MuiInputBase-input:-webkit-input-placeholder,
+textarea.MuiInputBase-input:-webkit-input-placeholder,
+input.rbt-input-main.form-control.rbt-input:-webkit-input-placeholder,
+input::-webkit-input-placeholder {
+	color: $color3Light1;
+	opacity: 1;
 }
-
-::placeholder {
-	color: $color2;
+input.MuiInputBase-input::placeholder,
+textarea.MuiInputBase-input::placeholder,
+input.rbt-input-main.form-control.rbt-input::placeholder,
+input::placeholder {
+	color: $color3Light1;
+	opacity: 1;
 }
 
 .MuiBadge-badge {
