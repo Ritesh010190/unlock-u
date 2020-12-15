@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 
-import { Box, Button, FormControl, Grid, InputLabel, TextField, Typography } from '@material-ui/core';
+import { Box, Button, FormControl, Grid, InputBase, InputLabel, TextField, Typography } from '@material-ui/core';
 import { withStyles } from '@material-ui/core/styles';
 import Switch from '@material-ui/core/Switch';
 import FavoriteIcon from '@material-ui/icons/Favorite';
@@ -11,6 +11,9 @@ import Slider from '@material-ui/core/Slider';
 // import AssignContributor from '../MyGoal/AssignContributor';
 import GlobalSearch from '../Common/GlobalSearch';
 import { Rating } from '@material-ui/lab';
+import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { SearchIcon } from '../../config/svg/CommonSvg';
+import { Link } from 'react-router-dom';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -377,7 +380,7 @@ const GivePersonalFeedback = (props) => {
 		);
 		console.log(selectedValue);
 		return (
-			<Box component='fieldset' mb={3} borderColor='transparent'>
+			<Box className='praise-rating'>
 				<Typography component='legend'>{label}</Typography>
 				<StyledRating
 					name={name}
@@ -385,7 +388,7 @@ const GivePersonalFeedback = (props) => {
 					value={selectedValue ? selectedValue.score : 0}
 					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
 					precision={1}
-					icon={<FavoriteIcon fontSize='inherit' />}
+					icon={<PraiseFeedIcon fontSize='inherit' />}
 					onChange={onChangePraiseRating}
 				/>
 				{Boolean(formData) && formData.submit && !selectedValue ? (
@@ -404,13 +407,13 @@ const GivePersonalFeedback = (props) => {
 		);
 		console.log(selectedValue);
 		return (
-			<Fragment>
-				<Grid item xs={6}>
+			<Box className='growth-ratings' display='flex' justifyContent='space-between'>
+				<Box className='growth-ratings-label'>
 					<Typography id={`${name}-slider-small-steps`} gutterBottom>
 						{label}
 					</Typography>
-				</Grid>
-				<Grid item xs={6}>
+				</Box>
+				<Box className='growth-ratings-slider'>
 					<Slider
 						defaultValue={1}
 						name={`${name}`}
@@ -431,100 +434,103 @@ const GivePersonalFeedback = (props) => {
 					) : (
 						''
 					)}
-				</Grid>
-			</Fragment>
+				</Box>
+			</Box>
 		);
 	};
 
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
-				<form className='okr-form-fields' noValidate autoComplete='off'>
+				<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
 					{loggedInUser && !Boolean(currentUser) ? (
-						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-							<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-								{t('givingForLabelPF')}
-							</InputLabel>
-							<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-							{Boolean(formData) && formData.raisedForId && formData.raisedForId === 0 && formData.submit ? (
-								<Typography variant='caption' color='error'>
-									{t('selectEmployee')}
-								</Typography>
-							) : (
-								''
-							)}
-						</FormControl>
+						<Box className='assign-contributor'>
+							<FormControl variant='outlined' style={{ width: '100%' }}>
+								<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+									{t('givingForLabelPF')}
+								</InputLabel>
+								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+								{Boolean(formData) && formData.raisedForId && formData.raisedForId === 0 && formData.submit ? (
+									<Typography variant='caption' color='error'>
+										{t('selectEmployee')}
+									</Typography>
+								) : (
+									''
+								)}
+							</FormControl>
+						</Box>
 					) : (
 						''
 					)}
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-							{t('givingForToggleLabelPF')}
-						</InputLabel>
-						<Typography component='div'>
-							<Grid component='label' container alignItems='center' spacing={1}>
-								<Grid item>{t('givingForPraise')}</Grid>
-								<Grid item>
-									<AntSwitch checked={switchCheck} onChange={handleChange} />
+					<Box className='feedback-scale'>
+						<FormControl variant='outlined' style={{ width: '100%' }}>
+							<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+								{t('givingForToggleLabelPF')}
+							</InputLabel>
+							<Typography component='div'>
+								<Grid component='label' container alignItems='center' spacing={1}>
+									<Grid item>{t('givingForPraise')}</Grid>
+									<Grid item>
+										<AntSwitch checked={switchCheck} onChange={handleChange} />
+									</Grid>
+									<Grid item>{t('givingForGrowthOpportunity')}</Grid>
 								</Grid>
-								<Grid item>{t('givingForGrowthOpportunity')}</Grid>
-							</Grid>
-						</Typography>
-					</FormControl>
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-							{t('givingForFeedbackLabelPF')}
-						</InputLabel>
-						{switchCheck ? (
-							<Grid container spacing={3}>
-								{Boolean(growthOpportunityCriteriaMaster) &&
-								growthOpportunityCriteriaMaster.criteriaList &&
-								growthOpportunityCriteriaMaster.criteriaList.length
-									? growthOpportunityCriteriaMaster.criteriaList.map((growthOpportunity) => (
-											<FeedbackGrowthOpportunity
-												name={`feedbackGO-${growthOpportunity.criteriaName}`}
-												label={`${growthOpportunity.criteriaName}`}
-												criteriaMasterId={growthOpportunity.criteriaMasterId}
-											/>
-									  ))
-									: ''}
-							</Grid>
-						) : (
-							<Grid container spacing={1}>
-								<Grid container item xs={12} spacing={3}>
+							</Typography>
+						</FormControl>
+					</Box>
+					<Box className='feedback-ratings-area'>
+						<FormControl variant='outlined' style={{ width: '100%' }}>
+							<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+								{t('givingForFeedbackLabelPF')}
+							</InputLabel>
+							{switchCheck ? (
+								<Box className='growth-opportuniy-area'>
+									{Boolean(growthOpportunityCriteriaMaster) &&
+									growthOpportunityCriteriaMaster.criteriaList &&
+									growthOpportunityCriteriaMaster.criteriaList.length
+										? growthOpportunityCriteriaMaster.criteriaList.map((growthOpportunity) => (
+												<FeedbackGrowthOpportunity
+													name={`feedbackGO-${growthOpportunity.criteriaName}`}
+													label={`${growthOpportunity.criteriaName}`}
+													criteriaMasterId={growthOpportunity.criteriaMasterId}
+												/>
+										  ))
+										: ''}
+								</Box>
+							) : (
+								<Box className='praise-area'>
 									{Boolean(praiseCriteriaMaster) &&
 									praiseCriteriaMaster.criteriaList &&
 									praiseCriteriaMaster.criteriaList.length
 										? praiseCriteriaMaster.criteriaList.map((praise, index) => (
-												<Grid item xs={6}>
-													<FeedbackPraiseRatingComponent
-														name={`feedbackPraise-${praise.criteriaName}`}
-														label={`${praise.criteriaName}`}
-														criteriaMasterId={praise.criteriaMasterId}
-													/>
-												</Grid>
+												<FeedbackPraiseRatingComponent
+													name={`feedbackPraise-${praise.criteriaName}`}
+													label={`${praise.criteriaName}`}
+													criteriaMasterId={praise.criteriaMasterId}
+												/>
 										  ))
 										: ''}
-								</Grid>
-							</Grid>
-						)}
-					</FormControl>
-					<TextField
-						style={{ width: '100%' }}
-						className='feedback-message'
-						label={t('givingForMsgLabelPF')}
-						multiline
-						rows={4}
-						placeholder={t('typeMessageHere')}
-						value={formData.sharedRemark}
-						onChange={setMessageValue}
-						error={formData && formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''}
-						helperText={
-							formData && formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
-								? t('enterValidMessage')
-								: ''
-						}
-					/>
+								</Box>
+							)}
+						</FormControl>
+					</Box>
+					<Box className='feedback-message'>
+						<TextField
+							style={{ width: '100%' }}
+							label={t('givingForMsgLabelPF')}
+							multiline
+							rows={4}
+							placeholder={t('typeMessageHere')}
+							value={formData.sharedRemark}
+							onChange={setMessageValue}
+							error={formData && formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''}
+							helperText={
+								formData && formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
+									? t('enterValidMessage')
+									: ''
+							}
+						/>
+					</Box>
 					<div className='okr-form-action feedback-action'>
 						<Button
 							className='submitBtn btn1'
@@ -543,14 +549,33 @@ const GivePersonalFeedback = (props) => {
 				</form>
 			) : (
 				<Fragment>
+					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+						<Box className='search-btn'>
+							<Box className='search-icon'>
+								<SearchIcon />
+							</Box>
+							<InputBase placeholder='Search…' inputProps={{ 'aria-label': 'search' }} />
+						</Box>
+						<Box className='sorting-action' display='flex'>
+							<Link className='active'>Newest</Link>
+							<Link>Oldest</Link>
+						</Box>
+					</Box>
 					{givePFList && givePFList.length > 0 ? (
 						givePFList.map((data) => (
-							<ul>
-								<li>First Name: {data.firstName}</li>
-								<li>Last Name: {data.lastName}</li>
-								<li>Date: {data.date}</li>
-								<li>Remark: {data.sharedRemark}</li>
-							</ul>
+							<Box className='feedback-comments-area'>
+								<Box className='feedback-comments'>
+									<Box className='comments-zoom-out'>
+										<Box className='comments-top' display='flex' justifyContent='space-between'>
+											<Typography variant='body2'>
+												Given To: {data.firstName} {data.lastName}
+											</Typography>
+											<Typography variant='body2'>{data.date}</Typography>
+										</Box>
+										<Typography>{data.sharedRemark}</Typography>
+									</Box>
+								</Box>
+							</Box>
 						))
 					) : (
 						<Typography>No record found!</Typography>

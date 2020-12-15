@@ -101,7 +101,15 @@ const PersonalFeedbackDrawer = (props) => {
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
-								{type === 'viewPersonalFeedback' && <ViewPersonalFeedback {...props} setLoader={setLoader} />}
+								{type === 'viewPersonalFeedback' && (
+									<ViewPersonalFeedback
+										{...props}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
+								)}
 								{type === 'askPersonalFeedback' && (
 									<RequestPersonalFeedback
 										{...props}
