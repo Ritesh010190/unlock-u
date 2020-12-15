@@ -5,7 +5,6 @@ import { useSnackbar } from 'notistack';
 import { Box, Button, FormControl, Grid, InputBase, InputLabel, TextField, Typography } from '@material-ui/core';
 import { withStyles } from '@material-ui/core/styles';
 import Switch from '@material-ui/core/Switch';
-import FavoriteIcon from '@material-ui/icons/Favorite';
 import Slider from '@material-ui/core/Slider';
 
 // import AssignContributor from '../MyGoal/AssignContributor';
@@ -14,6 +13,7 @@ import { Rating } from '@material-ui/lab';
 import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
+import { getMonthDate } from '../../config/utils';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -64,7 +64,6 @@ const GivePersonalFeedback = (props) => {
 		userDetail,
 		handleDrawerConfirmation,
 		setFormDataUpdated,
-		handlePersonalFeedbackClose,
 		setLoader,
 		giveDetailsPersonalFeedback,
 		giveUpdatePersonalFeedback,
@@ -78,6 +77,8 @@ const GivePersonalFeedback = (props) => {
 	const [praiseCriteriaMaster, setPraiseCriteriaMaster] = useState();
 	const [growthOpportunityCriteriaMaster, setGrowthOpportunityCriteriaMaster] = useState();
 	const [switchCheck, setSwitchCheck] = React.useState(false);
+	const [sortFeedback, setSortFeedback] = useState(true);
+	const [searchFeedback, setSearchFeedback] = useState('');
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
@@ -93,6 +94,10 @@ const GivePersonalFeedback = (props) => {
 	};
 	const [formData, setFormData] = useState(staticData);
 	const marks = [
+		{
+			value: 0,
+			label: '0',
+		},
 		{
 			value: 1,
 			label: '1',
@@ -113,42 +118,21 @@ const GivePersonalFeedback = (props) => {
 			value: 5,
 			label: '5',
 		},
-		{
-			value: 6,
-			label: '6',
-		},
-		{
-			value: 7,
-			label: '7',
-		},
-		{
-			value: 8,
-			label: '8',
-		},
-		{
-			value: 9,
-			label: '9',
-		},
-		{
-			value: 10,
-			label: '10',
-		},
 	];
+	useEffect(() => {
+		fetchGiveFeedback(sortFeedback, searchFeedback, 1);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	const handleChange = (event) => {
 		setSwitchCheck(event.target.checked);
 		setFormData({
 			...formData,
+			submit: false,
 			criteriaFeedbackMappingRequests: [],
 			criteriaTypeId: event.target.checked ? 2 : 1,
 		});
 	};
-
-	useEffect(() => {
-		fetchGiveFeedback(false, '', 1);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
 	const setMessageValue = (event) => {
 		setFormDataUpdated(true);
 		event.preventDefault();
@@ -179,7 +163,6 @@ const GivePersonalFeedback = (props) => {
 		}
 		return true;
 	};
-
 	const submitRequest = async (event, type) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -199,7 +182,6 @@ const GivePersonalFeedback = (props) => {
 			) {
 				setLoader(true);
 				deleteJsonKey(formData);
-				console.log(formData);
 				giveUpdatePersonalFeedback(formData)
 					.then((response) => {
 						if (Boolean(response) && response.data && response.data.status === 200) {
@@ -208,8 +190,8 @@ const GivePersonalFeedback = (props) => {
 								variant: 'success',
 								autoHideDuration: 5000,
 							});
-							setTabValue(1);
-							fetchGiveFeedback(false, '', 0);
+							loggedInUser && !Boolean(currentUser) ? setTabValue(1) : setFormData(staticData);
+							fetchGiveFeedback(true, '', 0);
 							setFormData(staticData);
 						} else {
 							setLoader(false);
@@ -348,12 +330,24 @@ const GivePersonalFeedback = (props) => {
 			Boolean(praiseCriteriaMaster) && praiseCriteriaMaster.criteriaList && praiseCriteriaMaster.criteriaList.length
 				? praiseCriteriaMaster.criteriaList.find((praise) => praise.criteriaName === name)
 				: '';
-		console.log(switchCheck, name, value, praiseDetail);
 		if (formData.criteriaTypeId === 1) {
-			setFormData({
-				...formData,
-				criteriaFeedbackMappingRequests: updateUsersRating(formData, praiseDetail, value),
-			});
+			if (value) {
+				setFormData({
+					...formData,
+					criteriaFeedbackMappingRequests: updateUsersRating(formData, praiseDetail, value),
+				});
+			} else {
+				const data =
+					formData.criteriaFeedbackMappingRequests &&
+					formData.criteriaFeedbackMappingRequests.length &&
+					formData.criteriaFeedbackMappingRequests.filter(
+						(item) => item.criteriaMasterId !== praiseDetail.criteriaMasterId
+					);
+				setFormData({
+					...formData,
+					criteriaFeedbackMappingRequests: data,
+				});
+			}
 		}
 	};
 	const onChangeGrowthOpportunityRating = (_event, value, name) => {
@@ -366,19 +360,31 @@ const GivePersonalFeedback = (props) => {
 			growthOpportunityCriteriaMaster.criteriaList.length
 				? growthOpportunityCriteriaMaster.criteriaList.find((praise) => praise.criteriaName === name)
 				: '';
-		console.log(switchCheck, name, value, goDetail);
 		if (formData.criteriaTypeId === 2) {
-			setFormData({
-				...formData,
-				criteriaFeedbackMappingRequests: updateUsersRating(formData, goDetail, value),
-			});
+			if (value) {
+				setFormData({
+					...formData,
+					criteriaFeedbackMappingRequests: updateUsersRating(formData, goDetail, value),
+				});
+			} else {
+				const data =
+					formData.criteriaFeedbackMappingRequests &&
+					formData.criteriaFeedbackMappingRequests.length &&
+					formData.criteriaFeedbackMappingRequests.filter(
+						(item) => item.criteriaMasterId !== goDetail.criteriaMasterId
+					);
+				setFormData({
+					...formData,
+					criteriaFeedbackMappingRequests: data,
+				});
+			}
 		}
 	};
 	const FeedbackPraiseRatingComponent = ({ name, label, criteriaMasterId }) => {
 		const selectedValue = formData.criteriaFeedbackMappingRequests.find(
 			(item) => item.criteriaMasterId === criteriaMasterId
 		);
-		console.log(selectedValue);
+
 		return (
 			<Box className='praise-rating'>
 				<Typography component='legend'>{label}</Typography>
@@ -405,7 +411,7 @@ const GivePersonalFeedback = (props) => {
 		const selectedValue = formData.criteriaFeedbackMappingRequests.find(
 			(item) => item.criteriaMasterId === criteriaMasterId
 		);
-		console.log(selectedValue);
+
 		return (
 			<Box className='growth-ratings' display='flex' justifyContent='space-between'>
 				<Box className='growth-ratings-label'>
@@ -417,11 +423,10 @@ const GivePersonalFeedback = (props) => {
 					<Slider
 						defaultValue={1}
 						name={`${name}`}
-						// getAriaValueText={valuetext}
 						aria-labelledby={`${name}-slider-small-steps`}
 						step={1}
 						value={selectedValue ? selectedValue.score : 0}
-						min={1}
+						min={0}
 						max={5}
 						valueLabelDisplay='off'
 						marks={marks}
@@ -437,6 +442,20 @@ const GivePersonalFeedback = (props) => {
 				</Box>
 			</Box>
 		);
+	};
+	const sortAskFeedbackList = (e, sort) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setSortFeedback(sort);
+		fetchGiveFeedback(sort, searchFeedback, 0);
+	};
+	const handleSearchUserChange = (e) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setSearchFeedback(e.target.value);
+	};
+	const handleSearchUserClicked = (e) => {
+		e.key === 'Enter' && fetchGiveFeedback(sortFeedback, e.target.value.trim(), 0);
 	};
 
 	return (
@@ -554,11 +573,22 @@ const GivePersonalFeedback = (props) => {
 							<Box className='search-icon'>
 								<SearchIcon />
 							</Box>
-							<InputBase placeholder='Search…' inputProps={{ 'aria-label': 'search' }} />
+							<InputBase
+								className={searchFeedback.trim() ? 'Mui-focused' : ''}
+								placeholder='Search…'
+								value={searchFeedback}
+								inputProps={{ 'aria-label': 'search' }}
+								onChange={(e) => handleSearchUserChange(e)}
+								onKeyDown={(e) => handleSearchUserClicked(e)}
+							/>
 						</Box>
 						<Box className='sorting-action' display='flex'>
-							<Link className='active'>Newest</Link>
-							<Link>Oldest</Link>
+							<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+								Newest
+							</Link>
+							<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+								Oldest
+							</Link>
 						</Box>
 					</Box>
 					{givePFList && givePFList.length > 0 ? (
@@ -570,7 +600,7 @@ const GivePersonalFeedback = (props) => {
 											<Typography variant='body2'>
 												Given To: {data.firstName} {data.lastName}
 											</Typography>
-											<Typography variant='body2'>{data.date}</Typography>
+											<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
 										</Box>
 										<Typography>{data.sharedRemark}</Typography>
 									</Box>

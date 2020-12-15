@@ -12,7 +12,6 @@ const RequestOneOnOne = (props) => {
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		requestOneToOnePersonalFeedback,
-		handlePersonalFeedbackClose,
 		setLoader,
 	} = props;
 	const { t } = useTranslation();
@@ -78,7 +77,11 @@ const RequestOneOnOne = (props) => {
 				requestOneToOnePersonalFeedback(requestData)
 					.then((response) => {
 						if (response && response.data && response.data.status === 200) {
-							handlePersonalFeedbackClose(event);
+							setGoal(staticData);
+							setFormData({
+								message: t('requestOneOnOneForDefaultMessage'),
+								submit: false,
+							});
 							enqueueSnackbar(`${t('requestOneOnOneForSuccess')}`, {
 								variant: 'success',
 								autoHideDuration: 5000,
