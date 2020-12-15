@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 
-import { Box, Button, FormControl, Grid, InputLabel, TextField, Typography } from '@material-ui/core';
+import { Box, Button, FormControl, Grid, InputBase, InputLabel, TextField, Typography } from '@material-ui/core';
 import { withStyles } from '@material-ui/core/styles';
 import Switch from '@material-ui/core/Switch';
 import FavoriteIcon from '@material-ui/icons/Favorite';
@@ -12,6 +12,8 @@ import Slider from '@material-ui/core/Slider';
 import GlobalSearch from '../Common/GlobalSearch';
 import { Rating } from '@material-ui/lab';
 import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { SearchIcon } from '../../config/svg/CommonSvg';
+import { Link } from 'react-router-dom';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -471,6 +473,7 @@ const GivePersonalFeedback = (props) => {
 									<Grid item>
 										<AntSwitch checked={switchCheck} onChange={handleChange} />
 									</Grid>
+									<Grid item>{t('givingForGrowthOpportunity')}</Grid>
 								</Grid>
 							</Typography>
 						</FormControl>
@@ -546,14 +549,33 @@ const GivePersonalFeedback = (props) => {
 				</form>
 			) : (
 				<Fragment>
+					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+						<Box className='search-btn'>
+							<Box className='search-icon'>
+								<SearchIcon />
+							</Box>
+							<InputBase placeholder='Search…' inputProps={{ 'aria-label': 'search' }} />
+						</Box>
+						<Box className='sorting-action' display='flex'>
+							<Link className='active'>Newest</Link>
+							<Link>Oldest</Link>
+						</Box>
+					</Box>
 					{givePFList && givePFList.length > 0 ? (
 						givePFList.map((data) => (
-							<ul>
-								<li>First Name: {data.firstName}</li>
-								<li>Last Name: {data.lastName}</li>
-								<li>Date: {data.date}</li>
-								<li>Remark: {data.sharedRemark}</li>
-							</ul>
+							<Box className='feedback-comments-area'>
+								<Box className='feedback-comments'>
+									<Box className='comments-zoom-out'>
+										<Box display='flex' justifyContent='space-between'>
+											<Typography variant='body2'>
+												Given To: {data.firstName} {data.lastName}
+											</Typography>
+											<Typography variant='body2'>{data.date}</Typography>
+										</Box>
+										<Typography>Remark: {data.sharedRemark}</Typography>
+									</Box>
+								</Box>
+							</Box>
 						))
 					) : (
 						<Typography>No record found!</Typography>
