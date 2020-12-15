@@ -1017,6 +1017,9 @@ body {
 				&.assign-contributor {
 					padding-bottom: 1em;
 				}
+				&.feedback-message{
+					padding-bottom: 0;
+				}
 			}
 			.objective-field {
 				padding-bottom: 2em;
