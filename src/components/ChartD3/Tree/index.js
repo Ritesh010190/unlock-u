@@ -317,7 +317,7 @@ class Tree extends React.Component {
 	};
 
 	zoomFit = (paddingPercent, transitionDuration) => {
-		let top = 245;
+		let top = 200;
 		try {
 			if (this.state.data[0] && this.state.data[0].children && this.state.data[0].children.length > 8) {
 				paddingPercent = 0.95;
@@ -342,21 +342,24 @@ class Tree extends React.Component {
 				}
 				var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
 
-				svg.transition().call(
-					behavior
-						.zoom()
-						.scaleExtent([scaleExtent.min, scaleExtent.max])
-						.on('zoom', () => {
-							// eslint-disable-next-line react/no-direct-mutation-state
-							this.state.d3.scale = scale;
-							// eslint-disable-next-line react/no-direct-mutation-state
-							this.state.d3.translate = { x: translate[0], y: translate[1] };
-							root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-							this.bindZoomListener(this.props);
-						})
-						.translate(translate)
-						.scale(scale).event
-				);
+				svg
+					.transition()
+					.duration(3000)
+					.call(
+						behavior
+							.zoom()
+							.scaleExtent([scaleExtent.min, scaleExtent.max])
+							.on('zoom', () => {
+								// eslint-disable-next-line react/no-direct-mutation-state
+								this.state.d3.scale = scale;
+								// eslint-disable-next-line react/no-direct-mutation-state
+								this.state.d3.translate = { x: translate[0], y: translate[1] };
+								root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+								this.bindZoomListener(this.props);
+							})
+							.translate(translate)
+							.scale(scale).event
+					);
 			}
 		} catch (e) {
 			console.log(e);
