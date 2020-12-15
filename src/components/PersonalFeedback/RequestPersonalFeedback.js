@@ -1,13 +1,12 @@
 import React, { Fragment, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Tooltip } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
 import { SearchIcon } from '../../config/svg/CommonSvg';
-import { Link } from 'react-router-dom';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
-import { getLocalStorageItem } from '../../services/StorageService';
 
 const RequestPersonalFeedback = (props) => {
 	const {
@@ -38,13 +37,14 @@ const RequestPersonalFeedback = (props) => {
 	};
 	const [formData, setFormData] = useState(staticData);
 	const [askPFList, setAskPFList] = useState([]);
-	const [sortFeedack, setSortFeedack] = useState(true);
-	const [searchFeedack, setSearchFeedack] = useState('');
+	const [sortFeedback, setSortFeedback] = useState(true);
+	const [searchFeedback, setSearchFeedback] = useState('');
+	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 
 	useEffect(() => {
 		fetchAskFeedback({
-			sort: sortFeedack,
-			search: searchFeedack,
+			sort: sortFeedback,
+			search: searchFeedback,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -61,7 +61,6 @@ const RequestPersonalFeedback = (props) => {
 		return data;
 	};
 
-	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 	const submitRequest = async (event, type) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -83,8 +82,8 @@ const RequestPersonalFeedback = (props) => {
 					});
 
 					setFormData(staticData);
-					setSortFeedack(true);
-					setSearchFeedack('');
+					setSortFeedback(true);
+					setSearchFeedback('');
 					if (loggedInUser) {
 						setTabValue(1);
 						fetchAskFeedback({
@@ -130,10 +129,10 @@ const RequestPersonalFeedback = (props) => {
 		setLoader(true);
 		e.preventDefault();
 		e.stopPropagation();
-		setSortFeedack(sort);
+		setSortFeedback(sort);
 		fetchAskFeedback({
 			sort: sort,
-			search: searchFeedack,
+			search: searchFeedback,
 		});
 	};
 
@@ -228,8 +227,8 @@ const RequestPersonalFeedback = (props) => {
 						});
 						setLoader(true);
 						fetchAskFeedback({
-							sort: sortFeedack,
-							search: searchFeedack,
+							sort: sortFeedback,
+							search: searchFeedback,
 						});
 					} else {
 						enqueueSnackbar(`${t('requestCancelForFail')}`, {
@@ -251,12 +250,12 @@ const RequestPersonalFeedback = (props) => {
 
 	/*=========== Search User ==============*/
 	const handleChange = (e) => {
-		setSearchFeedack(e.target.value);
+		setSearchFeedback(e.target.value);
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
 			fetchAskFeedback({
-				sort: sortFeedack,
+				sort: sortFeedback,
 				search: e.target.value.trim(),
 			});
 		}
@@ -318,19 +317,19 @@ const RequestPersonalFeedback = (props) => {
 								<SearchIcon />
 							</Box>
 							<InputBase
-								className={searchFeedack.trim() ? 'Mui-focused' : ''}
+								className={searchFeedback.trim() ? 'Mui-focused' : ''}
 								placeholder='Search…'
-								value={searchFeedack}
+								value={searchFeedback}
 								inputProps={{ 'aria-label': 'search' }}
 								onChange={(e) => handleChange(e)}
 								onKeyDown={(e) => searchClicked(e)}
 							/>
 						</Box>
 						<Box className='sorting-action' display='flex'>
-							<Link className={sortFeedack ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+							<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
 								Newest
 							</Link>
-							<Link className={sortFeedack ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+							<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
 								Oldest
 							</Link>
 						</Box>
