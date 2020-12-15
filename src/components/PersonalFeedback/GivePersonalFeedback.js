@@ -1,19 +1,26 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-
-import { Box, Button, FormControl, Grid, InputBase, InputLabel, TextField, Typography } from '@material-ui/core';
+import {
+	Box,
+	Button,
+	FormControl,
+	Grid,
+	InputBase,
+	InputLabel,
+	TextField,
+	Typography,
+	Avatar,
+} from '@material-ui/core';
 import { withStyles } from '@material-ui/core/styles';
 import Switch from '@material-ui/core/Switch';
 import Slider from '@material-ui/core/Slider';
-
-// import AssignContributor from '../MyGoal/AssignContributor';
 import GlobalSearch from '../Common/GlobalSearch';
 import { Rating } from '@material-ui/lab';
 import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getMonthDate } from '../../config/utils';
+import { getMonthDate, getUserName } from '../../config/utils';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -73,26 +80,6 @@ const GivePersonalFeedback = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const [givePFList, setGivePFList] = useState([]);
-	const [praiseCriteriaMaster, setPraiseCriteriaMaster] = useState();
-	const [growthOpportunityCriteriaMaster, setGrowthOpportunityCriteriaMaster] = useState();
-	const [switchCheck, setSwitchCheck] = React.useState(false);
-	const [sortFeedback, setSortFeedback] = useState(true);
-	const [searchFeedback, setSearchFeedback] = useState('');
-	const staticData = {
-		raisedTypeId: 1,
-		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
-		feedbackRequestId: 0, // 0 for default and id will be provided when redirected from Notifications
-		feedbackOnTypeId: 3,
-		feedbackOnId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
-		sharedRemark: t('givingForMsgPF'),
-		status: 3,
-		criteriaTypeId: 1, //1 - praise 2 - growth
-		criteriaFeedbackMappingRequests: [],
-		selectedUser: [],
-		submit: false,
-	};
-	const [formData, setFormData] = useState(staticData);
 	const marks = [
 		{
 			value: 0,
@@ -119,6 +106,29 @@ const GivePersonalFeedback = (props) => {
 			label: '5',
 		},
 	];
+	const staticData = {
+		raisedTypeId: 1,
+		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
+		feedbackRequestId: 0, // 0 for default and id will be provided when redirected from Notifications
+		feedbackOnTypeId: 3,
+		feedbackOnId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
+		sharedRemark: t('givingForMsgPF'),
+		status: 3,
+		criteriaTypeId: 1, // 1-Praise || 2-Growth
+		criteriaFeedbackMappingRequests: [],
+		selectedUser: [],
+		submit: false,
+	};
+	const [givePFList, setGivePFList] = useState([]);
+	const [praiseCriteriaMaster, setPraiseCriteriaMaster] = useState();
+	const [growthOpportunityCriteriaMaster, setGrowthOpportunityCriteriaMaster] = useState();
+	const [switchCheck, setSwitchCheck] = React.useState(false);
+	const [sortFeedback, setSortFeedback] = useState(true);
+	const [searchFeedback, setSearchFeedback] = useState('');
+	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
+	const [formData, setFormData] = useState(staticData);
+	const [expandGivenFeedback, setExpandGivenFeedback] = useState(null);
+
 	useEffect(() => {
 		fetchGiveFeedback(sortFeedback, searchFeedback, 1);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -145,7 +155,6 @@ const GivePersonalFeedback = (props) => {
 		return data;
 	};
 	const validatePraiseOrGO = () => {
-		// criteriaTypeId ---- 1 - praise 2 - growth
 		if (formData.criteriaTypeId === 1) {
 			const praiseCriteriaMasterDataLength =
 				Boolean(praiseCriteriaMaster) && praiseCriteriaMaster.criteriaList && praiseCriteriaMaster.criteriaList.length;
@@ -169,6 +178,8 @@ const GivePersonalFeedback = (props) => {
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
+			const maxFeedbackRequestId = Math.max(...givePFList.map((o) => o.feedbackDetailId), 0);
+			setMaxFeedbackRequestId(maxFeedbackRequestId);
 			setFormData({
 				...formData,
 				submit: true,
@@ -223,7 +234,6 @@ const GivePersonalFeedback = (props) => {
 		if (selected.length > 0 && !isExist) {
 			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
 			const allUserIds = Boolean(allUser) && allUser.length && allUser[0].employeeId ? allUser[0].employeeId : 0;
-			//allUser.length ? allUser.map((item) => item.employeeId) : 0;
 			setFormData(() => ({
 				...formData,
 				selectedUser: allUser,
@@ -274,6 +284,9 @@ const GivePersonalFeedback = (props) => {
 					} else {
 						setGivePFList([]);
 					}
+					setTimeout(() => {
+						setMaxFeedbackRequestId(0);
+					}, 5000);
 					setLoader(false);
 				}
 			});
@@ -286,6 +299,9 @@ const GivePersonalFeedback = (props) => {
 				} else {
 					setGivePFList([]);
 				}
+				setTimeout(() => {
+					setMaxFeedbackRequestId(0);
+				}, 5000);
 				setLoader(false);
 			});
 		}
@@ -320,9 +336,7 @@ const GivePersonalFeedback = (props) => {
 			];
 		}
 	};
-
 	const onChangePraiseRating = (event, value) => {
-		// switchCheck = false means Praise
 		let name = event.target.name;
 		name = name.split('-');
 		name = Boolean(name) && name.length ? name[1] : '';
@@ -351,7 +365,6 @@ const GivePersonalFeedback = (props) => {
 		}
 	};
 	const onChangeGrowthOpportunityRating = (_event, value, name) => {
-		// switchCheck = true means Growth Opportunity
 		name = name.split('-');
 		name = Boolean(name) && name.length ? name[1] : '';
 		const goDetail =
@@ -380,10 +393,11 @@ const GivePersonalFeedback = (props) => {
 			}
 		}
 	};
-	const FeedbackPraiseRatingComponent = ({ name, label, criteriaMasterId }) => {
-		const selectedValue = formData.criteriaFeedbackMappingRequests.find(
-			(item) => item.criteriaMasterId === criteriaMasterId
-		);
+	const FeedbackPraiseRatingComponent = ({ name, label, criteriaMasterId, disable, defaultValue }) => {
+		const selectedValue =
+			Boolean(formData.criteriaFeedbackMappingRequests) &&
+			formData.criteriaFeedbackMappingRequests.length &&
+			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
 
 		return (
 			<Box className='praise-rating'>
@@ -391,15 +405,16 @@ const GivePersonalFeedback = (props) => {
 				<StyledRating
 					name={name}
 					defaultValue={0}
-					value={selectedValue ? selectedValue.score : 0}
+					value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
 					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
 					precision={1}
 					icon={<PraiseFeedIcon fontSize='inherit' />}
 					onChange={onChangePraiseRating}
+					disabled={disable}
 				/>
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography variant='caption' color='error'>
-						{`Please select ${label}.`}
+						{`${'giveForPleaseSelect'} ${label}.`}
 					</Typography>
 				) : (
 					''
@@ -407,10 +422,11 @@ const GivePersonalFeedback = (props) => {
 			</Box>
 		);
 	};
-	const FeedbackGrowthOpportunity = ({ name, label, criteriaMasterId }) => {
-		const selectedValue = formData.criteriaFeedbackMappingRequests.find(
-			(item) => item.criteriaMasterId === criteriaMasterId
-		);
+	const FeedbackGrowthOpportunity = ({ name, label, criteriaMasterId, disable, defaultValue }) => {
+		const selectedValue =
+			Boolean(formData.criteriaFeedbackMappingRequests) &&
+			formData.criteriaFeedbackMappingRequests.length &&
+			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
 
 		return (
 			<Box className='growth-ratings' display='flex' justifyContent='space-between'>
@@ -421,20 +437,21 @@ const GivePersonalFeedback = (props) => {
 				</Box>
 				<Box className='growth-ratings-slider'>
 					<Slider
-						defaultValue={1}
+						defaultValue={0}
 						name={`${name}`}
 						aria-labelledby={`${name}-slider-small-steps`}
 						step={1}
-						value={selectedValue ? selectedValue.score : 0}
+						value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
 						min={0}
 						max={5}
 						valueLabelDisplay='off'
 						marks={marks}
 						onChange={(event, value) => onChangeGrowthOpportunityRating(event, value, name)}
+						disabled={disable}
 					/>
 					{Boolean(formData) && formData.submit && !selectedValue ? (
 						<Typography variant='caption' color='error'>
-							{`Please select ${label}.`}
+							{`${'giveForPleaseSelect'} ${label}.`}
 						</Typography>
 					) : (
 						''
@@ -456,6 +473,11 @@ const GivePersonalFeedback = (props) => {
 	};
 	const handleSearchUserClicked = (e) => {
 		e.key === 'Enter' && fetchGiveFeedback(sortFeedback, e.target.value.trim(), 0);
+	};
+	const expandGivenFeedbackDetails = (data) => {
+		Boolean(expandGivenFeedback) && expandGivenFeedback.date === data.date
+			? setExpandGivenFeedback(null)
+			: setExpandGivenFeedback(data);
 	};
 
 	return (
@@ -512,6 +534,8 @@ const GivePersonalFeedback = (props) => {
 													name={`feedbackGO-${growthOpportunity.criteriaName}`}
 													label={`${growthOpportunity.criteriaName}`}
 													criteriaMasterId={growthOpportunity.criteriaMasterId}
+													disable={false}
+													defaultValue={0}
 												/>
 										  ))
 										: ''}
@@ -521,11 +545,13 @@ const GivePersonalFeedback = (props) => {
 									{Boolean(praiseCriteriaMaster) &&
 									praiseCriteriaMaster.criteriaList &&
 									praiseCriteriaMaster.criteriaList.length
-										? praiseCriteriaMaster.criteriaList.map((praise, index) => (
+										? praiseCriteriaMaster.criteriaList.map((praise) => (
 												<FeedbackPraiseRatingComponent
 													name={`feedbackPraise-${praise.criteriaName}`}
 													label={`${praise.criteriaName}`}
 													criteriaMasterId={praise.criteriaMasterId}
+													disable={false}
+													defaultValue={0}
 												/>
 										  ))
 										: ''}
@@ -575,7 +601,7 @@ const GivePersonalFeedback = (props) => {
 							</Box>
 							<InputBase
 								className={searchFeedback.trim() ? 'Mui-focused' : ''}
-								placeholder='Search…'
+								placeholder={t('giveForSearch')}
 								value={searchFeedback}
 								inputProps={{ 'aria-label': 'search' }}
 								onChange={(e) => handleSearchUserChange(e)}
@@ -584,31 +610,98 @@ const GivePersonalFeedback = (props) => {
 						</Box>
 						<Box className='sorting-action' display='flex'>
 							<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
-								Newest
+								{t('giveForNewest')}
 							</Link>
 							<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
-								Oldest
+								{t('giveForOldest')}
 							</Link>
 						</Box>
 					</Box>
 					{givePFList && givePFList.length > 0 ? (
 						givePFList.map((data) => (
-							<Box className='feedback-comments-area'>
-								<Box className='feedback-comments'>
-									<Box className='comments-zoom-out'>
-										<Box className='comments-top' display='flex' justifyContent='space-between'>
-											<Typography variant='body2'>
-												Given To: {data.firstName} {data.lastName}
-											</Typography>
-											<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
+							<Box
+								className={
+									Boolean(maxFeedbackRequestId) && data?.feedbackDetailId > maxFeedbackRequestId
+										? 'newly-highlighted personal-feed-list'
+										: 'feedback-comments-area'
+								}
+							>
+								<Box
+									className='feedback-comments'
+									style={{ cursor: 'pointer' }}
+									onClick={() => expandGivenFeedbackDetails(data)}
+								>
+									{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
+										<Box className='comments-zoom-out'>
+											<Box className='comments-top' display='flex' justifyContent='space-between'>
+												{Boolean(data.imagePath) ? (
+													<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
+												) : (
+													<Avatar>{getUserName(data)}</Avatar>
+												)}
+												<Typography variant='body2'>
+													{data.firstName} {data.lastName}
+												</Typography>
+												<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
+											</Box>
+											<Box className='feedback-ratings-area'>
+												<FormControl variant='outlined' style={{ width: '100%' }}>
+													<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+														{`${t('giveForRatedOn')}:`}
+													</InputLabel>
+													{data.criteriaTypeId === 1 ? (
+														<Box className='praise-area'>
+															{Boolean(data.criteriaFeedbackMappingResponses) &&
+															data.criteriaFeedbackMappingResponses &&
+															data.criteriaFeedbackMappingResponses.length
+																? data.criteriaFeedbackMappingResponses.map((praise) => (
+																		<FeedbackPraiseRatingComponent
+																			name={`feedbackPraise-${praise.criteriaName}`}
+																			label={`${praise.criteriaName}`}
+																			criteriaMasterId={praise.criteriaMasterId}
+																			disable={true}
+																			defaultValue={praise.score}
+																		/>
+																  ))
+																: ''}
+														</Box>
+													) : (
+														<Box className='growth-opportuniy-area'>
+															{Boolean(data.criteriaFeedbackMappingResponses) &&
+															data.criteriaFeedbackMappingResponses &&
+															data.criteriaFeedbackMappingResponses.length
+																? data.criteriaFeedbackMappingResponses.map((growthOpportunity) => (
+																		<FeedbackGrowthOpportunity
+																			name={`feedbackGO-${growthOpportunity.criteriaName}`}
+																			label={`${growthOpportunity.criteriaName}`}
+																			criteriaMasterId={growthOpportunity.criteriaMasterId}
+																			disable={true}
+																			defaultValue={growthOpportunity.score}
+																		/>
+																  ))
+																: ''}
+														</Box>
+													)}
+												</FormControl>
+											</Box>
+											<Typography>{data.sharedRemark}</Typography>
 										</Box>
-										<Typography>{data.sharedRemark}</Typography>
-									</Box>
+									) : (
+										<Box className='comments-zoom-out'>
+											<Box className='comments-top' display='flex' justifyContent='space-between'>
+												<Typography variant='body2'>
+													{t('giveForGivenTo')}: {data.firstName} {data.lastName}
+												</Typography>
+												<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
+											</Box>
+											<Typography>{data.sharedRemark}</Typography>
+										</Box>
+									)}
 								</Box>
 							</Box>
 						))
 					) : (
-						<Typography>No record found!</Typography>
+						<Typography>{`${t('noRecord')}!`}</Typography>
 					)}
 				</Fragment>
 			)}

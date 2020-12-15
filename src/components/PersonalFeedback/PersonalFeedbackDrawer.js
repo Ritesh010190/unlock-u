@@ -15,6 +15,7 @@ const PersonalFeedbackDrawer = (props) => {
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
 	const [loader, setLoader] = useState(false);
+	const [tabValue, setTabValue] = useState(0);
 
 	/** Change form on dropdown change */
 	const handleLinkChange = (event) => {
@@ -43,7 +44,6 @@ const PersonalFeedbackDrawer = (props) => {
 		openDrawer(e, 'none');
 	};
 
-	const [tabValue, setTabValue] = useState(0);
 	return (
 		<Fragment>
 			<Drawer
