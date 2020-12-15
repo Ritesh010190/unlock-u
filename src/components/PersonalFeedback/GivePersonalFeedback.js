@@ -1,21 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import {
-	Box,
-	Button,
-	FormControl,
-	Grid,
-	InputBase,
-	InputLabel,
-	TextField,
-	Typography,
-	Avatar,
-	List,
-	ListItem,
-	ListItemAvatar,
-	ListItemText,
-} from '@material-ui/core';
+import { Box, Button, FormControl, Grid, InputBase, InputLabel, TextField, Typography } from '@material-ui/core';
 import { withStyles } from '@material-ui/core/styles';
 import Switch from '@material-ui/core/Switch';
 import Slider from '@material-ui/core/Slider';
@@ -24,7 +10,8 @@ import { Rating } from '@material-ui/lab';
 import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getMonthDate, getUserName } from '../../config/utils';
+import { getMonthDate } from '../../config/utils';
+import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -176,6 +163,37 @@ const GivePersonalFeedback = (props) => {
 		}
 		return true;
 	};
+	const givenPersonalFeedbackAPICall = (formData) => {
+		giveUpdatePersonalFeedback(formData)
+			.then((response) => {
+				if (Boolean(response) && response.data && response.data.status === 200) {
+					setLoader(false);
+					enqueueSnackbar('Given feedback submitted successfully', {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
+					loggedInUser && !Boolean(currentUser) ? setTabValue(1) : setFormData(staticData);
+					fetchGiveFeedback(true, '', 0);
+					setFormData(staticData);
+				} else {
+					setLoader(false);
+					const responseAPI = Boolean(response) && response.data && response.data.messageList;
+					const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+					const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+					enqueueSnackbar(messages, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			})
+			.catch(() => {
+				setLoader(false);
+				enqueueSnackbar('Given feedback Failed', {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			});
+	};
 	const submitRequest = async (event, type) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -197,35 +215,7 @@ const GivePersonalFeedback = (props) => {
 			) {
 				setLoader(true);
 				deleteJsonKey(formData);
-				giveUpdatePersonalFeedback(formData)
-					.then((response) => {
-						if (Boolean(response) && response.data && response.data.status === 200) {
-							setLoader(false);
-							enqueueSnackbar('Given feedback submitted successfully', {
-								variant: 'success',
-								autoHideDuration: 5000,
-							});
-							loggedInUser && !Boolean(currentUser) ? setTabValue(1) : setFormData(staticData);
-							fetchGiveFeedback(true, '', 0);
-							setFormData(staticData);
-						} else {
-							setLoader(false);
-							const responseAPI = Boolean(response) && response.data && response.data.messageList;
-							const keys = Boolean(responseAPI) && Object.keys(responseAPI);
-							const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
-							enqueueSnackbar(messages, {
-								variant: 'error',
-								autoHideDuration: 5000,
-							});
-						}
-					})
-					.catch(() => {
-						setLoader(false);
-						enqueueSnackbar('Given feedback Failed', {
-							variant: 'error',
-							autoHideDuration: 5000,
-						});
-					});
+				givenPersonalFeedbackAPICall(formData);
 			}
 		}
 	};
@@ -627,146 +617,33 @@ const GivePersonalFeedback = (props) => {
 					{givePFList && givePFList.length > 0 ? (
 						givePFList.map((data) => (
 							<Box
+								key={data.feedbackDetailId}
 								className={
 									Boolean(maxFeedbackRequestId) && data?.feedbackDetailId > maxFeedbackRequestId
 										? 'newly-highlighted personal-feed-list'
 										: 'feedback-comments-area'
 								}
 							>
-								<Box
-									className='feedback-comments active'
-									style={{ cursor: 'pointer' }}
-									onClick={() => expandGivenFeedbackDetails(data)}
-								>
+								<Box className='feedback-comments active'>
 									{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
-										<Box className='comments-zoom-in animate animate-fadeIn'>
-											<List className='comments-list'>
-												<ListItem alignItems='flex-start'>
-													<ListItemAvatar>
-														{Boolean(data.imagePath) ? (
-															<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
-														) : (
-															<Avatar>{getUserName(data)}</Avatar>
-														)}
-													</ListItemAvatar>
-													<ListItemText
-														primary={`${data.firstName} ${data.lastName}`}
-														secondary={
-															<Fragment>
-																<Typography component='small' variant='body2'>
-																	{getMonthDate(data.date)}
-																</Typography>
-															</Fragment>
-														}
-													/>
-												</ListItem>
-												<List className='comments-sub-list'>
-													<ListItem>
-														<Box className='feedback-ratings-area'>
-															<FormControl variant='outlined' style={{ width: '100%' }}>
-																<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-																	{`${t('giveForRatedOn')}:`}
-																</InputLabel>
-																{data.criteriaTypeId === 1 ? (
-																	<Box className='praise-area'>
-																		{Boolean(data.criteriaFeedbackMappingResponses) &&
-																		data.criteriaFeedbackMappingResponses &&
-																		data.criteriaFeedbackMappingResponses.length
-																			? data.criteriaFeedbackMappingResponses.map((praise) => (
-																					<FeedbackPraiseRatingComponent
-																						name={`feedbackPraise-${praise.criteriaName}`}
-																						label={`${praise.criteriaName}`}
-																						criteriaMasterId={praise.criteriaMasterId}
-																						disable={true}
-																						defaultValue={praise.score}
-																					/>
-																			  ))
-																			: ''}
-																	</Box>
-																) : (
-																	<Box className='growth-opportuniy-area'>
-																		{Boolean(data.criteriaFeedbackMappingResponses) &&
-																		data.criteriaFeedbackMappingResponses &&
-																		data.criteriaFeedbackMappingResponses.length
-																			? data.criteriaFeedbackMappingResponses.map((growthOpportunity) => (
-																					<FeedbackGrowthOpportunity
-																						name={`feedbackGO-${growthOpportunity.criteriaName}`}
-																						label={`${growthOpportunity.criteriaName}`}
-																						criteriaMasterId={growthOpportunity.criteriaMasterId}
-																						disable={true}
-																						defaultValue={growthOpportunity.score}
-																					/>
-																			  ))
-																			: ''}
-																	</Box>
-																)}
-															</FormControl>
-														</Box>
-													</ListItem>
-													<ListItem>
-														<Box className='feedback-message'>
-															<Typography>Comment</Typography>
-															<Typography>{data.sharedRemark}</Typography>
-														</Box>
-													</ListItem>
-													<ListItem>
-														<Box className='okr-form-action'>
-															<Button className='submitBtn btn1' type='submit' color='primary'>
-																{t('reply')}
-															</Button>
-															<Button className='request-btn btn4' color='primary'>
-																{t('viewrequestOnetoOne')}
-															</Button>
-														</Box>
-													</ListItem>
-													<form className='okr-form-fields' noValidate autoComplete='off'>
-														<ListItem alignItems='flex-start'>
-															<ListItemAvatar>
-																{userDetail.imagePath ? (
-																	<Avatar src={userDetail.imagePath} />
-																) : (
-																	<Avatar>{getUserName(userDetail)}</Avatar>
-																)}
-															</ListItemAvatar>
-															<ListItemText
-																primary={`${userDetail.firstName} ${userDetail.lastName}`}
-																secondary={
-																	<Fragment>
-																		<FormControl
-																			className='feedback-message'
-																			variant='outlined'
-																			style={{ width: '100%' }}
-																		>
-																			<TextField
-																				placeholder={t('typeMessageHere')}
-																				inputProps={{ 'aria-label': 'feedback comments' }}
-																				onChange={setMessageValue}
-																				error={formData.submit && formData.message.trim() === ''}
-																				helperText={
-																					formData.submit && formData.message.trim() === ''
-																						? t('enterValidMessage')
-																						: ''
-																				}
-																			/>
-																		</FormControl>
-																	</Fragment>
-																}
-															/>
-														</ListItem>
-														<div className='okr-form-action'>
-															<Button className='submitBtn btn1' type='submit' color='primary'>
-																{t('send')}
-															</Button>
-															<Button className='cancel-btn btn2' color='primary'>
-																{t('cancel')}
-															</Button>
-														</div>
-													</form>
-												</List>
-											</List>
-										</Box>
+										<ReplyPersonalFeedback
+											{...props}
+											expandGivenFeedbackDetails={expandGivenFeedbackDetails}
+											data={data}
+											userDetail={userDetail}
+											formData={formData}
+											onChangePraiseRating={onChangePraiseRating}
+											onChangeGrowthOpportunityRating={onChangeGrowthOpportunityRating}
+											currentUser={currentUser}
+											setFormDataUpdated={setFormDataUpdated}
+											fetchGiveFeedback={fetchGiveFeedback}
+										/>
 									) : (
-										<Box className='comments-zoom-out'>
+										<Box
+											className='comments-zoom-out'
+											style={{ cursor: 'pointer' }}
+											onClick={() => expandGivenFeedbackDetails(data)}
+										>
 											<Box className='comments-top' display='flex' justifyContent='space-between'>
 												<Typography variant='body2'>
 													{t('giveForGivenTo')}: {data.firstName} {data.lastName}
