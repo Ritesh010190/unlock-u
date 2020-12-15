@@ -10,7 +10,7 @@ import RequestOneOnOne from './RequestOneOnOne';
 import AlertDialog from '../Common/Dialog';
 
 const PersonalFeedbackDrawer = (props) => {
-	const { type, openDrawer } = props;
+	const { type, openDrawer, loggedInUser, currentUser } = props;
 	const { t } = useTranslation();
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
@@ -59,40 +59,48 @@ const PersonalFeedbackDrawer = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						{type === 'viewPersonalFeedback' && <Typography variant='h4'>{t('viewFeedbackPF')}</Typography>}
-						{type === 'givePersonalFeedback' && (
-							<Tabs
-								value={tabValue}
-								onChange={(e, value) => setTabValue(value)}
-								TabIndicatorProps={{ style: { background: '#39A3FA' } }}
-								textColor='primary'
-								className='drawer-tabs'
-								centered
-							>
-								<Tab key={'givePersonalFeedback'} label={t('givePF')} />
-								<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
-							</Tabs>
-						)}
-						{type === 'askPersonalFeedback' && (
-							<Tabs
-								value={tabValue}
-								onChange={(e, value) => setTabValue(value)}
-								TabIndicatorProps={{ style: { background: '#39A3FA' } }}
-								textColor='primary'
-								className='drawer-tabs'
-								centered
-							>
-								<Tab key={'askPersonalFeedback'} label={t('askPF')} />
-								<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} />
-							</Tabs>
-						)}
+						{type === 'givePersonalFeedback' &&
+							(loggedInUser ? (
+								<Tabs
+									value={tabValue}
+									onChange={(e, value) => setTabValue(value)}
+									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									textColor='primary'
+									className='drawer-tabs'
+									centered
+								>
+									<Tab key={'givePersonalFeedback'} label={t('givePF')} />
+									<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
+								</Tabs>
+							) : (
+								<Typography variant='h4'>{t('givePF')}</Typography>
+							))}
+						{type === 'askPersonalFeedback' &&
+							(loggedInUser ? (
+								<Tabs
+									value={tabValue}
+									onChange={(e, value) => setTabValue(value)}
+									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									textColor='primary'
+									className='drawer-tabs'
+									centered
+								>
+									<Tab key={'askPersonalFeedback'} label={t('askPF')} />
+									<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} />
+								</Tabs>
+							) : (
+								<Typography variant='h4'>{t('askPF')}</Typography>
+							))}
 						{type === 'requestOneOnOne' && <Typography variant='h4'>{t('1to1FeedbackPF')}</Typography>}
 
-						<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-							<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
-							<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
-							<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
-							<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
-						</Select>
+						{loggedInUser && (
+							<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
+								<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
+								<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
+								<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
+								<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
+							</Select>
+						)}
 					</div>
 					{loader && <LinearLoader data={true} />}
 					<div className='okr-drawer-content' id='custom-scroll'>
@@ -116,6 +124,8 @@ const PersonalFeedbackDrawer = (props) => {
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										loggedInUser={loggedInUser}
+										currentUser={currentUser}
 									/>
 								)}
 								{type === 'givePersonalFeedback' && (

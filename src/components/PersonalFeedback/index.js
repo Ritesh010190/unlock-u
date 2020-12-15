@@ -205,6 +205,8 @@ const PersonalFeedbackMenu = (props) => {
 					openDrawer={openDrawer}
 					setDrawer={setDrawer}
 					open={drawer.askPersonalFeedback}
+					loggedInUser={loggedInUser}
+					currentUser={currentUser}
 				/>
 			)}
 			{drawer.givePersonalFeedback && (

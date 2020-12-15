@@ -1,10 +1,10 @@
 import React, { Fragment, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Tooltip } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
 import { SearchIcon } from '../../config/svg/CommonSvg';
-import { Link } from 'react-router-dom';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 
@@ -21,12 +21,14 @@ const RequestPersonalFeedback = (props) => {
 		requestOneToOnePersonalFeedback,
 		requestAgainPersonalFeedback,
 		cancelRequestPersonalFeedback,
+		loggedInUser,
+		currentUser,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const staticData = {
 		raisedTypeId: 1,
-		raisedForId: [],
+		raisedForId: loggedInUser ? [] : [Boolean(currentUser) && currentUser.employeeId],
 		feedbackById: userDetail ? userDetail.employeeId : '',
 		feedbackOnTypeId: 3,
 		requestRemark: t('askingForMsgPF'),
@@ -35,13 +37,14 @@ const RequestPersonalFeedback = (props) => {
 	};
 	const [formData, setFormData] = useState(staticData);
 	const [askPFList, setAskPFList] = useState([]);
-	const [sortFeedack, setSortFeedack] = useState(true);
-	const [searchFeedack, setSearchFeedack] = useState('');
+	const [sortFeedback, setSortFeedback] = useState(true);
+	const [searchFeedback, setSearchFeedback] = useState('');
+	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 
 	useEffect(() => {
 		fetchAskFeedback({
-			sort: sortFeedack,
-			search: searchFeedack,
+			sort: sortFeedback,
+			search: searchFeedback,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -58,7 +61,6 @@ const RequestPersonalFeedback = (props) => {
 		return data;
 	};
 
-	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 	const submitRequest = async (event, type) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -78,14 +80,17 @@ const RequestPersonalFeedback = (props) => {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
-					setTabValue(1);
+
 					setFormData(staticData);
-					setSortFeedack(true);
-					setSearchFeedack('');
-					fetchAskFeedback({
-						sort: true,
-						search: '',
-					});
+					setSortFeedback(true);
+					setSearchFeedback('');
+					if (loggedInUser) {
+						setTabValue(1);
+						fetchAskFeedback({
+							sort: true,
+							search: '',
+						});
+					}
 				} else {
 					enqueueSnackbar(t('askingForFail'), {
 						variant: 'error',
@@ -124,23 +129,25 @@ const RequestPersonalFeedback = (props) => {
 		setLoader(true);
 		e.preventDefault();
 		e.stopPropagation();
-		setSortFeedack(sort);
+		setSortFeedback(sort);
 		fetchAskFeedback({
 			sort: sort,
-			search: searchFeedack,
+			search: searchFeedback,
 		});
 	};
 
 	const fetchAskFeedback = async ({ sort, search }) => {
-		const response = await askDetailsPersonalFeedback(
-			`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
-		);
-		if (response.data.status === 200) {
-			setAskPFList(response.data.entityList);
-			setLoader(false);
-			setTimeout(() => {
-				setMaxFeedbackRequestId(0);
-			}, 5000);
+		if (loggedInUser) {
+			const response = await askDetailsPersonalFeedback(
+				`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
+			);
+			if (response.data.status === 200) {
+				setAskPFList(response.data.entityList);
+				setLoader(false);
+				setTimeout(() => {
+					setMaxFeedbackRequestId(0);
+				}, 5000);
+			}
 		}
 	};
 
@@ -220,8 +227,8 @@ const RequestPersonalFeedback = (props) => {
 						});
 						setLoader(true);
 						fetchAskFeedback({
-							sort: sortFeedack,
-							search: searchFeedack,
+							sort: sortFeedback,
+							search: searchFeedback,
 						});
 					} else {
 						enqueueSnackbar(`${t('requestCancelForFail')}`, {
@@ -243,12 +250,12 @@ const RequestPersonalFeedback = (props) => {
 
 	/*=========== Search User ==============*/
 	const handleChange = (e) => {
-		setSearchFeedack(e.target.value);
+		setSearchFeedback(e.target.value);
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
 			fetchAskFeedback({
-				sort: sortFeedack,
+				sort: sortFeedback,
 				search: e.target.value.trim(),
 			});
 		}
@@ -258,22 +265,23 @@ const RequestPersonalFeedback = (props) => {
 		<Fragment>
 			{tabValue === 0 ? (
 				<form className='okr-form-fields' noValidate autoComplete='off'>
-					<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
-						<AssignContributor
-							{...props}
-							goal={formData}
-							onSelectedUser={onSelectedUser}
-							removeUser={removeUser}
-							addKey={''}
-							fieldLabel={t('askingForLabelPF')}
-						/>
-						{formData.raisedForId.length === 0 && formData.submit && (
-							<Typography variant='caption' color='error'>
-								{t('selectEmployee')}
-							</Typography>
-						)}
-					</FormControl>
-
+					{loggedInUser && (
+						<FormControl className='assign-contributor' variant='outlined' style={{ width: '100%' }}>
+							<AssignContributor
+								{...props}
+								goal={formData}
+								onSelectedUser={onSelectedUser}
+								removeUser={removeUser}
+								addKey={''}
+								fieldLabel={t('askingForLabelPF')}
+							/>
+							{formData.raisedForId.length === 0 && formData.submit && (
+								<Typography variant='caption' color='error'>
+									{t('selectEmployee')}
+								</Typography>
+							)}
+						</FormControl>
+					)}
 					<TextField
 						required
 						style={{ width: '100%' }}
@@ -309,19 +317,19 @@ const RequestPersonalFeedback = (props) => {
 								<SearchIcon />
 							</Box>
 							<InputBase
-								className={searchFeedack.trim() ? 'Mui-focused' : ''}
+								className={searchFeedback.trim() ? 'Mui-focused' : ''}
 								placeholder='Search…'
-								value={searchFeedack}
+								value={searchFeedback}
 								inputProps={{ 'aria-label': 'search' }}
 								onChange={(e) => handleChange(e)}
 								onKeyDown={(e) => searchClicked(e)}
 							/>
 						</Box>
 						<Box className='sorting-action' display='flex'>
-							<Link className={sortFeedack ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+							<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
 								Newest
 							</Link>
-							<Link className={sortFeedack ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+							<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
 								Oldest
 							</Link>
 						</Box>
