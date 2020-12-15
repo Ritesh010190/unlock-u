@@ -81,14 +81,17 @@ const RequestPersonalFeedback = (props) => {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
-					setTabValue(1);
+
 					setFormData(staticData);
 					setSortFeedack(true);
 					setSearchFeedack('');
-					fetchAskFeedback({
-						sort: true,
-						search: '',
-					});
+					if (loggedInUser) {
+						setTabValue(1);
+						fetchAskFeedback({
+							sort: true,
+							search: '',
+						});
+					}
 				} else {
 					enqueueSnackbar(t('askingForFail'), {
 						variant: 'error',
@@ -135,15 +138,17 @@ const RequestPersonalFeedback = (props) => {
 	};
 
 	const fetchAskFeedback = async ({ sort, search }) => {
-		const response = await askDetailsPersonalFeedback(
-			`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
-		);
-		if (response.data.status === 200) {
-			setAskPFList(response.data.entityList);
-			setLoader(false);
-			setTimeout(() => {
-				setMaxFeedbackRequestId(0);
-			}, 5000);
+		if (loggedInUser) {
+			const response = await askDetailsPersonalFeedback(
+				`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
+			);
+			if (response.data.status === 200) {
+				setAskPFList(response.data.entityList);
+				setLoader(false);
+				setTimeout(() => {
+					setMaxFeedbackRequestId(0);
+				}, 5000);
+			}
 		}
 	};
 
