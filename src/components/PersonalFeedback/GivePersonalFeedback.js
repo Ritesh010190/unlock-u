@@ -170,7 +170,7 @@ const GivePersonalFeedback = (props) => {
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
-			const maxFeedbackRequestId = 0;//Math.max(...givePFList.map((o) => o.feedbackRequestId), 0);
+			const maxFeedbackRequestId = 0; //Math.max(...givePFList.map((o) => o.feedbackRequestId), 0);
 			setMaxFeedbackRequestId(maxFeedbackRequestId);
 			setFormData({
 				...formData,
