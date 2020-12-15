@@ -192,7 +192,10 @@
                 }
                 
             }
-        }
+		}
+		.MuiTypography-caption{
+			display:block;
+		}
     }
 }
 .growth-opportuniy-area{
@@ -256,6 +259,12 @@
 .comments-sub-list{
 	.feedback-ratings-area{
 		padding-top:1em;
+	}
+}
+.feedback-comments-area {
+	.okr-form-action {
+		width:100%;
+		justify-content: flex-end;
 	}
 }
 

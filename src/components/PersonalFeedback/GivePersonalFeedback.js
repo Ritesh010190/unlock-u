@@ -421,7 +421,7 @@ const GivePersonalFeedback = (props) => {
 				/>
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography variant='caption' color='error'>
-						{`${'giveForPleaseSelect'} ${label}.`}
+						{`${t('giveForPleaseSelect')} ${label}.`}
 					</Typography>
 				) : (
 					''
@@ -458,7 +458,7 @@ const GivePersonalFeedback = (props) => {
 					/>
 					{Boolean(formData) && formData.submit && !selectedValue ? (
 						<Typography variant='caption' color='error'>
-							{`${'giveForPleaseSelect'} ${label}.`}
+							{`${t('giveForPleaseSelect')} ${label}.`}
 						</Typography>
 					) : (
 						''
@@ -634,12 +634,12 @@ const GivePersonalFeedback = (props) => {
 								}
 							>
 								<Box
-									className='feedback-comments'
+									className='feedback-comments active'
 									style={{ cursor: 'pointer' }}
 									onClick={() => expandGivenFeedbackDetails(data)}
 								>
 									{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
-										<Box className='comments-zoom-out'>
+										<Box className='comments-zoom-in animate animate-fadeIn'>
 											<List className='comments-list'>
 												<ListItem alignItems='flex-start'>
 													<ListItemAvatar>
