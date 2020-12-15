@@ -7,6 +7,7 @@ import AssignContributor from '../MyGoal/AssignContributor';
 import { SearchIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
+import AlertDialog from '../Common/Dialog';
 
 const RequestPersonalFeedback = (props) => {
 	const {
@@ -40,6 +41,13 @@ const RequestPersonalFeedback = (props) => {
 	const [sortFeedback, setSortFeedback] = useState(true);
 	const [searchFeedback, setSearchFeedback] = useState('');
 	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		message: '',
+		module: '',
+		employeeId: '',
+		feedbackRequestId: '',
+	});
 
 	useEffect(() => {
 		fetchAskFeedback({
@@ -261,6 +269,20 @@ const RequestPersonalFeedback = (props) => {
 		}
 	};
 	/*=========== Search User end ==============*/
+
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		e.stopPropagation();
+
+		if (type === 1) {
+			if (modalProps.module === 'cancelRequest') {
+				cancelRequestPF(modalProps.feedbackRequestId);
+			} else if (modalProps.module === 'oneToOne') {
+				requestOneOnOnePF(modalProps.employeeId);
+			}
+		}
+		setModalProps({ open: false, message: '', module: '', employeeId: '', feedbackRequestId: '' });
+	};
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
@@ -365,7 +387,16 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
 									<Tooltip title='Request 1:1' arrow>
-										<Button onClick={() => requestOneOnOnePF(data.employeeId)}>
+										<Button
+											onClick={() =>
+												setModalProps({
+													open: true,
+													message: t('requestOnToOneMsg'),
+													module: 'oneToOne',
+													employeeId: data.employeeId,
+												})
+											}
+										>
 											<RequestOneOnOneIcon2 />
 										</Button>
 									</Tooltip>
@@ -376,7 +407,16 @@ const RequestPersonalFeedback = (props) => {
 									) : (
 										<Fragment>
 											<Tooltip title='Cancel Request' arrow>
-												<Button onClick={() => cancelRequestPF(data.feedbackRequestId)}>
+												<Button
+													onClick={() =>
+														setModalProps({
+															open: true,
+															message: t('cancelRequestAlertMsg'),
+															module: 'cancelRequest',
+															feedbackRequestId: data.feedbackRequestId,
+														})
+													}
+												>
 													<CancelRequest />
 												</Button>
 											</Tooltip>
@@ -394,6 +434,15 @@ const RequestPersonalFeedback = (props) => {
 						<Typography>No data found</Typography>
 					)}
 				</Fragment>
+			)}
+
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 		</Fragment>
 	);
