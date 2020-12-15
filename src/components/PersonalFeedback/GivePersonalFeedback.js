@@ -566,13 +566,13 @@ const GivePersonalFeedback = (props) => {
 							<Box className='feedback-comments-area'>
 								<Box className='feedback-comments'>
 									<Box className='comments-zoom-out'>
-										<Box display='flex' justifyContent='space-between'>
+										<Box className='comments-top' display='flex' justifyContent='space-between'>
 											<Typography variant='body2'>
 												Given To: {data.firstName} {data.lastName}
 											</Typography>
 											<Typography variant='body2'>{data.date}</Typography>
 										</Box>
-										<Typography>Remark: {data.sharedRemark}</Typography>
+										<Typography>{data.sharedRemark}</Typography>
 									</Box>
 								</Box>
 							</Box>
