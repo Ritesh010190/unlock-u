@@ -1,4 +1,6 @@
 import React, { Fragment, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
 import {
 	Button,
 	MenuList,
@@ -18,14 +20,18 @@ import {
 	RequestOneOnOneIcon,
 } from '../../config/svg/PersonalFeedbackSvg';
 import '../../styles/personalFeedback.scss';
-// import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem } from '../../services/StorageService';
 import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
+import AlertDialog from '../Common/Dialog';
 
 const PersonalFeedbackMenu = (props) => {
 	const { loggedInUser } = props;
+	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
 	const transitionFrom = loggedInUser ? 'right' : 'left';
-	//const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
+	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const [anchorEl, setAnchorEl] = useState(null);
+	const [modalOpen, setModalOpen] = useState(false);
 	const open = Boolean(anchorEl);
 	const [drawer, setDrawer] = useState({
 		viewPersonalFeedback: false,
@@ -75,6 +81,7 @@ const PersonalFeedbackMenu = (props) => {
 					givePersonalFeedback: false,
 					requestOneOnOne: true,
 				});
+				Boolean(currentUser) && currentUser.employeeId && setModalOpen(true);
 				break;
 			default:
 				setDrawer({
@@ -85,6 +92,43 @@ const PersonalFeedbackMenu = (props) => {
 				});
 				break;
 		}
+	};
+	/** request 1:1 api calling */
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		e.stopPropagation();
+		const { userDetail } = props;
+		if (type === 1) {
+			const data = {
+				requestType: 4,
+				requestedTo: [Boolean(currentUser) && currentUser.employeeId],
+				requestedFrom: userDetail.employeeId,
+				onetoOneRemark: t('thankyouFeedback'),
+			};
+			setModalOpen(false);
+			props
+				.requestOneToOneFeedback(data)
+				.then((response) => {
+					if (response.status === 200) {
+						enqueueSnackbar(t('requestRaisedSuccessfully'), {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					} else {
+						enqueueSnackbar(t('errorRaisingRequest'), {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				})
+				.catch((error) => {
+					enqueueSnackbar(t('errorRaisingRequest'), {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				});
+		}
+		setModalOpen(false);
 	};
 
 	return (
@@ -170,15 +214,25 @@ const PersonalFeedbackMenu = (props) => {
 					openDrawer={openDrawer}
 					setDrawer={setDrawer}
 					open={drawer.givePersonalFeedback}
+					currentUser={currentUser}
 				/>
 			)}
-			{drawer.requestOneOnOne && (
+			{drawer.requestOneOnOne && !Boolean(currentUser) && (
 				<PersonalFeedbackDrawer
 					{...props}
 					type={'requestOneOnOne'}
 					openDrawer={openDrawer}
 					setDrawer={setDrawer}
 					open={drawer.requestOneOnOne}
+					currentUser={currentUser}
+				/>
+			)}
+			{Boolean(currentUser) && currentUser.employeeId && drawer.requestOneOnOne && modalOpen && (
+				<AlertDialog
+					module='oneToOne'
+					message={t('requestOnToOneMsg')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
 				/>
 			)}
 		</Fragment>
