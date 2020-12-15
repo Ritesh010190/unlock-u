@@ -281,6 +281,9 @@ const GivePersonalFeedback = (props) => {
 					}
 					if (Boolean(givingPFData) && givingPFData.data && givingPFData.data.status === 200) {
 						setGivePFList(givingPFData.data.entityList);
+						setTimeout(() => {
+							setMaxFeedbackRequestId(0);
+						}, 5000);
 					} else {
 						setGivePFList([]);
 					}
