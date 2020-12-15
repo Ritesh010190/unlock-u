@@ -91,7 +91,7 @@ const PersonalFeedbackDrawer = (props) => {
 						{type === 'requestOneOnOne' && <Typography variant='h4'>{t('1to1FeedbackPF')}</Typography>}
 
 						<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-							<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
+							{loggedInUser && <MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>}
 							<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
 							<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
 							<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
