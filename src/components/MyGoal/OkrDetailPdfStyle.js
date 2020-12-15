@@ -443,7 +443,7 @@ export const styles = StyleSheet.create({
 	},
 	okr_contributors_summary_wrap: {
 		display: 'flex',
-		justifyContent: 'space-between',
+		justifyContent: 'flex-start',
 		flexDirection: 'row',
 		alignItems: 'flex-start',
 		flexWrap: 'wrap',
@@ -455,8 +455,8 @@ export const styles = StyleSheet.create({
 		justifyContent: 'flex-start',
 		//marginRight: 5,
 		marginBottom: 20,
-		width: 150,
-		flexBasis: 150,
+		width: 160,
+		flexBasis: 160,
 	},
 	contributors_summary_image: { width: 50, height: 50, borderRadius: 50 },
 	contributors_summary_text: {
@@ -472,6 +472,7 @@ export const styles = StyleSheet.create({
 		alignItems: 'flex-start',
 		flexDirection: 'row',
 		justifyContent: 'flex-start',
-		flexBasis: 100,
+		width: 110,
+		flexBasis: 110,
 	},
 });
