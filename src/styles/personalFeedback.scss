@@ -192,13 +192,16 @@
                 }
                 
             }
-        }
+		}
+		.MuiTypography-caption{
+			display:block;
+		}
     }
 }
 .growth-opportuniy-area{
 	padding:0.75em 1.5em;
 	.growth-ratings{
-		margin-bottom: 1em;
+		margin-bottom: 2.25em;
 		.growth-ratings-label{
 			width:45%;
 		}
@@ -206,7 +209,8 @@
 			width: 55%;
 			.MuiSlider-root{
 				height: 6px;
-				padding: 7px 0;
+				padding: 8px 0;
+				margin-bottom:0;
 				.MuiSlider-rail{
 					height:6px;
 					opacity:1;
@@ -256,6 +260,12 @@
 .comments-sub-list{
 	.feedback-ratings-area{
 		padding-top:1em;
+	}
+}
+.feedback-comments-area {
+	.okr-form-action {
+		width:100%;
+		justify-content: flex-end;
 	}
 }
 

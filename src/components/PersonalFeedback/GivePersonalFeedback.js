@@ -421,7 +421,7 @@ const GivePersonalFeedback = (props) => {
 				/>
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography variant='caption' color='error'>
-						{`${'giveForPleaseSelect'} ${label}.`}
+						{`${t('giveForPleaseSelect')} ${label}.`}
 					</Typography>
 				) : (
 					''
@@ -458,7 +458,7 @@ const GivePersonalFeedback = (props) => {
 					/>
 					{Boolean(formData) && formData.submit && !selectedValue ? (
 						<Typography variant='caption' color='error'>
-							{`${'giveForPleaseSelect'} ${label}.`}
+							{`${t('giveForPleaseSelect')} ${label}.`}
 						</Typography>
 					) : (
 						''
@@ -634,12 +634,12 @@ const GivePersonalFeedback = (props) => {
 								}
 							>
 								<Box
-									className='feedback-comments'
+									className='feedback-comments active'
 									style={{ cursor: 'pointer' }}
 									onClick={() => expandGivenFeedbackDetails(data)}
 								>
 									{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
-										<Box className='comments-zoom-out'>
+										<Box className='comments-zoom-in animate animate-fadeIn'>
 											<List className='comments-list'>
 												<ListItem alignItems='flex-start'>
 													<ListItemAvatar>
@@ -719,6 +719,49 @@ const GivePersonalFeedback = (props) => {
 															</Button>
 														</Box>
 													</ListItem>
+													<form className='okr-form-fields' noValidate autoComplete='off'>
+														<ListItem alignItems='flex-start'>
+															<ListItemAvatar>
+																{userDetail.imagePath ? (
+																	<Avatar src={userDetail.imagePath} />
+																) : (
+																	<Avatar>{getUserName(userDetail)}</Avatar>
+																)}
+															</ListItemAvatar>
+															<ListItemText
+																primary={`${userDetail.firstName} ${userDetail.lastName}`}
+																secondary={
+																	<Fragment>
+																		<FormControl
+																			className='feedback-message'
+																			variant='outlined'
+																			style={{ width: '100%' }}
+																		>
+																			<TextField
+																				placeholder={t('typeMessageHere')}
+																				inputProps={{ 'aria-label': 'feedback comments' }}
+																				onChange={setMessageValue}
+																				error={formData.submit && formData.message.trim() === ''}
+																				helperText={
+																					formData.submit && formData.message.trim() === ''
+																						? t('enterValidMessage')
+																						: ''
+																				}
+																			/>
+																		</FormControl>
+																	</Fragment>
+																}
+															/>
+														</ListItem>
+														<div className='okr-form-action'>
+															<Button className='submitBtn btn1' type='submit' color='primary'>
+																{t('send')}
+															</Button>
+															<Button className='cancel-btn btn2' color='primary'>
+																{t('cancel')}
+															</Button>
+														</div>
+													</form>
 												</List>
 											</List>
 										</Box>
