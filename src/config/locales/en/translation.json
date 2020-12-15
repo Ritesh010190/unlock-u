@@ -423,6 +423,12 @@
 	"givingForTeamEthics": "Team Ethics",
 	"givingForLeadership": "Leadership",
 	"givingForOwnership": "Ownership",
+	"giveForSearch": "Search…",
+	"giveForNewest": "Newest",
+	"giveForOldest": "Oldest",
+	"giveForRatedOn": "Rated On",
+	"giveForGivenTo": "Given To",
+	"giveForPleaseSelect": "Please select",
 	"askingForLabelPF": "Who are you requesting feedback from?",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
 	"askingForMsgPF": "I would really appreciate your feedback on how I can improve myself in future. Please take some time out from your schedule to share your thoughts for me. Thank you very much!",
@@ -436,5 +442,6 @@
 	"requestAgainForFail": "Request again failed.",
 	"requestCancelForSuccess": "Request cancelled successfully.",
 	"requestCancelForFail": "Request cancelled failed.",
-	"requestOneOnOneForDefaultMessage": "I would really appreciate if you could take sometime for a one on one with me"
+	"requestOneOnOneForDefaultMessage": "I would really appreciate if you could take sometime for a one on one with me",
+	"cancelRequestAlertMsg": "Are you sure you want to cancel request for personal feedback?"
 }

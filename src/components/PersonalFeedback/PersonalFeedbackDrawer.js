@@ -15,6 +15,7 @@ const PersonalFeedbackDrawer = (props) => {
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
 	const [loader, setLoader] = useState(false);
+	const [tabValue, setTabValue] = useState(0);
 
 	/** Change form on dropdown change */
 	const handleLinkChange = (event) => {
@@ -43,7 +44,6 @@ const PersonalFeedbackDrawer = (props) => {
 		openDrawer(e, 'none');
 	};
 
-	const [tabValue, setTabValue] = useState(0);
 	return (
 		<Fragment>
 			<Drawer
@@ -59,19 +59,22 @@ const PersonalFeedbackDrawer = (props) => {
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
 						{type === 'viewPersonalFeedback' && <Typography variant='h4'>{t('viewFeedbackPF')}</Typography>}
-						{type === 'givePersonalFeedback' && (
-							<Tabs
-								value={tabValue}
-								onChange={(e, value) => setTabValue(value)}
-								TabIndicatorProps={{ style: { background: '#39A3FA' } }}
-								textColor='primary'
-								className='drawer-tabs'
-								centered
-							>
-								<Tab key={'givePersonalFeedback'} label={t('givePF')} />
-								<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
-							</Tabs>
-						)}
+						{type === 'givePersonalFeedback' &&
+							(loggedInUser ? (
+								<Tabs
+									value={tabValue}
+									onChange={(e, value) => setTabValue(value)}
+									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									textColor='primary'
+									className='drawer-tabs'
+									centered
+								>
+									<Tab key={'givePersonalFeedback'} label={t('givePF')} />
+									<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
+								</Tabs>
+							) : (
+								<Typography variant='h4'>{t('givePF')}</Typography>
+							))}
 						{type === 'askPersonalFeedback' &&
 							(loggedInUser ? (
 								<Tabs
@@ -90,18 +93,28 @@ const PersonalFeedbackDrawer = (props) => {
 							))}
 						{type === 'requestOneOnOne' && <Typography variant='h4'>{t('1to1FeedbackPF')}</Typography>}
 
-						<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
-							{loggedInUser && <MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>}
-							<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
-							<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
-							<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
-						</Select>
+						{loggedInUser && (
+							<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
+								<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
+								<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
+								<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
+								<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
+							</Select>
+						)}
 					</div>
 					{loader && <LinearLoader data={true} />}
 					<div className='okr-drawer-content' id='custom-scroll'>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
-								{type === 'viewPersonalFeedback' && <ViewPersonalFeedback {...props} setLoader={setLoader} />}
+								{type === 'viewPersonalFeedback' && (
+									<ViewPersonalFeedback
+										{...props}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
+								)}
 								{type === 'askPersonalFeedback' && (
 									<RequestPersonalFeedback
 										{...props}

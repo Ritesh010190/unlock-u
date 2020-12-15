@@ -133,7 +133,6 @@ const PersonalFeedbackMenu = (props) => {
 
 	return (
 		<Fragment>
-			{/* {currentUser && userDetail.employeeId !== currentUser.employeeId && ( */}
 			<Fragment>
 				<Button onClick={handlePopoverOpen} className='personal-feedback-btn'>
 					<PersonalFeedbackIcon />
@@ -187,7 +186,6 @@ const PersonalFeedbackMenu = (props) => {
 					)}
 				</Popper>
 			</Fragment>
-			{/* )} */}
 
 			{drawer.viewPersonalFeedback && (
 				<PersonalFeedbackDrawer

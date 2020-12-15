@@ -12,15 +12,9 @@ const RequestOneOnOne = (props) => {
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		requestOneToOnePersonalFeedback,
-		handlePersonalFeedbackClose,
 		setLoader,
 	} = props;
 	const { t } = useTranslation();
-	const { enqueueSnackbar } = useSnackbar();
-	const [formData, setFormData] = useState({
-		message: t('requestOneOnOneForDefaultMessage'),
-		submit: false,
-	});
 	const { currentYear } = getQuarterStartEnd();
 	const selectedYear = getLocalStorageItem('year') || currentYear;
 	const cycleId = getLocalStorageItem('cycleId') || 0;
@@ -42,9 +36,12 @@ const RequestOneOnOne = (props) => {
 		myGoalsDetails: [],
 		selectedUser: [],
 	};
+	const { enqueueSnackbar } = useSnackbar();
+	const [formData, setFormData] = useState({
+		message: t('requestOneOnOneForDefaultMessage'),
+		submit: false,
+	});
 	const [goal, setGoal] = useState(staticData);
-	// const [isUpdate, setIsUpdate] = useState(false);
-	// const [checkContributorRemove, setCheckContributorRemove] = useState(false);
 
 	const setMessageValue = (event) => {
 		setFormDataUpdated(true);
@@ -78,7 +75,11 @@ const RequestOneOnOne = (props) => {
 				requestOneToOnePersonalFeedback(requestData)
 					.then((response) => {
 						if (response && response.data && response.data.status === 200) {
-							handlePersonalFeedbackClose(event);
+							setGoal(staticData);
+							setFormData({
+								message: t('requestOneOnOneForDefaultMessage'),
+								submit: false,
+							});
 							enqueueSnackbar(`${t('requestOneOnOneForSuccess')}`, {
 								variant: 'success',
 								autoHideDuration: 5000,
@@ -110,7 +111,6 @@ const RequestOneOnOne = (props) => {
 			}
 		}, 2000);
 	}, []);
-
 	const onSelectedUser = async (selected) => {
 		const isExist = goal.selectedUser && goal.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
 		if (selected.length > 0 && !isExist) {
