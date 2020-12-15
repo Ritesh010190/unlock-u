@@ -96,7 +96,7 @@ const ViewPersonalFeedback = (props) => {
 						</Box>
 					))
 				) : (
-					<Typography></Typography>
+					<Typography>No data Found</Typography>
 				)}
 			</Box>
 		</Fragment>
