@@ -8,7 +8,9 @@ import OKR_FontLight from '../../fonts/Roboto-Light.ttf';
 import OKR_FontBold from '../../fonts/Roboto-Bold.ttf';
 import OKR_FontMedium from '../../fonts/Roboto-Medium.ttf';
 import { styles } from './OkrDetailPdfStyle';
-
+Font.registerHyphenationCallback((word) => {
+	return [word];
+});
 Font.register({
 	family: 'Roboto',
 	format: 'truetype',
