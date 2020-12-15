@@ -12,7 +12,7 @@ export default function OkrProgress(props) {
 	if (props.type === 'kr' && !id) {
 		goalKey = props.goalKeyId;
 	}
-	const handleSliderChange = (event, newValue, okr, id) => {
+	const handleSliderChange = async (event, newValue, okr, id) => {
 		updateObjectiveSlider(okr, id, newValue, okrProgress);
 
 		if (listOkrStatusResult) {
@@ -31,7 +31,7 @@ export default function OkrProgress(props) {
 					goalKeyScore: Math.round(goalKeyDetail.score),
 					goalKeyProgress: goalKeyProgress.id,
 				};
-				props.updateKrProgress(data);
+				await props.updateKrProgress(data);
 			}
 		}
 	};
@@ -50,8 +50,8 @@ export default function OkrProgress(props) {
 						disabled
 						style={{ color }}
 					/>
-					{ okr.goalProgressTime && (
-						<Typography variant="body2">Updated: {getTime(okr.goalProgressTime)}</Typography>
+					{okr.goalProgressTime && !props.isAlignment && (
+						<Typography variant='body2'>Updated: {getTime(okr.goalProgressTime)}</Typography>
 					)}
 				</Fragment>
 			) : (
@@ -68,8 +68,8 @@ export default function OkrProgress(props) {
 						style={{ color }}
 						disabled={currentUser || Boolean(isScoreLocked) ? true : false}
 					/>
-					{ okrKeyDetail && okrKeyDetail.keyProgressTime && (
-						<Typography variant="body2">Updated: {getTime(okrKeyDetail.keyProgressTime)}</Typography>
+					{okrKeyDetail && okrKeyDetail.keyProgressTime && (
+						<Typography variant='body2'>Updated: {getTime(okrKeyDetail.keyProgressTime)}</Typography>
 					)}
 				</Fragment>
 			)}

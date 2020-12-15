@@ -1,181 +1,32 @@
 import React, { Fragment } from 'react';
-import { Page, Text, View, Image, Document, StyleSheet } from '@react-pdf/renderer';
+import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import OKR_LOGO from '../../images/Unlock-OKR-Logo.png';
-import { getQuarterStartEnd, createUUID } from '../../config/utils';
+import OKR_Profile_Pic from '../../images/pdf-user.png';
+import { getQuarterStartEnd, createUUID, getOkrProgressDetails, getMonthDate } from '../../config/utils';
+import OKR_FontReg from '../../fonts/Roboto-Regular.ttf';
+import OKR_FontLight from '../../fonts/Roboto-Light.ttf';
+import OKR_FontBold from '../../fonts/Roboto-Bold.ttf';
+import OKR_FontMedium from '../../fonts/Roboto-Medium.ttf';
+import { styles } from './OkrDetailPdfStyle';
 
-const styles = StyleSheet.create({
-	page: {
-		backgroundColor: '#F4F4F4',
-		paddingTop: 30,
-		paddingBottom: 60,
-		paddingHorizontal: 0,
-	},
-	text1: {
-		fontSize: 12,
-	},
-	text2: {
-		fontWeight: 'semibold',
-		fontSize: 14,
-	},
-	text3: {
-		fontWeight: 'semiBold',
-		fontSize: 13,
-	},
-	flex_content: {
-		display: 'flex',
-		justifyContent: 'space-between',
-		flexDirection: 'row',
-		alignItems: 'center',
-	},
-	header: {
-		backgroundColor: '#F4F4F4',
-		paddingTop: 0,
-		paddingBottom: 10,
-		paddingLeft: 16,
-		paddingRight: 16,
-	},
-	header_top: {
-		display: 'flex',
-		justifyContent: 'space-between',
-		flexDirection: 'row',
-		alignItems: 'center',
-		paddingBottom: 16,
-	},
-	okr_logo: {
-		width: 122,
-		height: 32,
-	},
-	okr_period: {
-		display: 'flex',
-		justifyContent: 'flex-end',
-		fontSize: 14,
-		fontWeight: 'bold',
-	},
-	header_bottom: {
-		paddingBottom: 20,
-		display: 'flex',
-		flexDirection: 'row',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-	},
-	profile_details: {
-		display: 'flex',
-		flexDirection: 'row',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-	},
-	user_image: {
-		width: 80,
-		height: 80,
-		borderRadius: 80,
-		marginRight: 10,
-	},
-	user_name: {
-		fontWeight: 'bold',
-		fontSize: 18,
-		color: '#292929',
-		paddingBottom: 5,
-	},
-	okr_avg_score: {
-		width: 90,
-		height: 90,
-		backgroundColor: '#ffffff',
-		borderRadius: 5,
-		display: 'flex',
-		alignItems: 'center',
-		justifyContent: 'center',
-	},
-	avg_score: {
-		fontWeight: 'bold',
-		fontSize: 28,
-		color: '#6A00FF',
-	},
-	sub_header: {
-		padding: 16,
-		backgroundColor: '#FFFFFF',
-		display: 'flex',
-		flexDirection: 'row',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-	},
-	pdf_content: {
-		padding: 16,
-	},
-	okr_details: {
-		paddingBottom: 10,
-	},
-	okr_details_head: {
-		paddingBottom: 10,
-		display: 'flex',
-		flexDirection: 'row',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-	},
-	okr_details_list: {
-		backgroundColor: '#FFFFFF',
-		borderWidth: 1,
-		borderStyle: 'solid',
-		borderColor: '#DADADA',
-		borderRadius: 5,
-		marginBottom: 10,
-	},
-	list_top: {
-		padding: 10,
-		display: 'flex',
-		flexDirection: 'row',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-		borderBottom: 1,
-		borderStyle: 'solid',
-		borderColor: '#DADADA',
-		backgroundColor: '#e2e2f5',
-	},
-	button: {
-		backgroundColor: '#6a00ff',
-		color: '#ffffff',
-		paddingLeft: 12,
-		paddingRight: 12,
-		paddingBottom: 5,
-		paddingTop: 5,
-		borderRadius: 5,
-		fontSize: 12,
-	},
-	list_bottom: {
-		padding: 12,
-	},
-	list_content: {
-		paddingTop: 5,
-		paddingBottom: 5,
-		display: 'flex',
-		flexDirection: 'row',
-		justifyContent: 'space-between',
-		alignItems: 'center',
-	},
-	obj_title: {
-		maxWidth: '80%',
-		fontWeight: 'semiBold',
-		fontSize: 13,
-	},
-	key_title: {
-		maxWidth: '80%',
-		fontSize: 12,
-	},
-	obj_score: {
-		width: 60,
-		fontSize: 12,
-		fontWeight: 'semibold',
-		display: 'flex',
-		justifyContent: 'flex-end',
-		textAlign: 'right',
-	},
-	key_score: {
-		width: 60,
-		fontSize: 12,
-		display: 'flex',
-		justifyContent: 'flex-end',
-		textAlign: 'right',
-	},
+Font.register({
+	family: 'Roboto',
+	format: 'truetype',
+	fonts: [
+		{ src: OKR_FontReg }, // font-style: normal, font-weight: normal
+		{ src: OKR_FontLight, fontWeight: 300 },
+		{ src: OKR_FontBold, fontWeight: 700 },
+		{ src: OKR_FontMedium, fontWeight: 500 },
+	],
 });
+
+const getSource = (imagePath, type) =>
+	type === 1
+		? {
+				uri: imagePath,
+				method: 'GET',
+		  }
+		: imagePath;
 
 export function OkrDetailPdf(props) {
 	const userData = props.data;
@@ -186,66 +37,78 @@ export function OkrDetailPdf(props) {
 			{userData && (
 				<Document>
 					<Page size='A4' style={styles.page} wrap>
-						<View style={styles.header}>
-							<View style={styles.header_top}>
-								<Image style={styles.okr_logo} source={OKR_LOGO} />
+						<View style={styles.page_wrap}>
+							<View fixed style={styles.header_top}>
+								<Image style={styles.okr_logo} source={getSource(OKR_LOGO, 0)} />
 								<Text style={styles.okr_period}>
-									OKR {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
+									{userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' - ' + currentYear}
 								</Text>
 							</View>
-							<View style={styles.header_bottom}>
-								<View style={styles.profile_details}>
-									{/* {userData.imagePath && userData.imagePath !== null && userData.imagePath.trim() !== '' ?
-                                        <Image
-                                            style={styles.user_image}
-                                            source={`data:image/png;base64, ${userData.imagePath.trim()}`}
-                                        />
-                                        :
-                                        <Image
-                                            style={styles.user_image}
-                                            source={USER_IMAGE}
-                                        />
-                                    } */}
-									<View style={styles.profile_info}>
-										<Text style={styles.user_name}>{userData.name}</Text>
-										<Text style={styles.text1}>Empl ID: {userData.employeeCode}</Text>
-										<Text style={styles.text1}>{userData.organizationName}</Text>
-										<Text style={styles.text1}>{userData.emailId}</Text>
+							<View style={styles.header}>
+								<View style={styles.header_bottom}>
+									<View style={styles.profile_details}>
+										{Boolean(userData.imagePath) && userData.imagePath.trim() !== '' ? (
+											<Image style={styles.user_image} source={getSource(userData.imagePath, 1)} />
+										) : (
+											<Image style={styles.user_image} source={getSource(OKR_Profile_Pic, 0)} />
+										)}
+
+										<View style={styles.profile_info}>
+											<Text style={styles.user_name}>{userData.name}</Text>
+											<View style={styles.users_info}>
+												{Boolean(userData.designation) && <Text style={styles.text1}>{userData.designation}</Text>}
+												{Boolean(userData.department) && <Text style={styles.text_middle}>{userData.department}</Text>}
+												{Boolean(userData.team) && <Text style={styles.text_last}>{userData.team}</Text>}
+											</View>
+											<View style={styles.view_profiles_okrs}>
+												<Text style={styles.textokr}>{userData.averageScore}% Score</Text>
+												<Text style={styles.textokr}>{userData.okrCount} Goals</Text>
+												<Text style={styles.textokr}>{userData.keyCount} Key Results</Text>
+											</View>
+											<View style={styles.view_profile_progress}>
+												<View style={styles.view_progress_list}>
+													<Text style={styles.textNotStartedCount}>{userData.notStarted}</Text>
+													<Text style={styles.textProgress}>Not Started</Text>
+												</View>
+												<View style={styles.view_progress_list}>
+													<Text style={styles.textRiskCount}>{userData.atRisk}</Text>
+													<Text style={styles.textProgress}>At Risk</Text>
+												</View>
+												<View style={styles.view_progress_list}>
+													<Text style={styles.textLaggingCount}>{userData.lagging}</Text>
+													<Text style={styles.textProgress}>Lagging</Text>
+												</View>
+												<View style={styles.view_progress_list}>
+													<Text style={styles.textTrackCount}>{userData.onTrack}</Text>
+													<Text style={styles.textProgress}>On Track</Text>
+												</View>
+											</View>
+										</View>
 									</View>
 								</View>
-								<View style={styles.okr_avg_score}>
-									<Text style={styles.avg_score}>{userData.averageScore}%</Text>
-									{/* <Text style={styles.text1}>Out of 10</Text> */}
+							</View>
+							<View style={styles.sub_header}>
+								<Text style={styles.sub_header_text2}>Goals & Key Results</Text>
+							</View>
+
+							<View style={styles.pdf_content}>
+								<View style={styles.okr_details}>
+									<OkrObjective data={userData.pdfOkrResponses} />
+								</View>
+								<View style={styles.sub_header}>
+									<Text style={styles.sub_header_text2}>Contributors</Text>
+								</View>
+								<View style={styles.okr_contributors_summary}>
+									<OkrContributor data={userData.pdfUniqueContributorsResponses} />
 								</View>
 							</View>
 						</View>
-						<View style={styles.sub_header}>
-							<Text style={styles.text2}>Objectives & Key Results</Text>
-						</View>
 
-						<View style={styles.pdf_content}>
-							<View style={styles.okr_details}>
-								<View style={styles.okr_details_head}>
-									<Text style={styles.text2}>
-										Organizational OKRs{' '}
-										{userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
-									</Text>
-									<Text style={styles.button}>Score {userData.averageOrganisationalScore}%</Text>
-								</View>
-
-								<OkrObjective data={userData.organisationalMyGoals} />
-							</View>
-							<View style={styles.okr_details}>
-								<View style={styles.okr_details_head}>
-									<Text style={styles.text2}>
-										Private OKRs {userData.myGoalsPeriod ? userData.myGoalsPeriod : 'Q' + quarter + ' ' + currentYear}
-									</Text>
-									<Text style={styles.button}>Score {userData.averagePrivateScore}%</Text>
-								</View>
-
-								<OkrObjective data={userData.privateMyGoals} />
-							</View>
-						</View>
+						<Text
+							style={styles.pageNumber}
+							render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+							fixed
+						/>
 					</Page>
 				</Document>
 			)}
@@ -257,14 +120,23 @@ export function OkrObjective(props) {
 	return (
 		<View>
 			{props.data &&
-				props.data.map((a, idx) => {
+				props.data.map((a) => {
+					const { okrProgress } = getOkrProgressDetails({ value: a.score, dueDate: a.endDate });
+					let okrColor = { backgroundColor: '#d7dfea', color: '#626262' };
+					if (okrProgress === 'atRisk') {
+						okrColor = { backgroundColor: '#ffdddd', color: '#FA0000' };
+					} else if (okrProgress === 'lagging') {
+						okrColor = { backgroundColor: '#ffe4cc', color: '#D95105' };
+					} else if (okrProgress === 'onTrack') {
+						okrColor = { backgroundColor: '#d4f4ee', color: '#23A57A' };
+					}
 					return (
 						<View style={styles.okr_details_list} key={createUUID()}>
-							<View style={styles.list_top}>
-								<Text style={styles.obj_title}>{a.okrObjective}</Text>
-								<Text style={styles.obj_score}>{a.objAvgScore}%</Text>
+							<View wrap={false} style={styles.list_top}>
+								<Text style={styles.obj_title}>{a.objectiveName}</Text>
+								<Text style={[styles.obj_score, okrColor]}>{a.score}%</Text>
 							</View>
-							<OkrKeyResult data={a.scoreKeys} />
+							<OkrKeyResult data={a.pdfGoalKeyResponses} />
 						</View>
 					);
 				})}
@@ -275,11 +147,68 @@ export function OkrKeyResult(props) {
 	return (
 		<View style={styles.list_bottom}>
 			{props.data &&
-				props.data.map((a) => {
+				props.data.map((kr) => {
+					const { okrProgress } = getOkrProgressDetails({ value: kr.score, dueDate: kr.dueDate });
+					let okrColor = { backgroundColor: '#d7dfea', color: '#626262' };
+					if (okrProgress === 'atRisk') {
+						okrColor = { backgroundColor: '#ffdddd', color: '#FA0000' };
+					} else if (okrProgress === 'lagging') {
+						okrColor = { backgroundColor: '#ffe4cc', color: '#D95105' };
+					} else if (okrProgress === 'onTrack') {
+						okrColor = { backgroundColor: '#d4f4ee', color: '#23A57A' };
+					}
 					return (
-						<View style={styles.list_content} key={createUUID()}>
-							<Text style={styles.key_title}>{a.keyDesc}</Text>
-							<Text style={styles.key_score}>{a.score}%</Text>
+						<View style={styles.list_key_result} key={createUUID()}>
+							<Text wrap={false} style={styles.dots}></Text>
+							<View style={styles.key_result_left}>
+								<View style={styles.list_content} key={createUUID()}>
+									<Text style={styles.key_title}>{kr.keyDescription}</Text>
+									<Text style={styles.key_due_date}>Due Date: {getMonthDate(kr.dueDate)}</Text>
+								</View>
+								<View style={styles.con_list}>
+									{kr.contributors &&
+										kr.contributors.map((con) => {
+											return (
+												<View style={styles.list_tile} key={createUUID()}>
+													{Boolean(con.imagePath) && con.imagePath.trim() !== '' ? (
+														<Image style={styles.con_image} source={getSource(con.imagePath, 1)} />
+													) : (
+														<Image style={styles.con_image} source={getSource(OKR_Profile_Pic, 0)} />
+													)}
+													<Text style={styles.con_text}>
+														{con.firstName} {con.lastName}
+													</Text>
+												</View>
+											);
+										})}
+								</View>
+							</View>
+							<View wrap={false} style={styles.key_result_right}>
+								<Text style={[styles.key_score, okrColor]}>{kr.score}%</Text>
+							</View>
+						</View>
+					);
+				})}
+		</View>
+	);
+}
+
+export function OkrContributor(props) {
+	return (
+		<View style={styles.okr_contributors_summary_wrap}>
+			{props.data &&
+				props.data.map((a, idx) => {
+					return (
+						<View wrap={false} style={styles.contributors_summary_tile} key={createUUID()}>
+							{Boolean(a.imagePath) && a.imagePath.trim() !== '' ? (
+								<Image style={styles.contributors_summary_image} source={getSource(a.imagePath, 1)} />
+							) : (
+								<Image style={styles.contributors_summary_image} source={getSource(OKR_Profile_Pic, 0)} />
+							)}
+
+							<Text style={styles.contributors_summary_text}>
+								{a.firstName} {a.lastName}
+							</Text>
 						</View>
 					);
 				})}

@@ -231,7 +231,7 @@ export const toAlignGoalTree = (flat, state) => {
 			node['_collapsed'] = true;
 		}
 		//}
-		if (node.importedId === 0) return result.push(node);
+		if (node.importedId === 0 || node.importedId === null) return result.push(node);
 
 		// Insert node as child of parent in flat array
 		const parentIndex = flat.findIndex((el) => el.goalObjectiveId === node.importedId);
@@ -384,4 +384,13 @@ export const getParameterByName = (name, url) => {
 	if (!results) return null;
 	if (!results[2]) return '';
 	return decodeURIComponent(results[2].replace(/\+/g, ' '));
+};
+
+export const getAPIErrorResponseMessages = (response, defaultMessage) => {
+	const keys = Boolean(response) && Object.keys(response);
+	let messages = Boolean(keys) ? keys.length && keys.map((item) => response[item]) : '';
+	if (!Boolean(messages)) {
+		messages = defaultMessage;
+	}
+	return messages;
 };

@@ -17,7 +17,7 @@ import {
 	removeLocalStorageItem,
 	clearLocalStorage,
 } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, USER_VIEW } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -27,6 +27,7 @@ import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
+// import Organizations from '../components/Admin/Organizations';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -60,13 +61,26 @@ export default function AppRoutes(props) {
 			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
 			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
 			const notificationsBy = Boolean(urlItem[3]) ? urlItem[3] : 0;
-			setLocalStorageItem(
-				'redirectUrl',
-				JSON.stringify({
-					url: `Feedback/${type}/${id}`,
-					notificationsBy: notificationsBy,
-				})
-			);
+			if (type && type === '3') {
+				const employeeId = Boolean(urlItem[4]) ? urlItem[4] : 0;
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: USER_VIEW,
+						objectiveId: id,
+						goalType: notificationsBy,
+						employeeId: employeeId,
+					})
+				);
+			} else {
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: `Feedback/${type}/${id}`,
+						notificationsBy: notificationsBy,
+					})
+				);
+			}
 			setLocalStorageItem('empId', empId);
 		} else if (urlType === 'contributor') {
 			const goalId = Boolean(urlItem[1]) ? urlItem[1] : 0;
@@ -74,6 +88,26 @@ export default function AppRoutes(props) {
 				'redirectUrl',
 				JSON.stringify({
 					url: `Contributors/${goalId}`,
+				})
+			);
+			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'organization') {
+			const parentId = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			const orgId = Boolean(urlItem[2]) ? urlItem[2] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `Organization/${parentId}/${orgId}`,
+				})
+			);
+		} else if (urlType === 'comments') {
+			const type = Boolean(urlItem[1]) ? urlItem[1] : 0;
+			const id = Boolean(urlItem[2]) ? urlItem[2] : 0;
+			const feedbackDetailId = Boolean(urlItem[3]) ? urlItem[3] : 0;
+			setLocalStorageItem(
+				'redirectUrl',
+				JSON.stringify({
+					url: `Comments/${type}/${id}/${feedbackDetailId}`,
 				})
 			);
 			setLocalStorageItem('empId', empId);
@@ -100,7 +134,17 @@ export default function AppRoutes(props) {
 			let redirectUrl = getParameterByName('redirectUrl', windowUrl);
 			const empId = getParameterByName('empId', windowUrl);
 
+			const urlItem = redirectUrl.split('/');
+			const urlType = Boolean(urlItem[0]) ? toLower(urlItem[0]) : '';
 			if (
+				urlType === 'organization' &&
+				Boolean(userDetail) &&
+				userDetail.loggedInAs &&
+				userDetail.loggedInAs === 'Admin'
+			) {
+				//=== in case of admin redirection to organization
+				setRedirectDetails(redirectUrl, empId);
+			} else if (
 				Boolean(redirectUrl) &&
 				Boolean(empId) &&
 				Boolean(userDetail) &&
@@ -187,6 +231,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/goal-map' exact component={AlignmentMap} />
+				<PrivateRoute path='/goal-map-poc' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
 				<PrivateRoute path='/organization' exact component={Organization} />
 				<PrivateRoute path='/roles' exact component={Roles} />

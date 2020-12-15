@@ -73,7 +73,6 @@
 		}
 	}
 	.my-goal-content-area {
-		min-height: calc(100vh - 250px);
 		ul {
 			padding: 0;
 			@include flex;
@@ -193,6 +192,27 @@
 								height: 0.75em;
 								@include border-radius(1em);
 								background: $color1Light2;
+							}
+						}
+					}
+					&.newly-highlighted {
+						li {
+							&.okr-col1 {
+								&::before {
+									background: $color1;
+									animation: 3s linear 1s infinite normal none running ripple;
+								}
+								&::after {
+									content: '';
+									position: absolute;
+									left: 4.675em;
+									top: 0.65em;
+									width: 0.75em;
+									height: 0.75em;
+									@include border-radius(1em);
+									background: $color1;
+									animation: 3s linear 2s infinite normal none running ripple;
+								}
 							}
 						}
 					}
@@ -748,5 +768,16 @@
 				}
 			}
 		}
+	}
+}
+
+.global-header-info {
+	display: flex;
+    padding: 0 3%;
+    align-items: center;
+	.alignment-top-text {
+		padding-right: 5em;
+		margin: 0 auto;
+		width: 100%;
 	}
 }

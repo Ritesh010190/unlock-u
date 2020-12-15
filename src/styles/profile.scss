@@ -289,45 +289,55 @@ body {
 		input.MuiInputBase-input {
 			padding-left: 40px !important;
 		}
-		input.MuiInputBase-input.MuiInputBase-inputAdornedStart::-webkit-input-placeholder {
-			color: $color3;
-			opacity: 1;
-		}
-		input.MuiInputBase-input::-moz-placeholder {
-			color: $color3;
-			opacity: 1;
-		}
-		input.MuiInputBase-input:-ms-input-placeholder {
-			color: $color3;
-			opacity: 1;
-		}
-		input.MuiInputBase-input::-webkit-input-placeholder {
-			color: $color3;
-			opacity: 1;
-		}
-		input.MuiInputBase-input::placeholder {
-			color: $color3;
-			opacity: 1;
-		}
-		input.MuiInputBase-input.Mui-disabled::-webkit-input-placeholder {
-			color: $color3Light1;
-			opacity: 1;
-		}
-		input.MuiInputBase-input.Mui-disabled::-moz-placeholder {
-			color: $color3Light1;
-			opacity: 1;
-		}
-		input.MuiInputBase-input.Mui-disabled:-ms-input-placeholder {
-			color: $color3Light1;
-			opacity: 1;
-		}
-		input.MuiInputBase-input.Mui-disabled::-webkit-input-placeholder {
-			color: $color3Light1;
-			opacity: 1;
-		}
-		input.MuiInputBase-input.Mui-disabled::placeholder {
-			color: $color3Light1;
-			opacity: 1;
-		}
+	}
+	input.MuiInputBase-input.MuiInputBase-inputAdornedStart::-webkit-input-placeholder,
+	input.PhoneInputInput::-webkit-input-placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input::-moz-placeholder,
+	input.PhoneInputInput::-moz-placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input:-ms-input-placeholder,
+	input.PhoneInputInput:-ms-input-placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input::-webkit-input-placeholder,
+	input.PhoneInputInput::-webkit-input-placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input::placeholder,
+	input.PhoneInputInput::placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled::-webkit-input-placeholder,
+	input.PhoneInputInput[disabled]::-webkit-input-placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled::-moz-placeholder,
+	input.PhoneInputInput[disabled]::-moz-placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled:-ms-input-placeholder,
+	input.PhoneInputInput[disabled]:-ms-input-placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled::-webkit-input-placeholder,
+	input.PhoneInputInput[disabled]::-webkit-input-placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled::placeholder,
+	input.PhoneInputInput[disabled]::placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
 	}
 }

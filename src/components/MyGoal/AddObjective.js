@@ -475,6 +475,12 @@ export const AddObjective = (props) => {
 							myGoalsDetails: updatedList,
 						});
 					}
+				} else {
+					setGoal({
+						...goal,
+						contributors: [...new Set([...goal.contributors, ...value])],
+						myGoalsDetails: updatedList,
+					});
 				}
 			} else {
 				setGoal({
@@ -593,6 +599,7 @@ export const AddObjective = (props) => {
 						return item;
 					}),
 				}));
+				setIsUpdate(true);
 			} else {
 				enqueueSnackbar(`${getFullName(selected[0])} ${t('alreadyAlign')}`, {
 					variant: 'info',
@@ -600,7 +607,6 @@ export const AddObjective = (props) => {
 				});
 			}
 		}
-		setIsUpdate(true);
 	};
 
 	const removeUser = async ({ employeeId }) => {

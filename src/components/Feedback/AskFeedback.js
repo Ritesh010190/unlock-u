@@ -13,6 +13,7 @@ import {
 	Collapse,
 	Avatar,
 	ListItemAvatar,
+	Box,
 } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -21,6 +22,7 @@ import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 import { createUUID, getTime, getUserName } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { CancelIcon } from '../../config/svg/Action';
 
 export default function AskFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -48,21 +50,16 @@ export default function AskFeedback(props) {
 	const typeOnId = keyDetails ? objective.feedbackOnId : objId ? objId : objective.goalObjectiveId;
 
 	const [formData, setFormData] = useState({
-		message:
-			type === 'okr' || feedbackOnTypeId === 1
-				? t('giveFeedbackOkr')
-				: t('giveFeedbackKr'),
+		message: type === 'okr' || feedbackOnTypeId === 1 ? t('giveFeedbackOkr') : t('giveFeedbackKr'),
 		submit: false,
+		selectedUser: [],
 	});
 
 	useEffect(() => {
 		if (isAskFeedback) {
 			setFormData({
 				...formData,
-				message:
-					type === 'okr' || feedbackOnTypeId === 1
-						? t('askFeedbackOkr')
-						: t('askFeedbackKr'),
+				message: type === 'okr' || feedbackOnTypeId === 1 ? t('askFeedbackOkr') : t('askFeedbackKr'),
 			});
 		} else if (requestOneOnOne) {
 			setFormData({
@@ -124,10 +121,10 @@ export default function AskFeedback(props) {
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (userDetail) {
 			if (isAskFeedback) {
-				if (formData.selectedUser) {
+				if (formData.selectedUser && formData.selectedUser.length > 0) {
 					const feedbackAsk = {
 						raisedTypeId: 1,
-						raisedForId: formData.selectedUser[0].employeeId,
+						raisedForId: formData.employeeIds,
 						feedbackById: userDetail.employeeId,
 						feedbackOnTypeId,
 						feedbackOnId: type === 'okr' ? objective.goalObjectiveId : getSelectedKR(),
@@ -136,16 +133,9 @@ export default function AskFeedback(props) {
 					props.askFeedback(feedbackAsk);
 				}
 			} else if (requestOneOnOne) {
-				if (formData.selectedUser && formData.selectedUser[0]) {
+				if (formData.selectedUser && formData.selectedUser.length > 0) {
 					const typeId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
-					props.handleRequestOnToOne(
-						e,
-						feedbackOnTypeId,
-						typeId,
-						formData.selectedUser[0].employeeId,
-						formData.message,
-						2
-					);
+					props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, formData.employeeIds, formData.message, 2);
 				}
 			} else if (getLocalStorageItem('currentUser') || props.currentUser || keyDetails) {
 				const currentUser = JSON.parse(getLocalStorageItem('currentUser')) || props.currentUser;
@@ -175,8 +165,29 @@ export default function AskFeedback(props) {
 		}
 	};
 
-	const onSelectedUser = (selected) => {
-		setFormData({ ...formData, selectedUser: selected });
+	const removeUser = async ({ employeeId }) => {
+		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
+
+		setFormData({
+			...formData,
+			selectedUser: user,
+			employeeIds: [...userIds.map((item) => item.employeeId)],
+		});
+	};
+	const onSelectedUser = async (selected) => {
+		const isExist =
+			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		if (selected.length > 0 && !isExist) {
+			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
+			const allUserIds = allUser.map((item) => item.employeeId);
+
+			setFormData(() => ({
+				...formData,
+				selectedUser: allUser,
+				employeeIds: allUserIds,
+			}));
+		}
 	};
 
 	const getSelectedKR = () => {
@@ -189,14 +200,35 @@ export default function AskFeedback(props) {
 		event.stopPropagation();
 	};
 
-	const callbackRef = useCallback(inputElement => {
-		setTimeout(()=> {
+	const callbackRef = useCallback((inputElement) => {
+		setTimeout(() => {
 			if (inputElement) {
 				//inputElement.focus();
-		  	}
-		}, 2000)
+			}
+		}, 2000);
 	}, []);
-
+	/* ---- Not in Use --- Commented code 
+	const givenByDetail = (feedback) => {
+		return (
+			<ListItem alignItems='flex-start'>
+				<ListItemAvatar>
+					{feedback.imagePath ? <Avatar src={feedback.imagePath} /> : <Avatar>{getUserName(feedback)}</Avatar>}
+				</ListItemAvatar>
+				<ListItemText
+					primary={`${feedback.firstName} ${feedback.lastName}`}
+					secondary={
+						<Fragment>
+							<Typography component='small' variant='body2'>
+								{getTime(feedback.createdOn)}
+							</Typography>
+							<Typography component='span'>{feedback.feedbackDetail}</Typography>
+						</Fragment>
+					}
+				/>
+			</ListItem>
+		);
+	};
+	*/
 	return (
 		<Fragment>
 			<div className='okr-drawer-area' onClick={handleEvent}>
@@ -251,7 +283,8 @@ export default function AskFeedback(props) {
 								</List>
 							)}
 						</div>
-						<div className='okr-drawer-form-area okr-new-form-area'>
+
+						<div className='feedback-comments-area view-feedback-area'>
 							<form className='okr-form-fields' noValidate autoComplete='off'>
 								{isAskFeedback || requestOneOnOne ? (
 									<Fragment>
@@ -259,8 +292,28 @@ export default function AskFeedback(props) {
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 												{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 											</InputLabel>
-											<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-											{!formData.selectedUser && formData.submit ? (
+											<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
+											<div className='contributors-chip'>
+												<List>
+													{formData &&
+														formData.selectedUser &&
+														formData.selectedUser.length > 0 &&
+														formData.selectedUser.map((item) => (
+															<ListItem key={`assign_contributor_${item.employeeId}`}>
+																{item.imagePath ? (
+																	<Avatar src={item.imagePath} />
+																) : (
+																	<Avatar>{getUserName(item)}</Avatar>
+																)}
+																<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
+																<Button className='cancel-btn' onClick={() => removeUser(item)}>
+																	<CancelIcon />
+																</Button>
+															</ListItem>
+														))}
+												</List>
+											</div>
+											{formData.selectedUser.length === 0 && formData.submit ? (
 												<Typography variant='caption' color='error'>
 													{t('selectEmployee')}
 												</Typography>
@@ -279,19 +332,34 @@ export default function AskFeedback(props) {
 												onFocus={handleEvent}
 												onChange={setMessageValue}
 												error={formData.submit && formData.message.trim() === ''}
-												helperText={
-													formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
-												}
+												helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
 											/>
 										</FormControl>
+										<div className='okr-form-action feedback-action'>
+											<Button
+												className='submitBtn btn1'
+												disabled={formData.selectedUser.length === 0 || formData.message.trim() === ''}
+												onClick={(event) => submitRequest(event, 1)}
+												color='primary'
+											>
+												{t('send')}
+											</Button>
+											<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+												{t('cancel')}
+											</Button>
+										</div>
 									</Fragment>
 								) : (
 									<Fragment>
 										{objective.askByRequestRemark && objective.askByCreatedOn ? (
 											//=== if giving feedback when someone asked and redirected from notification
-											<div className={`feedback-comments active`}>
-												<div className={'comments-zoom-out '}>
-													<List className='comments-sub-list'>
+											<div
+												className={
+													objective.feedbackProvideDetails.length > 1 ? `feedback-comments active` : `feedback-comments`
+												}
+											>
+												<div className={'comments-zoom-in animate-fadeIn'}>
+													<List className='comments-list'>
 														<ListItem alignItems='flex-start'>
 															<ListItemAvatar>
 																{objective.askByImagePath ? (
@@ -321,78 +389,118 @@ export default function AskFeedback(props) {
 																}
 															/>
 														</ListItem>
-													</List>
-												</div>
-
-												<FormControl
-													className='feedback-message feedback-item feedback-msg'
-													variant='outlined'
-													style={{ width: '100%' }}
-												>
-													<ListItem alignItems='flex-start'>
-														<ListItemAvatar>
-															{userDetail.imagePath ? (
-																<Avatar src={userDetail.imagePath} />
-															) : (
-																<Avatar>{getUserName(userDetail)}</Avatar>
-															)}
-														</ListItemAvatar>
-														<ListItemText
-															primary={`${userDetail.firstName} ${userDetail.lastName}`}
-															className='feedback-field'
-															secondary={
-																<TextField
-																	label=''
-																	multiline
-																	rows={4}
-																	placeholder={t('typeMessageHere')}
-																	value={formData.message}
-																	inputRef={callbackRef}
-																	// onFocus={handleEvent}
-																	onChange={setMessageValue}
-																	error={formData.submit && formData.message.trim() === ''}
-																	helperText={
-																		formData.submit && formData.message.trim() === ''
-																			? t('enterValidMessage')
-																			: ''
+														<List className='comments-sub-list'>
+															<ListItem alignItems='flex-start'>
+																<ListItemAvatar>
+																	{userDetail.imagePath ? (
+																		<Avatar src={userDetail.imagePath} />
+																	) : (
+																		<Avatar>{getUserName(userDetail)}</Avatar>
+																	)}
+																</ListItemAvatar>
+																<ListItemText
+																	primary={`${userDetail.firstName} ${userDetail.lastName}`}
+																	className='feedback-field'
+																	secondary={
+																		<Fragment>
+																			<TextField
+																				style={{ width: '100%' }}
+																				className='feedback-message'
+																				label=''
+																				multiline
+																				rows={4}
+																				placeholder={t('typeMessageHere')}
+																				value={formData.message}
+																				inputRef={callbackRef}
+																				// onFocus={handleEvent}
+																				onChange={setMessageValue}
+																				error={formData.submit && formData.message.trim() === ''}
+																				helperText={
+																					formData.submit && formData.message.trim() === ''
+																						? t('enterValidMessage')
+																						: ''
+																				}
+																			/>
+																			<div className='okr-form-action feedback-action'>
+																				<Button
+																					className='submitBtn btn1'
+																					onClick={(event) => submitRequest(event, 1)}
+																					color='primary'
+																				>
+																					{t('send')}
+																				</Button>
+																				<Button
+																					className='cancel-btn btn2'
+																					onClick={(event) => submitRequest(event, 2)}
+																					color='primary'
+																				>
+																					{t('cancel')}
+																				</Button>
+																			</div>
+																		</Fragment>
 																	}
 																/>
-															}
-														/>
-													</ListItem>
-												</FormControl>
+															</ListItem>
+														</List>
+													</List>
+												</div>
 											</div>
 										) : (
 											//=== if giving feedback directly by going to others goal
-											<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-												<TextField
-													label='Message'
-													multiline
-													rows={4}
-													placeholder={t('typeMessageHere')}
-													value={formData.message}
-													inputRef={callbackRef}
-													// onFocus={handleEvent}
-													onChange={setMessageValue}
-													error={formData.submit && formData.message.trim() === ''}
-													helperText={
-														formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''
-													}
-												/>
-											</FormControl>
+											<Fragment>
+												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+													<TextField
+														label='Message'
+														multiline
+														rows={4}
+														placeholder={t('typeMessageHere')}
+														value={formData.message}
+														inputRef={callbackRef}
+														// onFocus={handleEvent}
+														onChange={setMessageValue}
+														error={formData.submit && formData.message.trim() === ''}
+														helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
+													/>
+												</FormControl>
+												<div className='okr-form-action feedback-action'>
+													<Button
+														className='submitBtn btn1'
+														onClick={(event) => submitRequest(event, 1)}
+														color='primary'
+													>
+														{t('send')}
+													</Button>
+													<Button
+														className='cancel-btn btn2'
+														onClick={(event) => submitRequest(event, 2)}
+														color='primary'
+													>
+														{t('cancel')}
+													</Button>
+												</div>
+											</Fragment>
 										)}
 									</Fragment>
 								)}
-								<div className='okr-form-action feedback-action'>
-									<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
-										{t('send')}
-									</Button>
-									<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-										{t('cancel')}
-									</Button>
-								</div>
 							</form>
 						</div>
+						{objective.feedbackProvideDetails && objective.feedbackProvideDetails.length > 0
+							? objective.feedbackProvideDetails.map((feedback) => (
+									<div className='feedback-comments-area view-feedback-area'>
+										<div className='feedback-comments'>
+											<div className='comments-zoom-out'>
+												<Box display='flex' justifyContent='space-between'>
+													<Typography variant='body2'>
+														Given By: {feedback.sharedByFirstname} {feedback.sharedByLastname}
+													</Typography>
+													<Typography variant='body2'>{getTime(feedback.sharedByCreatedOn)}</Typography>
+												</Box>
+												<Typography>{feedback.sharedRemark}</Typography>
+											</div>
+										</div>
+									</div>
+							  ))
+							: ''}
 					</div>
 				</div>
 			</div>

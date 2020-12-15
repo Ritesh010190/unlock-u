@@ -65,6 +65,23 @@ $textSize3: 16px;
 	-o-transition: all ease-in-out 0.25s;
 }
 
+@-webkit-keyframes ripple {
+	0% {
+		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
+	}
+	100% {
+		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
+	}
+}
+@keyframes ripple {
+	0% {
+		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
+	}
+	100% {
+		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
+	}
+}
+
 input {
 	font-family: $fontFamily;
 	&.MuiInputBase-input.Mui-disabled {
@@ -481,6 +498,7 @@ body {
 		height: 32px;
 		padding-left: 13px;
 		padding-right: 13px;
+		margin: 0 0 0 0.5em;
 		filter: drop-shadow(0px 4px 12px rgba(174, 174, 174, 0.2));
 		&:hover {
 			background-color: $backgroundColor1;
@@ -1427,6 +1445,9 @@ body {
 .global-head-action {
 	button {
 		margin-left: 0;
+		&:last-child {
+			margin-right: 0;
+		}
 	}
 	.download-btn {
 		margin-right: 0.75em;

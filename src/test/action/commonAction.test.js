@@ -29,7 +29,7 @@ describe('common actions', () => {
 			payload: '/unloack-me',
 		});
 	});
-	
+
 	it('should update Page', () => {
 		expect(actions.updatePage(1)).toEqual({
 			type: actionTypes.UPDATE_PAGE,

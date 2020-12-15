@@ -11,13 +11,15 @@
     .inner {
         flex: 0 0 50%;
 
-        &.login-screen {
+        &.login-form-area {
             background: $backgroundColor1;
-            padding: 5.3em 7.5em 1.563em;
+            padding: 1.5em 7.5em;
+            @include flex;
+            align-items: center;
 
 
             .login-inner-wrapper {
-                max-width: 28.7em;
+                max-width: 32em;
                 width: 100%;
 
                 .logo {
@@ -135,7 +137,6 @@
                     justify-content: flex-end;
                     font-size: 12px;
                     line-height: 1.125em;
-                    display: flex;
                     margin-top: 1em;
                     @include flex;
                     a {
@@ -280,7 +281,6 @@
                 }
             }
         }
-
         &.recover-msg {
             max-width: 33em;
             .inner-box { 
@@ -300,7 +300,50 @@
                 max-width: 20em;
             }
         }
+    }
+}
 
-        
+// .login-inner-info {
+//     @include flex;
+//     justify-content: space-between;
+// }
+
+
+@media screen and (min-width: 1600px){
+    .login-screen {
+        .left-login-panel {
+            @include flex;
+            align-items: center;
+        }
+
+        .img-inner-wrapper {
+            img {
+                width: 30em;
+            }
+        }
+    }
+}
+
+
+.login-inner-info {
+    @include flex;
+    justify-content: space-between;
+}
+
+.remember-me {
+    margin-top: 1em;
+    span {
+        font-size: $textSize2 !important;
+        color: $color9 !important;
+    }
+}
+
+@media screen and (min-width: 1600px){
+    .login-screen {
+        .img-inner-wrapper {
+            img {
+                width: 30em;
+            }
+        }
     }
 }

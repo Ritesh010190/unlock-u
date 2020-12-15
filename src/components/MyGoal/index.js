@@ -127,17 +127,26 @@ export default function MyGoal(props) {
 				if (getLocalStorageItem('highlightGoal')) {
 					const highlightGoalId = parseInt(getLocalStorageItem('highlightGoal'));
 					setHighlightGoalId(highlightGoalId);
-					
+
 					setTimeout(() => {
 						var element = document.getElementById('myGoal' + highlightGoalId);
 						if (element) {
 							element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 						}
 					}, 2000);
-					setTimeout(() => {
-						setHighlightGoalId(0);
-						removeLocalStorageItem('highlightGoal');
-					}, 7000);
+
+					if (getLocalStorageItem('goalType') && getLocalStorageItem('goalType') === '2') {
+						setTimeout(() => {
+							removeLocalStorageItem('highlightGoal');
+							removeLocalStorageItem('goalType');
+						}, 20000);
+					} else {
+						setTimeout(() => {
+							setHighlightGoalId(0);
+							removeLocalStorageItem('highlightGoal');
+							removeLocalStorageItem('goalType');
+						}, 7000);
+					}
 				}
 
 				if (getLocalStorageItem('maxGoalObjectiveId')) {
@@ -215,6 +224,11 @@ export default function MyGoal(props) {
 		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
+				item.myGoalsDetails = item.myGoalsDetails.map((subItem) => ({
+					...subItem,
+					noOfContributor: subItem.contributors.length + 1,
+				}));
+
 				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
 				} else {
@@ -260,7 +274,8 @@ export default function MyGoal(props) {
 
 	const expandAllObjective = () => {
 		setExpandAll((prev) => !prev);
-		updateExpandOption(expandAll);
+		const goalListUpdated = updateExpandOption(expandAll);
+		setMyGoalList(goalListUpdated);
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({
@@ -373,7 +388,12 @@ export default function MyGoal(props) {
 		if (column === sortingColumn) {
 			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
 		}
-		let list = _.orderBy(myGoalList, column, sortClass);
+
+		let list = myGoalList.map((subArray) => ({
+			...subArray,
+			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
+		}));
+		list = _.orderBy(list, column, sortClass);
 		setMyGoalList(list);
 		setSortOrder(sortClass);
 		setSortingColumn(column);
@@ -396,9 +416,9 @@ export default function MyGoal(props) {
 		});
 		setMyGoalList(updatedList);
 		updateOriginalGoalList(newOkr, id, value);
-		setTimeout(() => {
-			fetchDashboardUpdatedDetails();
-		}, 1000);
+		//setTimeout(() => {
+		fetchDashboardUpdatedDetails();
+		//}, 1000);
 	};
 	const updateOriginalGoalList = (newOkr, id, value) => {
 		const updatedList = originalGoalList.map((okr) => {
@@ -428,6 +448,15 @@ export default function MyGoal(props) {
 		type: [],
 	});
 	const [clearDashboardFilter, setClearDashboardFilter] = useState(false);
+	const [isClicked, setIsClicked] = React.useState(0);
+	const [filterCleared, setFilterCleared] = React.useState(false);
+	const clearFilter = () => {
+		setIsClicked(0);
+		setFilterCleared(true);
+		if (!clearDashboardFilter) {
+			filterMyGoalsHandler({});
+		}
+	};
 	const filterList = (event, type, obj) => {
 		setClearDashboardFilter(true);
 		event.stopPropagation();
@@ -552,6 +581,31 @@ export default function MyGoal(props) {
 		}
 	};
 
+	const highlightKeyResult = (item) => {
+		if (
+			getLocalStorageItem('goalType') &&
+			getLocalStorageItem('goalType') === '2' &&
+			item.goalKeyId === highlightGoalId
+		) {
+			return 'newly-highlighted';
+		} else {
+			return '';
+		}
+	};
+
+	const expendKeyResult = (goal) => {
+		if (
+			getLocalStorageItem('goalType') &&
+			getLocalStorageItem('goalType') === '2' &&
+			goal.myGoalsDetails.length > 0 &&
+			goal.myGoalsDetails.find((item) => item.goalKeyId === highlightGoalId)
+		) {
+			return true;
+		} else {
+			return false;
+		}
+	};
+
 	return (
 		<Fragment>
 			{currentUser && (
@@ -654,6 +708,11 @@ export default function MyGoal(props) {
 								listOkrStatusResult={props.listOkrStatusResult}
 								filterMyGoalsHandler={filterMyGoalsHandler}
 								updateCheckedOption={updateCheckedOption}
+								onSliceClick={(item) => {
+									setIsClicked(item.id);
+								}}
+								filterCleared={filterCleared}
+								isParentClicked={isClicked}
 							/>
 							<MainHeaderView
 								{...props}
@@ -665,6 +724,8 @@ export default function MyGoal(props) {
 								filterCondition={filterCondition}
 								expandAllObjective={expandAllObjective}
 								expandAll={expandAll}
+								clearFilter={clearFilter}
+								isClicked={isClicked}
 							/>
 							<div className='okr-listing-top'>
 								<div className='okr-listing-head'>
@@ -788,11 +849,15 @@ export default function MyGoal(props) {
 												</div>
 											</ListItem>
 										</List>
-										<Collapse className='okr-keys-listing' in={okr.expand}>
+										<Collapse className='okr-keys-listing' in={okr.expand || expendKeyResult(okr)}>
 											{okr.myGoalsDetails.map((item) => (
-												<List key={`krDesc${item.goalKeyId}`}>
+												<List
+													key={`krDesc${item.goalKeyId}`}
+													className={highlightKeyResult(item)}
+													id={`myGoal${item.goalKeyId}`}
+												>
 													<GoalKeys item={item} {...props} />
-													<ListItem className='okr-col2'>
+													<ListItem className={`okr-col2`}>
 														<div className='contributors'>
 															<Contributors okr={okr} showList={true} type='key' contributors={item.contributors} />
 															{!props.listOkrResult.isLocked &&
@@ -861,11 +926,19 @@ export default function MyGoal(props) {
 					</div>
 				) : props.listOkrSuccess === 'success' ? (
 					<div className='welcome-content'>
-						<div align='center'>
-							<WelcomeImage />
-							<Typography variant='h2'>Setting goal is the first step towards success</Typography>
-							<Typography>Start Aligning to Organizational Objectives</Typography>
-						</div>
+						{currentUser ? (
+							<div align='center'>
+								<WelcomeImage />
+								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+							</div>
+						) : (
+							<div align='center'>
+								<WelcomeImage />
+								<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+								<Typography>{t('myGoalNoDataMsg2')}</Typography>
+							</div>
+						)}
 					</div>
 				) : (
 					<Typography></Typography>

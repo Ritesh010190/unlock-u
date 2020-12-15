@@ -26,7 +26,7 @@ export default function OkrDownload(props) {
 			setTimeout(() => {
 				textInput.current.click();
 				// setLoader(false);
-			}, 500);
+			}, 1000);
 		} catch (error) {}
 	};
 
