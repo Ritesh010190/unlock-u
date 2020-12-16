@@ -105,7 +105,7 @@ export const ReplyPersonalFeedback = (props) => {
 			};
 			setModalOpen(false);
 			props
-				.requestOneToOneFeedback(reqData)
+				.requestOneToOnePersonalFeedback(reqData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
 						enqueueSnackbar(t('requestRaisedSuccessfully'), {
