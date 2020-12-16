@@ -175,8 +175,8 @@ export default function Notification(props) {
 		try {
 			if (item.url && item.url.includes('Feedback')) {
 				const itemArray = item.url.split('/');
-				const type = itemArray[1] ? itemArray[1] : 0;
-				const id = itemArray[2] ? itemArray[2] : 0;
+				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const id = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				if (id && id !== 0 && type && type !== 0) {
 					setNotificationBy(item.notificationsBy);
 					setFeedbackType(type);
