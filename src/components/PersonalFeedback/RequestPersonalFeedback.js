@@ -333,29 +333,31 @@ const RequestPersonalFeedback = (props) => {
 				</form>
 			) : (
 				<Fragment>
-					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
-						<Box className='search-btn'>
-							<Box className='search-icon'>
-								<SearchIcon />
+					{/* {askPFList && askPFList.length > 0 && ( */}
+						<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+							<Box className='search-btn'>
+								<Box className='search-icon'>
+									<SearchIcon />
+								</Box>
+								<InputBase
+									className={searchFeedback.trim() ? 'Mui-focused' : ''}
+									placeholder='Search…'
+									value={searchFeedback}
+									inputProps={{ 'aria-label': 'search' }}
+									onChange={(e) => handleChange(e)}
+									onKeyDown={(e) => searchClicked(e)}
+								/>
 							</Box>
-							<InputBase
-								className={searchFeedback.trim() ? 'Mui-focused' : ''}
-								placeholder='Search…'
-								value={searchFeedback}
-								inputProps={{ 'aria-label': 'search' }}
-								onChange={(e) => handleChange(e)}
-								onKeyDown={(e) => searchClicked(e)}
-							/>
+							<Box className='sorting-action' display='flex'>
+								<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+									Newest
+								</Link>
+								<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+									Oldest
+								</Link>
+							</Box>
 						</Box>
-						<Box className='sorting-action' display='flex'>
-							<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
-								Newest
-							</Link>
-							<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
-								Oldest
-							</Link>
-						</Box>
-					</Box>
+					{/* )} */}
 					{askPFList && askPFList.length > 0 ? (
 						askPFList.map((data) => (
 							<Box
@@ -431,7 +433,7 @@ const RequestPersonalFeedback = (props) => {
 							</Box>
 						))
 					) : (
-						<Typography>No data found</Typography>
+						<Typography>{`${t('noRecord')}!`}</Typography>
 					)}
 				</Fragment>
 			)}
