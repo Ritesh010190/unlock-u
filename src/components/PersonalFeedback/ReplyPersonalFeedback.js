@@ -18,7 +18,7 @@ import { withStyles } from '@material-ui/core/styles';
 import { Rating } from '@material-ui/lab';
 import Slider from '@material-ui/core/Slider';
 import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
-import { getMonthDate, getUserName } from '../../config/utils';
+import { getMonthDate, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 
 const StyledRating = withStyles({
@@ -215,6 +215,7 @@ export const ReplyPersonalFeedback = (props) => {
 							});
 							setReplyFormData(defaultData);
 							fetchGiveFeedback(true, '', 0);
+							setIsReply(false);
 						} else {
 							enqueueSnackbar(t('errorAddingComment'), {
 								variant: 'error',
@@ -318,6 +319,26 @@ export const ReplyPersonalFeedback = (props) => {
 								<Typography>{data.sharedRemark}</Typography>
 							</Box>
 						</ListItem>
+						{Boolean(data) && data?.feedbackComments && data.feedbackComments.length
+							? data.feedbackComments.map((comment) => (
+									<ListItem alignItems='flex-start' key={`comment${comment.commentId}`}>
+										<ListItemAvatar>
+											{comment.imagePath ? <Avatar src={comment.imagePath} /> : <Avatar>{getUserName(comment)}</Avatar>}
+										</ListItemAvatar>
+										<ListItemText
+											primary={`${comment.firstName} ${comment.lastName}`}
+											secondary={
+												<Fragment>
+													<Typography component='small' variant='body2'>
+														{getTime(comment.createdOn)}
+													</Typography>
+													<Typography component='span'>{comment.comment}</Typography>
+												</Fragment>
+											}
+										/>
+									</ListItem>
+							  ))
+							: ''}
 						{isReply ? (
 							<form className='okr-form-fields' noValidate autoComplete='off'>
 								<ListItem className='pf-conversation' alignItems='flex-start'>
