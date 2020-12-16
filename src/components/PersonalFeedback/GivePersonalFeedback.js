@@ -659,7 +659,13 @@ const GivePersonalFeedback = (props) => {
 										: 'feedback-comments-area pf-comments-area'
 								}
 							>
-								<Box className='feedback-comments active'>
+								<Box
+									className={
+										Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId
+											? 'feedback-comments active'
+											: 'feedback-comments'
+									}
+								>
 									{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
 										<ReplyPersonalFeedback
 											{...props}
