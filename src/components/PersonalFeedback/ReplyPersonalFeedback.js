@@ -1,0 +1,402 @@
+import React, { useState, Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSnackbar } from 'notistack';
+import {
+	Box,
+	Button,
+	FormControl,
+	InputLabel,
+	TextField,
+	Typography,
+	Avatar,
+	List,
+	ListItem,
+	ListItemAvatar,
+	ListItemText,
+} from '@material-ui/core';
+import { withStyles } from '@material-ui/core/styles';
+import { Rating } from '@material-ui/lab';
+import Slider from '@material-ui/core/Slider';
+import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { getMonthDate, getUserName } from '../../config/utils';
+import AlertDialog from '../Common/Dialog';
+
+const StyledRating = withStyles({
+	iconFilled: {
+		color: '#ff6d75',
+	},
+	iconHover: {
+		color: '#ff3d47',
+	},
+})(Rating);
+
+export const ReplyPersonalFeedback = (props) => {
+	const {
+		expandGivenFeedbackDetails,
+		data,
+		userDetail,
+		formData,
+		onChangePraiseRating,
+		onChangeGrowthOpportunityRating,
+		currentUser,
+		setFormDataUpdated,
+		commentFeedback,
+		fetchGiveFeedback,
+	} = props;
+	const { t } = useTranslation();
+	const { enqueueSnackbar } = useSnackbar();
+	const marks = [
+		{
+			value: 0,
+			label: '0',
+		},
+		{
+			value: 1,
+			label: '1',
+		},
+		{
+			value: 2,
+			label: '2',
+		},
+		{
+			value: 3,
+			label: '3',
+		},
+		{
+			value: 4,
+			label: '4',
+		},
+		{
+			value: 5,
+			label: '5',
+		},
+	];
+	const defaultData = { sharedRemark: '', isError: false };
+	const [isReply, setIsReply] = useState(false);
+	const [modalOpen, setModalOpen] = useState(false);
+	const [replyFormData, setReplyFormData] = useState(defaultData);
+
+	const setMessageValue = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setFormDataUpdated(true);
+		setReplyFormData({ ...replyFormData, sharedRemark: event.target.value, isError: false });
+	};
+	const handleReplyToFeedback = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setIsReply((prev) => !prev);
+	};
+	const handleRequestOneOnOne = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setModalOpen(true);
+	};
+	/** request 1:1 api calling */
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		e.stopPropagation();
+		const { userDetail } = props;
+		if (type === 1) {
+			console.log(currentUser, data);
+			const reqData = {
+				requestType: 4,
+				requestedTo: [Boolean(data) && data.employeeId ? data.employeeId : 0],
+				requestedFrom: userDetail.employeeId,
+				onetoOneRemark: t('thankyouFeedback'),
+			};
+			setModalOpen(false);
+			props
+				.requestOneToOneFeedback(reqData)
+				.then((response) => {
+					if (response.status === 200) {
+						enqueueSnackbar(t('requestRaisedSuccessfully'), {
+							variant: 'success',
+							autoHideDuration: 3000,
+						});
+					} else {
+						enqueueSnackbar(t('errorRaisingRequest'), {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					}
+				})
+				.catch((error) => {
+					enqueueSnackbar(t('errorRaisingRequest'), {
+						variant: 'error',
+						autoHideDuration: 3000,
+					});
+				});
+		}
+		setModalOpen(false);
+	};
+	const FeedbackPraiseRatingComponent = ({ name, label, criteriaMasterId, disable, defaultValue }) => {
+		const selectedValue =
+			Boolean(formData.criteriaFeedbackMappingRequests) &&
+			formData.criteriaFeedbackMappingRequests.length &&
+			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
+
+		return (
+			<Box className='praise-rating'>
+				<Typography component='legend'>{label}</Typography>
+				<StyledRating
+					name={name}
+					defaultValue={0}
+					value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
+					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
+					precision={1}
+					icon={<PraiseFeedIcon fontSize='inherit' />}
+					onChange={onChangePraiseRating}
+					disabled={disable}
+				/>
+			</Box>
+		);
+	};
+	const FeedbackGrowthOpportunity = ({ name, label, criteriaMasterId, disable, defaultValue }) => {
+		const selectedValue =
+			Boolean(formData.criteriaFeedbackMappingRequests) &&
+			formData.criteriaFeedbackMappingRequests.length &&
+			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
+
+		return (
+			<Box className='growth-ratings' display='flex' justifyContent='space-between'>
+				<Box className='growth-ratings-label'>
+					<Typography id={`${name}-slider-small-steps`} gutterBottom>
+						{label}
+					</Typography>
+				</Box>
+				<Box className='growth-ratings-slider'>
+					<Slider
+						defaultValue={0}
+						name={`${name}`}
+						aria-labelledby={`${name}-slider-small-steps`}
+						step={1}
+						value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
+						min={0}
+						max={5}
+						valueLabelDisplay='off'
+						marks={marks}
+						onChange={(event, value) => onChangeGrowthOpportunityRating(event, value, name)}
+						disabled={disable}
+					/>
+				</Box>
+			</Box>
+		);
+	};
+	const deleteJsonKey = (data) => {
+		delete data['isError'];
+		return data;
+	};
+	const handleSendReplyFeedback = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		try {
+			deleteJsonKey(replyFormData);
+			if (
+				Boolean(replyFormData) &&
+				replyFormData.sharedRemark &&
+				replyFormData.sharedRemark.trim() !== '' &&
+				Boolean(data) &&
+				data.criteriaTypeId &&
+				data.feedbackDetailId
+			) {
+				/*
+                	Boolean(data) &&
+                    data.criteriaTypeId &&
+                    data.feedbackDetailId &&
+                    data.employeeId
+                */
+				/*
+                    const requestData = {
+                        raisedTypeId: 1,
+                        feedbackOnTypeId: 3,
+                        status: 3,
+                        raisedForId: data.employeeId ? data.employeeId : 398,
+                        feedbackOnId: data.employeeId ? data.employeeId : 398,
+                        feedbackRequestId: data.feedbackDetailId ? data.feedbackDetailId : 0,
+                        sharedRemark: replyFormData.sharedRemark,
+                        criteriaTypeId: data.criteriaTypeId,
+                        criteriaFeedbackMappingRequests: [],
+                    };
+                    givenPersonalFeedbackAPICall(requestData);
+                */
+				const requestData = {
+					comments: replyFormData.sharedRemark,
+					feedbackDetailId: data.feedbackDetailId ? data.feedbackDetailId : 0,
+					parentCommentId: 0,
+				};
+				console.log(requestData);
+				commentFeedback(requestData)
+					.then((response) => {
+						if (Boolean(response) && response.status === 200) {
+							enqueueSnackbar(t('commentAddedSuccess'), {
+								variant: 'success',
+								autoHideDuration: 3000,
+							});
+							setReplyFormData(defaultData);
+							fetchGiveFeedback(true, '', 0);
+						} else {
+							enqueueSnackbar(t('errorAddingComment'), {
+								variant: 'error',
+								autoHideDuration: 3000,
+							});
+						}
+					})
+					.catch((err) => {
+						enqueueSnackbar(t('errorAddingComment'), {
+							variant: 'error',
+							autoHideDuration: 3000,
+						});
+					});
+			} else {
+				setReplyFormData({ ...replyFormData, isError: true });
+			}
+		} catch (error) {
+			console.error(error);
+		}
+	};
+	const handleCancelReplyFeedback = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setIsReply((prev) => !prev);
+		setReplyFormData(defaultData);
+	};
+
+	return (
+		<Fragment>
+			<Box className='comments-zoom-in animate animate-fadeIn'>
+				<List className='comments-list'>
+					<ListItem
+						alignItems='flex-start'
+						style={{ cursor: 'pointer' }}
+						onClick={() => expandGivenFeedbackDetails(data)}
+					>
+						<ListItemAvatar>
+							{Boolean(data.imagePath) ? (
+								<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
+							) : (
+								<Avatar>{getUserName(data)}</Avatar>
+							)}
+						</ListItemAvatar>
+						<ListItemText
+							primary={`${data.firstName} ${data.lastName}`}
+							secondary={
+								<Fragment>
+									<Typography component='small' variant='body2'>
+										{getMonthDate(data.date)}
+									</Typography>
+								</Fragment>
+							}
+						/>
+					</ListItem>
+					<List className='comments-sub-list'>
+						<ListItem>
+							<Box className='feedback-ratings-area'>
+								<FormControl variant='outlined' style={{ width: '100%' }}>
+									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+										{`${t('giveForRatedOn')}:`}
+									</InputLabel>
+									{data.criteriaTypeId === 1 ? (
+										<Box className='praise-area'>
+											{Boolean(data.criteriaFeedbackMappingResponses) &&
+											data.criteriaFeedbackMappingResponses &&
+											data.criteriaFeedbackMappingResponses.length
+												? data.criteriaFeedbackMappingResponses.map((praise) => (
+														<FeedbackPraiseRatingComponent
+															name={`feedbackPraise-${praise.criteriaName}`}
+															label={`${praise.criteriaName}`}
+															criteriaMasterId={praise.criteriaMasterId}
+															disable={true}
+															defaultValue={praise.score}
+														/>
+												  ))
+												: ''}
+										</Box>
+									) : (
+										<Box className='growth-opportuniy-area'>
+											{Boolean(data.criteriaFeedbackMappingResponses) &&
+											data.criteriaFeedbackMappingResponses &&
+											data.criteriaFeedbackMappingResponses.length
+												? data.criteriaFeedbackMappingResponses.map((growthOpportunity) => (
+														<FeedbackGrowthOpportunity
+															name={`feedbackGO-${growthOpportunity.criteriaName}`}
+															label={`${growthOpportunity.criteriaName}`}
+															criteriaMasterId={growthOpportunity.criteriaMasterId}
+															disable={true}
+															defaultValue={growthOpportunity.score}
+														/>
+												  ))
+												: ''}
+										</Box>
+									)}
+								</FormControl>
+							</Box>
+						</ListItem>
+						<ListItem>
+							<Box className='feedback-message'>
+								<Typography>Comment</Typography>
+								<Typography>{data.sharedRemark}</Typography>
+							</Box>
+						</ListItem>
+						{isReply ? (
+							<form className='okr-form-fields' noValidate autoComplete='off'>
+								<ListItem className='pf-conversation' alignItems='flex-start'>
+									<ListItemAvatar>
+										{userDetail.imagePath ? (
+											<Avatar src={userDetail.imagePath} />
+										) : (
+											<Avatar>{getUserName(userDetail)}</Avatar>
+										)}
+									</ListItemAvatar>
+									<ListItemText
+										primary={`${userDetail.firstName} ${userDetail.lastName}`}
+										secondary={
+											<Fragment>
+												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
+													<TextField
+														placeholder={t('typeMessageHere')}
+														inputProps={{ 'aria-label': 'feedback comments' }}
+														onChange={setMessageValue}
+														error={Boolean(replyFormData) && replyFormData.isError}
+														helperText={Boolean(replyFormData) && replyFormData.isError ? t('enterValidMessage') : ''}
+													/>
+												</FormControl>
+											</Fragment>
+										}
+									/>
+								</ListItem>
+								<div className='okr-form-action'>
+									<Button className='submitBtn btn1' type='submit' color='primary' onClick={handleSendReplyFeedback}>
+										{t('send')}
+									</Button>
+									<Button className='cancel-btn btn2' color='primary' onClick={handleCancelReplyFeedback}>
+										{t('cancel')}
+									</Button>
+								</div>
+							</form>
+						) : (
+							<ListItem>
+								<Box className='okr-form-action'>
+									<Button className='submitBtn btn1' type='submit' color='primary' onClick={handleReplyToFeedback}>
+										{t('reply')}
+									</Button>
+									<Button className='request-btn btn4' color='primary' onClick={handleRequestOneOnOne}>
+										{t('viewrequestOnetoOne')}
+									</Button>
+								</Box>
+							</ListItem>
+						)}
+					</List>
+				</List>
+			</Box>
+			{modalOpen && (
+				<AlertDialog
+					module='oneToOne'
+					message={t('requestOnToOneMsg')}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalOpen}
+				/>
+			)}
+		</Fragment>
+	);
+};

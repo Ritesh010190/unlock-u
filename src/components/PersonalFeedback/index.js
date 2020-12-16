@@ -28,7 +28,7 @@ const PersonalFeedbackMenu = (props) => {
 	const { loggedInUser } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const transitionFrom = loggedInUser ? 'right' : 'left';
+	const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -144,9 +144,9 @@ const PersonalFeedbackMenu = (props) => {
 					transition
 					anchorOrigin={{
 						vertical: 'bottom',
-						horizontal: transitionFrom,
+						horizontal: 'right',
 					}}
-					placement='bottom-end'
+					placement={transitionFrom}
 				>
 					{({ TransitionProps }) => (
 						<Grow {...TransitionProps}>
