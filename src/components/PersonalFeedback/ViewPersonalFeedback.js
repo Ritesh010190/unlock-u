@@ -193,7 +193,7 @@ const ViewPersonalFeedback = (props) => {
 
 			{viewPFList && viewPFList.length > 0 ? (
 				viewPFList.map((data) => (
-					<Box className='feedback-comments-area'>
+					<Box className='feedback-comments-area pf-comments-area'>
 						<Box
 							className='feedback-comments'
 							style={{ cursor: 'pointer' }}
@@ -266,11 +266,11 @@ const ViewPersonalFeedback = (props) => {
 											</ListItem>
 											<ListItem>
 												<Box className='feedback-message'>
-													<Typography>Comment</Typography>
+													<Typography className='comment-head'>Comment</Typography>
 													<Typography>{data.sharedRemark}</Typography>
 												</Box>
 											</ListItem>
-											<ListItem>
+											<ListItem className='okr-form-action-wrap'>
 												<Box className='okr-form-action'>
 													<Button className='submitBtn btn1' type='submit' color='primary'>
 														{t('reply')}
