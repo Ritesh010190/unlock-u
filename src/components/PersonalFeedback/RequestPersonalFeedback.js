@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Tooltip } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
-import { SearchIcon } from '../../config/svg/CommonSvg';
+import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import AlertDialog from '../Common/Dialog';
@@ -362,7 +362,20 @@ const RequestPersonalFeedback = (props) => {
 					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
 						<Box className='search-btn'>
 							<Box className='search-icon'>
-								<SearchIcon />
+								{Boolean(searchFeedback) && searchFeedback.trim() ? (
+									<Box
+										style={{ transform: 'rotate(45deg)', cursor: 'pointer' }}
+										onClick={(e) => {
+											setSearchFeedback('');
+											setSortFeedback(true);
+											fetchAskFeedback({ sort: true, search: '' });
+										}}
+									>
+										<CancelIconSvg />
+									</Box>
+								) : (
+									<SearchIcon />
+								)}
 							</Box>
 							<InputBase
 								className={searchFeedback.trim() ? 'Mui-focused' : ''}
