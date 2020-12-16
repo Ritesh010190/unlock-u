@@ -1,36 +1,25 @@
-import {
-	Box,
-	InputBase,
-	Typography,
-	List,
-	ListItem,
-	ListItemText,
-	ListItemAvatar,
-	Button,
-	Avatar,
-	withStyles,
-	FormControl,
-	InputLabel,
-	TextField,
-} from '@material-ui/core';
-import { Rating } from '@material-ui/lab';
 import React, { Fragment, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { SearchIcon } from '../../config/svg/CommonSvg';
-import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { Box, Typography, InputBase } from '@material-ui/core';
+import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate } from '../../config/utils';
+import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
+import noRecordFound from '../../images/search-placeholder.svg';
 
 const ViewPersonalFeedback = (props) => {
-	const { viewPersonalFeedback, setLoader, userDetail } = props;
-
+	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated } = props;
+	const { t } = useTranslation();
 	const [viewPFList, setViewPFList] = useState([]);
-	const [sortFeedack, setSortFeedack] = useState(true);
-	const [searchFeedack, setSearchFeedack] = useState('');
+	const [sortFeedback, setSortFeedback] = useState(true);
+	const [searchFeedback, setSearchFeedback] = useState('');
+	const [expandViewFeedback, setExpandViewFeedback] = useState(null);
+
 	useEffect(() => {
 		setLoader(true);
 		fetchViewFeedback({
-			sort: sortFeedack,
-			search: searchFeedack,
+			sort: sortFeedback,
+			search: searchFeedback,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -39,192 +28,152 @@ const ViewPersonalFeedback = (props) => {
 		setLoader(true);
 		e.preventDefault();
 		e.stopPropagation();
-		setSortFeedack(sort);
+		setSortFeedback(sort);
 		fetchViewFeedback({
 			sort: sort,
-			search: searchFeedack,
+			search: searchFeedback,
 		});
 	};
 
 	const fetchViewFeedback = async ({ sort, search }) => {
-		const response = await viewPersonalFeedback(
-			`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
-		);
-		if (response.data.status === 200) {
-			setViewPFList(response.data.entityList);
+		try {
+			viewPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`)
+				.then((response) => {
+					if (response && response.data && response.data.status === 200) {
+						setViewPFList(response.data.entityList);
+						setLoader(false);
+					} else {
+						setLoader(false);
+					}
+				})
+				.catch((error) => {
+					setLoader(false);
+					console.error(error);
+				});
+		} catch (e) {
 			setLoader(false);
+			console.error(e);
 		}
 	};
 	/*=========== Search User ==============*/
 	const handleChange = (e) => {
-		setSearchFeedack(e.target.value);
+		setSearchFeedback(e.target.value);
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
 			fetchViewFeedback({
-				sort: sortFeedack,
+				sort: sortFeedback,
 				search: e.target.value.trim(),
 			});
 		}
 	};
 	/*=========== Search User end ==============*/
-	const StyledRating = withStyles({
-		iconFilled: {
-			color: '#ff6d75',
-		},
-		iconHover: {
-			color: '#ff3d47',
-		},
-	})(Rating);
+
+	const expandViewFeedbackDetails = (data) => {
+		Boolean(expandViewFeedback) && expandViewFeedback.date === data.date
+			? setExpandViewFeedback(null)
+			: setExpandViewFeedback(data);
+	};
+
 	return (
 		<Fragment>
-			<form className='okr-form-fields' noValidate autoComplete='off'>
-				<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
-					<Box className='search-btn'>
-						<Box className='search-icon'>
-							<SearchIcon />
-						</Box>
-						<InputBase
-							className={searchFeedack.trim() ? 'Mui-focused' : ''}
-							placeholder='Search…'
-							value={searchFeedack}
-							inputProps={{ 'aria-label': 'search' }}
-							onChange={(e) => handleChange(e)}
-							onKeyDown={(e) => searchClicked(e)}
-						/>
-					</Box>
-					<Box className='sorting-action' display='flex'>
-						<Link className={sortFeedack ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
-							Newest
-						</Link>
-						<Link className={sortFeedack ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
-							Oldest
-						</Link>
-					</Box>
-				</Box>
-			</form>
-			<Box className='feedback-comments-area personal-comments-area'>
-				{viewPFList && viewPFList.length > 0 ? (
-					viewPFList.map((data) => (
-						<Box className='feedback-comments'>
-							<Box className='comments-zoom-out'>
-								<Box className='comments-top' display='flex' justifyContent='space-between'>
-									<Typography variant='body2'>
-										Given by: {data.firstName} {data.lastName}
-									</Typography>
-									<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
-								</Box>
-								<Typography>{data.sharedRemark}</Typography>
+			{/* {((viewPFList && viewPFList.length > 0) || searchFeedback.trim() !== '') && ( */}
+			<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+				<Box className='search-btn'>
+					<Box className='search-icon'>
+						{Boolean(searchFeedback) && searchFeedback.trim() ? (
+							<Box
+								style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
+								onClick={(e) => {
+									setSearchFeedback('');
+									setSortFeedback(true);
+									fetchViewFeedback({ sort: true, search: '' });
+								}}
+							>
+								<CancelIconSvg />
 							</Box>
-						</Box>
-					))
-				) : (
-					<Typography>No data Found</Typography>
-				)}
-				<Box className='feedback-comments active'>
-					<Box className='comments-zoom-in animate animate-fadeIn'>
-						<List className='comments-list'>
-							<ListItem alignItems='flex-start'>
-								<ListItemAvatar>
-									<Avatar src='' />
-								</ListItemAvatar>
-								<ListItemText
-									primary='test'
-									secondary={
-										<Fragment>
-											<Typography component='small' variant='body2'>
-												May 29,2020
-											</Typography>
-										</Fragment>
-									}
-								/>
-							</ListItem>
-						</List>
-						<Box className='feedback-ratings-area'>
-							<FormControl variant='outlined' style={{ width: '100%' }}>
-								<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-									Rated on:
-								</InputLabel>
-								<Box className='praise-area'>
-									<Box className='praise-rating'>
-										<Typography component='legend'>Attitude</Typography>
-										<StyledRating
-											name='teat'
-											defaultValue={0}
-											value=''
-											getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
-											precision={1}
-											icon={<PraiseFeedIcon fontSize='inherit' />}
-										/>
-									</Box>
-									<Box className='praise-rating'>
-										<Typography component='legend'>Intellect</Typography>
-										<StyledRating
-											name='teat'
-											defaultValue={0}
-											value=''
-											getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
-											precision={1}
-											icon={<PraiseFeedIcon fontSize='inherit' />}
-										/>
-									</Box>
-								</Box>
-							</FormControl>
-						</Box>
-
-						<List className='comments-sub-list'>
-							<ListItem alignItems='flex-start'>
-								<ListItemAvatar>
-									<Avatar src='' />
-								</ListItemAvatar>
-								<ListItemText
-									primary='name'
-									secondary={
-										<Fragment>
-											<Typography component='small' variant='body2'>
-												29 May,2020
-											</Typography>
-											<Typography component='span'>test</Typography>
-										</Fragment>
-									}
-								/>
-							</ListItem>
-
-							<form className='okr-form-fields' noValidate autoComplete='off'>
-								<ListItem alignItems='flex-start'>
-									<ListItemAvatar>
-										<Avatar src='test' />
-									</ListItemAvatar>
-									<ListItemText
-										primary={`${userDetail.firstName} ${userDetail.lastName}`}
-										secondary={
-											<Fragment>
-												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
-													<TextField
-														placeholder='type Message Here'
-														inputProps={{ 'aria-label': 'feedback comments' }}
-														onChange=''
-														error=''
-														helperText=''
-													/>
-												</FormControl>
-											</Fragment>
-										}
-									/>
-								</ListItem>
-								<div className='okr-form-action'>
-									<Button className='submitBtn btn1' type='submit' color='primary'>
-										Send
-									</Button>
-									<Button className='cancel-btn btn2' color='primary'>
-										Cancel
-									</Button>
-								</div>
-							</form>
-						</List>
+						) : (
+							<SearchIcon />
+						)}
 					</Box>
+					<InputBase
+						className={searchFeedback.trim() ? 'Mui-focused' : ''}
+						placeholder='Search…'
+						value={searchFeedback}
+						inputProps={{ 'aria-label': 'search' }}
+						onChange={(e) => handleChange(e)}
+						onKeyDown={(e) => searchClicked(e)}
+					/>
+				</Box>
+				<Box className='sorting-action' display='flex'>
+					<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
+						Newest
+					</Link>
+					<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
+						Oldest
+					</Link>
 				</Box>
 			</Box>
+			{/* )} */}
+
+			{viewPFList && viewPFList.length > 0 ? (
+				viewPFList.map((data) => (
+					<Box className='feedback-comments-area pf-comments-area'>
+						<Box
+							className={
+								Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId
+									? 'feedback-comments active'
+									: 'feedback-comments'
+							}
+						>
+							{Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId ? (
+								<ReplyPersonalFeedback
+									{...props}
+									expandGivenFeedbackDetails={expandViewFeedbackDetails}
+									data={data}
+									userDetail={userDetail}
+									formData={data}
+									onChangePraiseRating={() => {}}
+									onChangeGrowthOpportunityRating={() => {}}
+									currentUser={currentUser}
+									setFormDataUpdated={setFormDataUpdated}
+									fetchGiveFeedback={() =>
+										fetchViewFeedback({
+											sort: sortFeedback,
+											search: searchFeedback,
+										})
+									}
+								/>
+							) : (
+								<Box
+									className='comments-zoom-out'
+									style={{ cursor: 'pointer' }}
+									onClick={() => expandViewFeedbackDetails(data)}
+								>
+									<Box className='comments-top' display='flex' justifyContent='space-between'>
+										<Typography variant='body2'>
+											{t('giveForGivenBy')}: {data.firstName} {data.lastName}
+										</Typography>
+										<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
+									</Box>
+									<Typography>{data.sharedRemark}</Typography>
+								</Box>
+							)}
+						</Box>
+					</Box>
+				))
+			) : (
+				<Box className='search-no-record' display='flex' justifyContent='center'>
+					<Box className='no-record-message'>
+						<Typography variant='h1' component='h2'>
+							{'OOPS!'}
+						</Typography>
+						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+						<Typography>{t('needToType')}</Typography>
+						<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+					</Box>
+				</Box>
+			)}
 		</Fragment>
 	);
 };

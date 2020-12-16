@@ -397,8 +397,10 @@
 	"usersGoalNoDataMsg2": "It appears that the user is yet to create their goals.",
 	"myGoalNoDataMsg1": "Setting goal is the first step towards success",
 	"myGoalNoDataMsg2": "Start Aligning to Organizational Goals",
-	"UploadPhoto": "Upload Logo",
-
+	"uploadPhoto": "Upload Logo",
+	"skypePlaceholder":"Paste Skype user id.",
+   "linkedinPlaceholder":"Paste your profile URL",
+   "twitterPlaceholder":"Paste Twitter handler",
 	"askPF": "Request Personal Feedback",
 	"askDetailsPF": "Requested",
 	"givePF": "Give Personal Feedback",
@@ -425,6 +427,7 @@
 	"giveForOldest": "Oldest",
 	"giveForRatedOn": "Rated On",
 	"giveForGivenTo": "Given To",
+	"giveForGivenBy": "Given By",
 	"giveForPleaseSelect": "Please select",
 	"askingForLabelPF": "Who are you requesting feedback from?",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
@@ -440,8 +443,6 @@
 	"requestCancelForSuccess": "Request cancelled successfully.",
 	"requestCancelForFail": "Request cancelled failed.",
 	"requestOneOnOneForDefaultMessage": "I would really appreciate if you could take sometime for a one on one with me",
-
-	"skypePlaceholder": "Paste Skype user id.",
-	"linkdenPlaceholder": "Paste your profile URL",
-	"twitterPlaceholder": "Paste Twitter handler"
+	"cancelRequestAlertMsg": "Are you sure you want to cancel request for personal feedback?",
+	"needToType":"It seems you need to type"
 }

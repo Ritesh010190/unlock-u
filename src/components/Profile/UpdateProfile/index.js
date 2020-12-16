@@ -269,7 +269,7 @@ export default function UpdateProfile(props) {
 								</InputAdornment>
 							),
 						}}
-						placeholder={t('linkdenPlaceholder')}
+						placeholder={t('linkedinPlaceholder')}
 						label='LinkedIn'
 						value={formData.linkedInUrl}
 						onChange={(e) => handleChange(e, 'linkedInUrl')}
