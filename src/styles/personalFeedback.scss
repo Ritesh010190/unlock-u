@@ -279,13 +279,15 @@
 	&.pf-comments-area {
 		.feedback-comments {
 			.comments-zoom-out {
-				//padding-top: 1.75em;
 				padding-right: 1.75em;
 			}
 			.feedback-message {
-				.comment-head {
+				.MuiTypography-body1:first-child {
 					margin-bottom: 8px;
 				}
+			}
+			ul.comments-list {
+				padding-bottom: 0.75em;
 			}
 		}
 	}
@@ -295,12 +297,22 @@
 		.okr-form-action {
 			width: 100%;
 			justify-content: flex-end;
-			padding-top: 1.8em;
+			padding-top: 1.8em !important;
 		}
 	}
-	.okr-form-action {
-		width: 100%;
-		justify-content: flex-end;
-		padding-top: 1.8em;
+	.okr-form-fields {
+		.okr-form-action {
+			border-top: 1px solid rgba(161, 171, 185, 0.2);
+			width: 100%;
+			justify-content: flex-end;
+			padding-top: 1.8em !important;
+		}
+	}
+}
+
+.rbt-input-main-personal-feedback {
+	.rbt-input-main {
+		background-image: url(../images/user-single-icon.svg) !important;
+		background-repeat: no-repeat;
 	}
 }
