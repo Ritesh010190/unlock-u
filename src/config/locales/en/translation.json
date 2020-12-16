@@ -427,6 +427,7 @@
 	"giveForOldest": "Oldest",
 	"giveForRatedOn": "Rated On",
 	"giveForGivenTo": "Given To",
+	"giveForGivenBy": "Given By",
 	"giveForPleaseSelect": "Please select",
 	"askingForLabelPF": "Who are you requesting feedback from?",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
@@ -442,5 +443,6 @@
 	"requestCancelForSuccess": "Request cancelled successfully.",
 	"requestCancelForFail": "Request cancelled failed.",
 	"requestOneOnOneForDefaultMessage": "I would really appreciate if you could take sometime for a one on one with me",
-	"cancelRequestAlertMsg": "Are you sure you want to cancel request for personal feedback?"
+	"cancelRequestAlertMsg": "Are you sure you want to cancel request for personal feedback?",
+	"needToType":"It seems you need to type"
 }
