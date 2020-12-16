@@ -169,6 +169,8 @@ const RequestPersonalFeedback = (props) => {
 							setTimeout(() => {
 								setMaxFeedbackRequestId(0);
 							}, 5000);
+						} else {
+							setLoader(false);
 						}
 					})
 					.catch((error) => {
