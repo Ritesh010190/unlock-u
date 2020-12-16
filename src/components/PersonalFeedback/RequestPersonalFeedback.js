@@ -75,36 +75,50 @@ const RequestPersonalFeedback = (props) => {
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
-			const maxFeedbackRequestId = Math.max(...askPFList.map((o) => o.feedbackRequestId), 0);
-			setMaxFeedbackRequestId(maxFeedbackRequestId);
+			try {
+				const maxFeedbackRequestId = Math.max(...askPFList.map((o) => o.feedbackRequestId), 0);
+				setMaxFeedbackRequestId(maxFeedbackRequestId);
 
-			setFormData({ ...formData, submit: true });
+				setFormData({ ...formData, submit: true });
 
-			if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
-				deleteJsonKey(formData);
-				const response = await askPersonalFeedback(formData);
-				if (response.data.status === 200) {
-					enqueueSnackbar(t('askingForSuccess'), {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
+				if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
+					setLoader(true);
+					deleteJsonKey(formData);
+					askPersonalFeedback(formData)
+						.then((response) => {
+							if (response && response.data && response.data.status === 200) {
+								setLoader(false);
+								enqueueSnackbar(t('askingForSuccess'), {
+									variant: 'success',
+									autoHideDuration: 5000,
+								});
 
-					setFormData(staticData);
-					setSortFeedback(true);
-					setSearchFeedback('');
-					if (loggedInUser) {
-						setTabValue(1);
-						fetchAskFeedback({
-							sort: true,
-							search: '',
+								setFormData(staticData);
+								setSortFeedback(true);
+								setSearchFeedback('');
+								if (loggedInUser) {
+									setTabValue(1);
+									fetchAskFeedback({
+										sort: true,
+										search: '',
+									});
+								}
+							} else {
+								setLoader(false);
+								enqueueSnackbar(t('askingForFail'), {
+									variant: 'error',
+									autoHideDuration: 5000,
+								});
+							}
+						})
+						.catch((error) => {
+							setLoader(false);
+							console.error(error);
 						});
-					}
-				} else {
-					enqueueSnackbar(t('askingForFail'), {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
 				}
+			} catch (e) {
+				setLoader(false);
+				console.error(e);
 			}
 		}
 	};
@@ -146,15 +160,26 @@ const RequestPersonalFeedback = (props) => {
 
 	const fetchAskFeedback = async ({ sort, search }) => {
 		if (loggedInUser) {
-			const response = await askDetailsPersonalFeedback(
-				`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
-			);
-			if (response.data.status === 200) {
-				setAskPFList(response.data.entityList);
+			try {
+				askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`)
+					.then((response) => {
+						if (response && response.data && response.data.status === 200) {
+							setAskPFList(response.data.entityList);
+							setLoader(false);
+							setTimeout(() => {
+								setMaxFeedbackRequestId(0);
+							}, 5000);
+						} else {
+							setLoader(false);
+						}
+					})
+					.catch((error) => {
+						setLoader(false);
+						console.error(error);
+					});
+			} catch (e) {
 				setLoader(false);
-				setTimeout(() => {
-					setMaxFeedbackRequestId(0);
-				}, 5000);
+				console.error(e);
 			}
 		}
 	};

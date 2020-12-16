@@ -113,6 +113,7 @@ const PersonalFeedbackDrawer = (props) => {
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										currentUser={currentUser}
 									/>
 								)}
 								{type === 'askPersonalFeedback' && (

@@ -8,7 +8,7 @@ import Slider from '@material-ui/core/Slider';
 import GlobalSearch from '../Common/GlobalSearch';
 import { Rating } from '@material-ui/lab';
 import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
-import { SearchIcon } from '../../config/svg/CommonSvg';
+import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getMonthDate } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
@@ -617,7 +617,19 @@ const GivePersonalFeedback = (props) => {
 					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
 						<Box className='search-btn'>
 							<Box className='search-icon'>
-								<SearchIcon />
+								{Boolean(searchFeedback) && searchFeedback.trim() ? (
+									<Box
+										style={{ transform: 'rotate(45deg)', cursor: 'pointer' }}
+										onClick={(e) => {
+											setSearchFeedback('');
+											fetchGiveFeedback(sortFeedback, '', 0);
+										}}
+									>
+										<CancelIconSvg />
+									</Box>
+								) : (
+									<SearchIcon />
+								)}
 							</Box>
 							<InputBase
 								className={searchFeedback.trim() ? 'Mui-focused' : ''}
@@ -659,7 +671,7 @@ const GivePersonalFeedback = (props) => {
 											onChangeGrowthOpportunityRating={onChangeGrowthOpportunityRating}
 											currentUser={currentUser}
 											setFormDataUpdated={setFormDataUpdated}
-											fetchGiveFeedback={fetchGiveFeedback}
+											fetchGiveFeedback={() => fetchGiveFeedback(sortFeedback, searchFeedback, 1)}
 										/>
 									) : (
 										<Box
