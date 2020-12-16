@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
@@ -12,10 +12,20 @@ import AlertDialog from '../Common/Dialog';
 const PersonalFeedbackDrawer = (props) => {
 	const { type, openDrawer, loggedInUser, currentUser } = props;
 	const { t } = useTranslation();
+	const givenListRef = useRef(null);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
 	const [formDataUpdated, setFormDataUpdated] = useState(false);
 	const [loader, setLoader] = useState(false);
 	const [tabValue, setTabValue] = useState(0);
+
+	useEffect(() => {
+		if ((type === 'givePersonalFeedback' || type === 'askPersonalFeedback') && tabValue !== 0) {
+			if (Boolean(givenListRef) && givenListRef.current) {
+				givenListRef.current.scrollTop = 0;
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [tabValue]);
 
 	/** Change form on dropdown change */
 	const handleLinkChange = (event) => {
@@ -103,7 +113,7 @@ const PersonalFeedbackDrawer = (props) => {
 						)}
 					</div>
 					{loader && <LinearLoader data={true} />}
-					<div className='okr-drawer-content' id='custom-scroll'>
+					<div className='okr-drawer-content' id='custom-scroll' ref={givenListRef}>
 						<div className='okr-drawer-content-inner'>
 							<div className='okr-drawer-form-area'>
 								{type === 'viewPersonalFeedback' && (
