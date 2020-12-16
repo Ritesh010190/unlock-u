@@ -2,8 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Box, Typography, InputBase } from '@material-ui/core';
-import { SearchIcon } from '../../config/svg/CommonSvg';
-import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -12,15 +11,15 @@ const ViewPersonalFeedback = (props) => {
 	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated } = props;
 	const { t } = useTranslation();
 	const [viewPFList, setViewPFList] = useState([]);
-	const [sortFeedack, setSortFeedack] = useState(true);
-	const [searchFeedack, setSearchFeedack] = useState('');
+	const [sortFeedback, setSortFeedback] = useState(true);
+	const [searchFeedback, setSearchFeedback] = useState('');
 	const [expandViewFeedback, setExpandViewFeedback] = useState(null);
 
 	useEffect(() => {
 		setLoader(true);
 		fetchViewFeedback({
-			sort: sortFeedack,
-			search: searchFeedack,
+			sort: sortFeedback,
+			search: searchFeedback,
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -29,10 +28,10 @@ const ViewPersonalFeedback = (props) => {
 		setLoader(true);
 		e.preventDefault();
 		e.stopPropagation();
-		setSortFeedack(sort);
+		setSortFeedback(sort);
 		fetchViewFeedback({
 			sort: sort,
-			search: searchFeedack,
+			search: searchFeedback,
 		});
 	};
 
@@ -58,12 +57,12 @@ const ViewPersonalFeedback = (props) => {
 	};
 	/*=========== Search User ==============*/
 	const handleChange = (e) => {
-		setSearchFeedack(e.target.value);
+		setSearchFeedback(e.target.value);
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
 			fetchViewFeedback({
-				sort: sortFeedack,
+				sort: sortFeedback,
 				search: e.target.value.trim(),
 			});
 		}
@@ -78,26 +77,39 @@ const ViewPersonalFeedback = (props) => {
 
 	return (
 		<Fragment>
-			{/* {((viewPFList && viewPFList.length > 0) || searchFeedack.trim() !== '') && ( */}
+			{/* {((viewPFList && viewPFList.length > 0) || searchFeedback.trim() !== '') && ( */}
 			<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
 				<Box className='search-btn'>
 					<Box className='search-icon'>
-						<SearchIcon />
+						{Boolean(searchFeedback) && searchFeedback.trim() ? (
+							<Box
+								style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
+								onClick={(e) => {
+									setSearchFeedback('');
+									setSortFeedback(true);
+									fetchViewFeedback({ sort: true, search: '' });
+								}}
+							>
+								<CancelIconSvg />
+							</Box>
+						) : (
+							<SearchIcon />
+						)}
 					</Box>
 					<InputBase
-						className={searchFeedack.trim() ? 'Mui-focused' : ''}
+						className={searchFeedback.trim() ? 'Mui-focused' : ''}
 						placeholder='Search…'
-						value={searchFeedack}
+						value={searchFeedback}
 						inputProps={{ 'aria-label': 'search' }}
 						onChange={(e) => handleChange(e)}
 						onKeyDown={(e) => searchClicked(e)}
 					/>
 				</Box>
 				<Box className='sorting-action' display='flex'>
-					<Link className={sortFeedack ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
+					<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
 						Newest
 					</Link>
-					<Link className={sortFeedack ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
+					<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
 						Oldest
 					</Link>
 				</Box>
@@ -127,8 +139,8 @@ const ViewPersonalFeedback = (props) => {
 									setFormDataUpdated={setFormDataUpdated}
 									fetchGiveFeedback={() =>
 										fetchViewFeedback({
-											sort: sortFeedack,
-											search: searchFeedack,
+											sort: sortFeedback,
+											search: searchFeedback,
 										})
 									}
 								/>
