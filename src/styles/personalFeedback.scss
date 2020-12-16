@@ -316,3 +316,17 @@
 		background-repeat: no-repeat;
 	}
 }
+.okr-drawer-area {
+	.search-no-record {
+		text-align: center;
+		padding-top: 4em;
+		h2,
+		h3,
+		p {
+			color: $color2;
+		}
+		img {
+			margin-top: 2em;
+		}
+	}
+}

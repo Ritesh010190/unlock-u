@@ -6,6 +6,7 @@ import { SearchIcon } from '../../config/svg/CommonSvg';
 import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { getMonthDate } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
+import noRecordFound from '../../images/search-placeholder.svg';
 
 const ViewPersonalFeedback = (props) => {
 	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated } = props;
@@ -150,7 +151,16 @@ const ViewPersonalFeedback = (props) => {
 					</Box>
 				))
 			) : (
-				<Typography>{`${t('noRecord')}!`}</Typography>
+				<Box className='search-no-record' display='flex' justifyContent='center'>
+					<Box className='no-record-message'>
+						<Typography variant='h1' component='h2'>
+							{'OOPS!'}
+						</Typography>
+						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+						<Typography>{t('needToType')}</Typography>
+						<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+					</Box>
+				</Box>
 			)}
 		</Fragment>
 	);
