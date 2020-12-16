@@ -28,7 +28,7 @@ const PersonalFeedbackMenu = (props) => {
 	const { loggedInUser } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const transitionFrom = loggedInUser ? 'right' : 'left';
+	const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -107,15 +107,18 @@ const PersonalFeedbackMenu = (props) => {
 			};
 			setModalOpen(false);
 			props
-				.requestOneToOneFeedback(data)
+				.requestOneToOnePersonalFeedback(data)
 				.then((response) => {
-					if (response.status === 200) {
+					if (Boolean(response) && response.data && response.data.status === 200) {
 						enqueueSnackbar(t('requestRaisedSuccessfully'), {
 							variant: 'success',
 							autoHideDuration: 3000,
 						});
 					} else {
-						enqueueSnackbar(t('errorRaisingRequest'), {
+						const responseAPI = Boolean(response) && response.data && response.data.messageList;
+						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+						const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+						enqueueSnackbar(messages, {
 							variant: 'error',
 							autoHideDuration: 3000,
 						});
@@ -144,9 +147,9 @@ const PersonalFeedbackMenu = (props) => {
 					transition
 					anchorOrigin={{
 						vertical: 'bottom',
-						horizontal: transitionFrom,
+						horizontal: 'right',
 					}}
-					placement='bottom-end'
+					placement={transitionFrom}
 				>
 					{({ TransitionProps }) => (
 						<Grow {...TransitionProps}>

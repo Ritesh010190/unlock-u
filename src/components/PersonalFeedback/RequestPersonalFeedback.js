@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Tooltip } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
-import { SearchIcon } from '../../config/svg/CommonSvg';
+import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
+import AlertDialog from '../Common/Dialog';
 
 const RequestPersonalFeedback = (props) => {
 	const {
@@ -40,6 +41,13 @@ const RequestPersonalFeedback = (props) => {
 	const [sortFeedback, setSortFeedback] = useState(true);
 	const [searchFeedback, setSearchFeedback] = useState('');
 	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		message: '',
+		module: '',
+		employeeId: '',
+		feedbackRequestId: '',
+	});
 
 	useEffect(() => {
 		fetchAskFeedback({
@@ -67,36 +75,50 @@ const RequestPersonalFeedback = (props) => {
 		if (type === 2) {
 			handleDrawerConfirmation(event);
 		} else {
-			const maxFeedbackRequestId = Math.max(...askPFList.map((o) => o.feedbackRequestId), 0);
-			setMaxFeedbackRequestId(maxFeedbackRequestId);
+			try {
+				const maxFeedbackRequestId = Math.max(...askPFList.map((o) => o.feedbackRequestId), 0);
+				setMaxFeedbackRequestId(maxFeedbackRequestId);
 
-			setFormData({ ...formData, submit: true });
+				setFormData({ ...formData, submit: true });
 
-			if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
-				deleteJsonKey(formData);
-				const response = await askPersonalFeedback(formData);
-				if (response.data.status === 200) {
-					enqueueSnackbar(t('askingForSuccess'), {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
+				if (formData.requestRemark.trim() !== '' && formData.raisedForId.length > 0) {
+					setLoader(true);
+					deleteJsonKey(formData);
+					askPersonalFeedback(formData)
+						.then((response) => {
+							if (response && response.data && response.data.status === 200) {
+								setLoader(false);
+								enqueueSnackbar(t('askingForSuccess'), {
+									variant: 'success',
+									autoHideDuration: 5000,
+								});
 
-					setFormData(staticData);
-					setSortFeedback(true);
-					setSearchFeedback('');
-					if (loggedInUser) {
-						setTabValue(1);
-						fetchAskFeedback({
-							sort: true,
-							search: '',
+								setFormData(staticData);
+								setSortFeedback(true);
+								setSearchFeedback('');
+								if (loggedInUser) {
+									setTabValue(1);
+									fetchAskFeedback({
+										sort: true,
+										search: '',
+									});
+								}
+							} else {
+								setLoader(false);
+								enqueueSnackbar(t('askingForFail'), {
+									variant: 'error',
+									autoHideDuration: 5000,
+								});
+							}
+						})
+						.catch((error) => {
+							setLoader(false);
+							console.error(error);
 						});
-					}
-				} else {
-					enqueueSnackbar(t('askingForFail'), {
-						variant: 'error',
-						autoHideDuration: 5000,
-					});
 				}
+			} catch (e) {
+				setLoader(false);
+				console.error(e);
 			}
 		}
 	};
@@ -138,15 +160,26 @@ const RequestPersonalFeedback = (props) => {
 
 	const fetchAskFeedback = async ({ sort, search }) => {
 		if (loggedInUser) {
-			const response = await askDetailsPersonalFeedback(
-				`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
-			);
-			if (response.data.status === 200) {
-				setAskPFList(response.data.entityList);
+			try {
+				askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`)
+					.then((response) => {
+						if (response && response.data && response.data.status === 200) {
+							setAskPFList(response.data.entityList);
+							setLoader(false);
+							setTimeout(() => {
+								setMaxFeedbackRequestId(0);
+							}, 5000);
+						} else {
+							setLoader(false);
+						}
+					})
+					.catch((error) => {
+						setLoader(false);
+						console.error(error);
+					});
+			} catch (e) {
 				setLoader(false);
-				setTimeout(() => {
-					setMaxFeedbackRequestId(0);
-				}, 5000);
+				console.error(e);
 			}
 		}
 	};
@@ -261,6 +294,20 @@ const RequestPersonalFeedback = (props) => {
 		}
 	};
 	/*=========== Search User end ==============*/
+
+	const handleCloseModal = (e, type) => {
+		e.preventDefault();
+		e.stopPropagation();
+
+		if (type === 1) {
+			if (modalProps.module === 'cancelRequest') {
+				cancelRequestPF(modalProps.feedbackRequestId);
+			} else if (modalProps.module === 'oneToOne') {
+				requestOneOnOnePF(modalProps.employeeId);
+			}
+		}
+		setModalProps({ open: false, message: '', module: '', employeeId: '', feedbackRequestId: '' });
+	};
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
@@ -311,10 +358,24 @@ const RequestPersonalFeedback = (props) => {
 				</form>
 			) : (
 				<Fragment>
+					{/* {askPFList && askPFList.length > 0 && ( */}
 					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
 						<Box className='search-btn'>
 							<Box className='search-icon'>
-								<SearchIcon />
+								{Boolean(searchFeedback) && searchFeedback.trim() ? (
+									<Box
+										style={{ transform: 'rotate(45deg)', cursor: 'pointer' }}
+										onClick={(e) => {
+											setSearchFeedback('');
+											setSortFeedback(true);
+											fetchAskFeedback({ sort: true, search: '' });
+										}}
+									>
+										<CancelIconSvg />
+									</Box>
+								) : (
+									<SearchIcon />
+								)}
 							</Box>
 							<InputBase
 								className={searchFeedback.trim() ? 'Mui-focused' : ''}
@@ -334,6 +395,7 @@ const RequestPersonalFeedback = (props) => {
 							</Link>
 						</Box>
 					</Box>
+					{/* )} */}
 					{askPFList && askPFList.length > 0 ? (
 						askPFList.map((data) => (
 							<Box
@@ -365,7 +427,16 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
 									<Tooltip title='Request 1:1' arrow>
-										<Button onClick={() => requestOneOnOnePF(data.employeeId)}>
+										<Button
+											onClick={() =>
+												setModalProps({
+													open: true,
+													message: t('requestOnToOneMsg'),
+													module: 'oneToOne',
+													employeeId: data.employeeId,
+												})
+											}
+										>
 											<RequestOneOnOneIcon2 />
 										</Button>
 									</Tooltip>
@@ -376,7 +447,16 @@ const RequestPersonalFeedback = (props) => {
 									) : (
 										<Fragment>
 											<Tooltip title='Cancel Request' arrow>
-												<Button onClick={() => cancelRequestPF(data.feedbackRequestId)}>
+												<Button
+													onClick={() =>
+														setModalProps({
+															open: true,
+															message: t('cancelRequestAlertMsg'),
+															module: 'cancelRequest',
+															feedbackRequestId: data.feedbackRequestId,
+														})
+													}
+												>
 													<CancelRequest />
 												</Button>
 											</Tooltip>
@@ -391,9 +471,18 @@ const RequestPersonalFeedback = (props) => {
 							</Box>
 						))
 					) : (
-						<Typography>No data found</Typography>
+						<Typography>{`${t('noRecord')}!`}</Typography>
 					)}
 				</Fragment>
+			)}
+
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
 			)}
 		</Fragment>
 	);
