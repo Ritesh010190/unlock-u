@@ -334,29 +334,29 @@ const RequestPersonalFeedback = (props) => {
 			) : (
 				<Fragment>
 					{/* {askPFList && askPFList.length > 0 && ( */}
-						<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
-							<Box className='search-btn'>
-								<Box className='search-icon'>
-									<SearchIcon />
-								</Box>
-								<InputBase
-									className={searchFeedback.trim() ? 'Mui-focused' : ''}
-									placeholder='Search…'
-									value={searchFeedback}
-									inputProps={{ 'aria-label': 'search' }}
-									onChange={(e) => handleChange(e)}
-									onKeyDown={(e) => searchClicked(e)}
-								/>
+					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+						<Box className='search-btn'>
+							<Box className='search-icon'>
+								<SearchIcon />
 							</Box>
-							<Box className='sorting-action' display='flex'>
-								<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
-									Newest
-								</Link>
-								<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
-									Oldest
-								</Link>
-							</Box>
+							<InputBase
+								className={searchFeedback.trim() ? 'Mui-focused' : ''}
+								placeholder='Search…'
+								value={searchFeedback}
+								inputProps={{ 'aria-label': 'search' }}
+								onChange={(e) => handleChange(e)}
+								onKeyDown={(e) => searchClicked(e)}
+							/>
 						</Box>
+						<Box className='sorting-action' display='flex'>
+							<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+								Newest
+							</Link>
+							<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+								Oldest
+							</Link>
+						</Box>
+					</Box>
 					{/* )} */}
 					{askPFList && askPFList.length > 0 ? (
 						askPFList.map((data) => (
