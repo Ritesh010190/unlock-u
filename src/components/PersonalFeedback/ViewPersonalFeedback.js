@@ -87,9 +87,10 @@ const ViewPersonalFeedback = (props) => {
 		const response = await viewPersonalFeedback(
 			`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
 		);
-		console.log('response', response);
 		if (response.data.status === 200) {
 			setViewPFList(response.data.entityList);
+			setLoader(false);
+		} else {
 			setLoader(false);
 		}
 	};
@@ -157,31 +158,32 @@ const ViewPersonalFeedback = (props) => {
 
 	return (
 		<Fragment>
-			<form className='okr-form-fields' noValidate autoComplete='off'>
-				<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
-					<Box className='search-btn'>
-						<Box className='search-icon'>
-							<SearchIcon />
-						</Box>
-						<InputBase
-							className={searchFeedack.trim() ? 'Mui-focused' : ''}
-							placeholder='Search…'
-							value={searchFeedack}
-							inputProps={{ 'aria-label': 'search' }}
-							onChange={(e) => handleChange(e)}
-							onKeyDown={(e) => searchClicked(e)}
-						/>
+			{/* {((viewPFList && viewPFList.length > 0) || searchFeedack.trim() !== '') && ( */}
+			<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
+				<Box className='search-btn'>
+					<Box className='search-icon'>
+						<SearchIcon />
 					</Box>
-					<Box className='sorting-action' display='flex'>
-						<Link className={sortFeedack ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
-							Newest
-						</Link>
-						<Link className={sortFeedack ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
-							Oldest
-						</Link>
-					</Box>
+					<InputBase
+						className={searchFeedack.trim() ? 'Mui-focused' : ''}
+						placeholder='Search…'
+						value={searchFeedack}
+						inputProps={{ 'aria-label': 'search' }}
+						onChange={(e) => handleChange(e)}
+						onKeyDown={(e) => searchClicked(e)}
+					/>
 				</Box>
-			</form>
+				<Box className='sorting-action' display='flex'>
+					<Link className={sortFeedack ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
+						Newest
+					</Link>
+					<Link className={sortFeedack ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
+						Oldest
+					</Link>
+				</Box>
+			</Box>
+			{/* )} */}
+
 			{viewPFList && viewPFList.length > 0 ? (
 				viewPFList.map((data) => (
 					<Box className='feedback-comments-area'>
@@ -289,7 +291,7 @@ const ViewPersonalFeedback = (props) => {
 					</Box>
 				))
 			) : (
-				<Typography>No data Found</Typography>
+				<Typography>{`${t('noRecord')}!`}</Typography>
 			)}
 		</Fragment>
 	);
