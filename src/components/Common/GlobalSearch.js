@@ -12,7 +12,7 @@ import { isModulePermission } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 
 const GlobalSearch = (props) => {
-	const { module, defaultValue, getUserById, defaultFocus, placeHolderText } = props;
+	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass } = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -243,6 +243,7 @@ const GlobalSearch = (props) => {
 			<div>
 				<AsyncTypeahead
 					{...initial}
+					className={Boolean(customClass) ? customClass : ''}
 					id='async-pagination'
 					multiple={props.multiple}
 					paginate

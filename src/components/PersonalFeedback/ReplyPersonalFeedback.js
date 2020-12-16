@@ -149,13 +149,6 @@ export const ReplyPersonalFeedback = (props) => {
 					onChange={onChangePraiseRating}
 					disabled={disable}
 				/>
-				{Boolean(formData) && formData.submit && !selectedValue ? (
-					<Typography variant='caption' color='error'>
-						{`${t('giveForPleaseSelect')} ${label}.`}
-					</Typography>
-				) : (
-					''
-				)}
 			</Box>
 		);
 	};
@@ -186,13 +179,6 @@ export const ReplyPersonalFeedback = (props) => {
 						onChange={(event, value) => onChangeGrowthOpportunityRating(event, value, name)}
 						disabled={disable}
 					/>
-					{Boolean(formData) && formData.submit && !selectedValue ? (
-						<Typography variant='caption' color='error'>
-							{`${t('giveForPleaseSelect')} ${label}.`}
-						</Typography>
-					) : (
-						''
-					)}
 				</Box>
 			</Box>
 		);

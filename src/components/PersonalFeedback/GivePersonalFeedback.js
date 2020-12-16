@@ -121,9 +121,17 @@ const GivePersonalFeedback = (props) => {
 	const [expandGivenFeedback, setExpandGivenFeedback] = useState(null);
 
 	useEffect(() => {
-		fetchGiveFeedback(sortFeedback, searchFeedback, 1);
+		if (tabValue === 0) {
+			setFormData(staticData);
+			setSwitchCheck(false);
+			setSortFeedback(0);
+			setMaxFeedbackRequestId(0);
+			!Boolean(praiseCriteriaMaster) &&
+				!Boolean(growthOpportunityCriteriaMaster) &&
+				fetchGiveFeedback(sortFeedback, searchFeedback, 1);
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [tabValue]);
 
 	const handleChange = (event) => {
 		setSwitchCheck(event.target.checked);
@@ -234,6 +242,7 @@ const GivePersonalFeedback = (props) => {
 				raisedForId: allUserIds,
 				feedbackOnId: allUserIds,
 			}));
+			setFormDataUpdated(true);
 		} else {
 			setFormData(() => ({
 				...formData,
@@ -241,6 +250,9 @@ const GivePersonalFeedback = (props) => {
 				raisedForId: 0,
 				feedbackOnId: 0,
 			}));
+			if (formData.sharedRemark === t('givingForMsgPF')) {
+				setFormDataUpdated(false);
+			}
 		}
 	};
 	const fetchGiveFeedback = async (sort, searchName, type) => {
@@ -487,7 +499,12 @@ const GivePersonalFeedback = (props) => {
 								<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 									{t('givingForLabelPF')}
 								</InputLabel>
-								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+								<GlobalSearch
+									module={'feedback'}
+									onSelectedUser={onSelectedUser}
+									{...props}
+									customClass={'rbt-input-main-personal-feedback'}
+								/>
 								{Boolean(formData) && formData.raisedForId && formData.raisedForId === 0 && formData.submit ? (
 									<Typography variant='caption' color='error'>
 										{t('selectEmployee')}
