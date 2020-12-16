@@ -38,7 +38,6 @@ export const ReplyPersonalFeedback = (props) => {
 		formData,
 		onChangePraiseRating,
 		onChangeGrowthOpportunityRating,
-		currentUser,
 		setFormDataUpdated,
 		commentFeedback,
 		fetchGiveFeedback,
