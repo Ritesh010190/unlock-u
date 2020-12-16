@@ -1,22 +1,3 @@
-<<<<<<< HEAD
-import {
-	Box,
-	InputBase,
-	Typography,
-	List,
-	ListItem,
-	ListItemText,
-	ListItemAvatar,
-	Button,
-	Avatar,
-	withStyles,
-	FormControl,
-	InputLabel,
-	TextField,
-} from '@material-ui/core';
-import { Rating } from '@material-ui/lab';
-=======
->>>>>>> a66a594b8de59eddde1ab6749062299c9d29817a
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
