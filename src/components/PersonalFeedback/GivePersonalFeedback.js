@@ -144,10 +144,11 @@ const GivePersonalFeedback = (props) => {
 		});
 	};
 	const setMessageValue = (event) => {
+		const { value } = event.target;
 		setFormDataUpdated(true);
 		event.preventDefault();
 		event.stopPropagation();
-		setFormData({ ...formData, sharedRemark: event.target.value, isError: false });
+		setFormData({ ...formData, sharedRemark: value, isError: false });
 	};
 	const deleteJsonKey = (data) => {
 		delete data['selectedUser'];
@@ -596,9 +597,9 @@ const GivePersonalFeedback = (props) => {
 								placeholder={t('typeMessageHere')}
 								value={formData.sharedRemark}
 								onChange={setMessageValue}
-								error={formData && formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''}
+								error={formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''}
 								helperText={
-									formData && formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
+									formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
 										? t('enterValidMessage')
 										: ''
 								}
