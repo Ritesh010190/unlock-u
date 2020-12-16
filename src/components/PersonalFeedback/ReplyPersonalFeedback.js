@@ -352,19 +352,9 @@ export const ReplyPersonalFeedback = (props) => {
 								<Typography>{data.sharedRemark}</Typography>
 							</Box>
 						</ListItem>
-						<ListItem>
-							<Box className='okr-form-action'>
-								<Button className='submitBtn btn1' type='submit' color='primary' onClick={handleReplyToFeedback}>
-									{t('reply')}
-								</Button>
-								<Button className='request-btn btn4' color='primary' onClick={handleRequestOneOnOne}>
-									{t('viewrequestOnetoOne')}
-								</Button>
-							</Box>
-						</ListItem>
 						{isReply ? (
 							<form className='okr-form-fields' noValidate autoComplete='off'>
-								<ListItem alignItems='flex-start'>
+								<ListItem className='pf-conversation' alignItems='flex-start'>
 									<ListItemAvatar>
 										{userDetail.imagePath ? (
 											<Avatar src={userDetail.imagePath} />
@@ -399,7 +389,16 @@ export const ReplyPersonalFeedback = (props) => {
 								</div>
 							</form>
 						) : (
-							<> </>
+							<ListItem>
+								<Box className='okr-form-action'>
+									<Button className='submitBtn btn1' type='submit' color='primary' onClick={handleReplyToFeedback}>
+										{t('reply')}
+									</Button>
+									<Button className='request-btn btn4' color='primary' onClick={handleRequestOneOnOne}>
+										{t('viewrequestOnetoOne')}
+									</Button>
+								</Box>
+							</ListItem>
 						)}
 					</List>
 				</List>
