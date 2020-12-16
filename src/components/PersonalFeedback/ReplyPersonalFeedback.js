@@ -98,7 +98,6 @@ export const ReplyPersonalFeedback = (props) => {
 		e.stopPropagation();
 		const { userDetail } = props;
 		if (type === 1) {
-			console.log(currentUser, data);
 			const reqData = {
 				requestType: 4,
 				requestedTo: [Boolean(data) && data.employeeId ? data.employeeId : 0],
@@ -109,13 +108,16 @@ export const ReplyPersonalFeedback = (props) => {
 			props
 				.requestOneToOneFeedback(reqData)
 				.then((response) => {
-					if (response.status === 200) {
+					if (Boolean(response) && response.data && response.data.status === 200) {
 						enqueueSnackbar(t('requestRaisedSuccessfully'), {
 							variant: 'success',
 							autoHideDuration: 3000,
 						});
 					} else {
-						enqueueSnackbar(t('errorRaisingRequest'), {
+						const responseAPI = Boolean(response) && response.data && response.data.messageList;
+						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+						const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+						enqueueSnackbar(messages, {
 							variant: 'error',
 							autoHideDuration: 3000,
 						});
@@ -200,32 +202,11 @@ export const ReplyPersonalFeedback = (props) => {
 				data.criteriaTypeId &&
 				data.feedbackDetailId
 			) {
-				/*
-                	Boolean(data) &&
-                    data.criteriaTypeId &&
-                    data.feedbackDetailId &&
-                    data.employeeId
-                */
-				/*
-                    const requestData = {
-                        raisedTypeId: 1,
-                        feedbackOnTypeId: 3,
-                        status: 3,
-                        raisedForId: data.employeeId ? data.employeeId : 398,
-                        feedbackOnId: data.employeeId ? data.employeeId : 398,
-                        feedbackRequestId: data.feedbackDetailId ? data.feedbackDetailId : 0,
-                        sharedRemark: replyFormData.sharedRemark,
-                        criteriaTypeId: data.criteriaTypeId,
-                        criteriaFeedbackMappingRequests: [],
-                    };
-                    givenPersonalFeedbackAPICall(requestData);
-                */
 				const requestData = {
 					comments: replyFormData.sharedRemark,
 					feedbackDetailId: data.feedbackDetailId ? data.feedbackDetailId : 0,
 					parentCommentId: 0,
 				};
-				console.log(requestData);
 				commentFeedback(requestData)
 					.then((response) => {
 						if (Boolean(response) && response.status === 200) {
