@@ -619,7 +619,7 @@ const GivePersonalFeedback = (props) => {
 							<Box className='search-icon'>
 								{Boolean(searchFeedback) && searchFeedback.trim() ? (
 									<Box
-										style={{ transform: 'rotate(45deg)', cursor: 'pointer' }}
+										style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
 										onClick={(e) => {
 											setSearchFeedback('');
 											fetchGiveFeedback(sortFeedback, '', 0);
