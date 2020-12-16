@@ -77,7 +77,6 @@ const ViewPersonalFeedback = (props) => {
 
 	return (
 		<Fragment>
-			{/* {((viewPFList && viewPFList.length > 0) || searchFeedback.trim() !== '') && ( */}
 			<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
 				<Box className='search-btn'>
 					<Box className='search-icon'>
@@ -105,18 +104,19 @@ const ViewPersonalFeedback = (props) => {
 						onKeyDown={(e) => searchClicked(e)}
 					/>
 				</Box>
-				<Box className='sorting-action' display='flex'>
-					<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
-						Newest
-					</Link>
-					<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
-						Oldest
-					</Link>
-				</Box>
+				{Boolean(viewPFList) && viewPFList.length > 0 && (
+					<Box className='sorting-action' display='flex'>
+						<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortViewFeedbackList(e, true)}>
+							Newest
+						</Link>
+						<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortViewFeedbackList(e, false)}>
+							Oldest
+						</Link>
+					</Box>
+				)}
 			</Box>
-			{/* )} */}
 
-			{viewPFList && viewPFList.length > 0 ? (
+			{Boolean(viewPFList) && viewPFList.length > 0 ? (
 				viewPFList.map((data) => (
 					<Box className='feedback-comments-area pf-comments-area'>
 						<Box
