@@ -84,14 +84,21 @@ const ViewPersonalFeedback = (props) => {
 	};
 
 	const fetchViewFeedback = async ({ sort, search }) => {
-		const response = await viewPersonalFeedback(
-			`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`
-		);
-		if (response.data.status === 200) {
-			setViewPFList(response.data.entityList);
+		try {
+			viewPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`)
+				.then((response) => {
+					if (response && response.data && response.data.status === 200) {
+						setViewPFList(response.data.entityList);
+						setLoader(false);
+					}
+				})
+				.catch((error) => {
+					setLoader(false);
+					console.error(error);
+				});
+		} catch (e) {
 			setLoader(false);
-		} else {
-			setLoader(false);
+			console.error(e);
 		}
 	};
 	/*=========== Search User ==============*/
