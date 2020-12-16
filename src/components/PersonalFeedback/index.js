@@ -109,13 +109,16 @@ const PersonalFeedbackMenu = (props) => {
 			props
 				.requestOneToOneFeedback(data)
 				.then((response) => {
-					if (response.status === 200) {
+					if (Boolean(response) && response.data && response.data.status === 200) {
 						enqueueSnackbar(t('requestRaisedSuccessfully'), {
 							variant: 'success',
 							autoHideDuration: 3000,
 						});
 					} else {
-						enqueueSnackbar(t('errorRaisingRequest'), {
+						const responseAPI = Boolean(response) && response.data && response.data.messageList;
+						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+						const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+						enqueueSnackbar(messages, {
 							variant: 'error',
 							autoHideDuration: 3000,
 						});
