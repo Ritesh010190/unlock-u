@@ -20,6 +20,7 @@ import {
 	updatePrevRoute,
 	getUserById,
 } from '../../action/common';
+import { viewPersonalFeedback } from '../../action/personalFeedback';
 import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
 import {
@@ -122,6 +123,7 @@ const mapDispatchToProps = (dispatch) =>
 			fetchQuarterReport,
 			getGoalsDetails,
 			getUserById,
+			viewPersonalFeedback,
 		},
 		dispatch
 	);

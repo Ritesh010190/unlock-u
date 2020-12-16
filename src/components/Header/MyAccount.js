@@ -18,13 +18,16 @@ import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/Profile
 import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isModulePermission } from '../../config/utils';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import PersonalFeedbackMenu from '../PersonalFeedback';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const [open, setOpen] = useState(false);
 	const { profileOpen, setProfileOpen } = props;
 	const anchorRef = useRef(null);
 	const { t } = useTranslation();
+	const [open, setOpen] = useState(false);
+	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
+	const [showViewFeedback, setShowViewFeedback] = useState(false);
 
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
@@ -35,6 +38,11 @@ export default function MyAccount(props) {
 			return;
 		}
 		setOpen(false);
+	};
+
+	const openViewPersonalFeedback = () => {
+		setFeedbackRedirection(true);
+		setShowViewFeedback(true);
 	};
 
 	const logoutUser = () => {
@@ -98,6 +106,10 @@ export default function MyAccount(props) {
 												</Link>
 											</MenuItem>
 										))}
+									<MenuItem className='logout-btn' onClick={openViewPersonalFeedback}>
+										<LogoutIcon />
+										<Typography>{t('myPF')}</Typography>
+									</MenuItem>
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogoutIcon />
 										<Typography>{t('logout')}</Typography>
@@ -108,7 +120,15 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
-
+			{feedbackRedirection && showViewFeedback && (
+				<PersonalFeedbackMenu
+					{...props}
+					loggedInUser={true}
+					feedbackRedirection={feedbackRedirection}
+					showViewFeedback={showViewFeedback}
+					userDetail={userDetail}
+				/>
+			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
 		</div>
 	);

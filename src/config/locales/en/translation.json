@@ -442,5 +442,6 @@
 	"requestCancelForSuccess": "Request cancelled successfully.",
 	"requestCancelForFail": "Request cancelled failed.",
 	"requestOneOnOneForDefaultMessage": "I would really appreciate if you could take sometime for a one on one with me",
-	"cancelRequestAlertMsg": "Are you sure you want to cancel request for personal feedback?"
+	"cancelRequestAlertMsg": "Are you sure you want to cancel request for personal feedback?",
+	"myPF": "My Feedback"
 }
