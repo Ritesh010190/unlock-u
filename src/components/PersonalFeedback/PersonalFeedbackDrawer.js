@@ -1,0 +1,168 @@
+import React, { Fragment, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Drawer, IconButton, MenuItem, Select, Tab, Tabs, Typography } from '@material-ui/core';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import LinearLoader from '../Common/Loader';
+import ViewPersonalFeedback from './ViewPersonalFeedback';
+import RequestPersonalFeedback from './RequestPersonalFeedback';
+import GivePersonalFeedback from './GivePersonalFeedback';
+import RequestOneOnOne from './RequestOneOnOne';
+import AlertDialog from '../Common/Dialog';
+
+const PersonalFeedbackDrawer = (props) => {
+	const { type, openDrawer, loggedInUser, currentUser } = props;
+	const { t } = useTranslation();
+	const [modalWarningOpen, setWarningModalOpen] = useState(false);
+	const [formDataUpdated, setFormDataUpdated] = useState(false);
+	const [loader, setLoader] = useState(false);
+	const [tabValue, setTabValue] = useState(0);
+
+	/** Change form on dropdown change */
+	const handleLinkChange = (event) => {
+		setFormDataUpdated(false);
+		openDrawer(event, event.target.value);
+		setTabValue(0);
+	};
+	/** open popup for warning */
+	const handleDrawerConfirmation = (event) => {
+		if (formDataUpdated) {
+			setWarningModalOpen(true);
+		} else {
+			handleWaringCloseModal(event, 1);
+		}
+	};
+	/** open warning popup */
+	const handleWaringCloseModal = (e, type) => {
+		e.preventDefault();
+		if (type === 1) {
+			handlePersonalFeedbackClose(e);
+		}
+		setWarningModalOpen(false);
+	};
+	/** Close Personal Feedback Drawer  */
+	const handlePersonalFeedbackClose = (e) => {
+		openDrawer(e, 'none');
+	};
+
+	return (
+		<Fragment>
+			<Drawer
+				className='okr-drawer'
+				anchor='right'
+				open={props.open}
+				onEscapeKeyDown={handleDrawerConfirmation}
+				onBackdropClick={handleDrawerConfirmation}
+			>
+				<IconButton className='drawer-close-btn' onClick={() => props.setDrawer(false)}>
+					<RightArrowIcon />
+				</IconButton>
+				<div className='okr-drawer-area'>
+					<div className='drawer-head'>
+						{type === 'viewPersonalFeedback' && <Typography variant='h4'>{t('viewFeedbackPF')}</Typography>}
+						{type === 'givePersonalFeedback' &&
+							(loggedInUser ? (
+								<Tabs
+									value={tabValue}
+									onChange={(e, value) => setTabValue(value)}
+									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									textColor='primary'
+									className='drawer-tabs'
+									centered
+								>
+									<Tab key={'givePersonalFeedback'} label={t('givePF')} />
+									<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
+								</Tabs>
+							) : (
+								<Typography variant='h4'>{t('givePF')}</Typography>
+							))}
+						{type === 'askPersonalFeedback' &&
+							(loggedInUser ? (
+								<Tabs
+									value={tabValue}
+									onChange={(e, value) => setTabValue(value)}
+									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
+									textColor='primary'
+									className='drawer-tabs'
+									centered
+								>
+									<Tab key={'askPersonalFeedback'} label={t('askPF')} />
+									<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} />
+								</Tabs>
+							) : (
+								<Typography variant='h4'>{t('askPF')}</Typography>
+							))}
+						{type === 'requestOneOnOne' && <Typography variant='h4'>{t('1to1FeedbackPF')}</Typography>}
+
+						{loggedInUser && (
+							<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
+								<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
+								<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
+								<MenuItem value={'givePersonalFeedback'}>{t('giveFeedbackPF')}</MenuItem>
+								<MenuItem value={'requestOneOnOne'}>{t('1to1FeedbackPF')}</MenuItem>
+							</Select>
+						)}
+					</div>
+					{loader && <LinearLoader data={true} />}
+					<div className='okr-drawer-content' id='custom-scroll'>
+						<div className='okr-drawer-content-inner'>
+							<div className='okr-drawer-form-area'>
+								{type === 'viewPersonalFeedback' && (
+									<ViewPersonalFeedback
+										{...props}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
+								)}
+								{type === 'askPersonalFeedback' && (
+									<RequestPersonalFeedback
+										{...props}
+										tabValue={tabValue}
+										setTabValue={setTabValue}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										loggedInUser={loggedInUser}
+										currentUser={currentUser}
+									/>
+								)}
+								{type === 'givePersonalFeedback' && (
+									<GivePersonalFeedback
+										{...props}
+										tabValue={tabValue}
+										setTabValue={setTabValue}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
+								)}
+								{type === 'requestOneOnOne' && (
+									<RequestOneOnOne
+										{...props}
+										setLoader={setLoader}
+										handleDrawerConfirmation={handleDrawerConfirmation}
+										setFormDataUpdated={setFormDataUpdated}
+										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+									/>
+								)}
+							</div>
+						</div>
+					</div>
+				</div>
+			</Drawer>
+			{modalWarningOpen && (
+				<AlertDialog
+					module='mygoal'
+					message={t('unSavedItemAlert')}
+					handleCloseModal={handleWaringCloseModal}
+					modalOpen={modalWarningOpen}
+				/>
+			)}
+		</Fragment>
+	);
+};
+
+export default PersonalFeedbackDrawer;

@@ -24,6 +24,7 @@ import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
 import { IS_VISIBLE } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
+import PersonalFeedbackMenu from '../PersonalFeedback';
 
 const OkrItemLists = (props) => {
 	const { t } = useTranslation();
@@ -235,6 +236,7 @@ export default function MyGoalHead(props) {
 									userDetail={userDetail}
 								/>
 							)}
+						{!currentUser && !alignmentMap && <PersonalFeedbackMenu {...props} loggedInUser={true} />}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
 								disabled={currentUser ? true : false}
@@ -255,7 +257,6 @@ export default function MyGoalHead(props) {
 								<AddIconSvg />
 							</Button>
 						)}
-
 						<Popper
 							className='my-goal-actions'
 							id={id}
