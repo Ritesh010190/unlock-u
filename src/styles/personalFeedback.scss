@@ -290,22 +290,22 @@
 				padding-bottom: 0.75em;
 			}
 		}
-	}
-	.okr-form-action-wrap {
-		border-top: 1px solid rgba(161, 171, 185, 0.2);
-		margin-top: 15px;
-		.okr-form-action {
-			width: 100%;
-			justify-content: flex-end;
-			padding-top: 1.8em !important;
-		}
-	}
-	.okr-form-fields {
-		.okr-form-action {
+		.okr-form-action-wrap {
 			border-top: 1px solid rgba(161, 171, 185, 0.2);
-			width: 100%;
-			justify-content: flex-end;
-			padding-top: 1.8em !important;
+			margin-top: 15px;
+			.okr-form-action {
+				width: 100%;
+				justify-content: flex-end;
+				padding-top: 1.8em !important;
+			}
+		}
+		.okr-form-fields {
+			.okr-form-action {
+				border-top: 1px solid rgba(161, 171, 185, 0.2);
+				width: 100%;
+				justify-content: flex-end;
+				padding-top: 1.8em !important;
+			}
 		}
 	}
 }
@@ -314,5 +314,19 @@
 	.rbt-input-main {
 		background-image: url(../images/user-single-icon.svg) !important;
 		background-repeat: no-repeat;
+	}
+}
+.okr-drawer-area {
+	.search-no-record {
+		text-align: center;
+		padding-top: 4em;
+		h2,
+		h3,
+		p {
+			color: $color2;
+		}
+		img {
+			margin-top: 2em;
+		}
 	}
 }

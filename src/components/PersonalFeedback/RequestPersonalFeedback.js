@@ -8,6 +8,7 @@ import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import AlertDialog from '../Common/Dialog';
+import noRecordFound from '../../images/search-placeholder.svg';
 
 const RequestPersonalFeedback = (props) => {
 	const {
@@ -364,7 +365,7 @@ const RequestPersonalFeedback = (props) => {
 							<Box className='search-icon'>
 								{Boolean(searchFeedback) && searchFeedback.trim() ? (
 									<Box
-										style={{ transform: 'rotate(45deg)', cursor: 'pointer' }}
+										style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
 										onClick={(e) => {
 											setSearchFeedback('');
 											setSortFeedback(true);
@@ -471,7 +472,16 @@ const RequestPersonalFeedback = (props) => {
 							</Box>
 						))
 					) : (
-						<Typography>{`${t('noRecord')}!`}</Typography>
+						<Box className='search-no-record' display='flex' justifyContent='center'>
+							<Box className='no-record-message'>
+								<Typography variant='h1' component='h2'>
+									{'OOPS!'}
+								</Typography>
+								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
+								<Typography>{t('needToType')}</Typography>
+								<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+							</Box>
+						</Box>
 					)}
 				</Fragment>
 			)}
