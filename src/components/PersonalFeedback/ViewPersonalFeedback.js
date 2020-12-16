@@ -152,7 +152,7 @@ const ViewPersonalFeedback = (props) => {
 								>
 									<Box className='comments-top' display='flex' justifyContent='space-between'>
 										<Typography variant='body2'>
-											{t('giveForGivenTo')}: {data.firstName} {data.lastName}
+											{t('giveForGivenBy')}: {data.firstName} {data.lastName}
 										</Typography>
 										<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
 									</Box>

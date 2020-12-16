@@ -427,6 +427,7 @@
 	"giveForOldest": "Oldest",
 	"giveForRatedOn": "Rated On",
 	"giveForGivenTo": "Given To",
+	"giveForGivenBy": "Given By",
 	"giveForPleaseSelect": "Please select",
 	"askingForLabelPF": "Who are you requesting feedback from?",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
