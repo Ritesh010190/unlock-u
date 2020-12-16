@@ -121,9 +121,17 @@ const GivePersonalFeedback = (props) => {
 	const [expandGivenFeedback, setExpandGivenFeedback] = useState(null);
 
 	useEffect(() => {
-		fetchGiveFeedback(sortFeedback, searchFeedback, 1);
+		if (tabValue === 0) {
+			setFormData(staticData);
+			setSwitchCheck(false);
+			setSortFeedback(true);
+			setMaxFeedbackRequestId(0);
+			!Boolean(praiseCriteriaMaster) &&
+				!Boolean(growthOpportunityCriteriaMaster) &&
+				fetchGiveFeedback(sortFeedback, searchFeedback, 1);
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [tabValue]);
 
 	const handleChange = (event) => {
 		setSwitchCheck(event.target.checked);
@@ -234,6 +242,7 @@ const GivePersonalFeedback = (props) => {
 				raisedForId: allUserIds,
 				feedbackOnId: allUserIds,
 			}));
+			setFormDataUpdated(true);
 		} else {
 			setFormData(() => ({
 				...formData,
@@ -241,6 +250,9 @@ const GivePersonalFeedback = (props) => {
 				raisedForId: 0,
 				feedbackOnId: 0,
 			}));
+			if (formData.sharedRemark === t('givingForMsgPF')) {
+				setFormDataUpdated(false);
+			}
 		}
 	};
 	const fetchGiveFeedback = async (sort, searchName, type) => {
@@ -250,34 +262,52 @@ const GivePersonalFeedback = (props) => {
 				getCriteriaMaster(`typeId=${1}`),
 				getCriteriaMaster(`typeId=${2}`),
 				giveDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${searchName}`),
-			]).then((response) => {
-				if (response) {
-					let getCriteriaMastersRespPraise =
-						Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
-					let getCriteriaMastersRespGrowthOpportunity =
-						Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
-					let givingPFData =
-						Boolean(response) && response.length && response[2] && response[2].value ? response[2].value : '';
+			])
+				.then((response) => {
+					if (response) {
+						let getCriteriaMastersRespPraise =
+							Boolean(response) && response.length && response[0] && response[0].value ? response[0].value : '';
+						let getCriteriaMastersRespGrowthOpportunity =
+							Boolean(response) && response.length && response[1] && response[1].value ? response[1].value : '';
+						let givingPFData =
+							Boolean(response) && response.length && response[2] && response[2].value ? response[2].value : '';
 
-					if (
-						Boolean(getCriteriaMastersRespPraise) &&
-						getCriteriaMastersRespPraise.data &&
-						getCriteriaMastersRespPraise.data.status === 200
-					) {
-						setPraiseCriteriaMaster(getCriteriaMastersRespPraise.data.entity || []);
-					}
-					if (
-						Boolean(getCriteriaMastersRespGrowthOpportunity) &&
-						getCriteriaMastersRespGrowthOpportunity.data &&
-						getCriteriaMastersRespGrowthOpportunity.data.status === 200
-					) {
-						setGrowthOpportunityCriteriaMaster(getCriteriaMastersRespGrowthOpportunity.data.entity || []);
-					}
-					if (Boolean(givingPFData) && givingPFData.data && givingPFData.data.status === 200) {
-						setGivePFList(givingPFData.data.entityList);
+						if (
+							Boolean(getCriteriaMastersRespPraise) &&
+							getCriteriaMastersRespPraise.data &&
+							getCriteriaMastersRespPraise.data.status === 200
+						) {
+							setPraiseCriteriaMaster(getCriteriaMastersRespPraise.data.entity || []);
+						}
+						if (
+							Boolean(getCriteriaMastersRespGrowthOpportunity) &&
+							getCriteriaMastersRespGrowthOpportunity.data &&
+							getCriteriaMastersRespGrowthOpportunity.data.status === 200
+						) {
+							setGrowthOpportunityCriteriaMaster(getCriteriaMastersRespGrowthOpportunity.data.entity || []);
+						}
+						if (Boolean(givingPFData) && givingPFData.data && givingPFData.data.status === 200) {
+							setGivePFList(givingPFData.data.entityList);
+							setTimeout(() => {
+								setMaxFeedbackRequestId(0);
+							}, 5000);
+						} else {
+							setGivePFList([]);
+						}
 						setTimeout(() => {
 							setMaxFeedbackRequestId(0);
 						}, 5000);
+						setLoader(false);
+					}
+				})
+				.catch((error) => {
+					setLoader(false);
+				});
+		} else {
+			giveDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${searchName}`)
+				.then((response) => {
+					if (Boolean(response) && response.data && response.data.status === 200) {
+						setGivePFList(response.data.entityList);
 					} else {
 						setGivePFList([]);
 					}
@@ -285,22 +315,10 @@ const GivePersonalFeedback = (props) => {
 						setMaxFeedbackRequestId(0);
 					}, 5000);
 					setLoader(false);
-				}
-			});
-		} else {
-			giveDetailsPersonalFeedback(
-				`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${searchName}`
-			).then((response) => {
-				if (Boolean(response) && response.data && response.data.status === 200) {
-					setGivePFList(response.data.entityList);
-				} else {
-					setGivePFList([]);
-				}
-				setTimeout(() => {
-					setMaxFeedbackRequestId(0);
-				}, 5000);
-				setLoader(false);
-			});
+				})
+				.catch((error) => {
+					setLoader(false);
+				});
 		}
 	};
 	const updateUsersRating = (formData, praiseDetail, value) => {
@@ -487,7 +505,12 @@ const GivePersonalFeedback = (props) => {
 								<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 									{t('givingForLabelPF')}
 								</InputLabel>
-								<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
+								<GlobalSearch
+									module={'feedback'}
+									onSelectedUser={onSelectedUser}
+									{...props}
+									customClass={'rbt-input-main-personal-feedback'}
+								/>
 								{Boolean(formData) && formData.raisedForId && formData.raisedForId === 0 && formData.submit ? (
 									<Typography variant='caption' color='error'>
 										{t('selectEmployee')}
@@ -614,7 +637,7 @@ const GivePersonalFeedback = (props) => {
 							</Link>
 						</Box>
 					</Box>
-					{givePFList && givePFList.length > 0 ? (
+					{Boolean(givePFList) && givePFList.length > 0 ? (
 						givePFList.map((data) => (
 							<Box
 								key={data.feedbackDetailId}
