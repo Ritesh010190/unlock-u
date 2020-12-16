@@ -665,10 +665,16 @@ const GivePersonalFeedback = (props) => {
 								className={
 									Boolean(maxFeedbackRequestId) && data?.feedbackDetailId > maxFeedbackRequestId
 										? 'newly-highlighted personal-feed-list'
-										: 'feedback-comments-area'
+										: 'feedback-comments-area pf-comments-area'
 								}
 							>
-								<Box className='feedback-comments active'>
+								<Box
+									className={
+										Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId
+											? 'feedback-comments active'
+											: 'feedback-comments'
+									}
+								>
 									{Boolean(expandGivenFeedback) && expandGivenFeedback.feedbackDetailId === data.feedbackDetailId ? (
 										<ReplyPersonalFeedback
 											{...props}

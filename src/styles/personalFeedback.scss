@@ -276,9 +276,37 @@
 	}
 }
 .feedback-comments-area {
-	.okr-form-action {
-		width: 100%;
-		justify-content: flex-end;
+	&.pf-comments-area {
+		.feedback-comments {
+			.comments-zoom-out {
+				padding-right: 1.75em;
+			}
+			.feedback-message {
+				.MuiTypography-body1:first-child {
+					margin-bottom: 8px;
+				}
+			}
+			ul.comments-list {
+				padding-bottom: 0.75em;
+			}
+		}
+	}
+	.okr-form-action-wrap {
+		border-top: 1px solid rgba(161, 171, 185, 0.2);
+		margin-top: 15px;
+		.okr-form-action {
+			width: 100%;
+			justify-content: flex-end;
+			padding-top: 1.8em !important;
+		}
+	}
+	.okr-form-fields {
+		.okr-form-action {
+			border-top: 1px solid rgba(161, 171, 185, 0.2);
+			width: 100%;
+			justify-content: flex-end;
+			padding-top: 1.8em !important;
+		}
 	}
 }
 
