@@ -52,19 +52,19 @@ body {
 							margin-right: 0.5em;
 						}
 					}
-					&.disable-link{
-						a{
+					&.disable-link {
+						a {
 							cursor: default;
-							.MuiTypography-body1{
+							.MuiTypography-body1 {
 								color: $color2;
 							}
-							svg{
-								path{
+							svg {
+								path {
 									fill: $color2;
 								}
 							}
 						}
-						&:hover{
+						&:hover {
 							background-color: $color5;
 						}
 					}
@@ -96,19 +96,19 @@ body {
 					&:hover {
 						background: $color1Light1;
 					}
-					&.disable-link{
-						a{
+					&.disable-link {
+						a {
 							cursor: default;
-							.MuiTypography-body1{
+							.MuiTypography-body1 {
 								color: $color2;
 							}
-							svg{
-								path{
+							svg {
+								path {
 									fill: $color2;
 								}
 							}
 						}
-						&:hover{
+						&:hover {
 							background-color: $color5;
 						}
 					}
@@ -490,6 +490,12 @@ body {
 					@include flex;
 					align-items: center;
 				}
+				&.pfeedback-btn {
+					svg {
+						-webkit-filter: grayscale(100%);
+						filter: grayscale(100%);
+					}
+				}
 				&:hover {
 					background-color: $color1Light1;
 				}
@@ -506,4 +512,3 @@ body {
 		border-radius: 0 !important;
 	}
 }
-

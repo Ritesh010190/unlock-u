@@ -16,6 +16,7 @@ const RequestPersonalFeedback = (props) => {
 		setTabValue,
 		userDetail,
 		setLoader,
+		loader,
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		askDetailsPersonalFeedback,
@@ -428,6 +429,7 @@ const RequestPersonalFeedback = (props) => {
 								display='flex'
 								alignItems='center'
 								justifyContent='space-between'
+								key={`requestPF_${data.feedbackRequestId}`}
 							>
 								<Box className='personal-feed-col1' display='flex' alignItems='center'>
 									{data.imagePath ? (
@@ -444,7 +446,7 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 								<Box className='personal-feed-col2'>
 									<Typography>{getMonthDate(data.date)}</Typography>
-									<Typography variant='body2'>Asked on</Typography>
+									<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
 									<Tooltip title='Request 1:1' arrow>
@@ -491,6 +493,8 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 							</Box>
 						))
+					) : loader ? (
+						<Typography></Typography>
 					) : (
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>

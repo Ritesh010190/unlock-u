@@ -64,6 +64,7 @@ const GivePersonalFeedback = (props) => {
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		setLoader,
+		loader,
 		giveDetailsPersonalFeedback,
 		giveUpdatePersonalFeedback,
 		getCriteriaMaster,
@@ -694,6 +695,7 @@ const GivePersonalFeedback = (props) => {
 										? 'newly-highlighted personal-feed-list'
 										: 'feedback-comments-area pf-comments-area'
 								}
+								key={`PFgive_${data.feedbackDetailId}`}
 							>
 								<Box
 									className={
@@ -733,6 +735,8 @@ const GivePersonalFeedback = (props) => {
 								</Box>
 							</Box>
 						))
+					) : loader ? (
+						<Typography></Typography>
 					) : (
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
