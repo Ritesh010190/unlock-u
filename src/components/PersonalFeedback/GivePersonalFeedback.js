@@ -653,14 +653,16 @@ const GivePersonalFeedback = (props) => {
 								onKeyDown={(e) => handleSearchUserClicked(e)}
 							/>
 						</Box>
-						<Box className='sorting-action' display='flex'>
-							<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
-								{t('giveForNewest')}
-							</Link>
-							<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
-								{t('giveForOldest')}
-							</Link>
-						</Box>
+						{Boolean(givePFList) && givePFList.length > 0 && (
+							<Box className='sorting-action' display='flex'>
+								<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+									{t('giveForNewest')}
+								</Link>
+								<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+									{t('giveForOldest')}
+								</Link>
+							</Box>
+						)}
 					</Box>
 					{Boolean(givePFList) && givePFList.length > 0 ? (
 						givePFList.map((data) => (
