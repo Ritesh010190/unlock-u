@@ -26,6 +26,7 @@ const RequestPersonalFeedback = (props) => {
 		cancelRequestPersonalFeedback,
 		loggedInUser,
 		currentUser,
+		handlePersonalFeedbackClose,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -104,6 +105,8 @@ const RequestPersonalFeedback = (props) => {
 										sort: true,
 										search: '',
 									});
+								} else {
+									handlePersonalFeedbackClose();
 								}
 							} else {
 								setLoader(false);
