@@ -57,7 +57,18 @@ const ViewPersonalFeedback = (props) => {
 	};
 	/*=========== Search User ==============*/
 	const handleChange = (e) => {
-		setSearchFeedback(e.target.value);
+		const { value } = e.target;
+		e.preventDefault();
+		e.stopPropagation();
+		if (Boolean(value) && value.trim() !== '') {
+			setSearchFeedback(value);
+		} else {
+			setSearchFeedback(value);
+			fetchViewFeedback({
+				sort: sortFeedback,
+				search: value.trim(),
+			});
+		}
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {

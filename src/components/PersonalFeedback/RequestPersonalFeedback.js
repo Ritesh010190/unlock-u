@@ -53,13 +53,17 @@ const RequestPersonalFeedback = (props) => {
 	});
 
 	useEffect(() => {
+		getAPICall();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [tabValue]);
+
+	const getAPICall = () => {
+		setSearchFeedback('');
 		fetchAskFeedback({
 			sort: sortFeedback,
-			search: searchFeedback,
+			search: '',
 		});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
+	};
 	const setMessageValue = (event) => {
 		setFormDataUpdated(true);
 		event.preventDefault();
@@ -115,9 +119,11 @@ const RequestPersonalFeedback = (props) => {
 									autoHideDuration: 5000,
 								});
 							}
+							setFormDataUpdated(false);
 						})
 						.catch((error) => {
 							setLoader(false);
+							setFormDataUpdated(false);
 							console.error(error);
 						});
 				}
@@ -166,17 +172,16 @@ const RequestPersonalFeedback = (props) => {
 	const fetchAskFeedback = async ({ sort, search }) => {
 		if (loggedInUser) {
 			try {
+				setLoader(true);
 				askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`)
 					.then((response) => {
 						if (response && response.data && response.data.status === 200) {
 							setAskPFList(response.data.entityList);
-							setLoader(false);
 							setTimeout(() => {
-								setMaxFeedbackRequestId(0);
+								Boolean(maxFeedbackRequestId) && setMaxFeedbackRequestId(0);
 							}, 5000);
-						} else {
-							setLoader(false);
 						}
+						setLoader(false);
 					})
 					.catch((error) => {
 						setLoader(false);
@@ -288,7 +293,19 @@ const RequestPersonalFeedback = (props) => {
 
 	/*=========== Search User ==============*/
 	const handleChange = (e) => {
-		setSearchFeedback(e.target.value);
+		const { value } = e.target;
+		e.preventDefault();
+		e.stopPropagation();
+		if (Boolean(value) && value.trim() !== '') {
+			setSearchFeedback(value);
+		} else {
+			setSearchFeedback(value);
+			fetchAskFeedback({
+				sort: sortFeedback,
+				search: value.trim(),
+			});
+		}
+		// setSearchFeedback(e.target.value);
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
