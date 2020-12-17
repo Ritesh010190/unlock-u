@@ -451,6 +451,7 @@ const GivePersonalFeedback = (props) => {
 			Boolean(formData.criteriaFeedbackMappingRequests) &&
 			formData.criteriaFeedbackMappingRequests.length &&
 			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
+		const [sliderValue, setSliderValue] = React.useState(selectedValue ? selectedValue.score : 0);
 
 		return (
 			<Box className='growth-ratings' display='flex' justifyContent='space-between'>
@@ -465,12 +466,13 @@ const GivePersonalFeedback = (props) => {
 						name={`${name}`}
 						aria-labelledby={`${name}-slider-small-steps`}
 						step={1}
-						value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
+						value={Boolean(defaultValue) ? defaultValue : Boolean(sliderValue) ? sliderValue : 0}
 						min={0}
 						max={5}
 						valueLabelDisplay='off'
 						marks={marks}
-						onChange={(event, value) => onChangeGrowthOpportunityRating(event, value, name)}
+						onChangeCommitted={(event, value) => onChangeGrowthOpportunityRating(event, value, name)}
+						onChange={(e, value) => setSliderValue(value)}
 						disabled={disable}
 					/>
 					{Boolean(formData) && formData.submit && !selectedValue ? (
@@ -651,14 +653,16 @@ const GivePersonalFeedback = (props) => {
 								onKeyDown={(e) => handleSearchUserClicked(e)}
 							/>
 						</Box>
-						<Box className='sorting-action' display='flex'>
-							<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
-								{t('giveForNewest')}
-							</Link>
-							<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
-								{t('giveForOldest')}
-							</Link>
-						</Box>
+						{Boolean(givePFList) && givePFList.length > 0 && (
+							<Box className='sorting-action' display='flex'>
+								<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
+									{t('giveForNewest')}
+								</Link>
+								<Link className={sortFeedback ? '' : 'active'} onClick={(e) => sortAskFeedbackList(e, false)}>
+									{t('giveForOldest')}
+								</Link>
+							</Box>
+						)}
 					</Box>
 					{Boolean(givePFList) && givePFList.length > 0 ? (
 						givePFList.map((data) => (
