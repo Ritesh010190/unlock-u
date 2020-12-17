@@ -352,7 +352,6 @@ const RequestPersonalFeedback = (props) => {
 						</FormControl>
 					)}
 					<TextField
-						required
 						style={{ width: '100%' }}
 						className='feedback-message'
 						label={t('askingForMsgLabelPF')}
