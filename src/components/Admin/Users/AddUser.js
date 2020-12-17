@@ -21,14 +21,13 @@ import AlertDialog from '../../Common/Dialog';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import { UploadIcon } from '../../../config/svg/Action';
 import GlobalSearch from '../../Common/GlobalSearch';
-import { isValidEmail } from '../../../config/utils';
+import { getAPIErrorResponseMessages, isValidEmail } from '../../../config/utils';
 import { useTranslation } from 'react-i18next';
 
 export const AddUser = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const {
 		addUsersStatus,
-		addUsersError,
 		handleDrawerClose,
 		updateStatus,
 		organizationList,
@@ -129,23 +128,20 @@ export const AddUser = (props) => {
 						}
 						resetData();
 					} else {
-						const responseAPI = addUsersError;
-						const keys = Object.keys(responseAPI);
-						let messages = keys.map((item) => responseAPI[item]);
-						if (messages === '') {
-							messages = t('errorWhileAddingUser');
-						}
-						enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+						const responseAPI =
+							Boolean(response) && response.data && response.data.messageList ? response.data.messageList : '';
+						enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
 					}
 				})
-				.catch(() => {
-					const responseAPI = addUsersError;
-					const keys = Object.keys(responseAPI);
-					let messages = keys.map((item) => responseAPI[item]);
-					if (messages === '') {
-						messages = t('errorWhileAddingUser');
-					}
-					enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
+				.catch((error) => {
+					const responseAPI = Boolean(error) && error.data && error.data.messageList ? error.data.messageList : '';
+					enqueueSnackbar(`${getAPIErrorResponseMessages(responseAPI, t('errorWhileAddingUser'))} `, {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
 				});
 		}
 	};
@@ -327,7 +323,9 @@ export const AddUser = (props) => {
 											/>
 
 											<FormControl className='users-fields-col2 role-name'>
-												<InputLabel id='role-select-label' required>{t('roleLabel')}</InputLabel>
+												<InputLabel id='role-select-label' required>
+													{t('roleLabel')}
+												</InputLabel>
 												<Select
 													labelId='role-select-label'
 													id='role-select'
@@ -358,7 +356,9 @@ export const AddUser = (props) => {
 
 										<div className='users-fields'>
 											<FormControl className='org-select' style={{ width: '100%' }}>
-												<InputLabel id='org-select-label' required>{t('organizationLabel')}</InputLabel>
+												<InputLabel id='org-select-label' required>
+													{t('organizationLabel')}
+												</InputLabel>
 												<Select
 													required
 													labelId='org-select-label'

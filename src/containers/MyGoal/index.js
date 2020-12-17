@@ -34,6 +34,18 @@ import {
 	commentFeedback,
 } from '../../action/feedback';
 
+import {
+	requestOneToOnePersonalFeedback,
+	askDetailsPersonalFeedback,
+	askPersonalFeedback,
+	giveDetailsPersonalFeedback,
+	giveUpdatePersonalFeedback,
+	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
+} from '../../action/personalFeedback';
+
 const mapStateToProps = (state) => {
 	return {
 		globalSearchPage: state.commonReducer.globalSearchPage,
@@ -103,6 +115,15 @@ const mapDispatchToProps = (dispatch) =>
 			downloadPdf,
 			updateGoalDetails,
 			getGoalsDetails,
+			requestOneToOnePersonalFeedback,
+			askDetailsPersonalFeedback,
+			askPersonalFeedback,
+			giveDetailsPersonalFeedback,
+			giveUpdatePersonalFeedback,
+			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
 		},
 		dispatch
 	);

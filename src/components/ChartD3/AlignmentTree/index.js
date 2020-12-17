@@ -14,7 +14,7 @@ import Link from './Link';
 import './style.css';
 import { getFullName } from '../../../config/utils';
 export let prevData = [];
-
+export let defaultScale = 0;
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
@@ -43,21 +43,12 @@ class Tree extends React.Component {
 			};
 		}
 
-		const d3 = Tree.calculateD3Geometry(nextProps);
-		if (!deepEqual(d3, prevState.d3)) {
-			derivedState = derivedState || {};
-			derivedState.d3 = d3;
-		}
-
 		return derivedState;
 	}
 
 	componentDidMount() {
 		this.bindZoomListener(this.props);
 		this.internalState.initialRender = false;
-		setTimeout(() => {
-			this.zoomFit(0.95, 500, 80);
-		}, 101);
 	}
 
 	componentDidUpdate(prevProps) {
@@ -69,7 +60,7 @@ class Tree extends React.Component {
 			this.props.zoom !== prevProps.zoom ||
 			this.props.transitionDuration !== prevProps.transitionDuration
 		) {
-			this.zoomFit(0.65, 500, 80); //this.bindZoomListener(this.props);
+			this.bindZoomListener(this.props);
 		}
 
 		if (typeof this.props.onUpdate === 'function') {
@@ -175,7 +166,6 @@ class Tree extends React.Component {
 
 		const element1 = document.querySelectorAll('.linkBase');
 		if (element) {
-			// element1.classList.remove('highlight-node');
 			element.forEach((el) => {
 				el.classList.remove('highlight-node');
 			});
@@ -186,8 +176,26 @@ class Tree extends React.Component {
 		}
 	};
 
-	zoomFit = (paddingPercent, transitionDuration, top) => {
+	checkForNodeLength = (node) => {
+		const myGoalResp = node.myGoalOkrResponses;
+		if (
+			myGoalResp &&
+			myGoalResp.length > 0 &&
+			clone(myGoalResp).filter((item) => item.rootNode && item.parentOpen).length === 0 &&
+			myGoalResp.find((item) => item.children && item.children.length > 7 && !item._collapsed)
+		) {
+			return true;
+		}
+		return false;
+	};
+
+	zoomFit = (paddingPercent, transitionDuration, top, node, type, nodeType) => {
 		try {
+			if (type !== 1 && this.checkForNodeLength(this.props.alignResult)) {
+				paddingPercent = 0.95;
+				top = 150;
+			}
+
 			const { scaleExtent } = this.props;
 			const { rd3tSvgClassName, rd3tGClassName } = this.state;
 			const svg = select(`.${rd3tSvgClassName}`);
@@ -201,32 +209,45 @@ class Tree extends React.Component {
 			var midX = bounds.x + width / 2,
 				midY = bounds.y + height / 2;
 			if (width === 0 || height === 0) return; // nothing to fit
+
 			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-			if (scale > 1) {
-				scale = 1;
+
+			let x = fullWidth / 2 - scale * midX;
+			let y = fullHeight / 2 - scale * midY;
+			let xx = x;
+			let yy = y;
+			if (type === 1) {
+				scale = 0.55;
+				xx = -node.x;
+				yy = -node.y;
+				xx = xx * scale + fullWidth / 2;
+				yy = yy * scale + fullHeight / 2;
+				if (nodeType !== 'parent' || node.parentOpen === false) {
+					yy = yy - 180;
+				}
 			}
-
-			// if (scale < 0.5) {
-			// 	scale = 0.5;
-			// }
-			var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - 100];
-
-			svg.transition().call(
-				behavior
-					.zoom()
-					.scaleExtent([scaleExtent.min, scaleExtent.max])
-					.on('zoom', () => {
-						// eslint-disable-next-line react/no-direct-mutation-state
-						this.state.d3.scale = scale;
-						// eslint-disable-next-line react/no-direct-mutation-state
-						this.state.d3.translate = { x: translate[0], y: translate[1] };
-						root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-						this.bindZoomListener(this.props);
-					})
-					.translate(translate)
-					.scale(scale).event
-			);
-		} catch (e) {}
+			var translate = [xx, yy - top];
+			svg
+				.transition()
+				.duration(4000)
+				.call(
+					behavior
+						.zoom()
+						.scaleExtent([scaleExtent.min, scaleExtent.max])
+						.on('zoom', () => {
+							// eslint-disable-next-line react/no-direct-mutation-state
+							this.state.d3.scale = scale;
+							// eslint-disable-next-line react/no-direct-mutation-state
+							this.state.d3.translate = { x: translate[0], y: translate[1] };
+							root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+							this.bindZoomListener(this.props);
+						})
+						.translate(translate)
+						.scale(scale).event
+				);
+		} catch (e) {
+			console.log(e);
+		}
 	};
 
 	/**
@@ -437,6 +458,8 @@ class Tree extends React.Component {
 		const data = this.state.data;
 		const matches = this.findNodesById(nodeId, data, []);
 		const targetNode = matches[0];
+		this.props.setShowText(false);
+
 		// Persist the SyntheticEvent for downstream handling by users.
 		//evt.persist();
 
@@ -446,29 +469,29 @@ class Tree extends React.Component {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
-						this.zoomFit(0.65, 750);
+						this.zoomFit(0.65, 750, 100, targetNode, 1, type);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
-					}, 755);
+					}, 550);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
 					setTimeout(() => {
-						this.zoomFit(0.65, 750);
+						this.zoomFit(0.65, 750, 100, targetNode, 1, type);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
-					}, 755);
+					}, 550);
 				}
 			} else {
 				if (targetNode._collapsed) {
 					targetNode.highlight = true;
 					Tree.expandNode(targetNode, type);
 					setTimeout(() => {
-						this.zoomFit(0.65, 750);
+						this.zoomFit(0.65, 750, 100, targetNode, 1, type);
 						this.props.updatePrevData(this.state.data[0].children, targetNode);
-					}, 775);
+					}, 550);
 				} else {
 					Tree.collapseNode(targetNode, type);
 					targetNode.highlight = false;
-					setTimeout(() => this.zoomFit(0.65, 750), 775);
+					setTimeout(() => this.zoomFit(0.65, 750, 100, targetNode, 1, type), 550);
 					this.props.updatePrevData(this.state.data[0].children, targetNode);
 				}
 			}
@@ -695,13 +718,19 @@ class Tree extends React.Component {
 		const subscriptions = { ...nodeSize, ...separation, depthFactor, initialDepth };
 		return (
 			<Fragment>
-				<div className="global-header-info">
+				<div className='global-header-info'>
 					<Fragment>
 						<div className='alignment-top-text'>
-							{this.props.currentUser ? (
-								<Typography variant='body1'>{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}</Typography>
-							) : (
-								<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
+							{this.props.showText && (
+								<Fragment>
+									{this.props.currentUser ? (
+										<Typography variant='body1'>
+											{this.props.t('seeAlignedToUser', { name: getFullName(this.props.currentUser) })}
+										</Typography>
+									) : (
+										<Typography variant='body1'>{this.props.t('seeAlignedToYou')}</Typography>
+									)}
+								</Fragment>
 							)}
 						</div>
 					</Fragment>

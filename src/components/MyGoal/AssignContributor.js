@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState} from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { InputLabel, List, ListItem, Button, Avatar, Typography } from '@material-ui/core';
 import GlobalSearch from '../Common/GlobalSearch';
 import { getUserName } from '../../config/utils';
@@ -6,21 +6,21 @@ import { CancelIcon } from '../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
 
 export default function AssignContributor(props) {
-	const { goal, onSelectedUser, removeUser, addKey } = props;
+	const { goal, onSelectedUser, removeUser, addKey, fieldLabel } = props;
 	const { t } = useTranslation();
 	const [defaultFocus, setDefaultFocus] = useState(false);
 	useEffect(() => {
 		if (addKey.type === 'assignOkr' || addKey.type === 'assignKr') {
 			setDefaultFocus(true);
 		}
-	}, [addKey])
+	}, [addKey]);
 
 	return (
 		<Fragment>
 			<InputLabel shrink htmlFor='employee-search'>
-				{t('assignContributor')}
+				{fieldLabel ? fieldLabel : t('assignContributor')}
 			</InputLabel>
-			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} defaultFocus={defaultFocus}/>
+			<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} defaultFocus={defaultFocus} />
 			<div className='contributors-chip'>
 				<List>
 					{goal &&

@@ -25,7 +25,6 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 					</Button>
 				</ButtonGroup>
 			</Box>
-
 			<div className='graph-header'>
 				{objectiveDetails && (
 					<div className='okr-listing-content'>

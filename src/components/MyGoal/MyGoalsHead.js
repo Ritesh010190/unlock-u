@@ -24,6 +24,7 @@ import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
 import { IS_VISIBLE } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
+import PersonalFeedbackMenu from '../PersonalFeedback';
 
 const OkrItemLists = (props) => {
 	const { t } = useTranslation();
@@ -204,14 +205,7 @@ export default function MyGoalHead(props) {
 						/>
 					) : alignmentMap ? (
 						<Fragment>
-							<AlignmentHead alignResult={listOkrResult} />
-							{/* <div className='alignment-top-text'>
-								{currentUser ? (
-									<Typography variant='body1'>{t('seeAlignedToUser', { name: getFullName(currentUser) })}</Typography>
-								) : (
-									<Typography variant='body1'>{t('seeAlignedToYou')}</Typography>
-								)}
-							</div> */}
+							<AlignmentHead alignResult={listOkrResult} {...props} currentUser={currentUser} />
 						</Fragment>
 					) : (
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
@@ -242,6 +236,7 @@ export default function MyGoalHead(props) {
 									userDetail={userDetail}
 								/>
 							)}
+						{!currentUser && !alignmentMap && <PersonalFeedbackMenu {...props} loggedInUser={true} />}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
 								disabled={currentUser ? true : false}
@@ -262,7 +257,6 @@ export default function MyGoalHead(props) {
 								<AddIconSvg />
 							</Button>
 						)}
-
 						<Popper
 							className='my-goal-actions'
 							id={id}

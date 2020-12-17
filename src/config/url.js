@@ -12,4 +12,4 @@ export const OkrManagement = 'https://okrservice-dev.compunnel.com/api';
 export const Reports = 'https://okr-qa-reporting.compunnel.com/api/';
 
 /** feedback */
-export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api/Feedback/';
+export const FEEDBACK_BASE_URL = 'https://feedback-api-dev.compunnel.com/api';

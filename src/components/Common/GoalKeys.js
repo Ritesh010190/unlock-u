@@ -5,11 +5,7 @@ export default function GoalKeys(props) {
 	const { item } = props;
 	return (
 		<ListItem className='okr-col1'>
-			<ListItemText
-				primary={
-					<Typography>{item.keyDescription}</Typography>
-				}
-			/>
+			<ListItemText primary={<Typography>{item.keyDescription}</Typography>} />
 		</ListItem>
 	);
 }

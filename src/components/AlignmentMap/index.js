@@ -14,6 +14,7 @@ import AlertDialog from '../Common/Dialog';
 import { getQuarterStartEnd, findById, toAlignTree, toAlignGoalTree } from '../../config/utils';
 import '../../styles/alignment.scss';
 import { useTranslation } from 'react-i18next';
+import { ALIGNMENT_MAP } from '../../config/app-url';
 
 export let prevData = [];
 export default function AlignmentMap(props) {
@@ -22,6 +23,7 @@ export default function AlignmentMap(props) {
 	const {
 		alignResult,
 		getAlignmentList,
+		getAlignmentGraphList,
 		resetAlignment,
 		addGoalsStatus,
 		resetFeedback,
@@ -51,6 +53,7 @@ export default function AlignmentMap(props) {
 	const [dataFound, setDataFound] = useState(false);
 	const [translate, setTranslate] = useState({ x: 0, y: 0 });
 	const [transitionDuration, setTransitionDuration] = useState(10);
+	const [showText, setShowText] = useState(true);
 	const treeRef = useRef();
 
 	useEffect(() => {
@@ -167,10 +170,16 @@ export default function AlignmentMap(props) {
 		});
 		setChecked({});
 		removeLocalStorageItem('originalData');
-		const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&orgId=${
-			userDetail && userDetail.organisationId
-		}&year=${selectedYear}`;
-		getAlignmentList(data);
+
+		if (history.location.pathname !== ALIGNMENT_MAP) {
+			const data = `emailId=kriti.malhotra@infoprolearning.com`;
+			getAlignmentGraphList(data);
+		} else {
+			const data = `empId=${userDetail && userDetail.employeeId}&cycle=${cycleId}&orgId=${
+				userDetail && userDetail.organisationId
+			}&year=${selectedYear}`;
+			getAlignmentList(data);
+		}
 		try {
 			const dimensions = treeRef?.current?.getBoundingClientRect();
 			setTranslate({
@@ -180,12 +189,14 @@ export default function AlignmentMap(props) {
 		} catch (e) {}
 	};
 
+	const getMinY = (data) => data.reduce((min, p) => (p.alignLevel < min ? p.alignLevel : min), data[0].alignLevel);
+
 	const updateAlignmentList = (arr) => {
-		//console.log(arr, '----');
-		const minAlignLevel = arr[0].alignLevel;
+		const minAlignLevel = getMinY(arr); //arr[0].alignLevel;
 		const { state } = history?.location;
 
 		const tree = toAlignGoalTree(arr, state);
+
 		if (minAlignLevel < 0) {
 			const addParentNode = tree.filter((item) => item.alignLevel > minAlignLevel);
 			const updatedList = addParentNode.map((item, indexVal) => {
@@ -314,14 +325,20 @@ export default function AlignmentMap(props) {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const updatePrevData = (data) => {
+	const updatePrevData = (data, node) => {
+		if (node) {
+			const resp = alignResult.myGoalOkrResponses.find((item) => item.goalObjectiveId === node.goalObjectiveId);
+			if (resp) {
+				resp.parentOpen = node.parentOpen;
+			}
+		}
 		prevData = clone([...data]);
 		setData(data);
 	};
 
 	const handleChange = (e, obj) => {
 		e.preventDefault();
-
+		setShowText(false);
 		setTransitionDuration(0);
 
 		if (prevData.length === 0) {
@@ -406,7 +423,6 @@ export default function AlignmentMap(props) {
 				}
 				return item;
 			});
-			console.log(original);
 			setData(original);
 			setChecked({ isOpen: false, nodeData: {}, id: 0 });
 
@@ -532,7 +548,9 @@ export default function AlignmentMap(props) {
 							transitionDuration={transitionDuration}
 							updatePrevData={updatePrevData}
 							setTransitionDuration={setTransitionDuration}
-							t ={t}
+							showText={showText}
+							setShowText={setShowText}
+							t={t}
 							{...props}
 						/>
 					</Fragment>

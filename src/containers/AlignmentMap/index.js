@@ -7,6 +7,7 @@ import {
 	getAlignmentObjectivesList,
 	resetAlignment,
 	updateAlignmentStatus,
+	getAlignmentGraphList,
 } from '../../action/alignment';
 import {
 	resetFeedback,
@@ -69,6 +70,7 @@ const mapStateToProps = (state) => {
 
 		listOkrStatusSuccess: state.okrReducer.listOkrStatusSuccess,
 		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
+		prevRoute: state.commonReducer.prevRoute,
 	};
 };
 
@@ -105,6 +107,7 @@ const mapDispatchToProps = (dispatch) =>
 			updateAlignmentStatus,
 			updateGoalDetails,
 			getGoalsDetails,
+			getAlignmentGraphList,
 		},
 		dispatch
 	);
