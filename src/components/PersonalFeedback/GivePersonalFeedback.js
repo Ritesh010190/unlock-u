@@ -695,7 +695,6 @@ const GivePersonalFeedback = (props) => {
 										? 'newly-highlighted personal-feed-list'
 										: 'feedback-comments-area pf-comments-area'
 								}
-								key={`PFgive_${data.feedbackDetailId}`}
 							>
 								<Box
 									className={

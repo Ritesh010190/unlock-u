@@ -44,6 +44,7 @@ const PersonalFeedbackMenu = (props) => {
 		if (showViewFeedback) {
 			openDrawer('', 'viewPersonalFeedback');
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showViewFeedback]);
 
 	const handlePopoverOpen = (event) => {
