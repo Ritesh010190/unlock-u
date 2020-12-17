@@ -120,6 +120,7 @@ const PersonalFeedbackDrawer = (props) => {
 									<ViewPersonalFeedback
 										{...props}
 										setLoader={setLoader}
+										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
@@ -132,6 +133,7 @@ const PersonalFeedbackDrawer = (props) => {
 										tabValue={tabValue}
 										setTabValue={setTabValue}
 										setLoader={setLoader}
+										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
@@ -145,6 +147,7 @@ const PersonalFeedbackDrawer = (props) => {
 										tabValue={tabValue}
 										setTabValue={setTabValue}
 										setLoader={setLoader}
+										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}

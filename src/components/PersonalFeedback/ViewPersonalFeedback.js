@@ -8,7 +8,7 @@ import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 
 const ViewPersonalFeedback = (props) => {
-	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated } = props;
+	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated, loader } = props;
 	const { t } = useTranslation();
 	const [viewPFList, setViewPFList] = useState([]);
 	const [sortFeedback, setSortFeedback] = useState(true);
@@ -162,6 +162,8 @@ const ViewPersonalFeedback = (props) => {
 						</Box>
 					</Box>
 				))
+			) : loader ? (
+				<Typography></Typography>
 			) : (
 				<Box className='search-no-record' display='flex' justifyContent='center'>
 					<Box className='no-record-message'>

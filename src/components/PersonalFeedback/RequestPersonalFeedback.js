@@ -16,6 +16,7 @@ const RequestPersonalFeedback = (props) => {
 		setTabValue,
 		userDetail,
 		setLoader,
+		loader,
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		askDetailsPersonalFeedback,
@@ -472,6 +473,8 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 							</Box>
 						))
+					) : loader ? (
+						<Typography></Typography>
 					) : (
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>

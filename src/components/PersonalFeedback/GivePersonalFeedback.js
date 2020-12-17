@@ -64,6 +64,7 @@ const GivePersonalFeedback = (props) => {
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		setLoader,
+		loader,
 		giveDetailsPersonalFeedback,
 		giveUpdatePersonalFeedback,
 		getCriteriaMaster,
@@ -711,6 +712,8 @@ const GivePersonalFeedback = (props) => {
 								</Box>
 							</Box>
 						))
+					) : loader ? (
+						<Typography></Typography>
 					) : (
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
