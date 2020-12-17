@@ -112,7 +112,7 @@ export default function MyAccount(props) {
 												</Link>
 											</MenuItem>
 										))}
-									<MenuItem className='logout-btn' onClick={openViewPersonalFeedback}>
+									<MenuItem className='logout-btn pfeedback-btn' onClick={openViewPersonalFeedback}>
 										<PersonalFeedbackIcon />
 										<Typography>{t('myPF')}</Typography>
 									</MenuItem>
