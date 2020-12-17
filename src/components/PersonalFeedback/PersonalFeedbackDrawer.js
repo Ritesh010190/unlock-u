@@ -160,6 +160,7 @@ const PersonalFeedbackDrawer = (props) => {
 									<RequestOneOnOne
 										{...props}
 										setLoader={setLoader}
+										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
