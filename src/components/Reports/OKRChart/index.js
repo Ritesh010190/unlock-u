@@ -166,6 +166,9 @@ const OKRChart = (props) => {
 						storeDataBeforeHover={storeDataBeforeHover}
 						contributorDetail={contributorDetail}
 					/>
+					<div class='help-text'>
+						<p>Please drag cursor and select the area to zoom in on a specific section of the chart</p>
+					</div>
 					<div className='okr-label-bg'></div>
 				</Box>
 			</Box>
