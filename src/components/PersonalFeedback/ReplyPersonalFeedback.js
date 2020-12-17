@@ -219,6 +219,7 @@ export const ReplyPersonalFeedback = (props) => {
 							setReplyFormData(defaultData);
 							fetchGiveFeedback(true, '', 0);
 							setIsReply(false);
+							setFormDataUpdated(false);
 						} else {
 							enqueueSnackbar(t('errorAddingComment'), {
 								variant: 'error',
