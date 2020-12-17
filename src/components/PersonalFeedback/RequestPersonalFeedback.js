@@ -367,7 +367,7 @@ const RequestPersonalFeedback = (props) => {
 					<div className='okr-form-action feedback-action'>
 						<Button
 							className='submitBtn btn1'
-							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0}
+							disabled={formData.requestRemark.trim() === '' || formData.raisedForId.length === 0 || loader}
 							onClick={(event) => submitRequest(event, 1)}
 							color='primary'
 						>
