@@ -176,7 +176,7 @@
 			padding-bottom: 0.5em;
 		}
 		.MuiRating-label {
-			margin-right: 10px;
+			padding-right: 10px;
 			.MuiRating-icon {
 				svg {
 					path {
@@ -190,14 +190,14 @@
 						}
 					}
 				}
-				&:hover {
+				&.MuiRating-iconActive {
 					svg {
 						path {
 							fill: #e3e6ea;
 							stroke: $color2;
 						}
 					}
-				}
+				}				
 			}
 		}
 		.MuiTypography-caption {
