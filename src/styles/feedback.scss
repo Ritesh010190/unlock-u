@@ -49,10 +49,11 @@
 			border: 1px solid #cb00ff;
 		}
 		&.active {
-			-webkit-transform: scale(1.03);
-			-moz-transform: scale(1.03);
-			transform: scale(1.03);
-			box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+			-webkit-transform: scale(1.02);
+			-moz-transform: scale(1.02);
+			transform: scale(1.02);
+			box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+			margin-bottom: 1.5em;
 		}
 		ul {
 			padding: 0;
