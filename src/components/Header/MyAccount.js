@@ -19,6 +19,7 @@ import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageSe
 import { getUserName, isModulePermission } from '../../config/utils';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import PersonalFeedbackMenu from '../PersonalFeedback';
+import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -53,6 +54,11 @@ export default function MyAccount(props) {
 		} else {
 			window.location.reload();
 		}
+	};
+
+	const resetPFData = () => {
+		setFeedbackRedirection(false);
+		setShowViewFeedback(false);
 	};
 
 	return (
@@ -106,8 +112,8 @@ export default function MyAccount(props) {
 												</Link>
 											</MenuItem>
 										))}
-									<MenuItem className='logout-btn' onClick={openViewPersonalFeedback}>
-										<LogoutIcon />
+									<MenuItem className='view-pf-btn' onClick={openViewPersonalFeedback}>
+										<PersonalFeedbackIcon />
 										<Typography>{t('myPF')}</Typography>
 									</MenuItem>
 									<MenuItem className='logout-btn' onClick={logoutUser}>
@@ -127,6 +133,7 @@ export default function MyAccount(props) {
 					feedbackRedirection={feedbackRedirection}
 					showViewFeedback={showViewFeedback}
 					userDetail={userDetail}
+					resetPFData={resetPFData}
 				/>
 			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}

@@ -25,7 +25,7 @@ import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
 
 const PersonalFeedbackMenu = (props) => {
-	const { loggedInUser, feedbackRedirection, showViewFeedback } = props;
+	const { loggedInUser, feedbackRedirection, showViewFeedback, resetPFData } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
@@ -96,6 +96,8 @@ const PersonalFeedbackMenu = (props) => {
 					givePersonalFeedback: false,
 					requestOneOnOne: false,
 				});
+				alert('99');
+				resetPersonalFeedbackData();
 				break;
 		}
 	};
@@ -138,8 +140,17 @@ const PersonalFeedbackMenu = (props) => {
 				});
 		}
 		setModalOpen(false);
+		alert('142')
+		resetPersonalFeedbackData();
 	};
 
+	const resetPersonalFeedbackData = () => {
+		if (showViewFeedback) {
+			try {
+				resetPFData();
+			} catch (err) {}
+		}
+	};
 	return (
 		<Fragment>
 			{!feedbackRedirection && (
@@ -204,6 +215,7 @@ const PersonalFeedbackMenu = (props) => {
 					openDrawer={openDrawer}
 					setDrawer={setDrawer}
 					open={drawer.viewPersonalFeedback}
+					showViewFeedback={showViewFeedback}
 				/>
 			)}
 			{drawer.askPersonalFeedback && (
