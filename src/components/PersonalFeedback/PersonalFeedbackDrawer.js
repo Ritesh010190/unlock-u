@@ -123,6 +123,7 @@ const PersonalFeedbackDrawer = (props) => {
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										loggedInUser={loggedInUser}
 										currentUser={currentUser}
 									/>
 								)}
@@ -148,6 +149,8 @@ const PersonalFeedbackDrawer = (props) => {
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										loggedInUser={loggedInUser}
+										currentUser={currentUser}
 									/>
 								)}
 								{type === 'requestOneOnOne' && (
@@ -157,6 +160,8 @@ const PersonalFeedbackDrawer = (props) => {
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										loggedInUser={loggedInUser}
+										currentUser={currentUser}
 									/>
 								)}
 							</div>

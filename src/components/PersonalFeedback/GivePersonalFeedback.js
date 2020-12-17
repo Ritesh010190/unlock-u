@@ -69,6 +69,7 @@ const GivePersonalFeedback = (props) => {
 		getCriteriaMaster,
 		loggedInUser,
 		currentUser,
+		handlePersonalFeedbackClose,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -184,7 +185,7 @@ const GivePersonalFeedback = (props) => {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
-					loggedInUser && !Boolean(currentUser) ? setTabValue(1) : setFormData(staticData);
+					loggedInUser && !Boolean(currentUser) ? setTabValue(1) : handlePersonalFeedbackClose();
 					fetchGiveFeedback(true, '', 0);
 					setFormData(staticData);
 				} else {
