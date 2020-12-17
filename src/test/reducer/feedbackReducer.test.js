@@ -2,25 +2,25 @@ import feedbackReducer from '../../reducers/feedback';
 import * as actionTypes from '../../action/actionTypes';
 
 describe('Feedback Reducer', () => {
-    it('should handle initial state', () => {
-        expect(feedbackReducer(undefined, {})).toEqual({
-            fetchFeedbackPending: false,
-            fetchFeedbackSuccess: false,
-            fetchFeedbackResult: [],
-            fetchFeedbackError: {},
-            giveFeedbackStatus: '',
-            askFeedbackStatus: '',
-            feedback1To1Status: '',
-            commentFeedback: false,
-        });
-    });
-    
-    it('should handle FETCH_FEEDBACK_PENDING', () => {
+	it('should handle initial state', () => {
+		expect(feedbackReducer(undefined, {})).toEqual({
+			fetchFeedbackPending: false,
+			fetchFeedbackSuccess: false,
+			fetchFeedbackResult: [],
+			fetchFeedbackError: {},
+			giveFeedbackStatus: '',
+			askFeedbackStatus: '',
+			feedback1To1Status: '',
+			commentFeedback: false,
+		});
+	});
+
+	it('should handle FETCH_FEEDBACK_PENDING', () => {
 		expect(
 			feedbackReducer(
 				{
 					fetchFeedbackPending: false,
-				    fetchFeedbackSuccess: true,
+					fetchFeedbackSuccess: true,
 				},
 				{
 					type: actionTypes.FETCH_FEEDBACK_PENDING,
@@ -28,54 +28,53 @@ describe('Feedback Reducer', () => {
 			)
 		).toEqual({
 			fetchFeedbackPending: true,
-            fetchFeedbackSuccess: false,
+			fetchFeedbackSuccess: false,
 		});
-    });
-    
-    it('should handle FETCH_FEEDBACK_SUCCESS', () => {
+	});
+
+	it('should handle FETCH_FEEDBACK_SUCCESS', () => {
 		expect(
 			feedbackReducer(
 				{
 					fetchFeedbackPending: true,
-                    fetchFeedbackSuccess: false,
-                    fetchFeedbackResult: {},
+					fetchFeedbackSuccess: false,
+					fetchFeedbackResult: {},
 				},
 				{
-                    type: actionTypes.FETCH_FEEDBACK_SUCCESS,
-                    payload: {
-                        entity: {'key': 'value'}
-                    }
+					type: actionTypes.FETCH_FEEDBACK_SUCCESS,
+					payload: {
+						entity: { key: 'value' },
+					},
 				}
 			)
 		).toEqual({
 			fetchFeedbackPending: false,
-            fetchFeedbackSuccess: true,
-            fetchFeedbackResult: {'key' : 'value'},
+			fetchFeedbackSuccess: true,
+			fetchFeedbackResult: { key: 'value' },
 		});
 	});
 
-    it('should handle FETCH_FEEDBACK_FAILED', () => {
+	it('should handle FETCH_FEEDBACK_FAILED', () => {
 		expect(
 			feedbackReducer(
 				{
 					fetchFeedbackPending: true,
-                    fetchFeedbackSuccess: true,
-                    fetchFeedbackError: {},
+					fetchFeedbackSuccess: true,
+					fetchFeedbackError: {},
 				},
 				{
-                    type: actionTypes.FETCH_FEEDBACK_FAILED,
-                    error: { 'Error': '400' }
+					type: actionTypes.FETCH_FEEDBACK_FAILED,
+					error: { Error: '400' },
 				}
 			)
 		).toEqual({
 			fetchFeedbackPending: false,
-            fetchFeedbackSuccess: false,
-            fetchFeedbackError: { 'Error': '400' },
+			fetchFeedbackSuccess: false,
+			fetchFeedbackError: { Error: '400' },
 		});
 	});
 
-
-    it('should handle GIVE_FEEDBACK_PENDING', () => {
+	it('should handle GIVE_FEEDBACK_PENDING', () => {
 		expect(
 			feedbackReducer(
 				{
@@ -88,17 +87,17 @@ describe('Feedback Reducer', () => {
 		).toEqual({
 			giveFeedbackStatus: 'pending',
 		});
-    });
-    
-    it('should handle GIVE_FEEDBACK_SUCCESS', () => {
+	});
+
+	it('should handle GIVE_FEEDBACK_SUCCESS', () => {
 		expect(
 			feedbackReducer(
 				{
 					giveFeedbackStatus: '',
 				},
 				{
-                    type: actionTypes.GIVE_FEEDBACK_SUCCESS,
-                    payload: { status: 200},
+					type: actionTypes.GIVE_FEEDBACK_SUCCESS,
+					payload: { status: 200 },
 				}
 			)
 		).toEqual({
@@ -106,14 +105,14 @@ describe('Feedback Reducer', () => {
 		});
 	});
 
-    it('should handle GIVE_FEEDBACK_FAILED', () => {
+	it('should handle GIVE_FEEDBACK_FAILED', () => {
 		expect(
 			feedbackReducer(
 				{
 					giveFeedbackStatus: '',
 				},
 				{
-                    type: actionTypes.GIVE_FEEDBACK_FAILED,
+					type: actionTypes.GIVE_FEEDBACK_FAILED,
 				}
 			)
 		).toEqual({
@@ -121,8 +120,7 @@ describe('Feedback Reducer', () => {
 		});
 	});
 
-
-    it('should handle ASK_FEEDBACK_PENDING', () => {
+	it('should handle ASK_FEEDBACK_PENDING', () => {
 		expect(
 			feedbackReducer(
 				{
@@ -135,17 +133,17 @@ describe('Feedback Reducer', () => {
 		).toEqual({
 			askFeedbackStatus: 'pending',
 		});
-    });
-    
-    it('should handle ASK_FEEDBACK_SUCCESS', () => {
+	});
+
+	it('should handle ASK_FEEDBACK_SUCCESS', () => {
 		expect(
 			feedbackReducer(
 				{
 					askFeedbackStatus: '',
 				},
 				{
-                    type: actionTypes.ASK_FEEDBACK_SUCCESS,
-                    payload: { status: 200},
+					type: actionTypes.ASK_FEEDBACK_SUCCESS,
+					payload: { status: 200 },
 				}
 			)
 		).toEqual({
@@ -153,14 +151,14 @@ describe('Feedback Reducer', () => {
 		});
 	});
 
-    it('should handle ASK_FEEDBACK_FAILED', () => {
+	it('should handle ASK_FEEDBACK_FAILED', () => {
 		expect(
 			feedbackReducer(
 				{
 					askFeedbackStatus: '',
 				},
 				{
-                    type: actionTypes.ASK_FEEDBACK_FAILED,
+					type: actionTypes.ASK_FEEDBACK_FAILED,
 				}
 			)
 		).toEqual({
@@ -168,8 +166,7 @@ describe('Feedback Reducer', () => {
 		});
 	});
 
-
-    it('should handle FEEDBACK_1_TO_1_PENDING', () => {
+	it('should handle FEEDBACK_1_TO_1_PENDING', () => {
 		expect(
 			feedbackReducer(
 				{
@@ -182,17 +179,17 @@ describe('Feedback Reducer', () => {
 		).toEqual({
 			feedback1To1Status: 'pending',
 		});
-    });
-    
-    it('should handle FEEDBACK_1_TO_1_SUCCESS', () => {
+	});
+
+	it('should handle FEEDBACK_1_TO_1_SUCCESS', () => {
 		expect(
 			feedbackReducer(
 				{
 					feedback1To1Status: '',
 				},
 				{
-                    type: actionTypes.FEEDBACK_1_TO_1_SUCCESS,
-                    payload: { status: 200},
+					type: actionTypes.FEEDBACK_1_TO_1_SUCCESS,
+					payload: { status: 200 },
 				}
 			)
 		).toEqual({
@@ -200,14 +197,14 @@ describe('Feedback Reducer', () => {
 		});
 	});
 
-    it('should handle FEEDBACK_1_TO_1_FAILED', () => {
+	it('should handle FEEDBACK_1_TO_1_FAILED', () => {
 		expect(
 			feedbackReducer(
 				{
 					feedback1To1Status: '',
 				},
 				{
-                    type: actionTypes.FEEDBACK_1_TO_1_FAILED,
+					type: actionTypes.FEEDBACK_1_TO_1_FAILED,
 				}
 			)
 		).toEqual({
@@ -215,8 +212,7 @@ describe('Feedback Reducer', () => {
 		});
 	});
 
-
-    it('should handle COMMENT_FEEDBACK_PENDING', () => {
+	it('should handle COMMENT_FEEDBACK_PENDING', () => {
 		expect(
 			feedbackReducer(
 				{
@@ -229,17 +225,17 @@ describe('Feedback Reducer', () => {
 		).toEqual({
 			commentFeedbackStatus: 'pending',
 		});
-    });
-    
-    it('should handle COMMENT_FEEDBACK_SUCCESS', () => {
+	});
+
+	it('should handle COMMENT_FEEDBACK_SUCCESS', () => {
 		expect(
 			feedbackReducer(
 				{
 					commentFeedbackStatus: '',
 				},
 				{
-                    type: actionTypes.COMMENT_FEEDBACK_SUCCESS,
-                    payload: { status: 200},
+					type: actionTypes.COMMENT_FEEDBACK_SUCCESS,
+					payload: { status: 200 },
 				}
 			)
 		).toEqual({
@@ -247,14 +243,14 @@ describe('Feedback Reducer', () => {
 		});
 	});
 
-    it('should handle COMMENT_FEEDBACK_FAILED', () => {
+	it('should handle COMMENT_FEEDBACK_FAILED', () => {
 		expect(
 			feedbackReducer(
 				{
 					commentFeedbackStatus: '',
 				},
 				{
-                    type: actionTypes.COMMENT_FEEDBACK_FAILED,
+					type: actionTypes.COMMENT_FEEDBACK_FAILED,
 				}
 			)
 		).toEqual({
@@ -262,32 +258,32 @@ describe('Feedback Reducer', () => {
 		});
 	});
 
-    it('should handle RESET_FEEDBACK', () => {
+	it('should handle RESET_FEEDBACK', () => {
 		expect(
-			feedbackReducer({
-				fetchFeedbackPending: true,
-                fetchFeedbackSuccess: true,
-                fetchFeedbackResult: [],
-                fetchFeedbackError: {},
-                giveFeedbackStatus: '',
-                askFeedbackStatus: '',
-                feedback1To1Status: '',
-                commentFeedback: true,
-			}, {
-				type: actionTypes.RESET_FEEDBACK
-			})
-		).toEqual(
-			{
-                fetchFeedbackPending: false,
-                fetchFeedbackSuccess: false,
-                fetchFeedbackResult: [],
-                fetchFeedbackError: {},
-                giveFeedbackStatus: '',
-                askFeedbackStatus: '',
-                feedback1To1Status: '',
-                commentFeedback: false,
-			}
-		)
-    });
-
+			feedbackReducer(
+				{
+					fetchFeedbackPending: true,
+					fetchFeedbackSuccess: true,
+					fetchFeedbackResult: [],
+					fetchFeedbackError: {},
+					giveFeedbackStatus: '',
+					askFeedbackStatus: '',
+					feedback1To1Status: '',
+					commentFeedback: true,
+				},
+				{
+					type: actionTypes.RESET_FEEDBACK,
+				}
+			)
+		).toEqual({
+			fetchFeedbackPending: false,
+			fetchFeedbackSuccess: false,
+			fetchFeedbackResult: [],
+			fetchFeedbackError: {},
+			giveFeedbackStatus: '',
+			askFeedbackStatus: '',
+			feedback1To1Status: '',
+			commentFeedback: false,
+		});
+	});
 });

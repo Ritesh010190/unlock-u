@@ -21,6 +21,7 @@ export default function MyRoleHead(props) {
 		}
 	};
 	/*============ Download User List ================*/
+	/*
 	const className = 'download-btn',
 		filename = 'RoleList',
 		fields = {
@@ -33,6 +34,7 @@ export default function MyRoleHead(props) {
 			padding: '5px',
 		},
 		text = '';
+	*/
 	/*============ Download User List End ============*/
 	const [scrolled, setScrolled] = useState(false);
 

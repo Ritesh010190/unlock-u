@@ -20,7 +20,7 @@ import Logo from '../../images/okr-logo.svg';
 import { getQuarterStartEnd } from '../../config/utils';
 
 function SimpleDialog(props) {
-	const { openAboutUs, aboutUsOpen, handleMenuClick } = props;
+	const { openAboutUs, aboutUsOpen } = props;
 	const { t } = useTranslation();
 	let { currentYear } = getQuarterStartEnd();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));

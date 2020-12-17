@@ -78,11 +78,11 @@ export const MY_GOAL_DETAIL = `${OkrManagement}/Dashboard/GetGoalDetail`;
 export const ALIGNMENT_LIST = `${OkrManagement}/Alignment/AlignmentGoalMap`;
 export const ALIGNMENT_DETAIL_LIST = `${OkrManagement}/Alignment/AssociateObjectiveAlignment`;
 export const ALIGNMENT_PARENT_DETAIL = `${OkrManagement}/Alignment/GetAllParentAlignment`;
-
+export const ALIGNMENT_GRAPH_DETAIL = `${OkrManagement}/Alignment/AlignmentGoalMapGraph`;
 /** ------Reports------- */
 export const AVG_OKR_REPORT = `${OkrManagement}/Report/AvgOkrReport`;
 export const WEEKLY_KR_REPORT = `${OkrManagement}/Report/WeeklyKrReports`;
-export const MOST_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}MostFeedbackReport`;
+export const MOST_FEEDBACK_REPORT = `${FEEDBACK_BASE_URL}/Feedback/MostFeedbackReport`;
 export const WEEKLY_KR_GROWTH_REPORT = `${OkrManagement}/Report/KrUpdateGrowthCycle`;
 export const LEAST_RISK_OKR_REPORT = `${OkrManagement}/Report/MostLeastOkrRisk`;
 export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResultRisk`;
@@ -91,14 +91,25 @@ export const LEAST_RISK_KR_REPORT = `${OkrManagement}/Report/MostLeastOkrKeyResu
 export const GLOBAL_SEARCH = `${UserManagement}/User/Search`;
 
 /** Feedback */
-export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}Provide`;
-export const ASK_FEEDBACK = `${FEEDBACK_BASE_URL}Ask`;
-export const FETCH_FEEDBACK = `${FEEDBACK_BASE_URL}Feedback`;
-export const FEEDBACK_1To1 = `${FEEDBACK_BASE_URL}OneToOne/Request`;
-export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}Comment`;
-export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}MyGoalFeedbackResponse`;
+export const GIVE_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Provide`;
+export const ASK_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Ask`;
+export const FETCH_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Feedback`;
+export const FEEDBACK_1To1 = `${FEEDBACK_BASE_URL}/Feedback/OneToOne/Request`;
+export const COMMENT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/Comment`;
+export const REDIRECT_FEEDBACK = `${FEEDBACK_BASE_URL}/Feedback/MyGoalFeedbackResponse`;
 
 /** common */
 export const CYCLE_DETAILS = `${UserManagement}/Organisation/GetOrganisationCycleDetails`;
 export const IMPORT_CYCLE_DETAILS = `${UserManagement}/Organisation/GetImportOkrCycle`;
 export const GET_ORGANIZATION_OBJECTIVE = `${UserManagement}/Organisation/GetObjectives`;
+
+/** Personal Feedback */
+export const PERSONAL_FEEDBACK_OneOnOne = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedbackOneOnOne`;
+export const PERSONAL_FEEDBACK_ASK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/AskPersonalFeedback`;
+export const PERSONAL_FEEDBACK_ASK_DETAIL = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/AskedPersonalFeedbackDetails`;
+export const PERSONAL_FEEDBACK_FETCH_GIVING_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/ProvidePersonalFeedback`;
+export const PERSONAL_FEEDBACK_UPDATE_GIVING_FEEDBACK = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/Provide`;
+export const PERSONAL_FEEDBACK_CRITERIA_MASTER = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/CriteriaMaster`;
+export const PERSONAL_FEEDBACK_REQUEST_AGAIN = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/RequestFeedbackAgain`;
+export const PERSONAL_FEEDBACK_CANCEL_REQUEST = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/CancelFeedback`;
+export const PERSONAL_FEEDBACK_VIEW = `${FEEDBACK_BASE_URL}/PersonalizeFeedback/PersonalFeedback`;

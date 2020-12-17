@@ -27,7 +27,7 @@ import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
-import Organizations from '../components/Admin/Organizations';
+// import Organizations from '../components/Admin/Organizations';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -231,6 +231,7 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/unlock-me' exact component={Dashboard} />
 				<PrivateRoute path='/my-goal' exact component={MyGoal} />
 				<PrivateRoute path='/goal-map' exact component={AlignmentMap} />
+				<PrivateRoute path='/goal-map-poc' exact component={AlignmentMap} />
 				<PrivateRoute path='/people' exact component={People} />
 				<PrivateRoute path='/organization' exact component={Organization} />
 				<PrivateRoute path='/roles' exact component={Roles} />

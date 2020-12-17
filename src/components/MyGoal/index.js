@@ -224,6 +224,11 @@ export default function MyGoal(props) {
 		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item) => {
+				item.myGoalsDetails = item.myGoalsDetails.map((subItem) => ({
+					...subItem,
+					noOfContributor: subItem.contributors.length + 1,
+				}));
+
 				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
 				} else {
@@ -269,7 +274,8 @@ export default function MyGoal(props) {
 
 	const expandAllObjective = () => {
 		setExpandAll((prev) => !prev);
-		updateExpandOption(expandAll);
+		const goalListUpdated = updateExpandOption(expandAll);
+		setMyGoalList(goalListUpdated);
 	};
 
 	const [openKeyResult, setOpenKeyResult] = useState({
@@ -382,7 +388,12 @@ export default function MyGoal(props) {
 		if (column === sortingColumn) {
 			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
 		}
-		let list = _.orderBy(myGoalList, column, sortClass);
+
+		let list = myGoalList.map((subArray) => ({
+			...subArray,
+			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
+		}));
+		list = _.orderBy(list, column, sortClass);
 		setMyGoalList(list);
 		setSortOrder(sortClass);
 		setSortingColumn(column);
@@ -405,9 +416,9 @@ export default function MyGoal(props) {
 		});
 		setMyGoalList(updatedList);
 		updateOriginalGoalList(newOkr, id, value);
-		setTimeout(() => {
-			fetchDashboardUpdatedDetails();
-		}, 1000);
+		//setTimeout(() => {
+		fetchDashboardUpdatedDetails();
+		//}, 1000);
 	};
 	const updateOriginalGoalList = (newOkr, id, value) => {
 		const updatedList = originalGoalList.map((okr) => {
@@ -440,6 +451,7 @@ export default function MyGoal(props) {
 	const [isClicked, setIsClicked] = React.useState(0);
 	const [filterCleared, setFilterCleared] = React.useState(false);
 	const clearFilter = () => {
+		setIsClicked(0);
 		setFilterCleared(true);
 		if (!clearDashboardFilter) {
 			filterMyGoalsHandler({});
@@ -700,6 +712,7 @@ export default function MyGoal(props) {
 									setIsClicked(item.id);
 								}}
 								filterCleared={filterCleared}
+								isParentClicked={isClicked}
 							/>
 							<MainHeaderView
 								{...props}
@@ -913,11 +926,19 @@ export default function MyGoal(props) {
 					</div>
 				) : props.listOkrSuccess === 'success' ? (
 					<div className='welcome-content'>
-						<div align='center'>
-							<WelcomeImage />
-							<Typography variant='h2'>Setting goal is the first step towards success</Typography>
-							<Typography>Start Aligning to Organizational Objectives</Typography>
-						</div>
+						{currentUser ? (
+							<div align='center'>
+								<WelcomeImage />
+								<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+								<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+							</div>
+						) : (
+							<div align='center'>
+								<WelcomeImage />
+								<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+								<Typography>{t('myGoalNoDataMsg2')}</Typography>
+							</div>
+						)}
 					</div>
 				) : (
 					<Typography></Typography>

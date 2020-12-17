@@ -259,7 +259,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 				goal={goal}
 				addKey={addKey}
 				keyDetail={keyDetail}
-				handleDateChange={handleDateChange}
+				handleKeyDateChange={handleDateChange}
 				onSelectedUser={onSelectedUser}
 				removeKrUser={removeKrUser}
 				errorObj={errorObj}

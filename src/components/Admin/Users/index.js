@@ -72,7 +72,8 @@ export default function Users(props) {
 	};
 
 	const [userDetail, setUserDetail] = useState({});
-	const [anchorEl, setAnchorEl] = useState(null);
+	// Commented Code - Not in Use
+	// const [anchorEl, setAnchorEl] = useState(null);
 	const [drawer, setDrawer] = useState({
 		createUser: false,
 		editUser: false,
@@ -93,7 +94,7 @@ export default function Users(props) {
 	}, [props.listUsersSuccess]);
 
 	const closePopup = () => {
-		setAnchorEl(null);
+		// setAnchorEl(null);
 	};
 
 	const handleDrawerClose = (e, status, type = 0) => {

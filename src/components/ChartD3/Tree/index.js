@@ -19,7 +19,7 @@ import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Button, Tooltip, Typography } from '@material-ui/core';
 import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem } from '../../../services/StorageService';
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 
 class Tree extends React.Component {
@@ -316,9 +316,12 @@ class Tree extends React.Component {
 		}
 	};
 
-	zoomFit = (paddingPercent, transitionDuration) => {
-		let top = 152;
+	zoomFit = (paddingPercent, transitionDuration, node, type) => {
+		let top = type === 1 ? 180 : 100;
 		try {
+			if (this.state.data[0] && this.state.data[0].children && this.state.data[0].children.length > 8) {
+				paddingPercent = 0.95;
+			}
 			const { scaleExtent } = this.props;
 			const { rd3tSvgClassName, rd3tGClassName } = this.state;
 			const svg = select(`.${rd3tSvgClassName}`);
@@ -334,28 +337,47 @@ class Tree extends React.Component {
 					midY = bounds.y + height / 2;
 				if (width === 0 || height === 0) return; // nothing to fit
 				var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-				if (scale > 1) {
-					scale = 1;
+				// if (scale > 1) {
+				// 	scale = 1;
+				// }
+				let x = fullWidth / 2 - scale * midX;
+				let y = fullHeight / 2 - scale * midY;
+				let xx = x;
+				let yy = y;
+				if (type === 1) {
+					scale = 0.55;
+					xx = -node.x;
+					yy = -node.y;
+					xx = xx * scale + fullWidth / 2;
+					yy = yy * scale + fullHeight / 2;
+					yy = yy - top;
+				} else {
+					yy = 0;
 				}
-				var translate = [fullWidth / 2 - scale * midX, fullHeight / 2 - scale * midY - top];
+				var translate = [xx, yy];
 
-				svg.transition().call(
-					behavior
-						.zoom()
-						.scaleExtent([scaleExtent.min, scaleExtent.max])
-						.on('zoom', () => {
-							// eslint-disable-next-line react/no-direct-mutation-state
-							this.state.d3.scale = scale;
-							// eslint-disable-next-line react/no-direct-mutation-state
-							this.state.d3.translate = { x: translate[0], y: translate[1] };
-							root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
-							this.bindZoomListener(this.props);
-						})
-						.translate(translate)
-						.scale(scale).event
-				);
+				svg
+					.transition()
+					.duration(3000)
+					.call(
+						behavior
+							.zoom()
+							.scaleExtent([scaleExtent.min, scaleExtent.max])
+							.on('zoom', () => {
+								// eslint-disable-next-line react/no-direct-mutation-state
+								this.state.d3.scale = scale;
+								// eslint-disable-next-line react/no-direct-mutation-state
+								this.state.d3.translate = { x: translate[0], y: translate[1] };
+								root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
+								this.bindZoomListener(this.props);
+							})
+							.translate(translate)
+							.scale(scale).event
+					);
 			}
-		} catch (e) {}
+		} catch (e) {
+			console.log(e);
+		}
 	};
 
 	/**
@@ -545,11 +567,11 @@ class Tree extends React.Component {
 				targetNode.highlight = true;
 				Tree.expandNode(targetNode);
 				this.props.shouldCollapseNeighborNodes && this.collapseNeighborNodes(targetNode, data);
-				setTimeout(() => this.zoomFit(0.75, 750), 755);
+				setTimeout(() => this.zoomFit(0.75, 750, targetNode, 1), 755);
 			} else {
 				targetNode.highlight = false;
 				Tree.collapseNode(targetNode, true);
-				setTimeout(() => this.zoomFit(0.95, 750), 755);
+				setTimeout(() => this.zoomFit(0.95, 750, targetNode, 1), 755);
 			}
 
 			// Lock node toggling while transition takes place
@@ -794,7 +816,7 @@ class Tree extends React.Component {
 				</div>
 				{orgData && orgData.length > 0 ? (
 					<div className={`rd3t-tree-container ${zoomable ? 'rd3t-grabbable' : undefined}`} style={{ height: '100vh' }}>
-						<svg className={rd3tSvgClassName} width='100%' height='100%'>
+						<svg className={rd3tSvgClassName} width='100%' height='calc(100% - 210px)'>
 							<NodeWrapper
 								transitionDuration={0}
 								component='g'
