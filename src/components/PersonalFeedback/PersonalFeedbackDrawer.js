@@ -63,7 +63,7 @@ const PersonalFeedbackDrawer = (props) => {
 				onEscapeKeyDown={handleDrawerConfirmation}
 				onBackdropClick={handleDrawerConfirmation}
 			>
-				<IconButton className='drawer-close-btn' onClick={() => props.setDrawer(false)}>
+				<IconButton className='drawer-close-btn' onClick={(e) => handleDrawerConfirmation(e)}>
 					<RightArrowIcon />
 				</IconButton>
 				<div className='okr-drawer-area'>
@@ -120,9 +120,11 @@ const PersonalFeedbackDrawer = (props) => {
 									<ViewPersonalFeedback
 										{...props}
 										setLoader={setLoader}
+										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										loggedInUser={loggedInUser}
 										currentUser={currentUser}
 									/>
 								)}
@@ -132,6 +134,7 @@ const PersonalFeedbackDrawer = (props) => {
 										tabValue={tabValue}
 										setTabValue={setTabValue}
 										setLoader={setLoader}
+										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
@@ -145,9 +148,12 @@ const PersonalFeedbackDrawer = (props) => {
 										tabValue={tabValue}
 										setTabValue={setTabValue}
 										setLoader={setLoader}
+										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										loggedInUser={loggedInUser}
+										currentUser={currentUser}
 									/>
 								)}
 								{type === 'requestOneOnOne' && (
@@ -157,6 +163,8 @@ const PersonalFeedbackDrawer = (props) => {
 										handleDrawerConfirmation={handleDrawerConfirmation}
 										setFormDataUpdated={setFormDataUpdated}
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
+										loggedInUser={loggedInUser}
+										currentUser={currentUser}
 									/>
 								)}
 							</div>

@@ -64,11 +64,13 @@ const GivePersonalFeedback = (props) => {
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		setLoader,
+		loader,
 		giveDetailsPersonalFeedback,
 		giveUpdatePersonalFeedback,
 		getCriteriaMaster,
 		loggedInUser,
 		currentUser,
+		handlePersonalFeedbackClose,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -128,13 +130,21 @@ const GivePersonalFeedback = (props) => {
 			setSwitchCheck(false);
 			setSortFeedback(true);
 			setMaxFeedbackRequestId(0);
-			!Boolean(praiseCriteriaMaster) &&
-				!Boolean(growthOpportunityCriteriaMaster) &&
-				fetchGiveFeedback(sortFeedback, searchFeedback, 1);
+			!Boolean(praiseCriteriaMaster) && !Boolean(growthOpportunityCriteriaMaster)
+				? fetchGiveFeedback(sortFeedback, searchFeedback, 1)
+				: getAPICall();
+		} else {
+			if (Boolean(searchFeedback) && searchFeedback.trim() !== '') {
+				getAPICall();
+			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabValue]);
 
+	const getAPICall = () => {
+		setSearchFeedback('');
+		fetchGiveFeedback(true, '', 0);
+	};
 	const handleChange = (event) => {
 		setSwitchCheck(event.target.checked);
 		setFormData({
@@ -184,8 +194,12 @@ const GivePersonalFeedback = (props) => {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
-					loggedInUser && !Boolean(currentUser) ? setTabValue(1) : setFormData(staticData);
-					fetchGiveFeedback(true, '', 0);
+					if (loggedInUser && !Boolean(currentUser)) {
+						setTabValue(1);
+						fetchGiveFeedback(true, '', 0);
+					} else {
+						handlePersonalFeedbackClose();
+					}
 					setFormData(staticData);
 				} else {
 					setLoader(false);
@@ -197,9 +211,11 @@ const GivePersonalFeedback = (props) => {
 						autoHideDuration: 5000,
 					});
 				}
+				setFormDataUpdated(false);
 			})
 			.catch(() => {
 				setLoader(false);
+				setFormDataUpdated(false);
 				enqueueSnackbar('Given feedback Failed', {
 					variant: 'error',
 					autoHideDuration: 5000,
@@ -493,9 +509,15 @@ const GivePersonalFeedback = (props) => {
 		fetchGiveFeedback(sort, searchFeedback, 0);
 	};
 	const handleSearchUserChange = (e) => {
+		const { value } = e.target;
 		e.preventDefault();
 		e.stopPropagation();
-		setSearchFeedback(e.target.value);
+		if (Boolean(value) && value.trim() !== '') {
+			setSearchFeedback(value);
+		} else {
+			setSearchFeedback(value);
+			fetchGiveFeedback(sortFeedback, e.target.value.trim(), 0);
+		}
 	};
 	const handleSearchUserClicked = (e) => {
 		e.key === 'Enter' && fetchGiveFeedback(sortFeedback, e.target.value.trim(), 0);
@@ -673,6 +695,7 @@ const GivePersonalFeedback = (props) => {
 										? 'newly-highlighted personal-feed-list'
 										: 'feedback-comments-area pf-comments-area'
 								}
+								key={`PFgive_${data.feedbackDetailId}`}
 							>
 								<Box
 									className={
@@ -712,6 +735,8 @@ const GivePersonalFeedback = (props) => {
 								</Box>
 							</Box>
 						))
+					) : loader ? (
+						<Typography></Typography>
 					) : (
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>

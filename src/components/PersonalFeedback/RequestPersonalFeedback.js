@@ -16,6 +16,7 @@ const RequestPersonalFeedback = (props) => {
 		setTabValue,
 		userDetail,
 		setLoader,
+		loader,
 		handleDrawerConfirmation,
 		setFormDataUpdated,
 		askDetailsPersonalFeedback,
@@ -25,6 +26,7 @@ const RequestPersonalFeedback = (props) => {
 		cancelRequestPersonalFeedback,
 		loggedInUser,
 		currentUser,
+		handlePersonalFeedbackClose,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -51,13 +53,17 @@ const RequestPersonalFeedback = (props) => {
 	});
 
 	useEffect(() => {
+		getAPICall();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [tabValue]);
+
+	const getAPICall = () => {
+		setSearchFeedback('');
 		fetchAskFeedback({
 			sort: sortFeedback,
-			search: searchFeedback,
+			search: '',
 		});
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
+	};
 	const setMessageValue = (event) => {
 		setFormDataUpdated(true);
 		event.preventDefault();
@@ -103,6 +109,8 @@ const RequestPersonalFeedback = (props) => {
 										sort: true,
 										search: '',
 									});
+								} else {
+									handlePersonalFeedbackClose();
 								}
 							} else {
 								setLoader(false);
@@ -111,9 +119,11 @@ const RequestPersonalFeedback = (props) => {
 									autoHideDuration: 5000,
 								});
 							}
+							setFormDataUpdated(false);
 						})
 						.catch((error) => {
 							setLoader(false);
+							setFormDataUpdated(false);
 							console.error(error);
 						});
 				}
@@ -162,17 +172,16 @@ const RequestPersonalFeedback = (props) => {
 	const fetchAskFeedback = async ({ sort, search }) => {
 		if (loggedInUser) {
 			try {
+				setLoader(true);
 				askDetailsPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`)
 					.then((response) => {
 						if (response && response.data && response.data.status === 200) {
 							setAskPFList(response.data.entityList);
-							setLoader(false);
 							setTimeout(() => {
-								setMaxFeedbackRequestId(0);
+								Boolean(maxFeedbackRequestId) && setMaxFeedbackRequestId(0);
 							}, 5000);
-						} else {
-							setLoader(false);
 						}
+						setLoader(false);
 					})
 					.catch((error) => {
 						setLoader(false);
@@ -284,7 +293,19 @@ const RequestPersonalFeedback = (props) => {
 
 	/*=========== Search User ==============*/
 	const handleChange = (e) => {
-		setSearchFeedback(e.target.value);
+		const { value } = e.target;
+		e.preventDefault();
+		e.stopPropagation();
+		if (Boolean(value) && value.trim() !== '') {
+			setSearchFeedback(value);
+		} else {
+			setSearchFeedback(value);
+			fetchAskFeedback({
+				sort: sortFeedback,
+				search: value.trim(),
+			});
+		}
+		// setSearchFeedback(e.target.value);
 	};
 	const searchClicked = (e) => {
 		if (e.key === 'Enter') {
@@ -408,6 +429,7 @@ const RequestPersonalFeedback = (props) => {
 								display='flex'
 								alignItems='center'
 								justifyContent='space-between'
+								key={`requestPF_${data.feedbackRequestId}`}
 							>
 								<Box className='personal-feed-col1' display='flex' alignItems='center'>
 									{data.imagePath ? (
@@ -424,7 +446,7 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 								<Box className='personal-feed-col2'>
 									<Typography>{getMonthDate(data.date)}</Typography>
-									<Typography variant='body2'>Asked on</Typography>
+									<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
 									<Tooltip title='Request 1:1' arrow>
@@ -471,6 +493,8 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 							</Box>
 						))
+					) : loader ? (
+						<Typography></Typography>
 					) : (
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
