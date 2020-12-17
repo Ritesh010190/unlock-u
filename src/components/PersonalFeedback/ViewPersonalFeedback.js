@@ -8,7 +8,7 @@ import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 
 const ViewPersonalFeedback = (props) => {
-	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated } = props;
+	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated, loader } = props;
 	const { t } = useTranslation();
 	const [viewPFList, setViewPFList] = useState([]);
 	const [sortFeedback, setSortFeedback] = useState(true);
@@ -118,7 +118,7 @@ const ViewPersonalFeedback = (props) => {
 
 			{Boolean(viewPFList) && viewPFList.length > 0 ? (
 				viewPFList.map((data) => (
-					<Box className='feedback-comments-area pf-comments-area'>
+					<Box className='feedback-comments-area pf-comments-area' key={`viewPF_${data.feedbackDetailId}`}>
 						<Box
 							className={
 								Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId
@@ -162,6 +162,8 @@ const ViewPersonalFeedback = (props) => {
 						</Box>
 					</Box>
 				))
+			) : loader ? (
+				<Typography></Typography>
 			) : (
 				<Box className='search-no-record' display='flex' justifyContent='center'>
 					<Box className='no-record-message'>
