@@ -112,10 +112,12 @@ export default function MyAccount(props) {
 												</Link>
 											</MenuItem>
 										))}
-									<MenuItem className='logout-btn pfeedback-btn' onClick={openViewPersonalFeedback}>
-										<PersonalFeedbackIcon />
-										<Typography>{t('myPF')}</Typography>
-									</MenuItem>
+									{getLocalStorageItem('LoginAs') === 'user' && (
+										<MenuItem className='logout-btn pfeedback-btn' onClick={openViewPersonalFeedback}>
+											<PersonalFeedbackIcon />
+											<Typography>{t('myPF')}</Typography>
+										</MenuItem>
+									)}
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogoutIcon />
 										<Typography>{t('logout')}</Typography>
