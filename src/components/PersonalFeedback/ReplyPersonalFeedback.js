@@ -41,6 +41,8 @@ export const ReplyPersonalFeedback = (props) => {
 		setFormDataUpdated,
 		commentFeedback,
 		fetchGiveFeedback,
+		setLoader,
+		loader,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -192,6 +194,7 @@ export const ReplyPersonalFeedback = (props) => {
 		event.preventDefault();
 		event.stopPropagation();
 		try {
+			setLoader(true);
 			deleteJsonKey(replyFormData);
 			if (
 				Boolean(replyFormData) &&
@@ -222,8 +225,10 @@ export const ReplyPersonalFeedback = (props) => {
 								autoHideDuration: 3000,
 							});
 						}
+						setLoader(false);
 					})
 					.catch((err) => {
+						setLoader(false);
 						enqueueSnackbar(t('errorAddingComment'), {
 							variant: 'error',
 							autoHideDuration: 3000,
@@ -367,7 +372,13 @@ export const ReplyPersonalFeedback = (props) => {
 									/>
 								</ListItem>
 								<div className='okr-form-action'>
-									<Button className='submitBtn btn1' type='submit' color='primary' onClick={handleSendReplyFeedback}>
+									<Button
+										className='submitBtn btn1'
+										type='submit'
+										color='primary'
+										onClick={handleSendReplyFeedback}
+										disabled={(Boolean(replyFormData) && replyFormData.isError) || loader}
+									>
 										{t('send')}
 									</Button>
 									<Button className='cancel-btn btn2' color='primary' onClick={handleCancelReplyFeedback}>

@@ -633,7 +633,7 @@ const GivePersonalFeedback = (props) => {
 						<div className='okr-form-action feedback-action'>
 							<Button
 								className='submitBtn btn1'
-								disabled={formData && formData.isError}
+								disabled={(formData && formData.isError) || loader}
 								onClick={(event) => submitRequest(event, 1)}
 								color='primary'
 							>
@@ -695,7 +695,6 @@ const GivePersonalFeedback = (props) => {
 										? 'newly-highlighted personal-feed-list'
 										: 'feedback-comments-area pf-comments-area'
 								}
-								key={`PFgive_${data.feedbackDetailId}`}
 							>
 								<Box
 									className={

@@ -13,6 +13,7 @@ const RequestOneOnOne = (props) => {
 		setFormDataUpdated,
 		requestOneToOnePersonalFeedback,
 		setLoader,
+		loader,
 	} = props;
 	const { t } = useTranslation();
 	const { currentYear } = getQuarterStartEnd();
@@ -203,7 +204,12 @@ const RequestOneOnOne = (props) => {
 				helperText={formData.submit && formData.message.trim() === '' ? t('enterValidMessage') : ''}
 			/>
 			<div className='okr-form-action feedback-action'>
-				<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+				<Button
+					className='submitBtn btn1'
+					onClick={(event) => submitRequest(event, 1)}
+					color='primary'
+					disabled={formData.message.trim() === '' || goal.contributors.length === 0 || loader}
+				>
 					{t('send')}
 				</Button>
 				<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
