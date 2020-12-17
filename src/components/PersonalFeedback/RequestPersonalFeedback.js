@@ -427,7 +427,7 @@ const RequestPersonalFeedback = (props) => {
 								</Box>
 								<Box className='personal-feed-col2'>
 									<Typography>{getMonthDate(data.date)}</Typography>
-									<Typography variant='body2'>Asked on</Typography>
+									<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
 									<Tooltip title='Request 1:1' arrow>
