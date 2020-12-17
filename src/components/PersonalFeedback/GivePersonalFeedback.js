@@ -140,6 +140,18 @@ const GivePersonalFeedback = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabValue]);
+	useEffect(() => {
+		if (
+			formData.sharedRemark === t('givingForMsgPF') &&
+			formData.criteriaFeedbackMappingRequests &&
+			formData.criteriaFeedbackMappingRequests.length <= 0 &&
+			formData.raisedForId === 0 &&
+			formData.feedbackOnId === 0
+		) {
+			setFormDataUpdated(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [formData]);
 
 	const getAPICall = () => {
 		setSearchFeedback('');
@@ -400,6 +412,7 @@ const GivePersonalFeedback = (props) => {
 					criteriaFeedbackMappingRequests: data,
 				});
 			}
+			setFormDataUpdated(true);
 		}
 	};
 	const onChangeGrowthOpportunityRating = (_event, value, name) => {
@@ -431,6 +444,7 @@ const GivePersonalFeedback = (props) => {
 					criteriaFeedbackMappingRequests: data,
 				});
 			}
+			setFormDataUpdated(true);
 		}
 	};
 	const FeedbackPraiseRatingComponent = ({ name, label, criteriaMasterId, disable, defaultValue }) => {

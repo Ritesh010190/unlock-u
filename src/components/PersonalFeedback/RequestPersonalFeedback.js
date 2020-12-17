@@ -56,6 +56,12 @@ const RequestPersonalFeedback = (props) => {
 		getAPICall();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabValue]);
+	useEffect(() => {
+		if (formData.requestRemark === t('askingForMsgPF') && formData.raisedForId && formData.raisedForId.length <= 0) {
+			setFormDataUpdated(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [formData]);
 
 	const getAPICall = () => {
 		setSearchFeedback('');
@@ -155,6 +161,7 @@ const RequestPersonalFeedback = (props) => {
 				selectedUser: allUser,
 				raisedForId: allUserIds,
 			}));
+			setFormDataUpdated(true);
 		}
 	};
 
