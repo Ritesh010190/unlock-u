@@ -96,7 +96,6 @@ const PersonalFeedbackMenu = (props) => {
 					givePersonalFeedback: false,
 					requestOneOnOne: false,
 				});
-				alert('99');
 				resetPersonalFeedbackData();
 				break;
 		}
@@ -140,7 +139,6 @@ const PersonalFeedbackMenu = (props) => {
 				});
 		}
 		setModalOpen(false);
-		alert('142')
 		resetPersonalFeedbackData();
 	};
 
