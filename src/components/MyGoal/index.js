@@ -54,6 +54,10 @@ export default function MyGoal(props) {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const [maxObjectiveId, setMaxObjectiveId] = useState(0);
 	const [highlightGoalId, setHighlightGoalId] = useState(0);
+	const [myGoalList, setMyGoalList] = useState([]);
+	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
+	const [openDialog, setOpenDialog] = useState(false);
+	const [isUnLockRequested, setIsUnLockRequested] = useState(false);
 	// const [previousClicked, setPreviousClicked] = useState(0);
 
 	useEffect(() => {
@@ -112,9 +116,7 @@ export default function MyGoal(props) {
 		};
 	}, [history.location]);
 
-	const [myGoalList, setMyGoalList] = useState([]);
-	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
-	const [openDialog, setOpenDialog] = useState(false);
+	
 
 	const handleDialogClose = () => {
 		setOpenDialog(false);
@@ -204,6 +206,7 @@ export default function MyGoal(props) {
 	const [dashboardDetails, setDashboardDetails] = useState();
 	useEffect(() => {
 		setDashboardDetails(props.listOkrResult);
+		setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 	}, [props.listOkrResult]);
 
 	const fetchDashboardUpdatedDetails = () => {
@@ -360,6 +363,7 @@ export default function MyGoal(props) {
 					setModalProps({ open: false });
 					const response = await props.unlockRequest(data);
 					if (response.data.status === 200) {
+						setIsUnLockRequested(true);
 						enqueueSnackbar(response.data.messageList.unlockStatus, {
 							variant: 'success',
 							autoHideDuration: 5000,
@@ -561,8 +565,8 @@ export default function MyGoal(props) {
 			type: objectiveDetails,
 		});
 	};
-
-	const sendUnlockRequest = (isUnLockRequested) => {
+	
+	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
 			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
