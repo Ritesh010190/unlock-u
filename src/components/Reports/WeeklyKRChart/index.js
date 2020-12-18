@@ -164,6 +164,7 @@ const WeeklyKRChart = (props) => {
 					{...props}
 					objectiveName={memberDetails.objectiveName || ''}
 					keyDescription={memberDetails.keyDescription || ''}
+					customClass={'weekly-kr-card-wrap'}
 				/>
 			)}
 		</Fragment>
