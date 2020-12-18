@@ -36,6 +36,7 @@ const KRContributors = (props) => {
 		objectivesCount,
 		selectedObjective,
 		setSelectedObjective,
+		customClass,
 	} = props;
 	const history = useHistory();
 
@@ -75,7 +76,7 @@ const KRContributors = (props) => {
 					left: anchorEl ? anchorEl.clientX : 0,
 				}}
 			>
-				<Box className='chart-contributors-list-inner'>
+				<Box className={customClass ? `${customClass} chart-contributors-list-inner` : 'chart-contributors-list-inner'}>
 					<Box>
 						{objectivesCount > 1 && selectedObjective >= 0 ? (
 							<div className='contributor-pagination-wrapper'>
