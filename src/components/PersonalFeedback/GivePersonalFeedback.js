@@ -241,7 +241,7 @@ const GivePersonalFeedback = (props) => {
 			handleDrawerConfirmation(event);
 		} else {
 			const maxFeedbackRequestId = Math.max(...givePFList.map((o) => o.feedbackDetailId), 0);
-			setMaxFeedbackRequestId(maxFeedbackRequestId || 0);
+			setMaxFeedbackRequestId(maxFeedbackRequestId || -10);
 			setFormData({
 				...formData,
 				submit: true,

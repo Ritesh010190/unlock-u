@@ -90,7 +90,7 @@ const RequestPersonalFeedback = (props) => {
 		} else {
 			try {
 				const maxFeedbackRequestId = Math.max(...askPFList.map((o) => o.feedbackRequestId), 0);
-				setMaxFeedbackRequestId(maxFeedbackRequestId);
+				setMaxFeedbackRequestId(maxFeedbackRequestId || -10);
 
 				setFormData({ ...formData, submit: true });
 
