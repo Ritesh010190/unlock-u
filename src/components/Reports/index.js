@@ -6,7 +6,7 @@ import OkrProgressChart from './OkrProgressChart/index';
 import WeeklyKRChart from './WeeklyKRChart/index';
 import WeeklyKRGrowthChart from './WeeklyKRGrowthChart/index';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, createUUID } from '../../config/utils';
+import { getQuarterStartEnd } from '../../config/utils';
 import ExpandMoreOutlinedIcon from '@material-ui/icons/ExpandMoreOutlined';
 import { ReCenterIcon, FitToScreenIcon } from '../../config/svg/ActionSvg';
 import { TipsIcon } from '../../config/svg/CommonSvg';
@@ -131,7 +131,7 @@ const Reports = (props) => {
 	const { t } = useTranslation();
 	const krweek = `${KRWeek}`;
 	return (
-		<div key={createUUID()}>
+		<div key={`${chartIndex}_main`}>
 			<Box>
 				<Header callApis={callApis} />
 			</Box>
