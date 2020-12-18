@@ -116,8 +116,6 @@ export default function MyGoal(props) {
 		};
 	}, [history.location]);
 
-	
-
 	const handleDialogClose = () => {
 		setOpenDialog(false);
 	};
@@ -565,7 +563,7 @@ export default function MyGoal(props) {
 			type: objectiveDetails,
 		});
 	};
-	
+
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,
