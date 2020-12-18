@@ -104,7 +104,7 @@ export const ChangeReportingTo = (props) => {
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<Fragment>
 										<div className='users-fields'>
-											<FormControl className='feedback-employee-search' variant='outlined'>
+											<FormControl className='feedback-employee-search rbt-input-single-icon' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 													{t('reportingToLabel')}
 												</InputLabel>

@@ -390,7 +390,7 @@ export const AddUser = (props) => {
 											</FormControl>
 										</div>
 										<div className='users-fields'>
-											<FormControl className='feedback-employee-search' variant='outlined'>
+											<FormControl className='feedback-employee-search rbt-input-single-icon' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from'>
 													{t('reportingToLabel')}
 												</InputLabel>
