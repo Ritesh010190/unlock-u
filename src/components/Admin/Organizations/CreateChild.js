@@ -346,7 +346,7 @@ export default function CreateChild(props) {
 										value={orgData.description}
 										onChange={(e) => handleChange(e, 'description')}
 									/>
-									<FormControl variant='outlined' style={{ width: '100%' }}>
+									<FormControl className='rbt-input-single-icon' variant='outlined' style={{ width: '100%' }}>
 										<InputLabel shrink htmlFor='obj-cycle'>
 											Leader
 										</InputLabel>

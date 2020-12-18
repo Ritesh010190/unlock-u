@@ -197,7 +197,7 @@
 							stroke: $color2;
 						}
 					}
-				}				
+				}
 			}
 		}
 		.MuiTypography-caption {
@@ -315,7 +315,8 @@
 	}
 }
 
-.rbt-input-main-personal-feedback {
+.rbt-input-main-personal-feedback,
+.rbt-input-single-icon {
 	.rbt-input-main {
 		background-image: url(../images/user-single-icon.svg) !important;
 		background-repeat: no-repeat;

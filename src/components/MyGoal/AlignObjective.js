@@ -191,7 +191,7 @@ export const AlignObjective = (props) => {
 											</Icon>
 										</Tooltip>
 									</div>
-									<FormControl className='feedback-employee-search' variant='outlined'>
+									<FormControl className='feedback-employee-search rbt-input-single-icon' variant='outlined'>
 										<GlobalSearch
 											module={'feedback'}
 											onSelectedUser={onSelectedUser}
