@@ -267,6 +267,9 @@
 			.objective-name {
 				display: block;
 			}
+			&.weekly-kr-card-wrap{
+				min-height: 0;
+			}
 		}
 		.MuiTypography-body1 {
 			color: $color3;
