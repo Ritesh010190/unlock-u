@@ -308,6 +308,11 @@
 			}
 		}
 	}
+	&.newly-highlighted {
+		.feedback-comments {
+			background-color: #fff5ef !important;
+		}
+	}
 }
 
 .rbt-input-main-personal-feedback {

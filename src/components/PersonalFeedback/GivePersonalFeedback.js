@@ -241,7 +241,7 @@ const GivePersonalFeedback = (props) => {
 			handleDrawerConfirmation(event);
 		} else {
 			const maxFeedbackRequestId = Math.max(...givePFList.map((o) => o.feedbackDetailId), 0);
-			setMaxFeedbackRequestId(maxFeedbackRequestId || 0);
+			setMaxFeedbackRequestId(maxFeedbackRequestId || -10);
 			setFormData({
 				...formData,
 				submit: true,
@@ -705,8 +705,8 @@ const GivePersonalFeedback = (props) => {
 							<Box
 								key={data.feedbackDetailId}
 								className={
-									data.feedbackDetailId > maxFeedbackRequestId
-										? 'newly-highlighted personal-feed-list'
+									Boolean(maxFeedbackRequestId) && data.feedbackDetailId > maxFeedbackRequestId
+										? 'newly-highlighted feedback-comments-area pf-comments-area'
 										: 'feedback-comments-area pf-comments-area'
 								}
 							>
