@@ -705,8 +705,8 @@ const GivePersonalFeedback = (props) => {
 							<Box
 								key={data.feedbackDetailId}
 								className={
-									data.feedbackDetailId > maxFeedbackRequestId
-										? 'newly-highlighted personal-feed-list'
+									Boolean(maxFeedbackRequestId) && data.feedbackDetailId > maxFeedbackRequestId
+										? 'newly-highlighted feedback-comments-area pf-comments-area'
 										: 'feedback-comments-area pf-comments-area'
 								}
 							>

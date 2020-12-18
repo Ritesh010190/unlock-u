@@ -428,7 +428,7 @@ const RequestPersonalFeedback = (props) => {
 						askPFList.map((data) => (
 							<Box
 								className={
-									data.feedbackRequestId > maxFeedbackRequestId
+									Boolean(maxFeedbackRequestId) && data.feedbackRequestId > maxFeedbackRequestId
 										? 'newly-highlighted personal-feed-list'
 										: 'personal-feed-list'
 								}
