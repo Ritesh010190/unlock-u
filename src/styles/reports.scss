@@ -1,5 +1,4 @@
 @import '../styles/globalVariable.scss';
-@import '../styles/base.scss';
 
 .insight-wrapper {
 	.main-wrapper {
@@ -267,7 +266,7 @@
 			.objective-name {
 				display: block;
 			}
-			&.weekly-kr-card-wrap{
+			&.weekly-kr-card-wrap {
 				min-height: 0;
 			}
 		}

@@ -1,86 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
 @import '../styles/reset.scss';
-
-$color1: #39a3fa;
-$color1Light1: rgba(57, 163, 250, 0.15);
-$color1Light2: #bbe7ff;
-
-$color2: #a1abb9;
-$color2Light1: rgba(161, 171, 185, 0.5);
-$color2Light2: rgba(161, 171, 185, 0.3);
-$color2Light3: rgba(161, 171, 185, 0.2);
-$color2Light4: rgba(161, 171, 185, 0.4);
-
-$color3: #292929;
-$color3Light1: rgba(41, 41, 41, 0.8);
-$color4: #ffe55a;
-$color5: #e3e6ea;
-$color6: #ff9e9e;
-$color7: #d049ff;
-$color8: #d0d5dc;
-$color9: #626262;
-$backgroundColor1: #ffffff;
-$backgroundColor2: #eef5ff;
-$backgroundColor3: #e1f1fe;
-$backgroundColor4: #ffe3e3;
-$backgroundColor5: #eeeeee;
-$backgroundColor6: #ff0000;
-$backgroundColor7: #ff9401;
-$backgroundColor8: #60a917;
-$backgroundColor9: #dae0ea;
-$backgroundColor10: rgba(249, 250, 251, 0.5);
-$fontFamily: 'Roboto', sans-serif;
-$fontWeight: normal;
-$fullWidth: 100%;
-$headerHeight: 64px;
-$heading1textSize: 36px;
-$heading2textSize: 26px;
-$heading3textSize: 20px;
-$heading4textSize: 18px;
-$textSize1: 14px;
-$textSize2: 12px;
-$textSize3: 16px;
-@mixin btn {
-	min-width: 7.5em;
-	height: 35px;
-	line-height: 35px;
-	text-transform: inherit;
-}
-
-@mixin border-radius($radius) {
-	-webkit-border-radius: $radius;
-	-moz-border-radius: $radius;
-	border-radius: $radius;
-}
-
-@mixin flex {
-	display: -webkit-flex;
-	display: flex;
-}
-
-@mixin transition {
-	transition: all ease-in-out 0.25s;
-	-webkit-transition: all ease-in-out 0.25s;
-	-moz-transition: all ease-in-out 0.25s;
-	-o-transition: all ease-in-out 0.25s;
-}
-
-@-webkit-keyframes ripple {
-	0% {
-		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
-	}
-	100% {
-		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
-	}
-}
-@keyframes ripple {
-	0% {
-		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
-	}
-	100% {
-		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
-	}
-}
+@import '../styles/globalVariable.scss';
 
 input {
 	font-family: $fontFamily;
@@ -1017,7 +937,7 @@ body {
 				&.assign-contributor {
 					padding-bottom: 1em;
 				}
-				&.feedback-message{
+				&.feedback-message {
 					padding-bottom: 0;
 				}
 			}
