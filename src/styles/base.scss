@@ -2,6 +2,22 @@
 @import '../styles/reset.scss';
 @import '../styles/globalVariable.scss';
 
+@-webkit-keyframes ripple {
+	0% {
+		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
+	}
+	100% {
+		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
+	}
+}
+@keyframes ripple {
+	0% {
+		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
+	}
+	100% {
+		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
+	}
+}
 input {
 	font-family: $fontFamily;
 	&.MuiInputBase-input.Mui-disabled {
@@ -63,7 +79,6 @@ input::placeholder {
 	z-index: 9991 !important;
 	.MuiDialog-paper {
 		padding: 1.5em 4em;
-		// padding: 1.5em 6em;
 		max-width: 432px;
 		.MuiDialogContent-root {
 			padding: 0;
@@ -72,7 +87,6 @@ input::placeholder {
 				margin-bottom: 1em;
 			}
 			p {
-				font-size: 16px;
 				padding-bottom: 2em;
 				margin: 0;
 			}
@@ -88,52 +102,51 @@ body {
 	background: $backgroundColor2;
 	font-family: $fontFamily;
 	font-size: $textSize1;
-	font-weight: $fontWeight;
+	font-weight: $fontWeightReg;
+	line-height: $lineHeightBody;
 	color: $color3;
 	.MuiButton-root,
 	.MuiIconButton-root {
-		color: $color3;
-		font-weight: $fontWeight;
+		color: $color3;	
 	}
 	.MuiTypography-h1 {
 		font-size: $heading1textSize;
-		font-weight: 300;
-		line-height: 1.2;
+		font-weight: $fontWeightBold;
+		line-height: $lineHeightH1;
 		padding: 0;
 	}
 	.MuiTypography-h2 {
 		font-size: $heading2textSize;
-		font-weight: 300;
-		line-height: 1.1;
+		font-weight: $fontWeightBold;
+		line-height: $lineHeightH2;
 		padding: 0;
 	}
 	.MuiTypography-h3 {
 		font-size: $heading3textSize;
-		font-weight: 300;
-		line-height: 1.1;
+		font-weight: $fontWeightMed;
+		line-height: $lineHeightH3;
 		padding: 0;
 	}
 	.MuiTypography-h4 {
 		font-size: $heading4textSize;
-		font-weight: 400;
-		line-height: 1.33;
+		font-weight: $fontWeightMed;
+		line-height: $lineHeightH4;
 		padding: 0;
 		color: $color3;
 	}
 	.MuiTypography-body1,
 	.MuiMenuItem-root {
 		font-size: $textSize1;
+		line-height:$lineHeightBody;
 		color: $color3;
 	}
 	.MuiTypography-body2 {
 		font-size: $textSize2;
 		color: $color3;
+		line-height:$lineHeightSmall;
 	}
 	.MuiTypography-subtitle1 {
-		font-size: $textSize3;
 		color: $color3;
-		font-weight: 400;
-		line-height: 1.32em;
 	}
 	.MuiTooltip-tooltip {
 		font-size: $textSize2;
@@ -141,12 +154,12 @@ body {
 	}
 	.MuiPickersCalendarHeader-dayLabel {
 		color: $color2;
-		font-weight: 500;
+		font-weight: $fontWeightMed;
 	}
 	.MuiPickersDay-day {
 		.MuiTypography-body2 {
 			color: $color3;
-			font-weight: 500;
+			font-weight: $fontWeightMed;
 		}
 	}
 	.MuiPickersDay-dayDisabled {
@@ -190,13 +203,13 @@ body {
 	}
 	.MuiCheckbox-colorSecondary {
 		&.Mui-checked {
-			color: #39a3fa;
+			color: $color1;
 			&:hover {
-				background-color: rgba(57, 163, 250, 0.04);
+				background-color:$color1Light2;
 			}
 		}
 		&:hover {
-			background-color: rgba(57, 163, 250, 0.04);
+			background-color: $color1Light2;
 		}
 	}
 	.MuiPaper-root {
@@ -211,7 +224,6 @@ body {
 		&:hover {
 			background: $color1;
 			color: $backgroundColor1;
-			// box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px, rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 			@include transition;
 		}
@@ -247,9 +259,9 @@ body {
 		line-height: 1.75em;
 		padding: 0 0.75em 0 1em;
 		color: $color1;
-		background: $color1Light2;
+		background: $color1Light3;
 		font-size: $textSize2;
-		font-weight: 500;
+		font-weight: $fontWeightMed;
 		box-shadow: none;
 		border-radius: 0.5em;
 		@include transition;
@@ -387,11 +399,11 @@ body {
 		min-width: auto;
 		width: 30px;
 		height: 30px;
-		background: $color1Light2;
+		background: $color1Light3;
 		@include border-radius(100%);
 		box-shadow: none;
 		&:hover {
-			background: $color1Light2;
+			background: $color1Light3;
 		}
 		svg {
 			width: 12px;
@@ -453,7 +465,6 @@ body {
 			background-repeat: no-repeat;
 			box-shadow: 0px 25px 20px rgba(171, 171, 171, 0.2);
 			@include border-radius(6px);
-			font-size: $textSize3;
 			color: $color1;
 			min-height: 5.5em;
 			.cancel-btn {
@@ -486,7 +497,7 @@ body {
 					background: rgba(249, 209, 200, 0.8);
 					svg {
 						path {
-							fill: #ff0000;
+							fill: $backgroundColor6;
 						}
 					}
 				}
@@ -542,7 +553,7 @@ body {
 		}
 	}
 	.MuiFormHelperText-root {
-		color: #ff0000;
+		color: $backgroundColor6;
 	}
 }
 
@@ -550,10 +561,7 @@ body {
 	padding-bottom: 3em;
 	min-height: 100vh;
 	&.user-wrapper {
-		background-color: #eef5ff;
-		background-image: url(../images/userpage-bg.svg);
-		background-repeat: no-repeat;
-		background-size: cover;
+		background-color: $backgroundColor2;
 	}
 	&.admin-wrapper {
 		background: #fffbe9;
@@ -817,9 +825,6 @@ body {
 		}
 		.okr-objective {
 			padding-bottom: 1em;
-			.MuiTypography-body1 {
-				font-size: $textSize3;
-			}
 			.MuiTypography-body2 {
 				padding-bottom: 0.5em;
 				display: block;
@@ -960,11 +965,6 @@ body {
 				transform: unset;
 				color: $color3;
 				padding-bottom: 0.5em;
-			}
-			.objective-name {
-				// .MuiFormLabel-root{
-				//     font-size: $textSize3;
-				// }
 			}
 			.rbt-input-main {
 				width: 100%;

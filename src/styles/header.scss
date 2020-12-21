@@ -274,7 +274,7 @@ body {
 					text-transform: inherit;
 					color: $color3;
 					opacity: 1;
-					font-weight: $fontWeight;
+					
 					margin-left: 1.75em;
 					&.Mui-selected {
 						color: $color1;
@@ -466,7 +466,6 @@ body {
 			li {
 				padding: 0;
 				align-items: center;
-				font-size: $textSize3;
 				& > * {
 					@include transition;
 				}

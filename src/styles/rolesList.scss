@@ -66,12 +66,8 @@
 				}
 				h3 {
 					font-size: $textSize1;
-					line-height: 1.5;
-					font-weight: $fontWeight;
+					line-height: 1.5;					
 				}
-				// p{
-				//     margin-bottom: .7em;
-				// }
 				button {
 					@include border-radius(5px);
 					padding: 0.2em 0.7em;
