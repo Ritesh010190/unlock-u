@@ -1,4 +1,4 @@
-@import '../styles/base.scss';
+@import '../styles/globalVariable.scss';
 
 $csspieheight: 64px;
 
@@ -90,7 +90,7 @@ $csspieheight: 64px;
 				align-items: center;
 				justify-content: space-between;
 				margin-bottom: 1.5em;
-				.progress-title{
+				.progress-title {
 					width: calc(100% - 64px);
 				}
 			}
@@ -106,8 +106,8 @@ $csspieheight: 64px;
 					@include flex;
 					align-items: center;
 					flex: 1;
-					&:last-child{
-						margin-right:0;
+					&:last-child {
+						margin-right: 0;
 					}
 				}
 
@@ -240,7 +240,7 @@ $csspieheight: 64px;
 		.home-title {
 			margin-right: 0.5em;
 		}
-		.go-to-link{
+		.go-to-link {
 			margin-right: 0.5em;
 			min-width: auto;
 			max-width: 32px;
@@ -251,7 +251,7 @@ $csspieheight: 64px;
 			border: 1px solid $color2Light4;
 			@include flex;
 			align-items: center;
-			&:hover{
+			&:hover {
 				background: $color1Light1;
 			}
 		}

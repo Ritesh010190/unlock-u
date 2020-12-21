@@ -1,4 +1,4 @@
-@import '../styles/base.scss';
+@import '../styles/globalVariable.scss';
 
 .okr-drawer-area {
 	.drawer-tabs {
@@ -206,7 +206,7 @@ body {
 		font-size: 1.375em !important;
 	}
 	label {
-		font-size:1em;
+		font-size: 1em;
 		color: $color3;
 	}
 	.MuiInput-underline:hover:not(.Mui-disabled):before {

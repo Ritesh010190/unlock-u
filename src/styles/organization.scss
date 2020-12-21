@@ -1,4 +1,4 @@
-@import '../styles/base.scss';
+@import '../styles/globalVariable.scss';
 .organization-wrapper {
 	max-height: 100vh;
 	overflow: hidden;
@@ -98,7 +98,7 @@
 }
 /**organization header css start here**/
 .organization-logo-wrapper {
-	padding-bottom:0.5em;
+	padding-bottom: 0.5em;
 	position: relative;
 	.org-logo {
 		@include flex;
@@ -106,15 +106,15 @@
 		justify-content: center;
 		width: 100px;
 		height: 100px;
-		background: $backgroundColor4;		
+		background: $backgroundColor4;
 		overflow: hidden;
 		position: relative;
 		flex-shrink: 0;
-		border-radius: 50%;	
+		border-radius: 50%;
 	}
-	.no-org-image{
-		svg{
-			path{
+	.no-org-image {
+		svg {
+			path {
 				fill: $color6;
 			}
 		}

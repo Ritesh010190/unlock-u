@@ -1,44 +1,44 @@
-@import '../styles/base.scss';
+@import '../styles/globalVariable.scss';
 
 .people-wrapper {
-  max-height: 100vh;
-  overflow: hidden;
-  .main-wrapper{
-    padding: 10em 0 3em;
-  }
+	max-height: 100vh;
+	overflow: hidden;
+	.main-wrapper {
+		padding: 10em 0 3em;
+	}
 }
 
 .people-map-area {
-  .people-top-text {
-    @include flex;
-    justify-content: center;
-    .MuiTypography-body1 {
-      max-width: 25em;
-      text-align: center;
-    }
-  }
-  .people-map {
-    .view-people-info {
-      .view-people-img {
-        margin: 0;
-      }
-    }
-  }
+	.people-top-text {
+		@include flex;
+		justify-content: center;
+		.MuiTypography-body1 {
+			max-width: 25em;
+			text-align: center;
+		}
+	}
+	.people-map {
+		.view-people-info {
+			.view-people-img {
+				margin: 0;
+			}
+		}
+	}
 }
 
 .orgchart ul li .oc-node:hover {
-  background-color: transparent;
+	background-color: transparent;
 }
 
 .image-setting {
-  padding: 0 2.25em;
-  div {
-    &:first-child {
-      padding-left: 0;
-      padding-right: 39px;
-    }
-    &:nth-child(2) {
-      padding-left: 39px;
-    }
-  }
+	padding: 0 2.25em;
+	div {
+		&:first-child {
+			padding-left: 0;
+			padding-right: 39px;
+		}
+		&:nth-child(2) {
+			padding-left: 39px;
+		}
+	}
 }
