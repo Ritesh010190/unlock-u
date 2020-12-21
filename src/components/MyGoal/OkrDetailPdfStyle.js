@@ -2,7 +2,7 @@ import { StyleSheet } from '@react-pdf/renderer';
 
 export const styles = StyleSheet.create({
 	page: {
-		backgroundColor: '#eef5ff',
+		backgroundColor: '#E5F0FF',
 		paddingBottom: 35,
 	},
 	page_wrap: {

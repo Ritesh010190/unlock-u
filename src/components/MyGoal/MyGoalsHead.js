@@ -214,9 +214,9 @@ export default function MyGoalHead(props) {
 					{isDashboard && !currentUser && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className=''>
-								{userDetail.firstName}
+								Hi, {userDetail.firstName}
 							</Typography>
-							<Typography variant='subtitle1'>
+							<Typography>
 								{t('haveaNiceDay')} <br /> {t('timeToAchieve')}
 							</Typography>
 						</div>
