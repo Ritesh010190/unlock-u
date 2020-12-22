@@ -242,6 +242,7 @@
 	}
 }
 .user-list-pagination {
+	overflow: inherit !important;
 	.MuiTypography-body2 {
 		color: $color3;
 		font-size: $textSize3;
@@ -264,6 +265,7 @@
 		}
 	}
 	button[aria-label='Previous page'] {
+		margin-right: 15px;
 		.MuiIconButton-label {
 			background: url(../images/pagination-prev.svg) no-repeat center center;
 			width: 24px;
@@ -271,6 +273,10 @@
 			svg {
 				display: none;
 			}
+		}
+		&:hover {
+			background: #fff;
+			box-shadow: 2px 4px 7px rgba(0, 0, 0, 0.15);
 		}
 	}
 	button[aria-label='Next page'] {
@@ -281,6 +287,10 @@
 			svg {
 				display: none;
 			}
+		}
+		&:hover {
+			background: #fff;
+			box-shadow: 2px 4px 7px rgba(0, 0, 0, 0.15);
 		}
 	}
 	.MuiTablePagination-toolbar {
