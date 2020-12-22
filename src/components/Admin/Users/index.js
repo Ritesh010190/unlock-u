@@ -423,7 +423,7 @@ export default function Users(props) {
 								onClick={(e) => sortUserList(e, 'firstName')}
 							>
 								<span className='sortable-label'>
-									<span>{t('nameLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('nameLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -434,7 +434,7 @@ export default function Users(props) {
 								onClick={(e) => sortUserList(e, 'employeeCode')}
 							>
 								<span className='sortable-label'>
-									<span>{t('empID')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('empID')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -445,7 +445,7 @@ export default function Users(props) {
 								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
-									<span>{t('reportingToLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('reportingToLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -456,7 +456,7 @@ export default function Users(props) {
 								onClick={(e) => sortUserList(e, 'organisationName')}
 							>
 								<span className='sortable-label'>
-									<span>{t('organizationLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('organizationLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -467,7 +467,7 @@ export default function Users(props) {
 								onClick={(e) => sortUserList(e, 'headOrganisationName')}
 							>
 								<span className='sortable-label'>
-									<span>{t('parentOrganizationLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('parentOrganizationLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
@@ -478,12 +478,14 @@ export default function Users(props) {
 								onClick={(e) => sortUserList(e, 'roleName')}
 							>
 								<span className='sortable-label'>
-									<span>{t('roleLabel')}</span> <SortIcon />
+									<span className='txt-wrap'>{t('roleLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
-							<Typography variant='body2'>Actions </Typography>
+							<Typography variant='body2'>
+								<span className='txt-wrap'>Actions</span>
+							</Typography>
 						</ListItem>
 					</List>
 				</div>
@@ -546,7 +548,7 @@ export default function Users(props) {
 											</div>
 										</ListItem>
 										<ListItem className='user-col2'>
-											<Typography>{user.employeeCode}</Typography>
+											<Typography variant='subtitle1'>{user.employeeCode}</Typography>
 										</ListItem>
 										<ListItem className='user-col3'>
 											{user && user.reportingToImagePath && user.reportingToImagePath.trim() !== '' ? (
@@ -557,27 +559,27 @@ export default function Users(props) {
 												<Avatar></Avatar>
 											)}
 											<div>
-												<Typography>
+												<Typography variant='h4'>
 													{user.reportingToFirstName} {user.reportingToLastName}
 												</Typography>
 												<Typography variant='body2'>{user.reportingToDesignation}</Typography>
 											</div>
 										</ListItem>
 										<ListItem className='user-col4'>
-											<Typography>{user.organisationName}</Typography>
+											<Typography variant='subtitle1'>{user.organisationName}</Typography>
 										</ListItem>
 										<ListItem className='user-col5'>
-											<Typography>{user.headOrganisationName}</Typography>
+											<Typography variant='subtitle1'>{user.headOrganisationName}</Typography>
 										</ListItem>
 										<ListItem className='user-col6'>
-											<Typography>{user.roleName}</Typography>
+											<Typography variant='subtitle1'>{user.roleName}</Typography>
 										</ListItem>
 										<ListItem className='user-col7'>
 											{organizationList &&
 												organizationList.length > 0 &&
 												props.listMasterDataResult.roleMasterDetails &&
 												props.listMasterDataResult.roleMasterDetails.length > 0 && (
-													<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
+													<Button className='editIcon-black' onClick={(e) => handleMenuClick(e, 'editUser', user)}>
 														<EditIcon />
 													</Button>
 												)}

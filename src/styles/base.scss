@@ -148,12 +148,15 @@ body {
 	}
 	.MuiTypography-body2 {
 		font-size: $textSize2;
-		color: $color3;
 		line-height: $lineHeightSmall;
 		font-weight: $fontWeightMed;
+		color: $color9;
 	}
 	.MuiTypography-subtitle1 {
 		color: $color3;
+		font-size: $textSize3;
+		line-height: $lineHeightSmall;
+		padding: 0;
 	}
 	.MuiTooltip-tooltip {
 		font-size: $textSize2;
@@ -197,7 +200,7 @@ body {
 			width: 20px;
 			height: 20px;
 			path {
-				fill: $color2;
+				fill: $color9;
 			}
 		}
 		&.Mui-checked {
