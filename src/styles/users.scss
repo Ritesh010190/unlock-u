@@ -83,6 +83,18 @@
 			flex: auto;
 		}
 	}
+	.sortTitle {
+		.sortable-label {
+			display: flex;
+			align-items: center;
+			span {
+				padding-right: 3px;
+			}
+			svg {
+				margin-top: -3px;
+			}
+		}
+	}
 }
 .user-listing-content {
 	background-color: #ffffff;

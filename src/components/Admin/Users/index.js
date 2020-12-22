@@ -418,66 +418,72 @@ export default function Users(props) {
 								label=''
 							/>
 							<Typography
+								variant='body2'
 								className={sortingColumn === 'firstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
 								onClick={(e) => sortUserList(e, 'firstName')}
 							>
 								<span className='sortable-label'>
-									{t('nameLabel')} <SortIcon />
+									<span>{t('nameLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col2'>
 							<Typography
+								variant='body2'
 								className={sortingColumn === 'employeeCode' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
 								onClick={(e) => sortUserList(e, 'employeeCode')}
 							>
 								<span className='sortable-label'>
-									{t('empID')} <SortIcon />
+									<span>{t('empID')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col3'>
 							<Typography
+								variant='body2'
 								className={sortingColumn === 'reportingToFirstName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
 								onClick={(e) => sortUserList(e, 'reportingToFirstName')}
 							>
 								<span className='sortable-label'>
-									{t('reportingToLabel')} <SortIcon />
+									<span>{t('reportingToLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col4'>
 							<Typography
+								variant='body2'
 								className={sortingColumn === 'organisationName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
 								onClick={(e) => sortUserList(e, 'organisationName')}
 							>
 								<span className='sortable-label'>
-									{t('organizationLabel')} <SortIcon />
+									<span>{t('organizationLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col5'>
 							<Typography
+								variant='body2'
 								className={sortingColumn === 'headOrganisationName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
 								onClick={(e) => sortUserList(e, 'headOrganisationName')}
 							>
 								<span className='sortable-label'>
-									{t('parentOrganizationLabel')} <SortIcon />
+									<span>{t('parentOrganizationLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col6'>
 							<Typography
+								variant='body2'
 								className={sortingColumn === 'roleName' ? `sortTitle ${sortOrder}` : 'sortTitle asc'}
 								onClick={(e) => sortUserList(e, 'roleName')}
 							>
 								<span className='sortable-label'>
-									{t('roleLabel')} <SortIcon />
+									<span>{t('roleLabel')}</span> <SortIcon />
 								</span>
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
-							<Typography>Actions </Typography>
+							<Typography variant='body2'>Actions </Typography>
 						</ListItem>
 					</List>
 				</div>
@@ -531,7 +537,7 @@ export default function Users(props) {
 													<Avatar></Avatar>
 												)}
 												<div className='user-details-content'>
-													<Typography>
+													<Typography variant='h5'>
 														{user.firstName} {user.lastName}
 													</Typography>
 													<Typography variant='body2'>{user.designation}</Typography>

@@ -107,7 +107,7 @@ body {
 	color: $color3;
 	.MuiButton-root,
 	.MuiIconButton-root {
-		color: $color3;	
+		color: $color3;
 	}
 	.MuiTypography-h1 {
 		font-size: $heading1textSize;
@@ -137,13 +137,14 @@ body {
 	.MuiTypography-body1,
 	.MuiMenuItem-root {
 		font-size: $textSize1;
-		line-height:$lineHeightBody;
+		line-height: $lineHeightBody;
 		color: $color3;
 	}
 	.MuiTypography-body2 {
 		font-size: $textSize2;
 		color: $color3;
-		line-height:$lineHeightSmall;
+		line-height: $lineHeightSmall;
+		font-weight: $fontWeightMed;
 	}
 	.MuiTypography-subtitle1 {
 		color: $color3;
@@ -205,7 +206,7 @@ body {
 		&.Mui-checked {
 			color: $color1;
 			&:hover {
-				background-color:$color1Light2;
+				background-color: $color1Light2;
 			}
 		}
 		&:hover {
