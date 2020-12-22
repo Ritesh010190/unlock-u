@@ -43,13 +43,6 @@
 					}
 
 					.MuiInput-root {
-						border: 0;
-						border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-						margin-top: 1.5em;
-						padding-bottom: 0.3em;
-						color: $color3;
-						@include border-radius(0);
-
 						button {
 							padding: 0;
 						}

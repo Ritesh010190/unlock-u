@@ -18,13 +18,6 @@
 		box-shadow: rgba(57, 163, 250, 0) 0px 0px 0px 1.5em;
 	}
 }
-input {
-	font-family: $fontFamily;
-	&.MuiInputBase-input.Mui-disabled {
-		color: $color3Light1;
-		opacity: 1;
-	}
-}
 input.MuiInputBase-input::-webkit-input-placeholder,
 textarea.MuiInputBase-input::-webkit-input-placeholder,
 input.rbt-input-main.form-control.rbt-input::-webkit-input-placeholder,
@@ -154,6 +147,24 @@ body {
 	}
 	.MuiTypography-subtitle1 {
 		color: $color3;
+	}
+	.MuiInputBase-root,
+	.MuiInputBase-input{
+		font-family: "DM Sans", sans-serif;
+		font-size: 16px;
+		line-height: $lineHeightBody;
+		height:auto;
+	}
+	.MuiInputBase-input {
+		&.Mui-disabled {
+			color: $color3Light1;
+			opacity: 1;
+		}
+	}
+	.MuiInput-root{
+		padding:0;
+		border: none;
+		border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 	}
 	.MuiTooltip-tooltip {
 		font-size: $textSize2;

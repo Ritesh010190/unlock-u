@@ -20,20 +20,7 @@
 		color: #ff3030;
 	}
 
-	h1 {
-		font-size: 3em;
-		font-weight: bold;
-		text-align: center;
-		color: rgba(41, 41, 41, 0.6);
-		line-height: 1;
-		padding-bottom: 0.75em;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
 	.MuiInputLabel-outlined.MuiInputLabel-shrink {
-		//font-family: 'DM Sans', sans-serif;
 		transform: translate(0, -20px) scale(1);
 		color: #292929;
 		font-size: 0.9em;
@@ -43,19 +30,8 @@
 		display: inherit;
 		margin-bottom: 2em;
 	}
-
 	.MuiInput-root {
 		width: 100%;
-		//	font-family: 'DM Sans', sans-serif;
-		border: 1px solid #dadada;
-		border-radius: 5px;
-		padding: 0.5em 1em;
-		font-size: 1em;
-		background: #fff;
-	}
-
-	.MuiInputBase-input {
-		background: none;
 	}
 
 	.MuiInput-underline:before {
