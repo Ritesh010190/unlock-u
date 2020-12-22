@@ -3,7 +3,7 @@ import { mount, shallow } from 'enzyme';
 import Node from '../../../components/AlignmentMap/Node';
 import { Tooltip, Button, CardActions } from '@material-ui/core';
 
-describe('<Node />', () => {
+describe.skip('<Node />', () => {
 	const props = {
 		nodeData: { goalObjectiveId: 1 },
 		alignResult: {},

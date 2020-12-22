@@ -15,7 +15,25 @@ jest.mock('react-router-dom', () => ({
 }));
 
 describe('MyGoal index file', () => {
-	const props = {};
+	const props = {
+		listOkrResult: {
+			isUnLockRequested: true,
+		},
+		addGoalsStatus: 'success',
+		getOkrStatusList: jest.fn(),
+		resetFeedback: jest.fn(),
+		askFeedbackStatus: false,
+		giveFeedbackStatus: true,
+		commentFeedbackStatus: 'success',
+		isDashboard: true,
+		resetOkr: jest.fn(),
+		listOkrSuccess: 'success',
+		listOkrStatusSuccess: 'success',
+		listOkrStatusResult: {
+			okrStatusDetails: [],
+			objectiveDetails: [],
+		},
+	};
 
 	const component = mount(
 		<SnackbarProvider>

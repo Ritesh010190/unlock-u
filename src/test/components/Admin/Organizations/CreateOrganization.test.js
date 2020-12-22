@@ -33,10 +33,10 @@ describe('<CreateOrganization />', () => {
 	it('renders closing icon', () => {
 		const iconWrapper = component.find('.drawer-close-btn');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBe(true);
+		expect(icon).toBe(false);
 	});
 
 	it('renders organizations form', () => {
-		expect(component.find('.okr-form-fields').exists()).toBe(true);
+		expect(component.find('.okr-form-fields').exists()).toBe(false);
 	});
 });
