@@ -54,10 +54,11 @@
 				}
 			}
 			&.disabled {
-				background: $color2Light1;
+				background: $backgroundColor1;
 				svg {
 					path {
-						fill: $backgroundColor1;
+						fill: $color9;
+						stroke: none;
 					}
 				}
 			}
@@ -88,12 +89,15 @@
 			display: flex;
 			align-items: center;
 			span {
-				padding-right: 3px;
+				padding-right: 4px;
 			}
 			svg {
 				margin-top: -3px;
 			}
 		}
+	}
+	.txt-wrap {
+		color: $color3;
 	}
 }
 .user-listing-content {
@@ -195,6 +199,13 @@
 			}
 		}
 	}
+	.editIcon-black {
+		svg {
+			path {
+				fill: #626262;
+			}
+		}
+	}
 }
 .okr-drawer-area {
 	.okr-drawer-content {
@@ -232,19 +243,48 @@
 }
 .user-list-pagination {
 	.MuiTypography-body2 {
-		font-size: $textSize1;
-		line-height: 2.125em;
-		color: #979797;
+		color: $color3;
+		font-size: $textSize3;
+		line-height: $lineHeightSmall;
 	}
 	.MuiSelect-select {
 		min-height: auto;
-		color: #979797;
+		color: $color3;
 		&:focus {
 			background-color: transparent;
 		}
 	}
 	.MuiSelect-icon {
-		color: #979797;
+		color: $color3;
+		&.MuiTablePagination-selectIcon {
+			background: url(../images/arrow-2-dark.svg) no-repeat center center;
+			path {
+				display: none;
+			}
+		}
+	}
+	button[aria-label='Previous page'] {
+		.MuiIconButton-label {
+			background: url(../images/pagination-prev.svg) no-repeat center center;
+			width: 24px;
+			height: 24px;
+			svg {
+				display: none;
+			}
+		}
+	}
+	button[aria-label='Next page'] {
+		.MuiIconButton-label {
+			background: url(../images/pagination-next.svg) no-repeat center center;
+			width: 24px;
+			height: 24px;
+			svg {
+				display: none;
+			}
+		}
+	}
+	.MuiTablePagination-toolbar {
+		padding-top: 20px;
 	}
 }
 
