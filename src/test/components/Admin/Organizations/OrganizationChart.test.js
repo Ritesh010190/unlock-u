@@ -5,6 +5,15 @@ import OrganizationChart from '../../../../components/Admin/Organizations/Organi
 describe('<OrganizationChart />', () => {
 	const props = {
 		dataSource: {},
+		nodeData: {
+			highlight: true,
+			parentId: 0,
+			organisationName: 'test',
+			organisationHead: 'Test org',
+			employeeCount: '100',
+		},
+		handleToggle: jest.fn(),
+		handleDeleteOrganization: jest.fn(),
 	};
 
 	const component = mount(<OrganizationChart {...props} />);
