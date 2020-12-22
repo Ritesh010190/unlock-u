@@ -18,7 +18,7 @@ function CustomDomain() {
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper custom-domain-content'>
 						<img src={Logo} alt='Logo' className='logo' />
-						<Typography variant='h5'>Use Custom Domain</Typography>
+						<Typography variant='h2'>Use Custom Domain</Typography>
 						<Typography>To go to your company's login page, enter the custom domain name.</Typography>
 						<form className='login-inner-form domain-form'>
 							<FormControl>

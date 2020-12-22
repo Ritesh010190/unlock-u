@@ -46,7 +46,7 @@ function CustomDomainLogin() {
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper custom-login'>
 						<img src={Logo} alt='Logo' className='logo' />
-						<Typography variant='h5'>Welcome</Typography>
+						<Typography variant='h2'>Welcome</Typography>
 						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
 						<form className='login-inner-form custom-login-form'>
 							<FormControl>

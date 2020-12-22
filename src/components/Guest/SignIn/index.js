@@ -179,7 +179,7 @@ export default function Login(props) {
 				<div className='inner login-form-area'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
-						<Typography variant='h5'>{t('welcome')}</Typography>
+						<Typography variant='h2'>{t('welcome')}</Typography>
 						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
 							<FormControl error={isFormSubmit && !formData.userName}>

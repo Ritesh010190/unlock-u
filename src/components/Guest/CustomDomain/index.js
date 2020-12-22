@@ -77,7 +77,7 @@ export default function CustomDomain(props) {
 					<div className='inner login-screen'>
 						<div className='login-inner-wrapper custom-domain-content custom-login'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('useCustomDomain')}</Typography>
+							<Typography variant='h2'>{t('useCustomDomain')}</Typography>
 							<Typography>{t('companyCustomDomain')}</Typography>
 							<form className='login-inner-form domain-form ' onSubmit={submitForm}>
 								<FormControl>
