@@ -134,8 +134,11 @@ body {
 		padding: 0;
 		color: $color3;
 	}
-	.MuiTypography-h5{
+	.MuiTypography-h5 {
+		font-size: $heading5textSize;
+		line-height: $lineHeightH5;
 		font-weight: $fontWeightMed;
+		padding: 0;
 	}
 	.MuiTypography-body1,
 	.MuiMenuItem-root {

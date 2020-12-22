@@ -537,7 +537,7 @@ export default function Users(props) {
 													<Avatar></Avatar>
 												)}
 												<div className='user-details-content'>
-													<Typography variant='h5'>
+													<Typography variant='h4'>
 														{user.firstName} {user.lastName}
 													</Typography>
 													<Typography variant='body2'>{user.designation}</Typography>
