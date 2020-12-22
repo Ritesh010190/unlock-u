@@ -126,6 +126,7 @@ const PersonalFeedbackDrawer = (props) => {
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
 										loggedInUser={loggedInUser}
 										currentUser={currentUser}
+										feedbackData={props.feedbackData}
 									/>
 								)}
 								{type === 'askPersonalFeedback' && (
@@ -154,6 +155,7 @@ const PersonalFeedbackDrawer = (props) => {
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
 										loggedInUser={loggedInUser}
 										currentUser={currentUser}
+										feedbackData={props.feedbackData}
 									/>
 								)}
 								{type === 'requestOneOnOne' && (

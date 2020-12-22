@@ -71,6 +71,7 @@ const GivePersonalFeedback = (props) => {
 		loggedInUser,
 		currentUser,
 		handlePersonalFeedbackClose,
+		feedbackData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -103,7 +104,7 @@ const GivePersonalFeedback = (props) => {
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
-		feedbackRequestId: 0, // 0 for default and id will be provided when redirected from Notifications
+		feedbackRequestId: Boolean(feedbackData) && feedbackData.feedbackRequestId ? feedbackData.feedbackRequestId : 0, // 0 for default and id will be provided when redirected from Notifications
 		feedbackOnTypeId: 3,
 		feedbackOnId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
 		sharedRemark: t('givingForMsgPF'),
@@ -547,6 +548,14 @@ const GivePersonalFeedback = (props) => {
 			{tabValue === 0 ? (
 				Boolean(growthOpportunityCriteriaMaster) && Boolean(praiseCriteriaMaster) ? (
 					<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
+						{Boolean(feedbackData) && (
+							<Fragment>
+								<Typography>{feedbackData.askByFirstName}</Typography>
+								<Typography>{feedbackData.askByLastName}</Typography>
+								<Typography>{feedbackData.askByRequestRemark}</Typography>
+							</Fragment>
+						)}
+
 						{loggedInUser && !Boolean(currentUser) ? (
 							<Box className='assign-contributor'>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
