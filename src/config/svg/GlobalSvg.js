@@ -329,7 +329,7 @@ export const CloseIcon = () => (
 
 export const LeftArrowIcon = () => (
 	<svg width='5' height='10' viewBox='0 0 5 10' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<path d='M0.0214851 4.71954L4.5662 0.164941L4.52899 9.31097L0.0214851 4.71954Z' fill='#A1ABB9' />
+		<path d='M0.0214851 4.71954L4.5662 0.164941L4.52899 9.31097L0.0214851 4.71954Z' fill='#292929' />
 	</svg>
 );
 

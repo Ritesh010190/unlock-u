@@ -253,6 +253,9 @@ body {
 		left: 50%;
 		top: 50%;
 		transform: translate(-50%, -50%);
+		font-size: $textSize3;
+		font-weight: $fontWeightReg;
+		color: $color9;
 		&:hover {
 			background: none;
 			box-shadow: none;
@@ -444,7 +447,7 @@ body {
 .my-account {
 	z-index: 999 !important;
 	.MuiPaper-elevation1 {
-		width: 170px;
+		width: 185px;
 		box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
 		position: relative;
 		margin-top: 1.65em;

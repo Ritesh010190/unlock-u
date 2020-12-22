@@ -7,8 +7,10 @@
 	.rbt-input-main {
 		padding: 0 2em 0 2.5em;
 		height: $headerHeight;
-		line-height: 1.5;
-		color: $color2;
+		font-family: $fontFamily;
+		font-size: $textSize3;
+		line-height: $lineHeightH5;
+		color: $color9;
 		width: 100%;
 		border: none;
 		background-color: transparent;
@@ -37,7 +39,7 @@
 	padding: 0;
 	margin: 0;
 	z-index: 1;
-	width: 30em !important;
+	width: 28em !important;
 	a {
 		color: $color2;
 		display: block;
@@ -72,7 +74,7 @@
 
 		.search-result {
 			@include flex;
-			padding: 1em;
+			padding: 0.875em;
 			border-bottom: 1px solid $color2Light3;
 			&:hover {
 				background: $color1Light1;
