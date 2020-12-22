@@ -122,7 +122,7 @@ export default function ResetPassword(props) {
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper reset-inner-form'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('createPassword')}</Typography>
+							<Typography variant='h2'>{t('createPassword')}</Typography>
 							<Typography>{t('enterNewPassword')}</Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
 								{isTokenExpire && (
