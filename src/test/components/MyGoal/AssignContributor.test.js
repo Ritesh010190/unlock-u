@@ -3,7 +3,13 @@ import { mount } from 'enzyme';
 import AssignContributor from '../../../components/MyGoal/AssignContributor';
 
 describe('<AssignContributor />', () => {
-	const props = {};
+	const props = {
+		goal: {},
+		onSelectedUser: jest.fn(),
+		removeUser: jest.fn(),
+		fieldLabel: '',
+		addKey: { type: 'assignOkr' },
+	};
 
 	const component = mount(<AssignContributor {...props} />);
 
