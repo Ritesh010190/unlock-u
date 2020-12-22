@@ -4,7 +4,28 @@ import { Button, Link, ListItem } from '@material-ui/core';
 import KeyList from '../../../components/MyGoal/keyList';
 
 describe('<keyList />', () => {
-	const props = { goal: {} };
+	const props = {
+		goal: {},
+		setShowKeyResult: jest.fn(),
+		addKey: {
+			type: 'editKey',
+		},
+		type: 'addKey',
+		keyDetail: {
+			dueDate: '',
+			goalKeyId: '10',
+			keyDescription: 'Test',
+		},
+		handleKeyDateChange: jest.fn(),
+		onSelectedUser: jest.fn(),
+		removeUser: jest.fn(),
+		removeKrUser: jest.fn(),
+		errorObj: {},
+		handleKeyChange: jest.fn(),
+		updateKeyResult: jest.fn(),
+		callUpdateKey: jest.fn(),
+		setIsUpdate: jest.fn(),
+	};
 
 	const component = mount(<KeyList {...props} />);
 	const setState = jest.fn();
@@ -27,14 +48,18 @@ describe('<keyList />', () => {
 
 	it('handles click on adding kr button', () => {
 		const mockCallBack = jest.fn();
-		const component = mount(<KeyList {...Object.assign(props, { setShowKeyResult: mockCallBack })} />);
+		const component = mount(
+			<KeyList {...Object.assign(props, { setShowKeyResult: mockCallBack, addKey: { type: 'addKey' }, type: 'okr' })} />
+		);
 		component.find('.add-kr-btn').find(Button).simulate('click');
 		expect(mockCallBack).toHaveBeenCalled();
 	});
 
 	it('handles click on adding kr link', () => {
 		const mockCallBack = jest.fn();
-		const component = mount(<KeyList {...Object.assign(props, { setShowKeyResult: mockCallBack })} />);
+		const component = mount(
+			<KeyList {...Object.assign(props, { setShowKeyResult: mockCallBack, addKey: { type: 'addKey' } })} />
+		);
 		component.find('.add-kr-btn').find(Link).simulate('click');
 		expect(mockCallBack).toHaveBeenCalled();
 	});

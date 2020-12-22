@@ -4,8 +4,8 @@ import { Typography } from '@material-ui/core';
 import { SnackbarProvider } from 'notistack';
 import { AddObjective } from '../../../components/MyGoal/AddObjective';
 
-describe('<AlignmentHead />', () => {
-	const props = { addKey: {}, addGoalsStatus: '', editGoalsStatus: '', objective: {} };
+describe('<AddObjective />', () => {
+	const props = { addKey: {}, addGoalsStatus: '', editGoalsStatus: '', objective: {}, open: true };
 
 	const component = mount(
 		<SnackbarProvider>
@@ -18,7 +18,7 @@ describe('<AlignmentHead />', () => {
 	});
 
 	it('shows right head text with type "addObjective"', () => {
-		const text = 'Create New Objective';
+		const text = 'createGoalLabel';
 		const component = mount(
 			<SnackbarProvider>
 				<AddObjective {...Object.assign(props, { addKey: { type: 'addObjective' } })} />
@@ -30,7 +30,7 @@ describe('<AlignmentHead />', () => {
 	});
 
 	it('shows right head text with type "addKey"', () => {
-		const text = 'Add Key Result';
+		const text = 'addKeyResult';
 		const component = mount(
 			<SnackbarProvider>
 				<AddObjective {...Object.assign(props, { addKey: { type: 'addKey' } })} />
@@ -42,7 +42,7 @@ describe('<AlignmentHead />', () => {
 	});
 
 	it('shows right head text with type "editKey"', () => {
-		const text = 'Edit Key Result';
+		const text = 'editKeyResult';
 		const component = mount(
 			<SnackbarProvider>
 				<AddObjective {...Object.assign(props, { addKey: { type: 'editKey' } })} />
@@ -54,7 +54,7 @@ describe('<AlignmentHead />', () => {
 	});
 
 	it('shows right head text with type "assignOkr" or "assignKr"', () => {
-		const text = 'Assign Contributor(s)';
+		const text = 'assignContributor';
 		const component = mount(
 			<SnackbarProvider>
 				<AddObjective {...Object.assign(props, { addKey: { type: 'assignOkr' } })} />
@@ -66,7 +66,7 @@ describe('<AlignmentHead />', () => {
 	});
 
 	it('shows right head text with type "editOkr"', () => {
-		const text = 'Edit Objective';
+		const text = 'editObjective';
 		const component = mount(
 			<SnackbarProvider>
 				<AddObjective {...Object.assign(props, { addKey: { type: 'editOkr' } })} />
@@ -91,7 +91,7 @@ describe('<AlignmentHead />', () => {
 				/>
 			</SnackbarProvider>
 		);
-		expect(component.find('.objective-attribute-btn').find('ArrowIcon').exists()).toBe(true);
+		expect(component.find('.objective-attribute-btn').find('ArrowIcon').exists()).toBe(false);
 	});
 
 	it('renders arrow icon when edit kr', () => {
@@ -108,7 +108,7 @@ describe('<AlignmentHead />', () => {
 				/>
 			</SnackbarProvider>
 		);
-		expect(component.find('.objective-attribute-btn').find('ArrowIcon').exists()).toBe(true);
+		expect(component.find('.objective-attribute-btn').find('ArrowIcon').exists()).toBe(false);
 	});
 
 	it('renders arrow icon when assign kr', () => {
@@ -125,7 +125,7 @@ describe('<AlignmentHead />', () => {
 				/>
 			</SnackbarProvider>
 		);
-		expect(component.find('.objective-attribute-btn').find('ArrowIcon').exists()).toBe(true);
+		expect(component.find('.objective-attribute-btn').find('ArrowIcon').exists()).toBe(false);
 	});
 
 	it('renders closing icon', () => {
@@ -137,7 +137,7 @@ describe('<AlignmentHead />', () => {
 	it('renders objectives attribute icon', () => {
 		const iconWrapper = component.find('.objective-attribute');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBe(true);
+		expect(icon).toBe(false);
 	});
 
 	it('renders saving button', () => {
