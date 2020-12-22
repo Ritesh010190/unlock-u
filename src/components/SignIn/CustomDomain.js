@@ -21,7 +21,7 @@ function CustomDomain() {
 						<Typography variant='h2'>Use Custom Domain</Typography>
 						<Typography>To go to your company's login page, enter the custom domain name.</Typography>
 						<form className='login-inner-form domain-form'>
-							<FormControl>
+							<FormControl variant='outlined' style={{ width: '100%' }}>
 								<Input
 									id='input-with-icon-adornment'
 									placeholder='Custom Domain'
@@ -41,7 +41,9 @@ function CustomDomain() {
 						</form>
 
 						<div className='footer-content'>
-							&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+							<Typography variant='body2'>
+								&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+							</Typography>
 						</div>
 					</div>
 				</div>

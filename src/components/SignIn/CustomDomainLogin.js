@@ -49,7 +49,7 @@ function CustomDomainLogin() {
 						<Typography variant='h2'>Welcome</Typography>
 						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
 						<form className='login-inner-form custom-login-form'>
-							<FormControl>
+							<FormControl variant='outlined' style={{ width: '100%' }}>
 								<Input
 									id='input-with-icon-adornment'
 									endAdornment={
@@ -95,7 +95,9 @@ function CustomDomainLogin() {
 						</div>
 
 						<div className='footer-content'>
-							&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+							<Typography variant='body2'>
+								&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+							</Typography>
 						</div>
 					</div>
 				</div>

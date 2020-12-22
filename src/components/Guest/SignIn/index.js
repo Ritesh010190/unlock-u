@@ -11,7 +11,6 @@ import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
 
-import './style.scss';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 
 export default function Login(props) {
@@ -182,7 +181,7 @@ export default function Login(props) {
 						<Typography variant='h2'>{t('welcome')}</Typography>
 						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl error={isFormSubmit && !formData.userName}>
+							<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.userName}>
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
@@ -235,8 +234,10 @@ export default function Login(props) {
 							</Button>
 						</form>
 						<div className='footer-content'>
-							&copy; {currentYear} {t('infoproRights')}
-							<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> {t('privacyPolicy')}</Link>
+							<Typography variant='body2'>
+								&copy; {currentYear} {t('infoproRights')} |{' '}
+								<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> {t('privacyPolicy')}</Link>
+							</Typography>
 						</div>
 					</div>
 				</div>

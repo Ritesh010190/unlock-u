@@ -17,7 +17,6 @@ import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/Prof
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
 
 export default function CustomDomain(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -80,7 +79,7 @@ export default function CustomDomain(props) {
 							<Typography variant='h2'>{t('useCustomDomain')}</Typography>
 							<Typography>{t('companyCustomDomain')}</Typography>
 							<form className='login-inner-form domain-form ' onSubmit={submitForm}>
-								<FormControl>
+								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder='Custom Domain'
@@ -104,7 +103,7 @@ export default function CustomDomain(props) {
 								</Button>
 								<Link to='/login'>Back</Link>
 								<div className='custom-login-form'>
-									<FormControl>
+									<FormControl variant='outlined' style={{ width: '100%' }}>
 										<Input
 											id='input-with-icon-adornment'
 											value={formData.username}
@@ -146,7 +145,9 @@ export default function CustomDomain(props) {
 							</form>
 
 							<div className='footer-content'>
-								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
+								<Typography variant='body2'>
+									&copy; {currentYear} {t('infoproRights')} | <Link>{t('privacyPolicy')}</Link>
+								</Typography>
 							</div>
 						</div>
 					</div>

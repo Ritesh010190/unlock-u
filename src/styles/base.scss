@@ -22,35 +22,35 @@ input.MuiInputBase-input::-webkit-input-placeholder,
 textarea.MuiInputBase-input::-webkit-input-placeholder,
 input.rbt-input-main.form-control.rbt-input::-webkit-input-placeholder,
 input::-webkit-input-placeholder {
-	color: $color3Light1;
+	color: $color9;
 	opacity: 1;
 }
 input.MuiInputBase-input::-moz-placeholder,
 textarea.MuiInputBase-input::-moz-placeholder,
 input.rbt-input-main.form-control.rbt-input::-moz-placeholder,
 input::-moz-placeholder {
-	color: $color3Light1;
+	color: $color9;
 	opacity: 1;
 }
 input.MuiInputBase-input:-ms-input-placeholder,
 textarea.MuiInputBase-input:-ms-input-placeholder,
 input.rbt-input-main.form-control.rbt-input:-ms-input-placeholder,
 input:-ms-input-placeholder {
-	color: $color3Light1;
+	color: $color9;
 	opacity: 1;
 }
 input.MuiInputBase-input:-webkit-input-placeholder,
 textarea.MuiInputBase-input:-webkit-input-placeholder,
 input.rbt-input-main.form-control.rbt-input:-webkit-input-placeholder,
 input::-webkit-input-placeholder {
-	color: $color3Light1;
+	color: $color9;
 	opacity: 1;
 }
 input.MuiInputBase-input::placeholder,
 textarea.MuiInputBase-input::placeholder,
 input.rbt-input-main.form-control.rbt-input::placeholder,
 input::placeholder {
-	color: $color3Light1;
+	color: $color9;
 	opacity: 1;
 }
 
@@ -100,6 +100,7 @@ body {
 	color: $color3;
 	.MuiButton-root,
 	.MuiIconButton-root {
+		font-size: $textSize1;
 		color: $color3;
 	}
 	.MuiTypography-h1 {
@@ -154,19 +155,20 @@ body {
 	.MuiInputBase-root,
 	.MuiInputBase-input{
 		font-family: "DM Sans", sans-serif;
-		font-size: 16px;
-		color: $color9;
+		font-size: $textSize1;
+		color: $color3;
 		line-height: $lineHeightBody;
 		height:auto;
 	}
 	.MuiInputBase-input {
+		padding: 0.75em 0;
 		&.Mui-disabled {
-			color: $color3Light1;
+			color: $color9;
 			opacity: 1;
 		}
 	}
-	.MuiInput-root{
-		padding:0;
+	.MuiInputBase-root{
+		padding:0 1em;
 		border: none;
 		border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 	}

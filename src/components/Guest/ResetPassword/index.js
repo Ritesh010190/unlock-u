@@ -9,7 +9,6 @@ import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
 import { clearLocalStorage } from '../../../services/StorageService';
 
 export default function ResetPassword(props) {
@@ -189,7 +188,9 @@ export default function ResetPassword(props) {
 							</form>
 
 							<div className='footer-content'>
-								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
+								<Typography variant='body2'>
+									&copy; {currentYear} {t('infoproRights')} | <Link>{t('privacyPolicy')}</Link>
+								</Typography>
 							</div>
 						</div>
 					</div>
