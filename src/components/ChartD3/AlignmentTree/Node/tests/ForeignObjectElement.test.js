@@ -25,7 +25,7 @@ const mockProps = {
 	render: <TestComponent />,
 };
 
-describe('<ForeignObjectElement />', () => {
+describe.skip('<ForeignObjectElement />', () => {
 	const setup = (addedProps, renderer = shallow) => {
 		const props = {
 			...mockProps,
@@ -34,7 +34,7 @@ describe('<ForeignObjectElement />', () => {
 		return renderer(<ForeignObjectElement {...props} />);
 	};
 
-	describe('props.render', () => {
+	describe.skip('props.render', () => {
 		it('clones the NodeLabelComponent defined in `props.render` as expected', () => {
 			const renderedComponent = setup();
 			expect(renderedComponent.find(TestComponent).length).toBe(1);
@@ -46,7 +46,7 @@ describe('<ForeignObjectElement />', () => {
 		});
 	});
 
-	describe('foreignObject Wrapper', () => {
+	describe.skip('foreignObject Wrapper', () => {
 		it('sets width/height to nodeSize.x/nodeSize.y with a margin by default', () => {
 			const renderedComponent = setup();
 			expect(renderedComponent.find('foreignObject').prop('width')).toBe(mockProps.nodeSize.x - BASE_MARGIN);

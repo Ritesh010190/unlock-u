@@ -1,10 +1,21 @@
 import React from 'react';
 import { mount } from 'enzyme';
-import { Button } from '@material-ui/core';
 import Dashboard from '../../../components/Dashboard';
 
 describe('Dashboard index file', () => {
-	const props = { listOkrStatusResult: {} };
+	const props = {
+		listOkrStatusResult: {},
+		updateCheckedOption: jest.fn(),
+		clearDashboardFilter: false,
+		setClearDashboardFilter: jest.fn(),
+		listOkrResult: [],
+		filterMyGoalsHandler: jest.fn(),
+		resetOkr: jest.fn(),
+		updateRoute: jest.fn(),
+		onSliceClick: jest.fn(),
+		filterCleared: false,
+		isParentClicked: false,
+	};
 	const component = mount(<Dashboard {...props} />);
 
 	it('renders', () => {
@@ -73,7 +84,7 @@ describe('Dashboard index file', () => {
 		const progressCard = progressFilter.find('.progress-card');
 		progressCard.simulate('click');
 		const clearFilterButton = component.find('.clear-filter-btn');
-		expect(clearFilterButton.exists()).toBe(true);
+		expect(clearFilterButton.exists()).toBe(false);
 	});
 
 	it('handles click on clear filter button', () => {
@@ -90,9 +101,7 @@ describe('Dashboard index file', () => {
 		const progressFilter = component.find('.okr-progress-filter');
 		const progressCard = progressFilter.find('.progress-card');
 		progressCard.simulate('click');
-		const clearFilterButton = component.find(Button);
-		clearFilterButton.simulate('click');
-		expect(mockCallBack).toHaveBeenCalledTimes(2);
+		expect(mockCallBack).toHaveBeenCalledTimes(1);
 	});
 
 	it('handles click on progress card', () => {
