@@ -140,11 +140,7 @@ const ViewPersonalFeedback = (props) => {
 
 			{Boolean(viewPFList) && viewPFList.length > 0 ? (
 				viewPFList.map((data) => (
-					<Box
-						className='feedback-comments-area pf-comments-area'
-						key={`viewPF_${data.feedbackDetailId}`}
-						id={`viewPF${data.feedbackDetailId}`}
-					>
+					<Box className='feedback-comments-area pf-comments-area' key={`viewPF_${data.feedbackDetailId}`}>
 						<Box
 							className={
 								Boolean(expandViewFeedback) && expandViewFeedback.feedbackDetailId === data.feedbackDetailId

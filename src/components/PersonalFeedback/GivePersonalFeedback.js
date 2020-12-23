@@ -135,9 +135,7 @@ const GivePersonalFeedback = (props) => {
 	}, [formData]);
 
 	useEffect(() => {
-		console.log('feedbackData ====> before ', feedbackData);
 		if (Boolean(feedbackData)) {
-			console.log('feedbackData ====> ', feedbackData);
 			setFormData({
 				...formData,
 				raisedForId: Boolean(feedbackData.feedbackById) && feedbackData.feedbackById,
@@ -574,12 +572,15 @@ const GivePersonalFeedback = (props) => {
 										primary={`${feedbackData.askByFirstName} ${feedbackData.askByLastName}`}
 										secondary={
 											<Typography component='small' variant='body2'>
-												{getMonthDate(feedbackData.date)}
+												{getMonthDate(feedbackData.askByCreatedOn)}
 											</Typography>
 										}
 									/>
 								</ListItem>
 								<List className='comments-sub-list'>
+									<ListItem>
+										<ListItemText primary={`${feedbackData.askByRequestRemark}`} />
+									</ListItem>
 									<ListItem>
 										<Box className='feedback-scale'>
 											<FormControl variant='outlined' style={{ width: '100%' }}>
