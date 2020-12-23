@@ -70,8 +70,6 @@ describe('Signin Action', () => {
 		});
 	});
 
-	
-
 	it('updateStatus with success', () => {
 		const store = mockStore({ data: [] });
 		const expectedActions = [{ type: actionTypes.UPDATE_STATUS }];
