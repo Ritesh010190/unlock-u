@@ -170,13 +170,23 @@
 	@include flex;
 	flex-wrap: wrap;
 	.praise-rating {
+		position:relative;
 		flex: 0 0 50%;
-		padding-bottom: 1.5em;
+		padding-bottom: 1.75em;
 		legend {
 			padding-bottom: 0.5em;
 		}
 		.MuiRating-label {
 			padding-right: 10px;
+			.MuiRating-icon {
+				&.MuiRating-iconFilled {
+					svg{
+						path{
+							fill: #CD0CFF;
+						}
+					}
+				}
+			}
 			// .MuiRating-icon {
 			// 	svg {
 			// 		path {
@@ -202,6 +212,12 @@
 		}
 		.MuiTypography-caption {
 			display: block;
+		}
+		.MuiTypography-body2{
+			color:$color9;
+			position:absolute;
+			left:0;
+			bottom:0.5em;
 		}
 	}
 }
