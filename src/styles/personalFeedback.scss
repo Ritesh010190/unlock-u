@@ -253,8 +253,8 @@
 		}
 	}
 }
-.feedback-comments-area {
-	.feedback-comments {
+.okr-drawer-form-area{
+	.feedback-comments-area {
 		.MuiFormLabel-root {
 			position: static;
 			font-size: 14px;
@@ -262,7 +262,10 @@
 			color: #292929;
 			padding-bottom: 0.5em;
 		}
-	}
+		.MuiFormControl-root {
+			padding-bottom: 2em;
+		}
+	}	
 }
 .comments-sub-list {
 	.feedback-ratings-area {

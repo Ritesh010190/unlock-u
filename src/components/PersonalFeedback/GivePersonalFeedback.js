@@ -589,10 +589,88 @@ const GivePersonalFeedback = (props) => {
 										}
 									/>
 								</ListItem>
-								<Box>
-									<Typography></Typography>
-								</Box>
-								<Typography>{feedbackData.askByRequestRemark}</Typography>
+								<List className='comments-sub-list'>
+									<ListItem>
+										<Box className='feedback-scale'>
+											<FormControl variant='outlined' style={{ width: '100%' }}>
+												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+													{t('givingForToggleLabelPF')}
+												</InputLabel>
+												<Typography component='div'>
+													<Grid component='label' container alignItems='center' spacing={1}>
+														<Grid item>{t('givingForPraise')}</Grid>
+														<Grid item>
+															<AntSwitch checked={switchCheck} onChange={handleChange} />
+														</Grid>
+														<Grid item>{t('givingForGrowthOpportunity')}</Grid>
+													</Grid>
+												</Typography>
+											</FormControl>
+										</Box>
+									</ListItem>
+									<ListItem>
+										<Box className='feedback-ratings-area'>
+											<FormControl variant='outlined' style={{ width: '100%' }}>
+												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+													{t('givingForFeedbackLabelPF')}
+												</InputLabel>
+												{switchCheck ? (
+													<Box className='growth-opportuniy-area'>
+														{Boolean(growthOpportunityCriteriaMaster) &&
+														growthOpportunityCriteriaMaster.criteriaList &&
+														growthOpportunityCriteriaMaster.criteriaList.length
+															? growthOpportunityCriteriaMaster.criteriaList.map((growthOpportunity) => (
+																	<FeedbackGrowthOpportunity
+																		name={`feedbackGO-${growthOpportunity.criteriaName}`}
+																		label={`${growthOpportunity.criteriaName}`}
+																		criteriaMasterId={growthOpportunity.criteriaMasterId}
+																		disable={false}
+																		defaultValue={0}
+																	/>
+															  ))
+															: ''}
+													</Box>
+												) : (
+													<Box className='praise-area'>
+														{Boolean(praiseCriteriaMaster) &&
+														praiseCriteriaMaster.criteriaList &&
+														praiseCriteriaMaster.criteriaList.length
+															? praiseCriteriaMaster.criteriaList.map((praise) => (
+																	<FeedbackPraiseRatingComponent
+																		name={`feedbackPraise-${praise.criteriaName}`}
+																		label={`${praise.criteriaName}`}
+																		criteriaMasterId={praise.criteriaMasterId}
+																		disable={false}
+																		defaultValue={0}
+																	/>
+															  ))
+															: ''}
+													</Box>
+												)}
+											</FormControl>
+										</Box>
+									</ListItem>
+									<ListItem>
+										<Box className='feedback-message'>
+											<Typography>{feedbackData.askByRequestRemark}</Typography>
+										</Box>
+									</ListItem>
+									<ListItem className='okr-form-action-wrap'>
+										<div className='okr-form-action feedback-action'>
+											<Button
+												className='submitBtn btn1'
+												disabled={(formData && formData.isError) || loader}
+												onClick={(event) => submitRequest(event, 1)}
+												color='primary'
+											>
+												{t('send')}
+											</Button>
+											<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
+												{t('cancel')}
+											</Button>
+										</div>
+									</ListItem>
+								</List>
 							</List>
 						</Box>
 					) : (
