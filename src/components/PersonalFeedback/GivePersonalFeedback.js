@@ -424,23 +424,25 @@ const GivePersonalFeedback = (props) => {
 		return (
 			<Box className='praise-rating'>
 				<Typography component='legend'>{label}</Typography>
-				<Rating
-					name={name}
-					defaultValue={0}
-					value={selectedRating}
-					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
-					precision={1}
-					onChange={onChangePraiseRating}
-					disabled={disable}
-					onChangeActive={(_event, newHover) => {
-						setHover(newHover);
-					}}
-				/>
-				{Boolean(selectedRating) || hover !== -1 ? (
-					<Box ml={2}>{labels[hover !== -1 ? hover : parseInt(selectedRating)]}</Box>
-				) : (
-					<> </>
-				)}
+				<Box display='flex' alignItems='center'>
+					<Rating
+						name={name}
+						defaultValue={0}
+						value={selectedRating}
+						getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
+						precision={1}
+						onChange={onChangePraiseRating}
+						disabled={disable}
+						onChangeActive={(_event, newHover) => {
+							setHover(newHover);
+						}}
+					/>
+					{Boolean(selectedRating) || hover !== -1 ? (
+						<Box component='span'>{labels[hover !== -1 ? hover : parseInt(selectedRating)]}</Box>
+					) : (
+						<> </>
+					)}
+				</Box>
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography variant='caption' color='error'>
 						{`${t('giveForPleaseSelect')} ${label}.`}

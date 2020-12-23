@@ -116,7 +116,7 @@ export const ReplyPersonalFeedback = (props) => {
 					onChange={onChangePraiseRating}
 					disabled={disable}
 				/>
-				{Boolean(selectedRating) && <Box ml={2}>{labels[parseInt(selectedRating)]}</Box>}
+				{Boolean(selectedRating) && <Box>{labels[parseInt(selectedRating)]}</Box>}
 			</Box>
 		);
 	};
