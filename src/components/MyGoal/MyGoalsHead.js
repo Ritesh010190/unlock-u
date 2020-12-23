@@ -236,6 +236,7 @@ export default function MyGoalHead(props) {
 									userDetail={userDetail}
 								/>
 							)}
+						{currentUser && !alignmentMap && <PersonalFeedbackMenu {...props} loggedInUser={false} />}
 						{!currentUser && !alignmentMap && <PersonalFeedbackMenu {...props} loggedInUser={true} />}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
