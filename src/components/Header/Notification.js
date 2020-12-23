@@ -434,6 +434,7 @@ export default function Notification(props) {
 					userDetail={userDetail}
 					resetPFData={resetNotificationData}
 					feedbackData={feedbackData}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 		</div>

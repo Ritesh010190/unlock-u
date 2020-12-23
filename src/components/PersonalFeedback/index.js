@@ -25,7 +25,7 @@ import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
 
 const PersonalFeedbackMenu = (props) => {
-	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData } = props;
+	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
@@ -218,6 +218,7 @@ const PersonalFeedbackMenu = (props) => {
 					open={drawer.viewPersonalFeedback}
 					feedbackData={props.feedbackData}
 					showPersonalFeedback={showPersonalFeedback}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 			{drawer.askPersonalFeedback && (
@@ -230,6 +231,7 @@ const PersonalFeedbackMenu = (props) => {
 					loggedInUser={loggedInUser}
 					currentUser={currentUser}
 					showPersonalFeedback={showPersonalFeedback}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 			{drawer.givePersonalFeedback && (
@@ -242,6 +244,7 @@ const PersonalFeedbackMenu = (props) => {
 					currentUser={currentUser}
 					feedbackData={props.feedbackData}
 					showPersonalFeedback={showPersonalFeedback}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 			{drawer.requestOneOnOne && !Boolean(currentUser) && (
@@ -253,6 +256,7 @@ const PersonalFeedbackMenu = (props) => {
 					open={drawer.requestOneOnOne}
 					currentUser={currentUser}
 					showPersonalFeedback={showPersonalFeedback}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 			{Boolean(currentUser) && currentUser.employeeId && drawer.requestOneOnOne && modalOpen && (

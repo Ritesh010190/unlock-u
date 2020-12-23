@@ -65,7 +65,7 @@ const AntSwitch = withStyles((theme) => ({
 const GivePersonalFeedback = (props) => {
 	const {
 		tabValue,
-		setTabValue,
+		changeTabValue,
 		userDetail,
 		handleDrawerConfirmation,
 		setFormDataUpdated,
@@ -117,6 +117,8 @@ const GivePersonalFeedback = (props) => {
 		} else {
 			if (Boolean(searchFeedback) && searchFeedback.trim() !== '') {
 				getAPICall();
+			} else if (Boolean(feedbackData) && Boolean(feedbackData.feedbackDetailId)) {
+				getAPICall();
 			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,7 +137,7 @@ const GivePersonalFeedback = (props) => {
 	}, [formData]);
 
 	useEffect(() => {
-		if (Boolean(feedbackData)) {
+		if (Boolean(feedbackData) && Boolean(feedbackData.feedbackById) && Boolean(feedbackData.feedbackRequestId)) {
 			setFormData({
 				...formData,
 				raisedForId: Boolean(feedbackData.feedbackById) && feedbackData.feedbackById,
@@ -199,7 +201,7 @@ const GivePersonalFeedback = (props) => {
 						autoHideDuration: 5000,
 					});
 					if (loggedInUser && !Boolean(currentUser)) {
-						setTabValue(1);
+						changeTabValue(1);
 						fetchGiveFeedback(true, '', 0);
 					} else {
 						handlePersonalFeedbackClose();
@@ -317,15 +319,6 @@ const GivePersonalFeedback = (props) => {
 							setTimeout(() => {
 								setMaxFeedbackRequestId(0);
 							}, 5000);
-							if (Boolean(feedbackData.feedbackDetailId)) {
-								setTimeout(() => {
-									setExpandGivenFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
-									var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
-									if (element) {
-										element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
-									}
-								}, 2000);
-							}
 						} else {
 							setGivePFList([]);
 						}
@@ -349,6 +342,15 @@ const GivePersonalFeedback = (props) => {
 					setTimeout(() => {
 						setMaxFeedbackRequestId(0);
 					}, 5000);
+					if (Boolean(feedbackData.feedbackDetailId)) {
+						setTimeout(() => {
+							setExpandGivenFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
+							var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
+							if (element) {
+								element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+							}
+						}, 2000);
+					}
 					setLoader(false);
 				})
 				.catch((error) => {
