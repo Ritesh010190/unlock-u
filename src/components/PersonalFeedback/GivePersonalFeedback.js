@@ -664,7 +664,7 @@ const GivePersonalFeedback = (props) => {
 										</Box>
 									</ListItem>
 									<ListItem>
-										<Box className='feedback-message'>
+										<Box style={{ width: '100%' }} className='feedback-message'>
 											<TextField
 												style={{ width: '100%' }}
 												label={t('givingForMsgLabelPF')}
