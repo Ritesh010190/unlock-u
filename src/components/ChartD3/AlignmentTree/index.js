@@ -220,15 +220,13 @@ class Tree extends React.Component {
 			let yy = y;
 
 			if (type === 1) {
-				scale = 0.7;
+				scale = 0.55;
 				xx = -node.x;
 				yy = -node.y;
 				xx = xx * scale + fullWidth / 2;
 				yy = yy * scale + fullHeight / 2;
 				if (nodeType !== 'parent' || node.parentOpen === false) {
-					yy = yy - 200;
-				} else {
-					yy = yy + 30;
+					yy = yy - 180;
 				}
 				// d3.scale
 				//xx = d3.translate.xx === 0 ? this.state.d3.translate.x : d3.translate.x;
