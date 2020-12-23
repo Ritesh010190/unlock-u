@@ -665,7 +665,23 @@ const GivePersonalFeedback = (props) => {
 									</ListItem>
 									<ListItem>
 										<Box className='feedback-message'>
-											<Typography>{feedbackData.askByRequestRemark}</Typography>
+											<TextField
+												style={{ width: '100%' }}
+												label={t('givingForMsgLabelPF')}
+												multiline
+												rows={4}
+												placeholder={t('typeMessageHere')}
+												value={formData.sharedRemark}
+												onChange={setMessageValue}
+												error={
+													formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
+												}
+												helperText={
+													formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
+														? t('enterValidMessage')
+														: ''
+												}
+											/>
 										</Box>
 									</ListItem>
 									<ListItem className='okr-form-action-wrap'>
