@@ -15,6 +15,8 @@ import './style.css';
 import { getFullName } from '../../../config/utils';
 export let prevData = [];
 export let defaultScale = 0;
+export let d3 = { translate: { x: 0, y: 0 }, scale: 0.6 };
+
 class Tree extends React.Component {
 	state = {
 		// eslint-disable-next-line react/no-unused-state
@@ -216,20 +218,27 @@ class Tree extends React.Component {
 			let y = fullHeight / 2 - scale * midY;
 			let xx = x;
 			let yy = y;
+
 			if (type === 1) {
-				scale = 0.55;
+				scale = 0.7;
 				xx = -node.x;
 				yy = -node.y;
 				xx = xx * scale + fullWidth / 2;
 				yy = yy * scale + fullHeight / 2;
 				if (nodeType !== 'parent' || node.parentOpen === false) {
-					yy = yy - 180;
+					yy = yy - 200;
+				} else {
+					yy = yy + 30;
 				}
+				// d3.scale
+				//xx = d3.translate.xx === 0 ? this.state.d3.translate.x : d3.translate.x;
+				//yy = d3.translate.yy === 0 ? this.state.d3.translate.y : d3.translate.y;
 			}
+
 			var translate = [xx, yy - top];
 			svg
 				.transition()
-				.duration(4000)
+				.duration(3000)
 				.call(
 					behavior
 						.zoom()
@@ -239,11 +248,13 @@ class Tree extends React.Component {
 							this.state.d3.scale = scale;
 							// eslint-disable-next-line react/no-direct-mutation-state
 							this.state.d3.translate = { x: translate[0], y: translate[1] };
-							root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
 							this.bindZoomListener(this.props);
+
+							root.attr('transform', `translate(${event.translate}) scale(${event.scale})`);
 						})
-						.translate(translate)
-						.scale(scale).event
+
+						.scale(scale)
+						.translate(translate).event
 				);
 		} catch (e) {
 			console.log(e);
@@ -262,7 +273,7 @@ class Tree extends React.Component {
 		const { rd3tSvgClassName, rd3tGClassName } = this.state;
 		const svg = select(`.${rd3tSvgClassName}`);
 		const g = select(`.${rd3tGClassName}`);
-
+		// this.zoomFit(0.6, 0, 80);
 		if (zoomable) {
 			svg.call(
 				behavior
@@ -287,6 +298,7 @@ class Tree extends React.Component {
 						this.state.d3.scale = event.scale;
 						// eslint-disable-next-line react/no-direct-mutation-state
 						this.state.d3.translate = { x: event.translate[0], y: event.translate[1] };
+						d3 = this.state.d3;
 					})
 					// Offset so that first pan and zoom does not jump back to [0,0] coords
 					.scale(this.state.d3.scale)
