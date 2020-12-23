@@ -17,12 +17,12 @@ import Switch from '@material-ui/core/Switch';
 import Slider from '@material-ui/core/Slider';
 import GlobalSearch from '../Common/GlobalSearch';
 import { Rating } from '@material-ui/lab';
-import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getMonthDate, getUserName } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
+import { labels, marks } from '../../config/constant';
 
 const AntSwitch = withStyles((theme) => ({
 	root: {
@@ -57,14 +57,6 @@ const AntSwitch = withStyles((theme) => ({
 	},
 	checked: {},
 }))(Switch);
-const StyledRating = withStyles({
-	iconFilled: {
-		color: '#ff6d75',
-	},
-	iconHover: {
-		color: '#ff3d47',
-	},
-})(Rating);
 
 const GivePersonalFeedback = (props) => {
 	const {
@@ -85,32 +77,6 @@ const GivePersonalFeedback = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const marks = [
-		{
-			value: 0,
-			label: '0',
-		},
-		{
-			value: 1,
-			label: '1',
-		},
-		{
-			value: 2,
-			label: '2',
-		},
-		{
-			value: 3,
-			label: '3',
-		},
-		{
-			value: 4,
-			label: '4',
-		},
-		{
-			value: 5,
-			label: '5',
-		},
-	];
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
@@ -476,20 +442,31 @@ const GivePersonalFeedback = (props) => {
 			Boolean(formData.criteriaFeedbackMappingRequests) &&
 			formData.criteriaFeedbackMappingRequests.length &&
 			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
+		const selectedRating = Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0;
+		const [hover, setHover] = React.useState(selectedValue ? selectedValue.score : -1);
 
 		return (
 			<Box className='praise-rating'>
 				<Typography component='legend'>{label}</Typography>
-				<StyledRating
-					name={name}
-					defaultValue={0}
-					value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
-					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
-					precision={1}
-					icon={<PraiseFeedIcon fontSize='inherit' />}
-					onChange={onChangePraiseRating}
-					disabled={disable}
-				/>
+				<Box display='flex' alignItems='center'>
+					<Rating
+						name={name}
+						defaultValue={0}
+						value={selectedRating}
+						getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
+						precision={1}
+						onChange={onChangePraiseRating}
+						disabled={disable}
+						onChangeActive={(_event, newHover) => {
+							setHover(newHover);
+						}}
+					/>
+					{Boolean(selectedRating) || hover !== -1 ? (
+						<Box component='span'>{labels[hover !== -1 ? hover : parseInt(selectedRating)]}</Box>
+					) : (
+						<> </>
+					)}
+				</Box>
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography variant='caption' color='error'>
 						{`${t('giveForPleaseSelect')} ${label}.`}

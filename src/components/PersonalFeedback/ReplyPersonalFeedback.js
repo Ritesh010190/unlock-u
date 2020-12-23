@@ -14,21 +14,11 @@ import {
 	ListItemAvatar,
 	ListItemText,
 } from '@material-ui/core';
-import { withStyles } from '@material-ui/core/styles';
 import { Rating } from '@material-ui/lab';
 import Slider from '@material-ui/core/Slider';
-import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { getMonthDate, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
-
-const StyledRating = withStyles({
-	iconFilled: {
-		color: '#ff6d75',
-	},
-	iconHover: {
-		color: '#ff3d47',
-	},
-})(Rating);
+import { labels, marks } from '../../config/constant';
 
 export const ReplyPersonalFeedback = (props) => {
 	const {
@@ -46,32 +36,6 @@ export const ReplyPersonalFeedback = (props) => {
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const marks = [
-		{
-			value: 0,
-			label: '0',
-		},
-		{
-			value: 1,
-			label: '1',
-		},
-		{
-			value: 2,
-			label: '2',
-		},
-		{
-			value: 3,
-			label: '3',
-		},
-		{
-			value: 4,
-			label: '4',
-		},
-		{
-			value: 5,
-			label: '5',
-		},
-	];
 	const defaultData = { sharedRemark: '', isError: false };
 	const [isReply, setIsReply] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -138,20 +102,21 @@ export const ReplyPersonalFeedback = (props) => {
 			Boolean(formData.criteriaFeedbackMappingRequests) &&
 			formData.criteriaFeedbackMappingRequests.length &&
 			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
+		const selectedRating = Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0;
 
 		return (
 			<Box className='praise-rating'>
 				<Typography component='legend'>{label}</Typography>
-				<StyledRating
+				<Rating
 					name={name}
 					defaultValue={0}
-					value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
+					value={selectedRating}
 					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
 					precision={1}
-					icon={<PraiseFeedIcon fontSize='inherit' />}
 					onChange={onChangePraiseRating}
 					disabled={disable}
 				/>
+				{Boolean(selectedRating) && <Box>{labels[parseInt(selectedRating)]}</Box>}
 			</Box>
 		);
 	};
