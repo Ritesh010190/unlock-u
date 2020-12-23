@@ -59,4 +59,94 @@ describe('Personal Feedback List Action', () => {
 		const store = mockStore({ data: [] });
 		return store.dispatch(actions.askDetailsPersonalFeedback());
 	}, 3000);
+
+	it('giveDetailsPersonalFeedback with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
+
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.giveDetailsPersonalFeedback());
+	}, 3000);
+
+	it('giveUpdatePersonalFeedback with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
+
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.giveUpdatePersonalFeedback());
+	}, 3000);
+
+	it('getCriteriaMaster with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
+
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.getCriteriaMaster());
+	}, 3000);
+
+	it('cancelRequestPersonalFeedback with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
+
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.cancelRequestPersonalFeedback());
+	}, 3000);
+
+	it('requestAgainPersonalFeedback with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
+
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.requestAgainPersonalFeedback());
+	}, 3000);
+
+	it('viewPersonalFeedback with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
+
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.viewPersonalFeedback());
+	}, 3000);
 });
