@@ -282,6 +282,7 @@ const GivePersonalFeedback = (props) => {
 	};
 	const fetchGiveFeedback = async (sort, searchName, type) => {
 		setLoader(true);
+		setExpandGivenFeedback(null);
 		if (type === 1) {
 			Promise.allSettled([
 				getCriteriaMaster(`typeId=${1}`),
@@ -316,6 +317,15 @@ const GivePersonalFeedback = (props) => {
 							setTimeout(() => {
 								setMaxFeedbackRequestId(0);
 							}, 5000);
+							if (Boolean(feedbackData.feedbackDetailId)) {
+								setTimeout(() => {
+									setExpandGivenFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
+									var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
+									if (element) {
+										element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+									}
+								}, 2000);
+							}
 						} else {
 							setGivePFList([]);
 						}

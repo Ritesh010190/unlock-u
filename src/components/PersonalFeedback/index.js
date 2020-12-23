@@ -43,7 +43,7 @@ const PersonalFeedbackMenu = (props) => {
 	useEffect(() => {
 		if (showPersonalFeedback === 'view') {
 			openDrawer('', 'viewPersonalFeedback');
-		} else if (showPersonalFeedback === 'give') {
+		} else if (showPersonalFeedback === 'give' || showPersonalFeedback === 'viewListing') {
 			openDrawer('', 'givePersonalFeedback');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -217,6 +217,7 @@ const PersonalFeedbackMenu = (props) => {
 					setDrawer={setDrawer}
 					open={drawer.viewPersonalFeedback}
 					feedbackData={props.feedbackData}
+					showPersonalFeedback={showPersonalFeedback}
 				/>
 			)}
 			{drawer.askPersonalFeedback && (
@@ -228,6 +229,7 @@ const PersonalFeedbackMenu = (props) => {
 					open={drawer.askPersonalFeedback}
 					loggedInUser={loggedInUser}
 					currentUser={currentUser}
+					showPersonalFeedback={showPersonalFeedback}
 				/>
 			)}
 			{drawer.givePersonalFeedback && (
@@ -239,6 +241,7 @@ const PersonalFeedbackMenu = (props) => {
 					open={drawer.givePersonalFeedback}
 					currentUser={currentUser}
 					feedbackData={props.feedbackData}
+					showPersonalFeedback={showPersonalFeedback}
 				/>
 			)}
 			{drawer.requestOneOnOne && !Boolean(currentUser) && (
@@ -249,6 +252,7 @@ const PersonalFeedbackMenu = (props) => {
 					setDrawer={setDrawer}
 					open={drawer.requestOneOnOne}
 					currentUser={currentUser}
+					showPersonalFeedback={showPersonalFeedback}
 				/>
 			)}
 			{Boolean(currentUser) && currentUser.employeeId && drawer.requestOneOnOne && modalOpen && (

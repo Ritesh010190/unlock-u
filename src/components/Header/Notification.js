@@ -195,9 +195,14 @@ export default function Notification(props) {
 						setFeedbackData(pfDetail.data.entity);
 					}
 				} else if (type === 2) {
-					//2 --- view drawer -- if gave feedback or commented on feedback
+					//2 --- view drawer -- if gave feedback
 					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 					openPersonalFeedback('view');
+					setFeedbackData({ feedbackDetailId: feedbackDetailId });
+				} else if (type === 4) {
+					//4 --- given PF listing drawer -- if commented on feedback
+					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+					openPersonalFeedback('viewListing');
 					setFeedbackData({ feedbackDetailId: feedbackDetailId });
 				}
 			} else if (item.url && item.url.includes('Feedback')) {

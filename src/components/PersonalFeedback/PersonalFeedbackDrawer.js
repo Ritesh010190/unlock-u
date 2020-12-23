@@ -10,7 +10,7 @@ import RequestOneOnOne from './RequestOneOnOne';
 import AlertDialog from '../Common/Dialog';
 
 const PersonalFeedbackDrawer = (props) => {
-	const { type, openDrawer, loggedInUser, currentUser } = props;
+	const { type, openDrawer, loggedInUser, currentUser, showPersonalFeedback } = props;
 	const { t } = useTranslation();
 	const givenListRef = useRef(null);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
@@ -26,6 +26,13 @@ const PersonalFeedbackDrawer = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabValue]);
+
+	useEffect(() => {
+		if (showPersonalFeedback === 'viewListing') {
+			setTabValue(1);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [showPersonalFeedback]);
 
 	/** Change form on dropdown change */
 	const handleLinkChange = (event) => {
