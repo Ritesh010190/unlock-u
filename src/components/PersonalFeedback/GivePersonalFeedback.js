@@ -118,7 +118,7 @@ const GivePersonalFeedback = (props) => {
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
-		feedbackRequestId: Boolean(feedbackData) && feedbackData.feedbackRequestId ? feedbackData.feedbackRequestId : 0, // 0 for default and id will be provided when redirected from Notifications
+		feedbackRequestId: 0, // 0 for default and id will be provided when redirected from Notifications
 		feedbackOnTypeId: 3,
 		feedbackOnId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
 		sharedRemark: t('givingForMsgPF'),
@@ -167,6 +167,19 @@ const GivePersonalFeedback = (props) => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [formData]);
+
+	useEffect(() => {
+		console.log('feedbackData ====> before ', feedbackData);
+		if (Boolean(feedbackData)) {
+			console.log('feedbackData ====> ', feedbackData);
+			setFormData({
+				...formData,
+				raisedForId: Boolean(feedbackData.feedbackById) && feedbackData.feedbackById,
+				feedbackOnId: Boolean(feedbackData.feedbackById) && feedbackData.feedbackById,
+				feedbackRequestId: Boolean(feedbackData) && feedbackData.feedbackRequestId ? feedbackData.feedbackRequestId : 0,
+			});
+		}
+	}, [feedbackData]);
 
 	const getAPICall = () => {
 		setSearchFeedback('');
