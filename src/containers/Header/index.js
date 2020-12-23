@@ -30,6 +30,7 @@ import {
 	cancelRequestPersonalFeedback,
 	requestAgainPersonalFeedback,
 	viewPersonalFeedback,
+	personalFeedbackDetail,
 } from '../../action/personalFeedback';
 import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
@@ -142,6 +143,7 @@ const mapDispatchToProps = (dispatch) =>
 			cancelRequestPersonalFeedback,
 			requestAgainPersonalFeedback,
 			viewPersonalFeedback,
+			personalFeedbackDetail,
 		},
 		dispatch
 	);

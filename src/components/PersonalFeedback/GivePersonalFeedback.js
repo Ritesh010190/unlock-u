@@ -1,7 +1,17 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
-import { Box, Button, FormControl, Grid, InputBase, InputLabel, TextField, Typography } from '@material-ui/core';
+import {
+	Avatar,
+	Box,
+	Button,
+	FormControl,
+	Grid,
+	InputBase,
+	InputLabel,
+	TextField,
+	Typography,
+} from '@material-ui/core';
 import { withStyles } from '@material-ui/core/styles';
 import Switch from '@material-ui/core/Switch';
 import Slider from '@material-ui/core/Slider';
@@ -10,7 +20,7 @@ import { Rating } from '@material-ui/lab';
 import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getMonthDate } from '../../config/utils';
+import { getMonthDate, getUserName } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 
@@ -71,6 +81,7 @@ const GivePersonalFeedback = (props) => {
 		loggedInUser,
 		currentUser,
 		handlePersonalFeedbackClose,
+		feedbackData,
 	} = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
@@ -103,7 +114,7 @@ const GivePersonalFeedback = (props) => {
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
-		feedbackRequestId: 0, // 0 for default and id will be provided when redirected from Notifications
+		feedbackRequestId: Boolean(feedbackData) && feedbackData.feedbackRequestId ? feedbackData.feedbackRequestId : 0, // 0 for default and id will be provided when redirected from Notifications
 		feedbackOnTypeId: 3,
 		feedbackOnId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
 		sharedRemark: t('givingForMsgPF'),
@@ -547,6 +558,24 @@ const GivePersonalFeedback = (props) => {
 			{tabValue === 0 ? (
 				Boolean(growthOpportunityCriteriaMaster) && Boolean(praiseCriteriaMaster) ? (
 					<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>
+						{Boolean(feedbackData) && (
+							<Fragment>
+								{Boolean(feedbackData.askByImagePath) ? (
+									<Avatar
+										alt={`${feedbackData.askByFirstName} ${feedbackData.askByLastName}`}
+										src={feedbackData.askByImagePath}
+									/>
+								) : (
+									<Avatar>
+										{getUserName({ firstName: feedbackData.askByFirstName, lastName: feedbackData.askByLastName })}
+									</Avatar>
+								)}
+								<Typography>{feedbackData.askByFirstName}</Typography>
+								<Typography>{feedbackData.askByLastName}</Typography>
+								<Typography>{feedbackData.askByRequestRemark}</Typography>
+							</Fragment>
+						)}
+
 						{loggedInUser && !Boolean(currentUser) ? (
 							<Box className='assign-contributor'>
 								<FormControl variant='outlined' style={{ width: '100%' }}>

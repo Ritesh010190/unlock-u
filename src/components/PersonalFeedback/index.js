@@ -25,7 +25,7 @@ import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
 
 const PersonalFeedbackMenu = (props) => {
-	const { loggedInUser, feedbackRedirection, showViewFeedback, resetPFData } = props;
+	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
@@ -41,11 +41,13 @@ const PersonalFeedbackMenu = (props) => {
 	});
 
 	useEffect(() => {
-		if (showViewFeedback) {
+		if (showPersonalFeedback === 'view') {
 			openDrawer('', 'viewPersonalFeedback');
+		} else if (showPersonalFeedback === 'give') {
+			openDrawer('', 'givePersonalFeedback');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [showViewFeedback]);
+	}, [showPersonalFeedback]);
 
 	const handlePopoverOpen = (event) => {
 		setAnchorEl(event.currentTarget);
@@ -144,7 +146,7 @@ const PersonalFeedbackMenu = (props) => {
 	};
 
 	const resetPersonalFeedbackData = () => {
-		if (showViewFeedback) {
+		if (showPersonalFeedback) {
 			try {
 				resetPFData();
 			} catch (err) {}
@@ -214,7 +216,7 @@ const PersonalFeedbackMenu = (props) => {
 					openDrawer={openDrawer}
 					setDrawer={setDrawer}
 					open={drawer.viewPersonalFeedback}
-					showViewFeedback={showViewFeedback}
+					feedbackData={props.feedbackData}
 				/>
 			)}
 			{drawer.askPersonalFeedback && (
@@ -236,6 +238,7 @@ const PersonalFeedbackMenu = (props) => {
 					setDrawer={setDrawer}
 					open={drawer.givePersonalFeedback}
 					currentUser={currentUser}
+					feedbackData={props.feedbackData}
 				/>
 			)}
 			{drawer.requestOneOnOne && !Boolean(currentUser) && (

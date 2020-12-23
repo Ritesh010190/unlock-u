@@ -25,6 +25,7 @@ import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
 import { HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
+import PersonalFeedbackMenu from '../PersonalFeedback';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -65,6 +66,8 @@ export default function Notification(props) {
 	const [feedbackData, setFeedbackData] = useState();
 	const [feedbackType, setFeedbackType] = useState(0);
 	const [notificationBy, setNotificationBy] = useState(0);
+	const [pfRedirection, setPFRedirection] = useState(false);
+	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
 	const { t } = useTranslation();
 	const { deleteNotificationSuccess, resetNotification } = props;
 	const { enqueueSnackbar } = useSnackbar();
@@ -164,6 +167,13 @@ export default function Notification(props) {
 		setFeedbackData({});
 		setNotificationBy(0);
 		setFeedbackType(0);
+		setPFRedirection(false);
+		setShowPersonalFeedback('');
+	};
+	const openPersonalFeedback = (type) => {
+		handleNotificationClose();
+		setPFRedirection(true);
+		setShowPersonalFeedback(type);
 	};
 
 	/** read single notification */
@@ -173,7 +183,24 @@ export default function Notification(props) {
 		}
 
 		try {
-			if (item.url && item.url.includes('Feedback')) {
+			if (item.url && item.url.includes('PersonalFeedback')) {
+				const itemArray = item.url.split('/');
+				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				if (type === 1) {
+					//1 --- give drawer --- if requested
+					const feedbackRequestId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+					openPersonalFeedback('give');
+					const pfDetail = await props.personalFeedbackDetail(`feedbackRequestId=${feedbackRequestId}`);
+					if (pfDetail.status === 200) {
+						setFeedbackData(pfDetail.data.entity);
+					}
+				} else if (type === 2) {
+					//2 --- view drawer -- if gave feedback or commented on feedback
+					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+					openPersonalFeedback('view');
+					setFeedbackData({ feedbackDetailId: feedbackDetailId });
+				}
+			} else if (item.url && item.url.includes('Feedback')) {
 				const itemArray = item.url.split('/');
 				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				const id = itemArray[2] ? parseInt(itemArray[2]) : 0;
@@ -391,6 +418,17 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
+				/>
+			)}
+			{pfRedirection && Boolean(showPersonalFeedback) && (
+				<PersonalFeedbackMenu
+					{...props}
+					loggedInUser={true}
+					feedbackRedirection={pfRedirection}
+					showPersonalFeedback={showPersonalFeedback}
+					userDetail={userDetail}
+					resetPFData={resetNotificationData}
+					feedbackData={feedbackData}
 				/>
 			)}
 		</div>
