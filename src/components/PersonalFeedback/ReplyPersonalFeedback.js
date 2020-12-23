@@ -107,16 +107,18 @@ export const ReplyPersonalFeedback = (props) => {
 		return (
 			<Box className='praise-rating'>
 				<Typography component='legend'>{label}</Typography>
-				<Rating
-					name={name}
-					defaultValue={0}
-					value={selectedRating}
-					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
-					precision={1}
-					onChange={onChangePraiseRating}
-					disabled={disable}
-				/>
-				{Boolean(selectedRating) && <Box>{labels[parseInt(selectedRating)]}</Box>}
+				<Box display='flex' alignItems='center'>
+					<Rating
+						name={name}
+						defaultValue={0}
+						value={selectedRating}
+						getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
+						precision={1}
+						onChange={onChangePraiseRating}
+						disabled={disable}
+					/>
+					{Boolean(selectedRating) && <Typography variant='body2'>{labels[parseInt(selectedRating)]}</Typography>}
+				</Box>
 			</Box>
 		);
 	};
