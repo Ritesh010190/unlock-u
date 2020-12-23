@@ -7,7 +7,7 @@ import Switch from '@material-ui/core/Switch';
 import Slider from '@material-ui/core/Slider';
 import GlobalSearch from '../Common/GlobalSearch';
 import { Rating } from '@material-ui/lab';
-import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
+// import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getMonthDate } from '../../config/utils';
@@ -48,12 +48,12 @@ const AntSwitch = withStyles((theme) => ({
 	checked: {},
 }))(Switch);
 const StyledRating = withStyles({
-	iconFilled: {
-		color: '#ff6d75',
-	},
-	iconHover: {
-		color: '#ff3d47',
-	},
+	// iconFilled: {
+	// 	color: '#ff6d75',
+	// },
+	// iconHover: {
+	// 	color: '#ff3d47',
+	// },
 })(Rating);
 
 const GivePersonalFeedback = (props) => {
@@ -100,6 +100,13 @@ const GivePersonalFeedback = (props) => {
 			label: '5',
 		},
 	];
+	const labels = {
+		1: 'Needs improvement',
+		2: 'Average',
+		3: 'Good',
+		4: 'Exceptional',
+		5: 'Extraordinary',
+	};
 	const staticData = {
 		raisedTypeId: 1,
 		raisedForId: Boolean(currentUser) && currentUser.employeeId ? currentUser.employeeId : 0,
@@ -123,6 +130,8 @@ const GivePersonalFeedback = (props) => {
 	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 	const [formData, setFormData] = useState(staticData);
 	const [expandGivenFeedback, setExpandGivenFeedback] = useState(null);
+	const [hover, setHover] = React.useState(-1);
+	const [selectedName, setSelectedName] = React.useState('');
 
 	useEffect(() => {
 		if (tabValue === 0) {
@@ -452,6 +461,7 @@ const GivePersonalFeedback = (props) => {
 			Boolean(formData.criteriaFeedbackMappingRequests) &&
 			formData.criteriaFeedbackMappingRequests.length &&
 			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
+		const selectedRating = Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0;
 
 		return (
 			<Box className='praise-rating'>
@@ -459,13 +469,21 @@ const GivePersonalFeedback = (props) => {
 				<StyledRating
 					name={name}
 					defaultValue={0}
-					value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
+					value={selectedRating}
 					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
 					precision={1}
-					icon={<PraiseFeedIcon fontSize='inherit' />}
+					// icon={<PraiseFeedIcon fontSize='inherit' />}
 					onChange={onChangePraiseRating}
 					disabled={disable}
+					onChangeActive={(_event, newHover) => {
+						setHover(newHover);
+					}}
 				/>
+				{Boolean(selectedRating) || hover !== -1 ? (
+					<Box ml={2}>{labels[hover !== -1 ? hover : parseInt(selectedRating)]}</Box>
+				) : (
+					<> </>
+				)}
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography variant='caption' color='error'>
 						{`${t('giveForPleaseSelect')} ${label}.`}

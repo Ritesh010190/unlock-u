@@ -177,28 +177,28 @@
 		}
 		.MuiRating-label {
 			padding-right: 10px;
-			.MuiRating-icon {
-				svg {
-					path {
-						fill: $backgroundColor1;
-					}
-				}
-				&.MuiRating-iconFilled {
-					svg {
-						path {
-							stroke: #cd0cff;
-						}
-					}
-				}
-				&.MuiRating-iconActive {
-					svg {
-						path {
-							fill: #e3e6ea;
-							stroke: $color2;
-						}
-					}
-				}
-			}
+			// .MuiRating-icon {
+			// 	svg {
+			// 		path {
+			// 			fill: $backgroundColor1;
+			// 		}
+			// 	}
+			// 	&.MuiRating-iconFilled {
+			// 		svg {
+			// 			path {
+			// 				stroke: #cd0cff;
+			// 			}
+			// 		}
+			// 	}
+			// 	&.MuiRating-iconActive {
+			// 		svg {
+			// 			path {
+			// 				fill: #e3e6ea;
+			// 				stroke: $color2;
+			// 			}
+			// 		}
+			// 	}
+			// }
 		}
 		.MuiTypography-caption {
 			display: block;

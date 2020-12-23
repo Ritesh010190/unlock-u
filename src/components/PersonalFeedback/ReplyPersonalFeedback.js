@@ -17,17 +17,17 @@ import {
 import { withStyles } from '@material-ui/core/styles';
 import { Rating } from '@material-ui/lab';
 import Slider from '@material-ui/core/Slider';
-import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
+// import { PraiseFeedIcon } from '../../config/svg/PersonalFeedbackSvg';
 import { getMonthDate, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 
 const StyledRating = withStyles({
-	iconFilled: {
-		color: '#ff6d75',
-	},
-	iconHover: {
-		color: '#ff3d47',
-	},
+	// iconFilled: {
+	// 	color: '#ff6d75',
+	// },
+	// iconHover: {
+	// 	color: '#ff3d47',
+	// },
 })(Rating);
 
 export const ReplyPersonalFeedback = (props) => {
@@ -72,6 +72,13 @@ export const ReplyPersonalFeedback = (props) => {
 			label: '5',
 		},
 	];
+	const labels = {
+		1: 'Needs improvement',
+		2: 'Average',
+		3: 'Good',
+		4: 'Exceptional',
+		5: 'Extraordinary',
+	};
 	const defaultData = { sharedRemark: '', isError: false };
 	const [isReply, setIsReply] = useState(false);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -138,6 +145,7 @@ export const ReplyPersonalFeedback = (props) => {
 			Boolean(formData.criteriaFeedbackMappingRequests) &&
 			formData.criteriaFeedbackMappingRequests.length &&
 			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
+		const selectedRating = Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0;
 
 		return (
 			<Box className='praise-rating'>
@@ -145,13 +153,14 @@ export const ReplyPersonalFeedback = (props) => {
 				<StyledRating
 					name={name}
 					defaultValue={0}
-					value={Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0}
+					value={selectedRating}
 					getLabelText={(value) => `${value} Heart${value !== 1 ? 's' : ''}`}
 					precision={1}
-					icon={<PraiseFeedIcon fontSize='inherit' />}
+					// icon={<PraiseFeedIcon fontSize='inherit' />}
 					onChange={onChangePraiseRating}
 					disabled={disable}
 				/>
+				{Boolean(selectedRating) && <Box ml={2}>{labels[parseInt(selectedRating)]}</Box>}
 			</Box>
 		);
 	};
