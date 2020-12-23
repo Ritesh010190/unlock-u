@@ -14,7 +14,7 @@ describe('<OrgHeader />', () => {
 	it('renders dowload icon', () => {
 		const iconWrapper = component.find('.download-btn');
 		const icon = iconWrapper.find('svg').exists();
-		expect(icon).toBe(true);
+		expect(icon).toBe(false);
 	});
 
 	it('renders add organization icon', () => {
