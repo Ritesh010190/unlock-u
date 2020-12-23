@@ -2,7 +2,7 @@ import configureMockStore from 'redux-mock-store';
 import thunk from 'redux-thunk';
 import moxios from 'moxios';
 import * as actionTypes from '../../action/actionTypes';
-import * as actions from '../../action/signin';
+import * as action from '../../action/signin';
 
 const middlewares = [thunk];
 const mockStore = configureMockStore(middlewares);
@@ -37,7 +37,7 @@ describe('Signin Action', () => {
 			userName: 'rahul.papnoi@compunneldigital.com',
 			password: 'abc@123',
 		};
-		return store.dispatch(actions.sigInAction(data)).then((resp) => {
+		return store.dispatch(action.sigInAction(data)).then((resp) => {
 			// return of async actions
 			expect(store.getActions()).toEqual(expectedActions);
 		});
@@ -65,37 +65,8 @@ describe('Signin Action', () => {
 			userName: '',
 			password: '',
 		};
-		return store.dispatch(actions.sigInAction(data)).then(() => {
+		return store.dispatch(action.sigInAction(data)).then(() => {
 			expect(store.getActions()).toEqual(expectedActions);
 		});
 	});
-
-	it('updateStatus with success', () => {
-		const store = mockStore({ data: [] });
-		const expectedActions = [{ type: actionTypes.UPDATE_STATUS }];
-		store.dispatch(actions.updateStatus());
-		expect(store.getActions()).toEqual(expectedActions);
-	}, 3000);
-
-	it('logoutSuccess with success', () => {
-		const store = mockStore({ data: [] });
-		const expectedActions = [{ type: actionTypes.LOGOUT }];
-		store.dispatch(actions.logoutSuccess());
-		expect(store.getActions()).toEqual(expectedActions);
-	}, 3000);
-
-	it('logoutAction with success', () => {
-		moxios.wait(() => {
-			const request = moxios.requests.mostRecent();
-			request.respondWith({
-				status: 200,
-				response: {
-					data: [],
-				},
-			});
-		});
-
-		const store = mockStore({ data: [] });
-		return store.dispatch(actions.logoutAction());
-	}, 3000);
 });
