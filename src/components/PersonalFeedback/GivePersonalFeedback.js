@@ -130,7 +130,6 @@ const GivePersonalFeedback = (props) => {
 	const [maxFeedbackRequestId, setMaxFeedbackRequestId] = useState(0);
 	const [formData, setFormData] = useState(staticData);
 	const [expandGivenFeedback, setExpandGivenFeedback] = useState(null);
-	const [hover, setHover] = React.useState(-1);
 	const [selectedName, setSelectedName] = React.useState('');
 
 	useEffect(() => {
@@ -462,6 +461,7 @@ const GivePersonalFeedback = (props) => {
 			formData.criteriaFeedbackMappingRequests.length &&
 			formData.criteriaFeedbackMappingRequests.find((item) => item.criteriaMasterId === criteriaMasterId);
 		const selectedRating = Boolean(defaultValue) ? defaultValue : Boolean(selectedValue) ? selectedValue.score : 0;
+		const [hover, setHover] = React.useState(selectedValue ? selectedValue.score : -1);
 
 		return (
 			<Box className='praise-rating'>
