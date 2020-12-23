@@ -576,7 +576,7 @@ const GivePersonalFeedback = (props) => {
 							</Fragment>
 						)}
 
-						{loggedInUser && !Boolean(currentUser) ? (
+						{loggedInUser && !Boolean(currentUser) && !Boolean(feedbackData) ? (
 							<Box className='assign-contributor'>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
