@@ -349,7 +349,7 @@ const GivePersonalFeedback = (props) => {
 							if (element) {
 								element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 							}
-						}, 2000);
+						}, 500);
 					}
 					setLoader(false);
 				})
