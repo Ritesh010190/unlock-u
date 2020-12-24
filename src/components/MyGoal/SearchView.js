@@ -5,7 +5,6 @@ import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { HOME } from '../../config/app-url';
-import PersonalFeedbackMenu from '../PersonalFeedback';
 
 export default function SearchView(props) {
 	const { currentUser, listOkrResult, listOkrStatusResult } = props;
@@ -59,7 +58,6 @@ export default function SearchView(props) {
 							<div className='view-profile-user'>
 								<div className='profile-user-text'>
 									<Typography variant='h4'>{getFullName(currentUser)}</Typography>
-									<PersonalFeedbackMenu {...props} loggedInUser={false} />
 								</div>
 								<List>
 									<ListItem>{listOkrResult.designation}</ListItem>

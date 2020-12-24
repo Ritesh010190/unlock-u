@@ -33,3 +33,12 @@ let localStorageMock = (function () {
 })();
 Object.defineProperty(window, 'localStorage', { value: localStorageMock });
 configure({ adapter: new Adapter() });
+
+global.document.createRange = () => ({
+	setStart: () => {},
+	setEnd: () => {},
+	commonAncestorContainer: {
+		nodeName: 'BODY',
+		ownerDocument: document,
+	},
+});
