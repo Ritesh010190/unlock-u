@@ -31,10 +31,10 @@ const OrganizationChart = (props) => {
 									</div>
 								)
 							}
-							title={<Typography variant='h4'>{nodeData.organisationName}</Typography>}
+							title={<Typography variant='h3'>{nodeData.organisationName}</Typography>}
 						/>
 					) : (
-						<CardHeader title={<Typography variant='h4'>{nodeData.organisationName}</Typography>} />
+						<CardHeader title={<Typography variant='h3'>{nodeData.organisationName}</Typography>} />
 					)}
 					<CardContent>
 						{nodeData.headImage ? (
@@ -46,7 +46,9 @@ const OrganizationChart = (props) => {
 								<Typography>{getUserName({ fullName: nodeData.organisationHead })}</Typography>
 							</div>
 						)}
-						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
+						<Typography variant='h4'>
+							{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}
+						</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>
