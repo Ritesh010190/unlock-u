@@ -517,7 +517,7 @@ const RequestPersonalFeedback = (props) => {
 												</Box>
 											</Box>
 											<Box className='feedback-message'>
-												<Typography>Message</Typography>
+												<Typography>{data.requestRemark}</Typography>
 											</Box>
 										</Box>
 									</Box>
