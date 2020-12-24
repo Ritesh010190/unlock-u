@@ -12,27 +12,31 @@ export default function OkrDownload(props) {
 	const { userDetail, cycleId, currentYear } = props;
 
 	useEffect(() => {
+		fetchOkrDetail(false);
 		return () => {
 			clearTimeout();
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	const fetchOkrDetail = async () => {
+	const fetchOkrDetail = async (download) => {
 		try {
 			const requestData = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${currentYear}`;
 			let res = await props.downloadPdf(requestData);
 			setShow(true);
 			setOkrDetail(res.data.entity);
-			setTimeout(() => {
-				textInput.current.click();
-				// setLoader(false);
-			}, 2000);
+			if (download) {
+				setTimeout(() => {
+					textInput.current.click();
+					// setLoader(false);
+				}, 2000);
+			}
 		} catch (error) {}
 	};
 
 	const downloadPdf = () => {
 		// setLoader(true);
-		fetchOkrDetail();
+		fetchOkrDetail(true);
 	};
 
 	return (

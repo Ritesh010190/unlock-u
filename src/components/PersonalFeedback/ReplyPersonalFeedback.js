@@ -16,7 +16,7 @@ import {
 } from '@material-ui/core';
 import { Rating } from '@material-ui/lab';
 import Slider from '@material-ui/core/Slider';
-import { getMonthDate, getTime, getUserName } from '../../config/utils';
+import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
 import { labels, marks } from '../../config/constant';
 
@@ -225,7 +225,7 @@ export const ReplyPersonalFeedback = (props) => {
 						style={{ cursor: 'pointer' }}
 						onClick={() => expandGivenFeedbackDetails(data)}
 					>
-						<ListItemAvatar>
+						<ListItemAvatar id={`viewPF${data.feedbackDetailId}`}>
 							{Boolean(data.imagePath) ? (
 								<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
 							) : (
@@ -237,7 +237,7 @@ export const ReplyPersonalFeedback = (props) => {
 							secondary={
 								<Fragment>
 									<Typography component='small' variant='body2'>
-										{getMonthDate(data.date)}
+										{getTime(data.date)}
 									</Typography>
 								</Fragment>
 							}
@@ -248,7 +248,7 @@ export const ReplyPersonalFeedback = (props) => {
 							<Box className='feedback-ratings-area'>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-										{`${t('giveForRatedOn')}:`}
+										{`${t('giveForRatedOn')}: `} {data.criteriaName}
 									</InputLabel>
 									{data.criteriaTypeId === 1 ? (
 										<Box className='praise-area'>

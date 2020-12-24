@@ -5,7 +5,7 @@ import { useSnackbar } from 'notistack';
 import { Avatar, Box, Button, FormControl, InputBase, TextField, Typography, Tooltip } from '@material-ui/core';
 import AssignContributor from '../MyGoal/AssignContributor';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
-import { getMonthDate, getUserName } from '../../config/utils';
+import { getTime, getUserName } from '../../config/utils';
 import { CancelRequest, RequestFeedbackAgain, RequestOneOnOneIcon2 } from '../../config/svg/PersonalFeedbackSvg';
 import AlertDialog from '../Common/Dialog';
 import noRecordFound from '../../images/search-placeholder.svg';
@@ -13,7 +13,7 @@ import noRecordFound from '../../images/search-placeholder.svg';
 const RequestPersonalFeedback = (props) => {
 	const {
 		tabValue,
-		setTabValue,
+		changeTabValue,
 		userDetail,
 		setLoader,
 		loader,
@@ -110,7 +110,7 @@ const RequestPersonalFeedback = (props) => {
 								setSortFeedback(true);
 								setSearchFeedback('');
 								if (loggedInUser) {
-									setTabValue(1);
+									changeTabValue(1);
 									fetchAskFeedback({
 										sort: true,
 										search: '',
@@ -451,7 +451,7 @@ const RequestPersonalFeedback = (props) => {
 									</Box>
 								</Box>
 								<Box className='personal-feed-col2'>
-									<Typography>{getMonthDate(data.date)}</Typography>
+									<Typography>{getTime(data.date)}</Typography>
 									<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
 								</Box>
 								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
@@ -489,7 +489,7 @@ const RequestPersonalFeedback = (props) => {
 													<CancelRequest />
 												</Button>
 											</Tooltip>
-											<Tooltip title='Request feedback again' arrow>
+											<Tooltip title={t('resendRequestNotification')} arrow>
 												<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
 													<RequestFeedbackAgain />
 												</Button>
