@@ -5,7 +5,8 @@ export const getTime = (time = new Date()) => {
 	time = time + 'Z';
 
 	let date = new Date(time);
-	return moment(date).fromNow();
+	//a replaced to 1 as requested by QA team
+	return moment(date).fromNow().replace('a ', '1 ');
 };
 
 export const getMonthDate = (time) => {
