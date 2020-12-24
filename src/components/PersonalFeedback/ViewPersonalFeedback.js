@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Box, Typography, InputBase } from '@material-ui/core';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
-import { getMonthDate } from '../../config/utils';
+import { getTime } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 
@@ -176,7 +176,7 @@ const ViewPersonalFeedback = (props) => {
 										<Typography variant='body2'>
 											{t('giveForGivenBy')}: {data.firstName} {data.lastName}
 										</Typography>
-										<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
+										<Typography variant='body2'>{getTime(data.date)}</Typography>
 									</Box>
 									<Typography>{data.sharedRemark}</Typography>
 								</Box>

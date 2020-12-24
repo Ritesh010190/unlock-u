@@ -146,7 +146,7 @@ const PersonalFeedbackMenu = (props) => {
 	};
 
 	const resetPersonalFeedbackData = () => {
-		if (showPersonalFeedback) {
+		if (Boolean(showPersonalFeedback)) {
 			try {
 				resetPFData();
 			} catch (err) {}
