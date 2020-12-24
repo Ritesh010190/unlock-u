@@ -84,20 +84,22 @@ export default function Login(props) {
 			setLocalStorageItem('isAbleToDesign', false);
 
 			//==== Gainsight identify ===========//
-				window.aptrinsic('identify',
+			window.aptrinsic(
+				'identify',
 				{
-					'id': props.entity.employeeCode,             
-					'email': props.entity.emailId,
-					'signupDate': new Date(),
-					'firstName': props.entity.firstName,
-					'lastName': props.entity.lastName,
+					id: props.entity.employeeCode,
+					email: props.entity.emailId,
+					signupDate: new Date(),
+					firstName: props.entity.firstName,
+					lastName: props.entity.lastName,
 				},
 				{
 					//Account Fields
-					"id":"Compunnel DEV",
-					"name":"Compunnel Technology India Pvt. Ltd.",
-					"Program": ""
-				}); 
+					id: 'Compunnel DEV',
+					name: 'Compunnel Technology India Pvt. Ltd.',
+					Program: '',
+				}
+			);
 			//===================================//
 
 			let redirectUrl = getLocalStorageItem('redirectUrl');
