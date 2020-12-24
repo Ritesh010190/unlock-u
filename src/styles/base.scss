@@ -153,12 +153,12 @@ body {
 		padding: 0;
 	}
 	.MuiInputBase-root,
-	.MuiInputBase-input{
-		font-family: "DM Sans", sans-serif;
+	.MuiInputBase-input {
+		font-family: 'DM Sans', sans-serif;
 		font-size: $textSize1;
 		color: $color3;
 		line-height: $lineHeightBody;
-		height:auto;
+		height: auto;
 	}
 	.MuiInputBase-input {
 		padding: 0.75em 0;
@@ -167,8 +167,8 @@ body {
 			opacity: 1;
 		}
 	}
-	.MuiInputBase-root{
-		padding:0 1em;
+	.MuiInputBase-root {
+		padding: 0 1em;
 		border: none;
 		border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 	}
@@ -1409,6 +1409,9 @@ body {
 	}
 	.search-btn {
 		margin-right: 0.75em;
+		.MuiInputBase-root {
+			border-bottom: 0px;
+		}
 	}
 }
 .screenlock-message {
