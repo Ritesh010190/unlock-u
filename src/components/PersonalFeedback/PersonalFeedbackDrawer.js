@@ -63,7 +63,9 @@ const PersonalFeedbackDrawer = (props) => {
 
 	const changeTabValue = (value) => {
 		setTabValue(value);
-		setFeedbackData(null);
+		if (Boolean(showPersonalFeedback)) {
+			setFeedbackData(null);
+		}
 	};
 
 	return (
