@@ -8,6 +8,7 @@ import {
 	requestAgainPersonalFeedbackAPI,
 	cancelRequestPersonalFeedbackAPI,
 	viewPersonalFeedbackAPI,
+	personalFeedbackDetailAPI,
 } from '../services/FeedbackService';
 
 export const requestOneToOnePersonalFeedback = (data) => {
@@ -60,5 +61,11 @@ export const requestAgainPersonalFeedback = (data) => {
 export const viewPersonalFeedback = (data) => {
 	return () => {
 		return viewPersonalFeedbackAPI(data);
+	};
+};
+
+export const personalFeedbackDetail = (data) => {
+	return () => {
+		return personalFeedbackDetailAPI(data);
 	};
 };

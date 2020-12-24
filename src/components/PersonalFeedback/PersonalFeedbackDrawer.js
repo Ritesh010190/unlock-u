@@ -10,7 +10,7 @@ import RequestOneOnOne from './RequestOneOnOne';
 import AlertDialog from '../Common/Dialog';
 
 const PersonalFeedbackDrawer = (props) => {
-	const { type, openDrawer, loggedInUser, currentUser } = props;
+	const { type, openDrawer, loggedInUser, currentUser, showPersonalFeedback, setFeedbackData } = props;
 	const { t } = useTranslation();
 	const givenListRef = useRef(null);
 	const [modalWarningOpen, setWarningModalOpen] = useState(false);
@@ -27,11 +27,18 @@ const PersonalFeedbackDrawer = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [tabValue]);
 
+	useEffect(() => {
+		if (showPersonalFeedback === 'viewListing') {
+			setTabValue(1);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [showPersonalFeedback]);
+
 	/** Change form on dropdown change */
 	const handleLinkChange = (event) => {
 		setFormDataUpdated(false);
 		openDrawer(event, event.target.value);
-		setTabValue(0);
+		changeTabValue(0);
 	};
 	/** open popup for warning */
 	const handleDrawerConfirmation = (event) => {
@@ -54,6 +61,11 @@ const PersonalFeedbackDrawer = (props) => {
 		openDrawer(e, 'none');
 	};
 
+	const changeTabValue = (value) => {
+		setTabValue(value);
+		setFeedbackData(null);
+	};
+
 	return (
 		<Fragment>
 			<Drawer
@@ -73,7 +85,7 @@ const PersonalFeedbackDrawer = (props) => {
 							(loggedInUser ? (
 								<Tabs
 									value={tabValue}
-									onChange={(e, value) => setTabValue(value)}
+									onChange={(e, value) => changeTabValue(value)}
 									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 									textColor='primary'
 									className='drawer-tabs'
@@ -89,7 +101,7 @@ const PersonalFeedbackDrawer = (props) => {
 							(loggedInUser ? (
 								<Tabs
 									value={tabValue}
-									onChange={(e, value) => setTabValue(value)}
+									onChange={(e, value) => changeTabValue(value)}
 									TabIndicatorProps={{ style: { background: '#39A3FA' } }}
 									textColor='primary'
 									className='drawer-tabs'
@@ -126,13 +138,14 @@ const PersonalFeedbackDrawer = (props) => {
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
 										loggedInUser={loggedInUser}
 										currentUser={currentUser}
+										feedbackData={props.feedbackData}
 									/>
 								)}
 								{type === 'askPersonalFeedback' && (
 									<RequestPersonalFeedback
 										{...props}
 										tabValue={tabValue}
-										setTabValue={setTabValue}
+										changeTabValue={changeTabValue}
 										setLoader={setLoader}
 										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
@@ -146,7 +159,7 @@ const PersonalFeedbackDrawer = (props) => {
 									<GivePersonalFeedback
 										{...props}
 										tabValue={tabValue}
-										setTabValue={setTabValue}
+										changeTabValue={changeTabValue}
 										setLoader={setLoader}
 										loader={loader}
 										handleDrawerConfirmation={handleDrawerConfirmation}
@@ -154,6 +167,7 @@ const PersonalFeedbackDrawer = (props) => {
 										handlePersonalFeedbackClose={handlePersonalFeedbackClose}
 										loggedInUser={loggedInUser}
 										currentUser={currentUser}
+										feedbackData={props.feedbackData}
 									/>
 								)}
 								{type === 'requestOneOnOne' && (

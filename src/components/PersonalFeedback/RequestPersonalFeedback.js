@@ -13,7 +13,7 @@ import noRecordFound from '../../images/search-placeholder.svg';
 const RequestPersonalFeedback = (props) => {
 	const {
 		tabValue,
-		setTabValue,
+		changeTabValue,
 		userDetail,
 		setLoader,
 		loader,
@@ -110,7 +110,7 @@ const RequestPersonalFeedback = (props) => {
 								setSortFeedback(true);
 								setSearchFeedback('');
 								if (loggedInUser) {
-									setTabValue(1);
+									changeTabValue(1);
 									fetchAskFeedback({
 										sort: true,
 										search: '',

@@ -8,7 +8,7 @@ import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 
 const ViewPersonalFeedback = (props) => {
-	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated, loader } = props;
+	const { viewPersonalFeedback, setLoader, userDetail, currentUser, setFormDataUpdated, loader, feedbackData } = props;
 	const { t } = useTranslation();
 	const [viewPFList, setViewPFList] = useState([]);
 	const [sortFeedback, setSortFeedback] = useState(true);
@@ -36,12 +36,23 @@ const ViewPersonalFeedback = (props) => {
 	};
 
 	const fetchViewFeedback = async ({ sort, search }) => {
+		setExpandViewFeedback(null);
 		try {
 			viewPersonalFeedback(`employeeId=${userDetail.employeeId}&sortOrder=${sort}&searchName=${search}`)
 				.then((response) => {
 					if (response && response.data && response.data.status === 200) {
 						setViewPFList(response.data.entityList);
 						setLoader(false);
+
+						if (Boolean(feedbackData.feedbackDetailId)) {
+							setTimeout(() => {
+								setExpandViewFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
+								var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
+								if (element) {
+									element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+								}
+							}, 2000);
+						}
 					} else {
 						setLoader(false);
 					}
