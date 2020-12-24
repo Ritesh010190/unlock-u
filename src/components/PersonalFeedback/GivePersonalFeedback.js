@@ -23,7 +23,7 @@ import GlobalSearch from '../Common/GlobalSearch';
 import { Rating } from '@material-ui/lab';
 import { CancelIconSvg, SearchIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
-import { getMonthDate, getUserName } from '../../config/utils';
+import { getTime, getUserName } from '../../config/utils';
 import { ReplyPersonalFeedback } from './ReplyPersonalFeedback';
 import noRecordFound from '../../images/search-placeholder.svg';
 import { labels, marks } from '../../config/constant';
@@ -582,7 +582,7 @@ const GivePersonalFeedback = (props) => {
 										primary={`${feedbackData.askByFirstName} ${feedbackData.askByLastName}`}
 										secondary={
 											<Typography component='small' variant='body2'>
-												{getMonthDate(feedbackData.askByCreatedOn)}
+												{getTime(feedbackData.askByCreatedOn)}
 											</Typography>
 										}
 									/>
@@ -886,7 +886,7 @@ const GivePersonalFeedback = (props) => {
 												<Typography variant='body2'>
 													{t('giveForGivenTo')}: {data.firstName} {data.lastName}
 												</Typography>
-												<Typography variant='body2'>{getMonthDate(data.date)}</Typography>
+												<Typography variant='body2'>{getTime(data.date)}</Typography>
 											</Box>
 											<Typography>{data.sharedRemark}</Typography>
 										</Box>
