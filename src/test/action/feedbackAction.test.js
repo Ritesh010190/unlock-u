@@ -345,4 +345,19 @@ describe('Feedback Action', () => {
 			});
 		});
 	});
+
+	it('redirectToFeedback with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
+
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.redirectToFeedback());
+	}, 3000);
 });

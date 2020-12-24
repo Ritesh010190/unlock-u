@@ -59,7 +59,6 @@ export default function SearchView(props) {
 							<div className='view-profile-user'>
 								<div className='profile-user-text'>
 									<Typography variant='h4'>{getFullName(currentUser)}</Typography>
-									<PersonalFeedbackMenu {...props} loggedInUser={false} />
 								</div>
 								<List>
 									<ListItem>{listOkrResult.designation}</ListItem>
