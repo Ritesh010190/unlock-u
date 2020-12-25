@@ -79,7 +79,7 @@
 			.MuiCardHeader-root {
 				padding: 0 0.5em;
 				flex-direction: column;
-				margin-top: -1.75em;
+				margin-top: -1.25em;
 				.MuiCardHeader-avatar {
 					margin: 0;
 					width: 5em;
@@ -105,7 +105,7 @@
 					}
 				}
 				.MuiCardHeader-content {
-					margin: 2em 0 1em 0;
+					margin: 0.8em 0 0.8em 0;
 					.MuiTypography-h4 {
 						color: $color3;
 					}
@@ -125,6 +125,7 @@
 					overflow: hidden;
 					position: relative;
 					background: $backgroundColor4;
+					margin-bottom: 3px;
 					@include border-radius(50%);
 					.MuiTypography-body1 {
 						color: $color6;
@@ -135,7 +136,7 @@
 					padding-left: 1.5em;
 					background: url(../images/user-icon1.svg) left center no-repeat;
 					display: inline-block;
-					margin-top: 1em;
+					margin-top: 0.6em;
 					background-size: 18px;
 					font-weight: 500;
 				}
@@ -154,7 +155,7 @@
 					cursor: pointer;
 					display: inline-flex;
 					align-items: center;
-					padding: 0.75em;
+					padding: 0.7em;
 					@include border-radius(50%);
 					&:hover {
 						background-color: rgba(0, 0, 0, 0.04);
