@@ -1,14 +1,14 @@
 import React, { useState, useRef, Fragment, useEffect } from 'react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { OkrDetailPdf } from './OkrDetailPdf';
-import { Button } from '@material-ui/core';
+import { Button, CircularProgress } from '@material-ui/core';
 import { DownloadIcon } from '../../config/svg/CommonSvg';
 
 export default function OkrDownload(props) {
 	const textInput = useRef();
 	const [okrDetail, setOkrDetail] = useState(undefined);
 	const [show, setShow] = useState(false);
-	// const [loader, setLoader] = useState(false);
+	const [loader, setLoader] = useState(false);
 	const { userDetail, cycleId, currentYear } = props;
 
 	useEffect(() => {
@@ -28,26 +28,27 @@ export default function OkrDownload(props) {
 			if (download) {
 				setTimeout(() => {
 					textInput.current.click();
-					// setLoader(false);
+					setLoader(false);
 				}, 2000);
 			}
 		} catch (error) {}
 	};
 
 	const downloadPdf = () => {
-		// setLoader(true);
+		setLoader(true);
 		fetchOkrDetail(true);
 	};
 
 	return (
 		<Fragment>
-			{/* {loader && <LinearLoader />} */}
 			<Fragment>
-				{/* { !isDashboard && ( */}
-				<Button className='download-btn' onClick={() => downloadPdf()}>
-					<DownloadIcon />
-				</Button>
-				{/* )} */}
+				{loader ? (
+					<CircularProgress />
+				) : (
+					<Button className='download-btn' onClick={() => downloadPdf()}>
+						<DownloadIcon />
+					</Button>
+				)}
 				{show && (
 					<PDFDownloadLink
 						document={okrDetail && <OkrDetailPdf data={okrDetail} />}

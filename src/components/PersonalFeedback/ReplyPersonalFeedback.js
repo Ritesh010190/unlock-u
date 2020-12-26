@@ -248,7 +248,12 @@ export const ReplyPersonalFeedback = (props) => {
 							<Box className='feedback-ratings-area'>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-										{`${t('giveForRatedOn')}: `} {data.criteriaName}
+										{`${t('giveForRatedOn')}: `}
+										{Boolean(data.criteriaName)
+											? data.criteriaName
+											: Boolean(data.feedbackCriteriaName)
+											? data.feedbackCriteriaName
+											: ''}
 									</InputLabel>
 									{data.criteriaTypeId === 1 ? (
 										<Box className='praise-area'>

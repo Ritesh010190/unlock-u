@@ -145,6 +145,7 @@ const GivePersonalFeedback = (props) => {
 				feedbackRequestId: Boolean(feedbackData) && feedbackData.feedbackRequestId ? feedbackData.feedbackRequestId : 0,
 			});
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [feedbackData]);
 
 	const getAPICall = () => {
@@ -349,7 +350,7 @@ const GivePersonalFeedback = (props) => {
 							if (element) {
 								element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 							}
-						}, 2000);
+						}, 500);
 					}
 					setLoader(false);
 				})

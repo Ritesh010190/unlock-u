@@ -62,16 +62,7 @@
 		}
 	}
 }
-.personal-feed-list {
-	padding: 1em;
-	border: 1px solid $color2Light1;
-	border-radius: 6px;
-	margin-bottom: 0.75em;
-	background: $backgroundColor1;
-	@include transition;
-	&.newly-highlighted {
-		background-color: #fff5ef !important;
-	}
+.feedback-comments-area{
 	.personal-feed-col1 {
 		width: 42.5%;
 		.MuiAvatar-root {
@@ -116,10 +107,6 @@
 				color: $backgroundColor8;
 			}
 		}
-	}
-	&:hover {
-		border: 1px solid #cd0cff;
-		box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
 	}
 }
 .feedback-scale {

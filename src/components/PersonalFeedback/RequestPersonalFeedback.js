@@ -51,6 +51,7 @@ const RequestPersonalFeedback = (props) => {
 		employeeId: '',
 		feedbackRequestId: '',
 	});
+	const [expandRequestFeedback, setExpandRequestFeedback] = useState(null);
 
 	useEffect(() => {
 		getAPICall();
@@ -337,6 +338,12 @@ const RequestPersonalFeedback = (props) => {
 		}
 		setModalProps({ open: false, message: '', module: '', employeeId: '', feedbackRequestId: '' });
 	};
+
+	const expandRequestFeedbackDetails = (data) => {
+		Boolean(expandRequestFeedback) && expandRequestFeedback.date === data.date
+			? setExpandRequestFeedback(null)
+			: setExpandRequestFeedback(data);
+	};
 	return (
 		<Fragment>
 			{tabValue === 0 ? (
@@ -429,74 +436,169 @@ const RequestPersonalFeedback = (props) => {
 							<Box
 								className={
 									Boolean(maxFeedbackRequestId) && data.feedbackRequestId > maxFeedbackRequestId
-										? 'newly-highlighted personal-feed-list'
-										: 'personal-feed-list'
+										? 'newly-highlighted feedback-comments-area pf-comments-area'
+										: 'feedback-comments-area pf-comments-area'
 								}
-								display='flex'
-								alignItems='center'
-								justifyContent='space-between'
 								key={`requestPF_${data.feedbackRequestId}`}
 							>
-								<Box className='personal-feed-col1' display='flex' alignItems='center'>
-									{data.imagePath ? (
-										<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
-									) : (
-										<Avatar>{getUserName(data)}</Avatar>
-									)}
-									<Box>
-										<Typography>
-											{data.firstName} {data.lastName}
-										</Typography>
-										<Typography variant='body2'>{data.designation}</Typography>
-									</Box>
-								</Box>
-								<Box className='personal-feed-col2'>
-									<Typography>{getTime(data.date)}</Typography>
-									<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
-								</Box>
-								<Box className='personal-feed-col3' display='flex' alignItems='center' justifyContent='flex-end'>
-									<Tooltip title='Request 1:1' arrow>
-										<Button
-											onClick={() =>
-												setModalProps({
-													open: true,
-													message: t('requestOnToOneMsg'),
-													module: 'oneToOne',
-													employeeId: data.employeeId,
-												})
-											}
+								{Boolean(expandRequestFeedback) &&
+								expandRequestFeedback.feedbackRequestId === data.feedbackRequestId ? (
+									<Box className='feedback-comments active'>
+										<Box
+											className='comments-zoom-in animate animate-fadeIn'
+											style={{ cursor: 'pointer' }}
+											onClick={() => expandRequestFeedbackDetails(data)}
 										>
-											<RequestOneOnOneIcon2 />
-										</Button>
-									</Tooltip>
-									{data.status === 4 ? (
-										<Typography className='cancelled'>Cancelled</Typography>
-									) : data.status === 3 ? (
-										<Typography className='received'>Received</Typography>
-									) : (
-										<Fragment>
-											<Tooltip title='Cancel Request' arrow>
-												<Button
-													onClick={() =>
-														setModalProps({
-															open: true,
-															message: t('cancelRequestAlertMsg'),
-															module: 'cancelRequest',
-															feedbackRequestId: data.feedbackRequestId,
-														})
-													}
+											<Box display='flex' alignItems='center' justifyContent='space-between'>
+												<Box className='personal-feed-col1' display='flex' alignItems='center'>
+													{data.imagePath ? (
+														<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
+													) : (
+														<Avatar>{getUserName(data)}</Avatar>
+													)}
+													<Box>
+														<Typography>
+															{data.firstName} {data.lastName}
+														</Typography>
+														<Typography variant='body2'>{data.designation}</Typography>
+													</Box>
+												</Box>
+												<Box className='personal-feed-col2'>
+													<Typography>{getTime(data.date)}</Typography>
+													<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
+												</Box>
+												<Box
+													className='personal-feed-col3'
+													display='flex'
+													alignItems='center'
+													justifyContent='flex-end'
 												>
-													<CancelRequest />
-												</Button>
-											</Tooltip>
-											<Tooltip title={t('resendRequestNotification')} arrow>
-												<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
-													<RequestFeedbackAgain />
-												</Button>
-											</Tooltip>
-										</Fragment>
-									)}
-								</Box>
+													<Tooltip title='Request 1:1' arrow>
+														<Button
+															onClick={() =>
+																setModalProps({
+																	open: true,
+																	message: t('requestOnToOneMsg'),
+																	module: 'oneToOne',
+																	employeeId: data.employeeId,
+																})
+															}
+														>
+															<RequestOneOnOneIcon2 />
+														</Button>
+													</Tooltip>
+													{data.status === 4 ? (
+														<Typography className='cancelled'>Cancelled</Typography>
+													) : data.status === 3 ? (
+														<Typography className='received'>Received</Typography>
+													) : (
+														<Fragment>
+															<Tooltip title='Cancel Request' arrow>
+																<Button
+																	onClick={() =>
+																		setModalProps({
+																			open: true,
+																			message: t('cancelRequestAlertMsg'),
+																			module: 'cancelRequest',
+																			feedbackRequestId: data.feedbackRequestId,
+																		})
+																	}
+																>
+																	<CancelRequest />
+																</Button>
+															</Tooltip>
+															<Tooltip title={t('resendRequestNotification')} arrow>
+																<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
+																	<RequestFeedbackAgain />
+																</Button>
+															</Tooltip>
+														</Fragment>
+													)}
+												</Box>
+											</Box>
+											<Box className='feedback-message'>
+												<Typography>Message: </Typography>
+												{data.requestRemark}
+											</Box>
+										</Box>
+									</Box>
+								) : (
+									<Box className='feedback-comments'>
+										<Box
+											className='comments-zoom-out animate animate-fadeIn'
+											style={{ cursor: 'pointer' }}
+											onClick={() => expandRequestFeedbackDetails(data)}
+										>
+											<Box display='flex' alignItems='center' justifyContent='space-between'>
+												<Box className='personal-feed-col1' display='flex' alignItems='center'>
+													{data.imagePath ? (
+														<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
+													) : (
+														<Avatar>{getUserName(data)}</Avatar>
+													)}
+													<Box>
+														<Typography>
+															{data.firstName} {data.lastName}
+														</Typography>
+														<Typography variant='body2'>{data.designation}</Typography>
+													</Box>
+												</Box>
+												<Box className='personal-feed-col2'>
+													<Typography>{getTime(data.date)}</Typography>
+													<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
+												</Box>
+												<Box
+													className='personal-feed-col3'
+													display='flex'
+													alignItems='center'
+													justifyContent='flex-end'
+												>
+													<Tooltip title='Request 1:1' arrow>
+														<Button
+															onClick={() =>
+																setModalProps({
+																	open: true,
+																	message: t('requestOnToOneMsg'),
+																	module: 'oneToOne',
+																	employeeId: data.employeeId,
+																})
+															}
+														>
+															<RequestOneOnOneIcon2 />
+														</Button>
+													</Tooltip>
+													{data.status === 4 ? (
+														<Typography className='cancelled'>Cancelled</Typography>
+													) : data.status === 3 ? (
+														<Typography className='received'>Received</Typography>
+													) : (
+														<Fragment>
+															<Tooltip title='Cancel Request' arrow>
+																<Button
+																	onClick={() =>
+																		setModalProps({
+																			open: true,
+																			message: t('cancelRequestAlertMsg'),
+																			module: 'cancelRequest',
+																			feedbackRequestId: data.feedbackRequestId,
+																		})
+																	}
+																>
+																	<CancelRequest />
+																</Button>
+															</Tooltip>
+															<Tooltip title={t('resendRequestNotification')} arrow>
+																<Button onClick={() => requestAgainPF(data.feedbackRequestId)}>
+																	<RequestFeedbackAgain />
+																</Button>
+															</Tooltip>
+														</Fragment>
+													)}
+												</Box>
+											</Box>
+										</Box>
+									</Box>
+								)}
 							</Box>
 						))
 					) : loader ? (
