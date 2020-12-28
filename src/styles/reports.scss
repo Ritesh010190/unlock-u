@@ -49,7 +49,7 @@
 		}
 		.graph-chart {
 			background: $backgroundColor1;
-			padding: 2em;
+			padding: 2em 15px 2em 17px;
 			@include border-radius(0.5em);
 			.graph-actions {
 				@include flex;
@@ -95,13 +95,33 @@
 				}
 			}
 			&.graph-okr-chart {
-				margin-top: -2.5em;
 				border-radius: 0 0 6px 6px;
-				padding-top: 3em;
+				padding-top: 0;
 				position: relative;
 				.highcharts-label,
 				.highcharts-series {
 					cursor: pointer;
+				}
+				.bubble-wrapper {
+					&.bubble-wrapper-firstlvl {
+						.bubble-label-2 {
+							font-size: 16px;
+							font-weight: 500;
+							&:before {
+								content: '';
+								width: 19px;
+								height: 15px;
+								background: url(../images/contributer-icon.svg) no-repeat 0 center;
+								display: inline-block;
+								margin-right: 4px;
+								vertical-align: middle;
+							}
+							span {
+								display: inline-block;
+								vertical-align: middle;
+							}
+						}
+					}
 				}
 			}
 		}
@@ -109,16 +129,24 @@
 	.graph-full-container {
 		width: 100%;
 	}
+	.graph-chart-wrap {
+		background: $backgroundColor1;
+		border-radius: 6px 6px 0 0;
+	}
+	.okr-report-header-wrap {
+		padding: 18px 25px 15px;
+		position: relative;
+		z-index: 1;
+	}
 	.okr-report-header {
-		background: $backgroundColor10;
 		@include flex;
 		justify-content: space-between;
-		padding: 1.4em 2em 5.6em;
-		border-radius: 6px 6px 0 0;
+		padding-bottom: 10px;
 		position: relative;
 		.MuiTypography-body1 {
 			color: $color3;
 			margin-top: 10px;
+			font-weight: 700;
 		}
 		.okr-filter-group {
 			background: $backgroundColor1;
@@ -128,6 +156,7 @@
 				text-transform: unset;
 				border: 1px solid $color2;
 				color: $color2;
+				min-width: 102px;
 				&:first-child {
 					border-radius: 6px 0 0 6px;
 				}
@@ -146,13 +175,11 @@
 		}
 	}
 	.graph-header {
-		margin: -4.3em 2em 0;
 		position: relative;
 		z-index: 1;
 	}
 	.okr-listing-content {
 		background-color: #ffffff;
-		padding: 2em 1.5em 1em;
 		border-radius: 6px;
 		position: relative;
 		cursor: default;
@@ -168,6 +195,8 @@
 					width: 44%;
 					.graph-description {
 						color: $color9;
+						padding-right: 10px;
+						min-height: 63px;
 					}
 				}
 				&.okr-col2 {
@@ -192,7 +221,10 @@
 					width: 23%;
 					display: flex;
 					align-items: center;
-					justify-content: space-between;
+					justify-content: flex-end;
+					.MuiBox-root {
+						max-width: 15em;
+					}
 					.okr-update {
 						font-size: 12px;
 						font-weight: 300;
@@ -208,9 +240,10 @@
 		}
 		.back-btn {
 			position: absolute;
-			top: 0.35em;
+			top: -3.5em;
 			@include flex;
 			cursor: pointer;
+			left: -2px;
 			p {
 				color: $color1;
 			}
@@ -387,5 +420,11 @@
 	svg {
 		width: 20px;
 		height: 20px;
+	}
+}
+.help-text {
+	text-align: center;
+	p {
+		font-size: 12px;
 	}
 }
