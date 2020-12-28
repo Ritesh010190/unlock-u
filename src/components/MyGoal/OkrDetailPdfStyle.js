@@ -381,7 +381,7 @@ export const styles = StyleSheet.create({
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
 		alignItems: 'flex-start',
-		paddingTop: 8,
+		paddingTop: 10,
 		flexWrap: 'wrap',
 	},
 	list_tile: {
@@ -394,7 +394,7 @@ export const styles = StyleSheet.create({
 		marginRight: 13,
 		marginBottom: 12,
 		minHeight: 20,
-		marginTop: 5,
+		marginTop: 0,
 	},
 	con_image: {
 		width: 30,

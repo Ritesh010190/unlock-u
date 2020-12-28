@@ -174,7 +174,7 @@ export function OkrKeyResult(props) {
 										{kr.contributors &&
 											kr.contributors.map((con) => {
 												return (
-													<View style={styles.list_tile} key={createUUID()}>
+													<View wrap={false} style={styles.list_tile} key={createUUID()}>
 														{Boolean(con.imagePath) && con.imagePath.trim() !== '' ? (
 															<Image style={styles.con_image} source={getSource(con.imagePath, 1)} />
 														) : (
