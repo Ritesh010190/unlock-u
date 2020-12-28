@@ -143,24 +143,26 @@ export function OkrObjective(props) {
 }
 export function OkrKeyResult(props) {
 	return (
-		<View wrap={false}>
-			<View wrap={false} style={styles.list_top}>
-				<Text style={styles.obj_title}>{props.a.objectiveName}</Text>
-				<Text style={[styles.obj_score, props.okrColor]}>{props.a.score}%</Text>
-			</View>
-			<View style={styles.list_bottom}>
-				{props.data &&
-					props.data.map((kr) => {
-						const { okrProgress } = getOkrProgressDetails({ value: kr.score, dueDate: kr.dueDate });
-						let okrColor = { backgroundColor: '#d7dfea', color: '#626262' };
-						if (okrProgress === 'atRisk') {
-							okrColor = { backgroundColor: '#ffdddd', color: '#FA0000' };
-						} else if (okrProgress === 'lagging') {
-							okrColor = { backgroundColor: '#ffe4cc', color: '#D95105' };
-						} else if (okrProgress === 'onTrack') {
-							okrColor = { backgroundColor: '#d4f4ee', color: '#23A57A' };
-						}
-						return (
+		<View style={styles.list_bottom}>
+			{props.data &&
+				props.data.map((kr, index) => {
+					const { okrProgress } = getOkrProgressDetails({ value: kr.score, dueDate: kr.dueDate });
+					let okrColor = { backgroundColor: '#d7dfea', color: '#626262' };
+					if (okrProgress === 'atRisk') {
+						okrColor = { backgroundColor: '#ffdddd', color: '#FA0000' };
+					} else if (okrProgress === 'lagging') {
+						okrColor = { backgroundColor: '#ffe4cc', color: '#D95105' };
+					} else if (okrProgress === 'onTrack') {
+						okrColor = { backgroundColor: '#d4f4ee', color: '#23A57A' };
+					}
+					return (
+						<View wrap={index === 0 ? false : true}>
+							{index === 0 && (
+								<View wrap={false} style={styles.list_top}>
+									<Text style={styles.obj_title}>{props.a.objectiveName}</Text>
+									<Text style={[styles.obj_score, props.okrColor]}>{props.a.score}%</Text>
+								</View>
+							)}
 							<View wrap={false} style={styles.list_key_result} key={createUUID()}>
 								<Text wrap={false} style={styles.dots}></Text>
 								<View style={styles.key_result_left}>
@@ -190,9 +192,9 @@ export function OkrKeyResult(props) {
 									<Text style={[styles.key_score, okrColor]}>{kr.score}%</Text>
 								</View>
 							</View>
-						);
-					})}
-			</View>
+						</View>
+					);
+				})}
 		</View>
 	);
 }
