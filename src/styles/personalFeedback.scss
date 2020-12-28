@@ -63,6 +63,9 @@
 	}
 }
 .feedback-comments-area{
+	.personal-feed-cols{
+		padding-bottom: 1em;
+	}
 	.personal-feed-col1 {
 		width: 42.5%;
 		.MuiAvatar-root {
@@ -108,9 +111,8 @@
 			}
 		}
 	}
-	&:hover {
-		border: 1px solid #cd0cff;
-		box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+	.requested-expand-mssg{
+		padding-left: 3.25em;
 	}
 }
 .feedback-scale {

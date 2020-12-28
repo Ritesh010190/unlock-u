@@ -449,7 +449,12 @@ const RequestPersonalFeedback = (props) => {
 											style={{ cursor: 'pointer' }}
 											onClick={() => expandRequestFeedbackDetails(data)}
 										>
-											<Box display='flex' alignItems='center' justifyContent='space-between'>
+											<Box
+												className='personal-feed-cols'
+												display='flex'
+												alignItems='center'
+												justifyContent='space-between'
+											>
 												<Box className='personal-feed-col1' display='flex' alignItems='center'>
 													{data.imagePath ? (
 														<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
@@ -516,8 +521,9 @@ const RequestPersonalFeedback = (props) => {
 													)}
 												</Box>
 											</Box>
-											<Box className='feedback-message'>
-												<Typography>Message</Typography>
+											<Box className='requested-expand-mssg feedback-message'>
+												<Typography>Message:</Typography>
+												<Typography>{data.requestRemark}</Typography>
 											</Box>
 										</Box>
 									</Box>
