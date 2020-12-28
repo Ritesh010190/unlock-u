@@ -217,7 +217,8 @@ export default function MyGoalHead(props) {
 								{userDetail.firstName}
 							</Typography>
 							<Typography variant='subtitle1'>
-								{t('haveaNiceDay')} <br /> {t('timeToAchieve')}
+								{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
+								{/**t('haveaNiceDay') <br /> t('timeToAchieve')**/}
 							</Typography>
 						</div>
 					)}
