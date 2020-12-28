@@ -163,7 +163,7 @@ export function OkrKeyResult(props) {
 									<Text style={[styles.obj_score, props.okrColor]}>{props.a.score}%</Text>
 								</View>
 							)}
-							<View wrap={false} style={styles.list_key_result} key={createUUID()}>
+							<View style={styles.list_key_result} key={createUUID()}>
 								<Text wrap={false} style={styles.dots}></Text>
 								<View style={styles.key_result_left}>
 									<View wrap={false} style={styles.list_content} key={createUUID()}>
