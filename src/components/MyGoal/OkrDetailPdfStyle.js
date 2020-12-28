@@ -207,6 +207,7 @@ export const styles = StyleSheet.create({
 	key_result_right: {
 		width: 30,
 		textAlign: 'right',
+		paddingTop: 5,
 	},
 	key_due_date: {
 		fontSize: 12,
@@ -217,8 +218,8 @@ export const styles = StyleSheet.create({
 		opacity: 0.6,
 	},
 	list_content: {
-		paddingTop: 0,
-		paddingBottom: 0,
+		paddingTop: 5,
+		paddingBottom: 5,
 	},
 	obj_title: {
 		maxWidth: '80%',
@@ -424,7 +425,7 @@ export const styles = StyleSheet.create({
 	},
 	dots: {
 		position: 'absolute',
-		top: 0,
+		top: 5,
 		left: -5,
 		right: 0,
 		width: 10,

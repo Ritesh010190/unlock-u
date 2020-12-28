@@ -134,11 +134,7 @@ export function OkrObjective(props) {
 					}
 					return (
 						<View style={styles.okr_details_list} key={createUUID()}>
-							<View wrap={false} style={styles.list_top}>
-								<Text style={styles.obj_title}>{a.objectiveName}</Text>
-								<Text style={[styles.obj_score, okrColor]}>{a.score}%</Text>
-							</View>
-							<OkrKeyResult data={a.pdfGoalKeyResponses} />
+							<OkrKeyResult okrColor={okrColor} a={a} data={a.pdfGoalKeyResponses} />
 						</View>
 					);
 				})}
@@ -147,50 +143,56 @@ export function OkrObjective(props) {
 }
 export function OkrKeyResult(props) {
 	return (
-		<View style={styles.list_bottom}>
-			{props.data &&
-				props.data.map((kr) => {
-					const { okrProgress } = getOkrProgressDetails({ value: kr.score, dueDate: kr.dueDate });
-					let okrColor = { backgroundColor: '#d7dfea', color: '#626262' };
-					if (okrProgress === 'atRisk') {
-						okrColor = { backgroundColor: '#ffdddd', color: '#FA0000' };
-					} else if (okrProgress === 'lagging') {
-						okrColor = { backgroundColor: '#ffe4cc', color: '#D95105' };
-					} else if (okrProgress === 'onTrack') {
-						okrColor = { backgroundColor: '#d4f4ee', color: '#23A57A' };
-					}
-					return (
-						<View style={styles.list_key_result} key={createUUID()}>
-							<Text wrap={false} style={styles.dots}></Text>
-							<View style={styles.key_result_left}>
-								<View style={styles.list_content} key={createUUID()}>
-									<Text style={styles.key_title}>{kr.keyDescription}</Text>
-									<Text style={styles.key_due_date}>Due Date: {getMonthDate(kr.dueDate)}</Text>
+		<View wrap={false}>
+			<View wrap={false} style={styles.list_top}>
+				<Text style={styles.obj_title}>{props.a.objectiveName}</Text>
+				<Text style={[styles.obj_score, props.okrColor]}>{props.a.score}%</Text>
+			</View>
+			<View style={styles.list_bottom}>
+				{props.data &&
+					props.data.map((kr) => {
+						const { okrProgress } = getOkrProgressDetails({ value: kr.score, dueDate: kr.dueDate });
+						let okrColor = { backgroundColor: '#d7dfea', color: '#626262' };
+						if (okrProgress === 'atRisk') {
+							okrColor = { backgroundColor: '#ffdddd', color: '#FA0000' };
+						} else if (okrProgress === 'lagging') {
+							okrColor = { backgroundColor: '#ffe4cc', color: '#D95105' };
+						} else if (okrProgress === 'onTrack') {
+							okrColor = { backgroundColor: '#d4f4ee', color: '#23A57A' };
+						}
+						return (
+							<View wrap={false} style={styles.list_key_result} key={createUUID()}>
+								<Text wrap={false} style={styles.dots}></Text>
+								<View style={styles.key_result_left}>
+									<View wrap={false} style={styles.list_content} key={createUUID()}>
+										<Text style={styles.key_title}>{kr.keyDescription}</Text>
+										<Text style={styles.key_due_date}>Due Date: {getMonthDate(kr.dueDate)}</Text>
+									</View>
+									<View style={styles.con_list}>
+										{kr.contributors &&
+											kr.contributors.map((con) => {
+												return (
+													<View style={styles.list_tile} key={createUUID()}>
+														{Boolean(con.imagePath) && con.imagePath.trim() !== '' ? (
+															<Image style={styles.con_image} source={getSource(con.imagePath, 1)} />
+														) : (
+															<Image style={styles.con_image} source={getSource(OKR_Profile_Pic, 0)} />
+														)}
+														<Text style={styles.con_text}>
+															{con.firstName} {con.lastName}
+														</Text>
+													</View>
+												);
+											})}
+									</View>
 								</View>
-								<View style={styles.con_list}>
-									{kr.contributors &&
-										kr.contributors.map((con) => {
-											return (
-												<View style={styles.list_tile} key={createUUID()}>
-													{Boolean(con.imagePath) && con.imagePath.trim() !== '' ? (
-														<Image style={styles.con_image} source={getSource(con.imagePath, 1)} />
-													) : (
-														<Image style={styles.con_image} source={getSource(OKR_Profile_Pic, 0)} />
-													)}
-													<Text style={styles.con_text}>
-														{con.firstName} {con.lastName}
-													</Text>
-												</View>
-											);
-										})}
+								<View wrap={false} style={styles.key_result_right}>
+									<Text style={[styles.key_score, okrColor]}>{kr.score}%</Text>
 								</View>
 							</View>
-							<View wrap={false} style={styles.key_result_right}>
-								<Text style={[styles.key_score, okrColor]}>{kr.score}%</Text>
-							</View>
-						</View>
-					);
-				})}
+						);
+					})}
+			</View>
 		</View>
 	);
 }
