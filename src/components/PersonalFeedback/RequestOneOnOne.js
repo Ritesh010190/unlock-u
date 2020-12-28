@@ -92,6 +92,7 @@ const RequestOneOnOne = (props) => {
 							});
 						}
 						setLoader(false);
+						setFormDataUpdated(false);
 					})
 					.catch((error) => {
 						setLoader(false);

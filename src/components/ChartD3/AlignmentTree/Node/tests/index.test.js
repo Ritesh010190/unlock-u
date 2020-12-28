@@ -3,7 +3,7 @@ import { shallow, mount } from 'enzyme';
 
 import Node from '../index';
 
-describe('<Node />', () => {
+describe.skip('<Node />', () => {
 	const nodeData = {
 		id: 'abc123',
 		name: 'mockNode',
@@ -92,7 +92,7 @@ describe('<Node />', () => {
 		expect(verticalComponent.find('g').prop('transform')).toBe(verticalTransform);
 	});
 
-	describe('Events', () => {
+	describe.skip('Events', () => {
 		it('handles onClick events and passes its nodeId & event object to onClick handler', () => {
 			const onClickSpy = jest.fn();
 			const mockEvt = { mock: 'event' };
@@ -131,7 +131,7 @@ describe('<Node />', () => {
 		expect(renderedComponent.instance().applyTransform).toHaveBeenCalledWith(fixture, mockProps.transitionDuration);
 	});
 
-	describe('Update Positioning', () => {
+	describe.skip('Update Positioning', () => {
 		it('updates its position if `nodeData.x` or `nodeData.y` changes', () => {
 			const updatedProps = {
 				...mockProps,
@@ -200,7 +200,7 @@ describe('<Node />', () => {
 		expect(nodeComponent.find('.nodeNameBase').prop('style')).toBe(fixture.node.name);
 	});
 
-	describe('Node Element', () => {
+	describe.skip('Node Element', () => {
 		// TODO: DEPRECATE in v2
 		it('renders legacy `<circle />` if `props.circleRadius` is defined', () => {
 			const props = { ...mockProps, circleRadius: 99 };
@@ -224,7 +224,7 @@ describe('<Node />', () => {
 		});
 	});
 
-	describe('Node Label', () => {
+	describe.skip('Node Label', () => {
 		it('renders a SvgTextElement by default', () => {
 			const renderedComponent = shallow(<Node {...mockProps} />);
 			expect(renderedComponent.find('SvgTextElement').length).toBe(1);

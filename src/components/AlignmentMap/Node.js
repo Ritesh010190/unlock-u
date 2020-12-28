@@ -9,7 +9,6 @@ import { getLocalStorageItem } from '../../services/StorageService';
 import { isModulePermission, getMonthDate } from '../../config/utils';
 import { Styles } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
-const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 
 const MyNode = ({
 	nodeData,
@@ -23,6 +22,8 @@ const MyNode = ({
 	setTransitionDuration,
 	...props
 }) => {
+	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
+
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	let currentUserObjective = currentUser;
 	const { type } = nodeData;

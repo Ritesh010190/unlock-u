@@ -54,71 +54,90 @@
 			transform: scale(1.02);
 			box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
 			margin-bottom: 1.5em;
-		}
-		ul {
-			padding: 0;
-			&.comments-list {
-				padding-bottom: 1.5em;
-			}
-			&.comments-sub-list {
-				li {
-					padding-left: 4em;
-					font-size: 14px;
+			.comments-sub-list{
+				max-height: 590px;
+				padding:0 1em 2em 0;
+				overflow-x:auto;
+				overflow-y:auto;
+				&::-webkit-scrollbar-track {
+					background-color: #eef2f4;
+					border-radius: 6px;
+				}
+				&::-webkit-scrollbar {
+					width: 6px;
+					background-color: #eef2f4;
+					border-radius: 30px;
+				}
+				&::-webkit-scrollbar-thumb {
+					background-color: #c4c4c4;
+					border-radius: 30px;
 				}
 			}
+		}
+	}
+	ul {
+		padding: 0;
+		&.comments-list {
+			padding-bottom: 1.5em;
+		}
+		&.comments-sub-list {
 			li {
-				padding: 0;
-				span {
-					&.MuiTypography-body1 {
-						display: block;
-					}
+				padding-left: 4em;
+				font-size: 14px;
+			}
+		}
+		li {
+			padding: 0;
+			span {
+				&.MuiTypography-body1 {
+					display: block;
 				}
-				.MuiListItemText-secondary {
-					span.MuiTypography-body1 {
-						margin: 0.75em 0;
-					}
+			}
+			.MuiListItemText-secondary {
+				span.MuiTypography-body1 {
+					margin: 0.75em 0;
 				}
-				.MuiInput-underline {
-					&::before,
-					&::after {
-						display: none;
-					}
-					.MuiInputBase-input {
-						font-size: $textSize1;
-						color: $color3;
-					}
+			}
+			.MuiInput-underline {
+				&::before,
+				&::after {
+					display: none;
+				}
+				.MuiInputBase-input {
+					font-size: $textSize1;
+					color: $color3;
 				}
 			}
 		}
-		.comments-zoom-in {
-			padding: 1.5em 2em 1.5em 2em;
-			display: none;
+	}
+	.comments-zoom-in {
+		padding: 1.5em 2em 1.5em 2em;
+		display: none;
+	}
+	.comments-zoom-out {
+		padding: 0.75em 0.75em 0.75em 1.75em;
+		display: block;
+		.comments-top {
+			padding-bottom: 0.25em;
 		}
-		.comments-zoom-out {
-			padding: 0.75em 0.75em 0.75em 1.75em;
-			display: block;
-			.comments-top {
-				padding-bottom: 0.25em;
-			}
-		}
-		.animate {
-			-webkit-animation-duration: 1s;
-			animation-duration: 1s;
-			-webkit-animation-duration: 1s;
-			animation-duration: 1s;
-			-webkit-animation-fill-mode: both;
-			animation-fill-mode: both;
-		}
-		.animate-fadeIn {
-			-webkit-animation-name: fadeIn;
-			animation-name: fadeIn;
-			display: block;
-		}
-		.animate-fadeOut {
-			-webkit-animation-name: fadeOut;
-			animation-name: fadeOut;
-			display: none;
-		}
+	}
+	.animate {
+		-webkit-animation-duration: 1s;
+		animation-duration: 1s;
+		-webkit-animation-duration: 1s;
+		animation-duration: 1s;
+		-webkit-animation-fill-mode: both;
+		animation-fill-mode: both;
+	}
+	.animate-fadeIn {
+		-webkit-animation-name: fadeIn;
+		animation-name: fadeIn;
+		display: block;
+	}
+	.animate-fadeOut {
+		-webkit-animation-name: fadeOut;
+		animation-name: fadeOut;
+		display: none;
 	}
 }
 .feedback-action {

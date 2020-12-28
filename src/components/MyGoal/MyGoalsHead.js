@@ -236,12 +236,12 @@ export default function MyGoalHead(props) {
 									userDetail={userDetail}
 								/>
 							)}
-						{!currentUser && !alignmentMap && <PersonalFeedbackMenu {...props} loggedInUser={true} />}
+						{!alignmentMap && <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} />}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
 								disabled={currentUser ? true : false}
 								className='download-btn lockPurple'
-								onClick={() => sendUnlockRequest(listOkrResult.isUnLockRequested)}
+								onClick={() => sendUnlockRequest()}
 							>
 								<LockIcon />
 							</Button>

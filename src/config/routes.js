@@ -111,6 +111,18 @@ export default function AppRoutes(props) {
 				})
 			);
 			setLocalStorageItem('empId', empId);
+		} else if (urlType === 'personalfeedback') {
+			const type = Boolean(urlItem[1]) ? parseInt(urlItem[1]) : 0;
+			const id = Boolean(urlItem[2]) ? parseInt(urlItem[2]) : 0;
+			if (type && (type === 1 || type === 2)) {
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: `PersonalFeedback/${type}/${id}`,
+					})
+				);
+				setLocalStorageItem('empId', empId);
+			}
 		} else {
 			//==== if user is accessing page and url is exist
 			if (USER_ROUTES.findIndex((item) => item === url) > -1 || ADMIN_ROUTES.findIndex((item) => item === url) > -1) {
@@ -152,6 +164,7 @@ export default function AppRoutes(props) {
 			) {
 				setRedirectDetails(redirectUrl, empId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
+				console.log('first redirectUrl', redirectUrl, empId);
 				setRedirectDetails(redirectUrl, empId);
 			} else if (
 				Boolean(redirectUrl) &&

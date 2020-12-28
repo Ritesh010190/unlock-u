@@ -4,7 +4,7 @@ import { TransitionGroup } from 'react-transition-group';
 
 import NodeWrapper from '../NodeWrapper';
 
-describe('<NodeWrapper />', () => {
+describe.skip('<NodeWrapper />', () => {
 	it('renders a <g> when transitions are disabled', () => {
 		const fixture = {
 			transform: 't',
