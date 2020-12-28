@@ -156,7 +156,7 @@ export function OkrKeyResult(props) {
 						okrColor = { backgroundColor: '#d4f4ee', color: '#23A57A' };
 					}
 					return (
-						<View wrap={index === 0 ? false : true}>
+						<View>
 							{index === 0 && (
 								<View wrap={false} style={styles.list_top}>
 									<Text style={styles.obj_title}>{props.a.objectiveName}</Text>
