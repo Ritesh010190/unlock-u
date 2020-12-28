@@ -192,18 +192,17 @@
 				display: block;
 				padding: 0;
 				&.okr-col1 {
-					width: 44%;
+					width: 50%;
 					.graph-description {
 						color: $color9;
 						padding-right: 10px;
-						min-height: 63px;
 					}
 				}
 				&.okr-col2 {
 					width: 18%;
 				}
 				&.okr-col3 {
-					width: 15%;
+					width: 12%;
 					.okr-date {
 						color: $color9;
 						font-size: 14px;
@@ -300,7 +299,7 @@
 			.objective-name {
 				display: block;
 			}
-			&.weekly-kr-card-wrap{
+			&.weekly-kr-card-wrap {
 				min-height: 0;
 			}
 		}
