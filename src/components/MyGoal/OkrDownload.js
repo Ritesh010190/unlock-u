@@ -44,7 +44,6 @@ export default function OkrDownload(props) {
 			<Fragment>
 				<Button className='download-btn' onClick={() => downloadPdf()}>
 					<DownloadIcon />
-					<CircularProgress size={43} className='download-pdf-loader' thickness={2} />
 					{loader && <CircularProgress size={43} className='download-pdf-loader' thickness={2} />}
 				</Button>
 				{show && (
