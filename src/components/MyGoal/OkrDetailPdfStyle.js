@@ -394,6 +394,7 @@ export const styles = StyleSheet.create({
 		marginRight: 13,
 		marginBottom: 12,
 		minHeight: 20,
+		marginTop: 5,
 	},
 	con_image: {
 		width: 30,
