@@ -482,7 +482,7 @@ const GivePersonalFeedback = (props) => {
 				)}
 				{Boolean(formData) && formData.submit && !selectedValue ? (
 					<Typography variant='caption' color='error'>
-						{`${t('giveForPleaseSelect')} ${label}.`}
+						{t('giveForPleaseSelect')}
 					</Typography>
 				) : (
 					''
@@ -521,7 +521,8 @@ const GivePersonalFeedback = (props) => {
 					/>
 					{Boolean(formData) && formData.submit && !selectedValue ? (
 						<Typography variant='caption' color='error'>
-							{`${t('giveForPleaseSelect')} ${label}.`}
+							{/* {`${t('giveForPleaseSelect')} ${label}.`} */}
+							{t('giveForPleaseSelect')}
 						</Typography>
 					) : (
 						''

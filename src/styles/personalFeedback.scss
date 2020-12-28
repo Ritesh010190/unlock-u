@@ -63,6 +63,9 @@
 	}
 }
 .feedback-comments-area{
+	.personal-feed-cols{
+		padding-bottom: 1em;
+	}
 	.personal-feed-col1 {
 		width: 42.5%;
 		.MuiAvatar-root {
@@ -107,6 +110,9 @@
 				color: $backgroundColor8;
 			}
 		}
+	}
+	.requested-expand-mssg{
+		padding-left: 3.25em;
 	}
 }
 .feedback-scale {

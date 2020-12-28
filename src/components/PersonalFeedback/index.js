@@ -168,7 +168,7 @@ const PersonalFeedbackMenu = (props) => {
 							vertical: 'bottom',
 							horizontal: 'right',
 						}}
-						placement={transitionFrom}
+						placement='bottom-end'
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
