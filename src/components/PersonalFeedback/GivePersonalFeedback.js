@@ -145,6 +145,7 @@ const GivePersonalFeedback = (props) => {
 				feedbackRequestId: Boolean(feedbackData) && feedbackData.feedbackRequestId ? feedbackData.feedbackRequestId : 0,
 			});
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [feedbackData]);
 
 	const getAPICall = () => {
