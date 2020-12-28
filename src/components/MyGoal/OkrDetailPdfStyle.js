@@ -164,7 +164,7 @@ export const styles = StyleSheet.create({
 	},
 
 	list_top: {
-		paddingBottom: 20,
+		paddingBottom: 10,
 		display: 'flex',
 		flexDirection: 'row',
 		justifyContent: 'space-between',
