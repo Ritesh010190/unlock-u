@@ -106,7 +106,14 @@ const BubbleChart = ({
 				enabled: false,
 			},
 			labels: {
-				format: '{value}%',
+				/*
+				 * Commented for OP-1980
+				 * Added formatter to hide negative and more then 100% labels
+				 */
+				// format: '{value}%',
+				formatter: function () {
+					return this.value < 0 || this.value > 100 ? '' : `${this.value}%`;
+				},
 			},
 			tickInterval: 10,
 			showLastLabel: false,

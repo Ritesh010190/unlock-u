@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react';
+import React from 'react';
 import { Typography, List, ListItem, ButtonGroup, Button } from '@material-ui/core';
 import { Avatar, Box } from '@material-ui/core';
 import AvatarGroup from '@material-ui/lab/AvatarGroup';
@@ -11,6 +11,7 @@ const getUserInitials = (firstName, lastName) => `${lastName.charAt(0)}${firstNa
 
 const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedButton, getReportDetail }) => {
 	const { t } = useTranslation();
+
 	return (
 		<div class='okr-report-header-wrap'>
 			<Box className='okr-report-header-bg'></Box>
@@ -94,4 +95,5 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 		</div>
 	);
 };
+
 export default ChartHeader;

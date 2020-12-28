@@ -1,10 +1,8 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect, Fragment } from 'react';
-import { ButtonGroup, Button, Typography, Box } from '@material-ui/core';
+import { Box } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import ChartHeader from './ChartHeader';
-import { useTranslation } from 'react-i18next';
 
 export const getStatusAxis = (statusData) => {
 	const statusName = { lagging: 'lagging', atRisk: 'atRisk', onTrack: 'onTrack', notStarted: 'notStarted' };
@@ -51,6 +49,7 @@ const OKRChart = (props) => {
 
 	useEffect(() => {
 		getOkrReportDetail();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [okrDetail]);
 
 	const getOkrReportDetail = () => {
@@ -134,20 +133,9 @@ const OKRChart = (props) => {
 
 		setDetails(detailsData);
 	};
-	const { t } = useTranslation();
+
 	return (
 		<Fragment>
-			{/*<Box className='okr-report-header'>
-				<Typography>{selectedButton === 0 ? t('objectives') : t('KeyResults')}</Typography>
-				<ButtonGroup size='large' color='primary' aria-label='button group' className='okr-filter-group'>
-					<Button className={selectedButton === 0 ? 'contained-button' : ''} onClick={() => getReportDetail('okr')}>
-						{t('objectives')}
-					</Button>
-					<Button className={selectedButton === 1 ? 'contained-button' : ''} onClick={() => getReportDetail('kr')}>
-						{t('keyResultTab')}
-					</Button>
-				</ButtonGroup>
-	</Box>*/}
 			<Box className='graph-chart-wrap'>
 				<ChartHeader
 					selectedButton={selectedButton}
