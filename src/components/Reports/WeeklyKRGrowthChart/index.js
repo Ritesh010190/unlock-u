@@ -234,6 +234,7 @@ const WeeklyKRGrowthChart = (props) => {
 	const splineChartData = {
 		chart: {
 			type: 'spline',
+			height: 340,
 		},
 		title: {
 			text: '',
