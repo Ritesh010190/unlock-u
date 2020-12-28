@@ -381,7 +381,7 @@ export const styles = StyleSheet.create({
 		justifyContent: 'flex-start',
 		flexDirection: 'row',
 		alignItems: 'flex-start',
-		paddingTop: 10,
+		paddingTop: 8,
 		flexWrap: 'wrap',
 	},
 	list_tile: {
