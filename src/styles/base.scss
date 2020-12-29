@@ -1464,6 +1464,15 @@ body {
 	.search-btn {
 		margin-right: 0.75em;
 	}
+	.download-pdf-loader{
+		position: absolute;
+		left:-3px;
+		top: -3px;
+		z-index:1;
+		.MuiCircularProgress-svg{
+			color: #cb00ff;
+		}
+	}
 }
 .screenlock-message {
 	display: none;
