@@ -84,7 +84,7 @@ const PersonalFeedbackDrawer = (props) => {
 					<div className='drawer-head'>
 						{type === 'viewPersonalFeedback' && <Typography variant='h4'>{t('viewFeedbackPF')}</Typography>}
 						{type === 'givePersonalFeedback' &&
-							(loggedInUser ? (
+							(loggedInUser && !Boolean(props.feedbackData) ? (
 								<Tabs
 									value={tabValue}
 									onChange={(e, value) => changeTabValue(value)}
@@ -117,7 +117,7 @@ const PersonalFeedbackDrawer = (props) => {
 							))}
 						{type === 'requestOneOnOne' && <Typography variant='h4'>{t('1to1FeedbackPF')}</Typography>}
 
-						{loggedInUser && (
+						{loggedInUser && !Boolean(props.feedbackData) && (
 							<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 								<MenuItem value={'viewPersonalFeedback'}>{t('viewFeedbackPF')}</MenuItem>
 								<MenuItem value={'askPersonalFeedback'}>{t('askFeedbackPF')}</MenuItem>
