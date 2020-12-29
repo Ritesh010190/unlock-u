@@ -69,6 +69,7 @@ export const DOWNLOAD_GOAL_PDF = `${OkrManagement}/MyGoals/DownloadPdf`;
 export const QUARTER_REPORT = `${OkrManagement}/Report/QuarterReport`;
 export const STATUS_REPORT = `${OkrManagement}/Report/StatusReport`;
 export const PROGRESS_REPORT = `${OkrManagement}/Report/ProgressReport`;
+export const UPDATE_OKR_SEQUENCE = `${OkrManagement}/MyGoals/UpdateSequence`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;

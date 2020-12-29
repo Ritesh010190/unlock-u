@@ -20,6 +20,7 @@ import {
 	downloadPdf,
 	updateGoalDetails,
 	getGoalsDetails,
+	updateSequence,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -124,6 +125,7 @@ const mapDispatchToProps = (dispatch) =>
 			cancelRequestPersonalFeedback,
 			requestAgainPersonalFeedback,
 			viewPersonalFeedback,
+			updateSequence,
 		},
 		dispatch
 	);
