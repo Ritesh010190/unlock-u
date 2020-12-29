@@ -17,7 +17,7 @@ import {
 	removeLocalStorageItem,
 	clearLocalStorage,
 } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, USER_VIEW } from './app-url';
+import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, USER_VIEW, PRIVACY_POLICY } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -237,6 +237,7 @@ export default function AppRoutes(props) {
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
 			<Route path='/custom-login' exact component={CustomDomainComponent} />
 			<Route path='/unauthorized' exact />
+			<Route path={PRIVACY_POLICY} exact component={CustomDomainComponent} />
 
 			<RenderRoute>
 				<Route path='/' exact component={Dashboard} />
