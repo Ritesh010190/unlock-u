@@ -28,7 +28,7 @@ const PersonalFeedbackMenu = (props) => {
 	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
+	// const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [modalOpen, setModalOpen] = useState(false);

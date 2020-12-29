@@ -447,5 +447,7 @@
 	"myPF": "My Feedback",
 	"needToType":"Try changing your search phrase",
 	"pfRequestedOn":"Requested on",
-	"resendRequestNotification": "Resend request notification"
+	"resendRequestNotification": "Resend request notification",
+	"requestOneOnOneForAccept": "Accept",
+	"requestOneOnOneForReject": "Reject"
 }
