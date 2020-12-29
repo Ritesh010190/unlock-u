@@ -12,7 +12,7 @@ export default function OkrDownload(props) {
 	const { userDetail, cycleId, currentYear } = props;
 
 	useEffect(() => {
-		fetchOkrDetail(false);
+		//fetchOkrDetail(false); //== if you want to call API while page load
 		return () => {
 			clearTimeout();
 		};
