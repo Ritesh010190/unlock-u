@@ -318,9 +318,7 @@ export default function Notification(props) {
 		}
 		return flag;
 	};
-	const requestOneOnOneAcceptOrReject = (event, notification, status) => {
-		event.preventDefault();
-		event.stopPropagation();
+	const requestOneOnOneAcceptOrReject = (_event, notification, status) => {
 		try {
 			const itemArray = notification.url && notification.url.split('/');
 			const notificationsDetailId = notification.id ? notification.id : 0;
@@ -338,7 +336,7 @@ export default function Notification(props) {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
-						readNotifications(event, notification);
+						readNotifications('', notification);
 					} else {
 						const responseAPI = Boolean(response) && response.data && response.data.messageList;
 						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
