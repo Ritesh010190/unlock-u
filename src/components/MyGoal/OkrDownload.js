@@ -1,7 +1,7 @@
 import React, { useState, useRef, Fragment, useEffect } from 'react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { OkrDetailPdf } from './OkrDetailPdf';
-import { Button, CircularProgress } from '@material-ui/core';
+import { Box, Button, CircularProgress } from '@material-ui/core';
 import { DownloadIcon } from '../../config/svg/CommonSvg';
 
 export default function OkrDownload(props) {
@@ -12,7 +12,7 @@ export default function OkrDownload(props) {
 	const { userDetail, cycleId, currentYear } = props;
 
 	useEffect(() => {
-		fetchOkrDetail(false);
+		//fetchOkrDetail(false); //== if you want to call API while page load
 		return () => {
 			clearTimeout();
 		};
@@ -42,13 +42,10 @@ export default function OkrDownload(props) {
 	return (
 		<Fragment>
 			<Fragment>
-				{loader ? (
-					<CircularProgress />
-				) : (
-					<Button className='download-btn' onClick={() => downloadPdf()}>
-						<DownloadIcon />
-					</Button>
-				)}
+				<Button className='download-btn' onClick={() => downloadPdf()}>
+					<DownloadIcon />
+					{loader && <CircularProgress size={43} className='download-pdf-loader' thickness={2} />}
+				</Button>
 				{show && (
 					<PDFDownloadLink
 						document={okrDetail && <OkrDetailPdf data={okrDetail} />}
