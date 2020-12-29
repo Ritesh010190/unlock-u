@@ -13,6 +13,7 @@ import {
 	List,
 	ListItem,
 	Avatar,
+	Button,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
@@ -69,7 +70,7 @@ export default function Notification(props) {
 	const [pfRedirection, setPFRedirection] = useState(false);
 	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
 	const { t } = useTranslation();
-	const { deleteNotificationSuccess, resetNotification } = props;
+	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
 	const { enqueueSnackbar } = useSnackbar();
 
 	/** call fetch notification at initial loading */
@@ -302,6 +303,59 @@ export default function Notification(props) {
 			text
 		);
 	};
+	const checkRequestOneOnOneType = (notification) => {
+		const itemArray = notification.url.split('/');
+		const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
+		let flag = false;
+		if (notification.url && notification.url.includes('PersonalFeedback')) {
+			if (type === 3 && notification.notificationTypeId === 4) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+		} else {
+			flag = false;
+		}
+		return flag;
+	};
+	const requestOneOnOneAcceptOrReject = (event, notification, status) => {
+		event.preventDefault();
+		event.stopPropagation();
+		try {
+			const itemArray = notification.url && notification.url.split('/');
+			const notificationsDetailId = notification.notificationTypeId ? notification.notificationTypeId : 0;
+			const oneToOneDetailId = Boolean(itemArray) && itemArray.length && itemArray[2] ? parseInt(itemArray[2]) : 0;
+			const requestData = {
+				oneToOneDetailId,
+				status, // 0=Reject, 1=Approve
+				notificationsDetailId,
+			};
+			personalFeedbackAcceptReject(requestData)
+				.then((response) => {
+					if (Boolean(response) && response.data && response.data.status === 200) {
+						const customMessage = `Request 1:1 has been ${status === 1 ? 'accepted' : 'rejected'} successfully`;
+						enqueueSnackbar(customMessage, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+						readNotifications(event, notification);
+					} else {
+						const responseAPI = Boolean(response) && response.data && response.data.messageList;
+						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+						const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+						enqueueSnackbar(messages, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+				})
+				.catch((error) => {
+					console.error(error);
+				});
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<div className='notification-area'>
@@ -356,10 +410,33 @@ export default function Notification(props) {
 											className={!item.isRead ? 'unread-message' : ''}
 										>
 											{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
-											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
-												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-											</ListItemText>
+											{checkRequestOneOnOneType(item) ? (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+													<Box className='notification-actions'>
+														<Button
+															className='btn1'
+															color='primary'
+															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
+														>
+															{t('requestOneOnOneForAccept')}
+														</Button>
+														<Button
+															className='btn2'
+															color='primary'
+															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
+														>
+															{t('requestOneOnOneForReject')}
+														</Button>
+													</Box>
+												</ListItemText>
+											) : (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+												</ListItemText>
+											)}
 											<div
 												className='notification-delete'
 												role='button'
