@@ -323,7 +323,7 @@ export default function Notification(props) {
 		event.stopPropagation();
 		try {
 			const itemArray = notification.url && notification.url.split('/');
-			const notificationsDetailId = notification.notificationTypeId ? notification.notificationTypeId : 0;
+			const notificationsDetailId = notification.id ? notification.id : 0;
 			const oneToOneDetailId = Boolean(itemArray) && itemArray.length && itemArray[2] ? parseInt(itemArray[2]) : 0;
 			const requestData = {
 				oneToOneDetailId,
