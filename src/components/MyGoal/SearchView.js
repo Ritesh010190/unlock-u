@@ -5,7 +5,6 @@ import { removeLocalStorageItem } from '../../services/StorageService';
 import { getFullName, getUserName } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 import { HOME } from '../../config/app-url';
-import PersonalFeedbackMenu from '../PersonalFeedback';
 
 export default function SearchView(props) {
 	const { currentUser, listOkrResult, listOkrStatusResult } = props;
