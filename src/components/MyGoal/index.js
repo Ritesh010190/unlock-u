@@ -612,7 +612,6 @@ export default function MyGoal(props) {
 	const reorder = (list, startIndex, endIndex) => {
 		const result = Array.from(list);
 		const [removed] = result.splice(startIndex, 1);
-		console.log(removed);
 		setHighlightGoalId(removed.goalObjectiveId);
 
 		setTimeout(() => {
@@ -632,18 +631,21 @@ export default function MyGoal(props) {
 	});
 
 	const onDragEnd = (result) => {
-		console.log(result);
-		// dropped outside the list
-		if (!result.destination) {
-			return;
-		}
+		try {
+			// dropped outside the list
+			if (!result.destination) {
+				return;
+			} else if (result.source?.index === result.destination?.index) {
+				return;
+			}
 
-		const items = reorder(myGoalList, result.source.index, result.destination.index);
-		const data = items.map((ele, index) => {
-			return { goalObjectiveId: ele.goalObjectiveId, sequence: index };
-		});
-		props.updateSequence(data);
-		setMyGoalList(items);
+			const items = reorder(myGoalList, result.source.index, result.destination.index);
+			const data = items.map((ele, index) => {
+				return { goalObjectiveId: ele.goalObjectiveId, sequence: index };
+			});
+			props.updateSequence(data);
+			setMyGoalList(items);
+		} catch (e) {}
 	};
 
 	return (
