@@ -27,6 +27,7 @@ import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
+import PrivacyPolicy from '../components/PrivacyPolicy';
 // import Organizations from '../components/Admin/Organizations';
 
 export default function AppRoutes(props) {
@@ -228,6 +229,7 @@ export default function AppRoutes(props) {
 	const ForgotPasswordComponent = () => <ForgotPassword {...props} />;
 	const ResetPasswordComponent = () => <ResetPassword {...props} />;
 	const CustomDomainComponent = () => <CustomLogin {...props} />;
+	const PrivacyPolicyComponent = () => <PrivacyPolicy {...props} />;
 
 	return (
 		<Switch>
@@ -237,7 +239,7 @@ export default function AppRoutes(props) {
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
 			<Route path='/custom-login' exact component={CustomDomainComponent} />
 			<Route path='/unauthorized' exact />
-			<Route path={PRIVACY_POLICY} exact component={CustomDomainComponent} />
+			<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
 
 			<RenderRoute>
 				<Route path='/' exact component={Dashboard} />
