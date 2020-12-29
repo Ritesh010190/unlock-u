@@ -403,9 +403,9 @@ export const styles = StyleSheet.create({
 		borderRadius: 50,
 		backgroundColor: '#F1F2F4',
 		marginRight: 13,
-		marginBottom: 9,
+		marginBottom: 5,
 		minHeight: 20,
-		marginTop: 5,
+		marginTop: 6,
 	},
 	con_image: {
 		width: 30,
