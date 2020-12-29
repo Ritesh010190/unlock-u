@@ -157,19 +157,26 @@ export function OkrKeyResult(props) {
 					}
 					return (
 						<View>
-							{index === 0 && (
-								<View wrap={false} style={styles.list_top}>
-									<Text style={styles.obj_title}>{props.a.objectiveName}</Text>
-									<Text style={[styles.obj_score, props.okrColor]}>{props.a.score}%</Text>
-								</View>
-							)}
 							<View style={styles.list_key_result} key={createUUID()}>
-								<Text wrap={false} style={styles.dots}></Text>
-								<View style={styles.key_result_left}>
-									<View wrap={false} style={styles.list_content} key={createUUID()}>
-										<Text style={styles.key_title}>{kr.keyDescription}</Text>
-										<Text style={styles.key_due_date}>Due Date: {getMonthDate(kr.dueDate)}</Text>
+								<View wrap={index === 0 ? false : true}>
+									{index === 0 && (
+										<View wrap={false} style={styles.list_top}>
+											<Text style={styles.obj_title}>{props.a.objectiveName}</Text>
+											<Text style={[styles.obj_score, props.okrColor]}>{props.a.score}%</Text>
+										</View>
+									)}
+									<View wrap={false} style={styles.krhead}>
+										<Text wrap={false} style={styles.dots}></Text>
+										<View wrap={false} style={styles.list_content} key={createUUID()}>
+											<Text style={styles.key_title}>{kr.keyDescription}</Text>
+											<Text style={styles.key_due_date}>Due Date: {getMonthDate(kr.dueDate)}</Text>
+										</View>
+										<View wrap={false} style={styles.key_result_right}>
+											<Text style={[styles.key_score, okrColor]}>{kr.score}%</Text>
+										</View>
 									</View>
+								</View>
+								<View style={styles.key_result_left}>
 									<View style={styles.con_list}>
 										{kr.contributors &&
 											kr.contributors.map((con) => {
@@ -187,9 +194,6 @@ export function OkrKeyResult(props) {
 												);
 											})}
 									</View>
-								</View>
-								<View wrap={false} style={styles.key_result_right}>
-									<Text style={[styles.key_score, okrColor]}>{kr.score}%</Text>
 								</View>
 							</View>
 						</View>
