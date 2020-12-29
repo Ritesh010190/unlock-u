@@ -1,7 +1,7 @@
 import React, { useState, useRef, Fragment, useEffect } from 'react';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import { OkrDetailPdf } from './OkrDetailPdf';
-import { Box, Button, CircularProgress } from '@material-ui/core';
+import { Button, CircularProgress } from '@material-ui/core';
 import { DownloadIcon } from '../../config/svg/CommonSvg';
 
 export default function OkrDownload(props) {

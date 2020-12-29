@@ -59,8 +59,16 @@ export default function OkrProgress(props) {
 					<Typography>{sliderValue}%</Typography>
 					<Slider
 						value={typeof sliderValue === 'number' ? sliderValue : 0}
-						onChange={(e, value) => setSliderValue(value)}
-						onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, goalKey)}
+						onChange={(e, value) => {
+							e.preventDefault();
+							e.stopPropagation();
+							setSliderValue(value);
+						}}
+						onChangeCommitted={(e, value) => {
+							e.preventDefault();
+							e.stopPropagation();
+							handleSliderChange(e, value, okr, goalKey);
+						}}
 						valueLabelDisplay='off'
 						aria-label='Progress Slider'
 						marks={false}

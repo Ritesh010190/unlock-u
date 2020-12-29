@@ -7,6 +7,7 @@ import {
 	deleteNotification,
 	readSingleNotification,
 	resetNotification,
+	personalFeedbackAcceptReject,
 } from '../../action/notification';
 import { fetchProgressReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
@@ -144,6 +145,7 @@ const mapDispatchToProps = (dispatch) =>
 			requestAgainPersonalFeedback,
 			viewPersonalFeedback,
 			personalFeedbackDetail,
+			personalFeedbackAcceptReject,
 		},
 		dispatch
 	);

@@ -62,7 +62,6 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { t } = useTranslation();
 	const {
 		alignmentMap,
 		listOkrResult,
