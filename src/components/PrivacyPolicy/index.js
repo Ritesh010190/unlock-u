@@ -256,7 +256,7 @@ export default function PrivacyPolicy() {
 						We do not intentionally gather personal information from visitors who are under the age of 16. If a child
 						under 16 submits personal information to us and we learn that the personal information is the information of
 						a child under 16, we will attempt to delete the information as soon as possible. If you believe that we
-						might have any personal information from a child under 16, please contact us at:{' '}
+						might have any personal information from a child under 16, please contact us at:
 						<a href='mailto:support@unlockokr.com'> support@unlockokr.com</a>
 					</Typography>
 				</Box>
