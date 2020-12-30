@@ -41,20 +41,23 @@ function SimpleDialog(props) {
 				</div>
 				<div className='inner'>
 					<div className='about-info'>
-						<p>Version: {userDetail.version}</p>
+						<Typography>Version: {userDetail.version}</Typography>
 						{/* <p>Product ID: {userDetail.productID}</p> */}
-						<p>License: {userDetail.license}</p>
-						<p>Belongs to: {userDetail.belongsTo}</p>
-						<p>
+						<Typography>License: {userDetail.license}</Typography>
+						<Typography>Belongs to: {userDetail.belongsTo}</Typography>
+						<Typography>
 							{' '}
 							&copy; {currentYear} {t('infoproRights')}{' '}
-						</p>
+						</Typography>
 						<p>
 							{/* <Link onClick={(e) => handleMenuClick(e)}>{t('licenseTerms')}</Link>{' '} */}
 							{/* |{' '}
 							<a href='' target='_blank'>
 								{t('thirdPartyNotice')}
 							</a> */}
+							<Link target='_blank' to='/terms-of-use'>
+								{t('licenseTerms')}
+							</Link>
 						</p>
 					</div>
 					<div className='warning-info'>{t('warningAboutUs')}</div>
