@@ -831,6 +831,7 @@ export default function MyGoal(props) {
 													key={okr.goalObjectiveId}
 													draggableId={`draggable_${okr.goalObjectiveId}`}
 													index={index}
+													isDragDisabled={currentUser ? true : false}
 												>
 													{(provided, snapshot) => (
 														<div
@@ -850,7 +851,12 @@ export default function MyGoal(props) {
 														>
 															<div className={okr.expand ? 'okr-listing-inner active-okr-list' : 'okr-listing-inner'}>
 																<List component='ul'>
-																	<GoalList okr={okr} handleChange={handleChange} {...props} />
+																	<GoalList
+																		okr={okr}
+																		handleChange={handleChange}
+																		{...props}
+																		currentUser={currentUser}
+																	/>
 																	<ListItem className='okr-col2'>
 																		<div className='contributors'>
 																			<Contributors
