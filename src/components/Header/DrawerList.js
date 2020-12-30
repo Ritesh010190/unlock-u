@@ -60,7 +60,7 @@ function SimpleDialog(props) {
 							</Link>
 							<span className='seprator'>|</span>
 							<Link target='_blank' to='/privacy-policy'>
-								Privacy Policy
+								{t('privacyPolicy')}
 							</Link>
 						</p>
 					</div>

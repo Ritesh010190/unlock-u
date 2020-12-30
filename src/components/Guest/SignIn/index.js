@@ -12,7 +12,7 @@ import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
 
 import './style.scss';
-import { HOME, ORGANIZATIONS, PRIVACY_POLICY } from '../../../config/app-url';
+import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 
 export default function Login(props) {
 	const { t } = useTranslation();
@@ -241,7 +241,6 @@ export default function Login(props) {
 								{t('privacyPolicy')}
 							</Link> */}
 							<Link target='_blank' to='/privacy-policy'>
-								{' '}
 								{t('privacyPolicy')}
 							</Link>
 						</div>
