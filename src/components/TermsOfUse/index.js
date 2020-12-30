@@ -390,7 +390,6 @@ export default function TermsOfUse() {
 					<Typography>
 						We care about data privacy and security. Please review our Privacy Policy:{' '}
 						<Link target='_blank' to='/privacy-policy'>
-							{' '}
 							{t('privacyPolicy')}
 						</Link>
 						. By using the Site, you agree to be bound by our Privacy Policy, which is incorporated into these Terms of
