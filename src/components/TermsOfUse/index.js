@@ -388,12 +388,12 @@ export default function TermsOfUse() {
 					</List>
 					<Typography variant='h4'>Privacy Policy</Typography>
 					<Typography>
-						We care about data privacy and security. Please review our Privacy Policy:{' '}
+						We care about data privacy and security. Please review our Privacy Policy:
 						<Link target='_blank' to='/privacy-policy'>
 							{t('privacyPolicy')}
 						</Link>
 						. By using the Site, you agree to be bound by our Privacy Policy, which is incorporated into these Terms of
-						Use.{' '}
+						Use.
 					</Typography>
 					<Typography variant='h4'>Term and Termination</Typography>
 					<Typography>
