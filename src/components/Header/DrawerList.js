@@ -41,13 +41,12 @@ function SimpleDialog(props) {
 				</div>
 				<div className='inner'>
 					<div className='about-info'>
-						<Typography>Version: {userDetail.version}</Typography>
+						<Typography>{`${t('version')} ${userDetail.version}`}</Typography>
 						{/* <p>Product ID: {userDetail.productID}</p> */}
-						<Typography>License: {userDetail.license}</Typography>
-						<Typography>Belongs to: {userDetail.belongsTo}</Typography>
+						<Typography>{`${t('license')} ${userDetail.license}`}</Typography>
+						<Typography>{`${t('belongsTo')} ${userDetail.belongsTo}`}</Typography>
 						<Typography className='about-copy-reserve'>
-							{' '}
-							&copy; {currentYear} {t('infoproRights')}{' '}
+							&copy; {currentYear} {t('infoproRights')}
 						</Typography>
 						<p>
 							{/* <Link onClick={(e) => handleMenuClick(e)}>{t('licenseTerms')}</Link>{' '} */}
