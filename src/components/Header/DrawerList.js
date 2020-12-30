@@ -45,7 +45,7 @@ function SimpleDialog(props) {
 						{/* <p>Product ID: {userDetail.productID}</p> */}
 						<Typography>License: {userDetail.license}</Typography>
 						<Typography>Belongs to: {userDetail.belongsTo}</Typography>
-						<Typography>
+						<Typography className='about-copy-reserve'>
 							{' '}
 							&copy; {currentYear} {t('infoproRights')}{' '}
 						</Typography>
@@ -57,6 +57,10 @@ function SimpleDialog(props) {
 							</a> */}
 							<Link target='_blank' to='/terms-of-use'>
 								{t('licenseTerms')}
+							</Link>
+							<span className='seprator'>|</span>
+							<Link target='_blank' to='/privacy-policy'>
+								Privacy Policy
 							</Link>
 						</p>
 					</div>
