@@ -23,14 +23,14 @@ $csspieheight: 64px;
 	padding-bottom: 2em;
 
 	.donut-chart-dashboard {
-		max-width: 15em;
-		min-width: 15em;
+		max-width: 14em;
+		min-width: 14em;
 	}
 
 	.okr-progress-filter {
 		@include flex;
 		justify-content: space-between;
-		width: calc(100% - 18em);
+		width: calc(100% - 16em);
 		.progress-card {
 			width: 24%;
 			margin: 0;
