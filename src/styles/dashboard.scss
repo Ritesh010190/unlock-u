@@ -19,6 +19,7 @@ $csspieheight: 64px;
 .okr-progress-area {
 	@include flex;
 	align-items: center;
+	justify-content: space-between;
 	padding-bottom: 2em;
 
 	.donut-chart-dashboard {
@@ -29,39 +30,39 @@ $csspieheight: 64px;
 	.okr-progress-filter {
 		@include flex;
 		justify-content: space-between;
-		margin-left: 3em;
-		width: calc(100% - 20em);
-		.clicked {
-			background: $backgroundColor1;
-			box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
-			@include border-radius(6px);
-
-			.pie-wrapper {
-				&:after {
-					background: $backgroundColor1;
-				}
-			}
-		}
+		width: calc(100% - 18em);
 		.progress-card {
 			width: 24%;
 			margin: 0;
 			padding: 1em;
-			border-radius: 0.5em;
 			@include flex;
 			@include transition;
 			flex-direction: column;
+			justify-content: space-between;
+			min-height: 10em;
+			@include border-radius(6px);
+			background: rgba(255, 255, 255, 0.3);
+			border: 1px solid $backgroundColor1;
 			&:hover {
 				background: $backgroundColor1;
 				box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
-				@include border-radius(6px);
-
 				.pie-wrapper {
 					&:after {
 						background: $backgroundColor1;
 					}
 				}
 			}
-
+			&.clicked {
+				background: $backgroundColor1;
+				box-shadow: 0px 20px 50px rgba(174, 174, 174, 0.5);
+				@include border-radius(6px);
+	
+				.pie-wrapper {
+					&:after {
+						background: $backgroundColor1;
+					}
+				}
+			}
 			.pie-wrapper {
 				height: 64px;
 				width: 64px;
