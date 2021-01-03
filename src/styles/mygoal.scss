@@ -227,6 +227,12 @@
 	}
 }
 .okr-progress {
+	button {
+		border: none;
+		background: transparent;
+		width: 100%;
+		text-align: left;
+	}
 	.MuiSlider-root {
 		padding: 0;
 		height: 6px;

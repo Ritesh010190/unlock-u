@@ -62,18 +62,12 @@
 		}
 	}
 }
-.personal-feed-list {
-	padding: 1em;
-	border: 1px solid $color2Light1;
-	border-radius: 6px;
-	margin-bottom: 0.75em;
-	background: $backgroundColor1;
-	@include transition;
-	&.newly-highlighted {
-		background-color: #fff5ef !important;
+.feedback-comments-area{
+	.personal-feed-cols{
+		padding-bottom: 1em;
 	}
 	.personal-feed-col1 {
-		width: 42.5%;
+		width: 42%;
 		.MuiAvatar-root {
 			margin-right: 0.75em;
 			width: 30px;
@@ -81,11 +75,11 @@
 		}
 	}
 	.personal-feed-col2 {
-		width: 15%;
+		width: 16%;
 		text-align: center;
 	}
 	.personal-feed-col3 {
-		width: 42.5%;
+		width: 42%;
 		button {
 			margin: 0 1em;
 			min-width: auto;
@@ -117,9 +111,8 @@
 			}
 		}
 	}
-	&:hover {
-		border: 1px solid #cd0cff;
-		box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+	.requested-expand-mssg{
+		padding-left: 3.25em;
 	}
 }
 .feedback-scale {
@@ -170,11 +163,11 @@
 	@include flex;
 	flex-wrap: wrap;
 	.praise-rating {
-		position:relative;
+		position: relative;
 		flex: 0 0 50%;
 		padding-bottom: 2.25em;
-		.Mui-disabled{
-			opacity:1;
+		.Mui-disabled {
+			opacity: 1;
 		}
 		.MuiRating-label {
 			padding-right: 10px;
@@ -204,11 +197,11 @@
 		.MuiTypography-caption {
 			display: block;
 		}
-		.MuiTypography-body2{
-			color:$color9;
-			position:absolute;
-			left:0;
-			bottom:1.125em;
+		.MuiTypography-body2 {
+			color: $color9;
+			position: absolute;
+			left: 0;
+			bottom: 1.125em;
 		}
 	}
 }
@@ -250,6 +243,9 @@
 				height: 1em;
 				border: 1px solid $color2;
 				background: $backgroundColor1;
+				&.Mui-disabled {
+					display: none;
+				}
 			}
 			.MuiSlider-mark {
 				display: none;
@@ -260,14 +256,17 @@
 		}
 	}
 }
-.feedback-comments-area {
-	.feedback-comments {
+.okr-drawer-form-area {
+	.feedback-comments-area {
 		.MuiFormLabel-root {
 			position: static;
 			font-size: 14px;
 			transform: unset;
 			color: #292929;
 			padding-bottom: 0.5em;
+		}
+		.MuiFormControl-root {
+			padding-bottom: 2em;
 		}
 	}
 }
@@ -284,18 +283,16 @@
 }
 .feedback-comments-area {
 	&.pf-comments-area {
-		.feedback-comments {
-			.comments-zoom-out {
-				padding-right: 1.75em;
+		.comments-zoom-out {
+			padding-right: 1.75em;
+		}
+		.feedback-message {
+			.MuiTypography-body1:first-child {
+				margin-bottom: 8px;
 			}
-			.feedback-message {
-				.MuiTypography-body1:first-child {
-					margin-bottom: 8px;
-				}
-			}
-			ul.comments-list {
-				padding-bottom: 0.75em;
-			}
+		}
+		ul.comments-list {
+			padding-bottom: 0.75em;
 		}
 		.okr-form-action-wrap {
 			border-top: 1px solid rgba(161, 171, 185, 0.2);

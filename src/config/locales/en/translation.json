@@ -428,7 +428,7 @@
 	"giveForRatedOn": "Rated On",
 	"giveForGivenTo": "To",
 	"giveForGivenBy": "From",
-	"giveForPleaseSelect": "Please select",
+	"giveForPleaseSelect": "Please rate",
 	"askingForLabelPF": "Select people to request feedback",
 	"askingForMsgLabelPF": "Include a personalized message with your request",
 	"askingForMsgPF": "I would really appreciate your feedback on how I can improve myself in future. Please take some time out from your schedule to share your thoughts for me. Thank you very much!",
@@ -446,5 +446,8 @@
 	"cancelRequestAlertMsg": "Are you sure you want to cancel this request?",
 	"myPF": "My Feedback",
 	"needToType":"Try changing your search phrase",
-	"pfRequestedOn":"Requested on"
+	"pfRequestedOn":"Requested on",
+	"resendRequestNotification": "Resend request notification",
+	"requestOneOnOneForAccept": "Accept",
+	"requestOneOnOneForReject": "Reject"
 }

@@ -62,7 +62,6 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { t } = useTranslation();
 	const {
 		alignmentMap,
 		listOkrResult,
@@ -216,8 +215,9 @@ export default function MyGoalHead(props) {
 							<Typography variant='h2' className=''>
 								Hi, {userDetail.firstName}
 							</Typography>
-							<Typography>
-								{t('haveaNiceDay')} <br /> {t('timeToAchieve')}
+							<Typography variant='subtitle1'>
+								{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
+								{/**t('haveaNiceDay') <br /> t('timeToAchieve')**/}
 							</Typography>
 						</div>
 					)}

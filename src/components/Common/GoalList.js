@@ -3,14 +3,15 @@ import { Typography, Button, ListItem, Tooltip, Box } from '@material-ui/core';
 import { Styles } from '../../config/constant';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { useTranslation } from 'react-i18next';
+import { DragIndicator } from '../../config/svg/CommonSvg';
 
 export default function GoalList(props) {
-	const { okr } = props;
+	const { okr, currentUser } = props;
 	const { t } = useTranslation();
 	return (
 		<ListItem className='okr-col1 okr-drag-info'>
 			<div className='okr-objective'>
-				{/* <DragIndicator /> */}
+				{!currentUser ? <DragIndicator /> : ''}
 				<Typography variant='body2' component='span'>
 					{props.type === 2 ? '' : ''}
 				</Typography>
