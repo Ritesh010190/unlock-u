@@ -133,7 +133,7 @@ export default function Dashboard(props) {
 				{listOkrResult && (
 					<Fragment>
 						{chartData && (
-							<Typography variant='h4' className='home-title'>
+							<Typography variant='h3' className='home-title'>
 								{t('myProgressLabel')}
 							</Typography>
 						)}

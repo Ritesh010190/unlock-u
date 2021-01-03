@@ -1,6 +1,6 @@
 @import '../styles/globalVariable.scss';
 
-$csspieheight: 64px;
+$csspieheight: 50px;
 
 // Browser Prefixes
 @mixin transform($transforms) {
@@ -19,27 +19,26 @@ $csspieheight: 64px;
 .okr-progress-area {
 	@include flex;
 	align-items: center;
-	justify-content: space-between;
 	padding-bottom: 2em;
 
 	.donut-chart-dashboard {
-		max-width: 14em;
-		min-width: 14em;
+		max-width: 14.125em;
+		min-width: 14.125em;
 	}
 
 	.okr-progress-filter {
 		@include flex;
-		justify-content: space-between;
-		width: calc(100% - 16em);
+		width: calc(100% - 15em);
+		padding-left: 1em;
 		.progress-card {
-			width: 24%;
-			margin: 0;
+			width: 14.25em;
+			margin: 0 0 0 1.25em;
 			padding: 1em;
 			@include flex;
 			@include transition;
 			flex-direction: column;
 			justify-content: space-between;
-			min-height: 10em;
+			min-height: 8.75em;
 			@include border-radius(6px);
 			background: rgba(255, 255, 255, 0.3);
 			border: 1px solid $backgroundColor1;
@@ -64,16 +63,14 @@ $csspieheight: 64px;
 				}
 			}
 			.pie-wrapper {
-				height: 64px;
-				width: 64px;
+				height: 50px;
+				width: 50px;
 				position: relative;
 				@include border-radius($csspieheight / 2);
-				margin-right: 0.5em;
 				@include transition;
-
 				&:after {
-					width: 50px;
-					height: 50px;
+					width: 40px;
+					height: 40px;
 					position: absolute;
 					left: 50%;
 					top: 50%;
@@ -90,9 +87,8 @@ $csspieheight: 64px;
 				@include flex;
 				align-items: center;
 				justify-content: space-between;
-				margin-bottom: 1.5em;
 				.progress-title {
-					width: calc(100% - 64px);
+					width: calc(100% - 55px);
 				}
 			}
 			.okr-details {
