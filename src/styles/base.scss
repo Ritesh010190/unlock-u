@@ -153,12 +153,12 @@ body {
 		padding: 0;
 	}
 	.MuiInputBase-root,
-	.MuiInputBase-input{
-		font-family: "DM Sans", sans-serif;
+	.MuiInputBase-input {
+		font-family: 'DM Sans', sans-serif;
 		font-size: $textSize1;
 		color: $color3;
 		line-height: $lineHeightBody;
-		height:auto;
+		height: auto;
 	}
 	.MuiInputBase-input {
 		padding: 0.75em 0;
@@ -167,8 +167,8 @@ body {
 			opacity: 1;
 		}
 	}
-	.MuiInputBase-root{
-		padding:0 1em;
+	.MuiInputBase-root {
+		padding: 0 1em;
 		border: none;
 		border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 	}
@@ -1002,6 +1002,7 @@ body {
 				background-image: url(../images/user-icon1.svg);
 				background-repeat: no-repeat;
 				background-position: right 0.5em center;
+				background-size: 18px;
 			}
 			.rbt-menu {
 				box-shadow: 0px 10px 30px rgba(98, 98, 98, 0.1);
@@ -1409,6 +1410,10 @@ body {
 	}
 	.search-btn {
 		margin-right: 0.75em;
+		.MuiInputBase-root {
+			border-bottom: 0px;
+			padding: 0px;
+		}
 	}
 	.download-pdf-loader{
 		position: absolute;
