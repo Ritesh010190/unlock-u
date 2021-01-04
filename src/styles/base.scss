@@ -411,6 +411,7 @@ body {
 		}
 	}
 	.filter-btn {
+		padding: 0.375em;
 		min-width: auto;
 		width: 32px;
 		height: 32px;
@@ -798,7 +799,7 @@ body {
 			&.expand-btn {
 				min-width: 90px;
 				svg {
-					width: 10px;
+					width: 12px;
 					height: 10px;
 				}
 			}

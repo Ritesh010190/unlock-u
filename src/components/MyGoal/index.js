@@ -694,10 +694,11 @@ export default function MyGoal(props) {
 						<div className='okr-listing-head'>
 							<List component='ul'>
 								<ListItem className='okr-col1'>
-									<Typography>{t('objectivesLabel')}</Typography>
+									<Typography variant='body2'>{t('objectivesLabel')}</Typography>
 								</ListItem>
 								<ListItem className='okr-col2'>
 									<Typography
+										variant='body2'
 										className={
 											sortingColumn === 'noOfContributor'
 												? `sorting-txt sortTitle ${sortOrder}`
@@ -711,6 +712,7 @@ export default function MyGoal(props) {
 								</ListItem>
 								<ListItem className='okr-col3'>
 									<Typography
+										variant='body2'
 										className={
 											sortingColumn === 'dueDate' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
 										}
@@ -722,6 +724,7 @@ export default function MyGoal(props) {
 								</ListItem>
 								<ListItem className='okr-col4'>
 									<Typography
+										variant='body2'
 										className={
 											sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
 										}
@@ -773,10 +776,11 @@ export default function MyGoal(props) {
 								<div className='okr-listing-head'>
 									<List component='ul'>
 										<ListItem className='okr-col1'>
-											<Typography>{t('objectivesLabel')}</Typography>
+											<Typography variant='body2'>{t('objectivesLabel')}</Typography>
 										</ListItem>
 										<ListItem className='okr-col2'>
 											<Typography
+												variant='body2'
 												className={
 													sortingColumn === 'noOfContributor'
 														? `sorting-txt sortTitle ${sortOrder}`
@@ -790,6 +794,7 @@ export default function MyGoal(props) {
 										</ListItem>
 										<ListItem className='okr-col3'>
 											<Typography
+												variant='body2'
 												className={
 													sortingColumn === 'dueDate'
 														? `sorting-txt sortTitle ${sortOrder}`
@@ -803,6 +808,7 @@ export default function MyGoal(props) {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<Typography
+												variant='body2'
 												className={
 													sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
 												}

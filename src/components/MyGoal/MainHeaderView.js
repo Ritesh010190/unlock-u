@@ -34,11 +34,11 @@ export default function MainHeaderView(props) {
 				<div className='global-head-link'>
 					<Link className='expand-btn' onClick={props.expandAllObjective}>
 						{props.expandAll ? (
-							<Typography>
+							<Typography variant='h5'>
 								<RightArrowIcon /> {t('expendAllLabel')}
 							</Typography>
 						) : (
-							<Typography>
+							<Typography variant='h5'>
 								<DownArrowIcon /> {t('collapseAllLabel')}
 							</Typography>
 						)}

@@ -439,7 +439,6 @@
 	}
 	.MuiTypography-body2 {
 		padding: 1.5em 1.5em 0.5em;
-		color: $color2;
 	}
 	ul {
 		padding: 0;
@@ -525,9 +524,13 @@
 			&.clear-all {
 				padding: 0 1em;
 				a {
+					font-size: $textSize3;
 					color: $color1;
 					text-decoration: none;
 				}
+			}
+			.MuiTypography-body1{
+				font-size: $textSize3;
 			}
 		}
 	}

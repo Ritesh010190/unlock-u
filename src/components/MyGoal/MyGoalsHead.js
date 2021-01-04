@@ -215,7 +215,7 @@ export default function MyGoalHead(props) {
 							<Typography variant='h2' className=''>
 								Hi, {userDetail.firstName}
 							</Typography>
-							<Typography variant='subtitle1'>
+							<Typography>
 								{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
 								{/**t('haveaNiceDay') <br /> t('timeToAchieve')**/}
 							</Typography>
