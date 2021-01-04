@@ -168,7 +168,7 @@ export default function Dashboard(props) {
 			</div>
 			<div className='dashboard-my-goals'>
 				<div className='my-goal-title'>
-					<Typography variant='h4' className='home-title'>
+					<Typography variant='h3' className='home-title'>
 						{t('myGoals')}
 					</Typography>
 					{isModulePermission(1, 'MyGoal', 'View MyGoal') && (

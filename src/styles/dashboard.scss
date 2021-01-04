@@ -12,7 +12,7 @@ $csspieheight: 50px;
 
 .my-progress {
 	.home-title {
-		padding-bottom: 1.5em;
+		padding-bottom: 1em;
 	}
 }
 
@@ -22,8 +22,8 @@ $csspieheight: 50px;
 	padding-bottom: 2em;
 
 	.donut-chart-dashboard {
-		max-width: 14.125em;
-		min-width: 14.125em;
+		max-width: 12.5em;
+		min-width: 12.5em;
 	}
 
 	.okr-progress-filter {
@@ -233,7 +233,6 @@ $csspieheight: 50px;
 	.my-goal-title {
 		@include flex;
 		align-items: center;
-		padding-bottom: 1em;
 		.home-title {
 			margin-right: 0.5em;
 		}
