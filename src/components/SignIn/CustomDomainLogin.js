@@ -95,7 +95,10 @@ function CustomDomainLogin() {
 						</div>
 
 						<div className='footer-content'>
-							&copy; 2020 Infopro Learning, Inc. All rights reserved. | <Link>Privacy Policy</Link>
+							&copy; 2020 Infopro Learning, Inc. All rights reserved. |
+							<Link target='_blank' to='/privacy-policy'>
+								Privacy Policy
+							</Link>
 						</div>
 					</div>
 				</div>
