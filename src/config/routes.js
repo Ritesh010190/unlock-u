@@ -17,7 +17,16 @@ import {
 	removeLocalStorageItem,
 	clearLocalStorage,
 } from '../services/StorageService';
-import { ORGANIZATIONS, HOME, USER_ROUTES, ADMIN_ROUTES, INSIGHT, USER_VIEW } from './app-url';
+import {
+	ORGANIZATIONS,
+	HOME,
+	USER_ROUTES,
+	ADMIN_ROUTES,
+	INSIGHT,
+	USER_VIEW,
+	PRIVACY_POLICY,
+	TERMS_OF_USE,
+} from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
 import Reports from '../containers/Reports';
@@ -27,6 +36,8 @@ import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
 import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
+import PrivacyPolicy from '../components/PrivacyPolicy';
+import TermsOfUse from '../components/TermsOfUse';
 // import Organizations from '../components/Admin/Organizations';
 
 export default function AppRoutes(props) {
@@ -228,6 +239,8 @@ export default function AppRoutes(props) {
 	const ForgotPasswordComponent = () => <ForgotPassword {...props} />;
 	const ResetPasswordComponent = () => <ResetPassword {...props} />;
 	const CustomDomainComponent = () => <CustomLogin {...props} />;
+	const PrivacyPolicyComponent = () => <PrivacyPolicy {...props} />;
+	const TermsOfUseComponent = () => <TermsOfUse {...props} />;
 
 	return (
 		<Switch>
@@ -237,6 +250,8 @@ export default function AppRoutes(props) {
 			<Route path='/reset-password' exact component={ResetPasswordComponent} />
 			<Route path='/custom-login' exact component={CustomDomainComponent} />
 			<Route path='/unauthorized' exact />
+			<Route path={PRIVACY_POLICY} exact component={PrivacyPolicyComponent} />
+			<Route path={TERMS_OF_USE} exact component={TermsOfUseComponent} />
 
 			<RenderRoute>
 				<Route path='/' exact component={Dashboard} />
