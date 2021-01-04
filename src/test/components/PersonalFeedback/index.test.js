@@ -3,8 +3,6 @@ import { mount } from 'enzyme';
 import { SnackbarProvider } from 'notistack';
 import PersonalFeedbackMenu from '../../../components/PersonalFeedback';
 import { Button, MenuList, MenuItem, ListItemText, DialogActions } from '@material-ui/core';
-// import moxios from 'moxios';
-// import axios from 'axios';
 
 document.createRange = () => ({
 	setStart: () => {},
