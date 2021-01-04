@@ -109,7 +109,10 @@ export default function ForgotPassword(props) {
 							</div>
 
 							<div className='footer-content'>
-								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
+								&copy; {currentYear} {t('infoproRights')}
+								<Link target='_blank' to='/privacy-policy'>
+									{t('privacyPolicy')}
+								</Link>
 							</div>
 						</div>
 					</div>

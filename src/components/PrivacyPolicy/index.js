@@ -24,9 +24,9 @@ export default function PrivacyPolicy() {
 						Infopro Learning, Inc., (“Infopro”, “we”, “our” or “us”) doing business as Unlock, is committed to
 						protecting your privacy. This Privacy Policy governs the manner in which we collect, use, maintain and
 						disclose information collected from users (each, a “User”) of the website{' '}
-						<Link target='_blank' to='http://unlockokr.com/'>
+						<a target='_blank' rel='noreferrer' href='https://unlockokr.com/'>
 							www.unlockokr.com
-						</Link>{' '}
+						</a>{' '}
 						(the “Site”) and all products and services, including the UnlockOKR SaaS platform (the “Services”).
 					</Typography>
 					<Typography variant='h4'>Personal identification information</Typography>
