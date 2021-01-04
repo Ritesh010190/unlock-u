@@ -90,7 +90,7 @@ export default function PrivacyPolicy() {
 						receive it. Although We make every effort to ensure the security of User information, it's important to note
 						that no electronic or email transmission or digital storage mechanism is ever fully secure or error free. If
 						you have any questions about security on our website or application, you can contact us at
-						<Link to='mailto:support@unlockokr.com'> support@unlockokr.com</Link>.
+						<a href='mailto:support@unlockokr.com'> support@unlockokr.com</a>.
 					</Typography>
 					<Typography>
 						To learn more about current practices and policies regarding security, confidentiality, backups and client
