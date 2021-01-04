@@ -234,10 +234,14 @@ export default function Login(props) {
 							</Button>
 						</form>
 						<div className='footer-content'>
-							<Typography variant='body2'>
-								&copy; {currentYear} {t('infoproRights')} |{' '}
-								<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> {t('privacyPolicy')}</Link>
-							</Typography>
+							&copy; {currentYear} {t('infoproRights')}
+							{/* <Link target='_blank' onClick={(e) => updateCurrentRoute(e, PRIVACY_POLICY)}>
+								{' '}
+								{t('privacyPolicy')}
+							</Link> */}
+							<Link target='_blank' to='/privacy-policy'>
+								{t('privacyPolicy')}
+							</Link>
 						</div>
 					</div>
 				</div>

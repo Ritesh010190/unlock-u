@@ -449,5 +449,8 @@
 	"pfRequestedOn":"Requested on",
 	"resendRequestNotification": "Resend request notification",
 	"requestOneOnOneForAccept": "Accept",
-	"requestOneOnOneForReject": "Reject"
+	"requestOneOnOneForReject": "Reject",
+	"version":"Version:",
+	"license":"License:",
+	"belongsTo":"Belongs to:"
 }
