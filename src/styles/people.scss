@@ -24,6 +24,13 @@
 			}
 		}
 	}
+	.custom-node-card {
+		.MuiCardHeader-root {
+			.MuiCardHeader-action {
+				margin-top: -0.8em;
+			}
+		}
+	}
 }
 
 .orgchart ul li .oc-node:hover {
