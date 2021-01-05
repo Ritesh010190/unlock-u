@@ -184,7 +184,7 @@ const MyNode = ({
 									</Fragment>
 								)}
 								<div className='cycle-info'>
-									<Typography>{getMonthDate(nodeData.dueDate)}</Typography>
+									<Typography className='cycle-date'>{getMonthDate(nodeData.dueDate)}</Typography>
 									<Typography className='cycle-text'>
 										{nodeData.dueCycle ? `Cycle: ${nodeData.dueCycle}` : ''}
 									</Typography>
@@ -235,8 +235,8 @@ const MyNode = ({
 										className={nodeData.showKr ? 'btn3 btn-collapsed' : 'btn3'}
 										onClick={(e) => handleKeyResultChange(e, nodeData)}
 									>
-										{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} ${t('keyResults')}`}
 										<RightArrowIcon />
+										{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} ${t('keyResults')}`}
 									</Button>
 								</div>
 							</CardActions>

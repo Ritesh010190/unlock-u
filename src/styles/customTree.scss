@@ -282,4 +282,14 @@
 }
 .node-bottom-arrow {
 	cursor: pointer;
+	svg {
+		path {
+			fill: #626262;
+		}
+		g {
+			path {
+				fill: #ffffff;
+			}
+		}
+	}
 }
