@@ -47,6 +47,8 @@
 			}
 			.sorting-txt {
 				cursor: pointer;
+				@include flex;
+				align-items: center;
 			}
 		}
 	}
