@@ -362,7 +362,12 @@ export const ReplyPersonalFeedback = (props) => {
 						) : (
 							<ListItem className='okr-form-action-wrap'>
 								<Box className='okr-form-action'>
-									<Button className='submitBtn btn1' type='submit' color='primary' onClick={handleReplyToFeedback}>
+									<Button
+										className='submitBtn btn1 test-reply-comp'
+										type='submit'
+										color='primary'
+										onClick={handleReplyToFeedback}
+									>
 										{t('reply')}
 									</Button>
 									<Button className='request-btn btn4' color='primary' onClick={handleRequestOneOnOne}>
