@@ -279,9 +279,9 @@ body {
 	}
 	.btn3 {
 		@include btn;
-		height: 1.75em;
-		line-height: 1.75em;
-		padding: 0 0.75em 0 1em;
+		height: 1.667em;
+		line-height: 1.667em;
+		padding: 0 1em 0 0.75em;
 		color: $backgroundColor1;
 		background: $color1;
 		font-size: $textSize2;
@@ -290,8 +290,8 @@ body {
 		border-radius: 0.5em;
 		@include transition;
 		&:hover {
-			background: $color1Light1;
-			box-shadow: none;
+			background: $color1;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
 		}
 	}
 	.btn4 {
@@ -889,7 +889,7 @@ body {
 					transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 					width: 10px;
 					path {
-						fill: $color1;
+						fill: $backgroundColor1;
 					}
 				}
 				&.btn-collapsed {
