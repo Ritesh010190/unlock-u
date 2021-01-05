@@ -49,7 +49,7 @@ export default function PeopleView({ nodeData, handleToggle }) {
 									<KebabIcon />
 								</IconButton>
 							}
-							title={<Typography>{getFullName(item)}</Typography>}
+							title={<Typography variant='h4'>{getFullName(item)}</Typography>}
 							subheader={
 								<Fragment>
 									<Typography variant='body2'>{item.designation}</Typography>

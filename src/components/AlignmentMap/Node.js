@@ -120,127 +120,129 @@ const MyNode = ({
 									)}
 								</Box>
 							</div>
-							<div className='alignment-details'>
-								{nodeData && (
-									<Fragment>
-										{type === 'okr' ? (
-											<div className='contributors'>
-												<Contributors
-													key={'contributor_okr'}
-													type='list'
-													contributors={nodeData.contributors}
-													okr={nodeData}
-													hideList={true}
-												/>
-											</div>
-										) : (
-											nodeData.contributors &&
-											nodeData.contributors.length > 0 && (
+							<div>
+								<div className='alignment-details'>
+									{nodeData && (
+										<Fragment>
+											{type === 'okr' ? (
 												<div className='contributors'>
 													<Contributors
-														key={'contributor_kr'}
-														type='key'
+														key={'contributor_okr'}
+														type='list'
 														contributors={nodeData.contributors}
-														okr={okr}
+														okr={nodeData}
 														hideList={true}
 													/>
 												</div>
-											)
-										)}
-
-										{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
-											alignResult &&
-											!alignResult.isLocked &&
-											!nodeData.isPrivate &&
-											!currentUserObjective &&
-											(type === 'okr' ? (
-												<Fragment>
-													<Icon
-														key={'add_btn2_contributor'}
-														size='small'
-														className='add-btn2 node-bottom-arrow'
-														onClick={(e) =>
-															openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)
-														}
-													>
-														<AddIconSvg />
-													</Icon>
-												</Fragment>
 											) : (
-												Boolean(!okr.isPrivate) &&
+												nodeData.contributors &&
+												nodeData.contributors.length > 0 && (
+													<div className='contributors'>
+														<Contributors
+															key={'contributor_kr'}
+															type='key'
+															contributors={nodeData.contributors}
+															okr={okr}
+															hideList={true}
+														/>
+													</div>
+												)
+											)}
+
+											{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 												alignResult &&
-												!alignResult.isLocked && (
+												!alignResult.isLocked &&
+												!nodeData.isPrivate &&
+												!currentUserObjective &&
+												(type === 'okr' ? (
 													<Fragment>
 														<Icon
+															key={'add_btn2_contributor'}
 															size='small'
 															className='add-btn2 node-bottom-arrow'
-															onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
+															onClick={(e) =>
+																openAddKeyResult(e, true, nodeData, 'assignOkr', 'okr', nodeData.goalObjectiveId)
+															}
 														>
 															<AddIconSvg />
 														</Icon>
 													</Fragment>
-												)
-											))}
-									</Fragment>
-								)}
-								<div className='cycle-info'>
-									<Typography>{getMonthDate(nodeData.dueDate)}</Typography>
-									<Typography className='cycle-text'>
-										{nodeData.dueCycle ? `Cycle: ${nodeData.dueCycle}` : ''}
-									</Typography>
+												) : (
+													Boolean(!okr.isPrivate) &&
+													alignResult &&
+													!alignResult.isLocked && (
+														<Fragment>
+															<Icon
+																size='small'
+																className='add-btn2 node-bottom-arrow'
+																onClick={(e) => openAddKeyResult(e, true, okr, 'assignKr', 'kr', nodeData.goalKeyId)}
+															>
+																<AddIconSvg />
+															</Icon>
+														</Fragment>
+													)
+												))}
+										</Fragment>
+									)}
+									<div className='cycle-info'>
+										<Typography className='cycle-date'>{getMonthDate(nodeData.dueDate)}</Typography>
+										<Typography className='cycle-text'>
+											{nodeData.dueCycle ? `Cycle: ${nodeData.dueCycle}` : ''}
+										</Typography>
+									</div>
 								</div>
-							</div>
 
-							<div className='okr-progress'>
-								{type === 'okr' ? (
-									<OkrProgress
-										key={'pr_okr'}
-										type={type}
-										id={nodeData.goalObjectiveId}
-										okr={nodeData}
-										value={nodeData.score}
-										dueDate={nodeData.dueDate}
-										updateObjectiveSlider={updateObjectiveSlider}
-										listOkrStatusResult={props.listOkrStatusResult}
-										currentUser={currentUserObjective}
-										isAlignment={true}
-										{...props}
-									/>
-								) : (
-									type === 'kr' && (
+								<div className='okr-progress'>
+									{type === 'okr' ? (
 										<OkrProgress
-											key={'pr_kr'}
-											type={'okr'}
-											id={nodeData.goalKeyId}
-											goalKeyId={nodeData.goalKeyId}
-											okr={okr}
+											key={'pr_okr'}
+											type={type}
+											id={nodeData.goalObjectiveId}
+											okr={nodeData}
 											value={nodeData.score}
 											dueDate={nodeData.dueDate}
 											updateObjectiveSlider={updateObjectiveSlider}
 											listOkrStatusResult={props.listOkrStatusResult}
 											currentUser={currentUserObjective}
-											isScoreLocked={alignResult && alignResult.isScoreLocked}
 											isAlignment={true}
 											{...props}
 										/>
-									)
+									) : (
+										type === 'kr' && (
+											<OkrProgress
+												key={'pr_kr'}
+												type={'okr'}
+												id={nodeData.goalKeyId}
+												goalKeyId={nodeData.goalKeyId}
+												okr={okr}
+												value={nodeData.score}
+												dueDate={nodeData.dueDate}
+												updateObjectiveSlider={updateObjectiveSlider}
+												listOkrStatusResult={props.listOkrStatusResult}
+												currentUser={currentUserObjective}
+												isScoreLocked={alignResult && alignResult.isScoreLocked}
+												isAlignment={true}
+												{...props}
+											/>
+										)
+									)}
+								</div>
+								{type !== 'kr' && (
+									<CardActions className='rightarrow'>
+										<div className={'card_main' + nodeData.goalObjectiveId}>
+											<Button
+												variant='contained'
+												className={nodeData.showKr ? 'btn3 btn-collapsed' : 'btn3'}
+												onClick={(e) => handleKeyResultChange(e, nodeData)}
+											>
+												<RightArrowIcon />
+												{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} ${t('keyResults')}`}
+											</Button>
+										</div>
+									</CardActions>
 								)}
 							</div>
 						</CardContent>
-						{type !== 'kr' && (
-							<CardActions className='rightarrow'>
-								<div className={'card_main' + nodeData.goalObjectiveId}>
-									<Button
-										variant='contained'
-										className={nodeData.showKr ? 'btn3 btn-collapsed' : 'btn3'}
-										onClick={(e) => handleKeyResultChange(e, nodeData)}
-									>
-										{`${nodeData.myGoalsDetails && nodeData.myGoalsDetails.length} ${t('keyResults')}`}
-										<RightArrowIcon />
-									</Button>
-								</div>
-							</CardActions>
-						)}
 					</Card>
 				</div>
 			) : (
