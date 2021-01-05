@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import ChartHeader from './ChartHeader';
@@ -155,7 +155,9 @@ const OKRChart = (props) => {
 						contributorDetail={contributorDetail}
 					/>
 					<div class='help-text'>
-						<p>Please drag cursor and select the area to zoom in on a specific section of the chart</p>
+						<Typography variant='body2'>
+							Please drag cursor and select the area to zoom in on a specific section of the chart
+						</Typography>
 					</div>
 					<div className='okr-label-bg'></div>
 				</Box>
