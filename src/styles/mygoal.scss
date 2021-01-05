@@ -95,15 +95,7 @@
 				}
 				.okr-keys {
 					margin-top: 0.25em;
-					.btn3 {
-						svg {
-							margin-left: 0.5em;
-							transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-							width: 10px;
-							path {
-								fill: $color1;
-							}
-						}
+					.btn3 {						
 						&.btn-collapsed {
 							svg {
 								transform: rotate(90deg);
@@ -161,7 +153,7 @@
 					left: 5em;
 					height: 100%;
 					width: 0.1em;
-					background: $color1Light3;
+					background: $color1;
 					border-radius: 0.25em;
 				}
 				ul {
@@ -174,12 +166,12 @@
 							&::before {
 								content: '';
 								position: absolute;
-								left: 4.675em;
+								left: 4.75em;
 								top: 0.65em;
-								width: 0.75em;
-								height: 0.75em;
+								width: 0.625em;
+								height: 0.625em;
 								@include border-radius(1em);
-								background: $color1Light3;
+								background: $color1;
 							}
 						}
 					}
@@ -726,10 +718,11 @@
 
 .rightarrow {
 	svg {
-		width: 11px;
-		height: 11px;
+		margin-right:0.25em;
+		width: 10px;
+		height: 10px;
 		path {
-			fill: $color1;
+			fill: $backgroundColor1;
 		}
 	}
 }
