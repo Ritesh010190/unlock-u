@@ -17,7 +17,7 @@ export default function GoalList(props) {
 				</Typography>
 				<Box style={okr.expand ? {} : Styles.twoLine}>
 					<Tooltip title={okr.objectiveDescription} arrow>
-						<Typography>{okr.objectiveName}</Typography>
+						<Typography variant='h4'>{okr.objectiveName}</Typography>
 					</Tooltip>
 				</Box>
 			</div>
