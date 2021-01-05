@@ -767,8 +767,9 @@ body {
 				.MuiTypography-body1 {
 					@include flex;
 					align-items: center;
-					color: $color2;
-					font-weight: 500;
+					color: $color9;
+					font-weight: 400;
+					font-size: 14px;
 					span {
 						width: 1.75em;
 						height: 1.75em;
@@ -1416,12 +1417,12 @@ body {
 			padding: 0px;
 		}
 	}
-	.download-pdf-loader{
+	.download-pdf-loader {
 		position: absolute;
-		left:-3px;
+		left: -3px;
 		top: -3px;
-		z-index:1;
-		.MuiCircularProgress-svg{
+		z-index: 1;
+		.MuiCircularProgress-svg {
 			color: #cb00ff;
 		}
 	}

@@ -63,8 +63,8 @@
 	.align-chart-container {
 		.oc-node {
 			.alignment-node-card {
-				width: 21em;
-				height: 16.5em;
+				width: 17.5em;
+				height: 14em;
 				padding: 1em 1.25em;
 				overflow: inherit;
 				position: relative;
@@ -88,6 +88,9 @@
 
 					.alignment-okr-obj {
 						min-height: 4em;
+						p.MuiTypography-body1 {
+							font-weight: 500;
+						}
 					}
 
 					.MuiTypography-body2 {
