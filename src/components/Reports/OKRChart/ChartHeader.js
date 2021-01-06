@@ -16,7 +16,7 @@ const ChartHeader = ({ showDetails, setShowDetails, objectiveDetails, selectedBu
 		<div class='okr-report-header-wrap'>
 			<Box className='okr-report-header-bg'></Box>
 			<Box className='okr-report-header'>
-				<Typography>{selectedButton === 0 ? t('objectives') : t('KeyResults')}</Typography>
+				<Typography variant='h4'>{selectedButton === 0 ? t('objectives') : t('KeyResults')}</Typography>
 				<ButtonGroup size='large' color='primary' aria-label='button group' className='okr-filter-group'>
 					<Button className={selectedButton === 0 ? 'contained-button' : ''} onClick={() => getReportDetail('okr')}>
 						{t('objectives')}
