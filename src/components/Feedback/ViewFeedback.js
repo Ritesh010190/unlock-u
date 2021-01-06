@@ -169,7 +169,7 @@ export default function ViewFeedback(props) {
 	return (
 		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
-				<Typography variant='h4'>{t('receivedReadFeedback')}</Typography>
+				<Typography variant='h3'>{t('receivedReadFeedback')}</Typography>
 			</div>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}

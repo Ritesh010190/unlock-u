@@ -93,7 +93,7 @@ export const ChangeOrganization = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('Change Organization')}</Typography>
+						<Typography variant='h3'>{t('Change Organization')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 

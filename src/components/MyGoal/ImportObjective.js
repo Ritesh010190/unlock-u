@@ -207,7 +207,7 @@ export const ImportObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('importGoalLabel')}</Typography>
+						<Typography variant='h3'>{t('importGoalLabel')}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}

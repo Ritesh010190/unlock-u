@@ -151,7 +151,7 @@
 					top: 0;
 					left: 4.8em;
 					height: 100%;
-					width: 0.1em;
+					width: 2px;
 					background: $color1;
 					border-radius: 0.25em;
 				}
@@ -220,6 +220,8 @@
 	.MuiSlider-root {
 		padding: 0;
 		height: 6px;
+		display:block;
+		margin: 0.25em 0;
 		.MuiSlider-rail {
 			height: 6px;
 			opacity: 1;
@@ -292,12 +294,12 @@
 		color: $color3 !important;
 	}
 	.drawer-okr-links {
+		border:1px solid $color9;
+		@include border-radius(6px);
 		.MuiSelect-select {
-			font-size: 0.875em;
-			border: 1px solid $color2;
-			padding: 0.65em 2.5em 0.65em 1.5em;
-			border-radius: 2em;
+			padding: 0.5em 1.5em 0.5em 0;
 			width: auto;
+			font-size: 0.875em;
 			&:focus {
 				background-color: transparent;
 			}

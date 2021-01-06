@@ -163,7 +163,7 @@ export const AlignObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('contributeToColleague')}</Typography>
+						<Typography variant='h3'>{t('contributeToColleague')}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}

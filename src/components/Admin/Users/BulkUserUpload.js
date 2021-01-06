@@ -147,7 +147,7 @@ export const BulkUserUpload = (props) => {
 
 			<div className='okr-drawer-area'>
 				<div className='drawer-head bulk-content'>
-					<Typography variant='h4'>Bulk Upload</Typography>
+					<Typography variant='h3'>Bulk Upload</Typography>
 					<Link className='add-user-btn' onClick={(e) => openDrawer(e, 'createUser')}>
 						<AddIconFilled />
 						{'Add a User'}

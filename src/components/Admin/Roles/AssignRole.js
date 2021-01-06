@@ -143,7 +143,7 @@ export const AssignRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('assignRoleLabel')}</Typography>
+						<Typography variant='h3'>{t('assignRoleLabel')}</Typography>
 					</div>
 
 					{loader && <LinearLoader data={props.assignRolesStatus === 'success'} />}
