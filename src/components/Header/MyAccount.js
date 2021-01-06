@@ -28,7 +28,7 @@ export default function MyAccount(props) {
 	const { t } = useTranslation();
 	const [open, setOpen] = useState(false);
 	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
-	const [showViewFeedback, setShowViewFeedback] = useState(false);
+	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
 
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
@@ -41,9 +41,9 @@ export default function MyAccount(props) {
 		setOpen(false);
 	};
 
-	const openViewPersonalFeedback = () => {
+	const openPersonalFeedback = () => {
 		setFeedbackRedirection(true);
-		setShowViewFeedback(true);
+		setShowPersonalFeedback('view');
 	};
 
 	const logoutUser = () => {
@@ -58,7 +58,7 @@ export default function MyAccount(props) {
 
 	const resetPFData = () => {
 		setFeedbackRedirection(false);
-		setShowViewFeedback(false);
+		setShowPersonalFeedback('');
 	};
 
 	return (
@@ -113,7 +113,7 @@ export default function MyAccount(props) {
 											</MenuItem>
 										))}
 									{getLocalStorageItem('LoginAs') === 'user' && (
-										<MenuItem className='logout-btn pfeedback-btn' onClick={openViewPersonalFeedback}>
+										<MenuItem className='logout-btn pfeedback-btn' onClick={openPersonalFeedback}>
 											<PersonalFeedbackIcon />
 											<Typography>{t('myPF')}</Typography>
 										</MenuItem>
@@ -128,12 +128,12 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
-			{feedbackRedirection && showViewFeedback && (
+			{feedbackRedirection && Boolean(showPersonalFeedback) && (
 				<PersonalFeedbackMenu
 					{...props}
 					loggedInUser={true}
 					feedbackRedirection={feedbackRedirection}
-					showViewFeedback={showViewFeedback}
+					showPersonalFeedback={showPersonalFeedback}
 					userDetail={userDetail}
 					resetPFData={resetPFData}
 				/>

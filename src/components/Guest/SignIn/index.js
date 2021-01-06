@@ -245,7 +245,13 @@ export default function Login(props) {
 						</form>
 						<div className='footer-content'>
 							&copy; {currentYear} {t('infoproRights')}
-							<Link onClick={(e) => updateCurrentRoute(e, '/privacy-policy')}> {t('privacyPolicy')}</Link>
+							{/* <Link target='_blank' onClick={(e) => updateCurrentRoute(e, PRIVACY_POLICY)}>
+								{' '}
+								{t('privacyPolicy')}
+							</Link> */}
+							<Link target='_blank' to='/privacy-policy'>
+								{t('privacyPolicy')}
+							</Link>
 						</div>
 					</div>
 				</div>

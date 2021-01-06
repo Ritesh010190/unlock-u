@@ -25,10 +25,10 @@ import PersonalFeedbackDrawer from './PersonalFeedbackDrawer';
 import AlertDialog from '../Common/Dialog';
 
 const PersonalFeedbackMenu = (props) => {
-	const { loggedInUser, feedbackRedirection, showViewFeedback, resetPFData } = props;
+	const { loggedInUser, feedbackRedirection, showPersonalFeedback, resetPFData, setFeedbackData } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
-	const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
+	// const transitionFrom = loggedInUser ? 'bottom-end' : 'bottom-start';
 	const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser')) : null;
 	const [anchorEl, setAnchorEl] = useState(null);
 	const [modalOpen, setModalOpen] = useState(false);
@@ -41,11 +41,13 @@ const PersonalFeedbackMenu = (props) => {
 	});
 
 	useEffect(() => {
-		if (showViewFeedback) {
+		if (showPersonalFeedback === 'view') {
 			openDrawer('', 'viewPersonalFeedback');
+		} else if (showPersonalFeedback === 'give' || showPersonalFeedback === 'viewListing') {
+			openDrawer('', 'givePersonalFeedback');
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [showViewFeedback]);
+	}, [showPersonalFeedback]);
 
 	const handlePopoverOpen = (event) => {
 		setAnchorEl(event.currentTarget);
@@ -144,7 +146,7 @@ const PersonalFeedbackMenu = (props) => {
 	};
 
 	const resetPersonalFeedbackData = () => {
-		if (showViewFeedback) {
+		if (Boolean(showPersonalFeedback)) {
 			try {
 				resetPFData();
 			} catch (err) {}
@@ -166,7 +168,7 @@ const PersonalFeedbackMenu = (props) => {
 							vertical: 'bottom',
 							horizontal: 'right',
 						}}
-						placement={transitionFrom}
+						placement='bottom-end'
 					>
 						{({ TransitionProps }) => (
 							<Grow {...TransitionProps}>
@@ -214,7 +216,9 @@ const PersonalFeedbackMenu = (props) => {
 					openDrawer={openDrawer}
 					setDrawer={setDrawer}
 					open={drawer.viewPersonalFeedback}
-					showViewFeedback={showViewFeedback}
+					feedbackData={props.feedbackData}
+					showPersonalFeedback={showPersonalFeedback}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 			{drawer.askPersonalFeedback && (
@@ -226,6 +230,8 @@ const PersonalFeedbackMenu = (props) => {
 					open={drawer.askPersonalFeedback}
 					loggedInUser={loggedInUser}
 					currentUser={currentUser}
+					showPersonalFeedback={showPersonalFeedback}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 			{drawer.givePersonalFeedback && (
@@ -236,6 +242,9 @@ const PersonalFeedbackMenu = (props) => {
 					setDrawer={setDrawer}
 					open={drawer.givePersonalFeedback}
 					currentUser={currentUser}
+					feedbackData={props.feedbackData}
+					showPersonalFeedback={showPersonalFeedback}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 			{drawer.requestOneOnOne && !Boolean(currentUser) && (
@@ -246,6 +255,8 @@ const PersonalFeedbackMenu = (props) => {
 					setDrawer={setDrawer}
 					open={drawer.requestOneOnOne}
 					currentUser={currentUser}
+					showPersonalFeedback={showPersonalFeedback}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 			{Boolean(currentUser) && currentUser.employeeId && drawer.requestOneOnOne && modalOpen && (

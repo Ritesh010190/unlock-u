@@ -15,6 +15,8 @@ import {
 	PERSONAL_FEEDBACK_REQUEST_AGAIN,
 	PERSONAL_FEEDBACK_CANCEL_REQUEST,
 	PERSONAL_FEEDBACK_VIEW,
+	PERSONAL_FEEDBACK_DETAIL,
+	PERSONAL_FEEDBACK_ACCEPT_REJECT,
 } from '../config/api-url';
 
 export const fetchFeedbackAPI = (data) => getRequest(`${FETCH_FEEDBACK}/${data}`, data);
@@ -36,4 +38,6 @@ export const requestAgainPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_
 export const cancelRequestPersonalFeedbackAPI = (data) =>
 	putRequest(`${PERSONAL_FEEDBACK_CANCEL_REQUEST}?${data}`, data);
 export const viewPersonalFeedbackAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_VIEW}?${data}`, data);
+export const personalFeedbackDetailAPI = (data) => getRequest(`${PERSONAL_FEEDBACK_DETAIL}?${data}`, data);
+export const personalFeedbackAcceptRejectAPI = (data) => putRequest(`${PERSONAL_FEEDBACK_ACCEPT_REJECT}`, data);
 /** Personal Feedback API End Here */

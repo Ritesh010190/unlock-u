@@ -138,6 +138,7 @@ const OkrProgressChart = (props) => {
 		chart: {
 			type: 'scatter',
 			zoomType: 'xy',
+			height: 340,
 		},
 		title: {
 			text: '',

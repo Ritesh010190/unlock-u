@@ -3,7 +3,7 @@ import { StyleSheet } from '@react-pdf/renderer';
 export const styles = StyleSheet.create({
 	page: {
 		backgroundColor: '#eef5ff',
-		paddingBottom: 35,
+		paddingBottom: 48,
 	},
 	page_wrap: {
 		paddingTop: 0,
@@ -164,7 +164,7 @@ export const styles = StyleSheet.create({
 	},
 
 	list_top: {
-		paddingBottom: 20,
+		paddingBottom: 10,
 		display: 'flex',
 		flexDirection: 'row',
 		justifyContent: 'space-between',
@@ -188,25 +188,37 @@ export const styles = StyleSheet.create({
 	},
 	list_bottom: {},
 	list_key_result: {
-		paddingLeft: 20,
+		paddingLeft: 0,
 		paddingRight: 0,
-		borderLeftWidth: 1,
-		borderLeftColor: '#E1F1FE',
-		borderLeftStyle: 'solid',
 		paddingBottom: 0,
+		//display: 'flex',
+		//flexDirection: 'row',
+		////justifyContent: 'space-between',
+		//alignItems: 'flex-start',
+		paddingTop: 0,
+	},
+	krhead: {
 		display: 'flex',
 		flexDirection: 'row',
 		justifyContent: 'space-between',
 		alignItems: 'flex-start',
-		paddingTop: 0,
+		borderLeftWidth: 1,
+		borderLeftColor: '#E1F1FE',
+		borderLeftStyle: 'solid',
+		paddingLeft: 20,
 	},
 	key_result_left: {
 		width: '85%',
 		alignItems: 'flex-start',
+		borderLeftWidth: 1,
+		borderLeftColor: '#E1F1FE',
+		borderLeftStyle: 'solid',
+		paddingLeft: 20,
 	},
 	key_result_right: {
 		width: 30,
 		textAlign: 'right',
+		paddingTop: 5,
 	},
 	key_due_date: {
 		fontSize: 12,
@@ -217,7 +229,7 @@ export const styles = StyleSheet.create({
 		opacity: 0.6,
 	},
 	list_content: {
-		paddingTop: 0,
+		paddingTop: 5,
 		paddingBottom: 0,
 	},
 	obj_title: {
@@ -264,7 +276,7 @@ export const styles = StyleSheet.create({
 		alignItems: 'center',
 		alignSelf: 'center',
 		paddingTop: 10,
-		paddingBottom: 5,
+		paddingBottom: 0,
 		paddingLeft: 2,
 		paddingRight: 2,
 		color: '#D95105',
@@ -391,8 +403,9 @@ export const styles = StyleSheet.create({
 		borderRadius: 50,
 		backgroundColor: '#F1F2F4',
 		marginRight: 13,
-		marginBottom: 12,
+		marginBottom: 5,
 		minHeight: 20,
+		marginTop: 6,
 	},
 	con_image: {
 		width: 30,
@@ -424,7 +437,7 @@ export const styles = StyleSheet.create({
 	},
 	dots: {
 		position: 'absolute',
-		top: 0,
+		top: 5,
 		left: -5,
 		right: 0,
 		width: 10,
@@ -436,7 +449,7 @@ export const styles = StyleSheet.create({
 		backgroundColor: '#FFFFFF',
 
 		borderRadius: 5,
-		paddingTop: 30,
+		paddingTop: 10,
 		paddingBottom: 10,
 		paddingRight: 20,
 		paddingLeft: 20,
@@ -454,7 +467,8 @@ export const styles = StyleSheet.create({
 		flexDirection: 'row',
 		justifyContent: 'flex-start',
 		//marginRight: 5,
-		marginBottom: 20,
+		marginTop: 10,
+		marginBottom: 12,
 		width: 160,
 		flexBasis: 160,
 	},
