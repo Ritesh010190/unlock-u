@@ -83,23 +83,6 @@ export default function Login(props) {
 			setLocalStorageItem('tokenId', JSON.stringify(props.entity.tokenId));
 			setLocalStorageItem('isAbleToDesign', false);
 
-			//==== Gainsight identify ===========//
-				window.aptrinsic('identify',
-				{
-					'id': props.entity.employeeCode,             
-					'email': props.entity.emailId,
-					'signupDate': new Date(),
-					'firstName': props.entity.firstName,
-					'lastName': props.entity.lastName,
-				},
-				{
-					//Account Fields
-					"id":"Compunnel DEV",
-					"name":"Compunnel Technology India Pvt. Ltd.",
-					"Program": ""
-				}); 
-			//===================================//
-
 			let redirectUrl = getLocalStorageItem('redirectUrl');
 			if (Boolean(redirectUrl)) {
 				redirectUrl = JSON.parse(redirectUrl);

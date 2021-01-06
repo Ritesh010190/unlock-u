@@ -68,9 +68,6 @@ export default function UpdateProfile(props) {
 	const submitRequest = async (e, type) => {
 		e.preventDefault();
 		if (checkValidation()) {
-			//==== Track custom Event =======//
-			window.aptrinsic('track', 'Profile Update', formData);
-			//===============================//
 			props.setLoader(true);
 			let resp = await props.updateProfileDetail(formData);
 			if (resp.data.status === 200) {
