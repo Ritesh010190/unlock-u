@@ -213,7 +213,7 @@ export const AddUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('addUserLabel')}</Typography>
+						<Typography variant='h3'>{t('addUserLabel')}</Typography>
 						{props.showBulkUpload && (
 							<Link className='bulk-upload-btn' onClick={(e) => openDrawer(e, 'bulkUpload')}>
 								<UploadIcon />

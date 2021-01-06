@@ -22,36 +22,36 @@ input.MuiInputBase-input::-webkit-input-placeholder,
 textarea.MuiInputBase-input::-webkit-input-placeholder,
 input.rbt-input-main.form-control.rbt-input::-webkit-input-placeholder,
 input::-webkit-input-placeholder {
-	color: $color9;
-	opacity: 1;
+	color: $color3;
+	opacity: 0.5;
 }
 input.MuiInputBase-input::-moz-placeholder,
 textarea.MuiInputBase-input::-moz-placeholder,
 input.rbt-input-main.form-control.rbt-input::-moz-placeholder,
 input::-moz-placeholder {
-	color: $color9;
-	opacity: 1;
+	color: $color3;
+	opacity: 0.5;
 }
 input.MuiInputBase-input:-ms-input-placeholder,
 textarea.MuiInputBase-input:-ms-input-placeholder,
 input.rbt-input-main.form-control.rbt-input:-ms-input-placeholder,
 input:-ms-input-placeholder {
-	color: $color9;
-	opacity: 1;
+	color: $color3;
+	opacity: 0.5;
 }
 input.MuiInputBase-input:-webkit-input-placeholder,
 textarea.MuiInputBase-input:-webkit-input-placeholder,
 input.rbt-input-main.form-control.rbt-input:-webkit-input-placeholder,
 input::-webkit-input-placeholder {
-	color: $color9;
-	opacity: 1;
+	color: $color3;
+	opacity: 0.5;
 }
 input.MuiInputBase-input::placeholder,
 textarea.MuiInputBase-input::placeholder,
 input.rbt-input-main.form-control.rbt-input::placeholder,
 input::placeholder {
-	color: $color9;
-	opacity: 1;
+	color: $color3;
+	opacity: 0.5;
 }
 
 .MuiBadge-badge {
@@ -467,7 +467,7 @@ body {
 	.MuiAvatar-colorDefault {
 		background: $backgroundColor4;
 		color: $color6;
-		font-size: $textSize1;
+		font-size: $textSize3;
 	}
 	.MuiSwitch-colorSecondary {
 		&.Mui-checked {
@@ -886,9 +886,10 @@ body {
 			}
 			.btn3 {
 				svg {
-					margin-left: 0.5em;
+					margin-right: 0.25em;
 					transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 					width: 10px;
+					height:10px;
 					path {
 						fill: $backgroundColor1;
 					}
@@ -906,10 +907,10 @@ body {
 					content: '';
 					position: absolute;
 					top: 0;
-					left: 1em;
+					left: 0.9em;
 					height: 100%;
-					width: 1px;
-					background: $backgroundColor3;
+					width: 2px;
+					background: $color1;
 					border-radius: 0.25em;
 					z-index: 1;
 				}
@@ -922,10 +923,10 @@ body {
 						position: absolute;
 						left: 0.65em;
 						top: 1em;
-						width: 0.75em;
-						height: 0.75em;
+						width: 0.625em;
+						height: 0.625em;
 						@include border-radius(1em);
-						background: $backgroundColor3;
+						background: $color1;
 					}
 					.add-kr-btn {
 						position: absolute;
@@ -991,7 +992,7 @@ body {
 				position: static;
 				font-size: $textSize1;
 				transform: unset;
-				color: $color3;
+				color: $color9;
 				padding-bottom: 0.5em;
 			}
 			.rbt-input-main {
@@ -1046,7 +1047,7 @@ body {
 					text-transform: none;
 					border: 1px solid $color2Light1;
 					min-width: 8em;
-					padding: 0.5em 2em;
+					padding: 0.3125em 2em;
 					&:hover {
 						background: $color1Light1;
 					}

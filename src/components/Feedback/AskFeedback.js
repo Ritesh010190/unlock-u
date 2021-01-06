@@ -234,9 +234,9 @@ export default function AskFeedback(props) {
 			<div className='okr-drawer-area' onClick={handleEvent}>
 				<div className='drawer-head'>
 					{!requestOneOnOne ? (
-						<Typography variant='h4'>{isAskFeedback ? t('requestFeedback') : t('giveFeedback')}</Typography>
+						<Typography variant='h3'>{isAskFeedback ? t('requestFeedback') : t('giveFeedback')}</Typography>
 					) : (
-						<Typography variant='h4'>{t('requestOnetoOne')}</Typography>
+						<Typography variant='h3'>{t('requestOnetoOne')}</Typography>
 					)}
 				</div>
 				{loader && (
@@ -258,8 +258,8 @@ export default function AskFeedback(props) {
 										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 										onClick={(e) => handleChange(e)}
 									>
-										{`${keysDetail ? keysDetail.length : 0} ${t('keyResults')}`}
 										<RightArrowIcon />
+										{`${keysDetail ? keysDetail.length : 0} ${t('keyResults')}`}
 									</Button>
 									<Collapse in={checked}>
 										<List>

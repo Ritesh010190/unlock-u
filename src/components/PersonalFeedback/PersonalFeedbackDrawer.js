@@ -82,7 +82,7 @@ const PersonalFeedbackDrawer = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{type === 'viewPersonalFeedback' && <Typography variant='h4'>{t('viewFeedbackPF')}</Typography>}
+						{type === 'viewPersonalFeedback' && <Typography variant='h3'>{t('viewFeedbackPF')}</Typography>}
 						{type === 'givePersonalFeedback' &&
 							(loggedInUser && !Boolean(props.feedbackData) ? (
 								<Tabs
@@ -97,7 +97,7 @@ const PersonalFeedbackDrawer = (props) => {
 									<Tab key={'giveDetailsPersonalFeedback'} label={t('giveDetailsPF')} />
 								</Tabs>
 							) : (
-								<Typography variant='h4'>{t('givePF')}</Typography>
+								<Typography variant='h3'>{t('givePF')}</Typography>
 							))}
 						{type === 'askPersonalFeedback' &&
 							(loggedInUser ? (
@@ -113,7 +113,7 @@ const PersonalFeedbackDrawer = (props) => {
 									<Tab key={'askDetailsPersonalFeedback'} label={t('askDetailsPF')} />
 								</Tabs>
 							) : (
-								<Typography variant='h4'>{t('askPF')}</Typography>
+								<Typography variant='h3'>{t('askPF')}</Typography>
 							))}
 						{type === 'requestOneOnOne' && <Typography variant='h4'>{t('1to1FeedbackPF')}</Typography>}
 
