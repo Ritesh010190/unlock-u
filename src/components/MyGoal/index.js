@@ -542,6 +542,7 @@ export default function MyGoal(props) {
 	};
 
 	const clearAllFilter = () => {
+		setClearDashboardFilter(false);
 		updateCheckedOption(false);
 		filterGoalList();
 	};
@@ -831,7 +832,9 @@ export default function MyGoal(props) {
 													key={okr.goalObjectiveId}
 													draggableId={`draggable_${okr.goalObjectiveId}`}
 													index={index}
-													isDragDisabled={currentUser ? true : false}
+													isDragDisabled={
+														currentUser || Boolean(isClicked) || Boolean(clearDashboardFilter) ? true : false
+													}
 												>
 													{(provided, snapshot) => (
 														<div
