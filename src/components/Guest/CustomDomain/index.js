@@ -124,6 +124,7 @@ export default function CustomDomain(props) {
 											endAdornment={
 												<InputAdornment position='end'>
 													<IconButton
+														disableRipple='true'
 														aria-label='toggle password visibility'
 														onClick={handleClickShowPassword}
 														onMouseDown={handleMouseDownPassword}
