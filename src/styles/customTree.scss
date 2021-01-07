@@ -55,20 +55,15 @@
 			}
 		}
 		.view-people-map-img {
-			width: 5em;
-			height: 5em;
+			width: 4.375em;
+			height: 4.375em;
 			@include border-radius(100%);
 			margin-right: 0;
-			font-size: 2em;
+			font-size: 1.75em;
 		}
 		.custom-node-card {
 			border: 1px solid rgba(161, 171, 185, 0.3);
 			box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-			svg {
-				path {
-					stroke: none;
-				}
-			}
 		}
 		.org-node-card {
 			background: #ffffff;

@@ -13,7 +13,7 @@ import {
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
-import { LockIconLine } from '../../../config/svg/CommonSvg';
+import { LockIcon } from '../../../config/svg/CommonSvg';
 
 export default function ChangePassword(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -156,7 +156,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'oldPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={
@@ -181,7 +181,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'newPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={
@@ -218,7 +218,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'confirmPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={

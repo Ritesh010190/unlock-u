@@ -44,6 +44,9 @@
 				border-bottom: 1px solid $color2Light1;
 			}
 		}
+		.MuiInputBase-root {
+			border-bottom: 0px;
+		}
 	}
 	.sorting-action {
 		a {
@@ -62,8 +65,8 @@
 		}
 	}
 }
-.feedback-comments-area{
-	.personal-feed-cols{
+.feedback-comments-area {
+	.personal-feed-cols {
 		padding-bottom: 1em;
 	}
 	.personal-feed-col1 {
@@ -111,7 +114,7 @@
 			}
 		}
 	}
-	.requested-expand-mssg{
+	.requested-expand-mssg {
 		padding-left: 3.25em;
 	}
 }
@@ -142,7 +145,7 @@
 			.feedback-message,
 			.feedback-ratings-area {
 				.MuiFormControl-root {
-					padding-bottom: 1em;
+					padding-bottom: 0.875em;
 				}
 			}
 		}
@@ -152,20 +155,20 @@
 	.okr-drawer-content {
 		.feedback-ratings-area {
 			.MuiFormControl-root {
-				padding-bottom: 1em;
+				padding-bottom: 0.875em;
 			}
 		}
 	}
 }
 
 .praise-area {
-	padding: 0.75em 1.5em;
+	padding: 0.65625em 1.5em;
 	@include flex;
 	flex-wrap: wrap;
 	.praise-rating {
 		position: relative;
 		flex: 0 0 50%;
-		padding-bottom: 2.25em;
+		padding-bottom: 1.96875em;
 		.Mui-disabled {
 			opacity: 1;
 		}
@@ -284,7 +287,7 @@
 .feedback-comments-area {
 	&.pf-comments-area {
 		.comments-zoom-out {
-			padding-right: 1.75em;
+			padding-right: 1.53em;
 		}
 		.feedback-message {
 			.MuiTypography-body1:first-child {
