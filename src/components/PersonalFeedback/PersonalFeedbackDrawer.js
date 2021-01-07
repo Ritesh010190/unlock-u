@@ -115,7 +115,7 @@ const PersonalFeedbackDrawer = (props) => {
 							) : (
 								<Typography variant='h3'>{t('askPF')}</Typography>
 							))}
-						{type === 'requestOneOnOne' && <Typography variant='h4'>{t('1to1FeedbackPF')}</Typography>}
+						{type === 'requestOneOnOne' && <Typography variant='h3'>{t('1to1FeedbackPF')}</Typography>}
 
 						{loggedInUser && !Boolean(props.feedbackData) && (
 							<Select value={type} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
