@@ -125,7 +125,7 @@ export default function AppRoutes(props) {
 		} else if (urlType === 'personalfeedback') {
 			const type = Boolean(urlItem[1]) ? parseInt(urlItem[1]) : 0;
 			const id = Boolean(urlItem[2]) ? parseInt(urlItem[2]) : 0;
-			if (type && (type === 1 || type === 2)) {
+			if (type && (type === 1 || type === 2 || type === 4)) {
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
@@ -175,7 +175,6 @@ export default function AppRoutes(props) {
 			) {
 				setRedirectDetails(redirectUrl, empId);
 			} else if (Boolean(redirectUrl) && !Boolean(userDetail)) {
-				console.log('first redirectUrl', redirectUrl, empId);
 				setRedirectDetails(redirectUrl, empId);
 			} else if (
 				Boolean(redirectUrl) &&
