@@ -42,16 +42,6 @@ export const LogoutIcon = () => (
 		/>
 	</svg>
 );
-export const Pencil = () => (
-	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
-			d='M18.3143 0.81434C18.9001 0.228553 19.8499 0.228553 20.4357 0.81434L29.1857 9.56434C29.7714 10.1501 29.7714 11.0999 29.1857 11.6857L11.6857 29.1857C11.4044 29.467 11.0228 29.625 10.625 29.625H1.875C1.04657 29.625 0.375 28.9534 0.375 28.125V19.375C0.375 18.9772 0.533035 18.5956 0.81434 18.3143L18.3143 0.81434ZM3.375 19.9963V26.625H10.0037L26.0037 10.625L19.375 3.99632L3.375 19.9963Z'
-			fill='#626262'
-		/>
-	</svg>
-);
 
 export const SwitchToAdmin = () => (
 	<svg width='20' height='20' viewBox='0 0 33 33' fill='none' xmlns='http://www.w3.org/2000/svg'>

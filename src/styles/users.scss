@@ -29,9 +29,7 @@
 				svg {
 					&:first-child {
 						margin-right: 0.5em;
-						path {
-							stroke: $backgroundColor1;
-						}
+						width: 1em;
 					}
 					&:last-child {
 						width: 11px;
@@ -198,13 +196,6 @@
 			}
 			&.user-col7 {
 				width: 6%;
-			}
-		}
-	}
-	.editIcon-black {
-		svg {
-			path {
-				fill: #626262;
 			}
 		}
 	}
