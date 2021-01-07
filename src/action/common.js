@@ -6,6 +6,7 @@ import {
 	getUsersByIdAPI,
 	getOrganizationObjectiveApi,
 } from '../services/CommonService';
+import { setLocalStorageItem } from '../services/StorageService';
 
 /**
  * renders loader on screen on update of props
@@ -23,6 +24,7 @@ export const showLoader = (showLoaderStatus) => {
  * @param {*} route
  */
 export const updateRoute = (route) => {
+	setLocalStorageItem('currentRoute', route);
 	return {
 		type: actionTypes.UPDATE_ROUTE,
 		payload: route,

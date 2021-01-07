@@ -24,9 +24,9 @@ describe('common actions', () => {
 	});
 
 	it('should update Prev Route', () => {
-		expect(actions.updatePrevRoute('/unloack-me')).toEqual({
+		expect(actions.updatePrevRoute('/unlo/*  */ck-me')).toEqual({
 			type: actionTypes.UPDATE_PREV_ROUTE,
-			payload: '/unloack-me',
+			payload: '/unlock-me',
 		});
 	});
 

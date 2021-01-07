@@ -180,6 +180,9 @@ export default function MyGoalHead(props) {
 
 	let x = ['navbar'];
 	if (scrolled) {
+		if (props.currentRoute !== getLocalStorageItem('currentRoute')) {
+			window.location.href = getLocalStorageItem('currentRoute');
+		}
 		x.push('scrolled');
 	}
 	return (
