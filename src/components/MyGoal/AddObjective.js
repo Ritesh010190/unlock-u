@@ -209,13 +209,14 @@ export const AddObjective = (props) => {
 
 	const submitRequest = (e, type) => {
 		e.preventDefault();
+		setIsFormSubmit(true);
 		let isApiCall = 0;
 		if (showKeyResult && !isKeyResultAdded) {
 			isApiCall = 1;
-			childRef.current.callAddKeyForm();
+			childRef.current.callAddKeyForm(true);
 		}
 		setCheckSaveType(type);
-		setIsFormSubmit(true);
+
 		if (isApiCall === 0 && checkValidation()) {
 			setLoader(true);
 			let data = [{ ...goal }];
@@ -229,13 +230,14 @@ export const AddObjective = (props) => {
 		if (e) {
 			e.preventDefault();
 		}
+		setIsFormSubmit(true);
 		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
 		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false && isDeleteKr === false) {
 			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
-		setIsFormSubmit(true);
+
 		setCheckSaveType(0);
 		if (checkForNewChanges() === false && showKeyResult === false) {
 			isUpdateCheck = true;
@@ -417,7 +419,7 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const addKeyDetail = (detail, type) => {
+	const addKeyDetail = (detail, type, formSubmit) => {
 		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
 		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail }];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
@@ -432,10 +434,12 @@ export const AddObjective = (props) => {
 						}
 					});
 				} else {
-					setTimeout(() => {
-						const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
-						setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
-					}, 3000);
+					if (!Boolean(formSubmit)) {
+						setTimeout(() => {
+							const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
+							setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
+						}, 3000);
+					}
 				}
 			} catch (e) {}
 		}
