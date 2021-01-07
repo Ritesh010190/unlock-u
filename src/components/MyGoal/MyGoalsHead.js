@@ -181,7 +181,6 @@ export default function MyGoalHead(props) {
 
 	let x = ['navbar'];
 	if (scrolled) {
-		console.log(getLocalStorageItem('currentRoute'));
 		if (props.currentRoute !== getLocalStorageItem('currentRoute')) {
 			window.location.href = getLocalStorageItem('currentRoute') ? getLocalStorageItem('currentRoute') : HOME;
 		}
