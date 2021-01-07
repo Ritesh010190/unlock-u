@@ -152,10 +152,12 @@ export default function MyGoal(props) {
 
 				if (getLocalStorageItem('maxGoalObjectiveId')) {
 					setMaxObjectiveId(getLocalStorageItem('maxGoalObjectiveId'));
+					window.scroll(0, 150);
 					setTimeout(() => {
 						if (maxObjectiveId === 0 || maxObjectiveId === getLocalStorageItem('maxGoalObjectiveId')) {
 							removeLocalStorageItem('maxGoalObjectiveId');
 						}
+
 						setMaxObjectiveId(0);
 					}, 5000);
 				}
