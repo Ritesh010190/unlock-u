@@ -95,7 +95,7 @@
 				}
 				.okr-keys {
 					margin-top: 0.25em;
-					.btn3 {						
+					.btn3 {
 						&.btn-collapsed {
 							svg {
 								transform: rotate(90deg);
@@ -220,7 +220,7 @@
 	.MuiSlider-root {
 		padding: 0;
 		height: 6px;
-		display:block;
+		display: block;
 		margin: 0.25em 0;
 		.MuiSlider-rail {
 			height: 6px;
@@ -294,7 +294,7 @@
 		color: $color3 !important;
 	}
 	.drawer-okr-links {
-		border:1px solid $color9;
+		border: 1px solid $color9;
 		@include border-radius(6px);
 		.MuiSelect-select {
 			padding: 0.5em 1.5em 0.5em 0;
@@ -524,7 +524,7 @@
 					text-decoration: none;
 				}
 			}
-			.MuiTypography-body1{
+			.MuiTypography-body1 {
 				font-size: $textSize3;
 			}
 		}
@@ -720,11 +720,12 @@
 .rightarrow {
 	svg {
 		@include transition-rotate;
-		margin-right:0.25em;
+		margin-right: 0.25em;
 		width: 10px;
 		height: 10px;
 		path {
 			fill: $backgroundColor1;
+			stroke: $backgroundColor1;
 		}
 	}
 }

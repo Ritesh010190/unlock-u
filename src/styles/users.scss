@@ -246,6 +246,9 @@
 }
 .user-list-pagination {
 	overflow: inherit !important;
+	.MuiInputBase-root {
+		border-bottom: 0px;
+	}
 	.MuiTypography-body2 {
 		color: $color3;
 		font-size: $textSize3;
