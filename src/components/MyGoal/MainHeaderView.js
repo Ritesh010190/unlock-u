@@ -33,15 +33,10 @@ export default function MainHeaderView(props) {
 				)}
 				<div className='global-head-link'>
 					<Link className='expand-btn' onClick={props.expandAllObjective}>
-						{props.expandAll ? (
-							<Typography variant='h5'>
-								<RightArrowIcon /> {t('expendAllLabel')}
-							</Typography>
-						) : (
-							<Typography variant='h5'>
-								<DownArrowIcon /> {t('collapseAllLabel')}
-							</Typography>
-						)}
+						<Typography variant='h5' className={props.expandAll ? 'expand' : 'collapse'}>
+							<RightArrowIcon />
+							{props.expandAll ? `${t('expendAllLabel')}` : `${t('collapseAllLabel')}`}
+						</Typography>
 					</Link>
 					<OkrFilter
 						{...props}
