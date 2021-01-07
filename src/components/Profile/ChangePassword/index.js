@@ -164,6 +164,7 @@ export default function ChangePassword(props) {
 									<IconButton
 										aria-label='toggle password visibility'
 										onClick={() => setShowOldPassword(!showOldPassword)}
+										disableRipple='true'
 									>
 										{showOldPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
@@ -189,6 +190,7 @@ export default function ChangePassword(props) {
 									<IconButton
 										aria-label='toggle password visibility'
 										onClick={() => setShowNewPassword(!showNewPassword)}
+										disableRipple='true'
 									>
 										{showNewPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
@@ -226,6 +228,7 @@ export default function ChangePassword(props) {
 									<IconButton
 										aria-label='toggle password visibility'
 										onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+										disableRipple='true'
 									>
 										{showConfirmPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>

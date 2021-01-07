@@ -400,6 +400,9 @@ body {
 			align-items: center;
 			justify-content: center;
 			cursor: pointer;
+			svg {
+				width: 15px;
+			}
 		}
 	}
 	.lock-btn {
@@ -815,11 +818,11 @@ body {
 		.filter-btn {
 			margin-left: 0.5em;
 		}
-		.MuiTypography-h5{
-			&.collapse{
-				svg{
+		.MuiTypography-h5 {
+			&.collapse {
+				svg {
 					transform: rotate(90deg);
-				}				
+				}
 			}
 		}
 	}
