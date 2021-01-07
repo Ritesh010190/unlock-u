@@ -68,6 +68,11 @@ $lineHeightSmall: 16px;
 	display: -webkit-flex;
 	display: flex;
 }
+@mixin align-items-center {
+	-webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
 
 @mixin transition {
 	transition: all ease-in-out 0.25s;
@@ -75,3 +80,11 @@ $lineHeightSmall: 16px;
 	-moz-transition: all ease-in-out 0.25s;
 	-o-transition: all ease-in-out 0.25s;
 }
+@mixin transition-rotate{
+	-webkit-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+	-moz-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+	-ms-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+	-o-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+	transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+}
+
