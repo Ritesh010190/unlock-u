@@ -16,20 +16,27 @@
 	@include flex;
 	.list-inner-wrapper {
 		max-width: 19.7em;
-		margin-top: 2.55em;
+		//margin-top: 2.55em;
 		width: 100%;
 		&:last-child {
 			max-width: 100%;
 		}
 
-		h4 {
+		h5 {
 			padding-left: 1.5em;
-			font-size: $textSize2;
-			font-weight: 300;
+			//font-size: $textSize2;
+			//font-weight: 300;
 			text-transform: uppercase;
+			min-height: 60px;
+			display: flex;
+			align-items: flex-end;
 
 			svg {
 				margin-left: 0.5em;
+			}
+			.sortable-label {
+				line-height: 14px;
+				margin-bottom: -3px;
 			}
 		}
 	}
@@ -48,7 +55,7 @@
 				width: 100%;
 				box-shadow: -5px 4px 12px rgba(174, 174, 174, 0.2);
 				border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-				height: 9.02em;
+				height: 7.6875em;
 				position: relative;
 
 				&.role-col1 {
@@ -66,7 +73,7 @@
 				}
 				h3 {
 					font-size: $textSize1;
-					line-height: 1.5;					
+					line-height: 1.5;
 				}
 				button {
 					@include border-radius(5px);
@@ -122,8 +129,8 @@
 					tr {
 						vertical-align: bottom;
 						th {
-							font-size: $textSize2;
-							font-weight: 300;
+							font-size: $textSize3;
+							//font-weight: 300;
 							text-transform: uppercase;
 							max-width: 8em;
 							line-height: 1.2;
@@ -138,7 +145,7 @@
 					background-color: $backgroundColor1;
 					tr {
 						td {
-							height: 9em;
+							height: 7.6875em;
 							padding: 3em 1.5em;
 							border-right: 1px solid rgba(0, 0, 0, 0.1);
 						}
