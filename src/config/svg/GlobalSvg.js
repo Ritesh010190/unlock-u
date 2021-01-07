@@ -335,7 +335,7 @@ export const LeftArrowIcon = () => (
 
 export const RightArrowIcon = () => (
 	<svg width='6' height='10' viewBox='0 0 6 10' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<path d='M5.03491 4.71949L0.508765 0.146444L0.508766 9.29255L5.03491 4.71949Z' fill='#A1ABB9' />
+		<path d='M5.03491 4.71949L0.508765 0.146444L0.508766 9.29255L5.03491 4.71949Z' fill='#292929' />
 	</svg>
 );
 
