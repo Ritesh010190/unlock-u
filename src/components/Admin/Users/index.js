@@ -579,7 +579,7 @@ export default function Users(props) {
 												organizationList.length > 0 &&
 												props.listMasterDataResult.roleMasterDetails &&
 												props.listMasterDataResult.roleMasterDetails.length > 0 && (
-													<Button className='editIcon-black' onClick={(e) => handleMenuClick(e, 'editUser', user)}>
+													<Button onClick={(e) => handleMenuClick(e, 'editUser', user)}>
 														<EditIcon />
 													</Button>
 												)}

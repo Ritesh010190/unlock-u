@@ -31,7 +31,11 @@ const OrganizationChart = (props) => {
 									</div>
 								)
 							}
-							title={<Typography variant='h3'>{nodeData.organisationName}</Typography>}
+							title={
+								<Typography variant='h3' align='center'>
+									{nodeData.organisationName}
+								</Typography>
+							}
 						/>
 					) : (
 						<CardHeader title={<Typography variant='h3'>{nodeData.organisationName}</Typography>} />

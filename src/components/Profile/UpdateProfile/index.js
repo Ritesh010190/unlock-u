@@ -1,17 +1,14 @@
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment, InputLabel } from '@material-ui/core';
-import { DeskPhone } from '../../../config/svg/GlobalSvg';
-import { TwitterIcon } from '../../../config/svg/GlobalSvg';
-import { SkypeIcon } from '../../../config/svg/GlobalSvg';
-import { LinkedInIcon } from '../../../config/svg/GlobalSvg';
-import { Pencil } from '../../../config/svg/ProfileSvg';
+import { DeskPhone, TwitterIcon, SkypeIcon, LinkedInIcon } from '../../../config/svg/GlobalSvg';
 import Camera from '../../../images/camera.svg';
 import { getUserName, isModulePermission } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
+import { EditIcon } from '../../../config/svg/CommonSvg';
 
 export default function UpdateProfile(props) {
 	const {
@@ -185,7 +182,7 @@ export default function UpdateProfile(props) {
 					</Typography>
 					{isModulePermission(6, 'Profile', 'Edit Profile') && (
 						<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
-							<Pencil />
+							<EditIcon />
 							<span className='underlined-text'>{t('editDetails')}</span>
 						</div>
 					)}
