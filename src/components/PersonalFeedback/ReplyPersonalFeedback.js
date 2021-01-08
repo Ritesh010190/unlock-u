@@ -291,6 +291,15 @@ export const ReplyPersonalFeedback = (props) => {
 								</FormControl>
 							</Box>
 						</ListItem>
+						{Boolean(data.askByRequestRemark) && (
+							<ListItem>
+								<Box className='feedback-message'>
+									<Typography>{t('RequestedMsg')}</Typography>
+									<Typography>{data.askByRequestRemark}</Typography>
+								</Box>
+							</ListItem>
+						)}
+
 						<ListItem>
 							<Box className='feedback-message'>
 								<Typography>Comment</Typography>

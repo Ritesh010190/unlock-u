@@ -452,5 +452,6 @@
 	"requestOneOnOneForReject": "Reject",
 	"version":"Version:",
 	"license":"License:",
-	"belongsTo":"Belongs to:"
+	"belongsTo":"Belongs to:",
+	"RequestedMsg": "Requested Message"
 }
