@@ -48,7 +48,6 @@ body {
 						}
 						svg {
 							width: 18px;
-							height: 18px;
 							margin-right: 0.5em;
 						}
 					}
@@ -168,7 +167,7 @@ body {
 					a {
 						line-height: 1;
 					}
-					svg{
+					svg {
 						width: 1.1em;
 					}
 				}
@@ -215,12 +214,12 @@ body {
 					animation-timing-function: linear;
 				}
 			}
-			.chat-bubble{
-				svg{
-					width:1em;
+			.chat-bubble {
+				svg {
+					width: 1em;
 				}
-				.MuiBadge-anchorOriginTopRightRectangle{
-					top:0.5em;
+				.MuiBadge-anchorOriginTopRightRectangle {
+					top: 0.5em;
 				}
 			}
 		}
