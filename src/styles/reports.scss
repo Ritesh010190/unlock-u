@@ -109,11 +109,12 @@
 							&:before {
 								content: '';
 								width: 19px;
-								height: 15px;
+								height: 18px;
 								background: url(../images/contributer-icon.svg) no-repeat 0 center;
 								display: inline-block;
 								margin-right: 4px;
 								vertical-align: middle;
+								background-size: 100%;
 							}
 							span {
 								display: inline-block;
