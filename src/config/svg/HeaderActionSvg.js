@@ -11,23 +11,23 @@ export const HomeIcon = () => (
 	</svg>
 );
 export const MenuIcon = () => (
-	<svg width='13' height='13' viewBox='0 0 32 22' fill='none' xmlns='http://www.w3.org/2000/svg'>
+	<svg width='18' height='18' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fillRule='evenodd'
-			clipRule='evenodd'
-			d='M0 21C0 20.4477 0.447715 20 1 20H31C31.5523 20 32 20.4477 32 21C32 21.5523 31.5523 22 31 22H1C0.447715 22 0 21.5523 0 21Z'
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M1.5 24C1.5 23.1716 2.17157 22.5 3 22.5H27C27.8284 22.5 28.5 23.1716 28.5 24C28.5 24.8284 27.8284 25.5 27 25.5H3C2.17157 25.5 1.5 24.8284 1.5 24Z'
 			fill='#626262'
 		/>
 		<path
-			fillRule='evenodd'
-			clipRule='evenodd'
-			d='M0 11C0 10.4477 0.447715 10 1 10H31C31.5523 10 32 10.4477 32 11C32 11.5523 31.5523 12 31 12H1C0.447715 12 0 11.5523 0 11Z'
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M1.5 15C1.5 14.1716 2.17157 13.5 3 13.5H27C27.8284 13.5 28.5 14.1716 28.5 15C28.5 15.8284 27.8284 16.5 27 16.5H3C2.17157 16.5 1.5 15.8284 1.5 15Z'
 			fill='#626262'
 		/>
 		<path
-			fillRule='evenodd'
-			clipRule='evenodd'
-			d='M0 1C0 0.447715 0.447715 0 1 0H31C31.5523 0 32 0.447715 32 1C32 1.55228 31.5523 2 31 2H1C0.447715 2 0 1.55228 0 1Z'
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M1.5 6C1.5 5.17157 2.17157 4.5 3 4.5H27C27.8284 4.5 28.5 5.17157 28.5 6C28.5 6.82843 27.8284 7.5 27 7.5H3C2.17157 7.5 1.5 6.82843 1.5 6Z'
 			fill='#626262'
 		/>
 	</svg>

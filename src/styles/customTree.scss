@@ -288,3 +288,35 @@
 		}
 	}
 }
+
+.organization-wrapper {
+	.edit-chart-wrapper {
+		.oc-node {
+			.org-node-card {
+				position: relative;
+				.MuiCardHeader-root {
+					.MuiCardHeader-avatar {
+						width: 3.75em;
+						height: 3.75em;
+					}
+					.MuiCardHeader-content {
+						min-height: 3.125em;
+						.MuiTypography-h3 {
+							line-height: 24px;
+						}
+					}
+					.MuiCardActions-root {
+						position: absolute;
+						right: 0;
+						bottom: 0;
+					}
+				}
+				.MuiCardContent-root {
+					.org-people-count {
+						line-height: 18px;
+					}
+				}
+			}
+		}
+	}
+}
