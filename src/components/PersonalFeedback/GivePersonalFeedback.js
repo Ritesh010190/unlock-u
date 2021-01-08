@@ -580,22 +580,20 @@ const GivePersonalFeedback = (props) => {
 					Boolean(feedbackData) ? (
 						<Box className='feedback-comments-area pf-comments-area'>
 							{feedbackData.status > 1 ? (
-								<List className='comments-list'>
-									<ListItem alignItems='flex-start'>
-										You have already provided the feedback against this request,{' '}
-										<Button
-											onClick={() =>
-												goToGiveFeedbackListing(
-													Boolean(feedbackData.feedbackDetailId) ? feedbackData.feedbackDetailId : 0
-												)
-											}
-										>
-											{' '}
-											{t('clickHere')}{' '}
-										</Button>{' '}
-										to view.
-									</ListItem>
-								</List>
+								<Box className='already-provide-feed'>
+									You have already provided the feedback against this request,{' '}
+									<Button
+										onClick={() =>
+											goToGiveFeedbackListing(
+												Boolean(feedbackData.feedbackDetailId) ? feedbackData.feedbackDetailId : 0
+											)
+										}
+									>
+										{' '}
+										{t('clickHere')}{' '}
+									</Button>{' '}
+									to view.
+								</Box>
 							) : (
 								<List className='comments-list'>
 									<ListItem alignItems='flex-start'>

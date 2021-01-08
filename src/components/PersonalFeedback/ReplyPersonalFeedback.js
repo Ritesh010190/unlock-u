@@ -293,7 +293,7 @@ export const ReplyPersonalFeedback = (props) => {
 						</ListItem>
 						{Boolean(data.askByRequestRemark) && (
 							<ListItem>
-								<Box className='feedback-message'>
+								<Box className='feedback-message requested-mssg'>
 									<Typography>{t('RequestedMsg')}</Typography>
 									<Typography>{data.askByRequestRemark}</Typography>
 								</Box>
