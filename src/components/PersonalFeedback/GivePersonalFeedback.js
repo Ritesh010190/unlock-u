@@ -283,6 +283,20 @@ const GivePersonalFeedback = (props) => {
 			}
 		}
 	};
+
+	const goToGiveFeedbackListing = (feedbackDetailId) => {
+		changeTabValue(1);
+		if (Boolean(feedbackDetailId)) {
+			setTimeout(() => {
+				setExpandGivenFeedback({ feedbackDetailId: feedbackDetailId });
+				var element = document.getElementById('viewPF' + feedbackDetailId);
+				if (element) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
+			}, 500);
+		}
+	};
+
 	const fetchGiveFeedback = async (sort, searchName, type) => {
 		setLoader(true);
 		setExpandGivenFeedback(null);
@@ -563,134 +577,157 @@ const GivePersonalFeedback = (props) => {
 				Boolean(growthOpportunityCriteriaMaster) && Boolean(praiseCriteriaMaster) ? (
 					Boolean(feedbackData) ? (
 						<Box className='feedback-comments-area pf-comments-area'>
-							<List className='comments-list'>
-								<ListItem alignItems='flex-start'>
-									<ListItemAvatar>
-										{Boolean(feedbackData.askByImagePath) ? (
-											<Avatar
-												alt={`${feedbackData.askByFirstName} ${feedbackData.askByLastName}`}
-												src={feedbackData.askByImagePath}
-											/>
-										) : (
-											<Avatar>
-												{getUserName({
-													firstName: feedbackData.askByFirstName,
-													lastName: feedbackData.askByLastName,
-												})}
-											</Avatar>
-										)}
-									</ListItemAvatar>
-									<ListItemText
-										primary={`${feedbackData.askByFirstName} ${feedbackData.askByLastName}`}
-										secondary={
-											<Typography component='small' variant='body2'>
-												{getTime(feedbackData.askByCreatedOn)}
-											</Typography>
+							{feedbackData.status > 1 ? (
+								<Box className='already-provide-feed'>
+									{t('feedbackAlreadyGiven1')},{' '}
+									<Button
+										onClick={() =>
+											goToGiveFeedbackListing(
+												Boolean(feedbackData.feedbackProvideDetails) && feedbackData.feedbackProvideDetails.length > 0
+													? feedbackData.feedbackProvideDetails[0].feedbackDetailId
+													: 0
+											)
 										}
-									/>
-								</ListItem>
-								<List className='comments-sub-list'>
-									<ListItem>
-										<ListItemText primary={`${feedbackData.askByRequestRemark}`} />
-									</ListItem>
-									<ListItem>
-										<Box className='feedback-scale'>
-											<FormControl variant='outlined' style={{ width: '100%' }}>
-												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-													{t('givingForToggleLabelPF')}
-												</InputLabel>
-												<Typography component='div'>
-													<Grid component='label' container alignItems='center' spacing={1}>
-														<Grid item>{t('givingForPraise')}</Grid>
-														<Grid item>
-															<AntSwitch checked={switchCheck} onChange={handleChange} />
-														</Grid>
-														<Grid item>{t('givingForGrowthOpportunity')}</Grid>
-													</Grid>
+									>
+										{' '}
+										{t('clickHere')}{' '}
+									</Button>{' '}
+									{t('feedbackAlreadyGiven2')}
+								</Box>
+							) : (
+								<List className='comments-list'>
+									<ListItem alignItems='flex-start'>
+										<ListItemAvatar>
+											{Boolean(feedbackData.askByImagePath) ? (
+												<Avatar
+													alt={`${feedbackData.askByFirstName} ${feedbackData.askByLastName}`}
+													src={feedbackData.askByImagePath}
+												/>
+											) : (
+												<Avatar>
+													{getUserName({
+														firstName: feedbackData.askByFirstName,
+														lastName: feedbackData.askByLastName,
+													})}
+												</Avatar>
+											)}
+										</ListItemAvatar>
+										<ListItemText
+											primary={`${feedbackData.askByFirstName} ${feedbackData.askByLastName}`}
+											secondary={
+												<Typography component='small' variant='body2'>
+													{getTime(feedbackData.askByCreatedOn)}
 												</Typography>
-											</FormControl>
-										</Box>
+											}
+										/>
 									</ListItem>
-									<ListItem>
-										<Box className='feedback-ratings-area'>
-											<FormControl variant='outlined' style={{ width: '100%' }}>
-												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
-													{t('givingForFeedbackLabelPF')}
-												</InputLabel>
-												{switchCheck ? (
-													<Box className='growth-opportuniy-area'>
-														{Boolean(growthOpportunityCriteriaMaster) &&
-														growthOpportunityCriteriaMaster.criteriaList &&
-														growthOpportunityCriteriaMaster.criteriaList.length
-															? growthOpportunityCriteriaMaster.criteriaList.map((growthOpportunity) => (
-																	<FeedbackGrowthOpportunity
-																		name={`feedbackGO-${growthOpportunity.criteriaName}`}
-																		label={`${growthOpportunity.criteriaName}`}
-																		criteriaMasterId={growthOpportunity.criteriaMasterId}
-																		disable={false}
-																		defaultValue={0}
-																	/>
-															  ))
-															: ''}
-													</Box>
-												) : (
-													<Box className='praise-area'>
-														{Boolean(praiseCriteriaMaster) &&
-														praiseCriteriaMaster.criteriaList &&
-														praiseCriteriaMaster.criteriaList.length
-															? praiseCriteriaMaster.criteriaList.map((praise) => (
-																	<FeedbackPraiseRatingComponent
-																		name={`feedbackPraise-${praise.criteriaName}`}
-																		label={`${praise.criteriaName}`}
-																		criteriaMasterId={praise.criteriaMasterId}
-																		disable={false}
-																		defaultValue={0}
-																	/>
-															  ))
-															: ''}
-													</Box>
-												)}
-											</FormControl>
-										</Box>
-									</ListItem>
-									<ListItem>
-										<Box style={{ width: '100%' }} className='feedback-message'>
-											<TextField
-												style={{ width: '100%' }}
-												label={t('givingForMsgLabelPF')}
-												multiline
-												rows={4}
-												placeholder={t('typeMessageHere')}
-												value={formData.sharedRemark}
-												onChange={setMessageValue}
-												error={
-													formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
-												}
-												helperText={
-													formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
-														? t('enterValidMessage')
-														: ''
-												}
-											/>
-										</Box>
-									</ListItem>
-									<ListItem className='okr-form-action-wrap'>
-										<div className='okr-form-action feedback-action'>
-											<Button
-												className='submitBtn btn1'
-												disabled={(formData && formData.isError) || loader}
-												onClick={(event) => submitRequest(event, 1)}
-												color='primary'
-											>
-												{t('send')}
-											</Button>
-											<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>
-												{t('cancel')}
-											</Button>
-										</div>
-									</ListItem>
+									<List className='comments-sub-list'>
+										<ListItem>
+											<ListItemText primary={`${feedbackData.askByRequestRemark}`} />
+										</ListItem>
+										<ListItem>
+											<Box className='feedback-scale'>
+												<FormControl variant='outlined' style={{ width: '100%' }}>
+													<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+														{t('givingForToggleLabelPF')}
+													</InputLabel>
+													<Typography component='div'>
+														<Grid component='label' container alignItems='center' spacing={1}>
+															<Grid item>{t('givingForPraise')}</Grid>
+															<Grid item>
+																<AntSwitch checked={switchCheck} onChange={handleChange} />
+															</Grid>
+															<Grid item>{t('givingForGrowthOpportunity')}</Grid>
+														</Grid>
+													</Typography>
+												</FormControl>
+											</Box>
+										</ListItem>
+										<ListItem>
+											<Box className='feedback-ratings-area'>
+												<FormControl variant='outlined' style={{ width: '100%' }}>
+													<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
+														{t('givingForFeedbackLabelPF')}
+													</InputLabel>
+													{switchCheck ? (
+														<Box className='growth-opportuniy-area'>
+															{Boolean(growthOpportunityCriteriaMaster) &&
+															growthOpportunityCriteriaMaster.criteriaList &&
+															growthOpportunityCriteriaMaster.criteriaList.length
+																? growthOpportunityCriteriaMaster.criteriaList.map((growthOpportunity) => (
+																		<FeedbackGrowthOpportunity
+																			name={`feedbackGO-${growthOpportunity.criteriaName}`}
+																			label={`${growthOpportunity.criteriaName}`}
+																			criteriaMasterId={growthOpportunity.criteriaMasterId}
+																			disable={false}
+																			defaultValue={0}
+																		/>
+																  ))
+																: ''}
+														</Box>
+													) : (
+														<Box className='praise-area'>
+															{Boolean(praiseCriteriaMaster) &&
+															praiseCriteriaMaster.criteriaList &&
+															praiseCriteriaMaster.criteriaList.length
+																? praiseCriteriaMaster.criteriaList.map((praise) => (
+																		<FeedbackPraiseRatingComponent
+																			name={`feedbackPraise-${praise.criteriaName}`}
+																			label={`${praise.criteriaName}`}
+																			criteriaMasterId={praise.criteriaMasterId}
+																			disable={false}
+																			defaultValue={0}
+																		/>
+																  ))
+																: ''}
+														</Box>
+													)}
+												</FormControl>
+											</Box>
+										</ListItem>
+										<ListItem>
+											<Box style={{ width: '100%' }} className='feedback-message'>
+												<TextField
+													style={{ width: '100%' }}
+													label={t('givingForMsgLabelPF')}
+													multiline
+													rows={4}
+													placeholder={t('typeMessageHere')}
+													value={formData.sharedRemark}
+													onChange={setMessageValue}
+													error={
+														formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
+													}
+													helperText={
+														formData && !formData.sharedRemark && formData.submit && formData.sharedRemark.trim() === ''
+															? t('enterValidMessage')
+															: ''
+													}
+												/>
+											</Box>
+										</ListItem>
+										<ListItem className='okr-form-action-wrap'>
+											<div className='okr-form-action feedback-action'>
+												<Button
+													className='submitBtn btn1'
+													disabled={(formData && formData.isError) || loader}
+													onClick={(event) => submitRequest(event, 1)}
+													color='primary'
+												>
+													{t('send')}
+												</Button>
+												<Button
+													className='cancel-btn btn2'
+													onClick={(event) => submitRequest(event, 2)}
+													color='primary'
+												>
+													{t('cancel')}
+												</Button>
+											</div>
+										</ListItem>
+									</List>
 								</List>
-							</List>
+							)}
 						</Box>
 					) : (
 						<form className='okr-form-fields personal-feedback-form' noValidate autoComplete='off'>

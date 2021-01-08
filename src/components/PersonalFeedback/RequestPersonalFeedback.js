@@ -469,8 +469,9 @@ const RequestPersonalFeedback = (props) => {
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>
-													<Typography>{getTime(data.date)}</Typography>
-													<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
+													<Tooltip title={`${t('pfRequestedOn')}`}>
+														<Typography>{getTime(data.date)}</Typography>
+													</Tooltip>
 												</Box>
 												<Box
 													className='personal-feed-col3'
@@ -549,8 +550,9 @@ const RequestPersonalFeedback = (props) => {
 													</Box>
 												</Box>
 												<Box className='personal-feed-col2'>
-													<Typography>{getTime(data.date)}</Typography>
-													<Typography variant='body2'>{`${t('pfRequestedOn')}`}</Typography>
+													<Tooltip arrow title={`${t('pfRequestedOn')}`}>
+														<Typography>{getTime(data.date)}</Typography>
+													</Tooltip>
 												</Box>
 												<Box
 													className='personal-feed-col3'
