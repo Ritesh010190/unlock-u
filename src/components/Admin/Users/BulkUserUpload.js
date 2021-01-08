@@ -9,6 +9,7 @@ import { JsonToExcel } from 'react-json-excel';
 import '../../../styles/users.scss';
 import { AddIconFilled, DeleteIconWhite } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const BulkUserUpload = (props) => {
 	const { uploadUser, handleDrawerClose, openDrawer, open } = props;
@@ -220,7 +221,7 @@ export const BulkUserUpload = (props) => {
 																})
 															}
 														>
-															<DeleteIconWhite />
+															<DeleteIcon />
 														</Button>
 													</div>
 												</div>
