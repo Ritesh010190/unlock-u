@@ -42,7 +42,7 @@
 						}
 						.MuiFormControl-root {
 							margin-bottom: 1em;
-							&.pass-txtbox{
+							&.pass-txtbox {
 								margin-bottom: 0;
 							}
 							.MuiFormHelperText-root {
@@ -56,6 +56,9 @@
 						.MuiInput-root {
 							button {
 								padding: 0;
+								&:hover {
+									background: none;
+								}
 							}
 
 							&.error {

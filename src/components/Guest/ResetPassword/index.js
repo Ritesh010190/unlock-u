@@ -146,7 +146,11 @@ export default function ResetPassword(props) {
 										className='password'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton aria-label='toggle password visibility' onClick={handleClickShowPassword}>
+												<IconButton
+													disableRipple='true'
+													aria-label='toggle password visibility'
+													onClick={handleClickShowPassword}
+												>
 													{formData.showPassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>
@@ -171,7 +175,11 @@ export default function ResetPassword(props) {
 										className='reset-pass'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton aria-label='toggle password visibility' onClick={handleClickShowRePassword}>
+												<IconButton
+													disableRipple='true'
+													aria-label='toggle password visibility'
+													onClick={handleClickShowRePassword}
+												>
 													{formData.showRePassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>
