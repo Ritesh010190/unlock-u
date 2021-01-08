@@ -91,4 +91,22 @@ describe('Signin reducer', () => {
 			error: {},
 		});
 	});
+
+	it('should handle UPDATE_STATUS', () => {
+		expect(
+			signReducer(
+				{},
+				{
+					type: actionTypes.UPDATE_STATUS,
+				}
+			)
+		).toEqual({
+			entity: {},
+			entityList: [],
+			signInStatus: '',
+			pending: false,
+			messageList: [],
+			error: {},
+		});
+	});
 });

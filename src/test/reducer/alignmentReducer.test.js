@@ -60,6 +60,21 @@ describe('Alignment Reducer', () => {
 		});
 	});
 
+	it('should handle UPDATE_ALIGNMENT', () => {
+		expect(
+			alignReducer(
+				{
+					alignStatus: '',
+				},
+				{
+					type: actionTypes.UPDATE_ALIGNMENT,
+				}
+			)
+		).toEqual({
+			alignStatus: '',
+		});
+	});
+
 	it('should handle RESET_ALIGNMENT', () => {
 		expect(
 			alignReducer(
