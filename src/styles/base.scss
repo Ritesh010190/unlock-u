@@ -239,6 +239,9 @@ body {
 	.MuiPaper-root {
 		color: $color3;
 	}
+	.MuiListItemText-root {
+		margin: 0;
+	}
 	.btn1 {
 		@include btn;
 		@include border-radius(30px);
@@ -768,9 +771,6 @@ body {
 				flex: 0 0 auto;
 				padding: 0;
 				padding-right: 1.5em;
-				.MuiListItemText-root {
-					margin: 0;
-				}
 				.MuiTypography-body1 {
 					@include flex;
 					align-items: center;
