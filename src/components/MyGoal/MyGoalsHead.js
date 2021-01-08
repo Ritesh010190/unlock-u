@@ -25,6 +25,7 @@ import OkrDownload from './OkrDownload';
 import { IS_VISIBLE } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
 import PersonalFeedbackMenu from '../PersonalFeedback';
+import { HOME } from '../../config/app-url';
 
 const OkrItemLists = (props) => {
 	const { t } = useTranslation();
@@ -180,6 +181,9 @@ export default function MyGoalHead(props) {
 
 	let x = ['navbar'];
 	if (scrolled) {
+		if (props.currentRoute !== getLocalStorageItem('currentRoute')) {
+			window.location.href = getLocalStorageItem('currentRoute') ? getLocalStorageItem('currentRoute') : HOME;
+		}
 		x.push('scrolled');
 	}
 	return (

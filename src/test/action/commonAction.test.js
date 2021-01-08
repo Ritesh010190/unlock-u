@@ -17,16 +17,16 @@ describe('common actions', () => {
 	});
 
 	it('should update route', () => {
-		expect(actions.updateRoute('/unloack-me')).toEqual({
+		expect(actions.updateRoute('/unlock-me')).toEqual({
 			type: actionTypes.UPDATE_ROUTE,
-			payload: '/unloack-me',
+			payload: '/unlock-me',
 		});
 	});
 
 	it('should update Prev Route', () => {
-		expect(actions.updatePrevRoute('/unloack-me')).toEqual({
+		expect(actions.updatePrevRoute('/unlock-me')).toEqual({
 			type: actionTypes.UPDATE_PREV_ROUTE,
-			payload: '/unloack-me',
+			payload: '/unlock-me',
 		});
 	});
 
