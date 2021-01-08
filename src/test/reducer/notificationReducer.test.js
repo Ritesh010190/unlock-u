@@ -8,6 +8,10 @@ describe('Notification reducer', () => {
 			listNotificationSuccess: false,
 			listNotificationResult: [],
 			listNotificationError: '',
+			listNotificationForAdminPending: false,
+			listNotificationForAdminSuccess: false,
+			listNotificationForAdminResult: [],
+			listNotificationForAdminError: '',
 			readNotificationSuccess: false,
 			deleteNotificationSuccess: false,
 		});
@@ -163,6 +167,82 @@ describe('Notification reducer', () => {
 			)
 		).toEqual({
 			deleteNotificationSuccess: false,
+		});
+	});
+
+	it('should handle FETCH_NOTIFICATION_ADMIN_PENDING', () => {
+		expect(
+			notificationReducer(
+				{
+					listNotificationForAdminPending: false,
+					listNotificationForAdminSuccess: false,
+				},
+				{
+					type: actionTypes.FETCH_NOTIFICATION_ADMIN_PENDING,
+				}
+			)
+		).toEqual({
+			listNotificationForAdminPending: true,
+			listNotificationForAdminSuccess: false,
+		});
+	});
+
+	it('should handle FETCH_NOTIFICATION_ADMIN_SUCCESS', () => {
+		expect(
+			notificationReducer(
+				{
+					listNotificationForAdminPending: false,
+					listNotificationForAdminSuccess: false,
+					listNotificationForAdminResult: {},
+				},
+				{
+					type: actionTypes.FETCH_NOTIFICATION_ADMIN_SUCCESS,
+					payload: {
+						entity: { key: 'value' },
+					},
+				}
+			)
+		).toEqual({
+			listNotificationForAdminPending: false,
+			listNotificationForAdminSuccess: true,
+			listNotificationForAdminResult: { key: 'value' },
+		});
+	});
+
+	it('should handle FETCH_NOTIFICATION_ADMIN_FAILED', () => {
+		expect(
+			notificationReducer(
+				{
+					listNotificationForAdminPending: false,
+					listNotificationForAdminSuccess: false,
+					listNotificationForAdminError: {},
+				},
+				{
+					type: actionTypes.FETCH_NOTIFICATION_ADMIN_FAILED,
+					error: { Error: '400' },
+				}
+			)
+		).toEqual({
+			listNotificationForAdminPending: false,
+			listNotificationForAdminSuccess: false,
+			listNotificationForAdminError: { Error: '400' },
+		});
+	});
+
+	it('should handle RESET_NOTIFICATION', () => {
+		expect(
+			notificationReducer(
+				{
+					deleteNotificationSuccess: true,
+					readNotificationSuccess: true,
+				},
+				{
+					type: actionTypes.RESET_NOTIFICATION,
+				}
+			)
+		).toEqual({
+			deleteNotificationSuccess: false,
+			readNotificationSuccess: false,
 		});
 	});
 });
