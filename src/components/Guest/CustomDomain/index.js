@@ -13,7 +13,8 @@ import {
 } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import LoginImage from '../../../images/login-bg.svg';
-import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import '../../../styles/login.scss';

@@ -12,7 +12,8 @@ import {
 } from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
-import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 
 function CustomDomainLogin() {

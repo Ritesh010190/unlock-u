@@ -1,8 +1,7 @@
 import React from 'react';
-import { AppBar, Box, IconButton, List, ListItem, Toolbar, Typography } from '@material-ui/core';
+import { AppBar, Box, List, ListItem, Toolbar, Typography } from '@material-ui/core';
 import { Logo } from '../../config/svg/GlobalSvg';
 import '../../styles/staticPage.scss';
-import { Link } from 'react-router-dom';
 
 export default function PrivacyPolicy() {
 	return (

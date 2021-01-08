@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { ListItemText, ListItem, List, Link, Typography, Button } from '@material-ui/core';
-import { DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrFilter from './OkrFilter';
 import { useTranslation } from 'react-i18next';
 

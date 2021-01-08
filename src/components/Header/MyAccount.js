@@ -14,12 +14,13 @@ import {
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
-import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
+import { LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isModulePermission } from '../../config/utils';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { ProfileIcon } from '../../config/svg/CommonSvg';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));

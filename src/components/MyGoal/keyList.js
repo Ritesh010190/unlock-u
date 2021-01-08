@@ -184,7 +184,7 @@ export default function KeyList(props) {
 												key={`${item.keyId}_${createUUID()}`}
 											>
 												<Typography>{item.keyDescription}</Typography>
-												<Box display='flex' alignItems='center' mb={2}>
+												<Box display='flex' alignItems='center'>
 													{getContributorAndDueDate(item)}
 												</Box>
 											</ListItem>
