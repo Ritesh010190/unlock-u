@@ -207,6 +207,14 @@
 				justify-content: space-between;
 				.users-fields-col2 {
 					width: 47.5%;
+					&.deskphone {
+						svg {
+							margin-top: 5px;
+							path {
+								fill: #39a3fa;
+							}
+						}
+					}
 				}
 				.MuiSelect-selectMenu {
 					padding-left: 1.5em;
