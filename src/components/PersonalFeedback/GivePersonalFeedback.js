@@ -284,14 +284,12 @@ const GivePersonalFeedback = (props) => {
 		}
 	};
 
-	const goToGiveFeedbackListing = (feedbackDetailId = 790) => {
+	const goToGiveFeedbackListing = (feedbackDetailId) => {
 		changeTabValue(1);
 		if (Boolean(feedbackDetailId)) {
 			setTimeout(() => {
-				alert('shhshsh')
 				setExpandGivenFeedback({ feedbackDetailId: feedbackDetailId });
 				var element = document.getElementById('viewPF' + feedbackDetailId);
-				console.log('=======>', element)
 				if (element) {
 					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
 				}

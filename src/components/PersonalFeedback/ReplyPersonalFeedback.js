@@ -225,7 +225,7 @@ export const ReplyPersonalFeedback = (props) => {
 						style={{ cursor: 'pointer' }}
 						onClick={() => expandGivenFeedbackDetails(data)}
 					>
-						<ListItemAvatar id={`viewPF${data.feedbackDetailId}`}>
+						<ListItemAvatar>
 							{Boolean(data.imagePath) ? (
 								<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
 							) : (
@@ -300,7 +300,7 @@ export const ReplyPersonalFeedback = (props) => {
 							</ListItem>
 						)}
 
-						<ListItem>
+						<ListItem id={`viewPF${data.feedbackDetailId}`}>
 							<Box className='feedback-message'>
 								<Typography>Comment</Typography>
 								<Typography>{data.sharedRemark}</Typography>
