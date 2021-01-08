@@ -115,7 +115,7 @@
 		}
 	}
 	.requested-expand-mssg {
-		padding-left: 2.84375em;
+		padding-left: 3.25em;
 	}
 }
 .feedback-scale {
@@ -293,6 +293,9 @@
 			.MuiTypography-body1:first-child {
 				margin-bottom: 8px;
 			}
+			&.requested-mssg {
+				padding-bottom: 1em;
+			}
 		}
 		ul.comments-list {
 			padding-bottom: 0.75em;
@@ -318,6 +321,21 @@
 	&.newly-highlighted {
 		.feedback-comments {
 			background-color: #fff5ef !important;
+		}
+	}
+	.already-provide-feed {
+		text-align: center;
+		.MuiButton-root {
+			padding: 0;
+			color: $color1;
+			text-decoration: underline;
+			text-transform: unset;
+			&:hover {
+				background: transparent;
+			}
+			.MuiTouchRipple-root {
+				display: none;
+			}
 		}
 	}
 }
