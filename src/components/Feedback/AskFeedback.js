@@ -245,10 +245,9 @@ export default function AskFeedback(props) {
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-objective'>
-							<Typography variant='body2' component='span'>
-								{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
+							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
+								{objectiveName}
 							</Typography>
-							<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
 						</div>
 						<div className='okr-keys key-result'>
 							{type === 'okr' || feedbackOnTypeId === 1 ? (

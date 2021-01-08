@@ -176,8 +176,9 @@ export default function ViewFeedback(props) {
 			<div className='okr-drawer-content' id='custom-scroll'>
 				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
-						<Typography variant='body2' component='span'></Typography>
-						<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
+						<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
+							{objectiveName}
+						</Typography>
 					</div>
 					<div className='okr-keys'>
 						{type === 'okr' || feedbackOnTypeId === 1 ? (

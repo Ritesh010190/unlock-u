@@ -6,9 +6,6 @@
 		min-width: auto;
 		margin-right: 0.75em;
 	}
-	.MuiListItemText-root {
-		margin: 0;
-	}
 }
 .personal-feedback-menu {
 	&.popper-menu-list {
@@ -115,7 +112,7 @@
 		}
 	}
 	.requested-expand-mssg {
-		padding-left: 3.25em;
+		padding-left: 2.84375em;
 	}
 }
 .feedback-scale {
@@ -343,7 +340,7 @@
 .rbt-input-main-personal-feedback,
 .rbt-input-single-icon {
 	.rbt-input-main {
-		background-image: url(../images/user-single-icon.svg) !important;
+		background-image: url(../images/user-icon.svg) !important;
 		background-repeat: no-repeat;
 		background-size: 18px !important;
 	}

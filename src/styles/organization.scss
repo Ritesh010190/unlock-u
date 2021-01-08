@@ -8,11 +8,12 @@
 		}
 	}
 	.main-wrapper {
-		padding: 12em 0 3em;
+		padding: 10em 0 3em;
 	}
 	.navbar {
-		padding: 1.5em 4% 1.5em;
+		padding: 1.5em 4% 1em;
 		.global-header {
+			min-height: 4em;
 			align-items: center;
 		}
 	}
@@ -21,9 +22,6 @@
 		.fit-screen-action {
 			margin: 0px;
 		}
-	}
-	.rd3t-tree-container.rd3t-grabbable {
-		padding-top: 10px;
 	}
 }
 .create-org-area {
