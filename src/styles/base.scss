@@ -1135,6 +1135,7 @@ body {
 			}
 		}
 		.contributors-chip {
+			padding-top: 0.3em;
 			ul {
 				@include flex;
 				flex-wrap: wrap;
