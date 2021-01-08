@@ -222,10 +222,9 @@ const AddKeyResult = forwardRef((props, ref) => {
 	return (
 		<Fragment>
 			<div className='okr-objective'>
-				<Typography variant='body2' component='span'>
-					{''}
+				<Typography variant='h4' className=''>
+					{goal.objectiveName}
 				</Typography>
-				<Typography className=''>{goal.objectiveName}</Typography>
 				{addKey.type === 'assignOkr' && (
 					<Typography variant='body2'>
 						{getMonthDate(goal.endDate)} {goal.dueCycle ? `Cycle: ${goal.dueCycle}` : ''}

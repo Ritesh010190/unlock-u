@@ -271,8 +271,7 @@ export const ImportObjective = (props) => {
 																</Tooltip>
 																<div>
 																	<div className='okr-objective'>
-																		<Typography variant='body2' component='span'></Typography>
-																		<Typography>{okr.objectiveName}</Typography>
+																		<Typography variant='h4'>{okr.objectiveName}</Typography>
 																	</div>
 																	<div className='okr-keys'>
 																		<Fragment>
