@@ -16,6 +16,7 @@ const BubbleChart = ({
 	storeDataBeforeHover,
 	contributorDetail,
 }) => {
+	const { t } = useTranslation();
 	const [showSecondLevelContributors, setShowSecondLevelContributors] = useState(false);
 
 	useEffect(() => {
@@ -66,7 +67,7 @@ const BubbleChart = ({
 		},
 
 		xAxis: {
-			categories: ['At Risk', 'Lagging', 'On Track'],
+			categories: [t('InsightsCategoriesAtRisk'), t('InsightsCategoriesLagging'), t('InsightsCategoriesOnTrack')],
 			tickmarkPlacement: 'between',
 			min: 0,
 			max: 2,
@@ -146,7 +147,6 @@ const BubbleChart = ({
 			enabled: false,
 		},
 	};
-	const { t } = useTranslation();
 	// level 1
 	const bubbleChartOptions = Object.assign(
 		{

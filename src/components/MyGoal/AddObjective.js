@@ -820,12 +820,12 @@ export const AddObjective = (props) => {
 														variant='inline'
 														format='MM/dd/yyyy'
 														id='start-date'
-														label='Start Date'
+														label={t('startDateLabel')}
 														value={goal.startDate ? goal.startDate : new Date()}
 														onChange={(e) => handleDateChange(e, 'startDate')}
 														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
-															'aria-label': 'change date',
+															'aria-label': t('CommonChangeDate'),
 														}}
 														disablePast
 														maxDate={cycleEndDate}
@@ -840,12 +840,12 @@ export const AddObjective = (props) => {
 														variant='inline'
 														format='MM/dd/yyyy'
 														id='end-date'
-														label='End Date'
+														label={t('MyGoalEndDate')}
 														value={goal.endDate ? goal.endDate : cycleEndDate}
 														onChange={(e) => handleDateChange(e, 'endDate')}
 														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
-															'aria-label': 'change date',
+															'aria-label': t('CommonChangeDate'),
 														}}
 														minDate={goal.startDate}
 														maxDate={cycleEndDate}

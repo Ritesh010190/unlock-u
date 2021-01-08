@@ -293,7 +293,7 @@ export const ReplyPersonalFeedback = (props) => {
 						</ListItem>
 						<ListItem>
 							<Box className='feedback-message'>
-								<Typography>Comment</Typography>
+								<Typography>{t('ReplyPersonalFeedbackComment')}</Typography>
 								<Typography>{data.sharedRemark}</Typography>
 							</Box>
 						</ListItem>
@@ -334,7 +334,7 @@ export const ReplyPersonalFeedback = (props) => {
 												<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
 													<TextField
 														placeholder={t('typeMessageHere')}
-														inputProps={{ 'aria-label': 'feedback comments' }}
+														inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
 														onChange={setMessageValue}
 														error={Boolean(replyFormData) && replyFormData.isError}
 														helperText={Boolean(replyFormData) && replyFormData.isError ? t('enterValidMessage') : ''}

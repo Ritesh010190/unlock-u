@@ -228,11 +228,11 @@ export default function MyUserHead(props) {
 							</div>
 							<InputBase
 								className={activeInput ? 'activeInput' : ''}
-								placeholder='Search…'
+								placeholder={`${t('OrgHeaderSearch')}…`}
 								value={searchValue}
 								onChange={(e) => handleChange(e)}
 								onKeyDown={(e) => searchClicked(e)}
-								inputProps={{ 'aria-label': 'search' }}
+								inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 							/>
 						</div>
 
@@ -265,7 +265,7 @@ export default function MyUserHead(props) {
 									</ListItem>
 								))}
 								<ListItem className='clear-all'>
-									<Link onClick={() => clearSearch('all')}>Clear All</Link>
+									<Link onClick={() => clearSearch('all')}>{t('UsersHeadClearAll')}</Link>
 								</ListItem>
 							</List>
 						</div>

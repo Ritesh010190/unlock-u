@@ -331,7 +331,9 @@ export default function Notification(props) {
 			personalFeedbackAcceptReject(requestData)
 				.then((response) => {
 					if (Boolean(response) && response.data && response.data.status === 200) {
-						const customMessage = `Request 1:1 has been ${status === 1 ? 'accepted' : 'rejected'} successfully`;
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
+							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+						} successfully`;
 						enqueueSnackbar(customMessage, {
 							variant: 'success',
 							autoHideDuration: 5000,

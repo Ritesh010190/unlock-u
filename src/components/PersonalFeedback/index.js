@@ -180,26 +180,26 @@ const PersonalFeedbackMenu = (props) => {
 													<ListItemIcon>
 														<ViewFeedback />
 													</ListItemIcon>
-													<ListItemText primary='View Feedback' />
+													<ListItemText primary={t('viewFeedbackPF')} />
 												</MenuItem>
 											)}
 											<MenuItem onClick={(e) => openDrawer(e, 'askPersonalFeedback')}>
 												<ListItemIcon>
 													<AskFeedbackIcon />
 												</ListItemIcon>
-												<ListItemText primary='Request Feedback' />
+												<ListItemText primary={t('askFeedbackPF')} />
 											</MenuItem>
 											<MenuItem onClick={(e) => openDrawer(e, 'givePersonalFeedback')}>
 												<ListItemIcon>
 													<GiveFeedbackIcon />
 												</ListItemIcon>
-												<ListItemText primary='Give Feedback' />
+												<ListItemText primary={t('giveFeedbackPF')} />
 											</MenuItem>
 											<MenuItem onClick={(e) => openDrawer(e, 'requestOneOnOne')}>
 												<ListItemIcon>
 													<RequestOneOnOneIcon />
 												</ListItemIcon>
-												<ListItemText primary='Request 1:1' />
+												<ListItemText primary={t('1to1FeedbackPF')} />
 											</MenuItem>
 										</MenuList>
 									</ClickAwayListener>

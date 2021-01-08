@@ -104,7 +104,7 @@ export default function ResetPassword(props) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		} else if (props.resetPasswordStatus === 401) {
 			setIsTokenExpire(true);
-			enqueueSnackbar(`Request token is not valid`, { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar(t('ResetPasswordTokenNotValid'), { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -143,11 +143,11 @@ export default function ResetPassword(props) {
 										type={formData.showPassword ? 'text' : 'password'}
 										value={formData.password}
 										onChange={handleChange('password')}
-										placeholder='Password'
+										placeholder={t('passwordPlaceholder')}
 										className='password'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton aria-label='toggle password visibility' onClick={handleClickShowPassword}>
+												<IconButton aria-label={t('ResetPasswordInputAriaLabel')} onClick={handleClickShowPassword}>
 													{formData.showPassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>
@@ -168,7 +168,7 @@ export default function ResetPassword(props) {
 										type={formData.showRePassword ? 'text' : 'password'}
 										value={formData.rePassword}
 										onChange={handleChange('rePassword')}
-										placeholder='Retype Password'
+										placeholder={t('ResetPasswordRetypePassword')}
 										className='reset-pass'
 										endAdornment={
 											<InputAdornment position='end'>
