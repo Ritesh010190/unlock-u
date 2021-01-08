@@ -245,7 +245,7 @@ export const ReplyPersonalFeedback = (props) => {
 					</ListItem>
 					<List className='comments-sub-list'>
 						<ListItem>
-							<Box className='feedback-ratings-area'>
+							<Box className='feedback-ratings-area' id={`viewPF${data.feedbackDetailId}`}>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 										{`${t('giveForRatedOn')}: `}
@@ -300,7 +300,7 @@ export const ReplyPersonalFeedback = (props) => {
 							</ListItem>
 						)}
 
-						<ListItem id={`viewPF${data.feedbackDetailId}`}>
+						<ListItem>
 							<Box className='feedback-message'>
 								<Typography>Comment</Typography>
 								<Typography>{data.sharedRemark}</Typography>

@@ -579,18 +579,20 @@ const GivePersonalFeedback = (props) => {
 						<Box className='feedback-comments-area pf-comments-area'>
 							{feedbackData.status > 1 ? (
 								<Box className='already-provide-feed'>
-									You have already provided the feedback against this request,{' '}
+									{t('feedbackAlreadyGiven1')},{' '}
 									<Button
 										onClick={() =>
 											goToGiveFeedbackListing(
-												Boolean(feedbackData.feedbackDetailId) ? feedbackData.feedbackDetailId : 0
+												Boolean(feedbackData.feedbackProvideDetails) && feedbackData.feedbackProvideDetails.length > 0
+													? feedbackData.feedbackProvideDetails[0].feedbackDetailId
+													: 0
 											)
 										}
 									>
 										{' '}
 										{t('clickHere')}{' '}
 									</Button>{' '}
-									to view.
+									{t('feedbackAlreadyGiven2')}
 								</Box>
 							) : (
 								<List className='comments-list'>
