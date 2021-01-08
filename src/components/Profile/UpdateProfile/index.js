@@ -2,7 +2,7 @@ import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment, InputLabel } from '@material-ui/core';
 import { DeskPhone, TwitterIcon, SkypeIcon, LinkedInIcon } from '../../../config/svg/GlobalSvg';
-import Camera from '../../../images/camera.svg';
+import { CameraIcon } from '../../../config/svg/CommonSvg';
 import { getUserName, isModulePermission } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
@@ -124,7 +124,7 @@ export default function UpdateProfile(props) {
 						</Avatar>
 						<div className='camera-icon'>
 							<label htmlFor='file-input' className='upload-image-label'>
-								<img alt='camera' src={Camera} />
+								<CameraIcon />
 							</label>
 							<input
 								className='upload-image-file-input'

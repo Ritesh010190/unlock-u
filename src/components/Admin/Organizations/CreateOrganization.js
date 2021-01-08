@@ -17,7 +17,7 @@ import {
 import { useSnackbar } from 'notistack';
 import GlobalSearch from '../../Common/GlobalSearch';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
-import { CalenderIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
+import { CalenderIcon, OrganizationIcon, CameraIcon } from '../../../config/svg/CommonSvg';
 import LinearLoader from '../../Common/Loader';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
@@ -27,7 +27,6 @@ import { getMonthFirstDate } from '../../../config/utils';
 import Tree from '../../ChartD3/Tree';
 import { useTranslation } from 'react-i18next';
 import LogoEditor from './LogoEditor';
-import Camera from '../../../images/camera.svg';
 
 export default function CreateOrganization(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -409,7 +408,7 @@ export default function CreateOrganization(props) {
 															)}
 															<div className='camera-icon'>
 																<label htmlFor='file-input' className='upload-image-label'>
-																	<img alt='camera' src={Camera} />
+																	<CameraIcon />
 																</label>
 																<input
 																	className='upload-image-file-input'
