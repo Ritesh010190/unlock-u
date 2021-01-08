@@ -573,7 +573,7 @@ const GivePersonalFeedback = (props) => {
 								<List className='comments-list'>
 									<ListItem alignItems='flex-start'>
 										You have already provided the feedback against this request,{' '}
-										<Link
+										<Button
 											onClick={() =>
 												goToGiveFeedbackListing(
 													Boolean(feedbackData.feedbackDetailId) ? feedbackData.feedbackDetailId : 0
@@ -582,7 +582,7 @@ const GivePersonalFeedback = (props) => {
 										>
 											{' '}
 											{t('clickHere')}{' '}
-										</Link>{' '}
+										</Button>{' '}
 										to view.
 									</ListItem>
 								</List>
