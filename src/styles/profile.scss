@@ -119,9 +119,18 @@
 	border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 	padding: 0.5em 1.25em 0.6em;
 }
-.PhoneInputCountryIconImg {
-	color: $color1;
+.PhoneInputCountryIcon {
+	background: url(../images/custom-phone-icon.svg) no-repeat center center;
+	background-size: 16px;
+	margin-top: 2px;
+	.PhoneInputCountryIconImg {
+		color: $color1;
+	}
+	svg {
+		display: none;
+	}
 }
+
 .image-edit-area {
 	height: 480px;
 	.upload-action {
