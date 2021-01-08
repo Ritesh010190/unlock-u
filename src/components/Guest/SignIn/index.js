@@ -3,13 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
-import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 

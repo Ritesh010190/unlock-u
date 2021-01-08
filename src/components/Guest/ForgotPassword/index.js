@@ -2,7 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
-import { ProfileIcon } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import RecoverImg from '../../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';

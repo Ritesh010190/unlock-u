@@ -305,7 +305,6 @@ body {
 	}
 	.btn5 {
 		@include btn;
-		min-width: 10em;
 		background-color: transparent;
 		border: 1px solid $color1;
 		color: $color1;
@@ -919,7 +918,7 @@ body {
 			}
 			ul {
 				position: relative;
-				padding: 1em 0 0;
+				padding: 0;
 				&::before {
 					content: '';
 					position: absolute;
@@ -934,12 +933,12 @@ body {
 				li {
 					position: relative;
 					display: block;
-					padding: 0.5em 2em 0;
+					padding: 1em 2em 0;
 					&::before {
 						content: '';
 						position: absolute;
-						left: 0.65em;
-						top: 1em;
+						left: 0.55em;
+						top: 1.75em;
 						width: 0.625em;
 						height: 0.625em;
 						@include border-radius(1em);
@@ -947,7 +946,7 @@ body {
 					}
 					.add-kr-btn {
 						position: absolute;
-						left: 0.1em;
+						left: 0;
 					}
 					.active-key {
 						.MuiTypography-body1 {
