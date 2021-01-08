@@ -284,9 +284,19 @@ const GivePersonalFeedback = (props) => {
 		}
 	};
 
-	const goToGiveFeedbackListing = (feedbackDetailId) => {
+	const goToGiveFeedbackListing = (feedbackDetailId = 790) => {
 		changeTabValue(1);
-		//setExpandGivenFeedback({ feedbackDetailId: feedbackDetailId });
+		if (Boolean(feedbackDetailId)) {
+			setTimeout(() => {
+				alert('shhshsh')
+				setExpandGivenFeedback({ feedbackDetailId: feedbackDetailId });
+				var element = document.getElementById('viewPF' + feedbackDetailId);
+				console.log('=======>', element)
+				if (element) {
+					element.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' });
+				}
+			}, 500);
+		}
 	};
 
 	const fetchGiveFeedback = async (sort, searchName, type) => {
