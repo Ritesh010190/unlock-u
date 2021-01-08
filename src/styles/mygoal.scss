@@ -265,7 +265,9 @@
 			cursor: pointer;
 			border-bottom: 1px solid $color2Light3;
 			.MuiListItemAvatar-root {
-				min-width: 3.25em;
+				min-width: 2em;
+				@include flex;
+				align-items: center;
 			}
 			&:last-child {
 				border-bottom: none;

@@ -72,22 +72,22 @@
 		padding-bottom: 1em;
 	}
 	.personal-feed-col1 {
-		width: 42%;
+		width: 41%;
 		.MuiAvatar-root {
-			margin-right: 0.75em;
+			margin-right: 0.5em;
 		}
 	}
 	.personal-feed-col2 {
-		width: 16%;
+		width: 18%;
 		text-align: center;
 	}
 	.personal-feed-col3 {
-		width: 42%;
+		width: 41%;
 		button {
 			margin: 0 1em;
 			min-width: auto;
-			width: 35px;
-			height: 35px;
+			width: 2em;
+			height: 2em;
 			border-radius: 50%;
 			border: 1px solid $color2;
 			svg {
