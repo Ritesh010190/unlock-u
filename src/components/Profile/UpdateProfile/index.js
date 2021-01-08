@@ -200,7 +200,7 @@ export default function UpdateProfile(props) {
 						/>
 					</div>
 					<TextField
-						className='users-fields-col2'
+						className='users-fields-col2 deskphone'
 						type='text'
 						InputProps={{
 							startAdornment: (
