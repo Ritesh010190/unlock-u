@@ -225,7 +225,7 @@ export const ReplyPersonalFeedback = (props) => {
 						style={{ cursor: 'pointer' }}
 						onClick={() => expandGivenFeedbackDetails(data)}
 					>
-						<ListItemAvatar id={`viewPF${data.feedbackDetailId}`}>
+						<ListItemAvatar>
 							{Boolean(data.imagePath) ? (
 								<Avatar alt={`${data.firstName} ${data.lastName}`} src={data.imagePath} />
 							) : (
@@ -245,7 +245,7 @@ export const ReplyPersonalFeedback = (props) => {
 					</ListItem>
 					<List className='comments-sub-list'>
 						<ListItem>
-							<Box className='feedback-ratings-area'>
+							<Box className='feedback-ratings-area' id={`viewPF${data.feedbackDetailId}`}>
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 										{`${t('giveForRatedOn')}: `}
@@ -291,6 +291,15 @@ export const ReplyPersonalFeedback = (props) => {
 								</FormControl>
 							</Box>
 						</ListItem>
+						{Boolean(data.askByRequestRemark) && (
+							<ListItem>
+								<Box className='feedback-message requested-mssg'>
+									<Typography>{t('RequestedMsg')}</Typography>
+									<Typography>{data.askByRequestRemark}</Typography>
+								</Box>
+							</ListItem>
+						)}
+
 						<ListItem>
 							<Box className='feedback-message'>
 								<Typography>Comment</Typography>
