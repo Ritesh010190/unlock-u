@@ -409,7 +409,7 @@ export default function CreateOrganization(props) {
 															)}
 															<div className='camera-icon'>
 																<label htmlFor='file-input' className='upload-image-label'>
-																	<img alt='camera' src={Camera} />
+																	<img alt={`${t('camera')}`} src={Camera} />
 																</label>
 																<input
 																	className='upload-image-file-input'

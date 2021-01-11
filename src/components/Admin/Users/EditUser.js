@@ -208,7 +208,7 @@ export const EditUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Edit Users'}</Typography>
+						<Typography variant='h4'>{t('UsersEditUsers')}</Typography>
 					</div>
 					{loader && <LinearLoader data={props.editUsersStatus === 'success'} />}
 
@@ -338,7 +338,7 @@ export const EditUser = (props) => {
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
 													error={isFormSubmit && formData.organizationId === ''}
-													helperText={isFormSubmit && formData.organizationId === 0 ? 'Please enter organization' : ''}
+													helperText={isFormSubmit && formData.organizationId === 0 ? t('UsersEditUsersSelectOrg') : ''}
 													inputProps={{
 														name: 'organization',
 														id: 'organization-name',
@@ -387,7 +387,7 @@ export const EditUser = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> {t('emailNotify')}
+												<strong>{t('RoleEditNote')}:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

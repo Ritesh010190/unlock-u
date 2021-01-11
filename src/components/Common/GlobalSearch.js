@@ -98,7 +98,7 @@ const GlobalSearch = (props) => {
 			<div className='search-no-record'>
 				<div className='no-record-message'>
 					<Typography variant='h1' component='h2'>
-						{'OOPS!'}
+						{t('CommonOOPS')}
 					</Typography>
 					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>

@@ -118,7 +118,7 @@ export default function Header(props) {
 							<div className='header-left'>
 								<IconButton
 									color='inherit'
-									aria-label='open drawer'
+									aria-label={t('HeaderMainAriaLabel')}
 									onClick={() => handleToggle(1)}
 									edge='start'
 									className='drawer-open'

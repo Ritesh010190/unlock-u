@@ -173,7 +173,7 @@ export default function MyGoal(props) {
 				}
 			}
 		} else if (props.listOkrSuccess === 'error') {
-			enqueueSnackbar('Internal server error, Problem while fetching data from sever ', {
+			enqueueSnackbar(t('internalServerError'), {
 				variant: 'error',
 				autoHideDuration: 3000,
 			});
@@ -338,18 +338,18 @@ export default function MyGoal(props) {
 					const response = await props.deleteObjective(data);
 					if (response.data.status === 200) {
 						fetchOkr();
-						enqueueSnackbar(`${message} deleted successfully`, {
+						enqueueSnackbar(t('deletedMessage', { message: `${message}` }), {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
 					} else {
-						enqueueSnackbar(`Problem while deleting ${message}`, {
+						enqueueSnackbar(t('deletedMessageFail', { message: `${message}` }), {
 							variant: 'error',
 							autoHideDuration: 5000,
 						});
 					}
 				} catch (err) {
-					enqueueSnackbar(`Some error occurred`, {
+					enqueueSnackbar(t('someErrorOccurred'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -370,13 +370,13 @@ export default function MyGoal(props) {
 							autoHideDuration: 5000,
 						});
 					} else {
-						enqueueSnackbar(`Problem while raising Unlock request`, {
+						enqueueSnackbar(t('unlockRequest'), {
 							variant: 'error',
 							autoHideDuration: 5000,
 						});
 					}
 				} catch (err) {
-					enqueueSnackbar(`Problem while raising Unlock request`, {
+					enqueueSnackbar(t('unlockRequest'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});

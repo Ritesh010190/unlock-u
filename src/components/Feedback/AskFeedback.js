@@ -323,7 +323,7 @@ export default function AskFeedback(props) {
 										</FormControl>
 										<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
 											<TextField
-												label='Message'
+												label={t('FeedbackMessageLabel')}
 												multiline
 												rows={4}
 												placeholder={t('typeMessageHere')}
