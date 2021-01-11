@@ -77,7 +77,7 @@ export default function UpdateProfile(props) {
 					}
 				});
 				props.setLoader(false);
-				enqueueSnackbar(`Profile updated successfully`, { variant: 'success', autoHideDuration: 5000 });
+				enqueueSnackbar(t('ProfileUpdate'), { variant: 'success', autoHideDuration: 5000 });
 				props.setProfileOpen(false);
 			} else {
 				props.setLoader(false);
@@ -127,7 +127,7 @@ export default function UpdateProfile(props) {
 						</Avatar>
 						<div className='camera-icon'>
 							<label htmlFor='file-input' className='upload-image-label'>
-								<img alt='camera' src={Camera} />
+								<img alt={t('camera')} src={Camera} />
 							</label>
 							<input
 								className='upload-image-file-input'
@@ -146,9 +146,9 @@ export default function UpdateProfile(props) {
 							variant='subtitle1'
 						>{`${designation} | ${department}`}</Typography>
 						<div className='chip-wrapper'>
-							<Chip label={`${score}% Score`} />
-							<Chip label={`${objectives} Goals`} />
-							<Chip label={`${keyResults} Key Results`} />
+							<Chip label={`${score}${t('percentScore')}`} />
+							<Chip label={`${objectives} ${t('goals')}`} />
+							<Chip label={`${keyResults} ${t('KeyResults')}`} />
 						</div>
 					</div>
 				</div>
@@ -234,7 +234,7 @@ export default function UpdateProfile(props) {
 							),
 						}}
 						placeholder={t('skypePlaceholder')}
-						label='Skype'
+						label={t('ProfileSkypeText')}
 						value={formData.skypeUrl}
 						onChange={(e) => handleChange(e, 'skypeUrl')}
 					/>
@@ -249,7 +249,7 @@ export default function UpdateProfile(props) {
 							),
 						}}
 						placeholder={t('twitterPlaceholder')}
-						label='Twitter'
+						label={t('ProfileTwitterText')}
 						value={formData.twitterUrl}
 						onChange={(e) => handleChange(e, 'twitterUrl')}
 					/>
@@ -267,7 +267,7 @@ export default function UpdateProfile(props) {
 							),
 						}}
 						placeholder={t('linkedinPlaceholder')}
-						label='LinkedIn'
+						label={t('ProfileLinkedInText')}
 						value={formData.linkedInUrl}
 						onChange={(e) => handleChange(e, 'linkedInUrl')}
 					/>

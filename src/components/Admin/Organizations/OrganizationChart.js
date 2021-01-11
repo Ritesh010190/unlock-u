@@ -2,9 +2,11 @@ import React from 'react';
 import { Typography, Card, CardContent, CardHeader, IconButton, Avatar, CardActions } from '@material-ui/core';
 import { KebabIcon, DeleteIcon, OrganizationIcon } from '../../../config/svg/CommonSvg';
 import { getUserName } from '../../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 const OrganizationChart = (props) => {
 	const { nodeData, handleToggle, handleDeleteOrganization } = props;
+	const { t } = useTranslation();
 
 	return (
 		<div className='edit-chart-wrapper'>
@@ -46,7 +48,7 @@ const OrganizationChart = (props) => {
 								<Typography>{getUserName({ fullName: nodeData.organisationHead })}</Typography>
 							</div>
 						)}
-						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : 'Leader not assigned'}</Typography>
+						<Typography>{nodeData.organisationHead ? nodeData.organisationHead : t('OrgLeader')}</Typography>
 						<Typography variant='body2'>{'Leader'}</Typography>
 						<Typography className='org-people-count'>{nodeData.employeeCount}</Typography>
 					</CardContent>

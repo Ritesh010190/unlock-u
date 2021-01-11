@@ -184,9 +184,9 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{isFormSubmit && !formData.userName && <FormHelperText>{`Email is required`}</FormHelperText>}
+								{isFormSubmit && !formData.userName && <FormHelperText>{t('emailRequired')}</FormHelperText>}
 								{isFormSubmit && formData.userName && !formData.isEmailValid && (
-									<FormHelperText>{`Email is not valid`}</FormHelperText>
+									<FormHelperText>{t('emailInvalid')}</FormHelperText>
 								)}
 							</FormControl>
 							<FormControl
@@ -203,7 +203,7 @@ export default function Login(props) {
 									endAdornment={
 										<InputAdornment position='end'>
 											<IconButton
-												aria-label='toggle password visibility'
+												aria-label={t('ResetPasswordInputAriaLabel')}
 												onClick={handleClickShowPassword}
 												onMouseDown={handleMouseDownPassword}
 											>
@@ -212,13 +212,13 @@ export default function Login(props) {
 										</InputAdornment>
 									}
 								/>
-								{isFormSubmit && !formData.password && <FormHelperText>{`Password is required`}</FormHelperText>}
+								{isFormSubmit && !formData.password && <FormHelperText>{t('passwordRequired')}</FormHelperText>}
 								{isFormSubmit && formData.password && !formData.isPasswordValid && (
 									<FormHelperText>{t('passwordInvalid')}</FormHelperText>
 								)}
 							</FormControl>
 							<div className='forget-pass'>
-								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>Forgot Password?</Link>
+								<Link onClick={(e) => updateCurrentRoute(e, '/forgot-password')}>{t('forgotPassword')}</Link>
 							</div>
 							<Button type='submit' className='btn1 login-btn'>
 								{t('logIn')}
