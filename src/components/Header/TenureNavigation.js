@@ -321,7 +321,7 @@ export default function TenureNavigation(props) {
 													<Typography>Year {keys.year}</Typography>
 												</ExpansionPanelSummary>
 												<ExpansionPanelDetails>
-													<List component='nav' aria-label='tenure list'>
+													<List component='nav' aria-label={t('HeaderTenureNavigation')}>
 														{keys.quarterDetails &&
 															keys.quarterDetails
 																.map((quarter, qid) => (

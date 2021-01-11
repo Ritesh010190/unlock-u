@@ -161,7 +161,7 @@ export default function RoleList(props) {
 											<Typography variant='body2'>{role.roleDescription}</Typography>
 											<Button className='active'>{role.status ? t('activeLabel') : t('inactiveLabel')}</Button>
 											<Button className='users'>
-												<span className='bold'>{role.totalAssignedUsers}</span> users
+												<span className='bold'>{role.totalAssignedUsers}</span> {t('RoleListUsers')}
 											</Button>
 										</ListItemText>
 									</ListItem>

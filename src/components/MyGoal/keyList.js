@@ -71,7 +71,7 @@ export default function KeyList(props) {
 					<Tooltip
 						title={
 							(addKey.type === 'editOkr' || addKey.type === 'addKey') && goal.myGoalsDetails.length === 1
-								? 'You can not delete last Key Result for this objective'
+								? t('MyGoalCanNotDeleteLatKR')
 								: ''
 						}
 						arrow
@@ -122,7 +122,7 @@ export default function KeyList(props) {
 						name={'endDate'}
 						maxDate={goal.endDate}
 						error={!errorObj.validDueDate}
-						helperText={!errorObj.validDueDate ? 'Please enter due date' : ''}
+						helperText={!errorObj.validDueDate ? t('MyGoalDueDate') : ''}
 					/>
 				</div>
 			</Fragment>
@@ -209,7 +209,7 @@ export default function KeyList(props) {
 									<TextField
 										className='key-result-name'
 										id='kr-name'
-										placeholder='Type Key Result Name...'
+										placeholder={t('MyGoalTypeKRName')}
 										fullWidth
 										InputLabelProps={{
 											shrink: true,
@@ -217,7 +217,7 @@ export default function KeyList(props) {
 										value={keyDetail.keyDescription}
 										onChange={(e) => handleKeyChange(e)}
 										error={keyDetail.keyDescription === '' && !errorObj.validKey}
-										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''}
+										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? t('MyGoalEnterKR') : ''}
 									/>
 								)}
 								<KeyContributor />

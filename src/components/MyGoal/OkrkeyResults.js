@@ -170,7 +170,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 					props.updateKeyDetail(allUserIds, 'contributors', keyDetail.keyToRemove, keyDetail, 1, true);
 				}
 			} else {
-				enqueueSnackbar(`${getFullName(selected[0])} is already aligned with this Key Result`, {
+				enqueueSnackbar(`${getFullName(selected[0])} ${t('MyGoalAlreadyAlignedKR')}`, {
 					variant: 'info',
 					autoHideDuration: 3000,
 				});

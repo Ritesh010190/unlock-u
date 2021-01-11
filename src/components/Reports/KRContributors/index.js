@@ -169,7 +169,7 @@ const KRContributors = (props) => {
 								))}
 							</List>
 						) : (
-							<Typography>No Contributor(s) added</Typography>
+							<Typography>{t('InsightsNoContributor')}</Typography>
 						)}
 					</Box>
 				</Box>

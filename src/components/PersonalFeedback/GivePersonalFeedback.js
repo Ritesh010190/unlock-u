@@ -197,7 +197,7 @@ const GivePersonalFeedback = (props) => {
 			.then((response) => {
 				if (Boolean(response) && response.data && response.data.status === 200) {
 					setLoader(false);
-					enqueueSnackbar('Given feedback submitted successfully', {
+					enqueueSnackbar(t('givePFSuccess'), {
 						variant: 'success',
 						autoHideDuration: 5000,
 					});
@@ -223,7 +223,7 @@ const GivePersonalFeedback = (props) => {
 			.catch(() => {
 				setLoader(false);
 				setFormDataUpdated(false);
-				enqueueSnackbar('Given feedback Failed', {
+				enqueueSnackbar(t('givePFReject'), {
 					variant: 'error',
 					autoHideDuration: 5000,
 				});
@@ -869,7 +869,7 @@ const GivePersonalFeedback = (props) => {
 								className={searchFeedback.trim() ? 'Mui-focused' : ''}
 								placeholder={t('giveForSearch')}
 								value={searchFeedback}
-								inputProps={{ 'aria-label': 'search' }}
+								inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 								onChange={(e) => handleSearchUserChange(e)}
 								onKeyDown={(e) => handleSearchUserClicked(e)}
 							/>
@@ -939,7 +939,7 @@ const GivePersonalFeedback = (props) => {
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
 								<Typography variant='h1' component='h2'>
-									{'OOPS!'}
+									{t('CommonOOPS')}
 								</Typography>
 								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 								<Typography>{t('needToType')}</Typography>

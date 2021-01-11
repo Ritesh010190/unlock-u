@@ -3,6 +3,7 @@ import { Box, Typography } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import ChartHeader from './ChartHeader';
+import { useTranslation } from 'react-i18next';
 
 export const getStatusAxis = (statusData) => {
 	const statusName = { lagging: 'lagging', atRisk: 'atRisk', onTrack: 'onTrack', notStarted: 'notStarted' };
@@ -40,6 +41,7 @@ export const getStatusAxis = (statusData) => {
 
 const OKRChart = (props) => {
 	const { getLeastRiskOkrReport, getLeastRiskKrReport, getUserDetails, okrDetail } = props;
+	const { t } = useTranslation();
 	const [selectedButton, setSelectedButton] = useState(0);
 	const [showDetails, setShowDetails] = useState(false);
 	const [details, setDetails] = useState([]);
@@ -155,9 +157,7 @@ const OKRChart = (props) => {
 						contributorDetail={contributorDetail}
 					/>
 					<div class='help-text'>
-						<Typography variant='body2'>
-							Please drag cursor and select the area to zoom in on a specific section of the chart
-						</Typography>
+						<Typography variant='body2'>{t('InsightsChartDragText')}</Typography>
 					</div>
 					<div className='okr-label-bg'></div>
 				</Box>

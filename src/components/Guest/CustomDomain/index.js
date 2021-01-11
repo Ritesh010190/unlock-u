@@ -83,7 +83,7 @@ export default function CustomDomain(props) {
 								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<Input
 										id='input-with-icon-adornment'
-										placeholder='Custom Domain'
+										placeholder={t('CustomDomainLabel')}
 										value={formData.url}
 										onChange={handleChange('url')}
 										endAdornment={
@@ -92,7 +92,9 @@ export default function CustomDomain(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.url && !formData.isUrlValid && <FormHelperText>{`URL is not valid`}</FormHelperText>}
+									{formData.url && !formData.isUrlValid && (
+										<FormHelperText>{t('CustomDomainUrlNotValid')}</FormHelperText>
+									)}
 									{formData.url && formData.isUrlValid && formData.messageList.url && (
 										<FormHelperText>{formData.messageList.url}</FormHelperText>
 									)}
@@ -102,7 +104,7 @@ export default function CustomDomain(props) {
 								<Button className='btn1 login-btn' disabled={!formData.formValid}>
 									{t('continue')}
 								</Button>
-								<Link to='/login'>Back</Link>
+								<Link to='/login'>{t('back')}</Link>
 								<div className='custom-login-form'>
 									<FormControl variant='outlined' style={{ width: '100%' }}>
 										<Input
@@ -139,7 +141,7 @@ export default function CustomDomain(props) {
 									<FormControlLabel
 										value='remember_me'
 										control={<Checkbox color='primary' />}
-										label='Remember Me'
+										label={t('CustomDomainRememberMe')}
 										labelPlacement='end'
 										className='rememberMe_box'
 									/>

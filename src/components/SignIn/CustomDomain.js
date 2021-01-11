@@ -5,8 +5,11 @@ import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 function CustomDomain() {
+	const { t } = useTranslation();
+
 	return (
 		<section className='sign-in-area'>
 			<div className='login-screen'>
@@ -17,9 +20,9 @@ function CustomDomain() {
 				</div>
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper custom-domain-content'>
-						<img src={Logo} alt='Logo' className='logo' />
-						<Typography variant='h2'>Use Custom Domain</Typography>
-						<Typography>To go to your company's login page, enter the custom domain name.</Typography>
+						<img src={Logo} alt={t('HeaderDrawerListLogo')} className='logo' />
+						<Typography variant='h2'>{t('useCustomDomain')}</Typography>
+						<Typography>{t('companyCustomDomain')}</Typography>
 						<form className='login-inner-form domain-form'>
 							<FormControl variant='outlined' style={{ width: '100%' }}>
 								<Input
@@ -35,15 +38,15 @@ function CustomDomain() {
 							<Typography className='info-domain'>https://domain.unlockokr.com</Typography>
 
 							<Link to='/custom-domain-login'>
-								<Button className='btn1 login-btn'>Continue</Button>
+								<Button className='btn1 login-btn'>{t('continue')}</Button>
 							</Link>
-							<Link to='/login'>Back</Link>
+							<Link to='/login'>{t('back')}</Link>
 						</form>
 
 						<div className='footer-content'>
-							&copy; 2020 Infopro Learning, Inc. All rights reserved. |
+							&copy; 2020 {t('infoproRights')} |
 							<Link target='_blank' to='/privacy-policy'>
-								Privacy Policy
+								{t('privacyPolicy')}
 							</Link>
 						</div>
 					</div>

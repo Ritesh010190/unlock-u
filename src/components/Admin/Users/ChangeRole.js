@@ -104,7 +104,7 @@ export const ChangeRole = (props) => {
 									<Fragment>
 										<div className='users-fields'>
 											<FormControl style={{ width: '100%' }}>
-												<InputLabel id='role-select-label'>Role</InputLabel>
+												<InputLabel id='role-select-label'>{t('UsersChangeRoleLabel')}</InputLabel>
 												<Select
 													required
 													labelId='role-select-label'
@@ -151,7 +151,7 @@ export const ChangeRole = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> {t('emailNotify')}
+												<strong>{t('RoleEditNote')}:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

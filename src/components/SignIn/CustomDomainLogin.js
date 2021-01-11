@@ -15,8 +15,10 @@ import Logo from '../../images/okr-logo.svg';
 import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 function CustomDomainLogin() {
+	const { t } = useTranslation();
 	const [values, setValues] = React.useState({
 		amount: '',
 		password: '',
@@ -47,8 +49,8 @@ function CustomDomainLogin() {
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper custom-login'>
 						<img src={Logo} alt='Logo' className='logo' />
-						<Typography variant='h2'>Welcome</Typography>
-						<Typography>Don't have an account? Request an UnlockOKR ID</Typography>
+						<Typography variant='h2'>{t('welcome')}</Typography>
+						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form custom-login-form'>
 							<FormControl variant='outlined' style={{ width: '100%' }}>
 								<Input
@@ -70,7 +72,7 @@ function CustomDomainLogin() {
 										<InputAdornment position='end'>
 											<IconButton
 												disableRipple='true'
-												aria-label='toggle password visibility'
+												aria-label={t('ResetPasswordInputAriaLabel')}
 												onClick={handleClickShowPassword}
 												onMouseDown={handleMouseDownPassword}
 											>
@@ -83,23 +85,23 @@ function CustomDomainLogin() {
 							<FormControlLabel
 								value='remember_me'
 								control={<Checkbox color='primary' />}
-								label='Remember Me'
+								label={t('CustomDomainRememberMe')}
 								labelPlacement='end'
 								className='rememberMe_box'
 							/>
 
 							<Link to='/login'>
-								<Button className='btn1 login-btn'>Log In</Button>
+								<Button className='btn1 login-btn'>{t('logIn')}</Button>
 							</Link>
 						</form>
 						<div className='forget-pass'>
-							<Link to='/recover-password'>Forget Password?</Link>
+							<Link to='/recover-password'>{t('CustomDomainSignInForgetPassword')}</Link>
 						</div>
 
 						<div className='footer-content'>
-							&copy; 2020 Infopro Learning, Inc. All rights reserved. |
+							&copy; 2020 {t('infoproRights')} |
 							<Link target='_blank' to='/privacy-policy'>
-								Privacy Policy
+								{t('privacyPolicy')}
 							</Link>
 						</div>
 					</div>

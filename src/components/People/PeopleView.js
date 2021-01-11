@@ -23,9 +23,9 @@ export default function PeopleView({ nodeData, handleToggle }) {
 						}
 					>
 						{nodeData.imagePath ? (
-							<Avatar aria-label='login user' className='view-people-map-img' src={nodeData.imagePath} />
+							<Avatar aria-label={t('PeopleViewLoginUser')} className='view-people-map-img' src={nodeData.imagePath} />
 						) : (
-							<Avatar aria-label='login user' className='view-people-map-img'>
+							<Avatar aria-label={t('PeopleViewLoginUser')} className='view-people-map-img'>
 								{getUserName(nodeData)}
 							</Avatar>
 						)}
@@ -35,14 +35,19 @@ export default function PeopleView({ nodeData, handleToggle }) {
 						<CardHeader
 							avatar={
 								item.imagePath ? (
-									<Avatar alignItems='flex-start' aria-label='user-image' src={item.imagePath} className='user-img' />
+									<Avatar
+										alignItems='flex-start'
+										aria-label={t('PeopleViewUserImage')}
+										src={item.imagePath}
+										className='user-img'
+									/>
 								) : (
 									<Avatar>{getUserName(item)}</Avatar>
 								)
 							}
 							action={
 								<IconButton
-									aria-label='settings'
+									aria-label={t('settings')}
 									className='more-action-btn'
 									onClick={(e) => handleToggle(e, e.currentTarget, nodeData)}
 								>
