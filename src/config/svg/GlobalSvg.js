@@ -330,8 +330,8 @@ export const CloseIcon = () => (
 export const LeftArrowIcon = () => (
 	<svg width='16' height='16' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M20.4783 6.88465C20.1557 6.70138 19.7596 6.70545 19.441 6.8953L9.57376 14.1141C9.26157 14.3 9.07031 14.6366 9.07031 15C9.07031 15.3634 9.26157 15.7 9.57376 15.8859L19.441 23.1047C19.7596 23.2946 20.1557 23.2986 20.4783 23.1153C20.8008 22.9321 21 22.5897 21 22.2188L21 7.78125C21 7.4103 20.8008 7.06793 20.4783 6.88465Z'
 			fill='#626262'
 		/>
@@ -341,8 +341,8 @@ export const LeftArrowIcon = () => (
 export const RightArrowIcon = () => (
 	<svg width='16' height='16' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M9.52175 6.88465C9.84426 6.70138 10.2404 6.70545 10.559 6.8953L20.4262 14.1141C20.7384 14.3 20.9297 14.6366 20.9297 15C20.9297 15.3634 20.7384 15.7 20.4262 15.8859L10.559 23.1047C10.2404 23.2946 9.84426 23.2986 9.52175 23.1153C9.19923 22.9321 9 22.5897 9 22.2188L9 7.78125C9 7.4103 9.19923 7.06793 9.52175 6.88465Z'
 			fill='#626262'
 		/>
@@ -358,24 +358,24 @@ export const BackArrow = () => (
 export const DeskPhone = () => (
 	<svg width='20' height='20' viewBox='0 0 31 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M12.25 0.922363L12.25 4.31247H30.8928V28.9962H0.892822V1.03614L12.25 0.922363ZM3.89282 4.00623V25.9962H27.8928V7.31247H9.24997L9.24996 3.95257L3.89282 4.00623Z'
 			fill='#626262'
 		/>
-		<path fill-rule='evenodd' clip-rule='evenodd' d='M9.25 28.3125V7.125H12.25V28.3125H9.25Z' fill='#626262' />
+		<path fillRule='evenodd' clipRule='evenodd' d='M9.25 28.3125V7.125H12.25V28.3125H9.25Z' fill='#626262' />
 		<path
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M28.75 14.25L10.375 14.25L10.375 11.25L28.75 11.25L28.75 14.25Z'
 			fill='#626262'
 		/>
-		<path fill-rule='evenodd' clip-rule='evenodd' d='M17.5 19.5H14.5V16.5H17.5V19.5Z' fill='#626262' />
-		<path fill-rule='evenodd' clip-rule='evenodd' d='M17.5 24H14.5V21H17.5V24Z' fill='#626262' />
-		<path fill-rule='evenodd' clip-rule='evenodd' d='M21.625 19.5H18.625V16.5H21.625V19.5Z' fill='#626262' />
-		<path fill-rule='evenodd' clip-rule='evenodd' d='M21.625 24H18.625V21H21.625V24Z' fill='#626262' />
-		<path fill-rule='evenodd' clip-rule='evenodd' d='M25.75 19.5H22.75V16.5H25.75V19.5Z' fill='#626262' />
-		<path fill-rule='evenodd' clip-rule='evenodd' d='M25.75 24H22.75V21H25.75V24Z' fill='#626262' />
+		<path fillRule='evenodd' clipRule='evenodd' d='M17.5 19.5H14.5V16.5H17.5V19.5Z' fill='#626262' />
+		<path fillRule='evenodd' clipRule='evenodd' d='M17.5 24H14.5V21H17.5V24Z' fill='#626262' />
+		<path fillRule='evenodd' clipRule='evenodd' d='M21.625 19.5H18.625V16.5H21.625V19.5Z' fill='#626262' />
+		<path fillRule='evenodd' clipRule='evenodd' d='M21.625 24H18.625V21H21.625V24Z' fill='#626262' />
+		<path fillRule='evenodd' clipRule='evenodd' d='M25.75 19.5H22.75V16.5H25.75V19.5Z' fill='#626262' />
+		<path fillRule='evenodd' clipRule='evenodd' d='M25.75 24H22.75V21H25.75V24Z' fill='#626262' />
 	</svg>
 );
 
