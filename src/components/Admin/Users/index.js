@@ -477,7 +477,7 @@ export default function Users(props) {
 							</Typography>
 						</ListItem>
 						<ListItem className='user-col7'>
-							<Typography>Actions </Typography>
+							<Typography>{t('UsersActions')} </Typography>
 						</ListItem>
 					</List>
 				</div>
@@ -577,7 +577,7 @@ export default function Users(props) {
 												)}
 											{user && user.lockStatus === -1 && (
 												//lockStatus = -1 - for first 15 day of quatrer start - We are using lock gray ICON with confirmation msg
-												<Tooltip title={`User is already unlocked`} arrow>
+												<Tooltip title={t('userAlreadyUnlocked')} arrow>
 													<Button className='unlock-purple-btn'>
 														<UnLockIconUser />
 													</Button>

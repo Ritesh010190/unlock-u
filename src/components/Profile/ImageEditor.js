@@ -32,10 +32,10 @@ export const ImageEditor = (props) => {
 				const fSize = file.size;
 				const fileSize = Math.round(fSize / 1000);
 				if (fileSize > 5000) {
-					enqueueSnackbar('Picture size should be less than 5MB', { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(t('ProfileImageSizeText'), { variant: 'error', autoHideDuration: 5000 });
 					event.target.value = '';
 				} else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
-					enqueueSnackbar(`Invalid file type. It should be ${allowedExtensions.toString()}`, {
+					enqueueSnackbar(`${t('ProfileImageFileTypeText')} ${allowedExtensions.toString()}`, {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -107,7 +107,7 @@ export const ImageEditor = (props) => {
 					showImageEditor({}, false);
 				}
 			});
-			enqueueSnackbar(`Profile image updated successfully`, { variant: 'success', autoHideDuration: 5000 });
+			enqueueSnackbar(t('ProfileImageUpdateText'), { variant: 'success', autoHideDuration: 5000 });
 		} else {
 			setUploadingPic(false);
 			const responseAPI = resp.data.messageList;
@@ -131,7 +131,7 @@ export const ImageEditor = (props) => {
 						setIsImageUpload(true);
 						setImage(null);
 						showImageEditor({}, false);
-						enqueueSnackbar(`Profile image has been deleted successfully`, {
+						enqueueSnackbar(t('OrgProfileLogoDelete'), {
 							variant: 'success',
 							autoHideDuration: 5000,
 						});
@@ -159,7 +159,7 @@ export const ImageEditor = (props) => {
 				<Box className='upload-action'>
 					<div className='upload-button'>
 						<label htmlFor='file-input-for-editor' className='upload-image-label'>
-							Upload Photo
+							{t('ProfileImageLabelText')}
 						</label>
 						<input
 							className='upload-image-file-input'
@@ -182,7 +182,7 @@ export const ImageEditor = (props) => {
 									if (image) {
 										setImage(null);
 										setIsImageUpload(true);
-										enqueueSnackbar(`Profile image has been deleted successfully`, {
+										enqueueSnackbar(t('OrgProfileLogoDelete'), {
 											variant: 'success',
 											autoHideDuration: 5000,
 										});
@@ -218,7 +218,7 @@ export const ImageEditor = (props) => {
 				</Box>
 				<Box display='flex' alignItems='center' justifyContent='space-between' className='image-setting'>
 					<Box width={'100%'} p={2}>
-						<Typography>Zoom</Typography>
+						<Typography>{t('ProfileImageZoomText')}</Typography>
 						<Slider
 							step={0.1}
 							min={1}
@@ -229,7 +229,7 @@ export const ImageEditor = (props) => {
 						/>
 					</Box>
 					<Box width={'100%'} p={2}>
-						<Typography>Straighten</Typography>
+						<Typography>{t('ProfileImageStraightenText')}</Typography>
 						<Slider
 							min={0}
 							max={360}
@@ -259,7 +259,7 @@ export const ImageEditor = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='delete'
-					message={'Are you sure you want to delete the image?'}
+					message={t('OrgLogoRemoveAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

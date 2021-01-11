@@ -2,13 +2,12 @@ import React, { Fragment, useState } from 'react';
 import { AlignObjective } from './AlignObjective';
 import { ImportObjective } from './ImportObjective';
 import { getLocalStorageItem } from '../../services/StorageService';
-import { getQuarterStartEnd, formatDate } from '../../config/utils';
+import { formatDate } from '../../config/utils';
 
 export default function CommonAlign(props) {
 	const { isAlign, open } = props;
-	let { currentYear } = getQuarterStartEnd();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const selectedYear = getLocalStorageItem('year');
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || new Date();
 	const [goalList, setGoalList] = useState([]);
@@ -28,7 +27,7 @@ export default function CommonAlign(props) {
 					obj.objectiveCycleId = cycleId;
 					obj.employeeId = userDetail.employeeId;
 					obj.contributors = [];
-					obj.year = currentYear;
+					obj.year = selectedYear;
 					obj.score = 0;
 					if (type === 2) {
 						obj.startDate = formatDate(new Date());

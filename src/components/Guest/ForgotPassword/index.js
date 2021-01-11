@@ -82,7 +82,7 @@ export default function ForgotPassword(props) {
 								<FormControl error={isFormSubmit && !formData.emailId}>
 									<Input
 										id='input-with-icon-adornment'
-										placeholder='Email Id'
+										placeholder={t('ForgotPasswordEmail')}
 										value={formData.emailId}
 										onChange={handleChange('emailId')}
 										endAdornment={
@@ -92,9 +92,9 @@ export default function ForgotPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{isFormSubmit && !formData.emailId && <FormHelperText>{`Email is required`}</FormHelperText>}
+									{isFormSubmit && !formData.emailId && <FormHelperText>{t('emailRequired')}</FormHelperText>}
 									{isFormSubmit && formData.emailId && !formData.isEmailValid && (
-										<FormHelperText>{`Email is not valid`}</FormHelperText>
+										<FormHelperText>{t('emailInvalid')}</FormHelperText>
 									)}
 								</FormControl>
 

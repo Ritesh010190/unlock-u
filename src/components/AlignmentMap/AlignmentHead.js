@@ -26,7 +26,7 @@ export default function AlignmentHead(props) {
 					<div className='back-to-main'>
 						<Typography variant='body2'>
 							<Link onClick={goBack}>
-								<BackArrow /> Back
+								<BackArrow /> {t('back')}
 							</Link>{' '}
 						</Typography>
 					</div>

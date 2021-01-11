@@ -413,9 +413,9 @@ const RequestPersonalFeedback = (props) => {
 							</Box>
 							<InputBase
 								className={searchFeedback.trim() ? 'Mui-focused' : ''}
-								placeholder='Search…'
+								placeholder={`${t('OrgHeaderSearch')}…`}
 								value={searchFeedback}
-								inputProps={{ 'aria-label': 'search' }}
+								inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 								onChange={(e) => handleChange(e)}
 								onKeyDown={(e) => searchClicked(e)}
 							/>
@@ -479,7 +479,7 @@ const RequestPersonalFeedback = (props) => {
 													alignItems='center'
 													justifyContent='flex-end'
 												>
-													<Tooltip title='Request 1:1' arrow>
+													<Tooltip title={t('requestOnetoOne')} arrow>
 														<Button
 															onClick={() =>
 																setModalProps({
@@ -494,12 +494,12 @@ const RequestPersonalFeedback = (props) => {
 														</Button>
 													</Tooltip>
 													{data.status === 4 ? (
-														<Typography className='cancelled'>Cancelled</Typography>
+														<Typography className='cancelled'>{t('RequestPFCancelled')}</Typography>
 													) : data.status === 3 ? (
-														<Typography className='received'>Received</Typography>
+														<Typography className='received'>{t('RequestPFReceived')}</Typography>
 													) : (
 														<Fragment>
-															<Tooltip title='Cancel Request' arrow>
+															<Tooltip title={t('RequestPFCancelRequest')} arrow>
 																<Button
 																	onClick={() =>
 																		setModalProps({
@@ -523,7 +523,7 @@ const RequestPersonalFeedback = (props) => {
 												</Box>
 											</Box>
 											<Box className='requested-expand-mssg feedback-message'>
-												<Typography>Message:</Typography>
+												<Typography>{t('FeedbackMessageLabel')}:</Typography>
 												<Typography>{data.requestRemark}</Typography>
 											</Box>
 										</Box>
@@ -560,7 +560,7 @@ const RequestPersonalFeedback = (props) => {
 													alignItems='center'
 													justifyContent='flex-end'
 												>
-													<Tooltip title='Request 1:1' arrow>
+													<Tooltip title={t('requestOnetoOne')} arrow>
 														<Button
 															onClick={() =>
 																setModalProps({
@@ -575,9 +575,9 @@ const RequestPersonalFeedback = (props) => {
 														</Button>
 													</Tooltip>
 													{data.status === 4 ? (
-														<Typography className='cancelled'>Cancelled</Typography>
+														<Typography className='cancelled'>{t('RequestPFCancelled')}</Typography>
 													) : data.status === 3 ? (
-														<Typography className='received'>Received</Typography>
+														<Typography className='received'>{t('RequestPFReceived')}</Typography>
 													) : (
 														<Fragment>
 															<Tooltip title='Cancel Request' arrow>
@@ -614,7 +614,7 @@ const RequestPersonalFeedback = (props) => {
 						<Box className='search-no-record' display='flex' justifyContent='center'>
 							<Box className='no-record-message'>
 								<Typography variant='h1' component='h2'>
-									{'OOPS!'}
+									{t('CommonOOPS')}
 								</Typography>
 								<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 								<Typography>{t('needToType')}</Typography>

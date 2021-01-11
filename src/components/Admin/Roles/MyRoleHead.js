@@ -72,11 +72,11 @@ export default function MyRoleHead(props) {
 								<SearchIcon />
 							</div>
 							<InputBase
-								placeholder='Search…'
+								placeholder={`${t('OrgHeaderSearch')}…`}
 								value={searchValue}
 								onChange={(e) => handleChange(e)}
 								onKeyDown={(e) => searchClicked(e)}
-								inputProps={{ 'aria-label': 'search' }}
+								inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 							/>
 						</div>
 						{/* {roleList && roleList.length > 0 && (
