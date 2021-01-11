@@ -30,6 +30,7 @@ $backgroundColor7: #ff9401;
 $backgroundColor8: #60a917;
 $backgroundColor9: #dae0ea;
 $backgroundColor10: rgba(249, 250, 251, 0.5);
+$backgroundColor11: #f1f2f4;
 $fontFamily: 'DM Sans', sans-serif;
 $fullWidth: 100%;
 $headerHeight: 64px;
@@ -81,11 +82,10 @@ $lineHeightSmall: 16px;
 	-moz-transition: all ease-in-out 0.25s;
 	-o-transition: all ease-in-out 0.25s;
 }
-@mixin transition-rotate{
+@mixin transition-rotate {
 	-webkit-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 	-moz-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 	-ms-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 	-o-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 	transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 }
-

@@ -67,7 +67,7 @@
 			.user-img {
 				svg {
 					path {
-						stroke: #ff9e9e;
+						stroke: $color6;
 					}
 				}
 			}
@@ -277,6 +277,13 @@
 		.custom-node-card {
 			.MuiCardHeader-content {
 				min-height: 75px;
+			}
+		}
+	}
+	.current-user-parent {
+		svg {
+			path {
+				stroke: $color6;
 			}
 		}
 	}
