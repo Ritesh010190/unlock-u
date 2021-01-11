@@ -37,7 +37,7 @@ function SimpleDialog(props) {
 			</Link>
 			<div className='about-us-wrapper'>
 				<div className='logo-img'>
-					<img src={Logo} alt='Logo' />
+					<img src={Logo} alt={t('HeaderDrawerListLogo')} />
 				</div>
 				<div className='inner'>
 					<div className='about-info'>
@@ -104,7 +104,7 @@ export default function DrawerList(props) {
 					</Link>
 				</MenuItem>
 				<MenuItem className='disable-link'>
-					<Tooltip title={'coming soon'} arrow>
+					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<LearningIcon />
 							<Typography>{t('learning')}</Typography>
@@ -112,7 +112,7 @@ export default function DrawerList(props) {
 					</Tooltip>
 				</MenuItem>
 				<MenuItem className='disable-link'>
-					<Tooltip title={'coming soon'} arrow>
+					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<MarketPlaceIcon />
 							<Typography>{t('marketplace')}</Typography>
@@ -120,7 +120,7 @@ export default function DrawerList(props) {
 					</Tooltip>
 				</MenuItem>
 				<MenuItem className='settings-link disable-link'>
-					<Tooltip title={'coming soon'} arrow>
+					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<SettingsIcon />
 							<Typography>{t('settings')}</Typography>
@@ -138,7 +138,7 @@ export default function DrawerList(props) {
 					</Link>
 				</MenuItem>
 				<MenuItem className='disable-link'>
-					<Tooltip title={'coming soon'} arrow>
+					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<JourneyIcon />
 							<Typography>{t('productTour')}</Typography>
@@ -146,7 +146,7 @@ export default function DrawerList(props) {
 					</Tooltip>
 				</MenuItem>
 				<MenuItem className='disable-link'>
-					<Tooltip title={'coming soon'} arrow>
+					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<HelpIcon />
 							<Typography>{t('helpCenter')}</Typography>

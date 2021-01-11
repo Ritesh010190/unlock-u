@@ -50,7 +50,7 @@ export default function SearchView(props) {
 							<div className='back-to-main'>
 								<Typography>
 									<Link onClick={goBack}>
-										<BackArrow /> Back
+										<BackArrow /> {t('back')}
 									</Link>{' '}
 									{t('watchingObjective', { name: currentUser.firstName })}
 								</Typography>

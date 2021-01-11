@@ -29,10 +29,10 @@ const LogoEditor = (props) => {
 				const fSize = file.size;
 				const fileSize = Math.round(fSize / 1024);
 				if (fileSize > 1024) {
-					enqueueSnackbar('Picture size should be less than 1MB', { variant: 'error', autoHideDuration: 5000 });
+					enqueueSnackbar(t('OrgLogo'), { variant: 'error', autoHideDuration: 5000 });
 					event.target.value = '';
 				} else if (!allowedExtensions.includes(extension ? extension.toLowerCase() : '')) {
-					enqueueSnackbar(`Invalid file type. It should be .png/.jpg/.svg`, {
+					enqueueSnackbar(t('OrgLogoType'), {
 						variant: 'error',
 						autoHideDuration: 5000,
 					});
@@ -100,7 +100,7 @@ const LogoEditor = (props) => {
 	const onDeleteIconClick = (e) => {
 		setImage(null);
 		removeLogo(e);
-		enqueueSnackbar(`Logo has been deleted successfully`, {
+		enqueueSnackbar(t('OrgLogoDelete'), {
 			variant: 'success',
 			autoHideDuration: 5000,
 		});
@@ -141,7 +141,7 @@ const LogoEditor = (props) => {
 								onClick={() => {
 									if (image) {
 										setImage(null);
-										enqueueSnackbar(`Profile image has been deleted successfully`, {
+										enqueueSnackbar(t('OrgProfileLogoDelete'), {
 											variant: 'success',
 											autoHideDuration: 5000,
 										});
@@ -217,7 +217,7 @@ const LogoEditor = (props) => {
 			{modalOpen && (
 				<AlertDialog
 					module='delete'
-					message={'Are you sure you want to delete the image?'}
+					message={t('OrgLogoRemoveAlert')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

@@ -423,7 +423,7 @@ export const AddUser = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> {t('emailNotify')}
+												<strong>{`${t('RoleEditNote')}:`}</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

@@ -315,7 +315,7 @@ export default function ViewFeedback(props) {
 																		>
 																			<TextField
 																				placeholder={t('typeMessageHere')}
-																				inputProps={{ 'aria-label': 'feedback comments' }}
+																				inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
 																				onChange={setMessageValue}
 																				error={formData.submit && formData.message.trim() === ''}
 																				helperText={

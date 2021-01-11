@@ -119,9 +119,9 @@ const ViewPersonalFeedback = (props) => {
 					</Box>
 					<InputBase
 						className={searchFeedback.trim() ? 'Mui-focused' : ''}
-						placeholder='Search…'
+						placeholder={`${t('OrgHeaderSearch')}…`}
 						value={searchFeedback}
-						inputProps={{ 'aria-label': 'search' }}
+						inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
 						onChange={(e) => handleChange(e)}
 						onKeyDown={(e) => searchClicked(e)}
 					/>
@@ -190,7 +190,7 @@ const ViewPersonalFeedback = (props) => {
 				<Box className='search-no-record' display='flex' justifyContent='center'>
 					<Box className='no-record-message'>
 						<Typography variant='h1' component='h2'>
-							{'OOPS!'}
+							{t('CommonOOPS')}
 						</Typography>
 						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 						<Typography>{t('needToType')}</Typography>

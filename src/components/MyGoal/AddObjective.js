@@ -25,7 +25,7 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
+import { formatDate, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
@@ -35,8 +35,7 @@ export const AddObjective = (props) => {
 	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const selectedYear = getLocalStorageItem('year');
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || '';
@@ -75,6 +74,7 @@ export const AddObjective = (props) => {
 	const [checkContributorRemove, setCheckContributorRemove] = useState(false);
 	const [deleteKr, setDeleteKr] = useState(false);
 	const childRef = useRef();
+
 	useEffect(() => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
 			setLoader(false);
@@ -130,7 +130,7 @@ export const AddObjective = (props) => {
 			setGoal({
 				...cloned,
 				objectiveCycleId: cycleId,
-				year: currentYear,
+				year: selectedYear,
 				selectedUser: cloned.contributors,
 				contributors: [...cloned.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: [...updated],
@@ -406,7 +406,7 @@ export const AddObjective = (props) => {
 					setGoal({
 						...cloned,
 						objectiveCycleId: cycleId,
-						year: currentYear,
+						year: selectedYear,
 						selectedUser: cloned.contributors,
 						contributors: [...cloned.contributors.map((item) => item.employeeId)],
 						myGoalsDetails: [...updated],
@@ -820,12 +820,12 @@ export const AddObjective = (props) => {
 														variant='inline'
 														format='MM/dd/yyyy'
 														id='start-date'
-														label='Start Date'
+														label={t('startDateLabel')}
 														value={goal.startDate ? goal.startDate : new Date()}
 														onChange={(e) => handleDateChange(e, 'startDate')}
 														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
-															'aria-label': 'change date',
+															'aria-label': t('CommonChangeDate'),
 														}}
 														disablePast
 														maxDate={cycleEndDate}
@@ -840,12 +840,12 @@ export const AddObjective = (props) => {
 														variant='inline'
 														format='MM/dd/yyyy'
 														id='end-date'
-														label='End Date'
+														label={t('MyGoalEndDate')}
 														value={goal.endDate ? goal.endDate : cycleEndDate}
 														onChange={(e) => handleDateChange(e, 'endDate')}
 														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
-															'aria-label': 'change date',
+															'aria-label': t('CommonChangeDate'),
 														}}
 														minDate={goal.startDate}
 														maxDate={cycleEndDate}

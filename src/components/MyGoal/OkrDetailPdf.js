@@ -1,4 +1,5 @@
 import React, { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Page, Text, View, Image, Document, Font } from '@react-pdf/renderer';
 import OKR_LOGO from '../../images/Unlock-OKR-Logo.png';
 import OKR_Profile_Pic from '../../images/pdf-user.png';
@@ -32,6 +33,7 @@ const getSource = (imagePath, type) =>
 
 export function OkrDetailPdf(props) {
 	const userData = props.data;
+	const { t } = useTranslation();
 	let { quarter, currentYear } = getQuarterStartEnd();
 
 	return (
@@ -63,26 +65,26 @@ export function OkrDetailPdf(props) {
 												{Boolean(userData.team) && <Text style={styles.text_last}>{userData.team}</Text>}
 											</View>
 											<View style={styles.view_profiles_okrs}>
-												<Text style={styles.textokr}>{userData.averageScore}% Score</Text>
-												<Text style={styles.textokr}>{userData.okrCount} Goals</Text>
-												<Text style={styles.textokr}>{userData.keyCount} Key Results</Text>
+												<Text style={styles.textokr}>{`${userData.averageScore} ${t('percentScore')}`}</Text>
+												<Text style={styles.textokr}>{`${userData.okrCount} ${t('goals')}`}</Text>
+												<Text style={styles.textokr}>{`${userData.keyCount} ${t('KeyResults')}`}</Text>
 											</View>
 											<View style={styles.view_profile_progress}>
 												<View style={styles.view_progress_list}>
 													<Text style={styles.textNotStartedCount}>{userData.notStarted}</Text>
-													<Text style={styles.textProgress}>Not Started</Text>
+													<Text style={styles.textProgress}>{t('MyGoalPdfNotStarted')}</Text>
 												</View>
 												<View style={styles.view_progress_list}>
 													<Text style={styles.textRiskCount}>{userData.atRisk}</Text>
-													<Text style={styles.textProgress}>At Risk</Text>
+													<Text style={styles.textProgress}>{t('InsightsCategoriesAtRisk')}</Text>
 												</View>
 												<View style={styles.view_progress_list}>
 													<Text style={styles.textLaggingCount}>{userData.lagging}</Text>
-													<Text style={styles.textProgress}>Lagging</Text>
+													<Text style={styles.textProgress}>{t('InsightsCategoriesLagging')}</Text>
 												</View>
 												<View style={styles.view_progress_list}>
 													<Text style={styles.textTrackCount}>{userData.onTrack}</Text>
-													<Text style={styles.textProgress}>On Track</Text>
+													<Text style={styles.textProgress}>{t('InsightsCategoriesOnTrack')}</Text>
 												</View>
 											</View>
 										</View>
@@ -90,7 +92,7 @@ export function OkrDetailPdf(props) {
 								</View>
 							</View>
 							<View style={styles.sub_header}>
-								<Text style={styles.sub_header_text2}>Goals & Key Results</Text>
+								<Text style={styles.sub_header_text2}>{t('MyGoalsPdfGoalKR')}</Text>
 							</View>
 
 							<View style={styles.pdf_content}>
@@ -98,7 +100,7 @@ export function OkrDetailPdf(props) {
 									<OkrObjective data={userData.pdfOkrResponses} />
 								</View>
 								<View style={styles.sub_header}>
-									<Text style={styles.sub_header_text2}>Contributors</Text>
+									<Text style={styles.sub_header_text2}>{t('contributors')}</Text>
 								</View>
 								<View style={styles.okr_contributors_summary}>
 									<OkrContributor data={userData.pdfUniqueContributorsResponses} />
@@ -108,7 +110,7 @@ export function OkrDetailPdf(props) {
 
 						<Text
 							style={styles.pageNumber}
-							render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`}
+							render={({ pageNumber, totalPages }) => `${t('MyGoalPage')} ${pageNumber} ${t('MyGoalOf')} ${totalPages}`}
 							fixed
 						/>
 					</Page>
@@ -142,6 +144,8 @@ export function OkrObjective(props) {
 	);
 }
 export function OkrKeyResult(props) {
+	const { t } = useTranslation();
+
 	return (
 		<View style={styles.list_bottom}>
 			{props.data &&
@@ -169,7 +173,7 @@ export function OkrKeyResult(props) {
 										<Text wrap={false} style={styles.dots}></Text>
 										<View wrap={false} style={styles.list_content} key={createUUID()}>
 											<Text style={styles.key_title}>{kr.keyDescription}</Text>
-											<Text style={styles.key_due_date}>Due Date: {getMonthDate(kr.dueDate)}</Text>
+											<Text style={styles.key_due_date}>{`${t('commonDueDate')}: ${getMonthDate(kr.dueDate)}`}</Text>
 										</View>
 										<View wrap={false} style={styles.key_result_right}>
 											<Text style={[styles.key_score, okrColor]}>{kr.score}%</Text>
