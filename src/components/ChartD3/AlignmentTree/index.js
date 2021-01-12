@@ -779,7 +779,7 @@ class Tree extends React.Component {
 										styles={
 											linkData.source.showKr
 												? {
-														stroke: '#C4E4FF',
+														stroke: '#39a3fa',
 														strokeWidth: 1,
 												  }
 												: styles.links

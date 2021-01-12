@@ -256,6 +256,11 @@
 	.MuiCardHeader-action {
 		.more-action-btn {
 			padding: 0.25em;
+			svg {
+				path {
+					stroke: none;
+				}
+			}
 		}
 	}
 	.okr-progress {

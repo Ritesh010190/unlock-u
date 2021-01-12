@@ -781,9 +781,6 @@ body {
 				.MuiTypography-body1 {
 					@include flex;
 					align-items: center;
-					color: $color9;
-					font-weight: 400;
-					font-size: 14px;
 					span {
 						width: 1.75em;
 						height: 1.75em;
@@ -1410,12 +1407,6 @@ body {
 		path {
 			fill: #ffffff;
 		}
-	}
-}
-#panel1a-header {
-	svg {
-		width: 10px;
-		height: 10px;
 	}
 }
 
