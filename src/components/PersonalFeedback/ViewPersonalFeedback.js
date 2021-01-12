@@ -44,7 +44,7 @@ const ViewPersonalFeedback = (props) => {
 						setViewPFList(response.data.entityList);
 						setLoader(false);
 
-						if (Boolean(feedbackData.feedbackDetailId)) {
+						if (Boolean(feedbackData) && feedbackData.feedbackDetailId) {
 							setTimeout(() => {
 								setExpandViewFeedback({ feedbackDetailId: feedbackData.feedbackDetailId });
 								var element = document.getElementById('viewPF' + feedbackData.feedbackDetailId);
