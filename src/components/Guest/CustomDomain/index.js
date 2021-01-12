@@ -13,11 +13,11 @@ import {
 } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import LoginImage from '../../../images/login-bg.svg';
-import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
 
 export default function CustomDomain(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -77,10 +77,10 @@ export default function CustomDomain(props) {
 					<div className='inner login-screen'>
 						<div className='login-inner-wrapper custom-domain-content custom-login'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('useCustomDomain')}</Typography>
+							<Typography variant='h2'>{t('useCustomDomain')}</Typography>
 							<Typography>{t('companyCustomDomain')}</Typography>
 							<form className='login-inner-form domain-form ' onSubmit={submitForm}>
-								<FormControl>
+								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder={t('CustomDomainLabel')}
@@ -106,7 +106,7 @@ export default function CustomDomain(props) {
 								</Button>
 								<Link to='/login'>{t('back')}</Link>
 								<div className='custom-login-form'>
-									<FormControl>
+									<FormControl variant='outlined' style={{ width: '100%' }}>
 										<Input
 											id='input-with-icon-adornment'
 											value={formData.username}
@@ -127,6 +127,7 @@ export default function CustomDomain(props) {
 											endAdornment={
 												<InputAdornment position='end'>
 													<IconButton
+														disableRipple='true'
 														aria-label='toggle password visibility'
 														onClick={handleClickShowPassword}
 														onMouseDown={handleMouseDownPassword}

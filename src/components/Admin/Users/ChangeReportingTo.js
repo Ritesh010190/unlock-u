@@ -94,7 +94,7 @@ export const ChangeReportingTo = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('changeReportingLabel')}</Typography>
+						<Typography variant='h3'>{t('changeReportingLabel')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 

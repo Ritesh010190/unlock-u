@@ -2,14 +2,13 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
-import { ProfileIcon } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import RecoverImg from '../../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -76,10 +75,10 @@ export default function ForgotPassword(props) {
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper '>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('recoverPassword')}</Typography>
+							<Typography variant='h2'>{t('recoverPassword')}</Typography>
 							<Typography>{t('emailRecoverPassword')}</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl error={isFormSubmit && !formData.emailId}>
+								<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.emailId}>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder={t('ForgotPasswordEmail')}

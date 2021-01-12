@@ -201,7 +201,7 @@ export const EditRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('editRoleLabel')}</Typography>
+						<Typography variant='h3'>{t('editRoleLabel')}</Typography>
 					</div>
 
 					{loader && <LinearLoader data={props.editRolesStatus === 'success'} />}

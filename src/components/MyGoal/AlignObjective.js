@@ -163,7 +163,7 @@ export const AlignObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('contributeToColleague')}</Typography>
+						<Typography variant='h3'>{t('contributeToColleague')}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -224,9 +224,6 @@ export const AlignObjective = (props) => {
 
 														<div>
 															<div className='okr-objective'>
-																<Typography variant='body2' component='span'>
-																	{props.type === 2 ? '' : ''}
-																</Typography>
 																<Box
 																	style={{
 																		overflow: 'hidden',
@@ -241,7 +238,7 @@ export const AlignObjective = (props) => {
 																		arrow
 																		placement='bottom-start'
 																	>
-																		<Typography>{okr.objectiveName}</Typography>
+																		<Typography variant='h4'>{okr.objectiveName}</Typography>
 																	</Tooltip>
 																</Box>
 															</div>

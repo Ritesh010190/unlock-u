@@ -3,7 +3,7 @@ import '../../styles/login.scss';
 import { Typography, FormControl, Input, InputAdornment, Button } from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
-import { ProfileIcon } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -21,10 +21,10 @@ function CustomDomain() {
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper custom-domain-content'>
 						<img src={Logo} alt={t('HeaderDrawerListLogo')} className='logo' />
-						<Typography variant='h5'>{t('useCustomDomain')}</Typography>
+						<Typography variant='h2'>{t('useCustomDomain')}</Typography>
 						<Typography>{t('companyCustomDomain')}</Typography>
 						<form className='login-inner-form domain-form'>
-							<FormControl>
+							<FormControl variant='outlined' style={{ width: '100%' }}>
 								<Input
 									id='input-with-icon-adornment'
 									placeholder='Custom Domain'

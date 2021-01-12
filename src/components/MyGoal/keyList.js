@@ -139,7 +139,8 @@ export default function KeyList(props) {
 						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 						onClick={handleChange}
 					>
-						{`${goal.myGoalsDetails && goal.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
+						<RightArrowIcon />
+						{`${goal.myGoalsDetails && goal.myGoalsDetails.length} ${t('keyResults')}`}
 					</Button>
 					{type === 'kr' && addKey.type !== 'assignOkr' && (
 						<Typography variant='body2'>
@@ -183,7 +184,7 @@ export default function KeyList(props) {
 												key={`${item.keyId}_${createUUID()}`}
 											>
 												<Typography>{item.keyDescription}</Typography>
-												<Box display='flex' alignItems='center' mb={2}>
+												<Box display='flex' alignItems='center'>
 													{getContributorAndDueDate(item)}
 												</Box>
 											</ListItem>
