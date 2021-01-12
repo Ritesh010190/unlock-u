@@ -28,7 +28,7 @@ export default function PrivacyPolicy() {
 						</a>{' '}
 						(the “Site”) and all products and services, including the UnlockOKR SaaS platform (the “Services”).
 					</Typography>
-					<Typography variant='h4'>Personal identification information</Typography>
+					<Typography variant='h3'>Personal identification information</Typography>
 					<Typography>
 						We may collect personal identification information from Users in a variety of ways, including, but not
 						limited to, when Users visit our site, subscribe to the newsletter, fill out a form, and in connection with
@@ -40,36 +40,36 @@ export default function PrivacyPolicy() {
 						identification information, except that it may prevent them from engaging in certain Site related
 						activities.
 					</Typography>
-					<Typography variant='h4'>Non-personal identification information</Typography>
+					<Typography variant='h3'>Non-personal identification information</Typography>
 					<Typography>
 						We may collect non-personal identification information about Users whenever they interact with our Site.
 						Non-personal identification information may include the browser name, the type of computer and technical
 						information about Users means of connection to our Site, such as the operating system and the Internet
 						service providers utilized and other similar information. activities.
 					</Typography>
-					<Typography variant='h4'>Web browser cookies</Typography>
+					<Typography variant='h3'>Web browser cookies</Typography>
 					<Typography>
 						Our Site may use “cookies” to enhance User experience. User’s web browser places cookies on their hard drive
 						for record-keeping purposes and sometimes to track information about them. User may choose to set their web
 						browser to refuse cookies, or to alert you when cookies are being sent. If they do so, note that some parts
 						of the Site may not function properly.
 					</Typography>
-					<Typography variant='h4'>How we use collected information</Typography>
+					<Typography variant='h3'>How we use collected information</Typography>
 					<Typography>We may collect and use Users personal information for the following purposes:</Typography>
 					<List>
 						<ListItem>
-							<Typography variant='subtitle2'>To improve customer service</Typography>
+							<Typography variant='h4'>To improve customer service</Typography>
 							<Typography>
 								Information you provide helps us respond to your customer service requests and support needs more
 								efficiently.
 							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>To improve our Site</Typography>
+							<Typography variant='h4'>To improve our Site</Typography>
 							<Typography>We may use feedback you provide to improve our products and services.</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>To send periodic emails</Typography>
+							<Typography variant='h4'>To send periodic emails</Typography>
 							<Typography>
 								We may use the email address to send User information and updates pertaining to their order. It may also
 								be used to respond to their inquiries, questions, and/or other requests. If User decides to opt-in to
@@ -79,7 +79,7 @@ export default function PrivacyPolicy() {
 							</Typography>
 						</ListItem>
 					</List>
-					<Typography variant='h4'>How we protect your information</Typography>
+					<Typography variant='h3'>How we protect your information</Typography>
 					<Typography>
 						We adopt appropriate data collection, storage and processing practices and security measures to protect
 						against unauthorized access, alteration, disclosure or destruction of your personal information, username,
@@ -100,7 +100,7 @@ export default function PrivacyPolicy() {
 						To learn more about how We comply with GDPR, please see Our GDPR page, which also contains information about
 						our partners (Data Processors) used to deliver the smooth operation of our Site or Services.
 					</Typography>
-					<Typography variant='h4'>Sharing Your Personal Information</Typography>
+					<Typography variant='h3'>Sharing Your Personal Information</Typography>
 					<Typography>
 						We do not sell, trade, or rent Users personal identification information to others. We may share generic
 						aggregated demographic information not linked to any personal identification information regarding visitors
@@ -120,7 +120,7 @@ export default function PrivacyPolicy() {
 						Us; (c) to investigate or assist in preventing any violation or potential violation of the law, this Privacy
 						Policy, or our Terms of Use.
 					</Typography>
-					<Typography variant='h4'>Data Storage and Data Protection Compliance</Typography>
+					<Typography variant='h3'>Data Storage and Data Protection Compliance</Typography>
 					<Typography>
 						Your data will be processed in data centers located in the United States of America, and as such, it may be
 						subject to U.S. laws and it may be accessible to the U.S. government, tribunals, law enforcement and
@@ -129,7 +129,7 @@ export default function PrivacyPolicy() {
 						Information is stored safely with us; in particular, we maintain compliance with US Data Protection Acts and
 						the General Data Protection Regulation within the EU.
 					</Typography>
-					<Typography variant='h4'>Your Choices Regarding Your Information</Typography>
+					<Typography variant='h3'>Your Choices Regarding Your Information</Typography>
 					<Typography>
 						You have several choices regarding use of your personal information on our Services. Under certain
 						circumstances, for example, where you are located in the European Economic Area (“EEA”) or if you are a
@@ -155,7 +155,7 @@ export default function PrivacyPolicy() {
 						You have the right not to receive discriminatory treatment by the business for the exercise of the privacy
 						rights conferred by California law.
 					</Typography>
-					<Typography variant='h4'>Email Communications</Typography>
+					<Typography variant='h3'>Email Communications</Typography>
 					<Typography>
 						We will periodically send you free newsletters and e-mails that directly promote the use of our Services.
 						When you receive promotional communications from us, you may indicate a preference to stop receiving further
@@ -164,7 +164,7 @@ export default function PrivacyPolicy() {
 						information below). Despite your indicated email preferences, we may send you service-related
 						communications, including notices of any updates to our Terms of Use or Privacy Policy.
 					</Typography>
-					<Typography variant='h4'>Changing or Deleting Your Personal Information</Typography>
+					<Typography variant='h3'>Changing or Deleting Your Personal Information</Typography>
 					<Typography>
 						You may change any of your personal information in your Account by editing your settings within your Account
 						or by sending an email to us at the address listed below. You may request deletion of your personal
@@ -174,7 +174,7 @@ export default function PrivacyPolicy() {
 						requirements). When we delete any information, it will be deleted from the active database, but may remain
 						in our archives or backups. We may also retain your information for fraud prevention or similar purposes.
 					</Typography>
-					<Typography variant='h4'>Web Browser Controls</Typography>
+					<Typography variant='h3'>Web Browser Controls</Typography>
 					<Typography>
 						You can prevent the use of certain Tracking Tools, such as cookies, on a device-by-device basis using the
 						controls in your web browser. These controls can be found in the Tools &gt; Internet Options (or similar)
@@ -183,37 +183,37 @@ export default function PrivacyPolicy() {
 					</Typography>
 					<List>
 						<ListItem>
-							<Typography variant='subtitle2'>Delete existing Tracking Tools</Typography>
+							<Typography variant='h4'>Delete existing Tracking Tools</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>Disable future Tracking Tools</Typography>
+							<Typography variant='h4'>Disable future Tracking Tools</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>
+							<Typography variant='h4'>
 								Set your browser to provide you with a warning each time a cookie or certain other Tracking Tools are
 								being set
 							</Typography>
 						</ListItem>
 					</List>
-					<Typography variant='h4'>Do Not Track Signals</Typography>
+					<Typography variant='h3'>Do Not Track Signals</Typography>
 					<Typography>
 						Some web browsers may transmit “do not track” signals to the websites and other online services with which
 						your web browser communicates. There is no standard that governs what, if anything, websites should do when
 						they receive these signals. We currently do not take action in response to these signals. If and when a
 						standard is established, we may revise our policy on responding to these signals.
 					</Typography>
-					<Typography variant='h4'>California Online Privacy Protection Act Compliance</Typography>
+					<Typography variant='h3'>California Online Privacy Protection Act Compliance</Typography>
 					<Typography>
 						Because we value your privacy we have taken the necessary precautions to be in compliance with the
 						California Online Privacy Protection Act. We therefore will not distribute your personal data to outside
 						parties without your consent.
 					</Typography>
-					<Typography variant='h4'>Service Quality Monitoring</Typography>
+					<Typography variant='h3'>Service Quality Monitoring</Typography>
 					<Typography>
 						Many of our interactions may involve you calling us or our calling you. Please be aware that it is our
 						general practice to monitor and in some cases record such calls for quality assurance purposes.
 					</Typography>
-					<Typography variant='h4'>Third party websites</Typography>
+					<Typography variant='h3'>Third party websites</Typography>
 					<Typography>
 						Users may find advertising or other content on our Site that link to the sites and services of our partners,
 						suppliers, advertisers, sponsors, licensors and other third parties. We do not control the content or links
@@ -223,7 +223,7 @@ export default function PrivacyPolicy() {
 						Browsing and interaction on any other website, including websites which have a link to our Site, is subject
 						to that website’s own terms and policies.
 					</Typography>
-					<Typography variant='h4'>Changes to this Privacy Policy</Typography>
+					<Typography variant='h3'>Changes to this Privacy Policy</Typography>
 					<Typography>
 						This Privacy Policy is subject to occasional revision. If we make any material changes in the way we use
 						your personal information, we will notify existing users of our Site or Services or others who previously
@@ -242,7 +242,7 @@ export default function PrivacyPolicy() {
 						shall indicate your acknowledgement of such changes and agreement to be bound by the terms and conditions of
 						such changes.
 					</Typography>
-					<Typography variant='h4'>Contact Us</Typography>
+					<Typography variant='h3'>Contact Us</Typography>
 					<Typography>
 						If you have any questions about this Privacy Policy, please contact us at the following address or email
 					</Typography>
@@ -252,7 +252,7 @@ export default function PrivacyPolicy() {
 						Plainsboro, NJ 08536.
 						<br /> <a href='mailto:support@unlockokr.com'> support@unlockokr.com</a>
 					</Typography>
-					<Typography variant='h4'>Policy On Information Collected From Children</Typography>
+					<Typography variant='h3'>Policy On Information Collected From Children</Typography>
 					<Typography>
 						We do not intentionally gather personal information from visitors who are under the age of 16. If a child
 						under 16 submits personal information to us and we learn that the personal information is the information of

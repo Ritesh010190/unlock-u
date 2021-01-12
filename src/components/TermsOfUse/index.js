@@ -22,7 +22,7 @@ export default function TermsOfUse() {
 			<Box className='main-wrapper'>
 				<Box class='inner-wrapper'>
 					<Typography variant='h2'>Terms Of Use</Typography>
-					<Typography variant='h4'>Agreement to Terms</Typography>
+					<Typography variant='h3'>Agreement to Terms</Typography>
 					<Typography>
 						These Terms of Use constitute a legally binding agreement made between you, whether personally or on behalf
 						of an entity (“you”) and Infopro Learning, Inc (“we,” “us” or “our”), concerning your access to and use of
@@ -54,7 +54,7 @@ export default function TermsOfUse() {
 						The Site is intended for users who are at least 18 years old. Persons under the age of 18 are not permitted
 						to use or register for the Site.
 					</Typography>
-					<Typography variant='h4'>Intellectual Property Rights</Typography>
+					<Typography variant='h3'>Intellectual Property Rights</Typography>
 					<Typography>
 						Unless otherwise indicated, the Site is our proprietary property and all source code, databases,
 						functionality, software, website designs, audio, video, text, photographs, and graphics on the Site
@@ -73,41 +73,41 @@ export default function TermsOfUse() {
 						solely for your personal, non-commercial use. We reserve all rights not expressly granted to you in and to
 						the Site, the Content and the Marks.
 					</Typography>
-					<Typography variant='h4'>User Representations</Typography>
+					<Typography variant='h3'>User Representations</Typography>
 					<Typography>By using the Site, you represent and warrant that:</Typography>
 					<List>
 						<ListItem>
-							<Typography variant='subtitle2'>
+							<Typography variant='h4'>
 								All registration information you submit will be true, accurate, current, and complete;
 							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>
+							<Typography variant='h4'>
 								You will maintain the accuracy of such information and promptly update such registration information as
 								necessary;{' '}
 							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>
+							<Typography variant='h4'>
 								you have the legal capacity and you agree to comply with these Terms of Use;
 							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>you are not a minor in the jurisdiction in which you reside;</Typography>
+							<Typography variant='h4'>you are not a minor in the jurisdiction in which you reside;</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>
+							<Typography variant='h4'>
 								you will not access the Site through automated or non-human means, whether through a bot, script or
 								otherwise;
 							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>
+							<Typography variant='h4'>
 								you will not use the Site for any illegal or unauthorized purpose; and
 							</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>
+							<Typography variant='h4'>
 								your use of the Site will not violate any applicable law or regulation.
 							</Typography>
 						</ListItem>
@@ -117,24 +117,24 @@ export default function TermsOfUse() {
 						suspend or terminate your account and refuse any and all current or future use of the Site (or any portion
 						thereof).
 					</Typography>
-					<Typography variant='h4'>User Registration</Typography>
+					<Typography variant='h3'>User Registration</Typography>
 					<Typography>
 						You may be required to register with the Site. You agree to keep your password confidential and will be
 						responsible for all use of your account and password. We reserve the right to remove, reclaim, or change a
 						username you select if we determine, in our sole discretion, that such username is inappropriate, obscene,
 						or otherwise objectionable.
 					</Typography>
-					<Typography variant='h4'>Fees And Payment</Typography>
+					<Typography variant='h3'>Fees And Payment</Typography>
 					<Typography>We accept the following forms of payment:</Typography>
 					<List>
 						<ListItem>
-							<Typography variant='subtitle2'>Visa</Typography>
+							<Typography variant='h4'>Visa</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>Mastercard</Typography>
+							<Typography variant='h4'>Mastercard</Typography>
 						</ListItem>
 						<ListItem>
-							<Typography variant='subtitle2'>American Express</Typography>
+							<Typography variant='h4'>American Express</Typography>
 						</ListItem>
 					</List>
 					<Typography>
@@ -154,13 +154,13 @@ export default function TermsOfUse() {
 						We reserve the right to correct any errors or mistakes in pricing, even if we have already requested or
 						received payment. We also reserve the right to refuse any order placed through the Site.
 					</Typography>
-					<Typography variant='h4'>Cancellation</Typography>
+					<Typography variant='h3'>Cancellation</Typography>
 					<Typography>
 						You can cancel your subscription at any time by logging into your account or contacting us using the contact
 						information provided below. Your cancellation will take effect at the end of the current payment term. All
 						website and policy info will be deleted upon the end of the subscription.
 					</Typography>
-					<Typography variant='h4'>Prohibited Activities</Typography>
+					<Typography variant='h3'>Prohibited Activities</Typography>
 					<Typography>
 						You may not access or use the Site for any purpose other than that for which we make the Site available. The
 						Site may not be used in connection with any commercial endeavours except those that are specifically
@@ -254,7 +254,7 @@ export default function TermsOfUse() {
 							<Typography>Use the Site in a manner inconsistent with any applicable laws or regulations.</Typography>
 						</ListItem>
 					</List>
-					<Typography variant='h4'>User Generated Contributions</Typography>
+					<Typography variant='h3'>User Generated Contributions</Typography>
 					<Typography>
 						The Site may invite you to chat, contribute to, or participate in blogs, message boards, online forums, and
 						other functionality, and may provide you with the opportunity to create, submit, post, display, transmit,
@@ -297,7 +297,7 @@ export default function TermsOfUse() {
 						Any use of the Site in violation of the foregoing violates these Terms of Use and may result in, among other
 						things, termination or suspension of your rights to use the Site.
 					</Typography>
-					<Typography variant='h4'>Contribution License</Typography>
+					<Typography variant='h3'>Contribution License</Typography>
 					<Typography>
 						By posting your Contributions to any part of the Site, you automatically grant, and you represent and
 						warrant that you have the right to grant, to us an unrestricted, unlimited, irrevocable, perpetual,
@@ -334,7 +334,7 @@ export default function TermsOfUse() {
 							obligation to monitor your Contributions.
 						</ListItem>
 					</List>
-					<Typography variant='h4'>Submissions</Typography>
+					<Typography variant='h3'>Submissions</Typography>
 					<Typography>
 						You acknowledge and agree that any questions, comments, suggestions, ideas, feedback, or other information
 						regarding the Site (“Submissions”) provided by you to us are non-confidential and shall become our sole
@@ -345,7 +345,7 @@ export default function TermsOfUse() {
 						right to submit such Submissions. You agree there shall be no recourse against us for any alleged or actual
 						infringement or misappropriation of any proprietary right in your Submissions.
 					</Typography>
-					<Typography variant='h4'>Third-party Websites And Content</Typography>
+					<Typography variant='h3'>Third-party Websites And Content</Typography>
 					<Typography>
 						The Site may contain (or you may be sent via the Site) links to other websites (“Third-Party Websites”) as
 						well as articles, photographs, text, graphics, pictures, designs, music, sound, video, information,
@@ -368,7 +368,7 @@ export default function TermsOfUse() {
 						Additionally, you shall hold us harmless from any losses sustained by you or harm caused to you relating to
 						or resulting in any way from any Third-Party Content or any contact with Third-Party Websites.
 					</Typography>
-					<Typography variant='h4'>Site Management</Typography>
+					<Typography variant='h3'>Site Management</Typography>
 					<Typography>We reserve the right, but not the obligation, to:</Typography>
 					<List>
 						<ListItem>Monitor the Site for violations of these Terms of Use;</ListItem>
@@ -389,7 +389,7 @@ export default function TermsOfUse() {
 							proper functioning of the Site.
 						</ListItem>
 					</List>
-					<Typography variant='h4'>Privacy Policy</Typography>
+					<Typography variant='h3'>Privacy Policy</Typography>
 					<Typography>
 						We care about data privacy and security. Please review our Privacy Policy:
 						<Link target='_blank' to='/privacy-policy'>
@@ -398,7 +398,7 @@ export default function TermsOfUse() {
 						. By using the Site, you agree to be bound by our Privacy Policy, which is incorporated into these Terms of
 						Use.
 					</Typography>
-					<Typography variant='h4'>Term and Termination</Typography>
+					<Typography variant='h3'>Term and Termination</Typography>
 					<Typography>
 						These Terms of Use shall remain in full force and effect while you use the Site. Without Limiting Any Other
 						Provision Of These Terms Of Use, We Reserve The Right To, In Our Sole Discretion And Without Notice Or
@@ -415,7 +415,7 @@ export default function TermsOfUse() {
 						right to take appropriate legal action, including without limitation pursuing civil, criminal, and
 						injunctive redress.
 					</Typography>
-					<Typography variant='h4'>Modifications and Interruptions</Typography>
+					<Typography variant='h3'>Modifications and Interruptions</Typography>
 					<Typography>
 						We reserve the right to change, modify, or remove the contents of the Site at any time or for any reason at
 						our sole discretion without notice. However, we have no obligation to update any information on our Site. We
@@ -432,20 +432,20 @@ export default function TermsOfUse() {
 						discontinuance of the Site. Nothing in these Terms of Use will be construed to obligate us to maintain and
 						support the Site or to supply any corrections, updates, or releases in connection therewith.
 					</Typography>
-					<Typography variant='h4'>Governing Law</Typography>
+					<Typography variant='h3'>Governing Law</Typography>
 					<Typography>
 						These Terms of Use and your use of the Site are governed by and construed in accordance with the laws of the
 						State of New York applicable to agreements made and to be entirely performed within the State of New York,
 						without regard to its conflict of law principles.
 					</Typography>
-					<Typography variant='h4'>Corrections</Typography>
+					<Typography variant='h3'>Corrections</Typography>
 					<Typography>
 						There may be information on the Site that contains typographical errors, inaccuracies, or omissions,
 						including descriptions, pricing, availability, and various other information. We reserve the right to
 						correct any errors, inaccuracies, or omissions and to change or update the information on the Site at any
 						time, without prior notice.
 					</Typography>
-					<Typography variant='h4'>Disclaimer</Typography>
+					<Typography variant='h3'>Disclaimer</Typography>
 					<Typography>
 						The site is provided on an as-is and as-available basis. You agree that your use of the site and our
 						services will be at your sole risk. To the fullest extent permitted by law, we disclaim all warranties,
@@ -467,7 +467,7 @@ export default function TermsOfUse() {
 						service through any medium or in any environment, you should use your best judgment and exercise caution
 						where appropriate.
 					</Typography>
-					<Typography variant='h4'>Limitations of Liability</Typography>
+					<Typography variant='h3'>Limitations of Liability</Typography>
 					<Typography>
 						In No Event Will We Or Our Directors, Employees, Or Agents Be Liable To You Or Any Third Party For Any
 						Direct, Indirect, Consequential, Exemplary, Incidental, Special, Or Punitive Damages, Including Lost Profit,
@@ -479,7 +479,7 @@ export default function TermsOfUse() {
 						Damages. If These Laws Apply To You, Some Or All Of The Above Disclaimers Or Limitations May Not Apply To
 						You, And You May Have Additional Rights.
 					</Typography>
-					<Typography variant='h4'>Indemnification</Typography>
+					<Typography variant='h3'>Indemnification</Typography>
 					<Typography>
 						You agree to defend, indemnify, and hold us harmless, including our subsidiaries, affiliates, and all of our
 						respective officers, agents, partners, and employees, from and against any loss, damage, liability, claim,
@@ -493,7 +493,7 @@ export default function TermsOfUse() {
 						reasonable efforts to notify you of any such claim, action, or proceeding which is subject to this
 						indemnification upon becoming aware of it.
 					</Typography>
-					<Typography variant='h4'>User Data</Typography>
+					<Typography variant='h3'>User Data</Typography>
 					<Typography>
 						We will maintain certain data that you transmit to the Site for the purpose of managing the performance of
 						the Site, as well as data relating to your use of the Site. Although we perform regular routine backups of
@@ -502,7 +502,7 @@ export default function TermsOfUse() {
 						any such data, and you hereby waive any right of action against us arising from any such loss or corruption
 						of such data.
 					</Typography>
-					<Typography variant='h4'>Electronic Communications, Transactions, and Signatures</Typography>
+					<Typography variant='h3'>Electronic Communications, Transactions, and Signatures</Typography>
 					<Typography>
 						Visiting the Site, sending us emails, and completing online forms constitute electronic communications. You
 						consent to receive electronic communications, and you agree that all agreements, notices, disclosures, and
@@ -514,7 +514,7 @@ export default function TermsOfUse() {
 						signature or delivery or retention of non-electronic records, or to payments or the granting of credits by
 						any means other than electronic means.
 					</Typography>
-					<Typography variant='h4'>Miscellaneous</Typography>
+					<Typography variant='h3'>Miscellaneous</Typography>
 					<Typography>
 						These Terms of Use and any policies or operating rules posted by us on the Site or in respect to the Site
 						constitute the entire agreement and understanding between you and us. Our failure to exercise or enforce any
@@ -530,7 +530,7 @@ export default function TermsOfUse() {
 						may have based on the electronic form of these Terms of Use and the lack of signing by the parties hereto to
 						execute these Terms of Use.
 					</Typography>
-					<Typography variant='h4'>Contact Us</Typography>
+					<Typography variant='h3'>Contact Us</Typography>
 					<Typography>
 						In order to resolve a complaint regarding the Site or to receive further information regarding use of the
 						Site, please contact us at:
