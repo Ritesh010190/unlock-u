@@ -3,15 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
-import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 
-import './style.scss';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
 
 export default function Login(props) {
@@ -169,10 +169,10 @@ export default function Login(props) {
 				<div className='inner login-form-area'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
-						<Typography variant='h5'>{t('welcome')}</Typography>
+						<Typography variant='h2'>{t('welcome')}</Typography>
 						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl error={isFormSubmit && !formData.userName}>
+							<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.userName}>
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
@@ -203,6 +203,7 @@ export default function Login(props) {
 									endAdornment={
 										<InputAdornment position='end'>
 											<IconButton
+												disableRipple='true'
 												aria-label={t('ResetPasswordInputAriaLabel')}
 												onClick={handleClickShowPassword}
 												onMouseDown={handleMouseDownPassword}

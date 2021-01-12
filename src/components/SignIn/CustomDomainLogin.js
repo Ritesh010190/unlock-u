@@ -12,7 +12,8 @@ import {
 } from '@material-ui/core';
 import LoginImage from '../../images/login-bg.svg';
 import Logo from '../../images/okr-logo.svg';
-import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -48,10 +49,10 @@ function CustomDomainLogin() {
 				<div className='inner login-screen'>
 					<div className='login-inner-wrapper custom-login'>
 						<img src={Logo} alt='Logo' className='logo' />
-						<Typography variant='h5'>{t('welcome')}</Typography>
+						<Typography variant='h2'>{t('welcome')}</Typography>
 						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form custom-login-form'>
-							<FormControl>
+							<FormControl variant='outlined' style={{ width: '100%' }}>
 								<Input
 									id='input-with-icon-adornment'
 									endAdornment={
@@ -70,6 +71,7 @@ function CustomDomainLogin() {
 									endAdornment={
 										<InputAdornment position='end'>
 											<IconButton
+												disableRipple='true'
 												aria-label={t('ResetPasswordInputAriaLabel')}
 												onClick={handleClickShowPassword}
 												onMouseDown={handleMouseDownPassword}

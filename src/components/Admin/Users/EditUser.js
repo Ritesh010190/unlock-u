@@ -208,7 +208,7 @@ export const EditUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('UsersEditUsers')}</Typography>
+						<Typography variant='h3'>{t('UsersEditUsers')}</Typography>
 					</div>
 					{loader && <LinearLoader data={props.editUsersStatus === 'success'} />}
 

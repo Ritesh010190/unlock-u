@@ -9,7 +9,6 @@ import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
 import { clearLocalStorage } from '../../../services/StorageService';
 
 export default function ResetPassword(props) {
@@ -122,7 +121,7 @@ export default function ResetPassword(props) {
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper reset-inner-form'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('createPassword')}</Typography>
+							<Typography variant='h2'>{t('createPassword')}</Typography>
 							<Typography>{t('enterNewPassword')}</Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
 								{isTokenExpire && (
@@ -147,7 +146,11 @@ export default function ResetPassword(props) {
 										className='password'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton aria-label={t('ResetPasswordInputAriaLabel')} onClick={handleClickShowPassword}>
+												<IconButton
+													disableRipple='true'
+													aria-label={t('ResetPasswordInputAriaLabel')}
+													onClick={handleClickShowPassword}
+												>
 													{formData.showPassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>
@@ -172,7 +175,11 @@ export default function ResetPassword(props) {
 										className='reset-pass'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton aria-label='toggle password visibility' onClick={handleClickShowRePassword}>
+												<IconButton
+													disableRipple='true'
+													aria-label='toggle password visibility'
+													onClick={handleClickShowRePassword}
+												>
 													{formData.showRePassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>

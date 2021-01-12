@@ -93,7 +93,7 @@ export const ChangeRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('changeRoleLabel')}</Typography>
+						<Typography variant='h3'>{t('changeRoleLabel')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 

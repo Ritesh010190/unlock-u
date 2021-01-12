@@ -1,13 +1,10 @@
-@import '../styles/base.scss';
+@import '../styles/globalVariable.scss';
 
 .personal-feedback-menu {
 	margin-top: 0.25em;
 	.MuiListItemIcon-root {
 		min-width: auto;
 		margin-right: 0.75em;
-	}
-	.MuiListItemText-root {
-		margin: 0;
 	}
 }
 .personal-feedback-menu {
@@ -44,6 +41,10 @@
 				border-bottom: 1px solid $color2Light1;
 			}
 		}
+		.MuiInputBase-root {
+			border-bottom: 0px;
+			padding: 0px;
+		}
 	}
 	.sorting-action {
 		a {
@@ -52,6 +53,7 @@
 			color: $color2;
 			padding: 0 0.5em;
 			border-right: 1px solid $color2;
+			line-height: $textSize2;
 			&:last-child {
 				padding-right: 0;
 				border: none;
@@ -67,24 +69,22 @@
 		padding-bottom: 1em;
 	}
 	.personal-feed-col1 {
-		width: 42%;
+		width: 41%;
 		.MuiAvatar-root {
-			margin-right: 0.75em;
-			width: 30px;
-			height: 30px;
+			margin-right: 0.5em;
 		}
 	}
 	.personal-feed-col2 {
-		width: 16%;
+		width: 18%;
 		text-align: center;
 	}
 	.personal-feed-col3 {
-		width: 42%;
+		width: 41%;
 		button {
 			margin: 0 1em;
 			min-width: auto;
-			width: 35px;
-			height: 35px;
+			width: 2em;
+			height: 2em;
 			border-radius: 50%;
 			border: 1px solid $color2;
 			svg {
@@ -112,7 +112,7 @@
 		}
 	}
 	.requested-expand-mssg {
-		padding-left: 3.25em;
+		padding-left: 2.84375em;
 	}
 }
 .feedback-scale {
@@ -142,7 +142,7 @@
 			.feedback-message,
 			.feedback-ratings-area {
 				.MuiFormControl-root {
-					padding-bottom: 1em;
+					padding-bottom: 0.875em;
 				}
 			}
 		}
@@ -152,20 +152,20 @@
 	.okr-drawer-content {
 		.feedback-ratings-area {
 			.MuiFormControl-root {
-				padding-bottom: 1em;
+				padding-bottom: 0.875em;
 			}
 		}
 	}
 }
 
 .praise-area {
-	padding: 0.75em 1.5em;
+	padding: 0.65625em 1.5em;
 	@include flex;
 	flex-wrap: wrap;
 	.praise-rating {
 		position: relative;
 		flex: 0 0 50%;
-		padding-bottom: 2.25em;
+		padding-bottom: 1.96875em;
 		.Mui-disabled {
 			opacity: 1;
 		}
@@ -284,7 +284,7 @@
 .feedback-comments-area {
 	&.pf-comments-area {
 		.comments-zoom-out {
-			padding-right: 1.75em;
+			padding-right: 1.53em;
 		}
 		.feedback-message {
 			.MuiTypography-body1:first-child {
@@ -347,8 +347,9 @@
 .rbt-input-main-personal-feedback,
 .rbt-input-single-icon {
 	.rbt-input-main {
-		background-image: url(../images/user-single-icon.svg) !important;
+		background-image: url(../images/user-icon.svg) !important;
 		background-repeat: no-repeat;
+		background-size: 18px !important;
 	}
 }
 .okr-drawer-area {
@@ -364,4 +365,7 @@
 			margin-top: 2em;
 		}
 	}
+}
+.MuiRating-iconEmpty {
+	color: $color9 !important;
 }

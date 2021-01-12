@@ -191,7 +191,7 @@ export const AddRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('createRoleLabel')}</Typography>
+						<Typography variant='h3'>{t('createRoleLabel')}</Typography>
 					</div>
 
 					{loader && <LinearLoader data={props.addRolesStatus === 'success'} />}

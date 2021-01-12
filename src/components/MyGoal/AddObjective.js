@@ -718,13 +718,13 @@ export const AddObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{addKey.type === 'addObjective' && <Typography variant='h4'>{t('createGoalLabel')}</Typography>}
-						{addKey.type === 'addKey' && <Typography variant='h4'>{t('addKeyResult')}</Typography>}
-						{addKey.type === 'editKey' && <Typography variant='h4'>{t('editKeyResult')}</Typography>}
+						{addKey.type === 'addObjective' && <Typography variant='h3'>{t('createGoalLabel')}</Typography>}
+						{addKey.type === 'addKey' && <Typography variant='h3'>{t('addKeyResult')}</Typography>}
+						{addKey.type === 'editKey' && <Typography variant='h3'>{t('editKeyResult')}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
-							<Typography variant='h4'>{t('assignContributor')}</Typography>
+							<Typography variant='h3'>{t('assignContributor')}</Typography>
 						)}
-						{addKey.type === 'editOkr' && <Typography variant='h4'>{t('editObjective')}</Typography>}
+						{addKey.type === 'editOkr' && <Typography variant='h3'>{t('editObjective')}</Typography>}
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 								<MenuItem value={'createObjective'}>{t('createGoalLabel')}</MenuItem>

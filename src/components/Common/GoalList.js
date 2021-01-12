@@ -17,13 +17,14 @@ export default function GoalList(props) {
 				</Typography>
 				<Box style={okr.expand ? {} : Styles.twoLine}>
 					<Tooltip title={okr.objectiveDescription} arrow>
-						<Typography>{okr.objectiveName}</Typography>
+						<Typography variant='h4'>{okr.objectiveName}</Typography>
 					</Tooltip>
 				</Box>
 			</div>
 			<div className='okr-keys rightarrow'>
 				<Button variant='contained' className={okr.expand ? 'btn3 btn-collapsed' : 'btn3'}>
-					{`${okr.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
+					<RightArrowIcon />
+					{`${okr.myGoalsDetails.length} ${t('keyResults')}`}
 				</Button>
 			</div>
 		</ListItem>
