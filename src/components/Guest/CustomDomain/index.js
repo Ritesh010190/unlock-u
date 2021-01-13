@@ -149,10 +149,12 @@ export default function CustomDomain(props) {
 							</form>
 
 							<div className='footer-content'>
-								&copy; {currentYear} {t('infoproRights')}
-								<Link target='_blank' to='/privacy-policy'>
-									{t('privacyPolicy')}
-								</Link>
+								<Typography variant='body2'>
+									&copy; {currentYear} {t('infoproRights')}
+									<Link target='_blank' to='/privacy-policy'>
+										{t('privacyPolicy')}
+									</Link>
+								</Typography>
 							</div>
 						</div>
 					</div>
