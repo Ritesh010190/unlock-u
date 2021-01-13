@@ -734,7 +734,7 @@ body {
 .no-data-header {
 	@include flex;
 	@include global-header;
-	min-height: 9em;
+	min-height: 5em;
 	.add-btn {
 		&::after {
 			content: 'Create Objectives';
@@ -808,8 +808,9 @@ body {
 				}
 			}
 			&.expand-btn {
-				min-width: 90px;
+				min-width: 6em;
 				svg {
+					margin-right: 0.25em;
 					@include transition-rotate;
 					width: 12px;
 					height: 10px;

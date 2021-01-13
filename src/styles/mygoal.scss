@@ -548,8 +548,8 @@
 	}
 	.MuiAvatar-root,
 	.view-people-img {
-		width: 4em;
-		height: 4em;
+		width: 3.75em;
+		height: 3.75em;
 		@include border-radius(100%);
 		margin-right: 0.5em;
 		font-size: 2em;
@@ -587,6 +587,8 @@
 				background-color: rgba(255, 255, 255, 0.6);
 				padding: 0.5em 1em;
 				@include border-radius(2em);
+				font-size: $textSize2;
+				font-weight: $fontWeightMed;
 			}
 		}
 		&.view-profile-progress {
@@ -599,9 +601,9 @@
 					align-items: center;
 					justify-content: center;
 					@include border-radius(1.5em);
-					font-weight: 500;
+					font-weight: $fontWeightMed;
 					margin-right: 0.5em;
-					font-size: 0.875em;
+					font-size: $textSize2;
 				}
 				p {
 					font-weight: 500;
@@ -653,7 +655,7 @@
 			padding-top: 0.25em;
 			li {
 				font-size: $textSize2;
-				font-weight: 300;
+				font-weight: $fontWeightMed;
 				padding-right: 0.25em;
 				margin-right: 0.25em;
 				border-right: 1px solid $color3;
@@ -771,6 +773,9 @@
 					}
 				}
 			}
+		}
+		.no-record-message {
+			padding-top: 3.75em;
 		}
 	}
 }

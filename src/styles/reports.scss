@@ -55,6 +55,18 @@
 			.graph-actions {
 				@include flex;
 				justify-content: flex-end;
+				.fit-to-screen-icon {
+					min-width: auto;
+					max-width: 2em;
+					width: 2em;
+					height: 2em;
+					background: #ffffff;
+					border-radius: 100%;
+					border: 1px solid rgba(161, 171, 185, 0.4);
+					@include flex;
+					align-items: center;
+					padding: 0.5em;
+				}
 			}
 			.min-threshold-content {
 				p {
