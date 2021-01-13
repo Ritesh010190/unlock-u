@@ -32,6 +32,7 @@
 	.graph-container {
 		width: 48%;
 		margin-bottom: 3em;
+
 		.graph-title {
 			height: 4em;
 			@include flex;
@@ -50,9 +51,22 @@
 			background: $backgroundColor1;
 			padding: 2em 15px 2em 17px;
 			@include border-radius(0.5em);
+
 			.graph-actions {
 				@include flex;
 				justify-content: flex-end;
+				.fit-to-screen-icon {
+					min-width: auto;
+					max-width: 2em;
+					width: 2em;
+					height: 2em;
+					background: #ffffff;
+					border-radius: 100%;
+					border: 1px solid rgba(161, 171, 185, 0.4);
+					@include flex;
+					align-items: center;
+					padding: 0.5em;
+				}
 			}
 			.min-threshold-content {
 				p {
@@ -83,10 +97,15 @@
 				}
 			}
 			svg {
-				.highcharts-legend {
+				.highcharts-legend,
+				.highcharts-axis-labels,
+				.highcharts-axis,
+				.highcharts-axis-title {
 					text {
 						fill: #292929 !important;
 						font-weight: 300 !important;
+						font-family: $fontFamily;
+						font-size: $textSize2 !important;
 					}
 					.highcharts-legend-box {
 						stroke: none;
@@ -363,6 +382,7 @@
 	.bubble-label-1,
 	.bubble-label-2 {
 		font-weight: $fontWeightReg;
+		font-family: $fontFamily;
 	}
 	.bubble-label-1 {
 		font-size: $heading4textSize;
@@ -426,7 +446,4 @@
 }
 .help-text {
 	text-align: center;
-	p {
-		font-size: 12px;
-	}
 }
