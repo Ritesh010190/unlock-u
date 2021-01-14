@@ -74,15 +74,26 @@ export default function AppRoutes(props) {
 			const notificationsBy = Boolean(urlItem[3]) ? urlItem[3] : 0;
 			if (type && type === '3') {
 				const employeeId = Boolean(urlItem[4]) ? urlItem[4] : 0;
-				setLocalStorageItem(
-					'redirectUrl',
-					JSON.stringify({
-						url: USER_VIEW,
-						objectiveId: id,
-						goalType: notificationsBy,
-						employeeId: employeeId,
-					})
-				);
+				if (employeeId === empId) {
+					//if request one to one Done on other's OKR
+					setLocalStorageItem(
+						'redirectUrl',
+						JSON.stringify({
+							url: `RequestOneOnOne/${id}`,
+						})
+					);
+				} else {
+					//if request one to one Done on self OKR
+					setLocalStorageItem(
+						'redirectUrl',
+						JSON.stringify({
+							url: USER_VIEW,
+							objectiveId: id,
+							goalType: notificationsBy,
+							employeeId: employeeId,
+						})
+					);
+				}
 			} else {
 				setLocalStorageItem(
 					'redirectUrl',
