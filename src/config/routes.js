@@ -64,6 +64,7 @@ export default function AppRoutes(props) {
 	};
 
 	const setRedirectDetails = (url, empId) => {
+		removeLocalStorageItem('currentUser');
 		//==== if user is accessing page
 		//==== user is not autorized then
 		const urlItem = url.split('/');
