@@ -156,7 +156,7 @@
 					border-radius: 0.25em;
 				}
 				ul {
-					padding: 0.75em 0 0;
+					padding: 1.5em 0 0;
 					li {
 						&.okr-col1 {
 							padding-left: 5.75em;
@@ -212,6 +212,7 @@
 }
 .okr-progress {
 	button {
+		padding: 0;
 		border: none;
 		background: transparent;
 		width: 100%;
