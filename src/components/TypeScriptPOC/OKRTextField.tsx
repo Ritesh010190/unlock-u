@@ -1,0 +1,15 @@
+import * as React from 'react';
+import { Box, TextField } from '@material-ui/core';
+import { OKRTextFieldProps } from './dataTypes';
+
+export const OKRTextField: React.FC<OKRTextFieldProps> = (props) => {
+	const { label, variant, customClass } = props;
+
+	return (
+		<React.Fragment>
+			<Box className={`${customClass}`}>
+				<TextField label={label} variant={variant} />
+			</Box>
+		</React.Fragment>
+	);
+};
