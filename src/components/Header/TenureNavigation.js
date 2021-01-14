@@ -177,6 +177,13 @@ export default function TenureNavigation(props) {
 				} else if (redirectUrl.url.includes('Organization')) {
 					setLocalStorageItem('LoginAs', 'admin');
 					history.push(ORGANIZATIONS);
+				} else if (redirectUrl.url.includes('RequestOneOnOne')) {
+					setLocalStorageItem('LoginAs', 'user');
+					const itemArray = redirectUrl.url.split('/');
+					const goalId = itemArray[1] ? itemArray[1] : 0;
+					setLocalStorageItem('highlightGoal', goalId);
+					removeLocalStorageItem('redirectUrl');
+					history.push(HOME);
 				}
 			} else if (redirectUrl.url && redirectUrl.url.includes('unlock-me')) {
 				setLocalStorageItem('LoginAs', 'user');
