@@ -83,8 +83,8 @@
 		button {
 			margin: 0 1em;
 			min-width: auto;
-			width: 2em;
-			height: 2em;
+			width: 2.25em;
+			height: 2.25em;
 			border-radius: 50%;
 			border: 1px solid $color2;
 			svg {
@@ -312,6 +312,13 @@
 				width: 100%;
 				justify-content: flex-end;
 				padding-top: 1.8em !important;
+			}
+		}
+		.feedback-comments {
+			&.active {
+				.comments-sub-list {
+					padding-bottom: 1em;
+				}
 			}
 		}
 	}
