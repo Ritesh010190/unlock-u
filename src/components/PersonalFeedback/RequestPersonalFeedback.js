@@ -394,32 +394,36 @@ const RequestPersonalFeedback = (props) => {
 			) : (
 				<Fragment>
 					<Box className='pf-filter-actions' display='flex' justifyContent='space-between' alignItems='center'>
-						<Box className='search-btn'>
-							<Box className='search-icon'>
-								{Boolean(searchFeedback) && searchFeedback.trim() ? (
-									<Box
-										style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
-										onClick={(e) => {
-											setSearchFeedback('');
-											setSortFeedback(true);
-											fetchAskFeedback({ sort: true, search: '' });
-										}}
-									>
-										<CancelIconSvg />
-									</Box>
-								) : (
-									<SearchIcon />
-								)}
+						{(Boolean(askPFList) && askPFList.length > 0) || (Boolean(searchFeedback) && searchFeedback.trim()) ? (
+							<Box className='search-btn'>
+								<Box className='search-icon'>
+									{Boolean(searchFeedback) && searchFeedback.trim() ? (
+										<Box
+											style={{ transform: 'rotate(45deg)', cursor: 'pointer', zIndex: '1' }}
+											onClick={(e) => {
+												setSearchFeedback('');
+												setSortFeedback(true);
+												fetchAskFeedback({ sort: true, search: '' });
+											}}
+										>
+											<CancelIconSvg />
+										</Box>
+									) : (
+										<SearchIcon />
+									)}
+								</Box>
+								<InputBase
+									className={searchFeedback.trim() ? 'Mui-focused' : ''}
+									placeholder={`${t('OrgHeaderSearch')}…`}
+									value={searchFeedback}
+									inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
+									onChange={(e) => handleChange(e)}
+									onKeyDown={(e) => searchClicked(e)}
+								/>
 							</Box>
-							<InputBase
-								className={searchFeedback.trim() ? 'Mui-focused' : ''}
-								placeholder={`${t('OrgHeaderSearch')}…`}
-								value={searchFeedback}
-								inputProps={{ 'aria-label': t('OrgHeaderSearch') }}
-								onChange={(e) => handleChange(e)}
-								onKeyDown={(e) => searchClicked(e)}
-							/>
-						</Box>
+						) : (
+							<></>
+						)}
 						{Boolean(askPFList) && askPFList.length > 0 && (
 							<Box className='sorting-action' display='flex'>
 								<Link className={sortFeedback ? 'active' : ''} onClick={(e) => sortAskFeedbackList(e, true)}>
