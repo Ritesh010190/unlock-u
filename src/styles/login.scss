@@ -292,6 +292,9 @@
 	.MuiInput-underline:after {
 		border-bottom: 2px solid #6a00ff;
 	}
+	input {
+		padding: 0.75em 0;
+	}
 	input:-webkit-autofill,
 	input:-webkit-autofill:hover,
 	input:-webkit-autofill:focus,
