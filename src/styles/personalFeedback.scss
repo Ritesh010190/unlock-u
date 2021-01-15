@@ -83,8 +83,8 @@
 		button {
 			margin: 0 1em;
 			min-width: auto;
-			width: 2em;
-			height: 2em;
+			width: 2.25em;
+			height: 2.25em;
 			border-radius: 50%;
 			border: 1px solid $color2;
 			svg {
@@ -314,6 +314,13 @@
 				padding-top: 1.8em !important;
 			}
 		}
+		.feedback-comments {
+			&.active {
+				.comments-sub-list {
+					padding-bottom: 1em;
+				}
+			}
+		}
 	}
 	&.newly-highlighted {
 		.feedback-comments {
@@ -356,11 +363,6 @@
 	.search-no-record {
 		text-align: center;
 		padding-top: 4em;
-		h2,
-		h3,
-		p {
-			color: $color2;
-		}
 		img {
 			margin-top: 2em;
 		}
