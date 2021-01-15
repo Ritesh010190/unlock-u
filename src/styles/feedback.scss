@@ -79,6 +79,13 @@
 		padding: 0;
 		&.comments-list {
 			padding-bottom: 1.5em;
+			.MuiListItemText-multiline {
+				margin-top: 6px;
+				margin-bottom: 6px;
+			}
+			.MuiListItemAvatar-alignItemsFlexStart {
+				margin-top: 6px;
+			}
 		}
 		&.comments-sub-list {
 			li {
@@ -111,7 +118,7 @@
 		}
 	}
 	.comments-zoom-in {
-		padding: 1.3125em 1.75em 1.3125em 1.75em;
+		padding: 1.3125em 1.75em 0 1.75em;
 		display: none;
 	}
 	.comments-zoom-out {

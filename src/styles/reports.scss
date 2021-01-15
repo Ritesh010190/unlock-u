@@ -41,7 +41,6 @@
 				text-transform: inherit;
 			}
 			.MuiTypography-h4 {
-				//font-weight: 300;
 				svg {
 					margin-left: 0.25em;
 				}
@@ -163,7 +162,6 @@
 		padding-bottom: 10px;
 		position: relative;
 		.MuiTypography-h4 {
-			//color: $color3;
 			margin-top: 10px;
 		}
 		.okr-filter-group {
@@ -212,7 +210,6 @@
 				&.okr-col1 {
 					width: 50%;
 					.graph-description {
-						//color: $color9;
 						padding-right: 10px;
 					}
 				}
@@ -222,16 +219,8 @@
 				&.okr-col3 {
 					width: 12%;
 					.okr-date {
-						//color: $color9;
-						//font-size: 14px;
-						//line-height: 20px;
 						letter-spacing: 0px;
 						text-align: left;
-					}
-					.okr-cycle {
-						//font-weight: 300;
-						//font-size: 12px;
-						//line-height: 25px;
 					}
 				}
 				&.okr-col4 {
@@ -243,14 +232,11 @@
 						max-width: 15em;
 					}
 					.okr-update {
-						//font-size: 12px;
-						//font-weight: 300;
 						letter-spacing: 0px;
 						text-align: left;
 					}
 					.MuiTypography-root.MuiTypography-body1 {
 						margin-bottom: -5px;
-						//color: $color9;
 					}
 				}
 			}
@@ -325,9 +311,6 @@
 			&.weekly-kr-card-wrap {
 				min-height: 0;
 			}
-		}
-		.MuiTypography-body1 {
-			//color: $color3;
 		}
 		.MuiLink-root {
 			color: $color3;
