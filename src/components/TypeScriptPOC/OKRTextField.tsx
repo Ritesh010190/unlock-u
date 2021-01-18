@@ -9,7 +9,7 @@ export const OKRTextField: React.FC<OKRTextFieldProps> = (props) => {
 	return (
 		<React.Fragment>
 			<Box className={`${customClass}`}>
-				<TextField label={label || ''} variant={variant || 'standard'} />
+				<TextField label={label || 'My Custom Label'} variant={variant || 'standard'} />
 			</Box>
 		</React.Fragment>
 	);

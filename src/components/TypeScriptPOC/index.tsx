@@ -22,9 +22,9 @@ export const TypeScriptPOC: React.FC<any> = (_props) => {
 			<Box className={classes.root}>Hi {testData.name}, I am tsx</Box>
 			<OKRTextField
 				label='My Custom Text Field'
-				variant='standard'
+				variant='outlined'
 				customClass='textFieldBaseClass'
-				textColor={Color.RED}
+				textColor={Color.OPEN}
 			/>
 			<Box component='div'>
 				<Button onClick={testData.handleClick}>Click Me!</Button>

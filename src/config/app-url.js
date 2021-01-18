@@ -13,7 +13,6 @@ export const LOGIN_INITIATOR_URL = SECRET_LOGIN;
 export const INSIGHT = '/insight';
 export const PRIVACY_POLICY = '/privacy-policy';
 export const TERMS_OF_USE = '/terms-of-use';
-export const TS_POC = '/type-script-poc';
 export const ADMIN_ROUTES = ['organization', 'roles', 'users', 'forbidden'];
 export const USER_ROUTES = [
 	'unlock-me',

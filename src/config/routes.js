@@ -26,7 +26,6 @@ import {
 	USER_VIEW,
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
-	TS_POC,
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
@@ -39,8 +38,6 @@ import { toLower } from 'lodash';
 import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
-import { TypeScriptPOC } from '../components/TypeScriptPOC';
-// import Organizations from '../components/Admin/Organizations';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
@@ -279,7 +276,6 @@ export default function AppRoutes(props) {
 				<PrivateRoute path='/users' exact component={Users} />
 				<PrivateRoute path='/people-view' exact component={MyGoal} />
 				<PrivateRoute path={INSIGHT} exact component={Reports} />
-				<PrivateRoute path={TS_POC} exact component={TypeScriptPOC} />
 			</RenderRoute>
 		</Switch>
 	);

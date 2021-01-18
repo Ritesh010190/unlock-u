@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MenuList, MenuItem, Link } from '@material-ui/core';
-import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, INSIGHT, ALIGNMENT_MAP_POC, TS_POC } from '../../config/app-url';
+import { HOME, ALIGNMENT_MAP, MY_GOAL, PEOPLE, INSIGHT } from '../../config/app-url';
 import { HomeIcon } from '../../config/svg/HeaderActionSvg';
 import { removeLocalStorageItem } from '../../services/StorageService';
 import { isPermission, isModulePermission } from '../../config/utils';
@@ -51,14 +51,6 @@ export default function MainNavigation(props) {
 					<Link>{t('goalsMap')}</Link>
 				</MenuItem>
 			)}
-			{/* {isPermission(4, 'AlignmentMap') && (
-				<MenuItem
-					className={currentRoute === ALIGNMENT_MAP_POC ? 'active' : ''}
-					onClick={(e) => updateCurrentRoute(e, ALIGNMENT_MAP_POC)}
-				>
-					<Link>{t('HeaderMainNavigationMapPOC')}</Link>
-				</MenuItem>
-			)} */}
 			{isPermission(3, 'People') && (
 				<MenuItem className={currentRoute === PEOPLE ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, PEOPLE)}>
 					<Link>{t('peopleMap')}</Link>
@@ -66,9 +58,6 @@ export default function MainNavigation(props) {
 			)}
 			<MenuItem className={currentRoute === INSIGHT ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, INSIGHT)}>
 				<Link>{t('insights')}</Link>
-			</MenuItem>
-			<MenuItem className={currentRoute === TS_POC ? 'active' : ''} onClick={(e) => updateCurrentRoute(e, TS_POC)}>
-				<Link>TS POC</Link>
 			</MenuItem>
 		</MenuList>
 	);
