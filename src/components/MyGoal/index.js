@@ -179,7 +179,7 @@ export default function MyGoal(props) {
 			});
 		}
 		return () => clearTimeout();
-	}, [props.listOkrSuccess]);
+	}, [props.listOkrSuccess, props.listOkrResult]);
 
 	useEffect(() => {
 		if (props.listOkrStatusSuccess === 'success') {
