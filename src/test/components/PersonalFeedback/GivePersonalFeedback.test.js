@@ -18,6 +18,7 @@ describe('<GivePersonalFeedback />', () => {
 		loggedInUser: false,
 		currentUser: {},
 		handlePersonalFeedbackClose: jest.fn(),
+		feedbackData: null,
 	};
 
 	beforeEach(() => {
@@ -41,6 +42,48 @@ describe('<GivePersonalFeedback />', () => {
 			</SnackbarProvider>
 		);
 		expect(wrapper.exists()).toBe(true);
+		wrapper.unmount();
+	});
+	it('should render GivePersonalFeedback Component with Current User', () => {
+		const wrapper = mount(
+			<SnackbarProvider>
+				<GivePersonalFeedback
+					{...props}
+					tabValue={1}
+					loggedInUser={true}
+					currentUser={{
+						employeeId: 111,
+					}}
+				/>
+			</SnackbarProvider>
+		);
+		expect(wrapper.exists()).toBe(true);
+
+		wrapper.unmount();
+	});
+	it('should render GivePersonalFeedback Component with FeedbackData', () => {
+		const wrapper = mount(
+			<SnackbarProvider>
+				<GivePersonalFeedback
+					{...props}
+					tabValue={1}
+					loggedInUser={true}
+					feedbackData={{
+						feedbackById: 123,
+						feedbackRequestId: 12345,
+						feedbackDetailId: 145,
+					}}
+					currentUser={{
+						employeeId: 111,
+					}}
+				/>
+			</SnackbarProvider>
+		);
+
+		expect(wrapper.exists()).toBe(true);
+
+		wrapper.update();
+
 		wrapper.unmount();
 	});
 });
