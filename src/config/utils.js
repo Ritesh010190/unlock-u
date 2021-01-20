@@ -360,7 +360,7 @@ export const isCurrentCycle = () => {
 };
 
 export const isCurrentQuarterDate = () => {
-	const quarterEndDate = getLocalStorageItem('cycleEndDate');
+	const quarterEndDate = getLocalStorageItem('currentCycleEndDate');
 	return moment(new Date(quarterEndDate)).isSameOrBefore(new Date());
 };
 
