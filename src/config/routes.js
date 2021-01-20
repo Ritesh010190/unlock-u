@@ -1,6 +1,16 @@
 import React, { Fragment, useState } from 'react';
 import { Route, useHistory } from 'react-router';
 import { Switch } from 'react-router-dom';
+import SignIn from '../containers/Guest/SignIn';
+import ForgotPassword from '../containers/Guest/ForgotPassword';
+import MyGoal from '../containers/MyGoal';
+import Header from '../containers/Header';
+import Dashboard from '../containers/Dashboard';
+import AlignmentMap from '../containers/AlignmentMap';
+import People from '../containers/People';
+import Organization from '../containers/Admin/Organization';
+import Roles from '../containers/Admin/Roles';
+import Users from '../containers/Admin/Users';
 import {
 	getLocalStorageItem,
 	setLocalStorageItem,
@@ -19,31 +29,16 @@ import {
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
-import { toLower } from 'lodash';
-import { getParameterByName } from './utils';
-/**
- * Version V1 Components Links start here
- */
-import SignIn from '../containers/Guest/SignIn';
-import ForgotPassword from '../containers/Guest/ForgotPassword';
+import Reports from '../containers/Reports';
 import ResetPassword from '../containers/Guest/ResetPassword';
 import CustomLogin from '../containers/Guest/CustomDomain';
 import SsoLogin from '../containers/SsoLogin';
 import Forbidden from '../containers/Forbidden';
-import Header from '../containers/Header';
-import Dashboard from '../containers/Dashboard';
-import MyGoal from '../containers/MyGoal';
-import AlignmentMap from '../containers/AlignmentMap';
-import People from '../containers/People';
-import Reports from '../containers/Reports';
-import Organization from '../containers/Admin/Organization';
-import Roles from '../containers/Admin/Roles';
-import Users from '../containers/Admin/Users';
+import { toLower } from 'lodash';
+import { getParameterByName } from './utils';
 import PrivacyPolicy from '../components/PrivacyPolicy';
 import TermsOfUse from '../components/TermsOfUse';
-/**
- * Version V2 Components Links start here
- */
+// import Organizations from '../components/Admin/Organizations';
 
 export default function AppRoutes(props) {
 	const history = useHistory();
