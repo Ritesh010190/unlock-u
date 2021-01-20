@@ -3,16 +3,18 @@ import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, IconButton, Button, FormHelperText } from '@material-ui/core';
 import LoginImage from '../../../images/login-bg.svg';
 import Logo from '../../../images/okr-logo.svg';
-import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
 import { Link } from 'react-router-dom';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useHistory } from 'react-router-dom';
 import { useSnackbar } from 'notistack';
 import '../../../styles/login.scss';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 
-import './style.scss';
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
+import { IS_CLIENT } from '../../../config/constant';
+import ClientLogo from '../../../images/client-logo.png';
 
 export default function Login(props) {
 	const { t } = useTranslation();
@@ -182,16 +184,17 @@ export default function Login(props) {
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
+						{IS_CLIENT && <img src={ClientLogo} className='client-logo' alt='' />}
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>
 				<div className='inner login-form-area'>
 					<div className='login-inner-wrapper'>
 						<img src={Logo} className='logo' alt='' />
-						<Typography variant='h5'>{t('welcome')}</Typography>
+						<Typography variant='h2'>{t('welcome')}</Typography>
 						<Typography>{t('requestAccount')}</Typography>
 						<form className='login-inner-form' onSubmit={submitForm}>
-							<FormControl error={isFormSubmit && !formData.userName}>
+							<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.userName}>
 								<Input
 									id='input-with-icon-adornment'
 									value={formData.userName}
@@ -222,6 +225,7 @@ export default function Login(props) {
 									endAdornment={
 										<InputAdornment position='end'>
 											<IconButton
+												disableRipple='true'
 												aria-label={t('ResetPasswordInputAriaLabel')}
 												onClick={handleClickShowPassword}
 												onMouseDown={handleMouseDownPassword}
@@ -244,14 +248,13 @@ export default function Login(props) {
 							</Button>
 						</form>
 						<div className='footer-content'>
-							&copy; {currentYear} {t('infoproRights')}
-							{/* <Link target='_blank' onClick={(e) => updateCurrentRoute(e, PRIVACY_POLICY)}>
-								{' '}
-								{t('privacyPolicy')}
-							</Link> */}
-							<Link target='_blank' to='/privacy-policy'>
-								{t('privacyPolicy')}
-							</Link>
+							<Typography variant='body2'>
+								&copy; {currentYear} {t('infoproRights')}
+								<Link target='_blank' to='/privacy-policy'>
+									{' | '}
+									{t('privacyPolicy')}
+								</Link>
+							</Typography>
 						</div>
 					</div>
 				</div>

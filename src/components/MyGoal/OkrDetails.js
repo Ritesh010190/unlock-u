@@ -14,10 +14,7 @@ export default function OkrDetails(props) {
 	return (
 		<Fragment>
 			<div className='okr-objective'>
-				<Typography variant='body2' component='span'>
-					{props.type === 2 ? '' : ''}
-				</Typography>
-				<Typography>{props.okr.okrObjective}</Typography>
+				<Typography variant='h4'>{props.okr.okrObjective}</Typography>
 			</div>
 			<div className='okr-keys'>
 				<Fragment>

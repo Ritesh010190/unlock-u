@@ -2,14 +2,15 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
-import { ProfileIcon } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import RecoverImg from '../../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
+import { IS_CLIENT } from '../../../config/constant';
+import ClientLogo from '../../../images/client-logo.png';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -70,16 +71,17 @@ export default function ForgotPassword(props) {
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
+							{IS_CLIENT && <img src={ClientLogo} className='client-logo' alt='' />}
 							<img src={RecoverImg} className='img1' alt='' />
 						</div>
 					</div>
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper '>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('recoverPassword')}</Typography>
+							<Typography variant='h2'>{t('recoverPassword')}</Typography>
 							<Typography>{t('emailRecoverPassword')}</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl error={isFormSubmit && !formData.emailId}>
+								<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.emailId}>
 									<Input
 										id='input-with-icon-adornment'
 										placeholder={t('ForgotPasswordEmail')}
@@ -109,10 +111,12 @@ export default function ForgotPassword(props) {
 							</div>
 
 							<div className='footer-content'>
-								&copy; {currentYear} {t('infoproRights')}
-								<Link target='_blank' to='/privacy-policy'>
-									{t('privacyPolicy')}
-								</Link>
+								<Typography variant='body2'>
+									&copy; {currentYear} {t('infoproRights')}
+									<Link target='_blank' to='/privacy-policy'>
+										{t('privacyPolicy')}
+									</Link>
+								</Typography>
 							</div>
 						</div>
 					</div>

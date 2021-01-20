@@ -1,17 +1,14 @@
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment, InputLabel } from '@material-ui/core';
-import { DeskPhone } from '../../../config/svg/GlobalSvg';
-import { TwitterIcon } from '../../../config/svg/GlobalSvg';
-import { SkypeIcon } from '../../../config/svg/GlobalSvg';
-import { LinkedInIcon } from '../../../config/svg/GlobalSvg';
-import { Pencil } from '../../../config/svg/ProfileSvg';
-import Camera from '../../../images/camera.svg';
+import { DeskPhone, TwitterIcon, SkypeIcon, LinkedInIcon } from '../../../config/svg/GlobalSvg';
+import { CameraIcon } from '../../../config/svg/CommonSvg';
 import { getUserName, isModulePermission } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
+import { EditIcon } from '../../../config/svg/CommonSvg';
 
 export default function UpdateProfile(props) {
 	const {
@@ -127,7 +124,7 @@ export default function UpdateProfile(props) {
 						</Avatar>
 						<div className='camera-icon'>
 							<label htmlFor='file-input' className='upload-image-label'>
-								<img alt={t('camera')} src={Camera} />
+								<CameraIcon />
 							</label>
 							<input
 								className='upload-image-file-input'
@@ -141,10 +138,7 @@ export default function UpdateProfile(props) {
 						<Typography className='title' variant='h3'>
 							{`${firstName} ${lastName}`}
 						</Typography>
-						<Typography
-							className='user-role-subtitle'
-							variant='subtitle1'
-						>{`${designation} | ${department}`}</Typography>
+						<Typography className='user-role-subtitle' variant='h5'>{`${designation} | ${department}`}</Typography>
 						<div className='chip-wrapper'>
 							<Chip label={`${score}${t('percentScore')}`} />
 							<Chip label={`${objectives} ${t('goals')}`} />
@@ -188,7 +182,7 @@ export default function UpdateProfile(props) {
 					</Typography>
 					{isModulePermission(6, 'Profile', 'Edit Profile') && (
 						<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
-							<Pencil />
+							<EditIcon />
 							<span className='underlined-text'>{t('editDetails')}</span>
 						</div>
 					)}
@@ -206,7 +200,7 @@ export default function UpdateProfile(props) {
 						/>
 					</div>
 					<TextField
-						className='users-fields-col2'
+						className='users-fields-col2 deskphone'
 						type='text'
 						InputProps={{
 							startAdornment: (

@@ -13,7 +13,7 @@ import {
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
-import { LockIconLine } from '../../../config/svg/CommonSvg';
+import { LockIcon } from '../../../config/svg/CommonSvg';
 
 export default function ChangePassword(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -152,7 +152,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'oldPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={
@@ -160,6 +160,7 @@ export default function ChangePassword(props) {
 									<IconButton
 										aria-label={t('ResetPasswordInputAriaLabel')}
 										onClick={() => setShowOldPassword(!showOldPassword)}
+										disableRipple='true'
 									>
 										{showOldPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
@@ -177,7 +178,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'newPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={
@@ -185,6 +186,7 @@ export default function ChangePassword(props) {
 									<IconButton
 										aria-label={t('ResetPasswordInputAriaLabel')}
 										onClick={() => setShowNewPassword(!showNewPassword)}
+										disableRipple='true'
 									>
 										{showNewPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
@@ -212,7 +214,7 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'confirmPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={
@@ -220,6 +222,7 @@ export default function ChangePassword(props) {
 									<IconButton
 										aria-label={t('ResetPasswordInputAriaLabel')}
 										onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+										disableRipple='true'
 									>
 										{showConfirmPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>

@@ -299,7 +299,7 @@ export default function CreateChild(props) {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{header}</Typography>
+						<Typography variant='h3'>{header}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 					<div className='okr-drawer-content' id='custom-scroll'>

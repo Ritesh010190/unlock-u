@@ -140,7 +140,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 							viewBox='0 0 11 10'
 							fill='none'
 						>
-							<ellipse stroke='none' cx='5.24975' cy='5' rx='5.24975' ry='5' fill='#C4E4FF' />
+							<ellipse stroke='none' cx='6' cy='5' rx='5.24975' ry='5' fill='#39a3fa' />
 						</g>
 					)}
 					<g>

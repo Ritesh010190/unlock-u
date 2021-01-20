@@ -40,7 +40,6 @@ export default function SearchView(props) {
 		);
 	};
 
-
 	return (
 		<Fragment>
 			{currentUser && (

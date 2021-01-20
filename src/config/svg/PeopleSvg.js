@@ -2,7 +2,7 @@ import React from 'react';
 
 export const PeopleImage = () => (
 	<svg width='486' height='289' viewBox='0 0 486 289' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<g clip-path='url(#clip0)'>
+		<g clipPath='url(#clip0)'>
 			<path
 				d='M432.592 27.0908V80.6778L420.479 68.5574L332.862 156.181L312.295 176.748H200.659L161.641 215.766L124.27 252.618H65.5703L183.46 135.24H295.096L391.125 39.2112L379.012 27.0908H432.592Z'
 				fill='#C3E4FF'

@@ -9,6 +9,7 @@ export default function SsoLogin(props) {
 	let history = useHistory();
 	useEffect(() => {
 		//clearLocalStorage();
+		removeLocalStorageItem('currentUser');
 		let queryString = props.location.search.split('&appid=');
 		let appId = queryString[1] ? queryString[1] : '';
 		let qsessionId = queryString[0].split('?sessionid=');

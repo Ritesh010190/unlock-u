@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from 'react';
-import { Box } from '@material-ui/core';
+import { Box, Typography } from '@material-ui/core';
 import BubbleChart from './BubbleChart';
 import { getOkrProgressDetails } from '../../../config/utils';
 import ChartHeader from './ChartHeader';
@@ -157,7 +157,7 @@ const OKRChart = (props) => {
 						contributorDetail={contributorDetail}
 					/>
 					<div class='help-text'>
-						<p>{t('InsightsChartDragText')}</p>
+						<Typography variant='body2'>{t('InsightsChartDragText')}</Typography>
 					</div>
 					<div className='okr-label-bg'></div>
 				</Box>

@@ -13,7 +13,7 @@ export const getMonthDate = (time) => {
 	// time = time + 'Z';
 
 	let date = new Date(time);
-	return moment(date).format('MMMM D');
+	return moment(date).format('MMM D');
 };
 
 export const formatDate = (date) => {

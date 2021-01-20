@@ -146,11 +146,7 @@ const PersonalFeedbackMenu = (props) => {
 	};
 
 	const resetPersonalFeedbackData = () => {
-		if (Boolean(showPersonalFeedback)) {
-			try {
-				resetPFData();
-			} catch (err) {}
-		}
+		Boolean(showPersonalFeedback) && resetPFData();
 	};
 	return (
 		<Fragment>

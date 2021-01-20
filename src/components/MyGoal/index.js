@@ -686,59 +686,62 @@ export default function MyGoal(props) {
 				isDashboard={isDashboard}
 				userDetail={userDetail}
 			/>
-
-			{props.listOkrResult &&
-				props.listOkrResult.myGoalOkrResponses &&
-				props.listOkrResult.myGoalOkrResponses.length > 0 &&
-				myGoalList &&
-				myGoalList.length > 0 &&
-				!isDashboard && (
-					<div className='okr-listing-top'>
-						<div className='okr-listing-head'>
-							<List component='ul'>
-								<ListItem className='okr-col1'>
-									<Typography>{t('objectivesLabel')}</Typography>
-								</ListItem>
-								<ListItem className='okr-col2'>
-									<Typography
-										className={
-											sortingColumn === 'noOfContributor'
-												? `sorting-txt sortTitle ${sortOrder}`
-												: 'sorting-txt sortTitle asc'
-										}
-										onClick={(e) => sortGoalList(e, 'noOfContributor')}
-									>
-										<span className='sortable-label'>{t('contributorsLabel')}</span>
-										<SortIcon />
-									</Typography>
-								</ListItem>
-								<ListItem className='okr-col3'>
-									<Typography
-										className={
-											sortingColumn === 'dueDate' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
-										}
-										onClick={(e) => sortGoalList(e, 'dueDate')}
-									>
-										<span className='sortable-label'>{t('dueDate')}</span>
-										<SortIcon />
-									</Typography>
-								</ListItem>
-								<ListItem className='okr-col4'>
-									<Typography
-										className={
-											sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
-										}
-										onClick={(e) => sortGoalList(e, 'score')}
-									>
-										<span className='sortable-label'>{t('progress')}</span>
-										<SortIcon />
-									</Typography>
-								</ListItem>
-							</List>
-						</div>
-					</div>
-				)}
 			<div className='inner-wrapper' id='custom-scroll'>
+				{props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 &&
+					myGoalList &&
+					myGoalList.length > 0 &&
+					!isDashboard && (
+						<div className='okr-listing-top abcd'>
+							<div className='okr-listing-head'>
+								<List component='ul'>
+									<ListItem className='okr-col1'>
+										<Typography variant='body2'>{t('objectivesLabel')}</Typography>
+									</ListItem>
+									<ListItem className='okr-col2'>
+										<Typography
+											variant='body2'
+											className={
+												sortingColumn === 'noOfContributor'
+													? `sorting-txt sortTitle ${sortOrder}`
+													: 'sorting-txt sortTitle asc'
+											}
+											onClick={(e) => sortGoalList(e, 'noOfContributor')}
+										>
+											<span className='sortable-label'>{t('contributorsLabel')}</span>
+											<SortIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='okr-col3'>
+										<Typography
+											variant='body2'
+											className={
+												sortingColumn === 'dueDate' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+											}
+											onClick={(e) => sortGoalList(e, 'dueDate')}
+										>
+											<span className='sortable-label'>{t('dueDate')}</span>
+											<SortIcon />
+										</Typography>
+									</ListItem>
+									<ListItem className='okr-col4'>
+										<Typography
+											variant='body2'
+											className={
+												sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+											}
+											onClick={(e) => sortGoalList(e, 'score')}
+										>
+											<span className='sortable-label'>{t('progress')}</span>
+											<SortIcon />
+										</Typography>
+									</ListItem>
+								</List>
+							</div>
+						</div>
+					)}
+
 				{isDashboard &&
 					!currentUser &&
 					props.listOkrResult &&
@@ -776,10 +779,11 @@ export default function MyGoal(props) {
 								<div className='okr-listing-head'>
 									<List component='ul'>
 										<ListItem className='okr-col1'>
-											<Typography>{t('objectivesLabel')}</Typography>
+											<Typography variant='body2'>{t('objectivesLabel')}</Typography>
 										</ListItem>
 										<ListItem className='okr-col2'>
 											<Typography
+												variant='body2'
 												className={
 													sortingColumn === 'noOfContributor'
 														? `sorting-txt sortTitle ${sortOrder}`
@@ -793,6 +797,7 @@ export default function MyGoal(props) {
 										</ListItem>
 										<ListItem className='okr-col3'>
 											<Typography
+												variant='body2'
 												className={
 													sortingColumn === 'dueDate'
 														? `sorting-txt sortTitle ${sortOrder}`
@@ -806,6 +811,7 @@ export default function MyGoal(props) {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<Typography
+												variant='body2'
 												className={
 													sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
 												}
@@ -893,18 +899,16 @@ export default function MyGoal(props) {
 																		</Typography>
 																	</ListItem>
 																	<ListItem className='okr-col4'>
-																		<div className='okr-progress'>
-																			<OkrProgress
-																				type='okr'
-																				id={okr.goalObjectiveId}
-																				okr={okr}
-																				value={okr.score}
-																				updateObjectiveSlider={updateObjectiveSlider}
-																				dueDate={okr.dueDate}
-																				currentUser={currentUser}
-																				{...props}
-																			/>
-																		</div>
+																		<OkrProgress
+																			type='okr'
+																			id={okr.goalObjectiveId}
+																			okr={okr}
+																			value={okr.score}
+																			updateObjectiveSlider={updateObjectiveSlider}
+																			dueDate={okr.dueDate}
+																			currentUser={currentUser}
+																			{...props}
+																		/>
 																		<div className='feedback-menu'>
 																			<Feedback
 																				type='okr'
