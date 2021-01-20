@@ -10,6 +10,8 @@ import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
 import { clearLocalStorage } from '../../../services/StorageService';
+import { IS_CLIENT } from '../../../config/constant';
+import ClientLogo from '../../../images/client-logo.png';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -115,6 +117,7 @@ export default function ResetPassword(props) {
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
+							{IS_CLIENT && <img src={ClientLogo} className='client-logo' alt='' />}
 							<img src={CatWalkImage} className='img1' alt='' />
 						</div>
 					</div>

@@ -23,6 +23,8 @@ import {
 } from '../../services/StorageService';
 import { HOME, ORGANIZATIONS, LOGIN_INITIATOR_URL } from '../../config/app-url';
 import '../../styles/header.scss';
+import { IS_CLIENT } from '../../config/constant';
+import ClientLogo from '../../images/client-logo.png';
 
 export default function Header(props) {
 	const { enqueueSnackbar } = useSnackbar();
@@ -140,6 +142,7 @@ export default function Header(props) {
 								)}
 							</nav>
 							<div className='header-right'>
+								{IS_CLIENT && <img src={ClientLogo} className='client-logo' alt='' />}
 								<TenureNavigation {...props} handleToggle={handleToggle} />
 								{getLocalStorageItem('LoginAs') === 'admin' ? (
 									<AdminNotification {...props} />
