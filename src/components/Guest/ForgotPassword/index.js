@@ -9,7 +9,6 @@ import { getQuarterStartEnd } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
 import { IS_CLIENT } from '../../../config/constant';
 import ClientLogo from '../../../images/client-logo.png';
 

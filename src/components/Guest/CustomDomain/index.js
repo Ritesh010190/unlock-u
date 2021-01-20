@@ -18,7 +18,6 @@ import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
 import { IS_CLIENT } from '../../../config/constant';
 import ClientLogo from '../../../images/client-logo.png';
 
