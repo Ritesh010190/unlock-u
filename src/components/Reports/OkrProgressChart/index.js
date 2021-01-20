@@ -104,7 +104,7 @@ const OkrProgressChart = (props) => {
 			const data = {
 				requestId: feedbackDetail.id,
 				requestType: feedbackDetail.typeId,
-				requestedTo: feedbackDetail.employeeId,
+				requestedTo: [feedbackDetail.employeeId],
 				requestedFrom: userDetail.employeeId,
 				onetoOneRemark: feedbackDetail.message ? feedbackDetail.message : t('requestOneOnOneText'),
 			};
@@ -138,6 +138,7 @@ const OkrProgressChart = (props) => {
 		chart: {
 			type: 'scatter',
 			zoomType: 'xy',
+			height: 340,
 		},
 		title: {
 			text: '',
@@ -231,7 +232,7 @@ const OkrProgressChart = (props) => {
 		},
 		series: [
 			{
-				name: 'Highest',
+				name: t('InsightsHighest'),
 				color: '#39A3FA',
 				marker: {
 					symbol: 'circle',
@@ -239,7 +240,7 @@ const OkrProgressChart = (props) => {
 				data: highestSeries,
 			},
 			{
-				name: 'Lowest',
+				name: t('InsightsLowest'),
 				color: '#A1ABB9',
 				marker: {
 					symbol: 'circle',

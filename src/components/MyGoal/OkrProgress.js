@@ -1,9 +1,11 @@
 import React, { useState, Fragment } from 'react';
 import { Slider, Typography } from '@material-ui/core';
 import { getOkrProgressDetails, getTime } from '../../config/utils';
+import { useTranslation } from 'react-i18next';
 
 export default function OkrProgress(props) {
 	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser, isScoreLocked, okrKeyDetail } = props;
+	const { t } = useTranslation();
 
 	const [sliderValue, setSliderValue] = useState(props.value);
 	const { getPercent, color, okrProgress } = getOkrProgressDetails(props);
@@ -12,7 +14,7 @@ export default function OkrProgress(props) {
 	if (props.type === 'kr' && !id) {
 		goalKey = props.goalKeyId;
 	}
-	const handleSliderChange = (event, newValue, okr, id) => {
+	const handleSliderChange = async (event, newValue, okr, id) => {
 		updateObjectiveSlider(okr, id, newValue, okrProgress);
 
 		if (listOkrStatusResult) {
@@ -31,7 +33,7 @@ export default function OkrProgress(props) {
 					goalKeyScore: Math.round(goalKeyDetail.score),
 					goalKeyProgress: goalKeyProgress.id,
 				};
-				props.updateKrProgress(data);
+				await props.updateKrProgress(data);
 			}
 		}
 	};
@@ -44,14 +46,14 @@ export default function OkrProgress(props) {
 					<Slider
 						value={typeof getPercent === 'number' ? getPercent : 0}
 						valueLabelDisplay='off'
-						aria-label='Progress Slider'
+						aria-label={t('MyGoalProgressSlider')}
 						marks={false}
 						step={10}
 						disabled
 						style={{ color }}
 					/>
-					{ okr.goalProgressTime && (
-						<Typography variant="body2">Updated: {getTime(okr.goalProgressTime)}</Typography>
+					{okr.goalProgressTime && !props.isAlignment && (
+						<Typography variant='body2'>Updated: {getTime(okr.goalProgressTime)}</Typography>
 					)}
 				</Fragment>
 			) : (
@@ -59,17 +61,27 @@ export default function OkrProgress(props) {
 					<Typography>{sliderValue}%</Typography>
 					<Slider
 						value={typeof sliderValue === 'number' ? sliderValue : 0}
-						onChange={(e, value) => setSliderValue(value)}
-						onChangeCommitted={(e, value) => handleSliderChange(e, value, okr, goalKey)}
+						onChange={(e, value) => {
+							e.preventDefault();
+							e.stopPropagation();
+							setSliderValue(value);
+						}}
+						onChangeCommitted={(e, value) => {
+							e.preventDefault();
+							e.stopPropagation();
+							handleSliderChange(e, value, okr, goalKey);
+						}}
 						valueLabelDisplay='off'
-						aria-label='Progress Slider'
+						aria-label={t('MyGoalProgressSlider')}
 						marks={false}
 						step={10}
 						style={{ color }}
 						disabled={currentUser || Boolean(isScoreLocked) ? true : false}
 					/>
-					{ okrKeyDetail && okrKeyDetail.keyProgressTime && (
-						<Typography variant="body2">Updated: {getTime(okrKeyDetail.keyProgressTime)}</Typography>
+					{okrKeyDetail && okrKeyDetail.keyProgressTime && (
+						<Typography variant='body2'>
+							{`${t('MyGoalProgressUpdated')}: ${getTime(okrKeyDetail.keyProgressTime)}`}
+						</Typography>
 					)}
 				</Fragment>
 			)}

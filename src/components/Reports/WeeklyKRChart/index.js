@@ -54,6 +54,7 @@ const WeeklyKRChart = (props) => {
 	const basicColumnChartData = {
 		chart: {
 			type: 'column',
+			height: 340,
 		},
 		title: {
 			text: '',
@@ -164,6 +165,7 @@ const WeeklyKRChart = (props) => {
 					{...props}
 					objectiveName={memberDetails.objectiveName || ''}
 					keyDescription={memberDetails.keyDescription || ''}
+					customClass={'weekly-kr-card-wrap'}
 				/>
 			)}
 		</Fragment>

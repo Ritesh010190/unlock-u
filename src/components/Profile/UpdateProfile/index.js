@@ -1,17 +1,14 @@
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextField, Typography, Button, Avatar, Chip, InputAdornment, InputLabel } from '@material-ui/core';
-import { DeskPhone } from '../../../config/svg/GlobalSvg';
-import { TwitterIcon } from '../../../config/svg/GlobalSvg';
-import { SkypeIcon } from '../../../config/svg/GlobalSvg';
-import { LinkedInIcon } from '../../../config/svg/GlobalSvg';
-import { Pencil } from '../../../config/svg/ProfileSvg';
-import Camera from '../../../images/camera.svg';
+import { DeskPhone, TwitterIcon, SkypeIcon, LinkedInIcon } from '../../../config/svg/GlobalSvg';
+import { CameraIcon } from '../../../config/svg/CommonSvg';
 import { getUserName, isModulePermission } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 
 import 'react-phone-number-input/style.css';
 import PhoneInput from 'react-phone-number-input';
+import { EditIcon } from '../../../config/svg/CommonSvg';
 
 export default function UpdateProfile(props) {
 	const {
@@ -68,9 +65,6 @@ export default function UpdateProfile(props) {
 	const submitRequest = async (e, type) => {
 		e.preventDefault();
 		if (checkValidation()) {
-			//==== Track custom Event =======//
-				window.aptrinsic('track', 'Profile Update', formData); 
-			//===============================//
 			props.setLoader(true);
 			let resp = await props.updateProfileDetail(formData);
 			if (resp.data.status === 200) {
@@ -80,7 +74,7 @@ export default function UpdateProfile(props) {
 					}
 				});
 				props.setLoader(false);
-				enqueueSnackbar(`Profile updated successfully`, { variant: 'success', autoHideDuration: 5000 });
+				enqueueSnackbar(t('ProfileUpdate'), { variant: 'success', autoHideDuration: 5000 });
 				props.setProfileOpen(false);
 			} else {
 				props.setLoader(false);
@@ -130,7 +124,7 @@ export default function UpdateProfile(props) {
 						</Avatar>
 						<div className='camera-icon'>
 							<label htmlFor='file-input' className='upload-image-label'>
-								<img alt='camera' src={Camera} />
+								<CameraIcon />
 							</label>
 							<input
 								className='upload-image-file-input'
@@ -144,14 +138,11 @@ export default function UpdateProfile(props) {
 						<Typography className='title' variant='h3'>
 							{`${firstName} ${lastName}`}
 						</Typography>
-						<Typography
-							className='user-role-subtitle'
-							variant='subtitle1'
-						>{`${designation} | ${department}`}</Typography>
+						<Typography className='user-role-subtitle' variant='h5'>{`${designation} | ${department}`}</Typography>
 						<div className='chip-wrapper'>
-							<Chip label={`${score}% Score`} />
-							<Chip label={`${objectives} Objectives`} />
-							<Chip label={`${keyResults} Key Results`} />
+							<Chip label={`${score}${t('percentScore')}`} />
+							<Chip label={`${objectives} ${t('goals')}`} />
+							<Chip label={`${keyResults} ${t('KeyResults')}`} />
 						</div>
 					</div>
 				</div>
@@ -159,15 +150,30 @@ export default function UpdateProfile(props) {
 					<Typography variant='h3'>{t('generalDetails')}</Typography>
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('firstNameLabel')} defaultValue={firstName} />
+					<TextField
+						className='users-fields-col2'
+						disabled={true}
+						label={t('firstNameLabel')}
+						defaultValue={firstName}
+					/>
 					<TextField className='users-fields-col2' disabled={true} label={t('lastNameLabel')} defaultValue={lastName} />
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('employeeIDLabel')} defaultValue={employeeCode} />
+					<TextField
+						className='users-fields-col2'
+						disabled={true}
+						label={t('employeeIDLabel')}
+						defaultValue={employeeCode}
+					/>
 					<TextField className='users-fields-col2' disabled={true} label={t('emailLabel')} defaultValue={emailId} />
 				</div>
 				<div className='users-fields'>
-					<TextField className='users-fields-col2' disabled={true} label={t('designationLabel')} defaultValue={designation} />
+					<TextField
+						className='users-fields-col2'
+						disabled={true}
+						label={t('designationLabel')}
+						defaultValue={designation}
+					/>
 					<TextField className='users-fields-col2' disabled={true} label={t('roleLabel')} defaultValue={role} />
 				</div>
 				<div className='details-wrapper'>
@@ -176,12 +182,12 @@ export default function UpdateProfile(props) {
 					</Typography>
 					{isModulePermission(6, 'Profile', 'Edit Profile') && (
 						<div onClick={() => changeReadOnlyMode(false)} className='edit-details-wrapper'>
-							<Pencil />
-					<span className='underlined-text'>{t('editDetails')}</span>
+							<EditIcon />
+							<span className='underlined-text'>{t('editDetails')}</span>
 						</div>
 					)}
 				</div>
-				<div className='users-fields'>
+				<div className='users-fields profile-contact-details'>
 					<div className='users-fields-col2'>
 						<InputLabel shrink>{t('phoneNumberLabel')}</InputLabel>
 						<PhoneInput
@@ -194,7 +200,7 @@ export default function UpdateProfile(props) {
 						/>
 					</div>
 					<TextField
-						className='users-fields-col2'
+						className='users-fields-col2 deskphone'
 						type='text'
 						InputProps={{
 							startAdornment: (
@@ -210,7 +216,7 @@ export default function UpdateProfile(props) {
 						onChange={(e) => handleChange(e, 'deskPhoneNumber')}
 					/>
 				</div>
-				<div className='users-fields'>
+				<div className='users-fields profile-contact-details'>
 					<TextField
 						className='users-fields-col2'
 						disabled={isReadOnlyMode}
@@ -221,8 +227,8 @@ export default function UpdateProfile(props) {
 								</InputAdornment>
 							),
 						}}
-						placeholder='Paste your Skype login here'
-						label='Skype'
+						placeholder={t('skypePlaceholder')}
+						label={t('ProfileSkypeText')}
 						value={formData.skypeUrl}
 						onChange={(e) => handleChange(e, 'skypeUrl')}
 					/>
@@ -236,13 +242,13 @@ export default function UpdateProfile(props) {
 								</InputAdornment>
 							),
 						}}
-						placeholder='Paste your URL here'
-						label='Twitter'
+						placeholder={t('twitterPlaceholder')}
+						label={t('ProfileTwitterText')}
 						value={formData.twitterUrl}
 						onChange={(e) => handleChange(e, 'twitterUrl')}
 					/>
 				</div>
-				<div className='users-fields'>
+				<div className='users-fields profile-contact-details'>
 					<TextField
 						className='users-fields-col2'
 						fullWidth={true}
@@ -254,8 +260,8 @@ export default function UpdateProfile(props) {
 								</InputAdornment>
 							),
 						}}
-						placeholder='Paste your URL here'
-						label='LinkedIn'
+						placeholder={t('linkedinPlaceholder')}
+						label={t('ProfileLinkedInText')}
 						value={formData.linkedInUrl}
 						onChange={(e) => handleChange(e, 'linkedInUrl')}
 					/>
@@ -266,7 +272,7 @@ export default function UpdateProfile(props) {
 							{t('saveAndExitBtn')}
 						</Button>
 						<Button className='cancel-btn btn2' color='primary' onClick={handleDrawerConfirmation}>
-						{t('cancelBtn')}
+							{t('cancelBtn')}
 						</Button>
 					</div>
 				)}

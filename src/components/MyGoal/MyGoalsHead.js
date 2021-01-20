@@ -24,6 +24,8 @@ import { getQuarterStartEnd } from '../../config/utils';
 import OkrDownload from './OkrDownload';
 import { IS_VISIBLE } from '../../config/constant';
 import { useTranslation } from 'react-i18next';
+import PersonalFeedbackMenu from '../PersonalFeedback';
+import { HOME } from '../../config/app-url';
 
 const OkrItemLists = (props) => {
 	const { t } = useTranslation();
@@ -61,7 +63,6 @@ const OkrItemLists = (props) => {
 
 export default function MyGoalHead(props) {
 	const anchorRef = useRef(null);
-	const { t } = useTranslation();
 	const {
 		alignmentMap,
 		listOkrResult,
@@ -180,6 +181,9 @@ export default function MyGoalHead(props) {
 
 	let x = ['navbar'];
 	if (scrolled) {
+		if (props.currentRoute !== getLocalStorageItem('currentRoute')) {
+			window.location.href = getLocalStorageItem('currentRoute') ? getLocalStorageItem('currentRoute') : HOME;
+		}
 		x.push('scrolled');
 	}
 	return (
@@ -204,14 +208,7 @@ export default function MyGoalHead(props) {
 						/>
 					) : alignmentMap ? (
 						<Fragment>
-							<AlignmentHead alignResult={listOkrResult} />
-							{/* <div className='alignment-top-text'>
-								{currentUser ? (
-									<Typography variant='body1'>{t('seeAlignedToUser', { name: getFullName(currentUser) })}</Typography>
-								) : (
-									<Typography variant='body1'>{t('seeAlignedToYou')}</Typography>
-								)}
-							</div> */}
+							<AlignmentHead alignResult={listOkrResult} {...props} currentUser={currentUser} />
 						</Fragment>
 					) : (
 						listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />
@@ -220,10 +217,11 @@ export default function MyGoalHead(props) {
 					{isDashboard && !currentUser && (
 						<div className='global-head-info'>
 							<Typography variant='h2' className=''>
-								{userDetail.firstName}
+								Hi, {userDetail.firstName}
 							</Typography>
-							<Typography variant='subtitle1'>
-								{t('haveaNiceDay')} <br /> {t('timeToAchieve')}
+							<Typography>
+								{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
+								{/**t('haveaNiceDay') <br /> t('timeToAchieve')**/}
 							</Typography>
 						</div>
 					)}
@@ -242,11 +240,12 @@ export default function MyGoalHead(props) {
 									userDetail={userDetail}
 								/>
 							)}
+						{!alignmentMap && <PersonalFeedbackMenu {...props} loggedInUser={!currentUser} />}
 						{listOkrResult && listOkrResult.isLocked && (
 							<Button
 								disabled={currentUser ? true : false}
 								className='download-btn lockPurple'
-								onClick={() => sendUnlockRequest(listOkrResult.isUnLockRequested)}
+								onClick={() => sendUnlockRequest()}
 							>
 								<LockIcon />
 							</Button>
@@ -262,7 +261,6 @@ export default function MyGoalHead(props) {
 								<AddIconSvg />
 							</Button>
 						)}
-
 						<Popper
 							className='my-goal-actions'
 							id={id}

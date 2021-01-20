@@ -169,15 +169,16 @@ export default function ViewFeedback(props) {
 	return (
 		<div className='okr-drawer-area' onClick={handleEvent}>
 			<div className='drawer-head'>
-				<Typography variant='h4'>{t('receivedReadFeedback')}</Typography>
+				<Typography variant='h3'>{t('receivedReadFeedback')}</Typography>
 			</div>
 
 			{loader && <LinearLoader data={props.commentFeedbackStatus === 'success'} />}
 			<div className='okr-drawer-content' id='custom-scroll'>
 				<div className='okr-drawer-content-inner'>
 					<div className='okr-objective'>
-						<Typography variant='body2' component='span'></Typography>
-						<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
+						<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
+							{objectiveName}
+						</Typography>
 					</div>
 					<div className='okr-keys'>
 						{type === 'okr' || feedbackOnTypeId === 1 ? (
@@ -315,7 +316,7 @@ export default function ViewFeedback(props) {
 																		>
 																			<TextField
 																				placeholder={t('typeMessageHere')}
-																				inputProps={{ 'aria-label': 'feedback comments' }}
+																				inputProps={{ 'aria-label': t('FeedbackViewAriaLabel') }}
 																				onChange={setMessageValue}
 																				error={formData.submit && formData.message.trim() === ''}
 																				helperText={

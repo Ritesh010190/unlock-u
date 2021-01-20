@@ -207,7 +207,7 @@ export const ImportObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('importGoalLabel')}</Typography>
+						<Typography variant='h3'>{t('importGoalLabel')}</Typography>
 						<Select
 							value={okrLink}
 							onChange={handleLinkChange}
@@ -229,9 +229,9 @@ export const ImportObjective = (props) => {
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<FormControl className='objective-cycle' variant='outlined' style={{ width: '100%' }}>
 										<InputLabel shrink htmlFor='obj-cycle'>
-											Objective Cycle
+											{t('MyGoalObjectiveCycle')}
 										</InputLabel>
-										<ButtonGroup className='active-cycle' color='primary' aria-label='outlined primary button group'>
+										<ButtonGroup className='active-cycle' color='primary' aria-label={t('MyGoalObjectiveCycle')}>
 											{importCycle && importCycle.length > 0
 												? importCycle.map((item, idx) => (
 														<Button
@@ -242,7 +242,7 @@ export const ImportObjective = (props) => {
 															{item.symbol}, {item.cycleYear}
 														</Button>
 												  ))
-												: 'No Cycle found'}
+												: t('MyGoalNoCycle')}
 										</ButtonGroup>
 									</FormControl>
 
@@ -254,7 +254,7 @@ export const ImportObjective = (props) => {
 														<List component='ul' className='' key={createUUID()}>
 															<ListItem className='import-okr-col1'>
 																<Tooltip
-																	title={okr.isObjectiveDisabled ? 'You have already imported this Objective' : ''}
+																	title={okr.isObjectiveDisabled ? t('MyGoalAlreadyImported') : ''}
 																	placement='bottom-start'
 																>
 																	<FormControlLabel
@@ -271,8 +271,7 @@ export const ImportObjective = (props) => {
 																</Tooltip>
 																<div>
 																	<div className='okr-objective'>
-																		<Typography variant='body2' component='span'></Typography>
-																		<Typography>{okr.objectiveName}</Typography>
+																		<Typography variant='h4'>{okr.objectiveName}</Typography>
 																	</div>
 																	<div className='okr-keys'>
 																		<Fragment>
@@ -361,7 +360,7 @@ export const ImportObjective = (props) => {
 										<Fragment>
 											<div className='no-record-message' align='center'>
 												<Typography variant='h1' component='h2'>
-													{'OOPS!'}
+													{t('CommonOOPS')}
 												</Typography>
 												<Typography variant='h3'>{t('noRecord')}</Typography>
 												<Typography>{t('noRecordImport')}</Typography>

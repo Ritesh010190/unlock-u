@@ -299,7 +299,7 @@ export default function CreateChild(props) {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{header}</Typography>
+						<Typography variant='h3'>{header}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 					<div className='okr-drawer-content' id='custom-scroll'>
@@ -346,7 +346,7 @@ export default function CreateChild(props) {
 										value={orgData.description}
 										onChange={(e) => handleChange(e, 'description')}
 									/>
-									<FormControl variant='outlined' style={{ width: '100%' }}>
+									<FormControl className='rbt-input-single-icon' variant='outlined' style={{ width: '100%' }}>
 										<InputLabel shrink htmlFor='obj-cycle'>
 											Leader
 										</InputLabel>

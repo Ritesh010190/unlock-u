@@ -2,7 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Typography, FormControl, Input, InputAdornment, Button, FormHelperText } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
-import { ProfileIcon } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import RecoverImg from '../../../images/recover-pass-img.svg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
@@ -79,13 +79,13 @@ export default function ForgotPassword(props) {
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper '>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('recoverPassword')}</Typography>
+							<Typography variant='h2'>{t('recoverPassword')}</Typography>
 							<Typography>{t('emailRecoverPassword')}</Typography>
 							<form className='login-inner-form recover-form' onSubmit={submitForm}>
-								<FormControl error={isFormSubmit && !formData.emailId}>
+								<FormControl variant='outlined' style={{ width: '100%' }} error={isFormSubmit && !formData.emailId}>
 									<Input
 										id='input-with-icon-adornment'
-										placeholder='Email Id'
+										placeholder={t('ForgotPasswordEmail')}
 										value={formData.emailId}
 										onChange={handleChange('emailId')}
 										endAdornment={
@@ -95,9 +95,9 @@ export default function ForgotPassword(props) {
 											</InputAdornment>
 										}
 									/>
-									{isFormSubmit && !formData.emailId && <FormHelperText>{`Email is required`}</FormHelperText>}
+									{isFormSubmit && !formData.emailId && <FormHelperText>{t('emailRequired')}</FormHelperText>}
 									{isFormSubmit && formData.emailId && !formData.isEmailValid && (
-										<FormHelperText>{`Email is not valid`}</FormHelperText>
+										<FormHelperText>{t('emailInvalid')}</FormHelperText>
 									)}
 								</FormControl>
 
@@ -112,7 +112,12 @@ export default function ForgotPassword(props) {
 							</div>
 
 							<div className='footer-content'>
-								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
+								<Typography variant='body2'>
+									&copy; {currentYear} {t('infoproRights')}
+									<Link target='_blank' to='/privacy-policy'>
+										{t('privacyPolicy')}
+									</Link>
+								</Typography>
 							</div>
 						</div>
 					</div>

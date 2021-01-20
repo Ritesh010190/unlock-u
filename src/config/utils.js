@@ -5,14 +5,15 @@ export const getTime = (time = new Date()) => {
 	time = time + 'Z';
 
 	let date = new Date(time);
-	return moment(date).fromNow();
+	//a replaced to 1 as requested by QA team
+	return moment(date).fromNow().replace('a ', '1 ');
 };
 
 export const getMonthDate = (time) => {
 	// time = time + 'Z';
 
 	let date = new Date(time);
-	return moment(date).format('MMMM D');
+	return moment(date).format('MMM D');
 };
 
 export const formatDate = (date) => {
@@ -231,7 +232,7 @@ export const toAlignGoalTree = (flat, state) => {
 			node['_collapsed'] = true;
 		}
 		//}
-		if (node.importedId === 0) return result.push(node);
+		if (node.importedId === 0 || node.importedId === null) return result.push(node);
 
 		// Insert node as child of parent in flat array
 		const parentIndex = flat.findIndex((el) => el.goalObjectiveId === node.importedId);
@@ -384,4 +385,13 @@ export const getParameterByName = (name, url) => {
 	if (!results) return null;
 	if (!results[2]) return '';
 	return decodeURIComponent(results[2].replace(/\+/g, ' '));
+};
+
+export const getAPIErrorResponseMessages = (response, defaultMessage) => {
+	const keys = Boolean(response) && Object.keys(response);
+	let messages = Boolean(keys) ? keys.length && keys.map((item) => response[item]) : '';
+	if (!Boolean(messages)) {
+		messages = defaultMessage;
+	}
+	return messages;
 };

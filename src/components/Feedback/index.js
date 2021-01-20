@@ -140,7 +140,9 @@ const FeedbackMenu = (props) => {
 										<MenuItem onClick={(e) => props.handleAlignmentMap(e, objective)}>{t('viewGoalsmap')}</MenuItem>
 									)}
 									{!currentUser && !isLocked && (
-										<MenuItem onClick={() => props.handleDeleteObjective(objId, type, objective)}>{t('delete')}</MenuItem>
+										<MenuItem onClick={() => props.handleDeleteObjective(objId, type, objective)}>
+											{t('delete')}
+										</MenuItem>
 									)}
 								</MenuList>
 							</ClickAwayListener>
@@ -291,15 +293,19 @@ export default function Feedback(props) {
 		e.preventDefault();
 		e.stopPropagation();
 		const { userDetail } = props;
+		let requestedTo = [];
+		if (Array.isArray(feedbackDetail.employeeId)) {
+			requestedTo = [...feedbackDetail.employeeId];
+		} else {
+			requestedTo = [feedbackDetail.employeeId];
+		}
 		if (type === 1) {
 			const data = {
 				requestId: feedbackDetail.id,
 				requestType: feedbackDetail.typeId,
-				requestedTo: feedbackDetail.employeeId,
+				requestedTo,
 				requestedFrom: userDetail.employeeId,
-				onetoOneRemark: feedbackDetail.message
-					? feedbackDetail.message
-					: t('thankyouFeedback'),
+				onetoOneRemark: feedbackDetail.message ? feedbackDetail.message : t('thankyouFeedback'),
 			};
 			setModalOpen(false);
 			props

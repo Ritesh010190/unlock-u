@@ -11,6 +11,7 @@ const FeedbackChart = (props) => {
 
 	useEffect(() => {
 		getFeedbackReportDetails();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [chartData]);
 
 	const getFeedbackReportDetails = async () => {
@@ -60,7 +61,15 @@ const FeedbackChart = (props) => {
 		tooltip: {
 			formatter: function () {
 				return (
-					'<b>' + this.x + '</b><br/>' + this.series.name + ': ' + this.y + '<br/>' + `${t('total')}  `+ this.point.stackTotal
+					'<b>' +
+					this.x +
+					'</b><br/>' +
+					this.series.name +
+					': ' +
+					this.y +
+					'<br/>' +
+					`${t('total')}  ` +
+					this.point.stackTotal
 				);
 			},
 		},
@@ -80,17 +89,17 @@ const FeedbackChart = (props) => {
 		},
 		series: [
 			{
-				name: '1:1 Requested',
+				name: t('InsightsOneOnOne'),
 				data: [...oneOnOneRequested],
 				color: '#FF9401',
 			},
 			{
-				name: 'Requested',
+				name: t('InsightsRequested'),
 				data: [...requested],
 				color: '#39A3FA',
 			},
 			{
-				name: 'Shared',
+				name: t('InsightsShared'),
 				data: [...shared],
 				color: '#CB00FF',
 			},

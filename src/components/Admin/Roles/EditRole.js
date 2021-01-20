@@ -20,7 +20,7 @@ import AssignUser from './AssignUser';
 import { useTranslation } from 'react-i18next';
 
 export const EditRole = (props) => {
-	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus, open} = props;
+	const { editRolesStatus, editRolesError, handleDrawerClose, roleDetail, updateStatus, open } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
@@ -201,7 +201,7 @@ export const EditRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('editRoleLabel')}</Typography>
+						<Typography variant='h3'>{t('editRoleLabel')}</Typography>
 					</div>
 
 					{loader && <LinearLoader data={props.editRolesStatus === 'success'} />}
@@ -279,7 +279,7 @@ export const EditRole = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> {t('emailNotify')}
+												<strong>{`${t('RoleEditNote')}:`}</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

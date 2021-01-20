@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { ListItemText, ListItem, List, Link, Typography, Button } from '@material-ui/core';
-import { DownArrowIcon, RightArrowIcon } from '../../config/svg/ArrowSvg';
+import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import OkrFilter from './OkrFilter';
 import { useTranslation } from 'react-i18next';
 
@@ -33,15 +33,10 @@ export default function MainHeaderView(props) {
 				)}
 				<div className='global-head-link'>
 					<Link className='expand-btn' onClick={props.expandAllObjective}>
-						{props.expandAll ? (
-							<Typography>
-								<RightArrowIcon /> {t('expendAllLabel')}
-							</Typography>
-						) : (
-							<Typography>
-								<DownArrowIcon /> {t('collapseAllLabel')}
-							</Typography>
-						)}
+						<Typography variant='h5' className={props.expandAll ? 'expand' : 'collapse'}>
+							<RightArrowIcon />
+							{props.expandAll ? `${t('expendAllLabel')}` : `${t('collapseAllLabel')}`}
+						</Typography>
 					</Link>
 					<OkrFilter
 						{...props}

@@ -20,7 +20,7 @@ import AssignUser from './AssignUser';
 import { useTranslation } from 'react-i18next';
 
 export const AddRole = (props) => {
-	const { addRolesStatus, addRolesError, handleDrawerClose, updateStatus, open} = props;
+	const { addRolesStatus, addRolesError, handleDrawerClose, updateStatus, open } = props;
 	const { t } = useTranslation();
 	const { enqueueSnackbar } = useSnackbar();
 	const [loader, setLoader] = useState(false);
@@ -191,7 +191,7 @@ export const AddRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('createRoleLabel')}</Typography>
+						<Typography variant='h3'>{t('createRoleLabel')}</Typography>
 					</div>
 
 					{loader && <LinearLoader data={props.addRolesStatus === 'success'} />}

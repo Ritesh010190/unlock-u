@@ -1,7 +1,6 @@
 import React from 'react';
 import { mount, shallow } from 'enzyme';
 import { Tooltip, FormControlLabel, IconButton, Button } from '@material-ui/core';
-import { cleanup } from '@testing-library/react';
 import { ImportObjective } from '../../../components/MyGoal/ImportObjective';
 
 jest.mock('../../../config/utils.js');
@@ -13,8 +12,6 @@ describe('<ImportObjective />', () => {
 		getPreviousCycleDetails: jest.fn().mockImplementation(() => Promise.resolve({})),
 	};
 
-	afterEach(cleanup);
-
 	const component = mount(<ImportObjective {...props} />);
 
 	beforeEach(() => {
@@ -23,6 +20,7 @@ describe('<ImportObjective />', () => {
 
 	it('renders', () => {
 		expect(component.exists()).toBe(true);
+		component.unmount();
 	});
 
 	it('handles click on closing drawer icon', () => {
@@ -37,6 +35,7 @@ describe('<ImportObjective />', () => {
 		const button = component.find(IconButton);
 		button.simulate('click');
 		expect(mockCallBack).toHaveBeenCalled();
+		component.unmount();
 	});
 
 	it('handles click on keys cycle button', () => {
@@ -53,6 +52,7 @@ describe('<ImportObjective />', () => {
 		const button = butonWrapper.find(Button);
 		const className = button.prop('className');
 		expect(className).toEqual('btn3 btn-collapsed');
+		component.unmount();
 	});
 
 	it('handles click on keys cycle button', () => {
@@ -69,6 +69,7 @@ describe('<ImportObjective />', () => {
 		const button = butonWrapper.find(Button);
 		button.simulate('click');
 		expect(mockCallBack).toHaveBeenCalled();
+		component.unmount();
 	});
 
 	it('hadles modal closing with type "1"', () => {
@@ -90,6 +91,7 @@ describe('<ImportObjective />', () => {
 		component.find('AlertDialog').prop('handleCloseModal')(event, type);
 		expect(component.find('AlertDialog').exists()).toBe(false);
 		expect(mockCallBack).toHaveBeenCalled();
+		component.unmount();
 	});
 
 	it('closes modal after hadling closing function', () => {
@@ -109,6 +111,7 @@ describe('<ImportObjective />', () => {
 		button.simulate('click');
 		component.find('AlertDialog').prop('handleCloseModal')(event);
 		expect(component.find('AlertDialog').exists()).toBe(false);
+		component.unmount();
 	});
 
 	it('renders modal', () => {
@@ -125,12 +128,14 @@ describe('<ImportObjective />', () => {
 		button.simulate('click');
 		const modal = component.find('AlertDialog');
 		expect(modal.exists()).toBe(true);
+		component.unmount();
 	});
 
 	it('displays import okr list', () => {
 		const component = shallow(<ImportObjective {...Object.assign(props, { goalList: [{ myGoalsDetails: [] }] })} />);
 		const okrListWrapper = component.find('.import-okr-list');
 		expect(okrListWrapper.exists()).toBe(true);
+		component.unmount();
 	});
 
 	it('has correct tooltip title when objective is disabled', () => {
@@ -139,6 +144,7 @@ describe('<ImportObjective />', () => {
 		);
 		const tooltip = component.find(Tooltip);
 		expect(tooltip.prop('title')).toEqual('You have already imported this Objective');
+		component.unmount();
 	});
 
 	it('handles checkbox on change correctly', () => {
@@ -160,6 +166,7 @@ describe('<ImportObjective />', () => {
 		const checkbox = shallow(formControlLabel.prop('control'));
 		checkbox.simulate('change', event);
 		expect(mockCallBack).toHaveBeenCalled();
+		component.unmount();
 	});
 
 	it('calls callback if checkbox is not checked', () => {
@@ -181,5 +188,6 @@ describe('<ImportObjective />', () => {
 		const checkbox = shallow(formControlLabel.prop('control'));
 		checkbox.simulate('change', event);
 		expect(mockCallBack).toHaveBeenCalled();
+		component.unmount();
 	});
 });

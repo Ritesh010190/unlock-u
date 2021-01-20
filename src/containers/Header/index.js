@@ -7,6 +7,7 @@ import {
 	deleteNotification,
 	readSingleNotification,
 	resetNotification,
+	personalFeedbackAcceptReject,
 } from '../../action/notification';
 import { fetchProgressReport, fetchStatusReport, fetchQuarterReport, getGoalsDetails } from '../../action/myGoal';
 import { searchEmployee, searchCompleted, searchFailed } from '../../action/search';
@@ -20,6 +21,18 @@ import {
 	updatePrevRoute,
 	getUserById,
 } from '../../action/common';
+import {
+	requestOneToOnePersonalFeedback,
+	askDetailsPersonalFeedback,
+	askPersonalFeedback,
+	giveDetailsPersonalFeedback,
+	giveUpdatePersonalFeedback,
+	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
+	personalFeedbackDetail,
+} from '../../action/personalFeedback';
 import { getObjectiveList, resetOkr, checkAlignStatus } from '../../action/myGoal';
 import { getOrganization } from '../../action/organization';
 import {
@@ -122,6 +135,17 @@ const mapDispatchToProps = (dispatch) =>
 			fetchQuarterReport,
 			getGoalsDetails,
 			getUserById,
+			requestOneToOnePersonalFeedback,
+			askDetailsPersonalFeedback,
+			askPersonalFeedback,
+			giveDetailsPersonalFeedback,
+			giveUpdatePersonalFeedback,
+			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
+			personalFeedbackDetail,
+			personalFeedbackAcceptReject,
 		},
 		dispatch
 	);

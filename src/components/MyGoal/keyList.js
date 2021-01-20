@@ -62,14 +62,16 @@ export default function KeyList(props) {
 	/** contributor detail and due date */
 	const getContributorAndDueDate = (item) => (
 		<Box display='flex' alignItems='center'>
-			<Contributors type='edit' contributors={item.selectedUser} />
+			<div className='contributors'>
+				<Contributors type='edit' okr={goal} contributors={item.selectedUser} />
+			</div>
 			<Typography variant='body2'>{getMonthDate(item.dueDate)}</Typography>
 			{(addKey.type === 'addObjective' || addKey.type === 'addKey' || addKey.type === 'editOkr') && (
 				<div className='keys-action'>
 					<Tooltip
 						title={
 							(addKey.type === 'editOkr' || addKey.type === 'addKey') && goal.myGoalsDetails.length === 1
-								? 'You can not delete last Key Result for this objective'
+								? t('MyGoalCanNotDeleteLatKR')
 								: ''
 						}
 						arrow
@@ -120,7 +122,7 @@ export default function KeyList(props) {
 						name={'endDate'}
 						maxDate={goal.endDate}
 						error={!errorObj.validDueDate}
-						helperText={!errorObj.validDueDate ? 'Please enter due date' : ''}
+						helperText={!errorObj.validDueDate ? t('MyGoalDueDate') : ''}
 					/>
 				</div>
 			</Fragment>
@@ -137,7 +139,8 @@ export default function KeyList(props) {
 						className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 						onClick={handleChange}
 					>
-						{`${goal.myGoalsDetails && goal.myGoalsDetails.length} ${t('keyResults')}`} <RightArrowIcon />
+						<RightArrowIcon />
+						{`${goal.myGoalsDetails && goal.myGoalsDetails.length} ${t('keyResults')}`}
 					</Button>
 					{type === 'kr' && addKey.type !== 'assignOkr' && (
 						<Typography variant='body2'>
@@ -181,7 +184,7 @@ export default function KeyList(props) {
 												key={`${item.keyId}_${createUUID()}`}
 											>
 												<Typography>{item.keyDescription}</Typography>
-												<Box display='flex' alignItems='center' mb={2}>
+												<Box display='flex' alignItems='center'>
 													{getContributorAndDueDate(item)}
 												</Box>
 											</ListItem>
@@ -206,7 +209,7 @@ export default function KeyList(props) {
 									<TextField
 										className='key-result-name'
 										id='kr-name'
-										placeholder='Type Key Result Name...'
+										placeholder={t('MyGoalTypeKRName')}
 										fullWidth
 										InputLabelProps={{
 											shrink: true,
@@ -214,7 +217,7 @@ export default function KeyList(props) {
 										value={keyDetail.keyDescription}
 										onChange={(e) => handleKeyChange(e)}
 										error={keyDetail.keyDescription === '' && !errorObj.validKey}
-										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? 'Please enter key result' : ''}
+										helperText={keyDetail.keyDescription === '' && !errorObj.validKey ? t('MyGoalEnterKR') : ''}
 									/>
 								)}
 								<KeyContributor />

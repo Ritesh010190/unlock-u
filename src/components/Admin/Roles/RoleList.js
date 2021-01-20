@@ -146,7 +146,7 @@ export default function RoleList(props) {
 			<div className='role-listing-head scrollbar'>
 				<div className='list-main-wrapper'>
 					<div className='list-inner-wrapper'>
-						<Typography variant='h4' className={`sortTitle ${sortOrder}`} onClick={(e) => sortRoleList(e, 'roleName')}>
+						<Typography variant='h5' className={`sortTitle ${sortOrder}`} onClick={(e) => sortRoleList(e, 'roleName')}>
 							<span className='sortable-label'>
 								{t('roleNameLabel')} <SortIcon />
 							</span>
@@ -161,7 +161,7 @@ export default function RoleList(props) {
 											<Typography variant='body2'>{role.roleDescription}</Typography>
 											<Button className='active'>{role.status ? t('activeLabel') : t('inactiveLabel')}</Button>
 											<Button className='users'>
-												<span className='bold'>{role.totalAssignedUsers}</span> users
+												<span className='bold'>{role.totalAssignedUsers}</span> {t('RoleListUsers')}
 											</Button>
 										</ListItemText>
 									</ListItem>

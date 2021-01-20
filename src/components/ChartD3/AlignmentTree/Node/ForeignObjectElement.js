@@ -24,7 +24,9 @@ export default class ForeignObjectElement extends React.PureComponent {
 			zoomFit,
 			setTransitionDuration,
 		} = this.props;
-		//console.log(nodeData);
+		const pathName = window.location.pathname;
+		// delete this after poc code removed
+		const id = pathName === '/goal-map' ? nodeData.importedId !== 0 : nodeData.importedId !== null;
 		const x = nodeSize.x / 2 - 25;
 		const y = nodeSize.y / 2;
 		const height = nodeData.name === 'parent' ? 0 : nodeSize.y - BASE_MARGIN;
@@ -32,7 +34,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 		return (
 			<Fragment>
 				<g>
-					{!nodeData.parentItem && nodeData.rootNode && nodeData.importedId > 0 && nodeData.name !== 'parent' && (
+					{!nodeData.parentItem && nodeData.rootNode && id && nodeData.name !== 'parent' && (
 						<g
 							className='node-bottom-arrow'
 							id={nodeData.goalObjectiveId + '_parent'}
@@ -138,7 +140,7 @@ export default class ForeignObjectElement extends React.PureComponent {
 							viewBox='0 0 11 10'
 							fill='none'
 						>
-							<ellipse stroke='none' cx='5.24975' cy='5' rx='5.24975' ry='5' fill='#C4E4FF' />
+							<ellipse stroke='none' cx='6' cy='5' rx='5.24975' ry='5' fill='#39a3fa' />
 						</g>
 					)}
 					<g>

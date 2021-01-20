@@ -13,6 +13,7 @@ import {
 	List,
 	ListItem,
 	Avatar,
+	Button,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
 import { DeleteIcon } from '../../config/svg/CommonSvg';
@@ -25,6 +26,7 @@ import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
 import { HOME } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
+import PersonalFeedbackMenu from '../PersonalFeedback';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -65,8 +67,10 @@ export default function Notification(props) {
 	const [feedbackData, setFeedbackData] = useState();
 	const [feedbackType, setFeedbackType] = useState(0);
 	const [notificationBy, setNotificationBy] = useState(0);
+	const [pfRedirection, setPFRedirection] = useState(false);
+	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
 	const { t } = useTranslation();
-	const { deleteNotificationSuccess, resetNotification } = props;
+	const { deleteNotificationSuccess, resetNotification, personalFeedbackAcceptReject } = props;
 	const { enqueueSnackbar } = useSnackbar();
 
 	/** call fetch notification at initial loading */
@@ -164,6 +168,13 @@ export default function Notification(props) {
 		setFeedbackData({});
 		setNotificationBy(0);
 		setFeedbackType(0);
+		setPFRedirection(false);
+		setShowPersonalFeedback('');
+	};
+	const openPersonalFeedback = (type) => {
+		handleNotificationClose();
+		setPFRedirection(true);
+		setShowPersonalFeedback(type);
 	};
 
 	/** read single notification */
@@ -173,10 +184,32 @@ export default function Notification(props) {
 		}
 
 		try {
-			if (item.url && item.url.includes('Feedback')) {
+			if (item.url && item.url.includes('PersonalFeedback')) {
 				const itemArray = item.url.split('/');
-				const type = itemArray[1] ? itemArray[1] : 0;
-				const id = itemArray[2] ? itemArray[2] : 0;
+				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				if (type === 1) {
+					//1 --- give drawer --- if requested
+					const feedbackRequestId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+					openPersonalFeedback('give');
+					const pfDetail = await props.personalFeedbackDetail(`feedbackRequestId=${feedbackRequestId}`);
+					if (pfDetail.status === 200) {
+						setFeedbackData(pfDetail.data.entity);
+					}
+				} else if (type === 2) {
+					//2 --- view drawer -- if gave feedback
+					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+					openPersonalFeedback('view');
+					setFeedbackData({ feedbackDetailId: feedbackDetailId });
+				} else if (type === 4) {
+					//4 --- given PF listing drawer -- if commented on feedback
+					const feedbackDetailId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+					openPersonalFeedback('viewListing');
+					setFeedbackData({ feedbackDetailId: feedbackDetailId });
+				}
+			} else if (item.url && item.url.includes('Feedback')) {
+				const itemArray = item.url.split('/');
+				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const id = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				if (id && id !== 0 && type && type !== 0) {
 					setNotificationBy(item.notificationsBy);
 					setFeedbackType(type);
@@ -270,6 +303,59 @@ export default function Notification(props) {
 			text
 		);
 	};
+	const checkRequestOneOnOneType = (notification) => {
+		const itemArray = notification.url.split('/');
+		const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
+		let flag = false;
+		if (notification.url && notification.url.includes('PersonalFeedback')) {
+			if (type === 3 && notification.notificationTypeId === 4) {
+				flag = true;
+			} else {
+				flag = false;
+			}
+		} else {
+			flag = false;
+		}
+		return flag;
+	};
+	const requestOneOnOneAcceptOrReject = (_event, notification, status) => {
+		try {
+			const itemArray = notification.url && notification.url.split('/');
+			const notificationsDetailId = notification.id ? notification.id : 0;
+			const oneToOneDetailId = Boolean(itemArray) && itemArray.length && itemArray[2] ? parseInt(itemArray[2]) : 0;
+			const requestData = {
+				oneToOneDetailId,
+				status, // 0=Reject, 1=Approve
+				notificationsDetailId,
+			};
+			personalFeedbackAcceptReject(requestData)
+				.then((response) => {
+					if (Boolean(response) && response.data && response.data.status === 200) {
+						const customMessage = `${t('NotificationRequestOneOnOneCustomMessage')} ${
+							status === 1 ? t('NotificationAccepted') : t('NotificationRejected')
+						} successfully`;
+						enqueueSnackbar(customMessage, {
+							variant: 'success',
+							autoHideDuration: 5000,
+						});
+						readNotifications('', notification);
+					} else {
+						const responseAPI = Boolean(response) && response.data && response.data.messageList;
+						const keys = Boolean(responseAPI) && Object.keys(responseAPI);
+						const messages = Boolean(keys) && keys.length && keys.map((item) => responseAPI[item]);
+						enqueueSnackbar(messages, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						});
+					}
+				})
+				.catch((error) => {
+					console.error(error);
+				});
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	return (
 		<div className='notification-area'>
@@ -324,10 +410,33 @@ export default function Notification(props) {
 											className={!item.isRead ? 'unread-message' : ''}
 										>
 											{item.imagePath ? <Avatar src={item.imagePath} /> : <Avatar>{getUserName(item)}</Avatar>}
-											<ListItemText onClick={(e) => readNotifications(e, item)}>
-												<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
-												<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
-											</ListItemText>
+											{checkRequestOneOnOneType(item) ? (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+													<Box className='notification-actions'>
+														<Button
+															className='btn1'
+															color='primary'
+															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 1)}
+														>
+															{t('requestOneOnOneForAccept')}
+														</Button>
+														<Button
+															className='btn2'
+															color='primary'
+															onClick={(event) => requestOneOnOneAcceptOrReject(event, item, 0)}
+														>
+															{t('requestOneOnOneForReject')}
+														</Button>
+													</Box>
+												</ListItemText>
+											) : (
+												<ListItemText onClick={(e) => readNotifications(e, item)}>
+													<Typography component='p' dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />
+													<Typography variant='body2'>{getTime(item.createdOn)}</Typography>
+												</ListItemText>
+											)}
 											<div
 												className='notification-delete'
 												role='button'
@@ -391,6 +500,18 @@ export default function Notification(props) {
 					showGiveFeedback={feedbackType}
 					notificationBy={notificationBy}
 					resetNotificationData={resetNotificationData}
+				/>
+			)}
+			{pfRedirection && Boolean(showPersonalFeedback) && (
+				<PersonalFeedbackMenu
+					{...props}
+					loggedInUser={true}
+					feedbackRedirection={pfRedirection}
+					showPersonalFeedback={showPersonalFeedback}
+					userDetail={userDetail}
+					resetPFData={resetNotificationData}
+					feedbackData={feedbackData}
+					setFeedbackData={setFeedbackData}
 				/>
 			)}
 		</div>

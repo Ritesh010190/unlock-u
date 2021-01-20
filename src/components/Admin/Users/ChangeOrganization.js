@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 export const ChangeOrganization = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { changeUsersOrganization, organizationList, handleDrawerClose, checkedUser, open} = props;
+	const { changeUsersOrganization, organizationList, handleDrawerClose, checkedUser, open } = props;
 	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -93,7 +93,7 @@ export const ChangeOrganization = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('Change Organization')}</Typography>
+						<Typography variant='h3'>{t('Change Organization')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 
@@ -146,7 +146,7 @@ export const ChangeOrganization = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> {t('emailNotify')}
+												<strong>{t('RoleEditNote')}:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

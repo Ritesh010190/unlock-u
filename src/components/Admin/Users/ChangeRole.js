@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 export const ChangeRole = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { changeUsersRole, handleDrawerClose, roleList, checkedUser, open} = props;
+	const { changeUsersRole, handleDrawerClose, roleList, checkedUser, open } = props;
 	const { t } = useTranslation();
 	const [loader, setLoader] = useState(false);
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -93,7 +93,7 @@ export const ChangeRole = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('changeRoleLabel')}</Typography>
+						<Typography variant='h3'>{t('changeRoleLabel')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 
@@ -104,7 +104,7 @@ export const ChangeRole = (props) => {
 									<Fragment>
 										<div className='users-fields'>
 											<FormControl style={{ width: '100%' }}>
-												<InputLabel id='role-select-label'>Role</InputLabel>
+												<InputLabel id='role-select-label'>{t('UsersChangeRoleLabel')}</InputLabel>
 												<Select
 													required
 													labelId='role-select-label'
@@ -151,7 +151,7 @@ export const ChangeRole = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> {t('emailNotify')}
+												<strong>{t('RoleEditNote')}:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

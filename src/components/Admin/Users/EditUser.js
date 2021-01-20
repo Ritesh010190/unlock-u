@@ -208,7 +208,7 @@ export const EditUser = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{'Edit Users'}</Typography>
+						<Typography variant='h3'>{t('UsersEditUsers')}</Typography>
 					</div>
 					{loader && <LinearLoader data={props.editUsersStatus === 'success'} />}
 
@@ -338,7 +338,7 @@ export const EditUser = (props) => {
 													value={formData.organizationId}
 													onChange={(e) => handleChange(e, 'organizationId')}
 													error={isFormSubmit && formData.organizationId === ''}
-													helperText={isFormSubmit && formData.organizationId === 0 ? 'Please enter organization' : ''}
+													helperText={isFormSubmit && formData.organizationId === 0 ? t('UsersEditUsersSelectOrg') : ''}
 													inputProps={{
 														name: 'organization',
 														id: 'organization-name',
@@ -356,7 +356,7 @@ export const EditUser = (props) => {
 											</FormControl>
 										</div>
 										<div className='users-fields'>
-											<FormControl className='feedback-employee-search' variant='outlined'>
+											<FormControl className='feedback-employee-search rbt-input-single-icon' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 													{t('reportingToLabel')}
 												</InputLabel>
@@ -366,9 +366,9 @@ export const EditUser = (props) => {
 													module='addUser'
 													defaultValue={formData.reportingTo}
 												/>
-												{formData.reportingTo === userDetail.employeeId &&
+												{formData.reportingTo === userDetail.employeeId && (
 													<FormHelperText>{t('assignYourselfInvalid')}</FormHelperText>
-												}
+												)}
 											</FormControl>
 										</div>
 
@@ -387,7 +387,7 @@ export const EditUser = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> {t('emailNotify')}
+												<strong>{t('RoleEditNote')}:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

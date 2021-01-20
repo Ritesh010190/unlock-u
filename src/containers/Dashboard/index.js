@@ -22,6 +22,7 @@ import {
 	downloadPdf,
 	updateGoalDetails,
 	getGoalsDetails,
+	updateSequence,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import MyGoal from '../../components/MyGoal';
@@ -34,6 +35,17 @@ import {
 	requestOneToOneFeedback,
 	commentFeedback,
 } from '../../action/feedback';
+import {
+	requestOneToOnePersonalFeedback,
+	askDetailsPersonalFeedback,
+	askPersonalFeedback,
+	giveDetailsPersonalFeedback,
+	giveUpdatePersonalFeedback,
+	getCriteriaMaster,
+	cancelRequestPersonalFeedback,
+	requestAgainPersonalFeedback,
+	viewPersonalFeedback,
+} from '../../action/personalFeedback';
 
 const mapStateToProps = (state) => {
 	return {
@@ -105,6 +117,16 @@ const mapDispatchToProps = (dispatch) =>
 			downloadPdf,
 			updateGoalDetails,
 			getGoalsDetails,
+			requestOneToOnePersonalFeedback,
+			askDetailsPersonalFeedback,
+			askPersonalFeedback,
+			giveDetailsPersonalFeedback,
+			giveUpdatePersonalFeedback,
+			getCriteriaMaster,
+			cancelRequestPersonalFeedback,
+			requestAgainPersonalFeedback,
+			viewPersonalFeedback,
+			updateSequence,
 		},
 		dispatch
 	);

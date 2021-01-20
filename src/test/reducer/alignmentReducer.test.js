@@ -2,74 +2,93 @@ import alignReducer from '../../reducers/alignment';
 import * as actionTypes from '../../action/actionTypes';
 
 describe('Alignment Reducer', () => {
-    it('should handle initial state', () => {
-        expect(alignReducer(undefined, {})).toEqual({
-            alignResult: [],
-	        alignStatus: '',
-        });
-    });	
+	it('should handle initial state', () => {
+		expect(alignReducer(undefined, {})).toEqual({
+			alignResult: [],
+			alignStatus: '',
+		});
+	});
 
-    it('should handle FETCH_ALIGN_PENDING', () => {
+	it('should handle FETCH_ALIGN_PENDING', () => {
 		expect(
-			alignReducer({
-				alignStatus: '',
-			}, {
-				type: actionTypes.FETCH_ALIGN_PENDING
-			})
-		).toEqual(
-			{
-				alignStatus: 'pending',
-			}
-		)
+			alignReducer(
+				{
+					alignStatus: '',
+				},
+				{
+					type: actionTypes.FETCH_ALIGN_PENDING,
+				}
+			)
+		).toEqual({
+			alignStatus: 'pending',
+		});
 	});
 
 	it('should handle FETCH_ALIGN_SUCCESS', () => {
 		expect(
-			alignReducer({
-				alignStatus: 'pending',
-				alignResult: {},
-			}, {
-				type: actionTypes.FETCH_ALIGN_SUCCESS,
-				payload: {
-					entity: {'key': 'value'}
+			alignReducer(
+				{
+					alignStatus: 'pending',
+					alignResult: {},
+				},
+				{
+					type: actionTypes.FETCH_ALIGN_SUCCESS,
+					payload: {
+						entity: { key: 'value' },
+					},
 				}
-			})
-		).toEqual(
-			{
-				alignStatus: 'success',
-				alignResult: {'key': 'value'},
-			}
-		)
+			)
+		).toEqual({
+			alignStatus: 'success',
+			alignResult: { key: 'value' },
+		});
 	});
 
 	it('should handle FETCH_ALIGN_FAILED', () => {
 		expect(
-			alignReducer({
-				alignStatus: 'pending',
-			}, {
-				type: actionTypes.FETCH_ALIGN_FAILED,
-				error: { 'Error': '400' }
-			})
-		).toEqual(
-			{
-				alignStatus: 'error',
-			}
-		)
-    });
+			alignReducer(
+				{
+					alignStatus: 'pending',
+				},
+				{
+					type: actionTypes.FETCH_ALIGN_FAILED,
+					error: { Error: '400' },
+				}
+			)
+		).toEqual({
+			alignStatus: 'error',
+		});
+	});
 
-    it('should handle RESET_ALIGNMENT', () => {
+	it('should handle UPDATE_ALIGNMENT', () => {
 		expect(
-			alignReducer({
-				alignStatus: 'success',
-				alignResult: {'key': 'value'},
-			}, {
-				type: actionTypes.RESET_ALIGNMENT
-			})
-		).toEqual(
-			{
-                alignResult: [],
-                alignStatus: '',
-			}
-		)
-    });
+			alignReducer(
+				{
+					alignStatus: '',
+				},
+				{
+					type: actionTypes.UPDATE_ALIGNMENT,
+				}
+			)
+		).toEqual({
+			alignStatus: '',
+		});
+	});
+
+	it('should handle RESET_ALIGNMENT', () => {
+		expect(
+			alignReducer(
+				{
+					alignStatus: 'success',
+					alignResult: { key: 'value' },
+				},
+				{
+					type: actionTypes.RESET_ALIGNMENT,
+				}
+			)
+		).toEqual({
+			alignResult: [],
+			alignStatus: '',
+		});
+	});
 });

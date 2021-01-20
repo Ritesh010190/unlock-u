@@ -31,6 +31,15 @@ export default function SearchView(props) {
 		setOpenAvatar(false);
 	};
 
+	const getStatusName = (code, statusName) => {
+		return (
+			<Fragment>
+				<Typography variant='span'>{listOkrResult.code}</Typography>
+				<Typography>{statusName}</Typography>
+			</Fragment>
+		);
+	};
+
 	return (
 		<Fragment>
 			{currentUser && (
@@ -50,13 +59,15 @@ export default function SearchView(props) {
 							<div className='back-to-main'>
 								<Typography>
 									<Link onClick={goBack}>
-										<BackArrow /> Back
+										<BackArrow /> {t('back')}
 									</Link>{' '}
 									{t('watchingObjective', { name: currentUser.firstName })}
 								</Typography>
 							</div>
 							<div className='view-profile-user'>
-								<Typography variant='h4'>{getFullName(currentUser)}</Typography>
+								<div className='profile-user-text'>
+									<Typography variant='h4'>{getFullName(currentUser)}</Typography>
+								</div>
 								<List>
 									<ListItem>{listOkrResult.designation}</ListItem>
 									<ListItem>{listOkrResult.department}</ListItem>
@@ -76,10 +87,7 @@ export default function SearchView(props) {
 							<List className='view-profile-progress'>
 								{okrStatusDetails &&
 									okrStatusDetails.map((item) => (
-										<ListItem className={item.code}>
-											<Typography variant='span'>{listOkrResult[item.code]}</Typography>
-											<Typography>{item.statusName}</Typography>
-										</ListItem>
+										<ListItem className={item.code}>{getStatusName(item.code, item.statusName)}</ListItem>
 									))}
 							</List>
 						</div>

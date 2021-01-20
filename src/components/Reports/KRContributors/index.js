@@ -10,6 +10,7 @@ import {
 	ListItemSecondaryAction,
 	ListItemText,
 	Avatar,
+	Tooltip,
 } from '@material-ui/core';
 import { getUserName, getFullName } from '../../../config/utils';
 import OkrProgress from '../../MyGoal/OkrProgress';
@@ -35,6 +36,7 @@ const KRContributors = (props) => {
 		objectivesCount,
 		selectedObjective,
 		setSelectedObjective,
+		customClass,
 	} = props;
 	const history = useHistory();
 
@@ -74,16 +76,20 @@ const KRContributors = (props) => {
 					left: anchorEl ? anchorEl.clientX : 0,
 				}}
 			>
-				<Box className='chart-contributors-list-inner'>
+				<Box className={customClass ? `${customClass} chart-contributors-list-inner` : 'chart-contributors-list-inner'}>
 					<Box>
 						{objectivesCount > 1 && selectedObjective >= 0 ? (
 							<div className='contributor-pagination-wrapper'>
 								<div className='contributor-pagination-arrow-wrapper'>
-									{selectedObjective > 0 && (
+									{selectedObjective > 0 ? (
 										<div
 											className='contributor-pagination-arrow'
 											onClick={() => setSelectedObjective(selectedObjective - 1)}
 										>
+											<LeftArrow />
+										</div>
+									) : (
+										<div className='contributor-pagination-arrow disabled'>
 											<LeftArrow />
 										</div>
 									)}
@@ -92,11 +98,15 @@ const KRContributors = (props) => {
 									'objective'
 								)}`}</Typography>
 								<div className='contributor-pagination-arrow-wrapper'>
-									{selectedObjective < objectivesCount - 1 && (
+									{selectedObjective < objectivesCount - 1 ? (
 										<div
 											className='contributor-pagination-arrow'
 											onClick={() => setSelectedObjective(selectedObjective + 1)}
 										>
+											<RightArrowIcon />
+										</div>
+									) : (
+										<div className='contributor-pagination-arrow disabled'>
 											<RightArrowIcon />
 										</div>
 									)}
@@ -106,20 +116,26 @@ const KRContributors = (props) => {
 							''
 						)}
 						<Box>
-							<Typography color='secondary' className='objective-name' variant='body2'>
-								{objectiveName || ''}
-							</Typography>
+							<Tooltip title={objectiveName} arrow>
+								<Typography color='secondary' className='objective-name' variant='body2' component='span'>
+									{objectiveName.substring(0, 60) || ''}
+									{objectiveName.length > 60 ? '...' : ''}
+								</Typography>
+							</Tooltip>
 						</Box>
 						<Box>
-							<Typography color='primary' variant='body1'>
-								{keyDescription || ''}
-							</Typography>
+							<Tooltip title={keyDescription} arrow>
+								<Typography color='primary' variant='body1' component='span'>
+									{keyDescription.substring(0, 100) || ''}
+									{keyDescription.length > 100 ? '...' : ''}
+								</Typography>
+							</Tooltip>
 						</Box>
 					</Box>
 					<Box>
 						{isProgress ? <OkrProgress type='okr' id={'19293'} okr={{}} value={score} dueDate={dueDate} /> : ''}
 
-						{contributorList && contributorList.length > 0 && (
+						{contributorList && contributorList.length > 0 ? (
 							<List className='kr-contributors-list' id='custom-scroll'>
 								{contributorList.map((item) => (
 									<ListItem key={item.id}>
@@ -152,6 +168,8 @@ const KRContributors = (props) => {
 									</ListItem>
 								))}
 							</List>
+						) : (
+							<Typography>{t('InsightsNoContributor')}</Typography>
 						)}
 					</Box>
 				</Box>

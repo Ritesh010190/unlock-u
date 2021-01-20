@@ -15,7 +15,7 @@ describe('Forgot Password Action', () => {
 	afterEach(function () {
 		moxios.uninstall();
 	});
-	
+
 	it('Forgot Password with success', () => {
 		moxios.wait(() => {
 			const request = moxios.requests.mostRecent();
@@ -67,4 +67,10 @@ describe('Forgot Password Action', () => {
 			expect(store.getActions()).toEqual(expectedActions);
 		});
 	});
+	it('updateStatus with success', () => {
+		const store = mockStore({ data: [] });
+		const expectedActions = [{ type: actionTypes.UPDATE_STATUS }];
+		store.dispatch(actions.updateStatus());
+		expect(store.getActions()).toEqual(expectedActions);
+	}, 3000);
 });

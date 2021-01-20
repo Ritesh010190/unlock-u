@@ -94,7 +94,7 @@ export const ChangeReportingTo = (props) => {
 
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						<Typography variant='h4'>{t('changeReportingLabel')}</Typography>
+						<Typography variant='h3'>{t('changeReportingLabel')}</Typography>
 					</div>
 					{loader && <LinearLoader />}
 
@@ -104,7 +104,7 @@ export const ChangeReportingTo = (props) => {
 								<form className='okr-form-fields' noValidate autoComplete='off'>
 									<Fragment>
 										<div className='users-fields'>
-											<FormControl className='feedback-employee-search' variant='outlined'>
+											<FormControl className='feedback-employee-search rbt-input-single-icon' variant='outlined'>
 												<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 													{t('reportingToLabel')}
 												</InputLabel>
@@ -129,7 +129,7 @@ export const ChangeReportingTo = (props) => {
 										</div>
 										<div className='okr-form-notes'>
 											<Typography>
-												<strong>Note:</strong> {t('emailNotify')}
+												<strong>{t('RoleEditNote')}:</strong> {t('emailNotify')}
 											</Typography>
 										</div>
 									</Fragment>

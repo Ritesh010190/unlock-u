@@ -66,39 +66,46 @@ describe('Alignment List Action', () => {
 		});
 	});
 
-	// describe('Get Alignment Objectives List Action', () => {
-	// 	beforeEach(function () {
-	// 		moxios.install();
-	// 	});
+	it('getAlignmentObjectivesList with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
 
-	// 	afterEach(function () {
-	// 		moxios.uninstall();
-	// 	});
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.getAlignmentObjectivesList('', 'child'));
+	}, 3000);
 
-	// 	it('should get Organization Objective for parent', () => {
-	// 		moxios.wait(() => {
-	// 			const request = moxios.requests.mostRecent();
-	// 			request.respondWith({
-	// 				status: 200,
-	// 				response: {
-	// 					data: [],
-	// 				},
-	// 			});
-	// 		});
-	// 		expect(actions.getAlignmentObjectivesList({}, 'parent')).toEqual({});
-	// 	});
-		
-	// 	it('should get Organization Objective for child', () => {
-	// 		moxios.wait(() => {
-	// 			const request = moxios.requests.mostRecent();
-	// 			request.respondWith({
-	// 				status: 200,
-	// 				response: {
-	// 					data: [],
-	// 				},
-	// 			});
-	// 		});
-	// 		expect(actions.getAlignmentObjectivesList({}, 'child')).toEqual({});
-	// 	});
-	// })
+	it('getAlignmentObjectivesList with success', () => {
+		moxios.wait(() => {
+			const request = moxios.requests.mostRecent();
+			request.respondWith({
+				status: 200,
+				response: {
+					data: [],
+				},
+			});
+		});
+
+		const store = mockStore({ data: [] });
+		return store.dispatch(actions.getAlignmentObjectivesList('', 'parent'));
+	}, 3000);
+
+	it('resetAlignment with success', () => {
+		const store = mockStore({ data: [] });
+		const expectedActions = [{ type: actionTypes.RESET_ALIGNMENT }];
+		store.dispatch(actions.resetAlignment());
+		expect(store.getActions()).toEqual(expectedActions);
+	}, 3000);
+	it('updateAlignmentStatus with success', () => {
+		const store = mockStore({ data: [] });
+		const expectedActions = [{ type: actionTypes.UPDATE_ALIGNMENT }];
+		store.dispatch(actions.updateAlignmentStatus());
+		expect(store.getActions()).toEqual(expectedActions);
+	}, 3000);
 });

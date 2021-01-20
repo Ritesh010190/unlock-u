@@ -6,6 +6,7 @@ import {
 	deleteNotificationAPI,
 	readSingleNotificationAPI,
 } from '../services/NotificationService';
+import { personalFeedbackAcceptRejectAPI } from '../services/FeedbackService';
 
 const fetchNotificationPending = () => ({
 	type: actionTypes.FETCH_NOTIFICATION_PENDING,
@@ -31,7 +32,6 @@ export const fetchNotification = (data) => {
 			});
 	};
 };
-
 
 const fetchNotificationForAdminPending = () => ({
 	type: actionTypes.FETCH_NOTIFICATION_ADMIN_PENDING,
@@ -100,3 +100,9 @@ export const deleteNotification = (data) => {
 export const resetNotification = () => ({
 	type: actionTypes.RESET_NOTIFICATION,
 });
+
+export const personalFeedbackAcceptReject = (data) => {
+	return () => {
+		return personalFeedbackAcceptRejectAPI(data);
+	};
+};

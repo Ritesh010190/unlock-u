@@ -1,4 +1,4 @@
-@import '../styles/base.scss';
+@import '../styles/globalVariable.scss';
 
 body {
 	.drawer-nav {
@@ -45,10 +45,10 @@ body {
 						button {
 							background: transparent;
 							border: 0;
+							font-family: $fontFamily;
 						}
 						svg {
 							width: 18px;
-							height: 18px;
 							margin-right: 0.5em;
 						}
 					}
@@ -168,6 +168,9 @@ body {
 					a {
 						line-height: 1;
 					}
+					svg {
+						width: 1.1em;
+					}
 				}
 				&.active {
 					a {
@@ -210,6 +213,14 @@ body {
 					animation-duration: 1000ms;
 					animation-iteration-count: infinite;
 					animation-timing-function: linear;
+				}
+			}
+			.chat-bubble {
+				svg {
+					width: 1em;
+				}
+				.MuiBadge-anchorOriginTopRightRectangle {
+					top: 0.5em;
 				}
 			}
 		}
@@ -257,6 +268,9 @@ body {
 		left: 50%;
 		top: 50%;
 		transform: translate(-50%, -50%);
+		font-size: $textSize3;
+		font-weight: $fontWeightReg;
+		color: $color9;
 		&:hover {
 			background: none;
 			box-shadow: none;
@@ -278,7 +292,7 @@ body {
 					text-transform: inherit;
 					color: $color3;
 					opacity: 1;
-					font-weight: $fontWeight;
+					font-size: 1em;
 					margin-left: 1.75em;
 					&.Mui-selected {
 						color: $color1;
@@ -314,12 +328,6 @@ body {
 							width: 45px;
 							height: 45px;
 							margin-right: 0.75em;
-						}
-						.MuiListItemText-root {
-							margin: 0;
-							span {
-								font-weight: 300;
-							}
 						}
 						.notification-delete {
 							position: absolute;
@@ -448,7 +456,7 @@ body {
 .my-account {
 	z-index: 999 !important;
 	.MuiPaper-elevation1 {
-		width: 170px;
+		width: 185px;
 		box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
 		position: relative;
 		margin-top: 1.65em;
@@ -470,7 +478,6 @@ body {
 			li {
 				padding: 0;
 				align-items: center;
-				font-size: $textSize3;
 				& > * {
 					@include transition;
 				}
@@ -493,6 +500,12 @@ body {
 					padding: 0.5em 1em;
 					@include flex;
 					align-items: center;
+				}
+				&.pfeedback-btn {
+					svg {
+						-webkit-filter: grayscale(100%);
+						filter: grayscale(100%);
+					}
 				}
 				&:hover {
 					background-color: $color1Light1;

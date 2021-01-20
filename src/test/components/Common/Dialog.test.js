@@ -12,13 +12,13 @@ describe('<Dialog />', () => {
 	it('displays correct name of first button if module is "changePassword"', () => {
 		const component = shallow(<Dialog {...{ module: 'changePassword' }} />);
 		const button = component.find(Button).first();
-		expect(button.text()).toEqual('Proceed');
+		expect(button.text()).toEqual('proceedBtn');
 	});
 
 	it('displays correct name of second button if module is "Proceed"', () => {
 		const component = shallow(<Dialog {...{ module: 'changePassword' }} />);
 		const button = component.find(Button).at(1);
-		expect(button.text()).toEqual('Cancel');
+		expect(button.text()).toEqual('cancelBtn');
 	});
 
 	it('handles click on second button if not canceled', () => {

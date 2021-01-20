@@ -50,7 +50,7 @@ export default function organizationReducer(state = INITIAL_STATE, action) {
 				addOrgSuccess: true,
 				addUpdateOrgStatus: 'success',
 			};
-		case actionTypes.ADD_GOALS_FAILED:
+		case actionTypes.ADD_ORG_FAILED:
 			return {
 				...state,
 				addOrgError: true,

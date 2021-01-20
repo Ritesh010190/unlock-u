@@ -1,4 +1,4 @@
-@import '../styles/base.scss';
+@import '../styles/globalVariable.scss';
 
 .okr-drawer-area {
 	.drawer-tabs {
@@ -9,8 +9,8 @@
 			text-transform: inherit;
 			color: $color3;
 			opacity: 1;
-			font-weight: $fontWeight;
 			margin-right: 1.75em;
+			font-size: 16px;
 			&.Mui-selected {
 				color: $color1;
 			}
@@ -32,16 +32,7 @@
 			height: 100px;
 			font-size: 2em;
 		}
-		.camera-icon {
-			position: absolute;
-			left: 65px;
-			width: 38px;
-			top: 65px;
-			height: 38px;
-			img {
-				cursor: pointer;
-			}
-		}
+
 		.upload-image-file-input {
 			display: none;
 		}
@@ -53,13 +44,9 @@
 		justify-content: space-around;
 		.user-role-subtitle {
 			font-weight: 300;
-			font-size: 14px;
+			padding-bottom: 15px;
 		}
 		.chip-wrapper {
-			.MuiChip-root {
-				background: rgba(243, 243, 243, 0.6);
-			}
-
 			:first-child {
 				margin-right: 5px;
 			}
@@ -72,14 +59,7 @@
 }
 .title-wrapper {
 	width: 100%;
-	margin-bottom: 2em;
-}
-body {
-	.title-wrapper {
-		h3 {
-			font-weight: 400;
-		}
-	}
+	margin-bottom: 1.75em;
 }
 
 .details-wrapper {
@@ -88,6 +68,7 @@ body {
 	align-items: center;
 	justify-content: space-between;
 	margin-bottom: 2em;
+
 	.edit-details-wrapper {
 		display: flex;
 		align-items: center;
@@ -116,16 +97,16 @@ body {
 		border-bottom: 2px solid $color1;
 	}
 
-    .MuiInputLabel-root {
-        margin-top: 3em;
-        margin-bottom: 0.5em;
-    }
-    
-    .password-alert {
-        position: absolute;
-        left: -50%;
-        bottom: 30px;
-    }
+	.MuiInputLabel-root {
+		margin-top: 2.625em;
+		margin-bottom: 0.4375em;
+	}
+
+	.password-alert {
+		position: absolute;
+		left: -50%;
+		bottom: 30px;
+	}
 }
 
 .PhoneInputInput {
@@ -134,9 +115,18 @@ body {
 	border-bottom: 1px solid rgba(161, 171, 185, 0.5);
 	padding: 0.5em 1.25em;
 }
-.PhoneInputCountryIconImg {
-	color: $color1;
+.PhoneInputCountryIcon {
+	background: url(../images/custom-phone-icon.svg) no-repeat center center;
+	background-size: 16px;
+	margin-top: 2px;
+	.PhoneInputCountryIconImg {
+		color: $color1;
+	}
+	svg {
+		display: none;
+	}
 }
+
 .image-edit-area {
 	height: 480px;
 	.upload-action {
@@ -199,53 +189,56 @@ body {
 }
 
 .reset-password-forminfo {
-    h3 {
-        font-size: 1.375em !important;
-    }
-    label {
-        color: $color3;
-    }
-    .MuiInput-underline:hover:not(.Mui-disabled):before {
-        border-bottom: 1px solid rgba(161, 171, 185, 0.5);
-    }
-    .MuiInput-root {
-        // margin-bottom: 2.813em;
-    }
-    button {
-        &:hover {
-            background: transparent;
-        }
-        span {
-            a {
-                color: $color1;
-                font-size: $textSize1;
-                &:hover {
-                    text-decoration: none;
-                }
-            }
-        }
-    }
-    .first-lbl {
-        margin-top: 0;
-    }
-    p {
-        font-style: italic;
-        margin-top: 0.5em;
-    }
-    .password-btn-action {
-        &.okr-form-action {
-            padding-top: 4em !important;
-        }
-        .save-btn {
-            padding: 0 2.5em !important;
-        }
-    }
-    
-    .MuiInput-underline:before {
-        border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+	h3 {
+		font-size: 1.375em !important;
 	}
-	.MuiInputAdornment-positionStart{
-		svg{
+	label {
+		font-size: 1em;
+		color: $color9;
+	}
+	.MuiInput-underline:hover:not(.Mui-disabled):before {
+		border-bottom: 0px solid rgba(161, 171, 185, 0.5);
+	}
+	.MuiInput-root {
+		// margin-bottom: 2.813em;
+		padding: 0px;
+	}
+	button {
+		&:hover {
+			background: transparent;
+		}
+		span {
+			a {
+				color: $color1;
+				font-size: $textSize1;
+				font-family: $fontFamily;
+				&:hover {
+					text-decoration: none;
+				}
+			}
+		}
+	}
+	.first-lbl {
+		margin-top: 0;
+	}
+	p {
+		font-style: italic;
+		margin-top: 0.5em;
+	}
+	.password-btn-action {
+		&.okr-form-action {
+			padding-top: 3.5em !important;
+		}
+		.save-btn {
+			padding: 0 2.1875em !important;
+		}
+	}
+
+	.MuiInput-underline:before {
+		border-bottom: 0px solid rgba(161, 171, 185, 0.5);
+	}
+	.MuiInputAdornment-positionStart {
+		svg {
 			width: 18px;
 			height: 18px;
 		}
@@ -259,5 +252,85 @@ body {
 		path {
 			fill: $color1;
 		}
+	}
+}
+
+/**contact detial css start here**/
+.profile-contact-details {
+	.PhoneInput {
+		position: relative;
+		input {
+			padding-left: 40px;
+			font-family: $fontFamily;
+		}
+	}
+	.PhoneInputCountry {
+		position: absolute;
+		min-height: 30px;
+		left: 0px;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.MuiInputBase-formControl {
+		position: relative;
+		.MuiInputAdornment-root {
+			position: absolute;
+			left: 0px;
+			top: 14px;
+		}
+		input.MuiInputBase-input {
+			padding-left: 40px !important;
+		}
+	}
+	input.MuiInputBase-input.MuiInputBase-inputAdornedStart::-webkit-input-placeholder,
+	input.PhoneInputInput::-webkit-input-placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input::-moz-placeholder,
+	input.PhoneInputInput::-moz-placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input:-ms-input-placeholder,
+	input.PhoneInputInput:-ms-input-placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input::-webkit-input-placeholder,
+	input.PhoneInputInput::-webkit-input-placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input::placeholder,
+	input.PhoneInputInput::placeholder {
+		color: $color3 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled::-webkit-input-placeholder,
+	input.PhoneInputInput[disabled]::-webkit-input-placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled::-moz-placeholder,
+	input.PhoneInputInput[disabled]::-moz-placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled:-ms-input-placeholder,
+	input.PhoneInputInput[disabled]:-ms-input-placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled::-webkit-input-placeholder,
+	input.PhoneInputInput[disabled]::-webkit-input-placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
+	}
+	input.MuiInputBase-input.Mui-disabled::placeholder,
+	input.PhoneInputInput[disabled]::placeholder {
+		color: $color3Light1 !important;
+		opacity: 1;
 	}
 }

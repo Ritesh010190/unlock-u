@@ -13,7 +13,8 @@ import {
 } from '@material-ui/core';
 import Logo from '../../../images/okr-logo.svg';
 import LoginImage from '../../../images/login-bg.svg';
-import { ProfileIcon, VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { VisibilityOff, Visibility } from '../../../config/svg/ProfileSvg';
+import { ProfileIcon } from '../../../config/svg/CommonSvg';
 import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import '../../../styles/login.scss';
@@ -80,13 +81,13 @@ export default function CustomDomain(props) {
 					<div className='inner login-screen'>
 						<div className='login-inner-wrapper custom-domain-content custom-login'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('useCustomDomain')}</Typography>
+							<Typography variant='h2'>{t('useCustomDomain')}</Typography>
 							<Typography>{t('companyCustomDomain')}</Typography>
 							<form className='login-inner-form domain-form ' onSubmit={submitForm}>
-								<FormControl>
+								<FormControl variant='outlined' style={{ width: '100%' }}>
 									<Input
 										id='input-with-icon-adornment'
-										placeholder='Custom Domain'
+										placeholder={t('CustomDomainLabel')}
 										value={formData.url}
 										onChange={handleChange('url')}
 										endAdornment={
@@ -95,7 +96,9 @@ export default function CustomDomain(props) {
 											</InputAdornment>
 										}
 									/>
-									{formData.url && !formData.isUrlValid && <FormHelperText>{`URL is not valid`}</FormHelperText>}
+									{formData.url && !formData.isUrlValid && (
+										<FormHelperText>{t('CustomDomainUrlNotValid')}</FormHelperText>
+									)}
 									{formData.url && formData.isUrlValid && formData.messageList.url && (
 										<FormHelperText>{formData.messageList.url}</FormHelperText>
 									)}
@@ -105,9 +108,9 @@ export default function CustomDomain(props) {
 								<Button className='btn1 login-btn' disabled={!formData.formValid}>
 									{t('continue')}
 								</Button>
-								<Link to='/login'>Back</Link>
+								<Link to='/login'>{t('back')}</Link>
 								<div className='custom-login-form'>
-									<FormControl>
+									<FormControl variant='outlined' style={{ width: '100%' }}>
 										<Input
 											id='input-with-icon-adornment'
 											value={formData.username}
@@ -128,6 +131,7 @@ export default function CustomDomain(props) {
 											endAdornment={
 												<InputAdornment position='end'>
 													<IconButton
+														disableRipple='true'
 														aria-label='toggle password visibility'
 														onClick={handleClickShowPassword}
 														onMouseDown={handleMouseDownPassword}
@@ -141,7 +145,7 @@ export default function CustomDomain(props) {
 									<FormControlLabel
 										value='remember_me'
 										control={<Checkbox color='primary' />}
-										label='Remember Me'
+										label={t('CustomDomainRememberMe')}
 										labelPlacement='end'
 										className='rememberMe_box'
 									/>
@@ -149,7 +153,12 @@ export default function CustomDomain(props) {
 							</form>
 
 							<div className='footer-content'>
-								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
+								<Typography variant='body2'>
+									&copy; {currentYear} {t('infoproRights')}
+									<Link target='_blank' to='/privacy-policy'>
+										{t('privacyPolicy')}
+									</Link>
+								</Typography>
 							</div>
 						</div>
 					</div>

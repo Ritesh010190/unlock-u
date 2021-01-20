@@ -16,6 +16,7 @@ const BubbleChart = ({
 	storeDataBeforeHover,
 	contributorDetail,
 }) => {
+	const { t } = useTranslation();
 	const [showSecondLevelContributors, setShowSecondLevelContributors] = useState(false);
 
 	useEffect(() => {
@@ -66,7 +67,7 @@ const BubbleChart = ({
 		},
 
 		xAxis: {
-			categories: ['At Risk', 'Lagging', 'On Track'],
+			categories: [t('InsightsCategoriesAtRisk'), t('InsightsCategoriesLagging'), t('InsightsCategoriesOnTrack')],
 			tickmarkPlacement: 'between',
 			min: 0,
 			max: 2,
@@ -106,7 +107,14 @@ const BubbleChart = ({
 				enabled: false,
 			},
 			labels: {
-				format: '{value}%',
+				/*
+				 * Commented for OP-1980
+				 * Added formatter to hide negative and more then 100% labels
+				 */
+				// format: '{value}%',
+				formatter: function () {
+					return this.value < 0 || this.value > 100 ? '' : `${this.value}%`;
+				},
 			},
 			tickInterval: 10,
 			showLastLabel: false,
@@ -139,7 +147,6 @@ const BubbleChart = ({
 			enabled: false,
 		},
 	};
-	const { t } = useTranslation();
 	// level 1
 	const bubbleChartOptions = Object.assign(
 		{
@@ -227,9 +234,9 @@ const BubbleChart = ({
 							textOutline: 0,
 						},
 						formatter: function () {
-							return `<div class="bubble-wrapper">
+							return `<div class="bubble-wrapper bubble-wrapper-firstlvl">
 							<p class="bubble-label-1">${this.point.y ? this.point.y : 0} ${t('percentage')}</p>
-							<p class="bubble-label-2">${this.point.z ? this.point.z : 0} ${t('contributors')}</p>
+							<p class="bubble-label-2"><span>${this.point.z ? this.point.z : 0}</span></p>
 							<div/>`;
 						},
 					},

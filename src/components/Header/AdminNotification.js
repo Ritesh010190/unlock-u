@@ -266,12 +266,16 @@ export default function AdminNotification(props) {
 				onEscapeKeyDown={handleNotificationClose}
 				onBackdropClick={handleNotificationClose}
 			>
-				<IconButton className='drawer-close-btn' aria-label='open notification' onClick={handleNotificationClose}>
+				<IconButton
+					className='drawer-close-btn'
+					aria-label={t('NotificationAriaLabel')}
+					onClick={handleNotificationClose}
+				>
 					<RightArrowIcon />
 				</IconButton>
 				{
 					<div className='notification-tabs-area'>
-						<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
+						<Tabs value={value} onChange={handleTabChange} aria-label={t('NotificationTabsAriaLabel')}>
 							<Tab label={getNotificationTab(0, 'Notification')} {...a11yProps(0)} />
 							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} onClick={(e) => readAlerts(e)} />
 						</Tabs>
@@ -329,7 +333,7 @@ export default function AdminNotification(props) {
 								) : (
 									<ListItem className='no-notification'>
 										<ListItemText>
-											<Typography component='p'>{'No New Alerts'}</Typography>
+											<Typography component='p'>{t('noAlerts')}</Typography>
 										</ListItemText>
 									</ListItem>
 								)}

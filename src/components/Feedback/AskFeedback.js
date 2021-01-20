@@ -22,6 +22,7 @@ import LinearLoader from '../Common/Loader';
 import { REQUEST_TYPE_KR, REQUEST_TYPE_OKR } from '../../config/constant';
 import { createUUID, getTime, getUserName } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
+import { CancelIcon } from '../../config/svg/Action';
 
 export default function AskFeedback(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -51,6 +52,7 @@ export default function AskFeedback(props) {
 	const [formData, setFormData] = useState({
 		message: type === 'okr' || feedbackOnTypeId === 1 ? t('giveFeedbackOkr') : t('giveFeedbackKr'),
 		submit: false,
+		selectedUser: [],
 	});
 
 	useEffect(() => {
@@ -119,10 +121,10 @@ export default function AskFeedback(props) {
 		const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 		if (userDetail) {
 			if (isAskFeedback) {
-				if (formData.selectedUser) {
+				if (formData.selectedUser && formData.selectedUser.length > 0) {
 					const feedbackAsk = {
 						raisedTypeId: 1,
-						raisedForId: formData.selectedUser[0].employeeId,
+						raisedForId: formData.employeeIds,
 						feedbackById: userDetail.employeeId,
 						feedbackOnTypeId,
 						feedbackOnId: type === 'okr' ? objective.goalObjectiveId : getSelectedKR(),
@@ -131,16 +133,9 @@ export default function AskFeedback(props) {
 					props.askFeedback(feedbackAsk);
 				}
 			} else if (requestOneOnOne) {
-				if (formData.selectedUser && formData.selectedUser[0]) {
+				if (formData.selectedUser && formData.selectedUser.length > 0) {
 					const typeId = type === 'okr' ? objective.goalObjectiveId : getSelectedKR();
-					props.handleRequestOnToOne(
-						e,
-						feedbackOnTypeId,
-						typeId,
-						formData.selectedUser[0].employeeId,
-						formData.message,
-						2
-					);
+					props.handleRequestOnToOne(e, feedbackOnTypeId, typeId, formData.employeeIds, formData.message, 2);
 				}
 			} else if (getLocalStorageItem('currentUser') || props.currentUser || keyDetails) {
 				const currentUser = JSON.parse(getLocalStorageItem('currentUser')) || props.currentUser;
@@ -170,8 +165,29 @@ export default function AskFeedback(props) {
 		}
 	};
 
-	const onSelectedUser = (selected) => {
-		setFormData({ ...formData, selectedUser: selected });
+	const removeUser = async ({ employeeId }) => {
+		const user = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
+		const userIds = formData.selectedUser.filter((item) => item.employeeId !== employeeId);
+
+		setFormData({
+			...formData,
+			selectedUser: user,
+			employeeIds: [...userIds.map((item) => item.employeeId)],
+		});
+	};
+	const onSelectedUser = async (selected) => {
+		const isExist =
+			formData.selectedUser && formData.selectedUser.find((item) => item.employeeId === selected[0].employeeId);
+		if (selected.length > 0 && !isExist) {
+			const allUser = [...formData.selectedUser, { ...formData.selectedUser, ...selected[0] }];
+			const allUserIds = allUser.map((item) => item.employeeId);
+
+			setFormData(() => ({
+				...formData,
+				selectedUser: allUser,
+				employeeIds: allUserIds,
+			}));
+		}
 	};
 
 	const getSelectedKR = () => {
@@ -218,9 +234,9 @@ export default function AskFeedback(props) {
 			<div className='okr-drawer-area' onClick={handleEvent}>
 				<div className='drawer-head'>
 					{!requestOneOnOne ? (
-						<Typography variant='h4'>{isAskFeedback ? t('requestFeedback') : t('giveFeedback')}</Typography>
+						<Typography variant='h3'>{isAskFeedback ? t('requestFeedback') : t('giveFeedback')}</Typography>
 					) : (
-						<Typography variant='h4'>{t('requestOnetoOne')}</Typography>
+						<Typography variant='h3'>{t('requestOnetoOne')}</Typography>
 					)}
 				</div>
 				{loader && (
@@ -229,10 +245,9 @@ export default function AskFeedback(props) {
 				<div className='okr-drawer-content' id='custom-scroll'>
 					<div className='okr-drawer-content-inner'>
 						<div className='okr-objective'>
-							<Typography variant='body2' component='span'>
-								{/**objective.type === 2 ? 'Organizational' : 'Aspirational' */}
+							<Typography variant='h4' className={type === 'okr' ? 'active-obj' : ''}>
+								{objectiveName}
 							</Typography>
-							<Typography className={type === 'okr' ? 'active-obj' : ''}>{objectiveName}</Typography>
 						</div>
 						<div className='okr-keys key-result'>
 							{type === 'okr' || feedbackOnTypeId === 1 ? (
@@ -242,8 +257,8 @@ export default function AskFeedback(props) {
 										className={checked ? 'btn3 btn-collapsed' : 'btn3'}
 										onClick={(e) => handleChange(e)}
 									>
-										{`${keysDetail ? keysDetail.length : 0} ${t('keyResults')}`}
 										<RightArrowIcon />
+										{`${keysDetail ? keysDetail.length : 0} ${t('keyResults')}`}
 									</Button>
 									<Collapse in={checked}>
 										<List>
@@ -276,8 +291,28 @@ export default function AskFeedback(props) {
 											<InputLabel shrink htmlFor='ask-feedback-from' margin={10}>
 												{isAskFeedback ? t('askFeedbackFromWho') : t('withWhomOnetoOne')}
 											</InputLabel>
-											<GlobalSearch module={'feedback'} onSelectedUser={onSelectedUser} {...props} />
-											{!formData.selectedUser && formData.submit ? (
+											<GlobalSearch module={'myGoal'} onSelectedUser={onSelectedUser} {...props} />
+											<div className='contributors-chip'>
+												<List>
+													{formData &&
+														formData.selectedUser &&
+														formData.selectedUser.length > 0 &&
+														formData.selectedUser.map((item) => (
+															<ListItem key={`assign_contributor_${item.employeeId}`}>
+																{item.imagePath ? (
+																	<Avatar src={item.imagePath} />
+																) : (
+																	<Avatar>{getUserName(item)}</Avatar>
+																)}
+																<Typography>{`${item.firstName} ${item.lastName}`}</Typography>
+																<Button className='cancel-btn' onClick={() => removeUser(item)}>
+																	<CancelIcon />
+																</Button>
+															</ListItem>
+														))}
+												</List>
+											</div>
+											{formData.selectedUser.length === 0 && formData.submit ? (
 												<Typography variant='caption' color='error'>
 													{t('selectEmployee')}
 												</Typography>
@@ -287,7 +322,7 @@ export default function AskFeedback(props) {
 										</FormControl>
 										<FormControl className='feedback-message' variant='outlined' style={{ width: '100%' }}>
 											<TextField
-												label='Message'
+												label={t('FeedbackMessageLabel')}
 												multiline
 												rows={4}
 												placeholder={t('typeMessageHere')}
@@ -300,7 +335,12 @@ export default function AskFeedback(props) {
 											/>
 										</FormControl>
 										<div className='okr-form-action feedback-action'>
-											<Button className='submitBtn btn1' onClick={(event) => submitRequest(event, 1)} color='primary'>
+											<Button
+												className='submitBtn btn1'
+												disabled={formData.selectedUser.length === 0 || formData.message.trim() === ''}
+												onClick={(event) => submitRequest(event, 1)}
+												color='primary'
+											>
 												{t('send')}
 											</Button>
 											<Button className='cancel-btn btn2' onClick={(event) => submitRequest(event, 2)} color='primary'>

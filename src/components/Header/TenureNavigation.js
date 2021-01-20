@@ -145,7 +145,21 @@ export default function TenureNavigation(props) {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
 		if (Boolean(redirectUrl)) {
 			redirectUrl = JSON.parse(redirectUrl);
-			if (redirectUrl.url && redirectUrl.url.includes('/')) {
+			if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
+				setLocalStorageItem('LoginAs', 'user');
+				const data = 'empId=' + redirectUrl.employeeId;
+				const goalId = redirectUrl.objectiveId;
+				const resp = await props.getUserById(data);
+				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+					if (resp.data.entity) {
+						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+					}
+					setLocalStorageItem('goalType', redirectUrl.goalType);
+					setLocalStorageItem('highlightGoal', goalId);
+					removeLocalStorageItem('redirectUrl');
+					history.push(USER_VIEW);
+				}
+			} else if (redirectUrl.url && redirectUrl.url.includes('/')) {
 				//further redirect will happen in header/Notification.jd
 				if (redirectUrl.url.includes('Feedback')) {
 					setLocalStorageItem('LoginAs', 'user');
@@ -163,20 +177,13 @@ export default function TenureNavigation(props) {
 				} else if (redirectUrl.url.includes('Organization')) {
 					setLocalStorageItem('LoginAs', 'admin');
 					history.push(ORGANIZATIONS);
-				}
-			} else if (redirectUrl.url && redirectUrl.url.includes('people-view')) {
-				setLocalStorageItem('LoginAs', 'user');
-				const data = 'empId=' + redirectUrl.employeeId;
-				const goalId = redirectUrl.objectiveId;
-				const resp = await props.getUserById(data);
-				if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
-					if (resp.data.entity) {
-						setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
-					}
-					setLocalStorageItem('goalType', redirectUrl.goalType);
+				} else if (redirectUrl.url.includes('RequestOneOnOne')) {
+					setLocalStorageItem('LoginAs', 'user');
+					const itemArray = redirectUrl.url.split('/');
+					const goalId = itemArray[1] ? itemArray[1] : 0;
 					setLocalStorageItem('highlightGoal', goalId);
 					removeLocalStorageItem('redirectUrl');
-					history.push(USER_VIEW);
+					history.push(HOME);
 				}
 			} else if (redirectUrl.url && redirectUrl.url.includes('unlock-me')) {
 				setLocalStorageItem('LoginAs', 'user');
@@ -321,7 +328,7 @@ export default function TenureNavigation(props) {
 													<Typography>Year {keys.year}</Typography>
 												</ExpansionPanelSummary>
 												<ExpansionPanelDetails>
-													<List component='nav' aria-label='tenure list'>
+													<List component='nav' aria-label={t('HeaderTenureNavigation')}>
 														{keys.quarterDetails &&
 															keys.quarterDetails
 																.map((quarter, qid) => (

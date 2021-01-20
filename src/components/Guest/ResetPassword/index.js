@@ -9,7 +9,6 @@ import { useSnackbar } from 'notistack';
 import { getQuarterStartEnd } from '../../../config/utils';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
-import '../SignIn/style.scss';
 import { clearLocalStorage } from '../../../services/StorageService';
 import { IS_CLIENT } from '../../../config/constant';
 import ClientLogo from '../../../images/client-logo.png';
@@ -106,7 +105,7 @@ export default function ResetPassword(props) {
 			enqueueSnackbar(`${messages} `, { variant: 'error', autoHideDuration: 5000 });
 		} else if (props.resetPasswordStatus === 401) {
 			setIsTokenExpire(true);
-			enqueueSnackbar(`Request token is not valid`, { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar(t('ResetPasswordTokenNotValid'), { variant: 'error', autoHideDuration: 5000 });
 		}
 		props.updateStatus();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -125,7 +124,7 @@ export default function ResetPassword(props) {
 					<div className='inner login-form-area'>
 						<div className='login-inner-wrapper reset-inner-form'>
 							<img src={Logo} className='logo' alt='' />
-							<Typography variant='h5'>{t('createPassword')}</Typography>
+							<Typography variant='h2'>{t('createPassword')}</Typography>
 							<Typography>{t('enterNewPassword')}</Typography>
 							<form className='login-inner-form reset-form' onSubmit={submitForm}>
 								{isTokenExpire && (
@@ -146,11 +145,15 @@ export default function ResetPassword(props) {
 										type={formData.showPassword ? 'text' : 'password'}
 										value={formData.password}
 										onChange={handleChange('password')}
-										placeholder='Password'
+										placeholder={t('passwordPlaceholder')}
 										className='password'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton aria-label='toggle password visibility' onClick={handleClickShowPassword}>
+												<IconButton
+													disableRipple='true'
+													aria-label={t('ResetPasswordInputAriaLabel')}
+													onClick={handleClickShowPassword}
+												>
 													{formData.showPassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>
@@ -171,11 +174,15 @@ export default function ResetPassword(props) {
 										type={formData.showRePassword ? 'text' : 'password'}
 										value={formData.rePassword}
 										onChange={handleChange('rePassword')}
-										placeholder='Retype Password'
+										placeholder={t('ResetPasswordRetypePassword')}
 										className='reset-pass'
 										endAdornment={
 											<InputAdornment position='end'>
-												<IconButton aria-label='toggle password visibility' onClick={handleClickShowRePassword}>
+												<IconButton
+													disableRipple='true'
+													aria-label='toggle password visibility'
+													onClick={handleClickShowRePassword}
+												>
 													{formData.showRePassword ? <Visibility /> : <VisibilityOff />}
 												</IconButton>
 											</InputAdornment>
@@ -192,7 +199,12 @@ export default function ResetPassword(props) {
 							</form>
 
 							<div className='footer-content'>
-								&copy; {currentYear} {t('infoproRights')} <Link>{t('privacyPolicy')}</Link>
+								<Typography variant='body2'>
+									&copy; {currentYear} {t('infoproRights')}
+									<Link target='_blank' to='/privacy-policy'>
+										{t('privacyPolicy')}
+									</Link>
+								</Typography>
 							</div>
 						</div>
 					</div>

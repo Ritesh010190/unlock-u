@@ -7,8 +7,9 @@ import LinearLoader from '../../Common/Loader';
 import AlertDialog from '../../Common/Dialog';
 import { JsonToExcel } from 'react-json-excel';
 import '../../../styles/users.scss';
-import { AddIconFilled, DeleteIconWhite } from '../../../config/svg/Action';
+import { AddIconFilled } from '../../../config/svg/Action';
 import { useTranslation } from 'react-i18next';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const BulkUserUpload = (props) => {
 	const { uploadUser, handleDrawerClose, openDrawer, open } = props;
@@ -116,7 +117,7 @@ export const BulkUserUpload = (props) => {
 			}
 		} else {
 			setLoader(false);
-			enqueueSnackbar(`Select File`, { variant: 'error', autoHideDuration: 5000 });
+			enqueueSnackbar(`${t('UsersBulkUpload')}`, { variant: 'error', autoHideDuration: 5000 });
 		}
 	};
 	/*======= Logo upload End ========*/
@@ -147,7 +148,7 @@ export const BulkUserUpload = (props) => {
 
 			<div className='okr-drawer-area'>
 				<div className='drawer-head bulk-content'>
-					<Typography variant='h4'>Bulk Upload</Typography>
+					<Typography variant='h3'>{t('UsersBulkUploadLabel')}</Typography>
 					<Link className='add-user-btn' onClick={(e) => openDrawer(e, 'createUser')}>
 						<AddIconFilled />
 						{'Add a User'}
@@ -161,16 +162,16 @@ export const BulkUserUpload = (props) => {
 						<div className='bulk-user-content'>
 							<div className='upload-head'>
 								<Typography className='info-content'>
-									Upload .xlsx or .csv format <span className='red'>*</span>
+									{t('UserBulkUploadFormat')} <span className='red'>*</span>
 								</Typography>
 								<Typography className='download-link'>
-									<em>Need help!</em> Download the
+									<em>{t('UserBulkUploadNeedHelp')}</em> {t('UsersBulkUploadDownload')}
 									<a
 										target='_blank'
 										rel='noopener noreferrer'
 										href='https://d1c4w4cknd36sb.cloudfront.net/SampleFile/BulkUploadEmployeeTemplate.csv'
 									>
-										template
+										{t('UsersBulkUploadTemplate')}
 									</a>
 								</Typography>
 							</div>
@@ -179,7 +180,7 @@ export const BulkUserUpload = (props) => {
 									<img src={UploadIcon} alt='Upload File' className='upload-img' />
 									<Typography variant='h4'>
 										<Link href='#' onClick={preventDefault}>
-											Browse file
+											{t('UsersBulkUploadBrowseFile')}
 										</Link>
 									</Typography>
 								</div>
@@ -196,7 +197,7 @@ export const BulkUserUpload = (props) => {
 												Key: 'Key',
 												Value: 'Errors',
 											}}
-											text={'Error Log file'}
+											text={t('UsersBulkUploadErrorLog')}
 										/>
 									</Typography>
 								)}
@@ -208,7 +209,9 @@ export const BulkUserUpload = (props) => {
 												<div className='bar'>
 													<div className='success'></div>
 													<div className='inner-bar'>
-														<Typography>File Name: {uploadFileData.fileName ? uploadFileData.fileName : ''}</Typography>
+														<Typography>
+															{t('UsersBulkUploadFileName')}: {uploadFileData.fileName ? uploadFileData.fileName : ''}
+														</Typography>
 														<Button
 															className='delete-icon'
 															onClick={() =>
@@ -216,11 +219,11 @@ export const BulkUserUpload = (props) => {
 																	open: true,
 																	module: 'delete',
 																	type: 'deleteFile',
-																	message: 'Are you sure you want to delete the file?',
+																	message: t('UsersBulkUploadDeleteFile'),
 																})
 															}
 														>
-															<DeleteIconWhite />
+															<DeleteIcon />
 														</Button>
 													</div>
 												</div>
@@ -254,7 +257,7 @@ export const BulkUserUpload = (props) => {
 								</Button>
 							</div>
 							<Typography className='note-content'>
-								<span className='bold'>Note:</span> {t('bulkUploadEmailNotify')}
+								<span className='bold'>{t('RoleEditNote')}:</span> {t('bulkUploadEmailNotify')}
 							</Typography>
 						</div>
 					</div>

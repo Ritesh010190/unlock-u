@@ -14,17 +14,22 @@ import {
 	Link as MaterialLink,
 } from '@material-ui/core';
 import Profile from '../Profile';
-import { ProfileIcon, LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
+import { LogoutIcon, SwitchToAdmin } from '../../config/svg/ProfileSvg';
 import { clearLocalStorage, getLocalStorageItem } from '../../services/StorageService';
 import { getUserName, isModulePermission } from '../../config/utils';
 import { LOGIN_INITIATOR_URL } from '../../config/app-url';
+import PersonalFeedbackMenu from '../PersonalFeedback';
+import { PersonalFeedbackIcon } from '../../config/svg/PersonalFeedbackSvg';
+import { ProfileIcon } from '../../config/svg/CommonSvg';
 
 export default function MyAccount(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const [open, setOpen] = useState(false);
 	const { profileOpen, setProfileOpen } = props;
 	const anchorRef = useRef(null);
 	const { t } = useTranslation();
+	const [open, setOpen] = useState(false);
+	const [feedbackRedirection, setFeedbackRedirection] = useState(false);
+	const [showPersonalFeedback, setShowPersonalFeedback] = useState('');
 
 	const handleToggle = () => {
 		setOpen((prev) => !prev);
@@ -37,6 +42,11 @@ export default function MyAccount(props) {
 		setOpen(false);
 	};
 
+	const openPersonalFeedback = () => {
+		setFeedbackRedirection(true);
+		setShowPersonalFeedback('view');
+	};
+
 	const logoutUser = () => {
 		props.logoutAction();
 		clearLocalStorage();
@@ -45,6 +55,11 @@ export default function MyAccount(props) {
 		} else {
 			window.location.reload();
 		}
+	};
+
+	const resetPFData = () => {
+		setFeedbackRedirection(false);
+		setShowPersonalFeedback('');
 	};
 
 	return (
@@ -98,6 +113,12 @@ export default function MyAccount(props) {
 												</Link>
 											</MenuItem>
 										))}
+									{getLocalStorageItem('LoginAs') === 'user' && (
+										<MenuItem className='logout-btn pfeedback-btn' onClick={openPersonalFeedback}>
+											<PersonalFeedbackIcon />
+											<Typography>{t('myPF')}</Typography>
+										</MenuItem>
+									)}
 									<MenuItem className='logout-btn' onClick={logoutUser}>
 										<LogoutIcon />
 										<Typography>{t('logout')}</Typography>
@@ -108,7 +129,17 @@ export default function MyAccount(props) {
 					</Grow>
 				)}
 			</Popper>
-
+			{feedbackRedirection && Boolean(showPersonalFeedback) && (
+				<PersonalFeedbackMenu
+					{...props}
+					loggedInUser={true}
+					feedbackRedirection={feedbackRedirection}
+					showPersonalFeedback={showPersonalFeedback}
+					userDetail={userDetail}
+					resetPFData={resetPFData}
+					setFeedbackData={() => {}}
+				/>
+			)}
 			{profileOpen && <Profile {...props} setProfileOpen={setProfileOpen} open={profileOpen} />}
 		</div>
 	);

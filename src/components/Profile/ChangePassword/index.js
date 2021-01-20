@@ -1,10 +1,19 @@
 import React, { useState, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { InputLabel, Input, InputAdornment, IconButton, Typography, Button, FormHelperText, Link } from '@material-ui/core';
+import {
+	InputLabel,
+	Input,
+	InputAdornment,
+	IconButton,
+	Typography,
+	Button,
+	FormHelperText,
+	Link,
+} from '@material-ui/core';
 import { useSnackbar } from 'notistack';
 import AlertDialog from '../../Common/Dialog';
 import { clearLocalStorage, getLocalStorageItem } from '../../../services/StorageService';
-import { LockIconLine } from '../../../config/svg/CommonSvg';
+import { LockIcon } from '../../../config/svg/CommonSvg';
 
 export default function ChangePassword(props) {
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -129,11 +138,7 @@ export default function ChangePassword(props) {
 						<Typography className='title' variant='h3'>
 							{t('resetPassword')}
 						</Typography>
-						{formData.disabled &&
-							<Typography variant='body2'>
-								You can't make modifications to this section as your credentials are created outside this application.
-							</Typography>
-						}
+						{formData.disabled && <Typography variant='body2'>{t('ChangePasswordText')}</Typography>}
 					</div>
 					<div className='input-group-wrapper'>
 						<InputLabel htmlFor='profile-oldpassword' className='first-lbl'>
@@ -147,14 +152,15 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'oldPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={
 								<InputAdornment position='end'>
 									<IconButton
-										aria-label='toggle password visibility'
+										aria-label={t('ResetPasswordInputAriaLabel')}
 										onClick={() => setShowOldPassword(!showOldPassword)}
+										disableRipple='true'
 									>
 										{showOldPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
@@ -172,14 +178,15 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'newPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={
 								<InputAdornment position='end'>
 									<IconButton
-										aria-label='toggle password visibility'
+										aria-label={t('ResetPasswordInputAriaLabel')}
 										onClick={() => setShowNewPassword(!showNewPassword)}
+										disableRipple='true'
 									>
 										{showNewPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
@@ -187,9 +194,7 @@ export default function ChangePassword(props) {
 							}
 							disabled={formData.disabled}
 						/>
-						{isFormSubmit && !formData.isNewPasswordValid && (
-							<FormHelperText>{`A strong password is at least 8 characters long and includes uppercase and lowercase letters, numbers, and symbols.`}</FormHelperText>
-						)}
+						{isFormSubmit && !formData.isNewPasswordValid && <FormHelperText>{t('strongPassword')}</FormHelperText>}
 
 						<InputLabel htmlFor='profile-confirmpassword'>{t('confirmPassword')}</InputLabel>
 						<Input
@@ -209,14 +214,15 @@ export default function ChangePassword(props) {
 							onChange={(e) => handleChange(e, 'confirmPassword')}
 							startAdornment={
 								<InputAdornment position='start'>
-									<LockIconLine />
+									<LockIcon />
 								</InputAdornment>
 							}
 							endAdornment={
 								<InputAdornment position='end'>
 									<IconButton
-										aria-label='toggle password visibility'
+										aria-label={t('ResetPasswordInputAriaLabel')}
 										onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+										disableRipple='true'
 									>
 										{showConfirmPassword ? <Link>{t('hideBtn')}</Link> : <Link>{t('showBtn')}</Link>}
 									</IconButton>
@@ -225,19 +231,25 @@ export default function ChangePassword(props) {
 							disabled={formData.disabled}
 						/>
 						{isFormSubmit && !formData.isConfirmPasswordValid && (
-							<FormHelperText>{`Password and confirm password does not match`}</FormHelperText>
+							<FormHelperText>{t('passwordNotMatch')}</FormHelperText>
 						)}
 						{/* </FormControl> */}
 
 						<div className='okr-form-action password-btn-action'>
-							<Button className='submitBtn btn1 save-btn' color='primary' 
+							<Button
+								className='submitBtn btn1 save-btn'
+								color='primary'
 								onClick={() => setModalOpen(true)}
-								disabled={formData.disabled}>
+								disabled={formData.disabled}
+							>
 								{t('saveChangesBtn')}
 							</Button>
-							<Button className='cancel-btn btn2' color='primary' 
+							<Button
+								className='cancel-btn btn2'
+								color='primary'
 								onClick={handleDrawerConfirmation}
-								disabled={formData.disabled}>
+								disabled={formData.disabled}
+							>
 								{t('cancelBtn')}
 							</Button>
 						</div>
@@ -247,9 +259,7 @@ export default function ChangePassword(props) {
 			{modalOpen && (
 				<AlertDialog
 					module='changePassword'
-					message={
-						'Upon updating your current password, you will be logged out of the application and will be re-directed to the login page. Would you like to proceed?'
-					}
+					message={t('ChangePasswordConfirmation')}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalOpen}
 				/>

@@ -12,7 +12,7 @@ import { isModulePermission } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 
 const GlobalSearch = (props) => {
-	const { module, defaultValue, getUserById, defaultFocus, placeHolderText } = props;
+	const { module, defaultValue, getUserById, defaultFocus, placeHolderText, customClass } = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const history = useHistory();
@@ -98,7 +98,7 @@ const GlobalSearch = (props) => {
 			<div className='search-no-record'>
 				<div className='no-record-message'>
 					<Typography variant='h1' component='h2'>
-						{'OOPS!'}
+						{t('CommonOOPS')}
 					</Typography>
 					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
@@ -224,6 +224,8 @@ const GlobalSearch = (props) => {
 		} catch (err) {}
 		if (type === 1) {
 			props.resetAlignment();
+			props.resetOkr();
+			props.updatePrevRoute(props.currentRoute);
 			history.push(ALIGNMENT_MAP);
 			props.updateRoute(ALIGNMENT_MAP);
 			ref.current.clear();
@@ -241,6 +243,7 @@ const GlobalSearch = (props) => {
 			<div>
 				<AsyncTypeahead
 					{...initial}
+					className={Boolean(customClass) ? customClass : ''}
 					id='async-pagination'
 					multiple={props.multiple}
 					paginate

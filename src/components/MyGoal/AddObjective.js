@@ -25,7 +25,7 @@ import AddKeyResult from './OkrkeyResults';
 import { getLocalStorageItem, setLocalStorageItem, removeLocalStorageItem } from '../../services/StorageService';
 import LinearLoader from '../Common/Loader';
 import AlertDialog from '../Common/Dialog';
-import { formatDate, getQuarterStartEnd, getFullName } from '../../config/utils';
+import { formatDate, getFullName } from '../../config/utils';
 import KeyList from '../MyGoal/keyList';
 import AssignContributor from './AssignContributor';
 import { IS_VISIBLE } from '../../config/constant';
@@ -35,8 +35,7 @@ export const AddObjective = (props) => {
 	const { addGoalsStatus, addKey, editGoalsStatus, open, handleDrawerClose } = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
-	const { currentYear } = getQuarterStartEnd();
-	const selectedYear = getLocalStorageItem('year') || currentYear;
+	const selectedYear = getLocalStorageItem('year');
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || '';
@@ -75,6 +74,7 @@ export const AddObjective = (props) => {
 	const [checkContributorRemove, setCheckContributorRemove] = useState(false);
 	const [deleteKr, setDeleteKr] = useState(false);
 	const childRef = useRef();
+
 	useEffect(() => {
 		if (addGoalsStatus === 'success' || addGoalsStatus === 'error') {
 			setLoader(false);
@@ -130,7 +130,7 @@ export const AddObjective = (props) => {
 			setGoal({
 				...cloned,
 				objectiveCycleId: cycleId,
-				year: currentYear,
+				year: selectedYear,
 				selectedUser: cloned.contributors,
 				contributors: [...cloned.contributors.map((item) => item.employeeId)],
 				myGoalsDetails: [...updated],
@@ -209,13 +209,14 @@ export const AddObjective = (props) => {
 
 	const submitRequest = (e, type) => {
 		e.preventDefault();
+		setIsFormSubmit(true);
 		let isApiCall = 0;
 		if (showKeyResult && !isKeyResultAdded) {
 			isApiCall = 1;
-			childRef.current.callAddKeyForm();
+			childRef.current.callAddKeyForm(true);
 		}
 		setCheckSaveType(type);
-		setIsFormSubmit(true);
+
 		if (isApiCall === 0 && checkValidation()) {
 			setLoader(true);
 			let data = [{ ...goal }];
@@ -229,13 +230,14 @@ export const AddObjective = (props) => {
 		if (e) {
 			e.preventDefault();
 		}
+		setIsFormSubmit(true);
 		let isUpdateCheck = isUpdate;
 		let isApiCall = 0;
 		if (showKeyResult === true && isKeyResultAdded === false && isUpdateCheck === false && isDeleteKr === false) {
 			isApiCall = 1;
 			childRef.current.callAddKeyForm();
 		}
-		setIsFormSubmit(true);
+
 		setCheckSaveType(0);
 		if (checkForNewChanges() === false && showKeyResult === false) {
 			isUpdateCheck = true;
@@ -404,7 +406,7 @@ export const AddObjective = (props) => {
 					setGoal({
 						...cloned,
 						objectiveCycleId: cycleId,
-						year: currentYear,
+						year: selectedYear,
 						selectedUser: cloned.contributors,
 						contributors: [...cloned.contributors.map((item) => item.employeeId)],
 						myGoalsDetails: [...updated],
@@ -417,7 +419,7 @@ export const AddObjective = (props) => {
 		}
 	};
 
-	const addKeyDetail = (detail, type) => {
+	const addKeyDetail = (detail, type, formSubmit) => {
 		const contributors = [...new Set([...goal.contributors, ...detail.contributors])];
 		const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail }];
 		setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
@@ -432,10 +434,12 @@ export const AddObjective = (props) => {
 						}
 					});
 				} else {
-					setTimeout(() => {
-						const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
-						setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
-					}, 3000);
+					if (!Boolean(formSubmit)) {
+						setTimeout(() => {
+							const updatedKeyDetail = [...goal.myGoalsDetails, { ...detail, highlight: false }];
+							setGoal({ ...goal, contributors, myGoalsDetails: updatedKeyDetail });
+						}, 3000);
+					}
 				}
 			} catch (e) {}
 		}
@@ -475,6 +479,12 @@ export const AddObjective = (props) => {
 							myGoalsDetails: updatedList,
 						});
 					}
+				} else {
+					setGoal({
+						...goal,
+						contributors: [...new Set([...goal.contributors, ...value])],
+						myGoalsDetails: updatedList,
+					});
 				}
 			} else {
 				setGoal({
@@ -593,6 +603,7 @@ export const AddObjective = (props) => {
 						return item;
 					}),
 				}));
+				setIsUpdate(true);
 			} else {
 				enqueueSnackbar(`${getFullName(selected[0])} ${t('alreadyAlign')}`, {
 					variant: 'info',
@@ -600,7 +611,6 @@ export const AddObjective = (props) => {
 				});
 			}
 		}
-		setIsUpdate(true);
 	};
 
 	const removeUser = async ({ employeeId }) => {
@@ -708,13 +718,13 @@ export const AddObjective = (props) => {
 				</IconButton>
 				<div className='okr-drawer-area'>
 					<div className='drawer-head'>
-						{addKey.type === 'addObjective' && <Typography variant='h4'>{t('createGoalLabel')}</Typography>}
-						{addKey.type === 'addKey' && <Typography variant='h4'>{t('addKeyResult')}</Typography>}
-						{addKey.type === 'editKey' && <Typography variant='h4'>{t('editKeyResult')}</Typography>}
+						{addKey.type === 'addObjective' && <Typography variant='h3'>{t('createGoalLabel')}</Typography>}
+						{addKey.type === 'addKey' && <Typography variant='h3'>{t('addKeyResult')}</Typography>}
+						{addKey.type === 'editKey' && <Typography variant='h3'>{t('editKeyResult')}</Typography>}
 						{(addKey.type === 'assignOkr' || addKey.type === 'assignKr') && (
-							<Typography variant='h4'>{t('assignContributor')}</Typography>
+							<Typography variant='h3'>{t('assignContributor')}</Typography>
 						)}
-						{addKey.type === 'editOkr' && <Typography variant='h4'>{t('editObjective')}</Typography>}
+						{addKey.type === 'editOkr' && <Typography variant='h3'>{t('editObjective')}</Typography>}
 						{addKey.type === 'addObjective' && (
 							<Select value={okrLink} onChange={handleLinkChange} className='drawer-okr-links' id='okr-link-name'>
 								<MenuItem value={'createObjective'}>{t('createGoalLabel')}</MenuItem>
@@ -810,12 +820,12 @@ export const AddObjective = (props) => {
 														variant='inline'
 														format='MM/dd/yyyy'
 														id='start-date'
-														label='Start Date'
+														label={t('startDateLabel')}
 														value={goal.startDate ? goal.startDate : new Date()}
 														onChange={(e) => handleDateChange(e, 'startDate')}
 														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
-															'aria-label': 'change date',
+															'aria-label': t('CommonChangeDate'),
 														}}
 														disablePast
 														maxDate={cycleEndDate}
@@ -830,12 +840,12 @@ export const AddObjective = (props) => {
 														variant='inline'
 														format='MM/dd/yyyy'
 														id='end-date'
-														label='End Date'
+														label={t('MyGoalEndDate')}
 														value={goal.endDate ? goal.endDate : cycleEndDate}
 														onChange={(e) => handleDateChange(e, 'endDate')}
 														keyboardIcon={<CalenderIcon />}
 														KeyboardButtonProps={{
-															'aria-label': 'change date',
+															'aria-label': t('CommonChangeDate'),
 														}}
 														minDate={goal.startDate}
 														maxDate={cycleEndDate}
