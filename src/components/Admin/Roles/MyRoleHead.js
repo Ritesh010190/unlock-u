@@ -62,7 +62,6 @@ export default function MyRoleHead(props) {
 						<div className='global-head-title'>
 							<Typography variant='h2'>{t('roles')}</Typography>
 						</div>
-						<div className='global-head-link'></div>
 					</Fragment>
 				</div>
 				<div className='role-head-action'>
