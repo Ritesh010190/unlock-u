@@ -622,7 +622,7 @@ body {
 .main-wrapper {
 	max-width: 98%;
 	margin: 0 auto;
-	padding: 13em 0 3em;
+	padding: $headerHeight 0 3em;
 	position: relative;
 	z-index: 1;
 }
@@ -1492,8 +1492,8 @@ body {
 }
 
 .navbar {
-	padding: 2.5em 4% 1em;
-	position: fixed;
+	padding: 2em 3% 1.5em;
+	position: sticky;
 	top: 4em;
 	left: 0;
 	width: 100%;
@@ -1503,7 +1503,7 @@ body {
 		transition: all 0.3s ease-in-out;
 	}
 	&.scrolled {
-		padding: 1.5em 4% 0.5em;
+		padding: 1.5em 3% 0.5em;
 		background: -moz-linear-gradient(
 			top,
 			rgba(229, 240, 255, 1) 76%,

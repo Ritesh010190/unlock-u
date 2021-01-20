@@ -156,7 +156,7 @@ body {
 			li {
 				font-size: $textSize1;
 				min-height: $headerHeight;
-				min-width: 64px;
+				min-width: $headerHeight;
 				position: relative;
 				a {
 					color: $color3;
