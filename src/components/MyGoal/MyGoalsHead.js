@@ -96,8 +96,10 @@ export default function MyGoalHead(props) {
 	const handleToggle = (event) => {
 		if (getLocalStorageItem('year') !== getLocalStorageItem('currentYear')) {
 			window.location.reload();
+			setAnchorEl(null);
+		} else {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
 		}
-		setAnchorEl(anchorEl ? null : event.currentTarget);
 	};
 
 	const closePopup = () => {
