@@ -94,7 +94,12 @@ export default function MyGoalHead(props) {
 	const id = open ? 'transitions-popper' : undefined;
 
 	const handleToggle = (event) => {
-		setAnchorEl(anchorEl ? null : event.currentTarget);
+		if (getLocalStorageItem('year') !== getLocalStorageItem('currentYear')) {
+			window.location.reload();
+			setAnchorEl(null);
+		} else {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+		}
 	};
 
 	const closePopup = () => {

@@ -8,20 +8,13 @@
 			margin-bottom: 2em;
 		}
 	}
-	.main-wrapper {
-		margin: 0 auto;
-		padding: 11em 0 3em;
-	}
 	.rd3t-tree-container {
 		padding-top: 0;
 	}
 	.navbar {
-		padding: 1.5em 4% 1em;
-		&.scrolled {
-			padding: 1em 4% 0;
-		}
 		.global-header {
 			align-items: center;
+			min-height: auto;
 		}
 	}
 	.back-to-main {
