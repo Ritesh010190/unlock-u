@@ -1,0 +1,28 @@
+@import '../../../styles/globalVariable.scss';
+.content-header {
+	padding: 2em 3%;
+	.add-btn {
+		min-width: auto;
+		width: 50px;
+		height: 50px;
+		background: $color1;
+		@include border-radius(100%);
+		@include transition;
+		&:hover {
+			background: $color1;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+		}
+		svg {
+			transition: 0.5s all;
+
+			path {
+				stroke: #ffffff;
+			}
+		}
+		&.active {
+			svg {
+				transform: rotate(45deg);
+			}
+		}
+	}
+}
