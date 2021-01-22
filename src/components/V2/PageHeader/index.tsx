@@ -22,17 +22,21 @@ import { IS_VISIBLE } from '../../../config/constant';
 
 
 export const PageHeader: React.FC<any> = (props) => {
-	const anchorRef = useRef<HTMLInputElement>(null);
+	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const year: string = getLocalStorageItem ('year');
-	const currentYear: string = getLocalStorageItem ('currentYear');
-	const [anchorEl, setAnchorEl] = useState<number | undefined>(undefined);
-	const handleToggle: (event: any) => {
+	const year: any = getLocalStorageItem('year') || null;
+	const currentYear: any = getLocalStorageItem('currentYear') || null;
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [open, setOpen] = useState<boolean>(false);
+
+	const handleToggle = (evnt: React.MouseEvent<HTMLElement>) => {
 		if (year !== currentYear) {
 			window.location.reload();
 			setAnchorEl(null);
+			setOpen(false);
 		} else {
-			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setAnchorEl(anchorEl ? null : evnt.currentTarget);
+			setOpen(anchorEl ? false : true);
 		}
 	};
 	return (
@@ -45,7 +49,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				<Button className='add-btn' color='primary' ref={anchorRef} onClick={handleToggle}>
 					<AddIconSvg />
 				</Button>
-				<Popper className='my-goal-actions' id={id} open={open} anchorEl={anchorEl} placement={'bottom-end'} transition>
+				<Popper className='my-goal-actions' open={open} anchorEl={anchorEl} placement={'bottom-end'} transition>
 					{({ TransitionProps }) => (
 						<Grow {...TransitionProps}>
 							<Paper>
