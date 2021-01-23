@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Button, CircularProgress, MenuItem, MenuList, Typography } from '@material-ui/core';
+import React, { useRef, useState } from 'react';
+import { CircularProgress, MenuItem, MenuList, Typography } from '@material-ui/core';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { DownloadIcon } from '../../config/svg/CommonSvg';
