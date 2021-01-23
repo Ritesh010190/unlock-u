@@ -176,20 +176,7 @@
 }
 
 .scrollbar {
-	&::-webkit-scrollbar-track {
-		background-color: #eef2f4;
-		@include border-radius(6px);
-	}
-	&::-webkit-scrollbar {
-		width: 0.5em;
-		height: 0.375em;
-		background-color: #eef2f4;
-		@include border-radius(30px);
-	}
-	&::-webkit-scrollbar-thumb {
-		background-color: #c4c4c4;
-		@include border-radius(30px);
-	}
+	@include custom-scrollbar;
 }
 
 .okr-drawer-area {
