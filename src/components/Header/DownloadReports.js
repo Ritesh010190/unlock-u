@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { CircularProgress, MenuItem, MenuList, Typography } from '@material-ui/core';
+import { Box, CircularProgress, MenuItem, MenuList, Typography } from '@material-ui/core';
 import { getQuarterStartEnd } from '../../config/utils';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { DownloadIcon } from '../../config/svg/CommonSvg';
@@ -59,10 +59,16 @@ export default function DownloadReports(props) {
 	return (
 		<Fragment>
 			{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && (
-				<MenuList className='drawer-link-list'>
-					<MenuItem className='settings-link reports-download'>
+				<Fragment>
+					<MenuItem className='reports-download'>
 						<DownloadIcon />
-						{statusLoader && <CircularProgress size={43} className='download-pdf-loader' thickness={2} />}
+						{statusLoader && (
+							<Box className='spinner'>
+								<Box className='bounce1'></Box>
+								<Box className='bounce2'></Box>
+								<Box className='bounce3'></Box>
+							</Box>
+						)}
 						<Typography onClick={statusReport} variant='button'>
 							Status Report
 						</Typography>
@@ -75,9 +81,15 @@ export default function DownloadReports(props) {
 						/>
 					</MenuItem>
 
-					<MenuItem className='settings-link reports-download'>
+					<MenuItem className='reports-download'>
 						<DownloadIcon />
-						{quarterLoader && <CircularProgress size={43} className='download-pdf-loader' thickness={2} />}
+						{quarterLoader && (
+							<Box className='spinner'>
+								<Box className='bounce1'></Box>
+								<Box className='bounce2'></Box>
+								<Box className='bounce3'></Box>
+							</Box>
+						)}
 						<Typography onClick={quarterReport} variant='button'>
 							Quarter Report
 						</Typography>
@@ -90,9 +102,15 @@ export default function DownloadReports(props) {
 						/>
 					</MenuItem>
 
-					<MenuItem className='settings-link reports-download'>
+					<MenuItem className='reports-download'>
 						<DownloadIcon />
-						{progressLoader && <CircularProgress size={43} className='download-pdf-loader' thickness={2} />}
+						{progressLoader && (
+							<Box className='spinner'>
+								<Box className='bounce1'></Box>
+								<Box className='bounce2'></Box>
+								<Box className='bounce3'></Box>
+							</Box>
+						)}
 						<Typography onClick={progressReport} variant='button'>
 							Progress Report
 						</Typography>
@@ -104,7 +122,7 @@ export default function DownloadReports(props) {
 							target='_blank'
 						/>
 					</MenuItem>
-				</MenuList>
+				</Fragment>
 			)}
 		</Fragment>
 	);
