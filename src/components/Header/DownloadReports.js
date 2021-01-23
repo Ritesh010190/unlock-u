@@ -68,6 +68,17 @@ export default function DownloadReports(props) {
 						</Typography>
 						<CSVLink
 							data={statusReportData}
+							headers={[
+								{ key: 'employeeCode', label: 'Employee ID' },
+								{ key: 'firstName', label: 'Employee First Name' },
+								{ key: 'lastName', label: 'Employee Last Name' },
+								{ key: 'business', label: 'Business' },
+								{ key: 'lobName', label: 'LOB Name' },
+								{ key: 'division', label: 'Division' },
+								{ key: 'roleName', label: 'Role Name' },
+								{ key: 'emailId', label: 'Mail Id' },
+								{ key: 'status', label: 'Status' },
+							]}
 							filename='statusReports.csv'
 							style={{ display: 'none' }}
 							ref={statusRef}
@@ -83,6 +94,17 @@ export default function DownloadReports(props) {
 						</Typography>
 						<CSVLink
 							data={quarterReportData}
+							headers={[
+								{ key: 'employeeCode', label: 'Employee ID' },
+								{ key: 'firstName', label: 'Employee First Name' },
+								{ key: 'lastName', label: 'Employee Last Name' },
+								{ key: 'objectiveName', label: 'OKR' },
+								{ key: 'objectiveDesc', label: 'OKR Description' },
+								{ key: 'firstNameRTo', label: 'Reporting To First Name' },
+								{ key: 'lastNameRTo', label: 'Reporting To Last Name' },
+								{ key: 'cycle', label: 'Cycle' },
+								{ key: 'score', label: 'Score' },
+							]}
 							filename='quarterReports.csv'
 							style={{ display: 'none' }}
 							ref={quarterRef}
@@ -98,6 +120,15 @@ export default function DownloadReports(props) {
 						</Typography>
 						<CSVLink
 							data={progressReportData}
+							headers={[
+								{ key: 'employeeCode', label: 'Employee ID' },
+								{ key: 'firstName', label: 'Employee First Name' },
+								{ key: 'lastName', label: 'Employee Last Name' },
+								{ key: 'lobName', label: 'LOB Name' },
+								{ key: 'orgOkrScore', label: 'Organizational Score' },
+								{ key: 'privateOkrScore', label: 'Private Score' },
+								{ key: 'totalOkrScore', label: 'Score' },
+							]}
 							filename='progressReports.csv'
 							style={{ display: 'none' }}
 							ref={progressRef}
