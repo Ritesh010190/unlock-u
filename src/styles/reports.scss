@@ -286,19 +286,7 @@
 			@include flex;
 			flex-direction: column;
 			justify-content: space-between;
-			&::-webkit-scrollbar-track {
-				background-color: #eef2f4;
-				border-radius: 6px;
-			}
-			&::-webkit-scrollbar {
-				width: 8px;
-				background-color: #eef2f4;
-				border-radius: 30px;
-			}
-			&::-webkit-scrollbar-thumb {
-				background-color: #c4c4c4;
-				border-radius: 30px;
-			}
+			@include custom-scrollbar;
 			.contributor-pagination-wrapper {
 				width: 238px;
 			}
