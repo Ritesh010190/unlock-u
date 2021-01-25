@@ -249,38 +249,6 @@
 		}
 	}
 }
-
-.my-goal-actions {
-	max-width: 350px;
-	width: 100%;
-	z-index: 999;
-	.MuiPaper-root {
-		margin-top: 0.5em;
-		@include border-radius(6px);
-		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
-		overflow: hidden;
-	}
-	ul {
-		padding: 0;
-		li {
-			padding-top: 0.75em;
-			padding-bottom: 0.75em;
-			cursor: pointer;
-			border-bottom: 1px solid $color2Light3;
-			.MuiListItemAvatar-root {
-				min-width: 2em;
-				@include flex;
-				align-items: center;
-			}
-			&:last-child {
-				border-bottom: none;
-			}
-			&:hover {
-				background: $color1Light1;
-			}
-		}
-	}
-}
 .okr-drawer {
 	z-index: 9990 !important;
 	.MuiDrawer-paper {

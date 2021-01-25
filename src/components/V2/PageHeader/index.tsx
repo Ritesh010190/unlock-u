@@ -14,12 +14,31 @@ import {
 } from '@material-ui/core';
 import './style.scss';
 import { AddIconSvg } from '../../../config/svg/CommonSvg';
-import { useTranslation } from 'react-i18next';
-import { isModulePermission } from '../../../config/utils';
-import { AlignObjectiveIcon, ImportFromObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
+import { AlignObjectiveIcon, SetGoalIcon } from '../../../config/svg/MyGoalSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { IS_VISIBLE } from '../../../config/constant';
+import { useTranslation } from 'react-i18next';
 
+const GoalsActionLists: React.FC<any> = (props) => {
+	const { t } = useTranslation();
+	return (
+		<ClickAwayListener onClickAway={() => props.closePopup()}>
+			<List>
+				<ListItem className='align-to-colleague'>
+					<ListItemAvatar>
+						<AlignObjectiveIcon />
+					</ListItemAvatar>
+					<ListItemText primary={t('contributeToColleague')} />
+				</ListItem>
+				<ListItem className='set-new-goal'>
+					<ListItemAvatar>
+						<SetGoalIcon />
+					</ListItemAvatar>
+					<ListItemText primary={t('createGoalLabel')} />
+				</ListItem>
+			</List>
+		</ClickAwayListener>
+	);
+};
 
 export const PageHeader: React.FC<any> = (props) => {
 	const anchorRef = useRef<HTMLButtonElement>(null);
@@ -39,6 +58,10 @@ export const PageHeader: React.FC<any> = (props) => {
 			setOpen(anchorEl ? false : true);
 		}
 	};
+	const closePopup = () => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
 	return (
 		<Box className='content-header' display='flex' alignItems='ceniter' justifyContent='space-between'>
 			<Box className='content-header-left'>
@@ -53,12 +76,12 @@ export const PageHeader: React.FC<any> = (props) => {
 					{({ TransitionProps }) => (
 						<Grow {...TransitionProps}>
 							<Paper>
-								<GoalsActionLists openDrawer={openDrawer} closePopup={closePopup} />
+								<GoalsActionLists closePopup={closePopup} />
 							</Paper>
 						</Grow>
 					)}
 				</Popper>
 			</Box>
 		</Box>
-	)
-}
+	);
+};

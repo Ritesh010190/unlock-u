@@ -1,18 +1,23 @@
-import React, { Fragment } from 'react';
-import { Box } from '@material-ui/core';
+import React from 'react';
+import { Box, Typography } from '@material-ui/core';
 import { DashboardV2 } from '../Dashboard';
-import { customCall } from './utils';
 import { PageHeader } from '../PageHeader';
 import './style.scss';
+import { CreateOkr } from './CreateObjective';
+import { useTranslation } from 'react-i18next';
 
 export const Goals: React.FC<any> = (props) => {
-	console.log(props);
-
+	const { t } = useTranslation();
 	return (
-		<Fragment>
+		<Box className='wrapper-container'>
 			<PageHeader />
 			<DashboardV2 {...props} />
-			<Box className='myGoal'>Hi, I am V2 --- {customCall()}</Box>
-		</Fragment>
+			<Box className='my-goals-area'>
+				<Box className='my-goals-title'>
+					<Typography variant='h4'>{t('myGoals')}</Typography>
+				</Box>
+				<CreateOkr />
+			</Box>
+		</Box>
 	);
 };
