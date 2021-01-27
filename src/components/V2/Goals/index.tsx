@@ -11,7 +11,6 @@ export const Goals: React.FC<any> = (props) => {
 	const showAddGoalForm = (show: boolean) => {
 		setShowAddGoal(show);
 	};
-	const [date, setDate] = useState<Date | null>(new Date());
 
 	const { t } = useTranslation();
 	return (

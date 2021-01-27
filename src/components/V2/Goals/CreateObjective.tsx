@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
@@ -9,7 +9,7 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm } = props;
-	const { date, setDate } = props;
+	const [date, setDate] = useState<Date | null>(new Date());
 	const { t } = useTranslation();
 	return (
 		<Collapse in={showAddGoal}>
@@ -20,7 +20,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 				<Box className='create-obj'>
 					<Box className='obj-field' display='flex' justifyContent='space-between'>
 						<TextField
-							className=''
+							className='add-objective'
 							multiline
 							rows={2}
 							placeholder='Type Objective name...'
@@ -31,6 +31,8 @@ export const CreateOkr: React.FC<any> = (props) => {
 								<Box className='calender-date'>
 									<MuiPickersUtilsProvider utils={DateFnsUtils}>
 										<KeyboardDatePicker
+											disableToolbar
+											variant='inline'
 											disablePast
 											autoOk
 											format='MMM d'
@@ -40,7 +42,6 @@ export const CreateOkr: React.FC<any> = (props) => {
 											minDate={new Date()}
 											onChange={(newDate) => setDate(newDate)}
 											inputProps={{ readOnly: true }}
-											InputAdornmentProps={{ disableUnderline: true }}
 										/>
 									</MuiPickersUtilsProvider>
 								</Box>
@@ -60,7 +61,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 				<Box className='create-kr'>
 					<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
 						<TextField
-							className=''
+							className='add-kr'
 							multiline
 							rows={2}
 							placeholder='Type Key Result name...'

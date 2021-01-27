@@ -26,7 +26,7 @@
 			min-height: 4.25em;
 			margin-bottom: 0.5em;
 			.obj-field {
-				.MuiFormControl-root {
+				.add-objective {
 					width: 70%;
 					textarea {
 						font-weight: $fontWeightMed;
@@ -35,6 +35,23 @@
 				.obj-field-right {
 					width: 24%;
 					.due-date {
+						input {
+							padding: 0;
+							width: 4.5em;
+						}
+						.MuiInput-underline:before,
+						.MuiInput-underline:after {
+							display: none;
+						}
+						button {
+							svg {
+								width: 1em;
+								height: 1em;
+								path {
+									fill: $color1;
+								}
+							}
+						}
 					}
 				}
 			}
@@ -69,7 +86,7 @@
 				background-color: $backgroundColor9;
 			}
 			.kr-field {
-				.MuiFormControl-root {
+				.add-kr {
 					width: 68%;
 					textarea {
 						font-weight: $fontWeightMed;
