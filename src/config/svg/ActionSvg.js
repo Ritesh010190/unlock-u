@@ -7,7 +7,7 @@ export const ReCenterIcon = () => (
 			stroke='#626262'
 			stroke-width='3'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 	</svg>
 );
@@ -19,28 +19,28 @@ export const FitToScreenIcon = () => (
 			stroke='#626262'
 			stroke-width='3'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M8.33317 28.1251L14.9998 21.0418L21.6665 28.1251'
 			stroke='#626262'
 			stroke-width='3'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M1.875 8.33329L8.95833 15L1.875 21.6666'
 			stroke='#626262'
 			stroke-width='3'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M28.125 21.6666L21.0417 14.9999L28.125 8.33325'
 			stroke='#626262'
 			stroke-width='3'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 	</svg>
 );

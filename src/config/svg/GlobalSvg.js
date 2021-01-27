@@ -77,21 +77,21 @@ export const AlertSavedIcon = () => (
 			stroke='#626262'
 			stroke-width='6'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M32 6.5C34.0294 10.1548 35.5 14.5 30.5 25.5'
 			stroke='#626262'
 			stroke-width='6'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M44.4559 24.272L34.5 35M40 43.5L50.5 34L60.5 25.5'
 			stroke='#626262'
 			stroke-width='6'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<rect x='44' y='11' width='2.34955' height='2.34955' rx='1.17477' stroke='#626262' stroke-width='6' />
 		<path
@@ -99,21 +99,21 @@ export const AlertSavedIcon = () => (
 			stroke='#626262'
 			stroke-width='6'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M70.7023 19.9443L73.6472 18.4052'
 			stroke='#626262'
 			stroke-width='6'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M68.1423 32.5369L70.3578 36.9631'
 			stroke='#626262'
 			stroke-width='6'
 			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinejoin='round'
 		/>
 	</svg>
 );

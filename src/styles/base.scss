@@ -2,6 +2,10 @@
 @import '../styles/reset.scss';
 @import '../styles/globalVariable.scss';
 
+.wrapper-container {
+	padding: 0 3%;
+}
+
 @-webkit-keyframes ripple {
 	0% {
 		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
