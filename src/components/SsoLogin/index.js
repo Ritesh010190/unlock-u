@@ -89,9 +89,6 @@ export default function SsoLogin(props) {
 						props.history.push(redirectUrl.url);
 					}
 					removeLocalStorageItem('empId');
-				} else if (resp.data.entity.loggedInAs && resp.data.entity.loggedInAs === 'Admin') {
-					setLocalStorageItem('LoginAs', 'admin');
-					props.history.push(ORGANIZATIONS);
 				} else {
 					setLocalStorageItem('LoginAs', 'user');
 					props.history.push(HOME);
