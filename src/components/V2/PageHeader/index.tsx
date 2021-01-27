@@ -29,7 +29,7 @@ const GoalsActionLists: React.FC<any> = (props) => {
 					</ListItemAvatar>
 					<ListItemText primary={t('contributeToColleague')} />
 				</ListItem>
-				<ListItem className='set-new-goal'>
+				<ListItem className='set-new-goal' onClick={() => props.showAddGoalForm(true)}>
 					<ListItemAvatar>
 						<SetGoalIcon />
 					</ListItemAvatar>
@@ -76,7 +76,7 @@ export const PageHeader: React.FC<any> = (props) => {
 					{({ TransitionProps }) => (
 						<Grow {...TransitionProps}>
 							<Paper>
-								<GoalsActionLists closePopup={closePopup} />
+								<GoalsActionLists closePopup={closePopup} {...props} showAddGoalForm={props.showAddGoalForm} />
 							</Paper>
 						</Grow>
 					)}
