@@ -33,13 +33,8 @@ export default function Login(props) {
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	if (userDetail) {
-		if (userDetail.loggedInAs && userDetail.loggedInAs === 'Admin') {
-			setLocalStorageItem('LoginAs', 'admin');
-			props.history.push(ORGANIZATIONS);
-		} else {
-			setLocalStorageItem('LoginAs', 'user');
-			props.history.push(HOME);
-		}
+		setLocalStorageItem('LoginAs', 'user');
+		props.history.push(HOME);
 	}
 
 	const handleChange = (prop) => (event) => {
@@ -121,9 +116,6 @@ export default function Login(props) {
 					props.history.push(redirectUrl.url);
 				}
 				removeLocalStorageItem('empId');
-			} else if (props.entity.loggedInAs && props.entity.loggedInAs === 'Admin') {
-				setLocalStorageItem('LoginAs', 'admin');
-				props.history.push(ORGANIZATIONS);
 			} else {
 				setLocalStorageItem('LoginAs', 'user');
 				props.history.push(HOME);
