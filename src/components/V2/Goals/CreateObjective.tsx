@@ -3,9 +3,7 @@ import { Box, Button, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import DateFnsUtils from '@date-io/date-fns';
-import { KeyboardDatePicker, MuiPickersUtilsProvider } from '@material-ui/pickers';
-import { CalenderIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
+import { DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const CreateOkr: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -23,9 +21,11 @@ export const CreateOkr: React.FC<any> = (props) => {
 						placeholder='Type Objective name...'
 						InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 					/>
-					<Box className='due-date'>
-						<Typography>Mar 31</Typography>
-						<Typography variant='body2'>Cycle Q1, 2021</Typography>
+					<Box className='obj-field-right'>
+						<Box className='due-date'>
+							<Typography>Mar 31</Typography>
+							<Typography variant='body2'>Cycle Q1, 2021</Typography>
+						</Box>
 					</Box>
 				</Box>
 				<Box className='obj-field-actions'>
@@ -38,7 +38,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Box className='create-kr'>
-				<Box className='kr-field' display='flex' justifyContent='space-between'>
+				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField
 						className=''
 						multiline
@@ -46,11 +46,13 @@ export const CreateOkr: React.FC<any> = (props) => {
 						placeholder='Type Key Result name...'
 						InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 					/>
-					<Box className='due-date'>
-						<Typography>Jan 15</Typography>
-					</Box>
-					<Box className='delete-btn'>
-						<DeleteIcon />
+					<Box className='kr-field-right' display='flex' justifyContent='space-between'>
+						<Box className='due-date'>
+							<Typography>Jan 15</Typography>
+						</Box>
+						<Button className='delete-btn'>
+							<DeleteIcon />
+						</Button>
 					</Box>
 				</Box>
 				<Box className='kr-field-actions'>

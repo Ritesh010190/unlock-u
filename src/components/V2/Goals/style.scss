@@ -31,13 +31,13 @@
 			margin-bottom: 0.5em;
 			.obj-field {
 				.MuiFormControl-root {
-					width: 66%;
+					width: 70%;
 					textarea {
 						font-weight: $fontWeightMed;
 					}
 				}
-				.due-date {
-					width: 30%;
+				.obj-field-right {
+					width: 24%;
 				}
 			}
 			.obj-field-actions {
@@ -62,8 +62,8 @@
 		}
 		.create-kr {
 			margin-bottom: 0.5em;
-			min-height: 6em;
-			padding: 1.125em 1.5em;
+			min-height: 6.25em;
+			padding: 1.125em 1.5em 1em;
 			background: $backgroundColor91;
 			border-radius: 6px;
 			@include transition;
@@ -72,13 +72,13 @@
 			}
 			.kr-field {
 				.MuiFormControl-root {
-					width: 66%;
+					width: 68%;
 					textarea {
 						font-weight: $fontWeightMed;
 					}
 				}
-				.due-date {
-					width: 30%;
+				.kr-field-right {
+					width: 23%;
 				}
 			}
 			.kr-field-actions {
