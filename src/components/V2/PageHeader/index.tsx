@@ -29,7 +29,7 @@ const GoalsActionLists: React.FC<any> = (props) => {
 					</ListItemAvatar>
 					<ListItemText primary={t('contributeToColleague')} />
 				</ListItem>
-				<ListItem className='set-new-goal'>
+				<ListItem className='set-new-goal' onClick={() => props.showAddGoalForm(true)}>
 					<ListItemAvatar>
 						<SetGoalIcon />
 					</ListItemAvatar>
@@ -40,7 +40,7 @@ const GoalsActionLists: React.FC<any> = (props) => {
 	);
 };
 
-export const PageHeader: React.FC<any> = (_props) => {
+export const PageHeader: React.FC<any> = (props) => {
 	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const year: any = getLocalStorageItem('year') || null;
@@ -76,7 +76,7 @@ export const PageHeader: React.FC<any> = (_props) => {
 					{({ TransitionProps }) => (
 						<Grow {...TransitionProps}>
 							<Paper>
-								<GoalsActionLists closePopup={closePopup} />
+								<GoalsActionLists closePopup={closePopup} {...props} showAddGoalForm={props.showAddGoalForm} />
 							</Paper>
 						</Grow>
 					)}

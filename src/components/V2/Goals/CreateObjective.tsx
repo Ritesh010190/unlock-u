@@ -1,13 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Button, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { useTranslation } from 'react-i18next';
 
 export const CreateOkr: React.FC<any> = (props) => {
+	const { showAddGoal, showAddGoalForm } = props;
+	const { t } = useTranslation();
+
 	return (
-		<Box className='create-okr-card expanded-card'>
-			<Button className='cancel-btn'>
+		<Box className={`create-okr-card ${showAddGoal ? 'expanded-card' : ''}`}>
+			<Button className='cancel-btn' onClick={() => showAddGoalForm(false)}>
 				<CancelIcon />
 			</Button>
 			<Box className='create-obj'>
