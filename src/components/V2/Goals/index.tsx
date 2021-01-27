@@ -10,7 +10,7 @@ export const Goals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	return (
 		<Box className='wrapper-container'>
-			<PageHeader />
+			<PageHeader {...props} />
 			<DashboardV2 {...props} />
 			<Box className='my-goals-area'>
 				<Box className='my-goals-title'>

@@ -1,12 +1,10 @@
 import React from 'react';
 import { Box, Button, TextField, Typography } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../config/svg/CommonSvg';
 
 export const CreateOkr: React.FC<any> = (props) => {
-	const { t } = useTranslation();
 	return (
 		<Box className='create-okr-card expanded-card'>
 			<Button className='cancel-btn'>

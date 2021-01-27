@@ -40,7 +40,7 @@ const GoalsActionLists: React.FC<any> = (props) => {
 	);
 };
 
-export const PageHeader: React.FC<any> = (props) => {
+export const PageHeader: React.FC<any> = (_props) => {
 	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const year: any = getLocalStorageItem('year') || null;
