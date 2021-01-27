@@ -2,14 +2,15 @@ import React from 'react';
 import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { DeleteIcon } from '../../../config/svg/CommonSvg';
+import { CalenderIcon, DeleteIcon } from '../../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 import DateFnsUtils from '@date-io/date-fns';
+import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm } = props;
+	const { date, setDate } = props;
 	const { t } = useTranslation();
-
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -27,7 +28,22 @@ export const CreateOkr: React.FC<any> = (props) => {
 						/>
 						<Box className='obj-field-right'>
 							<Box className='due-date'>
-								<Typography>Mar 31</Typography>
+								<Box className='calender-date'>
+									<MuiPickersUtilsProvider utils={DateFnsUtils}>
+										<KeyboardDatePicker
+											disablePast
+											autoOk
+											format='MMM d'
+											keyboardIcon={<CalenderIcon />}
+											KeyboardButtonProps={{ 'aria-label': 'change date' }}
+											value={date}
+											minDate={new Date()}
+											onChange={(newDate) => setDate(newDate)}
+											inputProps={{ readOnly: true }}
+											InputAdornmentProps={{ disableUnderline: true }}
+										/>
+									</MuiPickersUtilsProvider>
+								</Box>
 								<Typography variant='body2'>Cycle Q1, 2021</Typography>
 							</Box>
 						</Box>
