@@ -395,3 +395,43 @@ export const getAPIErrorResponseMessages = (response, defaultMessage) => {
 	}
 	return messages;
 };
+
+const getNumericValueForCycleDuration = (cycleDuration) => {
+	switch (cycleDuration) {
+		case cycleDuration === 'Quarterly':
+			return 3;
+		case cycleDuration === 'Half Yearly':
+			return 2;
+		case cycleDuration === 'Yearly':
+			return 1;
+		case cycleDuration === '3 Yearly':
+			return 3;
+		default:
+			return 3;
+	}
+};
+const getMonths = (start, end) =>
+	Array.from({ length: end.diff(start, 'month') + 1 }).map((_, index) =>
+		moment(start).add(index, 'month').format('YYYY-MM-DD')
+	);
+
+export const getEndDateForEveryMonthForQuarter = (cycleStartDate, currentCycleEndDate, year, cycleDuration) => {
+	const startDate = new Date(cycleStartDate);
+	const endDate = new Date(currentCycleEndDate);
+	const duration = moment(endDate).diff(moment(startDate), 'months') || getNumericValueForCycleDuration(cycleDuration);
+	console.log(duration);
+	let endOfMonthArr = [];
+	const months = getMonths(moment(startDate, 'YYYY-MM-DD'), moment(endDate, 'YYYY-MM-DD'));
+	for (let i = 0; i < months.length; i++) {
+		const monthStartDate = new Date(months[i]);
+		const endOfMonth = moment(monthStartDate).clone().endOf('month').format('YYYY-MM-DD');
+		const datesDifferenceInDays = moment(endOfMonth).diff(moment(startDate), 'days');
+		endOfMonthArr.push({
+			title: `End of ${moment(monthStartDate).format('MMM')}`,
+			endOfMonthDate: endOfMonth,
+			DifferenceFromCycleStartDateInDays: datesDifferenceInDays,
+			isActive: datesDifferenceInDays < 0 ? false : true,
+		});
+	}
+	return endOfMonthArr;
+};

@@ -1,14 +1,34 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { Dashboard } from '../Dashboard';
 import { PageHeader } from '../PageHeader';
 import './style.scss';
-import { CreateOkr } from './CreateObjective';
 import { useTranslation } from 'react-i18next';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { CreateOkr } from './CreateObjective';
+import { getEndDateForEveryMonthForQuarter } from '../../../config/utils';
 
 export const Goals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
+
+	const year = getLocalStorageItem('year') || null;
+	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
+	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
+	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
+	// const userDetail = getLocalStorageItem('userDetail') ? JSON.parse(getLocalStorageItem('userDetail') || '') : null;
+	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
+
+	useEffect(() => {
+		const durationForQuarter = getEndDateForEveryMonthForQuarter(
+			cycleStartDate,
+			currentCycleEndDate,
+			year,
+			cycleDuration
+		);
+		console.log(durationForQuarter);
+	});
+
 	const showAddGoalForm = (show: Boolean) => {
 		setShowAddGoal(show);
 	};
