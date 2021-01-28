@@ -115,5 +115,39 @@
 				}
 			}
 		}
+		.button-blue-filled {
+			text-transform: capitalize;
+			@include border-radius(30px);
+			color: $backgroundColor1;
+			background: $color1;
+			padding: 0.375em 1.09375em;
+			@include transition;
+			&:hover {
+				background: $color1;
+				color: $backgroundColor1;
+				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+			}
+			&.Mui-disabled {
+				background-color: $color5;
+				color: $color2;
+			}
+		}
+		.button-blue-border {
+			text-transform: capitalize;
+			@include border-radius(30px);
+			color: $backgroundColor1;
+			background: $color1;
+			padding: 0.375em 1.09375em;
+			@include transition;
+			&:hover {
+				background: $color1;
+				color: $backgroundColor1;
+				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+			}
+			&.Mui-disabled {
+				background-color: $color5;
+				color: $color2;
+			}
+		}
 	}
 }

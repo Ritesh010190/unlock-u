@@ -42,6 +42,9 @@ export const CreateOkr: React.FC<any> = (props) => {
 											minDate={new Date()}
 											onChange={(newDate) => setDate(newDate)}
 											inputProps={{ readOnly: true }}
+											ToolbarComponent={(_props) => {
+												return <div>Hello</div>;
+											}}
 										/>
 									</MuiPickersUtilsProvider>
 								</Box>
@@ -84,6 +87,9 @@ export const CreateOkr: React.FC<any> = (props) => {
 							<AddNotesIcon />
 						</Button>
 					</Box>
+				</Box>
+				<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
+					<Button className='button-blue-filled'>Add Another Goal</Button>
 				</Box>
 			</Box>
 		</Collapse>
