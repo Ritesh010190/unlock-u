@@ -351,6 +351,7 @@ class Tree extends React.Component {
 					xx = xx * scale + fullWidth / 2;
 					yy = yy * scale + fullHeight / 2;
 					yy = yy - top;
+					xx = xx - scale * 170;
 				} else {
 					yy = 0;
 				}
