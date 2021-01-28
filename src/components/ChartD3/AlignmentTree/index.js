@@ -213,7 +213,6 @@ class Tree extends React.Component {
 			if (width === 0 || height === 0) return; // nothing to fit
 
 			var scale = (paddingPercent || 0.75) / Math.max(width / fullWidth, height / fullHeight);
-
 			let x = fullWidth / 2 - scale * midX;
 			let y = fullHeight / 2 - scale * midY;
 			let xx = x;
@@ -223,8 +222,10 @@ class Tree extends React.Component {
 				scale = 0.55;
 				xx = -node.x;
 				yy = -node.y;
+
 				xx = xx * scale + fullWidth / 2;
 				yy = yy * scale + fullHeight / 2;
+				xx = xx - scale * 170;
 				if (nodeType !== 'parent' || node.parentOpen === false) {
 					yy = yy - 180;
 				}

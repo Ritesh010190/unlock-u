@@ -38,6 +38,7 @@ export default function Header(props) {
 	if (!userDetail) {
 		//==== if clearing storage then
 		//==== save redirect Url before clearing storage
+
 		let redirectUrl = getLocalStorageItem('redirectUrl');
 		let empId = getLocalStorageItem('empId');
 		clearLocalStorage();
@@ -72,6 +73,16 @@ export default function Header(props) {
 			props.updateRoute(ORGANIZATIONS);
 		}
 	};
+
+	useEffect(() => {
+		window.onfocus = function () {
+			const url = getLocalStorageItem('currentRoute');
+			if (url && url !== props.currentRoute) {
+				props.updateRoute(url);
+				window.location.href = url;
+			}
+		};
+	}, [props]);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
