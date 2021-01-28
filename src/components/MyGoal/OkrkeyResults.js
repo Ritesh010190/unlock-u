@@ -195,15 +195,22 @@ const AddKeyResult = forwardRef((props, ref) => {
 
 	/** remove contributor function */
 	const removeKrUser = async ({ employeeId }) => {
+		props.setIsUpdate(true);
+		const keyToRemove = keyDetail.goalKeyId && keyDetail.goalKeyId > 0 ? 'goalKeyId' : 'keyId';
 		const user = keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = keyDetail.selectedUser
 			.filter((item) => item.employeeId !== employeeId)
 			.map((item) => item.employeeId);
+		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds], keyToRemove: keyToRemove });
 
-		setKeyDetail({ ...keyDetail, selectedUser: user, contributors: [...userIds] });
-
-		if (addKey.type === 'editKey' || addKey.type === 'assignKr' || keyDetail.isEdit) {
-			props.updateKeyDetail([...userIds], 'contributors', keyDetail.keyToRemove, keyDetail, 1, true, employeeId);
+		if (
+			addKey.type === 'addObjective' ||
+			addKey.type === 'editObjective' ||
+			addKey.type === 'editKey' ||
+			addKey.type === 'assignKr' ||
+			keyDetail.isEdit
+		) {
+			await props.updateKeyDetail([...userIds], 'contributors', keyDetail.keyToRemove, keyDetail, 1, true, employeeId);
 		}
 
 		const data = `goalType=2&goalId=${keyDetail.goalKeyId}&employeeId=${employeeId}&status=0`;
@@ -216,6 +223,8 @@ const AddKeyResult = forwardRef((props, ref) => {
 			} else {
 				enqueueSnackbar(t('contributorDeletedFail'), { variant: 'error', autoHideDuration: 3000 });
 			}
+		} else {
+			enqueueSnackbar(t('contributorDeletedSuccess'), { variant: 'success', autoHideDuration: 3000 });
 		}
 	};
 

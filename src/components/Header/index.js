@@ -38,6 +38,7 @@ export default function Header(props) {
 	if (!userDetail) {
 		//==== if clearing storage then
 		//==== save redirect Url before clearing storage
+
 		let redirectUrl = getLocalStorageItem('redirectUrl');
 		let empId = getLocalStorageItem('empId');
 		clearLocalStorage();
@@ -72,6 +73,11 @@ export default function Header(props) {
 			props.updateRoute(ORGANIZATIONS);
 		}
 	};
+
+	useEffect(() => {
+		const url = getLocalStorageItem('currentUrl');
+		console.log(url, '====');
+	}, [props]);
 
 	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
