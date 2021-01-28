@@ -75,8 +75,13 @@ export default function Header(props) {
 	};
 
 	useEffect(() => {
-		const url = getLocalStorageItem('currentUrl');
-		console.log(url, '====');
+		window.onfocus = function () {
+			const url = getLocalStorageItem('currentRoute');
+			if (url && url !== props.currentRoute) {
+				props.updateRoute(url);
+				window.location.href = url;
+			}
+		};
 	}, [props]);
 
 	useEffect(() => {
