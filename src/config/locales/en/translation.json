@@ -566,5 +566,9 @@
 	"MyGoalPdfNotStarted": "Not Started",
 	"MyGoalsPdfGoalKR": "Goals & Key Results",
 	"MyGoalPage": "Page",
-	"MyGoalOf": "of"
+	"MyGoalOf": "of",
+
+	"AddAnotherGoal": "Add Another Goal",
+	"TypeObjectiveName": "Type Objective name...",
+	"TypeKeyResultName": "Type Key Result name..."
 }

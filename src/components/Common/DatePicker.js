@@ -1,5 +1,5 @@
 import React from 'react';
-import { TextField } from '@material-ui/core';
+import { Box, Button, TextField } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -7,22 +7,52 @@ import { CalenderIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
 
 export default function DatePicker(props) {
-	const { value, handleDateChange, name, minDate, maxDate, error, helperText, format } = props;
+	const {
+		value,
+		handleDateChange,
+		name,
+		minDate,
+		maxDate,
+		error,
+		helperText,
+		format,
+		disableToolbar,
+		showLabel,
+		durationCycleDetail,
+		handleEndOfMonthDateSelection,
+	} = props;
 	const { t } = useTranslation();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
 	const TextFieldComponent = (props) => {
 		return <TextField {...props} inputProps={{ readOnly: true }} />;
 	};
+	const ToolbarComponent = (_props) => {
+		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
+			<Box display='flex'>
+				{durationCycleDetail.map((item, index) => (
+					<Button
+						key={`objective-date-${index}`}
+						disabled={!item.isActive}
+						onClick={() => handleEndOfMonthDateSelection(item)}
+					>
+						{item.title}
+					</Button>
+				))}
+			</Box>
+		) : (
+			<></>
+		);
+	};
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
 				disablePast
-				disableToolbar
+				disableToolbar={Boolean(disableToolbar)}
 				autoOk
 				variant='inline'
 				format={format}
 				id='end-date'
-				label={t('commonDueDate')}
+				label={showLabel === false ? '' : t('commonDueDate')}
 				value={value ? value : null}
 				onChange={(e) => handleDateChange(e, name)}
 				keyboardIcon={<CalenderIcon />}
@@ -34,6 +64,7 @@ export default function DatePicker(props) {
 				error={error}
 				helperText={helperText}
 				TextFieldComponent={TextFieldComponent}
+				ToolbarComponent={ToolbarComponent}
 			/>
 		</MuiPickersUtilsProvider>
 	);

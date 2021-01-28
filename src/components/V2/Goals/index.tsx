@@ -11,7 +11,9 @@ import { getEndDateForEveryMonthForQuarter } from '../../../config/utils';
 export const Goals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
+	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
+	const cycleDetail = getLocalStorageItem('cycleDetail') ? JSON.parse(getLocalStorageItem('cycleDetail') || '') : null;
 	const year = getLocalStorageItem('year') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
@@ -26,8 +28,8 @@ export const Goals: React.FC<any> = (props) => {
 			year,
 			cycleDuration
 		);
-		console.log(durationForQuarter);
-	});
+		setDurationCycleDetail(durationForQuarter);
+	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	const showAddGoalForm = (show: Boolean) => {
 		setShowAddGoal(show);
@@ -41,7 +43,15 @@ export const Goals: React.FC<any> = (props) => {
 				<Box className='my-goals-title'>
 					<Typography variant='h4'>{t('myGoals')}</Typography>
 				</Box>
-				<CreateOkr {...props} showAddGoalForm={showAddGoalForm} showAddGoal={showAddGoal} />
+				<CreateOkr
+					{...props}
+					showAddGoalForm={showAddGoalForm}
+					showAddGoal={showAddGoal}
+					durationCycleDetail={durationCycleDetail}
+					currentCycleEndDate={currentCycleEndDate}
+					cycleDetail={cycleDetail}
+					year={year}
+				/>
 			</Box>
 		</Box>
 	);
