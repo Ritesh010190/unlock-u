@@ -9,6 +9,7 @@ const INITIAL_STATE = {
 	listMasterDataSuccess: false,
 	listMasterDataError: {},
 	listMasterDataResult: {},
+	showNotifier: false,
 };
 
 export default function commonReducer(state = INITIAL_STATE, action) {
@@ -41,6 +42,8 @@ export default function commonReducer(state = INITIAL_STATE, action) {
 				listMasterDataSuccess: false,
 				listMasterDataError: action.error,
 			};
+		case actionTypes.SHOW_HIDE_SNACKBAR:
+			return { ...state, showNotifier: action.payload };
 		default:
 			return { ...state };
 	}

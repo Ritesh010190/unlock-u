@@ -84,6 +84,14 @@ export default function Header(props) {
 	}, [props]);
 
 	useEffect(() => {
+		if (props.showNotifier) {
+			enqueueSnackbar(t('sessionExpired'), {
+				variant: 'info',
+			});
+		}
+	}, [props.showNotifier]);
+
+	useEffect(() => {
 		if (giveFeedbackStatus === 'success') {
 			enqueueSnackbar(t('givenFeedback'), {
 				variant: 'success',
