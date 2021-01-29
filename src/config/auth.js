@@ -36,10 +36,11 @@ const showErrorDialog = (error) => {
 		window.location.reload();
 	} else if (error && error.status === 403 && loginRequired) {
 		window.location = '/forbidden';
-	} else if (checkSessionExpiration() && loginRequired) {
-		clearLocalStorage();
-		window.location.reload();
 	}
+	//  else if (checkSessionExpiration() && loginRequired) {
+	// 		clearLocalStorage();
+	// 		window.location.reload();
+	// 	}
 };
 
 export const request = async (path, data, method) => {
