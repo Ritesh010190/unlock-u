@@ -577,5 +577,6 @@
 	"MyGoalPdfNotStarted": "Not Started",
 	"MyGoalsPdfGoalKR": "Goals & Key Results",
 	"MyGoalPage": "Page",
-	"MyGoalOf": "of"
+	"MyGoalOf": "of",
+	"sessionExpired": "Your session has been expired. Kindly login again.."
 }
