@@ -16,6 +16,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 	const [cycleData, setCycleData] = useState<String>('');
 	const [objectiveName, setObjectiveName] = useState<String>('');
 	const [krList, setKRList] = useState<any>([0]);
+	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 
 	useEffect(() => {
 		if (cycleDetail) {
@@ -48,6 +49,9 @@ export const CreateOkr: React.FC<any> = (props) => {
 	const addNewKR = (item: any) => {
 		const newList: any = new Set([...krList, item + 1]);
 		setKRList([...newList]);
+	};
+	const handleDrawerOpen = (event: any) => {
+		setOpenDrawer(true);
 	};
 
 	return (
@@ -96,7 +100,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 					</Box>
 					{Boolean(objectiveName) && objectiveName.length >= 3 ? (
 						<Box className='obj-field-actions'>
-							<Button className='settings-btn'>
+							<Button className='settings-btn' onClick={handleDrawerOpen}>
 								<SettingsIcon />
 							</Button>
 							<Button className='add-notes-btn'>
