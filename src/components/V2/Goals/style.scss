@@ -59,7 +59,7 @@
 			}
 			.obj-field-actions {
 				@include transition;
-				display: none;
+				// display: none;
 				button {
 					margin-right: 1em;
 					svg {
@@ -71,11 +71,11 @@
 					}
 				}
 			}
-			&:hover {
-				.obj-field-actions {
-					display: block;
-				}
-			}
+			// &:hover {
+			// 	.obj-field-actions {
+			// 		display: block;
+			// 	}
+			// }
 		}
 		.create-kr {
 			margin-bottom: 0.5em;
@@ -118,7 +118,7 @@
 				}
 			}
 			.kr-field-actions {
-				display: none;
+				// display: none;
 				button {
 					margin-right: 1em;
 					svg {
@@ -130,11 +130,11 @@
 					}
 				}
 			}
-			&:hover {
-				.kr-field-actions {
-					display: block;
-				}
-			}
+			// &:hover {
+			// 	.kr-field-actions {
+			// 		display: block;
+			// 	}
+			// }
 		}
 		.create-okr-actions {
 			padding-top: 0.5em;

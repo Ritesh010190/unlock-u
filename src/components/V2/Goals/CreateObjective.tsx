@@ -5,14 +5,17 @@ import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { useTranslation } from 'react-i18next';
 import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
-import { KeyResultCreation } from './KR/KeyResultCreation';
+import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
+	const { t } = useTranslation();
+
 	const [date, setDate] = useState<Date | null>(new Date());
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [cycleData, setCycleData] = useState<String>('');
-	const { t } = useTranslation();
+	const [objectiveName, setObjectiveName] = useState<String>('');
+	const [krList, setKRList] = useState<any>([0]);
 
 	useEffect(() => {
 		if (cycleDetail) {
@@ -27,6 +30,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 			activeQuarter && setCycleData(`Cycle ${activeQuarter.symbol}, ${year}`);
 		}
 	}, [cycleDetail, year]);
+
 	const handleDateChange = (date: any, _name: any) => {
 		setDate(date);
 	};
@@ -36,6 +40,14 @@ export const CreateOkr: React.FC<any> = (props) => {
 	};
 	const handleKeyboardButtonClick = (_event: any) => {
 		setOpenCalender(true);
+	};
+	const handleObjectiveNameChange = (event: any) => {
+		const { value } = event.target;
+		setObjectiveName(value);
+	};
+	const addNewKR = (item: any) => {
+		const newList: any = new Set([...krList, item + 1]);
+		setKRList([...newList]);
 	};
 
 	return (
@@ -48,45 +60,65 @@ export const CreateOkr: React.FC<any> = (props) => {
 					<Box className='obj-field' display='flex' justifyContent='space-between'>
 						<TextField
 							className='add-objective'
+							onChange={handleObjectiveNameChange}
 							multiline
 							rows={2}
 							placeholder={t('TypeObjectiveName')}
 							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 						/>
-						<Box className='obj-field-right'>
-							<Box className='due-date'>
-								<Box className='calender-date'>
-									<DatePicker
-										value={date}
-										handleDateChange={handleDateChange}
-										name={''}
-										showLabel={false}
-										minDate={new Date()}
-										maxDate={currentCycleEndDate}
-										error={''}
-										helperText={''}
-										format='MMM d'
-										open={openCalender}
-										handleKeyboardButtonClick={handleKeyboardButtonClick}
-										disableToolbar={false}
-										durationCycleDetail={durationCycleDetail}
-										handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-									/>
+						{Boolean(objectiveName) && objectiveName.length >= 3 ? (
+							<Box className='obj-field-right'>
+								<Box className='due-date'>
+									<Box className='calender-date'>
+										<DatePicker
+											value={date}
+											handleDateChange={handleDateChange}
+											name={''}
+											showLabel={false}
+											minDate={new Date()}
+											maxDate={currentCycleEndDate}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											open={openCalender}
+											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											disableToolbar={false}
+											durationCycleDetail={durationCycleDetail}
+											handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+										/>
+									</Box>
+									<Typography variant='body2'>{cycleData}</Typography>
 								</Box>
-								<Typography variant='body2'>{cycleData}</Typography>
 							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+					{Boolean(objectiveName) && objectiveName.length >= 3 ? (
+						<Box className='obj-field-actions'>
+							<Button className='settings-btn'>
+								<SettingsIcon />
+							</Button>
+							<Button className='add-notes-btn'>
+								<AddNotesIcon />
+							</Button>
 						</Box>
-					</Box>
-					<Box className='obj-field-actions'>
-						<Button className='settings-btn'>
-							<SettingsIcon />
-						</Button>
-						<Button className='add-notes-btn'>
-							<AddNotesIcon />
-						</Button>
-					</Box>
+					) : (
+						<></>
+					)}
 				</Box>
-				<KeyResultCreation currentCycleEndDate={currentCycleEndDate} durationCycleDetail={durationCycleDetail} />
+				{Boolean(krList) && krList.length ? (
+					krList.map((item: any) => (
+						<CreateKeyResult
+							currentCycleEndDate={currentCycleEndDate}
+							durationCycleDetail={durationCycleDetail}
+							addNewKR={addNewKR}
+							item={item}
+						/>
+					))
+				) : (
+					<></>
+				)}
 				<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
 					<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
 					<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
