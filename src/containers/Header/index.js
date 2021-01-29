@@ -61,6 +61,7 @@ const mapStateToProps = (state) => {
 		loaderStatus: state.commonReducer.loaderStatus,
 		currentRoute: state.commonReducer.currentRoute,
 		globalSearchPage: state.commonReducer.globalSearchPage,
+		showNotifier: state.commonReducer.showNotifier,
 
 		listOkrPending: state.okrReducer.listOkrPending,
 		listOkrResult: state.okrReducer.listOkrResult,
