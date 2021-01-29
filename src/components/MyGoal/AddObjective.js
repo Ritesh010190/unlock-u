@@ -600,6 +600,7 @@ export const AddObjective = (props) => {
 					contributors: allUserIds,
 					myGoalsDetails: goal.myGoalsDetails.map((item) => {
 						item.contributors = [...new Set([...item.contributors, ...allUserIds])];
+						item.selectedUser = [...item.selectedUser, ...allUser];
 						return item;
 					}),
 				}));
@@ -619,6 +620,7 @@ export const AddObjective = (props) => {
 		const userIds = goal.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const goalDetails = goal.myGoalsDetails.map((item) => {
 			item.contributors = item.contributors.filter((item) => item !== employeeId);
+			item.selectedUser = item.selectedUser.filter((item) => item.employeeId !== employeeId);
 			return item;
 		});
 		setGoal({
@@ -770,7 +772,7 @@ export const AddObjective = (props) => {
 													error={isFormSubmit && goal.objectiveName === ''}
 													helperText={isFormSubmit && goal.objectiveName === '' ? t('enterObjective') : ''}
 												/>
-												{isPrivateObjective && Boolean(isPrivateObjective) === true && (
+												{isPrivateObjective && isPrivateObjective !== 'false' && (
 													<div className='objective-label'>
 														<FormControlLabel
 															control={
