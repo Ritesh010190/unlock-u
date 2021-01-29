@@ -7,6 +7,8 @@ export const UPDATE_PAGE = 'UPDATE_PAGE';
 export const FETCH_MASTER_DATA_PENDING = 'FETCH_MASTER_DATA_PENDING';
 export const FETCH_MASTER_DATA_SUCCESS = 'FETCH_MASTER_DATA_SUCCESS';
 export const FETCH_MASTER_DATA_FAILED = 'FETCH_MASTER_DATA_FAILED';
+
+export const SHOW_HIDE_SNACKBAR = 'SHOW_HIDE_SNACKBAR';
 /* =========Common End======= */
 
 /*===================== Noification =====================*/
