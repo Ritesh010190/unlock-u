@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Button, TextField } from '@material-ui/core';
+import { Box, Button, TextField, Typography } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import { getLocalStorageItem } from '../../services/StorageService';
@@ -28,7 +28,7 @@ export default function DatePicker(props) {
 	};
 	const ToolbarComponent = (_props) => {
 		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
-			<Box display='flex'>
+			<Box className='calender-toolbar' display='flex'>
 				{durationCycleDetail.map((item, index) => (
 					<Button
 						key={`objective-date-${index}`}

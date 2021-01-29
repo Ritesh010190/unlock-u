@@ -33,27 +33,26 @@ export const KeyResultCreation: React.FC<any> = (props) => {
 					InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 				/>
 				<Box className='kr-field-right' display='flex' justifyContent='space-between'>
-					{/* <Box className='due-date'> */}
-					{/* <Typography>Jan 15</Typography> */}
-					<Box className='calender-date'>
-						<DatePicker
-							value={krDate}
-							handleDateChange={handleKRDateChange}
-							name={''}
-							showLabel={false}
-							minDate={new Date()}
-							maxDate={currentCycleEndDate}
-							error={''}
-							helperText={''}
-							format='MMM d'
-							disableToolbar={false}
-							open={openCalender}
-							handleKeyboardButtonClick={handleKeyboardButtonClick}
-							durationCycleDetail={durationCycleDetail}
-							handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-						/>
+					<Box className='due-date'>
+						<Box className='calender-date'>
+							<DatePicker
+								value={krDate}
+								handleDateChange={handleKRDateChange}
+								name={''}
+								showLabel={false}
+								minDate={new Date()}
+								maxDate={currentCycleEndDate}
+								error={''}
+								helperText={''}
+								format='MMM d'
+								disableToolbar={false}
+								open={openCalender}
+								handleKeyboardButtonClick={handleKeyboardButtonClick}
+								durationCycleDetail={durationCycleDetail}
+								handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+							/>
+						</Box>
 					</Box>
-					{/* </Box> */}
 					<Button className='delete-btn'>
 						<DeleteIcon />
 					</Button>

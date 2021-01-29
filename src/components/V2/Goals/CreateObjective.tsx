@@ -89,7 +89,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 				<KeyResultCreation currentCycleEndDate={currentCycleEndDate} durationCycleDetail={durationCycleDetail} />
 				<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
 					<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
-					<Button className='button-blue-filled'>{t('saveAndExitBtn')}</Button>
+					<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
 				</Box>
 			</Box>
 		</Collapse>
