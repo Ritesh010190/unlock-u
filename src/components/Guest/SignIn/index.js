@@ -13,8 +13,7 @@ import '../../../styles/login.scss';
 import { ProfileIcon } from '../../../config/svg/CommonSvg';
 
 import { HOME, ORGANIZATIONS } from '../../../config/app-url';
-import { IS_CLIENT } from '../../../config/constant';
-import ClientLogo from '../../../images/client-logo.png';
+import { ClientLogo } from '../../Common/ClientLogo';
 
 export default function Login(props) {
 	const { t } = useTranslation();
@@ -157,7 +156,7 @@ export default function Login(props) {
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
-						{IS_CLIENT && <img src={ClientLogo} className='client-logo' alt='' />}
+						<ClientLogo className='client-logo' />
 						<img src={LoginImage} className='img1' alt='' />
 					</div>
 				</div>
