@@ -1,4 +1,4 @@
-import { signInAPI } from '../services/SigninService';
+import { signInAPI, logoutAPI } from '../services/SigninService';
 import * as actionTypes from './actionTypes';
 
 const signInPending = () => ({
@@ -20,7 +20,13 @@ const logoutSuccess = () => ({
 
 export const logoutAction = () => {
 	return (dispatch) => {
-		dispatch(logoutSuccess());
+		return logoutAPI()
+			.then(() => {
+				dispatch(logoutSuccess());
+			})
+			.catch(() => {
+				dispatch(logoutSuccess());
+			});
 	};
 };
 

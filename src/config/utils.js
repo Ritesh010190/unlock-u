@@ -395,3 +395,22 @@ export const getAPIErrorResponseMessages = (response, defaultMessage) => {
 	}
 	return messages;
 };
+
+export const checkSessionExpiration = () => {
+	try {
+		const userDetail = getUserDetails();
+		if (userDetail && userDetail.expireTime) {
+			const date = new Date(userDetail.expireTime * 1000);
+			const expirationDate = moment(date);
+			const currentDate = moment(new Date());
+			const hours = expirationDate.diff(currentDate, 'hours');
+			const minutes = expirationDate.diff(currentDate, 'minutes');
+			const seconds = expirationDate.diff(currentDate, 'seconds');
+			if (hours <= 0 && minutes <= 0 && seconds <= 0) {
+				return true;
+			} else {
+				return false;
+			}
+		}
+	} catch (e) {}
+};
