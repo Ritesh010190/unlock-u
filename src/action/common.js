@@ -105,3 +105,7 @@ export const getUserById = (data) => {
 		return getUsersByIdAPI(data);
 	};
 };
+
+export const showHideSnackbar = (data) => {
+	return { type: actionTypes.SHOW_HIDE_SNACKBAR, payload: data };
+};
