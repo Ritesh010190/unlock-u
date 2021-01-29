@@ -117,7 +117,7 @@ export default function ChangePassword(props) {
 				enqueueSnackbar(t('successfullyUpdatedPassword'), { variant: 'success', autoHideDuration: 5000 });
 				props.setProfileOpen(false);
 				/*=== Logout User =====*/
-				props.logoutAction();
+				await props.logoutAction();
 				clearLocalStorage();
 				window.location.reload();
 			} else {

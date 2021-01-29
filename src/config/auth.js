@@ -2,6 +2,7 @@ import axios from 'axios';
 import { clearLocalStorage, getLocalStorageItem } from '../services/StorageService';
 import store from '../store/configureStore';
 import { fetchNotification, fetchNotificationForAdmin } from '../action/notification';
+import { checkSessionExpiration } from './utils';
 
 axios.interceptors.request.use((req) => {
 	const loginRequired = getLocalStorageItem('signInStatus');
@@ -22,6 +23,7 @@ axios.interceptors.request.use((req) => {
 	}
 	return req;
 });
+
 axios.interceptors.response.use(null, (error) => {
 	showErrorDialog(error.response);
 	return Promise.reject(error);
@@ -35,6 +37,10 @@ const showErrorDialog = (error) => {
 	} else if (error && error.status === 403 && loginRequired) {
 		window.location = '/forbidden';
 	}
+	//  else if (checkSessionExpiration() && loginRequired) {
+	// 		clearLocalStorage();
+	// 		window.location.reload();
+	// 	}
 };
 
 export const request = async (path, data, method) => {

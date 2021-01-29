@@ -9,8 +9,7 @@ import { getQuarterStartEnd } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
-import { IS_CLIENT } from '../../../config/constant';
-import ClientLogo from '../../../images/client-logo.png';
+import { ClientLogo } from '../../Common/ClientLogo';
 
 export default function ForgotPassword(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -71,7 +70,7 @@ export default function ForgotPassword(props) {
 				<div className='login-screen'>
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
-							{IS_CLIENT && <img src={ClientLogo} className='client-logo' alt='' />}
+							<ClientLogo className='client-logo' />
 							<img src={RecoverImg} className='img1' alt='' />
 						</div>
 					</div>

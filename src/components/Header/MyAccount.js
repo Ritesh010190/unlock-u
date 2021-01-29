@@ -47,8 +47,8 @@ export default function MyAccount(props) {
 		setShowPersonalFeedback('view');
 	};
 
-	const logoutUser = () => {
-		props.logoutAction();
+	const logoutUser = async () => {
+		await props.logoutAction();
 		clearLocalStorage();
 		if (userDetail.ssoLogin) {
 			window.location = LOGIN_INITIATOR_URL;
