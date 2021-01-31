@@ -24,7 +24,7 @@ import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
-import { HOME } from '../../config/app-url';
+import { HOME, USER_VIEW } from '../../config/app-url';
 import { useHistory } from 'react-router-dom';
 import PersonalFeedbackMenu from '../PersonalFeedback';
 
@@ -210,7 +210,28 @@ export default function Notification(props) {
 				const itemArray = item.url.split('/');
 				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				const id = itemArray[2] ? parseInt(itemArray[2]) : 0;
-				if (id && id !== 0 && type && type !== 0) {
+				if (type && type === 3) {
+					const employeeId = Boolean(itemArray[4]) ? parseInt(itemArray[4]) : 0;
+					if (employeeId === userDetail.employeeId) {
+						//if request one to one Done on other's OKR
+						setLocalStorageItem('highlightGoal', id);
+						history.push(HOME);
+					} else {
+						const goalType = Boolean(itemArray[3]) ? itemArray[3] : 0;
+						//if request one to one Done on self OKR
+						const data = 'empId=' + employeeId;
+						const goalId = id;
+						const resp = await props.getUserById(data);
+						if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
+							if (resp.data.entity) {
+								setLocalStorageItem('currentUser', JSON.stringify(resp.data.entity));
+							}
+							setLocalStorageItem('goalType', goalType);
+							setLocalStorageItem('highlightGoal', goalId);
+							history.push(USER_VIEW);
+						}
+					}
+				} else if (id && id !== 0 && type && type !== 0) {
 					setNotificationBy(item.notificationsBy);
 					setFeedbackType(type);
 					const feedbackDetail = await props.redirectToFeedback(`feedbckRequestId=${id}`);
