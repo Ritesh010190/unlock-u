@@ -1608,6 +1608,39 @@ body {
 
 /*V2 CSS*/
 body {
+	.button-blue-filled {
+		@include border-radius(30px);
+		color: $backgroundColor1;
+		background: $color1;
+		padding: 0.375em 1.09375em;
+		@include transition;
+		&:hover {
+			background: $color1;
+			color: $backgroundColor1;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+		}
+		&.Mui-disabled {
+			background-color: $color5;
+			color: $color2;
+		}
+	}
+	.button-blue-border {
+		margin-left: 1em;
+		@include border-radius(30px);
+		color: $color1;
+		background: $backgroundColor1;
+		padding: 0.25em 1.09375em;
+		@include transition;
+		border: 1px solid $color1;
+		&:hover {
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
+		}
+		&.Mui-disabled {
+			background-color: $color5;
+			color: $color2;
+			border: 1px solid $color2;
+		}
+	}
 	.button-blue-text {
 		min-width: auto;
 		height: 35px;
