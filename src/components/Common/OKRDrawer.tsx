@@ -42,7 +42,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				{/* Need to render children */}
 				{children}
 			</Box>
-			<Box className='okr-drawer-actions' display='flex' justifyContent='flex-end'>
+			<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
 				{/* Two button will be default */}
 				<OKRButton className='button-blue-filled' text={'Save'} handleClick={handleSaveClick} />
 				<OKRButton className='button-blue-text' text={'Cancel'} handleClick={handleCancelClick} />

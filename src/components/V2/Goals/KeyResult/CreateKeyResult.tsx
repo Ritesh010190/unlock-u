@@ -102,7 +102,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			</Box>
 			{Boolean(krName) && krName.length >= defaultTypeChar ? (
 				<Box className='kr-field-actions'>
-					<Button className='settings-btn'>
+					<Button className='settings-btn' onClick={handleDrawerOpen}>
 						<SettingsIcon />
 					</Button>
 					<Button className='add-notes-btn'>
