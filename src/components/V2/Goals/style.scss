@@ -334,8 +334,9 @@
 			}
 			.obj-assign-to {
 				.MuiButton-root {
-					margin-right: 1em;
-					border: 1.4px solid $color2Light1;
+					justify-content: flex-start;
+					margin-right: 0.625em;
+					border: 1px solid $color2Light1;
 					border-radius: 6px;
 					min-width: 12em;
 					padding: 0.5em 1em;
@@ -343,6 +344,7 @@
 						margin-right: 0.5em;
 					}
 					&:hover {
+						background: $backgroundColor1;
 						box-shadow: 6px 9px 26px $color2Light3;
 					}
 					&.Mui-disabled {
@@ -350,42 +352,6 @@
 						border: 1px solid $color5;
 					}
 				}
-			}
-		}
-	}
-	.okr-drawer-actions {
-		padding: 0.75em 5em 0;
-		.button-blue-filled {
-			min-width: 6em;
-			@include border-radius(30px);
-			color: $backgroundColor9;
-			background: $color1;
-			padding: 0.375em 1.09375em;
-			@include transition;
-			&:hover {
-				background: $color1;
-				color: $backgroundColor1;
-				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
-			}
-			&.Mui-disabled {
-				background-color: $color5;
-				color: $color2;
-			}
-		}
-		.button-blue-text {
-			min-width: auto;
-			height: 35px;
-			line-height: 35px;
-			color: $color1;
-			padding: 0;
-			margin-left: 2em;
-			@include transition;
-			&:hover {
-				background: none;
-				text-decoration: underline;
-			}
-			.MuiTouchRipple-root {
-				display: none;
 			}
 		}
 	}

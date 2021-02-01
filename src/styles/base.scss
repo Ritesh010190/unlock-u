@@ -1605,3 +1605,40 @@ body {
 		}
 	}
 }
+
+/*V2 CSS*/
+body {
+	.button-blue-text {
+		min-width: auto;
+		height: 35px;
+		line-height: 35px;
+		color: $color1;
+		padding: 0;
+		margin-left: 2em;
+		@include transition;
+		&:hover {
+			background: none;
+			text-decoration: underline;
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
+}
+.okr-drawer-area {
+	background-color: $backgroundColor1;
+	.drawer-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 5em;
+		min-height: 63px;
+		border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+		.MuiTypography-h3 {
+			color: $color1;
+		}
+	}
+	.drawer-footer-actions {
+		padding: 0.75em 5em 0;
+	}
+}

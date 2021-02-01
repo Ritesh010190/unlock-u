@@ -118,7 +118,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			</Box>
-			<Box className='okr-drawer-actions' display='flex' justifyContent='flex-end'>
+			<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
 				<Button className='button-blue-filled'>Save</Button>
 				<Button className='button-blue-text'>Cancel</Button>
 			</Box>
