@@ -437,14 +437,13 @@ const getMonths = (start, end) =>
 export const getEndDateForEveryMonthForQuarter = (cycleStartDate, currentCycleEndDate, year, cycleDuration) => {
 	const startDate = new Date(cycleStartDate);
 	const endDate = new Date(currentCycleEndDate);
-	const duration = moment(endDate).diff(moment(startDate), 'months') || getNumericValueForCycleDuration(cycleDuration);
-	console.log(duration);
+	// const duration = moment(endDate).diff(moment(startDate), 'months') || getNumericValueForCycleDuration(cycleDuration);
 	let endOfMonthArr = [];
 	const months = getMonths(moment(startDate, 'YYYY-MM-DD'), moment(endDate, 'YYYY-MM-DD'));
 	for (let i = 0; i < months.length; i++) {
 		const monthStartDate = new Date(months[i]);
 		const endOfMonth = moment(monthStartDate).clone().endOf('month').format('YYYY-MM-DD');
-		const datesDifferenceInDays = moment(endOfMonth).diff(moment(startDate), 'days');
+		const datesDifferenceInDays = moment(endOfMonth).diff(moment(new Date()), 'days');
 		endOfMonthArr.push({
 			title: `End of ${moment(monthStartDate).format('MMM')}`,
 			endOfMonthDate: endOfMonth,
