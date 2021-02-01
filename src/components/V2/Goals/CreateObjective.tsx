@@ -18,7 +18,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [cycleData, setCycleData] = useState<String>('');
 	const [objectiveName, setObjectiveName] = useState<String>('');
-	const [krList, setKRList] = useState<any>([0]);
+	const [krList, setKRList] = useState<Number[]>([0]);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [keyResultDetails, setKeyResultDetails] = useState<any>([]);
 
@@ -69,7 +69,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 	};
 	const deleteAddedKR = (event: any, item: any) => {
 		let newKRList = krList;
-		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList;
+		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList[0];
 		deletedItem >= 0 && setKRList([...newKRList]);
 	};
 
@@ -132,7 +132,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 						)}
 					</Box>
 					{Boolean(krList) && krList.length ? (
-						krList.map((item: any) => (
+						krList.map((item: Number) => (
 							<CreateKeyResult
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
