@@ -7,7 +7,7 @@ import { AddNotesIcon, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 
 export const CreateKeyResult: React.FC<any> = (props) => {
-	const { currentCycleEndDate, durationCycleDetail, addNewKR, item } = props;
+	const { currentCycleEndDate, durationCycleDetail, addNewKR, item, deleteAddedKR, defaultTypeChar } = props;
 	const { t } = useTranslation();
 
 	const [krDate, setKRDate] = useState<Date | null>(new Date());
@@ -16,7 +16,7 @@ export const CreateKeyResult: React.FC<any> = (props) => {
 	const [krName, setKRName] = useState<String>('');
 
 	useEffect(() => {
-		Boolean(krName) && krName.length >= 3 && addNewKR(item);
+		Boolean(krName) && krName.length >= defaultTypeChar && addNewKR(item);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [krName, item]);
 
@@ -46,7 +46,7 @@ export const CreateKeyResult: React.FC<any> = (props) => {
 					placeholder={t('TypeKeyResultName')}
 					InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
 				/>
-				{Boolean(krName) && krName.length >= 3 ? (
+				{Boolean(krName) && krName.length >= defaultTypeChar ? (
 					<Box className='kr-field-right' display='flex' justifyContent='space-between'>
 						<Box className='due-date'>
 							<Box className='calender-date'>
@@ -68,7 +68,7 @@ export const CreateKeyResult: React.FC<any> = (props) => {
 								/>
 							</Box>
 						</Box>
-						<Button className='delete-btn'>
+						<Button className='delete-btn' onClick={(event) => deleteAddedKR(event, item)}>
 							<DeleteIcon />
 						</Button>
 					</Box>
@@ -76,7 +76,7 @@ export const CreateKeyResult: React.FC<any> = (props) => {
 					<></>
 				)}
 			</Box>
-			{Boolean(krName) && krName.length >= 3 ? (
+			{Boolean(krName) && krName.length >= defaultTypeChar ? (
 				<Box className='kr-field-actions'>
 					<Button className='settings-btn'>
 						<SettingsIcon />

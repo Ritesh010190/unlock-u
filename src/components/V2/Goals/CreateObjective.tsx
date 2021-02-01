@@ -11,6 +11,7 @@ import { GoalAttributes } from './GoalAttributes';
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
 	const { t } = useTranslation();
+	const defaultTypeChar = 3;
 
 	const [date, setDate] = useState<Date | null>(new Date());
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -57,6 +58,12 @@ export const CreateOkr: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: any) => {
 		setOpenDrawer(true);
 	};
+	const deleteAddedKR = (event: any, item: any) => {
+		let newKRList = krList;
+		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList;
+		deletedItem >= 0 && setKRList([...newKRList]);
+	};
+
 	return (
 		<Fragment>
 			<Collapse in={showAddGoal}>
@@ -74,7 +81,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 								placeholder={t('TypeObjectiveName')}
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 							/>
-							{Boolean(objectiveName) && objectiveName.length >= 3 ? (
+							{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
 								<Box className='obj-field-right'>
 									<Box className='due-date'>
 										<Box className='calender-date'>
@@ -95,7 +102,6 @@ export const CreateOkr: React.FC<any> = (props) => {
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 											/>
 										</Box>
-										<Typography variant='body2'>{cycleData}</Typography>
 									</Box>
 								</Box>
 							) : (
@@ -122,14 +128,16 @@ export const CreateOkr: React.FC<any> = (props) => {
 								durationCycleDetail={durationCycleDetail}
 								addNewKR={addNewKR}
 								item={item}
+								deleteAddedKR={deleteAddedKR}
+								defaultTypeChar={defaultTypeChar}
 							/>
 						))
 					) : (
 						<></>
 					)}
 					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-						<Button className='button-blue-filled'>{t('saveAndExitBtn')}</Button>
-						<Button className='button-blue-border'>{t('AddAnotherGoal')}</Button>
+						<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
+						<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
 					</Box>
 				</Box>
 			</Collapse>
