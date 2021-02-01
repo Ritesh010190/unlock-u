@@ -106,18 +106,13 @@ export const GoalAttributes: React.FC<any> = (props) => {
 								</MuiPickersUtilsProvider>
 							</Box>
 							<Box className='obj-assign-to'>
-								<FormControl component='fieldset'>
-									<FormLabel component='legend'>Who would you want to assign to?</FormLabel>
-									<RadioGroup row aria-label='Assign to' name='assign-to' value={value}>
-										<FormControlLabel className='assign-team' value='female' control={<TeamIcon />} label='Team' />
-										<FormControlLabel
-											className='assign-individual'
-											value='male'
-											control={<IndividualIcon />}
-											label='Individual'
-										/>
-									</RadioGroup>
-								</FormControl>
+								<FormLabel component='legend'>Who would you want to assign to?</FormLabel>
+								<Button className='assign-team'>
+									<TeamIcon /> Team
+								</Button>
+								<Button className='assign-individual'>
+									<IndividualIcon /> Individual
+								</Button>
 							</Box>
 						</form>
 					</Box>
