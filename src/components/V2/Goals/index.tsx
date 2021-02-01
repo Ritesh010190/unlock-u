@@ -5,7 +5,7 @@ import { PageHeader } from '../PageHeader';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { CreateOkr } from './CreateObjective';
+import { CreateObjective } from './CreateObjective';
 import { getEndDateForEveryMonthForQuarter } from '../../../config/utils';
 
 export const Goals: React.FC<any> = (props) => {
@@ -43,7 +43,7 @@ export const Goals: React.FC<any> = (props) => {
 				<Box className='my-goals-title'>
 					<Typography variant='h4'>{t('myGoals')}</Typography>
 				</Box>
-				<CreateOkr
+				<CreateObjective
 					{...props}
 					showAddGoalForm={showAddGoalForm}
 					showAddGoal={showAddGoal}
@@ -51,6 +51,7 @@ export const Goals: React.FC<any> = (props) => {
 					currentCycleEndDate={currentCycleEndDate}
 					cycleDetail={cycleDetail}
 					year={year}
+					t={t}
 				/>
 			</Box>
 		</Box>

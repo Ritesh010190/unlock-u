@@ -2,16 +2,14 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { useTranslation } from 'react-i18next';
 import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { GoalAttributes } from './GoalAttributes';
 import { OKRButton } from '../../Common/OKRButton';
 
-export const CreateOkr: React.FC<any> = (props) => {
-	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
-	const { t } = useTranslation();
+export const CreateObjective: React.FC<any> = (props) => {
+	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year, t } = props;
 	const defaultTypeChar = 3;
 
 	const [date, setDate] = useState<Date | null>(new Date());
@@ -140,6 +138,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 								item={item}
 								deleteAddedKR={deleteAddedKR}
 								defaultTypeChar={defaultTypeChar}
+								t={t}
 							/>
 						))
 					) : (

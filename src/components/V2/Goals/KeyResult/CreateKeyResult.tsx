@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Button, TextField } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
 import { AddNotesIcon, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
@@ -18,11 +17,11 @@ interface CreateKeyResultProps {
 	item: Number;
 	deleteAddedKR: (event: any, item: Number) => void;
 	defaultTypeChar: Number;
+	t: (name: String) => string;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
-	const { currentCycleEndDate, durationCycleDetail, addNewKR, item, deleteAddedKR, defaultTypeChar } = props;
-	const { t } = useTranslation();
+	const { currentCycleEndDate, durationCycleDetail, addNewKR, item, deleteAddedKR, defaultTypeChar, t } = props;
 
 	const [krDate, setKRDate] = useState<Date | null>(new Date());
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
