@@ -7,7 +7,7 @@ import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { GoalAttributes } from './GoalAttributes';
-import { OKRButton } from '../../Common/Button';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
