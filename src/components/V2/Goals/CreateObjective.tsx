@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
+import { GoalAttributes } from './GoalAttributes';
 
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
@@ -53,81 +54,86 @@ export const CreateOkr: React.FC<any> = (props) => {
 	const handleDrawerOpen = (event: any) => {
 		setOpenDrawer(true);
 	};
-
+	const handleDrawerClose = (event: any) => {
+		setOpenDrawer(true);
+	};
 	return (
-		<Collapse in={showAddGoal}>
-			<Box className='create-okr-card'>
-				<Button className='cancel-btn' onClick={() => showAddGoalForm(false)}>
-					<CancelIcon />
-				</Button>
-				<Box className='create-obj'>
-					<Box className='obj-field' display='flex' justifyContent='space-between'>
-						<TextField
-							className='add-objective'
-							onChange={handleObjectiveNameChange}
-							multiline
-							rows={2}
-							placeholder={t('TypeObjectiveName')}
-							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
-						/>
-						{Boolean(objectiveName) && objectiveName.length >= 3 ? (
-							<Box className='obj-field-right'>
-								<Box className='due-date'>
-									<Box className='calender-date'>
-										<DatePicker
-											value={date}
-											handleDateChange={handleDateChange}
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={currentCycleEndDate}
-											error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
-										/>
+		<Fragment>
+			<Collapse in={showAddGoal}>
+				<Box className='create-okr-card'>
+					<Button className='cancel-btn' onClick={() => showAddGoalForm(false)}>
+						<CancelIcon />
+					</Button>
+					<Box className='create-obj'>
+						<Box className='obj-field' display='flex' justifyContent='space-between'>
+							<TextField
+								className='add-objective'
+								onChange={handleObjectiveNameChange}
+								multiline
+								rows={2}
+								placeholder={t('TypeObjectiveName')}
+								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
+							/>
+							{Boolean(objectiveName) && objectiveName.length >= 3 ? (
+								<Box className='obj-field-right'>
+									<Box className='due-date'>
+										<Box className='calender-date'>
+											<DatePicker
+												value={date}
+												handleDateChange={handleDateChange}
+												name={''}
+												showLabel={false}
+												minDate={new Date()}
+												maxDate={currentCycleEndDate}
+												error={''}
+												helperText={''}
+												format='MMM d'
+												open={openCalender}
+												handleKeyboardButtonClick={handleKeyboardButtonClick}
+												disableToolbar={false}
+												durationCycleDetail={durationCycleDetail}
+												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+											/>
+										</Box>
+										<Typography variant='body2'>{cycleData}</Typography>
 									</Box>
-									<Typography variant='body2'>{cycleData}</Typography>
 								</Box>
+							) : (
+								<></>
+							)}
+						</Box>
+						{Boolean(objectiveName) && objectiveName.length >= 3 ? (
+							<Box className='obj-field-actions'>
+								<Button className='settings-btn' onClick={handleDrawerOpen}>
+									<SettingsIcon />
+								</Button>
+								<Button className='add-notes-btn'>
+									<AddNotesIcon />
+								</Button>
 							</Box>
 						) : (
 							<></>
 						)}
 					</Box>
-					{Boolean(objectiveName) && objectiveName.length >= 3 ? (
-						<Box className='obj-field-actions'>
-							<Button className='settings-btn' onClick={handleDrawerOpen}>
-								<SettingsIcon />
-							</Button>
-							<Button className='add-notes-btn'>
-								<AddNotesIcon />
-							</Button>
-						</Box>
+					{Boolean(krList) && krList.length ? (
+						krList.map((item: any) => (
+							<CreateKeyResult
+								currentCycleEndDate={currentCycleEndDate}
+								durationCycleDetail={durationCycleDetail}
+								addNewKR={addNewKR}
+								item={item}
+							/>
+						))
 					) : (
 						<></>
 					)}
+					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
+						<Button className='button-blue-filled'>{t('saveAndExitBtn')}</Button>
+						<Button className='button-blue-border'>{t('AddAnotherGoal')}</Button>
+					</Box>
 				</Box>
-				{Boolean(krList) && krList.length ? (
-					krList.map((item: any) => (
-						<CreateKeyResult
-							currentCycleEndDate={currentCycleEndDate}
-							durationCycleDetail={durationCycleDetail}
-							addNewKR={addNewKR}
-							item={item}
-						/>
-					))
-				) : (
-					<></>
-				)}
-				<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-					<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
-					<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
-				</Box>
-			</Box>
-		</Collapse>
+			</Collapse>
+			{openDrawer && <GoalAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
+		</Fragment>
 	);
 };
