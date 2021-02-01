@@ -1,19 +1,5 @@
 import React from 'react';
-import {
-	Box,
-	Button,
-	ButtonGroup,
-	Checkbox,
-	Drawer,
-	FormControl,
-	FormControlLabel,
-	FormLabel,
-	InputLabel,
-	RadioGroup,
-	Switch,
-	TextField,
-	Typography,
-} from '@material-ui/core';
+import { Box, Button, Drawer, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { RightArrowIcon } from '../../../config/svg/ArrowSvg';
 import './style.scss';

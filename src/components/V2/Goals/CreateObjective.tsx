@@ -7,6 +7,7 @@ import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { GoalAttributes } from './GoalAttributes';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
@@ -19,6 +20,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 	const [objectiveName, setObjectiveName] = useState<String>('');
 	const [krList, setKRList] = useState<any>([0]);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [keyResultDetails, setKeyResultDetails] = useState<any>([]);
 
 	useEffect(() => {
 		if (cycleDetail) {
@@ -48,15 +50,22 @@ export const CreateOkr: React.FC<any> = (props) => {
 		const { value } = event.target;
 		setObjectiveName(value);
 	};
-	const addNewKR = (item: any) => {
-		const newList: any = new Set([...krList, item + 1]);
+	const addNewKR = (krIndex: any, formData: any) => {
+		const newList: any = new Set([...krList, krIndex + 1]);
 		setKRList([...newList]);
+		const dataIndex = keyResultDetails.findIndex((item: any) => item.index === krIndex);
+		dataIndex >= 0 && keyResultDetails.splice(dataIndex, 1);
+		// const updatedDataDetail =
+		// 	Boolean(keyResultDetails) && keyResultDetails.length
+		// 		? keyResultDetails.map((item: any) => item.index !== krIndex)
+		// 		: [];
+		setKeyResultDetails([...keyResultDetails, formData]);
 	};
 	const handleDrawerOpen = (event: any) => {
 		setOpenDrawer(true);
 	};
 	const handleDrawerClose = (event: any) => {
-		setOpenDrawer(true);
+		setOpenDrawer(false);
 	};
 	const deleteAddedKR = (event: any, item: any) => {
 		let newKRList = krList;
@@ -102,13 +111,14 @@ export const CreateOkr: React.FC<any> = (props) => {
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 											/>
 										</Box>
+										<Typography variant='body2'>{cycleData}</Typography>
 									</Box>
 								</Box>
 							) : (
 								<></>
 							)}
 						</Box>
-						{Boolean(objectiveName) && objectiveName.length >= 3 ? (
+						{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
 							<Box className='obj-field-actions'>
 								<Button className='settings-btn' onClick={handleDrawerOpen}>
 									<SettingsIcon />
@@ -135,10 +145,14 @@ export const CreateOkr: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-						<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
-						<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
-					</Box>
+					{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
+						<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
+							<OKRButton className='button-blue-filled' text={t('AddAnotherGoal')} handleClick={(event: any) => {}} />
+							<OKRButton className='button-blue-border' text={t('saveAndExitBtn')} handleClick={(event: any) => {}} />
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Collapse>
 			{openDrawer && <GoalAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
