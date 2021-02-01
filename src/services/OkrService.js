@@ -53,4 +53,4 @@ export const fetchProgressReportAPI = (data) => getRequest(`${PROGRESS_REPORT}?$
 export const updateSequenceAPI = (data) => putRequest(`${UPDATE_OKR_SEQUENCE}`, data);
 
 /** okr master data API */
-export const getOkrMasterDataApi = (data) => getRequest(`${OKR_MASTER_DATA}?${data}`, data);
+export const getOkrMasterDataApi = (data) => getRequest(`${OKR_MASTER_DATA}`, data);

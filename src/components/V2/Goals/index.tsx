@@ -13,13 +13,19 @@ export const Goals: React.FC<any> = (props) => {
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
-	const cycleDetail = getLocalStorageItem('cycleDetail') ? JSON.parse(getLocalStorageItem('cycleDetail') || '') : null;
-	const year = getLocalStorageItem('year') || null;
+	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 	// const userDetail = getLocalStorageItem('userDetail') ? JSON.parse(getLocalStorageItem('userDetail') || '') : null;
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
+
+	/** effect hooks */
+	useEffect(() => {
+		/** get master data for OKR */
+		props.getOkrMasterData();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	useEffect(() => {
 		const durationForQuarter = getEndDateForEveryMonthForQuarter(
@@ -49,7 +55,6 @@ export const Goals: React.FC<any> = (props) => {
 					showAddGoal={showAddGoal}
 					durationCycleDetail={durationCycleDetail}
 					currentCycleEndDate={currentCycleEndDate}
-					cycleDetail={cycleDetail}
 					year={year}
 					t={t}
 				/>

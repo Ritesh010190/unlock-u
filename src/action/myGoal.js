@@ -367,10 +367,10 @@ const getOkrMasterFailed = (error) => ({
 	error,
 });
 
-export const getOkrMasterData = (data) => {
+export const getOkrMasterData = () => {
 	return (dispatch) => {
 		dispatch(getOkrMasterPending());
-		return getOkrMasterDataApi(data)
+		return getOkrMasterDataApi()
 			.then((response) => {
 				if (response.status === 200) {
 					dispatch(getOkrMasterCompleted(response.data));

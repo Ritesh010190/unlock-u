@@ -7,70 +7,129 @@ import { DurationCycleDetailProps } from './dataTypes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { GoalAttributes } from './GoalAttributes';
 import { OKRButton } from '../../Common/OKRButton';
+import { getCurrentQuarterAndYear } from '../../../config/utils';
+
+interface CurrentQuarterAndYearProps {
+	year?: String | Number | null;
+	quarterSymbol?: String | any;
+}
 
 export const CreateObjective: React.FC<any> = (props) => {
-	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year, t } = props;
+	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, t } = props;
 	const defaultTypeChar = 3;
+	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
 
+	/** state hooks start */
 	const [date, setDate] = useState<Date | null>(new Date());
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	const [cycleData, setCycleData] = useState<String>('');
-	const [objectiveName, setObjectiveName] = useState<String>('');
 	const [krList, setKRList] = useState<Number[]>([0]);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [keyResultDetails, setKeyResultDetails] = useState<any>([]);
+	const [objectiveDetail, setObjectiveDetail] = useState<any>({
+		goalObjectiveId: 0,
+		employeeId: 0,
+		year,
+		isPrivate: true,
+		objectiveName: '',
+		objectiveDescription: '',
+		objectiveCycleId: 0,
+		startDate: null,
+		endDate: null,
+		progress: 0,
+		source: 0,
+		sequence: 0,
+		goalStatusId: 0,
+		goalTypeId: 0,
+		myGoalsDetails: [],
+	});
 
-	useEffect(() => {
-		if (cycleDetail) {
-			const cycleDetails = Boolean(cycleDetail) && cycleDetail.cycleDetails ? cycleDetail.cycleDetails : [];
-			const activeCycle = cycleDetails.find((item: any) => item.isCurrentYear);
-			const activeQuarter =
-				Boolean(activeCycle) &&
-				activeCycle.quarterDetails &&
-				activeCycle.quarterDetails.length &&
-				activeCycle.quarterDetails.find((item: any) => item.isCurrentQuarter);
+	/** effect hooks */
 
-			activeQuarter && setCycleData(`Cycle ${activeQuarter.symbol}, ${year}`);
-		}
-	}, [cycleDetail, year]);
+	/** component logical functions */
 
+	/**
+	 *
+	 * @param date
+	 * @param _name
+	 */
 	const handleDateChange = (date: any, _name: any) => {
 		setDate(date);
 	};
+
+	/**
+	 *
+	 * @param details
+	 */
 	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setDate(new Date(details.endOfMonthDate));
 		setOpenCalender(false);
 	};
+
+	/**
+	 *
+	 * @param _event
+	 */
 	const handleKeyboardButtonClick = (_event: any) => {
 		setOpenCalender(true);
 	};
+
+	/**
+	 *
+	 * @param event
+	 */
 	const handleObjectiveNameChange = (event: any) => {
 		const { value } = event.target;
-		setObjectiveName(value);
+		setObjectiveDetail({ ...objectiveDetail, objectiveName: value });
 	};
+
+	/**
+	 *
+	 * @param krIndex
+	 * @param formData
+	 */
 	const addNewKR = (krIndex: any, formData: any) => {
 		const newList: any = new Set([...krList, krIndex + 1]);
 		setKRList([...newList]);
 		const dataIndex = keyResultDetails.findIndex((item: any) => item.index === krIndex);
 		dataIndex >= 0 && keyResultDetails.splice(dataIndex, 1);
-		// const updatedDataDetail =
-		// 	Boolean(keyResultDetails) && keyResultDetails.length
-		// 		? keyResultDetails.map((item: any) => item.index !== krIndex)
-		// 		: [];
 		setKeyResultDetails([...keyResultDetails, formData]);
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: keyResultDetails });
 	};
+
+	/**
+	 *
+	 * @param event
+	 */
 	const handleDrawerOpen = (event: any) => {
 		setOpenDrawer(true);
 	};
+
+	/**
+	 *
+	 * @param event
+	 */
 	const handleDrawerClose = (event: any) => {
 		setOpenDrawer(false);
 	};
+
+	/**
+	 *
+	 * @param event
+	 * @param item
+	 */
 	const deleteAddedKR = (event: any, item: any) => {
 		let newKRList = krList;
 		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList[0];
 		deletedItem >= 0 && setKRList([...newKRList]);
 	};
 
+	/**
+	 * it is to handle save objective
+	 * @param type <number> will be 1 for save and exit and 2 for save and add another
+	 */
+	const handleSaveObjective = (event: any, type: Number) => {};
+
+	/** render component elements */
 	return (
 		<Fragment>
 			<Collapse in={showAddGoal}>
@@ -109,7 +168,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 											/>
 										</Box>
-										<Typography variant='body2'>{cycleData}</Typography>
+										<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
 									</Box>
 								</Box>
 							) : (
@@ -146,15 +205,23 @@ export const CreateObjective: React.FC<any> = (props) => {
 					)}
 					{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
 						<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-							<OKRButton className='button-blue-filled' text={t('AddAnotherGoal')} handleClick={(event: any) => {}} />
-							<OKRButton className='button-blue-border' text={t('saveAndExitBtn')} handleClick={(event: any) => {}} />
+							<OKRButton
+								className='button-blue-filled'
+								text={t('AddAnotherGoal')}
+								handleClick={(event: any) => handleSaveObjective(event, 1)}
+							/>
+							<OKRButton
+								className='button-blue-border'
+								text={t('saveAndExitBtn')}
+								handleClick={(event: any) => handleSaveObjective(event, 2)}
+							/>
 						</Box>
 					) : (
 						<></>
 					)}
 				</Box>
 			</Collapse>
-			{openDrawer && <GoalAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
+			{openDrawer && <GoalAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} t={t} {...props} />}
 		</Fragment>
 	);
 };
