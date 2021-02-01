@@ -79,6 +79,13 @@ export default function Header(props) {
 			if (url && url !== props.currentRoute) {
 				props.updateRoute(url);
 				window.location.href = url;
+			} else if (
+				getLocalStorageItem('userDetail') &&
+				userDetail &&
+				userDetail.employeeId !== JSON.parse(getLocalStorageItem('userDetail'))?.employeeId
+			) {
+				props.updateRoute(url);
+				window.location.href = url;
 			}
 		};
 	}, [props]);
