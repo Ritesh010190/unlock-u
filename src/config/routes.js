@@ -26,6 +26,7 @@ import {
 	USER_VIEW,
 	PRIVACY_POLICY,
 	TERMS_OF_USE,
+	SECRET_LOGIN,
 } from './app-url';
 import { updateRoute } from '../action/common';
 import store from '../store/configureStore';
@@ -226,6 +227,8 @@ export default function AppRoutes(props) {
 		let redirectUrl = getLocalStorageItem('redirectUrl');
 		if (Boolean(redirectUrl)) {
 			//=== do not check
+		} else if (getLocalStorageItem('userDetail') && (url === '' || url === SECRET_LOGIN || url === '/')) {
+			history.push(HOME);
 		} else {
 			if (getLocalStorageItem('LoginAs') === 'user') {
 				if (USER_ROUTES.findIndex((item) => item === url) === -1) {

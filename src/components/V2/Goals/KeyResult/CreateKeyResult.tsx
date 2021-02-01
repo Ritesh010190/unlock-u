@@ -1,18 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Button, TextField } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
 import { AddNotesIcon, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 
-export const CreateKeyResult: React.FC<any> = (props) => {
-	const { currentCycleEndDate, durationCycleDetail, addNewKR, item, deleteAddedKR, defaultTypeChar } = props;
-	const { t } = useTranslation();
+interface keyResultFormDataProps {
+	index: Number;
+	keyResultName: String;
+	keyResultDueDate: Date | String | null;
+}
+interface CreateKeyResultProps {
+	currentCycleEndDate?: String;
+	durationCycleDetail: DurationCycleDetailProps;
+	addNewKR: (item: Number, keyResultFormData: keyResultFormDataProps) => void;
+	item: Number;
+	deleteAddedKR: (event: any, item: Number) => void;
+	defaultTypeChar: Number;
+	t: (name: String) => string;
+}
+
+export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
+	const { currentCycleEndDate, durationCycleDetail, addNewKR, item, deleteAddedKR, defaultTypeChar, t } = props;
 
 	const [krDate, setKRDate] = useState<Date | null>(new Date());
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	const [krFormData, setKRFormData] = useState<any>({
+	const [krFormData, setKRFormData] = useState<keyResultFormDataProps>({
 		index: item,
 		keyResultName: '',
 		keyResultDueDate: new Date(),
@@ -24,7 +37,7 @@ export const CreateKeyResult: React.FC<any> = (props) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [krName, item]);
 
-	const handleKRDateChange = (date: any, _name: any) => {
+	const handleKRDateChange = (date: Date | null, _name: String) => {
 		setKRDate(date);
 		setKRFormData({ ...krFormData, keyResultDueDate: date });
 		addNewKR(item, { ...krFormData, keyResultDueDate: date });
@@ -35,7 +48,7 @@ export const CreateKeyResult: React.FC<any> = (props) => {
 		setKRFormData({ ...krFormData, keyResultDueDate: new Date(details.endOfMonthDate) });
 		addNewKR(item, { ...krFormData, keyResultDueDate: new Date(details.endOfMonthDate) });
 	};
-	const handleKeyboardButtonClick = (_event: any) => {
+	const handleKeyboardButtonClick = (_event: React.ButtonHTMLAttributes<HTMLBaseElement>) => {
 		setOpenCalender(true);
 	};
 	const handleKRNameChange = (event: any) => {

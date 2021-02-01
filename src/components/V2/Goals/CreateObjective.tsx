@@ -2,22 +2,21 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
-import { useTranslation } from 'react-i18next';
 import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { GoalAttributes } from './GoalAttributes';
+import { OKRButton } from '../../Common/OKRButton';
 
-export const CreateOkr: React.FC<any> = (props) => {
-	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
-	const { t } = useTranslation();
+export const CreateObjective: React.FC<any> = (props) => {
+	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year, t } = props;
 	const defaultTypeChar = 3;
 
 	const [date, setDate] = useState<Date | null>(new Date());
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [cycleData, setCycleData] = useState<String>('');
 	const [objectiveName, setObjectiveName] = useState<String>('');
-	const [krList, setKRList] = useState<any>([0]);
+	const [krList, setKRList] = useState<Number[]>([0]);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [keyResultDetails, setKeyResultDetails] = useState<any>([]);
 
@@ -68,7 +67,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 	};
 	const deleteAddedKR = (event: any, item: any) => {
 		let newKRList = krList;
-		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList;
+		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList[0];
 		deletedItem >= 0 && setKRList([...newKRList]);
 	};
 
@@ -131,7 +130,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 						)}
 					</Box>
 					{Boolean(krList) && krList.length ? (
-						krList.map((item: any) => (
+						krList.map((item: Number) => (
 							<CreateKeyResult
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
@@ -139,6 +138,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 								item={item}
 								deleteAddedKR={deleteAddedKR}
 								defaultTypeChar={defaultTypeChar}
+								t={t}
 							/>
 						))
 					) : (
@@ -146,8 +146,8 @@ export const CreateOkr: React.FC<any> = (props) => {
 					)}
 					{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
 						<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-							<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
-							<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
+							<OKRButton className='button-blue-filled' text={t('AddAnotherGoal')} handleClick={(event: any) => {}} />
+							<OKRButton className='button-blue-border' text={t('saveAndExitBtn')} handleClick={(event: any) => {}} />
 						</Box>
 					) : (
 						<></>
