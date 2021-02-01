@@ -18,6 +18,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [objectiveName, setObjectiveName] = useState<String>('');
 	const [krList, setKRList] = useState<Number[]>([0]);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [isDeleted, setIsDeleted] = useState<Boolean>(false);
 	const [keyResultDetails, setKeyResultDetails] = useState<any>([]);
 
 	useEffect(() => {
@@ -36,39 +37,50 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const handleDateChange = (date: any, _name: any) => {
 		setDate(date);
+		setOpenCalender(false);
 	};
 	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setDate(new Date(details.endOfMonthDate));
 		setOpenCalender(false);
 	};
-	const handleKeyboardButtonClick = (_event: any) => {
-		setOpenCalender(true);
+	const handleKeyboardButtonClick = (open: Boolean) => {
+		setOpenCalender(open);
 	};
 	const handleObjectiveNameChange = (event: any) => {
 		const { value } = event.target;
 		setObjectiveName(value);
 	};
 	const addNewKR = (krIndex: any, formData: any) => {
+		setIsDeleted(false);
 		const newList: any = new Set([...krList, krIndex + 1]);
 		setKRList([...newList]);
 		const dataIndex = keyResultDetails.findIndex((item: any) => item.index === krIndex);
 		dataIndex >= 0 && keyResultDetails.splice(dataIndex, 1);
-		// const updatedDataDetail =
-		// 	Boolean(keyResultDetails) && keyResultDetails.length
-		// 		? keyResultDetails.map((item: any) => item.index !== krIndex)
-		// 		: [];
 		setKeyResultDetails([...keyResultDetails, formData]);
 	};
-	const handleDrawerOpen = (event: any) => {
+	const updateFormDetail = (krIndex: any, formData: any) => {
+		setIsDeleted(false);
+		const dataIndex = keyResultDetails.findIndex((item: any) => item.index === krIndex);
+		dataIndex >= 0 && keyResultDetails.splice(dataIndex, 1);
+		setKeyResultDetails([...keyResultDetails, formData]);
+	};
+	const handleDrawerOpen = (_event: any) => {
 		setOpenDrawer(true);
 	};
-	const handleDrawerClose = (event: any) => {
+	const handleDrawerClose = (_event: any) => {
 		setOpenDrawer(false);
 	};
-	const deleteAddedKR = (event: any, item: any) => {
-		let newKRList = krList;
-		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList[0];
-		deletedItem >= 0 && setKRList([...newKRList]);
+	const deleteAddedKR = (_event: any, krIndex: any) => {
+		setIsDeleted(true);
+		const newKRList = krList;
+		const krListIndex = newKRList.findIndex((item: any) => item === krIndex);
+		krListIndex >= 0 && newKRList.splice(krListIndex, 1);
+		setKRList([...newKRList]);
+
+		const updatedKeyResultDetails = keyResultDetails;
+		const dataIndex = updatedKeyResultDetails.findIndex((item: any) => item.index === krIndex);
+		dataIndex >= 0 && updatedKeyResultDetails.splice(dataIndex, 1);
+		setKeyResultDetails([...updatedKeyResultDetails]);
 	};
 
 	return (
@@ -135,10 +147,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
 								addNewKR={addNewKR}
+								updateFormDetail={updateFormDetail}
 								item={item}
 								deleteAddedKR={deleteAddedKR}
 								defaultTypeChar={defaultTypeChar}
 								t={t}
+								isDeleted={isDeleted}
+								setIsDeleted={setIsDeleted}
+								formData={keyResultDetails.find((krData: any) => krData.index === item)}
 							/>
 						))
 					) : (
