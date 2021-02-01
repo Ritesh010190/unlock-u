@@ -10,6 +10,7 @@ import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
 	const { t } = useTranslation();
+	const defaultTypeChar = 3;
 
 	const [date, setDate] = useState<Date | null>(new Date());
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -49,6 +50,11 @@ export const CreateOkr: React.FC<any> = (props) => {
 		const newList: any = new Set([...krList, item + 1]);
 		setKRList([...newList]);
 	};
+	const deleteAddedKR = (event: any, item: any) => {
+		let newKRList = krList;
+		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList;
+		deletedItem >= 0 && setKRList([...newKRList]);
+	};
 
 	return (
 		<Collapse in={showAddGoal}>
@@ -66,7 +72,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 							placeholder={t('TypeObjectiveName')}
 							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 						/>
-						{Boolean(objectiveName) && objectiveName.length >= 3 ? (
+						{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
 							<Box className='obj-field-right'>
 								<Box className='due-date'>
 									<Box className='calender-date'>
@@ -114,6 +120,8 @@ export const CreateOkr: React.FC<any> = (props) => {
 							durationCycleDetail={durationCycleDetail}
 							addNewKR={addNewKR}
 							item={item}
+							deleteAddedKR={deleteAddedKR}
+							defaultTypeChar={defaultTypeChar}
 						/>
 					))
 				) : (
