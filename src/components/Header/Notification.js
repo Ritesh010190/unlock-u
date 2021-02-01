@@ -211,13 +211,16 @@ export default function Notification(props) {
 				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
 				const id = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				if (type && type === 3) {
+					removeLocalStorageItem('currentUser');
 					const employeeId = Boolean(itemArray[4]) ? parseInt(itemArray[4]) : 0;
+					const goalType = Boolean(itemArray[3]) ? itemArray[3] : 0;
 					if (employeeId === userDetail.employeeId) {
 						//if request one to one Done on other's OKR
+						setLocalStorageItem('goalType', goalType);
 						setLocalStorageItem('highlightGoal', id);
+						handleNotificationClose();
 						history.push(HOME);
 					} else {
-						const goalType = Boolean(itemArray[3]) ? itemArray[3] : 0;
 						//if request one to one Done on self OKR
 						const data = 'empId=' + employeeId;
 						const goalId = id;
@@ -228,6 +231,7 @@ export default function Notification(props) {
 							}
 							setLocalStorageItem('goalType', goalType);
 							setLocalStorageItem('highlightGoal', goalId);
+							handleNotificationClose();
 							history.push(USER_VIEW);
 						}
 					}
