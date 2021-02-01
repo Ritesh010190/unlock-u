@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { Drawer, Button, Box, Typography } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
@@ -11,8 +11,9 @@ interface OKRDrawerProps {
 	open?: boolean;
 	transitionDuration?: TransitionDurationProps;
 	headerTitle?: String;
-	children?: React.ReactChildren;
+	children?: React.ReactNode;
 	moreButton?: React.ReactNode;
+	hideDefaultButton?: Boolean;
 	handleDrawerClose?: (event: any) => void;
 	handleSaveClick?: (event: any) => void;
 	handleCancelClick?: (event: any) => void;
@@ -25,6 +26,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		headerTitle,
 		children,
 		moreButton,
+		hideDefaultButton = false,
 		handleDrawerClose,
 		handleSaveClick,
 		handleCancelClick,
@@ -44,8 +46,14 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			</Box>
 			<Box className='okr-drawer-actions' display='flex' justifyContent='flex-end'>
 				{/* Two button will be default */}
-				<OKRButton className='button-blue-filled' text={'Save'} handleClick={handleSaveClick} />
-				<OKRButton className='button-blue-text' text={'Cancel'} handleClick={handleCancelClick} />
+				{!Boolean(hideDefaultButton) ? (
+					<Fragment>
+						<OKRButton className='button-blue-filled' text={'Save'} handleClick={handleSaveClick} />
+						<OKRButton className='button-blue-text' text={'Cancel'} handleClick={handleCancelClick} />
+					</Fragment>
+				) : (
+					<></>
+				)}
 				{/* Add more button */}
 				{moreButton}
 			</Box>
