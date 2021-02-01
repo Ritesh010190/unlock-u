@@ -56,7 +56,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 		setOpenDrawer(true);
 	};
 	const handleDrawerClose = (event: any) => {
-		setOpenDrawer(true);
+		setOpenDrawer(false);
 	};
 	const deleteAddedKR = (event: any, item: any) => {
 		let newKRList = krList;
@@ -102,13 +102,14 @@ export const CreateOkr: React.FC<any> = (props) => {
 												handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
 											/>
 										</Box>
+										<Typography variant='body2'>{cycleData}</Typography>
 									</Box>
 								</Box>
 							) : (
 								<></>
 							)}
 						</Box>
-						{Boolean(objectiveName) && objectiveName.length >= 3 ? (
+						{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
 							<Box className='obj-field-actions'>
 								<Button className='settings-btn' onClick={handleDrawerOpen}>
 									<SettingsIcon />
@@ -135,10 +136,14 @@ export const CreateOkr: React.FC<any> = (props) => {
 					) : (
 						<></>
 					)}
-					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-						<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
-						<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
-					</Box>
+					{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
+						<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
+							<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
+							<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
+						</Box>
+					) : (
+						<></>
+					)}
 				</Box>
 			</Collapse>
 			{openDrawer && <GoalAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
