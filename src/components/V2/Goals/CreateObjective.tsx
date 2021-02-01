@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
@@ -24,6 +24,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krList, setKRList] = useState<Number[]>([0]);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [isDeleted, setIsDeleted] = useState<Boolean>(false);
 	const [keyResultDetails, setKeyResultDetails] = useState<any>([]);
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		goalObjectiveId: 0,
@@ -54,6 +55,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleDateChange = (date: any, _name: any) => {
 		setDate(date);
+		setOpenCalender(false);
 	};
 
 	/**
@@ -67,10 +69,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	/**
 	 *
-	 * @param _event
+	 * @param open
 	 */
-	const handleKeyboardButtonClick = (_event: any) => {
-		setOpenCalender(true);
+	const handleKeyboardButtonClick = (open: Boolean) => {
+		setOpenCalender(open);
 	};
 
 	/**
@@ -88,6 +90,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param formData
 	 */
 	const addNewKR = (krIndex: any, formData: any) => {
+		setIsDeleted(false);
 		const newList: any = new Set([...krList, krIndex + 1]);
 		setKRList([...newList]);
 		const dataIndex = keyResultDetails.findIndex((item: any) => item.index === krIndex);
@@ -96,31 +99,32 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: keyResultDetails });
 	};
 
-	/**
-	 *
-	 * @param event
-	 */
-	const handleDrawerOpen = (event: any) => {
+	const updateFormDetail = (krIndex: any, formData: any) => {
+		setIsDeleted(false);
+		const dataIndex = keyResultDetails.findIndex((item: any) => item.index === krIndex);
+		dataIndex >= 0 && keyResultDetails.splice(dataIndex, 1);
+		setKeyResultDetails([...keyResultDetails, formData]);
+	};
+
+	const handleDrawerOpen = (_event: any) => {
 		setOpenDrawer(true);
 	};
 
-	/**
-	 *
-	 * @param event
-	 */
-	const handleDrawerClose = (event: any) => {
+	const handleDrawerClose = (_event: any) => {
 		setOpenDrawer(false);
 	};
 
-	/**
-	 *
-	 * @param event
-	 * @param item
-	 */
-	const deleteAddedKR = (event: any, item: any) => {
-		let newKRList = krList;
-		const deletedItem = newKRList.indexOf(item) > -1 ? newKRList.splice(krList.indexOf(item), 1) : newKRList[0];
-		deletedItem >= 0 && setKRList([...newKRList]);
+	const deleteAddedKR = (_event: any, krIndex: any) => {
+		setIsDeleted(true);
+		const newKRList = krList;
+		const krListIndex = newKRList.findIndex((item: any) => item === krIndex);
+		krListIndex >= 0 && newKRList.splice(krListIndex, 1);
+		setKRList([...newKRList]);
+
+		const updatedKeyResultDetails = keyResultDetails;
+		const dataIndex = updatedKeyResultDetails.findIndex((item: any) => item.index === krIndex);
+		dataIndex >= 0 && updatedKeyResultDetails.splice(dataIndex, 1);
+		setKeyResultDetails([...updatedKeyResultDetails]);
 	};
 
 	/**
@@ -147,7 +151,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								placeholder={t('TypeObjectiveName')}
 								InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
 							/>
-							{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
+							{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= defaultTypeChar ? (
 								<Box className='obj-field-right'>
 									<Box className='due-date'>
 										<Box className='calender-date'>
@@ -175,7 +179,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								<></>
 							)}
 						</Box>
-						{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
+						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= defaultTypeChar ? (
 							<Box className='obj-field-actions'>
 								<Button className='settings-btn' onClick={handleDrawerOpen}>
 									<SettingsIcon />
@@ -194,16 +198,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
 								addNewKR={addNewKR}
+								updateFormDetail={updateFormDetail}
 								item={item}
 								deleteAddedKR={deleteAddedKR}
 								defaultTypeChar={defaultTypeChar}
 								t={t}
+								isDeleted={isDeleted}
+								setIsDeleted={setIsDeleted}
+								formData={keyResultDetails.find((krData: any) => krData.index === item)}
 							/>
 						))
 					) : (
 						<></>
 					)}
-					{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
+					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= defaultTypeChar ? (
 						<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
 							<OKRButton
 								className='button-blue-filled'
