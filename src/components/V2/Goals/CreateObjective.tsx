@@ -7,6 +7,7 @@ import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { GoalAttributes } from './GoalAttributes';
+import { OKRButton } from '../../Common/Button';
 
 export const CreateOkr: React.FC<any> = (props) => {
 	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, cycleDetail, year } = props;
@@ -146,8 +147,8 @@ export const CreateOkr: React.FC<any> = (props) => {
 					)}
 					{Boolean(objectiveName) && objectiveName.length >= defaultTypeChar ? (
 						<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-							<Button className='button-blue-filled'>{t('AddAnotherGoal')}</Button>
-							<Button className='button-blue-border'>{t('saveAndExitBtn')}</Button>
+							<OKRButton className='button-blue-filled' text={t('AddAnotherGoal')} handleClick={(event: any) => {}} />
+							<OKRButton className='button-blue-border' text={t('saveAndExitBtn')} handleClick={(event: any) => {}} />
 						</Box>
 					) : (
 						<></>
