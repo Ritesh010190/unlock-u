@@ -19,6 +19,7 @@ export const CreateOkr: React.FC<any> = (props) => {
 	const [objectiveName, setObjectiveName] = useState<String>('');
 	const [krList, setKRList] = useState<any>([0]);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [keyResultDetails, setKeyResultDetails] = useState<any>([]);
 
 	useEffect(() => {
 		if (cycleDetail) {
@@ -48,9 +49,16 @@ export const CreateOkr: React.FC<any> = (props) => {
 		const { value } = event.target;
 		setObjectiveName(value);
 	};
-	const addNewKR = (item: any) => {
-		const newList: any = new Set([...krList, item + 1]);
+	const addNewKR = (krIndex: any, formData: any) => {
+		const newList: any = new Set([...krList, krIndex + 1]);
 		setKRList([...newList]);
+		const dataIndex = keyResultDetails.findIndex((item: any) => item.index === krIndex);
+		dataIndex >= 0 && keyResultDetails.splice(dataIndex, 1);
+		// const updatedDataDetail =
+		// 	Boolean(keyResultDetails) && keyResultDetails.length
+		// 		? keyResultDetails.map((item: any) => item.index !== krIndex)
+		// 		: [];
+		setKeyResultDetails([...keyResultDetails, formData]);
 	};
 	const handleDrawerOpen = (event: any) => {
 		setOpenDrawer(true);

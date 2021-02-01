@@ -12,20 +12,28 @@ export const CreateKeyResult: React.FC<any> = (props) => {
 
 	const [krDate, setKRDate] = useState<Date | null>(new Date());
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	// const [krForData, setKRForData] = useState<any>({});
+	const [krFormData, setKRFormData] = useState<any>({
+		index: item,
+		keyResultName: '',
+		keyResultDueDate: new Date(),
+	});
 	const [krName, setKRName] = useState<String>('');
 
 	useEffect(() => {
-		Boolean(krName) && krName.length >= defaultTypeChar && addNewKR(item);
+		Boolean(krName) && krName.length >= defaultTypeChar && addNewKR(item, krFormData);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [krName, item]);
 
 	const handleKRDateChange = (date: any, _name: any) => {
 		setKRDate(date);
+		setKRFormData({ ...krFormData, keyResultDueDate: date });
+		addNewKR(item, { ...krFormData, keyResultDueDate: date });
 	};
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setKRDate(new Date(details.endOfMonthDate));
 		setOpenCalender(false);
+		setKRFormData({ ...krFormData, keyResultDueDate: new Date(details.endOfMonthDate) });
+		addNewKR(item, { ...krFormData, keyResultDueDate: new Date(details.endOfMonthDate) });
 	};
 	const handleKeyboardButtonClick = (_event: any) => {
 		setOpenCalender(true);
@@ -33,6 +41,8 @@ export const CreateKeyResult: React.FC<any> = (props) => {
 	const handleKRNameChange = (event: any) => {
 		const { value } = event.target;
 		setKRName(value);
+		setKRFormData({ ...krFormData, keyResultName: value });
+		addNewKR(item, { ...krFormData, keyResultName: value });
 	};
 
 	return (
