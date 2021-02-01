@@ -18,6 +18,7 @@ import {
 	fetchProgressReportAPI,
 	getGoalsDetailsAPI,
 	updateSequenceAPI,
+	getOkrMasterDataApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -352,3 +353,34 @@ export const updateSequence = (data) => {
 		return updateSequenceAPI(data);
 	};
 };
+
+/** Get OKR Master Data for Creating OKR */
+const getOkrMasterPending = () => ({
+	type: actionTypes.GET_OKR_MASTER_PENDING,
+});
+const getOkrMasterCompleted = (payload) => ({
+	type: actionTypes.GET_OKR_MASTER_SUCCESS,
+	payload,
+});
+const getOkrMasterFailed = (error) => ({
+	type: actionTypes.GET_OKR_MASTER_FAILED,
+	error,
+});
+
+export const getOkrMasterData = (data) => {
+	return (dispatch) => {
+		dispatch(getOkrMasterPending());
+		return getOkrMasterDataApi(data)
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(getOkrMasterCompleted(response.data));
+				} else {
+					dispatch(getOkrMasterFailed(response));
+				}
+			})
+			.catch((error) => {
+				dispatch(getOkrMasterFailed(error));
+			});
+	};
+};
+/** OKR Master Data End */
