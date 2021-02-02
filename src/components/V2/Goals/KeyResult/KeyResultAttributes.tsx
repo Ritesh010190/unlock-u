@@ -32,7 +32,8 @@ export const KrAttributes: React.FC<any> = (props) => {
 				let SvgIcon: any = `${item.name}Icon`;
 				let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
 				item.Component = Icon[SvgIcon];
-				if (metricMasters.length === index + 1 && keyData.metricId === Enums.ZERO) {
+				item.activeButton = '';
+				if (item.isDefault && keyData.metricId === Enums.ZERO) {
 					item.activeButton = Enums.ACTIVE;
 				}
 				return item;

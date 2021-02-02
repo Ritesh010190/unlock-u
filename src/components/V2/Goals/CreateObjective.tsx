@@ -30,10 +30,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
 	const { employeeId }: any = getUserDetails();
-	/** state hooks start */
-	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
-	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const contributorObject = {
 		employeeId: 0,
 		assignmentTypeId: 0,
@@ -81,15 +77,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 		myGoalsDetails: [],
 	};
 
+	/** ========= state hooks start ============*/
+	const [openCalender, setOpenCalender] = useState<Boolean>(false);
+	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
 
-	/** effect hooks */
-
-	/** component logical functions */
-
+	/**======= component logical functions =============*/
 	/**
 	 *
 	 * @param date
@@ -132,11 +129,17 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param formData
 	 */
 	const addNewKR = (formData: any) => {
-		const { myGoalsDetails } = objectiveDetail;
-		setObjectiveDetail({
-			...objectiveDetail,
-			myGoalsDetails: [...myGoalsDetails, { ...keyDetailObject, id: createUUID() }],
-		});
+		const length = objectiveDetail.myGoalsDetails.length;
+		const index = objectiveDetail.myGoalsDetails.findIndex((data: any) => data.id === formData.id);
+
+		if (index + Enums.ONE === length) {
+			const updatedGoalDetail = [...objectiveDetail.myGoalsDetails, { ...keyDetailObject, id: createUUID() }];
+			setObjectiveDetail({
+				...objectiveDetail,
+				myGoalsDetails: [...updatedGoalDetail],
+			});
+		}
+		console.log(index, length, objectiveDetail.myGoalsDetails, objectiveDetail);
 	};
 
 	const updateFormDetail = (item: any, key: any, value: any) => {
@@ -232,17 +235,18 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param type <Number> will be 1 for save and exit and 2 for save and add another
 	 */
 	const handleSaveObjective = async (event: any, type: Number) => {
-		const { myGoalsDetails } = objectiveDetail;
 		const { metricMasters } = okrMasterData;
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
-		const updatedGoalDetail = myGoalsDetails.map((item: any) => {
+		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			if (item.metricId === 0) {
 				item.metricId = noUnit?.metricId;
 			}
 			return item;
 		});
 
-		const data = { ...objectiveDetail, myGoalsDetails: updatedGoalDetail };
+		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
+
+		const data = { ...objectiveDetail, myGoalsDetails: filterData };
 		/** set default data to save goals */
 		setDefaultData(data, okrMasterData);
 
@@ -285,6 +289,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				handleObjectiveNameChange={handleObjectiveNameChange}
 				handleDateChange={handleDateChange}
 				currentCycleEndDate={currentCycleEndDate}
+				year={year}
+				{...props}
 			/>
 			{openDrawer && (
 				<GoalAttributes

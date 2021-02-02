@@ -62,14 +62,16 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const handleKRNameChange = (event: any) => {
 		const { value } = event.target;
-		if (value.length === defaultTypeChar) {
+		updateFormDetail(keyData, 'keyDescription', value);
+		if (value.length >= defaultTypeChar) {
 			addNewKR(keyData);
 		}
-		updateFormDetail(keyData, 'keyDescription', value);
 	};
+
 	const handleDrawerOpen = (event: any) => {
 		setOpenDrawer(true);
 	};
+
 	const handleDrawerClose = (event: any) => {
 		setOpenDrawer(false);
 	};

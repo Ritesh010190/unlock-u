@@ -26,6 +26,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		handleObjectiveNameChange,
 		handleDateChange,
 		currentCycleEndDate,
+		year,
 	} = props;
 
 	return (
