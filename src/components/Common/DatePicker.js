@@ -20,6 +20,8 @@ export default function DatePicker(props) {
 		showLabel,
 		durationCycleDetail,
 		handleEndOfMonthDateSelection,
+		open,
+		handleKeyboardButtonClick,
 	} = props;
 	const { t } = useTranslation();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
@@ -46,6 +48,9 @@ export default function DatePicker(props) {
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
+				// open={open}
+				// onOpen={() => handleKeyboardButtonClick(true)}
+				// onClose={() => handleKeyboardButtonClick(false)}
 				disablePast
 				disableToolbar={Boolean(disableToolbar)}
 				autoOk
