@@ -145,6 +145,7 @@ export default function MyGoal(props) {
 						setTimeout(() => {
 							setHighlightGoalId(0);
 							removeLocalStorageItem('highlightGoal');
+							removeLocalStorageItem('expandGoal');
 							removeLocalStorageItem('goalType');
 						}, 7000);
 					}
@@ -253,14 +254,17 @@ export default function MyGoal(props) {
 
 	const [expandAll, setExpandAll] = useState(true);
 	const handleChange = (e, goal) => {
-		e.preventDefault();
-		if (
-			(e.target && e.target.classList && e.target.classList.contains('MuiSlider-root')) ||
-			e.target.classList.contains('MuiSlider-thumb') ||
-			e.target.classList.contains('okr-progress')
-		) {
-			return false;
+		if (typeof e === 'object') {
+			e.preventDefault();
+			if (
+				(e.target && e.target.classList && e.target.classList.contains('MuiSlider-root')) ||
+				e.target.classList.contains('MuiSlider-thumb') ||
+				e.target.classList.contains('okr-progress')
+			) {
+				return false;
+			}
 		}
+
 		const updatedList = myGoalList.map((item) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
 				if (item.expand) {

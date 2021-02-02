@@ -274,6 +274,21 @@ export default function Notification(props) {
 					history.push(HOME);
 					props.updateRoute(HOME);
 				}
+			} else if (item.url && item.url.includes('Alignment')) {
+				const itemArray = item.url.split('/');
+				const goalId = itemArray[2] ? itemArray[2].trim() : 0;
+				let { currentYear } = getQuarterStartEnd();
+				const year = getLocalStorageItem('year') || currentYear;
+				const cycleId = getLocalStorageItem('cycleId') || 0;
+				const goalDetail = await props.getGoalsDetails(`goalObjectiveId=${goalId}&cycle=${cycleId}&year=${year}`);
+				if (goalDetail.status === 200) {
+					removeLocalStorageItem('currentUser');
+					setLocalStorageItem('expandGoal', true);
+					setLocalStorageItem('highlightGoal', goalId);
+					handleNotificationClose();
+					history.push(HOME);
+					props.updateRoute(HOME);
+				}
 			}
 
 			if (Boolean(item.id) && item.id) {
