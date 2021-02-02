@@ -222,7 +222,7 @@ export default function Notification(props) {
 						history.push(HOME);
 					} else {
 						//if request one to one Done on self OKR
-						const data = 'empId=' + employeeId;
+						const data = `empId=${employeeId}`;
 						const goalId = id;
 						const resp = await props.getUserById(data);
 						if (resp && resp.status === 200 && resp.data && resp.data.status === 200) {
