@@ -17,6 +17,7 @@ export const Goals: React.FC<any> = (props) => {
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	// const userDetail = getLocalStorageItem('userDetail') ? JSON.parse(getLocalStorageItem('userDetail') || '') : null;
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 
@@ -55,6 +56,7 @@ export const Goals: React.FC<any> = (props) => {
 					showAddGoal={showAddGoal}
 					durationCycleDetail={durationCycleDetail}
 					currentCycleEndDate={currentCycleEndDate}
+					currentCycleId={currentCycleId}
 					year={year}
 					t={t}
 				/>

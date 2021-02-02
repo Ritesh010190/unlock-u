@@ -252,7 +252,7 @@ export const isValidEmail = (email) => {
 	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
 };
 
-const getUserDetails = () => {
+export const getUserDetails = () => {
 	if (localStorage.getItem('userDetail')) {
 		const userDetail = localStorage.getItem('userDetail');
 		const userDetails = JSON.parse(userDetail);

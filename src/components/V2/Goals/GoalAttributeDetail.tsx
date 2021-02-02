@@ -4,7 +4,7 @@ import DatePicker from '../../Common/DatePicker';
 import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
-	const { t, okrMasterData } = props;
+	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate } = props;
 	console.log(okrMasterData);
 	const { goalTypes } = okrMasterData;
 
@@ -27,29 +27,33 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 					/>
 					<Box className='date-settings'>
 						<DatePicker
+							currentCycleEndDate={currentCycleEndDate}
+							durationCycleDetail={durationCycleDetail}
 							value={new Date()}
 							handleDateChange={() => {}}
 							name={''}
 							showLabel={false}
 							minDate={new Date()}
-							maxDate={new Date()}
+							maxDate={currentCycleEndDate}
 							error={''}
 							helperText={''}
-							format='MMM d'
+							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={() => {}}
 						/>
 						<DatePicker
+							currentCycleEndDate={currentCycleEndDate}
+							durationCycleDetail={durationCycleDetail}
 							value={new Date()}
 							handleDateChange={() => {}}
 							name={''}
 							showLabel={false}
 							minDate={new Date()}
-							maxDate={new Date()}
+							maxDate={currentCycleEndDate}
 							error={''}
 							helperText={''}
-							format='MMM d'
+							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={() => {}}
