@@ -1,27 +1,48 @@
-import React, { useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useEffect } from 'react';
 import { Box, Button, FormLabel } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
 import '../style.scss';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import { DurationCycleDetailProps } from '../dataTypes';
-import { BolleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const KrAttributes: React.FC<any> = (props) => {
-	const { open, durationCycleDetail, currentCycleEndDate, handleDrawerClose } = props;
+	const { open, durationCycleDetail, currentCycleEndDate, handleDrawerClose, okrMasterData } = props;
+
 	const [date, setDate] = useState<Date | null>(new Date());
+	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	const { t } = useTranslation();
+
+	useEffect(() => {
+		setMasterData();
+	}, [okrMasterData]);
+
+	const setMasterData = async () => {
+		try {
+			const { metricMasters } = okrMasterData;
+			const updatedData = metricMasters.map(async (item: any) => {
+				let SvgIcon: any = `${item.name}Icon`;
+				let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
+				item.Component = Icon[SvgIcon];
+				return item;
+			});
+			setMetricData(await Promise.all(updatedData));
+		} catch (e) {}
+	};
+
 	const handleDateChange = (date: any, _name: any) => {
 		setDate(date);
 	};
+
 	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setDate(new Date(details.endOfMonthDate));
 		setOpenCalender(false);
 	};
+
 	const handleKeyboardButtonClick = (_event: any) => {
 		setOpenCalender(true);
 	};
+
 	return (
 		<OKRDrawer
 			headerTitle={'Key Result Attributes'}
@@ -74,26 +95,16 @@ export const KrAttributes: React.FC<any> = (props) => {
 						</Box>
 						<Box className='kr-measure-unit'>
 							<FormLabel component='legend'>How would you like to measure the progress?</FormLabel>
+
 							<Box display='flex'>
-								<Button className='measure-btn'>
-									<PercentageIcon /> Percentage
-								</Button>
-								<Button className='measure-btn'>
-									<CurrencyIcon />
-									Currency
-								</Button>
-								<Button className='measure-btn'>
-									<NumbersIcon />
-									Numbers
-								</Button>
-								<Button className='measure-btn'>
-									<BolleanIcon />
-									Yes/No
-								</Button>
-								<Button className='measure-btn active'>
-									<NoUnitsIcon />
-									No Units
-								</Button>
+								{metricData.map((item: any) => {
+									const { Component } = item;
+									return (
+										<Button className='measure-btn'>
+											<Component /> {item.name}
+										</Button>
+									);
+								})}
 							</Box>
 						</Box>
 					</form>

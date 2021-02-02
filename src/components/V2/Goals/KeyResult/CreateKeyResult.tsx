@@ -40,13 +40,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	} = props;
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	const [krFormData, setKRFormData] = useState<keyResultFormDataProps>({
-		index: keyData,
-		keyResultName: '',
-		keyResultDueDate: new Date(),
-	});
-	const [krName, setKRName] = useState<String>('');
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+
 	useEffect(() => {
 		console.log(keyData);
 		///Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar && addNewKR(keyData);
@@ -138,7 +133,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					<></>
 				)}
 			</Box>
-			{openDrawer && <KrAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
+			{openDrawer && <KrAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} {...props} />}
 		</Fragment>
 	);
 };

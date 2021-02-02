@@ -167,7 +167,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	/**
 	 * it is to handle save objective
-	 * @param type <number> will be 1 for save and exit and 2 for save and add another
+	 * @param type <Number> will be 1 for save and exit and 2 for save and add another
 	 */
 	const handleSaveObjective = async (event: any, type: Number) => {
 		const { myGoalsDetails } = objectiveDetail;
@@ -269,6 +269,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								isDeleted={isDeleted}
 								setIsDeleted={setIsDeleted}
 								formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
+								{...props}
 							/>
 						))
 					) : (
