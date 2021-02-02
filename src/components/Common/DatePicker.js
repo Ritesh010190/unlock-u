@@ -57,7 +57,7 @@ export default function DatePicker(props) {
 				variant='inline'
 				format={format}
 				id='end-date'
-				label={showLabel === false ? '' : t('commonDueDate')}
+				label={showLabel === false ? t('startDateLabel') : t('commonDueDate')}
 				value={value ? value : null}
 				onChange={(e) => handleDateChange(e, name)}
 				keyboardIcon={<CalenderIcon />}

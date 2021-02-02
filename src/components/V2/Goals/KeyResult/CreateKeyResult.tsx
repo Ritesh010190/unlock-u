@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Button, TextField } from '@material-ui/core';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
 import { AddNotesIcon, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+import { KrAttributes } from './KeyResultAttributes';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -47,7 +48,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		keyResultDueDate: new Date(),
 	});
 	const [krName, setKRName] = useState<String>('');
-
+	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	useEffect(() => {
 		Boolean(krName) && krName.length >= defaultTypeChar && !isDeleted && addNewKR(item, krFormData);
 		if (isDeleted) {
@@ -86,61 +87,71 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setKRFormData({ ...krFormData, keyResultName: value });
 		value.length >= defaultTypeChar && updateFormDetail(item, { ...krFormData, keyResultName: value });
 	};
+	const handleDrawerOpen = (event: any) => {
+		setOpenDrawer(true);
+	};
+	const handleDrawerClose = (event: any) => {
+		setOpenDrawer(false);
+	};
 
 	return (
-		<Box className='create-kr'>
-			<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-				<TextField
-					className='add-kr'
-					value={krName}
-					onChange={handleKRNameChange}
-					multiline
-					rows={2}
-					placeholder={t('TypeKeyResultName')}
-					InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-				/>
-				{Boolean(krName) && krName.length >= defaultTypeChar ? (
-					<Box className='kr-field-right' display='flex' justifyContent='space-between'>
-						<Box className='due-date'>
-							<Box className='calender-date'>
-								<DatePicker
-									value={krDate}
-									handleDateChange={handleKRDateChange}
-									name={''}
-									showLabel={false}
-									minDate={new Date()}
-									maxDate={currentCycleEndDate}
-									error={''}
-									helperText={''}
-									format='MMM d'
-									disableToolbar={false}
-									open={openCalender}
-									handleKeyboardButtonClick={handleKeyboardButtonClick}
-									durationCycleDetail={durationCycleDetail}
-									handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-								/>
+		<Fragment>
+			<Box className='create-kr'>
+				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+					<TextField
+						className='add-kr'
+						value={krName}
+						onChange={handleKRNameChange}
+						multiline
+						rows={2}
+						placeholder={t('TypeKeyResultName')}
+						InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+					/>
+					{Boolean(krName) && krName.length >= defaultTypeChar ? (
+						<Box className='kr-field-right' display='flex' justifyContent='space-between'>
+							<Box className='due-date'>
+								<Box className='calender-date'>
+									<DatePicker
+										value={krDate}
+										handleDateChange={handleKRDateChange}
+										name={''}
+										showLabel={false}
+										minDate={new Date()}
+										maxDate={currentCycleEndDate}
+										error={''}
+										helperText={''}
+										format='MMM d'
+										disableToolbar={false}
+										open={openCalender}
+										handleKeyboardButtonClick={handleKeyboardButtonClick}
+										durationCycleDetail={durationCycleDetail}
+										handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+									/>
+								</Box>
 							</Box>
+							<Button className='delete-btn' onClick={(event) => deleteAddedKR(event, item)}>
+								<DeleteIcon />
+							</Button>
 						</Box>
-						<Button className='delete-btn' onClick={(event) => deleteAddedKR(event, item)}>
-							<DeleteIcon />
+					) : (
+						<></>
+					)}
+				</Box>
+				{Boolean(krName) && krName.length >= defaultTypeChar ? (
+					<Box className='kr-field-actions'>
+						<Button className='settings-btn' onClick={handleDrawerOpen}>
+							<SettingsIcon />
+						</Button>
+						<Button className='add-notes-btn'>
+							<AddNotesIcon />
 						</Button>
 					</Box>
 				) : (
 					<></>
 				)}
 			</Box>
-			{Boolean(krName) && krName.length >= defaultTypeChar ? (
-				<Box className='kr-field-actions'>
-					<Button className='settings-btn'>
-						<SettingsIcon />
-					</Button>
-					<Button className='add-notes-btn'>
-						<AddNotesIcon />
-					</Button>
-				</Box>
-			) : (
-				<></>
-			)}
-		</Box>
+
+			{openDrawer && <KrAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
+		</Fragment>
 	);
 };

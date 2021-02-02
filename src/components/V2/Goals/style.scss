@@ -12,6 +12,10 @@
 		button {
 			padding: 0;
 			min-width: auto;
+			&.button-blue-filled,
+			&.button-blue-border {
+				padding: 0.375em 1.09375em;
+			}
 		}
 		.cancel-btn {
 			position: absolute;
@@ -23,6 +27,7 @@
 		.MuiInputBase-root {
 			padding: 0;
 			border: 0;
+			margin: 0;
 		}
 		.create-obj {
 			min-height: 4.25em;
@@ -36,6 +41,9 @@
 				}
 				.obj-field-right {
 					width: 24%;
+					.MuiInputLabel-root {
+						display: none;
+					}
 					.due-date {
 						input {
 							padding: 0;
@@ -96,6 +104,9 @@
 				}
 				.kr-field-right {
 					width: 23%;
+					.MuiInputLabel-root {
+						display: none;
+					}
 					.due-date {
 						input {
 							padding: 0;
@@ -138,39 +149,6 @@
 		}
 		.create-okr-actions {
 			padding-top: 0.5em;
-			.button-blue-filled {
-				@include border-radius(30px);
-				color: $backgroundColor1;
-				background: $color1;
-				padding: 0.375em 1.09375em;
-				@include transition;
-				&:hover {
-					background: $color1;
-					color: $backgroundColor1;
-					box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
-				}
-				&.Mui-disabled {
-					background-color: $color5;
-					color: $color2;
-				}
-			}
-			.button-blue-border {
-				margin-left: 1em;
-				@include border-radius(30px);
-				color: $color1;
-				background: $backgroundColor1;
-				padding: 0.25em 1.09375em;
-				@include transition;
-				border: 1px solid $color1;
-				&:hover {
-					box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
-				}
-				&.Mui-disabled {
-					background-color: $color5;
-					color: $color2;
-					border: 1px solid $color2;
-				}
-			}
 		}
 	}
 }
@@ -244,7 +222,7 @@
 			overflow-y: auto;
 			min-height: auto;
 			max-height: calc(100vh - 90px);
-			margin: 1.3125em 2em;
+			margin: 3.5em 2em;
 			padding-bottom: 2.625em;
 			.okr-drawer-content-inner {
 				padding: 0 3em;
@@ -314,8 +292,15 @@
 					padding-bottom: 1.875em;
 					.MuiTextField-root {
 						padding-right: 2em;
-						#due-date-label {
-							color: $color1;
+						&:hover {
+							.MuiFormLabel-root {
+								color: $color1;
+							}
+							.MuiInput-root {
+								input {
+									border-bottom: 1.4px solid $color1;
+								}
+							}
 						}
 					}
 					.MuiInputAdornment-positionEnd {
@@ -324,6 +309,7 @@
 					button {
 						position: absolute;
 						right: 0;
+						bottom: 0;
 						svg {
 							path {
 								fill: $color1;
@@ -331,11 +317,41 @@
 						}
 					}
 				}
+				.kr-measure-unit {
+					padding-bottom: 1.875em;
+					.measure-btn {
+						margin-right: 0.625em;
+						width: 6.25em;
+						height: 6.25em;
+						border: 1px solid $color2Light1;
+						@include border-radius(6px);
+						font-weight: $fontWeightReg;
+						background: $backgroundColor1;
+						@include transition;
+						.MuiButton-label {
+							@include flex;
+							flex-direction: column;
+							svg {
+								margin: 0.5em 0;
+							}
+						}
+						&.active {
+							background: $color10;
+							border: 1px solid $color2Light1;
+						}
+						&:hover {
+							background: $backgroundColor2;
+							border: 1px solid $color1;
+							box-shadow: 0px 10px 30px $color3Light3;
+						}
+					}
+				}
 			}
 			.obj-assign-to {
 				.MuiButton-root {
-					margin-right: 1em;
-					border: 1.4px solid $color2Light1;
+					justify-content: flex-start;
+					margin-right: 0.625em;
+					border: 1px solid $color2Light1;
 					border-radius: 6px;
 					min-width: 12em;
 					padding: 0.5em 1em;
@@ -343,6 +359,7 @@
 						margin-right: 0.5em;
 					}
 					&:hover {
+						background: $backgroundColor1;
 						box-shadow: 6px 9px 26px $color2Light3;
 					}
 					&.Mui-disabled {
@@ -350,42 +367,6 @@
 						border: 1px solid $color5;
 					}
 				}
-			}
-		}
-	}
-	.okr-drawer-actions {
-		padding: 0.75em 5em 0;
-		.button-blue-filled {
-			min-width: 6em;
-			@include border-radius(30px);
-			color: $backgroundColor9;
-			background: $color1;
-			padding: 0.375em 1.09375em;
-			@include transition;
-			&:hover {
-				background: $color1;
-				color: $backgroundColor1;
-				box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
-			}
-			&.Mui-disabled {
-				background-color: $color5;
-				color: $color2;
-			}
-		}
-		.button-blue-text {
-			min-width: auto;
-			height: 35px;
-			line-height: 35px;
-			color: $color1;
-			padding: 0;
-			margin-left: 2em;
-			@include transition;
-			&:hover {
-				background: none;
-				text-decoration: underline;
-			}
-			.MuiTouchRipple-root {
-				display: none;
 			}
 		}
 	}
