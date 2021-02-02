@@ -16,16 +16,23 @@ interface CurrentQuarterAndYearProps {
 }
 
 export const CreateObjective: React.FC<any> = (props) => {
-	const { showAddGoal, showAddGoalForm, durationCycleDetail, currentCycleEndDate, currentCycleId, t } = props;
+	const {
+		showAddGoal,
+		showAddGoalForm,
+		durationCycleDetail,
+		currentCycleEndDate,
+		currentCycleId,
+		addUpdateObjective,
+		okrMasterData,
+		t,
+	} = props;
 	const defaultTypeChar = 3;
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
 	const { employeeId }: any = getUserDetails();
 	/** state hooks start */
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	const [krList, setKRList] = useState<Number[]>([0]);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [isDeleted, setIsDeleted] = useState<Boolean>(false);
-	const [myGoalsDetails, setMyGoalsDetails] = useState<any>([]);
 	const [contributorDetail, setContributorDetail] = useState<any>({
 		employeeId: 0,
 		assignmentTypeId: 0,
@@ -42,8 +49,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		goalKeyId: 0,
 		keyDescription: '',
 		score: 0,
-		startDate: null,
-		dueDate: null,
+		startDate: formatDate(new Date()),
+		dueDate: formatDate(currentCycleEndDate),
 		importedType: 0,
 		importedId: 0,
 		progress: 0,
@@ -55,8 +62,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		targetValue: 0,
 		assignmentTypeId: 0,
 	};
-	const [keyDetail, setKeyDetail] = useState<any>({ ...keyDetailObject });
-	const [objectiveDetail, setObjectiveDetail] = useState<any>({
+	const goalDetailObject = {
 		goalObjectiveId: 0,
 		employeeId,
 		year,
@@ -72,6 +78,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 		goalStatusId: 0,
 		goalTypeId: 0,
 		myGoalsDetails: [],
+	};
+	const [myGoalsDetails, setMyGoalsDetails] = useState<any>([{ ...keyDetailObject }]);
+	const [objectiveDetail, setObjectiveDetail] = useState<any>({
+		...goalDetailObject,
+		myGoalsDetails: [...myGoalsDetails],
 	});
 
 	/** effect hooks */
@@ -121,14 +132,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const addNewKR = (formData: any) => {
 		setMyGoalsDetails([...myGoalsDetails, { ...keyDetailObject, id: createUUID() }]);
-		//setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: myGoalsDetails });
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: myGoalsDetails });
 	};
 
-	const updateFormDetail = (krIndex: any, formData: any) => {
-		setIsDeleted(false);
-		const dataIndex = myGoalsDetails.findIndex((item: any) => item.index === krIndex);
-		dataIndex >= 0 && myGoalsDetails.splice(dataIndex, 1);
-		setMyGoalsDetails([...myGoalsDetails, formData]);
+	const updateFormDetail = (item: any, key: any, value: any) => {
+		const { myGoalsDetails } = objectiveDetail;
+		const updatedDetail = myGoalsDetails.map((element: any) => {
+			if (element.id === item.id) {
+				element[key] = value;
+			}
+			return element;
+		});
+
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
 	};
 
 	const handleDrawerOpen = (_event: any) => {
@@ -139,28 +155,42 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setOpenDrawer(false);
 	};
 
-	const deleteAddedKR = (_event: any, krIndex: any) => {
-		setIsDeleted(true);
-		const newKRList = krList;
-		const krListIndex = newKRList.findIndex((item: any) => item === krIndex);
-		krListIndex >= 0 && newKRList.splice(krListIndex, 1);
-		setKRList([...newKRList]);
-
-		const updatedKeyResultDetails = myGoalsDetails;
-		const dataIndex = updatedKeyResultDetails.findIndex((item: any) => item.index === krIndex);
-		dataIndex >= 0 && updatedKeyResultDetails.splice(dataIndex, 1);
-		setMyGoalsDetails([...updatedKeyResultDetails]);
+	const deleteAddedKR = (_event: any, item: any) => {
+		const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== item.id);
+		// if (updatedKeyResultDetails.length === 0) {
+		// 	updatedKeyResultDetails = [...keyDetailObject];
+		// }
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
 	};
 
 	/**
 	 * it is to handle save objective
 	 * @param type <number> will be 1 for save and exit and 2 for save and add another
 	 */
-	const handleSaveObjective = (event: any, type: Number) => {
-		if (type === Enums.ONE) {
-			console.log(objectiveDetail);
-		} else {
-			console.log(objectiveDetail);
+	const handleSaveObjective = async (event: any, type: Number) => {
+		const { myGoalsDetails } = objectiveDetail;
+		const { metricMasters } = okrMasterData;
+		const noUnit = metricMasters?.find((item: any) => item.name === (Enums.NO_UNITS || Enums.PERCENTAGE));
+
+		const updatedGoalDetail = myGoalsDetails.map((item: any) => {
+			if (item.metricId === 0) {
+				item.metricId = noUnit?.metricId;
+			}
+			return item;
+		});
+
+		try {
+			const response = await addUpdateObjective({ ...objectiveDetail, myGoalsDetails: updatedGoalDetail }, true);
+			if (response && response.data.status === 200) {
+				if (type === Enums.TWO) {
+					showAddGoalForm(false);
+				}
+			} else {
+				console.log(response);
+			}
+			setObjectiveDetail(goalDetailObject);
+		} catch (e) {
+			console.log(e);
 		}
 	};
 
@@ -223,18 +253,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{Boolean(krList) && krList.length ? (
-						krList.map((item: Number) => (
+					{Boolean(myGoalsDetails) && myGoalsDetails.length ? (
+						myGoalsDetails.map((item: Number) => (
 							<CreateKeyResult
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
 								defaultTypeChar={defaultTypeChar}
 								t={t}
-								keyDetail={keyDetail}
-								setKeyDetail={setKeyDetail}
 								addNewKR={addNewKR}
 								updateFormDetail={updateFormDetail}
-								item={item}
+								keyData={item}
 								deleteAddedKR={deleteAddedKR}
 								isDeleted={isDeleted}
 								setIsDeleted={setIsDeleted}
@@ -268,6 +296,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					currentCycleEndDate={currentCycleEndDate}
 					open={openDrawer}
 					handleDrawerClose={handleDrawerClose}
+					objectiveDetail={objectiveDetail}
+					setObjectiveDetail={setObjectiveDetail}
 					t={t}
 					{...props}
 				/>

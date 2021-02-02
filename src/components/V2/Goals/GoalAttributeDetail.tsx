@@ -2,9 +2,11 @@ import React, { Fragment } from 'react';
 import { Box, Button, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import DatePicker from '../../Common/DatePicker';
 import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
+import { Enums } from '../../../config/enums';
+import { formatDate } from '../../../config/utils';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
-	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate } = props;
+	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate, setObjectiveDetail, objectiveDetail } = props;
 	console.log(okrMasterData);
 	const { goalTypes } = okrMasterData;
 
@@ -12,7 +14,16 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
 				<Box className='private-check' display='flex' alignItems='center'>
-					<FormControlLabel control={<Switch name='checkedB' />} label='Private' />
+					<FormControlLabel
+						control={
+							<Switch
+								name='checkedB'
+								checked={objectiveDetail.isPrivate}
+								onChange={(event) => setObjectiveDetail({ ...objectiveDetail, isPrivate: event.target.checked })}
+							/>
+						}
+						label='Private'
+					/>
 					<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
 				</Box>
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
@@ -24,13 +35,17 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						InputLabelProps={{
 							shrink: true,
 						}}
+						value={objectiveDetail.objectiveDescription}
+						onChange={(event: any) =>
+							setObjectiveDetail({ ...objectiveDetail, objectiveDescription: event.target.value })
+						}
 					/>
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
 							durationCycleDetail={durationCycleDetail}
-							value={new Date()}
-							handleDateChange={() => {}}
+							value={objectiveDetail.startDate}
+							handleDateChange={(date: any) => setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(date) })}
 							name={''}
 							showLabel={false}
 							minDate={new Date()}
@@ -40,13 +55,15 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
-							handleEndOfMonthDateSelection={() => {}}
+							handleEndOfMonthDateSelection={(detail: any) =>
+								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) })
+							}
 						/>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
 							durationCycleDetail={durationCycleDetail}
-							value={new Date()}
-							handleDateChange={() => {}}
+							value={objectiveDetail.endDate}
+							handleDateChange={(date: any) => setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date) })}
 							name={''}
 							showLabel={false}
 							minDate={new Date()}
@@ -56,7 +73,9 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
-							handleEndOfMonthDateSelection={() => {}}
+							handleEndOfMonthDateSelection={(detail: any) =>
+								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) })
+							}
 						/>
 					</Box>
 					<Box className='obj-assign-to'>
@@ -64,8 +83,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 						{goalTypes &&
 							goalTypes.map((item: any) => (
 								<Fragment key={item.goalTypeId}>
-									<Button className={`assign-${item?.name?.toLowerCase()}`}>
-										{item.goalTypeId === 1 ? <TeamIcon /> : <IndividualIcon />} {item.name}
+									<Button
+										className={`assign-${item?.name?.toLowerCase()}`}
+										onClick={(item: any) => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
+									>
+										{item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />} {item.name}
 									</Button>
 								</Fragment>
 							))}

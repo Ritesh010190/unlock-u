@@ -4,7 +4,16 @@ import { OKRDrawer } from '../../Common/OKRDrawer';
 import { GoalAttributeDetail } from './GoalAttributeDetail';
 
 export const GoalAttributes: React.FC<any> = (props) => {
-	const { open, handleDrawerClose, okrMasterData, t, durationCycleDetail, currentCycleEndDate } = props;
+	const {
+		open,
+		handleDrawerClose,
+		okrMasterData,
+		t,
+		durationCycleDetail,
+		currentCycleEndDate,
+		objectiveDetail,
+		setObjectiveDetail,
+	} = props;
 
 	return (
 		<Fragment>
@@ -18,12 +27,14 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						t={t}
 						durationCycleDetail={durationCycleDetail}
 						currentCycleEndDate={currentCycleEndDate}
+						objectiveDetail={objectiveDetail}
+						setObjectiveDetail={setObjectiveDetail}
 					/>
 				}
 				moreButton={<></>}
 				handleDrawerClose={handleDrawerClose}
-				handleSaveClick={() => {}}
-				handleCancelClick={() => {}}
+				handleSaveClick={handleDrawerClose}
+				handleCancelClick={handleDrawerClose}
 				hideDefaultButton={false}
 			/>
 		</Fragment>

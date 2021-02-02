@@ -142,7 +142,6 @@ const addGoalsFailed = (error) => ({
 
 export const addMyGoals = (data) => {
 	return (dispatch) => {
-		dispatch(addGoalsPending());
 		return addGoalsAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
@@ -384,3 +383,14 @@ export const getOkrMasterData = () => {
 	};
 };
 /** OKR Master Data End */
+
+/** add Update Goal -- creating new action that will return simple promise will not map with reducer */
+export const addUpdateObjective = (data, isAdd) => {
+	return () => {
+		if (isAdd) {
+			return addGoalsAPI(data);
+		} else {
+			return updateGoalsAPI(data);
+		}
+	};
+};

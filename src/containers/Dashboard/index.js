@@ -24,6 +24,7 @@ import {
 	getGoalsDetails,
 	updateSequence,
 	getOkrMasterData,
+	addUpdateObjective,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -137,6 +138,7 @@ const mapDispatchToProps = (dispatch) =>
 			viewPersonalFeedback,
 			updateSequence,
 			getOkrMasterData, //new v2 action for okr master data
+			addUpdateObjective, // V2 API for add edit objective
 		},
 		dispatch
 	);
