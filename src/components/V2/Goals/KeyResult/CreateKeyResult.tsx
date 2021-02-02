@@ -108,9 +108,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 									/>
 								</Box>
-								<Button className='delete-btn' onClick={(event) => deleteAddedKR(event, keyData)}>
-									<DeleteIcon />
-								</Button>
 							</Box>
 							<Button className='delete-btn' onClick={(event) => deleteAddedKR(event, keyData)}>
 								<DeleteIcon />
