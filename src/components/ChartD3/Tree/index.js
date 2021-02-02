@@ -19,7 +19,7 @@ import OrganizationChart from '../../Admin/Organizations/OrganizationChart';
 import { Button, Tooltip, Typography } from '@material-ui/core';
 import { OrgnizationImage } from '../../../config/svg/OrgnizationSvg';
 import './style.css';
-import { getLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
 import { FitToScreenIcon } from '../../../config/svg/ActionSvg';
 
 class Tree extends React.Component {
@@ -243,7 +243,7 @@ class Tree extends React.Component {
 					} else {
 						this.openDrawer('editOrg', 'Edit Organization', { parentId: 0, organisationId: orgId });
 					}
-					//removeLocalStorageItem('redirectUrl');
+					removeLocalStorageItem('redirectUrl');
 				}
 			}
 		}

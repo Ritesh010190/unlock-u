@@ -419,7 +419,7 @@ export default function Notification(props) {
 				{
 					<div className='notification-tabs-area'>
 						<Tabs value={value} onChange={handleTabChange} aria-label='notification tabs'>
-							<Tab label={getNotificationTab(0, 'Notification')} {...a11yProps(0)} />
+							<Tab label={getNotificationTab(0, 'Notifications')} {...a11yProps(0)} />
 							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} onClick={(e) => readAlerts(e)} />
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
