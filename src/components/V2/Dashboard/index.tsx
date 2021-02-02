@@ -1,12 +1,7 @@
 import React from 'react';
-import { Box, Typography } from '@material-ui/core';
 import './style.scss';
+import MyGoal from '../../MyGoal';
 
 export const Dashboard: React.FC<any> = (_props) => {
-	return (
-		<Box className='my-progress-area'>
-			<Typography variant='h4'>My Progress</Typography>
-			<Box className='my-progress-content'></Box>
-		</Box>
-	);
+	return <MyGoal {..._props} isNewDashboard={true} />;
 };
