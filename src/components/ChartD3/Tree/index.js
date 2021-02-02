@@ -224,6 +224,11 @@ class Tree extends React.Component {
 				translate: this.state.d3.translate,
 			});
 		}
+
+		setTimeout(() => {
+			this.redirectToUrl();
+		}, 2000);
+
 		// Reset the last target node after we've flushed it to `onUpdate`.
 		this.internalState.targetNode = null;
 	}

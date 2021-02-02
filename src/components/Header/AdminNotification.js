@@ -159,11 +159,12 @@ export default function AdminNotification(props) {
 		try {
 			if (item.url && item.url.includes('Organization')) {
 				const itemArray = item.url.split('/');
-				const orgId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const parentId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const orgId = itemArray[2] ? parseInt(itemArray[2]) : 0;
 				setLocalStorageItem(
 					'redirectUrl',
 					JSON.stringify({
-						url: `Organization/0/${orgId}`,
+						url: `Organization/${parentId}/${orgId}`,
 					})
 				);
 				handleNotificationClose();

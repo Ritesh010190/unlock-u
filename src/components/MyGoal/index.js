@@ -253,15 +253,13 @@ export default function MyGoal(props) {
 
 	const [expandAll, setExpandAll] = useState(true);
 	const handleChange = (e, goal) => {
-		if (typeof e === 'object') {
-			e.preventDefault();
-			if (
-				(e.target && e.target.classList && e.target.classList.contains('MuiSlider-root')) ||
-				e.target.classList.contains('MuiSlider-thumb') ||
-				e.target.classList.contains('okr-progress')
-			) {
-				return false;
-			}
+		e.preventDefault();
+		if (
+			(e.target && e.target.classList && e.target.classList.contains('MuiSlider-root')) ||
+			e.target.classList.contains('MuiSlider-thumb') ||
+			e.target.classList.contains('okr-progress')
+		) {
+			return false;
 		}
 
 		const updatedList = myGoalList.map((item) => {
