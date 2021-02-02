@@ -261,6 +261,7 @@ export default function MyGoal(props) {
 		) {
 			return false;
 		}
+
 		const updatedList = myGoalList.map((item) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
 				if (item.expand) {
