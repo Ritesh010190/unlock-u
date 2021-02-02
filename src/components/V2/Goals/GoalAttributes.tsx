@@ -13,6 +13,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		currentCycleEndDate,
 		objectiveDetail,
 		setObjectiveDetail,
+		isGoalAttributeUpdated,
 	} = props;
 
 	return (
@@ -32,10 +33,11 @@ export const GoalAttributes: React.FC<any> = (props) => {
 					/>
 				}
 				moreButton={<></>}
-				handleDrawerClose={handleDrawerClose}
-				handleSaveClick={handleDrawerClose}
-				handleCancelClick={handleDrawerClose}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={false}
+				isSaveButtonDisabled={isGoalAttributeUpdated()}
 			/>
 		</Fragment>
 	);

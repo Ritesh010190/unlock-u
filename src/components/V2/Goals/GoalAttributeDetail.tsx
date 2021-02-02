@@ -64,8 +64,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={objectiveDetail.endDate}
 							handleDateChange={(date: any) => setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date) })}
 							name={''}
-							showLabel={false}
-							minDate={new Date()}
+							showLabel={true}
+							minDate={objectiveDetail.startDate}
 							maxDate={currentCycleEndDate}
 							error={''}
 							helperText={''}
@@ -77,20 +77,24 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							}
 						/>
 					</Box>
-					<Box className='obj-assign-to'>
-						<FormLabel component='legend'>Who would you want to assign to?</FormLabel>
-						{goalTypes &&
-							goalTypes.map((item: any) => (
-								<Fragment key={item.goalTypeId}>
-									<Button
-										className={`assign-${item?.name?.toLowerCase()}`}
-										onClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
-									>
-										{item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />} {item.name}
-									</Button>
-								</Fragment>
-							))}
-					</Box>
+					{!objectiveDetail.isPrivate ? (
+						<Box className='obj-assign-to'>
+							<FormLabel component='legend'>Who would you want to assign to?</FormLabel>
+							{goalTypes &&
+								goalTypes.map((item: any) => (
+									<Fragment key={item.goalTypeId}>
+										<Button
+											className={`assign-${item?.name?.toLowerCase()}`}
+											onClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
+										>
+											{item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />} {item.name}
+										</Button>
+									</Fragment>
+								))}
+						</Box>
+					) : (
+						<></>
+					)}
 				</form>
 			</Box>
 		</Box>
