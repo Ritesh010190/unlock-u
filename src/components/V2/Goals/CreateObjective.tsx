@@ -172,23 +172,39 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setOpenDrawer(false);
 		} else if (type === 'close') {
 			!isGoalAttributeUpdated()
-				? setModalProps({ open: true, type: '', message: t('unSavedItemAlert'), module: 'user' })
+				? setModalProps({ open: true, type: 'GoalAttr', message: t('unSavedItemAlert'), module: 'user' })
 				: setOpenDrawer(false);
+		}
+	};
+
+	const handleCloseCreateGoal = (_event: any) => {
+		if (goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
+			setModalProps({ open: true, type: 'Goal', message: t('unSavedItemAlert'), module: 'user' });
+		} else {
+			showAddGoalForm(false);
 		}
 	};
 
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
 		if (type === 1) {
-			setObjectiveDetail({
-				...objectiveDetail,
-				isPrivate: goalDetailObject.isPrivate,
-				objectiveDescription: goalDetailObject.objectiveDescription,
-				startDate: goalDetailObject.startDate,
-				endDate: goalDetailObject.endDate,
-				goalTypeId: goalDetailObject.goalTypeId,
-			});
-			setOpenDrawer(false);
+			if (modalProps.type === 'GoalAttr') {
+				setObjectiveDetail({
+					...objectiveDetail,
+					isPrivate: goalDetailObject.isPrivate,
+					objectiveDescription: goalDetailObject.objectiveDescription,
+					startDate: goalDetailObject.startDate,
+					endDate: goalDetailObject.endDate,
+					goalTypeId: goalDetailObject.goalTypeId,
+				});
+				setOpenDrawer(false);
+			} else if (modalProps.type === 'Goal') {
+				setObjectiveDetail({
+					...goalDetailObject,
+					myGoalsDetails: [{ ...keyDetailObject }],
+				});
+				showAddGoalForm(false);
+			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
@@ -225,7 +241,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			} else {
 				console.log(response);
 			}
-			setObjectiveDetail(goalDetailObject);
+			setObjectiveDetail({
+				...goalDetailObject,
+				myGoalsDetails: [{ ...keyDetailObject }],
+			});
 		} catch (e) {
 			console.log(e);
 		}
@@ -236,13 +255,14 @@ export const CreateObjective: React.FC<any> = (props) => {
 		<Fragment>
 			<Collapse in={showAddGoal}>
 				<Box className='create-okr-card'>
-					<Button className='cancel-btn' onClick={() => showAddGoalForm(false)}>
+					<Button className='cancel-btn' onClick={handleCloseCreateGoal}>
 						<CancelIcon />
 					</Button>
 					<Box className='create-obj'>
 						<Box className='obj-field' display='flex' justifyContent='space-between'>
 							<TextField
 								className='add-objective'
+								value={objectiveDetail?.objectiveName}
 								onChange={handleObjectiveNameChange}
 								multiline
 								rows={2}
