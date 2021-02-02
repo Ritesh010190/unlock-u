@@ -20,9 +20,11 @@ import { DeleteIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
-import { getLocalStorageItem } from '../../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import Feedback from '../Feedback';
+import { ORGANIZATIONS } from '../../config/app-url';
+import { useHistory } from 'react-router-dom';
 
 function NotificationTabPanel(props) {
 	const { children, value, index, ...other } = props;
@@ -53,6 +55,7 @@ function a11yProps(index) {
 }
 
 export default function AdminNotification(props) {
+	const history = useHistory();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
 	const [openNotification, setOpenNotification] = useState(false);
 	const [value, setValue] = useState(0);
@@ -154,35 +157,19 @@ export default function AdminNotification(props) {
 	const readNotifications = async (e, item) => {
 		e.preventDefault();
 		try {
-			if (item.url && item.url.includes('Feedback')) {
+			if (item.url && item.url.includes('Organization')) {
 				const itemArray = item.url.split('/');
-				const type = itemArray[1] ? itemArray[1] : 0;
-				const id = itemArray[2] ? itemArray[2] : 0;
-				if (id && id !== 0 && type && type !== 0) {
-					setNotificationBy(item.notificationsBy);
-					setFeedbackType(type);
-					const feedbackDetail = await props.redirectToFeedback(`feedbckRequestId=${id}`);
-					if (feedbackDetail.status === 200) {
-						setFeedbackRedirection(true);
-						setFeedbackData({ ...feedbackDetail.data, feedbackRequestId: id });
-						handleNotificationClose();
-					}
-				}
-			} else if (item.url && item.url.includes('Comments')) {
-				const itemArray = item.url.split('/');
-				const type = itemArray[1] ? itemArray[1].trim() : 0;
-				const id = itemArray[2] ? itemArray[2].trim() : 0;
-				const feedbackDetailId = itemArray[3] ? itemArray[3].trim() : 0;
-				if (id && id !== 0 && type && type !== 0) {
-					setNotificationBy(item.notificationsBy);
-					setFeedbackType(type);
-					const feedbackDetail = await props.redirectToFeedback(`feedbckRequestId=${id}`);
-					if (feedbackDetail.status === 200) {
-						setFeedbackRedirection(true);
-						setFeedbackData({ ...feedbackDetail.data, feedbackRequestId: id, feedbackDetailId: feedbackDetailId });
-						handleNotificationClose();
-					}
-				}
+				const parentId = itemArray[1] ? parseInt(itemArray[1]) : 0;
+				const orgId = itemArray[2] ? parseInt(itemArray[2]) : 0;
+				setLocalStorageItem(
+					'redirectUrl',
+					JSON.stringify({
+						url: `Organization/${parentId}/${orgId}`,
+					})
+				);
+				handleNotificationClose();
+				history.push(ORGANIZATIONS);
+				props.updateRoute(ORGANIZATIONS);
 			}
 			props.readSingleNotification(item.id).then((resp) => {
 				if (resp) {
@@ -276,7 +263,7 @@ export default function AdminNotification(props) {
 				{
 					<div className='notification-tabs-area'>
 						<Tabs value={value} onChange={handleTabChange} aria-label={t('NotificationTabsAriaLabel')}>
-							<Tab label={getNotificationTab(0, 'Notification')} {...a11yProps(0)} />
+							<Tab label={getNotificationTab(0, 'Notifications')} {...a11yProps(0)} />
 							<Tab label={getNotificationTab(1, 'Alerts')} {...a11yProps(1)} onClick={(e) => readAlerts(e)} />
 						</Tabs>
 						<NotificationTabPanel value={value} index={0}>
