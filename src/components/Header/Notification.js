@@ -283,7 +283,7 @@ export default function Notification(props) {
 				const goalDetail = await props.getGoalsDetails(`goalObjectiveId=${goalId}&cycle=${cycleId}&year=${year}`);
 				if (goalDetail.status === 200) {
 					removeLocalStorageItem('currentUser');
-					setLocalStorageItem('expandGoal', true);
+					setLocalStorageItem('currentKey', goalId);
 					setLocalStorageItem('highlightGoal', goalId);
 					handleNotificationClose();
 					history.push(HOME);

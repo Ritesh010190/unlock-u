@@ -145,7 +145,6 @@ export default function MyGoal(props) {
 						setTimeout(() => {
 							setHighlightGoalId(0);
 							removeLocalStorageItem('highlightGoal');
-							removeLocalStorageItem('expandGoal');
 							removeLocalStorageItem('goalType');
 						}, 7000);
 					}
