@@ -61,6 +61,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const handleKRNameChange = (event: any) => {
 		const { value } = event.target;
+		if (value.length === defaultTypeChar) {
+			addNewKR(keyData);
+		}
 		updateFormDetail(keyData, 'keyDescription', value);
 	};
 

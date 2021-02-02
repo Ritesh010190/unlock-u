@@ -7,7 +7,6 @@ import { formatDate } from '../../../config/utils';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate, setObjectiveDetail, objectiveDetail } = props;
-	console.log(okrMasterData);
 	const { goalTypes } = okrMasterData;
 
 	return (
@@ -85,7 +84,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Fragment key={item.goalTypeId}>
 									<Button
 										className={`assign-${item?.name?.toLowerCase()}`}
-										onClick={(item: any) => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
+										onClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
 									>
 										{item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />} {item.name}
 									</Button>

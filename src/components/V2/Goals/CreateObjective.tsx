@@ -33,7 +33,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [isDeleted, setIsDeleted] = useState<Boolean>(false);
-	const [contributorDetail, setContributorDetail] = useState<any>({
+	const contributorObject = {
 		employeeId: 0,
 		assignmentTypeId: 0,
 		keyResult: '',
@@ -43,7 +43,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		currentValue: 0,
 		targetValue: 0,
 		message: '',
-	});
+	};
 	const keyDetailObject = {
 		id: createUUID(),
 		goalKeyId: 0,
@@ -79,10 +79,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		goalTypeId: 0,
 		myGoalsDetails: [],
 	};
-	const [myGoalsDetails, setMyGoalsDetails] = useState<any>([{ ...keyDetailObject }]);
+
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
-		myGoalsDetails: [...myGoalsDetails],
+		myGoalsDetails: [{ ...keyDetailObject }],
 	});
 
 	/** effect hooks */
@@ -131,8 +131,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param formData
 	 */
 	const addNewKR = (formData: any) => {
-		setMyGoalsDetails([...myGoalsDetails, { ...keyDetailObject, id: createUUID() }]);
-		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: myGoalsDetails });
+		const { myGoalsDetails } = objectiveDetail;
+		setObjectiveDetail({
+			...objectiveDetail,
+			myGoalsDetails: [...myGoalsDetails, { ...keyDetailObject, id: createUUID() }],
+		});
 	};
 
 	const updateFormDetail = (item: any, key: any, value: any) => {
@@ -155,11 +158,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setOpenDrawer(false);
 	};
 
+	/** delete Key Result */
 	const deleteAddedKR = (_event: any, item: any) => {
+		const { myGoalsDetails } = objectiveDetail;
 		const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== item.id);
-		// if (updatedKeyResultDetails.length === 0) {
-		// 	updatedKeyResultDetails = [...keyDetailObject];
-		// }
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
 	};
 
@@ -253,8 +255,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 							<></>
 						)}
 					</Box>
-					{Boolean(myGoalsDetails) && myGoalsDetails.length ? (
-						myGoalsDetails.map((item: Number) => (
+					{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
+						objectiveDetail.myGoalsDetails.map((item: Number) => (
 							<CreateKeyResult
 								currentCycleEndDate={currentCycleEndDate}
 								durationCycleDetail={durationCycleDetail}
@@ -266,7 +268,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 								deleteAddedKR={deleteAddedKR}
 								isDeleted={isDeleted}
 								setIsDeleted={setIsDeleted}
-								formData={myGoalsDetails.find((krData: any) => krData.index === item)}
+								formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
 							/>
 						))
 					) : (

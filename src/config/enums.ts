@@ -1,4 +1,6 @@
 export enum Enums {
+	/** -------- Objective ENUMS --------- */
+
 	/** Number */
 	ONE = 1,
 	TWO = 2,
@@ -6,5 +8,10 @@ export enum Enums {
 	NO_UNITS = 'NoUnits',
 	PERCENTAGE = 'Percentage',
 	/** Target Value */
-	TARGET = 100,
+	TARGET = 0,
+	/** Default Goal Type */
+	INDIVIDUAL = 'Individual',
+	/** Default goalStatus Status Type */
+	PUBLIC = 'Public',
+	/** ---------- Objective ENUMS ENDS ----- */
 }
