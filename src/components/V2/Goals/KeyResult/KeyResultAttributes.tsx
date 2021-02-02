@@ -1,15 +1,23 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
 import { Box, Button, FormLabel } from '@material-ui/core';
-import '../style.scss';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
-import { DurationCycleDetailProps } from '../dataTypes';
+import { formatDate } from '../../../../config/utils';
+import { Enums } from '../../../../config/enums';
+import '../style.scss';
 
 export const KrAttributes: React.FC<any> = (props) => {
-	const { open, durationCycleDetail, currentCycleEndDate, handleDrawerClose, okrMasterData } = props;
+	const {
+		open,
+		durationCycleDetail,
+		currentCycleEndDate,
+		handleDrawerClose,
+		okrMasterData,
+		keyData,
+		updateFormDetail,
+	} = props;
 
-	const [date, setDate] = useState<Date | null>(new Date());
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 
@@ -20,27 +28,38 @@ export const KrAttributes: React.FC<any> = (props) => {
 	const setMasterData = async () => {
 		try {
 			const { metricMasters } = okrMasterData;
-			const updatedData = metricMasters.map(async (item: any) => {
+			const updatedData = metricMasters.map(async (item: any, index: number) => {
 				let SvgIcon: any = `${item.name}Icon`;
 				let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
 				item.Component = Icon[SvgIcon];
+				if (metricMasters.length === index + 1 && keyData.metricId === Enums.ZERO) {
+					item.activeButton = Enums.ACTIVE;
+				}
 				return item;
 			});
 			setMetricData(await Promise.all(updatedData));
 		} catch (e) {}
 	};
 
-	const handleDateChange = (date: any, _name: any) => {
-		setDate(date);
-	};
+	/**
+	 *
+	 * @param _event
+	 * @param data
+	 */
+	const handleMetric = (_event: any, data: any) => {
+		const { metricMasters } = okrMasterData;
+		try {
+			const updatedData = metricMasters.map((item: any, index: number) => {
+				item.activeButton = '';
+				if (item.metricId === data.metricId) {
+					item.activeButton = 'active';
+				}
+				return item;
+			});
 
-	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
-		setDate(new Date(details.endOfMonthDate));
-		setOpenCalender(false);
-	};
-
-	const handleKeyboardButtonClick = (_event: any) => {
-		setOpenCalender(true);
+			setMetricData(updatedData);
+			updateFormDetail(keyData, 'metricId', data.metricId);
+		} catch (e) {}
 	};
 
 	return (
@@ -50,8 +69,8 @@ export const KrAttributes: React.FC<any> = (props) => {
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			moreButton={<></>}
 			handleDrawerClose={handleDrawerClose}
-			handleSaveClick={() => {}}
-			handleCancelClick={() => {}}
+			handleSaveClick={handleDrawerClose}
+			handleCancelClick={handleDrawerClose}
 			hideDefaultButton={false}
 		>
 			<Box className='okr-drawer-content'>
@@ -60,37 +79,39 @@ export const KrAttributes: React.FC<any> = (props) => {
 						<Box className='date-settings'>
 							<DatePicker
 								id={'kr-start-date'}
-								value={date}
-								handleDateChange={handleDateChange}
+								value={keyData.startDate}
+								handleDateChange={(date: any) => updateFormDetail(keyData, 'startDate', formatDate(new Date(date)))}
 								name={''}
 								showLabel={false}
 								minDate={new Date()}
 								maxDate={currentCycleEndDate}
 								error={''}
 								helperText={''}
-								format='MMM d'
+								format='MMM d, yyyy'
 								open={openCalender}
-								handleKeyboardButtonClick={handleKeyboardButtonClick}
 								disableToolbar={false}
 								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+								handleEndOfMonthDateSelection={(details: any) =>
+									updateFormDetail(keyData, 'startDate', formatDate(new Date(details.endOfMonthDate)))
+								}
 							/>
 							<DatePicker
 								id={'kr-due-date'}
-								value={date}
-								handleDateChange={handleDateChange}
+								value={keyData.dueDate}
+								handleDateChange={(date: any) => updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)))}
 								name={''}
 								showLabel={true}
 								minDate={new Date()}
 								maxDate={currentCycleEndDate}
 								error={''}
 								helperText={''}
-								format='MMM d'
+								format='MMM d, yyyy'
 								open={openCalender}
-								handleKeyboardButtonClick={handleKeyboardButtonClick}
 								disableToolbar={false}
 								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+								handleEndOfMonthDateSelection={(details: any) =>
+									updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)))
+								}
 							/>
 						</Box>
 						<Box className='kr-measure-unit'>
@@ -100,7 +121,10 @@ export const KrAttributes: React.FC<any> = (props) => {
 								{metricData.map((item: any) => {
 									const { Component } = item;
 									return (
-										<Button className='measure-btn'>
+										<Button
+											className={`measure-btn ${keyData.metricId === item.metricId ? 'active' : item.activeButton}`}
+											onClick={(event: any) => handleMetric(event, item)}
+										>
 											<Component /> {item.name}
 										</Button>
 									);

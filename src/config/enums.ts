@@ -2,6 +2,7 @@ export enum Enums {
 	/** -------- Objective ENUMS --------- */
 
 	/** Number */
+	ZERO = 0,
 	ONE = 1,
 	TWO = 2,
 	/** metricId default unit */
@@ -14,4 +15,7 @@ export enum Enums {
 	/** Default goalStatus Status Type */
 	PUBLIC = 'Public',
 	/** ---------- Objective ENUMS ENDS ----- */
+
+	/**  */
+	ACTIVE = 'active',
 }
