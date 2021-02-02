@@ -18,4 +18,7 @@ export enum Enums {
 
 	/**  */
 	ACTIVE = 'active',
+
+	/** */
+	DEFAULT_TYPE_CHAR = 3,
 }
