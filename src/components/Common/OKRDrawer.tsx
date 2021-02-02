@@ -17,6 +17,7 @@ interface OKRDrawerProps {
 	handleDrawerClose?: (event: any) => void;
 	handleSaveClick?: (event: any) => void;
 	handleCancelClick?: (event: any) => void;
+	isSaveButtonDisabled?: boolean;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -30,10 +31,17 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		handleDrawerClose,
 		handleSaveClick,
 		handleCancelClick,
+		isSaveButtonDisabled,
 	} = props;
 
 	return (
-		<Drawer className='okr-drawer' anchor='right' open={open || false} transitionDuration={transitionDuration || {}}>
+		<Drawer
+			className='okr-drawer'
+			onClose={handleDrawerClose}
+			anchor='right'
+			open={open || false}
+			transitionDuration={transitionDuration || {}}
+		>
 			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
 				<RightArrowIcon />
 			</Button>
@@ -48,7 +56,12 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				{/* Two button will be default */}
 				{!Boolean(hideDefaultButton) ? (
 					<Fragment>
-						<OKRButton className='button-blue-filled' text={'Save'} handleClick={handleSaveClick} />
+						<OKRButton
+							disabled={isSaveButtonDisabled || false}
+							className='button-blue-filled'
+							text={'Save'}
+							handleClick={handleSaveClick}
+						/>
 						<OKRButton className='button-blue-text' text={'Cancel'} handleClick={handleCancelClick} />
 					</Fragment>
 				) : (

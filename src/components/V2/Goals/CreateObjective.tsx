@@ -9,6 +9,7 @@ import { GoalAttributes } from './GoalAttributes';
 import { OKRButton } from '../../Common/OKRButton';
 import { getCurrentQuarterAndYear, formatDate, createUUID, getUserDetails } from '../../../config/utils';
 import { Enums } from '../../../config/enums';
+import AlertDialog from '../../Common/Dialog';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -33,6 +34,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [isDeleted, setIsDeleted] = useState<Boolean>(false);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const contributorObject = {
 		employeeId: 0,
 		assignmentTypeId: 0,
@@ -154,8 +156,41 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setOpenDrawer(true);
 	};
 
-	const handleDrawerClose = (_event: any) => {
-		setOpenDrawer(false);
+	const isGoalAttributeUpdated = () => {
+		return objectiveDetail &&
+			(objectiveDetail.objectiveDescription ||
+				objectiveDetail.isPrivate ||
+				formatDate(objectiveDetail.startDate) !== formatDate(new Date()) ||
+				formatDate(objectiveDetail.endDate) !== formatDate(currentCycleEndDate) ||
+				objectiveDetail.goalTypeId)
+			? false
+			: true;
+	};
+
+	const handleDrawerClose = (event: any, type: String) => {
+		if (type === 'save') {
+			setOpenDrawer(false);
+		} else if (type === 'close') {
+			!isGoalAttributeUpdated()
+				? setModalProps({ open: true, type: '', message: t('unSavedItemAlert'), module: 'user' })
+				: setOpenDrawer(false);
+		}
+	};
+
+	const handleCloseModal = (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			setObjectiveDetail({
+				...objectiveDetail,
+				isPrivate: goalDetailObject.isPrivate,
+				objectiveDescription: goalDetailObject.objectiveDescription,
+				startDate: goalDetailObject.startDate,
+				endDate: goalDetailObject.endDate,
+				goalTypeId: goalDetailObject.goalTypeId,
+			});
+			setOpenDrawer(false);
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
 	/** delete Key Result */
@@ -303,6 +338,15 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setObjectiveDetail={setObjectiveDetail}
 					t={t}
 					{...props}
+					isGoalAttributeUpdated={isGoalAttributeUpdated}
+				/>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
 				/>
 			)}
 		</Fragment>
