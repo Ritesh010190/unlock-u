@@ -49,10 +49,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 
-	useEffect(() => {
-		console.log(keyData);
-		///Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar && addNewKR(keyData);
-	}, [keyData]);
+	// useEffect(() => {
+	// 	console.log(keyData);
+	// 	///Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar && addNewKR(keyData);
+	// }, [keyData]);
 
 	const handleKRDateChange = (date: Date, _name: String) => {
 		setOpenCalender(false);
