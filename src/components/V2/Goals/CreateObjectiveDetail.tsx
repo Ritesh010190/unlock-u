@@ -101,6 +101,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					objectiveDetail.myGoalsDetails.map((item: Number) => (
 						<CreateKeyResult
 							currentCycleEndDate={currentCycleEndDate}
+							objectiveEndDate={objectiveDetail.endDate || new Date()}
+							objectiveStartDate={objectiveDetail.startDate || new Date()}
 							durationCycleDetail={durationCycleDetail}
 							defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
 							t={t}
