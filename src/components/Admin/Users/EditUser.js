@@ -252,7 +252,6 @@ export const EditUser = (props) => {
 
 										<div className='users-fields'>
 											<TextField
-												required
 												className='users-fields-col2 employee-code'
 												id='employee-code'
 												label={t('employeeIDLabel')}
@@ -263,8 +262,6 @@ export const EditUser = (props) => {
 												}}
 												value={formData.employeeCode}
 												onChange={(e) => handleChange(e, 'employeeCode')}
-												error={isFormSubmit && formData.employeeCode === ''}
-												helperText={isFormSubmit && formData.employeeCode === '' ? t('employeeIDRequired') : ''}
 											/>
 											<TextField
 												required
