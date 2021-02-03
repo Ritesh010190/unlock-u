@@ -25,11 +25,12 @@ interface CreateKeyResultProps {
 	updateFormDetail: (item: any, key: any, value: any) => void;
 	deleteAddedKR: (event: any, item: any) => void;
 	t: (name: String) => string;
+	objectiveEndDate?: string;
+	objectiveStartDate?: string;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const {
-		currentCycleEndDate,
 		durationCycleDetail,
 		keyData,
 		defaultTypeChar,
@@ -37,6 +38,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		updateFormDetail,
 		deleteAddedKR,
 		addNewKR,
+		objectiveEndDate,
+		objectiveStartDate,
 	} = props;
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -98,8 +101,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										handleDateChange={handleKRDateChange}
 										name={''}
 										showLabel={false}
-										minDate={new Date()}
-										maxDate={currentCycleEndDate}
+										minDate={new Date(objectiveStartDate || new Date())}
+										maxDate={new Date(objectiveEndDate || new Date())}
 										error={''}
 										helperText={''}
 										format='MMM d'

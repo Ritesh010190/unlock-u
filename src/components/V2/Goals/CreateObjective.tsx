@@ -1,11 +1,6 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
-import { CancelIcon } from '../../../config/svg/Action';
-import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
-import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { GoalAttributes } from './GoalAttributes';
-import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import { getCurrentQuarterAndYear, formatDate, createUUID, getUserDetails } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
@@ -97,7 +92,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleDateChange = (date: any, _name: any) => {
 		setOpenCalender(false);
-		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date) });
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => ({
+			...item,
+			dueDate: formatDate(date),
+		}));
+		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
 	};
 
 	/**
@@ -106,7 +105,15 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setOpenCalender(false);
-		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(details.endOfMonthDate) });
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => ({
+			...item,
+			dueDate: formatDate(details.endOfMonthDate),
+		}));
+		setObjectiveDetail({
+			...objectiveDetail,
+			endDate: formatDate(details.endOfMonthDate),
+			myGoalsDetails: [...updatedData],
+		});
 	};
 
 	/**
