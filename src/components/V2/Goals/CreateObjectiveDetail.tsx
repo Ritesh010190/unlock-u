@@ -29,6 +29,16 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		year,
 	} = props;
 
+	const isDisabled = () => {
+		return Boolean(objectiveDetail) &&
+			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
+			Boolean(objectiveDetail.myGoalsDetails) &&
+			objectiveDetail.myGoalsDetails.length &&
+			objectiveDetail.myGoalsDetails.find((item: any) => item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR)
+			? false
+			: true;
+	};
+
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -105,16 +115,19 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
+
 				{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
 						<OKRButton
 							className='button-blue-filled'
 							text={t('AddAnotherGoal')}
+							disabled={isDisabled()}
 							handleClick={(event: any) => handleSaveObjective(event, 1)}
 						/>
 						<OKRButton
 							className='button-blue-border'
 							text={t('saveAndExitBtn')}
+							disabled={isDisabled()}
 							handleClick={(event: any) => handleSaveObjective(event, 2)}
 						/>
 					</Box>
