@@ -1,11 +1,12 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Button, TextField } from '@material-ui/core';
+import { Box, TextField } from '@material-ui/core';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
 import { AddNotesIcon, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { KrAttributes } from './KeyResultAttributes';
 import { formatDate } from '../../../../config/utils';
+import { OKRButton } from '../../../Common/OKRButton';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -114,9 +115,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 									/>
 								</Box>
 							</Box>
-							<Button className='delete-btn' onClick={(event) => deleteAddedKR(event, keyData)}>
-								<DeleteIcon />
-							</Button>
+							<OKRButton
+								className='delete-btn'
+								handleClick={(event) => deleteAddedKR(event, keyData)}
+								icon={<DeleteIcon />}
+							/>
 						</Box>
 					) : (
 						<></>
@@ -124,12 +127,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				</Box>
 				{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 					<Box className='kr-field-actions'>
-						<Button className='settings-btn' onClick={handleDrawerOpen}>
-							<SettingsIcon />
-						</Button>
-						<Button className='add-notes-btn'>
-							<AddNotesIcon />
-						</Button>
+						<OKRButton className='settings-btn' handleClick={handleDrawerOpen} icon={<SettingsIcon />} />
+						<OKRButton className='add-notes-btn' icon={<AddNotesIcon />} />
 					</Box>
 				) : (
 					<></>

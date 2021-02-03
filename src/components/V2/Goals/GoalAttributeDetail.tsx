@@ -1,9 +1,10 @@
 import React, { Fragment } from 'react';
-import { Box, Button, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
+import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
 import DatePicker from '../../Common/DatePicker';
 import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { formatDate } from '../../../config/utils';
+import { OKRButton } from '../../Common/OKRButton';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate, setObjectiveDetail, objectiveDetail } = props;
@@ -83,12 +84,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							{goalTypes &&
 								goalTypes.map((item: any) => (
 									<Fragment key={item.goalTypeId}>
-										<Button
+										<OKRButton
 											className={`assign-${item?.name?.toLowerCase()}`}
-											onClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
-										>
-											{item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />} {item.name}
-										</Button>
+											handleClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
+											text={item.name}
+											icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+										/>
 									</Fragment>
 								))}
 						</Box>
