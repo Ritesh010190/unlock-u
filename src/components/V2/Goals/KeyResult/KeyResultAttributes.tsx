@@ -1,10 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
-import { Box, Button, FormLabel } from '@material-ui/core';
+import { Box, FormLabel } from '@material-ui/core';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import { formatDate } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
+import { OKRButton } from '../../../Common/OKRButton';
 import '../style.scss';
 
 export const KrAttributes: React.FC<any> = (props) => {
@@ -122,12 +123,12 @@ export const KrAttributes: React.FC<any> = (props) => {
 								{metricData.map((item: any) => {
 									const { Component } = item;
 									return (
-										<Button
+										<OKRButton
 											className={`measure-btn ${keyData.metricId === item.metricId ? 'active' : item.activeButton}`}
-											onClick={(event: any) => handleMetric(event, item)}
-										>
-											<Component /> {item.name}
-										</Button>
+											handleClick={(event: any) => handleMetric(event, item)}
+											icon={<Component />}
+											text={item.name}
+										/>
 									);
 								})}
 							</Box>
