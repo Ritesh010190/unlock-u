@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import {
 	Box,
 	ClickAwayListener,
+	FormControlLabel,
 	FormLabel,
 	Grow,
 	InputAdornment,
@@ -10,6 +11,7 @@ import {
 	MenuList,
 	Paper,
 	Popper,
+	Switch,
 	TextField,
 } from '@material-ui/core';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
@@ -46,6 +48,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
 	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
 	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
+	const [isBoolean, setIsBoolean] = useState<any>(null);
 
 	useEffect(() => {
 		setMasterData();
@@ -95,8 +98,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setSelectedCurrency(null);
 			if ([1, 2, 3].includes(data.metricId)) {
 				setIsNoUnitOrBoolean(data);
+				setIsBoolean(null);
+			} else if (data.metricId === 4) {
+				setIsBoolean(data);
 			} else {
 				setIsNoUnitOrBoolean(null);
+				setIsBoolean(null);
 			}
 		} catch (e) {
 			console.error(e);
@@ -147,7 +154,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			</MenuList>
 		);
 	};
-	console.log(isNoUnitOrBoolean);
+
 	return (
 		<OKRDrawer
 			headerTitle={'Key Result Attributes'}
@@ -238,7 +245,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='kr-metrics-fileds'>
-							{isNoUnitOrBoolean ? (
+							{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
 								<Box display='flex'>
 									<TextField
 										className='current-value'
@@ -293,6 +300,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										}
 									/>
 								</Box>
+							) : Boolean(isBoolean) ? (
+								<FormControlLabel control={<Switch name='yes-no' checked={false} />} label='Yes/No' />
 							) : (
 								<> </>
 							)}
