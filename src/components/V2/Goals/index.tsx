@@ -6,7 +6,7 @@ import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { CreateObjective } from './CreateObjective';
-import { getEndDateForEveryMonthForQuarter } from '../../../config/utils';
+import { getEndDateForEveryMonthForQuarter, getUserDetails } from '../../../config/utils';
 
 export const Goals: React.FC<any> = (props) => {
 	const { t } = useTranslation();
@@ -42,6 +42,12 @@ export const Goals: React.FC<any> = (props) => {
 		setShowAddGoal(show);
 	};
 
+	const fetchDashboardList = () => {
+		const userDetail = getUserDetails();
+		const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
+		props.getDashboardDetail(data, true);
+	};
+
 	return (
 		<Box className='wrapper-container'>
 			<PageHeader {...props} showAddGoalForm={showAddGoalForm} />
@@ -59,6 +65,7 @@ export const Goals: React.FC<any> = (props) => {
 						currentCycleId={currentCycleId}
 						year={year}
 						t={t}
+						fetchDashboardList={fetchDashboardList}
 					/>
 				</Box>
 			)}

@@ -881,7 +881,8 @@ export default function MyGoal(props) {
 																				okr={okr}
 																				contributors={okr.contributors}
 																			/>
-																			{!props.listOkrResult.isLocked &&
+																			{!isNewDashboard &&
+																				!props.listOkrResult.isLocked &&
 																				isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 																				!currentUser &&
 																				!okr.isPrivate && (
@@ -945,7 +946,8 @@ export default function MyGoal(props) {
 																						type='key'
 																						contributors={item.contributors}
 																					/>
-																					{!props.listOkrResult.isLocked &&
+																					{!isNewDashboard &&
+																						!props.listOkrResult.isLocked &&
 																						!okr.isPrivate &&
 																						isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 																						!currentUser && (

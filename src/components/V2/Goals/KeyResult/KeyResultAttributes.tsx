@@ -1,8 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
 	Box,
-	Button,
 	ClickAwayListener,
 	FormLabel,
 	Grow,
@@ -17,6 +16,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import { formatDate } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
+import { OKRButton } from '../../../Common/OKRButton';
 import '../style.scss';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 
@@ -142,14 +142,12 @@ export const KrAttributes: React.FC<any> = (props) => {
 								{metricData.map((item: any) => {
 									const { Component } = item;
 									return (
-										<Button
-											className={`measure-btn ${item.name}-btn ${
-												keyData.metricId === item.metricId ? 'active' : item.activeButton
-											}`}
-											onClick={(event: any) => handleMetric(event, item)}
-										>
-											<Component /> {item.name}
-										</Button>
+										<OKRButton
+											className={`measure-btn ${keyData.metricId === item.metricId ? 'active' : item.activeButton}`}
+											handleClick={(event: any) => handleMetric(event, item)}
+											icon={<Component />}
+											text={item.name}
+										/>
 									);
 								})}
 								<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>

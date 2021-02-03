@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
+import { Box, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
@@ -42,9 +42,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
-				<Button className='cancel-btn' onClick={handleCloseCreateGoal}>
-					<CancelIcon />
-				</Button>
+				<OKRButton className='cancel-btn' icon={<CancelIcon />} handleClick={handleCloseCreateGoal} />
 				<Box className='create-obj'>
 					<Box className='obj-field' display='flex' justifyContent='space-between'>
 						<TextField
@@ -86,12 +84,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					</Box>
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Box className='obj-field-actions'>
-							<Button className='settings-btn' onClick={handleDrawerOpen}>
-								<SettingsIcon />
-							</Button>
-							<Button className='add-notes-btn'>
-								<AddNotesIcon />
-							</Button>
+							<OKRButton className='settings-btn' icon={<SettingsIcon />} handleClick={handleDrawerOpen} />
+							<OKRButton className='add-notes-btn' icon={<AddNotesIcon />} />
 						</Box>
 					) : (
 						<></>
@@ -101,6 +95,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					objectiveDetail.myGoalsDetails.map((item: Number) => (
 						<CreateKeyResult
 							currentCycleEndDate={currentCycleEndDate}
+							objectiveEndDate={objectiveDetail.endDate || new Date()}
+							objectiveStartDate={objectiveDetail.startDate || new Date()}
 							durationCycleDetail={durationCycleDetail}
 							defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
 							t={t}
