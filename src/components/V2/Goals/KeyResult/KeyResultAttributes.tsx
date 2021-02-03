@@ -1,11 +1,24 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect } from 'react';
-import { Box, Button, FormLabel } from '@material-ui/core';
+import React, { useState, useEffect, useRef } from 'react';
+import {
+	Box,
+	Button,
+	ClickAwayListener,
+	FormLabel,
+	Grow,
+	InputAdornment,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+	TextField,
+} from '@material-ui/core';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import { formatDate } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import '../style.scss';
+import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const KrAttributes: React.FC<any> = (props) => {
 	const {
@@ -19,7 +32,9 @@ export const KrAttributes: React.FC<any> = (props) => {
 	} = props;
 
 	const [metricData, setMetricData] = useState<any>([]);
-	const [openCalender, setOpenCalender] = useState<Boolean>(false);
+	const [openCalender, setOpenCalender] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [openMenu, setOpenMenu] = useState<boolean>(false);
 
 	useEffect(() => {
 		setMasterData();
@@ -61,6 +76,12 @@ export const KrAttributes: React.FC<any> = (props) => {
 			setMetricData(updatedData);
 			updateFormDetail(keyData, 'metricId', data.metricId);
 		} catch (e) {}
+		setAnchorEl(anchorEl ? null : _event.currentTarget);
+		setOpenMenu(anchorEl ? false : true);
+	};
+	const handleClose = () => {
+		setAnchorEl(null);
+		setOpenMenu(false);
 	};
 
 	return (
@@ -117,19 +138,88 @@ export const KrAttributes: React.FC<any> = (props) => {
 						</Box>
 						<Box className='kr-measure-unit'>
 							<FormLabel component='legend'>How would you like to measure the progress?</FormLabel>
-
 							<Box display='flex'>
 								{metricData.map((item: any) => {
 									const { Component } = item;
 									return (
 										<Button
-											className={`measure-btn ${keyData.metricId === item.metricId ? 'active' : item.activeButton}`}
+											className={`measure-btn ${item.name}-btn ${
+												keyData.metricId === item.metricId ? 'active' : item.activeButton
+											}`}
 											onClick={(event: any) => handleMetric(event, item)}
 										>
 											<Component /> {item.name}
 										</Button>
 									);
 								})}
+								<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
+									{({ TransitionProps }) => (
+										<Grow {...TransitionProps}>
+											<Paper>
+												<ClickAwayListener onClickAway={handleClose}>
+													<MenuList autoFocusItem={openMenu} id='role-list-grow'>
+														<MenuItem>
+															<DollarIcon />
+															Dollar
+														</MenuItem>
+														<MenuItem>
+															<EuroIcon />
+															Euro
+														</MenuItem>
+														<MenuItem>
+															<RupeeIcon />
+															Rupee
+														</MenuItem>
+														<MenuItem>
+															<YenIcon />
+															Yen
+														</MenuItem>
+														<MenuItem>
+															<PoundIcon />
+															Pound
+														</MenuItem>
+													</MenuList>
+												</ClickAwayListener>
+											</Paper>
+										</Grow>
+									)}
+								</Popper>
+							</Box>
+						</Box>
+						<Box className='kr-metrics-fileds'>
+							<Box display='flex'>
+								<TextField
+									className='current-value'
+									label={'Current'}
+									placeholder={'0.00'}
+									fullWidth
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{
+										startAdornment: (
+											<InputAdornment position='start'>
+												<DollarIcon />
+											</InputAdornment>
+										),
+									}}
+								/>
+								<TextField
+									className='target-value'
+									label={'Target'}
+									placeholder={'3,850,00.00'}
+									fullWidth
+									InputLabelProps={{
+										shrink: true,
+									}}
+									InputProps={{
+										startAdornment: (
+											<InputAdornment position='start'>
+												<DollarIcon />
+											</InputAdornment>
+										),
+									}}
+								/>
 							</Box>
 						</Box>
 					</form>
