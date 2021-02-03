@@ -40,6 +40,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		updateFormDetail,
 		objectiveStartDate,
 		objectiveEndDate,
+		isKRAttributeUpdated,
+		setIsUpdated,
 	} = props;
 
 	const [metricData, setMetricData] = useState<any>([]);
@@ -105,6 +107,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setIsNoUnitOrBoolean(null);
 				setIsBoolean(null);
 			}
+			setIsUpdated(true);
 		} catch (e) {
 			console.error(e);
 		}
@@ -161,10 +164,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			open={open}
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			moreButton={<></>}
-			handleDrawerClose={handleDrawerClose}
-			handleSaveClick={handleDrawerClose}
-			handleCancelClick={handleDrawerClose}
+			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+			handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 			hideDefaultButton={false}
+			isSaveButtonDisabled={isKRAttributeUpdated()}
 		>
 			<Box className='okr-drawer-content'>
 				<Box className='okr-drawer-content-inner'>
@@ -176,6 +180,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								handleDateChange={(date: any) => {
 									updateFormDetail(keyData, 'startDate', formatDate(new Date(date)));
 									setOpenCalender(false);
+									setIsUpdated(true);
 								}}
 								name={''}
 								showLabel={false}
@@ -190,6 +195,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								handleEndOfMonthDateSelection={(details: any) => {
 									updateFormDetail(keyData, 'startDate', formatDate(new Date(details.endOfMonthDate)));
 									setOpenCalender(false);
+									setIsUpdated(true);
 								}}
 							/>
 							<DatePicker
@@ -198,6 +204,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								handleDateChange={(date: any) => {
 									updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)));
 									setOpenCalender(false);
+									setIsUpdated(true);
 								}}
 								name={''}
 								showLabel={true}
@@ -212,6 +219,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								handleEndOfMonthDateSelection={(details: any) => {
 									updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)));
 									setOpenCalender(false);
+									setIsUpdated(true);
 								}}
 							/>
 						</Box>
