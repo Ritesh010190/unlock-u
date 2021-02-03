@@ -90,6 +90,10 @@ export const ALIGN_GOALS_PENDING = 'ALIGN_GOALS_PENDING';
 export const ALIGN_GOALS_SUCCESS = 'ALIGN_GOALS_SUCCESS';
 export const ALIGN_GOALS_FAILED = 'ALIGN_GOALS_FAILED';
 
+export const GET_OKR_MASTER_PENDING = 'GET_OKR_MASTER_PENDING';
+export const GET_OKR_MASTER_SUCCESS = 'GET_OKR_MASTER_SUCCESS';
+export const GET_OKR_MASTER_FAILED = 'GET_OKR_MASTER_FAILED';
+
 /**=========================== OKR END ================================**/
 
 /**========================== Feedback ================================**/

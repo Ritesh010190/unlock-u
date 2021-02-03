@@ -1,0 +1,140 @@
+import React from 'react';
+import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
+import { CancelIcon } from '../../../config/svg/Action';
+import { Enums } from '../../../config/enums';
+import DatePicker from '../../Common/DatePicker';
+import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { CreateKeyResult } from './KeyResult/CreateKeyResult';
+import { OKRButton } from '../../Common/OKRButton';
+
+export const CreateObjectiveDetail: React.FC<any> = (props) => {
+	const {
+		t,
+		addNewKR,
+		deleteAddedKR,
+		updateFormDetail,
+		openCalender,
+		handleSaveObjective,
+		showAddGoal,
+		durationCycleDetail,
+		handleKeyboardButtonClick,
+		quarterSymbol,
+		handleDrawerOpen,
+		handleEndOfMonthDateSelection,
+		handleCloseCreateGoal,
+		objectiveDetail,
+		handleObjectiveNameChange,
+		handleDateChange,
+		currentCycleEndDate,
+		year,
+	} = props;
+
+	const isDisabled = () => {
+		return Boolean(objectiveDetail) &&
+			objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR &&
+			Boolean(objectiveDetail.myGoalsDetails) &&
+			objectiveDetail.myGoalsDetails.length &&
+			objectiveDetail.myGoalsDetails.find((item: any) => item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR)
+			? false
+			: true;
+	};
+
+	return (
+		<Collapse in={showAddGoal}>
+			<Box className='create-okr-card'>
+				<Button className='cancel-btn' onClick={handleCloseCreateGoal}>
+					<CancelIcon />
+				</Button>
+				<Box className='create-obj'>
+					<Box className='obj-field' display='flex' justifyContent='space-between'>
+						<TextField
+							className='add-objective'
+							value={objectiveDetail?.objectiveName}
+							onChange={handleObjectiveNameChange}
+							multiline
+							rows={2}
+							placeholder={t('TypeObjectiveName')}
+							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
+						/>
+						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
+							<Box className='obj-field-right'>
+								<Box className='due-date'>
+									<Box className='calender-date'>
+										<DatePicker
+											value={objectiveDetail.endDate}
+											handleDateChange={handleDateChange}
+											name={''}
+											showLabel={false}
+											minDate={new Date()}
+											maxDate={currentCycleEndDate}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											open={openCalender}
+											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											disableToolbar={false}
+											durationCycleDetail={durationCycleDetail}
+											handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+										/>
+									</Box>
+									<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
+								</Box>
+							</Box>
+						) : (
+							<></>
+						)}
+					</Box>
+					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
+						<Box className='obj-field-actions'>
+							<Button className='settings-btn' onClick={handleDrawerOpen}>
+								<SettingsIcon />
+							</Button>
+							<Button className='add-notes-btn'>
+								<AddNotesIcon />
+							</Button>
+						</Box>
+					) : (
+						<></>
+					)}
+				</Box>
+				{Boolean(objectiveDetail?.myGoalsDetails) && objectiveDetail?.myGoalsDetails.length ? (
+					objectiveDetail.myGoalsDetails.map((item: Number) => (
+						<CreateKeyResult
+							currentCycleEndDate={currentCycleEndDate}
+							durationCycleDetail={durationCycleDetail}
+							defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
+							t={t}
+							addNewKR={addNewKR}
+							updateFormDetail={updateFormDetail}
+							keyData={item}
+							deleteAddedKR={deleteAddedKR}
+							formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}
+							{...props}
+						/>
+					))
+				) : (
+					<></>
+				)}
+
+				{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
+					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
+						<OKRButton
+							className='button-blue-filled'
+							text={t('AddAnotherGoal')}
+							disabled={isDisabled()}
+							handleClick={(event: any) => handleSaveObjective(event, 1)}
+						/>
+						<OKRButton
+							className='button-blue-border'
+							text={t('saveAndExitBtn')}
+							disabled={isDisabled()}
+							handleClick={(event: any) => handleSaveObjective(event, 2)}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
+			</Box>
+		</Collapse>
+	);
+};

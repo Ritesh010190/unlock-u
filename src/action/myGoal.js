@@ -18,6 +18,7 @@ import {
 	fetchProgressReportAPI,
 	getGoalsDetailsAPI,
 	updateSequenceAPI,
+	getOkrMasterDataApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -141,7 +142,6 @@ const addGoalsFailed = (error) => ({
 
 export const addMyGoals = (data) => {
 	return (dispatch) => {
-		dispatch(addGoalsPending());
 		return addGoalsAPI(data)
 			.then((response) => {
 				if (response.status === 200) {
@@ -350,5 +350,47 @@ export const fetchProgressReport = (data) => {
 export const updateSequence = (data) => {
 	return () => {
 		return updateSequenceAPI(data);
+	};
+};
+
+/** Get OKR Master Data for Creating OKR */
+const getOkrMasterPending = () => ({
+	type: actionTypes.GET_OKR_MASTER_PENDING,
+});
+const getOkrMasterCompleted = (payload) => ({
+	type: actionTypes.GET_OKR_MASTER_SUCCESS,
+	payload,
+});
+const getOkrMasterFailed = (error) => ({
+	type: actionTypes.GET_OKR_MASTER_FAILED,
+	error,
+});
+
+export const getOkrMasterData = () => {
+	return (dispatch) => {
+		dispatch(getOkrMasterPending());
+		return getOkrMasterDataApi()
+			.then((response) => {
+				if (response.status === 200) {
+					dispatch(getOkrMasterCompleted(response.data));
+				} else {
+					dispatch(getOkrMasterFailed(response));
+				}
+			})
+			.catch((error) => {
+				dispatch(getOkrMasterFailed(error));
+			});
+	};
+};
+/** OKR Master Data End */
+
+/** add Update Goal -- creating new action that will return simple promise will not map with reducer */
+export const addUpdateObjective = (data, isAdd) => {
+	return () => {
+		if (isAdd) {
+			return addGoalsAPI(data);
+		} else {
+			return updateGoalsAPI(data);
+		}
 	};
 };

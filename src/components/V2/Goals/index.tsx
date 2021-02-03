@@ -13,13 +13,20 @@ export const Goals: React.FC<any> = (props) => {
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
-	const cycleDetail = getLocalStorageItem('cycleDetail') ? JSON.parse(getLocalStorageItem('cycleDetail') || '') : null;
-	const year = getLocalStorageItem('year') || null;
+	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
+	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
 	// const userDetail = getLocalStorageItem('userDetail') ? JSON.parse(getLocalStorageItem('userDetail') || '') : null;
 	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
+
+	/** effect hooks */
+	useEffect(() => {
+		/** get master data for OKR */
+		props.getOkrMasterData();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	useEffect(() => {
 		const durationForQuarter = getEndDateForEveryMonthForQuarter(
@@ -38,22 +45,24 @@ export const Goals: React.FC<any> = (props) => {
 	return (
 		<Box className='wrapper-container'>
 			<PageHeader {...props} showAddGoalForm={showAddGoalForm} />
-			<Dashboard {...props} />
-			<Box className='my-goals-area'>
-				<Box className='my-goals-title'>
-					<Typography variant='h4'>{t('myGoals')}</Typography>
+			{showAddGoal && (
+				<Box className='my-goals-area'>
+					<Box className='my-goals-title'>
+						<Typography variant='h4'>{t('myGoals')}</Typography>
+					</Box>
+					<CreateObjective
+						{...props}
+						showAddGoalForm={showAddGoalForm}
+						showAddGoal={showAddGoal}
+						durationCycleDetail={durationCycleDetail}
+						currentCycleEndDate={currentCycleEndDate}
+						currentCycleId={currentCycleId}
+						year={year}
+						t={t}
+					/>
 				</Box>
-				<CreateObjective
-					{...props}
-					showAddGoalForm={showAddGoalForm}
-					showAddGoal={showAddGoal}
-					durationCycleDetail={durationCycleDetail}
-					currentCycleEndDate={currentCycleEndDate}
-					cycleDetail={cycleDetail}
-					year={year}
-					t={t}
-				/>
-			</Box>
+			)}
+			<Dashboard {...props} />
 		</Box>
 	);
 };
