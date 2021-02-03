@@ -143,7 +143,9 @@ export const KrAttributes: React.FC<any> = (props) => {
 									const { Component } = item;
 									return (
 										<OKRButton
-											className={`measure-btn ${keyData.metricId === item.metricId ? 'active' : item.activeButton}`}
+											className={`measure-btn ${item.name}-btn ${
+												keyData.metricId === item.metricId ? 'active' : item.activeButton
+											}`}
 											handleClick={(event: any) => handleMetric(event, item)}
 											icon={<Component />}
 											text={item.name}
