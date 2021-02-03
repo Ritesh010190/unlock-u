@@ -92,6 +92,9 @@
 			background: $backgroundColor91;
 			border-radius: 6px;
 			@include transition;
+			animation-name: slide-down;
+			animation-duration: 1s;
+
 			&:hover {
 				background-color: $backgroundColor9;
 			}
