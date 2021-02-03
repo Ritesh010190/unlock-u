@@ -6,6 +6,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
 import { DurationCycleDetailProps } from '../dataTypes';
 import { BolleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
+import { KebabIconH } from '../../../../config/svg/CommonSvg';
 
 export const KrAttributes: React.FC<any> = (props) => {
 	const { open, durationCycleDetail, currentCycleEndDate, handleDrawerClose } = props;
@@ -81,6 +82,7 @@ export const KrAttributes: React.FC<any> = (props) => {
 								<Button className='measure-btn'>
 									<CurrencyIcon />
 									Currency
+									<KebabIconH />
 								</Button>
 								<Button className='measure-btn'>
 									<NumbersIcon />
