@@ -40,6 +40,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		updateFormDetail,
 		objectiveStartDate,
 		objectiveEndDate,
+		isKRAttributeUpdated,
+		setIsUpdated,
 	} = props;
 
 	const [metricData, setMetricData] = useState<any>([]);
@@ -50,9 +52,34 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
 	const [isBoolean, setIsBoolean] = useState<any>(null);
 
+	// useEffect(() => {
+	// 	setMasterData();
+	// }, [okrMasterData]);
 	useEffect(() => {
-		setMasterData();
-	}, [okrMasterData]);
+		okrMasterData && setMasterData();
+		const { metricMasters } = okrMasterData;
+		if (keyData.metricId === 2) {
+			const metricData =
+				Boolean(metricMasters) && metricMasters.length
+					? metricMasters.find((item: any) => item.metricId === keyData.metricId)
+					: '';
+			const { metricDataMaster } = metricData;
+			const currencyDetail =
+				Boolean(metricDataMaster) && metricDataMaster.length
+					? metricDataMaster.find((item: any) => item.dataId === keyData.currencyId)
+					: '';
+			handleCurrencySelection(currencyDetail);
+		}
+		if ([1, 2, 3].includes(keyData.metricId)) {
+			setIsNoUnitOrBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
+			setIsBoolean(null);
+		} else if (keyData.metricId === 4) {
+			setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
+		} else {
+			setIsNoUnitOrBoolean(null);
+			setIsBoolean(null);
+		}
+	}, [keyData, okrMasterData]);
 
 	const setMasterData = async () => {
 		try {
@@ -86,6 +113,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				}
 				return item;
 			});
+			updateFormDetail(keyData, 'currentValue', 0);
+			updateFormDetail(keyData, 'targetValue', 0);
 			if (data.metricId === 2) {
 				setAnchorEl(anchorEl ? null : event.currentTarget);
 				setOpenMenu(anchorEl ? false : true);
@@ -96,7 +125,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setMetricData(updatedData);
 			updateFormDetail(keyData, 'metricId', data.metricId);
 			setSelectedCurrency(null);
-			if ([1, 2, 3].includes(data.metricId)) {
+			if ([1, 3].includes(data.metricId)) {
 				setIsNoUnitOrBoolean(data);
 				setIsBoolean(null);
 			} else if (data.metricId === 4) {
@@ -105,6 +134,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setIsNoUnitOrBoolean(null);
 				setIsBoolean(null);
 			}
+			setIsUpdated(true);
 		} catch (e) {
 			console.error(e);
 		}
@@ -113,10 +143,31 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpenMenu(false);
 	};
+	const handelCurrentValueChange = (event: any) => {
+		const { value } = event.target;
+		const regexp = /^[0-9\b]+$/;
+		if (value === '' || regexp.test(value)) {
+			updateFormDetail(keyData, 'currentValue', parseInt(value));
+		}
+		setIsUpdated(true);
+	};
+	const handelTargetValueChange = (event: any) => {
+		const { value } = event.target;
+		const regexp = /^[0-9\b]+$/;
+		if (value === '' || regexp.test(value)) {
+			updateFormDetail(keyData, 'targetValue', parseInt(value));
+		}
+		setIsUpdated(true);
+	};
 	const handleCurrencySelection = (selectedCurrency: any) => {
-		setSelectedCurrency(selectedCurrency);
-		setAnchorEl(null);
-		setOpenMenu(false);
+		if (Boolean(selectedCurrency)) {
+			setSelectedCurrency(selectedCurrency);
+			setIsNoUnitOrBoolean(selectedCurrency);
+			setIsBoolean(null);
+			updateFormDetail(keyData, 'currencyId', selectedCurrency.dataId);
+			setAnchorEl(null);
+			setOpenMenu(false);
+		}
 	};
 	const getCurrencyIcon = (currencyName: String) => {
 		switch (currencyName) {
@@ -161,10 +212,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			open={open}
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			moreButton={<></>}
-			handleDrawerClose={handleDrawerClose}
-			handleSaveClick={handleDrawerClose}
-			handleCancelClick={handleDrawerClose}
+			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+			handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 			hideDefaultButton={false}
+			isSaveButtonDisabled={isKRAttributeUpdated()}
 		>
 			<Box className='okr-drawer-content'>
 				<Box className='okr-drawer-content-inner'>
@@ -176,6 +228,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								handleDateChange={(date: any) => {
 									updateFormDetail(keyData, 'startDate', formatDate(new Date(date)));
 									setOpenCalender(false);
+									setIsUpdated(true);
 								}}
 								name={''}
 								showLabel={false}
@@ -190,6 +243,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								handleEndOfMonthDateSelection={(details: any) => {
 									updateFormDetail(keyData, 'startDate', formatDate(new Date(details.endOfMonthDate)));
 									setOpenCalender(false);
+									setIsUpdated(true);
 								}}
 							/>
 							<DatePicker
@@ -198,6 +252,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								handleDateChange={(date: any) => {
 									updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)));
 									setOpenCalender(false);
+									setIsUpdated(true);
 								}}
 								name={''}
 								showLabel={true}
@@ -212,6 +267,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								handleEndOfMonthDateSelection={(details: any) => {
 									updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)));
 									setOpenCalender(false);
+									setIsUpdated(true);
 								}}
 							/>
 						</Box>
@@ -248,10 +304,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
 								<Box display='flex'>
 									<TextField
+										value={keyData.currentValue || ''}
 										className='current-value'
 										label={'Current'}
 										placeholder={'0.00'}
 										fullWidth
+										onChange={handelCurrentValueChange}
 										InputLabelProps={{
 											shrink: true,
 										}}
@@ -274,10 +332,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										}
 									/>
 									<TextField
+										value={keyData.targetValue || ''}
 										className='target-value'
 										label={'Target'}
 										placeholder={'0.00'}
 										fullWidth
+										onChange={handelTargetValueChange}
 										InputLabelProps={{
 											shrink: true,
 										}}

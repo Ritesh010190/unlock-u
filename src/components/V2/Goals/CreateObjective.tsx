@@ -149,7 +149,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				myGoalsDetails: [...updatedGoalDetail],
 			});
 		}
-		console.log(index, length, objectiveDetail.myGoalsDetails, objectiveDetail);
+		// console.log(index, length, objectiveDetail.myGoalsDetails, objectiveDetail);
 	};
 
 	const updateFormDetail = (item: any, key: any, value: any) => {
@@ -284,7 +284,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				myGoalsDetails: [{ ...keyDetailObject }],
 			});
 		} catch (e) {
-			console.log(e);
+			console.error(e);
 		}
 	};
 

@@ -7,6 +7,7 @@ import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
 import { formatDate } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
+import AlertDialog from '../../../Common/Dialog';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -45,13 +46,16 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 
-	useEffect(() => {
-		console.log(keyData);
-		///Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar && addNewKR(keyData);
-	}, [keyData]);
+	// useEffect(() => {
+	// 	console.log(keyData);
+	// 	///Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar && addNewKR(keyData);
+	// }, [keyData]);
 
 	const handleKRDateChange = (date: Date, _name: String) => {
+		setOpenCalender(false);
 		updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)));
 	};
 
@@ -76,8 +80,26 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setOpenDrawer(true);
 	};
 
-	const handleDrawerClose = (event: any) => {
-		setOpenDrawer(false);
+	const isKRAttributeUpdated = () => {
+		return isUpdated ? false : true;
+	};
+	const handleDrawerClose = (_event: any, type: String) => {
+		if (type === 'save') {
+			setOpenDrawer(false);
+		} else if (type === 'close') {
+			!isKRAttributeUpdated()
+				? setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' })
+				: setOpenDrawer(false);
+		}
+	};
+	const handleCloseModal = (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'KRAttr') {
+				setOpenDrawer(false);
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
 
 	return (
@@ -134,7 +156,23 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					<></>
 				)}
 			</Box>
-			{openDrawer && <KeyResultAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} {...props} />}
+			{openDrawer && (
+				<KeyResultAttributes
+					open={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					isKRAttributeUpdated={isKRAttributeUpdated}
+					setIsUpdated={setIsUpdated}
+					{...props}
+				/>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Fragment>
 	);
 };
