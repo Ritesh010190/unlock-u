@@ -326,7 +326,7 @@
 						border: 1px solid $color2Light1;
 						@include border-radius(6px);
 						font-weight: $fontWeightReg;
-						background: $backgroundColor1;
+						background-color: $backgroundColor1;
 						@include transition;
 						.MuiButton-label {
 							@include flex;
@@ -335,12 +335,18 @@
 								margin: 0.5em 0;
 							}
 						}
+						&.Currency-btn {
+							background-image: url(../../../images/more-h.svg);
+							background-size: 1.25em;
+							background-repeat: no-repeat;
+							background-position: bottom;
+						}
 						&.active {
-							background: $color10;
+							background-color: $color10;
 							border: 1px solid $color2Light1;
 						}
 						&:hover {
-							background: $backgroundColor2;
+							background-color: $backgroundColor2;
 							border: 1px solid $color1;
 							box-shadow: 0px 10px 30px $color3Light3;
 						}
@@ -369,5 +375,28 @@
 				}
 			}
 		}
+	}
+}
+.popper-menu-list {
+	.MuiPaper-elevation1 {
+		ul {
+			li {
+				padding: 0.5em 1em !important;
+				min-width: 120px !important;
+			}
+		}
+	}
+	ul li svg {
+		width: 1.125em;
+		height: 1.125em;
+		margin-right: 0.5em;
+	}
+}
+.kr-metrics-fileds {
+	padding-bottom: 1.875em;
+	max-width: 56%;
+	svg {
+		width: 1.25em;
+		height: 1.25em;
 	}
 }
