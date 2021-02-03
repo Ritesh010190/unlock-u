@@ -54,7 +54,7 @@ export const Goals: React.FC<any> = (props) => {
 			{showAddGoal && (
 				<Box className='my-goals-area'>
 					<Box className='my-goals-title'>
-						<Typography variant='h4'>{t('myGoals')}</Typography>
+						<Typography variant='h3'>{t('myGoals')}</Typography>
 					</Box>
 					<CreateObjective
 						{...props}
