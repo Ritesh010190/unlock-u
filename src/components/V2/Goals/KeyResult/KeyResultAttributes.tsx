@@ -18,23 +18,34 @@ import { formatDate } from '../../../../config/utils';
 import { Enums } from '../../../../config/enums';
 import { OKRButton } from '../../../Common/OKRButton';
 import '../style.scss';
-import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
+import {
+	DollarIcon,
+	EuroIcon,
+	PoundIcon,
+	RupeeIcon,
+	YenIcon,
+	PercentageIcon,
+	NumbersIcon,
+} from '../../../../config/svg/MyGoalSvg';
 
-export const KrAttributes: React.FC<any> = (props) => {
+export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
 		open,
 		durationCycleDetail,
-		currentCycleEndDate,
 		handleDrawerClose,
 		okrMasterData,
 		keyData,
 		updateFormDetail,
+		objectiveStartDate,
+		objectiveEndDate,
 	} = props;
 
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [openMenu, setOpenMenu] = useState<boolean>(false);
+	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
+	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
 
 	useEffect(() => {
 		setMasterData();
@@ -62,28 +73,81 @@ export const KrAttributes: React.FC<any> = (props) => {
 	 * @param _event
 	 * @param data
 	 */
-	const handleMetric = (_event: any, data: any) => {
-		const { metricMasters } = okrMasterData;
+	const handleMetric = (event: any, data: any) => {
 		try {
-			const updatedData = metricMasters.map((item: any, index: number) => {
+			const { metricMasters } = okrMasterData;
+			const updatedData = metricMasters.map((item: any) => {
 				item.activeButton = '';
 				if (item.metricId === data.metricId) {
 					item.activeButton = 'active';
 				}
 				return item;
 			});
-
+			if (data.metricId === 2) {
+				setAnchorEl(anchorEl ? null : event.currentTarget);
+				setOpenMenu(anchorEl ? false : true);
+			} else {
+				setAnchorEl(null);
+				setOpenMenu(false);
+			}
 			setMetricData(updatedData);
 			updateFormDetail(keyData, 'metricId', data.metricId);
-		} catch (e) {}
-		setAnchorEl(anchorEl ? null : _event.currentTarget);
-		setOpenMenu(anchorEl ? false : true);
+			setSelectedCurrency(null);
+			if ([1, 2, 3].includes(data.metricId)) {
+				setIsNoUnitOrBoolean(data);
+			} else {
+				setIsNoUnitOrBoolean(null);
+			}
+		} catch (e) {
+			console.error(e);
+		}
 	};
 	const handleClose = () => {
 		setAnchorEl(null);
 		setOpenMenu(false);
 	};
+	const handleCurrencySelection = (selectedCurrency: any) => {
+		setSelectedCurrency(selectedCurrency);
+		setAnchorEl(null);
+		setOpenMenu(false);
+	};
+	const getCurrencyIcon = (currencyName: String) => {
+		switch (currencyName) {
+			case 'Dollar':
+				return <DollarIcon />;
+			case 'Euro':
+				return <EuroIcon />;
+			case 'Rupee':
+				return <RupeeIcon />;
+			case 'Yen':
+				return <YenIcon />;
+			case 'Pound':
+				return <PoundIcon />;
+			default:
+				break;
+		}
+	};
+	const CurrencyList: React.FC<any> = ({ open }) => {
+		const { metricMasters } = okrMasterData;
+		const currencyMetric = metricMasters.find((item: any) => item.metricId === 2);
+		const currencyList = Boolean(currencyMetric) && currencyMetric.metricDataMaster;
 
+		return (
+			<MenuList autoFocusItem={open}>
+				{Boolean(currencyList) && currencyList.length ? (
+					currencyList.map((item: any) => (
+						<MenuItem onClick={() => handleCurrencySelection(item)}>
+							{getCurrencyIcon(item.name)}
+							{item.name}
+						</MenuItem>
+					))
+				) : (
+					<></>
+				)}
+			</MenuList>
+		);
+	};
+	console.log(isNoUnitOrBoolean);
 	return (
 		<OKRDrawer
 			headerTitle={'Key Result Attributes'}
@@ -102,38 +166,46 @@ export const KrAttributes: React.FC<any> = (props) => {
 							<DatePicker
 								id={'kr-start-date'}
 								value={keyData.startDate}
-								handleDateChange={(date: any) => updateFormDetail(keyData, 'startDate', formatDate(new Date(date)))}
+								handleDateChange={(date: any) => {
+									updateFormDetail(keyData, 'startDate', formatDate(new Date(date)));
+									setOpenCalender(false);
+								}}
 								name={''}
 								showLabel={false}
-								minDate={new Date()}
-								maxDate={currentCycleEndDate}
+								minDate={new Date(objectiveStartDate || new Date())}
+								maxDate={new Date(objectiveEndDate || new Date())}
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'
 								open={openCalender}
 								disableToolbar={false}
 								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={(details: any) =>
-									updateFormDetail(keyData, 'startDate', formatDate(new Date(details.endOfMonthDate)))
-								}
+								handleEndOfMonthDateSelection={(details: any) => {
+									updateFormDetail(keyData, 'startDate', formatDate(new Date(details.endOfMonthDate)));
+									setOpenCalender(false);
+								}}
 							/>
 							<DatePicker
 								id={'kr-due-date'}
 								value={keyData.dueDate}
-								handleDateChange={(date: any) => updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)))}
+								handleDateChange={(date: any) => {
+									updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)));
+									setOpenCalender(false);
+								}}
 								name={''}
 								showLabel={true}
-								minDate={new Date()}
-								maxDate={currentCycleEndDate}
+								minDate={new Date(objectiveStartDate || new Date())}
+								maxDate={new Date(objectiveEndDate || new Date())}
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'
 								open={openCalender}
 								disableToolbar={false}
 								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={(details: any) =>
-									updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)))
-								}
+								handleEndOfMonthDateSelection={(details: any) => {
+									updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)));
+									setOpenCalender(false);
+								}}
 							/>
 						</Box>
 						<Box className='kr-measure-unit'>
@@ -148,7 +220,7 @@ export const KrAttributes: React.FC<any> = (props) => {
 											}`}
 											handleClick={(event: any) => handleMetric(event, item)}
 											icon={<Component />}
-											text={item.name}
+											text={item.description}
 										/>
 									);
 								})}
@@ -157,28 +229,7 @@ export const KrAttributes: React.FC<any> = (props) => {
 										<Grow {...TransitionProps}>
 											<Paper>
 												<ClickAwayListener onClickAway={handleClose}>
-													<MenuList autoFocusItem={openMenu} id='role-list-grow'>
-														<MenuItem>
-															<DollarIcon />
-															Dollar
-														</MenuItem>
-														<MenuItem>
-															<EuroIcon />
-															Euro
-														</MenuItem>
-														<MenuItem>
-															<RupeeIcon />
-															Rupee
-														</MenuItem>
-														<MenuItem>
-															<YenIcon />
-															Yen
-														</MenuItem>
-														<MenuItem>
-															<PoundIcon />
-															Pound
-														</MenuItem>
-													</MenuList>
+													<CurrencyList open={openMenu} />
 												</ClickAwayListener>
 											</Paper>
 										</Grow>
@@ -187,40 +238,64 @@ export const KrAttributes: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 						<Box className='kr-metrics-fileds'>
-							<Box display='flex'>
-								<TextField
-									className='current-value'
-									label={'Current'}
-									placeholder={'0.00'}
-									fullWidth
-									InputLabelProps={{
-										shrink: true,
-									}}
-									InputProps={{
-										startAdornment: (
-											<InputAdornment position='start'>
-												<DollarIcon />
-											</InputAdornment>
-										),
-									}}
-								/>
-								<TextField
-									className='target-value'
-									label={'Target'}
-									placeholder={'3,850,00.00'}
-									fullWidth
-									InputLabelProps={{
-										shrink: true,
-									}}
-									InputProps={{
-										startAdornment: (
-											<InputAdornment position='start'>
-												<DollarIcon />
-											</InputAdornment>
-										),
-									}}
-								/>
-							</Box>
+							{isNoUnitOrBoolean ? (
+								<Box display='flex'>
+									<TextField
+										className='current-value'
+										label={'Current'}
+										placeholder={'0.00'}
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+										InputProps={
+											selectedCurrency
+												? {
+														startAdornment: (
+															<InputAdornment position='start'>{getCurrencyIcon(selectedCurrency.name)}</InputAdornment>
+														),
+												  }
+												: isNoUnitOrBoolean
+												? {
+														startAdornment: (
+															<InputAdornment position='start'>
+																{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
+															</InputAdornment>
+														),
+												  }
+												: {}
+										}
+									/>
+									<TextField
+										className='target-value'
+										label={'Target'}
+										placeholder={'0.00'}
+										fullWidth
+										InputLabelProps={{
+											shrink: true,
+										}}
+										InputProps={
+											selectedCurrency
+												? {
+														startAdornment: (
+															<InputAdornment position='start'>{getCurrencyIcon(selectedCurrency.name)}</InputAdornment>
+														),
+												  }
+												: isNoUnitOrBoolean
+												? {
+														startAdornment: (
+															<InputAdornment position='start'>
+																{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
+															</InputAdornment>
+														),
+												  }
+												: {}
+										}
+									/>
+								</Box>
+							) : (
+								<> </>
+							)}
 						</Box>
 					</form>
 				</Box>
