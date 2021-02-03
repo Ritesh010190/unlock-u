@@ -5,6 +5,7 @@ import { Enums } from '../../../config/enums';
 import { getCurrentQuarterAndYear, formatDate, createUUID, getUserDetails } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
+import { setLocalStorageItem } from '../../../services/StorageService';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -21,6 +22,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		addUpdateObjective,
 		okrMasterData,
 		t,
+		fetchDashboardList,
+		listOkrResult,
 	} = props;
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
@@ -89,7 +92,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleDateChange = (date: any, _name: any) => {
 		setOpenCalender(false);
-		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date) });
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => ({
+			...item,
+			dueDate: formatDate(date),
+		}));
+		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
 	};
 
 	/**
@@ -98,7 +105,15 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setOpenCalender(false);
-		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(details.endOfMonthDate) });
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => ({
+			...item,
+			dueDate: formatDate(details.endOfMonthDate),
+		}));
+		setObjectiveDetail({
+			...objectiveDetail,
+			endDate: formatDate(details.endOfMonthDate),
+			myGoalsDetails: [...updatedData],
+		});
 	};
 
 	/**
@@ -230,6 +245,15 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param type <Number> will be 1 for save and exit and 2 for save and add another
 	 */
 	const handleSaveObjective = async (event: any, type: Number) => {
+		/** ---- Set Max Id -----*/
+		let maxGoalObjectiveId = 0;
+		if (listOkrResult.myGoalOkrResponses) {
+			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
+		}
+
+		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		/**---Max Id ------------ */
+
 		const { metricMasters } = okrMasterData;
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
@@ -249,6 +273,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			const response = await addUpdateObjective(data, true);
 			if (response && response.data.status === 200) {
 				if (type === Enums.TWO) {
+					fetchDashboardList();
 					showAddGoalForm(false);
 				}
 			} else {
