@@ -4,7 +4,7 @@ import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
 import { AddNotesIcon, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
-import { KrAttributes } from './KeyResultAttributes';
+import { KeyResultAttributes } from './KeyResultAttributes';
 import { formatDate } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 
@@ -134,7 +134,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					<></>
 				)}
 			</Box>
-			{openDrawer && <KrAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} {...props} />}
+			{openDrawer && <KeyResultAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} {...props} />}
 		</Fragment>
 	);
 };
