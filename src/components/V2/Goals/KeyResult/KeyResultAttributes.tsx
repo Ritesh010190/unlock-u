@@ -1,27 +1,68 @@
-import React, { useState } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useEffect } from 'react';
 import { Box, Button, FormLabel } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
-import '../style.scss';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import DatePicker from '../../../Common/DatePicker';
-import { DurationCycleDetailProps } from '../dataTypes';
-import { BolleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
+import { formatDate } from '../../../../config/utils';
+import { Enums } from '../../../../config/enums';
+import '../style.scss';
 
 export const KrAttributes: React.FC<any> = (props) => {
-	const { open, durationCycleDetail, currentCycleEndDate, handleDrawerClose } = props;
-	const [date, setDate] = useState<Date | null>(new Date());
+	const {
+		open,
+		durationCycleDetail,
+		currentCycleEndDate,
+		handleDrawerClose,
+		okrMasterData,
+		keyData,
+		updateFormDetail,
+	} = props;
+
+	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	const { t } = useTranslation();
-	const handleDateChange = (date: any, _name: any) => {
-		setDate(date);
+
+	useEffect(() => {
+		setMasterData();
+	}, [okrMasterData]);
+
+	const setMasterData = async () => {
+		try {
+			const { metricMasters } = okrMasterData;
+			const updatedData = metricMasters.map(async (item: any, index: number) => {
+				let SvgIcon: any = `${item.name}Icon`;
+				let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
+				item.Component = Icon[SvgIcon];
+				item.activeButton = '';
+				if (item.isDefault && keyData.metricId === Enums.ZERO) {
+					item.activeButton = Enums.ACTIVE;
+				}
+				return item;
+			});
+			setMetricData(await Promise.all(updatedData));
+		} catch (e) {}
 	};
-	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
-		setDate(new Date(details.endOfMonthDate));
-		setOpenCalender(false);
+
+	/**
+	 *
+	 * @param _event
+	 * @param data
+	 */
+	const handleMetric = (_event: any, data: any) => {
+		const { metricMasters } = okrMasterData;
+		try {
+			const updatedData = metricMasters.map((item: any, index: number) => {
+				item.activeButton = '';
+				if (item.metricId === data.metricId) {
+					item.activeButton = 'active';
+				}
+				return item;
+			});
+
+			setMetricData(updatedData);
+			updateFormDetail(keyData, 'metricId', data.metricId);
+		} catch (e) {}
 	};
-	const handleKeyboardButtonClick = (_event: any) => {
-		setOpenCalender(true);
-	};
+
 	return (
 		<OKRDrawer
 			headerTitle={'Key Result Attributes'}
@@ -29,8 +70,8 @@ export const KrAttributes: React.FC<any> = (props) => {
 			transitionDuration={{ enter: 500, exit: 1000 }}
 			moreButton={<></>}
 			handleDrawerClose={handleDrawerClose}
-			handleSaveClick={() => {}}
-			handleCancelClick={() => {}}
+			handleSaveClick={handleDrawerClose}
+			handleCancelClick={handleDrawerClose}
 			hideDefaultButton={false}
 		>
 			<Box className='okr-drawer-content'>
@@ -39,61 +80,56 @@ export const KrAttributes: React.FC<any> = (props) => {
 						<Box className='date-settings'>
 							<DatePicker
 								id={'kr-start-date'}
-								value={date}
-								handleDateChange={handleDateChange}
+								value={keyData.startDate}
+								handleDateChange={(date: any) => updateFormDetail(keyData, 'startDate', formatDate(new Date(date)))}
 								name={''}
 								showLabel={false}
 								minDate={new Date()}
 								maxDate={currentCycleEndDate}
 								error={''}
 								helperText={''}
-								format='MMM d'
+								format='MMM d, yyyy'
 								open={openCalender}
-								handleKeyboardButtonClick={handleKeyboardButtonClick}
 								disableToolbar={false}
 								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+								handleEndOfMonthDateSelection={(details: any) =>
+									updateFormDetail(keyData, 'startDate', formatDate(new Date(details.endOfMonthDate)))
+								}
 							/>
 							<DatePicker
 								id={'kr-due-date'}
-								value={date}
-								handleDateChange={handleDateChange}
+								value={keyData.dueDate}
+								handleDateChange={(date: any) => updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)))}
 								name={''}
 								showLabel={true}
 								minDate={new Date()}
 								maxDate={currentCycleEndDate}
 								error={''}
 								helperText={''}
-								format='MMM d'
+								format='MMM d, yyyy'
 								open={openCalender}
-								handleKeyboardButtonClick={handleKeyboardButtonClick}
 								disableToolbar={false}
 								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+								handleEndOfMonthDateSelection={(details: any) =>
+									updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)))
+								}
 							/>
 						</Box>
 						<Box className='kr-measure-unit'>
 							<FormLabel component='legend'>How would you like to measure the progress?</FormLabel>
+
 							<Box display='flex'>
-								<Button className='measure-btn'>
-									<PercentageIcon /> Percentage
-								</Button>
-								<Button className='measure-btn'>
-									<CurrencyIcon />
-									Currency
-								</Button>
-								<Button className='measure-btn'>
-									<NumbersIcon />
-									Numbers
-								</Button>
-								<Button className='measure-btn'>
-									<BolleanIcon />
-									Yes/No
-								</Button>
-								<Button className='measure-btn active'>
-									<NoUnitsIcon />
-									No Units
-								</Button>
+								{metricData.map((item: any) => {
+									const { Component } = item;
+									return (
+										<Button
+											className={`measure-btn ${keyData.metricId === item.metricId ? 'active' : item.activeButton}`}
+											onClick={(event: any) => handleMetric(event, item)}
+										>
+											<Component /> {item.name}
+										</Button>
+									);
+								})}
 							</Box>
 						</Box>
 					</form>

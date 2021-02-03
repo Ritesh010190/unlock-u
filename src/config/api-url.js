@@ -55,6 +55,7 @@ export const EDIT_CHILD = `${UserManagement}/Organisation/EditChildOrganisation`
 
 export const DELETE_ORGANIZATION = `${UserManagement}/Organisation/DeleteOrganisation`;
 export const UPLOAD_LOGO = `${UserManagement}/Organisation/UploadLogo`;
+export const OKR_MASTER_DATA = `${UserManagement}/Master/OkrMasterData`;
 
 /** ------OkrManagement------- */
 export const OKR_LISTING = `${OkrManagement}/MyGoals/MyGoal`;

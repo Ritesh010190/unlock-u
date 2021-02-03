@@ -252,7 +252,7 @@ export const isValidEmail = (email) => {
 	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
 };
 
-const getUserDetails = () => {
+export const getUserDetails = () => {
 	if (localStorage.getItem('userDetail')) {
 		const userDetail = localStorage.getItem('userDetail');
 		const userDetails = JSON.parse(userDetail);
@@ -452,4 +452,30 @@ export const getEndDateForEveryMonthForQuarter = (cycleStartDate, currentCycleEn
 		});
 	}
 	return endOfMonthArr;
+};
+
+export const getCurrentQuarterAndYear = () => {
+	const cycleDetail = getLocalStorageItem('cycleDetail') ? JSON.parse(getLocalStorageItem('cycleDetail') || '') : null;
+	const year = getLocalStorageItem('currentYear') || null;
+
+	if (cycleDetail) {
+		const cycleDetails = Boolean(cycleDetail) && cycleDetail.cycleDetails ? cycleDetail.cycleDetails : [];
+		const activeCycle = cycleDetails.find((item) => item.isCurrentYear);
+		const activeQuarter =
+			Boolean(activeCycle) &&
+			activeCycle.quarterDetails &&
+			activeCycle.quarterDetails.length &&
+			activeCycle.quarterDetails.find((item) => item.isCurrentQuarter);
+
+		//activeQuarter && setCycleData(`Cycle ${activeQuarter.symbol}, ${year}`);
+		return {
+			year,
+			quarterSymbol: activeQuarter.symbol,
+		};
+	} else {
+		return {
+			year,
+			quarterSymbol: '',
+		};
+	}
 };

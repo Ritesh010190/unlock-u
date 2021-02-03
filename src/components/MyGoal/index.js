@@ -45,6 +45,7 @@ export default function MyGoal(props) {
 		giveFeedbackStatus,
 		commentFeedbackStatus,
 		isDashboard,
+		isNewDashboard,
 	} = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -670,22 +671,24 @@ export default function MyGoal(props) {
 					</DialogContent>
 				</Dialog>
 			)}
-			<MyGoalHead
-				{...props}
-				isDeleteApiCalled={modalProps.isDeleteApiCalled}
-				expandAllObjective={expandAllObjective}
-				openKeyResult={openKeyResult}
-				openAddKeyResult={openAddKeyResult}
-				fetchOkr={fetchOkr}
-				expandAll={expandAll}
-				filterList={filterList}
-				sendUnlockRequest={sendUnlockRequest}
-				filterCondition={filterCondition}
-				uncheckFilterCondition={uncheckFilterCondition}
-				clearAllFilter={clearAllFilter}
-				isDashboard={isDashboard}
-				userDetail={userDetail}
-			/>
+			{!isNewDashboard && (
+				<MyGoalHead
+					{...props}
+					isDeleteApiCalled={modalProps.isDeleteApiCalled}
+					expandAllObjective={expandAllObjective}
+					openKeyResult={openKeyResult}
+					openAddKeyResult={openAddKeyResult}
+					fetchOkr={fetchOkr}
+					expandAll={expandAll}
+					filterList={filterList}
+					sendUnlockRequest={sendUnlockRequest}
+					filterCondition={filterCondition}
+					uncheckFilterCondition={uncheckFilterCondition}
+					clearAllFilter={clearAllFilter}
+					isDashboard={isDashboard}
+					userDetail={userDetail}
+				/>
+			)}
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
