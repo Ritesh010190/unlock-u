@@ -1,11 +1,6 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Button, Collapse, TextField, Typography } from '@material-ui/core';
-import { CancelIcon } from '../../../config/svg/Action';
-import DatePicker from '../../Common/DatePicker';
 import { DurationCycleDetailProps } from './dataTypes';
-import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { GoalAttributes } from './GoalAttributes';
-import { OKRButton } from '../../Common/OKRButton';
 import { Enums } from '../../../config/enums';
 import { getCurrentQuarterAndYear, formatDate, createUUID, getUserDetails } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
