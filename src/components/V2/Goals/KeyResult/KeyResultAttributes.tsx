@@ -330,7 +330,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												: {}
 										}
 									/>
-									<Box className='matrics-field-seprator' component='span'>{'/'}</Box>
+									<Box className='matrics-field-seprator' component='span'>
+										{'/'}
+									</Box>
 									<TextField
 										value={keyData.targetValue || ''}
 										className='target-value'
