@@ -27,6 +27,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		handleDateChange,
 		currentCycleEndDate,
 		year,
+		resetKeyAttributeById,
 	} = props;
 
 	const isDisabled = () => {
@@ -102,6 +103,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							t={t}
 							addNewKR={addNewKR}
 							updateFormDetail={updateFormDetail}
+							resetKeyAttributeById={resetKeyAttributeById}
 							keyData={item}
 							deleteAddedKR={deleteAddedKR}
 							formData={objectiveDetail.myGoalsDetails.find((krData: any) => krData.index === item)}

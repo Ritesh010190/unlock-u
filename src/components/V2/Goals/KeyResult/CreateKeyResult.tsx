@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Box, TextField } from '@material-ui/core';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
@@ -29,6 +29,7 @@ interface CreateKeyResultProps {
 	t: (name: String) => string;
 	objectiveEndDate?: string;
 	objectiveStartDate?: string;
+	resetKeyAttributeById: (item: any) => void;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -42,6 +43,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		addNewKR,
 		objectiveEndDate,
 		objectiveStartDate,
+		resetKeyAttributeById,
 	} = props;
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -97,6 +99,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (type === 1) {
 			if (modalProps.type === 'KRAttr') {
 				setOpenDrawer(false);
+				resetKeyAttributeById(keyData);
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });

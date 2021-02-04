@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import {
 	Box,
 	ClickAwayListener,
-	FormControlLabel,
 	FormLabel,
 	Grow,
 	InputAdornment,
@@ -11,7 +10,6 @@ import {
 	MenuList,
 	Paper,
 	Popper,
-	Switch,
 	TextField,
 } from '@material-ui/core';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
@@ -233,7 +231,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								name={''}
 								showLabel={false}
 								minDate={new Date(objectiveStartDate || new Date())}
-								maxDate={new Date(objectiveEndDate || new Date())}
+								maxDate={new Date(keyData.dueDate || new Date())}
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'
@@ -313,6 +311,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										InputLabelProps={{
 											shrink: true,
 										}}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 										InputProps={
 											selectedCurrency
 												? {
@@ -331,7 +330,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 												: {}
 										}
 									/>
-									<Box className='matrics-field-seprator' component='span'>{'/'}</Box>
+									<Box className='matrics-field-seprator' component='span'>
+										{'/'}
+									</Box>
 									<TextField
 										value={keyData.targetValue || ''}
 										className='target-value'
@@ -342,6 +343,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										InputLabelProps={{
 											shrink: true,
 										}}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 										InputProps={
 											selectedCurrency
 												? {
@@ -362,7 +364,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									/>
 								</Box>
 							) : Boolean(isBoolean) ? (
-								<FormControlLabel control={<Switch name='yes-no' checked={false} />} label='Yes/No' />
+								<></>
 							) : (
 								<> </>
 							)}

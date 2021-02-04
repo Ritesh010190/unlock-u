@@ -149,9 +149,24 @@ export const CreateObjective: React.FC<any> = (props) => {
 				myGoalsDetails: [...updatedGoalDetail],
 			});
 		}
-		// console.log(index, length, objectiveDetail.myGoalsDetails, objectiveDetail);
 	};
 
+	const resetKeyAttributeById = (item: any) => {
+		const { myGoalsDetails, startDate, endDate } = objectiveDetail;
+		const updatedDetail = myGoalsDetails.map((element: any) => {
+			if (element.id === item.id) {
+				element.startDate = startDate;
+				element.dueDate = endDate;
+				element.currentValue = keyDetailObject.currentValue;
+				element.targetValue = keyDetailObject.targetValue;
+				element.metricId = keyDetailObject.metricId;
+				element.currencyId = keyDetailObject.currencyId;
+			}
+			return element;
+		});
+
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
+	};
 	const updateFormDetail = (item: any, key: any, value: any) => {
 		const { myGoalsDetails } = objectiveDetail;
 		const updatedDetail = myGoalsDetails.map((element: any) => {
@@ -296,6 +311,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				addNewKR={addNewKR}
 				deleteAddedKR={deleteAddedKR}
 				updateFormDetail={updateFormDetail}
+				resetKeyAttributeById={resetKeyAttributeById}
 				openCalender={openCalender}
 				handleSaveObjective={handleSaveObjective}
 				showAddGoal={showAddGoal}
