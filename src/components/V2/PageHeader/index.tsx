@@ -24,6 +24,10 @@ export const PageHeader: React.FC<any> = (props) => {
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
 
+	/**
+	 *
+	 * @param event
+	 */
 	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
 		if (year !== currentYear) {
 			window.location.reload();
@@ -34,10 +38,18 @@ export const PageHeader: React.FC<any> = (props) => {
 			setOpen(anchorEl ? false : true);
 		}
 	};
+
+	/**
+	 *
+	 */
 	const closePopup = () => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+
+	/**
+	 *
+	 */
 	const sendUnlockRequest = () => {
 		setModalProps({
 			open: true,

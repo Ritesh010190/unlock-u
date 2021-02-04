@@ -23,4 +23,9 @@ export enum Enums {
 	DEFAULT_TYPE_CHAR = 3,
 	/** Used to set Max input length for Current and Target */
 	MAX_LENGTH_CURRENT_TARGET = 15,
+
+	/** Status for API */
+	STATUS_SUCCESS = 200,
+	STATUS_BAD_REQUEST = 400,
+	STATUS_SERVER_ERROR = 500,
 }
