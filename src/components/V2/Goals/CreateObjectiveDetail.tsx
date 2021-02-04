@@ -117,13 +117,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
 						<OKRButton
-							className='button-blue-filled'
+							className='button-blue-border'
 							text={t('AddAnotherGoal')}
 							disabled={isDisabled()}
 							handleClick={(event: any) => handleSaveObjective(event, 1)}
 						/>
 						<OKRButton
-							className='button-blue-border'
+							className='button-blue-filled'
 							text={t('saveAndExitBtn')}
 							disabled={isDisabled()}
 							handleClick={(event: any) => handleSaveObjective(event, 2)}

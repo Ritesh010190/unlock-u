@@ -63,6 +63,9 @@
 									fill: $color1;
 								}
 							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
 						}
 					}
 				}
@@ -80,6 +83,9 @@
 						path {
 							fill: $color1;
 						}
+					}
+					.MuiTouchRipple-root {
+						display: none;
 					}
 				}
 			}
@@ -156,6 +162,15 @@
 		}
 		.create-okr-actions {
 			padding-top: 0.5em;
+			visibility: visible;
+			opacity: 1;
+			&.hidden-actions {
+				button {
+					visibility: hidden;
+					opacity: 0;
+					transition: visibility 0.3s linear, opacity 0.3s linear;
+				}
+			}
 		}
 	}
 }
