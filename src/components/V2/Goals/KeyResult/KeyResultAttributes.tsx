@@ -276,7 +276,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									const { Component } = item;
 									return (
 										<OKRButton
-											className={`measure-btn ${item.name}-btn ${
+											className={`measure-btn ${item.name?.toLowerCase()}-btn ${
 												keyData.metricId === item.metricId ? 'active' : item.activeButton
 											}`}
 											handleClick={(event: any) => handleMetric(event, item)}

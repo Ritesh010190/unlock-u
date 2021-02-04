@@ -114,24 +114,32 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-						<OKRButton
-							className='button-blue-border'
-							text={t('AddAnotherGoal')}
-							disabled={isDisabled()}
-							handleClick={(event: any) => handleSaveObjective(event, 1)}
-						/>
-						<OKRButton
-							className='button-blue-filled'
-							text={t('saveAndExitBtn')}
-							disabled={isDisabled()}
-							handleClick={(event: any) => handleSaveObjective(event, 2)}
-						/>
-					</Box>
-				) : (
+				{/* {Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? ( */}
+				<Box
+					className={`create-okr-actions ${
+						Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
+							? ''
+							: 'hidden-actions'
+					}`}
+					display='flex'
+					justifyContent='flex-end'
+				>
+					<OKRButton
+						className='button-blue-border'
+						text={t('AddAnotherGoal')}
+						disabled={isDisabled()}
+						handleClick={(event: any) => handleSaveObjective(event, 1)}
+					/>
+					<OKRButton
+						className='button-blue-filled'
+						text={t('saveAndExitBtn')}
+						disabled={isDisabled()}
+						handleClick={(event: any) => handleSaveObjective(event, 2)}
+					/>
+				</Box>
+				{/* ) : (
 					<></>
-				)}
+				)} */}
 			</Box>
 		</Collapse>
 	);
