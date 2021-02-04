@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, Fragment } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import './style.scss';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
@@ -6,6 +6,8 @@ import { getLocalStorageItem } from '../../../services/StorageService';
 import { GoalsActionItem } from './GoalsActionItem';
 import { isCurrentCycle } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
+import SearchView from '../../MyGoal/SearchView';
+import PersonalFeedbackMenu from '../../PersonalFeedback';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { showAddGoalForm, listOkrResult, t } = props;
@@ -50,11 +52,16 @@ export const PageHeader: React.FC<any> = (props) => {
 	return (
 		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between'>
 			<Box className='content-header-left'>
-				<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
-				<Typography>{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}</Typography>
+				{!currentUser && (
+					<Fragment>
+						<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
+						<Typography>{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}</Typography>
+					</Fragment>
+				)}
+				{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
 			</Box>
 			<Box className='content-header-right'>
-				{/* {listOkrResult && listOkrResult.isLocked && (
+				{listOkrResult && listOkrResult.isLocked && !currentUser && (
 					<Button
 						disabled={currentUser ? true : false}
 						className='download-btn lockPurple'
@@ -62,12 +69,19 @@ export const PageHeader: React.FC<any> = (props) => {
 					>
 						<LockIcon />
 					</Button>
-				)} */}
-				{/* {listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && ( */}
-				<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
-					<AddIconSvg />
-				</Button>
-				{/* )} */}
+				)}
+
+				<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+				{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
+					<Button
+						className={open ? 'add-btn active' : 'add-btn'}
+						color='primary'
+						ref={anchorRef}
+						onClick={handleToggle}
+					>
+						<AddIconSvg />
+					</Button>
+				)}
 				<GoalsActionItem
 					open={open}
 					anchorEl={anchorEl}

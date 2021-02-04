@@ -885,7 +885,8 @@ export default function MyGoal(props) {
 																				!props.listOkrResult.isLocked &&
 																				isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 																				!currentUser &&
-																				!okr.isPrivate && (
+																				!okr.isPrivate &&
+																				!isNewDashboard && (
 																					<Button
 																						className='add-btn2'
 																						onClick={(e) =>
@@ -912,6 +913,7 @@ export default function MyGoal(props) {
 																			updateObjectiveSlider={updateObjectiveSlider}
 																			dueDate={okr.dueDate}
 																			currentUser={currentUser}
+																			isNewDashboard={isNewDashboard}
 																			{...props}
 																		/>
 																		<div className='feedback-menu'>
@@ -926,6 +928,7 @@ export default function MyGoal(props) {
 																				openAddKeyResult={openAddKeyResult}
 																				isLocked={props.listOkrResult.isLocked}
 																				isAnyFeedback={okr.isAnyFeedback}
+																				isNewDashboard={isNewDashboard}
 																			/>
 																		</div>
 																	</ListItem>
@@ -1001,6 +1004,7 @@ export default function MyGoal(props) {
 																	))}
 																	{!props.listOkrResult.isLocked &&
 																		!currentUser &&
+																		!isNewDashboard &&
 																		isModulePermission(1, 'MyGoal', 'Create KR') && (
 																			<div className='add-kr-btn'>
 																				<Button

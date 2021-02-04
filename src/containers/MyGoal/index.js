@@ -21,6 +21,8 @@ import {
 	updateGoalDetails,
 	getGoalsDetails,
 	updateSequence,
+	getOkrMasterData,
+	addUpdateObjective,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 // import MyGoal from '../../components/MyGoal';
@@ -86,6 +88,9 @@ const mapStateToProps = (state) => {
 		listOkrStatusResult: state.okrReducer.listOkrStatusResult,
 		prevRoute: state.commonReducer.prevRoute,
 		currentRoute: state.commonReducer.currentRoute,
+		// new reducer state for okr master data
+		okrMasterData: state.okrReducer.okrMasterData,
+		okrMasterDataStatus: state.okrReducer.okrMasterDataStatus,
 	};
 };
 
@@ -131,6 +136,8 @@ const mapDispatchToProps = (dispatch) =>
 			requestAgainPersonalFeedback,
 			viewPersonalFeedback,
 			updateSequence,
+			getOkrMasterData, //new v2 action for okr master data
+			addUpdateObjective, // V2 API for add edit objective
 		},
 		dispatch
 	);
