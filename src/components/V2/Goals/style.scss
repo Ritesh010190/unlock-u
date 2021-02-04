@@ -423,4 +423,20 @@
 		margin: 0 2em;
 		align-items: flex-end;
 	}
+	.MuiTextField-root {
+		@include transition;
+		&:hover {
+			label {
+				color: $color1 !important;
+			}
+			svg {
+				path {
+					fill: $color1;
+				}
+			}
+			input {
+				border-color: $color1 !important ;
+			}
+		}
+	}
 }
