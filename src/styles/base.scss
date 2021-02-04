@@ -1611,12 +1611,13 @@ body {
 		@include transition;
 		border: 1px solid $color1;
 		&:hover {
+			background-color: $backgroundColor1;
 			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
 		}
 		&.Mui-disabled {
-			background-color: $color5;
-			color: $color2;
-			border: 1px solid $color2;
+			background-color: $backgroundColor1;
+			color: $color5;
+			border: 1px solid $color5;
 		}
 	}
 	.button-blue-text {
