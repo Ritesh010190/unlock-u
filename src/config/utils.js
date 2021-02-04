@@ -253,14 +253,9 @@ export const isValidEmail = (email) => {
 };
 
 export const getUserDetails = () => {
-	if (localStorage.getItem('userDetail')) {
-		const userDetail = localStorage.getItem('userDetail');
-		const userDetails = JSON.parse(userDetail);
-		return userDetails;
-	} else {
-		clearLocalStorage();
-		window.location.reload();
-	}
+	const userDetail = localStorage.getItem('userDetail');
+	const userDetails = JSON.parse(userDetail || '{}');
+	return userDetails;
 };
 export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();

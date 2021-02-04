@@ -1,19 +1,26 @@
 import React, { useRef, useState } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
 import './style.scss';
-import { AddIconSvg } from '../../../config/svg/CommonSvg';
+import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { GoalsActionItem } from './GoalsActionItem';
+import { isCurrentCycle } from '../../../config/utils';
+import AlertDialog from '../../Common/Dialog';
 
 export const PageHeader: React.FC<any> = (props) => {
-	const { showAddGoalForm } = props;
+	const { showAddGoalForm, listOkrResult, t } = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
+	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
 
 	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
 	const year: any = getLocalStorageItem('year') || null;
 	const currentYear: any = getLocalStorageItem('currentYear') || null;
+	const currentUser = getLocalStorageItem('currentUser')
+		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
+		: null;
 
 	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
 		if (year !== currentYear) {
@@ -29,17 +36,38 @@ export const PageHeader: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpen(false);
 	};
+	const sendUnlockRequest = () => {
+		setModalProps({
+			open: true,
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			unlockRequest: true,
+		});
+	};
+	const handleCloseModal = () => {
+		setModalProps({ open: false, message: '' });
+	};
 
 	return (
 		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between'>
 			<Box className='content-header-left'>
 				<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
-				<Typography>Have a nice day!</Typography>
+				<Typography>{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}</Typography>
 			</Box>
 			<Box className='content-header-right'>
+				{/* {listOkrResult && listOkrResult.isLocked && (
+					<Button
+						disabled={currentUser ? true : false}
+						className='download-btn lockPurple'
+						onClick={() => sendUnlockRequest()}
+					>
+						<LockIcon />
+					</Button>
+				)} */}
+				{/* {listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && ( */}
 				<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
 					<AddIconSvg />
 				</Button>
+				{/* )} */}
 				<GoalsActionItem
 					open={open}
 					anchorEl={anchorEl}
@@ -47,6 +75,14 @@ export const PageHeader: React.FC<any> = (props) => {
 					{...props}
 					showAddGoalForm={showAddGoalForm}
 				/>
+				{modalProps.open && (
+					<AlertDialog
+						module='myGoal'
+						message={modalProps.message}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalProps.open}
+					/>
+				)}
 			</Box>
 		</Box>
 	);
