@@ -5,7 +5,7 @@
 	}
 	.create-okr-card {
 		position: relative;
-		padding: 2.25em 1.75em 1em 3.125em;
+		padding: 2.25em 1.25em 1em 3.4em;
 		box-shadow: 0px 13px 60px rgba(98, 98, 98, 0.3);
 		@include border-radius(6px);
 		background: $backgroundColor1;
@@ -367,14 +367,15 @@
 					margin-right: 0.625em;
 					border: 1px solid $color2Light1;
 					border-radius: 6px;
-					min-width: 12em;
+					min-width: 15em;
 					padding: 0.5em 1em;
 					svg {
 						margin-right: 0.5em;
 					}
 					&:hover {
-						background: $backgroundColor1;
-						box-shadow: 6px 9px 26px $color2Light3;
+						background-color: #e5f0ff;
+						border: 1px solid #39a3fa;
+						box-shadow: 0px 10px 30px $color3Light3;
 					}
 					&.Mui-disabled {
 						color: $color5;
@@ -402,9 +403,24 @@
 }
 .kr-metrics-fileds {
 	padding-bottom: 1.875em;
-	max-width: 56%;
+	max-width: 72%;
 	svg {
 		width: 1.25em;
 		height: 1.25em;
+	}
+	.MuiInputAdornment-positionStart {
+		position: absolute;
+		left: 0;
+		top: 0.75em;
+	}
+	.MuiInput-root {
+		input {
+			padding-left: 1.5em !important;
+		}
+	}
+	.matrics-field-seprator {
+		display: flex;
+		margin: 0 2em;
+		align-items: flex-end;
 	}
 }
