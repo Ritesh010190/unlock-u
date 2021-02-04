@@ -25,6 +25,24 @@ const INITIAL_STATE = {
 
 export default function okrReducer(state = INITIAL_STATE, action) {
 	switch (action.type) {
+		case actionTypes.GET_OKR_MASTER_PENDING:
+			return {
+				...state,
+				okrMasterData: [],
+				okrMasterDataStatus: 'pending',
+			};
+		case actionTypes.GET_OKR_MASTER_SUCCESS:
+			return {
+				...state,
+				okrMasterDataStatus: 'success',
+				okrMasterData: action.payload.entity,
+			};
+		case actionTypes.GET_OKR_MASTER_FAILED:
+			return {
+				...state,
+				okrMasterDataStatus: 'error',
+				listOkrError: action.error,
+			};
 		case actionTypes.FETCH_OKR_PENDING:
 			return {
 				...state,

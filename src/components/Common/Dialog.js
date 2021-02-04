@@ -30,15 +30,15 @@ export default function AlertDialog(props) {
 			<DialogActions>
 				{!isCancel ? (
 					<Fragment>
-						<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
-							{module === 'changePassword' ? t('proceedBtn') : t('yesLabel')}
-						</Button>
-						<Button className='cancel-btn btn2' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+						<Button className='button-blue-text' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
 							{module === 'changePassword' ? t('cancelBtn') : t('noLabel')}
+						</Button>
+						<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 1)} color='primary'>
+							{module === 'changePassword' ? t('proceedBtn') : t('yesLabel')}
 						</Button>
 					</Fragment>
 				) : (
-					<Button className='submitBtn btn1' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
+					<Button className='button-blue-filled' onClick={(e) => handleCloseModal(e, 2)} color='primary'>
 						{t('okLabel')}
 					</Button>
 				)}

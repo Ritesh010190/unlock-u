@@ -34,9 +34,6 @@
 			height: 4em;
 			@include flex;
 			align-items: center;
-			button {
-				text-transform: inherit;
-			}
 			.MuiTypography-h4 {
 				svg {
 					margin-left: 0.25em;
@@ -166,7 +163,6 @@
 			button {
 				margin: 0;
 				padding: 0.2em 0.9em;
-				text-transform: unset;
 				border: 1px solid $color2;
 				color: $color2;
 				min-width: 102px;
