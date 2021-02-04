@@ -47,7 +47,7 @@ export default function MainHeaderView(props) {
 					/>
 					{isClicked > 0 && (
 						<Button className='clear-filter-btn ' color='primary' onClick={clearFilter}>
-							{t('clearFilterLabel')}
+							{t('UsersHeadClearAll')}
 						</Button>
 					)}
 				</div>
