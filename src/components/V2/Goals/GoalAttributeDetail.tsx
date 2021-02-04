@@ -49,7 +49,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							name={''}
 							showLabel={false}
 							minDate={new Date()}
-							maxDate={currentCycleEndDate}
+							maxDate={new Date(objectiveDetail.endDate) || currentCycleEndDate}
 							error={''}
 							helperText={''}
 							format='MMM d, yyyy'

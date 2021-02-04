@@ -231,7 +231,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								name={''}
 								showLabel={false}
 								minDate={new Date(objectiveStartDate || new Date())}
-								maxDate={new Date(objectiveEndDate || new Date())}
+								maxDate={new Date(keyData.dueDate || new Date())}
 								error={''}
 								helperText={''}
 								format='MMM d, yyyy'
