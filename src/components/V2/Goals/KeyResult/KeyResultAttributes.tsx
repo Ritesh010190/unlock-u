@@ -141,20 +141,29 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setAnchorEl(null);
 		setOpenMenu(false);
 	};
+	const checkNumber = (value: any, keyName: String) => {
+		const regexp = /^[0-9\b]+$/;
+		const regexpWithDecimal = /^(\d*\.)?\d+$/;
+		if (Boolean(selectedCurrency)) {
+			// this is for decimal
+			if (value === '' || regexpWithDecimal.test(value)) {
+				updateFormDetail(keyData, keyName, parseFloat(value));
+			}
+		} else {
+			// this is for number only
+			if (value === '' || regexp.test(value)) {
+				updateFormDetail(keyData, keyName, parseInt(value));
+			}
+		}
+	};
 	const handelCurrentValueChange = (event: any) => {
 		const { value } = event.target;
-		const regexp = /^[0-9\b]+$/;
-		if (value === '' || regexp.test(value)) {
-			updateFormDetail(keyData, 'currentValue', parseInt(value));
-		}
+		checkNumber(value, 'currentValue');
 		setIsUpdated(true);
 	};
 	const handelTargetValueChange = (event: any) => {
 		const { value } = event.target;
-		const regexp = /^[0-9\b]+$/;
-		if (value === '' || regexp.test(value)) {
-			updateFormDetail(keyData, 'targetValue', parseInt(value));
-		}
+		checkNumber(value, 'targetValue');
 		setIsUpdated(true);
 	};
 	const handleCurrencySelection = (selectedCurrency: any) => {
