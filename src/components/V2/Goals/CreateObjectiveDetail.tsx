@@ -3,7 +3,7 @@ import { Box, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
-import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 
@@ -86,7 +86,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Box className='obj-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} handleClick={handleDrawerOpen} />
-							<OKRButton className='add-notes-btn' icon={<AddNotesIcon />} />
+							{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 						</Box>
 					) : (
 						<></>
@@ -114,24 +114,32 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					<></>
 				)}
 
-				{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-					<Box className='create-okr-actions' display='flex' justifyContent='flex-end'>
-						<OKRButton
-							className='button-blue-filled'
-							text={t('AddAnotherGoal')}
-							disabled={isDisabled()}
-							handleClick={(event: any) => handleSaveObjective(event, 1)}
-						/>
-						<OKRButton
-							className='button-blue-border'
-							text={t('saveAndExitBtn')}
-							disabled={isDisabled()}
-							handleClick={(event: any) => handleSaveObjective(event, 2)}
-						/>
-					</Box>
-				) : (
+				{/* {Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? ( */}
+				<Box
+					className={`create-okr-actions ${
+						Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
+							? ''
+							: 'hidden-actions'
+					}`}
+					display='flex'
+					justifyContent='flex-end'
+				>
+					<OKRButton
+						className='button-blue-border'
+						text={t('AddAnotherGoal')}
+						disabled={isDisabled()}
+						handleClick={(event: any) => handleSaveObjective(event, 1)}
+					/>
+					<OKRButton
+						className='button-blue-filled'
+						text={t('saveAndExitBtn')}
+						disabled={isDisabled()}
+						handleClick={(event: any) => handleSaveObjective(event, 2)}
+					/>
+				</Box>
+				{/* ) : (
 					<></>
-				)}
+				)} */}
 			</Box>
 		</Collapse>
 	);

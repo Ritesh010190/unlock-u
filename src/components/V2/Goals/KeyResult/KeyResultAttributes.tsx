@@ -276,7 +276,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									const { Component } = item;
 									return (
 										<OKRButton
-											className={`measure-btn ${item.name}-btn ${
+											className={`measure-btn ${item.name?.toLowerCase()}-btn ${
 												keyData.metricId === item.metricId ? 'active' : item.activeButton
 											}`}
 											handleClick={(event: any) => handleMetric(event, item)}
@@ -305,7 +305,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										value={keyData.currentValue || ''}
 										className='current-value'
 										label={'Current'}
-										placeholder={'0.00'}
+										placeholder={selectedCurrency ? '0.00' : '0'}
 										fullWidth
 										onChange={handelCurrentValueChange}
 										InputLabelProps={{
@@ -337,7 +337,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										value={keyData.targetValue || ''}
 										className='target-value'
 										label={'Target'}
-										placeholder={'0.00'}
+										placeholder={selectedCurrency ? '0.00' : '0'}
 										fullWidth
 										onChange={handelTargetValueChange}
 										InputLabelProps={{

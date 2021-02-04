@@ -63,6 +63,9 @@
 									fill: $color1;
 								}
 							}
+							.MuiTouchRipple-root {
+								display: none;
+							}
 						}
 					}
 				}
@@ -80,6 +83,9 @@
 						path {
 							fill: $color1;
 						}
+					}
+					.MuiTouchRipple-root {
+						display: none;
 					}
 				}
 			}
@@ -156,6 +162,15 @@
 		}
 		.create-okr-actions {
 			padding-top: 0.5em;
+			visibility: visible;
+			opacity: 1;
+			&.hidden-actions {
+				button {
+					visibility: hidden;
+					opacity: 0;
+					transition: visibility 0.3s linear, opacity 0.3s linear;
+				}
+			}
 		}
 	}
 }
@@ -343,7 +358,7 @@
 								margin: 0.5em 0;
 							}
 						}
-						&.Currency-btn {
+						&.currency-btn {
 							background-image: url(../../../images/more-h.svg);
 							background-size: 1.25em;
 							background-repeat: no-repeat;
@@ -381,6 +396,13 @@
 						color: $color5;
 						border: 1px solid $color5;
 					}
+					&.assign-team {
+						display: none;
+					}
+				}
+				.active {
+					background-color: $color10;
+					border: 1px solid $color2Light1;
 				}
 			}
 		}
