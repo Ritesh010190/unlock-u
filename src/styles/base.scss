@@ -1586,6 +1586,7 @@ body {
 /*V2 CSS*/
 body {
 	.button-blue-filled {
+		margin-left: 1em;
 		min-width: 6em;
 		@include border-radius(30px);
 		color: $backgroundColor1;
@@ -1603,7 +1604,6 @@ body {
 		}
 	}
 	.button-blue-border {
-		margin-left: 1em;
 		@include border-radius(30px);
 		color: $color1;
 		background: $backgroundColor1;
@@ -1626,7 +1626,7 @@ body {
 		line-height: 35px;
 		color: $color1;
 		padding: 0;
-		margin-right: 2em;
+		margin-right: 1em;
 		@include transition;
 		&:hover {
 			background: none;
