@@ -37,7 +37,7 @@ export const PageHeader: React.FC<any> = (props) => {
 				<Typography>Have a nice day!</Typography>
 			</Box>
 			<Box className='content-header-right'>
-				<Button className='add-btn' color='primary' ref={anchorRef} onClick={handleToggle}>
+				<Button className={open ? 'add-btn active' : 'add-btn'} color='primary' ref={anchorRef} onClick={handleToggle}>
 					<AddIconSvg />
 				</Button>
 				<GoalsActionItem
