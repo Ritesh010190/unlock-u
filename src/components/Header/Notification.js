@@ -16,7 +16,7 @@ import {
 	Button,
 } from '@material-ui/core';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
-import { DeleteIcon } from '../../config/svg/CommonSvg';
+import { DeleteIcon, NotificationAlertIcon } from '../../config/svg/CommonSvg';
 import { NotificationIcon } from '../../config/svg/HeaderActionSvg';
 import { getQuarterStartEnd, getTime, getUserName } from '../../config/utils';
 import AlertDialog from '../Common/Dialog';
@@ -503,7 +503,9 @@ export default function Notification(props) {
 								{props?.listNotificationResult?.getSystem && props?.listNotificationResult?.getSystem?.length > 0 ? (
 									props.listNotificationResult.getSystem.map((item) => (
 										<ListItem key={item.id} className={item.isRead === false ? 'unread-message' : ''}>
-											<Avatar>!</Avatar>
+											<Avatar>
+												<NotificationAlertIcon />
+											</Avatar>
 											<ListItemText
 												primary={<span dangerouslySetInnerHTML={{ __html: item.notificationsMessage }} />}
 											/>
