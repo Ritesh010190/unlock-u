@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import {
 	Box,
 	ClickAwayListener,
-	FormControlLabel,
 	FormLabel,
 	Grow,
 	InputAdornment,
@@ -11,7 +10,6 @@ import {
 	MenuList,
 	Paper,
 	Popper,
-	Switch,
 	TextField,
 } from '@material-ui/core';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
@@ -313,6 +311,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										InputLabelProps={{
 											shrink: true,
 										}}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 										InputProps={
 											selectedCurrency
 												? {
@@ -341,6 +340,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										InputLabelProps={{
 											shrink: true,
 										}}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
 										InputProps={
 											selectedCurrency
 												? {
@@ -361,7 +361,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									/>
 								</Box>
 							) : Boolean(isBoolean) ? (
-								<FormControlLabel control={<Switch name='yes-no' checked={false} />} label='Yes/No' />
+								<></>
 							) : (
 								<> </>
 							)}
