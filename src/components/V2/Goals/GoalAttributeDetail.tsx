@@ -85,10 +85,11 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								goalTypes.map((item: any) => (
 									<Fragment key={item.goalTypeId}>
 										<OKRButton
-											className={`assign-${item?.name?.toLowerCase()}`}
+											className={`assign-${item?.name?.toLowerCase()} ${item.goalTypeId === 2 ? 'active' : ''}`}
 											handleClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
 											text={item.name}
 											icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+											disabled={item.goalTypeId === 1}
 										/>
 									</Fragment>
 								))}

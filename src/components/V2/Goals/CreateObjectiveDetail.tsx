@@ -3,7 +3,7 @@ import { Box, Collapse, TextField, Typography } from '@material-ui/core';
 import { CancelIcon } from '../../../config/svg/Action';
 import { Enums } from '../../../config/enums';
 import DatePicker from '../../Common/DatePicker';
-import { AddNotesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
+import { SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { OKRButton } from '../../Common/OKRButton';
 
@@ -86,7 +86,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Box className='obj-field-actions'>
 							<OKRButton className='settings-btn' icon={<SettingsIcon />} handleClick={handleDrawerOpen} />
-							<OKRButton className='add-notes-btn' icon={<AddNotesIcon />} />
+							{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 						</Box>
 					) : (
 						<></>

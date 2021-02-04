@@ -2,7 +2,7 @@ import React, { Fragment, useState } from 'react';
 import { Box, TextField } from '@material-ui/core';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
-import { AddNotesIcon, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
+import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
 import { formatDate } from '../../../../config/utils';
@@ -153,7 +153,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 					<Box className='kr-field-actions'>
 						<OKRButton className='settings-btn' handleClick={handleDrawerOpen} icon={<SettingsIcon />} />
-						<OKRButton className='add-notes-btn' icon={<AddNotesIcon />} />
+						{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 					</Box>
 				) : (
 					<></>
