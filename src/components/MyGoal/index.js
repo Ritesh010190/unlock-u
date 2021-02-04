@@ -45,6 +45,7 @@ export default function MyGoal(props) {
 		giveFeedbackStatus,
 		commentFeedbackStatus,
 		isDashboard,
+		isNewDashboard,
 	} = props;
 
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail'));
@@ -671,22 +672,24 @@ export default function MyGoal(props) {
 					</DialogContent>
 				</Dialog>
 			)}
-			<MyGoalHead
-				{...props}
-				isDeleteApiCalled={modalProps.isDeleteApiCalled}
-				expandAllObjective={expandAllObjective}
-				openKeyResult={openKeyResult}
-				openAddKeyResult={openAddKeyResult}
-				fetchOkr={fetchOkr}
-				expandAll={expandAll}
-				filterList={filterList}
-				sendUnlockRequest={sendUnlockRequest}
-				filterCondition={filterCondition}
-				uncheckFilterCondition={uncheckFilterCondition}
-				clearAllFilter={clearAllFilter}
-				isDashboard={isDashboard}
-				userDetail={userDetail}
-			/>
+			{!isNewDashboard && (
+				<MyGoalHead
+					{...props}
+					isDeleteApiCalled={modalProps.isDeleteApiCalled}
+					expandAllObjective={expandAllObjective}
+					openKeyResult={openKeyResult}
+					openAddKeyResult={openAddKeyResult}
+					fetchOkr={fetchOkr}
+					expandAll={expandAll}
+					filterList={filterList}
+					sendUnlockRequest={sendUnlockRequest}
+					filterCondition={filterCondition}
+					uncheckFilterCondition={uncheckFilterCondition}
+					clearAllFilter={clearAllFilter}
+					isDashboard={isDashboard}
+					userDetail={userDetail}
+				/>
+			)}
 			<div className='inner-wrapper' id='custom-scroll'>
 				{props.listOkrResult &&
 					props.listOkrResult.myGoalOkrResponses &&
@@ -878,10 +881,12 @@ export default function MyGoal(props) {
 																				okr={okr}
 																				contributors={okr.contributors}
 																			/>
-																			{!props.listOkrResult.isLocked &&
+																			{!isNewDashboard &&
+																				!props.listOkrResult.isLocked &&
 																				isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 																				!currentUser &&
-																				!okr.isPrivate && (
+																				!okr.isPrivate &&
+																				!isNewDashboard && (
 																					<Button
 																						className='add-btn2'
 																						onClick={(e) =>
@@ -908,6 +913,7 @@ export default function MyGoal(props) {
 																			updateObjectiveSlider={updateObjectiveSlider}
 																			dueDate={okr.dueDate}
 																			currentUser={currentUser}
+																			isNewDashboard={isNewDashboard}
 																			{...props}
 																		/>
 																		<div className='feedback-menu'>
@@ -922,6 +928,7 @@ export default function MyGoal(props) {
 																				openAddKeyResult={openAddKeyResult}
 																				isLocked={props.listOkrResult.isLocked}
 																				isAnyFeedback={okr.isAnyFeedback}
+																				isNewDashboard={isNewDashboard}
 																			/>
 																		</div>
 																	</ListItem>
@@ -942,7 +949,8 @@ export default function MyGoal(props) {
 																						type='key'
 																						contributors={item.contributors}
 																					/>
-																					{!props.listOkrResult.isLocked &&
+																					{!isNewDashboard &&
+																						!props.listOkrResult.isLocked &&
 																						!okr.isPrivate &&
 																						isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 																						!currentUser && (
@@ -996,6 +1004,7 @@ export default function MyGoal(props) {
 																	))}
 																	{!props.listOkrResult.isLocked &&
 																		!currentUser &&
+																		!isNewDashboard &&
 																		isModulePermission(1, 'MyGoal', 'Create KR') && (
 																			<div className='add-kr-btn'>
 																				<Button

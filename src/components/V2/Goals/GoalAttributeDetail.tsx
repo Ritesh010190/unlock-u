@@ -1,0 +1,104 @@
+import React, { Fragment } from 'react';
+import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
+import DatePicker from '../../Common/DatePicker';
+import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
+import { Enums } from '../../../config/enums';
+import { formatDate } from '../../../config/utils';
+import { OKRButton } from '../../Common/OKRButton';
+
+export const GoalAttributeDetail: React.FC<any> = (props) => {
+	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate, setObjectiveDetail, objectiveDetail } = props;
+	const { goalTypes } = okrMasterData;
+
+	return (
+		<Box className='okr-drawer-content'>
+			<Box className='okr-drawer-content-inner'>
+				<Box className='private-check' display='flex' alignItems='center'>
+					<FormControlLabel
+						control={
+							<Switch
+								name='checkedB'
+								checked={objectiveDetail.isPrivate}
+								onChange={(event) => setObjectiveDetail({ ...objectiveDetail, isPrivate: event.target.checked })}
+							/>
+						}
+						label='Private'
+					/>
+					<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
+				</Box>
+				<form className='okr-attributes-form' noValidate autoComplete='off'>
+					<TextField
+						className='obj-desc'
+						label={t('objectiveDescLabel')}
+						placeholder={t('objectiveDescPlaceholder')}
+						fullWidth
+						InputLabelProps={{
+							shrink: true,
+						}}
+						value={objectiveDetail.objectiveDescription}
+						onChange={(event: any) =>
+							setObjectiveDetail({ ...objectiveDetail, objectiveDescription: event.target.value })
+						}
+					/>
+					<Box className='date-settings'>
+						<DatePicker
+							currentCycleEndDate={currentCycleEndDate}
+							durationCycleDetail={durationCycleDetail}
+							value={objectiveDetail.startDate}
+							handleDateChange={(date: any) => setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(date) })}
+							name={''}
+							showLabel={false}
+							minDate={new Date()}
+							maxDate={new Date(objectiveDetail.endDate) || currentCycleEndDate}
+							error={''}
+							helperText={''}
+							format='MMM d, yyyy'
+							handleKeyboardButtonClick={() => {}}
+							disableToolbar={false}
+							handleEndOfMonthDateSelection={(detail: any) =>
+								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) })
+							}
+						/>
+						<DatePicker
+							currentCycleEndDate={currentCycleEndDate}
+							durationCycleDetail={durationCycleDetail}
+							value={objectiveDetail.endDate}
+							handleDateChange={(date: any) => setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date) })}
+							name={''}
+							showLabel={true}
+							minDate={objectiveDetail.startDate}
+							maxDate={currentCycleEndDate}
+							error={''}
+							helperText={''}
+							format='MMM d, yyyy'
+							handleKeyboardButtonClick={() => {}}
+							disableToolbar={false}
+							handleEndOfMonthDateSelection={(detail: any) =>
+								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) })
+							}
+						/>
+					</Box>
+					{!objectiveDetail.isPrivate ? (
+						<Box className='obj-assign-to'>
+							<FormLabel component='legend'>Who would you want to assign to?</FormLabel>
+							{goalTypes &&
+								goalTypes.map((item: any) => (
+									<Fragment key={item.goalTypeId}>
+										<OKRButton
+											className={`assign-${item?.name?.toLowerCase()} ${item.goalTypeId === 2 ? 'active' : ''}`}
+											handleClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
+											text={item.name}
+											icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
+											disabled={item.goalTypeId === 1}
+										/>
+									</Fragment>
+								))}
+						</Box>
+					) : (
+						<></>
+					)}
+				</form>
+			</Box>
+		</Box>
+	);
+};

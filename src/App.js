@@ -2,9 +2,8 @@ import React, { Fragment } from 'react';
 import { Typography } from '@material-ui/core';
 import { useTranslation } from 'react-i18next';
 import { ThemeProvider, createMuiTheme } from '@material-ui/core/styles';
-import './styles/base.scss';
 import AppRoutes from './config/routes';
-
+import './styles/base.scss';
 const App = (props) => {
 	const theme = createMuiTheme({
 		typography: {

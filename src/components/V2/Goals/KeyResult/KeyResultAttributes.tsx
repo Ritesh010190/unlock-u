@@ -1,0 +1,392 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useState, useEffect } from 'react';
+import {
+	Box,
+	ClickAwayListener,
+	FormLabel,
+	Grow,
+	InputAdornment,
+	MenuItem,
+	MenuList,
+	Paper,
+	Popper,
+	TextField,
+} from '@material-ui/core';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
+import DatePicker from '../../../Common/DatePicker';
+import { formatDate } from '../../../../config/utils';
+import { Enums } from '../../../../config/enums';
+import { OKRButton } from '../../../Common/OKRButton';
+import '../style.scss';
+import {
+	DollarIcon,
+	EuroIcon,
+	PoundIcon,
+	RupeeIcon,
+	YenIcon,
+	PercentageIcon,
+	NumbersIcon,
+} from '../../../../config/svg/MyGoalSvg';
+
+export const KeyResultAttributes: React.FC<any> = (props) => {
+	const {
+		open,
+		durationCycleDetail,
+		handleDrawerClose,
+		okrMasterData,
+		keyData,
+		updateFormDetail,
+		objectiveStartDate,
+		objectiveEndDate,
+		isKRAttributeUpdated,
+		setIsUpdated,
+	} = props;
+
+	const [metricData, setMetricData] = useState<any>([]);
+	const [openCalender, setOpenCalender] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [openMenu, setOpenMenu] = useState<boolean>(false);
+	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
+	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
+	const [isBoolean, setIsBoolean] = useState<any>(null);
+
+	useEffect(() => {
+		if (Boolean(okrMasterData)) {
+			setMasterData();
+			const { metricMasters } = okrMasterData;
+			if (keyData.metricId === 2) {
+				const metricData =
+					Boolean(metricMasters) && metricMasters.length
+						? metricMasters.find((item: any) => item.metricId === keyData.metricId)
+						: '';
+				const { metricDataMaster } = metricData;
+				const currencyDetail =
+					Boolean(metricDataMaster) && metricDataMaster.length
+						? metricDataMaster.find((item: any) => item.dataId === keyData.currencyId)
+						: '';
+				handleCurrencySelection(currencyDetail);
+			}
+			if ([1, 2, 3].includes(keyData.metricId)) {
+				setIsNoUnitOrBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
+				setIsBoolean(null);
+			} else if (keyData.metricId === 4) {
+				setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
+			} else {
+				setIsNoUnitOrBoolean(null);
+				setIsBoolean(null);
+			}
+		}
+	}, [keyData, okrMasterData]);
+
+	const setMasterData = async () => {
+		try {
+			const { metricMasters } = okrMasterData || {};
+			const updatedData =
+				Boolean(metricMasters) && metricMasters.length
+					? metricMasters.map(async (item: any, index: number) => {
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							if (item.isDefault && keyData.metricId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+							}
+							return item;
+					  })
+					: [];
+			setMetricData(await Promise.all(updatedData));
+		} catch (e) {}
+	};
+
+	/**
+	 *
+	 * @param _event
+	 * @param data
+	 */
+	const handleMetric = (event: any, data: any) => {
+		try {
+			const { metricMasters } = okrMasterData;
+			const updatedData =
+				Boolean(metricMasters) && metricMasters.length
+					? metricMasters.map((item: any) => {
+							item.activeButton = '';
+							if (item.metricId === data.metricId) {
+								item.activeButton = 'active';
+							}
+							return item;
+					  })
+					: [];
+			updateFormDetail(keyData, 'currentValue', 0);
+			updateFormDetail(keyData, 'targetValue', 0);
+			if (data.metricId === 2) {
+				setAnchorEl(anchorEl ? null : event.currentTarget);
+				setOpenMenu(anchorEl ? false : true);
+			} else {
+				setAnchorEl(null);
+				setOpenMenu(false);
+			}
+			setMetricData(updatedData);
+			updateFormDetail(keyData, 'metricId', data.metricId);
+			setSelectedCurrency(null);
+			if ([1, 3].includes(data.metricId)) {
+				setIsNoUnitOrBoolean(data);
+				setIsBoolean(null);
+			} else if (data.metricId === 4) {
+				setIsBoolean(data);
+			} else {
+				setIsNoUnitOrBoolean(null);
+				setIsBoolean(null);
+			}
+			setIsUpdated(true);
+		} catch (e) {
+			console.error(e);
+		}
+	};
+	const handleClose = () => {
+		setAnchorEl(null);
+		setOpenMenu(false);
+	};
+	const checkNumber = (value: any, keyName: String) => {
+		const regexp = /^[0-9\b]+$/;
+		const regexpWithDecimal = /^(\d*\.)?\d+$/;
+		if (Boolean(selectedCurrency)) {
+			// this is for decimal
+			if (value === '' || regexpWithDecimal.test(value)) {
+				updateFormDetail(keyData, keyName, parseFloat(value));
+			}
+		} else {
+			// this is for number only
+			if (value === '' || regexp.test(value)) {
+				updateFormDetail(keyData, keyName, parseInt(value));
+			}
+		}
+	};
+	const handelCurrentValueChange = (event: any) => {
+		const { value } = event.target;
+		checkNumber(value, 'currentValue');
+		setIsUpdated(true);
+	};
+	const handelTargetValueChange = (event: any) => {
+		const { value } = event.target;
+		checkNumber(value, 'targetValue');
+		setIsUpdated(true);
+	};
+	const handleCurrencySelection = (selectedCurrency: any) => {
+		if (Boolean(selectedCurrency)) {
+			setSelectedCurrency(selectedCurrency);
+			setIsNoUnitOrBoolean(selectedCurrency);
+			setIsBoolean(null);
+			updateFormDetail(keyData, 'currencyId', selectedCurrency.dataId);
+			setAnchorEl(null);
+			setOpenMenu(false);
+		}
+	};
+	const getCurrencyIcon = (currencyName: String) => {
+		switch (currencyName) {
+			case 'Dollar':
+				return <DollarIcon />;
+			case 'Euro':
+				return <EuroIcon />;
+			case 'Rupee':
+				return <RupeeIcon />;
+			case 'Yen':
+				return <YenIcon />;
+			case 'Pound':
+				return <PoundIcon />;
+			default:
+				break;
+		}
+	};
+	const CurrencyList: React.FC<any> = ({ open }) => {
+		const { metricMasters } = okrMasterData;
+		const currencyMetric =
+			Boolean(metricMasters) && metricMasters.length && metricMasters.find((item: any) => item.metricId === 2);
+		const currencyList = Boolean(currencyMetric) && currencyMetric.metricDataMaster;
+
+		return (
+			<MenuList autoFocusItem={open}>
+				{Boolean(currencyList) && currencyList.length ? (
+					currencyList.map((item: any) => (
+						<MenuItem onClick={() => handleCurrencySelection(item)}>
+							{getCurrencyIcon(item.name)}
+							{item.name}
+						</MenuItem>
+					))
+				) : (
+					<></>
+				)}
+			</MenuList>
+		);
+	};
+
+	return (
+		<OKRDrawer
+			headerTitle={'Key Result Attributes'}
+			open={open}
+			transitionDuration={{ enter: 500, exit: 1000 }}
+			moreButton={<></>}
+			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+			handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+			hideDefaultButton={false}
+			isSaveButtonDisabled={isKRAttributeUpdated()}
+		>
+			<Box className='okr-drawer-content'>
+				<Box className='okr-drawer-content-inner'>
+					<form className='okr-attributes-form' noValidate autoComplete='off'>
+						<Box className='date-settings'>
+							<DatePicker
+								id={'kr-start-date'}
+								value={keyData.startDate}
+								handleDateChange={(date: any) => {
+									updateFormDetail(keyData, 'startDate', formatDate(new Date(date)));
+									setOpenCalender(false);
+									setIsUpdated(true);
+								}}
+								name={''}
+								showLabel={false}
+								minDate={new Date(objectiveStartDate || new Date())}
+								maxDate={new Date(keyData.dueDate || new Date())}
+								error={''}
+								helperText={''}
+								format='MMM d, yyyy'
+								open={openCalender}
+								disableToolbar={false}
+								durationCycleDetail={durationCycleDetail}
+								handleEndOfMonthDateSelection={(details: any) => {
+									updateFormDetail(keyData, 'startDate', formatDate(new Date(details.endOfMonthDate)));
+									setOpenCalender(false);
+									setIsUpdated(true);
+								}}
+							/>
+							<DatePicker
+								id={'kr-due-date'}
+								value={keyData.dueDate}
+								handleDateChange={(date: any) => {
+									updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)));
+									setOpenCalender(false);
+									setIsUpdated(true);
+								}}
+								name={''}
+								showLabel={true}
+								minDate={new Date(objectiveStartDate || new Date())}
+								maxDate={new Date(objectiveEndDate || new Date())}
+								error={''}
+								helperText={''}
+								format='MMM d, yyyy'
+								open={openCalender}
+								disableToolbar={false}
+								durationCycleDetail={durationCycleDetail}
+								handleEndOfMonthDateSelection={(details: any) => {
+									updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)));
+									setOpenCalender(false);
+									setIsUpdated(true);
+								}}
+							/>
+						</Box>
+						<Box className='kr-measure-unit'>
+							<FormLabel component='legend'>How would you like to measure the progress?</FormLabel>
+							<Box display='flex'>
+								{metricData.map((item: any) => {
+									const { Component } = item;
+									return (
+										<OKRButton
+											className={`measure-btn ${item.name?.toLowerCase()}-btn ${
+												keyData.metricId === item.metricId ? 'active' : item.activeButton
+											}`}
+											handleClick={(event: any) => handleMetric(event, item)}
+											icon={<Component />}
+											text={item.description}
+										/>
+									);
+								})}
+								<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
+									{({ TransitionProps }) => (
+										<Grow {...TransitionProps}>
+											<Paper>
+												<ClickAwayListener onClickAway={handleClose}>
+													<CurrencyList open={openMenu} />
+												</ClickAwayListener>
+											</Paper>
+										</Grow>
+									)}
+								</Popper>
+							</Box>
+						</Box>
+						<Box className='kr-metrics-fileds'>
+							{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
+								<Box display='flex'>
+									<TextField
+										value={keyData.currentValue || ''}
+										className='current-value'
+										label={'Current'}
+										placeholder={selectedCurrency ? '0.00' : '0'}
+										fullWidth
+										onChange={handelCurrentValueChange}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+										InputProps={
+											selectedCurrency
+												? {
+														startAdornment: (
+															<InputAdornment position='start'>{getCurrencyIcon(selectedCurrency.name)}</InputAdornment>
+														),
+												  }
+												: isNoUnitOrBoolean
+												? {
+														startAdornment: (
+															<InputAdornment position='start'>
+																{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
+															</InputAdornment>
+														),
+												  }
+												: {}
+										}
+									/>
+									<Box className='matrics-field-seprator' component='span'>
+										{'/'}
+									</Box>
+									<TextField
+										value={keyData.targetValue || ''}
+										className='target-value'
+										label={'Target'}
+										placeholder={selectedCurrency ? '0.00' : '0'}
+										fullWidth
+										onChange={handelTargetValueChange}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+										InputProps={
+											selectedCurrency
+												? {
+														startAdornment: (
+															<InputAdornment position='start'>{getCurrencyIcon(selectedCurrency.name)}</InputAdornment>
+														),
+												  }
+												: isNoUnitOrBoolean
+												? {
+														startAdornment: (
+															<InputAdornment position='start'>
+																{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
+															</InputAdornment>
+														),
+												  }
+												: {}
+										}
+									/>
+								</Box>
+							) : Boolean(isBoolean) ? (
+								<></>
+							) : (
+								<> </>
+							)}
+						</Box>
+					</form>
+				</Box>
+			</Box>
+		</OKRDrawer>
+	);
+};
