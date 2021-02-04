@@ -72,29 +72,6 @@ input::placeholder {
 	}
 }
 
-.default-dialog {
-	z-index: 9991 !important;
-	.MuiDialog-paper {
-		padding: 1.5em 4em;
-		max-width: 432px;
-		.MuiDialogContent-root {
-			padding: 0;
-			text-align: center;
-			svg {
-				margin-bottom: 1em;
-			}
-			p {
-				padding-bottom: 2em;
-				margin: 0;
-			}
-		}
-		.MuiDialogActions-root {
-			padding: 0;
-			justify-content: center;
-		}
-	}
-}
-
 body {
 	background: $backgroundColor2;
 	font-family: $fontFamily;
@@ -1648,7 +1625,7 @@ body {
 		line-height: 35px;
 		color: $color1;
 		padding: 0;
-		margin-left: 2em;
+		margin-right: 2em;
 		@include transition;
 		&:hover {
 			background: none;
@@ -1675,4 +1652,27 @@ body {
 }
 .drawer-footer-actions {
 	padding: 0.75em 5em 0;
+}
+.default-dialog {
+	z-index: 9991 !important;
+	.MuiDialog-paper {
+		padding: 1.5em 1.25em 1.25em;
+		max-width: 432px;
+		.MuiDialogContent-root {
+			padding: 0;
+			text-align: left;
+			max-width: 75%;
+			svg {
+				margin-bottom: 1em;
+			}
+			p {
+				padding-bottom: 2em;
+				margin: 0;
+			}
+		}
+		.MuiDialogActions-root {
+			padding: 0;
+			justify-content: flex-end;
+		}
+	}
 }
