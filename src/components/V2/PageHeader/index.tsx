@@ -1,6 +1,6 @@
 import React, { useRef, useState, Fragment } from 'react';
 import { Box, Button, Typography } from '@material-ui/core';
-import './style.scss';
+import { useSnackbar } from 'notistack';
 import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
 import { getLocalStorageItem } from '../../../services/StorageService';
 import { GoalsActionItem } from './GoalsActionItem';
@@ -8,18 +8,18 @@ import { isCurrentCycle } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import SearchView from '../../MyGoal/SearchView';
 import PersonalFeedbackMenu from '../../PersonalFeedback';
+import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
-	const { showAddGoalForm, listOkrResult, t } = props;
+	const { enqueueSnackbar } = useSnackbar();
+	const { showAddGoalForm, listOkrResult, t, year, currentCycleId } = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
-
 	const anchorRef = useRef<HTMLButtonElement>(null);
 	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
-	const year: any = getLocalStorageItem('year') || null;
-	const currentYear: any = getLocalStorageItem('currentYear') || null;
+	const currentYear: any = getLocalStorageItem('year') || null;
 	const currentUser = getLocalStorageItem('currentUser')
 		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
 		: null;
@@ -45,7 +45,35 @@ export const PageHeader: React.FC<any> = (props) => {
 			unlockRequest: true,
 		});
 	};
-	const handleCloseModal = () => {
+
+	const handleCloseModal = async () => {
+		const data = {
+			year: currentYear,
+			cycle: currentCycleId,
+			employeeId: userDetail.employeeId,
+		};
+		try {
+			setModalProps({ open: false });
+			const response = await props.unlockRequest(data);
+			if (response.data.status === 200) {
+				setIsUnLockRequested(true);
+				enqueueSnackbar(response.data.messageList.unlockStatus, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			} else {
+				enqueueSnackbar(t('unlockRequest'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		} catch (err) {
+			enqueueSnackbar(t('unlockRequest'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+
 		setModalProps({ open: false, message: '' });
 	};
 

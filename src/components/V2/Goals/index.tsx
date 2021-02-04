@@ -50,7 +50,7 @@ export const Goals: React.FC<any> = (props) => {
 
 	return (
 		<Box className='wrapper-container'>
-			<PageHeader {...props} showAddGoalForm={showAddGoalForm} t={t} />
+			<PageHeader {...props} showAddGoalForm={showAddGoalForm} t={t} year={year} currentCycleId={currentCycleId} />
 
 			<Box className='my-goals-area'>
 				{showAddGoal && (
