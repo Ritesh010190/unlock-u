@@ -116,18 +116,20 @@ const AddKeyResult = forwardRef((props, ref) => {
 				}
 				setIsKeyResultAdded(isKeyAdded);
 				setErrorObj(() => ({ validKey: true, validDueDate: true }));
-				setKeyDetail({
-					keyId: 0,
-					goalKeyId: 0,
-					keyDescription: '',
-					score: 0,
-					dueDate: formatDate(goal.endDate),
-					contributors: [...goal.contributors],
-					importedType: 0,
-					importedId: 0,
-					keyAdded: true,
-					selectedUser: [...goal.selectedUser],
-				});
+				if (!Boolean(formSubmit)) {
+					setKeyDetail({
+						keyId: 0,
+						goalKeyId: 0,
+						keyDescription: '',
+						score: 0,
+						dueDate: formatDate(goal.endDate),
+						contributors: [...goal.contributors],
+						importedType: 0,
+						importedId: 0,
+						keyAdded: true,
+						selectedUser: [...goal.selectedUser],
+					});
+				}
 			}
 		}
 	};
