@@ -25,4 +25,5 @@ export const USER_ROUTES = [
 	'goal-map-poc',
 	'privacy-policy',
 	'terms-of-use',
+	'type-script-poc',
 ];
