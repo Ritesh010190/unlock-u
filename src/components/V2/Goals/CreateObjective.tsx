@@ -6,6 +6,7 @@ import { getCurrentQuarterAndYear, formatDate, createUUID, getUserDetails } from
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
+import { useSnackbar } from 'notistack';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -76,6 +77,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	/** ========= state hooks start ============*/
+	const { enqueueSnackbar } = useSnackbar();
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
@@ -269,7 +271,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
 
-		const { metricMasters } = okrMasterData;
+		const { metricMasters } = okrMasterData || [];
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			if (item.metricId === 0) {
@@ -286,18 +288,36 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 		try {
 			const response = await addUpdateObjective(data, true);
-			if (response && response.data.status === 200) {
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				if (type === Enums.TWO) {
 					fetchDashboardList();
 					showAddGoalForm(false);
+					enqueueSnackbar(response?.data?.messageList?.Result, {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
 				}
-			} else {
+				setObjectiveDetail({
+					...goalDetailObject,
+					myGoalsDetails: [{ ...keyDetailObject }],
+				});
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
 				console.log(response);
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
 			}
-			setObjectiveDetail({
-				...goalDetailObject,
-				myGoalsDetails: [{ ...keyDetailObject }],
-			});
 		} catch (e) {
 			console.error(e);
 		}

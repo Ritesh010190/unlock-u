@@ -321,7 +321,7 @@
 	"noRecordAlign2": "Once it is created, you would be able to align to them.",
 	"alreadyImported": "You have already imported this Key Result",
 	"goalAddedSuccess": "Goal added successfully",
-	"goalAddedFail": "Error while adding Goal",
+	"goalAddedFail": "Some error has occurred while adding Goal",
 	"orgCycleInvalid": "Organizational cycle Id is incorrect",
 	"request4Editing": "Are you sure you want to send a request for editing the goals to your Manager?",
 	"request4AlreadyRaised": "You have already raised an unlock request sometime back. Would you still want to proceed?",
