@@ -50,48 +50,50 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
 	const [isBoolean, setIsBoolean] = useState<any>(null);
 
-	// useEffect(() => {
-	// 	setMasterData();
-	// }, [okrMasterData]);
 	useEffect(() => {
-		okrMasterData && setMasterData();
-		const { metricMasters } = okrMasterData;
-		if (keyData.metricId === 2) {
-			const metricData =
-				Boolean(metricMasters) && metricMasters.length
-					? metricMasters.find((item: any) => item.metricId === keyData.metricId)
-					: '';
-			const { metricDataMaster } = metricData;
-			const currencyDetail =
-				Boolean(metricDataMaster) && metricDataMaster.length
-					? metricDataMaster.find((item: any) => item.dataId === keyData.currencyId)
-					: '';
-			handleCurrencySelection(currencyDetail);
-		}
-		if ([1, 2, 3].includes(keyData.metricId)) {
-			setIsNoUnitOrBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
-			setIsBoolean(null);
-		} else if (keyData.metricId === 4) {
-			setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
-		} else {
-			setIsNoUnitOrBoolean(null);
-			setIsBoolean(null);
+		if (Boolean(okrMasterData)) {
+			setMasterData();
+			const { metricMasters } = okrMasterData;
+			if (keyData.metricId === 2) {
+				const metricData =
+					Boolean(metricMasters) && metricMasters.length
+						? metricMasters.find((item: any) => item.metricId === keyData.metricId)
+						: '';
+				const { metricDataMaster } = metricData;
+				const currencyDetail =
+					Boolean(metricDataMaster) && metricDataMaster.length
+						? metricDataMaster.find((item: any) => item.dataId === keyData.currencyId)
+						: '';
+				handleCurrencySelection(currencyDetail);
+			}
+			if ([1, 2, 3].includes(keyData.metricId)) {
+				setIsNoUnitOrBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
+				setIsBoolean(null);
+			} else if (keyData.metricId === 4) {
+				setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
+			} else {
+				setIsNoUnitOrBoolean(null);
+				setIsBoolean(null);
+			}
 		}
 	}, [keyData, okrMasterData]);
 
 	const setMasterData = async () => {
 		try {
-			const { metricMasters } = okrMasterData;
-			const updatedData = metricMasters.map(async (item: any, index: number) => {
-				let SvgIcon: any = `${item.name}Icon`;
-				let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
-				item.Component = Icon[SvgIcon];
-				item.activeButton = '';
-				if (item.isDefault && keyData.metricId === Enums.ZERO) {
-					item.activeButton = Enums.ACTIVE;
-				}
-				return item;
-			});
+			const { metricMasters } = okrMasterData || {};
+			const updatedData =
+				Boolean(metricMasters) && metricMasters.length
+					? metricMasters.map(async (item: any, index: number) => {
+							let SvgIcon: any = `${item.name}Icon`;
+							let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
+							item.Component = Icon[SvgIcon];
+							item.activeButton = '';
+							if (item.isDefault && keyData.metricId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+							}
+							return item;
+					  })
+					: [];
 			setMetricData(await Promise.all(updatedData));
 		} catch (e) {}
 	};
@@ -104,13 +106,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const handleMetric = (event: any, data: any) => {
 		try {
 			const { metricMasters } = okrMasterData;
-			const updatedData = metricMasters.map((item: any) => {
-				item.activeButton = '';
-				if (item.metricId === data.metricId) {
-					item.activeButton = 'active';
-				}
-				return item;
-			});
+			const updatedData =
+				Boolean(metricMasters) && metricMasters.length
+					? metricMasters.map((item: any) => {
+							item.activeButton = '';
+							if (item.metricId === data.metricId) {
+								item.activeButton = 'active';
+							}
+							return item;
+					  })
+					: [];
 			updateFormDetail(keyData, 'currentValue', 0);
 			updateFormDetail(keyData, 'targetValue', 0);
 			if (data.metricId === 2) {
@@ -194,7 +199,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const CurrencyList: React.FC<any> = ({ open }) => {
 		const { metricMasters } = okrMasterData;
-		const currencyMetric = metricMasters.find((item: any) => item.metricId === 2);
+		const currencyMetric =
+			Boolean(metricMasters) && metricMasters.length && metricMasters.find((item: any) => item.metricId === 2);
 		const currencyList = Boolean(currencyMetric) && currencyMetric.metricDataMaster;
 
 		return (
