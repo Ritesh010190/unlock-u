@@ -1,0 +1,31 @@
+export enum Enums {
+	/** -------- Objective ENUMS --------- */
+
+	/** Number */
+	ZERO = 0,
+	ONE = 1,
+	TWO = 2,
+	/** metricId default unit */
+	NO_UNITS = 'NoUnits',
+	PERCENTAGE = 'Percentage',
+	/** Target Value */
+	TARGET = 0,
+	/** Default Goal Type */
+	INDIVIDUAL = 'Individual',
+	/** Default goalStatus Status Type */
+	PUBLIC = 'Public',
+	/** ---------- Objective ENUMS ENDS ----- */
+
+	/**  */
+	ACTIVE = 'active',
+
+	/** */
+	DEFAULT_TYPE_CHAR = 3,
+	/** Used to set Max input length for Current and Target */
+	MAX_LENGTH_CURRENT_TARGET = 15,
+
+	/** Status for API */
+	STATUS_SUCCESS = 200,
+	STATUS_BAD_REQUEST = 400,
+	STATUS_SERVER_ERROR = 500,
+}

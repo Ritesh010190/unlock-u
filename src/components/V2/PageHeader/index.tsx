@@ -1,0 +1,143 @@
+import React, { useRef, useState, Fragment } from 'react';
+import { Box, Button, Typography } from '@material-ui/core';
+import { useSnackbar } from 'notistack';
+import { AddIconSvg, LockIcon } from '../../../config/svg/CommonSvg';
+import { getLocalStorageItem } from '../../../services/StorageService';
+import { GoalsActionItem } from './GoalsActionItem';
+import { isCurrentCycle } from '../../../config/utils';
+import AlertDialog from '../../Common/Dialog';
+import SearchView from '../../MyGoal/SearchView';
+import PersonalFeedbackMenu from '../../PersonalFeedback';
+import './style.scss';
+
+export const PageHeader: React.FC<any> = (props) => {
+	const { enqueueSnackbar } = useSnackbar();
+	const { showAddGoalForm, listOkrResult, t, year, currentCycleId } = props;
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+	const [open, setOpen] = useState<boolean>(false);
+	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	const [modalProps, setModalProps] = useState<any>({ open: false, message: '' });
+	const anchorRef = useRef<HTMLButtonElement>(null);
+	const userDetail: any = JSON.parse(getLocalStorageItem('userDetail') || '{}');
+	const currentYear: any = getLocalStorageItem('year') || null;
+	const currentUser = getLocalStorageItem('currentUser')
+		? JSON.parse(getLocalStorageItem('currentUser') || '{}')
+		: null;
+
+	/**
+	 *
+	 * @param event
+	 */
+	const handleToggle = (event: React.MouseEvent<HTMLElement>) => {
+		if (year !== currentYear) {
+			window.location.reload();
+			setAnchorEl(null);
+			setOpen(false);
+		} else {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setOpen(anchorEl ? false : true);
+		}
+	};
+
+	/**
+	 *
+	 */
+	const closePopup = () => {
+		setAnchorEl(null);
+		setOpen(false);
+	};
+
+	/**
+	 *
+	 */
+	const sendUnlockRequest = () => {
+		setModalProps({
+			open: true,
+			message: isUnLockRequested ? t('request4AlreadyRaised') : t('request4Editing'),
+			unlockRequest: true,
+		});
+	};
+
+	const handleCloseModal = async () => {
+		const data = {
+			year: currentYear,
+			cycle: currentCycleId,
+			employeeId: userDetail.employeeId,
+		};
+		try {
+			setModalProps({ open: false });
+			const response = await props.unlockRequest(data);
+			if (response.data.status === 200) {
+				setIsUnLockRequested(true);
+				enqueueSnackbar(response.data.messageList.unlockStatus, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+			} else {
+				enqueueSnackbar(t('unlockRequest'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		} catch (err) {
+			enqueueSnackbar(t('unlockRequest'), {
+				variant: 'error',
+				autoHideDuration: 5000,
+			});
+		}
+
+		setModalProps({ open: false, message: '' });
+	};
+
+	return (
+		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between'>
+			<Box className='content-header-left'>
+				{!currentUser && (
+					<Fragment>
+						<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
+						<Typography>{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}</Typography>
+					</Fragment>
+				)}
+				{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
+			</Box>
+			<Box className='content-header-right'>
+				{listOkrResult && listOkrResult.isLocked && !currentUser && (
+					<Button
+						disabled={currentUser ? true : false}
+						className='download-btn lockPurple'
+						onClick={() => sendUnlockRequest()}
+					>
+						<LockIcon />
+					</Button>
+				)}
+
+				<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+				{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
+					<Button
+						className={open ? 'add-btn active' : 'add-btn'}
+						color='primary'
+						ref={anchorRef}
+						onClick={handleToggle}
+					>
+						<AddIconSvg />
+					</Button>
+				)}
+				<GoalsActionItem
+					open={open}
+					anchorEl={anchorEl}
+					closePopup={closePopup}
+					{...props}
+					showAddGoalForm={showAddGoalForm}
+				/>
+				{modalProps.open && (
+					<AlertDialog
+						module='myGoal'
+						message={modalProps.message}
+						handleCloseModal={handleCloseModal}
+						modalOpen={modalProps.open}
+					/>
+				)}
+			</Box>
+		</Box>
+	);
+};

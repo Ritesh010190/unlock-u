@@ -4,7 +4,16 @@ import { getOkrProgressDetails, getTime } from '../../config/utils';
 import { useTranslation } from 'react-i18next';
 
 export default function OkrProgress(props) {
-	const { listOkrStatusResult, id, okr, updateObjectiveSlider, currentUser, isScoreLocked, okrKeyDetail } = props;
+	const {
+		listOkrStatusResult,
+		id,
+		okr,
+		updateObjectiveSlider,
+		currentUser,
+		isScoreLocked,
+		okrKeyDetail,
+		isNewDashboard,
+	} = props;
 	const { t } = useTranslation();
 
 	const [sliderValue, setSliderValue] = useState(props.value);
@@ -76,7 +85,7 @@ export default function OkrProgress(props) {
 						marks={false}
 						step={10}
 						style={{ color }}
-						disabled={currentUser || Boolean(isScoreLocked) ? true : false}
+						disabled={currentUser || Boolean(isScoreLocked) || isNewDashboard ? true : false}
 					/>
 					{okrKeyDetail && okrKeyDetail.keyProgressTime && (
 						<Typography variant='body2'>
