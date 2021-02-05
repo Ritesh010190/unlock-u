@@ -1,0 +1,374 @@
+import React, { Fragment, useState } from 'react';
+import { DurationCycleDetailProps } from './dataTypes';
+import { GoalAttributes } from './GoalAttributes';
+import { Enums } from '../../../config/enums';
+import { getCurrentQuarterAndYear, formatDate, createUUID, getUserDetails } from '../../../config/utils';
+import AlertDialog from '../../Common/Dialog';
+import { CreateObjectiveDetail } from './CreateObjectiveDetail';
+import { setLocalStorageItem } from '../../../services/StorageService';
+import { useSnackbar } from 'notistack';
+
+interface CurrentQuarterAndYearProps {
+	year?: String | Number | null;
+	quarterSymbol?: String | any;
+}
+
+export const CreateObjective: React.FC<any> = (props) => {
+	const {
+		showAddGoal,
+		showAddGoalForm,
+		durationCycleDetail,
+		currentCycleEndDate,
+		currentCycleId,
+		addUpdateObjective,
+		okrMasterData,
+		t,
+		fetchDashboardList,
+		listOkrResult,
+	} = props;
+
+	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
+	const { employeeId }: any = getUserDetails();
+	const contributorObject = {
+		employeeId: 0,
+		assignmentTypeId: 0,
+		keyResult: '',
+		score: 0,
+		startDate: null,
+		dueDate: null,
+		currentValue: 0,
+		targetValue: 0,
+		message: '',
+	};
+	const keyDetailObject = {
+		id: createUUID(),
+		goalKeyId: 0,
+		keyDescription: '',
+		score: 0,
+		startDate: formatDate(new Date()),
+		dueDate: formatDate(currentCycleEndDate),
+		importedType: 0,
+		importedId: 0,
+		progress: 0,
+		source: 0,
+		contributors: [],
+		metricId: 0,
+		currencyId: 0,
+		currentValue: 0,
+		targetValue: 0,
+		assignmentTypeId: 0,
+	};
+	const goalDetailObject = {
+		goalObjectiveId: 0,
+		employeeId,
+		year,
+		isPrivate: false,
+		objectiveName: '',
+		objectiveDescription: '',
+		objectiveCycleId: currentCycleId,
+		startDate: formatDate(new Date()),
+		endDate: formatDate(currentCycleEndDate),
+		progress: 0,
+		source: 0,
+		sequence: 0,
+		goalStatusId: 0,
+		goalTypeId: 0,
+		myGoalsDetails: [],
+	};
+
+	/** ========= state hooks start ============*/
+	const { enqueueSnackbar } = useSnackbar();
+	const [openCalender, setOpenCalender] = useState<Boolean>(false);
+	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+	const [objectiveDetail, setObjectiveDetail] = useState<any>({
+		...goalDetailObject,
+		myGoalsDetails: [{ ...keyDetailObject }],
+	});
+
+	/**======= component logical functions =============*/
+	/**
+	 *
+	 * @param date
+	 * @param _name
+	 */
+	const handleDateChange = (date: any, _name: any) => {
+		setOpenCalender(false);
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => ({
+			...item,
+			dueDate: formatDate(date),
+		}));
+		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
+	};
+
+	/**
+	 *
+	 * @param details
+	 */
+	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
+		setOpenCalender(false);
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => ({
+			...item,
+			dueDate: formatDate(details.endOfMonthDate),
+		}));
+		setObjectiveDetail({
+			...objectiveDetail,
+			endDate: formatDate(details.endOfMonthDate),
+			myGoalsDetails: [...updatedData],
+		});
+	};
+
+	/**
+	 *
+	 * @param open
+	 */
+	const handleKeyboardButtonClick = (open: Boolean) => {
+		setOpenCalender(open);
+	};
+
+	/**
+	 *
+	 * @param event
+	 */
+	const handleObjectiveNameChange = (event: any) => {
+		const { value } = event.target;
+		setObjectiveDetail({ ...objectiveDetail, objectiveName: value });
+	};
+
+	/**
+	 *
+	 * @param krIndex
+	 * @param formData
+	 */
+	const addNewKR = (formData: any) => {
+		const length = objectiveDetail.myGoalsDetails.length;
+		const index = objectiveDetail.myGoalsDetails.findIndex((data: any) => data.id === formData.id);
+
+		if (index + Enums.ONE === length) {
+			const updatedGoalDetail = [...objectiveDetail.myGoalsDetails, { ...keyDetailObject, id: createUUID() }];
+			setObjectiveDetail({
+				...objectiveDetail,
+				myGoalsDetails: [...updatedGoalDetail],
+			});
+		}
+	};
+
+	const resetKeyAttributeById = (item: any) => {
+		const { myGoalsDetails, startDate, endDate } = objectiveDetail;
+		const updatedDetail = myGoalsDetails.map((element: any) => {
+			if (element.id === item.id) {
+				element.startDate = startDate;
+				element.dueDate = endDate;
+				element.currentValue = keyDetailObject.currentValue;
+				element.targetValue = keyDetailObject.targetValue;
+				element.metricId = keyDetailObject.metricId;
+				element.currencyId = keyDetailObject.currencyId;
+			}
+			return element;
+		});
+
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
+	};
+	const updateFormDetail = (item: any, key: any, value: any) => {
+		const { myGoalsDetails } = objectiveDetail;
+		const updatedDetail = myGoalsDetails.map((element: any) => {
+			if (element.id === item.id) {
+				element[key] = value;
+			}
+			return element;
+		});
+
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
+	};
+
+	const handleDrawerOpen = (_event: any) => {
+		setOpenDrawer(true);
+	};
+
+	const isGoalAttributeUpdated = () => {
+		return objectiveDetail &&
+			(objectiveDetail.objectiveDescription ||
+				objectiveDetail.isPrivate ||
+				formatDate(objectiveDetail.startDate) !== formatDate(new Date()) ||
+				formatDate(objectiveDetail.endDate) !== formatDate(currentCycleEndDate) ||
+				objectiveDetail.goalTypeId)
+			? false
+			: true;
+	};
+
+	const handleDrawerClose = (event: any, type: String) => {
+		if (type === 'save') {
+			setOpenDrawer(false);
+		} else if (type === 'close') {
+			!isGoalAttributeUpdated()
+				? setModalProps({ open: true, type: 'GoalAttr', message: t('unSavedItemAlert'), module: 'user' })
+				: setOpenDrawer(false);
+		}
+	};
+
+	const handleCloseCreateGoal = (_event: any) => {
+		if (goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
+			setModalProps({ open: true, type: 'Goal', message: t('unSavedItemAlert'), module: 'user' });
+		} else {
+			showAddGoalForm(false);
+		}
+	};
+
+	const handleCloseModal = (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'GoalAttr') {
+				setObjectiveDetail({
+					...objectiveDetail,
+					isPrivate: goalDetailObject.isPrivate,
+					objectiveDescription: goalDetailObject.objectiveDescription,
+					startDate: goalDetailObject.startDate,
+					endDate: goalDetailObject.endDate,
+					goalTypeId: goalDetailObject.goalTypeId,
+				});
+				setOpenDrawer(false);
+			} else if (modalProps.type === 'Goal') {
+				setObjectiveDetail({
+					...goalDetailObject,
+					myGoalsDetails: [{ ...keyDetailObject }],
+				});
+				showAddGoalForm(false);
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
+	};
+
+	/** delete Key Result */
+	const deleteAddedKR = (_event: any, item: any) => {
+		const { myGoalsDetails } = objectiveDetail;
+		const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== item.id);
+		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
+	};
+
+	const setDefaultData = (data: any, masterData: any) => {
+		const { goalTypes, goalStatus } = okrMasterData;
+		if (data.goalTypeId === Enums.ZERO) {
+			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
+			data.goalTypeId = goalTypeId;
+		}
+		if (data.goalStatusId === Enums.ZERO) {
+			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
+			data.goalStatusId = goalStatusId;
+		}
+	};
+
+	/**
+	 * it is to handle save objective
+	 * @param type <Number> will be 1 for save and exit and 2 for save and add another
+	 */
+	const handleSaveObjective = async (event: any, type: Number) => {
+		/** ---- Set Max Id -----*/
+		let maxGoalObjectiveId = 0;
+		if (listOkrResult.myGoalOkrResponses) {
+			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
+		}
+
+		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		/**---Max Id ------------ */
+
+		const { metricMasters } = okrMasterData || [];
+		const noUnit = metricMasters?.find((item: any) => item.isDefault);
+		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
+			if (item.metricId === 0) {
+				item.metricId = noUnit?.metricId;
+			}
+			return item;
+		});
+
+		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
+
+		const data = { ...objectiveDetail, myGoalsDetails: filterData };
+		/** set default data to save goals */
+		setDefaultData(data, okrMasterData);
+
+		try {
+			const response = await addUpdateObjective(data, true);
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				if (type === Enums.TWO) {
+					fetchDashboardList();
+					showAddGoalForm(false);
+					enqueueSnackbar(response?.data?.messageList?.Result, {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
+				}
+				setObjectiveDetail({
+					...goalDetailObject,
+					myGoalsDetails: [{ ...keyDetailObject }],
+				});
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+				console.log(response);
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
+	/** render component elements */
+	return (
+		<Fragment>
+			<CreateObjectiveDetail
+				t={t}
+				addNewKR={addNewKR}
+				deleteAddedKR={deleteAddedKR}
+				updateFormDetail={updateFormDetail}
+				resetKeyAttributeById={resetKeyAttributeById}
+				openCalender={openCalender}
+				handleSaveObjective={handleSaveObjective}
+				showAddGoal={showAddGoal}
+				durationCycleDetail={durationCycleDetail}
+				handleKeyboardButtonClick={handleKeyboardButtonClick}
+				quarterSymbol={quarterSymbol}
+				handleDrawerOpen={handleDrawerOpen}
+				handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+				handleCloseCreateGoal={handleCloseCreateGoal}
+				objectiveDetail={objectiveDetail}
+				handleObjectiveNameChange={handleObjectiveNameChange}
+				handleDateChange={handleDateChange}
+				currentCycleEndDate={currentCycleEndDate}
+				year={year}
+				{...props}
+			/>
+			{openDrawer && (
+				<GoalAttributes
+					durationCycleDetail={durationCycleDetail}
+					currentCycleEndDate={currentCycleEndDate}
+					open={openDrawer}
+					handleDrawerClose={handleDrawerClose}
+					objectiveDetail={objectiveDetail}
+					setObjectiveDetail={setObjectiveDetail}
+					t={t}
+					{...props}
+					isGoalAttributeUpdated={isGoalAttributeUpdated}
+				/>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</Fragment>
+	);
+};

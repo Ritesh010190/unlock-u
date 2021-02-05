@@ -195,7 +195,6 @@ const AddKeyResult = forwardRef((props, ref) => {
 
 	/** remove contributor function */
 	const removeKrUser = async ({ employeeId }) => {
-		props.setIsUpdate(true);
 		const keyToRemove = keyDetail.goalKeyId && keyDetail.goalKeyId > 0 ? 'goalKeyId' : 'keyId';
 		const user = keyDetail.selectedUser.filter((item) => item.employeeId !== employeeId);
 		const userIds = keyDetail.selectedUser
@@ -210,6 +209,7 @@ const AddKeyResult = forwardRef((props, ref) => {
 			addKey.type === 'assignKr' ||
 			keyDetail.isEdit
 		) {
+			await props.setIsUpdate(true);
 			await props.updateKeyDetail([...userIds], 'contributors', keyDetail.keyToRemove, keyDetail, 1, true, employeeId);
 		}
 

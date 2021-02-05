@@ -42,7 +42,7 @@ const FeedbackMenu = (props) => {
 		setOpen(false);
 	};
 
-	const { currentUser, userDetail, type, objId, objective, isLocked, alignment, isAnyFeedback } = props;
+	const { currentUser, userDetail, type, objId, objective, isLocked, alignment, isAnyFeedback, isNewDashboard } = props;
 	const { t } = useTranslation();
 	return (
 		<Fragment>
@@ -73,20 +73,29 @@ const FeedbackMenu = (props) => {
 						<Paper>
 							<ClickAwayListener onClickAway={handleClose}>
 								<MenuList autoFocusItem={open} id='menu-list-grow'>
-									{isModulePermission(1, 'MyGoal', 'Edit Goal') && !currentUser && type === 'okr' && !isLocked && (
-										<MenuItem
-											key={`menu_1}`}
-											onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, objId)}
-										>
-											{t('editObjective')}
-										</MenuItem>
-									)}
-									{isModulePermission(1, 'MyGoal', 'Edit KR') && !currentUser && type === 'kr' && !isLocked && (
-										<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, objId)}>
-											{t('editKeyResult')}
-										</MenuItem>
-									)}
-									{isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
+									{!isNewDashboard &&
+										isModulePermission(1, 'MyGoal', 'Edit Goal') &&
+										!currentUser &&
+										type === 'okr' &&
+										!isLocked && (
+											<MenuItem
+												key={`menu_1}`}
+												onClick={(e) => props.openAddKeyResult(e, true, objective, 'editOkr', type, objId)}
+											>
+												{t('editObjective')}
+											</MenuItem>
+										)}
+									{!isNewDashboard &&
+										isModulePermission(1, 'MyGoal', 'Edit KR') &&
+										!currentUser &&
+										type === 'kr' &&
+										!isLocked && (
+											<MenuItem onClick={(e) => props.openAddKeyResult(e, true, objective, 'editKey', type, objId)}>
+												{t('editKeyResult')}
+											</MenuItem>
+										)}
+									{!isNewDashboard &&
+									isModulePermission(1, 'MyGoal', 'Assign a contributor') &&
 									!currentUser &&
 									!isLocked &&
 									!objective.isPrivate &&
@@ -95,6 +104,7 @@ const FeedbackMenu = (props) => {
 											{t('assignTo')}
 										</MenuItem>
 									) : (
+										!isNewDashboard &&
 										!currentUser &&
 										!isLocked &&
 										!objective.isPrivate && (
@@ -103,14 +113,18 @@ const FeedbackMenu = (props) => {
 											</MenuItem>
 										)
 									)}
-									{isModulePermission(1, 'MyGoal', 'Create KR') && !currentUser && type === 'okr' && !isLocked && (
-										<MenuItem
-											key={`menu_2}`}
-											onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, objId)}
-										>
-											{t('addKeyResult')}
-										</MenuItem>
-									)}
+									{!isNewDashboard &&
+										isModulePermission(1, 'MyGoal', 'Create KR') &&
+										!currentUser &&
+										type === 'okr' &&
+										!isLocked && (
+											<MenuItem
+												key={`menu_2}`}
+												onClick={(e) => props.openAddKeyResult(e, true, objective, 'addKey', type, objId)}
+											>
+												{t('addKeyResult')}
+											</MenuItem>
+										)}
 
 									{isModulePermission(2, 'Feedback', 'Ask Feedback') && !currentUser && (
 										<MenuItem onClick={(e) => props.handleAskFeedback(e)}>{t('menuItemRequestFeedback')}</MenuItem>

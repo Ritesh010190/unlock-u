@@ -12,13 +12,15 @@ $color2Light4: rgba(161, 171, 185, 0.4);
 
 $color3: #292929;
 $color3Light1: rgba(41, 41, 41, 0.8);
+$color3Light2: rgba(41, 41, 41, 0.5);
+$color3Light3: rgba(41, 41, 41, 0.2);
 $color4: #ffe55a;
 $color5: #e3e6ea;
 $color6: #ff9e9e;
 $color7: #d049ff;
 $color8: #d0d5dc;
 $color9: #626262;
-$color10: #ffffff;
+$color10: #efefef;
 
 $backgroundColor1: #ffffff;
 $backgroundColor2: #e5f0ff;
@@ -28,7 +30,8 @@ $backgroundColor5: #eeeeee;
 $backgroundColor6: #ff0000;
 $backgroundColor7: #ff9401;
 $backgroundColor8: #60a917;
-$backgroundColor9: #dae0ea;
+$backgroundColor9: #f1f3f4;
+$backgroundColor91: rgba(241, 243, 244, 0.5);
 $backgroundColor10: rgba(249, 250, 251, 0.5);
 $backgroundColor11: #f1f2f4;
 $fontFamily: 'DM Sans', sans-serif;
@@ -57,7 +60,6 @@ $lineHeightSmall: 16px;
 	min-width: 7.5em;
 	height: 35px;
 	line-height: 35px;
-	text-transform: inherit;
 }
 
 @mixin border-radius($radius) {
@@ -102,5 +104,34 @@ $lineHeightSmall: 16px;
 	&::-webkit-scrollbar-thumb {
 		background-color: #c4c4c4;
 		border-radius: 30px;
+	}
+}
+
+@-webkit-keyframes slide-down {
+	0% {
+		opacity: 0;
+		-webkit-transform: translateY(25%);
+	}
+	100% {
+		opacity: 1;
+		-webkit-transform: translateY(0);
+	}
+}
+@-moz-keyframes slide-down {
+	0% {
+		opacity: 0;
+		-moz-transform: translateY(25%);
+	}
+	100% {
+		opacity: 1;
+		-moz-transform: translateY(0);
+	}
+}
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
 	}
 }

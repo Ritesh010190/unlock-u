@@ -2,6 +2,10 @@
 @import '../styles/reset.scss';
 @import '../styles/globalVariable.scss';
 
+.wrapper-container {
+	padding: 0 3% 3em;
+}
+
 @-webkit-keyframes ripple {
 	0% {
 		box-shadow: rgba(57, 163, 250, 0.3) 0px 0px 0px 0px;
@@ -68,29 +72,6 @@ input::placeholder {
 	}
 }
 
-.default-dialog {
-	z-index: 9991 !important;
-	.MuiDialog-paper {
-		padding: 1.5em 4em;
-		max-width: 432px;
-		.MuiDialogContent-root {
-			padding: 0;
-			text-align: center;
-			svg {
-				margin-bottom: 1em;
-			}
-			p {
-				padding-bottom: 2em;
-				margin: 0;
-			}
-		}
-		.MuiDialogActions-root {
-			padding: 0;
-			justify-content: center;
-		}
-	}
-}
-
 body {
 	background: $backgroundColor2;
 	font-family: $fontFamily;
@@ -143,7 +124,6 @@ body {
 	}
 	.MuiTypography-button {
 		font-weight: $fontWeightReg;
-		text-transform: unset;
 	}
 	.MuiTypography-body2 {
 		font-size: $textSize2;
@@ -274,7 +254,6 @@ body {
 		min-width: auto;
 		height: 35px;
 		line-height: 35px;
-		text-transform: inherit;
 		color: $color1;
 		text-decoration: underline;
 		padding: 0;
@@ -469,9 +448,8 @@ body {
 	}
 	.clear-filter-btn {
 		color: $color1;
-		font-weight: 300;
-		font-size: 12px;
-		text-transform: capitalize;
+		font-weight: 500;
+		font-size: 14px;
 		background-color: $backgroundColor1;
 		border-radius: 126px;
 		height: 32px;
@@ -626,6 +604,7 @@ body {
 
 .main-wrapper {
 	max-width: 98%;
+	min-height: calc(100vh + 3em);
 	margin: 0 auto;
 	padding: $headerHeight 0 3em;
 	position: relative;
@@ -740,7 +719,6 @@ body {
 			background-repeat: no-repeat;
 			font-size: 1em;
 			color: $color3;
-			text-transform: none;
 			padding: 52px 20px 0 0;
 			margin-top: 6px;
 		}
@@ -827,7 +805,6 @@ body {
 		color: $backgroundColor1;
 		border-color: $color1;
 		margin-top: 1em;
-		text-transform: capitalize;
 		width: 100%;
 		padding: 0.3em 1.3em;
 		display: flex;
@@ -1059,7 +1036,6 @@ body {
 			}
 			.objective-cycle {
 				button {
-					text-transform: none;
 					border: 1px solid $color2Light1;
 					min-width: 8em;
 					padding: 0.3125em 2em;
@@ -1091,7 +1067,6 @@ body {
 				}
 				.objective-attribute-btn {
 					font-size: 0.875em;
-					text-transform: inherit;
 					padding: 0;
 					&:hover {
 						background: none;
@@ -1609,6 +1584,101 @@ body {
 		width: 20px;
 		path {
 			fill: $color10;
+		}
+	}
+}
+
+/*V2 CSS*/
+body {
+	.button-blue-filled {
+		margin-left: 1em;
+		min-width: 6em;
+		@include border-radius(30px);
+		color: $backgroundColor1;
+		background: $color1;
+		padding: 0.375em 1.09375em;
+		@include transition;
+		&:hover {
+			background: $color1;
+			color: $backgroundColor1;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+		}
+		&.Mui-disabled {
+			background-color: $color5;
+			color: $color2;
+		}
+	}
+	.button-blue-border {
+		@include border-radius(30px);
+		color: $color1;
+		background: $backgroundColor1;
+		padding: 0.25em 1.09375em;
+		@include transition;
+		border: 1px solid $color1;
+		&:hover {
+			background-color: $backgroundColor1;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.3);
+		}
+		&.Mui-disabled {
+			background-color: $backgroundColor1;
+			color: $color5;
+			border: 1px solid $color5;
+		}
+	}
+	.button-blue-text {
+		min-width: auto;
+		height: 35px;
+		line-height: 35px;
+		color: $color1;
+		padding: 0;
+		margin-right: 1em;
+		@include transition;
+		&:hover {
+			background: none;
+			text-decoration: underline;
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
+}
+.okr-drawer-area {
+	background-color: $backgroundColor1;
+	.drawer-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 5em;
+		min-height: 63px;
+		border-bottom: 1px solid rgba(161, 171, 185, 0.5);
+		.MuiTypography-h3 {
+			color: $color1;
+		}
+	}
+}
+.drawer-footer-actions {
+	padding: 0.75em 5em 0;
+}
+.default-dialog {
+	z-index: 9991 !important;
+	.MuiDialog-paper {
+		padding: 1.5em 1.25em 1.25em;
+		max-width: 432px;
+		.MuiDialogContent-root {
+			padding: 0;
+			text-align: left;
+			max-width: 75%;
+			svg {
+				margin-bottom: 1em;
+			}
+			p {
+				padding-bottom: 2em;
+				margin: 0;
+			}
+		}
+		.MuiDialogActions-root {
+			padding: 0;
+			justify-content: flex-end;
 		}
 	}
 }
