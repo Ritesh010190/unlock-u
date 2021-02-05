@@ -237,7 +237,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						<Box className='date-settings'>
 							<DatePicker
 								id={'kr-start-date'}
-								value={keyData.startDate}
+								value={keyData.startDate || objectiveStartDate}
 								handleDateChange={(date: any) => {
 									updateFormDetail(keyData, 'startDate', formatDate(new Date(date)));
 									setOpenCalender(false);
@@ -258,10 +258,11 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									setOpenCalender(false);
 									setIsUpdated(true);
 								}}
+								module='key-attribute'
 							/>
 							<DatePicker
 								id={'kr-due-date'}
-								value={keyData.dueDate}
+								value={keyData.dueDate || objectiveEndDate}
 								handleDateChange={(date: any) => {
 									updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)));
 									setOpenCalender(false);
@@ -282,6 +283,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									setOpenCalender(false);
 									setIsUpdated(true);
 								}}
+								module='key-attribute'
 							/>
 						</Box>
 						<Box className='kr-measure-unit'>

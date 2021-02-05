@@ -53,24 +53,24 @@ export const Goals: React.FC<any> = (props) => {
 			<Box className='wrapper-container'>
 				<PageHeader {...props} showAddGoalForm={showAddGoalForm} t={t} year={year} currentCycleId={currentCycleId} />
 
-				{showAddGoal && (
-					<Box className='my-goals-area'>
+				<Box className='my-goals-area'>
+					{showAddGoal && (
 						<Box className='my-goals-title'>
 							<Typography variant='h3'>{t('myGoals')}</Typography>
 						</Box>
-						<CreateObjective
-							{...props}
-							showAddGoalForm={showAddGoalForm}
-							showAddGoal={showAddGoal}
-							durationCycleDetail={durationCycleDetail}
-							currentCycleEndDate={currentCycleEndDate}
-							currentCycleId={currentCycleId}
-							year={year}
-							t={t}
-							fetchDashboardList={fetchDashboardList}
-						/>
-					</Box>
-				)}
+					)}
+					<CreateObjective
+						{...props}
+						showAddGoalForm={showAddGoalForm}
+						showAddGoal={showAddGoal}
+						durationCycleDetail={durationCycleDetail}
+						currentCycleEndDate={currentCycleEndDate}
+						currentCycleId={currentCycleId}
+						year={year}
+						t={t}
+						fetchDashboardList={fetchDashboardList}
+					/>
+				</Box>
 			</Box>
 			<Dashboard {...props} />
 		</Fragment>
