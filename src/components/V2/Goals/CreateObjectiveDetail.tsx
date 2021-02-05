@@ -76,6 +76,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											disableToolbar={false}
 											durationCycleDetail={durationCycleDetail}
 											handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+											module='goal'
 										/>
 									</Box>
 									<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>

@@ -62,6 +62,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							handleEndOfMonthDateSelection={(detail: any) =>
 								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) })
 							}
+							module='goal'
 						/>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
@@ -80,6 +81,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							handleEndOfMonthDateSelection={(detail: any) =>
 								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) })
 							}
+							module='goal'
 						/>
 					</Box>
 					{!objectiveDetail.isPrivate ? (

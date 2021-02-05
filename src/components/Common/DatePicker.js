@@ -21,6 +21,7 @@ export default function DatePicker(props) {
 		disableToolbar,
 		showLabel,
 		durationCycleDetail,
+		module,
 	} = props;
 	const { t } = useTranslation();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
@@ -38,7 +39,8 @@ export default function DatePicker(props) {
 								key={`objective-date-${index}`}
 								disabled={
 									!item.isActive ||
-									moment(new Date(formatDate(maxDate))).diff(new Date(formatDate(item.endOfMonthDate))) < 0
+									(module !== 'goal' &&
+										moment(new Date(formatDate(maxDate))).diff(new Date(formatDate(item.endOfMonthDate))) < 0)
 								}
 								onClick={() => _props.onChange(new Date(item.endOfMonthDate))}
 							>
