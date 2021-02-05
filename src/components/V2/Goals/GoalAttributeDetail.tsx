@@ -89,7 +89,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 											handleClick={() => setObjectiveDetail({ ...objectiveDetail, goalTypeId: item.goalTypeId })}
 											text={item.name}
 											icon={item.goalTypeId === Enums.ONE ? <TeamIcon /> : <IndividualIcon />}
-											disabled={item.goalTypeId === 1}
+											disabled
 										/>
 									</Fragment>
 								))}

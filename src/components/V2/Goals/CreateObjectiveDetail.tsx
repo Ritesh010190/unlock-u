@@ -28,6 +28,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 		currentCycleEndDate,
 		year,
 		resetKeyAttributeById,
+		formSubmit,
 	} = props;
 
 	const isDisabled = () => {
@@ -38,6 +39,14 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			objectiveDetail.myGoalsDetails.find((item: any) => item.keyDescription.length >= Enums.DEFAULT_TYPE_CHAR)
 			? false
 			: true;
+	};
+
+	const focusUsernameInputField = (input: any) => {
+		if (input) {
+			setTimeout(() => {
+				input.focus();
+			}, 100);
+		}
 	};
 
 	return (
@@ -54,6 +63,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							rows={2}
 							placeholder={t('TypeObjectiveName')}
 							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
+							ref={focusUsernameInputField}
 						/>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Box className='obj-field-right'>
@@ -65,7 +75,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											name={''}
 											showLabel={false}
 											minDate={new Date()}
-											maxDate={currentCycleEndDate}
+											maxDate={objectiveDetail.endDate}
 											error={''}
 											helperText={''}
 											format='MMM d'
@@ -127,13 +137,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					<OKRButton
 						className='button-blue-border'
 						text={t('AddAnotherGoal')}
-						disabled={isDisabled()}
+						disabled={isDisabled() || formSubmit}
 						handleClick={(event: any) => handleSaveObjective(event, 1)}
 					/>
 					<OKRButton
 						className='button-blue-filled'
 						text={t('saveAndExitBtn')}
-						disabled={isDisabled()}
+						disabled={isDisabled() || formSubmit}
 						handleClick={(event: any) => handleSaveObjective(event, 2)}
 					/>
 				</Box>
