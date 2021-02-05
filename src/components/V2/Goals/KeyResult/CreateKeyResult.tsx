@@ -93,6 +93,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				? setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' })
 				: setOpenDrawer(false);
 		}
+		setIsUpdated(false);
 	};
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
@@ -100,6 +101,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			if (modalProps.type === 'KRAttr') {
 				setOpenDrawer(false);
 				resetKeyAttributeById(keyData);
+				setIsUpdated(false);
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
