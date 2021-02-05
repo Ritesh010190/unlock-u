@@ -41,14 +41,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			: true;
 	};
 
-	const focusUsernameInputField = (input: any) => {
-		if (input) {
-			setTimeout(() => {
-				input.focus();
-			}, 100);
-		}
-	};
-
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -62,8 +54,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							multiline
 							rows={2}
 							placeholder={t('TypeObjectiveName')}
-							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
-							ref={focusUsernameInputField}
+							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
+							autoFocus={true}
 						/>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Box className='obj-field-right'>
