@@ -164,10 +164,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (element.id === item.id) {
 				element.startDate = startDate;
 				element.dueDate = endDate;
-				element.currentValue = keyDetailObject.currentValue;
-				element.targetValue = keyDetailObject.targetValue;
-				element.metricId = keyDetailObject.metricId;
-				element.currencyId = keyDetailObject.currencyId;
+				element.currentValue = 0;
+				element.targetValue = 0;
+				element.metricId = 0;
+				element.currencyId = 0;
 			}
 			return element;
 		});
