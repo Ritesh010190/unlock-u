@@ -747,6 +747,20 @@
 					}
 				}
 			}
+			.okr-listing-inner {
+				&.active-okr-list {
+					ul {
+						li {
+							.MuiTypography-h4 {
+								overflow: auto;
+								text-overflow: unset;
+								-webkit-line-clamp: unset;
+								-webkit-box-orient: unset;
+							}
+						}
+					}
+				}
+			}
 		}
 		.no-record-message {
 			padding-top: 3.75em;
