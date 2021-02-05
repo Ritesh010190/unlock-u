@@ -86,6 +86,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
+	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 
 	/**======= component logical functions =============*/
 	/**
@@ -163,10 +164,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (element.id === item.id) {
 				element.startDate = startDate;
 				element.dueDate = endDate;
-				element.currentValue = keyDetailObject.currentValue;
-				element.targetValue = keyDetailObject.targetValue;
-				element.metricId = keyDetailObject.metricId;
-				element.currencyId = keyDetailObject.currencyId;
+				element.currentValue = 0;
+				element.targetValue = 0;
+				element.metricId = 0;
+				element.currencyId = 0;
 			}
 			return element;
 		});
@@ -217,6 +218,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setModalProps({ open: true, type: 'Goal', message: t('unSavedItemAlert'), module: 'user' });
 		} else {
 			showAddGoalForm(false);
+			Boolean(isGoalCreated) && fetchDashboardList();
+			setIsGoalCreated(false);
 		}
 	};
 
@@ -239,6 +242,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					myGoalsDetails: [{ ...keyDetailObject }],
 				});
 				showAddGoalForm(false);
+				Boolean(isGoalCreated) && fetchDashboardList();
+				setIsGoalCreated(false);
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
@@ -299,11 +304,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 				if (type === Enums.TWO) {
 					fetchDashboardList();
 					showAddGoalForm(false);
-					enqueueSnackbar(response?.data?.messageList?.Result, {
-						variant: 'success',
-						autoHideDuration: 5000,
-					});
 				}
+				enqueueSnackbar(response?.data?.messageList?.Result, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				setIsGoalCreated(true);
 				setObjectiveDetail({
 					...goalDetailObject,
 					myGoalsDetails: [{ ...keyDetailObject }],
