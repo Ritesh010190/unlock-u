@@ -137,6 +137,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 										handleKeyboardButtonClick={handleKeyboardButtonClick}
 										durationCycleDetail={durationCycleDetail}
 										handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+										module='add-key'
 									/>
 								</Box>
 							</Box>

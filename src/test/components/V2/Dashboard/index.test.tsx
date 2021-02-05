@@ -1,6 +1,6 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import {Dashboard} from '../../../../components/V2/Dashboard';
+import { shallow } from 'enzyme';
+import { Dashboard } from '../../../../components/V2/Dashboard';
 
 describe('Dashboard index file', () => {
 	const props = {
@@ -17,9 +17,8 @@ describe('Dashboard index file', () => {
 		isParentClicked: false,
 	};
 
-	// const component = mount(<Dashboard {...props} />);
-
 	it('renders', () => {
-		// expect(component.exists()).toBe(true);
+		const component = shallow(<Dashboard {...props} />);
+		expect(component.exists()).toBe(true);
 	});
-}
+});
