@@ -1,4 +1,5 @@
 import React from 'react';
+import moment from 'moment';
 import { Box, Button, TextField } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
 import DateFnsUtils from '@date-io/date-fns';
@@ -29,6 +30,8 @@ export default function DatePicker(props) {
 		return <TextField {...props} inputProps={{ readOnly: true }} />;
 	};
 	const ToolbarComponent = (_props) => {
+		let a = moment(new Date(maxDate));
+
 		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
 			<Box className='calender-toolbar' display='flex'>
 				{durationCycleDetail.map((item, index) => (

@@ -85,6 +85,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		...goalDetailObject,
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
+	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 
 	/**======= component logical functions =============*/
 	/**
@@ -145,7 +146,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		const index = objectiveDetail.myGoalsDetails.findIndex((data: any) => data.id === formData.id);
 
 		if (index + Enums.ONE === length) {
-			const updatedGoalDetail = [...objectiveDetail.myGoalsDetails, { ...keyDetailObject, id: createUUID() }];
+			const updatedGoalDetail = [
+				...objectiveDetail.myGoalsDetails,
+				{ ...keyDetailObject, id: createUUID(), dueDate: objectiveDetail.endDate },
+			];
 			setObjectiveDetail({
 				...objectiveDetail,
 				myGoalsDetails: [...updatedGoalDetail],
@@ -193,6 +197,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 				formatDate(objectiveDetail.endDate) !== formatDate(currentCycleEndDate) ||
 				objectiveDetail.goalTypeId)
 			? false
+			: objectiveDetail.objectiveDescription === ''
+			? true
 			: true;
 	};
 
@@ -270,7 +276,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
-
+		setFormSubmit(true);
 		const { metricMasters } = okrMasterData || [];
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
@@ -289,6 +295,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		try {
 			const response = await addUpdateObjective(data, true);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				setFormSubmit(false);
 				if (type === Enums.TWO) {
 					fetchDashboardList();
 					showAddGoalForm(false);
@@ -345,6 +352,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				handleObjectiveNameChange={handleObjectiveNameChange}
 				handleDateChange={handleDateChange}
 				currentCycleEndDate={currentCycleEndDate}
+				formSubmit={formSubmit}
 				year={year}
 				{...props}
 			/>
