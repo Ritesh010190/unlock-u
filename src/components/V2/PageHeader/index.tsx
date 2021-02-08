@@ -12,7 +12,7 @@ import './style.scss';
 
 export const PageHeader: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
-	const { showAddGoalForm, listOkrResult, t, year, currentCycleId } = props;
+	const { showAddGoalForm, listOkrResult, t, year, currentCycleId, listOkrSuccess } = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const [open, setOpen] = useState<boolean>(false);
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
@@ -89,55 +89,63 @@ export const PageHeader: React.FC<any> = (props) => {
 		setModalProps({ open: false, message: '' });
 	};
 
+	console.log(props);
+
 	return (
 		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between'>
-			<Box className='content-header-left'>
-				{!currentUser && (
-					<Fragment>
-						<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
-						<Typography>{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}</Typography>
-					</Fragment>
-				)}
-				{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
-			</Box>
-			<Box className='content-header-right'>
-				{listOkrResult && listOkrResult.isLocked && !currentUser && (
-					<Button
-						disabled={currentUser ? true : false}
-						className='download-btn lockPurple'
-						onClick={() => sendUnlockRequest()}
-					>
-						<LockIcon />
-					</Button>
-				)}
+			{listOkrSuccess === 'success' && (
+				<Fragment>
+					<Box className='content-header-left'>
+						{!currentUser && (
+							<Fragment>
+								<Typography variant='h2'>Hi, {userDetail.firstName}</Typography>
+								<Typography>
+									{listOkrResult && listOkrResult.welcomeMessage ? listOkrResult.welcomeMessage : ''}
+								</Typography>
+							</Fragment>
+						)}
+						{listOkrResult && <SearchView {...props} currentUser={currentUser} listOkrResult={listOkrResult} />}
+					</Box>
+					<Box className='content-header-right'>
+						{listOkrResult && listOkrResult.isLocked && !currentUser && (
+							<Button
+								disabled={currentUser ? true : false}
+								className='download-btn lockPurple'
+								onClick={() => sendUnlockRequest()}
+							>
+								<LockIcon />
+							</Button>
+						)}
 
-				<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
-				{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
-					<Button
-						className={open ? 'add-btn active' : 'add-btn'}
-						color='primary'
-						ref={anchorRef}
-						onClick={handleToggle}
-					>
-						<AddIconSvg />
-					</Button>
-				)}
-				<GoalsActionItem
-					open={open}
-					anchorEl={anchorEl}
-					closePopup={closePopup}
-					{...props}
-					showAddGoalForm={showAddGoalForm}
-				/>
-				{modalProps.open && (
-					<AlertDialog
-						module='myGoal'
-						message={modalProps.message}
-						handleCloseModal={handleCloseModal}
-						modalOpen={modalProps.open}
-					/>
-				)}
-			</Box>
+						<PersonalFeedbackMenu {...props} loggedInUser={!currentUser} userDetail={userDetail} />
+						{listOkrResult && !listOkrResult.isLocked && !currentUser && isCurrentCycle() && (
+							<Button
+								className={open ? 'add-btn active' : 'add-btn'}
+								color='primary'
+								ref={anchorRef}
+								onClick={handleToggle}
+							>
+								<AddIconSvg />
+							</Button>
+						)}
+						<GoalsActionItem
+							open={open}
+							anchorEl={anchorEl}
+							closePopup={closePopup}
+							{...props}
+							showAddGoalForm={showAddGoalForm}
+						/>
+						{modalProps.open && (
+							<AlertDialog
+								module='myGoal'
+								message={modalProps.message}
+								handleCloseModal={handleCloseModal}
+								modalOpen={modalProps.open}
+							/>
+						)}
+					</Box>
+				</Fragment>
+			)}
 		</Box>
 	);
 };

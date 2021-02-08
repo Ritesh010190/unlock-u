@@ -44,6 +44,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		objectiveEndDate,
 		objectiveStartDate,
 		resetKeyAttributeById,
+		objectiveDetail,
 	} = props;
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
@@ -119,6 +120,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 						rows={2}
 						placeholder={t('TypeKeyResultName')}
 						InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+						disabled={
+							!objectiveDetail?.objectiveName &&
+							objectiveDetail?.objectiveName?.length === 0 &&
+							!objectiveDetail.myGoalsDetails.find((krData: any) => krData.keyDescription !== '')
+						}
 					/>
 					{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 						<Box className='kr-field-right' display='flex' justifyContent='space-between'>
