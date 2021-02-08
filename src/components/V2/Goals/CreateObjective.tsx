@@ -230,14 +230,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	const handleDrawerClose = (event: any, type: String) => {
-		setIsSaveDisabled(true);
+		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
-			setGoalsAttribute({
-				isPrivate: objectiveDetail.isPrivate,
-				objectiveDescription: objectiveDetail.objectiveDescription,
-				startDate: objectiveDetail.startDate,
-				endDate: objectiveDetail.endDate,
-			});
 			const datesDifferenceInDays = moment(new Date(objectiveDetail.startDate || new Date())).isAfter(
 				new Date(objectiveDetail.endDate || new Date()),
 				'days'
@@ -248,6 +242,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 					helperText: t('startDateDueDateError'),
 				});
 			} else {
+				setGoalsAttribute({
+					isPrivate: objectiveDetail.isPrivate,
+					objectiveDescription: objectiveDetail.objectiveDescription,
+					startDate: objectiveDetail.startDate,
+					endDate: objectiveDetail.endDate,
+				});
+				setIsSaveDisabled(true);
 				setGaolAttrDateError(defaultGaolDateError);
 				setOpenDrawer(false);
 			}
@@ -276,8 +277,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					...objectiveDetail,
 					isPrivate: goalsAttribute.isPrivate,
 					objectiveDescription: goalsAttribute.objectiveDescription,
-					startDate: goalsAttribute.startDate,
-					endDate: goalsAttribute.endDate,
+					startDate: goalsAttribute?.startDate ? goalsAttribute?.startDate : formatDate(new Date()),
+					endDate: goalsAttribute?.endDate ? goalsAttribute?.endDate : formatDate(currentCycleEndDate),
 					goalTypeId: goalsAttribute.goalTypeId,
 				});
 				setOpenDrawer(false);
