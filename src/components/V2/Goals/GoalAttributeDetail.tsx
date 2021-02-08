@@ -8,8 +8,16 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
-	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate, setObjectiveDetail, objectiveDetail } = props;
-	const { goalTypes } = okrMasterData;
+	const {
+		t,
+		okrMasterData,
+		durationCycleDetail,
+		currentCycleEndDate,
+		setObjectiveDetail,
+		objectiveDetail,
+		goalAttrDateError,
+	} = props;
+	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
 
 	return (
@@ -54,15 +62,14 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							showLabel={false}
 							minDate={new Date()}
 							maxDate={new Date(objectiveDetail.endDate) || currentCycleEndDate}
-							error={''}
-							helperText={''}
+							error={goalAttrDateError?.error || ''}
+							helperText={goalAttrDateError?.helperText || ''}
 							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) =>
 								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) })
 							}
-							module='goal'
 						/>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
@@ -81,7 +88,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							handleEndOfMonthDateSelection={(detail: any) =>
 								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) })
 							}
-							module='goal'
 						/>
 					</Box>
 					{!objectiveDetail.isPrivate ? (

@@ -14,6 +14,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		objectiveDetail,
 		setObjectiveDetail,
 		isGoalAttributeUpdated,
+		goalAttrDateError,
 	} = props;
 
 	return (
@@ -30,6 +31,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						currentCycleEndDate={currentCycleEndDate}
 						objectiveDetail={objectiveDetail}
 						setObjectiveDetail={setObjectiveDetail}
+						goalAttrDateError={goalAttrDateError}
 					/>
 				}
 				moreButton={<></>}

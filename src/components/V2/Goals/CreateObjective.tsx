@@ -7,6 +7,7 @@ import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
+import moment from 'moment';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -75,6 +76,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		goalTypeId: 0,
 		myGoalsDetails: [],
 	};
+	const defaultGaolDateError = { error: '', helperText: '' };
 
 	/** ========= state hooks start ============*/
 	const { enqueueSnackbar } = useSnackbar();
@@ -87,6 +89,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	});
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
+	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 
 	/**======= component logical functions =============*/
 	/**
@@ -205,7 +208,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const handleDrawerClose = (event: any, type: String) => {
 		if (type === 'save') {
-			setOpenDrawer(false);
+			const datesDifferenceInDays = moment(new Date(objectiveDetail.startDate || new Date())).isAfter(
+				new Date(objectiveDetail.endDate || new Date()),
+				'days'
+			);
+			if (Boolean(datesDifferenceInDays)) {
+				setGaolAttrDateError({
+					error: t('startDateDueDateError'),
+					helperText: t('startDateDueDateError'),
+				});
+			} else {
+				setGaolAttrDateError(defaultGaolDateError);
+				setOpenDrawer(false);
+			}
 		} else if (type === 'close') {
 			!isGoalAttributeUpdated()
 				? setModalProps({ open: true, type: 'GoalAttr', message: t('unSavedItemAlert'), module: 'user' })
@@ -373,6 +388,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					t={t}
 					{...props}
 					isGoalAttributeUpdated={isGoalAttributeUpdated}
+					goalAttrDateError={goalAttrDateError}
 				/>
 			)}
 			{modalProps.open && (
