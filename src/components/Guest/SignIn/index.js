@@ -157,7 +157,9 @@ export default function Login(props) {
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
 						<ClientLogo className='client-logo' />
-						<img src={LoginImage} className='img1' alt='' />
+						<object width='348' type='image/svg+xml' data={LoginImage}>
+							<img src={LoginImage} alt='Login' />
+						</object>
 					</div>
 				</div>
 				<div className='inner login-form-area'>

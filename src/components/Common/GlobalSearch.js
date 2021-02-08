@@ -102,7 +102,9 @@ const GlobalSearch = (props) => {
 					</Typography>
 					<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 					<Typography>{text}</Typography>
-					<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+					<object width='250' type='image/svg+xml' data={noRecordFound}>
+						<img src={noRecordFound} alt={t('globalSearchNoRecord')} />
+					</object>
 				</div>
 			</div>
 		);

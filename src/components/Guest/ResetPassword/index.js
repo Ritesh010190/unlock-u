@@ -117,7 +117,9 @@ export default function ResetPassword(props) {
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
 							<ClientLogo className='client-logo' />
-							<img src={CatWalkImage} className='img1' alt='' />
+							<object width='404' type='image/svg+xml' data={CatWalkImage}>
+								<img src={CatWalkImage} alt='' />
+							</object>
 						</div>
 					</div>
 					<div className='inner login-form-area'>

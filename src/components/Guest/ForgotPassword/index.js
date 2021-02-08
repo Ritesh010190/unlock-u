@@ -71,7 +71,9 @@ export default function ForgotPassword(props) {
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
 							<ClientLogo className='client-logo' />
-							<img src={RecoverImg} className='img1' alt='' />
+							<object width='420' className='login-img' type='image/svg+xml' data={RecoverImg}>
+								<img src={RecoverImg} />
+							</object>
 						</div>
 					</div>
 					<div className='inner login-form-area'>

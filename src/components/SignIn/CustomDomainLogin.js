@@ -43,7 +43,9 @@ function CustomDomainLogin() {
 			<div className='login-screen'>
 				<div className='inner'>
 					<div className='img-inner-wrapper'>
-						<img src={LoginImage} alt='Login' className='img1' />
+						<object width='348' type='image/svg+xml' data={LoginImage}>
+							<img src={LoginImage} alt='Login' />
+						</object>
 					</div>
 				</div>
 				<div className='inner login-screen'>

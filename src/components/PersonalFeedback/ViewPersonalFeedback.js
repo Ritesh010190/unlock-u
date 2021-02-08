@@ -198,7 +198,9 @@ const ViewPersonalFeedback = (props) => {
 						</Typography>
 						<Typography variant='h3'>{t('globalSearchNoRecord')}</Typography>
 						<Typography>{t('needToType')}</Typography>
-						<img alt={t('globalSearchNoRecord')} src={noRecordFound} />
+						<object className='no-record-img' width='250' type='image/svg+xml' data={noRecordFound}>
+							<img src={noRecordFound} alt={t('globalSearchNoRecord')} />
+						</object>
 					</Box>
 				</Box>
 			)}
