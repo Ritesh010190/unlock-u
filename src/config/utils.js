@@ -1,12 +1,12 @@
 import moment from 'moment';
-import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
 
 	let date = new Date(time);
 	//a replaced to 1 as requested by QA team
-	return moment(date).fromNow().replace('a ', '1 ');
+	return moment(date).fromNow().replace('a few', 'Few ').replace('a ', '1 ');
 };
 
 export const getMonthDate = (time) => {
@@ -252,15 +252,10 @@ export const isValidEmail = (email) => {
 	return email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i);
 };
 
-const getUserDetails = () => {
-	if (localStorage.getItem('userDetail')) {
-		const userDetail = localStorage.getItem('userDetail');
-		const userDetails = JSON.parse(userDetail);
-		return userDetails;
-	} else {
-		clearLocalStorage();
-		window.location.reload();
-	}
+export const getUserDetails = () => {
+	const userDetail = localStorage.getItem('userDetail');
+	const userDetails = JSON.parse(userDetail || '{}');
+	return userDetails;
 };
 export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
@@ -394,4 +389,98 @@ export const getAPIErrorResponseMessages = (response, defaultMessage) => {
 		messages = defaultMessage;
 	}
 	return messages;
+};
+
+export const checkSessionExpiration = () => {
+	try {
+		const userDetail = getUserDetails();
+		if (userDetail && userDetail.expireTime) {
+			const date = new Date(userDetail.expireTime * 1000);
+			const expirationDate = moment(date);
+			const currentDate = moment(new Date());
+			const hours = expirationDate.diff(currentDate, 'hours');
+			const minutes = expirationDate.diff(currentDate, 'minutes');
+			const seconds = expirationDate.diff(currentDate, 'seconds');
+			if (hours <= 0 && minutes <= 0 && seconds <= 0) {
+				return true;
+			} else {
+				return false;
+			}
+		}
+	} catch (e) {}
+};
+
+const getMonths = (start, end) =>
+	Array.from({ length: end.diff(start, 'month') + 1 }).map((_, index) =>
+		moment(start).add(index, 'month').format('YYYY-MM-DD')
+	);
+const getMonthsForCycle = (months, difference) => {
+	let updatedData = [];
+	for (let i = difference - 1; i <= months.length; i += difference) {
+		updatedData.push(months[i]);
+	}
+	return updatedData;
+};
+
+export const getEndDateForEveryMonthForQuarter = (cycleStartDate, currentCycleEndDate, year, cycleDuration) => {
+	const startDate = new Date(cycleStartDate);
+	const endDate = new Date(currentCycleEndDate);
+	let endOfMonthArr = [];
+	let months = getMonths(moment(startDate, 'YYYY-MM-DD'), moment(endDate, 'YYYY-MM-DD'));
+	if (cycleDuration === 'Half Yearly') {
+		if (Boolean(months) && months.length === 6) {
+			const updatedData = getMonthsForCycle(months, 3);
+			months = updatedData;
+		}
+	} else if (cycleDuration === 'Yearly' || cycleDuration === 'Annually') {
+		if (Boolean(months) && months.length === 12) {
+			const updatedData = getMonthsForCycle(months, 3);
+			months = updatedData;
+		}
+	} else if (cycleDuration === '3 Yearly' || cycleDuration === '3 Annually') {
+		if (Boolean(months) && months.length === 36) {
+			const updatedData = getMonthsForCycle(months, 12);
+			months = updatedData;
+		}
+	}
+
+	for (let i = 0; i < months.length; i++) {
+		const monthStartDate = new Date(months[i]);
+		const endOfMonth = moment(monthStartDate).clone().endOf('month').format('YYYY-MM-DD');
+		const datesDifferenceInDays = moment(endOfMonth).diff(moment(new Date()), 'days');
+		endOfMonthArr.push({
+			// title: `End of ${moment(monthStartDate).format(`${cycleDuration === '3 Yearly' ? 'MMM-YYYY' : 'MMM'}`)}`,
+			title: `End of ${moment(monthStartDate).format('MMM, YYYY')}`,
+			endOfMonthDate: endOfMonth,
+			DifferenceFromCycleStartDateInDays: datesDifferenceInDays,
+			isActive: datesDifferenceInDays < 0 ? false : true,
+		});
+	}
+	return endOfMonthArr;
+};
+
+export const getCurrentQuarterAndYear = () => {
+	const cycleDetail = getLocalStorageItem('cycleDetail') ? JSON.parse(getLocalStorageItem('cycleDetail') || '') : null;
+	const year = getLocalStorageItem('currentYear') || null;
+
+	if (cycleDetail) {
+		const cycleDetails = Boolean(cycleDetail) && cycleDetail.cycleDetails ? cycleDetail.cycleDetails : [];
+		const activeCycle = cycleDetails.find((item) => item.isCurrentYear);
+		const activeQuarter =
+			Boolean(activeCycle) &&
+			activeCycle.quarterDetails &&
+			activeCycle.quarterDetails.length &&
+			activeCycle.quarterDetails.find((item) => item.isCurrentQuarter);
+
+		//activeQuarter && setCycleData(`Cycle ${activeQuarter.symbol}, ${year}`);
+		return {
+			year,
+			quarterSymbol: activeQuarter.symbol,
+		};
+	} else {
+		return {
+			year,
+			quarterSymbol: '',
+		};
+	}
 };
