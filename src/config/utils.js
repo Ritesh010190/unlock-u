@@ -1,12 +1,12 @@
 import moment from 'moment';
-import { clearLocalStorage, getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
 
 	let date = new Date(time);
 	//a replaced to 1 as requested by QA team
-	return moment(date).fromNow().replace('a ', '1 ');
+	return moment(date).fromNow().replace('a few', 'Few ').replace('a ', '1 ');
 };
 
 export const getMonthDate = (time) => {
@@ -410,37 +410,47 @@ export const checkSessionExpiration = () => {
 	} catch (e) {}
 };
 
-const getNumericValueForCycleDuration = (cycleDuration) => {
-	switch (cycleDuration) {
-		case cycleDuration === 'Quarterly':
-			return 3;
-		case cycleDuration === 'Half Yearly':
-			return 2;
-		case cycleDuration === 'Yearly':
-			return 1;
-		case cycleDuration === '3 Yearly':
-			return 3;
-		default:
-			return 3;
-	}
-};
 const getMonths = (start, end) =>
 	Array.from({ length: end.diff(start, 'month') + 1 }).map((_, index) =>
 		moment(start).add(index, 'month').format('YYYY-MM-DD')
 	);
+const getMonthsForCycle = (months, difference) => {
+	let updatedData = [];
+	for (let i = difference - 1; i <= months.length; i += difference) {
+		updatedData.push(months[i]);
+	}
+	return updatedData;
+};
 
 export const getEndDateForEveryMonthForQuarter = (cycleStartDate, currentCycleEndDate, year, cycleDuration) => {
 	const startDate = new Date(cycleStartDate);
 	const endDate = new Date(currentCycleEndDate);
-	// const duration = moment(endDate).diff(moment(startDate), 'months') || getNumericValueForCycleDuration(cycleDuration);
 	let endOfMonthArr = [];
-	const months = getMonths(moment(startDate, 'YYYY-MM-DD'), moment(endDate, 'YYYY-MM-DD'));
+	let months = getMonths(moment(startDate, 'YYYY-MM-DD'), moment(endDate, 'YYYY-MM-DD'));
+	if (cycleDuration === 'Half Yearly' || cycleDuration === 'HalfYearly') {
+		if (Boolean(months) && months.length === 6) {
+			const updatedData = getMonthsForCycle(months, 3);
+			months = updatedData;
+		}
+	} else if (cycleDuration === 'Yearly' || cycleDuration === 'Annually') {
+		if (Boolean(months) && months.length === 12) {
+			const updatedData = getMonthsForCycle(months, 3);
+			months = updatedData;
+		}
+	} else if (cycleDuration === '3 Yearly' || cycleDuration === 'ThreeYears') {
+		if (Boolean(months) && months.length === 36) {
+			const updatedData = getMonthsForCycle(months, 12);
+			months = updatedData;
+		}
+	}
+
 	for (let i = 0; i < months.length; i++) {
 		const monthStartDate = new Date(months[i]);
 		const endOfMonth = moment(monthStartDate).clone().endOf('month').format('YYYY-MM-DD');
 		const datesDifferenceInDays = moment(endOfMonth).diff(moment(new Date()), 'days');
 		endOfMonthArr.push({
-			title: `End of ${moment(monthStartDate).format('MMM')}`,
+			// title: `End of ${moment(monthStartDate).format(`${cycleDuration === '3 Yearly' ? 'MMM-YYYY' : 'MMM'}`)}`,
+			title: `End of ${moment(monthStartDate).format('MMM, YYYY')}`,
 			endOfMonthDate: endOfMonth,
 			DifferenceFromCycleStartDateInDays: datesDifferenceInDays,
 			isActive: datesDifferenceInDays < 0 ? false : true,

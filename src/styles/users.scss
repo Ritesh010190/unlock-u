@@ -15,6 +15,12 @@
 		.contributors-chip {
 			position: absolute;
 			right: 8em;
+			.cancel-btn {
+				svg {
+					width: 0.875em;
+					height: 0.875em;
+				}
+			}
 		}
 	}
 	.user-list-actions {

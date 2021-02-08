@@ -5,27 +5,31 @@ import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
 import { formatDate } from '../../../config/utils';
 import { OKRButton } from '../../Common/OKRButton';
+import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
 	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate, setObjectiveDetail, objectiveDetail } = props;
 	const { goalTypes } = okrMasterData;
+	const isPrivate = getLocalStorageItem('isPrivate');
 
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
-				<Box className='private-check' display='flex' alignItems='center'>
-					<FormControlLabel
-						control={
-							<Switch
-								name='checkedB'
-								checked={objectiveDetail.isPrivate}
-								onChange={(event) => setObjectiveDetail({ ...objectiveDetail, isPrivate: event.target.checked })}
-							/>
-						}
-						label='Private'
-					/>
-					<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
-				</Box>
+				{isPrivate === 'true' && (
+					<Box className='private-check' display='flex' alignItems='center'>
+						<FormControlLabel
+							control={
+								<Switch
+									name='checkedB'
+									checked={objectiveDetail.isPrivate}
+									onChange={(event) => setObjectiveDetail({ ...objectiveDetail, isPrivate: event.target.checked })}
+								/>
+							}
+							label='Private'
+						/>
+						<Typography variant='body2'>{t('privateOrgLabel')}</Typography>
+					</Box>
+				)}
 				<form className='okr-attributes-form' noValidate autoComplete='off'>
 					<TextField
 						className='obj-desc'
@@ -58,6 +62,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							handleEndOfMonthDateSelection={(detail: any) =>
 								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) })
 							}
+							module='goal'
 						/>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
@@ -76,6 +81,7 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							handleEndOfMonthDateSelection={(detail: any) =>
 								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) })
 							}
+							module='goal'
 						/>
 					</Box>
 					{!objectiveDetail.isPrivate ? (

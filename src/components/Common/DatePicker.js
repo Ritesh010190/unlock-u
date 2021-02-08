@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import moment from 'moment';
 import { Box, Button, TextField } from '@material-ui/core';
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers';
@@ -6,6 +6,7 @@ import DateFnsUtils from '@date-io/date-fns';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { CalenderIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
+import { formatDate } from '../../config/utils';
 
 export default function DatePicker(props) {
 	const {
@@ -20,40 +21,52 @@ export default function DatePicker(props) {
 		disableToolbar,
 		showLabel,
 		durationCycleDetail,
-		handleEndOfMonthDateSelection,
-		open,
-		handleKeyboardButtonClick,
+		module,
 	} = props;
 	const { t } = useTranslation();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
 	const TextFieldComponent = (props) => {
 		return <TextField {...props} inputProps={{ readOnly: true }} />;
 	};
-	const ToolbarComponent = (_props) => {
-		let a = moment(new Date(maxDate));
 
+	const ToolbarComponent = (_props) => {
 		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
 			<Box className='calender-toolbar' display='flex'>
-				{durationCycleDetail.map((item, index) => (
-					<Button
-						key={`objective-date-${index}`}
-						disabled={!item.isActive}
-						onClick={() => handleEndOfMonthDateSelection(item)}
-					>
-						{item.title}
-					</Button>
-				))}
+				{durationCycleDetail.map((item, index) =>
+					item.isActive && module === 'goal' ? (
+						<Button
+							key={`objective-date-${index}`}
+							disabled={!item.isActive}
+							onClick={() => _props.onChange(new Date(item.endOfMonthDate))}
+						>
+							{item.title}
+						</Button>
+					) : (
+						item.isActive &&
+						module !== 'goal' &&
+						moment(new Date(formatDate(maxDate))).diff(new Date(formatDate(item.endOfMonthDate))) > 0 && (
+							<Button
+								key={`objective-date-${index}`}
+								disabled={
+									!item.isActive ||
+									(module !== 'goal' &&
+										moment(new Date(formatDate(maxDate))).diff(new Date(formatDate(item.endOfMonthDate))) < 0)
+								}
+								onClick={() => _props.onChange(new Date(item.endOfMonthDate))}
+							>
+								{item.title}
+							</Button>
+						)
+					)
+				)}
 			</Box>
 		) : (
-			<></>
+			<Fragment />
 		);
 	};
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
-				// open={open}
-				// onOpen={() => handleKeyboardButtonClick(true)}
-				// onClose={() => handleKeyboardButtonClick(false)}
 				disablePast
 				disableToolbar={Boolean(disableToolbar)}
 				autoOk

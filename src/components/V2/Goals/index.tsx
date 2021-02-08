@@ -54,22 +54,24 @@ export const Goals: React.FC<any> = (props) => {
 				<PageHeader {...props} showAddGoalForm={showAddGoalForm} t={t} year={year} currentCycleId={currentCycleId} />
 
 				<Box className='my-goals-area'>
-					{showAddGoal && (
-						<Box className='my-goals-title'>
-							<Typography variant='h3'>{t('myGoals')}</Typography>
-						</Box>
+					{showAddGoal && props.listOkrSuccess !== 'pending' && (
+						<Fragment>
+							<Box className='my-goals-title'>
+								<Typography variant='h3'>{t('myGoals')}</Typography>
+							</Box>
+							<CreateObjective
+								{...props}
+								showAddGoalForm={showAddGoalForm}
+								showAddGoal={showAddGoal}
+								durationCycleDetail={durationCycleDetail}
+								currentCycleEndDate={currentCycleEndDate}
+								currentCycleId={currentCycleId}
+								year={year}
+								t={t}
+								fetchDashboardList={fetchDashboardList}
+							/>
+						</Fragment>
 					)}
-					<CreateObjective
-						{...props}
-						showAddGoalForm={showAddGoalForm}
-						showAddGoal={showAddGoal}
-						durationCycleDetail={durationCycleDetail}
-						currentCycleEndDate={currentCycleEndDate}
-						currentCycleId={currentCycleId}
-						year={year}
-						t={t}
-						fetchDashboardList={fetchDashboardList}
-					/>
 				</Box>
 			</Box>
 			<Dashboard {...props} />

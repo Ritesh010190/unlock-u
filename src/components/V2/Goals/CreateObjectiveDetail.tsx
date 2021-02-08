@@ -41,14 +41,6 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 			: true;
 	};
 
-	const focusUsernameInputField = (input: any) => {
-		if (input) {
-			setTimeout(() => {
-				input.focus();
-			}, 100);
-		}
-	};
-
 	return (
 		<Collapse in={showAddGoal}>
 			<Box className='create-okr-card'>
@@ -62,8 +54,8 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							multiline
 							rows={2}
 							placeholder={t('TypeObjectiveName')}
-							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true }}
-							ref={focusUsernameInputField}
+							InputProps={{ 'aria-label': 'Add Objective', disableUnderline: true, autoFocus: true }}
+							autoFocus={true}
 						/>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Box className='obj-field-right'>
@@ -84,6 +76,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 											disableToolbar={false}
 											durationCycleDetail={durationCycleDetail}
 											handleEndOfMonthDateSelection={handleEndOfMonthDateSelection}
+											module='goal'
 										/>
 									</Box>
 									<Typography variant='body2'>{`Cycle ${quarterSymbol}, ${year}`}</Typography>
@@ -108,6 +101,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 							currentCycleEndDate={currentCycleEndDate}
 							objectiveEndDate={objectiveDetail.endDate || new Date()}
 							objectiveStartDate={objectiveDetail.startDate || new Date()}
+							objectiveDetail={objectiveDetail}
 							durationCycleDetail={durationCycleDetail}
 							defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
 							t={t}
@@ -134,12 +128,15 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					display='flex'
 					justifyContent='flex-end'
 				>
-					<OKRButton
-						className='button-blue-border'
-						text={t('AddAnotherGoal')}
-						disabled={isDisabled() || formSubmit}
-						handleClick={(event: any) => handleSaveObjective(event, 1)}
-					/>
+					{/** hide button as per PM suggestion */}
+					{Enums.HIDE_SAVE_ANOTHER_BUTTON !== 'true' && (
+						<OKRButton
+							className='button-blue-border'
+							text={t('AddAnotherGoal')}
+							disabled={isDisabled() || formSubmit}
+							handleClick={(event: any) => handleSaveObjective(event, 1)}
+						/>
+					)}
 					<OKRButton
 						className='button-blue-filled'
 						text={t('saveAndExitBtn')}
