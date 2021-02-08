@@ -40,6 +40,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		objectiveEndDate,
 		isKRAttributeUpdated,
 		setIsUpdated,
+		krAttrDateError,
 	} = props;
 
 	const [metricData, setMetricData] = useState<any>([]);
@@ -249,8 +250,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								showLabel={false}
 								minDate={new Date(objectiveStartDate || new Date())}
 								maxDate={new Date(keyData.dueDate || new Date())}
-								error={''}
-								helperText={''}
+								error={krAttrDateError?.error || ''}
+								helperText={krAttrDateError?.helperText || ''}
 								format='MMM d, yyyy'
 								open={openCalender}
 								disableToolbar={false}

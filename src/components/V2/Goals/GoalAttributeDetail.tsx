@@ -15,9 +15,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		currentCycleEndDate,
 		setObjectiveDetail,
 		objectiveDetail,
+		goalAttrDateError,
 		setIsSaveDisabled,
 	} = props;
-	const { goalTypes } = okrMasterData;
+	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
 
 	return (
@@ -69,8 +70,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							showLabel={false}
 							minDate={new Date()}
 							maxDate={new Date(objectiveDetail.endDate) || currentCycleEndDate}
-							error={''}
-							helperText={''}
+							error={goalAttrDateError?.error || ''}
+							helperText={goalAttrDateError?.helperText || ''}
 							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
@@ -78,7 +79,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setIsSaveDisabled(false);
 								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) });
 							}}
-							module='goal'
 						/>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
@@ -101,7 +101,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								setIsSaveDisabled(false);
 								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) });
 							}}
-							module='goal'
 						/>
 					</Box>
 					{!objectiveDetail.isPrivate ? (

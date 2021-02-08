@@ -58,7 +58,7 @@ export const PageHeader: React.FC<any> = (props) => {
 		});
 	};
 
-	const handleCloseModal = async (e, type) => {
+	const handleCloseModal = async (e: any, type: any) => {
 		if (type === 1) {
 			const data = {
 				year: currentYear,
