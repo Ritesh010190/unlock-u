@@ -432,12 +432,12 @@ export const getEndDateForEveryMonthForQuarter = (cycleStartDate, currentCycleEn
 			const updatedData = getMonthsForCycle(months, 3);
 			months = updatedData;
 		}
-	} else if (cycleDuration === 'Yearly') {
+	} else if (cycleDuration === 'Yearly' || cycleDuration === 'Annually') {
 		if (Boolean(months) && months.length === 12) {
 			const updatedData = getMonthsForCycle(months, 3);
 			months = updatedData;
 		}
-	} else if (cycleDuration === '3 Yearly') {
+	} else if (cycleDuration === '3 Yearly' || cycleDuration === '3 Annually') {
 		if (Boolean(months) && months.length === 36) {
 			const updatedData = getMonthsForCycle(months, 12);
 			months = updatedData;
