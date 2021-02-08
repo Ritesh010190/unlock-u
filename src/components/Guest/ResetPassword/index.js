@@ -11,6 +11,7 @@ import { SECRET_LOGIN } from '../../../config/app-url';
 import '../../../styles/login.scss';
 import { clearLocalStorage } from '../../../services/StorageService';
 import { ClientLogo } from '../../Common/ClientLogo';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function ResetPassword(props) {
 	const [isFormSubmit, setIsFormSubmit] = useState(false);
@@ -117,9 +118,7 @@ export default function ResetPassword(props) {
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
 							<ClientLogo className='client-logo' />
-							<object width='404' type='image/svg+xml' data={CatWalkImage}>
-								<img src={CatWalkImage} alt='' />
-							</object>
+							<AnimatedIcon className='' width='404' type='image/svg+xml' alt='' imagePath={CatWalkImage} />
 						</div>
 					</div>
 					<div className='inner login-form-area'>

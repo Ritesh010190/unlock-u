@@ -7,6 +7,7 @@ import MyRoleHead from './MyRoleHead';
 import RoleList from './RoleList';
 import RoleImage from '../../../images/my-role-bg.svg';
 import { useTranslation } from 'react-i18next';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function Organization(props) {
 	const [roleDetail, setRoleDetail] = useState({});
@@ -159,9 +160,7 @@ export default function Organization(props) {
 			) : props.listMasterDataSuccess && props.listRolesSuccess ? (
 				<div className='welcome-content'>
 					<div align='center'>
-						<object width='334' type='image/svg+xml' data={RoleImage}>
-							<img src={RoleImage} alt='' />
-						</object>
+						<AnimatedIcon className='' width='334' type='image/svg+xml' alt='RoleImage' imagePath={RoleImage} />
 						<Typography variant='h2'>{t('noRoleLabel')}</Typography>
 					</div>
 				</div>

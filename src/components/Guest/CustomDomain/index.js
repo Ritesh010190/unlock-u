@@ -19,6 +19,7 @@ import { Link } from 'react-router-dom';
 import { getQuarterStartEnd } from '../../../config/utils';
 import '../../../styles/login.scss';
 import { ClientLogo } from '../../Common/ClientLogo';
+import { AnimatedIcon } from '../../Common/AnimatedIcon';
 
 export default function CustomDomain(props) {
 	let { currentYear } = getQuarterStartEnd();
@@ -73,9 +74,8 @@ export default function CustomDomain(props) {
 					<div className='inner'>
 						<div className='img-inner-wrapper'>
 							<ClientLogo className='client-logo' />
-							<object width='348' type='image/svg+xml' data={LoginImage}>
-								<img src={LoginImage} alt='Login' />
-							</object>
+
+							<AnimatedIcon className='' width='348' type='image/svg+xml' alt='Login' imagePath={LoginImage} />
 						</div>
 					</div>
 					<div className='inner login-screen'>
