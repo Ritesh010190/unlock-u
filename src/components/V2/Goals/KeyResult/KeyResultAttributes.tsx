@@ -90,6 +90,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							item.activeButton = '';
 							if (item.isDefault && keyData.metricId === Enums.ZERO) {
 								item.activeButton = Enums.ACTIVE;
+								item.isDisabled = true;
 							}
 							return item;
 					  })
@@ -110,6 +111,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				Boolean(metricMasters) && metricMasters.length
 					? metricMasters.map((item: any) => {
 							item.activeButton = '';
+							item.isDisabled = false;
 							if (item.metricId === data.metricId) {
 								item.activeButton = 'active';
 							}
@@ -299,6 +301,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 											handleClick={(event: any) => handleMetric(event, item)}
 											icon={<Component />}
 											text={item.description}
+											disabled={item.isDisabled}
 										/>
 									);
 								})}

@@ -30,6 +30,7 @@ interface CreateKeyResultProps {
 	objectiveEndDate?: string;
 	objectiveStartDate?: string;
 	resetKeyAttributeById: (item: any) => void;
+	objectiveDetail?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {

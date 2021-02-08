@@ -89,8 +89,6 @@ export const PageHeader: React.FC<any> = (props) => {
 		setModalProps({ open: false, message: '' });
 	};
 
-	console.log(props);
-
 	return (
 		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between'>
 			{listOkrSuccess === 'success' && (
