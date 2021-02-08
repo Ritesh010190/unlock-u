@@ -184,6 +184,14 @@ export default function Notification(props) {
 		}
 
 		try {
+			if (Boolean(item.id) && item.id) {
+				props.readSingleNotification(item.id).then((resp) => {
+					if (resp) {
+						//fetch notification is done from interceptor
+					}
+				});
+			}
+
 			if (item.url && item.url.includes('PersonalFeedback')) {
 				const itemArray = item.url.split('/');
 				const type = itemArray[1] ? parseInt(itemArray[1]) : 0;
@@ -289,14 +297,6 @@ export default function Notification(props) {
 					history.push(HOME);
 					props.updateRoute(HOME);
 				}
-			}
-
-			if (Boolean(item.id) && item.id) {
-				props.readSingleNotification(item.id).then((resp) => {
-					if (resp) {
-						//fetch notification is done from interceptor
-					}
-				});
 			}
 		} catch (err) {}
 	};
