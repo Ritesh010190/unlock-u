@@ -58,32 +58,34 @@ export const PageHeader: React.FC<any> = (props) => {
 		});
 	};
 
-	const handleCloseModal = async () => {
-		const data = {
-			year: currentYear,
-			cycle: currentCycleId,
-			employeeId: userDetail.employeeId,
-		};
-		try {
-			setModalProps({ open: false });
-			const response = await props.unlockRequest(data);
-			if (response.data.status === 200) {
-				setIsUnLockRequested(true);
-				enqueueSnackbar(response.data.messageList.unlockStatus, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
-			} else {
+	const handleCloseModal = async (e, type) => {
+		if (type === 1) {
+			const data = {
+				year: currentYear,
+				cycle: currentCycleId,
+				employeeId: userDetail.employeeId,
+			};
+			try {
+				setModalProps({ open: false });
+				const response = await props.unlockRequest(data);
+				if (response.data.status === 200) {
+					setIsUnLockRequested(true);
+					enqueueSnackbar(response.data.messageList.unlockStatus, {
+						variant: 'success',
+						autoHideDuration: 5000,
+					});
+				} else {
+					enqueueSnackbar(t('unlockRequest'), {
+						variant: 'error',
+						autoHideDuration: 5000,
+					});
+				}
+			} catch (err) {
 				enqueueSnackbar(t('unlockRequest'), {
 					variant: 'error',
 					autoHideDuration: 5000,
 				});
 			}
-		} catch (err) {
-			enqueueSnackbar(t('unlockRequest'), {
-				variant: 'error',
-				autoHideDuration: 5000,
-			});
 		}
 
 		setModalProps({ open: false, message: '' });

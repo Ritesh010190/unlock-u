@@ -87,7 +87,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	});
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
-
+	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	/**======= component logical functions =============*/
 	/**
 	 *
@@ -174,6 +174,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
 	};
+
 	const updateFormDetail = (item: any, key: any, value: any) => {
 		const { myGoalsDetails } = objectiveDetail;
 		const updatedDetail = myGoalsDetails.map((element: any) => {
@@ -192,18 +193,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const isGoalAttributeUpdated = () => {
 		return objectiveDetail &&
+			!isSaveDisabled &&
 			(objectiveDetail.objectiveDescription ||
 				objectiveDetail.isPrivate ||
 				formatDate(objectiveDetail.startDate) !== formatDate(new Date()) ||
 				formatDate(objectiveDetail.endDate) !== formatDate(currentCycleEndDate) ||
 				objectiveDetail.goalTypeId)
 			? false
-			: objectiveDetail.objectiveDescription === ''
+			: isSaveDisabled
 			? true
 			: true;
 	};
 
 	const handleDrawerClose = (event: any, type: String) => {
+		setIsSaveDisabled(true);
 		if (type === 'save') {
 			setOpenDrawer(false);
 		} else if (type === 'close') {
@@ -373,6 +376,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					t={t}
 					{...props}
 					isGoalAttributeUpdated={isGoalAttributeUpdated}
+					setIsSaveDisabled={setIsSaveDisabled}
 				/>
 			)}
 			{modalProps.open && (
