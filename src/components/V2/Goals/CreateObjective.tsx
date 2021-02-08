@@ -91,6 +91,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 
+	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	/**======= component logical functions =============*/
 	/**
 	 *
@@ -177,6 +178,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
 	};
+
 	const updateFormDetail = (item: any, key: any, value: any) => {
 		const { myGoalsDetails } = objectiveDetail;
 		const updatedDetail = myGoalsDetails.map((element: any) => {
@@ -195,18 +197,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const isGoalAttributeUpdated = () => {
 		return objectiveDetail &&
+			!isSaveDisabled &&
 			(objectiveDetail.objectiveDescription ||
 				objectiveDetail.isPrivate ||
 				formatDate(objectiveDetail.startDate) !== formatDate(new Date()) ||
 				formatDate(objectiveDetail.endDate) !== formatDate(currentCycleEndDate) ||
 				objectiveDetail.goalTypeId)
 			? false
-			: objectiveDetail.objectiveDescription === ''
+			: isSaveDisabled
 			? true
 			: true;
 	};
 
 	const handleDrawerClose = (event: any, type: String) => {
+		setIsSaveDisabled(true);
 		if (type === 'save') {
 			const datesDifferenceInDays = moment(new Date(objectiveDetail.startDate || new Date())).isAfter(
 				new Date(objectiveDetail.endDate || new Date()),
@@ -389,6 +393,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					{...props}
 					isGoalAttributeUpdated={isGoalAttributeUpdated}
 					goalAttrDateError={goalAttrDateError}
+					setIsSaveDisabled={setIsSaveDisabled}
 				/>
 			)}
 			{modalProps.open && (
