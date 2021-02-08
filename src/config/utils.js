@@ -427,7 +427,7 @@ export const getEndDateForEveryMonthForQuarter = (cycleStartDate, currentCycleEn
 	const endDate = new Date(currentCycleEndDate);
 	let endOfMonthArr = [];
 	let months = getMonths(moment(startDate, 'YYYY-MM-DD'), moment(endDate, 'YYYY-MM-DD'));
-	if (cycleDuration === 'Half Yearly') {
+	if (cycleDuration === 'Half Yearly' || cycleDuration === 'HalfYearly') {
 		if (Boolean(months) && months.length === 6) {
 			const updatedData = getMonthsForCycle(months, 3);
 			months = updatedData;
@@ -437,7 +437,7 @@ export const getEndDateForEveryMonthForQuarter = (cycleStartDate, currentCycleEn
 			const updatedData = getMonthsForCycle(months, 3);
 			months = updatedData;
 		}
-	} else if (cycleDuration === '3 Yearly' || cycleDuration === '3 Annually') {
+	} else if (cycleDuration === '3 Yearly' || cycleDuration === 'ThreeYears') {
 		if (Boolean(months) && months.length === 36) {
 			const updatedData = getMonthsForCycle(months, 12);
 			months = updatedData;
