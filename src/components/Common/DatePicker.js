@@ -44,7 +44,7 @@ export default function DatePicker(props) {
 					) : (
 						item.isActive &&
 						module !== 'goal' &&
-						moment(new Date(formatDate(maxDate))).diff(new Date(formatDate(item.endOfMonthDate))) > 0 && (
+						moment(new Date(formatDate(maxDate))).diff(new Date(formatDate(item.endOfMonthDate))) >= 0 && (
 							<Button
 								key={`objective-date-${index}`}
 								disabled={

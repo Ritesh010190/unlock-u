@@ -101,10 +101,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleDateChange = (date: any, _name: any) => {
 		setOpenCalender(false);
-		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => ({
-			...item,
-			dueDate: formatDate(date),
-		}));
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
+				new Date(formatDate(date) || new Date()),
+				'days'
+			);
+			return {
+				...item,
+				dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
+			};
+		});
 		setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date), myGoalsDetails: [...updatedData] });
 	};
 
@@ -114,10 +120,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 */
 	const handleEndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setOpenCalender(false);
-		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => ({
-			...item,
-			dueDate: formatDate(details.endOfMonthDate),
-		}));
+		const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+			const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
+				new Date(formatDate(details.endOfMonthDate) || new Date()),
+				'days'
+			);
+			return {
+				...item,
+				dueDate: datesDifferenceInDays ? formatDate(details.endOfMonthDate) : item.dueDate,
+			};
+		});
 		setObjectiveDetail({
 			...objectiveDetail,
 			endDate: formatDate(details.endOfMonthDate),
@@ -154,7 +166,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 		if (index + Enums.ONE === length) {
 			const updatedGoalDetail = [
 				...objectiveDetail.myGoalsDetails,
-				{ ...keyDetailObject, id: createUUID(), dueDate: objectiveDetail.endDate },
+				{
+					...keyDetailObject,
+					id: createUUID(),
+					dueDate: objectiveDetail.endDate,
+					startDate: objectiveDetail.startDate,
+				},
 			];
 			setObjectiveDetail({
 				...objectiveDetail,
@@ -221,7 +238,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 				startDate: objectiveDetail.startDate,
 				endDate: objectiveDetail.endDate,
 			});
-			setOpenDrawer(false);
 			const datesDifferenceInDays = moment(new Date(objectiveDetail.startDate || new Date())).isAfter(
 				new Date(objectiveDetail.endDate || new Date()),
 				'days'
