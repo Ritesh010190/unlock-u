@@ -221,7 +221,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 				startDate: objectiveDetail.startDate,
 				endDate: objectiveDetail.endDate,
 			});
-			setOpenDrawer(false);
 			const datesDifferenceInDays = moment(new Date(objectiveDetail.startDate || new Date())).isAfter(
 				new Date(objectiveDetail.endDate || new Date()),
 				'days'
