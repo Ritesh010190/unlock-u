@@ -88,6 +88,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
+	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
 	/**======= component logical functions =============*/
 	/**
 	 *
@@ -195,9 +196,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 		return objectiveDetail &&
 			!isSaveDisabled &&
 			(objectiveDetail.objectiveDescription ||
+				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription ||
 				objectiveDetail.isPrivate ||
-				formatDate(objectiveDetail.startDate) !== formatDate(new Date()) ||
-				formatDate(objectiveDetail.endDate) !== formatDate(currentCycleEndDate) ||
+				objectiveDetail.isPrivate !== goalsAttribute.isPrivate ||
+				formatDate(objectiveDetail.startDate) !== formatDate(goalsAttribute.startDate) ||
+				formatDate(objectiveDetail.endDate) !== formatDate(goalsAttribute.endDate) ||
 				objectiveDetail.goalTypeId)
 			? false
 			: isSaveDisabled
@@ -208,6 +211,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: any, type: String) => {
 		setIsSaveDisabled(true);
 		if (type === 'save') {
+			setGoalsAttribute({
+				isPrivate: objectiveDetail.isPrivate,
+				objectiveDescription: objectiveDetail.objectiveDescription,
+				startDate: objectiveDetail.startDate,
+				endDate: objectiveDetail.endDate,
+			});
 			setOpenDrawer(false);
 		} else if (type === 'close') {
 			!isGoalAttributeUpdated()
@@ -232,11 +241,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (modalProps.type === 'GoalAttr') {
 				setObjectiveDetail({
 					...objectiveDetail,
-					isPrivate: goalDetailObject.isPrivate,
-					objectiveDescription: goalDetailObject.objectiveDescription,
-					startDate: goalDetailObject.startDate,
-					endDate: goalDetailObject.endDate,
-					goalTypeId: goalDetailObject.goalTypeId,
+					isPrivate: goalsAttribute.isPrivate,
+					objectiveDescription: goalsAttribute.objectiveDescription,
+					startDate: goalsAttribute.startDate,
+					endDate: goalsAttribute.endDate,
+					goalTypeId: goalsAttribute.goalTypeId,
 				});
 				setOpenDrawer(false);
 			} else if (modalProps.type === 'Goal') {
@@ -261,6 +270,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const setDefaultData = (data: any, masterData: any) => {
 		const { goalTypes, goalStatus } = okrMasterData;
+		setGoalsAttribute({});
 		if (data.goalTypeId === Enums.ZERO) {
 			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
 			data.goalTypeId = goalTypeId;
