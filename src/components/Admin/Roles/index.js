@@ -5,7 +5,7 @@ import _ from 'lodash';
 import { Typography } from '@material-ui/core';
 import MyRoleHead from './MyRoleHead';
 import RoleList from './RoleList';
-import { ReactComponent as RoleImage } from '../../../images/my-role-bg.svg';
+import RoleImage from '../../../images/my-role-bg.svg';
 import { useTranslation } from 'react-i18next';
 
 export default function Organization(props) {
@@ -159,7 +159,9 @@ export default function Organization(props) {
 			) : props.listMasterDataSuccess && props.listRolesSuccess ? (
 				<div className='welcome-content'>
 					<div align='center'>
-						<RoleImage />
+						<object width='334' type='image/svg+xml' data={RoleImage}>
+							<img src={RoleImage} alt='' />
+						</object>
 						<Typography variant='h2'>{t('noRoleLabel')}</Typography>
 					</div>
 				</div>
