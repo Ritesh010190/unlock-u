@@ -29,7 +29,7 @@ export default function DatePicker(props) {
 		return <TextField {...props} inputProps={{ readOnly: true }} />;
 	};
 
-	const ToolbarComponent = (_props) => {
+	const ToolbarComponent = (props) => {
 		return Boolean(durationCycleDetail) && durationCycleDetail.length ? (
 			<Box className='calender-toolbar' display='flex'>
 				{durationCycleDetail.map((item, index) =>
@@ -37,7 +37,7 @@ export default function DatePicker(props) {
 						<Button
 							key={`objective-date-${index}`}
 							disabled={!item.isActive}
-							onClick={() => _props.onChange(new Date(item.endOfMonthDate))}
+							onClick={() => props.onChange(new Date(item.endOfMonthDate))}
 						>
 							{item.title}
 						</Button>
@@ -52,7 +52,7 @@ export default function DatePicker(props) {
 									(module !== 'goal' &&
 										moment(new Date(formatDate(maxDate))).diff(new Date(formatDate(item.endOfMonthDate))) < 0)
 								}
-								onClick={() => _props.onChange(new Date(item.endOfMonthDate))}
+								onClick={() => props.onChange(new Date(item.endOfMonthDate))}
 							>
 								{item.title}
 							</Button>

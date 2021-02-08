@@ -7,6 +7,7 @@ import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
+import moment from 'moment';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -75,6 +76,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		goalTypeId: 0,
 		myGoalsDetails: [],
 	};
+	const defaultGaolDateError = { error: '', helperText: '' };
 
 	/** ========= state hooks start ============*/
 	const { enqueueSnackbar } = useSnackbar();
@@ -87,7 +89,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 	});
 	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
 	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
+	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 
+	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
+	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
 	/**======= component logical functions =============*/
 	/**
 	 *
@@ -174,6 +179,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
 	};
+
 	const updateFormDetail = (item: any, key: any, value: any) => {
 		const { myGoalsDetails } = objectiveDetail;
 		const updatedDetail = myGoalsDetails.map((element: any) => {
@@ -192,20 +198,43 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const isGoalAttributeUpdated = () => {
 		return objectiveDetail &&
+			!isSaveDisabled &&
 			(objectiveDetail.objectiveDescription ||
+				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription ||
 				objectiveDetail.isPrivate ||
-				formatDate(objectiveDetail.startDate) !== formatDate(new Date()) ||
-				formatDate(objectiveDetail.endDate) !== formatDate(currentCycleEndDate) ||
+				objectiveDetail.isPrivate !== goalsAttribute.isPrivate ||
+				formatDate(objectiveDetail.startDate) !== formatDate(goalsAttribute.startDate) ||
+				formatDate(objectiveDetail.endDate) !== formatDate(goalsAttribute.endDate) ||
 				objectiveDetail.goalTypeId)
 			? false
-			: objectiveDetail.objectiveDescription === ''
+			: isSaveDisabled
 			? true
 			: true;
 	};
 
 	const handleDrawerClose = (event: any, type: String) => {
+		setIsSaveDisabled(true);
 		if (type === 'save') {
+			setGoalsAttribute({
+				isPrivate: objectiveDetail.isPrivate,
+				objectiveDescription: objectiveDetail.objectiveDescription,
+				startDate: objectiveDetail.startDate,
+				endDate: objectiveDetail.endDate,
+			});
 			setOpenDrawer(false);
+			const datesDifferenceInDays = moment(new Date(objectiveDetail.startDate || new Date())).isAfter(
+				new Date(objectiveDetail.endDate || new Date()),
+				'days'
+			);
+			if (Boolean(datesDifferenceInDays)) {
+				setGaolAttrDateError({
+					error: t('startDateDueDateError'),
+					helperText: t('startDateDueDateError'),
+				});
+			} else {
+				setGaolAttrDateError(defaultGaolDateError);
+				setOpenDrawer(false);
+			}
 		} else if (type === 'close') {
 			!isGoalAttributeUpdated()
 				? setModalProps({ open: true, type: 'GoalAttr', message: t('unSavedItemAlert'), module: 'user' })
@@ -229,11 +258,11 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (modalProps.type === 'GoalAttr') {
 				setObjectiveDetail({
 					...objectiveDetail,
-					isPrivate: goalDetailObject.isPrivate,
-					objectiveDescription: goalDetailObject.objectiveDescription,
-					startDate: goalDetailObject.startDate,
-					endDate: goalDetailObject.endDate,
-					goalTypeId: goalDetailObject.goalTypeId,
+					isPrivate: goalsAttribute.isPrivate,
+					objectiveDescription: goalsAttribute.objectiveDescription,
+					startDate: goalsAttribute.startDate,
+					endDate: goalsAttribute.endDate,
+					goalTypeId: goalsAttribute.goalTypeId,
 				});
 				setOpenDrawer(false);
 			} else if (modalProps.type === 'Goal') {
@@ -258,6 +287,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const setDefaultData = (data: any, masterData: any) => {
 		const { goalTypes, goalStatus } = okrMasterData;
+		setGoalsAttribute({});
 		if (data.goalTypeId === Enums.ZERO) {
 			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
 			data.goalTypeId = goalTypeId;
@@ -373,6 +403,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					t={t}
 					{...props}
 					isGoalAttributeUpdated={isGoalAttributeUpdated}
+					goalAttrDateError={goalAttrDateError}
+					setIsSaveDisabled={setIsSaveDisabled}
 				/>
 			)}
 			{modalProps.open && (
