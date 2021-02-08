@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, FormControlLabel, FormLabel, Switch, TextField, Typography } from '@material-ui/core';
+import moment from 'moment';
 import DatePicker from '../../Common/DatePicker';
 import { IndividualIcon, TeamIcon } from '../../../config/svg/CommonSvg';
 import { Enums } from '../../../config/enums';
@@ -64,12 +65,26 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={objectiveDetail.startDate}
 							handleDateChange={(date: any) => {
 								setIsSaveDisabled(false);
-								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(date) });
+								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+									const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isAfter(
+										new Date(formatDate(date) || new Date()),
+										'days'
+									);
+									return {
+										...item,
+										startDate: !datesDifferenceInDays ? formatDate(date) : item.startDate,
+									};
+								});
+								setObjectiveDetail({
+									...objectiveDetail,
+									startDate: formatDate(date),
+									myGoalsDetails: [...updatedData],
+								});
 							}}
 							name={''}
 							showLabel={false}
 							minDate={new Date()}
-							maxDate={new Date(objectiveDetail.endDate) || currentCycleEndDate}
+							maxDate={new Date(currentCycleEndDate)}
 							error={goalAttrDateError?.error || ''}
 							helperText={goalAttrDateError?.helperText || ''}
 							format='MMM d, yyyy'
@@ -77,7 +92,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								setIsSaveDisabled(false);
-								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) });
+								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+									const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isAfter(
+										new Date(formatDate(detail.endOfMonthDate) || new Date()),
+										'days'
+									);
+									return {
+										...item,
+										startDate: !datesDifferenceInDays ? formatDate(detail.endOfMonthDate) : item.startDate,
+									};
+								});
+								setObjectiveDetail({
+									...objectiveDetail,
+									startDate: formatDate(detail.endOfMonthDate),
+									myGoalsDetails: [...updatedData],
+								});
 							}}
 						/>
 						<DatePicker
@@ -86,7 +115,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
 								setIsSaveDisabled(false);
-								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date) });
+								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+									const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
+										new Date(formatDate(date) || new Date()),
+										'days'
+									);
+									return {
+										...item,
+										dueDate: datesDifferenceInDays ? formatDate(date) : item.dueDate,
+									};
+								});
+								setObjectiveDetail({
+									...objectiveDetail,
+									endDate: formatDate(date),
+									myGoalsDetails: [...updatedData],
+								});
 							}}
 							name={''}
 							showLabel={true}
@@ -99,7 +142,21 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								setIsSaveDisabled(false);
-								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) });
+								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
+									const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
+										new Date(formatDate(detail.endOfMonthDate) || new Date()),
+										'days'
+									);
+									return {
+										...item,
+										dueDate: datesDifferenceInDays ? formatDate(detail.endOfMonthDate) : item.dueDate,
+									};
+								});
+								setObjectiveDetail({
+									...objectiveDetail,
+									endDate: formatDate(detail.endOfMonthDate),
+									myGoalsDetails: [...updatedData],
+								});
 							}}
 						/>
 					</Box>
