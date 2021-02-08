@@ -8,8 +8,17 @@ import { OKRButton } from '../../Common/OKRButton';
 import { getLocalStorageItem } from '../../../services/StorageService';
 
 export const GoalAttributeDetail: React.FC<any> = (props) => {
-	const { t, okrMasterData, durationCycleDetail, currentCycleEndDate, setObjectiveDetail, objectiveDetail } = props;
-	const { goalTypes } = okrMasterData;
+	const {
+		t,
+		okrMasterData,
+		durationCycleDetail,
+		currentCycleEndDate,
+		setObjectiveDetail,
+		objectiveDetail,
+		goalAttrDateError,
+		setIsSaveDisabled,
+	} = props;
+	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
 
 	return (
@@ -22,7 +31,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 								<Switch
 									name='checkedB'
 									checked={objectiveDetail.isPrivate}
-									onChange={(event) => setObjectiveDetail({ ...objectiveDetail, isPrivate: event.target.checked })}
+									onChange={(event) => {
+										setIsSaveDisabled(false);
+										setObjectiveDetail({ ...objectiveDetail, isPrivate: event.target.checked });
+									}}
 								/>
 							}
 							label='Private'
@@ -40,35 +52,42 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							shrink: true,
 						}}
 						value={objectiveDetail.objectiveDescription}
-						onChange={(event: any) =>
-							setObjectiveDetail({ ...objectiveDetail, objectiveDescription: event.target.value })
-						}
+						onChange={(event: any) => {
+							setIsSaveDisabled(false);
+							setObjectiveDetail({ ...objectiveDetail, objectiveDescription: event.target.value });
+						}}
 					/>
 					<Box className='date-settings'>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
 							durationCycleDetail={durationCycleDetail}
 							value={objectiveDetail.startDate}
-							handleDateChange={(date: any) => setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(date) })}
+							handleDateChange={(date: any) => {
+								setIsSaveDisabled(false);
+								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(date) });
+							}}
 							name={''}
 							showLabel={false}
 							minDate={new Date()}
 							maxDate={new Date(objectiveDetail.endDate) || currentCycleEndDate}
-							error={''}
-							helperText={''}
+							error={goalAttrDateError?.error || ''}
+							helperText={goalAttrDateError?.helperText || ''}
 							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
-							handleEndOfMonthDateSelection={(detail: any) =>
-								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) })
-							}
-							module='goal'
+							handleEndOfMonthDateSelection={(detail: any) => {
+								setIsSaveDisabled(false);
+								setObjectiveDetail({ ...objectiveDetail, startDate: formatDate(detail.endOfMonthDate) });
+							}}
 						/>
 						<DatePicker
 							currentCycleEndDate={currentCycleEndDate}
 							durationCycleDetail={durationCycleDetail}
 							value={objectiveDetail.endDate}
-							handleDateChange={(date: any) => setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date) })}
+							handleDateChange={(date: any) => {
+								setIsSaveDisabled(false);
+								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(date) });
+							}}
 							name={''}
 							showLabel={true}
 							minDate={objectiveDetail.startDate}
@@ -78,10 +97,10 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							format='MMM d, yyyy'
 							handleKeyboardButtonClick={() => {}}
 							disableToolbar={false}
-							handleEndOfMonthDateSelection={(detail: any) =>
-								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) })
-							}
-							module='goal'
+							handleEndOfMonthDateSelection={(detail: any) => {
+								setIsSaveDisabled(false);
+								setObjectiveDetail({ ...objectiveDetail, endDate: formatDate(detail.endOfMonthDate) });
+							}}
 						/>
 					</Box>
 					{!objectiveDetail.isPrivate ? (

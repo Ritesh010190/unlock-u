@@ -1,5 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { Box, TextField } from '@material-ui/core';
+import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
 import DatePicker from '../../../Common/DatePicker';
 import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
@@ -47,11 +48,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		resetKeyAttributeById,
 		objectiveDetail,
 	} = props;
+	const defaultKRDateError = { error: '', helperText: '' };
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	// useEffect(() => {
 	// 	console.log(keyData);
@@ -89,7 +92,19 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 	const handleDrawerClose = (_event: any, type: String) => {
 		if (type === 'save') {
-			setOpenDrawer(false);
+			const datesDifferenceInDays = moment(new Date(keyData.startDate || new Date())).isAfter(
+				new Date(keyData.dueDate || new Date()),
+				'days'
+			);
+			if (Boolean(datesDifferenceInDays)) {
+				setKRAttrDateError({
+					error: t('startDateDueDateError'),
+					helperText: t('startDateEndDateError'),
+				});
+			} else {
+				setKRAttrDateError(defaultKRDateError);
+				setOpenDrawer(false);
+			}
 		} else if (type === 'close') {
 			!isKRAttributeUpdated()
 				? setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' })
@@ -175,6 +190,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					handleDrawerClose={handleDrawerClose}
 					isKRAttributeUpdated={isKRAttributeUpdated}
 					setIsUpdated={setIsUpdated}
+					krAttrDateError={krAttrDateError}
 					{...props}
 				/>
 			)}
