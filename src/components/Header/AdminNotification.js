@@ -157,6 +157,11 @@ export default function AdminNotification(props) {
 	const readNotifications = async (e, item) => {
 		e.preventDefault();
 		try {
+			props.readSingleNotification(item.id).then((resp) => {
+				if (resp) {
+					//fetch notification is done from interceptor
+				}
+			});
 			if (item.url && item.url.includes('Organization')) {
 				const itemArray = item.url.split('/');
 				const parentId = itemArray[1] ? parseInt(itemArray[1]) : 0;
@@ -171,11 +176,6 @@ export default function AdminNotification(props) {
 				history.push(ORGANIZATIONS);
 				props.updateRoute(ORGANIZATIONS);
 			}
-			props.readSingleNotification(item.id).then((resp) => {
-				if (resp) {
-					//fetch notification is done from interceptor
-				}
-			});
 		} catch (err) {}
 	};
 
