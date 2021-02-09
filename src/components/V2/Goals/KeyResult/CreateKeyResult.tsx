@@ -91,12 +91,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		return isUpdated ? false : true;
 	};
 	const handleDrawerClose = (_event: any, type: String) => {
+		setKRAttrDateError(defaultKRDateError);
+		setIsUpdated(false);
 		if (type === 'save') {
 			const datesDifferenceInDays = moment(new Date(keyData.startDate || new Date())).isAfter(
 				new Date(keyData.dueDate || new Date()),
 				'days'
 			);
 			if (Boolean(datesDifferenceInDays)) {
+				setIsUpdated(true);
 				setKRAttrDateError({
 					error: t('startDateDueDateError'),
 					helperText: t('startDateEndDateError'),
@@ -110,7 +113,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				? setModalProps({ open: true, type: 'KRAttr', message: t('unSavedItemAlert'), module: 'user' })
 				: setOpenDrawer(false);
 		}
-		setIsUpdated(false);
 	};
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();

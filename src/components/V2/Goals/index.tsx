@@ -47,7 +47,6 @@ export const Goals: React.FC<any> = (props) => {
 		const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
 		props.getDashboardDetail(data, true);
 	};
-
 	return (
 		<Fragment>
 			<Box className='wrapper-container'>
@@ -59,17 +58,19 @@ export const Goals: React.FC<any> = (props) => {
 							<Box className='my-goals-title'>
 								<Typography variant='h3'>{t('myGoals')}</Typography>
 							</Box>
-							<CreateObjective
-								{...props}
-								showAddGoalForm={showAddGoalForm}
-								showAddGoal={showAddGoal}
-								durationCycleDetail={durationCycleDetail}
-								currentCycleEndDate={currentCycleEndDate}
-								currentCycleId={currentCycleId}
-								year={year}
-								t={t}
-								fetchDashboardList={fetchDashboardList}
-							/>
+							{props.okrMasterData && (
+								<CreateObjective
+									{...props}
+									showAddGoalForm={showAddGoalForm}
+									showAddGoal={showAddGoal}
+									durationCycleDetail={durationCycleDetail}
+									currentCycleEndDate={currentCycleEndDate}
+									currentCycleId={currentCycleId}
+									year={year}
+									t={t}
+									fetchDashboardList={fetchDashboardList}
+								/>
+							)}
 						</Fragment>
 					)}
 				</Box>
