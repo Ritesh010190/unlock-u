@@ -76,6 +76,7 @@ export default function SsoLogin(props) {
 					setLocalStorageItem('LoginAs', 'user');
 					props.history.push(HOME);
 				}
+				window.location.reload();
 			} else {
 				window.location = LOGIN_INITIATOR_URL;
 			}
