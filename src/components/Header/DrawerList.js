@@ -103,30 +103,30 @@ export default function DrawerList(props) {
 						<Typography>{t('aboutUnlockOKR')}</Typography>
 					</Link>
 				</MenuItem>
-				<MenuItem className='disable-link'>
+				{/* <MenuItem className='disable-link'>
 					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<LearningIcon />
 							<Typography>{t('learning')}</Typography>
 						</Link>
 					</Tooltip>
-				</MenuItem>
-				<MenuItem className='disable-link'>
+				</MenuItem> */}
+				{/* <MenuItem className='disable-link'>
 					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<MarketPlaceIcon />
 							<Typography>{t('marketplace')}</Typography>
 						</Link>
 					</Tooltip>
-				</MenuItem>
-				<MenuItem className='settings-link disable-link'>
+				</MenuItem> */}
+				{/* <MenuItem className='settings-link disable-link'>
 					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<SettingsIcon />
 							<Typography>{t('settings')}</Typography>
 						</Link>
 					</Tooltip>
-				</MenuItem>
+				</MenuItem> */}
 
 				{userDetail && userDetail.loggedInAs && userDetail.loggedInAs === 'Admin' && <DownloadReports {...props} />}
 			</MenuList>
@@ -137,22 +137,22 @@ export default function DrawerList(props) {
 						<Typography>{t('shareOpinion')}</Typography>
 					</Link>
 				</MenuItem>
-				<MenuItem className='disable-link'>
+				{/* <MenuItem className='disable-link'>
 					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<JourneyIcon />
 							<Typography>{t('productTour')}</Typography>
 						</Link>
 					</Tooltip>
-				</MenuItem>
-				<MenuItem className='disable-link'>
+				</MenuItem> */}
+				{/* <MenuItem className='disable-link'>
 					<Tooltip title={t('HeaderDrawerListComingSoon')} arrow>
 						<Link onClick={(e) => handleMenuClick(e)}>
 							<HelpIcon />
 							<Typography>{t('helpCenter')}</Typography>
 						</Link>
 					</Tooltip>
-				</MenuItem>
+				</MenuItem> */}
 			</MenuList>
 			<SimpleDialog aboutUsOpen={aboutUsOpen} openAboutUs={openAboutUs} handleMenuClick={handleMenuClick} />
 		</Fragment>
