@@ -2,6 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { Dashboard } from '../Dashboard';
 import { PageHeader } from '../PageHeader';
+import { OkrListing } from '../Goals/OkrListing';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../../services/StorageService';
@@ -76,6 +77,10 @@ export const Goals: React.FC<any> = (props) => {
 				</Box>
 			</Box>
 			<Dashboard {...props} />
+			<Box className='inner-wrapper'>
+				<OkrListing />
+			</Box>
+
 		</Fragment>
 	);
 };

@@ -1681,3 +1681,28 @@ body {
 		}
 	}
 }
+.btn3 {
+	@include btn;
+	height: 1.667em;
+	line-height: 1.667em;
+	padding: 0 1em 0 0.75em;
+	color: $backgroundColor1;
+	background: $color1;
+	font-size: $textSize2;
+	font-weight: $fontWeightMed;
+	box-shadow: none;
+	border-radius: 0.5em;
+	@include transition;
+	&:hover {
+		background: $color1;
+		box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+	}
+	&.btn3-gray {
+		background: rgba(98, 98, 98, 0.1);
+		color: $color9;
+		&:hover {
+			background: rgba(98, 98, 98, 0.1);
+			box-shadow: 6px 9px 26px rgba(98, 98, 98, 0.5);
+		}
+	}
+}
