@@ -45,7 +45,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		addNewKR,
 		objectiveEndDate,
 		objectiveStartDate,
-		resetKeyAttributeById,
 		objectiveDetail,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '' };
@@ -126,7 +125,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		if (type === 1) {
 			if (modalProps.type === 'KRAttr') {
 				setOpenDrawer(false);
-				resetKeyAttributeById(keyData);
+				//resetKeyAttributeById(keyData);
 				setIsUpdated(false);
 				setKeyAttribute({});
 			}
