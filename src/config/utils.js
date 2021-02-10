@@ -25,7 +25,7 @@ export const getMonthFirstDate = () => {
 };
 
 export const getDifferenceBetweenDates = (date1, date2) => {
-	return moment(new Date(date2)).diff(moment(new Date(date1)));
+	return moment(new Date(date1)).isSame(moment(new Date(date2)));
 };
 export const diffBetweenDates = () => {
 	const cycleEndDate = getLocalStorageItem('cycleEndDate');

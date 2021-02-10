@@ -81,6 +81,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		goalStatusId: 0,
 		goalTypeId: 0,
 		myGoalsDetails: [],
+		showCurrentTarget: false,
+		metricName: '',
 	};
 	const defaultGaolDateError = { error: '', helperText: '' };
 
@@ -203,14 +205,33 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
 	};
 
-	const updateFormDetail = (item: any, key: any, value: any) => {
+	const updateFormDetail = (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => {
 		const { myGoalsDetails } = objectiveDetail;
-		const updatedDetail = myGoalsDetails.map((element: any) => {
-			if (element.id === item.id) {
-				element[key] = value;
-			}
-			return element;
-		});
+		let updatedDetail = [];
+		if (isKeyData) {
+			updatedDetail = myGoalsDetails.map((element: any) => {
+				if (element.id === item.id) {
+					element.startDate = keyAttribute.startDate ? keyAttribute.startDate : element.startDate;
+					element.dueDate = keyAttribute.dueDate ? keyAttribute.dueDate : element.dueDate;
+					element.currentValue = keyAttribute.currentValue ? keyAttribute.currentValue : element.currentValue;
+					element.targetValue = keyAttribute.targetValue ? keyAttribute.targetValue : element.targetValue;
+					element.metricId = keyAttribute.metricId ? keyAttribute.metricId : element.metricId;
+					element.currencyId = keyAttribute.currencyId ? keyAttribute.currencyId : element.currencyId;
+					element.showCurrentTarget = keyAttribute.showCurrentTarget
+						? keyAttribute.showCurrentTarget
+						: element.showCurrentTarget;
+					element.metricName = keyAttribute.metricName ? keyAttribute.metricName : element.metricName;
+				}
+				return element;
+			});
+		} else {
+			updatedDetail = myGoalsDetails.map((element: any) => {
+				if (element.id === item.id) {
+					element[key] = value;
+				}
+				return element;
+			});
+		}
 
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedDetail });
 	};
@@ -225,9 +246,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 			((goalsAttribute.objectiveDescription &&
 				objectiveDetail.objectiveDescription !== goalsAttribute.objectiveDescription) ||
 				(goalsAttribute.isPrivate && objectiveDetail.isPrivate !== goalsAttribute.isPrivate) ||
-				(goalsAttribute.startDate &&
-					getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate) > 0) ||
-				(goalsAttribute.endDate && getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate) > 0))
+				(goalsAttribute.startDate && !getDifferenceBetweenDates(objectiveDetail.startDate, goalsAttribute.startDate)) ||
+				(goalsAttribute.endDate && !getDifferenceBetweenDates(goalsAttribute.endDate, objectiveDetail.endDate)))
 			? false
 			: isSaveDisabled
 			? true
