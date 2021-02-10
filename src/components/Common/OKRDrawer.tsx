@@ -63,7 +63,6 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 							text={'Save'}
 							handleClick={handleSaveClick}
 						/>
-						
 					</Fragment>
 				) : (
 					<></>

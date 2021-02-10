@@ -27,6 +27,10 @@ import {
 	PercentageIcon,
 	NumbersIcon,
 } from '../../../../config/svg/MyGoalSvg';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { OKRPopover } from '../../../Common/OKRPopover';
+import { SearchUsers } from '../../../Common/SearchUsers';
+import { AddContributorDetail } from './AddContributorDetail';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -50,6 +54,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
 	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
 	const [isBoolean, setIsBoolean] = useState<any>(null);
+	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(null);
+	const [contributorDetails, setContributorDetails] = useState<any>([]);
+	const [hideDefaultButton, setHideDefaultButton] = useState<Boolean>(false);
+	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (Boolean(okrMasterData)) {
@@ -221,6 +231,35 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			</MenuList>
 		);
 	};
+	const onHandleAddUserClick = (event: any) => {
+		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
+		setAddContributorOpen(true);
+	};
+	const onSelectedUser = (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			setSelectedContributorDetails(Boolean(selected) && selected.length ? selected[0] : null);
+			setAddContributorAnchorEl(null);
+			setAddContributorOpen(false);
+			setHideDefaultButton(true);
+			setIsButtonDisable(true);
+		} else {
+			setSelectedContributorDetails(null);
+		}
+	};
+	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
+		if (Boolean(selectedContributorDetails)) {
+			console.log(keyData, contributorDetail, selectedContributorDetails);
+			setContributorDetails([...contributorDetails, selectedContributorDetails]);
+			setHideDefaultButton(false);
+			setIsButtonDisable(false);
+			setSelectedContributorDetails(null);
+		}
+	};
+	const onHandleCancelClick = (_event: any) => {
+		setHideDefaultButton(false);
+		setIsButtonDisable(false);
+		setSelectedContributorDetails([]);
+	};
 
 	return (
 		<OKRDrawer
@@ -231,7 +270,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 			handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
-			hideDefaultButton={false}
+			hideDefaultButton={hideDefaultButton}
 			isSaveButtonDisabled={isKRAttributeUpdated()}
 		>
 			<Box className='okr-drawer-content'>
@@ -388,6 +427,42 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<></>
 							) : (
 								<> </>
+							)}
+						</Box>
+						<Box>
+							<UserAvatarGroup
+								contributorDetails={contributorDetails}
+								handleAddUserClick={onHandleAddUserClick}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={true}
+								isButtonDisable={isButtonDisable}
+							/>
+							<OKRPopover
+								popperClassName={''}
+								addButtonClassName='add-btn'
+								isButtonVisible={true}
+								anchorEl={addContributorAnchorEl}
+								open={addContributorOpen}
+								setOpen={setAddContributorOpen}
+								setAnchorEl={setAddContributorAnchorEl}
+								handlePopperClose={() => {}}
+							>
+								<SearchUsers module={'myGoal'} {...props} onSelectedUser={onSelectedUser} defaultFocus={false} />
+							</OKRPopover>
+							{hideDefaultButton ? (
+								<AddContributorDetail
+									{...props}
+									keyData={keyData}
+									durationCycleDetail={durationCycleDetail}
+									objectiveStartDate={objectiveStartDate}
+									objectiveEndDate={objectiveEndDate}
+									selectedContributorDetails={selectedContributorDetails}
+									onHandleCancelClick={onHandleCancelClick}
+									onSaveContributorDetailClick={onSaveContributorDetailClick}
+								/>
+							) : (
+								<></>
 							)}
 						</Box>
 					</form>
