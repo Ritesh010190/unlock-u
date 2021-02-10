@@ -6,7 +6,7 @@ import DatePicker from '../../../Common/DatePicker';
 import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { DeleteIcon } from '../../../../config/svg/CommonSvg';
 import { KeyResultAttributes } from './KeyResultAttributes';
-import { formatDate } from '../../../../config/utils';
+import { formatDate, getDifferenceBetweenDates } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
 
@@ -25,7 +25,7 @@ interface CreateKeyResultProps {
 	formData?: keyResultFormDataProps;
 	setIsDeleted?: any;
 	addNewKR: (item: any) => void;
-	updateFormDetail: (item: any, key: any, value: any) => void;
+	updateFormDetail: (item: any, key: any, value: any, isKeyData: Boolean, keyAttribute: any) => void;
 	deleteAddedKR: (event: any, item: any) => void;
 	t: (name: String) => string;
 	objectiveEndDate?: string;
@@ -45,7 +45,6 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		addNewKR,
 		objectiveEndDate,
 		objectiveStartDate,
-		resetKeyAttributeById,
 		objectiveDetail,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '' };
@@ -55,20 +54,16 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
-
-	// useEffect(() => {
-	// 	console.log(keyData);
-	// 	///Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar && addNewKR(keyData);
-	// }, [keyData]);
+	const [keyAttribute, setKeyAttribute] = useState<any>({});
 
 	const handleKRDateChange = (date: Date, _name: String) => {
 		setOpenCalender(false);
-		updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)));
+		updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)), false, {});
 	};
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setOpenCalender(false);
-		updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)));
+		updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)), false, {});
 	};
 
 	const handleKeyboardButtonClick = (_event: React.ButtonHTMLAttributes<HTMLBaseElement>) => {
@@ -77,7 +72,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const handleKRNameChange = (event: any) => {
 		const { value } = event.target;
-		updateFormDetail(keyData, 'keyDescription', value);
+		updateFormDetail(keyData, 'keyDescription', value, false, {});
 		if (value.length >= defaultTypeChar) {
 			addNewKR(keyData);
 		}
@@ -88,8 +83,16 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	};
 
 	const isKRAttributeUpdated = () => {
-		return isUpdated ? false : true;
+		return (keyAttribute.startDate && !getDifferenceBetweenDates(keyData.startDate, keyAttribute.startDate)) ||
+			(keyAttribute.dueDate && !getDifferenceBetweenDates(keyAttribute.dueDate, keyData.dueDate)) ||
+			(keyAttribute.metricId && keyAttribute.metricId !== keyData.metricId) ||
+			(keyAttribute.currencyId && keyAttribute.currencyId !== keyData.currencyId) ||
+			(keyAttribute.currentValue && keyAttribute.currentValue !== keyData.currentValue) ||
+			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue)
+			? false
+			: true;
 	};
+
 	const handleDrawerClose = (_event: any, type: String) => {
 		setKRAttrDateError(defaultKRDateError);
 		setIsUpdated(false);
@@ -105,8 +108,10 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					helperText: t('startDateEndDateError'),
 				});
 			} else {
+				updateFormDetail(keyData, '', '', true, keyAttribute);
 				setKRAttrDateError(defaultKRDateError);
 				setOpenDrawer(false);
+				setKeyAttribute({});
 			}
 		} else if (type === 'close') {
 			!isKRAttributeUpdated()
@@ -114,13 +119,15 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				: setOpenDrawer(false);
 		}
 	};
+
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
 		if (type === 1) {
 			if (modalProps.type === 'KRAttr') {
 				setOpenDrawer(false);
-				resetKeyAttributeById(keyData);
+				//resetKeyAttributeById(keyData);
 				setIsUpdated(false);
+				setKeyAttribute({});
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
@@ -193,6 +200,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					isKRAttributeUpdated={isKRAttributeUpdated}
 					setIsUpdated={setIsUpdated}
 					krAttrDateError={krAttrDateError}
+					setKeyAttribute={setKeyAttribute}
+					keyAttribute={keyAttribute}
 					{...props}
 				/>
 			)}
