@@ -276,6 +276,9 @@ export const CreateObjective: React.FC<any> = (props) => {
 						: objectiveDetail.objectiveDescription,
 					startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
 					endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
+					myGoalsDetails: goalsAttribute.myGoalsDetails
+						? goalsAttribute.myGoalsDetails
+						: objectiveDetail.myGoalsDetails,
 				});
 				setIsSaveDisabled(true);
 				setGaolAttrDateError(defaultGaolDateError);

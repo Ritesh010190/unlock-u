@@ -243,7 +243,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setKeyAttribute({ ...keyAttribute, [key]: data });
 	};
 
-
 	return (
 		<OKRDrawer
 			headerTitle={'Key Result Attributes'}
