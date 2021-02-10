@@ -124,6 +124,7 @@ body {
 	}
 	.MuiTypography-button {
 		font-weight: $fontWeightReg;
+		text-transform: unset;
 	}
 	.MuiTypography-body2 {
 		font-size: $textSize2;
