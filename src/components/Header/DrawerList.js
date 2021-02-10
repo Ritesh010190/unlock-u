@@ -97,7 +97,7 @@ export default function DrawerList(props) {
 	return (
 		<Fragment>
 			<MenuList className='drawer-link-list'>
-				<MenuItem>
+				<MenuItem className='settings-link'>
 					<Link onClick={(e) => openAboutUs(e, true)}>
 						<UnlockOkrIcon />
 						<Typography>{t('aboutUnlockOKR')}</Typography>
