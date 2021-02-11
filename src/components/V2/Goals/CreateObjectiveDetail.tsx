@@ -119,30 +119,46 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 				)}
 
 				{/* {Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? ( */}
-				<Box
-					className={`create-okr-actions ${
-						Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
-							? ''
-							: 'hidden-actions'
-					}`}
-					display='flex'
-					justifyContent='flex-end'
-				>
-					{/** hide button as per PM suggestion */}
-					{Enums.HIDE_SAVE_ANOTHER_BUTTON !== 'true' && (
+				<Box display='flex' justifyContent='space-between'>
+					<Box
+						className={`create-okr-actions ${
+							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
+								? ''
+								: 'hidden-actions'
+						}`}
+					>
 						<OKRButton
-							className='button-blue-border'
-							text={t('AddAnotherGoal')}
-							disabled={isDisabled() || formSubmit}
-							handleClick={(event: any) => handleSaveObjective(event, 1)}
+							className='button-blue-filled'
+							// icon={<SettingsIcon />}
+							text={'Save as Draft'}
+							handleClick={(event: any) => handleSaveObjective(event, 3)}
 						/>
-					)}
-					<OKRButton
-						className='button-blue-filled'
-						text={t('saveAndExitBtn')}
-						disabled={isDisabled() || formSubmit}
-						handleClick={(event: any) => handleSaveObjective(event, 2)}
-					/>
+					</Box>
+					<Box
+						className={`create-okr-actions ${
+							Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR
+								? ''
+								: 'hidden-actions'
+						}`}
+						display='flex'
+						justifyContent='flex-end'
+					>
+						{/** hide button as per PM suggestion */}
+						{Enums.HIDE_SAVE_ANOTHER_BUTTON !== 'true' && (
+							<OKRButton
+								className='button-blue-border'
+								text={t('AddAnotherGoal')}
+								disabled={isDisabled() || formSubmit}
+								handleClick={(event: any) => handleSaveObjective(event, 1)}
+							/>
+						)}
+						<OKRButton
+							className='button-blue-filled'
+							text={t('saveAndExitBtn')}
+							disabled={isDisabled() || formSubmit}
+							handleClick={(event: any) => handleSaveObjective(event, 2)}
+						/>
+					</Box>
 				</Box>
 				{/* ) : (
 					<></>
