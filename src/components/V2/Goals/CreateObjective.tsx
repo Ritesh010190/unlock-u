@@ -334,7 +334,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
 	};
 
-	const setDefaultData = (data: any, masterData: any) => {
+	const setDefaultData = (data: any, masterData: any, type: Number) => {
 		const { goalTypes, goalStatus } = okrMasterData;
 		setGoalsAttribute({});
 		if (data.goalTypeId === Enums.ZERO) {
@@ -343,6 +343,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 		if (data.goalStatusId === Enums.ZERO) {
 			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
+			data.goalStatusId = goalStatusId;
+		}
+		if (type === Enums.THREE) {
+			const { goalStatusId } = goalStatus.find((item: any) => item.name === 'Draft');
 			data.goalStatusId = goalStatusId;
 		}
 	};
@@ -374,13 +378,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 		const data = { ...objectiveDetail, myGoalsDetails: filterData };
 		/** set default data to save goals */
-		setDefaultData(data, okrMasterData);
+		setDefaultData(data, okrMasterData, type);
 
 		try {
 			const response = await addUpdateObjective(data, true);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setFormSubmit(false);
-				if (type === Enums.TWO) {
+				if (type === Enums.TWO || type === Enums.THREE) {
 					fetchDashboardList();
 					showAddGoalForm(false);
 				}

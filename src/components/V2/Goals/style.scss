@@ -70,30 +70,6 @@
 					}
 				}
 			}
-			.obj-field-actions {
-				@include transition;
-				// display: none;
-				button {
-					animation-name: fade-in;
-					animation-duration: 1.5s;
-					margin-right: 1em;
-					svg {
-						width: 1em;
-						height: 1em;
-						path {
-							fill: $color1;
-						}
-					}
-					.MuiTouchRipple-root {
-						display: none;
-					}
-				}
-			}
-			// &:hover {
-			// 	.obj-field-actions {
-			// 		display: block;
-			// 	}
-			// }
 		}
 		.create-kr {
 			margin-bottom: 0.5em;
@@ -141,27 +117,6 @@
 					}
 				}
 			}
-			.kr-field-actions {
-				// display: none;
-				button {
-					margin-right: 1em;
-					svg {
-						width: 1em;
-						height: 1em;
-						path {
-							fill: $color1;
-						}
-					}
-					.MuiTouchRipple-root {
-						display: none;
-					}
-				}
-			}
-			// &:hover {
-			// 	.kr-field-actions {
-			// 		display: block;
-			// 	}
-			// }
 		}
 		.create-okr-actions {
 			padding-top: 0.5em;
@@ -174,6 +129,29 @@
 					transition: visibility 0.3s linear, opacity 0.3s linear;
 				}
 			}
+		}
+	}
+}
+.okr-field-actions {
+	@include transition;
+	button {
+		padding: 0;
+		min-width: auto;
+		animation-name: fade-in;
+		animation-duration: 1.5s;
+		margin-right: 1em;
+		svg {
+			width: 1em;
+			height: 1em;
+			path {
+				fill: $color1;
+			}
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+		&:hover {
+			background-color: transparent;
 		}
 	}
 }

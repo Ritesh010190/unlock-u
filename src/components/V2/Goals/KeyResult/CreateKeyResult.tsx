@@ -185,7 +185,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					)}
 				</Box>
 				{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-					<Box className='kr-field-actions'>
+					<Box className='okr-field-actions'>
 						<OKRButton className='settings-btn' handleClick={handleDrawerOpen} icon={<SettingsIcon />} />
 						{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 					</Box>

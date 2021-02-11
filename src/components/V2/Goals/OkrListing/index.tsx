@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { Box, Button, Collapse, List, ListItem, Slider, Tooltip, Typography } from '@material-ui/core';
-import { AddIconSvg, DragIndicator } from '../../../../config/svg/CommonSvg';
+import { AddIconSvg, DragIndicator, EditIcon, InfoIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { LinkIcon } from '../../../../config/svg/CommonSvg';
 import { OkrListingHead } from './OkrListHead';
@@ -8,9 +8,11 @@ import { OkrProgressBar } from './OkrProgressBar';
 import DatePicker from '../../../Common/DatePicker';
 import { DurationCycleDetailProps } from '../dataTypes';
 import './style.scss';
+import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
+import { OkrFieldActions } from '../OkrFieldAction';
 
 export const OkrListing: React.FC<any> = (props) => {
-	const { t, durationCycleDetail, updateFormDetail } = props;
+	const { durationCycleDetail } = props;
 	const [openCard, setOpenCard] = useState<boolean>(false);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const showCard = (_event: any) => {
@@ -19,7 +21,6 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setOpenCalender(false);
-		// updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)));
 	};
 	const handleKeyboardButtonClick = (_event: React.ButtonHTMLAttributes<HTMLBaseElement>) => {
 		setOpenCalender(true);
@@ -50,11 +51,12 @@ export const OkrListing: React.FC<any> = (props) => {
 										</Tooltip>
 									</Box>
 								</Box>
-								<Box className='okr-keys rightarrow'>
-									<Button variant='contained' className='btn3 btn-collapsed'>
+								<Box className='okr-keys cardToggle'>
+									<Button variant='contained' className='btn3 btn-collapsed' onClick={showCard}>
 										<RightArrowIcon />
 										O3 Keys Results(s)
 									</Button>
+									<OkrFieldActions />
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2'>
@@ -106,11 +108,17 @@ export const OkrListing: React.FC<any> = (props) => {
 										</Tooltip>
 									</Box>
 								</Box>
-								<Box className='okr-keys rightarrow'>
+								<Box className='okr-keys cardToggle'>
 									<Button variant='contained' className='btn3 btn3-gray btn-collapsed'>
 										<LinkIcon />
 										Keys Result
 									</Button>
+									<Box className='actionMessage'>
+										<Tooltip title='action required' arrow>
+											<InfoIcon />
+										</Tooltip>
+										<Typography variant='body2'>Action Required</Typography>
+									</Box>
 								</Box>
 							</ListItem>
 							<ListItem className='okr-col2'>
