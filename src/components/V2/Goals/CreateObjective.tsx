@@ -298,7 +298,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	/** handle close create goal drawer */
 	const handleCloseCreateGoal = (_event: any) => {
 		if (goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
-			setModalProps({ open: true, type: 'Goal', message: t('unSavedItemAlert'), module: 'user' });
+			setModalProps({ open: true, type: 'Goal', message: t('unSavedItemAlert'), module: 'createMyGoal' });
 		} else {
 			showAddGoalForm(false);
 			Boolean(isGoalCreated) && fetchDashboardList();
@@ -315,6 +315,17 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setOpenDrawer(false);
 				setGoalsAttribute({});
 			} else if (modalProps.type === 'Goal') {
+				/*setObjectiveDetail({
+					...goalDetailObject,
+					myGoalsDetails: [{ ...keyDetailObject }],
+				});
+				showAddGoalForm(false);
+				Boolean(isGoalCreated) && fetchDashboardList();
+				setIsGoalCreated(false);*/
+				handleSaveObjective(event, 3); // Save as Draft
+			}
+		} else if (type === 2) {
+			if (modalProps.type === 'Goal') {
 				setObjectiveDetail({
 					...goalDetailObject,
 					myGoalsDetails: [{ ...keyDetailObject }],
