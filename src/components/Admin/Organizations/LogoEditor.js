@@ -180,7 +180,7 @@ const LogoEditor = (props) => {
 						<Typography>Zoom</Typography>
 						<Slider
 							step={0.1}
-							min={1}
+							min={-2}
 							max={5}
 							value={typeof sliderValue === 'number' ? sliderValue : 1}
 							onChange={handleSliderChange}
