@@ -246,6 +246,12 @@ export default function CreateChild(props) {
 				...orgData,
 				leaderId: selected[0].employeeId ? parseInt(selected[0].employeeId) : 0,
 			});
+		} else {
+			setIsUpdate(true);
+			setOrgData({
+				...orgData,
+				leaderId: 0,
+			});
 		}
 	};
 
