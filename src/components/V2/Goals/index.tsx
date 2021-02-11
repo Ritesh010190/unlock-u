@@ -80,7 +80,6 @@ export const Goals: React.FC<any> = (props) => {
 			<Box className='inner-wrapper'>
 				<OkrListing />
 			</Box>
-
 		</Fragment>
 	);
 };

@@ -14,10 +14,14 @@ export const OkrListingHead: React.FC<any> = (props) => {
 							<Box className='expand-all'>
 								<Box className='expand-all-inner'>
 									<RightArrowIcon />
-									<Typography variant='body2' className='expand-txt'>Expand All</Typography>
+									<Typography variant='body2' className='expand-txt'>
+										Expand All
+									</Typography>
 								</Box>
 
-								<Typography className='goals-txt' variant='body2'>Goal(s)</Typography>
+								<Typography className='goals-txt' variant='body2'>
+									Objective(s)
+								</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
