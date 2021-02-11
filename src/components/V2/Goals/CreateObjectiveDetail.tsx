@@ -130,7 +130,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						<OKRButton
 							className='button-blue-filled'
 							// icon={<SettingsIcon />}
-							text={'Save as Draft'}
+							text={t('saveAsDraft')}
 							handleClick={(event: any) => handleSaveObjective(event, 3)}
 						/>
 					</Box>
