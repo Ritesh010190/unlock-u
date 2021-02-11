@@ -39,12 +39,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		handleDrawerClose,
 		okrMasterData,
 		keyData,
-		updateFormDetail,
 		objectiveStartDate,
 		objectiveEndDate,
 		isKRAttributeUpdated,
 		setIsUpdated,
 		krAttrDateError,
+		setKeyAttribute,
+		keyAttribute,
 	} = props;
 
 	const [metricData, setMetricData] = useState<any>([]);
@@ -129,8 +130,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							return item;
 					  })
 					: [];
-			updateFormDetail(keyData, 'currentValue', 0);
-			updateFormDetail(keyData, 'targetValue', 0);
+			updateKeyAttrDetail('currentValue', 0);
+			updateKeyAttrDetail('targetValue', 0);
 			if (data.metricId === 2) {
 				setAnchorEl(anchorEl ? null : event.currentTarget);
 				setOpenMenu(anchorEl ? false : true);
@@ -139,7 +140,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setOpenMenu(false);
 			}
 			setMetricData(updatedData);
-			updateFormDetail(keyData, 'metricId', data.metricId);
+			updateKeyAttrDetail('metricId', data.metricId);
 			setSelectedCurrency(null);
 			if ([1, 3].includes(data.metricId)) {
 				setIsNoUnitOrBoolean(data);
@@ -165,12 +166,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (Boolean(selectedCurrency)) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
-				updateFormDetail(keyData, keyName, parseFloat(value));
+				updateKeyAttrDetail(keyName, parseFloat(value));
 			}
 		} else {
 			// this is for number only
 			if (value === '' || regexp.test(value)) {
-				updateFormDetail(keyData, keyName, parseInt(value));
+				updateKeyAttrDetail(keyName, parseInt(value));
 			}
 		}
 	};
@@ -189,7 +190,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setSelectedCurrency(selectedCurrency);
 			setIsNoUnitOrBoolean(selectedCurrency);
 			setIsBoolean(null);
-			updateFormDetail(keyData, 'currencyId', selectedCurrency.dataId);
+			updateKeyAttrDetail('currencyId', selectedCurrency.dataId);
 			setAnchorEl(null);
 			setOpenMenu(false);
 		}
@@ -210,6 +211,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				break;
 		}
 	};
+
+	const setActiveMetric = (item: any) => {
+		let metricId = keyData.metricId;
+		if (keyAttribute.metricId) {
+			metricId = keyAttribute.metricId;
+		}
+
+		if (metricId === item.metricId) {
+			return 'active';
+		}
+
+		return item.activeButton;
+	};
+
 	const CurrencyList: React.FC<any> = ({ open }) => {
 		const { metricMasters } = okrMasterData;
 		const currencyMetric =
@@ -261,6 +276,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setSelectedContributorDetails([]);
 	};
 
+	const updateKeyAttrDetail = (key: any, data: any) => {
+		setOpenCalender(false);
+		//	setIsUpdated(true);
+		setKeyAttribute({ ...keyAttribute, [key]: data });
+	};
+
 	return (
 		<OKRDrawer
 			headerTitle={'Key Result Attributes'}
@@ -279,12 +300,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						<Box className='date-settings'>
 							<DatePicker
 								id={'kr-start-date'}
-								value={keyData.startDate || objectiveStartDate}
-								handleDateChange={(date: any) => {
-									updateFormDetail(keyData, 'startDate', formatDate(new Date(date)));
-									setOpenCalender(false);
-									setIsUpdated(true);
-								}}
+								value={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
+								handleDateChange={(date: any) => updateKeyAttrDetail('startDate', formatDate(new Date(date)))}
 								name={''}
 								showLabel={false}
 								minDate={new Date(objectiveStartDate || new Date())}
@@ -295,21 +312,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								open={openCalender}
 								disableToolbar={false}
 								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={(details: any) => {
-									updateFormDetail(keyData, 'startDate', formatDate(new Date(details.endOfMonthDate)));
-									setOpenCalender(false);
-									setIsUpdated(true);
-								}}
+								handleEndOfMonthDateSelection={(details: any) =>
+									updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)))
+								}
 								module='key-attribute'
 							/>
 							<DatePicker
 								id={'kr-due-date'}
-								value={keyData.dueDate || objectiveEndDate}
-								handleDateChange={(date: any) => {
-									updateFormDetail(keyData, 'dueDate', formatDate(new Date(date)));
-									setOpenCalender(false);
-									setIsUpdated(true);
-								}}
+								value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
+								handleDateChange={(date: any) => updateKeyAttrDetail('dueDate', formatDate(new Date(date)))}
 								name={''}
 								showLabel={true}
 								minDate={new Date(objectiveStartDate || new Date())}
@@ -320,11 +331,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								open={openCalender}
 								disableToolbar={false}
 								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={(details: any) => {
-									updateFormDetail(keyData, 'dueDate', formatDate(new Date(details.endOfMonthDate)));
-									setOpenCalender(false);
-									setIsUpdated(true);
-								}}
+								handleEndOfMonthDateSelection={(details: any) =>
+									updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)))
+								}
 								module='key-attribute'
 							/>
 						</Box>
@@ -335,9 +344,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									const { Component } = item;
 									return (
 										<OKRButton
-											className={`measure-btn ${item.name?.toLowerCase()}-btn ${
-												keyData.metricId === item.metricId ? 'active' : item.activeButton
-											}`}
+											className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
 											handleClick={(event: any) => handleMetric(event, item)}
 											icon={<Component />}
 											text={item.description}
@@ -362,7 +369,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
 								<Box display='flex'>
 									<TextField
-										value={keyData.currentValue || ''}
+										value={keyAttribute.currentValue ? keyAttribute.currentValue : keyData.currentValue || ''}
 										className='current-value'
 										label={'Current'}
 										placeholder={selectedCurrency ? '0.00' : '0'}
@@ -394,7 +401,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										{'/'}
 									</Box>
 									<TextField
-										value={keyData.targetValue || ''}
+										value={keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue || ''}
 										className='target-value'
 										label={'Target'}
 										placeholder={selectedCurrency ? '0.00' : '0'}
