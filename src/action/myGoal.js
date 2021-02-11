@@ -19,6 +19,7 @@ import {
 	getGoalsDetailsAPI,
 	updateSequenceAPI,
 	getOkrMasterDataApi,
+	getKrContributorsApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -392,5 +393,12 @@ export const addUpdateObjective = (data, isAdd) => {
 		} else {
 			return updateGoalsAPI(data);
 		}
+	};
+};
+
+/** Api to get KR contributor listing */
+export const getKrContributors = (data) => {
+	return () => {
+		getKrContributorsApi(data);
 	};
 };
