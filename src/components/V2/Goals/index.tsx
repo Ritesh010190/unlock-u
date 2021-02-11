@@ -48,36 +48,51 @@ export const Goals: React.FC<any> = (props) => {
 		const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
 		props.getDashboardDetail(data, true);
 	};
+
+	const scrollTo = (e: any) => {
+		let element = document.getElementById('myObjective');
+		if (element) {
+			element.scrollIntoView({
+				behavior: 'smooth',
+				block: 'start',
+			});
+		}
+	};
 	return (
 		<Fragment>
 			<Box className='wrapper-container'>
-				<PageHeader {...props} showAddGoalForm={showAddGoalForm} t={t} year={year} currentCycleId={currentCycleId} />
-
-				<Box className='my-goals-area'>
-					{showAddGoal && props.listOkrSuccess !== 'pending' && (
-						<Fragment>
-							<Box className='my-goals-title'>
-								<Typography variant='h3'>{t('myGoals')}</Typography>
-							</Box>
-							{props.okrMasterData && (
-								<CreateObjective
-									{...props}
-									showAddGoalForm={showAddGoalForm}
-									showAddGoal={showAddGoal}
-									durationCycleDetail={durationCycleDetail}
-									currentCycleEndDate={currentCycleEndDate}
-									currentCycleId={currentCycleId}
-									year={year}
-									t={t}
-									fetchDashboardList={fetchDashboardList}
-								/>
-							)}
-						</Fragment>
-					)}
-				</Box>
+				<PageHeader
+					{...props}
+					showAddGoalForm={showAddGoalForm}
+					t={t}
+					scrollTo={scrollTo}
+					year={year}
+					currentCycleId={currentCycleId}
+				/>
 			</Box>
 			<Dashboard {...props} />
-			<Box className='inner-wrapper'>
+
+			<Box className='my-goals-area' id='myObjective'>
+				{showAddGoal && props.listOkrSuccess !== 'pending' && (
+					<Fragment>
+						<Box className='my-goals-title'>
+							<Typography variant='h3'>{t('myGoals')}</Typography>
+						</Box>
+						{props.okrMasterData && (
+							<CreateObjective
+								{...props}
+								showAddGoalForm={showAddGoalForm}
+								showAddGoal={showAddGoal}
+								durationCycleDetail={durationCycleDetail}
+								currentCycleEndDate={currentCycleEndDate}
+								currentCycleId={currentCycleId}
+								year={year}
+								t={t}
+								fetchDashboardList={fetchDashboardList}
+							/>
+						)}
+					</Fragment>
+				)}
 				<OkrListing />
 			</Box>
 		</Fragment>

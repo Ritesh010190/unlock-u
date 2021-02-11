@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
 import { Box, List, ListItem, Typography } from '@material-ui/core';
+import { GoalOkrFilter } from '../OkrFilter';
 import { SortIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import './style.scss';
@@ -7,6 +8,16 @@ import './style.scss';
 export const OkrListingHead: React.FC<any> = (props) => {
 	return (
 		<Fragment>
+			<div className='dashboard-my-obj'>
+				<div className='my-obj-title'>
+					<Typography variant='h3' className='home-title'>
+						My Objectives
+					</Typography>
+					<Box className='goal-okr-filter'>
+						<GoalOkrFilter {...props} />
+					</Box>
+				</div>
+			</div>
 			<Box className='okr-listing-top-wrap'>
 				<Box className='okr-listing-header'>
 					<List component='ul'>
