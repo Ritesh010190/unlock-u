@@ -437,6 +437,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<> </>
 							)}
 						</Box>
+						<Box style={{ textAlign: 'right' }}>
+							<OKRButton text={`< Show All Contributor(s)`} handleClick={() => {}} />
+						</Box>
 						<Box>
 							<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
 							<UserAvatarGroup
