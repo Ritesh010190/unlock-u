@@ -8,8 +8,7 @@ import './style.scss';
 export const OkrFieldActions: React.FC<any> = (props) => {
 	return (
 		<Box className='okr-field-actions'>
-			<OKRButton className='edit-btn' icon={<EditIcon />} />
-			<OKRButton className='settings-btn' icon={<SettingsIcon />} />
+
 		</Box>
 	);
 };

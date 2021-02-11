@@ -289,7 +289,7 @@
 }
 .MuiButton-root {
 	&.add-key-btn {
-		border: 1px solid #a1abb9;
+		border: 1px solid $backgroundColor9;
 		border-radius: 6px;
 		padding: 0.625em 1.125em;
 		color: $color1;
@@ -306,7 +306,7 @@
 				svg {
 					width: 12px;
 					path {
-						stroke: #ffffff;
+						stroke: $backgroundColor1;
 					}
 				}
 			}
