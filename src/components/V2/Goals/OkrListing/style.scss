@@ -366,13 +366,12 @@
 		}
 	}
 }
-.dashboard-my-obj {
-	.my-obj-title {
-		display: flex;
-		align-items: center;
-		.home-title {
-			margin-right: 0.9375em;
-		}
+
+.my-obj-title {
+	display: flex;
+	align-items: center;
+	.home-title {
+		margin-right: 0.9375em;
 	}
 }
 .orphen-action-btn {
