@@ -1707,3 +1707,39 @@ body {
 		}
 	}
 }
+.MuiButton-root.btn6 {
+	//@include btn;
+	height: auto;
+	width: auto;
+	line-height: 1.8em;
+	font-size: $textSize2;
+	font-weight: 700;
+	padding: 0px 1em;
+	text-align: center;
+	background-color: transparent;
+	border: 1px solid $color11;
+	color: $color11;
+	border-radius: 10px;
+	@include transition;
+	&.Mui-disabled {
+		border: 1px solid $color5;
+	}
+	&:hover {
+		box-shadow: 6px 9px 26px rgba(12, 188, 166, 0.3);
+	}
+	&.decline-btn {
+		color: $backgroundColor6;
+		border: 1px solid $backgroundColor6;
+		&:hover {
+			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
+		}
+	}
+}
+.MuiButton-root {
+	.MuiButton-label {
+		span {
+			display: flex;
+			align-items: center;
+		}
+	}
+}

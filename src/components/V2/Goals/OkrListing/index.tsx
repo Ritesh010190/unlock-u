@@ -161,11 +161,15 @@ export const OkrListing: React.FC<any> = (props) => {
 											<Box className='okr-keys card-toggle'>
 												<OKRButton className='btn3  btn3-gray btn-collapsed' icon={<LinkIcon />} text={'Key Result'} />
 
-												<Box className='actionMessage'>
-													<Tooltip title='action required' arrow>
+												<Box className='action-message-wrap'>
+													<Box className='action-message'>
 														<InfoIcon />
-													</Tooltip>
-													<Typography variant='body2'>Action Required</Typography>
+														<Typography variant='body2'>Action Required</Typography>
+													</Box>
+													<Box className='orphen-action-btn'>
+														<OKRButton className='btn6 accept-btn' text={'Accept'} />
+														<OKRButton className='btn6 decline-btn' text={'Decline'} />
+													</Box>
 												</Box>
 											</Box>
 										</ListItem>
@@ -238,11 +242,15 @@ export const OkrListing: React.FC<any> = (props) => {
 								<Box className='okr-keys card-toggle'>
 									<OKRButton className='btn3 btn3-gray btn-collapsed' icon={<LinkIcon />} text={'Key Result'} />
 
-									<Box className='actionMessage'>
-										<Tooltip title='action required' arrow>
+									<Box className='action-message-wrap'>
+										<Box className='action-message'>
 											<InfoIcon />
-										</Tooltip>
-										<Typography variant='body2'>Action Required</Typography>
+											<Typography variant='body2'>Action Required</Typography>
+										</Box>
+										<Box className='orphen-action-btn'>
+											<OKRButton className='btn6 accept-btn' text={'Accept'} />
+											<OKRButton className='btn6 decline-btn' text={'Decline'} />
+										</Box>
 									</Box>
 								</Box>
 							</ListItem>
@@ -279,6 +287,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								<OkrProgressBar />
 							</ListItem>
 						</List>
+
 						<Collapse className='okr-keys-listing'>test</Collapse>
 					</Box>
 				</Box>

@@ -161,6 +161,15 @@
 							opacity: 1;
 						}
 					}
+					.action-message-wrap {
+						.orphen-action-btn {
+							opacity: 1;
+						}
+						.action-message {
+							opacity: 0;
+							@include transition;
+						}
+					}
 				}
 			}
 			.okr-keys-listing {
@@ -220,6 +229,17 @@
 					}
 				}
 			}
+			&:hover {
+				.action-message-wrap {
+					.orphen-action-btn {
+						opacity: 1;
+					}
+					.action-message {
+						opacity: 0;
+						@include transition;
+					}
+				}
+			}
 		}
 		.card-toggle {
 			display: flex;
@@ -241,12 +261,15 @@
 				@include transition;
 				margin-left: 1em;
 			}
-			.actionMessage {
-				display: flex;
-				align-items: center;
-				margin-left: 0.3125em;
-				.MuiTypography-body2 {
+			.action-message-wrap {
+				position: relative;
+				.action-message {
+					display: flex;
+					align-items: center;
 					margin-left: 0.3125em;
+					.MuiTypography-body2 {
+						margin-left: 0.3125em;
+					}
 				}
 			}
 		}
@@ -289,7 +312,7 @@
 }
 .MuiButton-root {
 	&.add-key-btn {
-		border: 1px solid $backgroundColor9;
+		border: 1px solid rgba(161, 171, 185, 0.5);
 		border-radius: 6px;
 		padding: 0.625em 1.125em;
 		color: $color1;
@@ -350,5 +373,18 @@
 		.home-title {
 			margin-right: 0.9375em;
 		}
+	}
+}
+.orphen-action-btn {
+	display: flex;
+	align-items: center;
+	position: absolute;
+	top: -0.1875em;
+	left: 0.3125em;
+	background: $backgroundColor9;
+	opacity: 0;
+	@include transition;
+	.MuiButton-root {
+		margin-right: 0.5em;
 	}
 }
