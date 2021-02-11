@@ -6,9 +6,5 @@ import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
-	return (
-		<Box className='okr-field-actions'>
-
-		</Box>
-	);
+	return <Box className='okr-field-actions'></Box>;
 };
