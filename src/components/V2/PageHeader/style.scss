@@ -4,6 +4,9 @@
 	.content-header-right {
 		@include flex;
 		align-items: center;
+		position: fixed;
+		right: 1.5em;
+		z-index: 9;
 		button {
 			margin-left: 1em;
 		}
