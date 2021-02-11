@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Box, FormLabel, InputAdornment, TextField } from '@material-ui/core';
+import { useTranslation } from 'react-i18next';
 import DatePicker from '../../../Common/DatePicker';
-import { CurrencyIcon, NumbersIcon } from '../../../../config/svg/MyGoalSvg';
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Enums } from '../../../../config/enums';
 import { formatDate } from '../../../../config/utils';
@@ -15,7 +16,11 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		onHandleCancelClick,
 		onSaveContributorDetailClick,
 		selectedContributorDetails,
+		okrMasterData,
+		keyAttribute,
+		getCurrencyIcon,
 	} = props;
+	const { t } = useTranslation();
 	const contributorObject = {
 		employeeId: Boolean(selectedContributorDetails) ? selectedContributorDetails.employeeId : 0,
 		assignmentTypeId: 0,
@@ -53,6 +58,120 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const onHandleSaveClick = (event: any) => {
 		onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
 	};
+	const MetricDetail = () => {
+		const { metricMasters } = okrMasterData;
+		const selectedMetricId = keyAttribute?.metricId
+			? keyAttribute.metricId
+			: keyData?.metricId === 0
+			? 5
+			: keyData?.metricId;
+		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+		let selectedCurrencyDetail: any = {};
+		const selectedMetric =
+			metricMasters && metricMasters.length
+				? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+				: null;
+		if (selectedMetric && selectedMetric?.name === 'Currency') {
+			const { metricDataMaster } = selectedMetric;
+			const selectedCurrency =
+				metricDataMaster && metricDataMaster.length
+					? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+					: null;
+			selectedCurrencyDetail = selectedCurrency;
+		}
+
+		return (
+			<Box display='flex'>
+				<OKRButton
+					className={`measure-btn currency-btn active`}
+					icon={
+						selectedMetric && selectedMetric?.name === 'Percentage' ? (
+							<PercentageIcon />
+						) : selectedMetric && selectedMetric?.name === 'Numbers' ? (
+							<NumbersIcon />
+						) : selectedMetric && selectedMetric?.name === 'Currency' ? (
+							<CurrencyIcon />
+						) : selectedMetric && selectedMetric?.name === 'Boolean' ? (
+							<BooleanIcon />
+						) : selectedMetric && selectedMetric?.name === 'NoUnits' ? (
+							<NoUnitsIcon />
+						) : (
+							<></>
+						)
+					}
+					text={selectedMetric.name}
+					disabled={true}
+				/>
+				{selectedMetric.name === 'NoUnits' || selectedMetric.name === 'Boolean' ? (
+					<></>
+				) : (
+					<Box className='kr-metrics-fileds'>
+						<Box display='flex'>
+							<TextField
+								value={krContributorDetail.currentValue || ''}
+								className='current-value'
+								label={t('current')}
+								placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
+								fullWidth
+								onChange={(event: any) => {
+									const { value } = event?.target;
+									setKRContributorDetail({ ...krContributorDetail, currentValue: checkNumber(value) });
+								}}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{selectedMetric.name === 'Percentage' ? (
+												<PercentageIcon />
+											) : selectedMetric.name === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+							<Box className='matrics-field-seprator' component='span'>
+								{'/'}
+							</Box>
+							<TextField
+								value={krContributorDetail.targetValue || ''}
+								className='target-value'
+								label={'Target'}
+								placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
+								fullWidth
+								onChange={(event: any) => {
+									const { value } = event?.target;
+									setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
+								}}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{selectedMetric.name === 'Percentage' ? (
+												<PercentageIcon />
+											) : selectedMetric.name === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+						</Box>
+					</Box>
+				)}
+			</Box>
+		);
+	};
 
 	return (
 		<Box className='create-kr'>
@@ -63,8 +182,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						value={krContributorDetail.keyResult}
 						multiline
 						rows={2}
-						label={'Key Result'}
-						InputProps={{ 'aria-label': 'Key Result', disableUnderline: true }}
+						label={t('keyResultTab')}
+						InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
 						disabled={true}
 					/>
 				</Box>
@@ -78,8 +197,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						}}
 						name={''}
 						showLabel={false}
-						minDate={new Date(keyData.startDate || new Date())}
-						maxDate={new Date(keyData.dueDate || new Date())}
+						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
+						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
 						error={krAttrDateError?.error || ''}
 						helperText={krAttrDateError?.helperText || ''}
 						format='MMM d, yyyy'
@@ -104,8 +223,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						}}
 						name={''}
 						showLabel={true}
-						minDate={new Date(keyData.startDate || new Date())}
-						maxDate={new Date(keyData.dueDate || new Date())}
+						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
+						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
 						error={''}
 						helperText={''}
 						format='MMM d, yyyy'
@@ -120,66 +239,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					/>
 				</Box>
 				<Box className='obj-assign-to'>
-					<FormLabel component='legend'>How will you manage progress?</FormLabel>
-					<Box display='flex'>
-						<OKRButton
-							className={`measure-btn currency-btn active`}
-							icon={<CurrencyIcon />}
-							text={'Currency'}
-							disabled={true}
-						/>
-						<Box className='kr-metrics-fileds'>
-							<Box display='flex'>
-								<TextField
-									value={krContributorDetail.currentValue || ''}
-									className='current-value'
-									label={'Current'}
-									placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
-									fullWidth
-									onChange={(event: any) => {
-										const { value } = event?.target;
-										setKRContributorDetail({ ...krContributorDetail, currentValue: checkNumber(value) });
-									}}
-									InputLabelProps={{
-										shrink: true,
-									}}
-									inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-									InputProps={{
-										startAdornment: (
-											<InputAdornment position='start'>
-												<NumbersIcon />
-											</InputAdornment>
-										),
-									}}
-								/>
-								<Box className='matrics-field-seprator' component='span'>
-									{'/'}
-								</Box>
-								<TextField
-									value={krContributorDetail.targetValue || ''}
-									className='target-value'
-									label={'Target'}
-									placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
-									fullWidth
-									onChange={(event: any) => {
-										const { value } = event?.target;
-										setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
-									}}
-									InputLabelProps={{
-										shrink: true,
-									}}
-									inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-									InputProps={{
-										startAdornment: (
-											<InputAdornment position='start'>
-												<NumbersIcon />
-											</InputAdornment>
-										),
-									}}
-								/>
-							</Box>
-						</Box>
-					</Box>
+					<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
+					<MetricDetail />
 				</Box>
 				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField
@@ -191,14 +252,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						}}
 						multiline
 						rows={2}
-						label={'Add a Message'}
-						InputProps={{ 'aria-label': 'Add a Message', disableUnderline: true }}
+						label={t('addMessage')}
+						InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
 					/>
 				</Box>
 			</form>
 			<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-				<OKRButton className='button-blue-text' text={'Cancel'} handleClick={onHandleCancelClick} />
-				<OKRButton disabled={false} className='button-blue-filled' text={'Add'} handleClick={onHandleSaveClick} />
+				<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
+				<OKRButton disabled={false} className='button-blue-filled' text={t('addBtn')} handleClick={onHandleSaveClick} />
 			</Box>
 		</Box>
 	);
