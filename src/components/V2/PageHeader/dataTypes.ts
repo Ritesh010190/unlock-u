@@ -10,4 +10,5 @@ export interface PageHeaderProps {
 	anchorEl?: null | ReferenceObject | (() => ReferenceObject);
 	closePopup: () => void;
 	showAddGoalForm: (hideShowFlag: Boolean) => void;
+	scrollTo: () => void;
 }
