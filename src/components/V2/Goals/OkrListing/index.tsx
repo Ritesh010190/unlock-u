@@ -1,8 +1,8 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Button, Collapse, List, ListItem, Slider, Tooltip, Typography } from '@material-ui/core';
-import { AddIconSvg, DragIndicator } from '../../../../config/svg/CommonSvg';
+import { Box, Button, Collapse, FormControl, Input, Link, List, ListItem, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
+import { AddIconSvg, DragIndicator, EditIcon, ShareIcon, InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
-import { LinkIcon } from '../../../../config/svg/CommonSvg';
+import { SettingsIcon } from '../../../../config/svg/DrawerSvg';
 import { OkrListingHead } from './OkrListHead';
 import { OkrProgressBar } from './OkrProgressBar';
 import DatePicker from '../../../Common/DatePicker';
@@ -36,22 +36,40 @@ export const OkrListing: React.FC<any> = (props) => {
             <OkrListingHead />
             <Box className='my-obj-listing'>
                 <Box className='my-obj-listing-content'>
-                    <Box className='my-obj-listing-inner' onClick={showCard}>
+                    <Box className='my-obj-listing-inner' >
                         <List component='ul'>
                             <ListItem className='okr-col1 okr-drag-wrap'>
                                 <Box className='okr-objective'>
                                     <DragIndicator />
                                     <Box >
-                                        <Tooltip title='test data' arrow>
-                                            <Typography variant='h4'>test data</Typography>
-                                        </Tooltip>
+                                        <Typography variant='h4'>test data</Typography>
+
+                                        <form><Input defaultValue="Hello world" multiline /></form>
+
+
+
                                     </Box>
                                 </Box>
-                                <Box className='okr-keys rightarrow'>
-                                    <Button variant='contained' className='btn3 btn-collapsed'>
+                                <Box className='okr-keys cardToggle'>
+                                    <Button variant='contained' className='btn3 btn-collapsed' onClick={showCard}>
                                         <RightArrowIcon />
 											O3 Keys Results(s)
-										</Button>
+									</Button>
+                                    <Box className="actionMessage">
+                                        <Tooltip title='action required' arrow>
+                                            <InfoIcon />
+                                        </Tooltip>
+                                        <Typography variant='body2'>Action Required</Typography>
+                                    </Box>
+                                    <Box className="toggleIcon">
+                                        <Button className="btnIcon">
+                                            <EditIcon />
+                                        </Button>
+                                        <Button className="btnIcon">
+                                            <SettingsIcon />
+                                        </Button>
+                                    </Box>
+
                                 </Box>
                             </ListItem>
                             <ListItem className='okr-col2'>
@@ -105,11 +123,17 @@ export const OkrListing: React.FC<any> = (props) => {
                                         </Tooltip>
                                     </Box>
                                 </Box>
-                                <Box className='okr-keys rightarrow'>
+                                <Box className='okr-keys cardToggle'>
                                     <Button variant='contained' className='btn3 btn3-gray btn-collapsed'>
                                         <LinkIcon />
 											Keys Result
-										</Button>
+									 </Button>
+                                    <Box className="actionMessage">
+                                        <Tooltip title='action required' arrow>
+                                            <InfoIcon />
+                                        </Tooltip>
+                                        <Typography variant='body2'>Action Required</Typography>
+                                    </Box>
                                 </Box>
                             </ListItem>
                             <ListItem className='okr-col2'>

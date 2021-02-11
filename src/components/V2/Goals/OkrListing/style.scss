@@ -129,7 +129,7 @@
 				}
 			}
 			&.okr-drag-wrap {
-				.rightarrow {
+				.cardToggle {
 					padding-left: 1.5625em;
 					padding-top: 0.375em;
 				}
@@ -157,6 +157,11 @@
 				box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.05);
 				-webkit-transform: translateY(-4px);
 				transform: translateY(-4px);
+				.cardToggle {
+					.toggleIcon {
+						opacity: 1;
+					}
+				}
 			}
 		}
 		&.orphen-kr {
@@ -175,12 +180,58 @@
 					}
 				}
 			}
-			.rightarrow {
-				svg {
-					path {
-						fill: $color9;
-						stroke: $color9;
+			.cardToggle {
+				.btn3 {
+					svg {
+						path {
+							fill: $color9;
+							stroke: $color9;
+						}
 					}
+				}
+			}
+		}
+		.cardToggle {
+			display: flex;
+			align-items: center;
+			.btnIcon {
+				min-width: auto;
+				padding: 0px;
+				max-width: 15px;
+				margin-left: 0.9375em;
+				svg {
+					width: auto;
+					height: auto;
+					margin: 0;
+					path {
+						fill: $color1;
+						stroke: $color1;
+					}
+				}
+			}
+
+			.btn3 {
+				svg {
+					@include transition-rotate;
+					margin-right: 0.25em;
+					width: 10px;
+					height: 10px;
+					path {
+						fill: $backgroundColor1;
+						stroke: $backgroundColor1;
+					}
+				}
+			}
+			.toggleIcon {
+				opacity: 0;
+				@include transition;
+			}
+			.actionMessage {
+				display: flex;
+				align-items: center;
+				margin-left: 0.3125em;
+				.MuiTypography-body2 {
+					margin-left: 0.3125em;
 				}
 			}
 		}
