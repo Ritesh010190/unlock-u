@@ -17,7 +17,7 @@
 			display: block;
 			padding: 0;
 			&.okr-col1 {
-				width: 53%;
+				width: 52.5%;
 				padding-left: 0.75em;
 			}
 			&.okr-col2 {
@@ -125,11 +125,12 @@
 				svg {
 					position: absolute;
 					top: 0.75em;
-					left: -0.8125em;
+					left: -0.7em;
+					width: 1em;
 				}
 			}
 			&.okr-drag-wrap {
-				.cardToggle {
+				.card-toggle {
 					padding-left: 1.5625em;
 					padding-top: 0.375em;
 				}
@@ -148,21 +149,50 @@
 			position: relative;
 			@include transition;
 			background-color: $backgroundColor1;
-			// transition: transform 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
-			// transition: transform 0.2s, filter 0.2s, box-shadow 0.4s;
-			// transition: transform 0.2s, filter 0.2s, box-shadow 0.4s, -webkit-filter 0.2s;
 			border-radius: 6px;
 			&:hover,
 			&.active-okr-list {
 				box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
-				.cardToggle {
-					.toggleIcon {
-						opacity: 1;
+			}
+			.okr-head {
+				&:hover {
+					.card-toggle {
+						.okr-field-actions {
+							opacity: 1;
+						}
+					}
+				}
+			}
+			.okr-keys-listing {
+				.MuiCollapse-wrapperInner {
+					padding-left: 2.3em;
+					padding-top: 4px;
+					.my-obj-listing-inner {
+						padding: 0px;
+						ul {
+							li {
+								&.okr-col1 {
+									width: 49.5%;
+								}
+							}
+						}
+						&:hover {
+							.card-toggle {
+								.okr-field-actions {
+									opacity: 1;
+								}
+							}
+						}
+						.okr-objective {
+							svg {
+								left: -0.5625em;
+							}
+						}
 					}
 				}
 			}
 		}
-		&.orphen-kr {
+		&.kr-listing-content {
 			.my-obj-listing-inner {
 				ul {
 					background-color: #f1f3f4;
@@ -178,7 +208,9 @@
 					}
 				}
 			}
-			.cardToggle {
+		}
+		&.orphen-kr {
+			.card-toggle {
 				.btn3 {
 					svg {
 						path {
@@ -189,25 +221,9 @@
 				}
 			}
 		}
-		.cardToggle {
+		.card-toggle {
 			display: flex;
 			align-items: center;
-			.btnIcon {
-				min-width: auto;
-				padding: 0px;
-				max-width: 15px;
-				margin-left: 0.9375em;
-				svg {
-					width: auto;
-					height: auto;
-					margin: 0;
-					path {
-						fill: $color1;
-						stroke: $color1;
-					}
-				}
-			}
-
 			.btn3 {
 				svg {
 					@include transition-rotate;
@@ -220,9 +236,10 @@
 					}
 				}
 			}
-			.toggleIcon {
+			.okr-field-actions {
 				opacity: 0;
 				@include transition;
+				margin-left: 1em;
 			}
 			.actionMessage {
 				display: flex;
@@ -265,5 +282,64 @@
 	}
 	.MuiInputLabel-root {
 		display: none;
+	}
+}
+.key-result-action {
+	padding-bottom: 0.3125em;
+}
+.MuiButton-root {
+	&.add-key-btn {
+		border: 1px solid #a1abb9;
+		border-radius: 6px;
+		padding: 0.625em 1.125em;
+		color: $color1;
+		.MuiButton-label {
+			span {
+				width: 30px;
+				height: 30px;
+				background: $color1;
+				border-radius: 100%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				margin-right: 0.9375em;
+				svg {
+					width: 12px;
+					path {
+						stroke: #ffffff;
+					}
+				}
+			}
+		}
+	}
+}
+.add-kr-textfield {
+	margin-bottom: 0.5em;
+	min-height: 6.25em;
+	padding: 2.3em 1.5625em 2.2em;
+	background: $backgroundColor9;
+	border-radius: 6px;
+	@include transition;
+	animation-name: slide-down;
+	animation-duration: 1s;
+
+	&:hover {
+		background-color: $backgroundColor9;
+	}
+	.kr-field {
+		.add-kr {
+			width: 68%;
+			.MuiInputBase-root {
+				padding: 0px;
+				border: 0px;
+			}
+			textarea {
+				font-weight: $fontWeightMed;
+				border: 0px;
+			}
+		}
+		.delete-btn {
+			min-width: auto;
+		}
 	}
 }

@@ -14,7 +14,7 @@ export const OKRButton: React.FC<OKRButtonProps> = (props) => {
 
 	return (
 		<Button className={className || ''} onClick={handleClick} disabled={disabled || false}>
-			{icon} {text || ''}
+			<span>{icon}</span> {text || ''}
 		</Button>
 	);
 };
