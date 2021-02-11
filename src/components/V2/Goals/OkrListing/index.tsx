@@ -11,9 +11,20 @@ import './style.scss';
 import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { OKRButton } from '../../../Common/OKRButton';
+import { GoalOkrFilter } from '../OkrFilter';
+import { CreateObjective } from '../CreateObjective';
 
 export const OkrListing: React.FC<any> = (props) => {
-	const { durationCycleDetail } = props;
+	const {
+		durationCycleDetail,
+		showAddGoal,
+		showAddGoalForm,
+		currentCycleEndDate,
+		currentCycleId,
+		year,
+		t,
+		fetchDashboardList,
+	} = props;
 	const [openCard, setOpenCard] = useState<boolean>(false);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const showCard = (_event: any) => {
@@ -38,6 +49,31 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	return (
 		<Fragment>
+			<Box className='my-obj-title'>
+				<Typography variant='h3' className='home-title'>
+					{t('myGoals')}
+				</Typography>
+				<Box className='goal-okr-filter'>
+					<GoalOkrFilter {...props} />
+				</Box>
+			</Box>
+			{showAddGoal && props.listOkrSuccess !== 'pending' && (
+				<Fragment>
+					{props.okrMasterData && (
+						<CreateObjective
+							{...props}
+							showAddGoalForm={showAddGoalForm}
+							showAddGoal={showAddGoal}
+							durationCycleDetail={durationCycleDetail}
+							currentCycleEndDate={currentCycleEndDate}
+							currentCycleId={currentCycleId}
+							year={year}
+							t={t}
+							fetchDashboardList={fetchDashboardList}
+						/>
+					)}
+				</Fragment>
+			)}
 			<OkrListingHead />
 			<Box className='my-obj-listing'>
 				<Box className='my-obj-listing-content'>

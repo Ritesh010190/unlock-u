@@ -91,13 +91,6 @@ export const PageHeader: React.FC<any> = (props) => {
 		setModalProps({ open: false, message: '' });
 	};
 
-	const scrollTo = (e: any) => {
-		e.scrollIntoView({
-			behavior: 'smooth',
-			block: 'start',
-		});
-	};
-
 	return (
 		<Box className='content-header' display='flex' alignItems='center' justifyContent='space-between'>
 			{listOkrSuccess === 'success' && (

@@ -1,12 +1,11 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { Box } from '@material-ui/core';
 import { Dashboard } from '../Dashboard';
 import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
 import { getLocalStorageItem } from '../../../services/StorageService';
-import { CreateObjective } from './CreateObjective';
 import { getEndDateForEveryMonthForQuarter, getUserDetails } from '../../../config/utils';
 
 export const Goals: React.FC<any> = (props) => {
@@ -54,47 +53,33 @@ export const Goals: React.FC<any> = (props) => {
 		if (element) {
 			element.scrollIntoView({
 				behavior: 'smooth',
-				block: 'start',
+				block: 'end',
 			});
 		}
 	};
 	return (
-		<Fragment>
-			<Box className='wrapper-container'>
-				<PageHeader
-					{...props}
-					showAddGoalForm={showAddGoalForm}
-					t={t}
-					scrollTo={scrollTo}
-					year={year}
-					currentCycleId={currentCycleId}
-				/>
-			</Box>
+		<Box className='wrapper-container'>
+			<PageHeader
+				{...props}
+				showAddGoalForm={showAddGoalForm}
+				t={t}
+				scrollTo={scrollTo}
+				year={year}
+				currentCycleId={currentCycleId}
+			/>
 			<Dashboard {...props} />
 
 			<Box className='my-goals-area' id='myObjective'>
-				{showAddGoal && props.listOkrSuccess !== 'pending' && (
-					<Fragment>
-						<Box className='my-goals-title'>
-							<Typography variant='h3'>{t('myGoals')}</Typography>
-						</Box>
-						{props.okrMasterData && (
-							<CreateObjective
-								{...props}
-								showAddGoalForm={showAddGoalForm}
-								showAddGoal={showAddGoal}
-								durationCycleDetail={durationCycleDetail}
-								currentCycleEndDate={currentCycleEndDate}
-								currentCycleId={currentCycleId}
-								year={year}
-								t={t}
-								fetchDashboardList={fetchDashboardList}
-							/>
-						)}
-					</Fragment>
-				)}
-				<OkrListing />
+				<OkrListing
+					{...props}
+					showAddGoal={showAddGoal}
+					showAddGoalForm={showAddGoalForm}
+					currentCycleId={currentCycleId}
+					currentCycleEndDate={currentCycleEndDate}
+					fetchDashboardList={fetchDashboardList}
+					t={t}
+				/>
 			</Box>
-		</Fragment>
+		</Box>
 	);
 };
