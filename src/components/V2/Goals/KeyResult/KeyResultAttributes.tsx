@@ -103,6 +103,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							if (item.isDefault && keyData.metricId === Enums.ZERO) {
 								item.activeButton = Enums.ACTIVE;
 								item.isDisabled = true;
+								updateKeyAttrDetail('metricId', item.metricId);
 							}
 							return item;
 					  })
@@ -437,6 +438,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							)}
 						</Box>
 						<Box>
+							<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
 							<UserAvatarGroup
 								contributorDetails={contributorDetails}
 								handleAddUserClick={onHandleAddUserClick}
@@ -461,12 +463,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<AddContributorDetail
 									{...props}
 									keyData={keyData}
+									keyAttribute={keyAttribute}
 									durationCycleDetail={durationCycleDetail}
 									objectiveStartDate={objectiveStartDate}
 									objectiveEndDate={objectiveEndDate}
 									selectedContributorDetails={selectedContributorDetails}
 									onHandleCancelClick={onHandleCancelClick}
 									onSaveContributorDetailClick={onSaveContributorDetailClick}
+									getCurrencyIcon={getCurrencyIcon}
 								/>
 							) : (
 								<></>

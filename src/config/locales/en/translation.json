@@ -574,5 +574,9 @@
 	"startDateDueDateError": "Start date should not greater than Due date",
 	"startDateEndDateError": "Start date should not greater than End date",
 	"saveAsDraft": "Save as Draft",
-	"discard": "Discard"
+	"discard": "Discard",
+	"current": "Current",
+	"manageProgress": "How will you manage progress?",
+	"addMessage": "Add a Message",
+	"addBtn": "Add"
 }
