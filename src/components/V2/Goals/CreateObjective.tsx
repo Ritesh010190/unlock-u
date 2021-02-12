@@ -14,6 +14,7 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import moment from 'moment';
+import { updateGoalDetails } from '../../../action/myGoal';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -36,17 +37,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
 	const { employeeId }: any = getUserDetails();
-	const contributorObject = {
-		employeeId: 0,
-		assignmentTypeId: 0,
-		keyResult: '',
-		score: 0,
-		startDate: null,
-		dueDate: null,
-		currentValue: 0,
-		targetValue: 0,
-		message: '',
-	};
 	const keyDetailObject = {
 		id: createUUID(),
 		goalKeyId: 0,
@@ -221,6 +211,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						? keyAttribute.showCurrentTarget
 						: element.showCurrentTarget;
 					element.metricName = keyAttribute.metricName ? keyAttribute.metricName : element.metricName;
+					element.contributors = keyAttribute.contributors ? keyAttribute.contributors : element.contributors;
 				}
 				return element;
 			});
@@ -361,6 +352,19 @@ export const CreateObjective: React.FC<any> = (props) => {
 			data.goalStatusId = goalStatusId;
 		}
 	};
+	const updatedContributorsDetail = (contributors: any, standAlone: any) => {
+		const updatedData =
+			contributors && contributors.length
+				? contributors.map((contributor: any) => {
+						if (contributor.assignmentTypeId === 0) {
+							contributor.assignmentTypeId =
+								standAlone && standAlone?.assignmentTypeId ? standAlone.assignmentTypeId : 0;
+						}
+						return contributor;
+				  })
+				: [];
+		return updatedData;
+	};
 
 	/**
 	 * it is to handle save objective
@@ -376,15 +380,16 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
 		/**---Max Id ------------ */
 		setFormSubmit(true);
-		const { metricMasters } = okrMasterData || [];
+		const { metricMasters, assignmentTypes } = okrMasterData || [];
 		const noUnit = metricMasters?.find((item: any) => item.isDefault);
+		const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
 		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
 			if (item.metricId === 0) {
 				item.metricId = noUnit?.metricId;
 			}
+			item.contributors = updatedContributorsDetail(item.contributors, standAlone);
 			return item;
 		});
-
 		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
 
 		const data = { ...objectiveDetail, myGoalsDetails: filterData };

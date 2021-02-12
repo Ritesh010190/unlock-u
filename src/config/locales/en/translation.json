@@ -578,5 +578,12 @@
 	"current": "Current",
 	"manageProgress": "How will you manage progress?",
 	"addMessage": "Add a Message",
-	"addBtn": "Add"
+	"addBtn": "Add",
+	"showAllContributor": "Show All Contributor(s)",
+	"hideAllContributor": "Hide All Contributor(s)",
+	"currentTarget": "Current/Target",
+	"acceptance": "Acceptance",
+	"KRAssignmentType": "How would you like to assign this Key Result?",
+	"standalone": "Standalone",
+	"withParentObjective": "With Parent Objective"
 }
