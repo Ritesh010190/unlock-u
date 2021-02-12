@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Box, FormLabel, InputAdornment, TextField } from '@material-ui/core';
-import { useTranslation } from 'react-i18next';
+import React, { useState, useEffect } from 'react';
+import { Box, FormLabel, InputAdornment, TextField, ButtonGroup } from '@material-ui/core';
+import moment from 'moment';
 import DatePicker from '../../../Common/DatePicker';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -12,34 +12,108 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
 		keyData,
 		durationCycleDetail,
-		objectiveStartDate,
-		objectiveEndDate,
 		onHandleCancelClick,
 		onSaveContributorDetailClick,
 		selectedContributorDetails,
 		okrMasterData,
 		keyAttribute,
 		getCurrencyIcon,
+		objectiveDetail,
+		t,
 	} = props;
-	const { t } = useTranslation();
 	const contributorObject = {
 		employeeId: Boolean(selectedContributorDetails) ? selectedContributorDetails.employeeId : 0,
+		designation: Boolean(selectedContributorDetails) ? selectedContributorDetails.designation : '',
+		firstName: Boolean(selectedContributorDetails) ? selectedContributorDetails.firstName : '',
+		lastName: Boolean(selectedContributorDetails) ? selectedContributorDetails.lastName : '',
+		fullName: Boolean(selectedContributorDetails) ? selectedContributorDetails.fullName : '',
+		imagePath: Boolean(selectedContributorDetails) ? selectedContributorDetails.imagePath : '',
+		krStatusId: 1,
+		krStatusName: 'Pending',
 		assignmentTypeId: 0,
 		keyResult: keyData?.keyDescription,
 		score: 0,
-		startDate: null,
-		dueDate: null,
+		startDate: keyData.startDate,
+		dueDate: keyData.dueDate,
 		currentValue: 0,
 		targetValue: 0,
 		message: '',
+		metricName: '',
+		currencyName: '',
 	};
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(contributorObject);
+	const [isWithParentObjective, setIsWithParentObjective] = useState<Boolean>(false);
+	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(contributorObject);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
 	});
+
+	useEffect(() => {
+		const { startDate, dueDate, metricId } = keyAttribute;
+		if (startDate) {
+			const datesDifferenceInStartDates = moment(new Date(krContributorDetail.startDate || new Date())).isAfter(
+				new Date(formatDate(startDate) || new Date()),
+				'days'
+			);
+			setKRContributorDetail({
+				...krContributorDetail,
+				startDate: datesDifferenceInStartDates ? formatDate(krContributorDetail.startDate) : startDate,
+			});
+		}
+		if (dueDate) {
+			const datesDifferenceInDays = moment(new Date(krContributorDetail.dueDate || new Date())).isAfter(
+				new Date(formatDate(dueDate) || new Date()),
+				'days'
+			);
+			setKRContributorDetail({
+				...krContributorDetail,
+				dueDate: datesDifferenceInDays ? formatDate(krContributorDetail.dueDate) : dueDate,
+			});
+		}
+		if (metricId) {
+			const { metricMasters } = okrMasterData;
+			const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+			const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+			let selectedCurrencyDetail: any = {};
+			const selectedMetric =
+				metricMasters && metricMasters.length
+					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+					: null;
+			if (selectedMetric && selectedMetric?.name === 'Currency') {
+				const { metricDataMaster } = selectedMetric;
+				const selectedCurrency =
+					metricDataMaster && metricDataMaster.length
+						? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+						: null;
+				selectedCurrencyDetail = selectedCurrency;
+			}
+			setKRContributorDetail({
+				...krContributorDetail,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [keyAttribute]);
+	useEffect(() => {
+		if (okrMasterData) {
+			const { assignmentTypes } = okrMasterData;
+			const updatedData =
+				assignmentTypes && assignmentTypes.length
+					? assignmentTypes.map((item: any) => {
+							item.activeButton = '';
+							if (item.isDefault) {
+								item.activeButton = Enums.ACTIVE;
+							}
+							return item;
+					  })
+					: [];
+			setKRAssignmentTypes([...updatedData]);
+		}
+	}, [okrMasterData]);
 
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -173,10 +247,55 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			</Box>
 		);
 	};
+	const onHandleAssignmentTypeClick = (event: any, item: any) => {
+		if (item.name === 'StandAlone') {
+			setIsWithParentObjective(false);
+		} else if (item.name === 'WithParentObjective') {
+			setIsWithParentObjective(true);
+		} else {
+			setIsWithParentObjective(false);
+		}
+		setKRContributorDetail({
+			...krContributorDetail,
+			assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+		});
+	};
 
 	return (
 		<Box className='kr-assign-contributor-attr'>
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
+				<Box className='obj-assign-to'>
+					<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
+					{krAssignmentTypes && krAssignmentTypes.length ? (
+						<ButtonGroup disableElevation variant='contained' color='primary'>
+							{krAssignmentTypes.map((item: any) => (
+								<OKRButton
+									key={`assignmentType-${item.assignmentTypeId}`}
+									className={item.activeButton}
+									text={item.description}
+									handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+								/>
+							))}
+						</ButtonGroup>
+					) : (
+						<></>
+					)}
+				</Box>
+				{isWithParentObjective ? (
+					<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+						<TextField
+							className='add-kr'
+							value={objectiveDetail?.objectiveName}
+							multiline
+							rows={2}
+							label={t('objective')}
+							InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
+							disabled={true}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
 				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField
 						className='add-kr kr-add'
@@ -191,7 +310,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				<Box className='date-settings'>
 					<DatePicker
 						id={'kr-contributor-start-date'}
-						value={krContributorDetail.startDate || objectiveStartDate}
+						value={krContributorDetail.startDate || keyData.startDate}
 						handleDateChange={(date: any) => {
 							setOpenCalender(false);
 							setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(date)) });
@@ -217,7 +336,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					/>
 					<DatePicker
 						id={'kr-contributor-due-date'}
-						value={krContributorDetail.dueDate || objectiveEndDate}
+						value={krContributorDetail.dueDate || keyData.dueDate}
 						handleDateChange={(date: any) => {
 							setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(date)) });
 							setOpenCalender(false);

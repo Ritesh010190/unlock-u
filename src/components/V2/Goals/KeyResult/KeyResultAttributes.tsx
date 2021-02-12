@@ -32,6 +32,7 @@ import { OKRPopover } from '../../../Common/OKRPopover';
 import { SearchUsers } from '../../../Common/SearchUsers';
 import { AddContributorDetail } from './AddContributorDetail';
 import { KrContributorList } from './KrContributorList';
+import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -60,8 +61,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(null);
 	const [contributorDetails, setContributorDetails] = useState<any>([]);
-	const [hideDefaultButton, setHideDefaultButton] = useState<Boolean>(false);
+	const [hideDefaultButton, setHideDefaultButton] = useState<boolean>(false);
 	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
+	const [isListEnabled, setIsListEnabled] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (Boolean(okrMasterData)) {
@@ -213,7 +215,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				break;
 		}
 	};
-
 	const setActiveMetric = (item: any) => {
 		let metricId = keyData.metricId;
 		if (keyAttribute.metricId) {
@@ -226,7 +227,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 		return item.activeButton;
 	};
-
 	const CurrencyList: React.FC<any> = ({ open }) => {
 		const { metricMasters } = okrMasterData;
 		const currencyMetric =
@@ -265,8 +265,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
 		if (Boolean(selectedContributorDetails)) {
-			console.log(keyData, contributorDetail, selectedContributorDetails);
-			const updateContributors = [...contributorDetails, selectedContributorDetails];
+			const updateContributors = [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
 			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
@@ -279,11 +278,15 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsButtonDisable(false);
 		setSelectedContributorDetails([]);
 	};
-
 	const updateKeyAttrDetail = (key: any, data: any) => {
 		setOpenCalender(false);
 		//	setIsUpdated(true);
 		setKeyAttribute({ ...keyAttribute, [key]: data });
+	};
+	const onHandleShowAllContributors = (_event: any) => {
+		setIsButtonDisable((prev) => !prev);
+		setHideDefaultButton(false);
+		setIsListEnabled((prev) => !prev);
 	};
 
 	return (
@@ -441,7 +444,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							)}
 						</Box>
 						<Box style={{ textAlign: 'right' }}>
-							<OKRButton text={`< Show All Contributor(s)`} handleClick={() => {}} />
+							<OKRButton
+								className={isListEnabled ? 'expand' : 'collapse'}
+								disabled={hideDefaultButton}
+								icon={<RightArrowIcon />}
+								text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+								handleClick={onHandleShowAllContributors}
+							/>
 						</Box>
 						<Box>
 							<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
@@ -468,6 +477,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							{hideDefaultButton ? (
 								<AddContributorDetail
 									{...props}
+									t={props.t}
 									keyData={keyData}
 									keyAttribute={keyAttribute}
 									durationCycleDetail={durationCycleDetail}
@@ -481,7 +491,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							) : (
 								<></>
 							)}
-							<KrContributorList t={props.t} />
+							{isListEnabled && (
+								<KrContributorList
+									{...props}
+									contributorDetails={contributorDetails}
+									keyAttribute={keyAttribute}
+									objectiveEndDate={objectiveEndDate}
+									getCurrencyIcon={getCurrencyIcon}
+									t={props.t}
+								/>
+							)}
 						</Box>
 					</form>
 				</Box>

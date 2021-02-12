@@ -3,6 +3,7 @@ import { Avatar, Box } from '@material-ui/core';
 import { AddIconSvg } from '../../config/svg/CommonSvg';
 import { getUserName } from '../../config/utils';
 import { OKRButton } from './OKRButton';
+import { AvatarGroup } from '@material-ui/lab';
 interface ContributorDetailsProps {
 	employeeId: String | Number;
 	firstName?: String;
@@ -17,6 +18,7 @@ interface UserAvatarGroupProps {
 	avatarClassName?: string;
 	isButtonVisible?: Boolean;
 	isButtonDisable?: boolean;
+	max?: number;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
@@ -27,29 +29,32 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		avatarClassName,
 		isButtonVisible,
 		isButtonDisable,
+		max,
 	} = props;
 
 	return (
 		<Box display='flex'>
 			{contributorDetails && contributorDetails.length ? (
-				contributorDetails.map(
-					(item: ContributorDetailsProps) =>
-						item &&
-						item.employeeId && (
-							<Avatar
-								className={avatarClassName}
-								key={`user-icon-${item.employeeId}`}
-								alt={`${item.firstName} ${item.lastName}`}
-								src={item.imagePath || ''}
-							>
-								{getUserName({
-									firstName: item.firstName || '',
-									lastName: item.lastName || '',
-									fullName: item.fullName || '',
-								})}
-							</Avatar>
-						)
-				)
+				<AvatarGroup max={max || 10}>
+					{contributorDetails.map(
+						(item: ContributorDetailsProps) =>
+							item &&
+							item.employeeId && (
+								<Avatar
+									className={avatarClassName}
+									key={`user-icon-${item.employeeId}`}
+									alt={`${item.firstName} ${item.lastName}`}
+									src={item.imagePath || ''}
+								>
+									{getUserName({
+										firstName: item.firstName || '',
+										lastName: item.lastName || '',
+										fullName: item.fullName || '',
+									})}
+								</Avatar>
+							)
+					)}
+				</AvatarGroup>
 			) : (
 				<></>
 			)}
