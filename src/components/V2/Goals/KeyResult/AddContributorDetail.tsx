@@ -120,7 +120,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		if (Boolean(keyData) && keyData.currencyId === 2) {
 			// this is for decimal
 			if (value === '' || regexpWithDecimal.test(value)) {
-				return parseFloat(value);
+				return parseFloat(!Boolean(value) ? 0 : value);
 			}
 		} else {
 			// this is for number only
@@ -188,6 +188,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 								fullWidth
 								onChange={(event: any) => {
+									event.preventDefault();
+									event.stopPropagation();
 									const { value } = event?.target;
 									setKRContributorDetail({ ...krContributorDetail, currentValue: checkNumber(value) });
 								}}
@@ -219,6 +221,8 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 								placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
 								fullWidth
 								onChange={(event: any) => {
+									event.preventDefault();
+									event.stopPropagation();
 									const { value } = event?.target;
 									setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
 								}}
