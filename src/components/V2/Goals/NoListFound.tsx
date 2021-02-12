@@ -1,66 +1,70 @@
 import React, { Fragment } from 'react';
-import { List, ListItem, Typography } from '@material-ui/core';
-import { Skeleton } from '@material-ui/lab';
+import { Avatar, Box, Button, List, ListItem, Typography } from '@material-ui/core';
+import { AvatarGroup, Skeleton } from '@material-ui/lab';
 
-export const Goals: React.FC<any> = (props) => {
+export const NoListFound: React.FC<any> = (props) => {
 	return (
-		<div className='okr-listing-content okr-no-listing'>
-			<List component='ul'>
-				<ListItem className='okr-col1'>
-					<div className='okr-objective'>
-						<Skeleton width='100%'>
-							<Typography>.</Typography>
-						</Skeleton>
-					</div>
-					<div className='okr-keys'>
-						<Skeleton width='25%'>
-							<Button className='btn3'></Button>
-						</Skeleton>
-					</div>
-				</ListItem>
-				<ListItem className='okr-col2'>
-					<div className='contributors'>
-						<div className='contributors-avatar-group'>
-							<Skeleton variant='circle'>
-								<Avatar className='contributor-owner' />
+		<Box className='my-obj-listing-content no-okr-listing'>
+			<Box className='my-obj-listing-inner'>
+				<Box className='okr-head'>
+					<List component='ul'>
+						<ListItem className='okr-col1 okr-drag-wrap'>
+							<Box className='okr-objective'>
+								<Skeleton width='100%'>
+									<Typography>.</Typography>
+								</Skeleton>
+							</Box>
+							<Box className='okr-keys okr-keys card-toggle'>
+								<Skeleton width='25%'>
+									<Button className='btn3'></Button>
+								</Skeleton>
+							</Box>
+						</ListItem>
+						<ListItem className='okr-col2'>
+							<Box className='contributors'>
+								<Box className='contributors-avatar-group'>
+									<Skeleton variant='circle'>
+										<Avatar className='contributor-owner' />
+									</Skeleton>
+									<AvatarGroup max={3} className='contributor-list'>
+										<Skeleton variant='circle'>
+											<Avatar />
+										</Skeleton>
+										<Skeleton variant='circle'>
+											<Avatar />
+										</Skeleton>
+										<Skeleton variant='circle'>
+											<Avatar />
+										</Skeleton>
+									</AvatarGroup>
+								</Box>
+								<Skeleton variant='circle' width={30} height={30}>
+									<Button className='add-btn2'></Button>
+								</Skeleton>
+							</Box>
+						</ListItem>
+						<ListItem className='okr-col3'>
+							<Skeleton width='40%'>
+								<Typography>.</Typography>
 							</Skeleton>
-							<AvatarGroup max={3} className='contributor-list'>
-								<Skeleton variant='circle'>
-									<Avatar />
+							<Skeleton width='60%'>
+								<Typography>.</Typography>
+							</Skeleton>
+						</ListItem>
+						<ListItem className='okr-col4'>
+							<Box display='flex' flexDirection='column'>
+								<Skeleton width='10%'>
+									<Typography>.</Typography>
 								</Skeleton>
-								<Skeleton variant='circle'>
-									<Avatar />
+								<Skeleton width='100%' />
+								<Skeleton width='60%'>
+									<Typography>.</Typography>
 								</Skeleton>
-								<Skeleton variant='circle'>
-									<Avatar />
-								</Skeleton>
-							</AvatarGroup>
-						</div>
-						<Skeleton variant='circle' width={30} height={30}>
-							<Button className='add-btn2'></Button>
-						</Skeleton>
-					</div>
-				</ListItem>
-				<ListItem className='okr-col3'>
-					<Skeleton width='40%'>
-						<Typography>.</Typography>
-					</Skeleton>
-					<Skeleton width='60%'>
-						<Typography>.</Typography>
-					</Skeleton>
-				</ListItem>
-				<ListItem className='okr-col4'>
-					<div className='okr-progress'>
-						<Skeleton width='10%'>
-							<Typography>.</Typography>
-						</Skeleton>
-						<Skeleton width='100%' />
-						<Skeleton width='60%'>
-							<Typography>.</Typography>
-						</Skeleton>
-					</div>
-				</ListItem>
-			</List>
-		</div>
+							</Box>
+						</ListItem>
+					</List>
+				</Box>
+			</Box>
+		</Box>
 	);
 };

@@ -13,6 +13,7 @@ import { OkrFieldActions } from '../OkrFieldAction';
 import { OKRButton } from '../../../Common/OKRButton';
 import { GoalOkrFilter } from '../OkrFilter';
 import { CreateObjective } from '../CreateObjective';
+import { NoListFound } from '../NoListFound';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -262,7 +263,6 @@ export const OkrListing: React.FC<any> = (props) => {
 						</Collapse>
 					</Box>
 				</Box>
-
 				<Box className='my-obj-listing-content kr-listing-content orphen-kr'>
 					<Box className='my-obj-listing-inner'>
 						<List component='ul'>
@@ -327,6 +327,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						<Collapse className='okr-keys-listing'>test</Collapse>
 					</Box>
 				</Box>
+				<NoListFound />
 			</Box>
 		</Fragment>
 	);
