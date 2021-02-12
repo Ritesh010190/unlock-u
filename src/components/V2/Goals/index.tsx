@@ -18,13 +18,12 @@ export const Goals: React.FC<any> = (props) => {
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-	// const userDetail = getLocalStorageItem('userDetail') ? JSON.parse(getLocalStorageItem('userDetail') || '') : null;
-	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
 
 	/** effect hooks */
 	useEffect(() => {
 		/** get master data for OKR */
 		props.getOkrMasterData();
+		fetchDashboardList();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
@@ -67,7 +66,6 @@ export const Goals: React.FC<any> = (props) => {
 				year={year}
 				currentCycleId={currentCycleId}
 			/>
-			<Dashboard {...props} />
 
 			<Box className='my-goals-area' id='myObjective'>
 				<OkrListing
