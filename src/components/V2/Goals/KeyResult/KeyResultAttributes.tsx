@@ -443,17 +443,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<> </>
 							)}
 						</Box>
-						<Box style={{ textAlign: 'right' }}>
-							<OKRButton
-								className={isListEnabled ? 'expand' : 'collapse'}
-								disabled={hideDefaultButton}
-								icon={<RightArrowIcon />}
-								text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
-								handleClick={onHandleShowAllContributors}
-							/>
-						</Box>
-						<Box>
-							<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+
+						<Box className='kr-assign-contributor'>
+							<Box className='assign-contributor-label'>
+								<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+								<Box style={{ textAlign: 'right' }}>
+									<OKRButton
+										className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
+										disabled={hideDefaultButton}
+										icon={<RightArrowIcon />}
+										text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+										handleClick={onHandleShowAllContributors}
+									/>
+								</Box>
+							</Box>
+
 							<UserAvatarGroup
 								contributorDetails={contributorDetails}
 								handleAddUserClick={onHandleAddUserClick}

@@ -158,7 +158,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		return (
 			<Box display='flex'>
 				<OKRButton
-					className={`measure-btn currency-btn active`}
+					className={`measure-btn active`}
 					icon={
 						selectedMetric && selectedMetric?.name === 'Percentage' ? (
 							<PercentageIcon />
@@ -264,10 +264,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='kr-assign-contributor-attr'>
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
-				<Box className='obj-assign-to'>
+				<Box className='kr-field-row kr-assign-type'>
 					<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 					{krAssignmentTypes && krAssignmentTypes.length ? (
-						<ButtonGroup disableElevation variant='contained' color='primary'>
+						<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
 							{krAssignmentTypes.map((item: any) => (
 								<OKRButton
 									key={`assignmentType-${item.assignmentTypeId}`}
@@ -282,9 +282,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					)}
 				</Box>
 				{isWithParentObjective ? (
-					<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+					<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
 						<TextField
-							className='add-kr'
+							className='kr-text-field'
 							value={objectiveDetail?.objectiveName}
 							multiline
 							rows={2}
@@ -296,9 +296,9 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				) : (
 					<></>
 				)}
-				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+				<Box className='kr-field-row'>
 					<TextField
-						className='add-kr kr-add'
+						className='kr-text-field'
 						value={krContributorDetail.keyResult}
 						multiline
 						rows={2}
@@ -307,7 +307,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						disabled={true}
 					/>
 				</Box>
-				<Box className='date-settings'>
+				<Box className='kr-field-row date-settings'>
 					<DatePicker
 						id={'kr-contributor-start-date'}
 						value={krContributorDetail.startDate || keyData.startDate}
@@ -358,13 +358,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						module='key-attribute'
 					/>
 				</Box>
-				<Box className='obj-assign-to'>
+				<Box className='kr-field-row kr-measure-unit'>
 					<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
 					<MetricDetail />
 				</Box>
-				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+				<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField
-						className='add-kr'
+						className='kr-text-field'
 						value={krContributorDetail?.message}
 						onChange={(event: any) => {
 							const { value } = event.target;
