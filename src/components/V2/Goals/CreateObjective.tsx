@@ -14,7 +14,6 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import moment from 'moment';
-import { updateGoalDetails } from '../../../action/myGoal';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
