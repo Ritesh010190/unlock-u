@@ -106,6 +106,9 @@
 				.feedback-menu {
 					padding-right: 0.5em;
 				}
+				.obj-progress {
+					width: 80%;
+				}
 			}
 			.okr-objective {
 				padding-right: 1.875em;
@@ -199,8 +202,8 @@
 			}
 		}
 		&.no-okr-listing {
+			opacity: 0.3;
 			.my-obj-listing-inner {
-				background-color: rgba(255, 255, 255, 0.3);
 				&:hover {
 					box-shadow: unset;
 				}

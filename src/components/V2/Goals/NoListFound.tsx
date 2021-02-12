@@ -10,12 +10,13 @@ export const NoListFound: React.FC<any> = (props) => {
 					<List component='ul'>
 						<ListItem className='okr-col1 okr-drag-wrap'>
 							<Box className='okr-objective'>
-								<Skeleton width='100%'>
+								<Skeleton width='80%' animation={false}>
 									<Typography>.</Typography>
 								</Skeleton>
-							</Box>
-							<Box className='okr-keys okr-keys card-toggle'>
-								<Skeleton width='25%'>
+								<Skeleton width='70%' animation={false}>
+									<Typography>.</Typography>
+								</Skeleton>
+								<Skeleton width='25%' animation={false}>
 									<Button className='btn3'></Button>
 								</Skeleton>
 							</Box>
@@ -23,41 +24,41 @@ export const NoListFound: React.FC<any> = (props) => {
 						<ListItem className='okr-col2'>
 							<Box className='contributors'>
 								<Box className='contributors-avatar-group'>
-									<Skeleton variant='circle'>
+									<Skeleton variant='circle' animation={false}>
 										<Avatar className='contributor-owner' />
 									</Skeleton>
 									<AvatarGroup max={3} className='contributor-list'>
-										<Skeleton variant='circle'>
+										<Skeleton variant='circle' animation={false}>
 											<Avatar />
 										</Skeleton>
-										<Skeleton variant='circle'>
+										<Skeleton variant='circle' animation={false}>
 											<Avatar />
 										</Skeleton>
-										<Skeleton variant='circle'>
+										<Skeleton variant='circle' animation={false}>
 											<Avatar />
 										</Skeleton>
 									</AvatarGroup>
 								</Box>
-								<Skeleton variant='circle' width={30} height={30}>
+								<Skeleton variant='circle' width={30} height={30} animation={false}>
 									<Button className='add-btn2'></Button>
 								</Skeleton>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col3'>
-							<Skeleton width='40%'>
+							<Skeleton width='40%' animation={false}>
 								<Typography>.</Typography>
 							</Skeleton>
-							<Skeleton width='60%'>
+							<Skeleton width='60%' animation={false}>
 								<Typography>.</Typography>
 							</Skeleton>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<Box display='flex' flexDirection='column'>
-								<Skeleton width='10%'>
+							<Box className='obj-progress'>
+								<Skeleton width='15%' animation={false}>
 									<Typography>.</Typography>
 								</Skeleton>
-								<Skeleton width='100%' />
-								<Skeleton width='60%'>
+								<Skeleton width='90%' animation={false} />
+								<Skeleton width='60%' animation={false}>
 									<Typography>.</Typography>
 								</Skeleton>
 							</Box>

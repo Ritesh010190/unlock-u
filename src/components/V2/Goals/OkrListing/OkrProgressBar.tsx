@@ -5,7 +5,7 @@ import './style.scss';
 export const OkrProgressBar: React.FC<any> = (props) => {
 	return (
 		<Fragment>
-			<Box>
+			<Box className='obj-progress'>
 				<Typography>60%</Typography>
 				<Typography variant='body2'>Updated 2 weeks ago</Typography>
 			</Box>
