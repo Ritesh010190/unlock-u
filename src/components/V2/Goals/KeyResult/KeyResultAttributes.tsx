@@ -31,6 +31,7 @@ import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OKRPopover } from '../../../Common/OKRPopover';
 import { SearchUsers } from '../../../Common/SearchUsers';
 import { AddContributorDetail } from './AddContributorDetail';
+import { KrContributorList } from './KrContributorList';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -265,7 +266,9 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
 		if (Boolean(selectedContributorDetails)) {
 			console.log(keyData, contributorDetail, selectedContributorDetails);
-			setContributorDetails([...contributorDetails, selectedContributorDetails]);
+			const updateContributors = [...contributorDetails, selectedContributorDetails];
+			setContributorDetails(updateContributors);
+			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
 			setIsButtonDisable(false);
 			setSelectedContributorDetails(null);
@@ -478,6 +481,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							) : (
 								<></>
 							)}
+							<KrContributorList t={props.t} />
 						</Box>
 					</form>
 				</Box>

@@ -88,7 +88,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			(keyAttribute.metricId && keyAttribute.metricId !== keyData.metricId) ||
 			(keyAttribute.currencyId && keyAttribute.currencyId !== keyData.currencyId) ||
 			(keyAttribute.currentValue && keyAttribute.currentValue !== keyData.currentValue) ||
-			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue)
+			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
+			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
 			? false
 			: true;
 	};

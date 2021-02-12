@@ -51,7 +51,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		} else {
 			// this is for number only
 			if (value === '' || regexp.test(value)) {
-				return parseInt(value);
+				return parseInt(!Boolean(value) ? 0 : value);
 			}
 		}
 	};
