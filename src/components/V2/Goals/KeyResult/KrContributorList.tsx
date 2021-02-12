@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { DeleteIcon } from '../../../../config/svg/CommonSvg';
+import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { getMonthDate } from '../../../../config/utils';
 import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const KrContributorList: React.FC<any> = (props) => {
 	const { t, keyData, keyAttribute, contributorDetails, objectiveEndDate, getCurrencyIcon } = props;
+	const [expandContributor, setExpandContributor] = useState<any>(null);
+
 	const getMetricCurrencyIcon = (item: any) => {
 		let component: React.ReactNode = <></>;
 		if (item.currencyName) {
@@ -41,6 +43,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 
 		return component;
 	};
+	const expandCollapseHandleClick = (event: any, item: any) => {
+		expandContributor ? setExpandContributor(null) : setExpandContributor(item);
+	};
 
 	return (
 		<Box>
@@ -60,24 +65,58 @@ export const KrContributorList: React.FC<any> = (props) => {
 								display='flex'
 								justifyContent='space-between'
 								alignItems='center'
-								style={{ padding: '.6em' }}
+								style={{ padding: '.6em', cursor: 'pointer' }}
+								onClick={(event: any) => expandCollapseHandleClick(event, item)}
 							>
-								<Box display='flex'>
-									<UserAvatarGroup
-										contributorDetails={[{ ...item }]}
-										avatarClassName=''
-										isButtonVisible={false}
-										isButtonDisable={true}
-									/>
-									<Box>
-										<Typography variant='body2'>{`${item?.firstName} ${item?.lastName}`}</Typography>
-										<Typography variant='body2'>{item.designation}</Typography>
+								{expandContributor && expandContributor.employeeId === item.employeeId ? (
+									<Box className='active'>
+										<Box
+											className='comments-zoom-in animate animate-fadeIn'
+											display='flex'
+											justifyContent='space-between'
+										>
+											<Box display='flex'>
+												<UserAvatarGroup
+													contributorDetails={[{ ...item }]}
+													avatarClassName=''
+													isButtonVisible={false}
+													isButtonDisable={true}
+												/>
+												<Box>
+													<Typography variant='body2'>{`${item?.firstName} ${item?.lastName}`}</Typography>
+													<Typography variant='body2'>{item.designation}</Typography>
+												</Box>
+											</Box>
+											<Box>
+												<Typography variant='body2'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
+												<Typography variant='body2'>{item?.krStatusName}</Typography>
+												<OKRButton disabled={true} icon={<EditIcon />} />
+												<OKRButton disabled={true} icon={<DeleteIcon />} />
+											</Box>
+										</Box>
 									</Box>
-								</Box>
-								<Typography variant='body2'>{getMetricCurrencyIcon(item)}</Typography>
-								<Typography variant='body2'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
-								<Typography variant='body2'>{item?.krStatusName}</Typography>
-								<OKRButton disabled={true} icon={<DeleteIcon />} />
+								) : (
+									<Box>
+										<Box className='comments-zoom-out animate animate-fadeIn'>
+											<Box display='flex'>
+												<UserAvatarGroup
+													contributorDetails={[{ ...item }]}
+													avatarClassName=''
+													isButtonVisible={false}
+													isButtonDisable={true}
+												/>
+												<Box>
+													<Typography variant='body2'>{`${item?.firstName} ${item?.lastName}`}</Typography>
+													<Typography variant='body2'>{item.designation}</Typography>
+												</Box>
+											</Box>
+											<Typography variant='body2'>{getMetricCurrencyIcon(item)}</Typography>
+											<Typography variant='body2'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
+											<Typography variant='body2'>{item?.krStatusName}</Typography>
+											<OKRButton disabled={true} icon={<DeleteIcon />} />
+										</Box>
+									</Box>
+								)}
 							</Box>
 						))
 					) : (
