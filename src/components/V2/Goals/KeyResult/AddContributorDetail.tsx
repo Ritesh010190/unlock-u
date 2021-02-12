@@ -178,7 +178,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
 				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField
-						className='add-kr'
+						className='add-kr kr-add'
 						value={krContributorDetail.keyResult}
 						multiline
 						rows={2}
