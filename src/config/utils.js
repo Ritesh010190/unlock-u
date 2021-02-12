@@ -1,5 +1,6 @@
 import moment from 'moment';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
+import _ from 'lodash';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -258,8 +259,15 @@ export const isValidEmail = (email) => {
 export const getUserDetails = () => {
 	const userDetail = localStorage.getItem('userDetail');
 	const userDetails = JSON.parse(userDetail || '{}');
-	return userDetails;
+	return _.isEmpty(userDetails) ? null : userDetails;
 };
+
+export const getCurrentUserDetails = () => {
+	const currentUser = localStorage.getItem('currentUser');
+	const currentUsers = JSON.parse(currentUser || '{}');
+	return _.isEmpty(currentUsers) ? null : currentUsers;
+};
+
 export const isPermission = (moduleId, moduleName) => {
 	const userDetails = getUserDetails();
 	if (Boolean(userDetails)) {
