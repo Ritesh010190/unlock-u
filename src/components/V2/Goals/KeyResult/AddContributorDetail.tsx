@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Box, FormLabel, InputAdornment, TextField, ButtonGroup } from '@material-ui/core';
+import { Box, FormLabel, InputAdornment, TextField, ButtonGroup, Avatar, Typography } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../../Common/DatePicker';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Enums } from '../../../../config/enums';
 import { formatDate } from '../../../../config/utils';
+import { OKRPopover } from '../../../Common/OKRPopover';
 import '../style.scss';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
@@ -268,6 +269,15 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	return (
 		<Box className='kr-assign-contributor-attr'>
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
+				<Box className='kr-contributor-people'>
+					<Avatar alt='' src='test.jpg' className='contributor-people-img'>
+						SG
+					</Avatar>
+					<Box className='contributor-people-info'>
+						<Typography variant='h4'>Matthew Olaoluwa</Typography>
+						<Typography variant='body2'>Scrum Master</Typography>
+					</Box>
+				</Box>
 				<Box className='kr-field-row kr-assign-type'>
 					<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
 					{krAssignmentTypes && krAssignmentTypes.length ? (
@@ -356,7 +366,10 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 						disableToolbar={false}
 						durationCycleDetail={durationCycleDetail}
 						handleEndOfMonthDateSelection={(details: any) => {
-							setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(details.endOfMonthDate)) });
+							setKRContributorDetail({
+								...krContributorDetail,
+								dueDate: formatDate(new Date(details.endOfMonthDate)),
+							});
 							setOpenCalender(false);
 						}}
 						module='key-attribute'
