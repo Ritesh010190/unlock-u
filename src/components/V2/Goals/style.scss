@@ -473,3 +473,16 @@
 		margin-left: 0px !important;
 	}
 }
+.kr-assign-contributor-attr {
+	background: #ffffff;
+	padding: 1.25em;
+	box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+	border-radius: 0.5em;
+	margin-top: 1.25em;
+	.kr-field {
+		padding-bottom: 1.875em;
+	}
+	.obj-assign-to {
+		padding-bottom: 1.875em;
+	}
+}

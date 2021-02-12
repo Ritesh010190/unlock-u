@@ -6,6 +6,7 @@ import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } f
 import { OKRButton } from '../../../Common/OKRButton';
 import { Enums } from '../../../../config/enums';
 import { formatDate } from '../../../../config/utils';
+import '../style.scss';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
@@ -174,7 +175,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	};
 
 	return (
-		<Box className='create-kr'>
+		<Box className='kr-assign-contributor-attr'>
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
 				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField
