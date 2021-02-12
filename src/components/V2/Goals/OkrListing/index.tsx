@@ -516,7 +516,7 @@ export const OkrListing: React.FC<any> = (props) => {
 							<Box className='key-result-action'>
 								<OKRButton className='add-key-btn' icon={<AddIconSvg />} text={'Add Key Result'} />
 							</Box>
-							<Box className='save-draft-actions' display='flex' justifyContent='space-between' alignItems='center'>
+							<Box className='save-draft-actions'>
 								<Box className=''></Box>
 								<Box className=''></Box>
 							</Box>
