@@ -129,6 +129,16 @@
 					transition: visibility 0.3s linear, opacity 0.3s linear;
 				}
 			}
+			.draft-btn {
+				svg {
+					width: 1em;
+					height: 1em;
+					margin-right: 0.625em;
+					path {
+						fill: $color1;
+					}
+				}
+			}
 		}
 	}
 }
