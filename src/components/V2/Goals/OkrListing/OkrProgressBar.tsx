@@ -7,7 +7,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 	const { okr, type } = props;
 	return (
 		<Fragment>
-			<Box>
+			<Box className='obj-progress'>
 				<Typography>{okr.score}%</Typography>
 				<Typography variant='body2'>
 					Updated {type === 'okr' ? getTime(okr.goalProgressTime) : getTime(okr.krProgressTime)}
