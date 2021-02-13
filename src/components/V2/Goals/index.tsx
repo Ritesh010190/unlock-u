@@ -187,8 +187,10 @@ export const Goals: React.FC<any> = (props) => {
 					currentCycleId={currentCycleId}
 					currentCycleEndDate={currentCycleEndDate}
 					fetchOkr={fetchOkr}
+					setMyGoalList={setMyGoalList}
 					myGoalList={myGoalList}
 					t={t}
+					currentUser={currentUser}
 				/>
 			</Box>
 		</Box>

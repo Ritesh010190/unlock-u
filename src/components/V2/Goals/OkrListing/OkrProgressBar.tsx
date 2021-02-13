@@ -4,12 +4,14 @@ import './style.scss';
 import { getTime } from '../../../../config/utils';
 
 export const OkrProgressBar: React.FC<any> = (props) => {
-	const { okr } = props;
+	const { okr, type } = props;
 	return (
 		<Fragment>
 			<Box>
 				<Typography>{okr.score}%</Typography>
-				<Typography variant='body2'>Updated {getTime(okr.goalProgressTime)}</Typography>
+				<Typography variant='body2'>
+					Updated {type === 'okr' ? getTime(okr.goalProgressTime) : getTime(okr.krProgressTime)}
+				</Typography>
 			</Box>
 		</Fragment>
 	);
