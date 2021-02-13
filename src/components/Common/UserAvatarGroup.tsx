@@ -16,6 +16,7 @@ interface UserAvatarGroupProps {
 	handleAddUserClick?: (event: any) => void;
 	addButtonClassName?: string;
 	avatarClassName?: string;
+	avatarGroupClassName?: string;
 	isButtonVisible?: Boolean;
 	isButtonDisable?: boolean;
 	max?: number;
@@ -27,13 +28,14 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 		handleAddUserClick,
 		addButtonClassName,
 		avatarClassName,
+		avatarGroupClassName,
 		isButtonVisible,
 		isButtonDisable,
 		max,
 	} = props;
 
 	return (
-		<Box display='flex'>
+		<Box display='flex' className={avatarGroupClassName}>
 			{contributorDetails && contributorDetails.length ? (
 				<AvatarGroup max={max || 10}>
 					{contributorDetails.map(
