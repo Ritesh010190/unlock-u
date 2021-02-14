@@ -40,7 +40,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 			open={open || false}
 			anchorEl={anchorEl}
 			onClose={handleClose}
-			className='search-contributor-popup'
+			className={popperClassName || ''}
 			anchorOrigin={{
 				vertical: 'top',
 				horizontal: 'left',
@@ -51,7 +51,11 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 			}}
 		>
 			<Box className='search-contributor-inner'>
-				{isButtonVisible ? <OKRButton className='add-btn3' icon={<AddIconSvg />} color='primary' /> : <></>}
+				{isButtonVisible ? (
+					<OKRButton className={addButtonClassName || ''} icon={<AddIconSvg />} color='primary' />
+				) : (
+					<></>
+				)}
 				{children}
 			</Box>
 		</Popover>

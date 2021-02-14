@@ -467,8 +467,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								isButtonDisable={isButtonDisable}
 							/>
 							<OKRPopover
-								popperClassName={''}
-								addButtonClassName='add-btn'
+								popperClassName={'search-contributor-popup'}
+								addButtonClassName='add-btn3'
 								isButtonVisible={true}
 								anchorEl={addContributorAnchorEl}
 								open={addContributorOpen}
