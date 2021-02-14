@@ -30,7 +30,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		addUpdateObjective,
 		okrMasterData,
 		t,
-		fetchDashboardList,
+		fetchOkr,
 		listOkrResult,
 	} = props;
 
@@ -291,7 +291,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			setModalProps({ open: true, type: 'Goal', message: t('unSavedItemAlert'), module: 'createMyGoal' });
 		} else {
 			showAddGoalForm(false);
-			Boolean(isGoalCreated) && fetchDashboardList();
+			Boolean(isGoalCreated) && fetchOkr(true);
 			setIsGoalCreated(false);
 		}
 	};
@@ -321,7 +321,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					myGoalsDetails: [{ ...keyDetailObject }],
 				});
 				showAddGoalForm(false);
-				Boolean(isGoalCreated) && fetchDashboardList();
+				Boolean(isGoalCreated) && fetchOkr(true);
 				setIsGoalCreated(false);
 			}
 		}
@@ -400,7 +400,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setFormSubmit(false);
 				if (type === Enums.TWO || type === Enums.THREE) {
-					fetchDashboardList();
+					fetchOkr(true);
 					showAddGoalForm(false);
 				}
 				enqueueSnackbar(response?.data?.messageList?.Result, {

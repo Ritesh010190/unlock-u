@@ -1,0 +1,400 @@
+@import '../../../../styles/globalVariable.scss';
+.okr-listing-top-wrap {
+	padding: 1.25em 0;
+}
+.okr-listing-header {
+	.MuiTypography-body1 {
+		font-size: $textSize1;
+		display: inline-block;
+	}
+	ul {
+		padding: 0;
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+		li {
+			text-transform: uppercase;
+			display: block;
+			padding: 0;
+			&.okr-col1 {
+				width: 52.5%;
+				padding-left: 0.75em;
+			}
+			&.okr-col2 {
+				width: 18%;
+			}
+			&.okr-col3 {
+				width: 15%;
+			}
+			&.okr-col4 {
+				width: 23%;
+				@include flex;
+				align-items: center;
+				justify-content: space-between;
+			}
+			svg {
+				margin-left: 0.25em;
+				cursor: pointer;
+			}
+			.sorting-txt {
+				cursor: pointer;
+				@include flex;
+				align-items: center;
+			}
+		}
+	}
+	.expand-all {
+		display: flex;
+		align-items: center;
+		align-items: center;
+		svg {
+			max-width: 13px;
+		}
+		.expand-txt {
+			//position: absolute;
+			opacity: 0;
+			font-size: 0px;
+			text-transform: capitalize;
+		}
+		.expand-all-inner {
+			display: flex;
+			align-items: center;
+			padding: 5px 10px 5px 5px;
+			border-radius: 13px;
+			cursor: pointer;
+			@include transition;
+			&:hover {
+				background: #ffff;
+				.expand-txt {
+					opacity: 1;
+					font-size: 12px;
+				}
+				+ .goals-txt {
+					opacity: 0;
+				}
+				svg {
+					margin-right: 0.3em;
+				}
+			}
+		}
+	}
+}
+.my-obj-listing {
+	ul {
+		padding: 1.125em 0;
+		@include flex;
+		justify-content: space-between;
+		align-items: center;
+		li {
+			display: block;
+			padding: 0;
+			&.okr-col1 {
+				width: 53%;
+				padding-left: 1em;
+			}
+			&.okr-col2 {
+				width: 18%;
+			}
+			&.okr-col3 {
+				width: 15%;
+			}
+			&.okr-col4 {
+				width: 23%;
+				@include flex;
+				align-items: center;
+				justify-content: space-between;
+				.feedback-menu {
+					padding-right: 0.5em;
+				}
+				.obj-progress {
+					width: 80%;
+				}
+			}
+			.okr-objective {
+				padding-right: 1.875em;
+				padding-left: 1.5625em;
+				position: relative;
+				.MuiBox-root {
+					display: inline-block !important;
+					overflow: inherit !important;
+					.MuiTypography-h4 {
+						overflow: hidden;
+						text-overflow: ellipsis;
+						display: -webkit-box;
+						-webkit-line-clamp: 2;
+						-webkit-box-orient: vertical;
+					}
+				}
+				svg {
+					position: absolute;
+					top: 0.75em;
+					left: -0.7em;
+					width: 1em;
+				}
+			}
+			&.okr-drag-wrap {
+				.card-toggle {
+					padding-left: 1.5625em;
+					padding-top: 0.375em;
+				}
+			}
+		}
+	}
+	.my-obj-listing-content {
+		padding: 0;
+		margin-bottom: 1em;
+		cursor: pointer;
+		.my-obj-listing-inner {
+			padding: 0.3125em;
+			position: relative;
+			@include transition;
+			background-color: $backgroundColor1;
+			border-radius: 6px;
+			&:hover,
+			&.active-okr-list {
+				box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+			}
+			.okr-head {
+				&:hover {
+					.card-toggle {
+						.okr-field-actions {
+							opacity: 1;
+						}
+					}
+					.action-message-wrap {
+						.orphen-action-btn {
+							opacity: 1;
+						}
+						.action-message {
+							opacity: 0;
+							@include transition;
+						}
+					}
+				}
+			}
+			.okr-keys-listing {
+				.MuiCollapse-wrapperInner {
+					padding-left: 2.3em;
+					padding-top: 4px;
+					.my-obj-listing-inner {
+						padding: 0px;
+						ul {
+							li {
+								&.okr-col1 {
+									width: 49.5%;
+								}
+							}
+						}
+						&:hover {
+							.card-toggle {
+								.okr-field-actions {
+									opacity: 1;
+								}
+							}
+						}
+						.okr-objective {
+							svg {
+								left: -0.5625em;
+							}
+						}
+					}
+				}
+			}
+		}
+		&.no-okr-listing {
+			opacity: 0.3;
+			.my-obj-listing-inner {
+				&:hover {
+					box-shadow: unset;
+				}
+				ul {
+					padding: 0.75em 0;
+				}
+			}
+		}
+		&.kr-listing-content {
+			.my-obj-listing-inner {
+				ul {
+					background-color: #f1f3f4;
+					border-radius: 6px;
+					li {
+						.okr-objective {
+							.MuiBox-root {
+								.MuiTypography-h4 {
+									font-weight: normal;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		&.orphen-kr {
+			.card-toggle {
+				.btn3 {
+					svg {
+						path {
+							fill: $color9;
+							stroke: $color9;
+						}
+					}
+				}
+			}
+			&:hover {
+				.action-message-wrap {
+					.orphen-action-btn {
+						opacity: 1;
+					}
+					.action-message {
+						opacity: 0;
+						@include transition;
+					}
+				}
+			}
+		}
+		.card-toggle {
+			display: flex;
+			align-items: center;
+			.btn3 {
+				svg {
+					@include transition-rotate;
+					margin-right: 0.25em;
+					width: 10px;
+					height: 10px;
+					path {
+						fill: $backgroundColor1;
+						stroke: $backgroundColor1;
+					}
+				}
+			}
+			.okr-field-actions {
+				opacity: 0;
+				@include transition;
+				margin-left: 1em;
+			}
+			.action-message-wrap {
+				position: relative;
+				.action-message {
+					display: flex;
+					align-items: center;
+					margin-left: 0.3125em;
+					.MuiTypography-body2 {
+						margin-left: 0.3125em;
+					}
+				}
+			}
+		}
+	}
+}
+.due-date {
+	animation-name: fade-in;
+	animation-duration: 1.5s;
+	input {
+		padding: 0;
+		width: 4.5em;
+	}
+	.MuiInput-underline:before,
+	.MuiInput-underline:after {
+		display: none;
+	}
+	button {
+		svg {
+			width: 1em;
+			height: 1em;
+			path {
+				fill: $color1;
+			}
+		}
+		.MuiTouchRipple-root {
+			display: none;
+		}
+	}
+	.MuiInputBase-root {
+		padding: 0;
+		border: 0;
+		margin: 0;
+	}
+	.MuiInputLabel-root {
+		display: none;
+	}
+}
+.key-result-action {
+	padding-bottom: 0.3125em;
+}
+.MuiButton-root {
+	&.add-key-btn {
+		border: 1px solid rgba(161, 171, 185, 0.5);
+		border-radius: 6px;
+		padding: 0.625em 1.125em;
+		color: $color1;
+		.MuiButton-label {
+			span {
+				width: 30px;
+				height: 30px;
+				background: $color1;
+				border-radius: 100%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				margin-right: 0.9375em;
+				svg {
+					width: 12px;
+					path {
+						stroke: $backgroundColor1;
+					}
+				}
+			}
+		}
+	}
+}
+.add-kr-textfield {
+	margin-bottom: 0.5em;
+	min-height: 6.25em;
+	padding: 2.3em 1.5625em 2.2em;
+	background: $backgroundColor9;
+	border-radius: 6px;
+	@include transition;
+	animation-name: slide-down;
+	animation-duration: 1s;
+
+	&:hover {
+		background-color: $backgroundColor9;
+	}
+	.kr-field {
+		.add-kr {
+			width: 68%;
+			.MuiInputBase-root {
+				padding: 0px;
+				border: 0px;
+			}
+			textarea {
+				font-weight: $fontWeightMed;
+				border: 0px;
+			}
+		}
+		.delete-btn {
+			min-width: auto;
+		}
+	}
+}
+
+.my-obj-title {
+	display: flex;
+	align-items: center;
+	.home-title {
+		margin-right: 0.9375em;
+	}
+}
+.orphen-action-btn {
+	display: flex;
+	align-items: center;
+	position: absolute;
+	top: -0.1875em;
+	left: 0.3125em;
+	background: $backgroundColor9;
+	opacity: 0;
+	@include transition;
+	.MuiButton-root {
+		margin-right: 0.5em;
+	}
+}
