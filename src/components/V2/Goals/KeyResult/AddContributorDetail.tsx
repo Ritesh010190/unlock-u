@@ -8,6 +8,7 @@ import { Enums } from '../../../../config/enums';
 import { formatDate } from '../../../../config/utils';
 import { OKRPopover } from '../../../Common/OKRPopover';
 import '../style.scss';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 export const AddContributorDetail: React.FC<any> = (props) => {
 	const {
