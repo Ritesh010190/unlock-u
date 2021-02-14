@@ -486,14 +486,7 @@
 	box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
 	border-radius: 0.5em;
 	margin-top: 1.25em;
-	.kr-contributor-people {
-		display: flex;
-		align-items: center;
-		padding-bottom: 1.875em;
-		.contributor-people-img {
-			margin-right: 0.625em;
-		}
-	}
+
 	form {
 		padding: 1.25em;
 		background: #fff;
@@ -554,6 +547,14 @@
 		.kr-metrics-fileds {
 			max-width: 75%;
 		}
+	}
+}
+.kr-contributor-people {
+	display: flex;
+	align-items: center;
+	padding-bottom: 1.875em;
+	.contributor-people-img {
+		margin-right: 0.625em;
 	}
 }
 .kr-contributor-listing {
@@ -642,19 +643,97 @@
 				}
 			}
 		}
-		.accepted-text {
-			background: rgba(3, 167, 59, 0.2);
-			padding: 0.125em 0.4375em;
-			color: #07814f;
+	}
+}
+.accepted-text {
+	background: rgba(3, 167, 59, 0.2);
+	padding: 0.125em 0.4375em;
+	color: #07814f;
+}
+.declined-text {
+	background: rgba(255, 0, 0, 0.2);
+	padding: 0.125em 0.4375em;
+	color: $backgroundColor6;
+}
+.pending-text {
+	background: rgba(98, 98, 98, 0.1);
+	padding: 0.125em 0.4375em;
+}
+.kr-decline-section {
+	min-width: 636px;
+	.kr-decline-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-bottom: 1.25em;
+	}
+	.kr-contributor-people {
+		padding-bottom: 0px;
+		.contributor-user-avatar {
+			margin-right: 0.625em;
 		}
-		.declined-text {
-			background: rgba(255, 0, 0, 0.2);
-			padding: 0.125em 0.4375em;
-			color: $backgroundColor6;
+	}
+	.kr-decline-head-right {
+		.MuiList-root {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			padding: 0;
+			.MuiListItem-gutters {
+				padding: 0 1.25em 0 0;
+				width: auto;
+				&:last-child {
+					padding-right: 0px;
+				}
+				&.edit-row {
+					padding-right: 0;
+				}
+				button {
+					min-width: auto;
+					cursor: pointer;
+				}
+			}
 		}
-		.pending-text {
-			background: rgba(98, 98, 98, 0.1);
-			padding: 0.125em 0.4375em;
+	}
+	.kr-field-row {
+		padding-bottom: 1.25em;
+		.kr-text-field {
+			width: 80%;
+			&.kr-obj-text-field {
+				.MuiInput-input {
+					font-weight: 500;
+				}
+			}
+		}
+		.MuiFormLabel-root {
+			position: static;
+			transform: unset;
+			font-size: 16px;
+			line-height: 22px;
+			color: $color9;
+			padding-bottom: 0.5em;
+		}
+		.MuiInput-root {
+			padding: 0;
+			margin: 0;
+			font-size: 16px;
+			border-bottom: 0;
+		}
+		.MuiInput-input {
+			color: $color3;
+		}
+		&.kr-metrics-fileds {
+			.MuiInput-root {
+				input {
+					padding: 0px !important;
+				}
+				&::after {
+					display: none;
+				}
+				&::before {
+					display: none;
+				}
+			}
 		}
 	}
 }
