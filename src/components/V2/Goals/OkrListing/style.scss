@@ -138,6 +138,13 @@
 					padding-top: 0.375em;
 				}
 			}
+			.due-date {
+				.calender-date {
+					button {
+						padding: 0;
+					}
+				}
+			}
 		}
 	}
 	.my-obj-listing-content {

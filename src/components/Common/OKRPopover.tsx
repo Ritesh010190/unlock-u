@@ -50,7 +50,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 				horizontal: 'left',
 			}}
 		>
-			<Box className=''>
+			<Box className='search-contributor-inner'>
 				{isButtonVisible ? <OKRButton className='add-btn3' icon={<AddIconSvg />} color='primary' /> : <></>}
 				{children}
 			</Box>

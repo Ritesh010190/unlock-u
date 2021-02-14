@@ -188,8 +188,8 @@ export const OkrListing: React.FC<any> = (props) => {
 														module='goal'
 													/>
 												</Box>
+												<Typography variant='body2'>{kr.dueCycle ? `Cycle ${kr.dueCycle}` : ''}</Typography>
 											</Box>
-											<Typography variant='body2'>{kr.dueCycle ? `Cycle ${kr.dueCycle}` : ''}</Typography>
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
@@ -256,27 +256,29 @@ export const OkrListing: React.FC<any> = (props) => {
 																	</ListItem>
 																	<ListItem className='okr-col3'>
 																		<Box className='due-date'>
-																			<DatePicker
-																				value={getMonthDate(okr.dueDate)}
-																				handleDateChange={handleDateChange}
-																				name={''}
-																				showLabel={false}
-																				minDate={new Date()}
-																				maxDate={new Date()}
-																				error={''}
-																				helperText={''}
-																				format='MMM d'
-																				open={openCalender}
-																				handleKeyboardButtonClick={handleKeyboardButtonClick}
-																				disableToolbar={false}
-																				durationCycleDetail={durationCycleDetail}
-																				handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																				module='goal'
-																			/>
+																			<Box className='calender-date'>
+																				<DatePicker
+																					value={getMonthDate(okr.dueDate)}
+																					handleDateChange={handleDateChange}
+																					name={''}
+																					showLabel={false}
+																					minDate={new Date()}
+																					maxDate={new Date()}
+																					error={''}
+																					helperText={''}
+																					format='MMM d'
+																					open={openCalender}
+																					handleKeyboardButtonClick={handleKeyboardButtonClick}
+																					disableToolbar={false}
+																					durationCycleDetail={durationCycleDetail}
+																					handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																					module='goal'
+																				/>
+																			</Box>
+																			<Typography variant='body2'>
+																				{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}
+																			</Typography>
 																		</Box>
-																		<Typography variant='body2'>
-																			{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}
-																		</Typography>
 																	</ListItem>
 																	<ListItem className='okr-col4'>
 																		<OkrProgressBar okr={okr} type={'okr'} />
@@ -327,10 +329,10 @@ export const OkrListing: React.FC<any> = (props) => {
 																								module='goal'
 																							/>
 																						</Box>
+																						<Typography variant='body2'>
+																							{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}
+																						</Typography>
 																					</Box>
-																					<Typography variant='body2'>
-																						{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}
-																					</Typography>
 																				</ListItem>
 																				<ListItem className='okr-col4'>
 																					<OkrProgressBar okr={kr} type={'kr'} />
