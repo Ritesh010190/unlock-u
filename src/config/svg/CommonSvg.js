@@ -85,9 +85,13 @@ export const KebabIcon = () => (
 	</svg>
 );
 export const AddIconSvg = () => (
-	<svg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<path d='M7 1V13' stroke='#626262' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
-		<path d='M1 7H13' stroke='#626262' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
+	<svg width='17' height='17' viewBox='0 0 17 17' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M8.50007 0.599609C9.05236 0.599609 9.50007 1.04732 9.50007 1.59961V7.39961H15.3001C15.8524 7.39961 16.3001 7.84732 16.3001 8.39961C16.3001 8.95189 15.8524 9.39961 15.3001 9.39961H9.50007V15.1996C9.50007 15.7519 9.05236 16.1996 8.50007 16.1996C7.94779 16.1996 7.50007 15.7519 7.50007 15.1996V9.39961H1.70007C1.14779 9.39961 0.700073 8.95189 0.700073 8.39961C0.700073 7.84732 1.14779 7.39961 1.70007 7.39961H7.50007V1.59961C7.50007 1.04732 7.94779 0.599609 8.50007 0.599609Z'
+			fill='white'
+		/>
 	</svg>
 );
 

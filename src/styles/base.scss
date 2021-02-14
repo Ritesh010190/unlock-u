@@ -338,10 +338,6 @@ body {
 		}
 		svg {
 			transition: 0.5s all;
-
-			path {
-				stroke: #ffffff;
-			}
 		}
 		&.active {
 			svg {
@@ -433,9 +429,21 @@ body {
 		}
 		svg {
 			width: 12px;
-			path {
-				stroke: $backgroundColor1;
-			}
+		}
+	}
+	.add-btn3 {
+		min-width: auto;
+		width: 40px;
+		height: 40px;
+		background: $color1;
+		@include border-radius(100%);
+		box-shadow: none;
+		&:hover {
+			background: $color1;
+			box-shadow: 6px 9px 26px rgba(57, 163, 250, 0.5);
+		}
+		svg {
+			width: 12px;
 		}
 	}
 	.add-kr-btn {
@@ -1680,5 +1688,13 @@ body {
 			padding: 0;
 			justify-content: flex-end;
 		}
+	}
+}
+.search-contributor-popup {
+	.MuiPopover-paper {
+		width: 400px;
+		padding: 2.875em 0 0 1.875em;
+		box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+		@include border-radius(6px);
 	}
 }

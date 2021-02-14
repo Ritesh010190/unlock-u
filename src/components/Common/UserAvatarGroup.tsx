@@ -35,42 +35,48 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 	} = props;
 
 	return (
-		<Box display='flex' className={avatarGroupClassName}>
-			{contributorDetails && contributorDetails.length ? (
-				<AvatarGroup max={max || 10}>
-					{contributorDetails.map(
-						(item: ContributorDetailsProps) =>
-							item &&
-							item.employeeId && (
-								<Avatar
-									className={avatarClassName}
-									key={`user-icon-${item.employeeId}`}
-									alt={`${item.firstName} ${item.lastName}`}
-									src={item.imagePath || ''}
-								>
-									{getUserName({
-										firstName: item.firstName || '',
-										lastName: item.lastName || '',
-										fullName: item.fullName || '',
-									})}
-								</Avatar>
-							)
-					)}
-				</AvatarGroup>
-			) : (
-				<></>
-			)}
-			{isButtonVisible ? (
-				<OKRButton
-					className={addButtonClassName || ''}
-					icon={<AddIconSvg />}
-					color='primary'
-					handleClick={handleAddUserClick}
-					disabled={isButtonDisable}
-				/>
-			) : (
-				<></>
-			)}
+		<Box className='contributors'>
+			<Box display='flex' className='contributors-avatar-group'>
+				{contributorDetails && contributorDetails.length ? (
+					<AvatarGroup max={max || 10} className='contributor-list'>
+						{contributorDetails.map(
+							(item: ContributorDetailsProps) =>
+								item &&
+								item.employeeId && (
+									<Avatar
+										className={avatarClassName}
+										key={`user-icon-${item.employeeId}`}
+										alt={`${item.firstName} ${item.lastName}`}
+										src={item.imagePath || ''}
+									>
+										{getUserName({
+											firstName: item.firstName || '',
+											lastName: item.lastName || '',
+											fullName: item.fullName || '',
+										})}
+									</Avatar>
+								)
+						)}
+					</AvatarGroup>
+				) : (
+					<AvatarGroup max={max || 10} className='contributor-list'>
+						<Avatar className={avatarClassName}></Avatar>
+						<Avatar className={avatarClassName}></Avatar>
+						<Avatar className={avatarClassName}></Avatar>
+					</AvatarGroup>
+				)}
+				{isButtonVisible ? (
+					<OKRButton
+						className='add-btn2'
+						icon={<AddIconSvg />}
+						color='primary'
+						handleClick={handleAddUserClick}
+						disabled={isButtonDisable}
+					/>
+				) : (
+					<></>
+				)}
+			</Box>
 		</Box>
 	);
 };
