@@ -537,8 +537,6 @@
 	}
 	.kr-measure-unit {
 		.MuiBox-root {
-			align-items: center;
-			padding-bottom: 0;
 			.measure-btn {
 				margin-right: 1.625em !important;
 				color: $color3 !important;
@@ -546,6 +544,8 @@
 		}
 		.kr-metrics-fileds {
 			max-width: 75%;
+			padding-bottom: 0;
+			padding-top: 1em;
 		}
 	}
 }

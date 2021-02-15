@@ -11,7 +11,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 			<OKRDrawer
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
-				headerTitle={'Objective Attributes'}
+				headerTitle={'Accepting a Key Result'}
 				children={<KrAcceptAttributeDetail />}
 				moreButton={<></>}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}

@@ -475,3 +475,44 @@
 		@include flex;
 	}
 }
+
+.kr-accept-attributes-form {
+	.kr-field-row {
+		padding-bottom: 1.875em;
+		.MuiInput-root {
+			.MuiInput-input {
+				border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+				padding: 0 0 0.375em;
+			}
+		}
+		.kr-text-field {
+			&:hover {
+				.MuiFormLabel-root {
+					color: $color1 !important;
+				}
+				.MuiInput-root {
+					.MuiInput-input {
+						border-bottom: 1.4px solid $color1 !important;
+					}
+				}
+			}
+		}
+	}
+
+	.kr-measure-unit {
+		.MuiBox-root {
+			.measure-btn {
+				margin-right: 1.625em !important;
+				color: $color3 !important;
+			}
+		}
+		.kr-metrics-fileds {
+			max-width: 75%;
+			padding-bottom: 0;
+			padding-top: 1em;
+		}
+		.kr-metrics-fileds-wrap {
+			@include flex;
+		}
+	}
+}
