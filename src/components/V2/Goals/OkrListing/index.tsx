@@ -16,6 +16,7 @@ import { getMonthDate } from '../../../../config/utils';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
 import { SaveAsDraft } from '../../../../config/svg/MyGoalSvg';
+import { KrAcceptAttributes } from './KrAcceptAttributes';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -32,6 +33,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		currentUser,
 	} = props;
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
+	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const showCard = (e: any, goalId: number) => {
 		const updatedList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === goalId) {
@@ -62,6 +64,12 @@ export const OkrListing: React.FC<any> = (props) => {
 		e.stopPropagation();
 	};
 
+	const handleDrawerOpen = (event: any) => {
+		setOpenDrawer(true);
+	};
+	const handleDrawerClose = (event: any) => {
+		setOpenDrawer(false);
+	};
 	const reorder = (list: any, startIndex: number, endIndex: number) => {
 		const result = Array.from(list);
 		const [removed] = result.splice(startIndex, 1);
@@ -473,7 +481,7 @@ export const OkrListing: React.FC<any> = (props) => {
 											<Typography variant='body2'>Action Required</Typography>
 										</Box>
 										<Box className='orphen-action-btn'>
-											<OKRButton className='btn6 accept-btn' text={'Accept'} />
+											<OKRButton className='btn6 accept-btn' text={'Accept'} handleClick={handleDrawerOpen} />
 											<OKRButton className='btn6 decline-btn' text={'Decline'} />
 										</Box>
 									</Box>
@@ -513,6 +521,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					</Box>
 				</Box>
 			</Box>
+			{openDrawer && <KrAcceptAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
 		</Fragment>
 	);
 };

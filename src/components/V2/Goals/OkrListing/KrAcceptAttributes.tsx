@@ -3,8 +3,8 @@ import './style.scss';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
 
-export const GoalAttributes: React.FC<any> = (props) => {
-	const { open, handleDrawerClose, isGoalAttributeUpdated } = props;
+export const KrAcceptAttributes: React.FC<any> = (props) => {
+	const { open, handleDrawerClose } = props;
 
 	return (
 		<Fragment>
@@ -18,7 +18,6 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={false}
-				isSaveButtonDisabled={isGoalAttributeUpdated()}
 			/>
 		</Fragment>
 	);
