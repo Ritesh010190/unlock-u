@@ -12,6 +12,7 @@ import {
 	getOkrProgressDetails,
 } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
+import { Dashboard } from '../Dashboard';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard } = props;
@@ -27,6 +28,8 @@ export const Goals: React.FC<any> = (props) => {
 		score: [],
 		type: [],
 	});
+	const [dashboardDetails, setDashboardDetails] = useState<any>();
+	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -42,6 +45,9 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		/** get master data for OKR */
 		props.getOkrMasterData();
+		if (cycleId !== 0) {
+			props.getOkrStatusList(`organisationId=${userDetail.organisationId}`);
+		}
 		fetchOkr(true);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
@@ -53,6 +59,9 @@ export const Goals: React.FC<any> = (props) => {
 				setMyGoalList(goalListUpdated);
 
 				updateCheckedOption(false);
+
+				setDashboardDetails(props.listOkrResult);
+				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
 			}
 		} else if (props.listOkrSuccess === 'error') {
 			enqueueSnackbar(t('internalServerError'), {
@@ -147,11 +156,23 @@ export const Goals: React.FC<any> = (props) => {
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('myObjective');
 		if (element) {
-			element.scrollIntoView({
-				behavior: 'smooth',
-				block: 'end',
-			});
+			element.scrollTo({ top: 200, left: 0, behavior: 'smooth' });
+			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
 		}
+	};
+
+	/** dashboard */
+	const fetchDashboardUpdatedDetails = () => {
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		props
+			.getDashboardUpdatedDetails(data)
+			.then((response: any) => {
+				if (response && response.data && response.data.entity) {
+					setDashboardDetails(response.data.entity);
+				}
+			})
+			.catch((err: any) => {});
 	};
 	return (
 		<Box className='wrapper-container'>
@@ -164,20 +185,20 @@ export const Goals: React.FC<any> = (props) => {
 				currentCycleId={currentCycleId}
 			/>
 
-			{/* <Dashboard
+			<Dashboard
 				{...props}
-				setClearDashboardFilter={setClearDashboardFilter}
-				clearDashboardFilter={clearDashboardFilter}
+				// setClearDashboardFilter={setClearDashboardFilter}
+				// clearDashboardFilter={clearDashboardFilter}
 				listOkrResult={dashboardDetails}
 				listOkrStatusResult={props.listOkrStatusResult}
-				filterMyGoalsHandler={filterMyGoalsHandler}
+				// filterMyGoalsHandler={filterMyGoalsHandler}
 				updateCheckedOption={updateCheckedOption}
-				onSliceClick={(item) => {
-					setIsClicked(item.id);
-				}}
-				filterCleared={filterCleared}
-				isParentClicked={isClicked}
-			/> */}
+				// onSliceClick={(item) => {
+				// 	setIsClicked(item.id);
+				// }}
+				// filterCleared={filterCleared}
+				// isParentClicked={isClicked}
+			/>
 
 			<Box className='my-goals-area' id='myObjective'>
 				<OkrListing

@@ -2,7 +2,7 @@ import React, { Fragment, useEffect } from 'react';
 import { Typography, Button } from '@material-ui/core';
 import { GoToButton } from '../../../config/svg/Action';
 import { PieChart } from 'react-minimal-pie-chart';
-import '../../styles/dashboard.scss';
+import '../../../styles/dashboard.scss';
 import { isModulePermission } from '../../../config/utils';
 import { MY_GOAL } from '../../../config/app-url';
 import { removeLocalStorageItem } from '../../../services/StorageService';
@@ -72,9 +72,9 @@ export const Dashboard: React.FC<any> = (props) => {
 		//==============================//
 		setIsClicked(item.id);
 		setSelected(item.id - 1);
-		filterMyGoalsHandler(item);
+		//filterMyGoalsHandler(item);
 		onSliceClick && onSliceClick(item);
-		props.setClearDashboardFilter(false);
+		//props.setClearDashboardFilter(false);
 	};
 
 	const renderProgressPoint = () => {
@@ -162,18 +162,6 @@ export const Dashboard: React.FC<any> = (props) => {
 						</div>
 					</Fragment>
 				)}
-			</div>
-			<div className='dashboard-my-goals'>
-				<div className='my-goal-title'>
-					<Typography variant='h3' className='home-title'>
-						{t('myGoals')}
-					</Typography>
-					{isModulePermission(1, 'MyGoal', 'View MyGoal') && (
-						<Button className='go-to-link' onClick={(e) => updateCurrentRoute(e, MY_GOAL)}>
-							<GoToButton />
-						</Button>
-					)}
-				</div>
 			</div>
 		</Fragment>
 	);
