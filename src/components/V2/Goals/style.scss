@@ -221,7 +221,7 @@
 	.okr-drawer-area {
 		background-color: $backgroundColor1;
 		.drawer-head {
-			display: flex;
+			@include flex;
 			align-items: center;
 			justify-content: space-between;
 			padding: 0 5em;
@@ -253,7 +253,7 @@
 				.MuiSwitch-root {
 					width: 24px;
 					height: 14px;
-					display: flex;
+					@include flex;
 					padding: 0;
 					margin-right: 10px;
 					.MuiSwitch-track {
@@ -438,7 +438,7 @@
 		}
 	}
 	.matrics-field-seprator {
-		display: flex;
+		@include flex;
 		margin: 0 2em;
 		align-items: flex-end;
 	}
@@ -464,7 +464,7 @@
 }
 .kr-assign-contributor {
 	.assign-contributor-label {
-		display: flex;
+		@include flex;
 		align-items: center;
 		justify-content: space-between;
 		padding-bottom: 0.9375em;
@@ -550,7 +550,7 @@
 	}
 }
 .kr-contributor-people {
-	display: flex;
+	@include flex;
 	align-items: center;
 	padding-bottom: 1.875em;
 	.contributor-people-img {
@@ -563,7 +563,7 @@
 			text-transform: uppercase;
 		}
 		.MuiList-root {
-			display: flex;
+			@include flex;
 			align-items: center;
 			.MuiListItem-gutters {
 				padding-top: 0;
@@ -586,7 +586,7 @@
 				padding-left: 0;
 				.btn-wrap {
 					min-width: 5em;
-					display: flex;
+					@include flex;
 					opacity: 0;
 					justify-content: flex-end;
 					padding-right: 16px;
@@ -606,7 +606,7 @@
 				}
 			}
 			.MuiList-root {
-				display: flex;
+				@include flex;
 				align-items: center;
 				border-bottom: 1px solid $color2Light1;
 				padding-top: 1.0625em;
@@ -633,7 +633,7 @@
 					padding-left: 0;
 					.btn-wrap {
 						min-width: 5em;
-						display: flex;
+						@include flex;
 						justify-content: flex-end;
 						padding-right: 16px;
 					}
@@ -667,7 +667,7 @@
 .kr-decline-section {
 	min-width: 636px;
 	.kr-decline-head {
-		display: flex;
+		@include flex;
 		align-items: center;
 		justify-content: space-between;
 		padding-bottom: 1.25em;
@@ -680,7 +680,7 @@
 	}
 	.kr-decline-head-right {
 		.MuiList-root {
-			display: flex;
+			@include flex;
 			align-items: center;
 			justify-content: flex-end;
 			padding: 0;

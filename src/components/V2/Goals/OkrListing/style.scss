@@ -44,7 +44,7 @@
 		}
 	}
 	.expand-all {
-		display: flex;
+		@include flex;
 		align-items: center;
 		align-items: center;
 		svg {
@@ -57,10 +57,10 @@
 			text-transform: capitalize;
 		}
 		.expand-all-inner {
-			display: flex;
+			@include flex;
 			align-items: center;
 			padding: 5px 10px 5px 5px;
-			border-radius: 13px;
+			@include border-radius(1em);
 			cursor: pointer;
 			@include transition;
 			&:hover {
@@ -249,7 +249,7 @@
 				}
 			}
 			.orphen-action-btn {
-				display: flex;
+				@include flex;
 				align-items: center;
 				position: absolute;
 				top: -0.1875em;
@@ -275,7 +275,7 @@
 		}
 		&.drafted-okr-content {
 			.draft-action-message {
-				display: flex;
+				@include flex;
 				align-items: center;
 				position: absolute;
 				top: 0;
@@ -340,7 +340,7 @@
 			}
 		}
 		.card-toggle {
-			display: flex;
+			@include flex;
 			align-items: center;
 			.btn3 {
 				svg {
@@ -362,7 +362,7 @@
 			.action-message-wrap {
 				position: relative;
 				.action-message {
-					display: flex;
+					@include flex;
 					align-items: center;
 					margin-left: 0.3125em;
 					.MuiTypography-body2 {
@@ -420,7 +420,7 @@
 				height: 30px;
 				background: $color1;
 				border-radius: 100%;
-				display: flex;
+				@include flex;
 				justify-content: center;
 				align-items: center;
 				margin-right: 0.9375em;
