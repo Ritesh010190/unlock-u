@@ -172,6 +172,7 @@
 						.orphen-action-btn {
 							opacity: 1;
 						}
+
 						.action-message {
 							opacity: 0;
 							@include transition;
@@ -247,17 +248,6 @@
 					}
 				}
 			}
-			&:hover {
-				.action-message-wrap {
-					.orphen-action-btn {
-						opacity: 1;
-					}
-					.action-message {
-						opacity: 0;
-						@include transition;
-					}
-				}
-			}
 			.orphen-action-btn {
 				display: flex;
 				align-items: center;
@@ -271,14 +261,82 @@
 					margin-right: 0.5em;
 				}
 			}
+			&:hover {
+				.action-message-wrap {
+					.orphen-action-btn {
+						opacity: 1;
+					}
+					.action-message {
+						opacity: 0;
+						@include transition;
+					}
+				}
+			}
 		}
 		&.drafted-okr-content {
-			.action-message-wrap {
+			.draft-action-message {
+				display: flex;
+				align-items: center;
+				position: absolute;
+				top: 0;
+				left: 0.3125em;
+				opacity: 0;
+				@include transition;
+				.MuiTypography-body2 {
+					margin-left: 0.3125em;
+				}
+			}
+			&:hover {
+				.action-message-wrap {
+					.draft-action-message {
+						opacity: 1;
+					}
+					.action-message {
+						opacity: 0;
+						@include transition;
+					}
+				}
 			}
 			.drafted-okr-actions {
 				@include flex;
 				justify-content: space-between;
 				padding: 0 2.5625em 1em;
+				svg {
+					width: 1em;
+					height: 1em;
+					margin-right: 0.625em;
+				}
+				button {
+					@include transition;
+					svg {
+						vertical-align: bottom;
+					}
+					&.draft-btn {
+						svg {
+							path {
+								fill: $color1;
+							}
+						}
+					}
+					&.draft-delete-btn {
+						padding: 0;
+						color: $color9;
+						@include transition;
+						opacity: 0.5;
+						svg {
+							path {
+								fill: $color9;
+							}
+						}
+						.MuiTouchRipple-root {
+							display: none;
+						}
+						&:hover {
+							background-color: transparent;
+							opacity: 1;
+						}
+					}
+				}
 			}
 		}
 		.card-toggle {

@@ -394,7 +394,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									</Box>
 								</Box>
 								<Box className='okr-keys card-toggle'>
-									<OKRButton className='btn3 btn3-gray btn-collapsed' icon={<LinkIcon />} text={'Key Result'} />
+									<OKRButton className='btn3 btn3-gray btn-collapsed' text={'Key Result'} />
 									<Box className='action-message-wrap'>
 										<Box className='action-message'>
 											<InfoIcon />
@@ -443,7 +443,7 @@ export const OkrListing: React.FC<any> = (props) => {
 						<Box className='drafted-okr-actions'>
 							<Box>
 								<OKRButton className='button-blue-text draft-btn' icon={<SaveAsDraft />} text={t('saveAsDraft')} />
-								<OKRButton className='button-gray-text draft-delete-btn' text={'Delete Draft'} />
+								<OKRButton className='button-gray-text draft-delete-btn' icon={<DeleteIcon />} text={'Delete Draft'} />
 							</Box>
 							<Box>
 								<OKRButton className='button-blue-text' text={'Cancel'} />
