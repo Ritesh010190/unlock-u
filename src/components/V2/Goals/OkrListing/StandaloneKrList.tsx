@@ -10,7 +10,7 @@ import { OkrProgressBar } from './OkrProgressBar';
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
 		provided,
-		showCard,
+		showActionButton,
 		getItemStyle,
 		snapshot,
 		okr,
@@ -31,7 +31,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 			className='my-obj-listing-content kr-listing-content'
 			key={`okr${okr.goalKeyId}`}
 			id={`myGoal${okr.goalKeyId}`}
-			onClick={(e) => showCard(e, okr.goalKeyId)}
+			onClick={(e) => showActionButton(e, okr)}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
 			<Box className='my-obj-listing-inner'>

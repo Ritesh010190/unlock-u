@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Button, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
-import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
+import { DownArrowIcon, RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
@@ -11,7 +11,7 @@ import { OkrProgressBar } from './OkrProgressBar';
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
 		provided,
-		showCard,
+		showActionButton,
 		getItemStyle,
 		snapshot,
 		okr,
@@ -32,7 +32,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			className='my-obj-listing-content'
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
-			onClick={(e) => showCard(e, okr.goalObjectiveId)}
+			onClick={(e) => showActionButton(e, okr)}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
 			<Box className='my-obj-listing-inner'>
@@ -50,7 +50,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<Box className='okr-keys card-toggle'>
 								<OKRButton
 									className='btn3 btn-collapsed'
-									icon={<RightArrowIcon />}
+									icon={!okr.expand ? <RightArrowIcon /> : <DownArrowIcon />}
 									text={`${okr.myGoalsDetails.length} ${t('keyResults')}`}
 								/>
 								<OkrFieldActions />

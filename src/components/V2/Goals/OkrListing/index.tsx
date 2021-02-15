@@ -26,9 +26,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	} = props;
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 
-	const showCard = (e: any, goalId: number) => {
+	const showActionButton = (e: any, goal: any) => {
 		const updatedList = myGoalList.map((item: any) => {
-			if (item.goalObjectiveId === goalId) {
+			if (item.goalObjectiveId === goal.goalObjectiveId) {
 				if (item.expand) {
 					item.expand = false;
 				} else {
@@ -145,7 +145,7 @@ export const OkrListing: React.FC<any> = (props) => {
 														{okr.assignmentTypeId === 1 ? (
 															<StandaloneKrList
 																provided={provided}
-																showCard={showCard}
+																showActionButton={showActionButton}
 																getItemStyle={getItemStyle}
 																snapshot={snapshot}
 																okr={okr}
@@ -159,7 +159,7 @@ export const OkrListing: React.FC<any> = (props) => {
 														) : (
 															<ObjectiveList
 																provided={provided}
-																showCard={showCard}
+																showActionButton={showActionButton}
 																getItemStyle={getItemStyle}
 																snapshot={snapshot}
 																okr={okr}
