@@ -66,6 +66,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isListEnabled, setIsListEnabled] = useState<boolean>(false);
 
 	useEffect(() => {
+		if (keyAttribute && keyAttribute.contributors) {
+			setContributorDetails(keyAttribute.contributors);
+		} else if (keyData && keyData.contributors) {
+			setContributorDetails(keyData.contributors);
+		}
+	}, [keyAttribute, keyData]);
+	useEffect(() => {
 		if (Boolean(okrMasterData)) {
 			setMasterData();
 			const { metricMasters } = okrMasterData;
@@ -501,6 +508,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									{...props}
 									contributorDetails={contributorDetails}
 									keyAttribute={keyAttribute}
+									keyData={keyData}
 									objectiveEndDate={objectiveEndDate}
 									getCurrencyIcon={getCurrencyIcon}
 									t={props.t}

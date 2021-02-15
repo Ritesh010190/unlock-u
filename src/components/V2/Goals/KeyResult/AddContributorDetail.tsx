@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Box, FormLabel, InputAdornment, TextField, ButtonGroup, Avatar, Typography } from '@material-ui/core';
+import { Box, FormLabel, InputAdornment, TextField, ButtonGroup, Typography } from '@material-ui/core';
 import moment from 'moment';
 import DatePicker from '../../../Common/DatePicker';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { Enums } from '../../../../config/enums';
 import { formatDate } from '../../../../config/utils';
-import { OKRPopover } from '../../../Common/OKRPopover';
 import '../style.scss';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
@@ -42,17 +41,22 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		message: '',
 		metricName: '',
 		currencyName: '',
+		objectiveName: objectiveDetail?.objectiveName,
 	};
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(contributorObject);
 	const [isWithParentObjective, setIsWithParentObjective] = useState<Boolean>(false);
 	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(contributorObject);
+	const [contributorDetail, setContributorDetail] = useState<any>([]);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
 	});
 
+	useEffect(() => {
+		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
+	}, [selectedContributorDetails]);
 	useEffect(() => {
 		const { startDate, dueDate, metricId } = keyAttribute;
 		if (startDate) {
@@ -98,8 +102,29 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
 		}
+		if (keyData) {
+			setKRContributorDetail({
+				...krContributorDetail,
+				keyResult: keyData?.keyDescription,
+				startDate: getDateDifference(keyData.startDate, 'startDate'),
+				dueDate: getDateDifference(keyData.dueDate, 'dueDate'),
+			});
+		}
+		if (keyAttribute) {
+			if (keyAttribute.startDate) {
+				setKRContributorDetail({
+					...krContributorDetail,
+					startDate: getDateDifference(keyAttribute.startDate, 'startDate'),
+				});
+			} else if (keyAttribute.dueDate) {
+				setKRContributorDetail({
+					...krContributorDetail,
+					dueDate: getDateDifference(keyAttribute.dueDate, 'dueDate'),
+				});
+			}
+		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [keyAttribute]);
+	}, [keyAttribute, keyData]);
 	useEffect(() => {
 		if (okrMasterData) {
 			const { assignmentTypes } = okrMasterData;
@@ -117,6 +142,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 	}, [okrMasterData]);
 
+	const getDateDifference = (date: any, keyName: string) => {
+		const datesDifferenceInDays = moment(new Date(krContributorDetail[keyName] || new Date())).isAfter(
+			new Date(formatDate(date) || new Date()),
+			'days'
+		);
+		return !datesDifferenceInDays ? date : krContributorDetail[keyName];
+	};
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;
 		const regexpWithDecimal = /^(\d*\.)?\d+$/;
@@ -265,19 +297,41 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			...krContributorDetail,
 			assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
 		});
+		if (okrMasterData) {
+			const { assignmentTypes } = okrMasterData;
+			const updatedData =
+				assignmentTypes && assignmentTypes.length
+					? assignmentTypes.map((assignmentType: any) => {
+							assignmentType.activeButton = '';
+							if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
+								assignmentType.activeButton = Enums.ACTIVE;
+							}
+							return assignmentType;
+					  })
+					: [];
+			setKRAssignmentTypes([...updatedData]);
+		}
 	};
 
 	return (
 		<Box className='kr-assign-contributor-attr'>
 			<form className='okr-attributes-form' noValidate autoComplete='off'>
 				<Box className='kr-contributor-people'>
-					<Avatar alt='' src='test.jpg' className='contributor-people-img'>
-						SG
-					</Avatar>
-					<Box className='contributor-people-info'>
-						<Typography variant='h4'>Matthew Olaoluwa</Typography>
-						<Typography variant='body2'>Scrum Master</Typography>
-					</Box>
+					<UserAvatarGroup
+						contributorDetails={contributorDetail}
+						avatarClassName='contributor-people-img'
+						isButtonVisible={false}
+						isButtonDisable={true}
+						avatarGroupClassName='contributor-user-avatar'
+					/>
+					{contributorDetail && contributorDetail.length ? (
+						<Box className='contributor-people-info'>
+							<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
+							<Typography variant='body2'>{contributorDetail[0]?.designation}</Typography>
+						</Box>
+					) : (
+						<> </>
+					)}
 				</Box>
 				<Box className='kr-field-row kr-assign-type'>
 					<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
@@ -325,7 +379,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				<Box className='kr-field-row date-settings'>
 					<DatePicker
 						id={'kr-contributor-start-date'}
-						value={krContributorDetail.startDate || keyData.startDate}
+						value={krContributorDetail.startDate}
 						handleDateChange={(date: any) => {
 							setOpenCalender(false);
 							setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(date)) });
@@ -351,7 +405,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					/>
 					<DatePicker
 						id={'kr-contributor-due-date'}
-						value={krContributorDetail.dueDate || keyData.dueDate}
+						value={krContributorDetail.dueDate}
 						handleDateChange={(date: any) => {
 							setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(date)) });
 							setOpenCalender(false);
