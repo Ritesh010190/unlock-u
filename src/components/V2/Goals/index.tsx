@@ -110,10 +110,12 @@ export const Goals: React.FC<any> = (props) => {
 		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item: any) => {
-				item.myGoalsDetails = item.myGoalsDetails.map((subItem: any) => ({
-					...subItem,
-					noOfContributor: subItem.contributors.length + 1,
-				}));
+				item.myGoalsDetails = item.myGoalsDetails
+					? item.myGoalsDetails.map((subItem: any) => ({
+							...subItem,
+							noOfContributor: subItem.contributors.length + 1,
+					  }))
+					: [];
 
 				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
@@ -212,6 +214,8 @@ export const Goals: React.FC<any> = (props) => {
 					myGoalList={myGoalList}
 					t={t}
 					currentUser={currentUser}
+					durationCycleDetail={durationCycleDetail}
+					year={year}
 				/>
 			</Box>
 		</Box>

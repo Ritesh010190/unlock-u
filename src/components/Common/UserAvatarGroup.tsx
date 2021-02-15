@@ -23,16 +23,7 @@ interface UserAvatarGroupProps {
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
-	const {
-		contributorDetails,
-		handleAddUserClick,
-		addButtonClassName,
-		avatarClassName,
-		avatarGroupClassName,
-		isButtonVisible,
-		isButtonDisable,
-		max,
-	} = props;
+	const { contributorDetails, handleAddUserClick, avatarClassName, isButtonVisible, isButtonDisable, max } = props;
 
 	return (
 		<Box className='contributors'>
@@ -59,9 +50,7 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						)}
 					</AvatarGroup>
 				) : (
-					<AvatarGroup max={max || 10} className='contributor-list'>
-						<Avatar className={avatarClassName}></Avatar>
-					</AvatarGroup>
+					<></>
 				)}
 				{isButtonVisible ? (
 					<OKRButton
