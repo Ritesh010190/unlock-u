@@ -1,21 +1,14 @@
 import React, { Fragment, useState } from 'react';
-import { Box, Button, Collapse, List, ListItem, Slider, TextField, Tooltip, Typography } from '@material-ui/core';
-import { AddIconSvg, DragIndicator, EditIcon, InfoIcon, DeleteIcon } from '../../../../config/svg/CommonSvg';
-import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
-import { LinkIcon } from '../../../../config/svg/CommonSvg';
+import { Box, Typography } from '@material-ui/core';
 import { OkrListingHead } from './OkrListHead';
-import { OkrProgressBar } from './OkrProgressBar';
-import DatePicker from '../../../Common/DatePicker';
 import { DurationCycleDetailProps } from '../dataTypes';
 import './style.scss';
-import { OkrFieldActions } from '../OkrFieldAction';
-import { OKRButton } from '../../../Common/OKRButton';
 import { GoalOkrFilter } from '../OkrFilter';
 import { CreateObjective } from '../CreateObjective';
-import { getMonthDate } from '../../../../config/utils';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
-import { SaveAsDraft } from '../../../../config/svg/MyGoalSvg';
+import { ObjectiveList } from './ObjectiveList';
+import { StandaloneKrList } from './StandaloneKrList';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -32,6 +25,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		currentUser,
 	} = props;
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
+
 	const showCard = (e: any, goalId: number) => {
 		const updatedList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === goalId) {
@@ -57,7 +51,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenCalender(false);
 	};
 
-	const handleAddContrbutor = (e: any) => {
+	const handleAddContributor = (e: any) => {
 		e.preventDefault();
 		e.stopPropagation();
 	};
@@ -130,77 +124,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			<OkrListingHead />
 
-			{props.listOkrResult && props.listOkrResult.standAloneKr && props.listOkrResult.standAloneKr.length > 0 && (
-				<Box className='my-obj-listing'>
-					{props.listOkrResult.standAloneKr &&
-						props.listOkrResult.standAloneKr.length > 0 &&
-						props.listOkrResult.standAloneKr.map((kr: any, index: number) => (
-							<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
-								<Box className='my-obj-listing-inner'>
-									<List component='ul'>
-										<ListItem className='okr-col1 okr-drag-wrap'>
-											<Box className='okr-objective'>
-												{/* <DragIndicator /> */}
-												<Box>
-													<Tooltip title={kr.keyDescription} arrow>
-														<Typography variant='h4'>{kr.keyDescription}</Typography>
-													</Tooltip>
-												</Box>
-											</Box>
-											<Box className='okr-keys card-toggle'>
-												<OKRButton className='btn3 btn3-gray btn-collapsed' icon={<LinkIcon />} text={'Key Result'} />
-
-												<Box className='action-message-wrap'>
-													<Box className='action-message'>
-														<InfoIcon />
-														<Typography variant='body2'>Action Required</Typography>
-													</Box>
-													<Box className='orphen-action-btn'>
-														<OKRButton className='btn6 accept-btn' text={'Accept'} />
-														<OKRButton className='btn6 decline-btn' text={'Decline'} />
-													</Box>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='okr-col2'>
-											<Button className='add-btn2'>
-												<AddIconSvg />
-											</Button>
-										</ListItem>
-										<ListItem className='okr-col3'>
-											<Box className='due-date'>
-												<Box className='calender-date'>
-													<DatePicker
-														value={getMonthDate(kr.dueDate)}
-														handleDateChange={handleDateChange}
-														name={''}
-														showLabel={false}
-														minDate={new Date()}
-														maxDate={new Date()}
-														error={''}
-														helperText={''}
-														format='MMM d'
-														open={openCalender}
-														handleKeyboardButtonClick={handleKeyboardButtonClick}
-														disableToolbar={false}
-														durationCycleDetail={durationCycleDetail}
-														handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-														module='goal'
-													/>
-												</Box>
-												<Typography variant='body2'>{kr.dueCycle ? `Cycle ${kr.dueCycle}` : ''}</Typography>
-											</Box>
-										</ListItem>
-										<ListItem className='okr-col4'>
-											<OkrProgressBar okr={kr} type={'kr'} />
-										</ListItem>
-									</List>
-								</Box>
-							</Box>
-						))}
-				</Box>
-			)}
-
 			{props.listOkrResult &&
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
@@ -218,152 +141,37 @@ export const OkrListing: React.FC<any> = (props) => {
 												isDragDisabled={currentUser ? true : false}
 											>
 												{(provided: any, snapshot: any) => (
-													<Box
-														ref={provided.innerRef}
-														{...provided.draggableProps}
-														{...provided.dragHandleProps}
-														className='my-obj-listing-content'
-														key={`okr${okr.goalObjectiveId}`}
-														id={`myGoal${okr.goalObjectiveId}`}
-														onClick={(e) => showCard(e, okr.goalObjectiveId)}
-														style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
-													>
-														<Box className='my-obj-listing-inner'>
-															<Box className='okr-head'>
-																<List component='ul'>
-																	<ListItem className='okr-col1 okr-drag-wrap'>
-																		<Box className='okr-objective'>
-																			<DragIndicator />
-																			<Box>
-																				<Tooltip title={okr.objectiveName} arrow>
-																					<Typography variant='h4'>{okr.objectiveName}</Typography>
-																				</Tooltip>
-																			</Box>
-																		</Box>
-																		<Box className='okr-keys card-toggle'>
-																			<OKRButton
-																				className='btn3 btn-collapsed'
-																				icon={<RightArrowIcon />}
-																				text={`${okr.myGoalsDetails.length} ${t('keyResults')}`}
-																			/>
-																			<OkrFieldActions />
-																		</Box>
-																	</ListItem>
-																	<ListItem className='okr-col2'>
-																		<Button className='add-btn2' onClick={handleAddContrbutor}>
-																			<AddIconSvg />
-																		</Button>
-																	</ListItem>
-																	<ListItem className='okr-col3'>
-																		<Box className='due-date'>
-																			<Box className='calender-date'>
-																				<DatePicker
-																					value={getMonthDate(okr.dueDate)}
-																					handleDateChange={handleDateChange}
-																					name={''}
-																					showLabel={false}
-																					minDate={new Date()}
-																					maxDate={new Date()}
-																					error={''}
-																					helperText={''}
-																					format='MMM d'
-																					open={openCalender}
-																					handleKeyboardButtonClick={handleKeyboardButtonClick}
-																					disableToolbar={false}
-																					durationCycleDetail={durationCycleDetail}
-																					handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																					module='goal'
-																				/>
-																			</Box>
-																			<Typography variant='body2'>
-																				{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}
-																			</Typography>
-																		</Box>
-																	</ListItem>
-																	<ListItem className='okr-col4'>
-																		<OkrProgressBar okr={okr} type={'okr'} />
-																	</ListItem>
-																</List>
-															</Box>
-															<Collapse className='okr-keys-listing' in={okr.expand}>
-																{okr.myGoalsDetails.map((kr: any) => (
-																	<Box className='my-obj-listing-content kr-listing-content'>
-																		<Box className='my-obj-listing-inner'>
-																			<List component='ul'>
-																				<ListItem className='okr-col1 okr-drag-wrap'>
-																					<Box className='okr-objective'>
-																						<Box>
-																							<Tooltip title={kr.keyDescription} arrow>
-																								<Typography variant='h4'>{kr.keyDescription}</Typography>
-																							</Tooltip>
-																						</Box>
-																					</Box>
-																					<Box className='okr-keys card-toggle'>
-																						<OKRButton className='btn3  btn3-gray btn-collapsed' text={'Key Result'} />
-																						<OkrFieldActions />
-																					</Box>
-																				</ListItem>
-																				<ListItem className='okr-col2'>
-																					<Button className='add-btn2'>
-																						<AddIconSvg />
-																					</Button>
-																				</ListItem>
-																				<ListItem className='okr-col3'>
-																					<Box className='due-date'>
-																						<Box className='calender-date'>
-																							<DatePicker
-																								value={getMonthDate(kr.dueDate)}
-																								handleDateChange={handleDateChange}
-																								name={''}
-																								showLabel={false}
-																								minDate={new Date()}
-																								maxDate={new Date()}
-																								error={''}
-																								helperText={''}
-																								format='MMM d'
-																								open={openCalender}
-																								handleKeyboardButtonClick={handleKeyboardButtonClick}
-																								disableToolbar={false}
-																								durationCycleDetail={durationCycleDetail}
-																								handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																								module='goal'
-																							/>
-																						</Box>
-																						<Typography variant='body2'>
-																							{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}
-																						</Typography>
-																					</Box>
-																				</ListItem>
-																				<ListItem className='okr-col4'>
-																					<OkrProgressBar okr={kr} type={'kr'} />
-																				</ListItem>
-																			</List>
-																		</Box>
-																	</Box>
-																))}
-																<Box className='add-kr-textfield'>
-																	<Box
-																		className='kr-field'
-																		display='flex'
-																		alignItems='center'
-																		justifyContent='space-between'
-																	>
-																		<TextField
-																			className='add-kr'
-																			multiline
-																			rows={1}
-																			placeholder='Add Key Result'
-																			InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-																		/>
-																		<OKRButton className='delete-btn' icon={<DeleteIcon />} />
-																	</Box>
-																</Box>
-																<Box className='key-result-action'>
-																	<OKRButton className='add-key-btn' icon={<AddIconSvg />} text={'Add Key Result'} />
-																</Box>
-															</Collapse>
-														</Box>
-													</Box>
+													<Fragment>
+														{okr.assignmentTypeId === 1 ? (
+															<StandaloneKrList
+																provided={provided}
+																showCard={showCard}
+																getItemStyle={getItemStyle}
+																snapshot={snapshot}
+																okr={okr}
+																handleAddContributor={handleAddContributor}
+																handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																handleDateChange={handleDateChange}
+																handleKeyboardButtonClick={handleKeyboardButtonClick}
+																openCalender={openCalender}
+																t={t}
+															/>
+														) : (
+															<ObjectiveList
+																provided={provided}
+																showCard={showCard}
+																getItemStyle={getItemStyle}
+																snapshot={snapshot}
+																okr={okr}
+																handleAddContributor={handleAddContributor}
+																handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																handleDateChange={handleDateChange}
+																handleKeyboardButtonClick={handleKeyboardButtonClick}
+																openCalender={openCalender}
+																t={t}
+															/>
+														)}
+													</Fragment>
 												)}
 											</Draggable>
 										))
@@ -380,79 +188,6 @@ export const OkrListing: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			<Box className='my-obj-listing'>
-				<Box className='my-obj-listing-content drafted-okr-content'>
-					<Box className='my-obj-listing-inner'>
-						<List component='ul'>
-							<ListItem className='okr-col1 okr-drag-wrap'>
-								<Box className='okr-objective'>
-									{/* <DragIndicator /> */}
-									<Box>
-										<Tooltip title='Lorem ipsum dolor sit amet' arrow>
-											<Typography variant='h4'>Lorem ipsum dolor sit amet</Typography>
-										</Tooltip>
-									</Box>
-								</Box>
-								<Box className='okr-keys card-toggle'>
-									<OKRButton className='btn3 btn3-gray btn-collapsed' text={'Key Result'} />
-									<Box className='action-message-wrap'>
-										<Box className='action-message'>
-											<InfoIcon />
-											<Typography variant='body2'>Action Required</Typography>
-										</Box>
-										<Box className='draft-action-message'>
-											<InfoIcon />
-											<Typography variant='body2' className='drafted-alert'>
-												{t('saveAsDraft')}
-											</Typography>
-										</Box>
-									</Box>
-								</Box>
-							</ListItem>
-							<ListItem className='okr-col2'>
-								<Button className='add-btn2'>
-									<AddIconSvg />
-								</Button>
-							</ListItem>
-							<ListItem className='okr-col3'>
-								<Box className='due-date'>
-									<Box className='calender-date'>
-										<DatePicker
-											value={'Mar 31'}
-											handleDateChange={handleDateChange}
-											name={''}
-											showLabel={false}
-											minDate={new Date()}
-											maxDate={new Date()}
-											error={''}
-											helperText={''}
-											format='MMM d'
-											open={openCalender}
-											handleKeyboardButtonClick={handleKeyboardButtonClick}
-											disableToolbar={false}
-											durationCycleDetail={durationCycleDetail}
-											handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-											module='goal'
-										/>
-									</Box>
-									<Typography variant='body2'>Cycle Q1, 2021</Typography>
-								</Box>
-							</ListItem>
-							<ListItem className='okr-col4'>{/* <OkrProgressBar /> */}</ListItem>
-						</List>
-						<Box className='drafted-okr-actions'>
-							<Box>
-								<OKRButton className='button-blue-text draft-btn' icon={<SaveAsDraft />} text={t('saveAsDraft')} />
-								<OKRButton className='button-gray-text draft-delete-btn' icon={<DeleteIcon />} text={'Delete Draft'} />
-							</Box>
-							<Box>
-								<OKRButton className='button-blue-text' text={'Cancel'} />
-								<OKRButton className='button-blue-filled' text={t('saveAndExitBtn')} />
-							</Box>
-						</Box>
-					</Box>
-				</Box>
-			</Box>
 		</Fragment>
 	);
 };
