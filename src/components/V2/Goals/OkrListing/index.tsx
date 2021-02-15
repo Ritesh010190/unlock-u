@@ -8,7 +8,6 @@ import { OkrProgressBar } from './OkrProgressBar';
 import DatePicker from '../../../Common/DatePicker';
 import { DurationCycleDetailProps } from '../dataTypes';
 import './style.scss';
-import { SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { OKRButton } from '../../../Common/OKRButton';
 import { GoalOkrFilter } from '../OkrFilter';
@@ -16,6 +15,7 @@ import { CreateObjective } from '../CreateObjective';
 import { getMonthDate } from '../../../../config/utils';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
+import { SaveAsDraft } from '../../../../config/svg/MyGoalSvg';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -135,7 +135,7 @@ export const OkrListing: React.FC<any> = (props) => {
 					{props.listOkrResult.standAloneKr &&
 						props.listOkrResult.standAloneKr.length > 0 &&
 						props.listOkrResult.standAloneKr.map((kr: any, index: number) => (
-							<Box className='my-obj-listing-content kr-listing-content orphen-kr'>
+							<Box className='my-obj-listing-content kr-listing-content orphen-kr-content'>
 								<Box className='my-obj-listing-inner'>
 									<List component='ul'>
 										<ListItem className='okr-col1 okr-drag-wrap'>
@@ -380,6 +380,79 @@ export const OkrListing: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
+			<Box className='my-obj-listing'>
+				<Box className='my-obj-listing-content drafted-okr-content'>
+					<Box className='my-obj-listing-inner'>
+						<List component='ul'>
+							<ListItem className='okr-col1 okr-drag-wrap'>
+								<Box className='okr-objective'>
+									{/* <DragIndicator /> */}
+									<Box>
+										<Tooltip title='Lorem ipsum dolor sit amet' arrow>
+											<Typography variant='h4'>Lorem ipsum dolor sit amet</Typography>
+										</Tooltip>
+									</Box>
+								</Box>
+								<Box className='okr-keys card-toggle'>
+									<OKRButton className='btn3 btn3-gray btn-collapsed' icon={<LinkIcon />} text={'Key Result'} />
+									<Box className='action-message-wrap'>
+										<Box className='action-message'>
+											<InfoIcon />
+											<Typography variant='body2'>Action Required</Typography>
+										</Box>
+										<Box className='draft-action-message'>
+											<InfoIcon />
+											<Typography variant='body2' className='drafted-alert'>
+												{t('saveAsDraft')}
+											</Typography>
+										</Box>
+									</Box>
+								</Box>
+							</ListItem>
+							<ListItem className='okr-col2'>
+								<Button className='add-btn2'>
+									<AddIconSvg />
+								</Button>
+							</ListItem>
+							<ListItem className='okr-col3'>
+								<Box className='due-date'>
+									<Box className='calender-date'>
+										<DatePicker
+											value={'Mar 31'}
+											handleDateChange={handleDateChange}
+											name={''}
+											showLabel={false}
+											minDate={new Date()}
+											maxDate={new Date()}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											open={openCalender}
+											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											disableToolbar={false}
+											durationCycleDetail={durationCycleDetail}
+											handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+											module='goal'
+										/>
+									</Box>
+									<Typography variant='body2'>Cycle Q1, 2021</Typography>
+								</Box>
+							</ListItem>
+							<ListItem className='okr-col4'>{/* <OkrProgressBar /> */}</ListItem>
+						</List>
+						<Box className='drafted-okr-actions'>
+							<Box>
+								<OKRButton className='button-blue-text draft-btn' icon={<SaveAsDraft />} text={t('saveAsDraft')} />
+								<OKRButton className='button-gray-text draft-delete-btn' text={'Delete Draft'} />
+							</Box>
+							<Box>
+								<OKRButton className='button-blue-text' text={'Cancel'} />
+								<OKRButton className='button-blue-filled' text={t('saveAndExitBtn')} />
+							</Box>
+						</Box>
+					</Box>
+				</Box>
+			</Box>
 		</Fragment>
 	);
 };

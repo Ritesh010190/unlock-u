@@ -85,7 +85,8 @@ export const KrContributorList: React.FC<any> = (props) => {
 								>
 									{expandContributor && expandContributor.employeeId === item.employeeId ? (
 										<OKRPopover
-											popperClassName={'all-contributor-list'}
+											popperClassName={'contributor-popup'}
+											popperInnerClass={'contributor-popup-inner'}
 											addButtonClassName='add-btn'
 											isButtonVisible={false}
 											anchorEl={setAddAnchorEl}

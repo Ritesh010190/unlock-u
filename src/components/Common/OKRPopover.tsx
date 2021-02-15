@@ -6,6 +6,7 @@ import { AddIconSvg } from '../../config/svg/CommonSvg';
 
 interface OKRPopoverProps {
 	popperClassName?: string;
+	popperInnerClass?: string;
 	addButtonClassName?: string;
 	anchorEl?: any;
 	open?: boolean;
@@ -20,6 +21,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 	const {
 		popperClassName,
 		addButtonClassName,
+		popperInnerClass,
 		anchorEl,
 		open,
 		setOpen,
@@ -50,7 +52,7 @@ export const OKRPopover: React.FC<OKRPopoverProps> = (props) => {
 				horizontal: 'left',
 			}}
 		>
-			<Box className='search-contributor-inner'>
+			<Box className={popperInnerClass || ''}>
 				{isButtonVisible ? (
 					<OKRButton className={addButtonClassName || ''} icon={<AddIconSvg />} color='primary' />
 				) : (

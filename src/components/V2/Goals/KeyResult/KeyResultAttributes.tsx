@@ -468,6 +468,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							/>
 							<OKRPopover
 								popperClassName={'search-contributor-popup'}
+								popperInnerClass={'search-contributor-inner'}
 								addButtonClassName='add-btn3'
 								isButtonVisible={true}
 								anchorEl={addContributorAnchorEl}

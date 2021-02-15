@@ -236,7 +236,7 @@
 				}
 			}
 		}
-		&.orphen-kr {
+		&.orphen-kr-content {
 			.card-toggle {
 				.btn3 {
 					svg {
@@ -257,6 +257,28 @@
 						@include transition;
 					}
 				}
+			}
+			.orphen-action-btn {
+				display: flex;
+				align-items: center;
+				position: absolute;
+				top: -0.1875em;
+				left: 0.3125em;
+				background: $backgroundColor9;
+				opacity: 0;
+				@include transition;
+				.MuiButton-root {
+					margin-right: 0.5em;
+				}
+			}
+		}
+		&.drafted-okr-content {
+			.action-message-wrap {
+			}
+			.drafted-okr-actions {
+				@include flex;
+				justify-content: space-between;
+				padding: 0 2.5625em 1em;
 			}
 		}
 		.card-toggle {
@@ -386,22 +408,12 @@
 }
 
 .my-obj-title {
-	display: flex;
+	@include flex;
 	align-items: center;
 	.home-title {
 		margin-right: 0.9375em;
 	}
-}
-.orphen-action-btn {
-	display: flex;
-	align-items: center;
-	position: absolute;
-	top: -0.1875em;
-	left: 0.3125em;
-	background: $backgroundColor9;
-	opacity: 0;
-	@include transition;
-	.MuiButton-root {
-		margin-right: 0.5em;
+	.goal-okr-filter {
+		@include flex;
 	}
 }

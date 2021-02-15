@@ -659,6 +659,11 @@
 	background: rgba(98, 98, 98, 0.1);
 	padding: 0.125em 0.4375em;
 }
+.contributor-popup {
+	.contributor-popup-inner {
+		padding: 1.25em;
+	}
+}
 .kr-decline-section {
 	min-width: 636px;
 	.kr-decline-head {
