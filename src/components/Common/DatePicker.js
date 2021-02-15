@@ -6,7 +6,7 @@ import DateFnsUtils from '@date-io/date-fns';
 import { getLocalStorageItem } from '../../services/StorageService';
 import { CalenderIcon } from '../../config/svg/CommonSvg';
 import { useTranslation } from 'react-i18next';
-import { formatDate } from '../../config/utils';
+import { createUUID, formatDate } from '../../config/utils';
 
 export default function DatePicker(props) {
 	const {
@@ -72,7 +72,7 @@ export default function DatePicker(props) {
 				autoOk
 				variant='inline'
 				format={format}
-				id='end-date'
+				id={createUUID()}
 				label={showLabel === false ? t('startDateLabel') : t('commonDueDate')}
 				value={value ? value : null}
 				onChange={(e) => handleDateChange(e, name)}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { Box, Button, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
@@ -23,6 +23,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
 		updateTextValue,
+		updateName,
 	} = props;
 
 	return (
@@ -48,7 +49,21 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<Typography variant='h4'>{okr.objectiveName}</Typography>
 										</Tooltip>
 									) : (
-										<TextField value={okr.objectiveName} onChange={(e) => updateTextValue(e, okr, 1)} />
+										<Fragment>
+											<TextField
+												rows={2}
+												multiline
+												value={okr.objectiveName}
+												fullWidth
+												onChange={(e) => updateTextValue(e, okr, 1)}
+											/>
+											<OKRButton className='btn3 btn-collapsed' text={'Save'} handleClick={(e) => updateName(e, okr)} />
+											<OKRButton
+												className='btn3 btn-collapsed'
+												text={'Cancel'}
+												handleClick={(e) => updateName(e, okr)}
+											/>
+										</Fragment>
 									)}
 								</Box>
 							</Box>
