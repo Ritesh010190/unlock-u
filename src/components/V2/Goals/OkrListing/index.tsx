@@ -26,13 +26,13 @@ export const OkrListing: React.FC<any> = (props) => {
 	} = props;
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 
-	const showActionButton = (e: any, goal: any) => {
+	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
-				if (item.expand) {
-					item.expand = false;
+				if (item[key]) {
+					item[key] = false;
 				} else {
-					item.expand = true;
+					item[key] = true;
 				}
 			}
 			return item;
@@ -95,6 +95,41 @@ export const OkrListing: React.FC<any> = (props) => {
 		} catch (e) {}
 	};
 
+	const updateTextValue = (e: any, data: any, type: number, keyData: any) => {
+		const { value } = e.target;
+		let updatedList = [];
+
+		if (type === 3) {
+			updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === data.goalKeyId) {
+					item.keyDescription = value;
+				}
+				return item;
+			});
+		} else if (type === 2) {
+			updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === data.goalObjectiveId) {
+					return item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === keyData.goalKeyId) {
+							keys.keyDescription = value;
+						}
+						return keys;
+					});
+				}
+				return item;
+			});
+		} else if (type === 1) {
+			updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === data.goalObjectiveId) {
+					item.objectiveName = value;
+				}
+				return item;
+			});
+		}
+
+		setMyGoalList(updatedList);
+	};
+
 	return (
 		<Fragment>
 			<Box className='my-obj-title'>
@@ -154,6 +189,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																handleDateChange={handleDateChange}
 																handleKeyboardButtonClick={handleKeyboardButtonClick}
 																openCalender={openCalender}
+																updateTextValue={updateTextValue}
 																t={t}
 															/>
 														) : (
@@ -168,6 +204,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																handleDateChange={handleDateChange}
 																handleKeyboardButtonClick={handleKeyboardButtonClick}
 																openCalender={openCalender}
+																updateTextValue={updateTextValue}
 																t={t}
 															/>
 														)}

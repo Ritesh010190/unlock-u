@@ -22,6 +22,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleKeyboardButtonClick,
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
+		updateTextValue,
 	} = props;
 
 	return (
@@ -32,7 +33,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			className='my-obj-listing-content'
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
-			onClick={(e) => showActionButton(e, okr)}
+			onClick={(e) => showActionButton(e, okr, 'expand')}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
 			<Box className='my-obj-listing-inner'>
@@ -42,9 +43,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<Box className='okr-objective'>
 								<DragIndicator />
 								<Box>
-									<Tooltip title={okr.objectiveName} arrow>
-										<Typography variant='h4'>{okr.objectiveName}</Typography>
-									</Tooltip>
+									{!okr.edit ? (
+										<Tooltip title={okr.objectiveName} arrow>
+											<Typography variant='h4'>{okr.objectiveName}</Typography>
+										</Tooltip>
+									) : (
+										<TextField value={okr.objectiveName} onChange={(e) => updateTextValue(e, okr, 1)} />
+									)}
 								</Box>
 							</Box>
 							<Box className='okr-keys card-toggle'>
@@ -53,7 +58,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									icon={!okr.expand ? <RightArrowIcon /> : <DownArrowIcon />}
 									text={`${okr.myGoalsDetails.length} ${t('keyResults')}`}
 								/>
-								<OkrFieldActions />
+								<OkrFieldActions showActionButton={showActionButton} okr={okr} />
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
@@ -98,14 +103,18 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									<ListItem className='okr-col1 okr-drag-wrap'>
 										<Box className='okr-objective'>
 											<Box>
-												<Tooltip title={kr.keyDescription} arrow>
-													<Typography variant='h4'>{kr.keyDescription}</Typography>
-												</Tooltip>
+												{!kr.edit ? (
+													<Tooltip title={kr.keyDescription} arrow>
+														<Typography variant='h4'>{kr.keyDescription}</Typography>
+													</Tooltip>
+												) : (
+													<TextField value={okr.objectiveName} onChange={(e) => updateTextValue(e, okr, 2, kr)} />
+												)}
 											</Box>
 										</Box>
 										<Box className='okr-keys card-toggle'>
 											<OKRButton className='btn3  btn3-gray btn-collapsed' text={'Key Result'} />
-											<OkrFieldActions />
+											<OkrFieldActions showActionButton={showActionButton} okr={okr} />
 										</Box>
 									</ListItem>
 									<ListItem className='okr-col2'>
