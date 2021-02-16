@@ -490,7 +490,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										</Box>
 										<Box className='orphen-action-btn'>
 											<OKRButton className='btn6 accept-btn' text={'Accept'} handleClick={handleDrawerOpen} />
-											<OKRButton className='btn6 decline-btn' text={'Decline'} handleClick={handleDrawerObjOpen} />
+											<OKRButton className='btn6 decline-btn' text={'Decline'} />
 										</Box>
 									</Box>
 								</Box>
