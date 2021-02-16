@@ -520,9 +520,10 @@
 .kr-add-objective-drawer {
 	.MuiListItem-gutters {
 		padding: 1em 0.625em;
-		border-bottom: 1px solid #efefef;
+		border-bottom: 1px solid $color10;
+		@include transition;
 		&:hover {
-			background: #e5f0ff;
+			background: $backgroundColor2;
 		}
 	}
 	.kr-add-objective-left {
