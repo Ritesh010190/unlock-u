@@ -501,7 +501,7 @@ export const OkrListing: React.FC<any> = (props) => {
 								</Button>
 							</ListItem>
 							<ListItem className='okr-col3'>
-								<Box className='due-date'>
+								<Box className='date-settings'>
 									<Box className='calender-date'>
 										<DatePicker
 											value=''
@@ -561,7 +561,7 @@ export const OkrListing: React.FC<any> = (props) => {
 									</Button>
 								</ListItem>
 								<ListItem className='okr-col3'>
-									<Box className='due-date'>
+									<Box className='date-settings'>
 										<Box className='calender-date'>
 											<DatePicker
 												value='Mar 31'

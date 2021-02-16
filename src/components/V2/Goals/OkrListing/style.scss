@@ -139,6 +139,9 @@
 				}
 			}
 			.date-settings {
+				.MuiInputLabel-root {
+					display: none;
+				}
 				input {
 					padding: 0;
 					width: 4.5em;
@@ -401,9 +404,6 @@
 		padding: 0;
 		border: 0;
 		margin: 0;
-	}
-	.MuiInputLabel-root {
-		display: none;
 	}
 }
 .key-result-action {
