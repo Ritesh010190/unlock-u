@@ -166,7 +166,7 @@
 			border-radius: 6px;
 			&:hover,
 			&.active-okr-list {
-				box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+				box-shadow: $color3Light3;
 			}
 			.okr-head {
 				&:hover {

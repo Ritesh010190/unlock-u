@@ -195,7 +195,7 @@
 .okr-right-panel {
 	z-index: 9990 !important;
 	.MuiBackdrop-root {
-		background: rgba(41, 41, 41, 0.3);
+		background: $color3Light3;
 	}
 	.MuiDrawer-paper {
 		overflow: inherit;
@@ -410,6 +410,11 @@
 		.drawer-footer-actions {
 			padding: 0.75em 5em;
 		}
+		.kr-assign-contributor-attr {
+			.drawer-footer-actions {
+				padding: 1.25em;
+			}
+		}
 	}
 }
 .popper-menu-list {
@@ -489,14 +494,14 @@
 	}
 }
 .kr-assign-contributor-attr {
-	background: #efefef;
-	box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+	background: $color10;
+	box-shadow: 0px 10px 30px $color3Light3;
 	border-radius: 0.5em;
 	margin-top: 1.25em;
 
 	form {
 		padding: 1.25em;
-		background: #fff;
+		background: $backgroundColor1;
 		border-radius: 0.5em 0.5em 0 0;
 	}
 	.kr-field-row {
@@ -507,19 +512,16 @@
 		.MuiInput-root {
 			width: 100%;
 			.MuiInput-input {
-				border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+				border-bottom: 1.4px solid $color2Light1;
 				padding: 0 0 0.375em;
 			}
 		}
-	}
-	.drawer-footer-actions {
-		padding: 1.25em;
 	}
 	.kr-btn-group {
 		.MuiButton-root {
 			@include btn;
 			background-color: transparent;
-			border: 1px solid rgba(161, 171, 185, 0.5);
+			border: 1px solid $color2Light1;
 			color: $color3;
 			border-radius: 3em;
 			font-weight: normal;
@@ -670,6 +672,9 @@
 .contributor-popup {
 	.contributor-popup-inner {
 		padding: 1.25em;
+	}
+	.MuiPaper-root {
+		box-shadow: 0px 10px 30px $color3Light3;
 	}
 }
 .kr-decline-section {
