@@ -610,10 +610,12 @@
 	.kr-contributor-list-content {
 		margin-top: 0.5625em;
 		.kr-contributor-list-row {
+			&:hover {
+				background: $color10;
+				@include transition;
+			}
 			.contributor-user-avatar {
 				margin-right: 0.5em;
-				.MuiAvatar-root {
-				}
 			}
 			.MuiList-root {
 				@include flex;
@@ -631,6 +633,18 @@
 				}
 				.user-col2 {
 					width: 25%;
+					.MuiTypography-root {
+						@include flex;
+						align-items: center;
+					}
+					svg {
+						max-width: 0.9em;
+						max-height: 1em;
+						path {
+							fill: $color3;
+							stroke: $backgroundColor1;
+						}
+					}
 				}
 				.user-col3 {
 					width: 15%;
@@ -678,7 +692,7 @@
 	}
 }
 .kr-decline-section {
-	min-width: 605px;
+	min-width: 612px;
 	.kr-decline-head {
 		@include flex;
 		align-items: center;
@@ -746,6 +760,10 @@
 			}
 			svg {
 				max-width: 0.9em;
+				path {
+					fill: $color3;
+					stroke: $backgroundColor1;
+				}
 			}
 			.MuiTextField-root {
 				pointer-events: none;
