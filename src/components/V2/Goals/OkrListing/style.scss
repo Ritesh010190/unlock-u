@@ -44,7 +44,7 @@
 		}
 	}
 	.expand-all {
-		display: flex;
+		@include flex;
 		align-items: center;
 		align-items: center;
 		svg {
@@ -57,10 +57,10 @@
 			text-transform: capitalize;
 		}
 		.expand-all-inner {
-			display: flex;
+			@include flex;
 			align-items: center;
 			padding: 5px 10px 5px 5px;
-			border-radius: 13px;
+			@include border-radius(1em);
 			cursor: pointer;
 			@include transition;
 			&:hover {
@@ -138,7 +138,14 @@
 					padding-top: 0.375em;
 				}
 			}
-			.due-date {
+			.date-settings {
+				.MuiInputLabel-root {
+					display: none;
+				}
+				input {
+					padding: 0;
+					width: 4.5em;
+				}
 				.calender-date {
 					button {
 						padding: 0;
@@ -159,7 +166,7 @@
 			border-radius: 6px;
 			&:hover,
 			&.active-okr-list {
-				box-shadow: 0px 10px 30px rgba(41, 41, 41, 0.2);
+				box-shadow: $color3Light3;
 			}
 			.okr-head {
 				&:hover {
@@ -249,7 +256,7 @@
 				}
 			}
 			.orphen-action-btn {
-				display: flex;
+				@include flex;
 				align-items: center;
 				position: absolute;
 				top: -0.1875em;
@@ -257,6 +264,7 @@
 				background: $backgroundColor9;
 				opacity: 0;
 				@include transition;
+				@include border-radius(1em);
 				.MuiButton-root {
 					margin-right: 0.5em;
 				}
@@ -275,7 +283,7 @@
 		}
 		&.drafted-okr-content {
 			.draft-action-message {
-				display: flex;
+				@include flex;
 				align-items: center;
 				position: absolute;
 				top: 0;
@@ -340,7 +348,7 @@
 			}
 		}
 		.card-toggle {
-			display: flex;
+			@include flex;
 			align-items: center;
 			.btn3 {
 				svg {
@@ -362,7 +370,7 @@
 			.action-message-wrap {
 				position: relative;
 				.action-message {
-					display: flex;
+					@include flex;
 					align-items: center;
 					margin-left: 0.3125em;
 					.MuiTypography-body2 {
@@ -373,13 +381,9 @@
 		}
 	}
 }
-.due-date {
+.date-settings {
 	animation-name: fade-in;
 	animation-duration: 1.5s;
-	input {
-		padding: 0;
-		width: 4.5em;
-	}
 	.MuiInput-underline:before,
 	.MuiInput-underline:after {
 		display: none;
@@ -401,9 +405,6 @@
 		border: 0;
 		margin: 0;
 	}
-	.MuiInputLabel-root {
-		display: none;
-	}
 }
 .key-result-action {
 	padding-bottom: 0.3125em;
@@ -420,7 +421,7 @@
 				height: 30px;
 				background: $color1;
 				border-radius: 100%;
-				display: flex;
+				@include flex;
 				justify-content: center;
 				align-items: center;
 				margin-right: 0.9375em;
@@ -473,5 +474,108 @@
 	}
 	.goal-okr-filter {
 		@include flex;
+	}
+}
+
+.kr-accept-attributes-form {
+	.kr-field-row {
+		padding-bottom: 1.875em;
+		.MuiInput-root {
+			.MuiInput-input {
+				border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+				padding: 0 0 0.375em;
+			}
+		}
+		.kr-text-field {
+			&:hover {
+				.MuiFormLabel-root {
+					color: $color1 !important;
+				}
+				.MuiInput-root {
+					.MuiInput-input {
+						border-bottom: 1.4px solid $color1 !important;
+					}
+				}
+			}
+		}
+	}
+
+	.kr-measure-unit {
+		.MuiBox-root {
+			.measure-btn {
+				margin-right: 1.625em !important;
+				color: $color3 !important;
+			}
+		}
+		.kr-metrics-fileds {
+			max-width: 75%;
+			padding-bottom: 0;
+			padding-top: 1em;
+		}
+		.kr-metrics-fileds-wrap {
+			@include flex;
+		}
+	}
+}
+.kr-add-objective-drawer {
+	.MuiListItem-gutters {
+		padding: 1em 0.625em;
+		border-bottom: 1px solid $color10;
+		@include transition;
+		&:hover {
+			background: $backgroundColor2;
+		}
+	}
+	.kr-add-objective-left {
+		width: 60%;
+		.MuiTypography-h4 {
+			width: 100%;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+		.kr-short-info {
+			@include flex;
+			align-items: center;
+			padding-top: 0.3125em;
+		}
+	}
+	.btn-grey-border {
+		border: 1px solid $color9;
+		color: $color9;
+		margin-right: 1em;
+		padding: 0 0.7em;
+		height: auto;
+		border-radius: 3px;
+		font-size: $textSize2;
+		line-height: 18px;
+	}
+	.create-new-object {
+		padding-top: 1.25em;
+		.MuiButton-root.create-obj-btn {
+			font-size: $textSize3;
+			color: $color9;
+			font-style: italic;
+			padding: 0px;
+			max-width: 219px;
+			text-align: left;
+			font-weight: normal;
+			line-height: 1.125em;
+			.MuiButton-label {
+				span {
+					min-width: 40px;
+					height: 40px;
+					background: $color1;
+					@include border-radius(100%);
+					@include flex;
+					justify-content: center;
+					align-items: center;
+					margin-right: 0.4375em;
+				}
+			}
+			&:hover {
+				background: none;
+			}
+		}
 	}
 }

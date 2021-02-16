@@ -157,8 +157,9 @@ export const Goals: React.FC<any> = (props) => {
 
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('myObjective');
+		let topPos = element?.offsetTop;
 		if (element) {
-			element.scrollTo({ top: 200, left: 0, behavior: 'smooth' });
+			window.scrollTo({ top: topPos, left: 0, behavior: 'smooth' });
 			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
 			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
 		}
