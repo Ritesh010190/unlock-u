@@ -138,7 +138,11 @@
 					padding-top: 0.375em;
 				}
 			}
-			.due-date {
+			.date-settings {
+				input {
+					padding: 0;
+					width: 4.5em;
+				}
 				.calender-date {
 					button {
 						padding: 0;
@@ -373,13 +377,9 @@
 		}
 	}
 }
-.due-date {
+.date-settings {
 	animation-name: fade-in;
 	animation-duration: 1.5s;
-	input {
-		padding: 0;
-		width: 4.5em;
-	}
 	.MuiInput-underline:before,
 	.MuiInput-underline:after {
 		display: none;

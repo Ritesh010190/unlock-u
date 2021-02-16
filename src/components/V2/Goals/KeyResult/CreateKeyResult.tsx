@@ -154,7 +154,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					/>
 					{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 						<Box className='kr-field-right' display='flex' justifyContent='space-between'>
-							<Box className='due-date'>
+							<Box className='date-settings'>
 								<Box className='calender-date'>
 									<DatePicker
 										value={keyData.dueDate}

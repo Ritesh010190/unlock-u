@@ -36,7 +36,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 
 	return (
 		<Drawer
-			className='okr-drawer'
+			className='okr-right-panel'
 			onClose={handleDrawerClose}
 			anchor='right'
 			open={open || false}
@@ -45,30 +45,32 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 			<Button className='drawer-close-btn' onClick={handleDrawerClose}>
 				<RightArrowIcon />
 			</Button>
-			<Box className='okr-drawer-area'>
+			<Box className='drawer-area'>
 				<Box className='drawer-head'>
 					<Typography variant='h3'>{headerTitle || ''}</Typography>
 				</Box>
-				{/* Need to render children */}
-				{children}
-			</Box>
-			<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
-				{/* Two button will be default */}
-				{!Boolean(hideDefaultButton) ? (
-					<Fragment>
-						<OKRButton className='button-blue-text' text={'Cancel'} handleClick={handleCancelClick} />
-						<OKRButton
-							disabled={isSaveButtonDisabled || false}
-							className='button-blue-filled'
-							text={'Save'}
-							handleClick={handleSaveClick}
-						/>
-					</Fragment>
-				) : (
-					<></>
-				)}
-				{/* Add more button */}
-				{moreButton}
+				<Box className='drawer-content'>
+					{/* Need to render children */}
+					{children}
+					<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+						{/* Two button will be default */}
+						{!Boolean(hideDefaultButton) ? (
+							<Fragment>
+								<OKRButton className='button-blue-text' text={'Cancel'} handleClick={handleCancelClick} />
+								<OKRButton
+									disabled={isSaveButtonDisabled || false}
+									className='button-blue-filled'
+									text={'Save'}
+									handleClick={handleSaveClick}
+								/>
+							</Fragment>
+						) : (
+							<></>
+						)}
+						{/* Add more button */}
+						{moreButton}
+					</Box>
+				</Box>
 			</Box>
 		</Drawer>
 	);
