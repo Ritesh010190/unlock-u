@@ -110,10 +110,12 @@ export const Goals: React.FC<any> = (props) => {
 		let goalList =
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.map((item: any) => {
-				item.myGoalsDetails = item.myGoalsDetails.map((subItem: any) => ({
-					...subItem,
-					noOfContributor: subItem.contributors.length + 1,
-				}));
+				item.myGoalsDetails = item.myGoalsDetails
+					? item.myGoalsDetails.map((subItem: any) => ({
+							...subItem,
+							noOfContributor: subItem.contributors.length + 1,
+					  }))
+					: [];
 
 				if (objective && parseInt(objective) === item.goalObjectiveId) {
 					item.expand = true;
@@ -155,8 +157,9 @@ export const Goals: React.FC<any> = (props) => {
 
 	const scrollTo = (e: any) => {
 		let element = document.getElementById('myObjective');
+		let topPos = element?.offsetTop;
 		if (element) {
-			element.scrollTo({ top: 200, left: 0, behavior: 'smooth' });
+			window.scrollTo({ top: topPos, left: 0, behavior: 'smooth' });
 			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
 			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
 		}
@@ -212,6 +215,8 @@ export const Goals: React.FC<any> = (props) => {
 					myGoalList={myGoalList}
 					t={t}
 					currentUser={currentUser}
+					durationCycleDetail={durationCycleDetail}
+					year={year}
 				/>
 			</Box>
 		</Box>

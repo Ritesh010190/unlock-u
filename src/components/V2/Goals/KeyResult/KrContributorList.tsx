@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, List, ListItem, Popper, TextField, Typography } from '@material-ui/core';
+import { Box, List, ListItem, TextField, Typography, InputAdornment } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -8,14 +8,19 @@ import { NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 import { OKRPopover } from '../../../Common/OKRPopover';
 
 export const KrContributorList: React.FC<any> = (props) => {
-	const { t, keyData, keyAttribute, contributorDetails, objectiveEndDate, getCurrencyIcon } = props;
+	const {
+		t,
+		objectiveDetail,
+		keyData,
+		keyAttribute,
+		contributorDetails,
+		objectiveEndDate,
+		getCurrencyIcon,
+		okrMasterData,
+	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
-	const [anchorEl, setAnchorEl] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
-
-	const open = Boolean(anchorEl);
-	const id = open ? 'transitions-popper' : undefined;
 
 	const getMetricCurrencyIcon = (item: any) => {
 		let component: React.ReactNode = <></>;
@@ -43,11 +48,97 @@ export const KrContributorList: React.FC<any> = (props) => {
 		return component;
 	};
 	const expandCollapseHandleClick = (event: any, item: any) => {
-		expandContributor ? setExpandContributor(null) : setExpandContributor(item);
+		if (expandContributor) {
+			setExpandContributor(null);
+			setAddAnchorEl(null);
+			setAddOpen(false);
+		} else {
+			setExpandContributor(item);
+			setAddAnchorEl(event.currentTarget);
+			setAddOpen(true);
+		}
 	};
-	const onHandleAddClick = (event: any) => {
-		setAddAnchorEl(addAnchorEl ? null : event.currentTarget);
-		setAddOpen(true);
+	const MetricDetail = () => {
+		const { metricMasters } = okrMasterData;
+		const selectedMetricId = keyAttribute?.metricId
+			? keyAttribute.metricId
+			: keyData?.metricId === 0
+			? 5
+			: keyData?.metricId;
+		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+		let selectedCurrencyDetail: any = {};
+		const selectedMetric =
+			metricMasters && metricMasters.length
+				? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+				: null;
+		if (selectedMetric && selectedMetric?.name === 'Currency') {
+			const { metricDataMaster } = selectedMetric;
+			const selectedCurrency =
+				metricDataMaster && metricDataMaster.length
+					? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+					: null;
+			selectedCurrencyDetail = selectedCurrency;
+		}
+
+		return (
+			<Box display='flex'>
+				{selectedMetric.name === 'NoUnits' || selectedMetric.name === 'Boolean' ? (
+					<></>
+				) : (
+					<Box className='kr-metrics-fileds'>
+						<Box display='flex'>
+							<TextField
+								value={expandContributor?.currentValue || ''}
+								className='current-value'
+								label={'Current'}
+								disabled={true}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{selectedMetric.name === 'Percentage' ? (
+												<PercentageIcon />
+											) : selectedMetric.name === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+							<Box className='matrics-field-seprator' component='span'>
+								{'/'}
+							</Box>
+							<TextField
+								value={expandContributor?.targetValue || ''}
+								className='target-value'
+								label={'Target'}
+								disabled={true}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{selectedMetric.name === 'Percentage' ? (
+												<PercentageIcon />
+											) : selectedMetric.name === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+						</Box>
+					</Box>
+				)}
+			</Box>
+		);
 	};
 
 	return (
@@ -83,126 +174,41 @@ export const KrContributorList: React.FC<any> = (props) => {
 									className='kr-contributor-list-row'
 									onClick={(event: any) => expandCollapseHandleClick(event, item)}
 								>
-									{expandContributor && expandContributor.employeeId === item.employeeId ? (
-										<OKRPopover
-											popperClassName={'contributor-popup'}
-											popperInnerClass={'contributor-popup-inner'}
-											addButtonClassName='add-btn'
-											isButtonVisible={false}
-											anchorEl={setAddAnchorEl}
-											open={addOpen}
-											setOpen={setAddOpen}
-											setAnchorEl={setAddAnchorEl}
-											handlePopperClose={() => {}}
-										>
-											<Box className='kr-decline-section'>
-												<Box className='kr-decline-head' display='flex'>
-													<Box className='kr-contributor-people'>
-														<UserAvatarGroup
-															contributorDetails={[{ ...item }]}
-															avatarClassName=''
-															isButtonVisible={false}
-															isButtonDisable={true}
-															avatarGroupClassName='contributor-user-avatar'
-														/>
-														<Box className='contributor-people-info'>
-															<Typography variant='h4'>{`${item?.firstName} ${item?.lastName}`}</Typography>
-															<Typography variant='body2'>{item.designation}</Typography>
-														</Box>
-													</Box>
-													<Box className='kr-decline-head-right'>
-														<List component='ul'>
-															<ListItem>
-																<Typography variant='body1'>
-																	{getMonthDate(item?.dueDate || objectiveEndDate)}
-																</Typography>
-															</ListItem>
-															<ListItem>
-																<Typography variant='body2' className='pending-text'>
-																	{item?.krStatusName}
-																</Typography>
-															</ListItem>
-															<ListItem className='edit-row'>
-																<OKRButton disabled={true} icon={<EditIcon />} />
-															</ListItem>
-															<ListItem>
-																<OKRButton disabled={true} icon={<DeleteIcon />} />
-															</ListItem>
-														</List>
-													</Box>
-												</Box>
-												<Box className='kr-field-row'>
-													<TextField
-														className='kr-text-field kr-obj-text-field'
-														value='Implement regular usage of OKRs by end of quarter to increase alignment ‍'
-														multiline
-														rows={2}
-														label={t('objective')}
-														InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
-														disabled={true}
-														fullWidth
+									<Box>
+										<List component='ul'>
+											<ListItem className='user-col1'>
+												<Box display='flex'>
+													<UserAvatarGroup
+														contributorDetails={[{ ...item }]}
+														avatarClassName=''
+														isButtonVisible={false}
+														isButtonDisable={true}
+														avatarGroupClassName='contributor-user-avatar'
 													/>
-												</Box>
-												<Box className='kr-field-row'>
-													<TextField
-														className='kr-text-field'
-														value='Introduce OKRs and train 100% of employees on benefits, rhythm, expectations and process'
-														multiline
-														rows={2}
-														label={t('keyResultTab')}
-														InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
-														disabled={true}
-														fullWidth
-													/>
-												</Box>
-												<Box className='kr-field-row kr-metrics-fileds'>
-													<Box display='flex'>
-														<TextField value='20' className='current-value' label={'Current'} disabled={true} />
-														<Box className='matrics-field-seprator' component='span'>
-															{'/'}
-														</Box>
-														<TextField value='80' className='target-value' label={'Target'} disabled={true} />
+													<Box className='contributor-user-info'>
+														<Typography variant='h4'>{`${item?.firstName} ${item?.lastName}`}</Typography>
+														<Typography variant='body2'>{item.designation}</Typography>
 													</Box>
 												</Box>
-											</Box>
-										</OKRPopover>
-									) : (
-										<Box onClick={onHandleAddClick}>
-											<List component='ul'>
-												<ListItem className='user-col1'>
-													<Box display='flex'>
-														<UserAvatarGroup
-															contributorDetails={[{ ...item }]}
-															avatarClassName=''
-															isButtonVisible={false}
-															isButtonDisable={true}
-															avatarGroupClassName='contributor-user-avatar'
-														/>
-														<Box className='contributor-user-info'>
-															<Typography variant='h4'>{`${item?.firstName} ${item?.lastName}`}</Typography>
-															<Typography variant='body2'>{item.designation}</Typography>
-														</Box>
-													</Box>
-												</ListItem>
-												<ListItem className='user-col2'>
-													<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
-												</ListItem>
-												<ListItem className='user-col3'>
-													<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
-												</ListItem>
-												<ListItem className='user-col4'>
-													<Typography variant='body2' className='pending-text'>
-														{item?.krStatusName}
-													</Typography>
-												</ListItem>
-												<ListItem className='user-col5'>
-													<Box className='btn-wrap'>
-														<OKRButton disabled={true} icon={<DeleteIcon />} />
-													</Box>
-												</ListItem>
-											</List>
-										</Box>
-									)}
+											</ListItem>
+											<ListItem className='user-col2'>
+												<Typography variant='body1'>{getMetricCurrencyIcon(item)}</Typography>
+											</ListItem>
+											<ListItem className='user-col3'>
+												<Typography variant='body1'>{getMonthDate(item?.dueDate || objectiveEndDate)}</Typography>
+											</ListItem>
+											<ListItem className='user-col4'>
+												<Typography variant='body2' className='pending-text'>
+													{item?.krStatusName}
+												</Typography>
+											</ListItem>
+											<ListItem className='user-col5'>
+												<Box className='btn-wrap'>
+													<OKRButton disabled={true} icon={<DeleteIcon />} />
+												</Box>
+											</ListItem>
+										</List>
+									</Box>
 								</Box>
 							))
 						) : (
@@ -210,6 +216,93 @@ export const KrContributorList: React.FC<any> = (props) => {
 						)}
 					</Box>
 				</Box>
+			) : (
+				<></>
+			)}
+			{expandContributor ? (
+				<OKRPopover
+					popperClassName={'contributor-popup'}
+					popperInnerClass={'contributor-popup-inner'}
+					addButtonClassName='add-btn'
+					isButtonVisible={false}
+					anchorEl={addAnchorEl}
+					open={addOpen}
+					setOpen={setAddOpen}
+					setAnchorEl={setAddAnchorEl}
+					handlePopperClose={() => {
+						setAddAnchorEl(null);
+						setAddOpen(false);
+					}}
+				>
+					<Box className='kr-decline-section'>
+						<Box className='kr-decline-head' display='flex'>
+							<Box className='kr-contributor-people'>
+								<UserAvatarGroup
+									contributorDetails={[{ ...expandContributor }]}
+									avatarClassName=''
+									isButtonVisible={false}
+									isButtonDisable={true}
+									avatarGroupClassName='contributor-user-avatar'
+								/>
+								<Box className='contributor-people-info'>
+									<Typography variant='h4'>{`${expandContributor?.firstName} ${expandContributor?.lastName}`}</Typography>
+									<Typography variant='body2'>{expandContributor?.designation}</Typography>
+								</Box>
+							</Box>
+							<Box className='kr-decline-head-right'>
+								<List component='ul'>
+									<ListItem>
+										<Typography variant='body1'>
+											{getMonthDate(expandContributor?.dueDate || objectiveEndDate)}
+										</Typography>
+									</ListItem>
+									<ListItem>
+										<Typography variant='body2' className='pending-text'>
+											{expandContributor?.krStatusName}
+										</Typography>
+									</ListItem>
+									<ListItem className='edit-row'>
+										<OKRButton disabled={true} icon={<EditIcon />} />
+									</ListItem>
+									<ListItem>
+										<OKRButton disabled={true} icon={<DeleteIcon />} />
+									</ListItem>
+								</List>
+							</Box>
+						</Box>
+						{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
+							<Box className='kr-field-row'>
+								<TextField
+									className='kr-text-field kr-obj-text-field'
+									value={objectiveDetail?.objectiveName}
+									multiline
+									rows={2}
+									label={t('objective')}
+									InputProps={{ 'aria-label': t('objective'), disableUnderline: true }}
+									disabled={true}
+									fullWidth
+								/>
+							</Box>
+						) : (
+							<></>
+						)}
+						<Box className='kr-field-row'>
+							<TextField
+								className='kr-text-field'
+								value={keyData?.keyDescription}
+								multiline
+								rows={2}
+								label={t('keyResultTab')}
+								InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
+								disabled={true}
+								fullWidth
+							/>
+						</Box>
+						<Box className='kr-field-row kr-metrics-fileds'>
+							<MetricDetail />
+						</Box>
+					</Box>
+				</OKRPopover>
 			) : (
 				<></>
 			)}
