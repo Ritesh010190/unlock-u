@@ -28,6 +28,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	} = props;
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
+	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
@@ -35,9 +36,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				if (item[key]) {
 					item[key] = false;
 				} else {
-					if (!item.isEdit) {
-						item[key] = true;
-					}
+					item[key] = true;
 				}
 			}
 			return item;
@@ -46,7 +45,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleListAction = (e: any, goal: any, keyData: any, type: String) => {
-		console.log(goal, '-----');
 		if (type === 'okr') {
 			const updatedList = myGoalList.map((item: any) => {
 				item.edit = false;
@@ -203,6 +201,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(updatedList);
 	};
 
+	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any) => {
+		if (type === 'okr') {
+			setGoalDetail({ actionType: 'editGoal', okr, showAttributeDrawer: true });
+		} else {
+			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
+		}
+	};
+
 	return (
 		<Fragment>
 			<Box className='my-obj-title'>
@@ -228,6 +234,25 @@ export const OkrListing: React.FC<any> = (props) => {
 							year={year}
 							t={t}
 							fetchOkr={fetchOkr}
+							setGoalDetail={setGoalDetail}
+						/>
+					)}
+				</Fragment>
+			)}
+
+			{goalDetail.showAttributeDrawer && props.listOkrSuccess !== 'pending' && (
+				<Fragment>
+					{props.okrMasterData && (
+						<CreateObjective
+							{...props}
+							durationCycleDetail={durationCycleDetail}
+							currentCycleEndDate={currentCycleEndDate}
+							currentCycleId={currentCycleId}
+							year={year}
+							t={t}
+							fetchOkr={fetchOkr}
+							goalDetail={goalDetail}
+							setGoalDetail={setGoalDetail}
 						/>
 					)}
 				</Fragment>
@@ -284,6 +309,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleClickInputAway={handleClickInputAway}
 																	handleListAction={handleListAction}
 																	updateName={updateName}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
 																	t={t}
 																/>
 															)}

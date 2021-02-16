@@ -36,6 +36,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		updateName,
 		handleClickInputAway,
 		handleListAction,
+		showGoalAndKrAttribute,
 	} = props;
 
 	return (
@@ -93,7 +94,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									text={`${okr.myGoalsDetails.length} ${t('keyResults')}`}
 									handleClick={(e) => showActionButton(e, okr, 'expand')}
 								/>
-								<OkrFieldActions handleListAction={handleListAction} okr={okr} type={'okr'} />
+								<OkrFieldActions
+									handleListAction={handleListAction}
+									showGoalAndKrAttribute={showGoalAndKrAttribute}
+									okr={okr}
+									type={'okr'}
+								/>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
