@@ -17,6 +17,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
+import { CancelIcon, TickIcon } from '../../../../config/svg/Action';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -55,37 +56,39 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						<ListItem className='okr-col1 okr-drag-wrap'>
 							<Box className='okr-objective'>
 								<DragIndicator />
-								<Box>
-									{!okr.edit ? (
+								{!okr.edit ? (
+									<Box className='okr-after-edit'>
 										<Tooltip title={okr.objectiveName} arrow>
 											<Typography variant='h4'>{okr.objectiveName}</Typography>
 										</Tooltip>
-									) : (
-										<Fragment>
-											<ClickAwayListener onClickAway={handleClickInputAway}>
-												<Box>
-													<TextField
-														rows={2}
-														multiline
-														value={okr.objectiveName}
-														fullWidth
-														onChange={(e) => updateTextValue(e, okr, 1)}
-													/>
+									</Box>
+								) : (
+									<Fragment>
+										<ClickAwayListener onClickAway={handleClickInputAway}>
+											<Box className='edit-okr-field'>
+												<TextField
+													rows={2}
+													multiline
+													value={okr.objectiveName}
+													fullWidth
+													onChange={(e) => updateTextValue(e, okr, 1)}
+												/>
+												<Box className='edit-okr-actions'>
 													<OKRButton
-														className='btn3 btn-collapsed'
-														text={'Save'}
+														className='edit-okr-cancel'
+														icon={<CancelIcon />}
 														handleClick={(e) => updateName(e, okr, 'okr')}
 													/>
 													<OKRButton
-														className='btn3 btn-collapsed'
-														text={'Cancel'}
+														className='edit-okr-save'
+														icon={<TickIcon />}
 														handleClick={(e) => handleClickInputAway(e, okr, 'okr')}
 													/>
 												</Box>
-											</ClickAwayListener>
-										</Fragment>
-									)}
-								</Box>
+											</Box>
+										</ClickAwayListener>
+									</Fragment>
+								)}
 							</Box>
 							<Box className='okr-keys card-toggle'>
 								<OKRButton
