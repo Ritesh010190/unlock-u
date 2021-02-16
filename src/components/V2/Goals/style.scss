@@ -565,6 +565,7 @@
 	}
 }
 .kr-contributor-listing {
+	padding-top: 1.25em;
 	.kr-contributor-list-head {
 		.MuiTypography-body2 {
 			text-transform: uppercase;
@@ -672,7 +673,7 @@
 	}
 }
 .kr-decline-section {
-	min-width: 636px;
+	min-width: 605px;
 	.kr-decline-head {
 		display: flex;
 		align-items: center;
@@ -735,9 +736,19 @@
 			color: $color3;
 		}
 		&.kr-metrics-fileds {
+			.MuiInputAdornment-positionStart {
+				top: 0.6875em;
+			}
+			svg {
+				max-width: 0.9em;
+			}
+			.MuiTextField-root {
+				pointer-events: none;
+			}
 			.MuiInput-root {
 				input {
-					padding: 0px !important;
+					border-bottom: 0px;
+					padding: 0 0 0 1em !important;
 				}
 				&::after {
 					display: none;
