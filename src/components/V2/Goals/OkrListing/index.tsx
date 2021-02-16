@@ -278,74 +278,72 @@ export const OkrListing: React.FC<any> = (props) => {
 			{props.listOkrResult &&
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
-				<Box className='my-obj-listing'>
-					<Fragment>
-						<OkrListingHead />
+				<Fragment>
+					<OkrListingHead />
 
-						<DragDropContext onDragEnd={onDragEnd}>
-							<Droppable droppableId='list'>
-								{(provided: any) => (
-									<div ref={provided.innerRef} {...provided.droppableProps}>
-										<Box className='my-obj-listing'>
-											{myGoalList && myGoalList.length > 0 ? (
-												myGoalList.map((okr: any, index: number) => (
-													<Draggable
-														key={okr.goalObjectiveId}
-														draggableId={`draggable_${okr.goalObjectiveId}`}
-														index={index}
-														isDragDisabled={currentUser ? true : false}
-													>
-														{(provided: any, snapshot: any) => (
-															<Fragment>
-																{okr.assignmentTypeId === 1 ? (
-																	<StandaloneKrList
-																		provided={provided}
-																		showActionButton={showActionButton}
-																		getItemStyle={getItemStyle}
-																		snapshot={snapshot}
-																		okr={okr}
-																		handleAddContributor={handleAddContributor}
-																		handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																		handleDateChange={handleDateChange}
-																		handleKeyboardButtonClick={handleKeyboardButtonClick}
-																		openCalender={openCalender}
-																		updateTextValue={updateTextValue}
-																		t={t}
-																	/>
-																) : (
-																	<ObjectiveList
-																		provided={provided}
-																		showActionButton={showActionButton}
-																		getItemStyle={getItemStyle}
-																		snapshot={snapshot}
-																		okr={okr}
-																		handleAddContributor={handleAddContributor}
-																		handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-																		handleDateChange={handleDateChange}
-																		handleKeyboardButtonClick={handleKeyboardButtonClick}
-																		openCalender={openCalender}
-																		updateTextValue={updateTextValue}
-																		handleClickInputAway={handleClickInputAway}
-																		handleListAction={handleListAction}
-																		updateName={updateName}
-																		showGoalAndKrAttribute={showGoalAndKrAttribute}
-																		t={t}
-																	/>
-																)}
-															</Fragment>
-														)}
-													</Draggable>
-												))
-											) : (
-												<></>
-											)}
-										</Box>
-									</div>
-								)}
-							</Droppable>
-						</DragDropContext>
-					</Fragment>
-				</Box>
+					<DragDropContext onDragEnd={onDragEnd}>
+						<Droppable droppableId='list'>
+							{(provided: any) => (
+								<div ref={provided.innerRef} {...provided.droppableProps}>
+									<Box className='my-obj-listing'>
+										{myGoalList && myGoalList.length > 0 ? (
+											myGoalList.map((okr: any, index: number) => (
+												<Draggable
+													key={okr.goalObjectiveId}
+													draggableId={`draggable_${okr.goalObjectiveId}`}
+													index={index}
+													isDragDisabled={currentUser ? true : false}
+												>
+													{(provided: any, snapshot: any) => (
+														<Fragment>
+															{okr.assignmentTypeId === 1 ? (
+																<StandaloneKrList
+																	provided={provided}
+																	showActionButton={showActionButton}
+																	getItemStyle={getItemStyle}
+																	snapshot={snapshot}
+																	okr={okr}
+																	handleAddContributor={handleAddContributor}
+																	handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																	handleDateChange={handleDateChange}
+																	handleKeyboardButtonClick={handleKeyboardButtonClick}
+																	openCalender={openCalender}
+																	updateTextValue={updateTextValue}
+																	t={t}
+																/>
+															) : (
+																<ObjectiveList
+																	provided={provided}
+																	showActionButton={showActionButton}
+																	getItemStyle={getItemStyle}
+																	snapshot={snapshot}
+																	okr={okr}
+																	handleAddContributor={handleAddContributor}
+																	handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+																	handleDateChange={handleDateChange}
+																	handleKeyboardButtonClick={handleKeyboardButtonClick}
+																	openCalender={openCalender}
+																	updateTextValue={updateTextValue}
+																	handleClickInputAway={handleClickInputAway}
+																	handleListAction={handleListAction}
+																	updateName={updateName}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	t={t}
+																/>
+															)}
+														</Fragment>
+													)}
+												</Draggable>
+											))
+										) : (
+											<></>
+										)}
+									</Box>
+								</div>
+							)}
+						</Droppable>
+					</DragDropContext>
+				</Fragment>
 			) : props.listOkrSuccess === 'success' ? (
 				<NoListFound t={t} />
 			) : (
