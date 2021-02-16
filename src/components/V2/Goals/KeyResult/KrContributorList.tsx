@@ -28,20 +28,20 @@ export const KrContributorList: React.FC<any> = (props) => {
 			component = (
 				<>
 					{getCurrencyIcon(item.currencyName)}
-					{`${item.currentValue}/`}
+					{`${item.currentValue || 0}/`}
 					{getCurrencyIcon(item.currencyName)}
-					{`${item.targetValue}`}
+					{`${item.targetValue || 0}`}
 				</>
 			);
 		} else if (item.metricName) {
 			if (item.metricName === 'Percentage') {
 				component = (
 					<>
-						{item.currentValue}%{`/${item.targetValue}`}%
+						{item.currentValue || 0}%{`/${item.targetValue || 0}`}%
 					</>
 				);
 			} else if (item.metricName === 'Numbers') {
-				component = <>#{` ${item.currentValue}/${item.targetValue}`}</>;
+				component = <>#{` ${item.currentValue || 0}/${item.targetValue || 0}`}</>;
 			}
 		}
 

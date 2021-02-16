@@ -59,25 +59,26 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 	}, [selectedContributorDetails]);
 	useEffect(() => {
 		const { startDate, dueDate, metricId } = keyAttribute;
+		let myObj = {};
+		if (keyData) {
+			myObj = {
+				...myObj,
+				keyResult: keyData?.keyDescription,
+				startDate: getDateDifference(keyData.startDate, 'startDate'),
+				dueDate: getDateDifference(keyData.dueDate, 'dueDate'),
+			};
+		}
 		if (startDate) {
-			const datesDifferenceInStartDates = moment(new Date(krContributorDetail.startDate || new Date())).isAfter(
-				new Date(formatDate(startDate) || new Date()),
-				'days'
-			);
-			setKRContributorDetail({
-				...krContributorDetail,
-				startDate: datesDifferenceInStartDates ? formatDate(krContributorDetail.startDate) : startDate,
-			});
+			myObj = {
+				...myObj,
+				startDate: getDateDifference(keyAttribute.startDate, 'startDate'),
+			};
 		}
 		if (dueDate) {
-			const datesDifferenceInDays = moment(new Date(krContributorDetail.dueDate || new Date())).isAfter(
-				new Date(formatDate(dueDate) || new Date()),
-				'days'
-			);
-			setKRContributorDetail({
-				...krContributorDetail,
-				dueDate: datesDifferenceInDays ? formatDate(krContributorDetail.dueDate) : dueDate,
-			});
+			myObj = {
+				...myObj,
+				dueDate: getDateDifference(keyAttribute.dueDate, 'dueDate'),
+			};
 		}
 		if (metricId) {
 			const { metricMasters } = okrMasterData;
@@ -98,30 +99,15 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			}
 			setKRContributorDetail({
 				...krContributorDetail,
+				...myObj,
 				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
 				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
 			});
-		}
-		if (keyData) {
+		} else {
 			setKRContributorDetail({
 				...krContributorDetail,
-				keyResult: keyData?.keyDescription,
-				startDate: getDateDifference(keyData.startDate, 'startDate'),
-				dueDate: getDateDifference(keyData.dueDate, 'dueDate'),
+				...myObj,
 			});
-		}
-		if (keyAttribute) {
-			if (keyAttribute.startDate) {
-				setKRContributorDetail({
-					...krContributorDetail,
-					startDate: getDateDifference(keyAttribute.startDate, 'startDate'),
-				});
-			} else if (keyAttribute.dueDate) {
-				setKRContributorDetail({
-					...krContributorDetail,
-					dueDate: getDateDifference(keyAttribute.dueDate, 'dueDate'),
-				});
-			}
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [keyAttribute, keyData]);
