@@ -1,6 +1,6 @@
 import React from 'react';
 import { Avatar, Box } from '@material-ui/core';
-import { AddIconSvg } from '../../config/svg/CommonSvg';
+import { AddIconSvg, ProfileIcon } from '../../config/svg/CommonSvg';
 import { getUserName } from '../../config/utils';
 import { OKRButton } from './OKRButton';
 import { AvatarGroup } from '@material-ui/lab';
@@ -50,7 +50,9 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						)}
 					</AvatarGroup>
 				) : (
-					<></>
+					<Avatar className='avatar-default'>
+						<ProfileIcon />
+					</Avatar>
 				)}
 				{isButtonVisible ? (
 					<OKRButton
