@@ -9,6 +9,7 @@ import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
 import { ObjectiveList } from './ObjectiveList';
 import { StandaloneKrList } from './StandaloneKrList';
+import { Enums } from '../../../../config/enums';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -25,19 +26,56 @@ export const OkrListing: React.FC<any> = (props) => {
 		currentUser,
 	} = props;
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
+	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
 
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
-				if (item[key] && key !== 'edit') {
+				if (item[key]) {
 					item[key] = false;
 				} else {
-					item[key] = true;
+					if (!item.isEdit) {
+						item[key] = true;
+					}
 				}
 			}
 			return item;
 		});
 		setMyGoalList(updatedList);
+	};
+
+	const handleListAction = (e: any, goal: any, keyData: any, type: String) => {
+		console.log(goal, '-----');
+		if (type === 'okr') {
+			const updatedList = myGoalList.map((item: any) => {
+				item.edit = false;
+				item.expand = false;
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					setDataBeforeEdit(goal);
+					item.edit = true;
+					item.expand = true;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === goal.goalObjectiveId) {
+					return item.myGoalsDetails.map((keys: any) => {
+						item.edit = false;
+						item.expand = false;
+						if (keys.goalKeyId === keyData.goalKeyId) {
+							setDataBeforeEdit(goal);
+							item.edit = true;
+							item.expand = true;
+						}
+						return keys;
+					});
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		}
 	};
 
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
@@ -119,6 +157,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				return item;
 			});
 		} else if (type === 1) {
+			// data.objectiveName = value;
 			updatedList = myGoalList.map((item: any) => {
 				if (item.goalObjectiveId === data.goalObjectiveId) {
 					item.objectiveName = value;
@@ -130,8 +169,37 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(updatedList);
 	};
 
-	const updateName = (e: any, okr: any) => {
+	const updateName = async (e: any, okr: any, type: String) => {
 		console.log('hello');
+		if (type === 'okr') {
+			const data = { goalId: okr.goalObjectiveId, goalType: 1, description: okr.objectiveName };
+			const resp = await props.updateGoalAndKrName(data);
+			console.log(resp);
+			if (resp && resp.status === Enums.STATUS_SUCCESS) {
+				const updatedList = myGoalList.map((item: any) => {
+					if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+						item.edit = false;
+					}
+					return item;
+				});
+
+				setMyGoalList(updatedList);
+			}
+		}
+	};
+
+	const handleClickInputAway = () => {
+		console.log('reset value', dataBeforeEdit);
+
+		const updatedList = myGoalList.map((item: any) => {
+			if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+				item.objectiveName = dataBeforeEdit.objectiveName;
+				item.edit = false;
+			}
+			return item;
+		});
+
+		setMyGoalList(updatedList);
 	};
 
 	return (
@@ -212,6 +280,9 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleKeyboardButtonClick={handleKeyboardButtonClick}
 																	openCalender={openCalender}
 																	updateTextValue={updateTextValue}
+																	handleClickInputAway={handleClickInputAway}
+																	handleListAction={handleListAction}
+																	updateName={updateName}
 																	t={t}
 																/>
 															)}

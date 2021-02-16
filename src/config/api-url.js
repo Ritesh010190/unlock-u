@@ -73,6 +73,7 @@ export const STATUS_REPORT = `${OkrManagement}/Report/StatusReport`;
 export const PROGRESS_REPORT = `${OkrManagement}/Report/ProgressReport`;
 export const UPDATE_OKR_SEQUENCE = `${OkrManagement}/MyGoals/UpdateSequence`;
 export const KR_CONTRIBUTORS = `${OkrManagement}/MyGoals/KrContributors`;
+export const UPDATE_GOAL_KR_NAME = `${OkrManagement}/MyGoals/GoalDescription`;
 
 /** ---------- dashboard --------------- */
 export const DASHBOARD_LIST = `${OkrManagement}/Dashboard/MyGoal`;

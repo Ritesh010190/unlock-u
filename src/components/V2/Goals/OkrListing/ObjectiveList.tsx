@@ -1,5 +1,15 @@
 import React, { Fragment } from 'react';
-import { Box, Button, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import {
+	Box,
+	Button,
+	ClickAwayListener,
+	Collapse,
+	List,
+	ListItem,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@material-ui/core';
 import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { DownArrowIcon, RightArrowIcon } from '../../../../config/svg/ArrowSvg';
@@ -24,6 +34,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleKREndOfMonthDateSelection,
 		updateTextValue,
 		updateName,
+		handleClickInputAway,
+		handleListAction,
 	} = props;
 
 	return (
@@ -34,7 +46,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			className='my-obj-listing-content'
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
-			onClick={(e) => showActionButton(e, okr, 'expand')}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
 			<Box className='my-obj-listing-inner'>
@@ -50,19 +61,27 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Tooltip>
 									) : (
 										<Fragment>
-											<TextField
-												rows={2}
-												multiline
-												value={okr.objectiveName}
-												fullWidth
-												onChange={(e) => updateTextValue(e, okr, 1)}
-											/>
-											<OKRButton className='btn3 btn-collapsed' text={'Save'} handleClick={(e) => updateName(e, okr)} />
-											<OKRButton
-												className='btn3 btn-collapsed'
-												text={'Cancel'}
-												handleClick={(e) => updateName(e, okr)}
-											/>
+											<ClickAwayListener onClickAway={handleClickInputAway}>
+												<Box>
+													<TextField
+														rows={2}
+														multiline
+														value={okr.objectiveName}
+														fullWidth
+														onChange={(e) => updateTextValue(e, okr, 1)}
+													/>
+													<OKRButton
+														className='btn3 btn-collapsed'
+														text={'Save'}
+														handleClick={(e) => updateName(e, okr, 'okr')}
+													/>
+													<OKRButton
+														className='btn3 btn-collapsed'
+														text={'Cancel'}
+														handleClick={(e) => handleClickInputAway(e, okr, 'okr')}
+													/>
+												</Box>
+											</ClickAwayListener>
 										</Fragment>
 									)}
 								</Box>
@@ -72,14 +91,15 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									className='btn3 btn-collapsed'
 									icon={!okr.expand ? <RightArrowIcon /> : <DownArrowIcon />}
 									text={`${okr.myGoalsDetails.length} ${t('keyResults')}`}
+									handleClick={(e) => showActionButton(e, okr, 'expand')}
 								/>
-								<OkrFieldActions showActionButton={showActionButton} okr={okr} />
+								<OkrFieldActions handleListAction={handleListAction} okr={okr} type={'okr'} />
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
-							<Button className='add-btn2' onClick={handleAddContributor}>
+							{/**<Button className='add-btn2' onClick={handleAddContributor}>
 								<AddIconSvg />
-							</Button>
+							</Button>**/}
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Box className='due-date'>
@@ -129,7 +149,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 										<Box className='okr-keys card-toggle'>
 											<OKRButton className='btn3  btn3-gray btn-collapsed' text={'Key Result'} />
-											<OkrFieldActions showActionButton={showActionButton} okr={okr} />
+											<OkrFieldActions handleListAction={handleListAction} okr={okr} kr={kr} type={'kr'} />
 										</Box>
 									</ListItem>
 									<ListItem className='okr-col2'>
@@ -168,18 +188,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 						</Box>
 					))}
-					<Box className='add-kr-textfield'>
-						<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
-							<TextField
-								className='add-kr'
-								multiline
-								rows={1}
-								placeholder='Add Key Result'
-								InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
-							/>
-							<OKRButton className='delete-btn' icon={<DeleteIcon />} />
+					{okr.isNewKey && (
+						<Box className='add-kr-textfield'>
+							<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
+								<TextField
+									className='add-kr'
+									multiline
+									rows={1}
+									placeholder='Add Key Result'
+									InputProps={{ 'aria-label': 'Add Key Result', disableUnderline: true }}
+								/>
+								<OKRButton className='delete-btn' icon={<DeleteIcon />} />
+							</Box>
 						</Box>
-					</Box>
+					)}
 					<Box className='key-result-action'>
 						<OKRButton className='add-key-btn' icon={<AddIconSvg />} text={'Add Key Result'} />
 					</Box>
