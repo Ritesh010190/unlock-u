@@ -257,6 +257,7 @@
 				background: $backgroundColor9;
 				opacity: 0;
 				@include transition;
+				@include border-radius(1em);
 				.MuiButton-root {
 					margin-right: 0.5em;
 				}
@@ -513,6 +514,67 @@
 		}
 		.kr-metrics-fileds-wrap {
 			@include flex;
+		}
+	}
+}
+.kr-add-objective-drawer {
+	.MuiListItem-gutters {
+		padding: 1em 0.625em;
+		border-bottom: 1px solid #efefef;
+		&:hover {
+			background: #e5f0ff;
+		}
+	}
+	.kr-add-objective-left {
+		width: 60%;
+		.MuiTypography-h4 {
+			width: 100%;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			white-space: nowrap;
+		}
+		.kr-short-info {
+			@include flex;
+			align-items: center;
+			padding-top: 0.3125em;
+		}
+	}
+	.btn-grey-border {
+		border: 1px solid $color9;
+		color: $color9;
+		margin-right: 1em;
+		padding: 0 0.7em;
+		height: auto;
+		border-radius: 3px;
+		font-size: $textSize2;
+		line-height: 18px;
+	}
+	.create-new-object {
+		padding-top: 1.25em;
+		.MuiButton-root.create-obj-btn {
+			font-size: $textSize3;
+			color: $color9;
+			font-style: italic;
+			padding: 0px;
+			max-width: 219px;
+			text-align: left;
+			font-weight: normal;
+			line-height: 1.125em;
+			.MuiButton-label {
+				span {
+					min-width: 40px;
+					height: 40px;
+					background: $color1;
+					@include border-radius(100%);
+					@include flex;
+					justify-content: center;
+					align-items: center;
+					margin-right: 0.4375em;
+				}
+			}
+			&:hover {
+				background: none;
+			}
 		}
 	}
 }
