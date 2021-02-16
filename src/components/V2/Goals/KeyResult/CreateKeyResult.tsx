@@ -61,7 +61,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	/** ======================================== */
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, kr } = goalDetail || {};
-		if (showAttributeDrawer && actionType === 'editKr') {
+		if (showAttributeDrawer && actionType === 'editKR') {
 			setKeyAttribute(kr);
 			setOpenDrawer(true);
 		} else {
@@ -146,7 +146,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
-
+	console.log(openDrawer);
 	return (
 		<Fragment>
 			<Box className='create-kr'>

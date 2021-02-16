@@ -94,16 +94,18 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
+	const [showKr, setShowKr] = useState<Boolean>(false);
 
 	/** ======================================== */
 	useEffect(() => {
+		setShowKr(false);
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editGoal') {
 			setGoalsAttribute(okr);
 			setOpenDrawer(true);
 		} else if (showAttributeDrawer && actionType === 'editKr') {
 			setObjectiveDetail(okr);
-			setOpenDrawer(false);
+			setShowKr(true);
 		}
 	}, [goalDetail]);
 	/**======= component logical functions =============*/
@@ -493,7 +495,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					goalsAttribute={goalsAttribute}
 				/>
 			)}
-			{goalDetail && goalDetail?.actionType === 'editKr' && goalDetail?.showAttributeDrawer && (
+			{showKr && (
 				<CreateKeyResult
 					currentCycleEndDate={currentCycleEndDate}
 					objectiveEndDate={objectiveDetail.endDate || new Date()}

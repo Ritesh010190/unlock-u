@@ -155,7 +155,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Box>
 										<Box className='okr-keys card-toggle'>
 											<OKRButton className='btn3  btn3-gray btn-collapsed' text={'Key Result'} />
-											<OkrFieldActions handleListAction={handleListAction} okr={okr} kr={kr} type={'kr'} />
+											<OkrFieldActions
+												handleListAction={handleListAction}
+												showGoalAndKrAttribute={showGoalAndKrAttribute}
+												okr={okr}
+												kr={kr}
+												type={'kr'}
+											/>
 										</Box>
 									</ListItem>
 									<ListItem className='okr-col2'>
