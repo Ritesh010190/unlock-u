@@ -1,5 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
+import clone from 'clone';
 import { OkrListingHead } from './OkrListHead';
 import { DurationCycleDetailProps } from '../dataTypes';
 import './style.scss';
@@ -51,7 +52,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				item.edit = false;
 				item.expand = false;
 				if (item.goalObjectiveId === goal.goalObjectiveId) {
-					setDataBeforeEdit(goal);
+					setDataBeforeEdit(clone(goal));
 					item.edit = true;
 					item.expand = true;
 				}
