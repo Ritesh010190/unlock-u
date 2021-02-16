@@ -90,6 +90,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<TextField
 								value={expandContributor?.currentValue || ''}
 								className='current-value'
+								label={'Current'}
 								disabled={true}
 								InputLabelProps={{
 									shrink: true,
@@ -114,6 +115,7 @@ export const KrContributorList: React.FC<any> = (props) => {
 							<TextField
 								value={expandContributor?.targetValue || ''}
 								className='target-value'
+								label={'Target'}
 								disabled={true}
 								InputLabelProps={{
 									shrink: true,
