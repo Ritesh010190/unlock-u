@@ -53,6 +53,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);

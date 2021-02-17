@@ -14,7 +14,6 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		okrMasterData,
 		durationCycleDetail,
 		currentCycleEndDate,
-		setObjectiveDetail,
 		objectiveDetail,
 		goalAttrDateError,
 		setIsSaveDisabled,

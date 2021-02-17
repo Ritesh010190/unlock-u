@@ -23,12 +23,14 @@ export const Goals: React.FC<any> = (props) => {
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
 	const [myGoalList, setMyGoalList] = useState([]);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
 	const [filterCondition, setFilterCondition] = useState({
 		score: [],
 		type: [],
 	});
 	const [dashboardDetails, setDashboardDetails] = useState<any>();
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
@@ -70,6 +72,7 @@ export const Goals: React.FC<any> = (props) => {
 			});
 		}
 		return () => clearTimeout();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.listOkrSuccess, props.listOkrResult]);
 
 	useEffect(() => {
@@ -167,7 +170,7 @@ export const Goals: React.FC<any> = (props) => {
 	};
 
 	/** dashboard */
-	const fetchDashboardUpdatedDetails = () => {
+	/*const fetchDashboardUpdatedDetails = () => {
 		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 		props
 			.getDashboardUpdatedDetails(data)
@@ -177,7 +180,7 @@ export const Goals: React.FC<any> = (props) => {
 				}
 			})
 			.catch((err: any) => {});
-	};
+	};*/
 	return (
 		<Box className='wrapper-container'>
 			<PageHeader

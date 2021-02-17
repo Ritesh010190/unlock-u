@@ -1,11 +1,7 @@
 import React, { Fragment, useEffect } from 'react';
-import { Typography, Button } from '@material-ui/core';
-import { GoToButton } from '../../../config/svg/Action';
+import { Typography } from '@material-ui/core';
 import { PieChart } from 'react-minimal-pie-chart';
 import '../../../styles/dashboard.scss';
-import { isModulePermission } from '../../../config/utils';
-import { MY_GOAL } from '../../../config/app-url';
-import { removeLocalStorageItem } from '../../../services/StorageService';
 import { useTranslation } from 'react-i18next';
 import './style.scss';
 
@@ -14,8 +10,6 @@ export const Dashboard: React.FC<any> = (props) => {
 		listOkrResult,
 		listOkrStatusResult,
 		filterMyGoalsHandler,
-		resetOkr,
-		updateRoute,
 		updateCheckedOption,
 		onSliceClick,
 		filterCleared,
@@ -37,6 +31,7 @@ export const Dashboard: React.FC<any> = (props) => {
 		if (props.clearDashboardFilter) {
 			clearFilter();
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.clearDashboardFilter]);
 
 	useEffect(() => {
@@ -56,6 +51,7 @@ export const Dashboard: React.FC<any> = (props) => {
 				});
 			setChartData(details);
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [listOkrResult, listOkrStatusResult]);
 
 	const clearFilter = () => {
@@ -117,12 +113,12 @@ export const Dashboard: React.FC<any> = (props) => {
 		);
 	};
 
-	const updateCurrentRoute = (e: any, route: any) => {
+	/*const updateCurrentRoute = (e: any, route: any) => {
 		e.preventDefault();
 		resetOkr();
 		removeLocalStorageItem('currentUser');
 		updateRoute(route);
-	};
+	};*/
 
 	return (
 		<Fragment>

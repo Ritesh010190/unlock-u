@@ -1,6 +1,6 @@
 import React from 'react';
-import { Box, Button, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
-import { AddIconSvg, InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
+import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
+import { InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
