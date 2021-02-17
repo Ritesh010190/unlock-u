@@ -6,7 +6,7 @@ import noFound from '../../../images/no-found.svg';
 export const NoListFound: React.FC<any> = (props) => {
 	const { t } = props;
 	return (
-		<Fragment>
+		<Box className='my-obj-listing'>
 			<Box className='my-obj-listing-content no-okr-listing'>
 				<Box className='my-obj-listing-inner'>
 					<Box className='okr-head'>
@@ -80,6 +80,6 @@ export const NoListFound: React.FC<any> = (props) => {
 					<img alt={t('noRecord')} src={noFound} />
 				</Box>
 			</Box>
-		</Fragment>
+		</Box>
 	);
 };
