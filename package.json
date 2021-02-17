@@ -3,6 +3,7 @@
   "version": "2.9.0",
   "private": true,
   "devDependencies": {
+    "@types/clone": "^2.1.0",
     "@types/jest": "^26.0.20",
     "@types/react-beautiful-dnd": "^13.0.0",
     "enzyme": "^3.11.0",

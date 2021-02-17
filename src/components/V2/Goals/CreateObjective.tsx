@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { DurationCycleDetailProps } from './dataTypes';
 import { GoalAttributes } from './GoalAttributes';
 import { Enums } from '../../../config/enums';
@@ -14,6 +14,8 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import moment from 'moment';
+import { KeyResultAttributes } from './KeyResult/KeyResultAttributes';
+import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -32,6 +34,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 		t,
 		fetchOkr,
 		listOkrResult,
+		goalDetail,
+		setGoalDetail,
 	} = props;
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
@@ -90,6 +94,20 @@ export const CreateObjective: React.FC<any> = (props) => {
 
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
+	const [showKr, setShowKr] = useState<Boolean>(false);
+
+	/** ======================================== */
+	useEffect(() => {
+		setShowKr(false);
+		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
+		if (showAttributeDrawer && actionType === 'editGoal') {
+			setGoalsAttribute(okr);
+			setOpenDrawer(true);
+		} else if (showAttributeDrawer && actionType === 'editKr') {
+			setObjectiveDetail(okr);
+			setShowKr(true);
+		}
+	}, [goalDetail]);
 	/**======= component logical functions =============*/
 	/**
 	 *
@@ -278,6 +296,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setGoalsAttribute({});
 			}
 		} else if (type === 'close') {
+			setGoalDetail({});
 			if (!isGoalAttributeUpdated()) {
 				setModalProps({ open: true, type: 'GoalAttr', message: t('unSavedItemAlert'), module: 'user' });
 			} else {
@@ -476,6 +495,24 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setIsSaveDisabled={setIsSaveDisabled}
 					setGoalsAttribute={setGoalsAttribute}
 					goalsAttribute={goalsAttribute}
+				/>
+			)}
+			{showKr && (
+				<CreateKeyResult
+					currentCycleEndDate={currentCycleEndDate}
+					objectiveEndDate={objectiveDetail.endDate || new Date()}
+					objectiveStartDate={objectiveDetail.startDate || new Date()}
+					objectiveDetail={objectiveDetail}
+					durationCycleDetail={durationCycleDetail}
+					defaultTypeChar={Enums.DEFAULT_TYPE_CHAR}
+					t={t}
+					addNewKR={addNewKR}
+					updateFormDetail={updateFormDetail}
+					resetKeyAttributeById={resetKeyAttributeById}
+					keyData={goalDetail.kr}
+					deleteAddedKR={deleteAddedKR}
+					goalDetail={goalDetail}
+					{...props}
 				/>
 			)}
 			{modalProps.open && (

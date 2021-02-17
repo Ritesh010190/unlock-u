@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, TextField } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
@@ -32,6 +32,7 @@ interface CreateKeyResultProps {
 	objectiveStartDate?: string;
 	resetKeyAttributeById: (item: any) => void;
 	objectiveDetail?: any;
+	goalDetail?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -46,6 +47,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		objectiveEndDate,
 		objectiveStartDate,
 		objectiveDetail,
+		goalDetail,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '' };
 
@@ -55,6 +57,17 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [keyAttribute, setKeyAttribute] = useState<any>({});
+
+	/** ======================================== */
+	useEffect(() => {
+		const { showAttributeDrawer, actionType, kr } = goalDetail || {};
+		if (showAttributeDrawer && actionType === 'editKR') {
+			setKeyAttribute(kr);
+			setOpenDrawer(true);
+		} else {
+			setOpenDrawer(false);
+		}
+	}, [goalDetail]);
 
 	const handleKRDateChange = (date: Date, _name: String) => {
 		setOpenCalender(false);
@@ -132,7 +145,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
-
+	console.log(openDrawer);
 	return (
 		<Fragment>
 			<Box className='create-kr'>

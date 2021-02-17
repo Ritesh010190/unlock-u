@@ -20,6 +20,7 @@ import {
 	updateSequenceAPI,
 	getOkrMasterDataApi,
 	getKrContributorsApi,
+	updateGoalAndKrNameApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -400,5 +401,11 @@ export const addUpdateObjective = (data, isAdd) => {
 export const getKrContributors = (data) => {
 	return () => {
 		getKrContributorsApi(data);
+	};
+};
+
+export const updateGoalAndKrName = (data) => {
+	return () => {
+		return updateGoalAndKrNameApi(data);
 	};
 };
