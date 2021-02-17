@@ -71,7 +71,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		message: '',
 		module: '',
 		event: null,
-		data: null,
+		data: { metricId: '' },
 	});
 
 	useEffect(() => {
@@ -134,10 +134,38 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		event.preventDefault();
 		if (type === 1) {
 			if (modalProps.type === 'AddKRContributor') {
+				if (contributorDetails && contributorDetails.length) {
+					const metricId =
+						modalProps && modalProps?.data && modalProps?.data?.metricId ? modalProps.data.metricId : { metricId: '' };
+					const { metricMasters } = okrMasterData;
+					const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+					const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+					let selectedCurrencyDetail: any = {};
+					const selectedMetric =
+						metricMasters && metricMasters.length
+							? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+							: null;
+					if (selectedMetric && selectedMetric?.name === 'Currency') {
+						const { metricDataMaster } = selectedMetric;
+						const selectedCurrency =
+							metricDataMaster && metricDataMaster.length
+								? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+								: null;
+						selectedCurrencyDetail = selectedCurrency;
+					}
+					const updatedContributorDetails = contributorDetails.map((item: any) => ({
+						...item,
+						currentValue: 0,
+						targetValue: 0,
+						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+					}));
+					setContributorDetails(updatedContributorDetails);
+				}
 				updateMetricDetails(modalProps.event, modalProps.data);
 			}
 		}
-		setModalProps({ open: false, type: '', message: '', module: '', event: null, data: null });
+		setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
 	};
 	const handleMetricValidation = (contributorDetails: any, selectedContributorDetails: any) => {
 		if (
@@ -202,7 +230,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					data,
 				});
 			} else {
-				setModalProps({ open: false, type: '', message: '', module: '', event: null, data: null });
+				setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
 				updateMetricDetails(event, data);
 			}
 		} catch (e) {
