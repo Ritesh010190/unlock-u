@@ -377,11 +377,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
 		if (Boolean(selectedContributorDetails)) {
+			const isExist =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.find((item: any) => item.employeeId === contributorDetail.employeeId)
+					: null;
 			const updateContributors =
 				contributorDetails && contributorDetails.length
-					? contributorDetails.map((item: any) => {
-							return item.employeeId === contributorDetail.employeeId ? contributorDetail : item;
-					  })
+					? isExist
+						? contributorDetails.map((item: any) => {
+								if (isExist && item.employeeId === contributorDetail.employeeId) {
+									item = contributorDetail;
+								}
+								return item;
+						  })
+						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
 			updateKeyAttrDetail('contributors', updateContributors);
