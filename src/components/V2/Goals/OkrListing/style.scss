@@ -115,7 +115,7 @@
 				padding-left: 1.5625em;
 				position: relative;
 				min-height: 3.5em;
-				.MuiBox-root {
+				.okr-after-edit {
 					display: inline-block !important;
 					overflow: inherit !important;
 					.MuiTypography-h4 {
@@ -126,10 +126,60 @@
 						-webkit-box-orient: vertical;
 					}
 				}
-				svg {
+				> svg {
 					position: absolute;
 					top: 0.75em;
 					left: -0.7em;
+				}
+				.edit-okr-field {
+					position: relative;
+					.MuiInput-underline:before,
+					.MuiInput-underline:after {
+						display: none;
+					}
+					.MuiInputBase-root {
+						padding: 0.25em 0.5em;
+						border: 1px solid $color2;
+						border-radius: 6px 6px 0;
+					}
+					.edit-okr-actions {
+						position: absolute;
+						right: 0;
+						top: 100%;
+						button {
+							padding: 0.2em;
+							min-width: auto;
+							border-radius: 0px 0px 4px 4px;
+							vertical-align: top;
+							svg {
+								width: 0.875em;
+								height: 0.875em;
+							}
+							&.edit-okr-cancel {
+								margin-right: 0.25em;
+								svg {
+									width: 1em;
+									path {
+										fill: $color2;
+									}
+								}
+								&:hover {
+									background: transparent;
+								}
+							}
+							&.edit-okr-save {
+								background: $color2;
+								svg {
+									path {
+										fill: $backgroundColor1;
+									}
+								}
+								&:hover {
+									background: $color2;
+								}
+							}
+						}
+					}
 				}
 			}
 			&.okr-drag-wrap {
