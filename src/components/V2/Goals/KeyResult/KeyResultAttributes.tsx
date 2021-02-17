@@ -361,7 +361,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					? contributorDetails.find((item: any) => item.employeeId === selectedUser.employeeId)
 					: false;
 			if (isExist) {
-				setSelectedContributorDetails(null);
+				setSelectedContributorDetails(contributorObject);
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
 			} else {
@@ -373,7 +373,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setIsButtonDisable(true);
 			}
 		} else {
-			setSelectedContributorDetails(null);
+			setSelectedContributorDetails(contributorObject);
 		}
 	};
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
@@ -397,13 +397,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
 			setIsButtonDisable(false);
-			setSelectedContributorDetails(null);
+			setSelectedContributorDetails(contributorObject);
 		}
 	};
 	const onHandleCancelClick = (_event: any) => {
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
-		setSelectedContributorDetails(null);
+		setSelectedContributorDetails(contributorObject);
 	};
 	const updateKeyAttrDetail = (key: any, data: any) => {
 		setOpenCalender(false);

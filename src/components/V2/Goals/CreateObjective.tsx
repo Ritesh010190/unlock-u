@@ -443,7 +443,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 						})
 					);
 				}
-				console.log(response);
 			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
 				enqueueSnackbar(t('goalAddedFail'), {
 					variant: 'error',
