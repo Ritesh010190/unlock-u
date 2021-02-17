@@ -495,6 +495,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setIsSaveDisabled={setIsSaveDisabled}
 					setGoalsAttribute={setGoalsAttribute}
 					goalsAttribute={goalsAttribute}
+					setGaolAttrDateError={setGaolAttrDateError}
 				/>
 			)}
 			{showKr && (

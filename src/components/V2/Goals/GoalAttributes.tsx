@@ -17,6 +17,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setIsSaveDisabled,
 		setGoalsAttribute,
 		goalsAttribute,
+		setGaolAttrDateError,
 	} = props;
 
 	return (
@@ -36,6 +37,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 						setIsSaveDisabled={setIsSaveDisabled}
 						setGoalsAttribute={setGoalsAttribute}
 						goalsAttribute={goalsAttribute}
+						setGaolAttrDateError={setGaolAttrDateError}
 					/>
 				}
 				moreButton={<></>}
