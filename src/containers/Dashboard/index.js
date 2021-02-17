@@ -27,6 +27,8 @@ import {
 	addUpdateObjective,
 	getKrContributors,
 	updateGoalAndKrName,
+	updateGoalAttributes,
+	updateKrAttributes,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -143,6 +145,8 @@ const mapDispatchToProps = (dispatch) =>
 			addUpdateObjective, // V2 API for add edit objective
 			updateGoalAndKrName,
 			getKrContributors,
+			updateGoalAttributes,
+			updateKrAttributes,
 		},
 		dispatch
 	);

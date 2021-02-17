@@ -14,7 +14,6 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import moment from 'moment';
-import { KeyResultAttributes } from './KeyResult/KeyResultAttributes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 
 interface CurrentQuarterAndYearProps {
@@ -278,22 +277,25 @@ export const CreateObjective: React.FC<any> = (props) => {
 					helperText: t('startDateDueDateError'),
 				});
 			} else {
-				setObjectiveDetail({
-					...objectiveDetail,
-					isPrivate: goalsAttribute.isPrivate ? goalsAttribute.isPrivate : objectiveDetail.isPrivate,
-					objectiveDescription: goalsAttribute.objectiveDescription
-						? goalsAttribute.objectiveDescription
-						: objectiveDetail.objectiveDescription,
-					startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
-					endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
-					myGoalsDetails: goalsAttribute.myGoalsDetails
-						? goalsAttribute.myGoalsDetails
-						: objectiveDetail.myGoalsDetails,
-				});
-				setIsSaveDisabled(true);
-				setGaolAttrDateError(defaultGaolDateError);
-				setOpenDrawer(false);
-				setGoalsAttribute({});
+				if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+				} else {
+					setObjectiveDetail({
+						...objectiveDetail,
+						isPrivate: goalsAttribute.isPrivate ? goalsAttribute.isPrivate : objectiveDetail.isPrivate,
+						objectiveDescription: goalsAttribute.objectiveDescription
+							? goalsAttribute.objectiveDescription
+							: objectiveDetail.objectiveDescription,
+						startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
+						endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
+						myGoalsDetails: goalsAttribute.myGoalsDetails
+							? goalsAttribute.myGoalsDetails
+							: objectiveDetail.myGoalsDetails,
+					});
+					setIsSaveDisabled(true);
+					setGaolAttrDateError(defaultGaolDateError);
+					setOpenDrawer(false);
+					setGoalsAttribute({});
+				}
 			}
 		} else if (type === 'close') {
 			setGoalDetail({});
@@ -372,6 +374,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			data.goalStatusId = goalStatusId;
 		}
 	};
+
 	const updatedContributorsDetail = (contributors: any, standAlone: any) => {
 		const updatedData =
 			contributors && contributors.length
