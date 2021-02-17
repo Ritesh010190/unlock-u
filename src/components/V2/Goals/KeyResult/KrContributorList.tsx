@@ -301,6 +301,9 @@ export const KrContributorList: React.FC<any> = (props) => {
 						<Box className='kr-field-row kr-metrics-fileds'>
 							<MetricDetail />
 						</Box>
+						<Box>
+							<Typography>{expandContributor?.message || ''}</Typography>
+						</Box>
 					</Box>
 				</OKRPopover>
 			) : (
