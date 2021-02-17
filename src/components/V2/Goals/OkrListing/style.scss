@@ -114,6 +114,7 @@
 				padding-right: 1.875em;
 				padding-left: 1.5625em;
 				position: relative;
+				min-height: 3.5em;
 				.okr-after-edit {
 					display: inline-block !important;
 					overflow: inherit !important;
@@ -129,7 +130,6 @@
 					position: absolute;
 					top: 0.75em;
 					left: -0.7em;
-					width: 1em;
 				}
 				.edit-okr-field {
 					position: relative;

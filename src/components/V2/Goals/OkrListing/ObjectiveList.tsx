@@ -1,15 +1,5 @@
 import React, { Fragment } from 'react';
-import {
-	Box,
-	Button,
-	ClickAwayListener,
-	Collapse,
-	List,
-	ListItem,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
+import { Box, Button, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { DownArrowIcon, RightArrowIcon } from '../../../../config/svg/ArrowSvg';
@@ -17,6 +7,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
 
 export const ObjectiveList: React.FC<any> = (props) => {
@@ -26,7 +17,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		getItemStyle,
 		snapshot,
 		okr,
-		handleAddContributor,
 		t,
 		handleDateChange,
 		openCalender,
@@ -94,6 +84,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
+							<UserAvatarGroup
+								contributorDetails={okr.contributors}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={false}
+								max={3}
+							/>
 							{/**<Button className='add-btn2' onClick={handleAddContributor}>
 								<AddIconSvg />
 							</Button>**/}
@@ -158,7 +155,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												<OkrFieldActions
 													handleListAction={handleListAction}
 													showGoalAndKrAttribute={showGoalAndKrAttribute}
-													showEditLoader={showEditLoader}
 													okr={okr}
 													kr={kr}
 													type={'kr'}
@@ -166,10 +162,20 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col2'>
-											<Button className='add-btn2'>
-												<AddIconSvg />
-											</Button>
+											<UserAvatarGroup
+												contributorDetails={kr.contributors}
+												addButtonClassName='add-btn'
+												avatarClassName=''
+												isButtonVisible={true}
+												max={3}
+											/>
+											{/**
+										<Button className='add-btn2'>
+											<AddIconSvg />
+										</Button>
+										**/}
 										</ListItem>
+
 										<ListItem className='okr-col3'>
 											<Box className='date-settings'>
 												<Box className='calender-date'>
