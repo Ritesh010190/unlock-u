@@ -7,6 +7,7 @@ import { GoalOkrFilter } from '../OkrFilter';
 import { CreateObjective } from '../CreateObjective';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { NoListFound } from '../NoListFound';
+import { ReactComponent as WelcomeImage } from '../../../../images/my-goal-bg.svg';
 import { ObjectiveList } from './ObjectiveList';
 import { StandaloneKrList } from './StandaloneKrList';
 import { Enums } from '../../../../config/enums';
@@ -262,13 +263,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='my-obj-title'>
-				<Typography variant='h3' className='home-title'>
-					{t('myGoals')}
-				</Typography>
 				{myGoalList && myGoalList.length > 0 && (
-					<Box className='goal-okr-filter'>
-						<GoalOkrFilter {...props} />
-					</Box>
+					<Fragment>
+						<Typography variant='h3' className='home-title'>
+							{t('myGoals')}
+						</Typography>
+
+						<Box className='goal-okr-filter'>
+							<GoalOkrFilter {...props} />
+						</Box>
+					</Fragment>
 				)}
 			</Box>
 			{showAddGoal && props.listOkrSuccess !== 'pending' && (
@@ -373,7 +377,10 @@ export const OkrListing: React.FC<any> = (props) => {
 												</Draggable>
 											))
 										) : (
-											<></>
+											<Fragment>
+												<OkrListingHead />
+												<NoListFound t={t} showSkeleton={false} />
+											</Fragment>
 										)}
 									</Box>
 								</div>
@@ -382,10 +389,26 @@ export const OkrListing: React.FC<any> = (props) => {
 					</DragDropContext>
 				</Fragment>
 			) : props.listOkrSuccess === 'success' ? (
-				<Fragment>
-					<OkrListingHead />
-					<NoListFound t={t} />
-				</Fragment>
+				<Box className='welcome-content'>
+					{showAddGoal ? (
+						<Fragment>
+							<OkrListingHead />
+							<NoListFound t={t} showSkeleton={true} />
+						</Fragment>
+					) : currentUser ? (
+						<Box textAlign='center'>
+							<WelcomeImage />
+							<Typography variant='h2'>{t('usersGoalNoDataMsg1')}</Typography>
+							<Typography>{t('usersGoalNoDataMsg2')}</Typography>
+						</Box>
+					) : (
+						<Box textAlign='center'>
+							<WelcomeImage />
+							<Typography variant='h2'>{t('myGoalNoDataMsg1')}</Typography>
+							<Typography>{t('myGoalNoDataMsg2')}</Typography>
+						</Box>
+					)}
+				</Box>
 			) : (
 				<></>
 			)}
