@@ -24,7 +24,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				title={'Attributes'}
 				handleClick={(e) => showGoalAndKrAttribute(e, okr, kr, type)}
 			/>
-			{id === showEditLoader.id && showEditLoader.status === 'pending' && (
+			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
 				<OKRButton className='settings-btn' text={'...'} />
 			)}
 		</Box>

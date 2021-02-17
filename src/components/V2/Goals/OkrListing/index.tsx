@@ -342,6 +342,9 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleKeyboardButtonClick={handleKeyboardButtonClick}
 																	openCalender={openCalender}
 																	updateTextValue={updateTextValue}
+																	openDrawer={openDrawer}
+																	setOpenDrawer={setOpenDrawer}
+																	showEditLoader={showEditLoader}
 																	t={t}
 																/>
 															) : (
