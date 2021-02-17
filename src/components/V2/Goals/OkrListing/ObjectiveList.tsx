@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, Button, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { DownArrowIcon, RightArrowIcon } from '../../../../config/svg/ArrowSvg';
@@ -69,7 +69,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 							<Box className='okr-keys card-toggle'>
 								<OKRButton
-									className='btn3 btn-collapsed'
+									className='button-blue-kr'
 									icon={!okr.expand ? <RightArrowIcon /> : <DownArrowIcon />}
 									text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 									handleClick={(e) => showActionButton(e, okr, 'expand')}
@@ -134,9 +134,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<Box className='okr-objective'>
 												<Box>
 													{!kr.edit ? (
-														<Tooltip title={kr.keyDescription} arrow>
-															<Typography variant='h4'>{kr.keyDescription}</Typography>
-														</Tooltip>
+														<Box className='okr-after-edit'>
+															<Tooltip title={kr.keyDescription} arrow>
+																<Typography variant='h4'>{kr.keyDescription}</Typography>
+															</Tooltip>
+														</Box>
 													) : (
 														<OkrTextEdit
 															updateName={updateName}
@@ -151,7 +153,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</Box>
 											<Box className='okr-keys card-toggle'>
-												<OKRButton className='btn3  btn3-gray btn-collapsed' text={'Key Result'} />
+												<OKRButton className='button-gray-kr ' text={'Key Result'} />
 												<OkrFieldActions
 													handleListAction={handleListAction}
 													showGoalAndKrAttribute={showGoalAndKrAttribute}

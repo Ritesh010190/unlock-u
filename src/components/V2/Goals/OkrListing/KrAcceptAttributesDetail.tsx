@@ -1,37 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import {
-	Avatar,
-	Box,
-	ButtonGroup,
-	FormLabel,
-	InputAdornment,
-	List,
-	ListItem,
-	TextField,
-	Typography,
-} from '@material-ui/core';
-import moment from 'moment';
+import React, { useState } from 'react';
+import { Box, FormLabel, TextField } from '@material-ui/core';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
-import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
-import { Enums } from '../../../../config/enums';
+import { PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 
 import { formatDate } from '../../../../config/utils';
-import { TextFields } from '@material-ui/icons';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
-	const {
-		keyData,
-		durationCycleDetail,
-		onHandleCancelClick,
-		onSaveContributorDetailClick,
-		selectedContributorDetails,
-		okrMasterData,
-		keyAttribute,
-		getCurrencyIcon,
-		objectiveDetail,
-		t,
-	} = props;
+	const { keyData, durationCycleDetail, selectedContributorDetails } = props;
 	const contributorObject = {
 		employeeId: Boolean(selectedContributorDetails) ? selectedContributorDetails.employeeId : 0,
 		designation: Boolean(selectedContributorDetails) ? selectedContributorDetails.designation : '',
@@ -54,8 +30,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	};
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(contributorObject);
-	const [isWithParentObjective, setIsWithParentObjective] = useState<Boolean>(false);
-	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(contributorObject);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',

@@ -88,6 +88,7 @@ export default function Header(props) {
 				window.location.href = url;
 			}
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props]);
 
 	useEffect(() => {
@@ -96,6 +97,7 @@ export default function Header(props) {
 				variant: 'info',
 			});
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [props.showNotifier]);
 
 	useEffect(() => {

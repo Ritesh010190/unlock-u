@@ -585,5 +585,8 @@
 	"acceptance": "Acceptance",
 	"KRAssignmentType": "How would you like to assign this Key Result?",
 	"standalone": "Standalone",
-	"withParentObjective": "With Parent Objective"
+	"withParentObjective": "With Parent Objective",
+	"goalAttributeText": "Goal Attribute",
+	"KrAttributeText": "Key Result Attribute",
+	"deleteKeyResult": "Delete Key Result"
 }
