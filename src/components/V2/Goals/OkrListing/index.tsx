@@ -382,7 +382,10 @@ export const OkrListing: React.FC<any> = (props) => {
 					</DragDropContext>
 				</Fragment>
 			) : props.listOkrSuccess === 'success' ? (
-				<NoListFound t={t} />
+				<Fragment>
+					<OkrListingHead />
+					<NoListFound t={t} />
+				</Fragment>
 			) : (
 				<></>
 			)}
