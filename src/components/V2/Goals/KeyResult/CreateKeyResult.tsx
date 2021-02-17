@@ -145,7 +145,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
-	console.log(openDrawer);
+
 	return (
 		<Fragment>
 			<Box className='create-kr'>
