@@ -83,6 +83,10 @@ export const Goals: React.FC<any> = (props) => {
 			cycleDuration
 		);
 		setDurationCycleDetail(durationForQuarter);
+		if (year) {
+			//===== for first time to fetch listing
+			fetchOkr(true);
+		}
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
 	/** fetch Okr */
@@ -192,20 +196,24 @@ export const Goals: React.FC<any> = (props) => {
 				currentCycleId={currentCycleId}
 			/>
 
-			<Dashboard
-				{...props}
-				// setClearDashboardFilter={setClearDashboardFilter}
-				// clearDashboardFilter={clearDashboardFilter}
-				listOkrResult={dashboardDetails}
-				listOkrStatusResult={props.listOkrStatusResult}
-				// filterMyGoalsHandler={filterMyGoalsHandler}
-				updateCheckedOption={updateCheckedOption}
-				// onSliceClick={(item) => {
-				// 	setIsClicked(item.id);
-				// }}
-				// filterCleared={filterCleared}
-				// isParentClicked={isClicked}
-			/>
+			{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 && (
+					<Dashboard
+						{...props}
+						// setClearDashboardFilter={setClearDashboardFilter}
+						// clearDashboardFilter={clearDashboardFilter}
+						listOkrResult={dashboardDetails}
+						listOkrStatusResult={props.listOkrStatusResult}
+						// filterMyGoalsHandler={filterMyGoalsHandler}
+						updateCheckedOption={updateCheckedOption}
+						// onSliceClick={(item) => {
+						// 	setIsClicked(item.id);
+						// }}
+						// filterCleared={filterCleared}
+						// isParentClicked={isClicked}
+					/>
+				)}
 
 			<Box className='my-goals-area' id='myObjective'>
 				<OkrListing

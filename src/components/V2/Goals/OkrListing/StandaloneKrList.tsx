@@ -48,7 +48,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								</Box>
 							</Box>
 							<Box className='okr-keys card-toggle'>
-								<OKRButton className='btn3 btn3-gray btn-collapsed' icon={<LinkIcon />} text={'Key Result'} />
+								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
 
 								{okr.krStatusId === Enums.KR_STATUS_PENDING && (
 									<Box className='action-message-wrap'>
@@ -58,8 +58,8 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 
 										<Box className='orphen-action-btn'>
-											<OKRButton className='btn6 accept-btn' text={'Accept'} handleClick={() => setOpenDrawer(true)} />
-											<OKRButton className='btn6 decline-btn' text={'Decline'} />
+											<OKRButton className='button-accept' text={'Accept'} handleClick={() => setOpenDrawer(true)} />
+											<OKRButton className='button-decline' text={'Decline'} />
 										</Box>
 									</Box>
 								)}
