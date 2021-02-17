@@ -6,27 +6,29 @@ import './style.scss';
 
 export const OkrTextEdit: React.FC<any> = (props) => {
 	const { updateName, updateTextValue, handleClickInputAway, okr, kr, goalType } = props;
+	const keyData = goalType === 2 ? kr : okr;
+	const description = goalType === 1 ? okr.objectiveName : keyData.keyDescription;
 
 	return (
-		<ClickAwayListener onClickAway={handleClickInputAway}>
+		<ClickAwayListener onClickAway={(e) => handleClickInputAway(e, okr, goalType, keyData)}>
 			<Box className='edit-okr-field'>
 				<TextField
 					rows={2}
 					multiline
-					value={okr.objectiveName}
+					value={description}
 					fullWidth
-					onChange={(e) => updateTextValue(e, okr, 1)}
+					onChange={(e) => updateTextValue(e, okr, goalType, keyData)}
 				/>
 				<Box className='edit-okr-actions'>
 					<OKRButton
 						className='edit-okr-cancel'
 						icon={<CancelIcon />}
-						handleClick={(e) => updateName(e, okr, goalType, kr)}
+						handleClick={(e) => handleClickInputAway(e, okr, goalType, keyData)}
 					/>
 					<OKRButton
 						className='edit-okr-save'
 						icon={<TickIcon />}
-						handleClick={(e) => handleClickInputAway(e, okr, goalType, kr)}
+						handleClick={(e) => updateName(e, okr, goalType, keyData)}
 					/>
 				</Box>
 			</Box>

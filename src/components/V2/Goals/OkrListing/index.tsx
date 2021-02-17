@@ -33,6 +33,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
+	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
 
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
@@ -64,13 +65,14 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			const updatedList = myGoalList.map((item: any) => {
 				if (item.goalObjectiveId === goal.goalObjectiveId) {
-					return item.myGoalsDetails.map((keys: any) => {
-						item.edit = false;
-						item.expand = false;
+					item.edit = false;
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						keys.edit = false;
+						keys.expand = false;
 						if (keys.goalKeyId === keyData.goalKeyId) {
-							setDataBeforeEdit(goal);
-							item.edit = true;
-							item.expand = true;
+							setDataBeforeEdit(keys);
+							keys.edit = true;
+							keys.expand = true;
 						}
 						return keys;
 					});
@@ -162,7 +164,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else if (type === 2) {
 			updatedList = myGoalList.map((item: any) => {
 				if (item.goalObjectiveId === data.goalObjectiveId) {
-					return item.myGoalsDetails.map((keys: any) => {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
 						if (keys.goalKeyId === keyData.goalKeyId) {
 							keys.keyDescription = value;
 						}
@@ -184,49 +186,69 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(updatedList);
 	};
 
-	const updateName = async (e: any, okr: any, type: String, kr: any) => {
-		if (type === 'okr') {
+	const updateName = async (e: any, okr: any, type: number, kr: any) => {
+		if (type === 1) {
+			setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
 			const data = { goalId: okr.goalObjectiveId, goalType: 1, description: okr.objectiveName };
 			const resp = await props.updateGoalAndKrName(data);
 			if (resp && resp.status === Enums.STATUS_SUCCESS) {
 				const updatedList = myGoalList.map((item: any) => {
-					if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+					if (item.goalObjectiveId === okr.goalObjectiveId) {
 						item.edit = false;
 					}
 					return item;
 				});
 
 				setMyGoalList(updatedList);
+				setShowEditLoader({ status: '', id: 0 });
 			}
-		} else if (type === 'kr') {
+		} else if (type === 2) {
+			setShowEditLoader({ status: 'pending', id: kr.goalKeyId });
 			const data = { goalId: kr.goalKeyId, goalType: 2, description: kr.keyDescription };
 			const resp = await props.updateGoalAndKrName(data);
-			console.log(resp);
 			if (resp && resp.status === Enums.STATUS_SUCCESS) {
 				const updatedList = myGoalList.map((item: any) => {
-					if (item.goalKeyId === dataBeforeEdit.goalKeyId) {
-						item.edit = false;
+					if (item.goalObjectiveId === okr.goalObjectiveId) {
+						item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+							if (keys.goalKeyId === kr.goalKeyId) {
+								keys.edit = false;
+							}
+							return keys;
+						});
 					}
 					return item;
 				});
-
 				setMyGoalList(updatedList);
+				setShowEditLoader({ status: '', id: 0 });
 			}
 		}
 	};
 
-	const handleClickInputAway = () => {
-		console.log('reset value', dataBeforeEdit);
+	const handleClickInputAway = (e: any, okr: any, type: number, kr: any) => {
+		if (type === 1) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+					item.objectiveName = dataBeforeEdit.objectiveName;
+					item.edit = false;
+				}
+				return item;
+			});
+			setMyGoalList(updatedList);
+		} else if (type === 2) {
+			const updatedList = myGoalList.map((item: any) => {
+				if (item.goalObjectiveId === okr.goalObjectiveId) {
+					item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+						if (keys.goalKeyId === kr.goalKeyId) {
+							keys.edit = false;
+						}
+						return keys;
+					});
+				}
+				return item;
+			});
 
-		const updatedList = myGoalList.map((item: any) => {
-			if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
-				item.objectiveName = dataBeforeEdit.objectiveName;
-				item.edit = false;
-			}
-			return item;
-		});
-
-		setMyGoalList(updatedList);
+			setMyGoalList(updatedList);
+		}
 	};
 
 	const showGoalAndKrAttribute = (e: any, okr: any, kr: any, type: any) => {
@@ -339,6 +361,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleListAction={handleListAction}
 																	updateName={updateName}
 																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	showEditLoader={showEditLoader}
 																	t={t}
 																/>
 															)}
