@@ -10,7 +10,16 @@ export const CancelIcon = () => (
 		/>
 	</svg>
 );
-
+export const TickIcon = () => (
+	<svg width='18' height='18' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
+		<path
+			fill-rule='evenodd'
+			clip-rule='evenodd'
+			d='M25.5319 6.51925C26.3497 7.26173 26.4107 8.52659 25.6683 9.34439L12.7308 23.5944C12.363 23.9995 11.8452 24.2362 11.2982 24.2494C10.7512 24.2626 10.2227 24.0511 9.83578 23.6642L4.58579 18.4142C3.80474 17.6332 3.80474 16.3668 4.58579 15.5858C5.36683 14.8047 6.63316 14.8047 7.41421 15.5858L11.1801 19.3517L22.7067 6.65564C23.4492 5.83784 24.7141 5.77678 25.5319 6.51925Z'
+			fill='#626262'
+		/>
+	</svg>
+);
 export const UploadIcon = () => (
 	<svg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'>
 		<rect width='30' height='30' rx='15' fill='#39A3FA' />

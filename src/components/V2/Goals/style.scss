@@ -483,13 +483,23 @@
 		legend {
 			padding-bottom: 0px !important;
 		}
-	}
-	.expand-btn {
-		text-decoration: none !important;
-		padding: 0;
-		font-size: 12px;
-		svg {
-			max-height: 10px;
+		.expand-btn {
+			text-decoration: none !important;
+			padding: 0;
+			font-size: 12px;
+			color: $color9;
+			svg {
+				max-height: 10px;
+				transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+			}
+			&.expand {
+				svg {
+					transform: rotate(90deg);
+				}
+			}
+			&:hover {
+				background: none;
+			}
 		}
 	}
 }
@@ -557,15 +567,16 @@
 			padding-top: 1em;
 		}
 	}
-}
-.kr-contributor-people {
-	@include flex;
-	align-items: center;
-	padding-bottom: 1.875em;
-	.contributor-people-img {
-		margin-right: 0.625em;
+	.kr-contributor-people {
+		@include flex;
+		align-items: center;
+		padding-bottom: 1.875em;
+		.contributor-people-img {
+			margin-right: 0;
+		}
 	}
 }
+
 .kr-contributor-listing {
 	padding-top: 1.25em;
 	.kr-contributor-list-head {
@@ -610,17 +621,19 @@
 	.kr-contributor-list-content {
 		margin-top: 0.5625em;
 		.kr-contributor-list-row {
+			&:hover {
+				background: $color10;
+				@include transition;
+			}
 			.contributor-user-avatar {
 				margin-right: 0.5em;
-				.MuiAvatar-root {
-				}
 			}
 			.MuiList-root {
 				@include flex;
 				align-items: center;
 				border-bottom: 1px solid $color2Light1;
-				padding-top: 1.0625em;
-				padding-bottom: 0.8125em;
+				padding-top: 1em;
+				padding-bottom: 1em;
 
 				.MuiListItem-gutters {
 					padding-top: 0;
@@ -631,6 +644,18 @@
 				}
 				.user-col2 {
 					width: 25%;
+					.MuiTypography-root {
+						@include flex;
+						align-items: center;
+					}
+					svg {
+						max-width: 0.9em;
+						max-height: 1em;
+						path {
+							fill: $color3;
+							stroke: $backgroundColor1;
+						}
+					}
 				}
 				.user-col3 {
 					width: 15%;
@@ -656,18 +681,25 @@
 	}
 }
 .accepted-text {
-	background: rgba(3, 167, 59, 0.2);
+	background: rgba(38, 58, 44, 0.2);
 	padding: 0.125em 0.4375em;
-	color: #07814f;
+	color: #07814f !important;
+	@include border-radius(3px);
+	font-weight: 700 !important;
 }
 .declined-text {
 	background: rgba(255, 0, 0, 0.2);
 	padding: 0.125em 0.4375em;
-	color: $backgroundColor6;
+	color: $backgroundColor6 !important;
+	@include border-radius(3px);
+	font-weight: 700 !important;
 }
 .pending-text {
 	background: rgba(98, 98, 98, 0.1);
 	padding: 0.125em 0.4375em;
+	@include border-radius(3px);
+	color: $color9 !important;
+	font-weight: 700 !important;
 }
 .contributor-popup {
 	.contributor-popup-inner {
@@ -678,7 +710,7 @@
 	}
 }
 .kr-decline-section {
-	min-width: 605px;
+	min-width: 612px;
 	.kr-decline-head {
 		@include flex;
 		align-items: center;
@@ -686,11 +718,13 @@
 		padding-bottom: 1.25em;
 	}
 	.kr-contributor-people {
+		@include flex;
 		padding-bottom: 0px;
 		.contributor-user-avatar {
 			margin-right: 0.625em;
 		}
 	}
+
 	.kr-decline-head-right {
 		.MuiList-root {
 			@include flex;
@@ -698,13 +732,16 @@
 			justify-content: flex-end;
 			padding: 0;
 			.MuiListItem-gutters {
-				padding: 0 1.25em 0 0;
+				padding: 0 0.8125em 0 0;
 				width: auto;
+				&:first-child {
+					padding-right: 1.25em;
+				}
 				&:last-child {
 					padding-right: 0px;
 				}
 				&.edit-row {
-					padding-right: 0;
+					padding-right: 0.25em;
 				}
 				button {
 					min-width: auto;
@@ -746,6 +783,10 @@
 			}
 			svg {
 				max-width: 0.9em;
+				path {
+					fill: $color3;
+					stroke: $backgroundColor1;
+				}
 			}
 			.MuiTextField-root {
 				pointer-events: none;
