@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Box, List, ListItem, TextField, Typography, InputAdornment } from '@material-ui/core';
+import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -306,10 +306,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 								fullWidth
 							/>
 						</Box>
-						<Box className='kr-field-row kr-metrics-fileds'>
+						<Box className='kr-field-row'>
 							<MetricDetail />
 						</Box>
-						<Box>
+						<Box className='kr-field-row'>
+							<FormLabel component='legend'>Message</FormLabel>
 							<Typography>{expandContributor?.message || ''}</Typography>
 						</Box>
 					</Box>
