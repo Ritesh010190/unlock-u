@@ -67,15 +67,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
-							<Button className='add-btn2'>
-								<UserAvatarGroup
-									contributorDetails={okr.contributors}
-									addButtonClassName='add-btn'
-									avatarClassName=''
-									isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
-									max={3}
-								/>
-							</Button>
+							<UserAvatarGroup
+								contributorDetails={okr.contributors}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
+								max={3}
+							/>
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
