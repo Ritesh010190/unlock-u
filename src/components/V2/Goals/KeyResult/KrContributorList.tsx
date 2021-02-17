@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Box, List, ListItem, TextField, Typography, InputAdornment } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
@@ -17,10 +17,15 @@ export const KrContributorList: React.FC<any> = (props) => {
 		objectiveEndDate,
 		getCurrencyIcon,
 		okrMasterData,
+		onDeleteContributor,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
+
+	useEffect(() => {
+		setAddOpen(false);
+	}, [contributorDetails]);
 
 	const getMetricCurrencyIcon = (item: any) => {
 		let component: React.ReactNode = <></>;
@@ -204,7 +209,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='user-col5'>
 												<Box className='btn-wrap'>
-													<OKRButton disabled={true} icon={<DeleteIcon />} />
+													<OKRButton
+														disabled={false}
+														icon={<DeleteIcon />}
+														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+													/>
 												</Box>
 											</ListItem>
 										</List>
@@ -262,10 +271,18 @@ export const KrContributorList: React.FC<any> = (props) => {
 										</Typography>
 									</ListItem>
 									<ListItem className='edit-row'>
-										<OKRButton disabled={true} icon={<EditIcon />} />
+										<OKRButton
+											disabled={false}
+											icon={<EditIcon />}
+											handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Edit')}
+										/>
 									</ListItem>
 									<ListItem>
-										<OKRButton disabled={true} icon={<DeleteIcon />} />
+										<OKRButton
+											disabled={false}
+											icon={<DeleteIcon />}
+											handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Delete')}
+										/>
 									</ListItem>
 								</List>
 							</Box>
