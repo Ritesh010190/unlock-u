@@ -263,13 +263,16 @@ export const OkrListing: React.FC<any> = (props) => {
 	return (
 		<Fragment>
 			<Box className='my-obj-title'>
-				<Typography variant='h3' className='home-title'>
-					{t('myGoals')}
-				</Typography>
 				{myGoalList && myGoalList.length > 0 && (
-					<Box className='goal-okr-filter'>
-						<GoalOkrFilter {...props} />
-					</Box>
+					<Fragment>
+						<Typography variant='h3' className='home-title'>
+							{t('myGoals')}
+						</Typography>
+
+						<Box className='goal-okr-filter'>
+							<GoalOkrFilter {...props} />
+						</Box>
+					</Fragment>
 				)}
 			</Box>
 			{showAddGoal && props.listOkrSuccess !== 'pending' && (
