@@ -50,6 +50,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setKeyAttribute,
 		keyAttribute,
 		objectiveDetail,
+		setKRAttrDateError,
 	} = props;
 	const contributorObject = {
 		employeeId: 0,
@@ -377,11 +378,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
 		if (Boolean(selectedContributorDetails)) {
+			const isExist =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.find((item: any) => item.employeeId === contributorDetail.employeeId)
+					: null;
 			const updateContributors =
 				contributorDetails && contributorDetails.length
-					? contributorDetails.map((item: any) => {
-							return item.employeeId === contributorDetail.employeeId ? contributorDetail : item;
-					  })
+					? isExist
+						? contributorDetails.map((item: any) => {
+								if (isExist && item.employeeId === contributorDetail.employeeId) {
+									item = contributorDetail;
+								}
+								return item;
+						  })
+						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
 			updateKeyAttrDetail('contributors', updateContributors);
@@ -446,7 +456,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<DatePicker
 									id={'kr-start-date'}
 									value={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
-									handleDateChange={(date: any) => updateKeyAttrDetail('startDate', formatDate(new Date(date)))}
+									handleDateChange={(date: any) => {
+										updateKeyAttrDetail('startDate', formatDate(new Date(date)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
 									name={''}
 									showLabel={false}
 									minDate={new Date(objectiveStartDate || new Date())}
@@ -457,15 +470,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									open={openCalender}
 									disableToolbar={false}
 									durationCycleDetail={durationCycleDetail}
-									handleEndOfMonthDateSelection={(details: any) =>
-										updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)))
-									}
+									handleEndOfMonthDateSelection={(details: any) => {
+										updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
 									module='key-attribute'
 								/>
 								<DatePicker
 									id={'kr-due-date'}
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
-									handleDateChange={(date: any) => updateKeyAttrDetail('dueDate', formatDate(new Date(date)))}
+									handleDateChange={(date: any) => {
+										setKRAttrDateError({ error: '', helperText: '' });
+										updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
+									}}
 									name={''}
 									showLabel={true}
 									minDate={new Date(objectiveStartDate || new Date())}
@@ -476,9 +493,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									open={openCalender}
 									disableToolbar={false}
 									durationCycleDetail={durationCycleDetail}
-									handleEndOfMonthDateSelection={(details: any) =>
-										updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)))
-									}
+									handleEndOfMonthDateSelection={(details: any) => {
+										updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
 									module='key-attribute'
 								/>
 							</Box>
