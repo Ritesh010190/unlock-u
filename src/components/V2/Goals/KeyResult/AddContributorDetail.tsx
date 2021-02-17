@@ -43,16 +43,14 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		currencyName: '',
 		objectiveName: objectiveDetail?.objectiveName,
 	};
+	const defaultKRDateError = { error: '', helperText: '' };
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [krContributorDetail, setKRContributorDetail] = useState<any>(contributorObject);
 	const [isWithParentObjective, setIsWithParentObjective] = useState<Boolean>(false);
 	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(contributorObject);
 	const [contributorDetail, setContributorDetail] = useState<any>([]);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [krAttrDateError, setKRAttrDateError] = useState<any>({
-		error: '',
-		helperText: '',
-	});
+	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 
 	useEffect(() => {
 		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
@@ -151,7 +149,19 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		}
 	};
 	const onHandleSaveClick = (event: any) => {
-		onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
+		const datesDifferenceInDays = moment(new Date(krContributorDetail.startDate || new Date())).isAfter(
+			new Date(krContributorDetail.dueDate || new Date()),
+			'days'
+		);
+		if (Boolean(datesDifferenceInDays)) {
+			setKRAttrDateError({
+				error: t('startDateDueDateError'),
+				helperText: t('startDateDueDateError'),
+			});
+		} else {
+			setKRAttrDateError(defaultKRDateError);
+			onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
+		}
 	};
 	const MetricDetail = () => {
 		const { metricMasters } = okrMasterData;
@@ -194,7 +204,7 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 							<></>
 						)
 					}
-					text={selectedMetric.name}
+					text={selectedMetric.description}
 					disabled={true}
 				/>
 				{selectedMetric.name === 'NoUnits' || selectedMetric.name === 'Boolean' ? (
