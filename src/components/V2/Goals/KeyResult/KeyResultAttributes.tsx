@@ -49,7 +49,29 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		krAttrDateError,
 		setKeyAttribute,
 		keyAttribute,
+		objectiveDetail,
 	} = props;
+	const contributorObject = {
+		employeeId: 0,
+		designation: '',
+		firstName: '',
+		lastName: '',
+		fullName: '',
+		imagePath: '',
+		krStatusId: 1,
+		krStatusName: 'Pending',
+		assignmentTypeId: 0,
+		keyResult: keyData?.keyDescription,
+		score: 0,
+		startDate: keyData.startDate,
+		dueDate: keyData.dueDate,
+		currentValue: 0,
+		targetValue: 0,
+		message: '',
+		metricName: '',
+		currencyName: '',
+		objectiveName: objectiveDetail?.objectiveName,
+	};
 
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -60,7 +82,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [isBoolean, setIsBoolean] = useState<any>(null);
 	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
 	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
-	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(null);
+	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [contributorDetails, setContributorDetails] = useState<any>([]);
 	const [hideDefaultButton, setHideDefaultButton] = useState<boolean>(false);
 	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
@@ -71,7 +93,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		message: '',
 		module: '',
 		event: null,
-		data: null,
+		data: { metricId: '' },
 	});
 
 	useEffect(() => {
@@ -134,10 +156,39 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		event.preventDefault();
 		if (type === 1) {
 			if (modalProps.type === 'AddKRContributor') {
+				if (contributorDetails && contributorDetails.length) {
+					const metricId =
+						modalProps && modalProps?.data && modalProps?.data?.metricId ? modalProps.data.metricId : { metricId: '' };
+					const { metricMasters } = okrMasterData;
+					const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+					const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+					let selectedCurrencyDetail: any = {};
+					const selectedMetric =
+						metricMasters && metricMasters.length
+							? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+							: null;
+					if (selectedMetric && selectedMetric?.name === 'Currency') {
+						const { metricDataMaster } = selectedMetric;
+						const selectedCurrency =
+							metricDataMaster && metricDataMaster.length
+								? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+								: null;
+						selectedCurrencyDetail = selectedCurrency;
+					}
+					const updatedContributorDetails = contributorDetails.map((item: any) => ({
+						...item,
+						currentValue: 0,
+						targetValue: 0,
+						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+					}));
+					setContributorDetails(updatedContributorDetails);
+					updateKeyAttrDetail('contributors', updatedContributorDetails);
+				}
 				updateMetricDetails(modalProps.event, modalProps.data);
 			}
 		}
-		setModalProps({ open: false, type: '', message: '', module: '', event: null, data: null });
+		setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
 	};
 	const handleMetricValidation = (contributorDetails: any, selectedContributorDetails: any) => {
 		if (
@@ -202,7 +253,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					data,
 				});
 			} else {
-				setModalProps({ open: false, type: '', message: '', module: '', event: null, data: null });
+				setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
 				updateMetricDetails(event, data);
 			}
 		} catch (e) {
@@ -313,7 +364,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
 			} else {
-				setSelectedContributorDetails(Boolean(selected) && selected.length ? selected[0] : null);
+				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
+				setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser });
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
 				setHideDefaultButton(true);
@@ -325,7 +377,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	};
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
 		if (Boolean(selectedContributorDetails)) {
-			const updateContributors = [...contributorDetails, contributorDetail];
+			const updateContributors =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.map((item: any) => {
+							return item.employeeId === contributorDetail.employeeId ? contributorDetail : item;
+					  })
+					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
 			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
@@ -336,7 +393,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const onHandleCancelClick = (_event: any) => {
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
-		setSelectedContributorDetails([]);
+		setSelectedContributorDetails(null);
 	};
 	const updateKeyAttrDetail = (key: any, data: any) => {
 		setOpenCalender(false);
@@ -347,6 +404,26 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsButtonDisable((prev) => !prev);
 		setHideDefaultButton(false);
 		setIsListEnabled((prev) => !prev);
+	};
+	const onDeleteContributor = (event: any, contributor: any, type: String) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'Delete') {
+			const updatedContributorDetails =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.filter((item: any) => item.employeeId !== contributor.employeeId)
+					: [];
+			setContributorDetails(updatedContributorDetails);
+			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		} else if (type === 'Edit') {
+			setSelectedContributorDetails({ ...contributor });
+			setAddContributorAnchorEl(null);
+			setAddContributorOpen(false);
+			setHideDefaultButton(true);
+			setIsButtonDisable(true);
+			setHideDefaultButton(true);
+			setIsListEnabled((prev) => !prev);
+		}
 	};
 
 	return (
@@ -569,6 +646,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 										keyData={keyData}
 										objectiveEndDate={objectiveEndDate}
 										getCurrencyIcon={getCurrencyIcon}
+										onDeleteContributor={onDeleteContributor}
 										t={props.t}
 									/>
 								)}
