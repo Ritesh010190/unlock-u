@@ -47,9 +47,8 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		/** get master data for OKR */
 		props.getOkrMasterData();
-		if (cycleId !== 0) {
-			props.getOkrStatusList(`organisationId=${userDetail.organisationId}`);
-		}
+		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
+
 		fetchOkr(true);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);

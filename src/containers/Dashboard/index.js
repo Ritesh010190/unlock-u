@@ -29,6 +29,7 @@ import {
 	updateGoalAndKrName,
 	updateGoalAttributes,
 	updateKrAttributes,
+	acceptKr,
 } from '../../action/myGoal';
 import { fetchFeedback } from '../../action/feedback';
 import { version2Flag } from '../../config/constant';
@@ -147,6 +148,7 @@ const mapDispatchToProps = (dispatch) =>
 			getKrContributors,
 			updateGoalAttributes,
 			updateKrAttributes,
+			acceptKr,
 		},
 		dispatch
 	);

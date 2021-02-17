@@ -51,6 +51,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		keyAttribute,
 		objectiveDetail,
 		setKRAttrDateError,
+		loader,
 	} = props;
 	const contributorObject = {
 		employeeId: 0,
@@ -104,27 +105,30 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setContributorDetails(keyData.contributors);
 		}
 	}, [keyAttribute, keyData]);
+
 	useEffect(() => {
 		if (Boolean(okrMasterData)) {
 			setMasterData();
 			const { metricMasters } = okrMasterData;
-			if (keyData.metricId === 2) {
+			if (keyData.metricId === 2 || keyAttribute.metricId === 4) {
 				const metricData =
 					Boolean(metricMasters) && metricMasters.length
-						? metricMasters.find((item: any) => item.metricId === keyData.metricId)
+						? metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId)
 						: '';
 				const { metricDataMaster } = metricData;
 				const currencyDetail =
 					Boolean(metricDataMaster) && metricDataMaster.length
-						? metricDataMaster.find((item: any) => item.dataId === keyData.currencyId)
+						? metricDataMaster.find((item: any) => item.dataId === keyData.currencyId || keyAttribute.currencyId)
 						: '';
 				handleCurrencySelection(currencyDetail);
 			}
-			if ([1, 2, 3].includes(keyData.metricId)) {
-				setIsNoUnitOrBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
+			if ([1, 2, 3].includes(keyData.metricId || keyAttribute.metricId)) {
+				setIsNoUnitOrBoolean(
+					metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId)
+				);
 				setIsBoolean(null);
-			} else if (keyData.metricId === 4) {
-				setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId));
+			} else if (keyData.metricId === 4 || keyAttribute.metricId === 4) {
+				setIsBoolean(metricMasters.find((item: any) => item.metricId === keyData.metricId || keyAttribute.metricId));
 			} else {
 				setIsNoUnitOrBoolean(null);
 				setIsBoolean(null);
@@ -142,7 +146,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							let Icon: any = await import(`../../../../config/svg/MyGoalSvg`);
 							item.Component = Icon[SvgIcon];
 							item.activeButton = '';
-							if (item.isDefault && keyData.metricId === Enums.ZERO) {
+							if (item.isDefault && keyData.metricId === Enums.ZERO && keyAttribute.metricId === Enums.ZERO) {
 								item.activeButton = Enums.ACTIVE;
 								item.isDisabled = true;
 								updateKeyAttrDetail('metricId', item.metricId);
@@ -153,6 +157,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setMetricData(await Promise.all(updatedData));
 		} catch (e) {}
 	};
+
 	const handleCloseModal = (event: any, type: Number) => {
 		event.preventDefault();
 		if (type === 1) {
@@ -191,6 +196,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
 	};
+
 	const handleMetricValidation = (contributorDetails: any, selectedContributorDetails: any) => {
 		if (
 			(contributorDetails && contributorDetails.length) ||
@@ -322,7 +328,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (keyAttribute.metricId) {
 			metricId = keyAttribute.metricId;
 		}
-
+		console.log(keyData, keyAttribute, metricId);
 		if (metricId === item.metricId) {
 			return 'active';
 		}
@@ -452,6 +458,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
 				hideDefaultButton={hideDefaultButton}
 				isSaveButtonDisabled={isKRAttributeUpdated()}
+				loader={loader}
 			>
 				<Box className='okr-drawer-content'>
 					<Box className='okr-drawer-content-inner'>

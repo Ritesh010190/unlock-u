@@ -558,6 +558,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					keyData={goalDetail.kr}
 					deleteAddedKR={deleteAddedKR}
 					goalDetail={goalDetail}
+					setSnackbarProps={setSnackbarProps}
 					{...props}
 				/>
 			)}
