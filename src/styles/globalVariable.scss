@@ -3,6 +3,7 @@ $color1: #39a3fa;
 $color1Light1: #e1f1fe;
 $color1Light2: rgba(57, 163, 250, 0.04);
 $color1Light3: #bbe7ff;
+$color1Light4: rgba(57, 163, 250, 0.5);
 
 $color2: #a1abb9;
 $color2Light1: rgba(161, 171, 185, 0.5);
@@ -14,6 +15,7 @@ $color3: #292929;
 $color3Light1: rgba(41, 41, 41, 0.8);
 $color3Light2: rgba(41, 41, 41, 0.5);
 $color3Light3: rgba(41, 41, 41, 0.2);
+$color3Light4: rgba(41, 41, 41, 0.1);
 $color4: #ffe55a;
 $color5: #e3e6ea;
 $color6: #ff9e9e;
@@ -22,6 +24,7 @@ $color8: #d0d5dc;
 
 $color9: #626262;
 $color9Light1: rgba(98, 98, 98, 0.5);
+$color9Light2: rgba(98, 98, 98, 0.1);
 
 $color10: #efefef;
 $color11: #0cbc74;
@@ -88,6 +91,11 @@ $lineHeightSmall: 16px;
 	-webkit-transition: all ease-in-out 0.25s;
 	-moz-transition: all ease-in-out 0.25s;
 	-o-transition: all ease-in-out 0.25s;
+}
+@mixin box-shadow($shadow) {
+	-moz-box-shadow: $shadow;
+	-webkit-box-shadow: $shadow;
+	box-shadow: $shadow;
 }
 @mixin transition-rotate {
 	-webkit-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
