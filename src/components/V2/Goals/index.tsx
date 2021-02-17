@@ -1,32 +1,79 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { Box, Typography } from '@material-ui/core';
-import { Dashboard } from '../Dashboard';
+import React, { useEffect, useState } from 'react';
+import { Box } from '@material-ui/core';
 import { PageHeader } from '../PageHeader';
+import { OkrListing } from '../Goals/OkrListing';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem } from '../../../services/StorageService';
-import { CreateObjective } from './CreateObjective';
-import { getEndDateForEveryMonthForQuarter, getUserDetails } from '../../../config/utils';
+import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import {
+	getEndDateForEveryMonthForQuarter,
+	getUserDetails,
+	getCurrentUserDetails,
+	getOkrProgressDetails,
+} from '../../../config/utils';
+import { useSnackbar } from 'notistack';
+import { Dashboard } from '../Dashboard';
 
 export const Goals: React.FC<any> = (props) => {
+	const { isDashboard } = props;
+
+	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
+
+	const [myGoalList, setMyGoalList] = useState([]);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
+	const [filterCondition, setFilterCondition] = useState({
+		score: [],
+		type: [],
+	});
+	const [dashboardDetails, setDashboardDetails] = useState<any>();
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
 	const cycleStartDate = getLocalStorageItem('cycleStartDate') || null;
 	const currentCycleEndDate = getLocalStorageItem('currentCycleEndDate') || null;
 	const currentCycleId = getLocalStorageItem('currentCycleId') || 0;
-	// const userDetail = getLocalStorageItem('userDetail') ? JSON.parse(getLocalStorageItem('userDetail') || '') : null;
-	// const currentUser = getLocalStorageItem('currentUser') ? JSON.parse(getLocalStorageItem('currentUser') || '') : null;
+	const selectedYear = getLocalStorageItem('year') || year;
+	const cycleId = getLocalStorageItem('cycleId') || 0;
+	const userDetail: any = getUserDetails();
+	const currentUser: any = getCurrentUserDetails();
 
 	/** effect hooks */
 	useEffect(() => {
 		/** get master data for OKR */
 		props.getOkrMasterData();
+		if (cycleId !== 0) {
+			props.getOkrStatusList(`organisationId=${userDetail.organisationId}`);
+		}
+		fetchOkr(true);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		if (props.listOkrSuccess === 'success') {
+			if (props.listOkrResult) {
+				const goalListUpdated = updateExpandOption(false);
+				setMyGoalList(goalListUpdated);
+
+				updateCheckedOption(false);
+
+				setDashboardDetails(props.listOkrResult);
+				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+			}
+		} else if (props.listOkrSuccess === 'error') {
+			enqueueSnackbar(t('internalServerError'), {
+				variant: 'error',
+				autoHideDuration: 3000,
+			});
+		}
+		return () => clearTimeout();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [props.listOkrSuccess, props.listOkrResult]);
 
 	useEffect(() => {
 		const durationForQuarter = getEndDateForEveryMonthForQuarter(
@@ -38,44 +85,144 @@ export const Goals: React.FC<any> = (props) => {
 		setDurationCycleDetail(durationForQuarter);
 	}, [cycleStartDate, currentCycleEndDate, year, cycleDuration]);
 
+	/** fetch Okr */
+	const fetchOkr = (isLoader: boolean) => {
+		if (!currentUser && userDetail && userDetail.employeeId && !isDashboard && cycleId !== 0) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getObjectiveList(data);
+		} else if (currentUser && currentUser.employeeId && cycleId !== 0) {
+			const data = `empId=${currentUser.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getEmployeeViewGoals(data);
+		} else if (isDashboard && cycleId !== 0 && !currentUser) {
+			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+			props.getDashboardDetail(data, isLoader);
+		} else {
+			console.log('currentUser', currentUser);
+			console.log('userDetail', userDetail);
+			console.log('cycleId', cycleId);
+			console.log('isDashboard', isDashboard);
+		}
+	};
 	const showAddGoalForm = (show: Boolean) => {
 		setShowAddGoal(show);
 	};
 
-	const fetchDashboardList = () => {
-		const userDetail = getUserDetails();
-		const data = `empId=${userDetail.employeeId}&cycle=${currentCycleId}&year=${year}`;
-		props.getDashboardDetail(data, true);
-	};
-	return (
-		<Fragment>
-			<Box className='wrapper-container'>
-				<PageHeader {...props} showAddGoalForm={showAddGoalForm} t={t} year={year} currentCycleId={currentCycleId} />
+	const updateExpandOption = (isExpand: boolean) => {
+		const objective = getLocalStorageItem('currentKey');
+		removeLocalStorageItem('currentKey');
+		let goalList =
+			props.listOkrResult.myGoalOkrResponses &&
+			props.listOkrResult.myGoalOkrResponses.map((item: any) => {
+				item.myGoalsDetails = item.myGoalsDetails
+					? item.myGoalsDetails.map((subItem: any) => ({
+							...subItem,
+							noOfContributor: subItem.contributors.length + 1,
+					  }))
+					: [];
 
-				<Box className='my-goals-area'>
-					{showAddGoal && props.listOkrSuccess !== 'pending' && (
-						<Fragment>
-							<Box className='my-goals-title'>
-								<Typography variant='h3'>{t('myGoals')}</Typography>
-							</Box>
-							{props.okrMasterData && (
-								<CreateObjective
-									{...props}
-									showAddGoalForm={showAddGoalForm}
-									showAddGoal={showAddGoal}
-									durationCycleDetail={durationCycleDetail}
-									currentCycleEndDate={currentCycleEndDate}
-									currentCycleId={currentCycleId}
-									year={year}
-									t={t}
-									fetchDashboardList={fetchDashboardList}
-								/>
-							)}
-						</Fragment>
-					)}
-				</Box>
+				if (objective && parseInt(objective) === item.goalObjectiveId) {
+					item.expand = true;
+				} else {
+					item.expand = isExpand;
+				}
+				item.noOfContributor = item.contributors.length + 1;
+				let { okrProgress } = getOkrProgressDetails({
+					value: item.score,
+					dueDate: item.dueDate,
+				});
+				item.okrProgress = okrProgress;
+				return item;
+			});
+		setOriginalGoalList(goalList);
+
+		return goalList;
+	};
+
+	const updateCheckedOption = (checked: boolean) => {
+		let okrStatusDetails =
+			props.listOkrStatusResult.okrStatusDetails &&
+			props.listOkrStatusResult.okrStatusDetails.map((item: any) => {
+				item.checked = checked;
+				return item;
+			});
+		let objectiveDetails =
+			props.listOkrStatusResult.objectiveDetails &&
+			props.listOkrStatusResult.objectiveDetails.map((item: any) => {
+				item.checked = checked;
+				return item;
+			});
+		setFilterCondition({
+			...filterCondition,
+			score: okrStatusDetails,
+			type: objectiveDetails,
+		});
+	};
+
+	const scrollTo = (e: any) => {
+		let element = document.getElementById('myObjective');
+		let topPos = element?.offsetTop;
+		topPos = topPos ? topPos - 90 : 0;
+		if (element) {
+			window.scrollTo({ top: topPos, left: 0, behavior: 'smooth' });
+			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
+		}
+	};
+
+	/** dashboard */
+	/*const fetchDashboardUpdatedDetails = () => {
+		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
+		props
+			.getDashboardUpdatedDetails(data)
+			.then((response: any) => {
+				if (response && response.data && response.data.entity) {
+					setDashboardDetails(response.data.entity);
+				}
+			})
+			.catch((err: any) => {});
+	};*/
+	return (
+		<Box className='wrapper-container'>
+			<PageHeader
+				{...props}
+				showAddGoalForm={showAddGoalForm}
+				t={t}
+				scrollTo={scrollTo}
+				year={year}
+				currentCycleId={currentCycleId}
+			/>
+
+			<Dashboard
+				{...props}
+				// setClearDashboardFilter={setClearDashboardFilter}
+				// clearDashboardFilter={clearDashboardFilter}
+				listOkrResult={dashboardDetails}
+				listOkrStatusResult={props.listOkrStatusResult}
+				// filterMyGoalsHandler={filterMyGoalsHandler}
+				updateCheckedOption={updateCheckedOption}
+				// onSliceClick={(item) => {
+				// 	setIsClicked(item.id);
+				// }}
+				// filterCleared={filterCleared}
+				// isParentClicked={isClicked}
+			/>
+
+			<Box className='my-goals-area' id='myObjective'>
+				<OkrListing
+					{...props}
+					showAddGoal={showAddGoal}
+					showAddGoalForm={showAddGoalForm}
+					currentCycleId={currentCycleId}
+					currentCycleEndDate={currentCycleEndDate}
+					fetchOkr={fetchOkr}
+					setMyGoalList={setMyGoalList}
+					myGoalList={myGoalList}
+					t={t}
+					currentUser={currentUser}
+					durationCycleDetail={durationCycleDetail}
+					year={year}
+				/>
 			</Box>
-			<Dashboard {...props} />
-		</Fragment>
+		</Box>
 	);
 };

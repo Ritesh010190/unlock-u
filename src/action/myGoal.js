@@ -19,6 +19,8 @@ import {
 	getGoalsDetailsAPI,
 	updateSequenceAPI,
 	getOkrMasterDataApi,
+	getKrContributorsApi,
+	updateGoalAndKrNameApi,
 } from '../services/OkrService';
 import { showLoader } from './common';
 
@@ -128,9 +130,9 @@ export const getAlignObjective = (data) => {
 	};
 };
 
-const addGoalsPending = () => ({
+/*const addGoalsPending = () => ({
 	type: actionTypes.ADD_GOALS_PENDING,
-});
+});*/
 const addGoalsCompleted = (payload) => ({
 	type: actionTypes.ADD_GOALS_SUCCESS,
 	payload,
@@ -392,5 +394,18 @@ export const addUpdateObjective = (data, isAdd) => {
 		} else {
 			return updateGoalsAPI(data);
 		}
+	};
+};
+
+/** Api to get KR contributor listing */
+export const getKrContributors = (data) => {
+	return () => {
+		getKrContributorsApi(data);
+	};
+};
+
+export const updateGoalAndKrName = (data) => {
+	return () => {
+		return updateGoalAndKrNameApi(data);
 	};
 };
