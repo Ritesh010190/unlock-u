@@ -1,24 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import {
-	Avatar,
-	Box,
-	ButtonGroup,
-	FormLabel,
-	InputAdornment,
-	List,
-	ListItem,
-	TextField,
-	Tooltip,
-	Typography,
-} from '@material-ui/core';
-import moment from 'moment';
-import DatePicker from '../../../Common/DatePicker';
+import React from 'react';
+import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
-import { Enums } from '../../../../config/enums';
 
-import { formatDate } from '../../../../config/utils';
-import { TextFields } from '@material-ui/icons';
 import { AddIconSvg } from '../../../../config/svg/CommonSvg';
 
 export const KrAddObjectiveDetail: React.FC<any> = (props) => {

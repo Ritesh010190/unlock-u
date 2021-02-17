@@ -14,7 +14,6 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import moment from 'moment';
-import { KeyResultAttributes } from './KeyResult/KeyResultAttributes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 
 interface CurrentQuarterAndYearProps {
