@@ -3,7 +3,6 @@ import { Box, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { OkrListingHead } from './OkrListHead';
 import { DurationCycleDetailProps } from '../dataTypes';
-import './style.scss';
 import { GoalOkrFilter } from '../OkrFilter';
 import { CreateObjective } from '../CreateObjective';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
@@ -11,9 +10,9 @@ import { NoListFound } from '../NoListFound';
 import { ObjectiveList } from './ObjectiveList';
 import { StandaloneKrList } from './StandaloneKrList';
 import { Enums } from '../../../../config/enums';
-import { AddObjectivesIcon, SaveAsDraft, SettingsIcon } from '../../../../config/svg/MyGoalSvg';
 import { KrAcceptAttributes } from './KrAcceptAttributes';
 import { KrAddObjective } from './KrAddObjective';
+import './style.scss';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -185,15 +184,27 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(updatedList);
 	};
 
-	const updateName = async (e: any, okr: any, type: String) => {
-		console.log('hello');
+	const updateName = async (e: any, okr: any, type: String, kr: any) => {
 		if (type === 'okr') {
 			const data = { goalId: okr.goalObjectiveId, goalType: 1, description: okr.objectiveName };
+			const resp = await props.updateGoalAndKrName(data);
+			if (resp && resp.status === Enums.STATUS_SUCCESS) {
+				const updatedList = myGoalList.map((item: any) => {
+					if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+						item.edit = false;
+					}
+					return item;
+				});
+
+				setMyGoalList(updatedList);
+			}
+		} else if (type === 'kr') {
+			const data = { goalId: kr.goalKeyId, goalType: 2, description: kr.keyDescription };
 			const resp = await props.updateGoalAndKrName(data);
 			console.log(resp);
 			if (resp && resp.status === Enums.STATUS_SUCCESS) {
 				const updatedList = myGoalList.map((item: any) => {
-					if (item.goalObjectiveId === dataBeforeEdit.goalObjectiveId) {
+					if (item.goalKeyId === dataBeforeEdit.goalKeyId) {
 						item.edit = false;
 					}
 					return item;

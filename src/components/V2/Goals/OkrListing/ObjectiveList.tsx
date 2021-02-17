@@ -17,6 +17,7 @@ import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
+import { OkrTextEdit } from './OkrTextEdit';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -62,27 +63,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Tooltip>
 									) : (
 										<Fragment>
-											<ClickAwayListener onClickAway={handleClickInputAway}>
-												<Box>
-													<TextField
-														rows={2}
-														multiline
-														value={okr.objectiveName}
-														fullWidth
-														onChange={(e) => updateTextValue(e, okr, 1)}
-													/>
-													<OKRButton
-														className='btn3 btn-collapsed'
-														text={'Save'}
-														handleClick={(e) => updateName(e, okr, 'okr')}
-													/>
-													<OKRButton
-														className='btn3 btn-collapsed'
-														text={'Cancel'}
-														handleClick={(e) => handleClickInputAway(e, okr, 'okr')}
-													/>
-												</Box>
-											</ClickAwayListener>
+											<OkrTextEdit
+												updateName={updateName}
+												updateTextValue={updateTextValue}
+												handleClickInputAway={handleClickInputAway}
+												okr={okr}
+												goalType={1}
+											/>
 										</Fragment>
 									)}
 								</Box>
@@ -149,7 +136,14 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														<Typography variant='h4'>{kr.keyDescription}</Typography>
 													</Tooltip>
 												) : (
-													<TextField value={okr.objectiveName} onChange={(e) => updateTextValue(e, okr, 2, kr)} />
+													<OkrTextEdit
+														updateName={updateName}
+														updateTextValue={updateTextValue}
+														handleClickInputAway={handleClickInputAway}
+														okr={okr}
+														kr={kr}
+														goalType={2}
+													/>
 												)}
 											</Box>
 										</Box>
