@@ -215,6 +215,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					krAttrDateError={krAttrDateError}
 					setKeyAttribute={setKeyAttribute}
 					keyAttribute={keyAttribute}
+					setKRAttrDateError={setKRAttrDateError}
 					{...props}
 				/>
 			)}
