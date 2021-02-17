@@ -88,7 +88,12 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 					</Box>
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 						<Box className='okr-field-actions'>
-							<OKRButton className='settings-btn' icon={<SettingsIcon />} handleClick={handleDrawerOpen} />
+							<OKRButton
+								title={t('goalAttributeText')}
+								className='settings-btn'
+								icon={<SettingsIcon />}
+								handleClick={handleDrawerOpen}
+							/>
 						</Box>
 					) : (
 						<></>

@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -201,6 +201,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		return false;
 	};
 	const updateMetricDetails = (event: any, data: any) => {
+		updateKeyAttrDetail('currentValue', 0);
+		updateKeyAttrDetail('targetValue', 0);
 		const { metricMasters } = okrMasterData;
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
@@ -213,8 +215,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						return item;
 				  })
 				: [];
-		updateKeyAttrDetail('currentValue', 0);
-		updateKeyAttrDetail('targetValue', 0);
+
 		if (data.metricId === 2) {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpenMenu(anchorEl ? false : true);
@@ -405,11 +406,14 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setIsButtonDisable(false);
 		setSelectedContributorDetails(contributorObject);
 	};
-	const updateKeyAttrDetail = (key: any, data: any) => {
-		setOpenCalender(false);
+	const updateKeyAttrDetail = useCallback((key: any, data: any) => {
+		setOpenCalender(() => false);
 		//	setIsUpdated(true);
-		setKeyAttribute({ ...keyAttribute, [key]: data });
-	};
+		setKeyAttribute((attr: any) => {
+			return { ...attr, [key]: data };
+		});
+	}, []);
+
 	const onHandleShowAllContributors = (_event: any) => {
 		setIsButtonDisable((prev) => !prev);
 		setHideDefaultButton(false);
