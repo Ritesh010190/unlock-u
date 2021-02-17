@@ -69,7 +69,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 							<Box className='okr-keys card-toggle'>
 								<OKRButton
-									className='btn3 btn-collapsed'
+									className='button-blue-kr'
 									icon={!okr.expand ? <RightArrowIcon /> : <DownArrowIcon />}
 									text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 									handleClick={(e) => showActionButton(e, okr, 'expand')}
@@ -151,7 +151,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</Box>
 											<Box className='okr-keys card-toggle'>
-												<OKRButton className='btn3  btn3-gray btn-collapsed' text={'Key Result'} />
+												<OKRButton className='button-gray-kr ' text={'Key Result'} />
 												<OkrFieldActions
 													handleListAction={handleListAction}
 													showGoalAndKrAttribute={showGoalAndKrAttribute}

@@ -65,7 +65,7 @@
 			cursor: pointer;
 			@include transition;
 			&:hover {
-				background: #ffff;
+				background: $backgroundColor1;
 				.expand-txt {
 					opacity: 1;
 					font-size: 12px;
@@ -283,8 +283,8 @@
 		&.kr-listing-content {
 			.my-obj-listing-inner {
 				ul {
-					background-color: #f1f3f4;
-					border-radius: 6px;
+					background-color: $backgroundColor9;
+					@include border-radius(6px);
 					li {
 						.okr-objective {
 							.MuiBox-root {
@@ -324,7 +324,7 @@
 				@include transition;
 				@include border-radius(1em);
 				.MuiButton-root {
-					margin-right: 0.5em;
+					margin-right: 0.25em;
 				}
 			}
 			&:hover {
@@ -465,32 +465,6 @@
 .key-result-action {
 	padding-bottom: 0.3125em;
 }
-.MuiButton-root {
-	&.add-key-btn {
-		border: 1px solid rgba(161, 171, 185, 0.5);
-		border-radius: 6px;
-		padding: 0.625em 1.125em;
-		color: $color1;
-		.MuiButton-label {
-			span {
-				width: 30px;
-				height: 30px;
-				background: $color1;
-				border-radius: 100%;
-				@include flex;
-				justify-content: center;
-				align-items: center;
-				margin-right: 0.9375em;
-				svg {
-					width: 12px;
-					path {
-						stroke: $backgroundColor1;
-					}
-				}
-			}
-		}
-	}
-}
 .add-kr-textfield {
 	margin-bottom: 0.5em;
 	min-height: 6.25em;
@@ -538,7 +512,7 @@
 		padding-bottom: 1.875em;
 		.MuiInput-root {
 			.MuiInput-input {
-				border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+				border-bottom: 1.4px solid $color2Light1;
 				padding: 0 0 0.375em;
 			}
 		}
