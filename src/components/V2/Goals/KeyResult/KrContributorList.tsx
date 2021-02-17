@@ -42,11 +42,19 @@ export const KrContributorList: React.FC<any> = (props) => {
 			if (item.metricName === 'Percentage') {
 				component = (
 					<>
-						{item.currentValue || 0}%{`/${item.targetValue || 0}`}%
+						{item.currentValue || 0}
+						<PercentageIcon />
+						{`/${item.targetValue || 0}`}
+						<PercentageIcon />
 					</>
 				);
 			} else if (item.metricName === 'Numbers') {
-				component = <>#{` ${item.currentValue || 0}/${item.targetValue || 0}`}</>;
+				component = (
+					<>
+						<NumbersIcon />
+						{` ${item.currentValue || 0}/${item.targetValue || 0}`}
+					</>
+				);
 			}
 		}
 

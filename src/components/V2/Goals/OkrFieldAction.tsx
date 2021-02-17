@@ -6,7 +6,9 @@ import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
-	const { handleListAction, okr, kr, type, showGoalAndKrAttribute } = props;
+	const { handleListAction, okr, kr, type, showGoalAndKrAttribute, showEditLoader } = props;
+	const keyData = type === 'kr' ? kr : okr;
+	const id = type === 'okr' ? okr.goalObjectiveId : keyData.goalKeyId;
 
 	return (
 		<Box className='okr-field-actions'>
@@ -22,6 +24,9 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				title={'Attributes'}
 				handleClick={(e) => showGoalAndKrAttribute(e, okr, kr, type)}
 			/>
+			{id === showEditLoader.id && showEditLoader.status === 'pending' && (
+				<OKRButton className='settings-btn' text={'...'} />
+			)}
 		</Box>
 	);
 };
