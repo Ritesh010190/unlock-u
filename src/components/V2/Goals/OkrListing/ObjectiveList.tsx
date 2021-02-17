@@ -58,9 +58,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<DragIndicator />
 								<Box>
 									{!okr.edit ? (
-										<Tooltip title={okr.objectiveName} arrow>
-											<Typography variant='h4'>{okr.objectiveName}</Typography>
-										</Tooltip>
+										<Box className='okr-after-edit'>
+											<Tooltip title={okr.objectiveName} arrow>
+												<Typography variant='h4'>{okr.objectiveName}</Typography>
+											</Tooltip>
+										</Box>
 									) : (
 										<Fragment>
 											<OkrTextEdit
