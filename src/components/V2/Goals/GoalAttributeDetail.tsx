@@ -14,12 +14,12 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 		okrMasterData,
 		durationCycleDetail,
 		currentCycleEndDate,
-		setObjectiveDetail,
 		objectiveDetail,
 		goalAttrDateError,
 		setIsSaveDisabled,
 		setGoalsAttribute,
 		goalsAttribute,
+		setGaolAttrDateError,
 	} = props;
 	const { goalTypes } = Boolean(okrMasterData) && okrMasterData;
 	const isPrivate = getLocalStorageItem('isPrivate');
@@ -71,6 +71,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate}
 							handleDateChange={(date: any) => {
 								setIsSaveDisabled(false);
+								setGaolAttrDateError({});
+
 								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 									const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isAfter(
 										new Date(formatDate(date) || new Date()),
@@ -94,6 +96,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								setIsSaveDisabled(false);
+								setGaolAttrDateError({});
+
 								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 									const datesDifferenceInDays = moment(new Date(item.startDate || new Date())).isAfter(
 										new Date(formatDate(detail.endOfMonthDate) || new Date()),
@@ -117,6 +121,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							value={goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate}
 							handleDateChange={(date: any) => {
 								setIsSaveDisabled(false);
+								setGaolAttrDateError({});
+
 								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 									const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
 										new Date(formatDate(date) || new Date()),
@@ -140,6 +146,8 @@ export const GoalAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							handleEndOfMonthDateSelection={(detail: any) => {
 								setIsSaveDisabled(false);
+								setGaolAttrDateError({});
+
 								const updatedData = objectiveDetail.myGoalsDetails.map((item: any) => {
 									const datesDifferenceInDays = moment(new Date(item.dueDate || new Date())).isAfter(
 										new Date(formatDate(detail.endOfMonthDate) || new Date()),

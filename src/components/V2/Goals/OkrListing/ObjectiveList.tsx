@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Box, Button, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
+import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
 import { DownArrowIcon, RightArrowIcon } from '../../../../config/svg/ArrowSvg';
@@ -175,34 +175,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Button>
 										**/}
 										</ListItem>
-										<ListItem className='okr-col3'>
-											<Box className='date-settings'>
-												<Box className='calender-date'>
-													<DatePicker
-														value={getMonthDate(kr.dueDate)}
-														handleDateChange={handleDateChange}
-														name={''}
-														showLabel={false}
-														minDate={new Date()}
-														maxDate={new Date()}
-														error={''}
-														helperText={''}
-														format='MMM d'
-														open={openCalender}
-														handleKeyboardButtonClick={handleKeyboardButtonClick}
-														disableToolbar={false}
-														durationCycleDetail={durationCycleDetail}
-														handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-														module='goal'
-													/>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='okr-col2'>
-											<Button className='add-btn2'>
-												<AddIconSvg />
-											</Button>
-										</ListItem>
+
 										<ListItem className='okr-col3'>
 											<Box className='date-settings'>
 												<Box className='calender-date'>

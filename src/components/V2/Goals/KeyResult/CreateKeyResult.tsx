@@ -53,6 +53,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
@@ -188,6 +189,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								</Box>
 							</Box>
 							<OKRButton
+								title={'deleteKeyResult'}
 								className='delete-btn'
 								handleClick={(event) => deleteAddedKR(event, keyData)}
 								icon={<DeleteIcon />}
@@ -199,7 +201,12 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 				</Box>
 				{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 					<Box className='okr-field-actions'>
-						<OKRButton className='settings-btn' handleClick={handleDrawerOpen} icon={<SettingsIcon />} />
+						<OKRButton
+							title={t('KrAttributeText')}
+							className='settings-btn'
+							handleClick={handleDrawerOpen}
+							icon={<SettingsIcon />}
+						/>
 						{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 					</Box>
 				) : (
@@ -215,6 +222,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					krAttrDateError={krAttrDateError}
 					setKeyAttribute={setKeyAttribute}
 					keyAttribute={keyAttribute}
+					setKRAttrDateError={setKRAttrDateError}
 					{...props}
 				/>
 			)}

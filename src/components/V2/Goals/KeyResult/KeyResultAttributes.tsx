@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -50,6 +50,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		setKeyAttribute,
 		keyAttribute,
 		objectiveDetail,
+		setKRAttrDateError,
 	} = props;
 	const contributorObject = {
 		employeeId: 0,
@@ -200,6 +201,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		return false;
 	};
 	const updateMetricDetails = (event: any, data: any) => {
+		updateKeyAttrDetail('currentValue', 0);
+		updateKeyAttrDetail('targetValue', 0);
 		const { metricMasters } = okrMasterData;
 		const updatedData =
 			Boolean(metricMasters) && metricMasters.length
@@ -212,8 +215,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 						return item;
 				  })
 				: [];
-		updateKeyAttrDetail('currentValue', 0);
-		updateKeyAttrDetail('targetValue', 0);
+
 		if (data.metricId === 2) {
 			setAnchorEl(anchorEl ? null : event.currentTarget);
 			setOpenMenu(anchorEl ? false : true);
@@ -360,7 +362,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 					? contributorDetails.find((item: any) => item.employeeId === selectedUser.employeeId)
 					: false;
 			if (isExist) {
-				setSelectedContributorDetails(null);
+				setSelectedContributorDetails(contributorObject);
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
 			} else {
@@ -372,34 +374,46 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setIsButtonDisable(true);
 			}
 		} else {
-			setSelectedContributorDetails(null);
+			setSelectedContributorDetails(contributorObject);
 		}
 	};
 	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
 		if (Boolean(selectedContributorDetails)) {
+			const isExist =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.find((item: any) => item.employeeId === contributorDetail.employeeId)
+					: null;
 			const updateContributors =
 				contributorDetails && contributorDetails.length
-					? contributorDetails.map((item: any) => {
-							return item.employeeId === contributorDetail.employeeId ? contributorDetail : item;
-					  })
+					? isExist
+						? contributorDetails.map((item: any) => {
+								if (isExist && item.employeeId === contributorDetail.employeeId) {
+									item = contributorDetail;
+								}
+								return item;
+						  })
+						: [...contributorDetails, contributorDetail]
 					: [...contributorDetails, contributorDetail];
 			setContributorDetails(updateContributors);
 			updateKeyAttrDetail('contributors', updateContributors);
 			setHideDefaultButton(false);
 			setIsButtonDisable(false);
-			setSelectedContributorDetails(null);
+			setSelectedContributorDetails(contributorObject);
 		}
 	};
 	const onHandleCancelClick = (_event: any) => {
 		setHideDefaultButton(false);
 		setIsButtonDisable(false);
-		setSelectedContributorDetails(null);
+		setSelectedContributorDetails(contributorObject);
 	};
-	const updateKeyAttrDetail = (key: any, data: any) => {
-		setOpenCalender(false);
+	const updateKeyAttrDetail = useCallback((key: any, data: any) => {
+		setOpenCalender(() => false);
 		//	setIsUpdated(true);
-		setKeyAttribute({ ...keyAttribute, [key]: data });
-	};
+		setKeyAttribute((attr: any) => {
+			return { ...attr, [key]: data };
+		});
+	}, []);
+
 	const onHandleShowAllContributors = (_event: any) => {
 		setIsButtonDisable((prev) => !prev);
 		setHideDefaultButton(false);
@@ -446,7 +460,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 								<DatePicker
 									id={'kr-start-date'}
 									value={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
-									handleDateChange={(date: any) => updateKeyAttrDetail('startDate', formatDate(new Date(date)))}
+									handleDateChange={(date: any) => {
+										updateKeyAttrDetail('startDate', formatDate(new Date(date)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
 									name={''}
 									showLabel={false}
 									minDate={new Date(objectiveStartDate || new Date())}
@@ -457,15 +474,19 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									open={openCalender}
 									disableToolbar={false}
 									durationCycleDetail={durationCycleDetail}
-									handleEndOfMonthDateSelection={(details: any) =>
-										updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)))
-									}
+									handleEndOfMonthDateSelection={(details: any) => {
+										updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
 									module='key-attribute'
 								/>
 								<DatePicker
 									id={'kr-due-date'}
 									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
-									handleDateChange={(date: any) => updateKeyAttrDetail('dueDate', formatDate(new Date(date)))}
+									handleDateChange={(date: any) => {
+										setKRAttrDateError({ error: '', helperText: '' });
+										updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
+									}}
 									name={''}
 									showLabel={true}
 									minDate={new Date(objectiveStartDate || new Date())}
@@ -476,9 +497,10 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									open={openCalender}
 									disableToolbar={false}
 									durationCycleDetail={durationCycleDetail}
-									handleEndOfMonthDateSelection={(details: any) =>
-										updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)))
-									}
+									handleEndOfMonthDateSelection={(details: any) => {
+										updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
 									module='key-attribute'
 								/>
 							</Box>

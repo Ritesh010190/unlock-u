@@ -130,9 +130,9 @@ export const getAlignObjective = (data) => {
 	};
 };
 
-const addGoalsPending = () => ({
+/*const addGoalsPending = () => ({
 	type: actionTypes.ADD_GOALS_PENDING,
-});
+});*/
 const addGoalsCompleted = (payload) => ({
 	type: actionTypes.ADD_GOALS_SUCCESS,
 	payload,

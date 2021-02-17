@@ -14,7 +14,6 @@ import { CreateObjectiveDetail } from './CreateObjectiveDetail';
 import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import moment from 'moment';
-import { KeyResultAttributes } from './KeyResult/KeyResultAttributes';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 
 interface CurrentQuarterAndYearProps {
@@ -83,7 +82,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const { enqueueSnackbar } = useSnackbar();
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
-	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: { id: '' } });
 	const [objectiveDetail, setObjectiveDetail] = useState<any>({
 		...goalDetailObject,
 		myGoalsDetails: [{ ...keyDetailObject }],
@@ -298,7 +297,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 		} else if (type === 'close') {
 			setGoalDetail({});
 			if (!isGoalAttributeUpdated()) {
-				setModalProps({ open: true, type: 'GoalAttr', message: t('unSavedItemAlert'), module: 'user' });
+				setModalProps({
+					open: true,
+					type: 'GoalAttr',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+					details: { id: '' },
+				});
 			} else {
 				setGoalsAttribute({});
 				setOpenDrawer(false);
@@ -309,7 +314,13 @@ export const CreateObjective: React.FC<any> = (props) => {
 	/** handle close create goal drawer */
 	const handleCloseCreateGoal = (_event: any) => {
 		if (goalDetailObject.objectiveName !== objectiveDetail.objectiveName) {
-			setModalProps({ open: true, type: 'Goal', message: t('unSavedItemAlert'), module: 'createMyGoal' });
+			setModalProps({
+				open: true,
+				type: 'Goal',
+				message: t('unSavedItemAlert'),
+				module: 'createMyGoal',
+				details: { id: '' },
+			});
 		} else {
 			showAddGoalForm(false);
 			Boolean(isGoalCreated) && fetchOkr(true);
@@ -334,6 +345,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 				Boolean(isGoalCreated) && fetchDashboardList();
 				setIsGoalCreated(false);*/
 				handleSaveObjective(event, 3); // Save as Draft
+			} else if (modalProps.type === 'DeleteKR') {
+				const { myGoalsDetails } = objectiveDetail;
+				const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== modalProps.details.id);
+				setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
 			}
 		} else if (type === 2) {
 			if (modalProps.type === 'Goal') {
@@ -346,14 +361,24 @@ export const CreateObjective: React.FC<any> = (props) => {
 				setIsGoalCreated(false);
 			}
 		}
-		setModalProps({ open: false, type: '', message: '', module: '' });
+		setModalProps({ open: false, type: '', message: '', module: '', details: { id: '' } });
 	};
 
 	/** delete Key Result */
 	const deleteAddedKR = (_event: any, item: any) => {
-		const { myGoalsDetails } = objectiveDetail;
-		const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== item.id);
-		setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
+		if (item?.keyDescription) {
+			setModalProps({
+				open: true,
+				type: 'DeleteKR',
+				message: t('unSavedItemAlert'),
+				module: 'user',
+				details: item,
+			});
+		} else {
+			const { myGoalsDetails } = objectiveDetail;
+			const updatedKeyResultDetails = myGoalsDetails.filter((ele: any) => ele.id !== item.id);
+			setObjectiveDetail({ ...objectiveDetail, myGoalsDetails: updatedKeyResultDetails });
+		}
 	};
 
 	const setDefaultData = (data: any, masterData: any, type: Number) => {
@@ -443,7 +468,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 						})
 					);
 				}
-				console.log(response);
 			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
 				enqueueSnackbar(t('goalAddedFail'), {
 					variant: 'error',
@@ -495,6 +519,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setIsSaveDisabled={setIsSaveDisabled}
 					setGoalsAttribute={setGoalsAttribute}
 					goalsAttribute={goalsAttribute}
+					setGaolAttrDateError={setGaolAttrDateError}
 				/>
 			)}
 			{showKr && (
