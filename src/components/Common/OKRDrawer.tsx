@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import { Drawer, Button, Box, Typography } from '@material-ui/core';
 import { OKRButton } from './OKRButton';
 import { RightArrowIcon } from '../../config/svg/ArrowSvg';
+import LinearLoader from './Loader';
 
 interface TransitionDurationProps {
 	enter?: number;
@@ -18,6 +19,7 @@ interface OKRDrawerProps {
 	handleSaveClick?: (event: any) => void;
 	handleCancelClick?: (event: any) => void;
 	isSaveButtonDisabled?: boolean;
+	loader?: boolean;
 }
 
 export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
@@ -32,6 +34,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 		handleSaveClick,
 		handleCancelClick,
 		isSaveButtonDisabled,
+		loader,
 	} = props;
 
 	return (
@@ -49,6 +52,7 @@ export const OKRDrawer: React.FC<OKRDrawerProps> = (props) => {
 				<Box className='drawer-head'>
 					<Typography variant='h3'>{headerTitle || ''}</Typography>
 				</Box>
+				{loader && <LinearLoader />}
 				<Box className='drawer-content'>
 					{/* Need to render children */}
 					{children}
