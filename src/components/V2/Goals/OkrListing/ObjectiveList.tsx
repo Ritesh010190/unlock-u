@@ -175,34 +175,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</Button>
 										**/}
 										</ListItem>
-										<ListItem className='okr-col3'>
-											<Box className='date-settings'>
-												<Box className='calender-date'>
-													<DatePicker
-														value={getMonthDate(kr.dueDate)}
-														handleDateChange={handleDateChange}
-														name={''}
-														showLabel={false}
-														minDate={new Date()}
-														maxDate={new Date()}
-														error={''}
-														helperText={''}
-														format='MMM d'
-														open={openCalender}
-														handleKeyboardButtonClick={handleKeyboardButtonClick}
-														disableToolbar={false}
-														durationCycleDetail={durationCycleDetail}
-														handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
-														module='goal'
-													/>
-												</Box>
-											</Box>
-										</ListItem>
-										<ListItem className='okr-col2'>
-											<Button className='add-btn2'>
-												<AddIconSvg />
-											</Button>
-										</ListItem>
+
 										<ListItem className='okr-col3'>
 											<Box className='date-settings'>
 												<Box className='calender-date'>
