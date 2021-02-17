@@ -128,7 +128,7 @@ export const AlignmentImage = () => (
 		</g>
 		<path d='M332.47 43.4304V56.6563H253.571V68.97' stroke='#CCE8FF' strokeWidth='2' />
 		<path d='M253 101V107.464H303V116' stroke='#CCE8FF' strokeWidth='2' />
-		<path d='M443.121 86.8706V157.048H210.664V123.071L443.121 86.8706Z' fill='white' fill-opacity='0.4' />
+		<path d='M443.121 86.8706V157.048H210.664V123.071L443.121 86.8706Z' fill='white' fillOpacity='0.4' />
 		<path opacity='0.2' d='M443.121 120.963V157.168H210.664L443.121 120.963Z' fill='#CAE7FF' />
 		<path d='M484.961 267.276H430.131V268.236H484.961V267.276Z' fill='#D7D7D7' />
 		<path d='M493.236 267.276H488.823V268.236H493.236V267.276Z' fill='#D7D7D7' />

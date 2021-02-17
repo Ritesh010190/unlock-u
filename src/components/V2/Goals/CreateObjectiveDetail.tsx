@@ -59,7 +59,7 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						/>
 						{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
 							<Box className='obj-field-right'>
-								<Box className='due-date'>
+								<Box className='date-settings'>
 									<Box className='calender-date'>
 										<DatePicker
 											value={objectiveDetail.endDate}
@@ -87,8 +87,13 @@ export const CreateObjectiveDetail: React.FC<any> = (props) => {
 						)}
 					</Box>
 					{Boolean(objectiveDetail) && objectiveDetail?.objectiveName.length >= Enums.DEFAULT_TYPE_CHAR ? (
-						<Box className='obj-field-actions'>
-							<OKRButton className='settings-btn' icon={<SettingsIcon />} handleClick={handleDrawerOpen} />
+						<Box className='okr-field-actions'>
+							<OKRButton
+								title={t('goalAttributeText')}
+								className='settings-btn'
+								icon={<SettingsIcon />}
+								handleClick={handleDrawerOpen}
+							/>
 						</Box>
 					) : (
 						<></>

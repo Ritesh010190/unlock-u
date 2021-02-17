@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment, useCallback } from 'react';
 import {
 	Box,
 	ClickAwayListener,
@@ -27,6 +27,13 @@ import {
 	PercentageIcon,
 	NumbersIcon,
 } from '../../../../config/svg/MyGoalSvg';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { OKRPopover } from '../../../Common/OKRPopover';
+import { SearchUsers } from '../../../Common/SearchUsers';
+import { AddContributorDetail } from './AddContributorDetail';
+import { KrContributorList } from './KrContributorList';
+import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
+import AlertDialog from '../../../Common/Dialog';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -42,7 +49,30 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		krAttrDateError,
 		setKeyAttribute,
 		keyAttribute,
+		objectiveDetail,
+		setKRAttrDateError,
 	} = props;
+	const contributorObject = {
+		employeeId: 0,
+		designation: '',
+		firstName: '',
+		lastName: '',
+		fullName: '',
+		imagePath: '',
+		krStatusId: 1,
+		krStatusName: 'Pending',
+		assignmentTypeId: 0,
+		keyResult: keyData?.keyDescription,
+		score: 0,
+		startDate: keyData.startDate,
+		dueDate: keyData.dueDate,
+		currentValue: 0,
+		targetValue: 0,
+		message: '',
+		metricName: '',
+		currencyName: '',
+		objectiveName: objectiveDetail?.objectiveName,
+	};
 
 	const [metricData, setMetricData] = useState<any>([]);
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
@@ -51,7 +81,29 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [selectedCurrency, setSelectedCurrency] = useState<any>(null);
 	const [isNoUnitOrBoolean, setIsNoUnitOrBoolean] = useState<any>(null);
 	const [isBoolean, setIsBoolean] = useState<any>(null);
+	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
+	const [contributorDetails, setContributorDetails] = useState<any>([]);
+	const [hideDefaultButton, setHideDefaultButton] = useState<boolean>(false);
+	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
+	const [isListEnabled, setIsListEnabled] = useState<boolean>(false);
+	const [modalProps, setModalProps] = useState({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		event: null,
+		data: { metricId: '' },
+	});
 
+	useEffect(() => {
+		if (keyAttribute && keyAttribute.contributors) {
+			setContributorDetails(keyAttribute.contributors);
+		} else if (keyData && keyData.contributors) {
+			setContributorDetails(keyData.contributors);
+		}
+	}, [keyAttribute, keyData]);
 	useEffect(() => {
 		if (Boolean(okrMasterData)) {
 			setMasterData();
@@ -93,6 +145,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 							if (item.isDefault && keyData.metricId === Enums.ZERO) {
 								item.activeButton = Enums.ACTIVE;
 								item.isDisabled = true;
+								updateKeyAttrDetail('metricId', item.metricId);
 							}
 							return item;
 					  })
@@ -100,7 +153,90 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setMetricData(await Promise.all(updatedData));
 		} catch (e) {}
 	};
+	const handleCloseModal = (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'AddKRContributor') {
+				if (contributorDetails && contributorDetails.length) {
+					const metricId =
+						modalProps && modalProps?.data && modalProps?.data?.metricId ? modalProps.data.metricId : { metricId: '' };
+					const { metricMasters } = okrMasterData;
+					const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+					const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+					let selectedCurrencyDetail: any = {};
+					const selectedMetric =
+						metricMasters && metricMasters.length
+							? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+							: null;
+					if (selectedMetric && selectedMetric?.name === 'Currency') {
+						const { metricDataMaster } = selectedMetric;
+						const selectedCurrency =
+							metricDataMaster && metricDataMaster.length
+								? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+								: null;
+						selectedCurrencyDetail = selectedCurrency;
+					}
+					const updatedContributorDetails = contributorDetails.map((item: any) => ({
+						...item,
+						currentValue: 0,
+						targetValue: 0,
+						metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+						currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+					}));
+					setContributorDetails(updatedContributorDetails);
+					updateKeyAttrDetail('contributors', updatedContributorDetails);
+				}
+				updateMetricDetails(modalProps.event, modalProps.data);
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
+	};
+	const handleMetricValidation = (contributorDetails: any, selectedContributorDetails: any) => {
+		if (
+			(contributorDetails && contributorDetails.length) ||
+			(selectedContributorDetails && selectedContributorDetails.employeeId)
+		) {
+			return true;
+		}
+		return false;
+	};
+	const updateMetricDetails = (event: any, data: any) => {
+		updateKeyAttrDetail('currentValue', 0);
+		updateKeyAttrDetail('targetValue', 0);
+		const { metricMasters } = okrMasterData;
+		const updatedData =
+			Boolean(metricMasters) && metricMasters.length
+				? metricMasters.map((item: any) => {
+						item.activeButton = '';
+						item.isDisabled = false;
+						if (item.metricId === data.metricId) {
+							item.activeButton = 'active';
+						}
+						return item;
+				  })
+				: [];
 
+		if (data.metricId === 2) {
+			setAnchorEl(anchorEl ? null : event.currentTarget);
+			setOpenMenu(anchorEl ? false : true);
+		} else {
+			setAnchorEl(null);
+			setOpenMenu(false);
+		}
+		setMetricData(updatedData);
+		updateKeyAttrDetail('metricId', data.metricId);
+		setSelectedCurrency(null);
+		if ([1, 3].includes(data.metricId)) {
+			setIsNoUnitOrBoolean(data);
+			setIsBoolean(null);
+		} else if (data.metricId === 4) {
+			setIsBoolean(data);
+		} else {
+			setIsNoUnitOrBoolean(null);
+			setIsBoolean(null);
+		}
+		setIsUpdated(true);
+	};
 	/**
 	 *
 	 * @param _event
@@ -108,40 +244,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	 */
 	const handleMetric = (event: any, data: any) => {
 		try {
-			const { metricMasters } = okrMasterData;
-			const updatedData =
-				Boolean(metricMasters) && metricMasters.length
-					? metricMasters.map((item: any) => {
-							item.activeButton = '';
-							item.isDisabled = false;
-							if (item.metricId === data.metricId) {
-								item.activeButton = 'active';
-							}
-							return item;
-					  })
-					: [];
-			updateKeyAttrDetail('currentValue', 0);
-			updateKeyAttrDetail('targetValue', 0);
-			if (data.metricId === 2) {
-				setAnchorEl(anchorEl ? null : event.currentTarget);
-				setOpenMenu(anchorEl ? false : true);
+			if (handleMetricValidation(contributorDetails, selectedContributorDetails)) {
+				setModalProps({
+					open: true,
+					type: 'AddKRContributor',
+					message:
+						'All selected contributors metric will get rest on changing the metric type. Are you sure you still want to proceed?',
+					module: 'user',
+					event,
+					data,
+				});
 			} else {
-				setAnchorEl(null);
-				setOpenMenu(false);
+				setModalProps({ open: false, type: '', message: '', module: '', event: null, data: { metricId: '' } });
+				updateMetricDetails(event, data);
 			}
-			setMetricData(updatedData);
-			updateKeyAttrDetail('metricId', data.metricId);
-			setSelectedCurrency(null);
-			if ([1, 3].includes(data.metricId)) {
-				setIsNoUnitOrBoolean(data);
-				setIsBoolean(null);
-			} else if (data.metricId === 4) {
-				setIsBoolean(data);
-			} else {
-				setIsNoUnitOrBoolean(null);
-				setIsBoolean(null);
-			}
-			setIsUpdated(true);
 		} catch (e) {
 			console.error(e);
 		}
@@ -201,7 +317,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				break;
 		}
 	};
-
 	const setActiveMetric = (item: any) => {
 		let metricId = keyData.metricId;
 		if (keyAttribute.metricId) {
@@ -214,7 +329,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 
 		return item.activeButton;
 	};
-
 	const CurrencyList: React.FC<any> = ({ open }) => {
 		const { metricMasters } = okrMasterData;
 		const currencyMetric =
@@ -236,170 +350,341 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			</MenuList>
 		);
 	};
-
-	const updateKeyAttrDetail = (key: any, data: any) => {
-		setOpenCalender(false);
+	const onHandleAddUserClick = (event: any) => {
+		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
+		setAddContributorOpen(true);
+	};
+	const onSelectedUser = (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			const selectedUser = selected[0];
+			const isExist =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.find((item: any) => item.employeeId === selectedUser.employeeId)
+					: false;
+			if (isExist) {
+				setSelectedContributorDetails(contributorObject);
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+			} else {
+				const selectedUser = Boolean(selected) && selected.length ? selected[0] : null;
+				setSelectedContributorDetails({ ...selectedContributorDetails, ...selectedUser });
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+				setHideDefaultButton(true);
+				setIsButtonDisable(true);
+			}
+		} else {
+			setSelectedContributorDetails(contributorObject);
+		}
+	};
+	const onSaveContributorDetailClick = (_event: any, contributorDetail: any) => {
+		if (Boolean(selectedContributorDetails)) {
+			const isExist =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.find((item: any) => item.employeeId === contributorDetail.employeeId)
+					: null;
+			const updateContributors =
+				contributorDetails && contributorDetails.length
+					? isExist
+						? contributorDetails.map((item: any) => {
+								if (isExist && item.employeeId === contributorDetail.employeeId) {
+									item = contributorDetail;
+								}
+								return item;
+						  })
+						: [...contributorDetails, contributorDetail]
+					: [...contributorDetails, contributorDetail];
+			setContributorDetails(updateContributors);
+			updateKeyAttrDetail('contributors', updateContributors);
+			setHideDefaultButton(false);
+			setIsButtonDisable(false);
+			setSelectedContributorDetails(contributorObject);
+		}
+	};
+	const onHandleCancelClick = (_event: any) => {
+		setHideDefaultButton(false);
+		setIsButtonDisable(false);
+		setSelectedContributorDetails(contributorObject);
+	};
+	const updateKeyAttrDetail = useCallback((key: any, data: any) => {
+		setOpenCalender(() => false);
 		//	setIsUpdated(true);
-		setKeyAttribute({ ...keyAttribute, [key]: data });
+		setKeyAttribute((attr: any) => {
+			return { ...attr, [key]: data };
+		});
+	}, []);
+
+	const onHandleShowAllContributors = (_event: any) => {
+		setIsButtonDisable((prev) => !prev);
+		setHideDefaultButton(false);
+		setIsListEnabled((prev) => !prev);
+	};
+	const onDeleteContributor = (event: any, contributor: any, type: String) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'Delete') {
+			const updatedContributorDetails =
+				contributorDetails && contributorDetails.length
+					? contributorDetails.filter((item: any) => item.employeeId !== contributor.employeeId)
+					: [];
+			setContributorDetails(updatedContributorDetails);
+			updateKeyAttrDetail('contributors', updatedContributorDetails);
+		} else if (type === 'Edit') {
+			setSelectedContributorDetails({ ...contributor });
+			setAddContributorAnchorEl(null);
+			setAddContributorOpen(false);
+			setHideDefaultButton(true);
+			setIsButtonDisable(true);
+			setHideDefaultButton(true);
+			setIsListEnabled((prev) => !prev);
+		}
 	};
 
 	return (
-		<OKRDrawer
-			headerTitle={'Key Result Attributes'}
-			open={open}
-			transitionDuration={{ enter: 500, exit: 1000 }}
-			moreButton={<></>}
-			handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-			handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-			handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
-			hideDefaultButton={false}
-			isSaveButtonDisabled={isKRAttributeUpdated()}
-		>
-			<Box className='okr-drawer-content'>
-				<Box className='okr-drawer-content-inner'>
-					<form className='okr-attributes-form' noValidate autoComplete='off'>
-						<Box className='date-settings'>
-							<DatePicker
-								id={'kr-start-date'}
-								value={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
-								handleDateChange={(date: any) => updateKeyAttrDetail('startDate', formatDate(new Date(date)))}
-								name={''}
-								showLabel={false}
-								minDate={new Date(objectiveStartDate || new Date())}
-								maxDate={new Date(keyData.dueDate || new Date())}
-								error={krAttrDateError?.error || ''}
-								helperText={krAttrDateError?.helperText || ''}
-								format='MMM d, yyyy'
-								open={openCalender}
-								disableToolbar={false}
-								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={(details: any) =>
-									updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)))
-								}
-								module='key-attribute'
-							/>
-							<DatePicker
-								id={'kr-due-date'}
-								value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
-								handleDateChange={(date: any) => updateKeyAttrDetail('dueDate', formatDate(new Date(date)))}
-								name={''}
-								showLabel={true}
-								minDate={new Date(objectiveStartDate || new Date())}
-								maxDate={new Date(objectiveEndDate || new Date())}
-								error={''}
-								helperText={''}
-								format='MMM d, yyyy'
-								open={openCalender}
-								disableToolbar={false}
-								durationCycleDetail={durationCycleDetail}
-								handleEndOfMonthDateSelection={(details: any) =>
-									updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)))
-								}
-								module='key-attribute'
-							/>
-						</Box>
-						<Box className='kr-measure-unit'>
-							<FormLabel component='legend'>How would you like to measure the progress?</FormLabel>
-							<Box display='flex'>
-								{metricData.map((item: any) => {
-									const { Component } = item;
-									return (
-										<OKRButton
-											className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
-											handleClick={(event: any) => handleMetric(event, item)}
-											icon={<Component />}
-											text={item.description}
-											disabled={item.isDisabled}
-										/>
-									);
-								})}
-								<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
-									{({ TransitionProps }) => (
-										<Grow {...TransitionProps}>
-											<Paper>
-												<ClickAwayListener onClickAway={handleClose}>
-													<CurrencyList open={openMenu} />
-												</ClickAwayListener>
-											</Paper>
-										</Grow>
-									)}
-								</Popper>
+		<Fragment>
+			<OKRDrawer
+				headerTitle={'Key Result Attributes'}
+				open={open}
+				transitionDuration={{ enter: 500, exit: 1000 }}
+				moreButton={<></>}
+				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				hideDefaultButton={hideDefaultButton}
+				isSaveButtonDisabled={isKRAttributeUpdated()}
+			>
+				<Box className='okr-drawer-content'>
+					<Box className='okr-drawer-content-inner'>
+						<form className='okr-attributes-form' noValidate autoComplete='off'>
+							<Box className='date-settings'>
+								<DatePicker
+									id={'kr-start-date'}
+									value={keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || objectiveStartDate}
+									handleDateChange={(date: any) => {
+										updateKeyAttrDetail('startDate', formatDate(new Date(date)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
+									name={''}
+									showLabel={false}
+									minDate={new Date(objectiveStartDate || new Date())}
+									maxDate={new Date(keyData.dueDate || new Date())}
+									error={krAttrDateError?.error || ''}
+									helperText={krAttrDateError?.helperText || ''}
+									format='MMM d, yyyy'
+									open={openCalender}
+									disableToolbar={false}
+									durationCycleDetail={durationCycleDetail}
+									handleEndOfMonthDateSelection={(details: any) => {
+										updateKeyAttrDetail('startDate', formatDate(new Date(details.endOfMonthDate)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
+									module='key-attribute'
+								/>
+								<DatePicker
+									id={'kr-due-date'}
+									value={keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || objectiveEndDate}
+									handleDateChange={(date: any) => {
+										setKRAttrDateError({ error: '', helperText: '' });
+										updateKeyAttrDetail('dueDate', formatDate(new Date(date)));
+									}}
+									name={''}
+									showLabel={true}
+									minDate={new Date(objectiveStartDate || new Date())}
+									maxDate={new Date(objectiveEndDate || new Date())}
+									error={''}
+									helperText={''}
+									format='MMM d, yyyy'
+									open={openCalender}
+									disableToolbar={false}
+									durationCycleDetail={durationCycleDetail}
+									handleEndOfMonthDateSelection={(details: any) => {
+										updateKeyAttrDetail('dueDate', formatDate(new Date(details.endOfMonthDate)));
+										setKRAttrDateError({ error: '', helperText: '' });
+									}}
+									module='key-attribute'
+								/>
 							</Box>
-						</Box>
-						<Box className='kr-metrics-fileds'>
-							{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
+							<Box className='kr-measure-unit'>
+								<FormLabel component='legend'>How would you like to measure the progress?</FormLabel>
 								<Box display='flex'>
-									<TextField
-										value={keyAttribute.currentValue ? keyAttribute.currentValue : keyData.currentValue || ''}
-										className='current-value'
-										label={'Current'}
-										placeholder={selectedCurrency ? '0.00' : '0'}
-										fullWidth
-										onChange={handelCurrentValueChange}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-										InputProps={
-											selectedCurrency
-												? {
-														startAdornment: (
-															<InputAdornment position='start'>{getCurrencyIcon(selectedCurrency.name)}</InputAdornment>
-														),
-												  }
-												: isNoUnitOrBoolean
-												? {
-														startAdornment: (
-															<InputAdornment position='start'>
-																{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
-															</InputAdornment>
-														),
-												  }
-												: {}
-										}
-									/>
-									<Box className='matrics-field-seprator' component='span'>
-										{'/'}
-									</Box>
-									<TextField
-										value={keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue || ''}
-										className='target-value'
-										label={'Target'}
-										placeholder={selectedCurrency ? '0.00' : '0'}
-										fullWidth
-										onChange={handelTargetValueChange}
-										InputLabelProps={{
-											shrink: true,
-										}}
-										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-										InputProps={
-											selectedCurrency
-												? {
-														startAdornment: (
-															<InputAdornment position='start'>{getCurrencyIcon(selectedCurrency.name)}</InputAdornment>
-														),
-												  }
-												: isNoUnitOrBoolean
-												? {
-														startAdornment: (
-															<InputAdornment position='start'>
-																{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
-															</InputAdornment>
-														),
-												  }
-												: {}
-										}
-									/>
+									{metricData.map((item: any) => {
+										const { Component } = item;
+										return (
+											<OKRButton
+												className={`measure-btn ${item.name?.toLowerCase()}-btn ${setActiveMetric(item)}`}
+												handleClick={(event: any) => handleMetric(event, item)}
+												icon={<Component />}
+												text={item.description}
+												disabled={item.isDisabled}
+											/>
+										);
+									})}
+									<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} transition placement='right'>
+										{({ TransitionProps }) => (
+											<Grow {...TransitionProps}>
+												<Paper>
+													<ClickAwayListener onClickAway={handleClose}>
+														<CurrencyList open={openMenu} />
+													</ClickAwayListener>
+												</Paper>
+											</Grow>
+										)}
+									</Popper>
 								</Box>
-							) : Boolean(isBoolean) ? (
-								<></>
-							) : (
-								<> </>
-							)}
-						</Box>
-					</form>
+							</Box>
+							<Box className='kr-metrics-fileds'>
+								{Boolean(isNoUnitOrBoolean) && !Boolean(isBoolean) ? (
+									<Box display='flex'>
+										<TextField
+											value={keyAttribute.currentValue ? keyAttribute.currentValue : keyData.currentValue || ''}
+											className='current-value'
+											label={'Current'}
+											placeholder={selectedCurrency ? '0.00' : '0'}
+											fullWidth
+											onChange={handelCurrentValueChange}
+											InputLabelProps={{
+												shrink: true,
+											}}
+											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+											InputProps={
+												selectedCurrency
+													? {
+															startAdornment: (
+																<InputAdornment position='start'>
+																	{getCurrencyIcon(selectedCurrency.name)}
+																</InputAdornment>
+															),
+													  }
+													: isNoUnitOrBoolean
+													? {
+															startAdornment: (
+																<InputAdornment position='start'>
+																	{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
+																</InputAdornment>
+															),
+													  }
+													: {}
+											}
+										/>
+										<Box className='matrics-field-seprator' component='span'>
+											{'/'}
+										</Box>
+										<TextField
+											value={keyAttribute.targetValue ? keyAttribute.targetValue : keyData.targetValue || ''}
+											className='target-value'
+											label={'Target'}
+											placeholder={selectedCurrency ? '0.00' : '0'}
+											fullWidth
+											onChange={handelTargetValueChange}
+											InputLabelProps={{
+												shrink: true,
+											}}
+											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+											InputProps={
+												selectedCurrency
+													? {
+															startAdornment: (
+																<InputAdornment position='start'>
+																	{getCurrencyIcon(selectedCurrency.name)}
+																</InputAdornment>
+															),
+													  }
+													: isNoUnitOrBoolean
+													? {
+															startAdornment: (
+																<InputAdornment position='start'>
+																	{isNoUnitOrBoolean.metricId === 1 ? <PercentageIcon /> : <NumbersIcon />}
+																</InputAdornment>
+															),
+													  }
+													: {}
+											}
+										/>
+									</Box>
+								) : Boolean(isBoolean) ? (
+									<></>
+								) : (
+									<> </>
+								)}
+							</Box>
+
+							<Box className='kr-assign-contributor'>
+								<Box className='assign-contributor-label'>
+									<FormLabel component='legend'>Assign Contributor(s)</FormLabel>
+									<Box style={{ textAlign: 'right' }}>
+										<OKRButton
+											className={isListEnabled ? 'expand-btn expand' : 'expand-btn collapse'}
+											disabled={hideDefaultButton}
+											icon={<RightArrowIcon />}
+											text={!isListEnabled ? props.t('showAllContributor') : props.t('hideAllContributor')}
+											handleClick={onHandleShowAllContributors}
+										/>
+									</Box>
+								</Box>
+
+								<UserAvatarGroup
+									contributorDetails={contributorDetails}
+									handleAddUserClick={onHandleAddUserClick}
+									addButtonClassName='add-btn'
+									avatarClassName=''
+									isButtonVisible={true}
+									isButtonDisable={isButtonDisable}
+								/>
+								<OKRPopover
+									popperClassName={'search-contributor-popup'}
+									popperInnerClass={'search-contributor-inner'}
+									addButtonClassName='add-btn3'
+									isButtonVisible={true}
+									anchorEl={addContributorAnchorEl}
+									open={addContributorOpen}
+									setOpen={setAddContributorOpen}
+									setAnchorEl={setAddContributorAnchorEl}
+									handlePopperClose={() => {}}
+								>
+									<SearchUsers module={'myGoal'} {...props} onSelectedUser={onSelectedUser} defaultFocus={false} />
+								</OKRPopover>
+								{hideDefaultButton ? (
+									<AddContributorDetail
+										{...props}
+										t={props.t}
+										keyData={keyData}
+										keyAttribute={keyAttribute}
+										durationCycleDetail={durationCycleDetail}
+										objectiveStartDate={objectiveStartDate}
+										objectiveEndDate={objectiveEndDate}
+										selectedContributorDetails={selectedContributorDetails}
+										onHandleCancelClick={onHandleCancelClick}
+										onSaveContributorDetailClick={onSaveContributorDetailClick}
+										getCurrencyIcon={getCurrencyIcon}
+									/>
+								) : (
+									<></>
+								)}
+								{isListEnabled && (
+									<KrContributorList
+										{...props}
+										contributorDetails={contributorDetails}
+										keyAttribute={keyAttribute}
+										keyData={keyData}
+										objectiveEndDate={objectiveEndDate}
+										getCurrencyIcon={getCurrencyIcon}
+										onDeleteContributor={onDeleteContributor}
+										t={props.t}
+									/>
+								)}
+							</Box>
+						</form>
+					</Box>
 				</Box>
-			</Box>
-		</OKRDrawer>
+			</OKRDrawer>
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
+		</Fragment>
 	);
 };

@@ -1,0 +1,476 @@
+import React, { useState, useEffect } from 'react';
+import { Box, FormLabel, InputAdornment, TextField, ButtonGroup, Typography } from '@material-ui/core';
+import moment from 'moment';
+import DatePicker from '../../../Common/DatePicker';
+import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
+import { OKRButton } from '../../../Common/OKRButton';
+import { Enums } from '../../../../config/enums';
+import { formatDate } from '../../../../config/utils';
+import '../style.scss';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+
+export const AddContributorDetail: React.FC<any> = (props) => {
+	const {
+		keyData,
+		durationCycleDetail,
+		onHandleCancelClick,
+		onSaveContributorDetailClick,
+		selectedContributorDetails,
+		okrMasterData,
+		keyAttribute,
+		getCurrencyIcon,
+		objectiveDetail,
+		t,
+	} = props;
+	// const contributorObject = {
+	// 	employeeId: Boolean(selectedContributorDetails) ? selectedContributorDetails.employeeId : 0,
+	// 	designation: Boolean(selectedContributorDetails) ? selectedContributorDetails.designation : '',
+	// 	firstName: Boolean(selectedContributorDetails) ? selectedContributorDetails.firstName : '',
+	// 	lastName: Boolean(selectedContributorDetails) ? selectedContributorDetails.lastName : '',
+	// 	fullName: Boolean(selectedContributorDetails) ? selectedContributorDetails.fullName : '',
+	// 	imagePath: Boolean(selectedContributorDetails) ? selectedContributorDetails.imagePath : '',
+	// 	krStatusId: 1,
+	// 	krStatusName: 'Pending',
+	// 	assignmentTypeId: 0,
+	// 	keyResult: keyData?.keyDescription,
+	// 	score: 0,
+	// 	startDate: keyData.startDate,
+	// 	dueDate: keyData.dueDate,
+	// 	currentValue: 0,
+	// 	targetValue: 0,
+	// 	message: '',
+	// 	metricName: '',
+	// 	currencyName: '',
+	// 	objectiveName: objectiveDetail?.objectiveName,
+	// };
+	const defaultKRDateError = { error: '', helperText: '' };
+	const [openCalender, setOpenCalender] = useState<Boolean>(false);
+	const [krContributorDetail, setKRContributorDetail] = useState<any>(selectedContributorDetails);
+	const [isWithParentObjective, setIsWithParentObjective] = useState<Boolean>(false);
+	const [krAssignmentTypes, setKRAssignmentTypes] = useState<any>(selectedContributorDetails);
+	const [contributorDetail, setContributorDetail] = useState<any>([]);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
+
+	// useEffect(() => {
+	// 	selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
+	// }, [selectedContributorDetails]);
+	useEffect(() => {
+		const { startDate, dueDate, metricId } = keyAttribute;
+		const contributorDefaultData = selectedContributorDetails ? selectedContributorDetails : krContributorDetail;
+		let myObj = {};
+		if (keyData) {
+			myObj = {
+				...myObj,
+				keyResult: keyData?.keyDescription,
+				startDate: getDateDifference(keyData.startDate, 'startDate'),
+				dueDate: getDateDifference(keyData.dueDate, 'dueDate'),
+			};
+		}
+		if (startDate) {
+			myObj = {
+				...myObj,
+				startDate: getDateDifference(keyAttribute.startDate, 'startDate'),
+			};
+		}
+		if (dueDate) {
+			myObj = {
+				...myObj,
+				dueDate: getDateDifference(keyAttribute.dueDate, 'dueDate'),
+			};
+		}
+		if (metricId) {
+			const { metricMasters } = okrMasterData;
+			const selectedMetricId = metricId ? metricId : keyData?.metricId === 0 ? 5 : keyData?.metricId;
+			const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+			let selectedCurrencyDetail: any = {};
+			const selectedMetric =
+				metricMasters && metricMasters.length
+					? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+					: null;
+			if (selectedMetric && selectedMetric?.name === 'Currency') {
+				const { metricDataMaster } = selectedMetric;
+				const selectedCurrency =
+					metricDataMaster && metricDataMaster.length
+						? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+						: null;
+				selectedCurrencyDetail = selectedCurrency;
+			}
+			setKRContributorDetail({
+				...contributorDefaultData,
+				...myObj,
+				metricName: selectedMetric && selectedMetric?.name ? selectedMetric?.name : '',
+				currencyName: selectedCurrencyDetail && selectedCurrencyDetail?.name ? selectedCurrencyDetail?.name : '',
+			});
+		} else {
+			setKRContributorDetail({
+				...contributorDefaultData,
+				...myObj,
+			});
+		}
+		if (okrMasterData) {
+			const { assignmentTypes } = okrMasterData;
+			const updatedData =
+				assignmentTypes && assignmentTypes.length
+					? assignmentTypes.map((item: any) => {
+							item.activeButton = '';
+							if (item.isDefault && selectedContributorDetails?.assignmentTypeId === Enums.ZERO) {
+								item.activeButton = Enums.ACTIVE;
+							}
+							return item;
+					  })
+					: [];
+			setKRAssignmentTypes([...updatedData]);
+		}
+		selectedContributorDetails && setContributorDetail([{ ...selectedContributorDetails }]);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [keyAttribute, keyData, selectedContributorDetails, okrMasterData]);
+	// useEffect(() => {
+	// 	if (okrMasterData) {
+	// 		const { assignmentTypes } = okrMasterData;
+	// 		const updatedData =
+	// 			assignmentTypes && assignmentTypes.length
+	// 				? assignmentTypes.map((item: any) => {
+	// 						item.activeButton = '';
+	// 						if (item.isDefault) {
+	// 							item.activeButton = Enums.ACTIVE;
+	// 						}
+	// 						return item;
+	// 				  })
+	// 				: [];
+	// 		setKRAssignmentTypes([...updatedData]);
+	// 	}
+	// }, [okrMasterData]);
+
+	const getDateDifference = (date: any, keyName: string) => {
+		const datesDifferenceInDays = moment(new Date(krContributorDetail[keyName] || new Date())).isAfter(
+			new Date(formatDate(date) || new Date()),
+			'days'
+		);
+		return !datesDifferenceInDays ? date : krContributorDetail[keyName];
+	};
+	const checkNumber = (value: any) => {
+		const regexp = /^[0-9\b]+$/;
+		const regexpWithDecimal = /^(\d*\.)?\d+$/;
+		if (Boolean(keyData) && keyData.currencyId === 2) {
+			// this is for decimal
+			if (value === '' || regexpWithDecimal.test(value)) {
+				return parseFloat(!Boolean(value) ? 0 : value);
+			}
+		} else {
+			// this is for number only
+			if (value === '' || regexp.test(value)) {
+				return parseInt(!Boolean(value) ? 0 : value);
+			}
+		}
+	};
+	const onHandleSaveClick = (event: any) => {
+		const datesDifferenceInDays = moment(new Date(krContributorDetail.startDate || new Date())).isAfter(
+			new Date(krContributorDetail.dueDate || new Date()),
+			'days'
+		);
+		if (Boolean(datesDifferenceInDays)) {
+			setKRAttrDateError({
+				error: t('startDateDueDateError'),
+				helperText: t('startDateDueDateError'),
+			});
+		} else {
+			setKRAttrDateError(defaultKRDateError);
+			onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
+		}
+	};
+	const MetricDetail = () => {
+		const { metricMasters } = okrMasterData;
+		const selectedMetricId = keyAttribute?.metricId
+			? keyAttribute.metricId
+			: keyData?.metricId === 0
+			? 5
+			: keyData?.metricId;
+		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+		let selectedCurrencyDetail: any = {};
+		const selectedMetric =
+			metricMasters && metricMasters.length
+				? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+				: null;
+		if (selectedMetric && selectedMetric?.name === 'Currency') {
+			const { metricDataMaster } = selectedMetric;
+			const selectedCurrency =
+				metricDataMaster && metricDataMaster.length
+					? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+					: null;
+			selectedCurrencyDetail = selectedCurrency;
+		}
+
+		return (
+			<Box display='flex'>
+				<OKRButton
+					className={`measure-btn active`}
+					icon={
+						selectedMetric && selectedMetric?.name === 'Percentage' ? (
+							<PercentageIcon />
+						) : selectedMetric && selectedMetric?.name === 'Numbers' ? (
+							<NumbersIcon />
+						) : selectedMetric && selectedMetric?.name === 'Currency' ? (
+							<CurrencyIcon />
+						) : selectedMetric && selectedMetric?.name === 'Boolean' ? (
+							<BooleanIcon />
+						) : selectedMetric && selectedMetric?.name === 'NoUnits' ? (
+							<NoUnitsIcon />
+						) : (
+							<></>
+						)
+					}
+					text={selectedMetric.description}
+					disabled={true}
+				/>
+				{selectedMetric.name === 'NoUnits' || selectedMetric.name === 'Boolean' ? (
+					<></>
+				) : (
+					<Box className='kr-metrics-fileds'>
+						<Box display='flex'>
+							<TextField
+								value={krContributorDetail.currentValue || ''}
+								className='current-value'
+								label={t('current')}
+								placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
+								fullWidth
+								onChange={(event: any) => {
+									event.preventDefault();
+									event.stopPropagation();
+									const { value } = event?.target;
+									setKRContributorDetail({ ...krContributorDetail, currentValue: checkNumber(value) });
+								}}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{selectedMetric.name === 'Percentage' ? (
+												<PercentageIcon />
+											) : selectedMetric.name === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+							<Box className='matrics-field-seprator' component='span'>
+								{'/'}
+							</Box>
+							<TextField
+								value={krContributorDetail.targetValue || ''}
+								className='target-value'
+								label={'Target'}
+								placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
+								fullWidth
+								onChange={(event: any) => {
+									event.preventDefault();
+									event.stopPropagation();
+									const { value } = event?.target;
+									setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
+								}}
+								InputLabelProps={{
+									shrink: true,
+								}}
+								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+								InputProps={{
+									startAdornment: (
+										<InputAdornment position='start'>
+											{selectedMetric.name === 'Percentage' ? (
+												<PercentageIcon />
+											) : selectedMetric.name === 'Numbers' ? (
+												<NumbersIcon />
+											) : (
+												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+											)}
+										</InputAdornment>
+									),
+								}}
+							/>
+						</Box>
+					</Box>
+				)}
+			</Box>
+		);
+	};
+	const onHandleAssignmentTypeClick = (event: any, item: any) => {
+		if (item.name === 'StandAlone') {
+			setIsWithParentObjective(false);
+		} else if (item.name === 'WithParentObjective') {
+			setIsWithParentObjective(true);
+		} else {
+			setIsWithParentObjective(false);
+		}
+		setKRContributorDetail({
+			...krContributorDetail,
+			assignmentTypeId: item?.assignmentTypeId ? item?.assignmentTypeId : 0,
+		});
+		if (okrMasterData) {
+			const { assignmentTypes } = okrMasterData;
+			const updatedData =
+				assignmentTypes && assignmentTypes.length
+					? assignmentTypes.map((assignmentType: any) => {
+							assignmentType.activeButton = '';
+							if (item.assignmentTypeId === assignmentType.assignmentTypeId) {
+								assignmentType.activeButton = Enums.ACTIVE;
+							}
+							return assignmentType;
+					  })
+					: [];
+			setKRAssignmentTypes([...updatedData]);
+		}
+	};
+
+	return (
+		<Box className='kr-assign-contributor-attr'>
+			<form className='okr-attributes-form' noValidate autoComplete='off'>
+				<Box className='kr-contributor-people'>
+					<UserAvatarGroup
+						contributorDetails={contributorDetail}
+						avatarClassName='contributor-people-img'
+						isButtonVisible={false}
+						isButtonDisable={true}
+						avatarGroupClassName='contributor-user-avatar'
+					/>
+					{contributorDetail && contributorDetail.length ? (
+						<Box className='contributor-people-info'>
+							<Typography variant='h4'>{`${contributorDetail[0]?.firstName} ${contributorDetail[0]?.lastName}`}</Typography>
+							<Typography variant='body2'>{contributorDetail[0]?.designation}</Typography>
+						</Box>
+					) : (
+						<> </>
+					)}
+				</Box>
+				<Box className='kr-field-row kr-assign-type'>
+					<FormLabel component='legend'>{t('KRAssignmentType')}</FormLabel>
+					{krAssignmentTypes && krAssignmentTypes.length ? (
+						<ButtonGroup className='kr-btn-group' disableElevation variant='contained' color='primary'>
+							{krAssignmentTypes.map((item: any) => (
+								<OKRButton
+									key={`assignmentType-${item.assignmentTypeId}`}
+									className={
+										item.activeButton
+											? item.activeButton
+											: krContributorDetail.assignmentTypeId === item.assignmentTypeId
+											? 'active'
+											: ''
+									}
+									text={item.description}
+									handleClick={(event: any) => onHandleAssignmentTypeClick(event, item)}
+								/>
+							))}
+						</ButtonGroup>
+					) : (
+						<></>
+					)}
+				</Box>
+				{isWithParentObjective ? (
+					<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
+						<TextField
+							className='kr-text-field'
+							value={objectiveDetail?.objectiveName}
+							multiline
+							rows={2}
+							label={t('objective')}
+							InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
+							disabled={true}
+						/>
+					</Box>
+				) : (
+					<></>
+				)}
+				<Box className='kr-field-row'>
+					<TextField
+						className='kr-text-field'
+						value={krContributorDetail.keyResult}
+						multiline
+						rows={2}
+						label={t('keyResultTab')}
+						InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
+						disabled={true}
+					/>
+				</Box>
+				<Box className='kr-field-row date-settings'>
+					<DatePicker
+						id={'kr-contributor-start-date'}
+						value={krContributorDetail.startDate}
+						handleDateChange={(date: any) => {
+							setOpenCalender(false);
+							setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(date)) });
+						}}
+						name={''}
+						showLabel={false}
+						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
+						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
+						error={krAttrDateError?.error || ''}
+						helperText={krAttrDateError?.helperText || ''}
+						format='MMM d, yyyy'
+						open={openCalender}
+						disableToolbar={false}
+						durationCycleDetail={durationCycleDetail}
+						handleEndOfMonthDateSelection={(details: any) => {
+							setOpenCalender(false);
+							setKRContributorDetail({
+								...krContributorDetail,
+								startDate: formatDate(new Date(details.endOfMonthDate)),
+							});
+						}}
+						module='key-attribute'
+					/>
+					<DatePicker
+						id={'kr-contributor-due-date'}
+						value={krContributorDetail.dueDate}
+						handleDateChange={(date: any) => {
+							setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(date)) });
+							setOpenCalender(false);
+						}}
+						name={''}
+						showLabel={true}
+						minDate={new Date(keyAttribute?.startDate || keyData.startDate || new Date())}
+						maxDate={new Date(keyAttribute?.dueDate || keyData.dueDate || new Date())}
+						error={''}
+						helperText={''}
+						format='MMM d, yyyy'
+						open={openCalender}
+						disableToolbar={false}
+						durationCycleDetail={durationCycleDetail}
+						handleEndOfMonthDateSelection={(details: any) => {
+							setKRContributorDetail({
+								...krContributorDetail,
+								dueDate: formatDate(new Date(details.endOfMonthDate)),
+							});
+							setOpenCalender(false);
+						}}
+						module='key-attribute'
+					/>
+				</Box>
+				<Box className='kr-field-row kr-measure-unit'>
+					<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
+					<MetricDetail />
+				</Box>
+				<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
+					<TextField
+						className='kr-text-field'
+						value={krContributorDetail?.message}
+						onChange={(event: any) => {
+							const { value } = event.target;
+							setKRContributorDetail({ ...krContributorDetail, message: value });
+						}}
+						multiline
+						rows={2}
+						label={t('addMessage')}
+						InputProps={{ 'aria-label': t('addMessage'), disableUnderline: true }}
+					/>
+				</Box>
+			</form>
+			<Box className='drawer-footer-actions' display='flex' justifyContent='flex-end'>
+				<OKRButton className='button-blue-text' text={t('cancelBtn')} handleClick={onHandleCancelClick} />
+				<OKRButton disabled={false} className='button-blue-filled' text={t('addBtn')} handleClick={onHandleSaveClick} />
+			</Box>
+		</Box>
+	);
+};

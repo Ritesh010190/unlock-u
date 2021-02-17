@@ -1,16 +1,8 @@
 import React, { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MenuList, MenuItem, Typography, Tooltip } from '@material-ui/core';
-import {
-	UnlockOkrIcon,
-	LearningIcon,
-	MarketPlaceIcon,
-	SettingsIcon,
-	OpinionIcon,
-	JourneyIcon,
-	HelpIcon,
-} from '../../config/svg/DrawerSvg';
+import { MenuList, MenuItem, Typography } from '@material-ui/core';
+import { UnlockOkrIcon, OpinionIcon } from '../../config/svg/DrawerSvg';
 import { CloseIcon } from '../../config/svg/GlobalSvg';
 import DownloadReports from './DownloadReports';
 import { getLocalStorageItem } from '../../services/StorageService';

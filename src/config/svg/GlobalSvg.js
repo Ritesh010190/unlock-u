@@ -2,7 +2,7 @@ import React from 'react';
 
 export const AlertDeleteIcon = () => (
 	<svg width='57' height='46' viewBox='0 0 57 46' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<circle cx='34' cy='23' r='23' fill='#A1ABB9' fill-opacity='0.1' />
+		<circle cx='34' cy='23' r='23' fill='#A1ABB9' fillOpacity='0.1' />
 		<path
 			fillRule='evenodd'
 			clipRule='evenodd'
@@ -25,7 +25,7 @@ export const AlertDeleteIcon = () => (
 );
 export const AlertUnsavedIcon = () => (
 	<svg width='57' height='46' viewBox='0 0 57 46' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<circle cx='34' cy='23' r='23' fill='#A1ABB9' fill-opacity='0.1' />
+		<circle cx='34' cy='23' r='23' fill='#A1ABB9' fillOpacity='0.1' />
 		<path
 			fillRule='evenodd'
 			clipRule='evenodd'
@@ -49,7 +49,7 @@ export const AlertUnsavedIcon = () => (
 
 export const OneToOneIcon = () => (
 	<svg width='57' height='46' viewBox='0 0 57 46' fill='none' xmlns='http://www.w3.org/2000/svg'>
-		<circle cx='34' cy='23' r='23' fill='#A1ABB9' fill-opacity='0.1' />
+		<circle cx='34' cy='23' r='23' fill='#A1ABB9' fillOpacity='0.1' />
 		<path
 			fillRule='evenodd'
 			clipRule='evenodd'

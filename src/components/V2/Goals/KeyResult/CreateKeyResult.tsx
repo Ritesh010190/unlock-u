@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Box, TextField } from '@material-ui/core';
 import moment from 'moment';
 import { DurationCycleDetailProps } from '../dataTypes';
@@ -32,6 +32,7 @@ interface CreateKeyResultProps {
 	objectiveStartDate?: string;
 	resetKeyAttributeById: (item: any) => void;
 	objectiveDetail?: any;
+	goalDetail?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -46,15 +47,28 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		objectiveEndDate,
 		objectiveStartDate,
 		objectiveDetail,
+		goalDetail,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '' };
 
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUpdated, setIsUpdated] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [keyAttribute, setKeyAttribute] = useState<any>({});
+
+	/** ======================================== */
+	useEffect(() => {
+		const { showAttributeDrawer, actionType, kr } = goalDetail || {};
+		if (showAttributeDrawer && actionType === 'editKR') {
+			setKeyAttribute(kr);
+			setOpenDrawer(true);
+		} else {
+			setOpenDrawer(false);
+		}
+	}, [goalDetail]);
 
 	const handleKRDateChange = (date: Date, _name: String) => {
 		setOpenCalender(false);
@@ -88,7 +102,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			(keyAttribute.metricId && keyAttribute.metricId !== keyData.metricId) ||
 			(keyAttribute.currencyId && keyAttribute.currencyId !== keyData.currencyId) ||
 			(keyAttribute.currentValue && keyAttribute.currentValue !== keyData.currentValue) ||
-			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue)
+			(keyAttribute.targetValue && keyAttribute.targetValue !== keyData.targetValue) ||
+			(keyAttribute.contributors && keyAttribute.contributors.length !== keyData.contributors.length)
 			? false
 			: true;
 	};
@@ -97,10 +112,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setKRAttrDateError(defaultKRDateError);
 		setIsUpdated(false);
 		if (type === 'save') {
-			const datesDifferenceInDays = moment(new Date(keyData.startDate || new Date())).isAfter(
-				new Date(keyData.dueDate || new Date()),
-				'days'
-			);
+			const datesDifferenceInDays = moment(
+				new Date(keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || new Date())
+			).isAfter(new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date()), 'days');
 			if (Boolean(datesDifferenceInDays)) {
 				setIsUpdated(true);
 				setKRAttrDateError({
@@ -153,7 +167,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					/>
 					{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
 						<Box className='kr-field-right' display='flex' justifyContent='space-between'>
-							<Box className='due-date'>
+							<Box className='date-settings'>
 								<Box className='calender-date'>
 									<DatePicker
 										value={keyData.dueDate}
@@ -175,6 +189,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 								</Box>
 							</Box>
 							<OKRButton
+								title={'deleteKeyResult'}
 								className='delete-btn'
 								handleClick={(event) => deleteAddedKR(event, keyData)}
 								icon={<DeleteIcon />}
@@ -185,8 +200,13 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					)}
 				</Box>
 				{Boolean(keyData.keyDescription) && keyData.keyDescription.length >= defaultTypeChar ? (
-					<Box className='kr-field-actions'>
-						<OKRButton className='settings-btn' handleClick={handleDrawerOpen} icon={<SettingsIcon />} />
+					<Box className='okr-field-actions'>
+						<OKRButton
+							title={t('KrAttributeText')}
+							className='settings-btn'
+							handleClick={handleDrawerOpen}
+							icon={<SettingsIcon />}
+						/>
 						{/* <OKRButton className='add-notes-btn' icon={<AddNotesIcon />} /> */}
 					</Box>
 				) : (
@@ -202,6 +222,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					krAttrDateError={krAttrDateError}
 					setKeyAttribute={setKeyAttribute}
 					keyAttribute={keyAttribute}
+					setKRAttrDateError={setKRAttrDateError}
 					{...props}
 				/>
 			)}
