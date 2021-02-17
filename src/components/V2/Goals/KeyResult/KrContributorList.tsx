@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Box, List, ListItem, TextField, Typography, InputAdornment } from '@material-ui/core';
+import React, { useEffect, useState } from 'react';
+import { Box, List, ListItem, TextField, Typography, InputAdornment, FormLabel } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
 import { DeleteIcon, EditIcon } from '../../../../config/svg/CommonSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
@@ -17,10 +17,15 @@ export const KrContributorList: React.FC<any> = (props) => {
 		objectiveEndDate,
 		getCurrencyIcon,
 		okrMasterData,
+		onDeleteContributor,
 	} = props;
 	const [expandContributor, setExpandContributor] = useState<any>(null);
 	const [addAnchorEl, setAddAnchorEl] = useState<HTMLElement | null>(null);
 	const [addOpen, setAddOpen] = useState<boolean>(false);
+
+	useEffect(() => {
+		setAddOpen(false);
+	}, [contributorDetails]);
 
 	const getMetricCurrencyIcon = (item: any) => {
 		let component: React.ReactNode = <></>;
@@ -37,11 +42,19 @@ export const KrContributorList: React.FC<any> = (props) => {
 			if (item.metricName === 'Percentage') {
 				component = (
 					<>
-						{item.currentValue || 0}%{`/${item.targetValue || 0}`}%
+						{item.currentValue || 0}
+						<PercentageIcon />
+						{`/${item.targetValue || 0}`}
+						<PercentageIcon />
 					</>
 				);
 			} else if (item.metricName === 'Numbers') {
-				component = <>#{` ${item.currentValue || 0}/${item.targetValue || 0}`}</>;
+				component = (
+					<>
+						<NumbersIcon />
+						{` ${item.currentValue || 0}/${item.targetValue || 0}`}
+					</>
+				);
 			}
 		}
 
@@ -204,7 +217,11 @@ export const KrContributorList: React.FC<any> = (props) => {
 											</ListItem>
 											<ListItem className='user-col5'>
 												<Box className='btn-wrap'>
-													<OKRButton disabled={true} icon={<DeleteIcon />} />
+													<OKRButton
+														disabled={false}
+														icon={<DeleteIcon />}
+														handleClick={(event: any) => onDeleteContributor(event, item, 'Delete')}
+													/>
 												</Box>
 											</ListItem>
 										</List>
@@ -262,10 +279,18 @@ export const KrContributorList: React.FC<any> = (props) => {
 										</Typography>
 									</ListItem>
 									<ListItem className='edit-row'>
-										<OKRButton disabled={true} icon={<EditIcon />} />
+										<OKRButton
+											disabled={false}
+											icon={<EditIcon />}
+											handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Edit')}
+										/>
 									</ListItem>
 									<ListItem>
-										<OKRButton disabled={true} icon={<DeleteIcon />} />
+										<OKRButton
+											disabled={false}
+											icon={<DeleteIcon />}
+											handleClick={(event: any) => onDeleteContributor(event, expandContributor, 'Delete')}
+										/>
 									</ListItem>
 								</List>
 							</Box>
@@ -298,8 +323,12 @@ export const KrContributorList: React.FC<any> = (props) => {
 								fullWidth
 							/>
 						</Box>
-						<Box className='kr-field-row kr-metrics-fileds'>
+						<Box className='kr-field-row'>
 							<MetricDetail />
+						</Box>
+						<Box className='kr-field-row'>
+							<FormLabel component='legend'>Message</FormLabel>
+							<Typography>{expandContributor?.message || ''}</Typography>
 						</Box>
 					</Box>
 				</OKRPopover>

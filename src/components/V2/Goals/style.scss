@@ -483,26 +483,36 @@
 		legend {
 			padding-bottom: 0px !important;
 		}
-	}
-	.expand-btn {
-		text-decoration: none !important;
-		padding: 0;
-		font-size: 12px;
-		svg {
-			max-height: 10px;
+		.expand-btn {
+			text-decoration: none !important;
+			padding: 0;
+			font-size: 12px;
+			color: $color9;
+			svg {
+				max-height: 10px;
+				transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+			}
+			&.expand {
+				svg {
+					transform: rotate(90deg);
+				}
+			}
+			&:hover {
+				background: none;
+			}
 		}
 	}
 }
 .kr-assign-contributor-attr {
 	background: $color10;
 	box-shadow: 0px 10px 30px $color3Light3;
-	border-radius: 0.5em;
+	@include border-radius(0.5em);
 	margin-top: 1.25em;
 
 	form {
 		padding: 1.25em;
 		background: $backgroundColor1;
-		border-radius: 0.5em 0.5em 0 0;
+		@include border-radius(0.375em 0.375em 0 0);
 	}
 	.kr-field-row {
 		padding-bottom: 1.875em;
@@ -513,7 +523,21 @@
 			width: 100%;
 			.MuiInput-input {
 				border-bottom: 1.4px solid $color2Light1;
-				padding: 0 0 0.375em;
+				padding: 0 0 0.75em;
+				color: $color3;
+			}
+		}
+		&.date-settings {
+			max-width: 75%;
+			.MuiFormLabel-root {
+				padding-bottom: 1em !important;
+			}
+			.MuiTextField-root {
+				width: 45%;
+				padding: 0px !important;
+				&:last-child {
+					margin-left: 1.875em;
+				}
 			}
 		}
 	}
@@ -545,6 +569,7 @@
 		}
 	}
 	.kr-measure-unit {
+		padding-bottom: 2.1875em !important;
 		.MuiBox-root {
 			.measure-btn {
 				margin-right: 1.625em !important;
@@ -555,19 +580,24 @@
 			max-width: 75%;
 			padding-bottom: 0;
 			padding-top: 1em;
+			.MuiFormLabel-root {
+				padding-bottom: 1em !important;
+			}
+		}
+	}
+	.kr-contributor-people {
+		@include flex;
+		align-items: center;
+		padding-bottom: 1.875em;
+		.contributor-people-img {
+			margin-right: 0;
 		}
 	}
 }
-.kr-contributor-people {
-	@include flex;
-	align-items: center;
-	padding-bottom: 1.875em;
-	.contributor-people-img {
-		margin-right: 0.625em;
-	}
-}
+
 .kr-contributor-listing {
 	padding-top: 1.25em;
+	padding-right: 0.9375em;
 	.kr-contributor-list-head {
 		.MuiTypography-body2 {
 			text-transform: uppercase;
@@ -578,28 +608,30 @@
 			.MuiListItem-gutters {
 				padding-top: 0;
 				padding-bottom: 0;
+				padding-right: 20px;
+				padding-left: 20px;
 			}
 			.user-col1 {
-				width: 36%;
+				width: 40%;
+				padding-right: 0px;
 			}
 			.user-col2 {
-				width: 25%;
+				width: 24%;
 			}
 			.user-col3 {
-				width: 15%;
+				width: 17%;
 			}
 			.user-col4 {
 				width: 20%;
 			}
 			.user-col5 {
-				width: 5em;
+				width: 10%;
 				padding-left: 0;
+				padding-right: 0;
 				.btn-wrap {
-					min-width: 5em;
-					@include flex;
+					width: 100%;
+					text-align: center;
 					opacity: 0;
-					justify-content: flex-end;
-					padding-right: 16px;
 				}
 				button {
 					min-width: auto;
@@ -610,42 +642,68 @@
 	.kr-contributor-list-content {
 		margin-top: 0.5625em;
 		.kr-contributor-list-row {
+			&:hover {
+				background: $color10;
+				@include transition;
+			}
 			.contributor-user-avatar {
 				margin-right: 0.5em;
-				.MuiAvatar-root {
+			}
+			.contributors {
+				.contributor-list {
+					margin-right: 0.625em;
+				}
+			}
+			.contributor-user-info {
+				.MuiTypography-h4 {
+					line-height: 19px;
 				}
 			}
 			.MuiList-root {
 				@include flex;
 				align-items: center;
 				border-bottom: 1px solid $color2Light1;
-				padding-top: 1.0625em;
-				padding-bottom: 0.8125em;
+				padding-top: 1em;
+				padding-bottom: 1em;
 
 				.MuiListItem-gutters {
 					padding-top: 0;
 					padding-bottom: 0;
+					padding-right: 20px;
+					padding-left: 20px;
 				}
 				.user-col1 {
-					width: 36%;
+					width: 40%;
+					padding-right: 0px;
 				}
 				.user-col2 {
-					width: 25%;
+					width: 24%;
+					.MuiTypography-root {
+						@include flex;
+						align-items: center;
+					}
+					svg {
+						max-width: 0.9em;
+						max-height: 1em;
+						path {
+							fill: $color3;
+							stroke: $backgroundColor1;
+						}
+					}
 				}
 				.user-col3 {
-					width: 15%;
+					width: 17%;
 				}
 				.user-col4 {
 					width: 20%;
 				}
 				.user-col5 {
-					width: 5em;
+					width: 10%;
 					padding-left: 0;
+					padding-right: 0;
 					.btn-wrap {
-						min-width: 5em;
-						@include flex;
-						justify-content: flex-end;
-						padding-right: 16px;
+						width: 100%;
+						text-align: center;
 					}
 					button {
 						min-width: auto;
@@ -656,29 +714,37 @@
 	}
 }
 .accepted-text {
-	background: rgba(3, 167, 59, 0.2);
+	background: rgba(38, 58, 44, 0.2);
 	padding: 0.125em 0.4375em;
-	color: #07814f;
+	color: #07814f !important;
+	@include border-radius(3px);
+	font-weight: 700 !important;
 }
 .declined-text {
 	background: rgba(255, 0, 0, 0.2);
 	padding: 0.125em 0.4375em;
-	color: $backgroundColor6;
+	color: $backgroundColor6 !important;
+	@include border-radius(3px);
+	font-weight: 700 !important;
 }
 .pending-text {
 	background: rgba(98, 98, 98, 0.1);
 	padding: 0.125em 0.4375em;
+	@include border-radius(3px);
+	color: $color9 !important;
+	font-weight: 700 !important;
 }
 .contributor-popup {
 	.contributor-popup-inner {
 		padding: 1.25em;
+		min-width: 636px;
+		max-width: 636px;
 	}
 	.MuiPaper-root {
 		box-shadow: 0px 10px 30px $color3Light3;
 	}
 }
 .kr-decline-section {
-	min-width: 605px;
 	.kr-decline-head {
 		@include flex;
 		align-items: center;
@@ -686,25 +752,38 @@
 		padding-bottom: 1.25em;
 	}
 	.kr-contributor-people {
+		@include flex;
 		padding-bottom: 0px;
-		.contributor-user-avatar {
-			margin-right: 0.625em;
+		.contributors {
+			.contributor-list {
+				margin-right: 0.625em;
+			}
+		}
+		.contributor-user-info {
+			.MuiTypography-h4 {
+				line-height: 19px;
+			}
 		}
 	}
+
 	.kr-decline-head-right {
+		margin-right: -9px;
 		.MuiList-root {
 			@include flex;
 			align-items: center;
 			justify-content: flex-end;
 			padding: 0;
 			.MuiListItem-gutters {
-				padding: 0 1.25em 0 0;
+				padding: 0 0.9375em 0 0;
 				width: auto;
+				&:first-child {
+					padding-right: 1.25em;
+				}
 				&:last-child {
 					padding-right: 0px;
 				}
 				&.edit-row {
-					padding-right: 0;
+					padding-right: 0.25em;
 				}
 				button {
 					min-width: auto;
@@ -740,12 +819,17 @@
 		.MuiInput-input {
 			color: $color3;
 		}
-		&.kr-metrics-fileds {
+		.kr-metrics-fileds {
+			padding-bottom: 0px;
 			.MuiInputAdornment-positionStart {
 				top: 0.6875em;
 			}
 			svg {
 				max-width: 0.9em;
+				path {
+					fill: $color3;
+					stroke: $backgroundColor1;
+				}
 			}
 			.MuiTextField-root {
 				pointer-events: none;

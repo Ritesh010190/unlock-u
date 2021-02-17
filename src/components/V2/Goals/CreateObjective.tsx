@@ -266,8 +266,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const handleDrawerClose = (event: any, type: String) => {
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
-			const datesDifferenceInDays = moment(new Date(objectiveDetail.startDate || new Date())).isAfter(
-				new Date(objectiveDetail.endDate || new Date()),
+			const datesDifferenceInDays = moment(
+				new Date(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate || new Date())
+			).isAfter(
+				new Date(goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate || new Date()),
 				'days'
 			);
 			if (Boolean(datesDifferenceInDays)) {

@@ -7,6 +7,7 @@ import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { Enums } from '../../../../config/enums';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -15,13 +16,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		getItemStyle,
 		snapshot,
 		okr,
-		handleAddContributor,
-		t,
 		handleDateChange,
 		openCalender,
 		handleKeyboardButtonClick,
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
+		setOpenDrawer,
 	} = props;
 
 	return (
@@ -58,7 +58,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 
 										<Box className='orphen-action-btn'>
-											<OKRButton className='btn6 accept-btn' text={'Accept'} />
+											<OKRButton className='btn6 accept-btn' text={'Accept'} handleClick={() => setOpenDrawer(true)} />
 											<OKRButton className='btn6 decline-btn' text={'Decline'} />
 										</Box>
 									</Box>
@@ -67,9 +67,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
-							<Button className='add-btn2'>
-								<AddIconSvg />
-							</Button>
+							<UserAvatarGroup
+								contributorDetails={okr.contributors}
+								addButtonClassName='add-btn'
+								avatarClassName=''
+								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
+								max={3}
+							/>
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>

@@ -111,10 +111,9 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		setKRAttrDateError(defaultKRDateError);
 		setIsUpdated(false);
 		if (type === 'save') {
-			const datesDifferenceInDays = moment(new Date(keyData.startDate || new Date())).isAfter(
-				new Date(keyData.dueDate || new Date()),
-				'days'
-			);
+			const datesDifferenceInDays = moment(
+				new Date(keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || new Date())
+			).isAfter(new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date()), 'days');
 			if (Boolean(datesDifferenceInDays)) {
 				setIsUpdated(true);
 				setKRAttrDateError({
@@ -146,7 +145,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
-	console.log(openDrawer);
+
 	return (
 		<Fragment>
 			<Box className='create-kr'>
