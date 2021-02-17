@@ -5,27 +5,27 @@ import { OKRButton } from '../../Common/OKRButton';
 import { useTranslation } from 'react-i18next';
 
 export const OkrPopperMenu: React.FC<any> = (props) => {
-	const [openMenu, setOpenMenu] = useState<Boolean>(false);
+	const { t } = useTranslation();
 	const anchorRef = useRef<any>(null);
+	const [openMenu, setOpenMenu] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+	const handleToggle = (e: any) => {
+		e.preventDefault();
+		e.stopPropagation();
+		setAnchorEl(anchorEl ? null : e.currentTarget);
+		setOpenMenu(anchorEl ? false : true);
+	};
 	const handleClose = (event: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-
-		if (anchorRef.current && anchorRef.current.contains(event.target)) {
-			return;
-		}
+		setAnchorEl(null);
 		setOpenMenu(false);
 	};
 	return (
 		<Fragment>
-			<OKRButton className='card-menu-icon' icon={<KebabIcon />} />
-			<Popper
-				className='popper-menu-list'
-				open={openMenu}
-				anchorEl={anchorRef.current}
-				placement='bottom-end'
-				transition
-			>
+			<OKRButton className='card-menu-icon' icon={<KebabIcon />} handleClick={handleToggle} />
+			<Popper className='popper-menu-list' open={openMenu} anchorEl={anchorEl} placement='bottom-end' transition>
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<Paper>
