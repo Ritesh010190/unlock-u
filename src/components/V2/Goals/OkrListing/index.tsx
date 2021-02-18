@@ -56,7 +56,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		objectiveName: '',
 	};
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
-	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
@@ -132,7 +132,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenDrawer(true);
 	};
 	const handleDrawerClose = (event: any) => {
-		setOpenDrawer(false);
+		setOpenDrawer({ open: false });
 	};
 	const handleDrawerObjOpen = (event: any) => {
 		setOpenObjDrawer(true);
@@ -575,7 +575,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			{openDrawer && <KrAcceptAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
+			{openDrawer.open && (
+				<KrAcceptAttributes
+					goalList={myGoalList}
+					open={openDrawer.open}
+					okr={openDrawer.okr}
+					handleDrawerClose={handleDrawerClose}
+				/>
+			)}
 			{openObjDrawer && <KrAddObjective opend={openObjDrawer} handleDrawerObjClose={handleDrawerObjClose} />}
 		</Fragment>
 	);

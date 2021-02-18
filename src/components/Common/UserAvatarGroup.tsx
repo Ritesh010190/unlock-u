@@ -20,13 +20,36 @@ interface UserAvatarGroupProps {
 	isButtonVisible?: Boolean;
 	isButtonDisable?: boolean;
 	max?: number;
+	loginUserAvatar?: any;
 }
 
 export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
-	const { contributorDetails, handleAddUserClick, avatarClassName, isButtonVisible, isButtonDisable, max } = props;
+	const {
+		contributorDetails,
+		handleAddUserClick,
+		avatarClassName,
+		isButtonVisible,
+		isButtonDisable,
+		max,
+		loginUserAvatar,
+	} = props;
 
 	return (
 		<Box className='contributors'>
+			{loginUserAvatar && (
+				<Avatar
+					className={avatarClassName}
+					key={`user-icon-${loginUserAvatar.employeeId}`}
+					alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+					src={loginUserAvatar.imagePath || ''}
+				>
+					{getUserName({
+						firstName: loginUserAvatar.firstName || '',
+						lastName: loginUserAvatar.lastName || '',
+						fullName: loginUserAvatar.fullName || '',
+					})}
+				</Avatar>
+			)}
 			<Box display='flex' className='contributors-avatar-group'>
 				{contributorDetails && contributorDetails.length ? (
 					<AvatarGroup max={max || 10} className='contributor-list'>
@@ -50,9 +73,11 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 						)}
 					</AvatarGroup>
 				) : (
-					<Avatar className='avatar-default'>
-						<ProfileIcon />
-					</Avatar>
+					!loginUserAvatar && (
+						<Avatar className='avatar-default'>
+							<ProfileIcon />
+						</Avatar>
+					)
 				)}
 				{isButtonVisible ? (
 					<OKRButton

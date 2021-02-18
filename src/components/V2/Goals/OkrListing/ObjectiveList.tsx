@@ -92,6 +92,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								avatarClassName=''
 								isButtonVisible={false}
 								max={3}
+								loginUserAvatar={okr}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>
@@ -171,6 +172,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												isButtonVisible={true}
 												max={3}
 												handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
+												loginUserAvatar={okr}
 											/>
 											{/**
 										<Button className='add-btn2'>

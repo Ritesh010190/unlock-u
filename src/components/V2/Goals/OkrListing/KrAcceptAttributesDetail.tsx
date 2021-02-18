@@ -1,41 +1,43 @@
-import React, { useState } from 'react';
-import { Box, FormLabel, TextField } from '@material-ui/core';
+import React, { Fragment, useState } from 'react';
+import clone from 'clone';
+import {
+	Box,
+	FormLabel,
+	List,
+	ListItem,
+	ListItemAvatar,
+	TextField,
+	ListItemText,
+	Select,
+	Divider,
+	MenuItem,
+} from '@material-ui/core';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { PercentageIcon } from '../../../../config/svg/MyGoalSvg';
 
-import { formatDate } from '../../../../config/utils';
+import { getMonthDate } from '../../../../config/utils';
+import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { Enums } from '../../../../config/enums';
 
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
-	const { keyData, durationCycleDetail, selectedContributorDetails } = props;
-	const contributorObject = {
-		employeeId: Boolean(selectedContributorDetails) ? selectedContributorDetails.employeeId : 0,
-		designation: Boolean(selectedContributorDetails) ? selectedContributorDetails.designation : '',
-		firstName: Boolean(selectedContributorDetails) ? selectedContributorDetails.firstName : '',
-		lastName: Boolean(selectedContributorDetails) ? selectedContributorDetails.lastName : '',
-		fullName: Boolean(selectedContributorDetails) ? selectedContributorDetails.fullName : '',
-		imagePath: Boolean(selectedContributorDetails) ? selectedContributorDetails.imagePath : '',
-		krStatusId: 1,
-		krStatusName: 'Pending',
-		assignmentTypeId: 0,
-		keyResult: keyData?.keyDescription,
-		score: 0,
-		startDate: 'Mar 31',
-		dueDate: 'Oct 31',
-		currentValue: 0,
-		targetValue: 0,
-		message: '',
-		metricName: '',
-		currencyName: '',
-	};
+	const { okr, goalList, durationCycleDetail } = props;
+	const keyData = clone(okr);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
-	const [krContributorDetail, setKRContributorDetail] = useState<any>(contributorObject);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [krAttrDateError, setKRAttrDateError] = useState<any>({
 		error: '',
 		helperText: '',
 	});
+	const filterGoal =
+		goalList &&
+		clone(goalList).filter(
+			(goal: any) =>
+				(goal.krStatusId !== Enums.KR_STATUS_DECLINED || goal.krStatusId !== Enums.KR_STATUS_PENDING) &&
+				goal.assignmentTypeId !== 1
+		);
 
+	console.log(filterGoal);
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
@@ -43,7 +45,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row'>
 						<TextField
 							className='kr-text-field'
-							value='Increase the % of closed positions from internal recommendations from 10% to 25%'
+							value={keyData?.keyDescription}
 							multiline
 							rows={2}
 							label='Key Result'
@@ -54,10 +56,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row date-settings'>
 						<DatePicker
 							id={'kr-contributor-start-date'}
-							value={krContributorDetail.startDate || keyData.startDate}
+							value={keyData?.startDate}
 							handleDateChange={(date: any) => {
 								setOpenCalender(false);
-								setKRContributorDetail({ ...krContributorDetail, startDate: formatDate(new Date(date)) });
 							}}
 							name={''}
 							showLabel={false}
@@ -71,18 +72,13 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							durationCycleDetail={durationCycleDetail}
 							handleEndOfMonthDateSelection={(details: any) => {
 								setOpenCalender(false);
-								setKRContributorDetail({
-									...krContributorDetail,
-									startDate: formatDate(new Date(details.endOfMonthDate)),
-								});
 							}}
 							module='key-attribute'
 						/>
 						<DatePicker
 							id={'kr-contributor-due-date'}
-							value={krContributorDetail.dueDate || keyData.dueDate}
+							value={keyData.dueDate}
 							handleDateChange={(date: any) => {
-								setKRContributorDetail({ ...krContributorDetail, dueDate: formatDate(new Date(date)) });
 								setOpenCalender(false);
 							}}
 							name={''}
@@ -96,10 +92,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							disableToolbar={false}
 							durationCycleDetail={durationCycleDetail}
 							handleEndOfMonthDateSelection={(details: any) => {
-								setKRContributorDetail({
-									...krContributorDetail,
-									dueDate: formatDate(new Date(details.endOfMonthDate)),
-								});
 								setOpenCalender(false);
 							}}
 							module='key-attribute'
@@ -112,7 +104,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							<Box className='kr-metrics-fileds'>
 								<Box className='kr-metrics-fileds-wrap'>
 									<TextField
-										value={krContributorDetail.currentValue || ''}
+										value={keyData.currentValue || ''}
 										className='current-value'
 										label='Current'
 										placeholder='0'
@@ -122,7 +114,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 										{'/'}
 									</Box>
 									<TextField
-										value={krContributorDetail.targetValue || ''}
+										value={keyData.targetValue || ''}
 										className='target-value'
 										label='Target'
 										placeholder='0'
@@ -135,13 +127,55 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row'>
 						<TextField
 							className='kr-text-field'
-							value='Increase the % of closed positions from internal recommendations from 10% to 25%'
+							value=''
 							multiline
 							rows={2}
 							label='Message'
 							InputProps={{ 'aria-label': 'Message', disableUnderline: true }}
 							fullWidth
 						/>
+					</Box>
+					<Box>
+						<Select labelId='label' id='select' value={0}>
+							<MenuItem value={0}>{'Choose an objective to add with this key result'}</MenuItem>
+							{filterGoal &&
+								filterGoal.map((item: any) => {
+									return (
+										<MenuItem value={item.goalObjectiveId}>
+											<ListItem alignItems='flex-start'>
+												<ListItemText
+													primary={item.objectiveName}
+													secondary={
+														<React.Fragment>
+															{
+																<Fragment>
+																	<OKRButton
+																		className=''
+																		text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
+																	/>{' '}
+																	{getMonthDate(item.dueDate)}
+																	{item.dueCycle}
+																</Fragment>
+															}
+														</React.Fragment>
+													}
+												/>
+												<ListItemAvatar>
+													<UserAvatarGroup
+														contributorDetails={keyData.contributors}
+														avatarClassName='contributor-people-img'
+														isButtonVisible={false}
+														isButtonDisable={true}
+														avatarGroupClassName='contributor-user-avatar'
+														loginUserAvatar={item}
+													/>
+												</ListItemAvatar>
+											</ListItem>
+											<Divider variant='inset' component='li' />
+										</MenuItem>
+									);
+								})}
+						</Select>
 					</Box>
 				</form>
 			</Box>
