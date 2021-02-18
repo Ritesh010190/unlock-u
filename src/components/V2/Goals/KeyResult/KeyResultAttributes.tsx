@@ -89,6 +89,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	const [hideDefaultButton, setHideDefaultButton] = useState<boolean>(false);
 	const [isButtonDisable, setIsButtonDisable] = useState<boolean>(false);
 	const [isListEnabled, setIsListEnabled] = useState<boolean>(false);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({
 		open: false,
 		type: '',
@@ -356,6 +357,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		);
 	};
 	const onHandleAddUserClick = (event: any) => {
+		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 		setAddContributorOpen(true);
 	};
@@ -647,8 +649,21 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									setOpen={setAddContributorOpen}
 									setAnchorEl={setAddContributorAnchorEl}
 									handlePopperClose={() => {}}
+									useCustomStyle={customStyle}
 								>
-									<SearchUsers module={'myGoal'} {...props} onSelectedUser={onSelectedUser} defaultFocus={false} />
+									<SearchUsers
+										module={'myGoal'}
+										{...props}
+										onSelectedUser={onSelectedUser}
+										defaultFocus={true}
+										onInputChange={(input: any, _searchUserRef: any) => {
+											if (input === '') {
+												setCustomStyle(false);
+											} else {
+												setCustomStyle(true);
+											}
+										}}
+									/>
 								</OKRPopover>
 								{hideDefaultButton ? (
 									<AddContributorDetail
