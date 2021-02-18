@@ -28,8 +28,6 @@ import {
 	NumbersIcon,
 } from '../../../../config/svg/MyGoalSvg';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
-import { OKRPopover } from '../../../Common/OKRPopover';
-import { SearchUsers } from '../../../Common/SearchUsers';
 import { AddContributorDetail } from './AddContributorDetail';
 import { KrContributorList } from './KrContributorList';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
@@ -647,16 +645,20 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									isButtonVisible={true}
 									isButtonDisable={isButtonDisable}
 								/>
-								<SearchUserPopover
-									{...props}
-									addContributorAnchorEl={addContributorAnchorEl}
-									addContributorOpen={addContributorOpen}
-									setAddContributorOpen={setAddContributorOpen}
-									setAddContributorAnchorEl={setAddContributorAnchorEl}
-									isCustomStyle={customStyle}
-									onSelectedUser={onSelectedUser}
-									handleSearchUserInputChange={handleSearchUserInputChange}
-								/>
+								{addContributorOpen ? (
+									<SearchUserPopover
+										{...props}
+										addContributorAnchorEl={addContributorAnchorEl}
+										addContributorOpen={addContributorOpen}
+										setAddContributorOpen={setAddContributorOpen}
+										setAddContributorAnchorEl={setAddContributorAnchorEl}
+										isCustomStyle={customStyle}
+										onSelectedUser={onSelectedUser}
+										handleSearchUserInputChange={handleSearchUserInputChange}
+									/>
+								) : (
+									<></>
+								)}
 								{hideDefaultButton ? (
 									<AddContributorDetail
 										{...props}
