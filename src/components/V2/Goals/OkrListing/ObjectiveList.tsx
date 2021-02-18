@@ -30,6 +30,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleListAction,
 		showGoalAndKrAttribute,
 		showEditLoader,
+		handleAddUserClick,
 	} = props;
 
 	return (
@@ -172,6 +173,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												avatarClassName=''
 												isButtonVisible={true}
 												max={3}
+												handleAddUserClick={handleAddUserClick}
 											/>
 											{/**
 										<Button className='add-btn2'>
