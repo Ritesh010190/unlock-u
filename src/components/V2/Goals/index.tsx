@@ -13,6 +13,7 @@ import {
 } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { Dashboard } from '../Dashboard';
+import _ from 'lodash';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard } = props;
@@ -22,7 +23,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
-	const [myGoalList, setMyGoalList] = useState([]);
+	const [myGoalList, setMyGoalList] = useState<any>([]);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [originalGoalList, setOriginalGoalList] = useState<any>([]); //== for filter
 	const [filterCondition, setFilterCondition] = useState<any>({
@@ -33,6 +34,8 @@ export const Goals: React.FC<any> = (props) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
 	const [clearDashboardFilter, setClearDashboardFilter] = useState<Boolean>(false);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -164,6 +167,23 @@ export const Goals: React.FC<any> = (props) => {
 			// element.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
 			//element.scrollIntoView({ behavior: 'smooth', block: 'end' });
 		}
+	};
+
+	//======= Sorting in listing
+	const sortGoalList = (e: any, column: any) => {
+		let sortClass: any = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+
+		let list = myGoalList.map((subArray: any) => ({
+			...subArray,
+			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
+		}));
+		list = _.orderBy(list, column, sortClass);
+		setMyGoalList(list);
+		setSortOrder(sortClass);
+		setSortingColumn(column);
 	};
 
 	//========= Filter condistion
@@ -302,6 +322,9 @@ export const Goals: React.FC<any> = (props) => {
 					clearAllFilter={clearAllFilter}
 					uncheckFilterCondition={uncheckFilterCondition}
 					filterList={filterList}
+					sortGoalList={sortGoalList}
+					sortingColumn={sortingColumn}
+					sortOrder={sortOrder}
 				/>
 			</Box>
 		</Box>
