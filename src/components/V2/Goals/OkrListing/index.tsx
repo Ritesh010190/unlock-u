@@ -324,7 +324,11 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 				<Fragment>
-					<OkrListingHead />
+					<OkrListingHead
+						sortGoalList={props.sortGoalList}
+						sortingColumn={props.sortingColumn}
+						sortOrder={props.sortOrder}
+					/>
 
 					<DragDropContext onDragEnd={onDragEnd}>
 						<Droppable droppableId='list'>
