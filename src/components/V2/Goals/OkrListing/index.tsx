@@ -28,6 +28,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		myGoalList,
 		setMyGoalList,
 		currentUser,
+		filterCondition,
 	} = props;
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
@@ -270,7 +271,14 @@ export const OkrListing: React.FC<any> = (props) => {
 						</Typography>
 
 						<Box className='goal-okr-filter'>
-							<GoalOkrFilter {...props} />
+							<GoalOkrFilter
+								{...props}
+								t={t}
+								filterCondition={filterCondition}
+								clearAllFilter={props.clearAllFilter}
+								uncheckFilterCondition={props.uncheckFilterCondition}
+								filterList={props.filterList}
+							/>
 						</Box>
 					</Fragment>
 				)}
@@ -316,7 +324,11 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 				<Fragment>
-					<OkrListingHead />
+					<OkrListingHead
+						sortGoalList={props.sortGoalList}
+						sortingColumn={props.sortingColumn}
+						sortOrder={props.sortOrder}
+					/>
 
 					<DragDropContext onDragEnd={onDragEnd}>
 						<Droppable droppableId='list'>
