@@ -863,3 +863,26 @@
 		}
 	}
 }
+/*Filter Popper CSS*/
+.okr-filter {
+	width: 260px;
+	margin-top: 0.5em;
+	z-index: 9;
+	.MuiPaper-elevation1 {
+		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+		@include border-radius(6px);
+	}
+	.MuiTypography-body2 {
+		padding: 1.5em 1.5em 0.5em;
+	}
+	ul {
+		padding: 0;
+		li {
+			padding: 0 1.5em;
+			border-bottom: 1px solid $color2Light3;
+			&:hover {
+				background: $color1Light1;
+			}
+		}
+	}
+}
