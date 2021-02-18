@@ -14,6 +14,10 @@ import { Enums } from '../../../../config/enums';
 import { KrAcceptAttributes } from './KrAcceptAttributes';
 import { KrAddObjective } from './KrAddObjective';
 import './style.scss';
+import { SearchUserPopover } from '../SearchUserPopover';
+import { OKRDrawer } from '../../../Common/OKRDrawer';
+import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
+import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -30,12 +34,40 @@ export const OkrListing: React.FC<any> = (props) => {
 		currentUser,
 		filterCondition,
 	} = props;
+	const contributorObject = {
+		employeeId: 0,
+		designation: '',
+		firstName: '',
+		lastName: '',
+		fullName: '',
+		imagePath: '',
+		krStatusId: 1,
+		krStatusName: 'Pending',
+		assignmentTypeId: 0,
+		keyResult: '',
+		score: 0,
+		startDate: '',
+		dueDate: '',
+		currentValue: 0,
+		targetValue: 0,
+		message: '',
+		metricName: '',
+		currencyName: '',
+		objectiveName: '',
+	};
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
-	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
+	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
 	const [dataBeforeEdit, setDataBeforeEdit] = useState<any>();
 	const [goalDetail, setGoalDetail] = useState<any>({ actionType: '', goalDetail: {} });
 	const [showEditLoader, setShowEditLoader] = useState<any>({ status: '', id: 0 });
+	const [addContributorAnchorEl, setAddContributorAnchorEl] = useState<HTMLElement | null>(null);
+	const [customStyle, setCustomStyle] = useState<Boolean>(false);
+	const [addContributorOpen, setAddContributorOpen] = useState<boolean>(false);
+	const [openAddContributorDrawer, setOpenAddContributorDrawer] = useState<boolean>(false);
+	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
+	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
+	const [loader, setLoader] = useState<boolean>(false);
 
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
@@ -96,16 +128,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenCalender(false);
 	};
 
-	const handleAddContributor = (e: any) => {
-		e.preventDefault();
-		e.stopPropagation();
-	};
-
 	const handleDrawerOpen = (event: any) => {
 		setOpenDrawer(true);
 	};
 	const handleDrawerClose = (event: any) => {
-		setOpenDrawer(false);
+		setOpenDrawer({ open: false });
 	};
 	const handleDrawerObjOpen = (event: any) => {
 		setOpenObjDrawer(true);
@@ -260,12 +287,134 @@ export const OkrListing: React.FC<any> = (props) => {
 			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
 		}
 	};
-	const handleAddUserClick = (event: any) => {
-		console.log(event);
+	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
+		console.log(event, krDetails, okrDetails);
+		setObjectiveKRDetails({ krDetails, okrDetails });
+		setCustomStyle(false);
+		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
+		setAddContributorOpen(true);
+	};
+	const onSelectedUser = (selected: any) => {
+		if (Boolean(selected) && selected.length) {
+			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
+			const { krStatusId, assignmentTypeId, startDate, dueDate, keyDescription, score, currentValue, targetValue } =
+				objectiveKRDetails && objectiveKRDetails.krDetails;
+			const { contributors } =
+				objectiveKRDetails && objectiveKRDetails.krDetails ? objectiveKRDetails.krDetails : { contributors: [] };
+			const selectedUser = selected[0];
+			const isExist =
+				contributors && contributors.length
+					? contributors.find((item: any) => item.employeeId === selectedUser.employeeId)
+					: false;
+			if (isExist) {
+				setSelectedContributorDetails(contributorObject);
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+			} else {
+				setSelectedContributorDetails({
+					...selectedContributorDetails,
+					...selectedUser,
+					krStatusId: krStatusId || 1,
+					krStatusName: 'Pending',
+					assignmentTypeId: assignmentTypeId || 0,
+					keyResult: keyDescription || '',
+					score: score || 0,
+					startDate: startDate || '',
+					dueDate: dueDate || '',
+					currentValue: currentValue || 0,
+					targetValue: targetValue || 0,
+					message: '',
+					metricName: '',
+					currencyName: '',
+					objectiveName: objectiveName || '',
+				});
+				setAddContributorAnchorEl(null);
+				setAddContributorOpen(false);
+				setOpenAddContributorDrawer(true);
+			}
+		} else {
+			setSelectedContributorDetails(contributorObject);
+		}
+	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
+	const handleAddContributor = (event: any, type: String) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			setOpenAddContributorDrawer(false);
+		}
+	};
+	const getCurrencyIcon = (currencyName: String) => {
+		switch (currencyName) {
+			case 'Dollar':
+				return <DollarIcon />;
+			case 'Euro':
+				return <EuroIcon />;
+			case 'Rupee':
+				return <RupeeIcon />;
+			case 'Yen':
+				return <YenIcon />;
+			case 'Pound':
+				return <PoundIcon />;
+			default:
+				break;
+		}
+	};
+	const onSaveContributorDetailClick = (event: any, contributorDetail: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		console.log(contributorDetail, objectiveKRDetails);
+		setLoader(true);
 	};
 
 	return (
 		<Fragment>
+			{addContributorOpen ? (
+				<SearchUserPopover
+					{...props}
+					addContributorAnchorEl={addContributorAnchorEl}
+					addContributorOpen={addContributorOpen}
+					setAddContributorOpen={setAddContributorOpen}
+					setAddContributorAnchorEl={setAddContributorAnchorEl}
+					isCustomStyle={customStyle}
+					onSelectedUser={onSelectedUser}
+					handleSearchUserInputChange={handleSearchUserInputChange}
+				/>
+			) : (
+				<></>
+			)}
+			{openAddContributorDrawer ? (
+				<OKRDrawer
+					open={openAddContributorDrawer}
+					transitionDuration={{ enter: 500, exit: 1000 }}
+					headerTitle={'Add a Contributor'}
+					moreButton={<></>}
+					handleDrawerClose={(event: any) => handleAddContributor(event, 'close')}
+					handleSaveClick={(event: any) => handleAddContributor(event, 'save')}
+					handleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+					hideDefaultButton={true}
+					loader={loader}
+				>
+					<AddContributorDetail
+						{...props}
+						onHandleCancelClick={(event: any) => handleAddContributor(event, 'close')}
+						onSaveContributorDetailClick={onSaveContributorDetailClick}
+						selectedContributorDetails={selectedContributorDetails}
+						getCurrencyIcon={getCurrencyIcon}
+						objectiveDetail={objectiveKRDetails.okrDetails}
+						keyAttribute={objectiveKRDetails.krDetails}
+						keyData={objectiveKRDetails.krDetails}
+					/>
+				</OKRDrawer>
+			) : (
+				<></>
+			)}
 			<Box className='my-obj-title'>
 				{myGoalList && myGoalList.length > 0 && (
 					<Fragment>
@@ -355,7 +504,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																	getItemStyle={getItemStyle}
 																	snapshot={snapshot}
 																	okr={okr}
-																	handleAddContributor={handleAddContributor}
 																	handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 																	handleDateChange={handleDateChange}
 																	handleKeyboardButtonClick={handleKeyboardButtonClick}
@@ -373,7 +521,6 @@ export const OkrListing: React.FC<any> = (props) => {
 																	getItemStyle={getItemStyle}
 																	snapshot={snapshot}
 																	okr={okr}
-																	handleAddContributor={handleAddContributor}
 																	handleKREndOfMonthDateSelection={handleKREndOfMonthDateSelection}
 																	handleDateChange={handleDateChange}
 																	handleKeyboardButtonClick={handleKeyboardButtonClick}
@@ -428,7 +575,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			{openDrawer && <KrAcceptAttributes open={openDrawer} handleDrawerClose={handleDrawerClose} />}
+			{openDrawer.open && (
+				<KrAcceptAttributes
+					goalList={myGoalList}
+					open={openDrawer.open}
+					okr={openDrawer.okr}
+					handleDrawerClose={handleDrawerClose}
+				/>
+			)}
 			{openObjDrawer && <KrAddObjective opend={openObjDrawer} handleDrawerObjClose={handleDrawerObjClose} />}
 		</Fragment>
 	);

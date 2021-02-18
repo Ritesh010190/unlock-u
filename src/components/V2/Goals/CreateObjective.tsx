@@ -292,6 +292,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 						setGaolAttrDateError(defaultGaolDateError);
 						setOpenDrawer(false);
 						setGoalsAttribute({});
+						setGoalDetail({});
 					}
 				} else {
 					setObjectiveDetail({
@@ -559,6 +560,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					deleteAddedKR={deleteAddedKR}
 					goalDetail={goalDetail}
 					setSnackbarProps={setSnackbarProps}
+					setGoalDetail={setGoalDetail}
 					{...props}
 				/>
 			)}

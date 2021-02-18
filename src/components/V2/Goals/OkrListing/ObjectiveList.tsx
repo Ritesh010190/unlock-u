@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
-import { DownArrowIcon, RightArrowIcon } from '../../../../config/svg/ArrowSvg';
+import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
@@ -92,10 +92,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								avatarClassName=''
 								isButtonVisible={false}
 								max={3}
+								loginUserAvatar={okr}
 							/>
-							{/**<Button className='add-btn2' onClick={handleAddContributor}>
-								<AddIconSvg />
-							</Button>**/}
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
@@ -173,7 +171,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												avatarClassName=''
 												isButtonVisible={true}
 												max={3}
-												handleAddUserClick={handleAddUserClick}
+												handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
+												loginUserAvatar={okr}
 											/>
 											{/**
 										<Button className='add-btn2'>

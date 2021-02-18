@@ -22,6 +22,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
 		setOpenDrawer,
+		handleListAction,
+		showGoalAndKrAttribute,
+		showEditLoader,
 	} = props;
 
 	return (
@@ -58,12 +61,24 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 
 										<Box className='orphen-action-btn'>
-											<OKRButton className='button-accept' text={'Accept'} handleClick={() => setOpenDrawer(true)} />
+											<OKRButton
+												className='button-accept'
+												text={'Accept'}
+												handleClick={() => setOpenDrawer({ open: true, okr })}
+											/>
 											<OKRButton className='button-decline' text={'Decline'} />
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && <OkrFieldActions />}
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && (
+									<OkrFieldActions
+										handleListAction={handleListAction}
+										showGoalAndKrAttribute={showGoalAndKrAttribute}
+										showEditLoader={showEditLoader}
+										okr={okr}
+										type={'okr'}
+									/>
+								)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
@@ -73,6 +88,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								avatarClassName=''
 								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
 								max={3}
+								loginUserAvatar={okr}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>
