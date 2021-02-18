@@ -35,6 +35,7 @@ interface CreateKeyResultProps {
 	objectiveDetail?: any;
 	goalDetail?: any;
 	updateKrAttributes: (item: any) => any;
+	setGoalDetail?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -50,6 +51,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		objectiveStartDate,
 		objectiveDetail,
 		goalDetail,
+		setGoalDetail,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '' };
 
@@ -136,6 +138,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					if (response && response.data && response.data.status === 200) {
 						setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
 						setKrLoader(false);
+						setGoalDetail({});
 					}
 				} else {
 					updateFormDetail(keyData, '', '', true, keyAttribute);

@@ -328,7 +328,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (keyAttribute.metricId) {
 			metricId = keyAttribute.metricId;
 		}
-		console.log(keyData, keyAttribute, metricId);
+
 		if (metricId === item.metricId) {
 			return 'active';
 		}

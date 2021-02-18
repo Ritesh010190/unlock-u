@@ -90,6 +90,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								avatarClassName=''
 								isButtonVisible={false}
 								max={3}
+								loginUserAvatar={okr}
 							/>
 							{/**<Button className='add-btn2' onClick={handleAddContributor}>
 								<AddIconSvg />
@@ -170,6 +171,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												avatarClassName=''
 												isButtonVisible={true}
 												max={3}
+												loginUserAvatar={okr}
 											/>
 											{/**
 										<Button className='add-btn2'>

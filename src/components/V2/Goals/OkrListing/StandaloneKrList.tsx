@@ -73,6 +73,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								avatarClassName=''
 								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
 								max={3}
+								loginUserAvatar={okr}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>
