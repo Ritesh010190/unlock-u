@@ -368,6 +368,13 @@
 							}
 						}
 					}
+					> .kr-metrics-fileds {
+						padding-bottom: 0;
+						.MuiBox-root {
+							padding-bottom: 1.875em;
+							@include animation(slide-up 0.2s);
+						}
+					}
 				}
 				.obj-assign-to {
 					.MuiButton-root {
