@@ -22,6 +22,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
 		setOpenDrawer,
+		handleListAction,
+		showGoalAndKrAttribute,
+		showEditLoader,
 	} = props;
 
 	return (
@@ -63,7 +66,15 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && <OkrFieldActions />}
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && (
+									<OkrFieldActions
+										handleListAction={handleListAction}
+										showGoalAndKrAttribute={showGoalAndKrAttribute}
+										showEditLoader={showEditLoader}
+										okr={okr}
+										type={'okr'}
+									/>
+								)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
