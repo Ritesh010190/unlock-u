@@ -41,7 +41,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col1 okr-drag-wrap'>
 							<Box className='okr-objective'>
 								{/* <DragIndicator /> */}
-								<Box>
+								<Box className='okr-after-edit'>
 									<Tooltip title={okr.keyDescription} arrow>
 										<Typography variant='h4'>{okr.keyDescription}</Typography>
 									</Tooltip>
