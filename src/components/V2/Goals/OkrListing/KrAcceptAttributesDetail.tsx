@@ -154,6 +154,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 																		text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
 																	/>{' '}
 																	{getMonthDate(item.dueDate)}
+																	{item.dueCycle}
 																</Fragment>
 															}
 														</React.Fragment>
@@ -166,6 +167,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 														isButtonVisible={false}
 														isButtonDisable={true}
 														avatarGroupClassName='contributor-user-avatar'
+														loginUserAvatar={item}
 													/>
 												</ListItemAvatar>
 											</ListItem>
