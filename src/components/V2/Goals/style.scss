@@ -863,7 +863,65 @@
 		}
 	}
 }
-/*Filter Popper CSS*/
+/*Filter CSS*/
+.goal-okr-filter {
+	.filter-chip {
+		ul {
+			@include flex;
+			flex-wrap: wrap;
+			padding: 0;
+			&:before {
+				display: none;
+			}
+			li {
+				padding: 0.4em 0.75em 0.4em 1em;
+				background: $backgroundColor1;
+				width: auto;
+				border-radius: 40px;
+				overflow: hidden;
+				margin: 0 0 0 0.5em;
+				@include flex;
+				&:before {
+					display: none;
+				}
+				.MuiAvatar-root {
+					margin: 2px 0.5em 2px 2px;
+					width: 30px;
+					height: 30px;
+				}
+				button {
+					margin-left: 0.25em;
+					padding: 0;
+					min-width: auto;
+					border-radius: 100%;
+					&:hover {
+						background: none;
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+				.cancel-btn {
+					svg {
+						max-width: 0.75em;
+					}
+				}
+				&.clear-all {
+					padding: 0 1em;
+					a {
+						font-size: $textSize3;
+						color: $color1;
+						text-decoration: none;
+						font-weight: 500;
+					}
+				}
+				.MuiTypography-body1 {
+					font-size: $textSize3;
+				}
+			}
+		}
+	}
+}
 .okr-filter {
 	width: 260px;
 	margin-top: 0.5em;
