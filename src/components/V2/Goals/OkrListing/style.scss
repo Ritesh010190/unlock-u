@@ -596,3 +596,33 @@
 		}
 	}
 }
+.kr-decline-form {
+	.decline-img-section {
+		text-align: center;
+		padding-bottom: 3.3em;
+		img {
+			max-width: 55%;
+		}
+	}
+	.kr-field-row {
+		.kr-text-field {
+			border-bottom: 1.4px solid $color2Light1;
+			padding: 0 0 0.75em;
+			&:hover {
+				border-bottom: 1.4px solid $color1;
+				.MuiFormLabel-root {
+					color: $color1 !important;
+				}
+			}
+			&.Mui-error {
+				border-bottom: 1.4px solid $backgroundColor6;
+				.MuiFormLabel-root {
+					color: $backgroundColor6 !important;
+				}
+				&:hover {
+					border-bottom: 1.4px solid $backgroundColor6;
+				}
+			}
+		}
+	}
+}
