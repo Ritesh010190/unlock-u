@@ -369,30 +369,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					)}
 				</Box>
 				{isWithParentObjective ? (
-					<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
-						<TextField
-							className='kr-text-field'
-							value={objectiveDetail?.objectiveName}
-							multiline
-							rows={2}
-							label={t('objective')}
-							InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
-							disabled={true}
-						/>
+					<Box className='kr-field-row kr-no-edit-field'>
+						<FormLabel component='legend'>{t('objective')}</FormLabel>
+						<Typography variant='body1'>{objectiveDetail?.objectiveName}</Typography>
 					</Box>
 				) : (
 					<></>
 				)}
-				<Box className='kr-field-row'>
-					<TextField
-						className='kr-text-field'
-						value={krContributorDetail.keyResult}
-						multiline
-						rows={2}
-						label={t('keyResultTab')}
-						InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
-						disabled={true}
-					/>
+				<Box className='kr-field-row kr-no-edit-field'>
+					<FormLabel component='legend'>{t('keyResultTab')}</FormLabel>
+					<Typography variant='body1'>{krContributorDetail.keyResult}</Typography>
 				</Box>
 				<Box className='kr-field-row date-settings'>
 					<DatePicker

@@ -516,6 +516,13 @@
 	}
 	.kr-field-row {
 		padding-bottom: 1.875em;
+		&.kr-no-edit-field {
+			.MuiTypography-body1 {
+				border-bottom: 1.4px solid $color2Light1;
+				padding: 0 0 0.75em;
+				color: $color3;
+			}
+		}
 		.kr-text-field {
 			width: 100%;
 		}
