@@ -1713,13 +1713,22 @@ body {
 			box-shadow: 6px 9px 26px $color1Light4;
 		}
 		svg {
-			transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0ms, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+			@include transition-rotate;
 			margin-right: 0.25em;
-			width: 0.625em;
-			height: 0.625em;
+			width: 10px;
+			height: 10px;
 			path {
 				fill: $backgroundColor1;
 				stroke: $backgroundColor1;
+			}
+		}
+		&.expand {
+			svg {
+				-webkit-transform: rotate(90deg);
+				-moz-transform: rotate(90deg);
+				-o-transform: rotate(90deg);
+				-ms-transform: rotate(90deg);
+				transform: rotate(90deg);
 			}
 		}
 	}

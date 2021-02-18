@@ -1,0 +1,38 @@
+import React from 'react';
+import { OKRPopover } from '../../Common/OKRPopover';
+import { SearchUsers } from '../../Common/SearchUsers';
+
+export const SearchUserPopover: React.FC<any> = (props) => {
+	const {
+		addContributorAnchorEl,
+		addContributorOpen,
+		setAddContributorOpen,
+		setAddContributorAnchorEl,
+		isCustomStyle,
+		onSelectedUser,
+		handleSearchUserInputChange,
+	} = props;
+
+	return (
+		<OKRPopover
+			popperClassName={'search-contributor-popup'}
+			popperInnerClass={'search-contributor-inner'}
+			addButtonClassName='add-btn3'
+			isButtonVisible={true}
+			anchorEl={addContributorAnchorEl}
+			open={addContributorOpen}
+			setOpen={setAddContributorOpen}
+			setAnchorEl={setAddContributorAnchorEl}
+			handlePopperClose={() => {}}
+			useCustomStyle={isCustomStyle}
+		>
+			<SearchUsers
+				module={'myGoal'}
+				{...props}
+				onSelectedUser={onSelectedUser}
+				defaultFocus={true}
+				onInputChange={handleSearchUserInputChange}
+			/>
+		</OKRPopover>
+	);
+};

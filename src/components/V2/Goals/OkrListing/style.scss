@@ -133,6 +133,7 @@
 				}
 				.edit-okr-field {
 					position: relative;
+					@include animation(fade-in 1.5s);
 					.MuiInput-underline:before,
 					.MuiInput-underline:after {
 						display: none;
@@ -234,7 +235,7 @@
 
 						.action-message {
 							opacity: 0;
-							@include transition;
+							@include transition-value(all ease-in-out 0.6s);
 						}
 					}
 				}
@@ -308,7 +309,7 @@
 				left: 0.3125em;
 				background: $backgroundColor9;
 				opacity: 0;
-				@include transition;
+				@include transition-value(all ease-in-out 0.6s);
 				@include border-radius(1em);
 				.MuiButton-root {
 					margin-right: 0.25em;
@@ -409,7 +410,7 @@
 			}
 			.okr-field-actions {
 				opacity: 0;
-				@include transition;
+				@include transition-value(all ease-in-out 0.6s);
 				margin-left: 1em;
 			}
 			.action-message-wrap {
@@ -459,8 +460,7 @@
 	background: $backgroundColor9;
 	border-radius: 6px;
 	@include transition;
-	animation-name: slide-down;
-	animation-duration: 1s;
+	@include animation(slide-down 1s);
 
 	&:hover {
 		background-color: $backgroundColor9;
@@ -592,6 +592,36 @@
 			}
 			&:hover {
 				background: none;
+			}
+		}
+	}
+}
+.kr-decline-form {
+	.decline-img-section {
+		text-align: center;
+		padding-bottom: 3.3em;
+		img {
+			max-width: 55%;
+		}
+	}
+	.kr-field-row {
+		.kr-text-field {
+			border-bottom: 1.4px solid $color2Light1;
+			padding: 0 0 0.75em;
+			&:hover {
+				border-bottom: 1.4px solid $color1;
+				.MuiFormLabel-root {
+					color: $color1 !important;
+				}
+			}
+			&.Mui-error {
+				border-bottom: 1.4px solid $backgroundColor6;
+				.MuiFormLabel-root {
+					color: $backgroundColor6 !important;
+				}
+				&:hover {
+					border-bottom: 1.4px solid $backgroundColor6;
+				}
 			}
 		}
 	}

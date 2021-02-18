@@ -260,6 +260,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
 		}
 	};
+	const handleAddUserClick = (event: any) => {
+		console.log(event);
+	};
 
 	return (
 		<Fragment>
@@ -382,6 +385,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	showGoalAndKrAttribute={showGoalAndKrAttribute}
 																	showEditLoader={showEditLoader}
 																	t={t}
+																	handleAddUserClick={handleAddUserClick}
 																/>
 															)}
 														</Fragment>

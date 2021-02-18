@@ -34,6 +34,7 @@ import { AddContributorDetail } from './AddContributorDetail';
 import { KrContributorList } from './KrContributorList';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
+import { SearchUserPopover } from '../SearchUserPopover';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -447,6 +448,13 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 			setIsListEnabled((prev) => !prev);
 		}
 	};
+	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
+		if (input === '') {
+			setCustomStyle(false);
+		} else {
+			setCustomStyle(true);
+		}
+	};
 
 	return (
 		<Fragment>
@@ -639,32 +647,16 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 									isButtonVisible={true}
 									isButtonDisable={isButtonDisable}
 								/>
-								<OKRPopover
-									popperClassName={'search-contributor-popup'}
-									popperInnerClass={'search-contributor-inner'}
-									addButtonClassName='add-btn3'
-									isButtonVisible={true}
-									anchorEl={addContributorAnchorEl}
-									open={addContributorOpen}
-									setOpen={setAddContributorOpen}
-									setAnchorEl={setAddContributorAnchorEl}
-									handlePopperClose={() => {}}
-									useCustomStyle={customStyle}
-								>
-									<SearchUsers
-										module={'myGoal'}
-										{...props}
-										onSelectedUser={onSelectedUser}
-										defaultFocus={true}
-										onInputChange={(input: any, _searchUserRef: any) => {
-											if (input === '') {
-												setCustomStyle(false);
-											} else {
-												setCustomStyle(true);
-											}
-										}}
-									/>
-								</OKRPopover>
+								<SearchUserPopover
+									{...props}
+									addContributorAnchorEl={addContributorAnchorEl}
+									addContributorOpen={addContributorOpen}
+									setAddContributorOpen={setAddContributorOpen}
+									setAddContributorAnchorEl={setAddContributorAnchorEl}
+									isCustomStyle={customStyle}
+									onSelectedUser={onSelectedUser}
+									handleSearchUserInputChange={handleSearchUserInputChange}
+								/>
 								{hideDefaultButton ? (
 									<AddContributorDetail
 										{...props}
