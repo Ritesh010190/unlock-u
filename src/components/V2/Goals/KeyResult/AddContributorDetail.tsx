@@ -70,13 +70,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		if (startDate) {
 			myObj = {
 				...myObj,
-				startDate: getDateDifference(keyAttribute.startDate, 'startDate'),
+				startDate: getDateDifference(startDate, 'startDate'),
 			};
 		}
 		if (dueDate) {
 			myObj = {
 				...myObj,
-				dueDate: getDateDifference(keyAttribute.dueDate, 'dueDate'),
+				dueDate: getDateDifference(dueDate, 'dueDate'),
 			};
 		}
 		if (metricId) {
@@ -147,7 +147,17 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			new Date(formatDate(date) || new Date()),
 			'days'
 		);
-		return !datesDifferenceInDays ? date : krContributorDetail[keyName];
+		const daysDiff = moment(new Date(formatDate(date) || new Date())).diff(
+			moment(new Date(krContributorDetail[keyName] || new Date())),
+			'days'
+		);
+		return keyName === 'dueDate'
+			? daysDiff < 0
+				? date
+				: krContributorDetail[keyName]
+			: !datesDifferenceInDays
+			? date
+			: krContributorDetail[keyName];
 	};
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;

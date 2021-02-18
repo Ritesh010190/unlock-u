@@ -9,6 +9,7 @@ import { getMonthDate } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
+import { OkrPopperMenu } from '../OkrPopperMenu';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -122,6 +123,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'okr'} />
+							<OkrPopperMenu />
 						</ListItem>
 					</List>
 				</Box>
@@ -206,6 +208,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
+											<OkrPopperMenu />
 										</ListItem>
 									</List>
 								</Box>

@@ -310,10 +310,14 @@ export const KrContributorList: React.FC<any> = (props) => {
 						<Box className='kr-field-row'>
 							<MetricDetail />
 						</Box>
-						<Box className='kr-field-row'>
-							<FormLabel component='legend'>{t('FeedbackMessageLabel')}</FormLabel>
-							<Typography>{expandContributor?.message || ''}</Typography>
-						</Box>
+						{expandContributor?.message ? (
+							<Box className='kr-field-row'>
+								<FormLabel component='legend'>{t('FeedbackMessageLabel')}</FormLabel>
+								<Typography>{expandContributor?.message || ''}</Typography>
+							</Box>
+						) : (
+							<></>
+						)}
 					</Box>
 				</OKRPopover>
 			) : (
