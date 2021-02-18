@@ -328,7 +328,6 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		if (keyAttribute.metricId) {
 			metricId = keyAttribute.metricId;
 		}
-		console.log(keyData, keyAttribute, metricId);
 		if (metricId === item.metricId) {
 			return 'active';
 		}
@@ -377,7 +376,8 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 				setAddContributorAnchorEl(null);
 				setAddContributorOpen(false);
 				setHideDefaultButton(true);
-				setIsButtonDisable(true);
+				setIsButtonDisable(false);
+				setIsListEnabled(false);
 			}
 		} else {
 			setSelectedContributorDetails(contributorObject);
@@ -421,7 +421,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	}, []);
 
 	const onHandleShowAllContributors = (_event: any) => {
-		setIsButtonDisable((prev) => !prev);
+		setIsButtonDisable(false);
 		setHideDefaultButton(false);
 		setIsListEnabled((prev) => !prev);
 	};
