@@ -260,6 +260,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
 		}
 	};
+	const handleAddUserClick = (event: any) => {
+		console.log(event);
+	};
 
 	return (
 		<Fragment>
@@ -324,7 +327,11 @@ export const OkrListing: React.FC<any> = (props) => {
 			props.listOkrResult.myGoalOkrResponses &&
 			props.listOkrResult.myGoalOkrResponses.length > 0 ? (
 				<Fragment>
-					<OkrListingHead />
+					<OkrListingHead
+						sortGoalList={props.sortGoalList}
+						sortingColumn={props.sortingColumn}
+						sortOrder={props.sortOrder}
+					/>
 
 					<DragDropContext onDragEnd={onDragEnd}>
 						<Droppable droppableId='list'>
@@ -378,6 +385,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	showGoalAndKrAttribute={showGoalAndKrAttribute}
 																	showEditLoader={showEditLoader}
 																	t={t}
+																	handleAddUserClick={handleAddUserClick}
 																/>
 															)}
 														</Fragment>

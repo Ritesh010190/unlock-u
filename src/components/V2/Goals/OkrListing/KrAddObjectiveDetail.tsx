@@ -1,7 +1,6 @@
 import React from 'react';
 import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-
 import { AddIconSvg } from '../../../../config/svg/CommonSvg';
 
 export const KrAddObjectiveDetail: React.FC<any> = (props) => {

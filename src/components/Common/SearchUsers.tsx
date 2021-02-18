@@ -22,6 +22,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 		onSelectedUser,
 		multiple,
 		text,
+		onInputChange,
 	} = props;
 	const { t } = useTranslation();
 	const userDetail = JSON.parse(getLocalStorageItem('userDetail') || '{}');
@@ -143,6 +144,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 	};
 
 	const _handleInputChange = (input: any) => {
+		onInputChange(input, ref);
 		if (input === '') {
 			ref.current.clear();
 			setInitial({
@@ -164,7 +166,7 @@ export const SearchUsers: React.FC<any> = (props) => {
 
 		if (module === 'myGoal') {
 			if (!selected.find((item: any) => item.employeeId === userDetail.employeeId)) {
-				onSelectedUser(selected);
+				onSelectedUser(selected, ref);
 			}
 			setInitial({ ...initial, selected });
 			if (module === 'myGoal') {
