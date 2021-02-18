@@ -1,17 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import clone from 'clone';
-import {
-	Box,
-	FormLabel,
-	List,
-	ListItem,
-	ListItemAvatar,
-	TextField,
-	ListItemText,
-	Select,
-	Divider,
-	MenuItem,
-} from '@material-ui/core';
+import { Box, FormLabel, ListItemAvatar, TextField, Select, Divider, MenuItem, Typography } from '@material-ui/core';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { PercentageIcon } from '../../../../config/svg/MyGoalSvg';
@@ -135,47 +124,48 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-					<Box>
-						<Select labelId='label' id='select' value={0}>
+
+					<Box className='kr-field-row add-objective-dropdown'>
+						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
+						<Select labelId='label' id='select' value={0} className='add-objective-select'>
 							<MenuItem value={0}>{'Choose an objective to add with this key result'}</MenuItem>
 							{filterGoal &&
 								filterGoal.map((item: any) => {
 									return (
-										<MenuItem value={item.goalObjectiveId}>
-											<ListItem alignItems='flex-start'>
-												<ListItemText
-													primary={item.objectiveName}
-													secondary={
-														<React.Fragment>
-															{
-																<Fragment>
-																	<OKRButton
-																		className=''
-																		text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
-																	/>{' '}
-																	{getMonthDate(item.dueDate)}
-																	{item.dueCycle}
-																</Fragment>
-															}
-														</React.Fragment>
-													}
-												/>
-												<ListItemAvatar>
-													<UserAvatarGroup
-														contributorDetails={keyData.contributors}
-														avatarClassName='contributor-people-img'
-														isButtonVisible={false}
-														isButtonDisable={true}
-														avatarGroupClassName='contributor-user-avatar'
-														loginUserAvatar={item}
-													/>
-												</ListItemAvatar>
-											</ListItem>
-											<Divider variant='inset' component='li' />
+										<MenuItem className='kr-add-existing-objective' value={item.goalObjectiveId}>
+											<Box className='kr-add-objective' alignItems='flex-start'>
+												<Box className='kr-add-objective-left'>
+													<Typography variant='h4'>{item.objectiveName}</Typography>
+													<Box className='kr-short-info'>
+														<OKRButton
+															className='btn-grey-border'
+															text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
+														/>
+														<Typography variant='body2'>
+															{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
+														</Typography>
+													</Box>
+												</Box>
+												<Box className='kr-add-objective-right'>
+													<ListItemAvatar>
+														<UserAvatarGroup
+															contributorDetails={keyData.contributors}
+															avatarClassName='contributor-people-img'
+															isButtonVisible={false}
+															isButtonDisable={true}
+															avatarGroupClassName='contributor-user-avatar'
+															loginUserAvatar={item}
+														/>
+													</ListItemAvatar>
+												</Box>
+											</Box>
 										</MenuItem>
 									);
 								})}
 						</Select>
+						<Typography variant='body1' className='add-objective-short-des'>
+							If you are not sure leave it as is.
+						</Typography>
 					</Box>
 				</form>
 			</Box>

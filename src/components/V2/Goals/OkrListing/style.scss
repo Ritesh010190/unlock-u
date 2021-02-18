@@ -533,12 +533,33 @@
 			@include flex;
 		}
 	}
+	.add-objective-dropdown {
+		.add-objective-select {
+			width: 100%;
+			.MuiInput-input {
+				color: $color3Light2;
+				background: none !important;
+				line-height: 28px;
+			}
+			.MuiSelect-icon {
+				top: calc(50% - 19px);
+			}
+		}
+		.add-objective-short-des {
+			padding-top: 0.3125em;
+			font-size: $textSize3;
+			font-style: italic;
+			color: $color3Light2;
+			font-weight: $fontWeightMed;
+		}
+	}
 }
-.kr-add-objective-drawer {
+.kr-add-objective {
 	.MuiListItem-gutters {
 		padding: 1em 0.625em;
 		border-bottom: 1px solid $color10;
 		@include transition;
+		justify-content: space-between;
 		&:hover {
 			background: $backgroundColor2;
 		}
@@ -566,6 +587,7 @@
 		border-radius: 3px;
 		font-size: $textSize2;
 		line-height: 18px;
+		min-width: auto;
 	}
 	.create-new-object {
 		padding-top: 1.25em;
@@ -596,6 +618,26 @@
 		}
 	}
 }
+.MuiMenu-paper {
+	li.kr-add-existing-objective {
+		padding: 1em 1.25em;
+		border-bottom: 1px solid $color10;
+		@include transition;
+
+		&:hover {
+			background: $backgroundColor2;
+		}
+		.kr-add-objective {
+			@include flex;
+			justify-content: space-between;
+			width: 100%;
+		}
+		&:last-child {
+			border-bottom: 0px;
+		}
+	}
+}
+
 .kr-decline-form {
 	.decline-img-section {
 		text-align: center;
