@@ -5,6 +5,7 @@ import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import './style.scss';
 
 export const OkrListingHead: React.FC<any> = (props) => {
+	const { sortingColumn, sortOrder, sortGoalList } = props;
 	return (
 		<Fragment>
 			<Box className='okr-listing-top-wrap'>
@@ -25,19 +26,39 @@ export const OkrListingHead: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
-							<Typography variant='body2' className='sorting-txt sortTitle'>
+							<Typography
+								variant='body2'
+								className={
+									sortingColumn === 'noOfContributor'
+										? `sorting-txt sortTitle ${sortOrder}`
+										: 'sorting-txt sortTitle asc'
+								}
+								onClick={(e) => sortGoalList(e, 'noOfContributor')}
+							>
 								<span className='sortable-label'>Contributor(s)</span>
 								<SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='okr-col3'>
-							<Typography variant='body2' className='sorting-txt sortTitle'>
+							<Typography
+								variant='body2'
+								className={
+									sortingColumn === 'dueDate' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+								}
+								onClick={(e) => sortGoalList(e, 'dueDate')}
+							>
 								<span className='sortable-label'>Due date</span>
 								<SortIcon />
 							</Typography>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<Typography variant='body2' className='sorting-txt sortTitle'>
+							<Typography
+								variant='body2'
+								className={
+									sortingColumn === 'score' ? `sorting-txt sortTitle ${sortOrder}` : 'sorting-txt sortTitle asc'
+								}
+								onClick={(e) => sortGoalList(e, 'score')}
+							>
 								<span className='sortable-label'>Progress</span>
 								<SortIcon />
 							</Typography>
