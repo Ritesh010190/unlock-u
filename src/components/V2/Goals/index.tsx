@@ -36,6 +36,7 @@ export const Goals: React.FC<any> = (props) => {
 	const [clearDashboardFilter, setClearDashboardFilter] = useState<Boolean>(false);
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [maxObjectiveId, setMaxObjectiveId] = useState<Number>(0);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -69,6 +70,18 @@ export const Goals: React.FC<any> = (props) => {
 
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+
+				const maxObjectiveIdLocal: any = getLocalStorageItem('maxGoalObjectiveId') || 0;
+				if (maxObjectiveIdLocal) {
+					setMaxObjectiveId(maxObjectiveIdLocal);
+					setTimeout(() => {
+						if (maxObjectiveId === 0 || maxObjectiveId === maxObjectiveIdLocal) {
+							removeLocalStorageItem('maxGoalObjectiveId');
+						}
+
+						setMaxObjectiveId(0);
+					}, 5000);
+				}
 			}
 		} else if (props.listOkrSuccess === 'error') {
 			enqueueSnackbar(t('internalServerError'), {
@@ -325,6 +338,7 @@ export const Goals: React.FC<any> = (props) => {
 					sortGoalList={sortGoalList}
 					sortingColumn={sortingColumn}
 					sortOrder={sortOrder}
+					maxObjectiveId={maxObjectiveId}
 				/>
 			</Box>
 		</Box>

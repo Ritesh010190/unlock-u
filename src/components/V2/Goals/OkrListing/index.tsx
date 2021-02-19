@@ -120,6 +120,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleKREndOfMonthDateSelection = (details: DurationCycleDetailProps) => {
 		setOpenCalender(false);
 	};
+
 	const handleKeyboardButtonClick = (_event: React.ButtonHTMLAttributes<HTMLBaseElement>) => {
 		setOpenCalender(true);
 	};
@@ -131,15 +132,19 @@ export const OkrListing: React.FC<any> = (props) => {
 	const handleDrawerOpen = (event: any) => {
 		setOpenDrawer(true);
 	};
+
 	const handleDrawerClose = (event: any) => {
 		setOpenDrawer({ open: false });
 	};
+
 	const handleDrawerObjOpen = (event: any) => {
 		setOpenObjDrawer(true);
 	};
+
 	const handleDrawerObjClose = (event: any) => {
 		setOpenObjDrawer(false);
 	};
+
 	const reorder = (list: any, startIndex: number, endIndex: number) => {
 		const result = Array.from(list);
 		const [removed] = result.splice(startIndex, 1);
@@ -287,6 +292,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
 		}
 	};
+
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
 		console.log(event, krDetails, okrDetails);
 		setObjectiveKRDetails({ krDetails, okrDetails });
@@ -294,6 +300,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
 		setAddContributorOpen(true);
 	};
+
 	const onSelectedUser = (selected: any) => {
 		if (Boolean(selected) && selected.length) {
 			const { objectiveName } = objectiveKRDetails && objectiveKRDetails.okrDetails;
@@ -336,6 +343,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setSelectedContributorDetails(contributorObject);
 		}
 	};
+
 	const handleSearchUserInputChange = (input: any, _searchUserRef: any) => {
 		if (input === '') {
 			setCustomStyle(false);
@@ -343,6 +351,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setCustomStyle(true);
 		}
 	};
+
 	const handleAddContributor = (event: any, type: String) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -350,6 +359,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			setOpenAddContributorDrawer(false);
 		}
 	};
+
 	const getCurrencyIcon = (currencyName: String) => {
 		switch (currencyName) {
 			case 'Dollar':
@@ -366,6 +376,7 @@ export const OkrListing: React.FC<any> = (props) => {
 				break;
 		}
 	};
+
 	const onSaveContributorDetailClick = (event: any, contributorDetail: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -416,24 +427,26 @@ export const OkrListing: React.FC<any> = (props) => {
 				<></>
 			)}
 			<Box className='my-obj-title'>
-				{myGoalList && myGoalList.length > 0 && (
-					<Fragment>
-						<Typography variant='h3' className='home-title'>
-							{t('myGoals')}
-						</Typography>
+				{props.listOkrResult &&
+					props.listOkrResult.myGoalOkrResponses &&
+					props.listOkrResult.myGoalOkrResponses.length > 0 && (
+						<Fragment>
+							<Typography variant='h3' className='home-title'>
+								{t('myGoals')}
+							</Typography>
 
-						<Box className='goal-okr-filter'>
-							<GoalOkrFilter
-								{...props}
-								t={t}
-								filterCondition={filterCondition}
-								clearAllFilter={props.clearAllFilter}
-								uncheckFilterCondition={props.uncheckFilterCondition}
-								filterList={props.filterList}
-							/>
-						</Box>
-					</Fragment>
-				)}
+							<Box className='goal-okr-filter'>
+								<GoalOkrFilter
+									{...props}
+									t={t}
+									filterCondition={filterCondition}
+									clearAllFilter={props.clearAllFilter}
+									uncheckFilterCondition={props.uncheckFilterCondition}
+									filterList={props.filterList}
+								/>
+							</Box>
+						</Fragment>
+					)}
 			</Box>
 			{showAddGoal && props.listOkrSuccess !== 'pending' && (
 				<Fragment>
@@ -533,6 +546,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	showEditLoader={showEditLoader}
 																	t={t}
 																	handleAddUserClick={handleAddUserClick}
+																	maxObjectiveId={props.maxObjectiveId}
 																/>
 															)}
 														</Fragment>
@@ -541,7 +555,6 @@ export const OkrListing: React.FC<any> = (props) => {
 											))
 										) : (
 											<Fragment>
-												<OkrListingHead />
 												<NoListFound t={t} showSkeleton={false} />
 											</Fragment>
 										)}

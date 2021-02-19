@@ -31,6 +31,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showGoalAndKrAttribute,
 		showEditLoader,
 		handleAddUserClick,
+		maxObjectiveId,
 	} = props;
 
 	return (
@@ -38,11 +39,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			ref={provided.innerRef}
 			{...provided.draggableProps}
 			{...provided.dragHandleProps}
-			className='my-obj-listing-content'
+			className={
+				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+					? 'newly-highlighted my-obj-listing-content'
+					: 'my-obj-listing-content'
+			}
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
+			{console.log('maxObjectiveId====>', maxObjectiveId, ' okr.goalObjectiveId  =>', okr.goalObjectiveId)}
 			<Box className='my-obj-listing-inner'>
 				<Box className='okr-head'>
 					<List component='ul'>

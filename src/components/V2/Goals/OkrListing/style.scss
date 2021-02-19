@@ -325,6 +325,11 @@
 						@include transition;
 					}
 				}
+				.card-toggle {
+					.okr-field-actions {
+						opacity: 1;
+					}
+				}
 			}
 		}
 		&.drafted-okr-content {
