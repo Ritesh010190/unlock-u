@@ -546,6 +546,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	showEditLoader={showEditLoader}
 																	t={t}
 																	handleAddUserClick={handleAddUserClick}
+																	maxObjectiveId={props.maxObjectiveId}
 																/>
 															)}
 														</Fragment>
