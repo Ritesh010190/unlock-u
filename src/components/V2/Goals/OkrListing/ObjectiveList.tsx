@@ -32,6 +32,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		showEditLoader,
 		handleAddUserClick,
 		maxObjectiveId,
+		currentCycleEndDate,
 	} = props;
 
 	return (
@@ -48,7 +49,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			id={`myGoal${okr.goalObjectiveId}`}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
-			{console.log('maxObjectiveId====>', maxObjectiveId, ' okr.goalObjectiveId  =>', okr.goalObjectiveId)}
 			<Box className='my-obj-listing-inner'>
 				<Box className='okr-head'>
 					<List component='ul'>
@@ -105,12 +105,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							<Box className='date-settings'>
 								<Box className='calender-date'>
 									<DatePicker
+										currentCycleEndDate={currentCycleEndDate}
 										value={getMonthDate(okr.dueDate)}
-										handleDateChange={handleDateChange}
+										handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
 										name={''}
 										showLabel={false}
 										minDate={new Date()}
-										maxDate={new Date()}
+										maxDate={new Date(currentCycleEndDate)}
 										error={''}
 										helperText={''}
 										format='MMM d'
@@ -118,7 +119,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										handleKeyboardButtonClick={handleKeyboardButtonClick}
 										disableToolbar={false}
 										durationCycleDetail={durationCycleDetail}
-										handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+										handleEndOfMonthDateSelection={(detail: any) =>
+											handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'okr')
+										}
 										module='goal'
 									/>
 								</Box>
@@ -191,12 +194,13 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<Box className='date-settings'>
 												<Box className='calender-date'>
 													<DatePicker
+														currentCycleEndDate={currentCycleEndDate}
 														value={getMonthDate(kr.dueDate)}
-														handleDateChange={handleDateChange}
+														handleDateChange={(date: any) => handleDateChange(date, okr, 'kr')}
 														name={''}
 														showLabel={false}
 														minDate={new Date()}
-														maxDate={new Date()}
+														maxDate={new Date(currentCycleEndDate)}
 														error={''}
 														helperText={''}
 														format='MMM d'
@@ -204,7 +208,9 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														handleKeyboardButtonClick={handleKeyboardButtonClick}
 														disableToolbar={false}
 														durationCycleDetail={durationCycleDetail}
-														handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+														handleEndOfMonthDateSelection={(detail: any) =>
+															handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'kr')
+														}
 														module='goal'
 													/>
 												</Box>
