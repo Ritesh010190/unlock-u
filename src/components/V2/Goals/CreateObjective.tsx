@@ -407,7 +407,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 		 *  type = 2 === Save & Exit
 		 *  type = 3 === Save as Draft
 		 */
-		const response = saveAndEditObjectiveAndKr(objectiveDetail, type);
+		const response = saveAndEditObjectiveAndKr(objectiveDetail, type, true);
 		if (response === 'success') {
 			setObjectiveDetail({
 				...goalDetailObject,

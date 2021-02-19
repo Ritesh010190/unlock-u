@@ -479,7 +479,13 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(newList);
 	};
 
-	const saveChanges = (event: any, okr: any, saveType: number) => {};
+	const saveChanges = (event: any, okr: any, saveType: number) => {
+		const data = okr;
+		data.objectiveCycleId = currentCycleId;
+		if (saveType === 2 || saveType === 3) {
+			saveAndEditObjectiveAndKr(data, saveType, false);
+		}
+	};
 
 	const handleNewKeyResultChange = useCallback((e: any, okr: any) => {
 		const value = e.target.value;

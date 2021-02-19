@@ -321,7 +321,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
-	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number) => {
+	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
 		let maxGoalObjectiveId = 0;
 		if (listOkrResult.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
@@ -347,7 +347,7 @@ export const Goals: React.FC<any> = (props) => {
 		setDefaultData(data, okrMasterData, type);
 
 		try {
-			const response = await addUpdateObjective(data, true);
+			const response = await addUpdateObjective(data, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setFormSubmit(false);
 				if (type === Enums.ONE) {

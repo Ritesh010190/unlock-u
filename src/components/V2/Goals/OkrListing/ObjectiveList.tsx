@@ -287,12 +287,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<OKRButton
 									className='button-blue-text'
 									text={'Cancel'}
-									handleClick={(e: any) => saveChanges(e, okr, 2)}
+									handleClick={(e: any) => saveChanges(e, okr, 1)}
 								/>
 								<OKRButton
 									className='button-blue-filled'
 									text={t('saveAndExitBtn')}
-									handleClick={(e: any) => saveChanges(e, okr, 1)}
+									handleClick={(e: any) => saveChanges(e, okr, 2)}
 								/>
 							</Box>
 						)}
