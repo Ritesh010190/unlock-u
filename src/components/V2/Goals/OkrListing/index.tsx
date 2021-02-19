@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useCallback, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import clone from 'clone';
 import { OkrListingHead } from './OkrListHead';
@@ -68,7 +68,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
 	const [loader, setLoader] = useState<boolean>(false);
-
+	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
@@ -384,6 +384,25 @@ export const OkrListing: React.FC<any> = (props) => {
 		setLoader(true);
 	};
 
+	const addNewKeyResult = (event: any, okr: any) => {
+		const newList = [...myGoalList];
+		const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
+		newList[goalListIndex] = { ...newList[goalListIndex], isNewKey: !newList[goalListIndex].isNewKey };
+		console.log(newList);
+		setMyGoalList(newList);
+	};
+
+	const saveChanges = (event: any, okr: any, saveType: number) => {};
+
+	const handleNewKeyResultChange = useCallback((e: any, okr: any) => {
+		const value = e.target.value;
+		if (value.length >= Enums.DEFAULT_TYPE_CHAR) {
+			setShowSaveAndExitButton({ show: true, id: okr.goalObjectiveId });
+		} else {
+			setShowSaveAndExitButton({ show: false, id: okr.goalObjectiveId });
+		}
+	}, []);
+
 	return (
 		<Fragment>
 			{addContributorOpen ? (
@@ -548,6 +567,10 @@ export const OkrListing: React.FC<any> = (props) => {
 																	t={t}
 																	handleAddUserClick={handleAddUserClick}
 																	maxObjectiveId={props.maxObjectiveId}
+																	addNewKeyResult={addNewKeyResult}
+																	saveChanges={saveChanges}
+																	handleNewKeyResultChange={handleNewKeyResultChange}
+																	showSaveAndExitButton={showSaveAndExitButton}
 																	{...props}
 																/>
 															)}
