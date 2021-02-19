@@ -526,6 +526,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	setOpenDrawer={setOpenDrawer}
 																	showEditLoader={showEditLoader}
 																	t={t}
+																	{...props}
 																/>
 															) : (
 																<ObjectiveList
@@ -547,6 +548,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	t={t}
 																	handleAddUserClick={handleAddUserClick}
 																	maxObjectiveId={props.maxObjectiveId}
+																	{...props}
 																/>
 															)}
 														</Fragment>

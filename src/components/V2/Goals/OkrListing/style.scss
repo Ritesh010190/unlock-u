@@ -430,6 +430,11 @@
 				}
 			}
 		}
+		&.newly-highlighted {
+			.my-obj-listing-inner {
+				background-color: #fff5ef !important;
+			}
+		}
 	}
 }
 .date-settings {
