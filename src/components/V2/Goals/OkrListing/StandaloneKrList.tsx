@@ -32,6 +32,10 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		t,
 	} = props;
 
+	const handleAcceptDeclineClick = (open: Boolean, okr: any, type: String) => {
+		setOpenDrawer({ open, okr, type });
+	};
+
 	return (
 		<Box
 			ref={provided.innerRef}
@@ -130,7 +134,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'kr'} />
-							<OkrPopperMenu okr={okr} type={3} t={t} handleDeleteOkr={handleDeleteOkr} />
+							<OkrPopperMenu
+								okr={okr}
+								type={3}
+								t={t}
+								handleDeleteOkr={handleDeleteOkr}
+								handleAcceptDeclineClick={handleAcceptDeclineClick}
+							/>
 						</ListItem>
 					</List>
 				</Box>
