@@ -328,6 +328,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 																isButtonDisable={true}
 																avatarGroupClassName='contributor-user-avatar'
 																loginUserAvatar={item}
+																max={3}
 															/>
 														</ListItemAvatar>
 													</Box>
@@ -338,16 +339,15 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								})}
 							{/* </MenuList> */}
 
-							<MenuList>
-								<MenuItem disabled className='create-new-object'>
-									<OKRButton
-										className='create-obj-btn'
-										icon={<AddIconSvg />}
-										text={'Create New Objective to associate with.'}
-										title={'Align with Goal or Create new'}
-									/>
-								</MenuItem>
-							</MenuList>
+							<MenuItem disabled className='create-new-object select-create-new-object'>
+								<OKRButton
+									className='create-obj-btn'
+									icon={<AddIconSvg />}
+									text={'Create New Objective to associate with.'}
+									title={'Align with Goal or Create new'}
+								/>
+							</MenuItem>
+
 							{/* </MenuItem> */}
 						</Select>
 						<Typography variant='body1' className='add-objective-short-des'>
