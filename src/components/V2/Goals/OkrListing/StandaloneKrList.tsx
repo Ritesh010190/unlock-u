@@ -26,6 +26,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		showGoalAndKrAttribute,
 		showEditLoader,
 		currentCycleEndDate,
+		showAddToObjective,
 	} = props;
 
 	return (
@@ -78,6 +79,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										showEditLoader={showEditLoader}
 										okr={okr}
 										type={'okr'}
+										showAddToObjective={showAddToObjective}
 									/>
 								)}
 							</Box>
@@ -87,7 +89,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								contributorDetails={okr.contributors}
 								addButtonClassName='add-btn'
 								avatarClassName=''
-								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
+								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? false : false}
 								max={3}
 								loginUserAvatar={okr}
 							/>

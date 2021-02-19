@@ -18,6 +18,7 @@ import { SearchUserPopover } from '../SearchUserPopover';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
+import AlertDialog from '../../../Common/Dialog';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -68,6 +69,9 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [selectedContributorDetails, setSelectedContributorDetails] = useState<any>(contributorObject);
 	const [objectiveKRDetails, setObjectiveKRDetails] = useState<any>({ krDetails: null, okrDetails: null });
 	const [loader, setLoader] = useState<boolean>(false);
+	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
+	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
+	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
@@ -141,9 +145,54 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenObjDrawer(true);
 	};
 
-	const handleDrawerObjClose = (event: any) => {
-		setOpenObjDrawer(false);
+	/** Start method for Add to Objective */
+	const handleCloseModal = (event: any, type: Number) => {
+		event.preventDefault();
+		if (type === 1) {
+			if (modalProps.type === 'AddToObjective') {
+				setOpenObjDrawer(false);
+				setSelectedGoalDetail(null);
+				setLoader(false);
+			}
+		}
+		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
+	const handleDrawerObjClose = (event: any, type: String, keyData: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			setLoader(false);
+			if (selectedGoalDetail) {
+				setModalProps({
+					open: true,
+					type: 'AddToObjective',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+				});
+			} else {
+				setOpenObjDrawer(false);
+				setModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const selectedGoal = clone(selectedGoalDetail);
+			console.log(selectedGoal, keyData);
+			setLoader(true);
+			setSelectedGoalDetail(null);
+			// setOpenObjDrawer(false);
+			// setModalProps({ open: false, type: '', message: '', module: '' });
+		}
+	};
+	const onHandleSelectGoal = (event: any, item: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		setSelectedGoalDetail(item);
+	};
+	const onHandleCreateGoalWithKR = (event: any, keyData: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		console.log(selectedGoalDetail, keyData);
+	};
+	/** End method for Add to Objective */
 
 	const reorder = (list: any, startIndex: number, endIndex: number) => {
 		const result = Array.from(list);
@@ -291,6 +340,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		} else {
 			setGoalDetail({ actionType: 'editKR', okr, kr, showAttributeDrawer: true });
 		}
+	};
+
+	const showAddToObjective = (e: any, okr: any, kr: any, type: any) => {
+		setStandAloneKRDetail({ actionType: 'assignGoal', okr, kr });
+		handleDrawerObjOpen(e);
 	};
 
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
@@ -527,6 +581,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	showEditLoader={showEditLoader}
 																	t={t}
 																	{...props}
+																	showAddToObjective={showAddToObjective}
 																/>
 															) : (
 																<ObjectiveList
@@ -598,7 +653,28 @@ export const OkrListing: React.FC<any> = (props) => {
 					handleDrawerClose={handleDrawerClose}
 				/>
 			)}
-			{openObjDrawer && <KrAddObjective opend={openObjDrawer} handleDrawerObjClose={handleDrawerObjClose} />}
+			{openObjDrawer && (
+				<KrAddObjective
+					goalList={myGoalList}
+					open={openObjDrawer}
+					handleDrawerObjClose={handleDrawerObjClose}
+					standAloneKRDetail={standAloneKRDetail}
+					loader={loader}
+					selectedGoalDetail={selectedGoalDetail}
+					setSelectedGoalDetail={setSelectedGoalDetail}
+					onHandleSelectGoal={onHandleSelectGoal}
+					onHandleCreateGoalWithKR={onHandleCreateGoalWithKR}
+					{...props}
+				/>
+			)}
+			{modalProps.open && (
+				<AlertDialog
+					module={modalProps.module ? modalProps.module : 'user'}
+					message={modalProps.message}
+					handleCloseModal={handleCloseModal}
+					modalOpen={modalProps.open}
+				/>
+			)}
 		</Fragment>
 	);
 };
