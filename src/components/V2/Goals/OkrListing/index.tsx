@@ -62,6 +62,27 @@ export const OkrListing: React.FC<any> = (props) => {
 		currencyName: '',
 		objectiveName: '',
 	};
+	const defaultAcceptRequest = {
+		goalKeyId: 0,
+		goalObjectiveId: 0,
+		keyDescription: '',
+		objectiveName: '',
+		score: 0,
+		startDate: '2021-02-19T09:52:25.606Z',
+		dueDate: '2021-02-19T09:52:25.606Z',
+		krStatusId: 0,
+		importedType: 0,
+		importedId: 0,
+		progress: 0,
+		source: 0,
+		currentValue: 0,
+		targetValue: 0,
+		assignmentTypeId: 0,
+		krAssignerMessage: '',
+		krAssigneeMessage: '',
+		currencyId: 0,
+		currencyCode: '',
+	};
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
 	const [openObjDrawer, setOpenObjDrawer] = useState<Boolean>(false);
@@ -79,6 +100,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [declineMessage, setDeclineMessage] = useState<String>('');
+	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 
 	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
 	const showActionButton = (e: any, goal: any, key: any) => {
@@ -141,14 +163,35 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenCalender(false);
 	};
 
-	// const handleDrawerOpen = (event: any) => {
-	// 	setOpenDrawer(true);
-	// };
-
-	const handleDrawerClose = (event: any) => {
-		setOpenDrawer({ open: false });
+	const handleAcceptDrawerClose = (event: any, type: String, orphanKRData: any) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (type === 'close') {
+			if (isAcceptKRFormUpdated) {
+				setModalProps({
+					open: true,
+					type: 'AcceptKR',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+				});
+			} else {
+				setIsAcceptKRFormUpdated(false);
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const apiRequest = { ...defaultAcceptRequest, ...orphanKRData };
+			console.log(defaultAcceptRequest, orphanKRData);
+			console.log(apiRequest);
+			setLoader(true);
+			setIsAcceptKRFormUpdated(false);
+			// setOpenDrawer({ open: false });
+			// setModalProps({ open: false, type: '', message: '', module: '' });
+		}
 	};
 	const handleDeclineDrawerClose = (event: any, type: String) => {
+		event.preventDefault();
+		event.stopPropagation();
 		if (type === 'close') {
 			if (declineMessage) {
 				setModalProps({
@@ -186,6 +229,9 @@ export const OkrListing: React.FC<any> = (props) => {
 			} else if (modalProps.type === 'DeclineKR') {
 				setDeclineMessage('');
 				setOpenDrawer({ open: false });
+			} else if (modalProps.type === 'AcceptKR') {
+				setOpenDrawer({ open: false });
+				setIsAcceptKRFormUpdated(false);
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
@@ -713,10 +759,14 @@ export const OkrListing: React.FC<any> = (props) => {
 			)}
 			{openDrawer.open && openDrawer.type === 'accept' && (
 				<KrAcceptAttributes
+					{...props}
+					loader={loader}
 					goalList={myGoalList}
 					open={openDrawer.open}
 					okr={openDrawer.okr}
-					handleDrawerClose={handleDrawerClose}
+					handleDrawerClose={handleAcceptDrawerClose}
+					isAcceptKRFormUpdated={isAcceptKRFormUpdated}
+					setIsAcceptKRFormUpdated={setIsAcceptKRFormUpdated}
 				/>
 			)}
 			{openDrawer.open && openDrawer.type === 'decline' && (
