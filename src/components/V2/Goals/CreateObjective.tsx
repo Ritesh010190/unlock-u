@@ -11,8 +11,6 @@ import {
 } from '../../../config/utils';
 import AlertDialog from '../../Common/Dialog';
 import { CreateObjectiveDetail } from './CreateObjectiveDetail';
-import { setLocalStorageItem } from '../../../services/StorageService';
-import { useSnackbar } from 'notistack';
 import moment from 'moment';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
 import { CommonMessages } from './CommonMessages';
@@ -29,13 +27,15 @@ export const CreateObjective: React.FC<any> = (props) => {
 		durationCycleDetail,
 		currentCycleEndDate,
 		currentCycleId,
-		addUpdateObjective,
-		okrMasterData,
 		t,
 		fetchOkr,
-		listOkrResult,
 		goalDetail,
 		setGoalDetail,
+		setIsGoalCreated,
+		saveAndEditObjectiveAndKr,
+		setFormSubmit,
+		formSubmit,
+		isGoalCreated,
 	} = props;
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
@@ -80,7 +80,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const defaultGaolDateError = { error: '', helperText: '' };
 
 	/** ========= state hooks start ============*/
-	const { enqueueSnackbar } = useSnackbar();
+
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<Boolean>(false);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '', details: { id: '' } });
@@ -88,8 +88,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		...goalDetailObject,
 		myGoalsDetails: [{ ...keyDetailObject }],
 	});
-	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
-	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 	const [goalAttrDateError, setGaolAttrDateError] = useState<any>(defaultGaolDateError);
 
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
@@ -400,37 +398,6 @@ export const CreateObjective: React.FC<any> = (props) => {
 		}
 	};
 
-	const setDefaultData = (data: any, masterData: any, type: Number) => {
-		const { goalTypes, goalStatus } = okrMasterData;
-		setGoalsAttribute({});
-		if (data.goalTypeId === Enums.ZERO) {
-			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
-			data.goalTypeId = goalTypeId;
-		}
-		if (data.goalStatusId === Enums.ZERO) {
-			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
-			data.goalStatusId = goalStatusId;
-		}
-		if (type === Enums.THREE) {
-			const { goalStatusId } = goalStatus.find((item: any) => item.name === 'Draft');
-			data.goalStatusId = goalStatusId;
-		}
-	};
-
-	const updatedContributorsDetail = (contributors: any, standAlone: any) => {
-		const updatedData =
-			contributors && contributors.length
-				? contributors.map((contributor: any) => {
-						if (contributor.assignmentTypeId === 0) {
-							contributor.assignmentTypeId =
-								standAlone && standAlone?.assignmentTypeId ? standAlone.assignmentTypeId : 0;
-						}
-						return contributor;
-				  })
-				: [];
-		return updatedData;
-	};
-
 	/**
 	 * it is to handle save objective
 	 * @param type <Number> will be 1 for save and exit and 2 for save and add another
@@ -440,69 +407,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 		 *  type = 2 === Save & Exit
 		 *  type = 3 === Save as Draft
 		 */
-		/** ---- Set Max Id -----*/
-		let maxGoalObjectiveId = 0;
-		if (listOkrResult.myGoalOkrResponses) {
-			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
-		}
-
-		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
-		/**---Max Id ------------ */
-		setFormSubmit(true);
-		const { metricMasters, assignmentTypes } = okrMasterData || [];
-		const noUnit = metricMasters?.find((item: any) => item.isDefault);
-		const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
-		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
-			if (item.metricId === 0) {
-				item.metricId = noUnit?.metricId;
-			}
-			item.contributors = updatedContributorsDetail(item.contributors, standAlone);
-			return item;
-		});
-		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
-
-		const data = { ...objectiveDetail, myGoalsDetails: filterData };
-		/** set default data to save goals */
-		setDefaultData(data, okrMasterData, type);
-
-		try {
-			const response = await addUpdateObjective(data, true);
-			if (response && response.data.status === Enums.STATUS_SUCCESS) {
-				setFormSubmit(false);
-				if (type === Enums.ONE) {
-					fetchOkr(true);
-					showAddGoalForm(true);
-				} else if (type === Enums.TWO || type === Enums.THREE) {
-					fetchOkr(true);
-					showAddGoalForm(false);
-				}
-				enqueueSnackbar(response?.data?.messageList?.Result, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
-				setIsGoalCreated(true);
-				setObjectiveDetail({
-					...goalDetailObject,
-					myGoalsDetails: [{ ...keyDetailObject }],
-				});
-			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
-				const errorMessages = Object.values(response?.data?.messageList);
-				if (errorMessages && errorMessages.length > 0) {
-					errorMessages.forEach((item: any) =>
-						enqueueSnackbar(item, {
-							variant: 'error',
-							autoHideDuration: 5000,
-						})
-					);
-				}
-			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
-				enqueueSnackbar(t('goalAddedFail'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
-			}
-		} catch (e) {
-			console.error(e);
+		const response = saveAndEditObjectiveAndKr(objectiveDetail, type);
+		if (response === 'success') {
+			setObjectiveDetail({
+				...goalDetailObject,
+				myGoalsDetails: [{ ...keyDetailObject }],
+			});
 		}
 	};
 
