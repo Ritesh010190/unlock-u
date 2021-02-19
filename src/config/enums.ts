@@ -35,4 +35,8 @@ export enum Enums {
 	KR_STATUS_PENDING = 1, //"Pending"
 	KR_STATUS_ACCEPTED = 2, //"Accepted"
 	KR_STATUS_DECLINED = 3, //"Declined"
+
+	GOAL_STATUS_DRAFT = 1, //"DRAFT"
+	GOAL_STATUS_PUBLIC = 2, //"PUBLIC"
+	GOAL_STATUS_ARCHIVE = 3, // "ARCHIVE"
 }
