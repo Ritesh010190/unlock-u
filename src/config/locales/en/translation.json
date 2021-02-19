@@ -588,5 +588,7 @@
 	"withParentObjective": "With Parent Objective",
 	"goalAttributeText": "Goal Attribute",
 	"KrAttributeText": "Key Result Attribute",
-	"deleteKeyResult": "Delete Key Result"
+	"deleteKeyResult": "Delete Key Result",
+	"accept": "Accept",
+	"decline": "Decline"
 }
