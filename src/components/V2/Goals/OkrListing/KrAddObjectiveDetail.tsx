@@ -37,9 +37,11 @@ export const KrAddObjectiveDetail: React.FC<any> = (props) => {
 										onClick={(event: any) => onHandleSelectGoal(event, item)}
 									>
 										<Box className='kr-add-objective-left'>
-											<Tooltip title={'Achieve 9/10 rating on candidate exper'} arrow>
-												<Typography variant='h4'>{item.objectiveName}</Typography>
-											</Tooltip>
+											<Box className='obj-head-title'>
+												<Tooltip title={item.objectiveName} arrow>
+													<Typography variant='h4'>{item.objectiveName}</Typography>
+												</Tooltip>
+											</Box>
 											<Box className='kr-short-info'>
 												<OKRButton
 													className='btn-grey-border'

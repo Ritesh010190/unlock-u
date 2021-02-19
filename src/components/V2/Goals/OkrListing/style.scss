@@ -570,23 +570,32 @@
 		border-bottom: 1px solid $color10;
 		@include transition;
 		justify-content: space-between;
-		&:hover {
+		cursor: pointer;
+		&:hover,
+		&.active {
 			background: $backgroundColor2;
 		}
 	}
 	.kr-add-objective-left {
 		width: 60%;
+		.obj-head-title {
+			display: inline-block;
+		}
 		.MuiTypography-h4 {
-			width: 100%;
-			text-overflow: ellipsis;
 			overflow: hidden;
-			white-space: nowrap;
+			text-overflow: ellipsis;
+			display: -webkit-box;
+			-webkit-line-clamp: 1;
+			-webkit-box-orient: vertical;
+			white-space: normal;
 		}
 		.kr-short-info {
 			@include flex;
 			align-items: center;
-			padding-top: 0.3125em;
 		}
+	}
+	.kr-add-objective-right {
+		padding-left: 1em;
 	}
 	.btn-grey-border {
 		border: 1px solid $color9;
@@ -603,12 +612,13 @@
 		padding-top: 1.25em;
 		.MuiButton-root.create-obj-btn {
 			font-size: $textSize3;
-			color: $color9;
+			color: $color9Light1;
 			font-style: italic;
 			padding: 0px;
 			max-width: 219px;
 			text-align: left;
-			font-weight: normal;
+			font-weight: 500;
+			white-space: normal;
 			line-height: 1.125em;
 			.MuiButton-label {
 				span {
@@ -645,10 +655,6 @@
 			border: 0px;
 			background: none !important;
 			.MuiButton-root.create-obj-btn {
-				font-weight: 500;
-				color: $color9Light1;
-				line-height: 1.2857em;
-				white-space: normal;
 				.MuiButton-label {
 					span {
 						margin-right: 0.5625em;

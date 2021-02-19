@@ -149,7 +149,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 											return (
 												<MenuItem className='' value={item.goalObjectiveId}>
 													<Box className='kr-add-objective-left'>
-														<Typography variant='h4'>{item.objectiveName}</Typography>
+														<Box className='obj-head-title'>
+															<Typography variant='h4'>{item.objectiveName}</Typography>
+														</Box>
 														<Box className='kr-short-info'>
 															<OKRButton
 																className='btn-grey-border'
