@@ -125,7 +125,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										module='goal'
 									/>
 								</Box>
-								<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>

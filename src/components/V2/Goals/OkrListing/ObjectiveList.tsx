@@ -146,7 +146,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										module='goal'
 									/>
 								</Box>
-								<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
@@ -229,7 +229,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														module='goal'
 													/>
 												</Box>
-												<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+												<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col4'>
