@@ -10,6 +10,10 @@ import {
 	Typography,
 	MenuList,
 	InputAdornment,
+	List,
+	ListItem,
+	ListItemText,
+	Menu,
 } from '@material-ui/core';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
@@ -19,7 +23,13 @@ import { formatDate, getCurrencyIcon, getMonthDate } from '../../../../config/ut
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { Enums } from '../../../../config/enums';
 import { AddIconSvg } from '../../../../config/svg/CommonSvg';
-
+import { AnyAaaaRecord } from 'dns';
+const options = [
+	'Show some love to Material-UI',
+	'Show all notification content',
+	'Hide sensitive notification content',
+	'Hide all notification content',
+];
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
 		okr,
@@ -86,6 +96,21 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 		}
 	};
 
+	const [anchorEl, setAnchorEl] = useState<any>(null);
+	const [selectedIndex, setSelectedIndex] = useState<any>(1);
+
+	const handleClickListItem = (event: any) => {
+		setAnchorEl(event.currentTarget);
+	};
+
+	const handleMenuItemClick = (event: any, index: any) => {
+		setSelectedIndex(index);
+		setAnchorEl(null);
+	};
+
+	const handleClose = () => {
+		setAnchorEl(null);
+	};
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
@@ -284,6 +309,37 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 
 					<Box className='kr-field-row add-objective-dropdown'>
 						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
+						<List component='nav' aria-label='Device settings'>
+							<ListItem
+								button
+								aria-haspopup='true'
+								aria-controls='lock-menu'
+								aria-label='when device is locked'
+								onClick={handleClickListItem}
+							>
+								<ListItemText primary='When device is locked' secondary={options[selectedIndex]} />
+							</ListItem>
+						</List>
+						<Menu id='lock-menu' anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+							<div>
+								{filterGoal &&
+									filterGoal.map((item: any, index: any) => {
+										//	{options.map((option, index) => (
+										return (
+											<MenuItem
+												key={item}
+												disabled={index === 0}
+												selected={index === selectedIndex}
+												onClick={(event) => handleMenuItemClick(event, index)}
+											>
+												{item.objectiveName}
+											</MenuItem>
+										);
+									})}
+								test
+							</div>
+						</Menu>
+
 						<Select
 							labelId='label'
 							id='select'
