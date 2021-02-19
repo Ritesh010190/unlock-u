@@ -40,7 +40,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		setFormSubmit,
 		formSubmit,
 		isGoalCreated,
+		keyDetailObject,
+		goalDetailObject,
 	} = props;
+
 	const contributorObject = {
 		employeeId: 0,
 		designation: '',
@@ -479,7 +482,13 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(newList);
 	};
 
-	const saveChanges = (event: any, okr: any, saveType: number) => {};
+	const saveChanges = (event: any, okr: any, saveType: number) => {
+		const data = okr;
+		data.objectiveCycleId = currentCycleId;
+		if (saveType === 2 || saveType === 3) {
+			saveAndEditObjectiveAndKr(data, saveType, false);
+		}
+	};
 
 	const handleNewKeyResultChange = useCallback((e: any, okr: any) => {
 		const value = e.target.value;
@@ -573,6 +582,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
 						/>
 					)}
 				</Fragment>
@@ -596,6 +607,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
 						/>
 					)}
 				</Fragment>

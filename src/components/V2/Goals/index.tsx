@@ -10,6 +10,8 @@ import {
 	getUserDetails,
 	getCurrentUserDetails,
 	getOkrProgressDetails,
+	createUUID,
+	formatDate,
 } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { Dashboard } from '../Dashboard';
@@ -50,6 +52,45 @@ export const Goals: React.FC<any> = (props) => {
 	const cycleId = getLocalStorageItem('cycleId') || 0;
 	const userDetail: any = getUserDetails();
 	const currentUser: any = getCurrentUserDetails();
+	const { employeeId }: any = getUserDetails();
+
+	const keyDetailObject = {
+		id: createUUID(),
+		goalKeyId: 0,
+		keyDescription: '',
+		score: 0,
+		startDate: formatDate(new Date()),
+		dueDate: formatDate(currentCycleEndDate),
+		importedType: 0,
+		importedId: 0,
+		progress: 0,
+		source: 0,
+		contributors: [],
+		metricId: 0,
+		currencyId: 0,
+		currentValue: 0,
+		targetValue: 0,
+		assignmentTypeId: 0,
+	};
+	const goalDetailObject = {
+		goalObjectiveId: 0,
+		employeeId,
+		year,
+		isPrivate: false,
+		objectiveName: '',
+		objectiveDescription: '',
+		objectiveCycleId: currentCycleId,
+		startDate: formatDate(new Date()),
+		endDate: formatDate(currentCycleEndDate),
+		progress: 0,
+		source: 0,
+		sequence: 0,
+		goalStatusId: 0,
+		goalTypeId: 0,
+		myGoalsDetails: [],
+		showCurrentTarget: false,
+		metricName: '',
+	};
 
 	/** effect hooks */
 	useEffect(() => {
@@ -321,7 +362,7 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
-	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number) => {
+	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number, isAdd: Boolean) => {
 		let maxGoalObjectiveId = 0;
 		if (listOkrResult.myGoalOkrResponses) {
 			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
@@ -347,7 +388,7 @@ export const Goals: React.FC<any> = (props) => {
 		setDefaultData(data, okrMasterData, type);
 
 		try {
-			const response = await addUpdateObjective(data, true);
+			const response = await addUpdateObjective(data, isAdd);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setFormSubmit(false);
 				if (type === Enums.ONE) {
@@ -434,6 +475,8 @@ export const Goals: React.FC<any> = (props) => {
 					setFormSubmit={setFormSubmit}
 					formSubmit={formSubmit}
 					isGoalCreated={isGoalCreated}
+					keyDetailObject={keyDetailObject}
+					goalDetailObject={goalDetailObject}
 				/>
 			</Box>
 		</Box>
