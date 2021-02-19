@@ -4,7 +4,7 @@ import { PageHeader } from '../PageHeader';
 import { OkrListing } from '../Goals/OkrListing';
 import './style.scss';
 import { useTranslation } from 'react-i18next';
-import { getLocalStorageItem, removeLocalStorageItem } from '../../../services/StorageService';
+import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from '../../../services/StorageService';
 import {
 	getEndDateForEveryMonthForQuarter,
 	getUserDetails,
@@ -14,9 +14,10 @@ import {
 import { useSnackbar } from 'notistack';
 import { Dashboard } from '../Dashboard';
 import _ from 'lodash';
+import { Enums } from '../../../config/enums';
 
 export const Goals: React.FC<any> = (props) => {
-	const { isDashboard } = props;
+	const { isDashboard, listOkrResult, okrMasterData, addUpdateObjective } = props;
 
 	const { enqueueSnackbar } = useSnackbar();
 	const { t } = useTranslation();
@@ -37,6 +38,8 @@ export const Goals: React.FC<any> = (props) => {
 	const [sortOrder, setSortOrder] = useState<string>('asc');
 	const [sortingColumn, setSortingColumn] = useState<string>('');
 	const [maxObjectiveId, setMaxObjectiveId] = useState<Number>(0);
+	const [formSubmit, setFormSubmit] = useState<Boolean>(false);
+	const [isGoalCreated, setIsGoalCreated] = useState<Boolean>(false);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -228,6 +231,7 @@ export const Goals: React.FC<any> = (props) => {
 			filterGoalList();
 		}
 	};
+
 	const uncheckFilterCondition = (type: any, obj: any) => {
 		if (type === 'score') {
 			const updatedFilterCond = filterCondition.score.map((item: any) => {
@@ -287,6 +291,100 @@ export const Goals: React.FC<any> = (props) => {
 		filterGoalList();
 	};
 
+	const updatedContributorsDetail = (contributors: any, standAlone: any) => {
+		const updatedData =
+			contributors && contributors.length
+				? contributors.map((contributor: any) => {
+						if (contributor.assignmentTypeId === 0) {
+							contributor.assignmentTypeId =
+								standAlone && standAlone?.assignmentTypeId ? standAlone.assignmentTypeId : 0;
+						}
+						return contributor;
+				  })
+				: [];
+		return updatedData;
+	};
+
+	const setDefaultData = (data: any, masterData: any, type: Number) => {
+		const { goalTypes, goalStatus } = okrMasterData;
+		if (data.goalTypeId === Enums.ZERO) {
+			const { goalTypeId } = goalTypes.find((item: any) => item.isDefault);
+			data.goalTypeId = goalTypeId;
+		}
+		if (data.goalStatusId === Enums.ZERO) {
+			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
+			data.goalStatusId = goalStatusId;
+		}
+		if (type === Enums.THREE) {
+			const { goalStatusId } = goalStatus.find((item: any) => item.name === 'Draft');
+			data.goalStatusId = goalStatusId;
+		}
+	};
+
+	const saveAndEditObjectiveAndKr = async (objectiveDetail: any, type: number) => {
+		let maxGoalObjectiveId = 0;
+		if (listOkrResult.myGoalOkrResponses) {
+			maxGoalObjectiveId = Math.max(...listOkrResult.myGoalOkrResponses.map((o: any) => o.goalObjectiveId), 0);
+		}
+
+		setLocalStorageItem('maxGoalObjectiveId', maxGoalObjectiveId);
+		/**---Max Id ------------ */
+		setFormSubmit(true);
+		const { metricMasters, assignmentTypes } = okrMasterData || [];
+		const noUnit = metricMasters?.find((item: any) => item.isDefault);
+		const standAlone = assignmentTypes && assignmentTypes.length && assignmentTypes.find((item: any) => item.isDefault);
+		const updatedGoalDetail = objectiveDetail.myGoalsDetails.map((item: any) => {
+			if (item.metricId === 0) {
+				item.metricId = noUnit?.metricId;
+			}
+			item.contributors = updatedContributorsDetail(item.contributors, standAlone);
+			return item;
+		});
+		const filterData = updatedGoalDetail.filter((elem: any) => elem.keyDescription !== '');
+
+		const data = { ...objectiveDetail, myGoalsDetails: filterData };
+		/** set default data to save goals */
+		setDefaultData(data, okrMasterData, type);
+
+		try {
+			const response = await addUpdateObjective(data, true);
+			if (response && response.data.status === Enums.STATUS_SUCCESS) {
+				setFormSubmit(false);
+				if (type === Enums.ONE) {
+					showAddGoalForm(true);
+					fetchOkr(true);
+				} else if (type === Enums.TWO || type === Enums.THREE) {
+					showAddGoalForm(false);
+					fetchOkr(true);
+				}
+				enqueueSnackbar(response?.data?.messageList?.Result, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				return 'success';
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+				return 'error';
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+				return 'error';
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
 	return (
 		<Box className='wrapper-container'>
 			<PageHeader
@@ -303,17 +401,9 @@ export const Goals: React.FC<any> = (props) => {
 				props.listOkrResult.myGoalOkrResponses.length > 0 && (
 					<Dashboard
 						{...props}
-						// setClearDashboardFilter={setClearDashboardFilter}
-						// clearDashboardFilter={clearDashboardFilter}
 						listOkrResult={dashboardDetails}
 						listOkrStatusResult={props.listOkrStatusResult}
-						// filterMyGoalsHandler={filterMyGoalsHandler}
 						updateCheckedOption={updateCheckedOption}
-						// onSliceClick={(item) => {
-						// 	setIsClicked(item.id);
-						// }}
-						// filterCleared={filterCleared}
-						// isParentClicked={isClicked}
 					/>
 				)}
 
@@ -339,6 +429,11 @@ export const Goals: React.FC<any> = (props) => {
 					sortingColumn={sortingColumn}
 					sortOrder={sortOrder}
 					maxObjectiveId={maxObjectiveId}
+					setIsGoalCreated={setIsGoalCreated}
+					saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+					setFormSubmit={setFormSubmit}
+					formSubmit={formSubmit}
+					isGoalCreated={isGoalCreated}
 				/>
 			</Box>
 		</Box>

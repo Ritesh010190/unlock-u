@@ -34,6 +34,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList,
 		currentUser,
 		filterCondition,
+		setIsGoalCreated,
+		saveAndEditObjectiveAndKr,
+		setFormSubmit,
+		formSubmit,
+		isGoalCreated,
 	} = props;
 	const contributorObject = {
 		employeeId: 0,
@@ -536,6 +541,11 @@ export const OkrListing: React.FC<any> = (props) => {
 							t={t}
 							fetchOkr={fetchOkr}
 							setGoalDetail={setGoalDetail}
+							setIsGoalCreated={setIsGoalCreated}
+							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+							setFormSubmit={setFormSubmit}
+							formSubmit={formSubmit}
+							isGoalCreated={isGoalCreated}
 						/>
 					)}
 				</Fragment>
@@ -554,6 +564,11 @@ export const OkrListing: React.FC<any> = (props) => {
 							fetchOkr={fetchOkr}
 							goalDetail={goalDetail}
 							setGoalDetail={setGoalDetail}
+							setIsGoalCreated={setIsGoalCreated}
+							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+							setFormSubmit={setFormSubmit}
+							formSubmit={formSubmit}
+							isGoalCreated={isGoalCreated}
 						/>
 					)}
 				</Fragment>
