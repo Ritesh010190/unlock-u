@@ -25,6 +25,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		handleListAction,
 		showGoalAndKrAttribute,
 		showEditLoader,
+		currentCycleEndDate,
 	} = props;
 
 	return (
@@ -95,12 +96,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 							<Box className='date-settings'>
 								<Box className='calender-date'>
 									<DatePicker
+										currentCycleEndDate={currentCycleEndDate}
 										value={getMonthDate(okr.dueDate)}
-										handleDateChange={handleDateChange}
+										handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
 										name={''}
 										showLabel={false}
 										minDate={new Date()}
-										maxDate={new Date()}
+										maxDate={new Date(currentCycleEndDate)}
 										error={''}
 										helperText={''}
 										format='MMM d'
@@ -108,7 +110,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										handleKeyboardButtonClick={handleKeyboardButtonClick}
 										disableToolbar={false}
 										durationCycleDetail={durationCycleDetail}
-										handleEndOfMonthDateSelection={handleKREndOfMonthDateSelection}
+										handleEndOfMonthDateSelection={(detail: any) =>
+											handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'okr')
+										}
 										module='goal'
 									/>
 								</Box>
