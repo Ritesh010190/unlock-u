@@ -436,6 +436,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 	 * @param type <Number> will be 1 for save and exit and 2 for save and add another
 	 */
 	const handleSaveObjective = async (event: any, type: Number) => {
+		/** type = 1 === save and Add Another
+		 *  type = 2 === Save & Exit
+		 *  type = 3 === Save as Draft
+		 */
 		/** ---- Set Max Id -----*/
 		let maxGoalObjectiveId = 0;
 		if (listOkrResult.myGoalOkrResponses) {
@@ -465,7 +469,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 			const response = await addUpdateObjective(data, true);
 			if (response && response.data.status === Enums.STATUS_SUCCESS) {
 				setFormSubmit(false);
-				if (type === Enums.TWO || type === Enums.THREE) {
+				if (type === Enums.ONE) {
+					fetchOkr(true);
+					showAddGoalForm(true);
+				} else if (type === Enums.TWO || type === Enums.THREE) {
 					fetchOkr(true);
 					showAddGoalForm(false);
 				}

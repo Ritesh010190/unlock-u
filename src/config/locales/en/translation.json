@@ -568,7 +568,7 @@
 	"MyGoalPage": "Page",
 	"MyGoalOf": "of",
 	"sessionExpired": "Your session has been expired. Kindly login again",
-	"AddAnotherGoal": "Add another Objective",
+	"AddAnotherGoal": "Save & Add another Objective",
 	"TypeObjectiveName": "Type Objective name..",
 	"TypeKeyResultName": "Type Key Result name..",
 	"startDateDueDateError": "Start date should not be greater than due date",
