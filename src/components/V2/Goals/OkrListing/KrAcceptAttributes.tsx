@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import clone from 'clone';
 import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
@@ -12,6 +12,10 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 		error: '',
 		helperText: '',
 	});
+	useEffect(() => {
+		setOrphanKRData(clone(okr));
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	return (
 		<Fragment>

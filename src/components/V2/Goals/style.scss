@@ -510,6 +510,8 @@
 	.contributors {
 		.contributor-list {
 			.MuiAvatarGroup-avatar {
+				margin-left: 0;
+				margin-right: 5px;
 				&.MuiAvatar-colorDefault {
 					&:nth-child(3) {
 						width: 30px;
@@ -975,11 +977,7 @@
 		}
 	}
 }
-.contributors {
-	.MuiAvatar-root {
-		margin-right: 0.3125em;
-	}
-}
+
 /*People View css*/
 .view-people-info {
 	@include flex;

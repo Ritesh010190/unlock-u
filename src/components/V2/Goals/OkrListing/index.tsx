@@ -1,6 +1,7 @@
 import React, { Fragment, useCallback, useState } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import clone from 'clone';
+import { useSnackbar } from 'notistack';
 import { OkrListingHead } from './OkrListHead';
 import { DurationCycleDetailProps } from '../dataTypes';
 import { GoalOkrFilter } from '../OkrFilter';
@@ -42,8 +43,9 @@ export const OkrListing: React.FC<any> = (props) => {
 		isGoalCreated,
 		keyDetailObject,
 		goalDetailObject,
+		acceptKr,
 	} = props;
-
+	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
 		employeeId: 0,
 		designation: '',
@@ -64,27 +66,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		metricName: '',
 		currencyName: '',
 		objectiveName: '',
-	};
-	const defaultAcceptRequest = {
-		goalKeyId: 0,
-		goalObjectiveId: 0,
-		keyDescription: '',
-		objectiveName: '',
-		score: 0,
-		startDate: '2021-02-19T09:52:25.606Z',
-		dueDate: '2021-02-19T09:52:25.606Z',
-		krStatusId: 0,
-		importedType: 0,
-		importedId: 0,
-		progress: 0,
-		source: 0,
-		currentValue: 0,
-		targetValue: 0,
-		assignmentTypeId: 0,
-		krAssignerMessage: '',
-		krAssigneeMessage: '',
-		currencyId: 0,
-		currencyCode: '',
 	};
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
@@ -166,7 +147,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenCalender(false);
 	};
 
-	const handleAcceptDrawerClose = (event: any, type: String, orphanKRData: any) => {
+	const handleAcceptDrawerClose = async (event: any, type: String, orphanKRData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 'close') {
@@ -183,13 +164,55 @@ export const OkrListing: React.FC<any> = (props) => {
 				setModalProps({ open: false, type: '', message: '', module: '' });
 			}
 		} else {
-			const apiRequest = { ...defaultAcceptRequest, ...orphanKRData };
-			console.log(defaultAcceptRequest, orphanKRData);
-			console.log(apiRequest);
+			const apiRequest = {
+				goalKeyId: orphanKRData?.goalKeyId || 0,
+				goalObjectiveId: orphanKRData?.goalObjectiveId || 0,
+				keyDescription: orphanKRData?.keyDescription || '',
+				objectiveName: '',
+				score: orphanKRData?.score || 0,
+				startDate: orphanKRData?.startDate || new Date(),
+				dueDate: orphanKRData?.dueDate || new Date(),
+				krStatusId: Enums.KR_STATUS_ACCEPTED,
+				importedType: orphanKRData?.importedType || 0,
+				importedId: orphanKRData?.importedId || 0,
+				progress: orphanKRData?.progress || 0,
+				source: orphanKRData?.source || 0,
+				currentValue: orphanKRData?.currentValue || 0,
+				targetValue: orphanKRData?.targetValue || 0,
+				assignmentTypeId: orphanKRData?.assignmentTypeId || 0,
+				krAssignerMessage: orphanKRData?.krAssignerMessage || '',
+				krAssigneeMessage: orphanKRData?.krAssigneeMessage || '',
+				currencyId: orphanKRData?.currencyId || 0,
+				currencyCode: orphanKRData?.currencyCode || '',
+			};
 			setLoader(true);
 			setIsAcceptKRFormUpdated(false);
-			// setOpenDrawer({ open: false });
-			// setModalProps({ open: false, type: '', message: '', module: '' });
+			const response = await acceptKr(apiRequest);
+			setLoader(false);
+			if (response && response.status === Enums.STATUS_SUCCESS) {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+				enqueueSnackbar(response?.data?.messageList?.Result, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				fetchOkr();
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
 		}
 	};
 	const handleDeclineDrawerClose = (event: any, type: String) => {

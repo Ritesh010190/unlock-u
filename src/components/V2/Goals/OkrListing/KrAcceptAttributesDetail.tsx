@@ -218,76 +218,79 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								text={orphanKRData?.metricName || ''}
 								disabled={true}
 							/>
-
-							<Box className='kr-metrics-fileds'>
-								<Box className='kr-metrics-fileds-wrap'>
-									<TextField
-										value={orphanKRData.currentValue || '0'}
-										onChange={(event: any) => {
-											event.preventDefault();
-											event.stopPropagation();
-											const { value } = event?.target;
-											setOrphanKRData({ ...orphanKRData, currentValue: checkNumber(value) });
-											setIsAcceptKRFormUpdated(true);
-										}}
-										className='current-value'
-										label='Current'
-										placeholder='0'
-										fullWidth
-										InputLabelProps={{
-											shrink: true,
-										}}
-										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													{orphanKRData?.metricName === 'Percentage' ? (
-														<PercentageIcon />
-													) : orphanKRData?.metricName === 'Numbers' ? (
-														<NumbersIcon />
-													) : (
-														getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
-													)}
-												</InputAdornment>
-											),
-										}}
-									/>
-									<Box className='matrics-field-seprator' component='span'>
-										{'/'}
+							{orphanKRData && (orphanKRData?.metricName === 'NoUnits' || orphanKRData?.metricName === 'Boolean') ? (
+								<></>
+							) : (
+								<Box className='kr-metrics-fileds'>
+									<Box className='kr-metrics-fileds-wrap'>
+										<TextField
+											value={orphanKRData.currentValue || '0'}
+											onChange={(event: any) => {
+												event.preventDefault();
+												event.stopPropagation();
+												const { value } = event?.target;
+												setOrphanKRData({ ...orphanKRData, currentValue: checkNumber(value) });
+												setIsAcceptKRFormUpdated(true);
+											}}
+											className='current-value'
+											label='Current'
+											placeholder='0'
+											fullWidth
+											InputLabelProps={{
+												shrink: true,
+											}}
+											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														{orphanKRData?.metricName === 'Percentage' ? (
+															<PercentageIcon />
+														) : orphanKRData?.metricName === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
+														)}
+													</InputAdornment>
+												),
+											}}
+										/>
+										<Box className='matrics-field-seprator' component='span'>
+											{'/'}
+										</Box>
+										<TextField
+											value={orphanKRData.targetValue || '0'}
+											onChange={(event: any) => {
+												event.preventDefault();
+												event.stopPropagation();
+												const { value } = event?.target;
+												setOrphanKRData({ ...orphanKRData, targetValue: checkNumber(value) });
+												setIsAcceptKRFormUpdated(true);
+											}}
+											className='target-value'
+											label='Target'
+											placeholder='0'
+											fullWidth
+											InputLabelProps={{
+												shrink: true,
+											}}
+											inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+											InputProps={{
+												startAdornment: (
+													<InputAdornment position='start'>
+														{orphanKRData?.metricName === 'Percentage' ? (
+															<PercentageIcon />
+														) : orphanKRData?.metricName === 'Numbers' ? (
+															<NumbersIcon />
+														) : (
+															getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
+														)}
+													</InputAdornment>
+												),
+											}}
+										/>
 									</Box>
-									<TextField
-										value={orphanKRData.targetValue || '0'}
-										onChange={(event: any) => {
-											event.preventDefault();
-											event.stopPropagation();
-											const { value } = event?.target;
-											setOrphanKRData({ ...orphanKRData, targetValue: checkNumber(value) });
-											setIsAcceptKRFormUpdated(true);
-										}}
-										className='target-value'
-										label='Target'
-										placeholder='0'
-										fullWidth
-										InputLabelProps={{
-											shrink: true,
-										}}
-										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-										InputProps={{
-											startAdornment: (
-												<InputAdornment position='start'>
-													{orphanKRData?.metricName === 'Percentage' ? (
-														<PercentageIcon />
-													) : orphanKRData?.metricName === 'Numbers' ? (
-														<NumbersIcon />
-													) : (
-														getCurrencyIcon(orphanKRData?.currencyName ? orphanKRData.currencyName : 'Dollar')
-													)}
-												</InputAdornment>
-											),
-										}}
-									/>
 								</Box>
-							</Box>
+							)}
 						</Box>
 					</Box>
 					<Box className='kr-field-row'>
