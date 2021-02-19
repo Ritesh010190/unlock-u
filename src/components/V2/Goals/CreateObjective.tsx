@@ -15,6 +15,7 @@ import { setLocalStorageItem } from '../../../services/StorageService';
 import { useSnackbar } from 'notistack';
 import moment from 'moment';
 import { CreateKeyResult } from './KeyResult/CreateKeyResult';
+import { CommonMessages } from './CommonMessages';
 
 interface CurrentQuarterAndYearProps {
 	year?: String | Number | null;
@@ -94,6 +95,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 	const [isSaveDisabled, setIsSaveDisabled] = useState<Boolean>(true);
 	const [goalsAttribute, setGoalsAttribute] = useState<any>({});
 	const [showKr, setShowKr] = useState<Boolean>(false);
+	const [snackbarProps, setSnackbarProps] = useState<any>({});
+	const [loader, setLoader] = useState<Boolean>(false);
 
 	/** ======================================== */
 	useEffect(() => {
@@ -262,9 +265,10 @@ export const CreateObjective: React.FC<any> = (props) => {
 	};
 
 	/** handle close objective drawer */
-	const handleDrawerClose = (event: any, type: String) => {
+	const handleDrawerClose = async (event: any, type: String) => {
 		setGaolAttrDateError(defaultGaolDateError);
 		if (type === 'save') {
+			setSnackbarProps({});
 			const datesDifferenceInDays = moment(
 				new Date(goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate || new Date())
 			).isAfter(
@@ -277,22 +281,37 @@ export const CreateObjective: React.FC<any> = (props) => {
 					helperText: t('startDateDueDateError'),
 				});
 			} else {
-				setObjectiveDetail({
-					...objectiveDetail,
-					isPrivate: goalsAttribute.isPrivate ? goalsAttribute.isPrivate : objectiveDetail.isPrivate,
-					objectiveDescription: goalsAttribute.objectiveDescription
-						? goalsAttribute.objectiveDescription
-						: objectiveDetail.objectiveDescription,
-					startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
-					endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
-					myGoalsDetails: goalsAttribute.myGoalsDetails
-						? goalsAttribute.myGoalsDetails
-						: objectiveDetail.myGoalsDetails,
-				});
-				setIsSaveDisabled(true);
-				setGaolAttrDateError(defaultGaolDateError);
-				setOpenDrawer(false);
-				setGoalsAttribute({});
+				if (goalDetail && goalDetail.showAttributeDrawer && goalDetail.actionType === 'editGoal') {
+					setLoader(true);
+					const data = { ...goalsAttribute };
+					const response = await props.updateGoalAttributes(data);
+					if (response && response.data && response.data.status === 200) {
+						setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+						setLoader(false);
+						setIsSaveDisabled(true);
+						setGaolAttrDateError(defaultGaolDateError);
+						setOpenDrawer(false);
+						setGoalsAttribute({});
+						setGoalDetail({});
+					}
+				} else {
+					setObjectiveDetail({
+						...objectiveDetail,
+						isPrivate: goalsAttribute.isPrivate ? goalsAttribute.isPrivate : objectiveDetail.isPrivate,
+						objectiveDescription: goalsAttribute.objectiveDescription
+							? goalsAttribute.objectiveDescription
+							: objectiveDetail.objectiveDescription,
+						startDate: goalsAttribute.startDate ? goalsAttribute.startDate : objectiveDetail.startDate,
+						endDate: goalsAttribute.endDate ? goalsAttribute.endDate : objectiveDetail.endDate,
+						myGoalsDetails: goalsAttribute.myGoalsDetails
+							? goalsAttribute.myGoalsDetails
+							: objectiveDetail.myGoalsDetails,
+					});
+					setIsSaveDisabled(true);
+					setGaolAttrDateError(defaultGaolDateError);
+					setOpenDrawer(false);
+					setGoalsAttribute({});
+				}
 			}
 		} else if (type === 'close') {
 			setGoalDetail({});
@@ -397,6 +416,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 			data.goalStatusId = goalStatusId;
 		}
 	};
+
 	const updatedContributorsDetail = (contributors: any, standAlone: any) => {
 		const updatedData =
 			contributors && contributors.length
@@ -482,6 +502,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 	/** render component elements */
 	return (
 		<Fragment>
+			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
 			<CreateObjectiveDetail
 				t={t}
 				addNewKR={addNewKR}
@@ -520,6 +541,7 @@ export const CreateObjective: React.FC<any> = (props) => {
 					setGoalsAttribute={setGoalsAttribute}
 					goalsAttribute={goalsAttribute}
 					setGaolAttrDateError={setGaolAttrDateError}
+					loader={loader}
 				/>
 			)}
 			{showKr && (
@@ -537,6 +559,8 @@ export const CreateObjective: React.FC<any> = (props) => {
 					keyData={goalDetail.kr}
 					deleteAddedKR={deleteAddedKR}
 					goalDetail={goalDetail}
+					setSnackbarProps={setSnackbarProps}
+					setGoalDetail={setGoalDetail}
 					{...props}
 				/>
 			)}

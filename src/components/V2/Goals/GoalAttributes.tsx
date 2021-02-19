@@ -18,6 +18,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 		setGoalsAttribute,
 		goalsAttribute,
 		setGaolAttrDateError,
+		loader,
 	} = props;
 
 	return (
@@ -26,6 +27,7 @@ export const GoalAttributes: React.FC<any> = (props) => {
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Objective Attributes'}
+				loader={loader}
 				children={
 					<GoalAttributeDetail
 						okrMasterData={okrMasterData}

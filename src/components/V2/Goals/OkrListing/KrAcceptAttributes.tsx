@@ -4,7 +4,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { KrAcceptAttributeDetail } from './KrAcceptAttributesDetail';
 
 export const KrAcceptAttributes: React.FC<any> = (props) => {
-	const { open, handleDrawerClose } = props;
+	const { open, handleDrawerClose, okr, goalList } = props;
 
 	return (
 		<Fragment>
@@ -12,7 +12,7 @@ export const KrAcceptAttributes: React.FC<any> = (props) => {
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Accepting a Key Result'}
-				children={<KrAcceptAttributeDetail />}
+				children={<KrAcceptAttributeDetail okr={okr} goalList={goalList} />}
 				moreButton={<></>}
 				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
 				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}

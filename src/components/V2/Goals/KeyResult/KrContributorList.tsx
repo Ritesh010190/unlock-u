@@ -297,39 +297,27 @@ export const KrContributorList: React.FC<any> = (props) => {
 						</Box>
 						{expandContributor?.assignmentTypeId && expandContributor.assignmentTypeId === 2 ? (
 							<Box className='kr-field-row'>
-								<TextField
-									className='kr-text-field kr-obj-text-field'
-									value={objectiveDetail?.objectiveName}
-									multiline
-									rows={2}
-									label={t('objective')}
-									InputProps={{ 'aria-label': t('objective'), disableUnderline: true }}
-									disabled={true}
-									fullWidth
-								/>
+								<FormLabel component='legend'>{t('objective')}</FormLabel>
+								<Typography>{objectiveDetail?.objectiveName || ''}</Typography>
 							</Box>
 						) : (
 							<></>
 						)}
 						<Box className='kr-field-row'>
-							<TextField
-								className='kr-text-field'
-								value={keyData?.keyDescription}
-								multiline
-								rows={2}
-								label={t('keyResultTab')}
-								InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
-								disabled={true}
-								fullWidth
-							/>
+							<FormLabel component='legend'>{t('keyResultTab')}</FormLabel>
+							<Typography>{keyData?.keyDescription || ''}</Typography>
 						</Box>
 						<Box className='kr-field-row'>
 							<MetricDetail />
 						</Box>
-						<Box className='kr-field-row'>
-							<FormLabel component='legend'>Message</FormLabel>
-							<Typography>{expandContributor?.message || ''}</Typography>
-						</Box>
+						{expandContributor?.message ? (
+							<Box className='kr-field-row'>
+								<FormLabel component='legend'>{t('FeedbackMessageLabel')}</FormLabel>
+								<Typography>{expandContributor?.message || ''}</Typography>
+							</Box>
+						) : (
+							<></>
+						)}
 					</Box>
 				</OKRPopover>
 			) : (

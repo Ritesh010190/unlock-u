@@ -70,13 +70,13 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 		if (startDate) {
 			myObj = {
 				...myObj,
-				startDate: getDateDifference(keyAttribute.startDate, 'startDate'),
+				startDate: getDateDifference(startDate, 'startDate'),
 			};
 		}
 		if (dueDate) {
 			myObj = {
 				...myObj,
-				dueDate: getDateDifference(keyAttribute.dueDate, 'dueDate'),
+				dueDate: getDateDifference(dueDate, 'dueDate'),
 			};
 		}
 		if (metricId) {
@@ -147,7 +147,17 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			new Date(formatDate(date) || new Date()),
 			'days'
 		);
-		return !datesDifferenceInDays ? date : krContributorDetail[keyName];
+		const daysDiff = moment(new Date(formatDate(date) || new Date())).diff(
+			moment(new Date(krContributorDetail[keyName] || new Date())),
+			'days'
+		);
+		return keyName === 'dueDate'
+			? daysDiff < 0
+				? date
+				: krContributorDetail[keyName]
+			: !datesDifferenceInDays
+			? date
+			: krContributorDetail[keyName];
 	};
 	const checkNumber = (value: any) => {
 		const regexp = /^[0-9\b]+$/;
@@ -179,124 +189,28 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 			onSaveContributorDetailClick && onSaveContributorDetailClick(event, krContributorDetail);
 		}
 	};
-	const MetricDetail = () => {
-		const { metricMasters } = okrMasterData;
-		const selectedMetricId = keyAttribute?.metricId
-			? keyAttribute.metricId
-			: keyData?.metricId === 0
-			? 5
-			: keyData?.metricId;
-		const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
-		let selectedCurrencyDetail: any = {};
-		const selectedMetric =
-			metricMasters && metricMasters.length
-				? metricMasters.find((item: any) => item.metricId === selectedMetricId)
-				: null;
-		if (selectedMetric && selectedMetric?.name === 'Currency') {
-			const { metricDataMaster } = selectedMetric;
-			const selectedCurrency =
-				metricDataMaster && metricDataMaster.length
-					? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
-					: null;
-			selectedCurrencyDetail = selectedCurrency;
-		}
 
-		return (
-			<Box display='flex'>
-				<OKRButton
-					className={`measure-btn active`}
-					icon={
-						selectedMetric && selectedMetric?.name === 'Percentage' ? (
-							<PercentageIcon />
-						) : selectedMetric && selectedMetric?.name === 'Numbers' ? (
-							<NumbersIcon />
-						) : selectedMetric && selectedMetric?.name === 'Currency' ? (
-							<CurrencyIcon />
-						) : selectedMetric && selectedMetric?.name === 'Boolean' ? (
-							<BooleanIcon />
-						) : selectedMetric && selectedMetric?.name === 'NoUnits' ? (
-							<NoUnitsIcon />
-						) : (
-							<></>
-						)
-					}
-					text={selectedMetric.description}
-					disabled={true}
-				/>
-				{selectedMetric.name === 'NoUnits' || selectedMetric.name === 'Boolean' ? (
-					<></>
-				) : (
-					<Box className='kr-metrics-fileds'>
-						<Box display='flex'>
-							<TextField
-								value={krContributorDetail.currentValue || ''}
-								className='current-value'
-								label={t('current')}
-								placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
-								fullWidth
-								onChange={(event: any) => {
-									event.preventDefault();
-									event.stopPropagation();
-									const { value } = event?.target;
-									setKRContributorDetail({ ...krContributorDetail, currentValue: checkNumber(value) });
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											{selectedMetric.name === 'Percentage' ? (
-												<PercentageIcon />
-											) : selectedMetric.name === 'Numbers' ? (
-												<NumbersIcon />
-											) : (
-												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
-											)}
-										</InputAdornment>
-									),
-								}}
-							/>
-							<Box className='matrics-field-seprator' component='span'>
-								{'/'}
-							</Box>
-							<TextField
-								value={krContributorDetail.targetValue || ''}
-								className='target-value'
-								label={'Target'}
-								placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
-								fullWidth
-								onChange={(event: any) => {
-									event.preventDefault();
-									event.stopPropagation();
-									const { value } = event?.target;
-									setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
-								}}
-								InputLabelProps={{
-									shrink: true,
-								}}
-								inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
-								InputProps={{
-									startAdornment: (
-										<InputAdornment position='start'>
-											{selectedMetric.name === 'Percentage' ? (
-												<PercentageIcon />
-											) : selectedMetric.name === 'Numbers' ? (
-												<NumbersIcon />
-											) : (
-												getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
-											)}
-										</InputAdornment>
-									),
-								}}
-							/>
-						</Box>
-					</Box>
-				)}
-			</Box>
-		);
-	};
+	const { metricMasters } = okrMasterData;
+	const selectedMetricId = keyAttribute?.metricId
+		? keyAttribute.metricId
+		: keyData?.metricId === 0
+		? 5
+		: keyData?.metricId;
+	const selectedCurrencyId = keyAttribute?.currencyId ? keyAttribute.currencyId : keyData?.currencyId;
+	let selectedCurrencyDetail: any = {};
+	const selectedMetric =
+		metricMasters && metricMasters.length
+			? metricMasters.find((item: any) => item.metricId === selectedMetricId)
+			: null;
+	if (selectedMetric && selectedMetric?.name === 'Currency') {
+		const { metricDataMaster } = selectedMetric;
+		const selectedCurrency =
+			metricDataMaster && metricDataMaster.length
+				? metricDataMaster.find((item: any) => item.dataId === selectedCurrencyId)
+				: null;
+		selectedCurrencyDetail = selectedCurrency;
+	}
+
 	const onHandleAssignmentTypeClick = (event: any, item: any) => {
 		if (item.name === 'StandAlone') {
 			setIsWithParentObjective(false);
@@ -369,30 +283,16 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 					)}
 				</Box>
 				{isWithParentObjective ? (
-					<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
-						<TextField
-							className='kr-text-field'
-							value={objectiveDetail?.objectiveName}
-							multiline
-							rows={2}
-							label={t('objective')}
-							InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
-							disabled={true}
-						/>
+					<Box className='kr-field-row kr-no-edit-field'>
+						<FormLabel component='legend'>{t('objective')}</FormLabel>
+						<Typography variant='body1'>{objectiveDetail?.objectiveName}</Typography>
 					</Box>
 				) : (
 					<></>
 				)}
-				<Box className='kr-field-row'>
-					<TextField
-						className='kr-text-field'
-						value={krContributorDetail.keyResult}
-						multiline
-						rows={2}
-						label={t('keyResultTab')}
-						InputProps={{ 'aria-label': t('keyResultTab'), disableUnderline: true }}
-						disabled={true}
-					/>
+				<Box className='kr-field-row kr-no-edit-field'>
+					<FormLabel component='legend'>{t('keyResultTab')}</FormLabel>
+					<Typography variant='body1'>{krContributorDetail.keyResult}</Typography>
 				</Box>
 				<Box className='kr-field-row date-settings'>
 					<DatePicker
@@ -450,7 +350,99 @@ export const AddContributorDetail: React.FC<any> = (props) => {
 				</Box>
 				<Box className='kr-field-row kr-measure-unit'>
 					<FormLabel component='legend'>{t('manageProgress')}</FormLabel>
-					<MetricDetail />
+					<Box display='flex'>
+						<OKRButton
+							className={`measure-btn active`}
+							icon={
+								selectedMetric && selectedMetric?.name === 'Percentage' ? (
+									<PercentageIcon />
+								) : selectedMetric && selectedMetric?.name === 'Numbers' ? (
+									<NumbersIcon />
+								) : selectedMetric && selectedMetric?.name === 'Currency' ? (
+									<CurrencyIcon />
+								) : selectedMetric && selectedMetric?.name === 'Boolean' ? (
+									<BooleanIcon />
+								) : selectedMetric && selectedMetric?.name === 'NoUnits' ? (
+									<NoUnitsIcon />
+								) : (
+									<></>
+								)
+							}
+							text={selectedMetric.description}
+							disabled={true}
+						/>
+						{selectedMetric.name === 'NoUnits' || selectedMetric.name === 'Boolean' ? (
+							<></>
+						) : (
+							<Box className='kr-metrics-fileds'>
+								<Box display='flex'>
+									<TextField
+										value={krContributorDetail.currentValue || ''}
+										className='current-value'
+										label={t('current')}
+										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
+										fullWidth
+										onChange={(event: any) => {
+											event.preventDefault();
+											event.stopPropagation();
+											const { value } = event?.target;
+											setKRContributorDetail({ ...krContributorDetail, currentValue: checkNumber(value) });
+										}}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+										InputProps={{
+											startAdornment: (
+												<InputAdornment position='start'>
+													{selectedMetric.name === 'Percentage' ? (
+														<PercentageIcon />
+													) : selectedMetric.name === 'Numbers' ? (
+														<NumbersIcon />
+													) : (
+														getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+													)}
+												</InputAdornment>
+											),
+										}}
+									/>
+									<Box className='matrics-field-seprator' component='span'>
+										{'/'}
+									</Box>
+									<TextField
+										value={krContributorDetail.targetValue || ''}
+										className='target-value'
+										label={'Target'}
+										placeholder={keyData.currencyId === 1 ? '0.00' : '0'}
+										fullWidth
+										onChange={(event: any) => {
+											event.preventDefault();
+											event.stopPropagation();
+											const { value } = event?.target;
+											setKRContributorDetail({ ...krContributorDetail, targetValue: checkNumber(value) });
+										}}
+										InputLabelProps={{
+											shrink: true,
+										}}
+										inputProps={{ maxLength: Enums.MAX_LENGTH_CURRENT_TARGET }}
+										InputProps={{
+											startAdornment: (
+												<InputAdornment position='start'>
+													{selectedMetric.name === 'Percentage' ? (
+														<PercentageIcon />
+													) : selectedMetric.name === 'Numbers' ? (
+														<NumbersIcon />
+													) : (
+														getCurrencyIcon(selectedCurrencyDetail?.name ? selectedCurrencyDetail.name : 'Dollar')
+													)}
+												</InputAdornment>
+											),
+										}}
+									/>
+								</Box>
+							</Box>
+						)}
+					</Box>
 				</Box>
 				<Box className='kr-field-row' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField

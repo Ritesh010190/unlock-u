@@ -46,8 +46,7 @@
 						display: none;
 					}
 					.date-settings {
-						animation-name: fade-in;
-						animation-duration: 1.5s;
+						@include animation(fade-in 1.5s);
 						input {
 							padding: 0;
 							width: 4.5em;
@@ -79,8 +78,7 @@
 			background: $backgroundColor91;
 			border-radius: 6px;
 			@include transition;
-			animation-name: slide-down;
-			animation-duration: 1s;
+			@include animation(slide-down 1s);
 
 			&:hover {
 				background-color: $backgroundColor9;
@@ -94,6 +92,7 @@
 				}
 				.kr-field-right {
 					width: 23%;
+					@include animation(fade-in 1.5s);
 					.MuiInputLabel-root {
 						display: none;
 					}
@@ -148,8 +147,7 @@
 	button {
 		padding: 0;
 		min-width: auto;
-		animation-name: fade-in;
-		animation-duration: 1.5s;
+		@include animation(fade-in 1.5s);
 		margin-right: 1em;
 		svg {
 			width: 1em;
@@ -370,6 +368,13 @@
 							}
 						}
 					}
+					> .kr-metrics-fileds {
+						padding-bottom: 0;
+						.MuiBox-root {
+							padding-bottom: 1.875em;
+							@include animation(slide-up 0.2s);
+						}
+					}
 				}
 				.obj-assign-to {
 					.MuiButton-root {
@@ -508,6 +513,7 @@
 	box-shadow: 0px 10px 30px $color3Light3;
 	@include border-radius(0.5em);
 	margin-top: 1.25em;
+	@include animation(fade-in 1.5s);
 
 	form {
 		padding: 1.25em;
@@ -516,6 +522,13 @@
 	}
 	.kr-field-row {
 		padding-bottom: 1.875em;
+		&.kr-no-edit-field {
+			.MuiTypography-body1 {
+				border-bottom: 1.4px solid $color2Light1;
+				padding: 0 0 0.75em;
+				color: $color3;
+			}
+		}
 		.kr-text-field {
 			width: 100%;
 		}
@@ -597,7 +610,7 @@
 
 .kr-contributor-listing {
 	padding-top: 1.25em;
-	padding-right: 0.9375em;
+	@include animation(fade-in 1.5s);
 	.kr-contributor-list-head {
 		.MuiTypography-body2 {
 			text-transform: uppercase;
@@ -645,6 +658,11 @@
 			&:hover {
 				background: $color10;
 				@include transition;
+			}
+			.MuiButton-root {
+				&:hover {
+					background: transparent !important;
+				}
 			}
 			.contributor-user-avatar {
 				margin-right: 0.5em;
@@ -737,8 +755,8 @@
 .contributor-popup {
 	.contributor-popup-inner {
 		padding: 1.25em;
-		min-width: 636px;
-		max-width: 636px;
+		min-width: 48vw;
+		max-width: 48vw;
 	}
 	.MuiPaper-root {
 		box-shadow: 0px 10px 30px $color3Light3;
@@ -788,6 +806,9 @@
 				button {
 					min-width: auto;
 					cursor: pointer;
+					&:hover {
+						background: transparent;
+					}
 				}
 			}
 		}
@@ -845,6 +866,87 @@
 				&::before {
 					display: none;
 				}
+			}
+		}
+	}
+}
+/*Filter CSS*/
+.goal-okr-filter {
+	.filter-chip {
+		ul {
+			@include flex;
+			flex-wrap: wrap;
+			padding: 0;
+			&:before {
+				display: none;
+			}
+			li {
+				padding: 0.4em 0.75em 0.4em 1em;
+				background: $backgroundColor1;
+				width: auto;
+				border-radius: 40px;
+				overflow: hidden;
+				margin: 0 0 0 0.5em;
+				@include flex;
+				&:before {
+					display: none;
+				}
+				.MuiAvatar-root {
+					margin: 2px 0.5em 2px 2px;
+					width: 30px;
+					height: 30px;
+				}
+				button {
+					margin-left: 0.25em;
+					padding: 0;
+					min-width: auto;
+					border-radius: 100%;
+					&:hover {
+						background: none;
+					}
+					.MuiTouchRipple-root {
+						display: none;
+					}
+				}
+				.cancel-btn {
+					svg {
+						max-width: 0.75em;
+					}
+				}
+				&.clear-all {
+					padding: 0 1em;
+					a {
+						font-size: $textSize3;
+						color: $color1;
+						text-decoration: none;
+						font-weight: 500;
+					}
+				}
+				.MuiTypography-body1 {
+					font-size: $textSize3;
+				}
+			}
+		}
+	}
+}
+.okr-filter {
+	width: 260px;
+	margin-top: 0.5em;
+	z-index: 9;
+	.MuiPaper-elevation1 {
+		box-shadow: 0px 4px 12px rgba(174, 174, 174, 0.2);
+		@include border-radius(6px);
+	}
+	.MuiTypography-body2 {
+		padding: 1.5em 1.5em 0.5em;
+	}
+	ul {
+		padding: 0;
+		li {
+			padding: 0 1.5em;
+			border-bottom: 1px solid $color2Light3;
+			&:hover {
+				background: $color1Light1;
 			}
 		}
 	}

@@ -1698,6 +1698,124 @@ body {
 			display: none;
 		}
 	}
+	.button-blue-kr {
+		padding: 0 12px 0 10px;
+		color: $backgroundColor1;
+		background: $color1;
+		font-size: $textSize2;
+		line-height: 20px;
+		font-weight: $fontWeightBold;
+		box-shadow: none;
+		border-radius: 0.1875em;
+		@include transition;
+		&:hover {
+			background: $color1;
+			box-shadow: 6px 9px 26px $color1Light4;
+		}
+		svg {
+			@include transition-rotate;
+			margin-right: 0.25em;
+			width: 10px;
+			height: 10px;
+			path {
+				fill: $backgroundColor1;
+				stroke: $backgroundColor1;
+			}
+		}
+		&.expand {
+			svg {
+				-webkit-transform: rotate(90deg);
+				-moz-transform: rotate(90deg);
+				-o-transform: rotate(90deg);
+				-ms-transform: rotate(90deg);
+				transform: rotate(90deg);
+			}
+		}
+	}
+	.button-gray-kr {
+		padding: 0 12px 0 10px;
+		color: $color9;
+		background: $color9Light2;
+		font-size: $textSize2;
+		line-height: 20px;
+		font-weight: $fontWeightBold;
+		box-shadow: none;
+		border-radius: 0.1875em;
+		@include transition;
+		&:hover {
+			background: $color9Light2;
+			box-shadow: 6px 9px 26px $color9Light1;
+		}
+		svg {
+			margin-right: 0.375em;
+		}
+	}
+	.add-key-btn {
+		border: 1px solid $color2Light1;
+		border-radius: 0.375em;
+		padding: 0.625em 1.125em;
+		color: $color1;
+		min-width: 205px;
+		justify-content: flex-start;
+		.MuiButton-label {
+			span {
+				width: 30px;
+				height: 30px;
+				background: $color1;
+				border-radius: 100%;
+				@include flex;
+				justify-content: center;
+				align-items: center;
+				margin-right: 0.9375em;
+				svg {
+					width: 12px;
+					path {
+						stroke: $backgroundColor1;
+					}
+				}
+			}
+		}
+	}
+	.button-accept {
+		height: auto;
+		width: auto;
+		line-height: 1.8em;
+		font-size: $textSize2;
+		font-weight: 700;
+		padding: 0px 0.833em;
+		text-align: center;
+		background-color: transparent;
+		border: 1px solid $color11;
+		color: $color11;
+		border-radius: 1em;
+		@include transition;
+		&.Mui-disabled {
+			border: 1px solid $color5;
+		}
+		&:hover {
+			box-shadow: 6px 9px 26px rgba(12, 188, 166, 0.3);
+		}
+	}
+	.button-decline {
+		height: auto;
+		width: auto;
+		line-height: 1.8em;
+		font-size: $textSize2;
+		font-weight: 700;
+		padding: 0px 0.833em;
+		text-align: center;
+		background-color: transparent;
+		border: 1px solid $backgroundColor6;
+		color: $backgroundColor6;
+		border-radius: 1em;
+		@include transition;
+		&.Mui-disabled {
+			border: 1px solid $color5;
+		}
+		&:hover {
+			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
+		}
+	}
 }
 .default-dialog {
 	z-index: 9991 !important;
@@ -1747,34 +1865,7 @@ body {
 		}
 	}
 }
-.MuiButton-root.btn6 {
-	//@include btn;
-	height: auto;
-	width: auto;
-	line-height: 1.8em;
-	font-size: $textSize2;
-	font-weight: 700;
-	padding: 0px 1em;
-	text-align: center;
-	background-color: transparent;
-	border: 1px solid $color11;
-	color: $color11;
-	border-radius: 1em;
-	@include transition;
-	&.Mui-disabled {
-		border: 1px solid $color5;
-	}
-	&:hover {
-		box-shadow: 6px 9px 26px rgba(12, 188, 166, 0.3);
-	}
-	&.decline-btn {
-		color: $backgroundColor6;
-		border: 1px solid $backgroundColor6;
-		&:hover {
-			box-shadow: 6px 9px 26px rgba(255, 0, 0, 0.3);
-		}
-	}
-}
+
 .MuiButton-root {
 	.MuiButton-label {
 		span {
@@ -1783,12 +1874,13 @@ body {
 		}
 	}
 }
+/*Search Contributor Popup css*/
 .search-contributor-popup {
 	.MuiPopover-paper {
 		width: 400px;
 		min-height: 6.65em;
 		max-height: unset;
-		padding: 2.125em 0 0 1.875em;
+		padding: 2.125em 0 0 0;
 		box-shadow: 0px 10px 30px $color3Light3;
 		@include border-radius(6px);
 		.search-contributor-inner {
@@ -1797,15 +1889,41 @@ body {
 			align-items: center;
 			.add-btn3 {
 				position: absolute;
-				left: 0;
+				left: 1.875em;
 				top: 0;
 			}
 			.rbt-input-main {
-				padding-left: 3.125em;
+				padding-left: 5em;
 				border: none;
 				font-family: $fontFamily;
 				line-height: 2.5em;
 				background-color: transparent;
+			}
+			.rbt-menu {
+				width: 400px !important;
+				background-color: transparent;
+				box-shadow: none;
+				border-top: none;
+				&:before {
+					position: absolute;
+					top: 0;
+					left: 5em;
+					width: calc(100% - 5em);
+					height: 1.4px;
+					background-color: $color2Light1;
+					content: '';
+				}
+				.dropdown-item {
+					.search-result {
+						padding-left: 1.875em;
+						border: none;
+						.search-user-info {
+							.MuiTypography-body1 {
+								font-weight: $fontWeightMed;
+							}
+						}
+					}
+				}
 			}
 		}
 	}
