@@ -19,6 +19,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { AddContributorDetail } from '../KeyResult/AddContributorDetail';
 import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from '../../../../config/svg/MyGoalSvg';
 import AlertDialog from '../../../Common/Dialog';
+import { KrDeclineAttributes } from './KrDeclineAttributes';
 
 export const OkrListing: React.FC<any> = (props) => {
 	const {
@@ -34,6 +35,11 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList,
 		currentUser,
 		filterCondition,
+		setIsGoalCreated,
+		saveAndEditObjectiveAndKr,
+		setFormSubmit,
+		formSubmit,
+		isGoalCreated,
 	} = props;
 	const contributorObject = {
 		employeeId: 0,
@@ -72,6 +78,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
+	const [declineMessage, setDeclineMessage] = useState<String>('');
 
 	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
 	const showActionButton = (e: any, goal: any, key: any) => {
@@ -134,12 +141,34 @@ export const OkrListing: React.FC<any> = (props) => {
 		setOpenCalender(false);
 	};
 
-	const handleDrawerOpen = (event: any) => {
-		setOpenDrawer(true);
-	};
+	// const handleDrawerOpen = (event: any) => {
+	// 	setOpenDrawer(true);
+	// };
 
 	const handleDrawerClose = (event: any) => {
 		setOpenDrawer({ open: false });
+	};
+	const handleDeclineDrawerClose = (event: any, type: String) => {
+		if (type === 'close') {
+			if (declineMessage) {
+				setModalProps({
+					open: true,
+					type: 'DeclineKR',
+					message: t('unSavedItemAlert'),
+					module: 'user',
+				});
+			} else {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+			}
+		} else {
+			const declineMessageValue = clone(declineMessage);
+			console.log(declineMessageValue);
+			setLoader(true);
+			setDeclineMessage('');
+			// setOpenDrawer({ open: false });
+			// setModalProps({ open: false, type: '', message: '', module: '' });
+		}
 	};
 
 	const handleDrawerObjOpen = (event: any) => {
@@ -154,6 +183,9 @@ export const OkrListing: React.FC<any> = (props) => {
 				setOpenObjDrawer(false);
 				setSelectedGoalDetail(null);
 				setLoader(false);
+			} else if (modalProps.type === 'DeclineKR') {
+				setDeclineMessage('');
+				setOpenDrawer({ open: false });
 			}
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
@@ -536,6 +568,11 @@ export const OkrListing: React.FC<any> = (props) => {
 							t={t}
 							fetchOkr={fetchOkr}
 							setGoalDetail={setGoalDetail}
+							setIsGoalCreated={setIsGoalCreated}
+							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+							setFormSubmit={setFormSubmit}
+							formSubmit={formSubmit}
+							isGoalCreated={isGoalCreated}
 						/>
 					)}
 				</Fragment>
@@ -554,6 +591,11 @@ export const OkrListing: React.FC<any> = (props) => {
 							fetchOkr={fetchOkr}
 							goalDetail={goalDetail}
 							setGoalDetail={setGoalDetail}
+							setIsGoalCreated={setIsGoalCreated}
+							saveAndEditObjectiveAndKr={saveAndEditObjectiveAndKr}
+							setFormSubmit={setFormSubmit}
+							formSubmit={formSubmit}
+							isGoalCreated={isGoalCreated}
 						/>
 					)}
 				</Fragment>
@@ -669,12 +711,23 @@ export const OkrListing: React.FC<any> = (props) => {
 			) : (
 				<></>
 			)}
-			{openDrawer.open && (
+			{openDrawer.open && openDrawer.type === 'accept' && (
 				<KrAcceptAttributes
 					goalList={myGoalList}
 					open={openDrawer.open}
 					okr={openDrawer.okr}
 					handleDrawerClose={handleDrawerClose}
+				/>
+			)}
+			{openDrawer.open && openDrawer.type === 'decline' && (
+				<KrDeclineAttributes
+					loader={loader}
+					goalList={myGoalList}
+					open={openDrawer.open}
+					okr={openDrawer.okr}
+					handleDeclineDrawerClose={handleDeclineDrawerClose}
+					setDeclineMessage={setDeclineMessage}
+					declineMessage={declineMessage}
 				/>
 			)}
 			{openObjDrawer && (

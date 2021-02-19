@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { Box, FormLabel, TextField } from '@material-ui/core';
+import React from 'react';
+import { Box, TextField } from '@material-ui/core';
 import DeclineImage from '../../../../images/decline.svg';
 export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
+	const { declineMessage, setDeclineMessage } = props;
+
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
@@ -9,15 +11,16 @@ export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 					<Box className='decline-img-section'>
 						<img src={DeclineImage} alt={'decline'} />
 					</Box>
-
 					<Box className='kr-field-row'>
 						<TextField
 							className='kr-text-field'
+							value={declineMessage}
 							multiline
 							rows={2}
 							label='Add Message'
 							placeholder='Type your message...'
-							InputProps={{ 'aria-label': 'key result', disableUnderline: true }}
+							InputProps={{ 'aria-label': 'Type your message...', disableUnderline: true }}
+							onChange={(event: any) => setDeclineMessage(event?.target?.value)}
 							fullWidth
 						/>
 					</Box>

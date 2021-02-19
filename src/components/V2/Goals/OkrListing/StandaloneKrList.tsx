@@ -66,9 +66,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 											<OKRButton
 												className='button-accept'
 												text={'Accept'}
-												handleClick={() => setOpenDrawer({ open: true, okr })}
+												handleClick={() => setOpenDrawer({ open: true, okr, type: 'accept' })}
 											/>
-											<OKRButton className='button-decline' text={'Decline'} />
+											<OKRButton
+												className='button-decline'
+												text={'Decline'}
+												handleClick={() => setOpenDrawer({ open: true, okr, type: 'decline' })}
+											/>
 										</Box>
 									</Box>
 								)}

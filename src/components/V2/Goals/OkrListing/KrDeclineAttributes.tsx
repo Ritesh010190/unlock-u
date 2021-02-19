@@ -4,7 +4,7 @@ import { OKRDrawer } from '../../../Common/OKRDrawer';
 import { KrDeclineAttributesDetail } from './KrDeclineAttributesDetail';
 
 export const KrDeclineAttributes: React.FC<any> = (props) => {
-	const { open, handleDrawerClose } = props;
+	const { open, handleDeclineDrawerClose, loader, declineMessage } = props;
 
 	return (
 		<Fragment>
@@ -12,12 +12,13 @@ export const KrDeclineAttributes: React.FC<any> = (props) => {
 				open={open}
 				transitionDuration={{ enter: 500, exit: 1000 }}
 				headerTitle={'Share your reasons for declining'}
-				children={<KrDeclineAttributesDetail />}
-				moreButton={<></>}
-				handleDrawerClose={(event: any) => handleDrawerClose(event, 'close')}
-				handleSaveClick={(event: any) => handleDrawerClose(event, 'save')}
-				handleCancelClick={(event: any) => handleDrawerClose(event, 'close')}
+				children={<KrDeclineAttributesDetail {...props} />}
+				handleDrawerClose={(event: any) => handleDeclineDrawerClose(event, 'close')}
+				handleSaveClick={(event: any) => handleDeclineDrawerClose(event, 'save')}
+				handleCancelClick={(event: any) => handleDeclineDrawerClose(event, 'close')}
 				hideDefaultButton={false}
+				loader={loader}
+				isSaveButtonDisabled={!declineMessage ? true : false}
 			/>
 		</Fragment>
 	);
