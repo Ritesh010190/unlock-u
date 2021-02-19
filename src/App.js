@@ -22,9 +22,9 @@ const App = (props) => {
 						<img src={ResponsiveImg} alt='responsive' />
 					</Box>
 					<Typography>
-						Oops! This device is currently not compatible with IPAD or other mobile devices. We would soon introduce
-						them for our product. However, if you are still observing this issue in your desktop or laptop, following
-						could be the possible reasons for the same:
+						Oops! This application is currently not compatible with IPAD or other mobile devices. We would soon
+						introduce them for our product. However, if you are still observing this issue in your desktop or laptop,
+						following could be the possible reasons for the same:
 						<br />
 						You browser zoom setting is expanded to more than what the current resolution is set.
 					</Typography>

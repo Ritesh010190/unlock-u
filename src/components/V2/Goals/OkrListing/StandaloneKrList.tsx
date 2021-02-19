@@ -22,6 +22,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		durationCycleDetail,
 		handleKREndOfMonthDateSelection,
 		setOpenDrawer,
+		handleListAction,
+		showGoalAndKrAttribute,
+		showEditLoader,
 	} = props;
 
 	return (
@@ -41,14 +44,14 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col1 okr-drag-wrap'>
 							<Box className='okr-objective'>
 								{/* <DragIndicator /> */}
-								<Box>
+								<Box className='okr-after-edit'>
 									<Tooltip title={okr.keyDescription} arrow>
 										<Typography variant='h4'>{okr.keyDescription}</Typography>
 									</Tooltip>
 								</Box>
 							</Box>
 							<Box className='okr-keys card-toggle'>
-								<OKRButton className='btn3 btn3-gray btn-collapsed' icon={<LinkIcon />} text={'Key Result'} />
+								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />
 
 								{okr.krStatusId === Enums.KR_STATUS_PENDING && (
 									<Box className='action-message-wrap'>
@@ -58,12 +61,24 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										</Box>
 
 										<Box className='orphen-action-btn'>
-											<OKRButton className='btn6 accept-btn' text={'Accept'} handleClick={() => setOpenDrawer(true)} />
-											<OKRButton className='btn6 decline-btn' text={'Decline'} />
+											<OKRButton
+												className='button-accept'
+												text={'Accept'}
+												handleClick={() => setOpenDrawer({ open: true, okr })}
+											/>
+											<OKRButton className='button-decline' text={'Decline'} />
 										</Box>
 									</Box>
 								)}
-								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && <OkrFieldActions />}
+								{okr.krStatusId === Enums.KR_STATUS_ACCEPTED && (
+									<OkrFieldActions
+										handleListAction={handleListAction}
+										showGoalAndKrAttribute={showGoalAndKrAttribute}
+										showEditLoader={showEditLoader}
+										okr={okr}
+										type={'okr'}
+									/>
+								)}
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
@@ -73,6 +88,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 								avatarClassName=''
 								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? true : false}
 								max={3}
+								loginUserAvatar={okr}
 							/>
 						</ListItem>
 						<ListItem className='okr-col3'>

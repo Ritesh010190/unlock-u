@@ -13,6 +13,7 @@ import {
 } from '../../../config/utils';
 import { useSnackbar } from 'notistack';
 import { Dashboard } from '../Dashboard';
+import _ from 'lodash';
 
 export const Goals: React.FC<any> = (props) => {
 	const { isDashboard } = props;
@@ -22,16 +23,20 @@ export const Goals: React.FC<any> = (props) => {
 	const [showAddGoal, setShowAddGoal] = useState<Boolean>(false);
 	const [durationCycleDetail, setDurationCycleDetail] = useState<any>(null);
 
-	const [myGoalList, setMyGoalList] = useState([]);
+	const [myGoalList, setMyGoalList] = useState<any>([]);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [originalGoalList, setOriginalGoalList] = useState([]); //== for filter
-	const [filterCondition, setFilterCondition] = useState({
+	const [originalGoalList, setOriginalGoalList] = useState<any>([]); //== for filter
+	const [filterCondition, setFilterCondition] = useState<any>({
 		score: [],
 		type: [],
 	});
 	const [dashboardDetails, setDashboardDetails] = useState<any>();
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isUnLockRequested, setIsUnLockRequested] = useState<Boolean>(false);
+	const [clearDashboardFilter, setClearDashboardFilter] = useState<Boolean>(false);
+	const [sortOrder, setSortOrder] = useState<string>('asc');
+	const [sortingColumn, setSortingColumn] = useState<string>('');
+	const [maxObjectiveId, setMaxObjectiveId] = useState<Number>(0);
 
 	const year = getLocalStorageItem('currentYear') || null;
 	const cycleDuration = getLocalStorageItem('cycleDuration') || null;
@@ -47,12 +52,13 @@ export const Goals: React.FC<any> = (props) => {
 	useEffect(() => {
 		/** get master data for OKR */
 		props.getOkrMasterData();
-		if (cycleId !== 0) {
-			props.getOkrStatusList(`organisationId=${userDetail.organisationId}`);
-		}
-		fetchOkr(true);
+		props.getOkrStatusList(`organisationId=${userDetail?.organisationId}`);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
+
+	useEffect(() => {
+		fetchOkr(true);
+	}, [cycleId, selectedYear]);
 
 	useEffect(() => {
 		if (props.listOkrSuccess === 'success') {
@@ -64,6 +70,18 @@ export const Goals: React.FC<any> = (props) => {
 
 				setDashboardDetails(props.listOkrResult);
 				setIsUnLockRequested(props.listOkrResult.isUnLockRequested);
+
+				const maxObjectiveIdLocal: any = getLocalStorageItem('maxGoalObjectiveId') || 0;
+				if (maxObjectiveIdLocal) {
+					setMaxObjectiveId(maxObjectiveIdLocal);
+					setTimeout(() => {
+						if (maxObjectiveId === 0 || maxObjectiveId === maxObjectiveIdLocal) {
+							removeLocalStorageItem('maxGoalObjectiveId');
+						}
+
+						setMaxObjectiveId(0);
+					}, 5000);
+				}
 			}
 		} else if (props.listOkrSuccess === 'error') {
 			enqueueSnackbar(t('internalServerError'), {
@@ -96,11 +114,6 @@ export const Goals: React.FC<any> = (props) => {
 		} else if (isDashboard && cycleId !== 0 && !currentUser) {
 			const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
 			props.getDashboardDetail(data, isLoader);
-		} else {
-			console.log('currentUser', currentUser);
-			console.log('userDetail', userDetail);
-			console.log('cycleId', cycleId);
-			console.log('isDashboard', isDashboard);
 		}
 	};
 	const showAddGoalForm = (show: Boolean) => {
@@ -169,18 +182,111 @@ export const Goals: React.FC<any> = (props) => {
 		}
 	};
 
-	/** dashboard */
-	/*const fetchDashboardUpdatedDetails = () => {
-		const data = `empId=${userDetail.employeeId}&cycle=${cycleId}&year=${selectedYear}`;
-		props
-			.getDashboardUpdatedDetails(data)
-			.then((response: any) => {
-				if (response && response.data && response.data.entity) {
-					setDashboardDetails(response.data.entity);
+	//======= Sorting in listing
+	const sortGoalList = (e: any, column: any) => {
+		let sortClass: any = 'desc';
+		if (column === sortingColumn) {
+			sortClass = sortOrder === 'asc' ? 'desc' : 'asc';
+		}
+
+		let list = myGoalList.map((subArray: any) => ({
+			...subArray,
+			myGoalsDetails: _.orderBy(subArray.myGoalsDetails, column, sortClass),
+		}));
+		list = _.orderBy(list, column, sortClass);
+		setMyGoalList(list);
+		setSortOrder(sortClass);
+		setSortingColumn(column);
+	};
+
+	//========= Filter condistion
+	const filterList = (event: any, type: any, obj: any) => {
+		setClearDashboardFilter(true);
+		event.stopPropagation();
+		if (event.target.checked) {
+			if (type === 'score') {
+				const updatedFilterCond = filterCondition.score.map((item: any) => {
+					if (item.id === obj.id) {
+						item.checked = true;
+					}
+					return item;
+				});
+				setFilterCondition({ ...filterCondition, score: updatedFilterCond });
+			} else if (type === 'type') {
+				const updatedFilterCond = filterCondition.type.map((item: any) => {
+					if (item.objectiveId === obj.objectiveId) {
+						item.checked = true;
+					}
+					return item;
+				});
+				setFilterCondition({ ...filterCondition, type: updatedFilterCond });
+			}
+
+			filterGoalList();
+		} else {
+			uncheckFilterCondition(type, obj);
+			filterGoalList();
+		}
+	};
+	const uncheckFilterCondition = (type: any, obj: any) => {
+		if (type === 'score') {
+			const updatedFilterCond = filterCondition.score.map((item: any) => {
+				if (item.id === obj.id) {
+					item.checked = false;
 				}
-			})
-			.catch((err: any) => {});
-	};*/
+				return item;
+			});
+			setFilterCondition({ ...filterCondition, score: updatedFilterCond });
+		} else if (type === 'type') {
+			const updatedFilterCond = filterCondition.type.map((item: any) => {
+				if (item.objectiveId === obj.objectiveId) {
+					item.checked = false;
+				}
+				return item;
+			});
+			setFilterCondition({ ...filterCondition, type: updatedFilterCond });
+		}
+
+		filterGoalList();
+	};
+
+	const filterGoalList = () => {
+		const filteredArray = originalGoalList.filter((item: any) => {
+			const scoreArray = filterCondition.score;
+			const checkedProgress = scoreArray.filter((it: any) => it.checked);
+			if (checkedProgress.length > 0) {
+				const scoreObject = checkedProgress.find((scoreItem: any) => item.okrProgress === scoreItem.code);
+				if (typeof scoreObject === 'undefined') {
+					return false;
+				}
+			}
+			const privateArray = filterCondition.type;
+			const checkedType = privateArray.filter((it: any) => it.checked);
+			if (checkedType.length > 0) {
+				const privateObject = checkedType.find((privateItem: any) => {
+					if (privateItem.objectiveId === 1) {
+						return item.isPrivate === false;
+					} else if (privateItem.objectiveId === 2) {
+						return item.isPrivate === true;
+					}
+					return false;
+				});
+				if (typeof privateObject === 'undefined') {
+					return false;
+				}
+			}
+
+			return true;
+		});
+		setMyGoalList(filteredArray);
+	};
+
+	const clearAllFilter = () => {
+		setClearDashboardFilter(false);
+		updateCheckedOption(false);
+		filterGoalList();
+	};
+
 	return (
 		<Box className='wrapper-container'>
 			<PageHeader
@@ -192,20 +298,24 @@ export const Goals: React.FC<any> = (props) => {
 				currentCycleId={currentCycleId}
 			/>
 
-			<Dashboard
-				{...props}
-				// setClearDashboardFilter={setClearDashboardFilter}
-				// clearDashboardFilter={clearDashboardFilter}
-				listOkrResult={dashboardDetails}
-				listOkrStatusResult={props.listOkrStatusResult}
-				// filterMyGoalsHandler={filterMyGoalsHandler}
-				updateCheckedOption={updateCheckedOption}
-				// onSliceClick={(item) => {
-				// 	setIsClicked(item.id);
-				// }}
-				// filterCleared={filterCleared}
-				// isParentClicked={isClicked}
-			/>
+			{props.listOkrResult &&
+				props.listOkrResult.myGoalOkrResponses &&
+				props.listOkrResult.myGoalOkrResponses.length > 0 && (
+					<Dashboard
+						{...props}
+						// setClearDashboardFilter={setClearDashboardFilter}
+						// clearDashboardFilter={clearDashboardFilter}
+						listOkrResult={dashboardDetails}
+						listOkrStatusResult={props.listOkrStatusResult}
+						// filterMyGoalsHandler={filterMyGoalsHandler}
+						updateCheckedOption={updateCheckedOption}
+						// onSliceClick={(item) => {
+						// 	setIsClicked(item.id);
+						// }}
+						// filterCleared={filterCleared}
+						// isParentClicked={isClicked}
+					/>
+				)}
 
 			<Box className='my-goals-area' id='myObjective'>
 				<OkrListing
@@ -221,6 +331,14 @@ export const Goals: React.FC<any> = (props) => {
 					currentUser={currentUser}
 					durationCycleDetail={durationCycleDetail}
 					year={year}
+					filterCondition={filterCondition}
+					clearAllFilter={clearAllFilter}
+					uncheckFilterCondition={uncheckFilterCondition}
+					filterList={filterList}
+					sortGoalList={sortGoalList}
+					sortingColumn={sortingColumn}
+					sortOrder={sortOrder}
+					maxObjectiveId={maxObjectiveId}
 				/>
 			</Box>
 		</Box>

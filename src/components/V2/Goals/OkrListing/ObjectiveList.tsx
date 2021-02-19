@@ -2,13 +2,14 @@ import React, { Fragment } from 'react';
 import { Box, Collapse, List, ListItem, TextField, Tooltip, Typography } from '@material-ui/core';
 import { AddIconSvg, DragIndicator, DeleteIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
-import { DownArrowIcon, RightArrowIcon } from '../../../../config/svg/ArrowSvg';
+import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import { OKRButton } from '../../../Common/OKRButton';
 import { OkrFieldActions } from '../OkrFieldAction';
 import { getMonthDate } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrTextEdit } from './OkrTextEdit';
+import { OkrPopperMenu } from '../OkrPopperMenu';
 
 export const ObjectiveList: React.FC<any> = (props) => {
 	const {
@@ -29,6 +30,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		handleListAction,
 		showGoalAndKrAttribute,
 		showEditLoader,
+		handleAddUserClick,
+		maxObjectiveId,
 	} = props;
 
 	return (
@@ -36,11 +39,16 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			ref={provided.innerRef}
 			{...provided.draggableProps}
 			{...provided.dragHandleProps}
-			className='my-obj-listing-content'
+			className={
+				maxObjectiveId && okr.goalObjectiveId > maxObjectiveId
+					? 'newly-highlighted my-obj-listing-content'
+					: 'my-obj-listing-content'
+			}
 			key={`okr${okr.goalObjectiveId}`}
 			id={`myGoal${okr.goalObjectiveId}`}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
+			{console.log('maxObjectiveId====>', maxObjectiveId, ' okr.goalObjectiveId  =>', okr.goalObjectiveId)}
 			<Box className='my-obj-listing-inner'>
 				<Box className='okr-head'>
 					<List component='ul'>
@@ -69,8 +77,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 							<Box className='okr-keys card-toggle'>
 								<OKRButton
-									className='btn3 btn-collapsed'
-									icon={!okr.expand ? <RightArrowIcon /> : <DownArrowIcon />}
+									className={okr.expand ? 'button-blue-kr expand' : 'button-blue-kr collapse'}
+									icon={<RightArrowIcon />}
 									text={`${okr?.myGoalsDetails?.length} ${t('keyResults')}`}
 									handleClick={(e) => showActionButton(e, okr, 'expand')}
 								/>
@@ -90,10 +98,8 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								avatarClassName=''
 								isButtonVisible={false}
 								max={3}
+								loginUserAvatar={okr}
 							/>
-							{/**<Button className='add-btn2' onClick={handleAddContributor}>
-								<AddIconSvg />
-							</Button>**/}
 						</ListItem>
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
@@ -121,6 +127,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'okr'} />
+							<OkrPopperMenu />
 						</ListItem>
 					</List>
 				</Box>
@@ -134,9 +141,11 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											<Box className='okr-objective'>
 												<Box>
 													{!kr.edit ? (
-														<Tooltip title={kr.keyDescription} arrow>
-															<Typography variant='h4'>{kr.keyDescription}</Typography>
-														</Tooltip>
+														<Box className='okr-after-edit'>
+															<Tooltip title={kr.keyDescription} arrow>
+																<Typography variant='h4'>{kr.keyDescription}</Typography>
+															</Tooltip>
+														</Box>
 													) : (
 														<OkrTextEdit
 															updateName={updateName}
@@ -151,7 +160,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												</Box>
 											</Box>
 											<Box className='okr-keys card-toggle'>
-												<OKRButton className='btn3  btn3-gray btn-collapsed' text={'Key Result'} />
+												<OKRButton className='button-gray-kr ' text={'Key Result'} />
 												<OkrFieldActions
 													handleListAction={handleListAction}
 													showGoalAndKrAttribute={showGoalAndKrAttribute}
@@ -166,8 +175,10 @@ export const ObjectiveList: React.FC<any> = (props) => {
 												contributorDetails={kr.contributors}
 												addButtonClassName='add-btn'
 												avatarClassName=''
-												isButtonVisible={true}
+												isButtonVisible={false}
 												max={3}
+												handleAddUserClick={(event: any) => handleAddUserClick(event, kr, okr)}
+												loginUserAvatar={okr}
 											/>
 											{/**
 										<Button className='add-btn2'>
@@ -202,6 +213,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
+											<OkrPopperMenu />
 										</ListItem>
 									</List>
 								</Box>

@@ -1,6 +1,7 @@
 @import '../../../../styles/globalVariable.scss';
 .okr-listing-top-wrap {
-	padding: 1.25em 0;
+	margin-top: 0.375em;
+	padding: 0.75em 0.3125em;
 }
 .okr-listing-header {
 	.MuiTypography-body1 {
@@ -15,13 +16,13 @@
 		li {
 			text-transform: uppercase;
 			display: block;
-			padding: 0;
+			padding: 0 0 0 0;
 			&.okr-col1 {
-				width: 52.5%;
-				padding-left: 0.75em;
+				width: 54%;
+				padding-left: 0;
 			}
 			&.okr-col2 {
-				width: 18%;
+				width: 19%;
 			}
 			&.okr-col3 {
 				width: 15%;
@@ -33,7 +34,7 @@
 				justify-content: space-between;
 			}
 			svg {
-				margin-left: 0.25em;
+				margin-left: 0.375em;
 				cursor: pointer;
 			}
 			.sorting-txt {
@@ -59,12 +60,12 @@
 		.expand-all-inner {
 			@include flex;
 			align-items: center;
-			padding: 5px 10px 5px 5px;
+			padding: 5px 12px 5px 10px;
 			@include border-radius(1em);
 			cursor: pointer;
 			@include transition;
 			&:hover {
-				background: #ffff;
+				background: $backgroundColor1;
 				.expand-txt {
 					opacity: 1;
 					font-size: 12px;
@@ -81,19 +82,18 @@
 }
 .my-obj-listing {
 	ul {
-		padding: 1.125em 0;
+		padding: 0.875em 0;
 		@include flex;
 		justify-content: space-between;
 		align-items: center;
 		li {
 			display: block;
-			padding: 0;
+			padding: 0 0 0 0;
 			&.okr-col1 {
-				width: 53%;
-				padding-left: 1em;
+				width: 54%;
 			}
 			&.okr-col2 {
-				width: 18%;
+				width: 19%;
 			}
 			&.okr-col3 {
 				width: 15%;
@@ -111,8 +111,8 @@
 				}
 			}
 			.okr-objective {
-				padding-right: 1.875em;
-				padding-left: 1.5625em;
+				max-width: 85%;
+				padding-left: 2.5625em;
 				position: relative;
 				min-height: 3.5em;
 				.okr-after-edit {
@@ -129,10 +129,11 @@
 				> svg {
 					position: absolute;
 					top: 0.75em;
-					left: -0.7em;
+					left: 0.3125em;
 				}
 				.edit-okr-field {
 					position: relative;
+					@include animation(fade-in 1.5s);
 					.MuiInput-underline:before,
 					.MuiInput-underline:after {
 						display: none;
@@ -184,8 +185,8 @@
 			}
 			&.okr-drag-wrap {
 				.card-toggle {
-					padding-left: 1.5625em;
-					padding-top: 0.375em;
+					padding-left: 2.5625em;
+					padding-top: 0.1875em;
 				}
 			}
 			.date-settings {
@@ -213,10 +214,12 @@
 			position: relative;
 			@include transition;
 			background-color: $backgroundColor1;
-			border-radius: 6px;
+			@include border-radius(0.375em);
+			@include box-shadow(0px 0px 5px $color3Light4);
+
 			&:hover,
 			&.active-okr-list {
-				box-shadow: $color3Light3;
+				@include box-shadow(0px 10px 30px $color3Light3);
 			}
 			.okr-head {
 				&:hover {
@@ -232,7 +235,7 @@
 
 						.action-message {
 							opacity: 0;
-							@include transition;
+							@include transition-value(all ease-in-out 0.6s);
 						}
 					}
 				}
@@ -243,10 +246,11 @@
 					padding-top: 4px;
 					.my-obj-listing-inner {
 						padding: 0px;
+						box-shadow: none;
 						ul {
 							li {
 								&.okr-col1 {
-									width: 49.5%;
+									width: 50.7%;
 								}
 							}
 						}
@@ -258,8 +262,9 @@
 							}
 						}
 						.okr-objective {
+							max-width: 84%;
 							svg {
-								left: -0.5625em;
+								left: 0.4375em;
 							}
 						}
 					}
@@ -280,17 +285,8 @@
 		&.kr-listing-content {
 			.my-obj-listing-inner {
 				ul {
-					background-color: #f1f3f4;
-					border-radius: 6px;
-					li {
-						.okr-objective {
-							.MuiBox-root {
-								.MuiTypography-h4 {
-									font-weight: normal;
-								}
-							}
-						}
-					}
+					background-color: $backgroundColor9;
+					@include border-radius(6px);
 				}
 			}
 		}
@@ -313,10 +309,10 @@
 				left: 0.3125em;
 				background: $backgroundColor9;
 				opacity: 0;
-				@include transition;
+				@include transition-value(all ease-in-out 0.6s);
 				@include border-radius(1em);
 				.MuiButton-root {
-					margin-right: 0.5em;
+					margin-right: 0.25em;
 				}
 			}
 			&:hover {
@@ -327,6 +323,11 @@
 					.action-message {
 						opacity: 0;
 						@include transition;
+					}
+				}
+				.card-toggle {
+					.okr-field-actions {
+						opacity: 1;
 					}
 				}
 			}
@@ -414,7 +415,7 @@
 			}
 			.okr-field-actions {
 				opacity: 0;
-				@include transition;
+				@include transition-value(all ease-in-out 0.6s);
 				margin-left: 1em;
 			}
 			.action-message-wrap {
@@ -457,32 +458,6 @@
 .key-result-action {
 	padding-bottom: 0.3125em;
 }
-.MuiButton-root {
-	&.add-key-btn {
-		border: 1px solid rgba(161, 171, 185, 0.5);
-		border-radius: 6px;
-		padding: 0.625em 1.125em;
-		color: $color1;
-		.MuiButton-label {
-			span {
-				width: 30px;
-				height: 30px;
-				background: $color1;
-				border-radius: 100%;
-				@include flex;
-				justify-content: center;
-				align-items: center;
-				margin-right: 0.9375em;
-				svg {
-					width: 12px;
-					path {
-						stroke: $backgroundColor1;
-					}
-				}
-			}
-		}
-	}
-}
 .add-kr-textfield {
 	margin-bottom: 0.5em;
 	min-height: 6.25em;
@@ -490,8 +465,7 @@
 	background: $backgroundColor9;
 	border-radius: 6px;
 	@include transition;
-	animation-name: slide-down;
-	animation-duration: 1s;
+	@include animation(slide-down 1s);
 
 	&:hover {
 		background-color: $backgroundColor9;
@@ -530,7 +504,7 @@
 		padding-bottom: 1.875em;
 		.MuiInput-root {
 			.MuiInput-input {
-				border-bottom: 1.4px solid rgba(161, 171, 185, 0.5);
+				border-bottom: 1.4px solid $color2Light1;
 				padding: 0 0 0.375em;
 			}
 		}
@@ -564,12 +538,33 @@
 			@include flex;
 		}
 	}
+	.add-objective-dropdown {
+		.add-objective-select {
+			width: 100%;
+			.MuiInput-input {
+				color: $color3Light2;
+				background: none !important;
+				line-height: 28px;
+			}
+			.MuiSelect-icon {
+				top: calc(50% - 19px);
+			}
+		}
+		.add-objective-short-des {
+			padding-top: 0.3125em;
+			font-size: $textSize3;
+			font-style: italic;
+			color: $color3Light2;
+			font-weight: $fontWeightMed;
+		}
+	}
 }
-.kr-add-objective-drawer {
+.kr-add-objective {
 	.MuiListItem-gutters {
 		padding: 1em 0.625em;
 		border-bottom: 1px solid $color10;
 		@include transition;
+		justify-content: space-between;
 		&:hover {
 			background: $backgroundColor2;
 		}
@@ -597,6 +592,7 @@
 		border-radius: 3px;
 		font-size: $textSize2;
 		line-height: 18px;
+		min-width: auto;
 	}
 	.create-new-object {
 		padding-top: 1.25em;
@@ -623,6 +619,56 @@
 			}
 			&:hover {
 				background: none;
+			}
+		}
+	}
+}
+.MuiMenu-paper {
+	li.kr-add-existing-objective {
+		padding: 1em 1.25em;
+		border-bottom: 1px solid $color10;
+		@include transition;
+
+		&:hover {
+			background: $backgroundColor2;
+		}
+		.kr-add-objective {
+			@include flex;
+			justify-content: space-between;
+			width: 100%;
+		}
+		&:last-child {
+			border-bottom: 0px;
+		}
+	}
+}
+
+.kr-decline-form {
+	.decline-img-section {
+		text-align: center;
+		padding-bottom: 3.3em;
+		img {
+			max-width: 55%;
+		}
+	}
+	.kr-field-row {
+		.kr-text-field {
+			border-bottom: 1.4px solid $color2Light1;
+			padding: 0 0 0.75em;
+			&:hover {
+				border-bottom: 1.4px solid $color1;
+				.MuiFormLabel-root {
+					color: $color1 !important;
+				}
+			}
+			&.Mui-error {
+				border-bottom: 1.4px solid $backgroundColor6;
+				.MuiFormLabel-root {
+					color: $backgroundColor6 !important;
+				}
+				&:hover {
+					border-bottom: 1.4px solid $backgroundColor6;
+				}
 			}
 		}
 	}

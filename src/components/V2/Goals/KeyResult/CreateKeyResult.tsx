@@ -9,6 +9,7 @@ import { KeyResultAttributes } from './KeyResultAttributes';
 import { formatDate, getDifferenceBetweenDates } from '../../../../config/utils';
 import { OKRButton } from '../../../Common/OKRButton';
 import AlertDialog from '../../../Common/Dialog';
+import { CommonMessages } from '../CommonMessages';
 
 interface keyResultFormDataProps {
 	index: Number;
@@ -33,6 +34,8 @@ interface CreateKeyResultProps {
 	resetKeyAttributeById: (item: any) => void;
 	objectiveDetail?: any;
 	goalDetail?: any;
+	updateKrAttributes: (item: any) => any;
+	setGoalDetail?: any;
 }
 
 export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
@@ -48,6 +51,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 		objectiveStartDate,
 		objectiveDetail,
 		goalDetail,
+		setGoalDetail,
 	} = props;
 	const defaultKRDateError = { error: '', helperText: '' };
 
@@ -58,11 +62,14 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [krAttrDateError, setKRAttrDateError] = useState<any>(defaultKRDateError);
 	const [keyAttribute, setKeyAttribute] = useState<any>({});
+	const [krLoader, setKrLoader] = useState<Boolean>(false);
+	const [snackbarProps, setSnackbarProps] = useState<any>({});
 
 	/** ======================================== */
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, kr } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
+			console.log(kr);
 			setKeyAttribute(kr);
 			setOpenDrawer(true);
 		} else {
@@ -108,10 +115,11 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 			: true;
 	};
 
-	const handleDrawerClose = (_event: any, type: String) => {
+	const handleDrawerClose = async (_event: any, type: String) => {
 		setKRAttrDateError(defaultKRDateError);
 		setIsUpdated(false);
 		if (type === 'save') {
+			setSnackbarProps({});
 			const datesDifferenceInDays = moment(
 				new Date(keyAttribute.startDate ? keyAttribute.startDate : keyData.startDate || new Date())
 			).isAfter(new Date(keyAttribute.dueDate ? keyAttribute.dueDate : keyData.dueDate || new Date()), 'days');
@@ -122,7 +130,19 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					helperText: t('startDateEndDateError'),
 				});
 			} else {
-				updateFormDetail(keyData, '', '', true, keyAttribute);
+				const { showAttributeDrawer, actionType } = goalDetail || {};
+				if (showAttributeDrawer && actionType === 'editKR') {
+					setKrLoader(true);
+					const data = { ...keyAttribute };
+					const response = await props.updateKrAttributes(data);
+					if (response && response.data && response.data.status === 200) {
+						setSnackbarProps({ show: true, message: response?.data?.messageList?.Result, variant: 'success' });
+						setKrLoader(false);
+						setGoalDetail({});
+					}
+				} else {
+					updateFormDetail(keyData, '', '', true, keyAttribute);
+				}
 				setKRAttrDateError(defaultKRDateError);
 				setOpenDrawer(false);
 				setKeyAttribute({});
@@ -149,6 +169,8 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 
 	return (
 		<Fragment>
+			{snackbarProps.show && <CommonMessages snackbarProps={snackbarProps} setSnackbarProps={setSnackbarProps} />}
+
 			<Box className='create-kr'>
 				<Box className='kr-field' display='flex' alignItems='center' justifyContent='space-between'>
 					<TextField
@@ -223,6 +245,7 @@ export const CreateKeyResult: React.FC<CreateKeyResultProps> = (props) => {
 					setKeyAttribute={setKeyAttribute}
 					keyAttribute={keyAttribute}
 					setKRAttrDateError={setKRAttrDateError}
+					loader={krLoader}
 					{...props}
 				/>
 			)}

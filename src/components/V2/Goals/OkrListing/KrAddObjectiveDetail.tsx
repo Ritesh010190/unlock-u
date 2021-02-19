@@ -1,7 +1,6 @@
 import React from 'react';
 import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { OKRButton } from '../../../Common/OKRButton';
-
 import { AddIconSvg } from '../../../../config/svg/CommonSvg';
 
 export const KrAddObjectiveDetail: React.FC<any> = (props) => {
@@ -9,7 +8,7 @@ export const KrAddObjectiveDetail: React.FC<any> = (props) => {
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
 				<Typography variant='body1'>Pick an existing Objective to associate your Key Result with</Typography>
-				<Box className='kr-add-objective-drawer'>
+				<Box className='kr-add-objective-drawer kr-add-objective'>
 					<List component='ul' className=''>
 						<ListItem className=''>
 							<Box className='kr-add-objective-left'>
