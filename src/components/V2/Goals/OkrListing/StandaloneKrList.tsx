@@ -8,6 +8,7 @@ import { getMonthDate } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { OkrPopperMenu } from '../OkrPopperMenu';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -27,6 +28,8 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		showEditLoader,
 		currentCycleEndDate,
 		showAddToObjective,
+		handleDeleteOkr,
+		t,
 	} = props;
 
 	return (
@@ -122,11 +125,12 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										module='goal'
 									/>
 								</Box>
-								<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'kr'} />
+							<OkrPopperMenu okr={okr} type={3} t={t} handleDeleteOkr={handleDeleteOkr} />
 						</ListItem>
 					</List>
 				</Box>

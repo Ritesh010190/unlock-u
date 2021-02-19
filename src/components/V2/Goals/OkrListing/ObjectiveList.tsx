@@ -39,6 +39,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 		saveChanges,
 		handleNewKeyResultChange,
 		showSaveAndExitButton,
+		handleDeleteOkr,
 	} = props;
 
 	return (
@@ -145,12 +146,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										module='goal'
 									/>
 								</Box>
-								<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'okr'} />
-							<OkrPopperMenu />
+							<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} />
 						</ListItem>
 					</List>
 				</Box>
@@ -228,12 +229,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 														module='goal'
 													/>
 												</Box>
-												<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+												<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
-											<OkrPopperMenu />
+											<OkrPopperMenu okr={okr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} />
 										</ListItem>
 									</List>
 								</Box>
@@ -287,12 +288,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 								<OKRButton
 									className='button-blue-text'
 									text={'Cancel'}
-									handleClick={(e: any) => saveChanges(e, okr, 2)}
+									handleClick={(e: any) => saveChanges(e, okr, 1)}
 								/>
 								<OKRButton
 									className='button-blue-filled'
 									text={t('saveAndExitBtn')}
-									handleClick={(e: any) => saveChanges(e, okr, 1)}
+									handleClick={(e: any) => saveChanges(e, okr, 2)}
 								/>
 							</Box>
 						)}

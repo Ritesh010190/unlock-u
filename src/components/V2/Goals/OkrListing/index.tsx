@@ -40,7 +40,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		setFormSubmit,
 		formSubmit,
 		isGoalCreated,
+		keyDetailObject,
+		goalDetailObject,
 	} = props;
+
 	const contributorObject = {
 		employeeId: 0,
 		designation: '',
@@ -236,6 +239,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
+
 	const handleDrawerObjClose = (event: any, type: String, keyData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -261,11 +265,13 @@ export const OkrListing: React.FC<any> = (props) => {
 			// setModalProps({ open: false, type: '', message: '', module: '' });
 		}
 	};
+
 	const onHandleSelectGoal = (event: any, item: any) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setSelectedGoalDetail(item);
 	};
+
 	const onHandleCreateGoalWithKR = (event: any, keyData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -525,7 +531,13 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(newList);
 	};
 
-	const saveChanges = (event: any, okr: any, saveType: number) => {};
+	const saveChanges = (event: any, okr: any, saveType: number) => {
+		const data = okr;
+		data.objectiveCycleId = currentCycleId;
+		if (saveType === 2 || saveType === 3) {
+			saveAndEditObjectiveAndKr(data, saveType, false);
+		}
+	};
 
 	const handleNewKeyResultChange = useCallback((e: any, okr: any) => {
 		const value = e.target.value;
@@ -535,6 +547,8 @@ export const OkrListing: React.FC<any> = (props) => {
 			setShowSaveAndExitButton({ show: false, id: okr.goalObjectiveId });
 		}
 	}, []);
+
+	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {};
 
 	return (
 		<Fragment>
@@ -619,6 +633,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
 						/>
 					)}
 				</Fragment>
@@ -642,6 +658,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
 						/>
 					)}
 				</Fragment>
@@ -690,6 +708,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	t={t}
 																	{...props}
 																	showAddToObjective={showAddToObjective}
+																	handleDeleteOkr={handleDeleteOkr}
 																/>
 															) : (
 																<ObjectiveList
@@ -715,6 +734,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	saveChanges={saveChanges}
 																	handleNewKeyResultChange={handleNewKeyResultChange}
 																	showSaveAndExitButton={showSaveAndExitButton}
+																	handleDeleteOkr={handleDeleteOkr}
 																	{...props}
 																/>
 															)}
