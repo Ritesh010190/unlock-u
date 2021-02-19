@@ -40,7 +40,10 @@ export const OkrListing: React.FC<any> = (props) => {
 		setFormSubmit,
 		formSubmit,
 		isGoalCreated,
+		keyDetailObject,
+		goalDetailObject,
 	} = props;
+
 	const contributorObject = {
 		employeeId: 0,
 		designation: '',
@@ -579,6 +582,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
 						/>
 					)}
 				</Fragment>
@@ -602,6 +607,8 @@ export const OkrListing: React.FC<any> = (props) => {
 							setFormSubmit={setFormSubmit}
 							formSubmit={formSubmit}
 							isGoalCreated={isGoalCreated}
+							keyDetailObject={keyDetailObject}
+							goalDetailObject={goalDetailObject}
 						/>
 					)}
 				</Fragment>

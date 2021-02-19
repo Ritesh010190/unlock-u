@@ -36,47 +36,12 @@ export const CreateObjective: React.FC<any> = (props) => {
 		setFormSubmit,
 		formSubmit,
 		isGoalCreated,
+		keyDetailObject,
+		goalDetailObject,
 	} = props;
 
 	const { year, quarterSymbol }: CurrentQuarterAndYearProps = getCurrentQuarterAndYear();
-	const { employeeId }: any = getUserDetails();
-	const keyDetailObject = {
-		id: createUUID(),
-		goalKeyId: 0,
-		keyDescription: '',
-		score: 0,
-		startDate: formatDate(new Date()),
-		dueDate: formatDate(currentCycleEndDate),
-		importedType: 0,
-		importedId: 0,
-		progress: 0,
-		source: 0,
-		contributors: [],
-		metricId: 0,
-		currencyId: 0,
-		currentValue: 0,
-		targetValue: 0,
-		assignmentTypeId: 0,
-	};
-	const goalDetailObject = {
-		goalObjectiveId: 0,
-		employeeId,
-		year,
-		isPrivate: false,
-		objectiveName: '',
-		objectiveDescription: '',
-		objectiveCycleId: currentCycleId,
-		startDate: formatDate(new Date()),
-		endDate: formatDate(currentCycleEndDate),
-		progress: 0,
-		source: 0,
-		sequence: 0,
-		goalStatusId: 0,
-		goalTypeId: 0,
-		myGoalsDetails: [],
-		showCurrentTarget: false,
-		metricName: '',
-	};
+
 	const defaultGaolDateError = { error: '', helperText: '' };
 
 	/** ========= state hooks start ============*/
