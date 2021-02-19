@@ -193,6 +193,7 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 		setModalProps({ open: false, type: '', message: '', module: '' });
 	};
+
 	const handleDrawerObjClose = (event: any, type: String, keyData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -218,11 +219,13 @@ export const OkrListing: React.FC<any> = (props) => {
 			// setModalProps({ open: false, type: '', message: '', module: '' });
 		}
 	};
+
 	const onHandleSelectGoal = (event: any, item: any) => {
 		event.preventDefault();
 		event.stopPropagation();
 		setSelectedGoalDetail(item);
 	};
+
 	const onHandleCreateGoalWithKR = (event: any, keyData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -499,6 +502,8 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	}, []);
 
+	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {};
+
 	return (
 		<Fragment>
 			{addContributorOpen ? (
@@ -657,6 +662,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	t={t}
 																	{...props}
 																	showAddToObjective={showAddToObjective}
+																	handleDeleteOkr={handleDeleteOkr}
 																/>
 															) : (
 																<ObjectiveList
@@ -682,6 +688,7 @@ export const OkrListing: React.FC<any> = (props) => {
 																	saveChanges={saveChanges}
 																	handleNewKeyResultChange={handleNewKeyResultChange}
 																	showSaveAndExitButton={showSaveAndExitButton}
+																	handleDeleteOkr={handleDeleteOkr}
 																	{...props}
 																/>
 															)}
