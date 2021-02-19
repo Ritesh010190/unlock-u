@@ -44,7 +44,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		keyDetailObject,
 		goalDetailObject,
 		acceptKr,
-		okrMasterData,
 	} = props;
 	const { enqueueSnackbar } = useSnackbar();
 	const contributorObject = {
@@ -67,27 +66,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		metricName: '',
 		currencyName: '',
 		objectiveName: '',
-	};
-	const defaultAcceptRequest = {
-		goalKeyId: 0,
-		goalObjectiveId: 0,
-		keyDescription: '',
-		objectiveName: '',
-		score: 0,
-		startDate: '2021-02-19T09:52:25.606Z',
-		dueDate: '2021-02-19T09:52:25.606Z',
-		krStatusId: 0,
-		importedType: 0,
-		importedId: 0,
-		progress: 0,
-		source: 0,
-		currentValue: 0,
-		targetValue: 0,
-		assignmentTypeId: 0,
-		krAssignerMessage: '',
-		krAssigneeMessage: '',
-		currencyId: 0,
-		currencyCode: '',
 	};
 	const [openCalender, setOpenCalender] = useState<boolean>(false);
 	const [openDrawer, setOpenDrawer] = useState<any>({});
