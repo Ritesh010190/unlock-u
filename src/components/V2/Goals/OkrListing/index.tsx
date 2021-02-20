@@ -849,7 +849,7 @@ export const OkrListing: React.FC<any> = (props) => {
 										{myGoalList && myGoalList.length > 0 ? (
 											myGoalList.map((okr: any, index: number) => (
 												<Draggable
-													key={okr.goalObjectiveId}
+													key={okr.assignmentTypeId === 1 ? okr.goalKeyId : okr.goalObjectiveId}
 													draggableId={`draggable_${okr.goalObjectiveId}`}
 													index={index}
 													isDragDisabled={currentUser ? true : false}
