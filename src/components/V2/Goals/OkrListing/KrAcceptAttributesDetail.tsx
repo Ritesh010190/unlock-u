@@ -97,7 +97,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	};
 
 	const [anchorEl, setAnchorEl] = useState<any>(null);
-	const [selectedIndex, setSelectedIndex] = useState<any>(0);
+	const [selectedIndex, setSelectedIndex] = useState<any>(null);
 
 	const handleClickListItem = (event: any) => {
 		setAnchorEl(event.currentTarget);
@@ -313,9 +313,11 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 					<Box className='kr-field-row add-objective-dropdown'>
 						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
 						<List component='nav' aria-label='Device settings' className='add-objective-select'>
-							<ListItem>
-								<Typography onClick={handleClickListItem}>choose test</Typography>
-							</ListItem>
+							{selectedIndex === null && (
+								<ListItem>
+									<Typography onClick={handleClickListItem}>choose test</Typography>
+								</ListItem>
+							)}
 							{filterGoal &&
 								filterGoal.map((item: any, index: any) => {
 									if (index === selectedIndex) {
@@ -325,6 +327,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												aria-haspopup='true'
 												aria-controls='lock-menu'
 												aria-label='when device is locked'
+												onClick={handleClickListItem}
 											>
 												<Box className=''>
 													{index}
