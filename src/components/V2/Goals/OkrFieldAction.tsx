@@ -5,6 +5,7 @@ import { EditIcon } from '../../../config/svg/CommonSvg';
 import { AddObjectivesIcon, SettingsIcon } from '../../../config/svg/MyGoalSvg';
 import { OKRButton } from '../../Common/OKRButton';
 import './style.scss';
+import AutoSaveIcon from '../../../images/save.gif';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
 	const { handleListAction, okr, kr, type, showGoalAndKrAttribute, showEditLoader, showAddToObjective } = props;
@@ -27,7 +28,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
 			/>
 			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
-				<OKRButton className='settings-btn' text={'...'} />
+				<img src={AutoSaveIcon} alt='...' />
 			)}
 
 			{/* Not in Scope */}
