@@ -276,7 +276,7 @@ export default function AskFeedback(props) {
 									<ListItem>
 										<ListItemText
 											className='active-key'
-											primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
+											primary={keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription}
 										/>
 									</ListItem>
 								</List>

@@ -192,6 +192,7 @@ export default function Feedback(props) {
 		notificationBy,
 		resetNotificationData,
 		alignment,
+		openFeedbackType,
 	} = props;
 	const { t } = useTranslation();
 
@@ -209,6 +210,17 @@ export default function Feedback(props) {
 		}
 	}, [showGiveFeedback]);
 
+	useEffect(() => {
+		console.log(openFeedbackType);
+		if (openFeedbackType === 1) {
+			handleAskFeedback();
+		} else if (openFeedbackType === 2) {
+			handleViewFeedback();
+		} else if (openFeedbackType === 3) {
+			handleRequestOneOnOne();
+		}
+	}, [openFeedbackType]);
+
 	const handleClose = () => {
 		//	resetNotificationData();
 		//===
@@ -220,8 +232,10 @@ export default function Feedback(props) {
 	};
 
 	const handleAskFeedback = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 		resetFeedback();
 		handleClose();
 		setOpenAskFeedback(true);
@@ -251,8 +265,10 @@ export default function Feedback(props) {
 	};
 
 	const handleRequestOneOnOne = (e) => {
-		e.preventDefault();
-		e.stopPropagation();
+		if (e) {
+			e.preventDefault();
+			e.stopPropagation();
+		}
 		resetFeedback();
 		handleClose();
 		// setOpenViewFeedback(false);

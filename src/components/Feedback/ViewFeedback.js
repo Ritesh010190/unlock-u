@@ -201,7 +201,7 @@ export default function ViewFeedback(props) {
 								<ListItem>
 									<ListItemText
 										className='active-key'
-										primary={keysDetail.find((item) => item.goalKeyId === typeOnId).keyDescription}
+										primary={keysDetail.find((item) => item.goalKeyId === typeOnId)?.keyDescription}
 									/>
 								</ListItem>
 							</List>

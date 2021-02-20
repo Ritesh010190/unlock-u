@@ -155,7 +155,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'okr'} />
-							<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} />
+							<OkrPopperMenu okr={okr} type={1} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
 						</ListItem>
 					</List>
 				</Box>
@@ -242,7 +242,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
-											<OkrPopperMenu okr={okr} kr={kr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} />
+											<OkrPopperMenu okr={okr} kr={kr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} {...props} />
 										</ListItem>
 									</List>
 								</Box>
