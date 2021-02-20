@@ -108,13 +108,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									showGoalAndKrAttribute={showGoalAndKrAttribute}
 									showEditLoader={showEditLoader}
 									okr={okr}
-									type={'okr'}
+									type={1}
 								/>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col2'>
 							<UserAvatarGroup
-								contributorDetails={okr.contributors}
+								contributorDetails={
+									okr.contributors && okr.contributors.length
+										? okr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+										: []
+								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={false}
@@ -190,13 +194,17 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													showGoalAndKrAttribute={showGoalAndKrAttribute}
 													okr={okr}
 													kr={kr}
-													type={'kr'}
+													type={2}
 												/>
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col2'>
 											<UserAvatarGroup
-												contributorDetails={kr.contributors}
+												contributorDetails={
+													kr.contributors && kr.contributors.length
+														? kr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+														: []
+												}
 												addButtonClassName='add-btn'
 												avatarClassName=''
 												isButtonVisible={false}
@@ -234,7 +242,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
-											<OkrPopperMenu okr={okr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} />
+											<OkrPopperMenu okr={okr} kr={kr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} />
 										</ListItem>
 									</List>
 								</Box>
@@ -256,12 +264,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</Box>
 					)}
 					<Box className='key-result-action'>
-						<OKRButton
+						{/**	<OKRButton
 							className='add-key-btn'
 							handleClick={(e: any) => addNewKeyResult(e, okr)}
 							icon={<AddIconSvg />}
 							text={'Add Key Result'}
-						/>
+						/> */}
 					</Box>
 				</Collapse>
 				{okr.expand && (

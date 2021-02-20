@@ -382,7 +382,7 @@
 	"unlockRequest": "Problem while raising unlock request",
 	"okr": "OKR",
 	"someErrorOccurred": "An error occurred",
-	"deleteConfirmationforAlignment": "Are you sure you want to delete the {{type}}?",
+	"deleteConfirmationForAlignment": "Are you sure you want to delete the {{type}}?",
 	"deletedMessage": "{{message}} deleted successfully",
 	"deletedMessageFail": "Problem while deleting {{message}}",
 
@@ -590,5 +590,7 @@
 	"KrAttributeText": "Key Result Attribute",
 	"deleteKeyResult": "Delete Key Result",
 	"accept": "Accept",
-	"decline": "Decline"
+	"decline": "Decline",
+	"deleteKRContributor": "Are you sure you want to delete this contributor?",
+	"blankValueText": "Please enter value"
 }
