@@ -312,10 +312,12 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 
 					<Box className='kr-field-row add-objective-dropdown'>
 						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
-						<List component='nav' aria-label='Device settings' className='add-objective-select'>
+						<List component='ul' aria-label='Device settings' className='add-objective-select'>
 							{selectedIndex === null && (
-								<ListItem>
-									<Typography onClick={handleClickListItem}>choose test</Typography>
+								<ListItem className='choose-txt'>
+									<Typography variant='body1' onClick={handleClickListItem}>
+										{'Choose an Objective to add this Key Result...'}
+									</Typography>
 								</ListItem>
 							)}
 							{filterGoal &&
@@ -323,18 +325,62 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 									if (index === selectedIndex) {
 										return (
 											<ListItem
-												button
 												aria-haspopup='true'
-												aria-controls='lock-menu'
-												aria-label='when device is locked'
 												onClick={handleClickListItem}
+												className='add-objective-select-list'
 											>
-												<Box className=''>
-													{index}
-													{selectedIndex}
+												<Box className='kr-add-objective-left'>
+													<Box className='obj-head-title'>
+														<Typography variant='h4'>{item.objectiveName}</Typography>
+													</Box>
+													<Box className='kr-short-info'>
+														<OKRButton
+															className='btn-grey-border'
+															text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
+														/>
+														<Typography variant='body2'>
+															{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
+														</Typography>
+													</Box>
+												</Box>
+												<Box className='kr-add-objective-right'>
+													<ListItemAvatar>
+														<UserAvatarGroup
+															contributorDetails={item.contributors}
+															avatarClassName='contributor-people-img'
+															isButtonVisible={false}
+															isButtonDisable={true}
+															avatarGroupClassName='contributor-user-avatar'
+															loginUserAvatar={item}
+															max={3}
+														/>
+													</ListItemAvatar>
+												</Box>
+											</ListItem>
+										);
+									}
+								})}
+						</List>
+						<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
+							<MenuItem className='kr-add-objective kr-add-existing-objective'>
+								<MenuList className='kr-add-objective-wrap-list'>
+									{filterGoal &&
+										filterGoal.map((item: any, index: any) => {
+											//	{options.map((option, index) => (
+											return (
+												<MenuItem
+													className=''
+													key={item}
+													//disabled={index === 0}
+													selected={index === selectedIndex}
+													onClick={(event) => handleMenuItemClick(event, index)}
+												>
 													<Box className='kr-add-objective-left'>
 														<Box className='obj-head-title'>
-															<Typography variant='h4'>{item.objectiveName}</Typography>
+															<Typography variant='h4'>
+																{item.objectiveName}
+																{index}
+															</Typography>
 														</Box>
 														<Box className='kr-short-info'>
 															<OKRButton
@@ -359,63 +405,11 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 															/>
 														</ListItemAvatar>
 													</Box>
-												</Box>
-											</ListItem>
-										);
-									}
-								})}
-						</List>
-						<Menu id='lock-menu' anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose}>
-							<MenuItem className='kr-add-objective kr-add-existing-objective'>
-								<MenuList className='kr-add-objective-wrap-list'>
-									{filterGoal &&
-										filterGoal.map((item: any, index: any) => {
-											//	{options.map((option, index) => (
-											return (
-												<MenuItem
-													className=''
-													key={item}
-													//disabled={index === 0}
-													selected={index === selectedIndex}
-													onClick={(event) => handleMenuItemClick(event, index)}
-												>
-													<MenuList className=''>
-														<MenuItem className=''>
-															<Box className='kr-add-objective-left'>
-																<Box className='obj-head-title'>
-																	<Typography variant='h4'>
-																		{item.objectiveName}
-																		{index}
-																	</Typography>
-																</Box>
-																<Box className='kr-short-info'>
-																	<OKRButton
-																		className='btn-grey-border'
-																		text={`${item.myGoalsDetails ? item.myGoalsDetails.length : ''} Key Result`}
-																	/>
-																	<Typography variant='body2'>
-																		{getMonthDate(item.dueDate)}, Cycle: {item.dueCycle}
-																	</Typography>
-																</Box>
-															</Box>
-															<Box className='kr-add-objective-right'>
-																<ListItemAvatar>
-																	<UserAvatarGroup
-																		contributorDetails={item.contributors}
-																		avatarClassName='contributor-people-img'
-																		isButtonVisible={false}
-																		isButtonDisable={true}
-																		avatarGroupClassName='contributor-user-avatar'
-																		loginUserAvatar={item}
-																		max={3}
-																	/>
-																</ListItemAvatar>
-															</Box>
-														</MenuItem>
-													</MenuList>
 												</MenuItem>
 											);
 										})}
+								</MenuList>
+								<MenuList>
 									<MenuItem disabled className='create-new-object select-create-new-object'>
 										<OKRButton
 											className='create-obj-btn'
@@ -427,7 +421,9 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 								</MenuList>
 							</MenuItem>
 						</Menu>
-
+						<Typography variant='body1' className='add-objective-short-des'>
+							If you are not sure leave it as is.
+						</Typography>
 						<Select
 							labelId='label'
 							id='select'

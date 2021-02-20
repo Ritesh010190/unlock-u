@@ -571,6 +571,8 @@
 }
 .kr-add-objective,
 .add-objective-select {
+	padding-bottom: 0px !important;
+
 	.MuiListItem-gutters {
 		padding: 1em 0.625em;
 		border-bottom: 1px solid $color10;
@@ -580,6 +582,50 @@
 		&:hover,
 		&.active {
 			background: $backgroundColor2;
+		}
+		&.MuiListItem-root.Mui-selected {
+			background: $backgroundColor2 !important;
+		}
+		&.add-objective-select-list {
+			padding: 1em 0.375em !important;
+			border-bottom: 1.4px solid rgba(161, 171, 185, 0.5) !important;
+			position: relative;
+			&:after {
+				content: '';
+				background: url(../../../../images/arrow-down-fill.svg);
+				width: 10px;
+				height: 10px;
+				background-repeat: no-repeat;
+				position: absolute;
+				right: 0;
+				top: 50%;
+				margin-top: -5px;
+			}
+		}
+		&.choose-txt {
+			color: rgba(41, 41, 41, 0.5);
+			background: none !important;
+			line-height: 28px !important;
+			border-bottom: 1.4px solid rgba(51, 79, 119, 0.5) !important;
+			padding: 0 0 0.375em !important;
+			position: relative;
+			.MuiTypography-root {
+				color: rgba(41, 41, 41, 0.5) !important;
+			}
+			&:after {
+				content: '';
+				background: url(../../../../images/arrow-down-fill.svg);
+				width: 10px;
+				height: 10px;
+				background-repeat: no-repeat;
+				position: absolute;
+				right: 9px;
+				top: 50%;
+				margin-top: -9px;
+			}
+		}
+		.MuiTouchRipple-root {
+			display: none !important;
 		}
 	}
 	.kr-add-objective-left {
@@ -617,6 +663,7 @@
 
 	&.kr-add-existing-objective {
 		max-width: 48vw;
+		min-width: 48vw;
 		margin-right: 0px;
 		margin-top: 0px;
 		padding: 0px;
@@ -636,6 +683,11 @@
 			.kr-add-objective-left {
 				width: 65%;
 			}
+		}
+		.kr-add-objective-wrap-list {
+			max-height: 325px;
+			overflow-y: auto;
+			@include custom-scrollbar;
 		}
 	}
 }
@@ -668,7 +720,7 @@
 		}
 	}
 	&.select-create-new-object {
-		padding: 35px 1.25em 28px;
+		padding: 35px 1.25em 28px !important;
 		border: 0px;
 		background: none !important;
 		.MuiButton-root.create-obj-btn {
