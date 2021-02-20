@@ -591,5 +591,5 @@
 	"deleteKeyResult": "Delete Key Result",
 	"accept": "Accept",
 	"decline": "Decline",
-	"blankValueText": "Text can not be blank"
+	"blankValueText": "Please enter value"
 }

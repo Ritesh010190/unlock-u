@@ -104,7 +104,7 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 										showGoalAndKrAttribute={showGoalAndKrAttribute}
 										showEditLoader={showEditLoader}
 										okr={okr}
-										type={'okr'}
+										type={3}
 										showAddToObjective={showAddToObjective}
 									/>
 								)}
