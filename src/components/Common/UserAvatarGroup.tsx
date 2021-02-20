@@ -36,21 +36,21 @@ export const UserAvatarGroup: React.FC<UserAvatarGroupProps> = (props) => {
 
 	return (
 		<Box className='contributors'>
-			{loginUserAvatar && (
-				<Avatar
-					className={avatarClassName}
-					key={`user-icon-${loginUserAvatar.employeeId}`}
-					alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
-					src={loginUserAvatar.imagePath || ''}
-				>
-					{getUserName({
-						firstName: loginUserAvatar.firstName || '',
-						lastName: loginUserAvatar.lastName || '',
-						fullName: loginUserAvatar.fullName || '',
-					})}
-				</Avatar>
-			)}
 			<Box display='flex' className='contributors-avatar-group'>
+				{loginUserAvatar && (
+					<Avatar
+						className='contributor-owner'
+						key={`user-icon-${loginUserAvatar.employeeId}`}
+						alt={`${loginUserAvatar.firstName} ${loginUserAvatar.lastName}`}
+						src={loginUserAvatar.imagePath || ''}
+					>
+						{getUserName({
+							firstName: loginUserAvatar.firstName || '',
+							lastName: loginUserAvatar.lastName || '',
+							fullName: loginUserAvatar.fullName || '',
+						})}
+					</Avatar>
+				)}
 				{contributorDetails && contributorDetails.length ? (
 					<AvatarGroup max={max || 10} className='contributor-list'>
 						{contributorDetails.map(

@@ -6,7 +6,7 @@ import { AddIconSvg } from '../../config/svg/CommonSvg';
 const useStyles = makeStyles(() =>
 	createStyles({
 		root: {
-			'&& .MuiPopover-paper': { width: 500, height: 406, paddingRight: 30 },
+			'&& .MuiPopover-paper': { height: 296 },
 		},
 	})
 );

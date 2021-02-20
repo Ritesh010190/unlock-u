@@ -1,6 +1,8 @@
+import React from 'react';
 import moment from 'moment';
 import { getLocalStorageItem, setLocalStorageItem } from '../services/StorageService';
 import _ from 'lodash';
+import { DollarIcon, EuroIcon, PoundIcon, RupeeIcon, YenIcon } from './svg/MyGoalSvg';
 
 export const getTime = (time = new Date()) => {
 	time = time + 'Z';
@@ -493,5 +495,22 @@ export const getCurrentQuarterAndYear = () => {
 			year,
 			quarterSymbol: '',
 		};
+	}
+};
+
+export const getCurrencyIcon = (currencyName) => {
+	switch (currencyName) {
+		case 'Dollar':
+			return <DollarIcon />;
+		case 'Euro':
+			return <EuroIcon />;
+		case 'Rupee':
+			return <RupeeIcon />;
+		case 'Yen':
+			return <YenIcon />;
+		case 'Pound':
+			return <PoundIcon />;
+		default:
+			break;
 	}
 };
