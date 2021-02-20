@@ -112,7 +112,11 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						</ListItem>
 						<ListItem className='okr-col2'>
 							<UserAvatarGroup
-								contributorDetails={okr.contributors}
+								contributorDetails={
+									okr.contributors && okr.contributors.length
+										? okr.contributors.filter((item: any) => item.krStatusId === Enums.KR_STATUS_ACCEPTED)
+										: []
+								}
 								addButtonClassName='add-btn'
 								avatarClassName=''
 								isButtonVisible={okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? false : false}

@@ -8,6 +8,7 @@ import AutoSaveIcon from '../../../images/save.gif';
 
 export const OkrFieldActions: React.FC<any> = (props) => {
 	const { handleListAction, okr, kr, type, showGoalAndKrAttribute, showEditLoader } = props;
+	// const isAddToObjVisible = Boolean(okr.krStatusId === Enums.KR_STATUS_ACCEPTED);
 	const keyData = type === 2 ? kr : okr;
 	const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
 
@@ -35,7 +36,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 					className='add-objective-btn'
 					icon={<AddObjectivesIcon />}
 					title={'Add to Objective'}
-					handleClick={(e: any) => showAddToObjective(e, okr, kr, type)}
+					handleClick={(e: any) => props.showAddToObjective(e, okr, kr, type)}
 				/>
 			) : (
 				<></>

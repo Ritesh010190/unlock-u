@@ -939,8 +939,6 @@ export const OkrListing: React.FC<any> = (props) => {
 					open={openDrawer.open}
 					okr={openDrawer.okr}
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
-					// setDeclineMessage={setDeclineMessage}
-					// declineMessage={declineMessage}
 				/>
 			)}
 			{openObjDrawer && (
