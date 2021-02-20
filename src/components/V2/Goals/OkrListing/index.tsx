@@ -84,8 +84,14 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
-
 	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
+	const [objectiveModalProps, setObjectiveModalProps] = useState<any>({
+		open: false,
+		type: '',
+		message: '',
+		module: '',
+		id: 0,
+	});
 
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
@@ -653,7 +659,35 @@ export const OkrListing: React.FC<any> = (props) => {
 		}
 	}, []);
 
-	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {};
+	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
+		const keyData = type === 2 ? kr : okr;
+		const id = type === 1 ? okr.goalObjectiveId : keyData.goalKeyId;
+		let goalType = type === 1 ? 1 : 2;
+
+		let message = t('deleteConfirmationForAlignment', {
+			type: `${goalType === 1 ? t('objective') : t('keyResultTab')}`,
+		});
+
+		if (goalType === 2) {
+			const findKrLength = okr.myGoalsDetails.length;
+			if (findKrLength === 1) {
+				message = t('keyAlignedObjective');
+			}
+		}
+
+		setObjectiveModalProps({
+			open: true,
+			type: goalType,
+			id,
+			message,
+		});
+	};
+
+	const handleCloseObjectiveModal = (event: any, type: Number) => {
+		if (type === 1) {
+		}
+		setObjectiveModalProps({ open: false, type: '', message: '', module: '' });
+	};
 
 	return (
 		<Fragment>
@@ -929,6 +963,15 @@ export const OkrListing: React.FC<any> = (props) => {
 					message={modalProps.message}
 					handleCloseModal={handleCloseModal}
 					modalOpen={modalProps.open}
+				/>
+			)}
+
+			{objectiveModalProps.open && (
+				<AlertDialog
+					module={objectiveModalProps.module ? objectiveModalProps.module : 'goals'}
+					message={objectiveModalProps.message}
+					handleCloseModal={handleCloseObjectiveModal}
+					modalOpen={objectiveModalProps.open}
 				/>
 			)}
 		</Fragment>

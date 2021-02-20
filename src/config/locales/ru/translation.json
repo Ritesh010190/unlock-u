@@ -393,7 +393,7 @@
 	"unlockRequest": "Problem while raising Unlock request",
 	"okr": "okr",
 	"someErrorOccurred": "Some error occurred",
-	"deleteConfirmationforAlignment": "Are you sure you want to delete the {{type}}?",
+	"deleteConfirmationForAlignment": "Are you sure you want to delete the {{type}}?",
 	"deletedMessage": "{{message}} deleted successfully",
 	"deletedMessageFail": "Problem while deleting {{message}}",
 

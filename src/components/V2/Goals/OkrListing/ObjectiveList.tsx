@@ -234,7 +234,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 										</ListItem>
 										<ListItem className='okr-col4'>
 											<OkrProgressBar okr={kr} type={'kr'} />
-											<OkrPopperMenu okr={okr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} />
+											<OkrPopperMenu okr={okr} kr={kr} type={2} t={t} handleDeleteOkr={handleDeleteOkr} />
 										</ListItem>
 									</List>
 								</Box>

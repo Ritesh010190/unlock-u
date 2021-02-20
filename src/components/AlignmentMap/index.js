@@ -242,7 +242,7 @@ export default function AlignmentMap(props) {
 
 	const handleDeleteObjective = (id, type, objective) => {
 		let idToDelete = id;
-		let message = t('deleteConfirmationforAlignment', {
+		let message = t('deleteConfirmationForAlignment', {
 			type: `${type === 'okr' ? t('objective') : t('keyResultTab')}`,
 		});
 		if (type === 'kr') {
