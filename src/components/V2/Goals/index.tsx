@@ -356,6 +356,11 @@ export const Goals: React.FC<any> = (props) => {
 			const { goalStatusId } = goalStatus.find((item: any) => item.isDefault);
 			data.goalStatusId = goalStatusId;
 		}
+
+		if (type === Enums.TWO) {
+			data.goalStatusId = type;
+		}
+
 		if (type === Enums.THREE) {
 			const { goalStatusId } = goalStatus.find((item: any) => item.name === 'Draft');
 			data.goalStatusId = goalStatusId;

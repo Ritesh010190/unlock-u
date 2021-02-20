@@ -108,7 +108,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 									showGoalAndKrAttribute={showGoalAndKrAttribute}
 									showEditLoader={showEditLoader}
 									okr={okr}
-									type={'okr'}
+									type={1}
 								/>
 							</Box>
 						</ListItem>
@@ -194,7 +194,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 													showGoalAndKrAttribute={showGoalAndKrAttribute}
 													okr={okr}
 													kr={kr}
-													type={'kr'}
+													type={2}
 												/>
 											</Box>
 										</ListItem>
@@ -264,12 +264,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</Box>
 					)}
 					<Box className='key-result-action'>
-						<OKRButton
+						{/**	<OKRButton
 							className='add-key-btn'
 							handleClick={(e: any) => addNewKeyResult(e, okr)}
 							icon={<AddIconSvg />}
 							text={'Add Key Result'}
-						/>
+						/> */}
 					</Box>
 				</Collapse>
 				{okr.expand && (
