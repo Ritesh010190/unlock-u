@@ -256,12 +256,12 @@ export const ObjectiveList: React.FC<any> = (props) => {
 						</Box>
 					)}
 					<Box className='key-result-action'>
-						<OKRButton
+						{/**	<OKRButton
 							className='add-key-btn'
 							handleClick={(e: any) => addNewKeyResult(e, okr)}
 							icon={<AddIconSvg />}
 							text={'Add Key Result'}
-						/>
+						/> */}
 					</Box>
 				</Collapse>
 				{okr.expand && (

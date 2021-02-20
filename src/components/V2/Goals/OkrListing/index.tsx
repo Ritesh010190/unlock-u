@@ -86,6 +86,7 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 
 	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
+
 	const showActionButton = (e: any, goal: any, key: any) => {
 		const updatedList = myGoalList.map((item: any) => {
 			if (item.goalObjectiveId === goal.goalObjectiveId) {
