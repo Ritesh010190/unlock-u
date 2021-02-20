@@ -5,31 +5,22 @@ import {
 	FormLabel,
 	ListItemAvatar,
 	TextField,
-	Select,
 	MenuItem,
 	Typography,
 	MenuList,
 	InputAdornment,
 	List,
 	ListItem,
-	ListItemText,
 	Menu,
 } from '@material-ui/core';
 import DatePicker from '../../../Common/DatePicker';
 import { OKRButton } from '../../../Common/OKRButton';
 import { BooleanIcon, CurrencyIcon, NoUnitsIcon, NumbersIcon, PercentageIcon } from '../../../../config/svg/MyGoalSvg';
-
 import { formatDate, getCurrencyIcon, getMonthDate } from '../../../../config/utils';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { Enums } from '../../../../config/enums';
 import { AddIconSvg } from '../../../../config/svg/CommonSvg';
-import { AnyAaaaRecord } from 'dns';
-const options = [
-	'Show some love to Material-UI',
-	'Show all notification content',
-	'Hide sensitive notification content',
-	'Hide all notification content',
-];
+
 export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const {
 		okr,
@@ -45,9 +36,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 	const keyData = clone(okr);
 	const [openCalender, setOpenCalender] = useState<Boolean>(false);
 	const [anchorEl, setAnchorEl] = useState<any>(null);
-	// const [selectedIndex, setSelectedIndex] = useState<any>(null);
 	const [selectedGoalData, setSelectedGoalData] = useState<any>(null);
-
 	const filterGoal =
 		goalList &&
 		clone(goalList).filter(
@@ -313,7 +302,6 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 							fullWidth
 						/>
 					</Box>
-
 					<Box className='kr-field-row add-objective-dropdown'>
 						<FormLabel component='legend'>Would you like to move this Key Result in an existing Objective</FormLabel>
 						<List
