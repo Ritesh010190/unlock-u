@@ -34,6 +34,7 @@ import { KrContributorList } from './KrContributorList';
 import { RightArrowIcon } from '../../../../config/svg/ArrowSvg';
 import AlertDialog from '../../../Common/Dialog';
 import { SearchUserPopover } from '../SearchUserPopover';
+import { getLocalStorageItem } from '../../../../services/StorageService';
 
 export const KeyResultAttributes: React.FC<any> = (props) => {
 	const {
@@ -76,6 +77,7 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 		metricName: '',
 		currencyName: '',
 		objectiveName: objectiveDetail?.objectiveName,
+		cycleId: getLocalStorageItem('currentCycleId') || 0,
 	};
 	const { enqueueSnackbar } = useSnackbar();
 	const [metricData, setMetricData] = useState<any>([]);
@@ -105,7 +107,12 @@ export const KeyResultAttributes: React.FC<any> = (props) => {
 	useEffect(() => {
 		const { showAttributeDrawer, actionType, okr } = goalDetail || {};
 		if (showAttributeDrawer && actionType === 'editKR') {
-			setSelectedContributorDetails({ ...selectedContributorDetails, objectiveName: okr.objectiveName });
+			setSelectedContributorDetails({
+				...selectedContributorDetails,
+				objectiveName: okr.objectiveName,
+				goalStatusId: okr.goalStatusId || 2,
+				cycleId: getLocalStorageItem('currentCycleId') || 0,
+			});
 		}
 	}, [goalDetail]);
 	useEffect(() => {
