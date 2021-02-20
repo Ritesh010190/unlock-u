@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { Box, List, ListItem, Tooltip, Typography } from '@material-ui/core';
 import { InfoIcon, LinkIcon } from '../../../../config/svg/CommonSvg';
 import DatePicker from '../../../Common/DatePicker';
@@ -9,6 +9,7 @@ import { OkrProgressBar } from './OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
 import { OkrPopperMenu } from '../OkrPopperMenu';
+import { OkrTextEdit } from './OkrTextEdit';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -29,6 +30,9 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		currentCycleEndDate,
 		showAddToObjective,
 		handleDeleteOkr,
+		updateTextValue,
+		handleClickInputAway,
+		updateName,
 		t,
 	} = props;
 
@@ -52,12 +56,23 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 					<List component='ul'>
 						<ListItem className='okr-col1 okr-drag-wrap'>
 							<Box className='okr-objective'>
-								{/* <DragIndicator /> */}
-								<Box className='okr-after-edit'>
-									<Tooltip title={okr.keyDescription} arrow>
-										<Typography variant='h4'>{okr.keyDescription}</Typography>
-									</Tooltip>
-								</Box>
+								{!okr.edit ? (
+									<Box className='okr-after-edit'>
+										<Tooltip title={okr.keyDescription} arrow>
+											<Typography variant='h4'>{okr.keyDescription}</Typography>
+										</Tooltip>
+									</Box>
+								) : (
+									<Fragment>
+										<OkrTextEdit
+											updateName={updateName}
+											updateTextValue={updateTextValue}
+											handleClickInputAway={handleClickInputAway}
+											okr={okr}
+											goalType={3}
+										/>
+									</Fragment>
+								)}
 							</Box>
 							<Box className='okr-keys card-toggle'>
 								<OKRButton className='button-gray-kr' icon={<LinkIcon />} text={'Key Result'} />

@@ -214,6 +214,8 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		}
 	};
+
+	/** handle drawer close */
 	const handleDeclineDrawerClose = async (event: any, type: String, okrDetails: any, declineMessage: any) => {
 		event.preventDefault();
 		event.stopPropagation();
@@ -242,26 +244,12 @@ export const OkrListing: React.FC<any> = (props) => {
 			if (response && response.status === Enums.STATUS_SUCCESS) {
 				setOpenDrawer({ open: false });
 				setModalProps({ open: false, type: '', message: '', module: '' });
-				enqueueSnackbar(response?.data?.messageList?.Result, {
-					variant: 'success',
-					autoHideDuration: 5000,
-				});
+				showApiMsgs(response?.data?.messageList?.Result, 'success');
 				fetchOkr();
 			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
-				const errorMessages = Object.values(response?.data?.messageList);
-				if (errorMessages && errorMessages.length > 0) {
-					errorMessages.forEach((item: any) =>
-						enqueueSnackbar(item, {
-							variant: 'error',
-							autoHideDuration: 5000,
-						})
-					);
-				}
+				showErrorMsgWithObject(response);
 			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
-				enqueueSnackbar(t('goalAddedFail'), {
-					variant: 'error',
-					autoHideDuration: 5000,
-				});
+				showApiMsgs(t('goalAddedFail'), 'error');
 			}
 		}
 	};
@@ -402,41 +390,84 @@ export const OkrListing: React.FC<any> = (props) => {
 		setMyGoalList(updatedList);
 	};
 
-	const updateName = async (e: any, okr: any, type: number, kr: any) => {
-		if (type === 1) {
-			setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
-			const data = { goalId: okr.goalObjectiveId, goalType: 1, description: okr.objectiveName };
-			const resp = await props.updateGoalAndKrName(data);
-			if (resp && resp.status === Enums.STATUS_SUCCESS) {
-				const updatedList = myGoalList.map((item: any) => {
-					if (item.goalObjectiveId === okr.goalObjectiveId) {
-						item.edit = false;
-					}
-					return item;
-				});
+	const showApiMsgs = (msg: any, variant: any) => {
+		enqueueSnackbar(msg, {
+			variant: variant,
+			autoHideDuration: 2000,
+		});
+	};
 
-				setMyGoalList(updatedList);
-				setShowEditLoader({ status: '', id: 0 });
+	const showErrorMsgWithObject = (response: any) => {
+		const errorMessages = Object.values(response?.data?.messageList);
+		if (errorMessages && errorMessages.length > 0) {
+			errorMessages.forEach((item: any) =>
+				enqueueSnackbar(item, {
+					variant: 'error',
+					autoHideDuration: 5000,
+				})
+			);
+		}
+	};
+
+	/** edit text for objective, key result and standalone */
+	const updateName = async (e: any, okr: any, type: number, kr: any, value: any) => {
+		if (value && value.trim() !== '') {
+			if (type === 1) {
+				setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
+				const data = { goalId: okr.goalObjectiveId, goalType: 1, description: okr.objectiveName, dueDate: okr.dueDate };
+				const resp = await props.updateGoalAndKrName(data);
+				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
+					showApiMsgs(resp?.data?.messageList?.Result, 'success');
+					const updatedList = myGoalList.map((item: any) => {
+						if (item.goalObjectiveId === okr.goalObjectiveId) {
+							item.edit = false;
+							item.objectiveName = value;
+						}
+						return item;
+					});
+
+					setMyGoalList(updatedList);
+					setShowEditLoader({ status: '', id: 0 });
+				}
+			} else if (type === 2) {
+				setShowEditLoader({ status: 'pending', id: kr.goalKeyId });
+				const data = { goalId: kr.goalKeyId, goalType: 2, description: kr.keyDescription, dueDate: kr.dueDate };
+				const resp = await props.updateGoalAndKrName(data);
+				if (resp && resp.status === Enums.STATUS_SUCCESS) {
+					const updatedList = myGoalList.map((item: any) => {
+						if (item.goalObjectiveId === okr.goalObjectiveId) {
+							item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
+								if (keys.goalKeyId === kr.goalKeyId) {
+									keys.edit = false;
+									item.keyDescription = value;
+								}
+								return keys;
+							});
+						}
+						return item;
+					});
+					setMyGoalList(updatedList);
+					setShowEditLoader({ status: '', id: 0 });
+				}
+			} else if (type === 3) {
+				setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
+				const data = { goalId: okr.goalKeyId, goalType: 1, description: okr.objectiveName, dueDate: okr.dueDate };
+				const resp = await props.updateGoalAndKrName(data);
+				if (resp && resp.status === Enums.STATUS_SUCCESS) {
+					const updatedList = myGoalList.map((item: any) => {
+						if (item.goalKeyId === okr.goalKeyId) {
+							item.edit = false;
+							item.keyDescription = value;
+						}
+						return item;
+					});
+
+					setMyGoalList(updatedList);
+					setShowEditLoader({ status: '', id: 0 });
+				}
 			}
-		} else if (type === 2) {
-			setShowEditLoader({ status: 'pending', id: kr.goalKeyId });
-			const data = { goalId: kr.goalKeyId, goalType: 2, description: kr.keyDescription };
-			const resp = await props.updateGoalAndKrName(data);
-			if (resp && resp.status === Enums.STATUS_SUCCESS) {
-				const updatedList = myGoalList.map((item: any) => {
-					if (item.goalObjectiveId === okr.goalObjectiveId) {
-						item.myGoalsDetails = item.myGoalsDetails.map((keys: any) => {
-							if (keys.goalKeyId === kr.goalKeyId) {
-								keys.edit = false;
-							}
-							return keys;
-						});
-					}
-					return item;
-				});
-				setMyGoalList(updatedList);
-				setShowEditLoader({ status: '', id: 0 });
-			}
+		} else {
+			showApiMsgs(t('blankValueText'), 'error');
 		}
 	};
 
@@ -759,6 +790,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleDeleteOkr={handleDeleteOkr}
 																	showGoalAndKrAttribute={showGoalAndKrAttribute}
 																	handleListAction={handleListAction}
+																	updateName={updateName}
+																	handleClickInputAway={handleClickInputAway}
 																/>
 															) : (
 																<ObjectiveList

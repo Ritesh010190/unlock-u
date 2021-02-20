@@ -590,5 +590,6 @@
 	"KrAttributeText": "Key Result Attribute",
 	"deleteKeyResult": "Delete Key Result",
 	"accept": "Accept",
-	"decline": "Decline"
+	"decline": "Decline",
+	"blankValueText": "Text can not be blank"
 }
