@@ -83,7 +83,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const [standAloneKRDetail, setStandAloneKRDetail] = useState<any>({ actionType: '', okr: {}, kr: {} });
 	const [selectedGoalDetail, setSelectedGoalDetail] = useState<any>(null);
 	const [modalProps, setModalProps] = useState({ open: false, type: '', message: '', module: '' });
-	const [declineMessage, setDeclineMessage] = useState<String>('');
 	const [isAcceptKRFormUpdated, setIsAcceptKRFormUpdated] = useState<boolean>(false);
 
 	const [showSaveAndExitButton, setShowSaveAndExitButton] = useState<any>({ show: false, id: 0 });
@@ -215,7 +214,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		}
 	};
-	const handleDeclineDrawerClose = (event: any, type: String) => {
+	const handleDeclineDrawerClose = async (event: any, type: String, okrDetails: any, declineMessage: any) => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (type === 'close') {
@@ -232,11 +231,38 @@ export const OkrListing: React.FC<any> = (props) => {
 			}
 		} else {
 			const declineMessageValue = clone(declineMessage);
-			console.log(declineMessageValue);
+			const apiRequest = {
+				...okrDetails,
+				krStatusId: Enums.KR_STATUS_DECLINED,
+				krAssigneeMessage: declineMessageValue,
+			};
 			setLoader(true);
-			setDeclineMessage('');
-			// setOpenDrawer({ open: false });
-			// setModalProps({ open: false, type: '', message: '', module: '' });
+			const response = await acceptKr(apiRequest);
+			setLoader(false);
+			if (response && response.status === Enums.STATUS_SUCCESS) {
+				setOpenDrawer({ open: false });
+				setModalProps({ open: false, type: '', message: '', module: '' });
+				enqueueSnackbar(response?.data?.messageList?.Result, {
+					variant: 'success',
+					autoHideDuration: 5000,
+				});
+				fetchOkr();
+			} else if (response && response.data.status === Enums.STATUS_BAD_REQUEST) {
+				const errorMessages = Object.values(response?.data?.messageList);
+				if (errorMessages && errorMessages.length > 0) {
+					errorMessages.forEach((item: any) =>
+						enqueueSnackbar(item, {
+							variant: 'error',
+							autoHideDuration: 5000,
+						})
+					);
+				}
+			} else if (response && response.data.status === Enums.STATUS_SERVER_ERROR) {
+				enqueueSnackbar(t('goalAddedFail'), {
+					variant: 'error',
+					autoHideDuration: 5000,
+				});
+			}
 		}
 	};
 
@@ -253,7 +279,6 @@ export const OkrListing: React.FC<any> = (props) => {
 				setSelectedGoalDetail(null);
 				setLoader(false);
 			} else if (modalProps.type === 'DeclineKR') {
-				setDeclineMessage('');
 				setOpenDrawer({ open: false });
 			} else if (modalProps.type === 'AcceptKR') {
 				setOpenDrawer({ open: false });
@@ -732,6 +757,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	{...props}
 																	showAddToObjective={showAddToObjective}
 																	handleDeleteOkr={handleDeleteOkr}
+																	showGoalAndKrAttribute={showGoalAndKrAttribute}
+																	handleListAction={handleListAction}
 																/>
 															) : (
 																<ObjectiveList
@@ -819,8 +846,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					open={openDrawer.open}
 					okr={openDrawer.okr}
 					handleDeclineDrawerClose={handleDeclineDrawerClose}
-					setDeclineMessage={setDeclineMessage}
-					declineMessage={declineMessage}
+					// setDeclineMessage={setDeclineMessage}
+					// declineMessage={declineMessage}
 				/>
 			)}
 			{openObjDrawer && (

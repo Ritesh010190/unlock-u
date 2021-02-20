@@ -3,7 +3,6 @@ import { Box, TextField } from '@material-ui/core';
 import DeclineImage from '../../../../images/decline.svg';
 export const KrDeclineAttributesDetail: React.FC<any> = (props) => {
 	const { declineMessage, setDeclineMessage } = props;
-
 	return (
 		<Box className='okr-drawer-content'>
 			<Box className='okr-drawer-content-inner'>
