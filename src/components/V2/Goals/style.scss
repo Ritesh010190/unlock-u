@@ -507,6 +507,32 @@
 			}
 		}
 	}
+	.contributors {
+		.contributor-list {
+			.MuiAvatarGroup-avatar {
+				margin-left: 0;
+				margin-right: 5px;
+				&.MuiAvatar-colorDefault {
+					&:nth-child(3) {
+						width: 30px;
+						height: 30px;
+						background-color: #ffe3e3;
+						color: #ff9e9e;
+						z-index: 2 !important;
+						font-size: 14px;
+					}
+					&:nth-child(10) {
+						width: 24px;
+						height: 24px;
+						background-color: #39a3fa;
+						color: #ffffff;
+						z-index: 11 !important;
+						font-size: 0.75em;
+					}
+				}
+			}
+		}
+	}
 }
 .kr-assign-contributor-attr {
 	background: $color10;
@@ -951,6 +977,7 @@
 		}
 	}
 }
+
 /*People View css*/
 .view-people-info {
 	@include flex;

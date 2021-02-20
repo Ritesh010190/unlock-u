@@ -8,6 +8,7 @@ import { getMonthDate } from '../../../../config/utils';
 import { OkrProgressBar } from './OkrProgressBar';
 import { Enums } from '../../../../config/enums';
 import { UserAvatarGroup } from '../../../Common/UserAvatarGroup';
+import { OkrPopperMenu } from '../OkrPopperMenu';
 
 export const StandaloneKrList: React.FC<any> = (props) => {
 	const {
@@ -27,7 +28,13 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 		showEditLoader,
 		currentCycleEndDate,
 		showAddToObjective,
+		handleDeleteOkr,
+		t,
 	} = props;
+
+	const handleAcceptDeclineClick = (open: Boolean, okr: any, type: String) => {
+		setOpenDrawer({ open, okr, type });
+	};
 
 	return (
 		<Box
@@ -101,32 +108,43 @@ export const StandaloneKrList: React.FC<any> = (props) => {
 						<ListItem className='okr-col3'>
 							<Box className='date-settings'>
 								<Box className='calender-date'>
-									<DatePicker
-										currentCycleEndDate={currentCycleEndDate}
-										value={getMonthDate(okr.dueDate)}
-										handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
-										name={''}
-										showLabel={false}
-										minDate={new Date()}
-										maxDate={new Date(currentCycleEndDate)}
-										error={''}
-										helperText={''}
-										format='MMM d'
-										open={openCalender}
-										handleKeyboardButtonClick={handleKeyboardButtonClick}
-										disableToolbar={false}
-										durationCycleDetail={durationCycleDetail}
-										handleEndOfMonthDateSelection={(detail: any) =>
-											handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'okr')
-										}
-										module='goal'
-									/>
+									{okr.krStatusId === Enums.KR_STATUS_ACCEPTED ? (
+										<DatePicker
+											currentCycleEndDate={currentCycleEndDate}
+											value={getMonthDate(okr.dueDate)}
+											handleDateChange={(date: any) => handleDateChange(date, okr, 'okr')}
+											name={''}
+											showLabel={false}
+											minDate={new Date()}
+											maxDate={new Date(okr.dueDate)}
+											error={''}
+											helperText={''}
+											format='MMM d'
+											open={openCalender}
+											handleKeyboardButtonClick={handleKeyboardButtonClick}
+											disableToolbar={false}
+											durationCycleDetail={durationCycleDetail}
+											handleEndOfMonthDateSelection={(detail: any) =>
+												handleKREndOfMonthDateSelection(detail.endOfMonthDate, okr, 'okr')
+											}
+											module='goal'
+										/>
+									) : (
+										getMonthDate(okr.dueDate)
+									)}
 								</Box>
-								<Typography variant='body2'>{okr.dueCycle ? `Cycle ${okr.dueCycle}` : ''}</Typography>
+								<Typography variant='body2'>{okr.dueCycle ? `Cycle: ${okr.dueCycle}` : ''}</Typography>
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
 							<OkrProgressBar okr={okr} type={'kr'} />
+							<OkrPopperMenu
+								okr={okr}
+								type={3}
+								t={t}
+								handleDeleteOkr={handleDeleteOkr}
+								handleAcceptDeclineClick={handleAcceptDeclineClick}
+							/>
 						</ListItem>
 					</List>
 				</Box>

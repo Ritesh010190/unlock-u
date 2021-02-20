@@ -61,6 +61,7 @@ export const KrAddObjectiveDetail: React.FC<any> = (props) => {
 													isButtonDisable={true}
 													avatarGroupClassName='contributor-user-avatar'
 													loginUserAvatar={item}
+													max={3}
 												/>
 											</ListItemAvatar>
 										</Box>

@@ -22,6 +22,7 @@ export default function DatePicker(props) {
 		showLabel,
 		durationCycleDetail,
 		module,
+		disablePast = true,
 	} = props;
 	const { t } = useTranslation();
 	const cycleEndDate = getLocalStorageItem('cycleEndDate') || 0;
@@ -67,7 +68,7 @@ export default function DatePicker(props) {
 	return (
 		<MuiPickersUtilsProvider utils={DateFnsUtils}>
 			<KeyboardDatePicker
-				disablePast
+				disablePast={disablePast}
 				disableToolbar={Boolean(disableToolbar)}
 				autoOk
 				variant='inline'
