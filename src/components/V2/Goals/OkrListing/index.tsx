@@ -330,7 +330,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onHandleCreateGoalWithKR = (event: any, keyData: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		console.log(selectedGoalDetail, keyData);
 	};
 	/** End method for Add to Objective */
 
@@ -466,7 +465,6 @@ export const OkrListing: React.FC<any> = (props) => {
 						}
 						return item;
 					});
-					console.log(updatedList);
 					setMyGoalList(updatedList);
 					setShowEditLoader({ status: '', id: 0 });
 				}
@@ -544,7 +542,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	};
 
 	const handleAddUserClick = (event: any, krDetails: any, okrDetails: any) => {
-		console.log(event, krDetails, okrDetails);
 		setObjectiveKRDetails({ krDetails, okrDetails });
 		setCustomStyle(false);
 		setAddContributorAnchorEl(addContributorAnchorEl ? null : event.currentTarget);
@@ -630,7 +627,6 @@ export const OkrListing: React.FC<any> = (props) => {
 	const onSaveContributorDetailClick = (event: any, contributorDetail: any) => {
 		event.preventDefault();
 		event.stopPropagation();
-		console.log(contributorDetail, objectiveKRDetails);
 		setLoader(true);
 	};
 
@@ -638,7 +634,6 @@ export const OkrListing: React.FC<any> = (props) => {
 		const newList = [...myGoalList];
 		const goalListIndex = myGoalList.findIndex((item: any) => item.goalObjectiveId === okr.goalObjectiveId);
 		newList[goalListIndex] = { ...newList[goalListIndex], isNewKey: !newList[goalListIndex].isNewKey };
-		console.log(newList);
 		setMyGoalList(newList);
 	};
 

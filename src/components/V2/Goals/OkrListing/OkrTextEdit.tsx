@@ -9,7 +9,7 @@ export const OkrTextEdit: React.FC<any> = (props) => {
 	const keyData = goalType === 2 ? kr : okr;
 	const description = goalType === 1 ? okr.objectiveName : keyData.keyDescription;
 	const [textValue, setTextValue] = useState<String>(description);
-	console.log(textValue);
+
 	return (
 		<ClickAwayListener onClickAway={(e) => handleClickInputAway(e, okr, goalType, keyData)}>
 			<Box className='edit-okr-field'>
