@@ -377,10 +377,7 @@ export const KrAcceptAttributeDetail: React.FC<any> = (props) => {
 												>
 													<Box className='kr-add-objective-left'>
 														<Box className='obj-head-title'>
-															<Typography variant='h4'>
-																{item.objectiveName}
-																{index}
-															</Typography>
+															<Typography variant='h4'>{item.objectiveName}</Typography>
 														</Box>
 														<Box className='kr-short-info'>
 															<OKRButton
