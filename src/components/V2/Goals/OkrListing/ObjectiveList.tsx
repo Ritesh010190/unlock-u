@@ -48,7 +48,6 @@ export const ObjectiveList: React.FC<any> = (props) => {
 			id={`myGoal${okr.goalObjectiveId}`}
 			style={getItemStyle(snapshot.isDragging, provided.draggableProps.style)}
 		>
-			{console.log('maxObjectiveId====>', maxObjectiveId, ' okr.goalObjectiveId  =>', okr.goalObjectiveId)}
 			<Box className='my-obj-listing-inner'>
 				<Box className='okr-head'>
 					<List component='ul'>
@@ -126,7 +125,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 							</Box>
 						</ListItem>
 						<ListItem className='okr-col4'>
-							<OkrProgressBar okr={okr} type={'okr'} />
+							<OkrProgressBar okr={okr} type={'okr'} t={t} />
 							<OkrPopperMenu />
 						</ListItem>
 					</List>
@@ -212,7 +211,7 @@ export const ObjectiveList: React.FC<any> = (props) => {
 											</Box>
 										</ListItem>
 										<ListItem className='okr-col4'>
-											<OkrProgressBar okr={kr} type={'kr'} />
+											<OkrProgressBar okr={kr} type={'kr'} t={t} />
 											<OkrPopperMenu />
 										</ListItem>
 									</List>
