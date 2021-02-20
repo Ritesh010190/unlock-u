@@ -28,9 +28,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				handleClick={(e: any) => showGoalAndKrAttribute(e, okr, kr, type)}
 			/>
 			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
-				<OKRButton className='settings-btn'>
-					<AutoSaveIcon />
-				</OKRButton>
+				<img src={AutoSaveIcon} alt='...' />
 			)}
 			{isAddToObjVisible ? (
 				<OKRButton
