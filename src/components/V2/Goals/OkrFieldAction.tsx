@@ -29,7 +29,9 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 			{showEditLoader && id === showEditLoader.id && showEditLoader.status === 'pending' && (
 				<OKRButton className='settings-btn' text={'...'} />
 			)}
-			{isAddToObjVisible ? (
+
+			{/* Not in Scope */}
+			{/* {isAddToObjVisible ? (
 				<OKRButton
 					className='add-objective-btn'
 					icon={<AddObjectivesIcon />}
@@ -38,7 +40,7 @@ export const OkrFieldActions: React.FC<any> = (props) => {
 				/>
 			) : (
 				<></>
-			)}
+			)} */}
 		</Box>
 	);
 };
