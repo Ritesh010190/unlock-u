@@ -51,7 +51,7 @@ export const OkrProgressBar: React.FC<any> = (props) => {
 				{({ TransitionProps }) => (
 					<Grow {...TransitionProps}>
 						<ClickAwayListener onClickAway={handleClose}>
-							<Paper>Hi this is simple Popper</Paper>
+							<Paper>{/* We will show this section on click */}</Paper>
 						</ClickAwayListener>
 					</Grow>
 				)}
