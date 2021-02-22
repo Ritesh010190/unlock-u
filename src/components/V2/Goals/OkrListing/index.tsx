@@ -906,6 +906,8 @@ export const OkrListing: React.FC<any> = (props) => {
 																	handleNewKeyResultChange={handleNewKeyResultChange}
 																	showSaveAndExitButton={showSaveAndExitButton}
 																	handleDeleteOkr={handleDeleteOkr}
+																	openDrawer={openDrawer}
+																	setOpenDrawer={setOpenDrawer}
 																	{...props}
 																/>
 															)}
