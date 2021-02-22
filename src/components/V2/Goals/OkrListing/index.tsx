@@ -474,8 +474,8 @@ export const OkrListing: React.FC<any> = (props) => {
 					setShowEditLoader({ status: '', id: 0 });
 				}
 			} else if (type === 3) {
-				setShowEditLoader({ status: 'pending', id: okr.goalObjectiveId });
-				const data = { goalId: okr.goalKeyId, goalType: 1, description: value, dueDate: okr.dueDate };
+				setShowEditLoader({ status: 'pending', id: okr.goalKeyId });
+				const data = { goalId: okr.goalKeyId, goalType: 2, description: value, dueDate: okr.dueDate };
 				const resp = await props.updateGoalAndKrName(data);
 				if (resp && resp.data.status === Enums.STATUS_SUCCESS) {
 					showApiMsgs(resp?.data?.messageList?.goal, 'success');
@@ -661,11 +661,11 @@ export const OkrListing: React.FC<any> = (props) => {
 
 	const handleDeleteOkr = (e: any, okr: any, kr: any, type: any) => {
 		const keyData = type === 2 ? kr : okr;
-		const id = type === 1 || type === 3 ? okr.goalObjectiveId : keyData.goalKeyId;
-		let goalType = type === 1 || type === 3 ? 1 : 2;
+		const id = type === 1 || type === 5 ? okr.goalObjectiveId : keyData.goalKeyId;
+		let goalType = type === 1 || type === 5 ? 1 : 2;
 
 		let message = t('deleteConfirmationForAlignment', {
-			type: `${type === 1 ? t('objective') : type === 3 ? t('draft') : t('keyResultTab')}`,
+			type: `${type === 1 ? t('objective') : type === 5 ? t('draft') : t('keyResultTab')}`,
 		});
 
 		if (goalType === 2) {
@@ -694,7 +694,7 @@ export const OkrListing: React.FC<any> = (props) => {
 			message = 'Objective';
 
 			if (dataProps.type === 1) {
-				const data = `employeeId${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
+				const data = `employeeId=${employeeId}&goalObjectiveId=${id}&goalType=${dataProps.type}`;
 				const response = await props.deleteObjective(data);
 				if (response.data.status === 200) {
 					fetchOkr();
